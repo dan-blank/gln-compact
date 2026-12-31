@@ -4,7 +4,6 @@ open NumberField Filter
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.ClassFieldTheoryCharacters
-set_option linter.unusedSectionVars false
 variable {F : DworkFamily.St.Fld} [NumberField F]
 
 theorem cusp_hecke (π : AutomorphicRepresentationsGL.Cusp F (Fin 1)) : ∃ η : AutomorphicRepresentationsGL.Hecke F, π = η.cusp := by

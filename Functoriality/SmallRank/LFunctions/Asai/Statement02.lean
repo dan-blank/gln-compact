@@ -86,7 +86,6 @@ end
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A.AsaiCoefficientMeans
 open AutomorphicRepresentationsGL hiding WBC

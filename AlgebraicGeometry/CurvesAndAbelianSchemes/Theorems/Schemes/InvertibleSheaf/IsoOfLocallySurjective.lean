@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import Mathlib.CategoryTheory.Sites.LocallyBijective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_of_locallySurjective
 
-set_option autoImplicit false
 
 universe u v
 
@@ -272,10 +270,8 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.IsInvertible.isIso_of_locallySurjective' hL hL' φ hφ
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_isIso_of_locallySurjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

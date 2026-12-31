@@ -11,7 +11,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.WeightMonodromy.GradedPeriods
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.JordanHolder
 import Reciprocity.FontaineMazur.Automorphy.CMFields.PlacesOverEll.Twists
 
-set_option autoImplicit false
 
 open PeriodRingTheory NumberField Matrix Filter Topology FontaineMazurTheory.Local FontaineMazurTheory.Local.Parameters.AtEll FontaineMazurTheory.Automorphy.CMFields FontaineMazurTheory.Automorphy.CMFields.Above
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Descent.Character
 import ArtinConjecture.AllFields.BaseChange.Units.FullLevel
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.WildClassSaturation
 open ArtinAllFields ArtinAllFields.EF ArtinSoluble Gal IsLocalRing

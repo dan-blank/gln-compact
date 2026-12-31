@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.HidaControl.IntegralFormControl
 import ArtinConjecture.GaloisFields.Families.CoefficientLattice.InvariantCoordinates
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical TensorProduct
 noncomputable section
 namespace ArtinGaloisProofs.WeightLatticeComparison

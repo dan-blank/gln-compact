@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.Embeddings
 import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.HeightsAndSections
 open AdelicSymplecticBasics

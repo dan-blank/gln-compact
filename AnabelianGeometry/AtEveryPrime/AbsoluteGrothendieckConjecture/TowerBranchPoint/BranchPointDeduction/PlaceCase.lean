@@ -6,7 +6,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranch
 namespace AbsoluteGrothendieck.W82.BranchPointDeduction
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.L0 AbsoluteGrothendieck.CrossedProductTowers AbsoluteGrothendieck.TowerFormsPoints
   AbsoluteGrothendieck.TowerFormsPoints.KY AbsoluteGrothendieck.W82.Ff AbsoluteGrothendieck.W82.En Filter Topology
-set_option autoImplicit false
 
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]

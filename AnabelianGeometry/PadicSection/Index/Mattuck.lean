@@ -4,7 +4,6 @@ import AnabelianGeometry.PadicSection.Index.MattuckCompact
 import AnabelianGeometry.PadicSection.Index.MattuckCount
 import AnabelianGeometry.PadicSection.Index.MattuckGrowth
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.CurvePicardCorrespondences AbsoluteGrothendieck.CurvePlaceCharts MattuckArcs

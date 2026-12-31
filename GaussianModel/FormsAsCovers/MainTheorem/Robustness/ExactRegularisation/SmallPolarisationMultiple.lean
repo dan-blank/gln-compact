@@ -6,7 +6,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.RankComparison.Main
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open CategoryTheory GaussianFoundations.Laurent QuaternionForms RamanujanBound Ram Tests.Filtration Finset Filter Topology Transport
 open Robustness.Compare (Akin IsSmooth IsRough)

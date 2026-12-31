@@ -1,6 +1,5 @@
 import Results.Clauses.LFunctions.Growth.AnalyticSteps
 
-set_option autoImplicit false
 
 open Complex Filter Metric Topology
 

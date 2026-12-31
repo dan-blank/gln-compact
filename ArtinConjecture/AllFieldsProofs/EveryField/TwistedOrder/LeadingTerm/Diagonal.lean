@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.LeadingTerm.TwoDi
 import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.Eigenperiods.ScalarChange
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Rank.DimensionOverField
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionTameTwist

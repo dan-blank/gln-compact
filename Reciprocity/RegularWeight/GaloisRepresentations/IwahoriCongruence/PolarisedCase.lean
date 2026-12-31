@@ -25,7 +25,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 open UnitaryTraceFormula
@@ -40,11 +39,9 @@ theorem polIw_of (s : UnitaryTraceFormula.TwistedSpectralExpansion) (hE : Eichle
 end EichlerShimuraIwahori
 end
 end
-section
 namespace EichlerShimuraIwahori
 theorem regInf (p : ℕ) [Fact p.Prime] : RegularElementStatements.RegInf p := regularInfinityReduction_holds p (regLoc p) (subrepHasEigenbasis_holds p) (cyclotomicHodgeTateSplitting_holds p)
 theorem eichlerShimuraIwahori_of_iwahoriModels (hA : V.IwahoriEichlerShimuraPackage) (hS : J.ShVarI) : EichlerShimuraIwahoriAnyRank := IwahoriCongruenceAssembly.eichlerShimuraIwahori_holds Crystallinity.spec (iwahoriRelationWeightZeroOddRank_of hA hS LocalLanglandsCorrespondence.Top.coh)
 theorem charpolyFrobeniusIwahori_of_eichlerShimura (hE : EichlerShimuraIwahoriAnyRank) (hI : IwahoriCharpolyStatements.ApproximantIrreducible) (hG : NonPolarizableAndCovers.GeoPol) : CharpolyFrobeniusIwahori :=
   polIw_of Crystallinity.spec hE (solubleBaseChangeApproximant_of_refinements iwahori_local_statement_holds sphUp) (fun p _ => regInf p) hI hG
 end EichlerShimuraIwahori
-end

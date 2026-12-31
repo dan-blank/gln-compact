@@ -77,7 +77,6 @@ end T
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -102,5 +101,4 @@ def OneGlue : Prop := ∀ (T : Type) [CommRing T] (Ob : Type 1) (𝒦 : DeltaFun
   OneDegAt 𝒦 V m (dS - l₀)
 end T
 end ChangeOfWeight
-end
 end

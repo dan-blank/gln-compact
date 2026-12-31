@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.LimitTower.SinglePole
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ProPGrothendieck.SurfaceActionLimitTower.C
 open Filter AbsoluteGrothendieck AbsoluteGrothendieck.ResiduesAndForms.C.Res Classical

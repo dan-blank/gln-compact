@@ -642,7 +642,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.Se
 variable {F : Type} [Field F] [NumberField F] {k : Fld} [NumberField k] {σ : k ≃+* F}
@@ -749,7 +748,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.Se
 section
@@ -926,7 +924,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.StableLatticeIwasawa
 variable {k : Fld} [NumberField k]

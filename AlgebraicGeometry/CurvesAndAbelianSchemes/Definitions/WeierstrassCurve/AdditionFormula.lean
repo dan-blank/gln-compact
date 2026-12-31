@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option autoImplicit false
 
 open Polynomial
 
@@ -8,7 +7,6 @@ namespace WeierstrassCurve.Affine
 
 variable {F : Type*} [Field F] {W : Affine F}
 
-section evalLemmas
 
 lemma eval_Ψ₂Sq (x : F) : W.Ψ₂Sq.eval x = 4 * x ^ 3 + W.b₂ * x ^ 2 + 2 * W.b₄ * x + W.b₆ := by
   simp [Ψ₂Sq]
@@ -23,7 +21,6 @@ lemma sq_sub_negY_eq_eval_Ψ₂Sq {x y : F} (h : W.Equation x y) :
   rw [eval_Ψ₂Sq, negY, b₂, b₄, b₆]
   linear_combination 4 * h
 
-end evalLemmas
 
 section slope
 

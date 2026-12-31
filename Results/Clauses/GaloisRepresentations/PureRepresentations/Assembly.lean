@@ -8,7 +8,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.WeightMonodromy
 import Reciprocity.AllWeights.Assembly.WeightMonodromy.AllPrimes
 import Reciprocity.LocalLanglands.Compatibility.Prerequisites
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.PureGeometricRepresentations
 

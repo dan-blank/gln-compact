@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 noncomputable section
 namespace ArtinSoluble.L.Fam.Retract
 open IsLocalRing Iwasawa
-set_option linter.unusedSectionVars false
 
 theorem term_sub {R : Type} [CommRing R] {I : Ideal R} {T : R} (a b : R) (i j : ℕ) :
     algebraMap R _ a * Bdry.inv I T ^ i - algebraMap R _ b * Bdry.inv I T ^ j = algebraMap R _ (T ^ j * a - T ^ i * b) * Bdry.inv I T ^ (i + j) := by

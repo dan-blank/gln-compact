@@ -24,7 +24,6 @@ import Functoriality.SmallRank.RealGroups.GelfandInvariants.HighestWeightScalars
 import Functoriality.SmallRank.TraceFormula.UnitaryGeometricSide.StandardAlgebra
 import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.LefschetzNumber
 import Functoriality.SmallRank.TraceFormula.TwistedSpectralSide.SpectralLocalisation
-section
 noncomputable section
 namespace TwistedTraceFormula.J
 theorem bound1 (Cb Cb' Rr Bq : ℝ) (hR : 0 ≤ Rr) (hB : 1 ≤ Bq) (c : ℕ) :
@@ -67,14 +66,11 @@ theorem dom {C₁ α C₂ α' : ℝ} (m : ℕ) (h₁ : 0 ≤ C₁) (h₂ : 0 ≤
       _ = _ := rfl
 end TwistedTraceFormula.J
 end
-end
 section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula
@@ -189,7 +185,6 @@ end
 section
 open NumberField Matrix Module Filter Topology
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 namespace HeckeMultiplicativity₂
@@ -269,7 +264,6 @@ open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 open HeckeMultiplicativity₂
@@ -314,8 +308,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryBaseChange.ChevalleyEilenbergAlgebra UnitaryBaseChange.SmoothVectorEstimates
@@ -449,8 +441,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.ChevalleyEilenbergAlgebra TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing TwistedTraceFormula.RingValuedConvolution
@@ -560,21 +550,15 @@ theorem sPk_of (hS : SOp (N := N)) (hz : GelfandInvariantWignerHomotopy (N := N)
 end TwistedTraceFormula
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 variable {N : ℕ}
 theorem sPk_of₁ (hS : SOp (N := N)) : SPk (N := N) := sPk_of hS zHom
 end TwistedTraceFormula
 end
-end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -665,8 +649,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -770,8 +752,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -831,8 +811,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -895,8 +873,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -964,8 +940,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -1010,8 +984,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -1098,8 +1070,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -1151,8 +1121,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -1225,8 +1193,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -1273,8 +1239,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -1382,8 +1346,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator ContDiff InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.ChainKernelAnalysis
 open UnitaryBaseChange UnitaryBaseChange.Sy TwistedTraceFormula.RingValuedConvolution
@@ -1494,20 +1456,14 @@ theorem sOp_of (hP : ContinuousPolarCoordinates N) (hB : ExistsBumpAtSmallScale 
 end TwistedTraceFormula.ChainKernelAnalysis
 end
 end
-section
 noncomputable section
 namespace TwistedTraceFormula
 theorem sOp : ∀ N, SOp (N := N) := fun N => ChainKernelAnalysis.sOp_of (ChainKernelAnalysis.continuousPolarCoordinates_holds N) (ChainKernelAnalysis.existsBumpAtSmallScale_holds N) (ChainKernelAnalysis.kugaK_holds N) (ChainKernelAnalysis.laplacianBumpL1Bound_holds N) ChainKernelAnalysis.abstractContraction_holds
 end TwistedTraceFormula
 end
-end
-section
 namespace TwistedTraceFormula
 theorem sPk : ∀ N, TwistedTraceFormula.SPk (N := N) := fun N => TwistedTraceFormula.sPk_of₁ (TwistedTraceFormula.sOp N)
 end TwistedTraceFormula
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 theorem spec_of_twoB (hSP : ∀ N, SPk (N := N)) (hC4 : C4b) : TwistedTraceIdentityCMField :=
@@ -1515,17 +1471,11 @@ theorem spec_of_twoB (hSP : ∀ N, SPk (N := N)) (hC4 : C4b) : TwistedTraceIdent
     C.deg2 C.exists_prof₂ (fun E _ _ n => ⟨UnitaryTraceFormula.geoAt0 E n, UnitaryTraceFormula.standardAlgebra_proper_and_finite E n⟩) UnitaryBaseChange.eulerPoincare_lefschetz_one
 end TwistedTraceFormula
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 theorem twistedTraceIdentity_of_cochainTrace (hC4 : C4b) : TwistedTraceIdentityCMField := spec_of_twoB sPk hC4
 end TwistedTraceFormula
 end
-end
-section
 namespace TwistedTraceFormula
 theorem spec : TwistedTraceIdentityCMField := twistedTraceIdentity_of_cochainTrace c4b
 end TwistedTraceFormula
-end

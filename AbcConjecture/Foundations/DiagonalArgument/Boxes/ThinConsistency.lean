@@ -12,8 +12,6 @@ open SpectralPoints (Bits)
 open W (F)
 open Comp (Lit nv vn nv_vn_of_lt_two_pow nv_lt_two_pow binaryValue_injective binaryValue_eq_sum)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 def Thin (e x C C' : ℕ) : Prop := ∀ (V : Val) (Fr : Frame) (T h i₀ i₁ v₀ K n : ℕ), BoxEnv V Fr x C T h i₀ i₁ v₀ K n →

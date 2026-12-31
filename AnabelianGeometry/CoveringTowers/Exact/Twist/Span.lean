@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Twist.Cocycles
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Conductor
 import AnabelianGeometry.CoveringTowers.Iwasawa.Monsky
 
-set_option autoImplicit false
 
 noncomputable section
 

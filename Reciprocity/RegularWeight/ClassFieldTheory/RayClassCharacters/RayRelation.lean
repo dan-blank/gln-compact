@@ -11,7 +11,6 @@ open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RayRelationFrobeniusChoice
@@ -49,7 +48,6 @@ open NumberField CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TwistCharacterCondition
@@ -141,7 +139,6 @@ section
 open CharactersWithLocalConditions (Fld G Gal Qb)
 open AutomorphyLiftingStatement (Ql Ol)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnitNormEstimates
@@ -235,7 +232,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 open SphericalHeckeProperties in
@@ -257,7 +253,6 @@ open AutomorphicComparison (GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace HeckeFiniteGenerationBernstein
@@ -326,8 +321,6 @@ open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IdealizerHeckeModule
@@ -445,7 +438,6 @@ open AutomorphicComparison (GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace AdjoinCommutation
@@ -515,7 +507,6 @@ open AutomorphicComparison (GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IdealizerQuotientRelation

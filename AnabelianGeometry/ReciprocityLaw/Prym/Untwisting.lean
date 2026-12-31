@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.Monsky
 import AnabelianGeometry.ReciprocityLaw.Prym.PartBasis
 import AnabelianGeometry.ReciprocityLaw.Prym.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym

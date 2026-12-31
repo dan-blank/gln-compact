@@ -4,8 +4,6 @@ import Functoriality.SmallRank.Adeles.ThetaSums.MellinTransforms
 import Functoriality.SmallRank.Analysis.IntegralTransforms.GammaVerticalStrips
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.ArchimedeanUnfolding₂
 open scoped NNReal ComplexOrder
@@ -177,7 +175,6 @@ end
 end
 section
 open Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.PoleEstimates
 open LocalHarmonicAnalysis.MirabolicRankinSelberg (lR ev_lR)

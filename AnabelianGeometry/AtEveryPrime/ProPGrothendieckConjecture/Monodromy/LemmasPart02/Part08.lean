@@ -11,7 +11,6 @@ open ProPGrothendieck.SurfaceGroupOuterActions.C (IsZeroExtendedHom)
 open ProPGrothendieck.MonodromyTensorLemmas.K (IsSlotTensor ac PreservesLinesSemilinearly od lf wg)
 open AbsoluteGrothendieck.IwasawaAlgebraModules (th)
 open scoped MvPowerSeries.WithPiTopology Classical Matrix
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {h : ℕ} {ev : Pt p h} {D : CharacterVariety.DerivationFamily p h}
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {W : GermWeightData p G} {X : FdAtEveryPrime p W} {ev : Pt p X.h} {D : CharacterVariety.DerivationFamily p X.h}
 

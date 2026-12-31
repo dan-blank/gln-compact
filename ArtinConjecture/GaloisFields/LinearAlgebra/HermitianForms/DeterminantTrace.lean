@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LinearAlgebra.HermitianForms.LoewnerOrder
 import ForMathlib.Compatibility.Lemmas
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix
 open scoped ComplexOrder MatrixOrder Classical
 noncomputable section

@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.TwistChara
 import ArtinConjecture.AllFields.EveryField.Companions.Retractions
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.RankOne.LocalConditions
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RankOneLaplace

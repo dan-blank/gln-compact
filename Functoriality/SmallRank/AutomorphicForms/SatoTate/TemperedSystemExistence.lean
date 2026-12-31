@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.FieldTransport.NumberFieldModels
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

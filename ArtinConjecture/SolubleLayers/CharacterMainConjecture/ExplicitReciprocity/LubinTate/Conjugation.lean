@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity
 open PadicHodge Filter Topology
 open scoped TensorProduct
 namespace ArtinSoluble.C.Rec.Leg
-set_option linter.unusedSectionVars false
 
 namespace CoverConjugation
 variable {p : ℕ} [hp : Fact p.Prime] {K : Type} [NormedField K] [NormedAlgebra ℚ_[p] K] [FiniteDimensional ℚ_[p] K]

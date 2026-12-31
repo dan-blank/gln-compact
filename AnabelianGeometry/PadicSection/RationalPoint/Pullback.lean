@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.RationalPoint.Statements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowersAndLogarithmicForms.SplitExtensions.SemidirectProduct
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point

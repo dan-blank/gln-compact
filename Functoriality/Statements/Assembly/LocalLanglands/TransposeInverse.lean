@@ -11,8 +11,6 @@ import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory LocalCorrespondence LocalCorrespondence.LF
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCorrespondence.RankinSelbergIntegralStep
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.WeilRepresentationPresentation SymplecticTransfer.LB AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg LocalHarmonicAnalysis.Ja LocalHarmonicAnalysis.RankinSelbergGammaFactors
@@ -403,11 +401,9 @@ theorem pairs (I : GenericInducedData) (K : EpsilonFactorProperties) (hM : MOD) 
 end LocalCorrespondence
 end
 end
-section
 namespace LocalCorrespondence
 theorem furtherS (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceExists) : Further :=
   have c := classes S generic_induced_data_holds (MOD_of_supercuspidalCorrespondenceExists S) Fin0.modelNonempty_holds dic.sp blocksToQuotient_holds
   ⟨functionalEquationAllIndices_of_genericInducedData generic_induced_data_holds jacquet_piatetski_shapiro_shalika_first_property jacquet_piatetskiShapiro_first_statement, fun a ε r h => ⟨c a ε r h, pairs generic_induced_data_holds (Fin1.parameterFacts_holds dic) (MOD_of_supercuspidalCorrespondenceExists S) Fin0.modelNonempty_holds dic.sum dic.ten dic.dual dic.le
     Fin1.aux_term_four Fin1.functional_equation_property c a ε r h⟩⟩
 end LocalCorrespondence
-end

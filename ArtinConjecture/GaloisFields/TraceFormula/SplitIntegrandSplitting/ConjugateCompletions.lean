@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalKernels.FactorizationMeasure
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.Involution
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.Main
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Topology Matrix IsDedekindDomain
 open scoped Classical ComplexConjugate
 noncomputable section

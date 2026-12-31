@@ -4,7 +4,6 @@ noncomputable section
 namespace PCurvatureTheory.Zero.Expo
 open Polynomial Matrix Finset
 open Submodule (span)
-set_option linter.unusedSectionVars false
 
 variable {R κ ι : Type} [CommRing R] [Field κ] [Fintype ι] [DecidableEq ι]
   {q : κ[X]} {G : ℕ → Matrix ι ι κ[X]} {Y : Matrix ι ι κ[X]} {p d B D M j : ℕ}

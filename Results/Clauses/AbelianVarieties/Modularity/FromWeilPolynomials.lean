@@ -7,7 +7,6 @@ import Results.Clauses.GaloisRepresentations.PureRepresentations.FromSemisimplif
 import Results.Clauses.LFunctions.Varieties.SignAndGrowth
 import Results.Clauses.AbelianVarieties.TateModules.Coordinates
 
-set_option autoImplicit false
 
 noncomputable section
 

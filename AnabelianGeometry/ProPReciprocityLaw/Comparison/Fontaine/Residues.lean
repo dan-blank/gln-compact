@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Density.Tate
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Fontaine
 

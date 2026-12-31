@@ -4,7 +4,6 @@ noncomputable section
 namespace QuaternionForms
 open Walls Walls.Brackets Variety Set Function Filter Topology MeasureTheory
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 
 variable {B B' R R' R'' ι ι' ι'' α : Type} [NRing B] [NRing R] [Fintype ι] [NRing B'] [NRing R'] [Fintype ι'] [NRing R''] [Fintype ι'']
   {Z : Variety B R ι} {y : Pt B} {y' : Pt B'} [y.IsAnchored] [y'.IsAnchored]

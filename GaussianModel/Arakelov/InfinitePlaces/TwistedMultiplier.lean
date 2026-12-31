@@ -30,7 +30,6 @@ abbrev step (k : κ) (μ : ℚ≥0) : Multiplicative (κ ⊕ Fin (card S.Var + 1
 
 abbrev copy : R →ₐ[Qbar] R := ⟨copyAlong evens, fun _ => RamanujanBound.copyAlong_algebraMap _⟩
 def bundle (s : Fin (card S.Var + 1) → Rˣ) (h : ∀ j t, Commute (copy t) (s j)) (k : ∀ i j, Commute (s i) (s j)) : Heart.Bundle R (card S.Var) := ⟨K.tw, _, (exists_twist K copy s h k).choose_spec.choose_spec.choose_spec.2.2, K.finite⟩
-set_option linter.defProp false in
 def twists := exists_twist K copy (fun k => 𝒦.t (step (𝒦.b k) (1 / (𝒦.q * 𝒦.n)))) (fun _ _ => 𝒦.commute_even ..) fun _ _ => (Commute.all ..).map _
 abbrev twist : Heart.Bundle R (card S.Var) := ⟨K.tw, _, (𝒦.twists K).choose_spec.choose_spec.choose_spec.2.2, K.finite⟩
 

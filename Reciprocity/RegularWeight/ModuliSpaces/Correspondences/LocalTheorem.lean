@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChangeLemmas
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.AbelianSchemes
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -21,7 +20,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -116,12 +114,10 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence.HomDifferentials
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS _root_.UnitaryShimuraModels.Lie
@@ -289,12 +285,10 @@ end IwahoriModel.IsogenyCorrespondence.HomDifferentials
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence.StrataDeterminantEquations
 open _root_.IwahoriModel.IsogenyCorrespondence.HomDifferentials
@@ -388,12 +382,10 @@ end IwahoriModel.IsogenyCorrespondence.StrataDeterminantEquations
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing
 open scoped TensorProduct
-set_option linter.unusedVariables false
 noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence
 open _root_.MiddleDegreeVanishing.HeckeCorrespondence (ClosedPointsClosure RationalPointOver)

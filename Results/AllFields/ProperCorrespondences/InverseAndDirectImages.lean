@@ -4,7 +4,6 @@ import Results.Clauses.Motives.ChowCohomology.PoincareDuality
 import Results.Clauses.Motives.HomologicalMotives.ChowGysinMap
 import Results.Clauses.Motives.Chow.DegreeZeroCorrespondences
 
-set_option autoImplicit false
 
 noncomputable section
 

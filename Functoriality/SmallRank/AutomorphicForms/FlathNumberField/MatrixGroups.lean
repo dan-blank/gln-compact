@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 import Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped Pointwise ContDiff ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.NumberFieldFlath
 open SymplecticTransfer WhittakerFunctionals LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc

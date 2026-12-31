@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.LGroup.Zieschang.Reduction
 import AnabelianGeometry.TeichmullerForms.LGroup.Zieschang.StandardPolygon
 import AnabelianGeometry.TeichmullerForms.LGroup.PointPushing.Loops
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Zieschang

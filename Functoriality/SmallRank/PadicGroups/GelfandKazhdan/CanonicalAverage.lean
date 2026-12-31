@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.GeometricLemma.SubgroupHaarMeasures
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 open Set Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset

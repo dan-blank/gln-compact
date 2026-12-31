@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Steps
 import AbelianVarieties.MumfordTate.TateForms.Analysis.TaylorSeries.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

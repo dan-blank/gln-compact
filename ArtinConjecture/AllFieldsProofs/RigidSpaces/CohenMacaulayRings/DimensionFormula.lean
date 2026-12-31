@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.RigidSpaces.Defs
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.CohenMacaulayRings.Basic
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RCm2
 open IsLocalRing RingTheory.Sequence Pointwise

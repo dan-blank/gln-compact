@@ -8,7 +8,6 @@ public import AbcConjecture.Foundations.Tiling.NodeObjects.NormalForm
 open Finset Filter Topology
 noncomputable section
 namespace AbcFoundations.Tiling.NodeObjects
-set_option linter.unusedSectionVars false
 variable {B P₀ J : Type} [Fintype B] [DecidableEq B] [Fintype J] {G : ℝ}
 
 def emb (B J : Type) (R : Placed P₀) : Obj (P₀ ⊕ J) B := ⟨Unit, Unit, R.V, R.X, Fam.ofTen B R.T, Sum.inl ∘ R.y⟩

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.CohomologyModel.LevelConjugation
 import ArtinConjecture.GaloisFields.AutomorphicForms.LevelConjugation.StableLattice
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain Filter CategoryTheory
 open scoped Classical

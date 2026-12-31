@@ -1,6 +1,5 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocal.SurfaceGroupTowers.GaloisAction
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.LN
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch
 noncomputable section
@@ -19,9 +18,7 @@ theorem eq_of_fullAction_eq (hE : T.E = ⊤) {d d' : X.F} (h : ∀ z, lnA T hE d
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.LN
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.LN
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch
 noncomputable section
@@ -55,9 +52,7 @@ theorem exists_finset_fullAction_fixing_mem_open (hG : GaloisTheoryStatement p) 
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.LN
-end
 
-section
 namespace AbsoluteGrothendieck.ClosedSurfaceTowers.W83.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0 AbsoluteGrothendieck.L1 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.LN AbsoluteGrothendieck.ClassGroupPTorsion
 noncomputable section
@@ -105,4 +100,3 @@ theorem exists_embedding_algebraicClosure_fixedField_top (hG : CrossedProductTow
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.W83.En
-end

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.SlopesAndWeights.SlopesAndUnitCriterion
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinGaloisProofs.UnramifiedQuotientOnComponent
 open IsLocalRing LocalLiftingRing

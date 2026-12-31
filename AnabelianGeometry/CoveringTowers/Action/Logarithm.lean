@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Action.Limit
 import AnabelianGeometry.CoveringTowers.Iwasawa.Logarithm
 import AnabelianGeometry.CoveringTowers.Surface.Layers
 
-set_option autoImplicit false
 
 noncomputable section
 

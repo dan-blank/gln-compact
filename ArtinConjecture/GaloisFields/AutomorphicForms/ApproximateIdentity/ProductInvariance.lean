@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ApproximateIdentity.TestFunctions
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Filter Topology Set IsDedekindDomain
 open scoped Classical RestrictedProduct
 noncomputable section

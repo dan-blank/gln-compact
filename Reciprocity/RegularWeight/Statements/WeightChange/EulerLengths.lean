@@ -1,5 +1,4 @@
 import Mathlib
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -77,8 +76,6 @@ def DeltaFunctorVanishing : Prop := âˆ€ (T : Type) [CommRing T] (Ob : Type 1) (ð
 end T
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -182,8 +179,6 @@ end
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -364,8 +359,6 @@ end
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -513,5 +506,4 @@ end T
 
 end Pk
 end ChangeOfWeight
-end
 end

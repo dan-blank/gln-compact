@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.HeckeScalar
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.SemilinearRank
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open scoped Matrix Classical Kronecker
 open NumberField

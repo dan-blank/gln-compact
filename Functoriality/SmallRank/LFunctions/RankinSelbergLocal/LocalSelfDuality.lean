@@ -9,7 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.DualConjugateTwis
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.LocalZetaIntegrals₂
 open SymplecticTransfer AdelicSymplecticBasics
@@ -147,7 +146,6 @@ end
 end
 section
 open NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.LocalZetaIntegrals₂
 open AutomorphicRepresentationsGL

@@ -3,7 +3,6 @@ import Results.Clauses.AbelianVarieties.GroupSchemes.GroupLaws
 import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Rigidity.JacobianTorsionPointUniqueness
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.NeronOggShafarevich₂

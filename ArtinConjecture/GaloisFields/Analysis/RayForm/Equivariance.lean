@@ -5,7 +5,6 @@ open scoped Classical ContDiff ComplexOrder
 noncomputable section
 namespace ArtinGalois.RayForm
 open ArtinGalois.Z
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ}
 
 lemma sum_mv (X : Setup K N) (φ : Setup.Test (K := K) (N := N)) (a a' : FiniteAdelicGeneralLinear₂ K N) (g : GL (Fin N) K)

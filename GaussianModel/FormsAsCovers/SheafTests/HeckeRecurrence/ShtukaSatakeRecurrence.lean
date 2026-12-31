@@ -27,7 +27,6 @@ theorem exists_good [IsPrincipalIdealRing (𝓞 (Fld n))] {v : HeightOneSpectrum
   obtain ⟨ϖ, e⟩ := (IsPrincipalIdealRing.principal v.asIdeal).1
   exact ⟨⟨v, ϖ, .mk0 ϖ (by simpa [e] using v.ne_bot), p, e, rfl, pp, m, o⟩, rfl⟩
 
-set_option linter.unusedSectionVars false
 variable [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [FormsAsCovers.Graph.IsGauss (Fld n)] [Subsingleton (InfinitePlace (Fld n))] {x : P → Pair n}
 
 local notation "𝐙" => G.Z Ω fun p => Pair.chain (x p)

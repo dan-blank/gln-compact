@@ -9,7 +9,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeEigenvalueInterpolation
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -64,7 +63,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -149,7 +147,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -184,7 +181,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -227,7 +223,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -357,7 +352,6 @@ section
 open scoped NumberField Matrix Classical Pointwise
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -406,7 +400,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -461,7 +454,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeEigenvalueInterpolation
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -556,7 +548,6 @@ end
 section
 open scoped NumberField Matrix Classical
 open Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeEigenvalueInterpolation
 
@@ -640,7 +631,6 @@ section
 open scoped NumberField Matrix Classical Pointwise
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeEigenvalueInterpolation
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -712,7 +702,6 @@ section
 open scoped NumberField Matrix Classical Pointwise
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeEigenvalueInterpolation
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -768,7 +757,6 @@ section
 open scoped NumberField Matrix Classical Pointwise
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeEigenvalueInterpolation
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation
@@ -809,7 +797,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeFamilyApproximation
 open RegularReciprocity.SignApproximation
@@ -897,7 +884,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.HeckeFamilyApproximation
 
@@ -913,7 +899,6 @@ section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SignApproximation
 
@@ -942,8 +927,6 @@ theorem splitDense_of (B : Basic) (h : SplitDeg1) : SplitDense := by
 end RegularReciprocity.SignApproximation
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SplitDegreeOnePrimes
 
@@ -952,12 +935,10 @@ theorem splitDeg1 : SignApproximation.SplitDeg1 := fun L hL => split_main L hL
 end RegularReciprocity.SplitDegreeOnePrimes
 
 end
-end
 section
 open scoped NumberField Matrix Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.LatticeLimitTrace
 open RegularReciprocity.SignApproximation RegularReciprocity.HeckeFamilyApproximation

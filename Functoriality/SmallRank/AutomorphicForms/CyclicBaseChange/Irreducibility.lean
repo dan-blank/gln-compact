@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.NonInvariantTyp
 import Functoriality.SmallRank.LFunctions.RankinSelbergData.NonvanishingRightOfHalf
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction

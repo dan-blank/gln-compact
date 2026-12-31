@@ -1,7 +1,6 @@
 import AbelianVarieties.EffectiveTheta.Descent.ThetaConstants
 import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalLifts.VojtaGaussMapStatement
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.CanonicalLiftHeight
 

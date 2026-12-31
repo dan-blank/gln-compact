@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.SpectralDecomposition
 import AnabelianGeometry.TeichmullerForms.Rigidity.Hyperelliptic
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity
 

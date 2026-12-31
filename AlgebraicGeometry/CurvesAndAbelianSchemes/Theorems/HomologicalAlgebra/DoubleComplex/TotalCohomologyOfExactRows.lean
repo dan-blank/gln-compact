@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.CohomologyOfIsomorphicComplexes
-section
 namespace FermatProofs.TotalCohomologyExactRows₂
 
-set_option autoImplicit false
 
 universe u
 
@@ -368,10 +366,8 @@ theorem solution
   G1main D hex n
 end TotalCohomologyExactRows₂
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -381,10 +377,8 @@ theorem DoubleComplex.nonempty_totalCohomology_equiv_E2II_zero_of_exact_rows
     (n : ℕ) :
     Nonempty (DoubleComplex.TotalComplexCohomology D n ≃ₗ[R] DoubleComplex.E₂II D 0 n) := by p2m_exact_reverting @_root_.FermatProofs.TotalCohomologyExactRows₂.solution
 end
-section
 namespace FermatProofs.S_DoubleComplex_nonempty_HTot_equiv_of_rows_exact_of_augmentation
 
-set_option autoImplicit false
 
 universe u
 
@@ -466,10 +460,8 @@ theorem solution
   TotalCohomologyExactRows.main D A dA ε hε hεd hker hrows
 end S_DoubleComplex_nonempty_HTot_equiv_of_rows_exact_of_augmentation
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

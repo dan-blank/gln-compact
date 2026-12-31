@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_DoubleComplex_Convergence_finite_E2_q0
 
-set_option autoImplicit false
 
 universe u
 
@@ -95,10 +93,8 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R]
 end
 end S_DoubleComplex_Convergence_finite_E2_q0
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

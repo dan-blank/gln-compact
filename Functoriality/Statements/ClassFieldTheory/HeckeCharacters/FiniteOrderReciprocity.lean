@@ -4,8 +4,6 @@ import Functoriality.Statements.AutomorphicForms.Cuspidality.FiniteOrderCharacte
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TransferCuspidality.GaloisSideReciprocity
 open CharactersWithLocalConditions
@@ -129,9 +127,6 @@ end
 section
 open NumberField Filter IsDedekindDomain Matrix
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace TransferCuspidality.GL1SatakeParameter
 open RamanujanSelberg
@@ -392,9 +387,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace TransferCuspidality.FiniteOrderHeckeReciprocity
 open AutomorphicRepresentationsGL hiding WBC

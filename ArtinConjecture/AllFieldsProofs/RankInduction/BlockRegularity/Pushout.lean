@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DecompositionCharacterLifts
 open IsLocalRing ArtinSoluble.CA Function TrivSqZeroExt

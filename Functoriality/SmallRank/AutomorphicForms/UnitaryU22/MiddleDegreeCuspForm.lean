@@ -157,7 +157,6 @@ open TameTaylorWilesSystems MvPolynomial ArithmeticGroupCohomology
 open UnitaryLift (cP)
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.HeckeCosetsAndCyclicCharacters
 section gen
@@ -299,7 +298,6 @@ open TameTaylorWilesSystems MvPolynomial ArithmeticGroupCohomology
 open UnitaryLift (cP)
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.HeckeCosetsAndCyclicCharacters
 variable {F : Fld} [NumberField F] [IsCMField F] {l : ℕ} [Fact l.Prime] {E : Cf l} {q N m : ℕ}
@@ -498,7 +496,6 @@ open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField Poly
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.HeckePolynomialEquality
 
@@ -556,13 +553,11 @@ theorem satakeHeckePolynomial_of_glob (G : BaseChangeAndInduction.Glob) : Satake
 end ArithmeticGroupCohomology
 end
 end
-section
 namespace LocallySymmetricDeRham
 theorem midU2_of4 (G : BaseChangeAndInduction.Glob) (hL : ArithmeticGroupCohomology.LocComm) (h6 : ArithmeticGroupCohomology.FlatCoefficientCohomologyFiniteness) (hB : ArithmeticGroupCohomology.UnitaryCohomologyBaseChange) (hC : Chr) (hN : ArithmeticGroupCohomology.NoLowU) : ArithmeticGroupCohomology.SiegelMiddleDegreeResidue :=
   ArithmeticGroupCohomology.middleDegreeUnitary2_of h6 hB hC (ArithmeticGroupCohomology.satakeHeckePolynomial_of_glob G) ArithmeticGroupCohomology.cloAlg ArithmeticGroupCohomology.subQTor hN (chrForm_of ArithmeticGroupCohomology.locStr) ptAlg_holds eigC_holds redC_holds runC_holds
     coeffRingLocalFreeReduced_holds ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locStr hL ArithmeticGroupCohomology.locGlob (ArithmeticGroupCohomology.unitarySystemExists_of_local ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locGlob hL ArithmeticGroupCohomology.locStr) ArithmeticGroupCohomology.neatLevelUnitary₂
 end LocallySymmetricDeRham
-end
 section
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField MvPolynomial Matrix
 open AutomorphyLiftingStatement hiding Pl
@@ -570,7 +565,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.GoodDiagonalElements
 variable {F : CharactersWithLocalConditions.Fld} [NumberField F] [IsCMField F] {S : Type} [CommRing S]
@@ -701,7 +695,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.ShrunkenLevelCoefficientChange LocallySymmetricDeRham.GoodDiagonalElements
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.LevelRestrictionIndex
 variable {F : CharactersWithLocalConditions.Fld} [NumberField F] [IsCMField F] {S : Type} [CommRing S]
@@ -810,7 +803,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.ShrunkenLevelCoefficientChange LocallySymmetricDeRham.GoodDiagonalElements LocallySymmetricDeRham.LevelRestrictionIndex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.NeatLevelShrinking
 variable {l : ℕ} [Fact l.Prime] {F : CharactersWithLocalConditions.Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
@@ -941,7 +933,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.ShrunkenLevelCoefficientChange LocallySymmetricDeRham.GoodDiagonalElements LocallySymmetricDeRham.LevelRestrictionIndex LocallySymmetricDeRham.NeatLevelShrinking
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.VariableSubstitutionFiniteQuotients
 variable {l : ℕ} [Fact l.Prime] {F : CharactersWithLocalConditions.Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
@@ -1062,7 +1053,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.ShrunkenLevelCoefficientChange LocallySymmetricDeRham.HeckeIdealActionMap LocallySymmetricDeRham.GoodDiagonalElements LocallySymmetricDeRham.LevelRestrictionIndex LocallySymmetricDeRham.NeatLevelShrinking LocallySymmetricDeRham.VariableSubstitutionFiniteQuotients
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.HeckeEigenvalueTransfer
 variable {F : CharactersWithLocalConditions.Fld} [NumberField F] [IsCMField F]
@@ -1214,7 +1204,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.ShrunkenLevelCoefficientChange LocallySymmetricDeRham.HeckeIdealActionMap LocallySymmetricDeRham.GoodDiagonalElements LocallySymmetricDeRham.LevelRestrictionIndex LocallySymmetricDeRham.NeatLevelShrinking LocallySymmetricDeRham.VariableSubstitutionFiniteQuotients
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocallySymmetricDeRham.StratumTorsionChase
 variable {l : ℕ} [Fact l.Prime] {F : CharactersWithLocalConditions.Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
@@ -1316,15 +1305,12 @@ theorem LocallySymmetricDeRham.noLowU3_of (hD : LocallySymmetricDeRham.LowDegree
     exact e4.symm
 end
 end
-section
 namespace LocallySymmetricDeRham
 theorem noLowU_of_diesFiniteLengthLevel_of_baseChange (hD : ArithmeticGroupCohomology.DiesFiniteLengthLevel) (hB : ArithmeticGroupCohomology.UnitaryCohomologyBaseChange) : ArithmeticGroupCohomology.NoLowU :=
   noLowU_of hD hB ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locStr ArithmeticGroupCohomology.locComm ArithmeticGroupCohomology.locGlob (ArithmeticGroupCohomology.unitarySystemExists_of_local ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locGlob ArithmeticGroupCohomology.locComm ArithmeticGroupCohomology.locStr) ArithmeticGroupCohomology.neatLevelUnitary₂ runC_holds
 theorem midU2_fin (G : BaseChangeAndInduction.Glob) (h6 : ArithmeticGroupCohomology.FlatCoefficientCohomologyFiniteness) (hB : ArithmeticGroupCohomology.UnitaryCohomologyBaseChange) (hD : ArithmeticGroupCohomology.DiesFiniteLengthLevel) (hC : Chr) : ArithmeticGroupCohomology.SiegelMiddleDegreeResidue :=
   midU2_of4 G ArithmeticGroupCohomology.locComm h6 hB hC (noLowU_of_diesFiniteLengthLevel_of_baseChange hD hB)
 end LocallySymmetricDeRham
-end
-section
 namespace LocallySymmetricDeRham
 theorem lowDegreeVanishingCMField_fin (hK : MiddleDegreeVanishing.DiesOverFiniteField) (hD : ArithmeticGroupCohomology.CharacterDevissage) (hL : ArithmeticGroupCohomology.LevDesc) : LowDegreeVanishingCMField :=
   lowDegreeVanishingCMField_of hD hL ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locGlob ArithmeticGroupCohomology.locComm hK
@@ -1342,4 +1328,3 @@ theorem midU3_fin (G : BaseChangeAndInduction.Glob) (hK : MiddleDegreeVanishing.
     (noLowU3_fin h3 hB) (chrForm_of ArithmeticGroupCohomology.locStr) ptAlg_holds eigC_holds redC_holds runC_holds coeffRingLocalFreeReduced_holds ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locStr
     ArithmeticGroupCohomology.locComm ArithmeticGroupCohomology.locGlob (ArithmeticGroupCohomology.unitarySystemExists_of_local ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locGlob ArithmeticGroupCohomology.locComm ArithmeticGroupCohomology.locStr) ArithmeticGroupCohomology.neatLevelUnitary₂
 end LocallySymmetricDeRham
-end

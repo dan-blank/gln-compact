@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.MetaplecticCover.ParabolicSubgroups
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.G4
 open AdelicSymplecticBasics G1

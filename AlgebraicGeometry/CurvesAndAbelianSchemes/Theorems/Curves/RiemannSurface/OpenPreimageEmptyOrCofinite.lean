@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceEvaluation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CurveModel
-section
 namespace FermatProofs.S_Manifold_forall_eq_zero_or_forall_eventually_ne_zero_of_analyticAt_extChartAt_of_isConnected
 
-set_option autoImplicit false
 
 open scoped Manifold ContDiff Topology
 open Filter Set
@@ -105,10 +103,8 @@ theorem solution
     · exact h
 end S_Manifold_forall_eq_zero_or_forall_eventually_ne_zero_of_analyticAt_extChartAt_of_isConnected
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped Manifold ContDiff Topology
 
@@ -118,10 +114,8 @@ theorem Manifold.forall_eq_zero_or_forall_eventually_ne_zero_of_analyticAt_extCh
     (hg : ∀ x ∈ W, AnalyticAt ℂ (fun z : ℂ => g ((extChartAt 𝓘(ℂ, ℂ) x).symm z)) (extChartAt 𝓘(ℂ, ℂ) x x)) :
     (∀ x ∈ W, g x = 0) ∨ (∀ x ∈ W, ∀ᶠ y in 𝓝[≠] x, g y ≠ 0) := by p2m_exact_reverting @_root_.FermatProofs.S_Manifold_forall_eq_zero_or_forall_eventually_ne_zero_of_analyticAt_extChartAt_of_isConnected.solution
 end
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_forall_not_le_preimage_or_finite_setOf_of_differentiableAt_appLE_of_isSeparated
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry AlgebraicCurve
 open scoped Manifold ContDiff Topology
@@ -339,10 +333,8 @@ theorem solution
     exact (hmemBad v).1 (interior_subset this)
 end S_AlgebraicCurve_Place_forall_not_le_preimage_or_finite_setOf_of_differentiableAt_appLE_of_isSeparated
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry AlgebraicCurve
 open scoped Manifold ContDiff Topology

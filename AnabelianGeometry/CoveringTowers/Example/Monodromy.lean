@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Example.LineSteps
 import AnabelianGeometry.TeichmullerForms.LGroup.Line
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Example
 

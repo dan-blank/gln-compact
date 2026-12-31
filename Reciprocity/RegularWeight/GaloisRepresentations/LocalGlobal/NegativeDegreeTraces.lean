@@ -361,7 +361,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open NumberField Polynomial Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace BaseChangeMemberGaloisRep
@@ -407,7 +406,6 @@ end
 end
 section
 open scoped NumberField Polynomial Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace BaseChangeMemberGaloisRep
@@ -456,7 +454,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open NumberField Polynomial Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace BaseChangeMemberGaloisRep
@@ -514,7 +511,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open NumberField Polynomial Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace BaseChangeMemberGaloisRep

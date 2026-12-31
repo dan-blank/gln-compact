@@ -45,7 +45,6 @@ structure Internal.Term {rows shared : Set Site} (count : (rows ∪ shared).Coun
 abbrev Placing.Term {rows shared : Set Site} (count : (rows ∪ shared).Countable) (apart : Disjoint rows shared) (x : Query.Task P.place) := Internal.Term P S s w count apart x
 
 variable {P S s w} in
-set_option maxHeartbeats 1600000 in
 def Placing.Term.HasRankFunctions {rows shared : Set Site} {count : (rows ∪ shared).Countable} {apart} [NeZero δ.N] [Algebra ℚ (Op (𝔅.home.tame w.zone count apart).L)]
     [∀ (c : (𝔅.home.ground w.zone count apart).Cell tripleUltrafilter) m, Algebra ℚ (Op (c.Λ m).L)] {x} (t : P.Term S s w count apart x)
     (p : (∀ c : (𝔅.home.ground w.zone count apart).Cell tripleUltrafilter, c.Sub → c.Sub → ℝ) → Prop) : Prop :=

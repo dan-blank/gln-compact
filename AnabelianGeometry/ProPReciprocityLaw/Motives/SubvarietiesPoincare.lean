@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Motives.SubvarietiesComplexStructure
 import AnabelianGeometry.TeichmullerForms.Prym.AlternatingForms
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Motives
 open Matrix Family

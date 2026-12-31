@@ -20,7 +20,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K K' : Fld} [NumberField K] [NumberField K'] {n : ℕ}
 
 def tF (π : Cusp K (Fin n)) (e : ℤ) (P : Ideal Zb) : Multiset ℂ :=
@@ -78,7 +77,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K K' : Fld} [NumberField K] [NumberField K'] {n : ℕ}
 
 lemma q0 (K : Fld) [NumberField K] {P : Ideal Zb} (hP : P.IsMaximal) (e : ℤ) : ((GaloisComparison.qq K P : ℂ) ^ e) ≠ 0 := by
@@ -152,7 +150,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing N
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 
 section lin
 variable {m : ℕ} {A : Type} [Field A] [IsAlgClosed A] {H : Subgroup G} {r r' : Rep m A}
@@ -248,7 +245,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing N
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {n m : ℕ}
 
 lemma kron_pow {A : Type} [CommRing A] (X : Matrix (Fin n) (Fin n) A) (Y : Matrix (Fin m) (Fin m) A) (k : ℕ) :
@@ -330,7 +326,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K] {n m : ℕ}
 
 lemma hasFrobenius_tensorRep {ι : Ql l ≃+* ℂ} {R : Rep n (Ol l)} {R' : Rep m (Ol l)} {t t' : Ideal Zb → Multiset ℂ}
@@ -521,7 +516,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K] {n : ℕ}
 
 lemma cheb : Chebotarev := WeilDeligneTheory.chebotarev ClassFieldsTheory.chebotarev_holds₂
@@ -598,7 +592,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing N
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 
 lemma eta_frob {K K' : Fld} [NumberField K] {χ : Gal K →* ℂˣ} {η : AutomorphicRepresentationsGL.Hecke K} (fd' : FiniteDimensional ℚ K')
     (hχ : ∀ g : Gal K, χ g = 1 ↔ (g : G) ∈ Gal K') (a : AutomorphicRepresentationsGL.IsArt χ η) {P : Ideal Zb} (hP : P.IsMaximal)
@@ -642,7 +635,6 @@ open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
 namespace PolarisedDeformation.ka
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {K : Fld} [NumberField K] {n : ℕ}
 
 lemma gen_tw {R : Rep n (Ol l)} {θ : G → (Ol l)ˣ} {a : ℤ} (hθ : ∀ g, ((θ g : Ol l) : Ql l) = eps l g ^ a)

@@ -85,7 +85,6 @@ theorem exists_cut_quot (h : 𝓕.IsCut V j r C X) (le : (1 - θ) * exp (-τ) �
 
 theorem flat_zero (P) : Flat 𝓕 P 0 0 := fun _ Q _ _ _ s _ => by simpa using smul_nonneg s.le (NS.cls_nonneg Q)
 
-set_option linter.unusedSectionVars false in
 theorem Flat.mul_right (h : Flat 𝓕 P ξ η) (m : 𝓕.Over M) : Flat 𝓕 (P * M) ξ η := fun _ _ _ o q s l => h (m.mul o) q s (by simpa only [Pi.mul_apply, mul_assoc] using l)
 
 omit [Nonempty ι] [∀ n, Complete (Ω n)] in

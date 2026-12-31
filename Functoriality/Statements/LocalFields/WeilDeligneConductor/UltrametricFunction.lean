@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.Models
 import Functoriality.SmallRank.LocalFields.WeilGroup.ChangeOfField
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.CharacterDecomposition
-section
 noncomputable section
 namespace WeilDeligneDictionary.UltrametricDedekind
 
@@ -159,7 +158,6 @@ theorem dvd_sub {F : Type*} [Field F] [Fintype F] {q f : ℕ} (hq : 1 < q) (hf :
   exact _root_.dvd_sub (Int.natCast_dvd_natCast.2 hd) (dvd_mul_right _ _)
 
 end WeilDeligneDictionary.FixedPeriodDivisibility
-end
 end
 section
 open NumberField LocalCorrespondence LocalCorrespondence.LF CharactersWithLocalConditions
@@ -465,7 +463,6 @@ theorem surj (Gl : Glue M N L) (σ : L ≃ₐ[x.K] L) (hσ : σ ∈ ramGroup L 0
 end WeilDeligneDictionary.RamificationGroupsAgree
 end
 end
-section
 noncomputable section
 namespace WeilDeligneDictionary
 
@@ -475,5 +472,4 @@ theorem kRam : RamificationGroupCompatibility := fun _ _ _ _ G =>
 
 end WeilDeligneDictionary
 
-end
 end

@@ -8,10 +8,8 @@ import Mathlib.Algebra.Category.Ring.Constructions
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.RingTheory.IsTensorProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
 
-set_option autoImplicit false
 
 universe u
 
@@ -143,7 +141,6 @@ theorem solution
   AlgebraicGeometry.Scheme.IdealSheafData.ComapLocal.ideal_comap_of_le I f U V hVU
 end S_AlgebraicGeometry_Scheme_IdealSheafData_ideal_comap_of_le
 end FermatProofs
-end
 section
 
 universe u

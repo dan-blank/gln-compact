@@ -1,6 +1,5 @@
 import Results.AllFields.WeilDeligneOperations.PeriodMatrices
 
-set_option autoImplicit false
 
 noncomputable section
 

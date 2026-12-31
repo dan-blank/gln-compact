@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Lefschetz.Congruence
 import AnabelianGeometry.CoveringTowers.Lefschetz.Member
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

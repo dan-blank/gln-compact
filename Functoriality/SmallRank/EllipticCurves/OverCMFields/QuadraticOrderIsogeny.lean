@@ -19,9 +19,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELLocalTheory.SpecialisationMaps
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.KottwitzConditionDescent
 import Functoriality.SmallRank.PadicGroups.GL4.GenerationByDoubleCoset
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 open Polynomial
 noncomputable section
 namespace ModularityOverCMFields.OrdinaryCMPoints
@@ -69,10 +66,6 @@ theorem qmap_root_eq {E : Type} [Ring E] (a N : ℤ) (β : E) (h : β * β - a �
 end ModularityOverCMFields.OrdinaryCMPoints
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ModularityOverCMFields.OrdinaryCMPoints
 variable {A B : Type} [AddCommGroup A] [AddCommGroup B]
@@ -279,11 +272,7 @@ theorem card_decomp (ρ : O →+* AddMonoid.End A) (l : ℕ) (e : W → O) (hs :
 end idem
 end ModularityOverCMFields.OrdinaryCMPoints
 end
-end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -423,8 +412,6 @@ theorem cl3 (K : LocalIsogenyCalculus₂) (X : AbS κ g) (β : End X) (a N : ℤ
 end ModularityOverCMFields.OrdinaryCMPoints
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace MiddleDegreeVanishing
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS ModularityOverCMFields.OrdinaryCMPoints
@@ -435,7 +422,6 @@ theorem ordCM_of_calculus (K : LocalIsogenyCalculus₂) (nc : NilCalc) : Ordinar
   exact ⟨c3, fun Y f f' n hn h => cl2 K f f' hn L.prime h, fun β a N d μ hq ha hd hμ hD =>
     c3.2 (cl3 K X.X β a N d μ L.prime hq ha hd hμ hD c1 c2)⟩
 end MiddleDegreeVanishing
-end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
@@ -950,7 +936,6 @@ end MiddleDegreeVanishing.ValuationRingMatrices
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 open scoped Matrix
-set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace MiddleDegreeVanishing.ValuationRingMatrices
 open _root_.UnitaryShimuraModels (AbS orderActionOnPoints)
@@ -1168,11 +1153,9 @@ theorem isogO_of_calculus (K : LocalIsogenyCalculus₂) (rc : RelCalc) : Isogeny
 
 end MiddleDegreeVanishing.SG
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
-set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 namespace SG.ReductionTwistIsomorphism
 open _root_.UnitaryShimuraModels
@@ -1397,7 +1380,6 @@ end MiddleDegreeVanishing.IntegralLatticeExistence
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 open scoped Matrix
-set_option backward.isDefEq.respectTransparency.types false
 noncomputable section
 namespace MiddleDegreeVanishing.SG
 open _root_.UnitaryShimuraModels (AbS orderActionOnPoints IsOrderLinearHom HasQuasiInverse)
@@ -1459,7 +1441,6 @@ end MiddleDegreeVanishing.SG
 end
 end
 end
-section
 namespace MiddleDegreeVanishing.LocDone
 theorem ordCM_holds : OrdinaryCMPoints₃ := ordCM_of_calculus localIsogenyCalculus_holds nilCalc
 theorem isogO_holds : SG.IsogenyOfLocalElementCharZero := SG.isogO_of_calculus localIsogenyCalculus_holds SG.Done.relCalc
@@ -1468,4 +1449,3 @@ theorem specializationMapSurjective_holds₄ : SG.SpecializationMapOntoTorsion :
 theorem isogT_holds : SG.IsogenyReductionSameRing := SG.isogT_of_localIsogenyCalculus localIsogenyCalculus_holds polOf isogO_holds
 theorem isogM_holds : SG.IsogenyReductionAlgebraicModels₂ := SG.isogM_of_isogT isogO_holds isogT_holds specializationMapSurjective_holds₄ SG.Done.object_baseChange_holds₂ localIsogenyCalculus_holds
 end MiddleDegreeVanishing.LocDone
-end

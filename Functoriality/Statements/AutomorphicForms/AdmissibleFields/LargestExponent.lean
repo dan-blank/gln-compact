@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField.LargestExponentGoodPlaces
 open AutomorphicRepresentationsGL hiding WBC
@@ -94,7 +93,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField
 open AutomorphicRepresentationsGL hiding WBC

@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.EulerProductComparison.SeparationOfVar
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.LPolynomialDegreeBound
@@ -93,8 +91,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.LPolynomialDegreeBound

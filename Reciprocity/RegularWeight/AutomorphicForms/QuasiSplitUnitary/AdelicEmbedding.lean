@@ -32,8 +32,6 @@ open NumberField Module Matrix
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct eC eA tG jG φK)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (reindexGL₃ ix4)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace UnitarySubspaceStabilizer
@@ -262,8 +260,6 @@ section
 open NumberField Module Matrix
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct eC eA tG jG φK)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open GraysonSlopeFlag GraysonHeightFlow UnitarySubspaceStabilizer
@@ -417,8 +413,6 @@ section
 open NumberField Module Matrix
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct eC eA tG jG φK)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open GraysonSlopeFlag GraysonHeightFlow UnitarySubspaceStabilizer UnitaryColumnRank
@@ -619,8 +613,6 @@ open NumberField Module Matrix Topology Filter
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC eA tG jG φK)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (reindexGL₃)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open GraysonSlopeFlag GraysonHeightFlow UnitarySubspaceStabilizer UnitaryColumnRank
@@ -863,8 +855,6 @@ section
 open NumberField Module Matrix Topology Filter
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC eA tG jG φK)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open GraysonSlopeFlag GraysonHeightFlow UnitarySubspaceStabilizer UnitaryColumnRank UnitaryParabolicComparison UnitaryTorusHeight
@@ -1174,9 +1164,6 @@ end UnitarySiegelCompactness
 end AutomorphicCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open UnitaryColumnRank UnitaryParabolicComparison UnitaryTorusHeight UnitarySiegelCompactness
@@ -1193,7 +1180,6 @@ theorem htU_holds [IwahoriModel.Rank] : HtU := fun h1 h2 hs _ E _ _ hU =>
     sieg := sieg h1 h2 }⟩
 end AutomorphicCohomology
 end
-end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Operator Pointwise
 open NumberField MeasureTheory Filter
@@ -1205,8 +1191,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ reindexGL₃ ix4)
 open ArithmeticGroupCohomology (IsLev)
 open LocallySymmetricDeRham
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.UnitaryLatticeDatum
 variable [Rank]
@@ -1352,8 +1336,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ reindexGL₃ ix4)
 open ArithmeticGroupCohomology (IsLev)
 open LocallySymmetricDeRham
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.UnitaryLatticeDatum
 variable [Rank]
@@ -1376,8 +1358,6 @@ theorem okU : UnitaryCohomologyComparison := by
 end AutomorphicCohomology.UnitaryLatticeDatum
 end
 end
-section
-set_option linter.unusedVariables false
 namespace AutomorphicCohomology
 variable [IwahoriModel.Rank]
 theorem cuspU_holds : UnitaryGroupCusps := fun hI hS hH hD E _ _ hU l u b hb =>
@@ -1385,7 +1365,6 @@ theorem cuspU_holds : UnitaryGroupCusps := fun hI hS hH hD E _ _ hU l u b hb =>
     UnitaryWeightGrading.decA u (hS E _ _ (UnitaryWhittaker.unitaryDatumH E IwahoriModel.Rank.r) hU) (hD E _ _ (UnitaryWhittaker.unitaryDatumH E IwahoriModel.Rank.r) hU) hb _ fun _ _ => rfl⟩
 theorem unitaryCohomologyComparison_holds : UnitaryCohomologyComparison := UnitaryLatticeDatum.okU
 end AutomorphicCohomology
-end
 section
 open NumberField Matrix Polynomial Topology MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
@@ -1396,8 +1375,6 @@ open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetInd
 open UnitaryBaseChange (IsIrreducibleSubrepresentation IsSmoothAdmissibleUnitarisable Arc)
 open UnitaryTraceFormula UnitaryTraceFormula.CharacterIndependence
 open scoped Classical SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DegreeParitySpherical
@@ -1604,8 +1581,6 @@ open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetInd
 open UnitaryBaseChange (IsIrreducibleSubrepresentation IsSmoothAdmissibleUnitarisable Arc)
 open UnitaryTraceFormula UnitaryTraceFormula.CharacterIndependence LocallySymmetricDeRham.TraceExpansionComparison
 open scoped Classical SimpleTraceFormula UnitaryBaseChange Matrix Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HalfSystemOfPlaces
@@ -1719,8 +1694,6 @@ open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetInd
 open UnitaryBaseChange (IsIrreducibleSubrepresentation IsSmoothAdmissibleUnitarisable)
 open LocallySymmetricDeRham.TraceExpansionComparison (subrepOfInvariant₂ tr_dec)
 open scoped Classical SimpleTraceFormula UnitaryBaseChange Matrix Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 open DegreeProjectionDecomposition
@@ -1787,8 +1760,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ reindexGL₃)
 open ArithmeticGroupCohomology (IsLev Level)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DegreeSpanProjection
@@ -1824,8 +1795,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ reindexGL₃)
 open ArithmeticGroupCohomology (IsLev Level)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IsotypicFiniteSpan
@@ -1892,8 +1861,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ reindexGL₃)
 open ArithmeticGroupCohomology (IsLev Level)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SphericalEigensystemScalarAction
@@ -1993,8 +1960,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ reindexGL₃)
 open ArithmeticGroupCohomology (IsLev Level)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SphericalEigensystemTheorem
@@ -2032,10 +1997,8 @@ theorem chrSOf_holds [IwahoriModel.Rank] : ChrSOf := SphericalEigensystemTheorem
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 theorem chrS_holds [IwahoriModel.Rank] : UnitaryCohomologyFiniteSpanning :=
   chrSOf_holds deRhamInputs_holds deRhamIsomorphism_holds harmonicCuspFormsInject_holds cuspidalLevelClassesHarmonic_holds cohIso_holds UnitaryBaseChange.aut unitaryDatumExists_holds htU_holds cuspU_holds unitaryCohomologyComparison_holds unitarySupertraceFormula_holds
     upU_holds UnitaryTraceFormula.Top.in1 UnitaryTraceFormula.Top.up UnitaryTraceFormula.geo UnitaryBaseChange.eulerPoincare_lefschetz_one UnitaryWhittaker.iwasawaDecompositionAll_holds UnitaryWhittaker.tSieg UnitaryWhittaker.tHt UnitaryWhittaker.tMeas' UnitaryWhittaker.tDec' TwistedTraceFormula.C.deg1 TwistedTraceFormula.C.deg2 IwahoriModel.VC.localUnitaryEmbedding_exists
 end AutomorphicCohomology
-end

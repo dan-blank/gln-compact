@@ -1,7 +1,6 @@
 import AutomorphicForms.GeneralLinear.EveryPlace.Statement
 import GaussianModel.ArthurParameters.Arithmetic.Completion
 
-set_option autoImplicit false
 namespace SectionsAndComplements.Close.SpecialLinearHaarMeasure
 open NumberField IsDedekindDomain MeasureTheory Matrix
 

@@ -11,7 +11,6 @@ section
 open scoped Topology ENNReal Classical
 open MeasureTheory Filter Matrix
 open RankinSelbergTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GodementJacquetIntegrability
 def bk (τ r K : ℝ) (k : ℤ) : ℝ := if 0 ≤ k then Real.exp (-(K - r) * (k * τ)) else Real.exp (-r * (k * τ))
@@ -169,7 +168,6 @@ section
 open scoped NumberField TensorProduct Topology Classical
 open Matrix NumberField
 open AutomorphicRepresentationsGL (RP CP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] {B : Type} [DivisionRing B] [Algebra E B]
@@ -219,7 +217,6 @@ open Matrix NumberField
 open AutomorphicRepresentationsGL (RP CP)
 open AutomorphyLiftingStatement (Ad)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsTotallyComplex E] {B : Type} [DivisionRing B] [Algebra E B]
@@ -327,7 +324,6 @@ open AutomorphicRepresentationsGL (RP CP)
 open AutomorphyLiftingStatement (Ad)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsTotallyComplex E] {B : Type} [DivisionRing B] [Algebra E B]
@@ -381,7 +377,6 @@ open AutomorphicRepresentationsGL (RP CP)
 open AutomorphyLiftingStatement (Ad)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 section tr
@@ -468,7 +463,6 @@ open Matrix NumberField
 open AutomorphicRepresentationsGL (RP CP)
 open AutomorphyLiftingStatement (Ad)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsTotallyComplex E] {B : Type} [DivisionRing B] [Algebra E B]
@@ -557,7 +551,6 @@ open AutomorphyLiftingStatement (Ad)
 open AdelicSymplecticBasics (Pl)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 def PS (P : ∀ (n : ℕ) (E : Type) [Field E] [NumberField E] [IsTotallyComplex E] (B : Type) [DivisionRing B]
@@ -616,7 +609,6 @@ open AdelicSymplecticBasics (Pl)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped SimpleTraceFormula.BoundedConductorFiniteness
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 def FourierTransformFactorisation : Prop := PS fun n E _ _ _ B _ _ _ _ A S ι _ _ e hn hd f => ∀ Φ0 : RankinSelbergTheory.AdelicRowVector E ι → ℂ,
@@ -643,7 +635,6 @@ open AutomorphyLiftingStatement (Ad)
 open AdelicSymplecticBasics (Pl Fv)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 namespace AdelicModulusComputation
@@ -751,7 +742,6 @@ open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt)
 open RankinSelbergTheory
 open LocalHarmonicAnalysis.FlathNumberField (tG jG adelicMatrixHom₂ ideleToAdele)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GodementJacquetIntegrability
 open SimpleTraceFormula.DivisionAlgebraPoissonSum
@@ -900,7 +890,6 @@ open AutomorphyLiftingStatement (Ad)
 open AdelicSymplecticBasics (Pl Fv)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 namespace AdelicModulusComputation
@@ -953,7 +942,6 @@ open AutomorphyLiftingStatement (Ad)
 open AdelicSymplecticBasics (Pl Fv)
 open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 namespace AdelicModulusComputation
@@ -1051,7 +1039,6 @@ open AutomorphicRepresentationsGL (RP CP GA)
 open AutomorphyLiftingStatement (Ad)
 open AdelicSymplecticBasics (Pl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum
 namespace AdelicModulus
@@ -1124,7 +1111,6 @@ open scoped NumberField Topology Classical
 open NumberField Filter
 open AutomorphicRepresentationsGL
 open LocalHarmonicAnalysis.FlathNumberField (ArchimedeanCompletionProduct AdeleRingProduct ideleToAdele)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum.EquidistributionTestFunctions
 variable {K : Type} [Field K] [NumberField K]
@@ -1272,7 +1258,6 @@ open AutomorphicRepresentationsGL (RP CP GA)
 open LocalHarmonicAnalysis.FlathNumberField (ArchimedeanCompletionProduct AdeleRingProduct ideleToAdele)
 open AutomorphyLiftingStatement (Ad)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.DivisionAlgebraPoissonSum.EquidistributionTestFunctions
 theorem Lm_dec {R M ι : Type} [CommRing R] [Ring M] [Fintype ι] [DecidableEq ι] (K : RingCoordinates₂ R M ι) (x : M) :
@@ -1375,7 +1360,6 @@ open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt)
 open RankinSelbergTheory
 open LocalHarmonicAnalysis.FlathNumberField (tG jG adelicMatrixHom₂ ideleToAdele)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GodementJacquetIntegrability
 open SimpleTraceFormula.DivisionAlgebraPoissonSum
@@ -1460,7 +1444,6 @@ open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt)
 open RankinSelbergTheory
 open LocalHarmonicAnalysis.FlathNumberField (tG jG adelicMatrixHom₂ ideleToAdele)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GodementJacquetIntegrability
 open SimpleTraceFormula.DivisionAlgebraPoissonSum
@@ -1532,7 +1515,6 @@ open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt)
 open RankinSelbergTheory
 open LocalHarmonicAnalysis.FlathNumberField (tG jG adelicMatrixHom₂ ideleToAdele)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GodementJacquetIntegrability
 open SimpleTraceFormula.DivisionAlgebraPoissonSum
@@ -1646,7 +1628,6 @@ open scoped DefiniteUnitaryGroup
 open DefiniteUnitaryGroup (LocalAlgebraAt)
 open RankinSelbergTheory
 open LocalHarmonicAnalysis.FlathNumberField (tG jG adelicMatrixHom₂ ideleToAdele)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GodementJacquetIntegrability
 open SimpleTraceFormula.DivisionAlgebraPoissonSum

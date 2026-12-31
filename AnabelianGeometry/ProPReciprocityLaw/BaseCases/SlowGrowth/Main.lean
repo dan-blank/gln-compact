@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.SlowGrowth.Independent
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Seeds
 open Comparison

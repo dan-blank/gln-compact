@@ -1,7 +1,6 @@
 import Functoriality.Statements.Statements.LanglandsQuotients.RealQuotients
 open Matrix MeasureTheory
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.LanglandsLemma
 open SymplecticTransfer (rt)

@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Transfer.IntermediateStatements
 import Results.Clauses.LFunctions.GrandRiemannHypothesis.Assembly
 import Functoriality.SmallRank.LFunctions.TensorProduct.StrongMultiplicityOne
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

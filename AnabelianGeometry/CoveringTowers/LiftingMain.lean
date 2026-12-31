@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Lifts.Main
 import AnabelianGeometry.CoveringTowers.Unique.Main
 import AnabelianGeometry.CoveringTowers.Unique.Uniqueness
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

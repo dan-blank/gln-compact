@@ -24,7 +24,6 @@ namespace IsKernel
 
 variable {T}
 
-set_option linter.unusedSectionVars false in
 theorem ideal_eq (h : img f = K) (l : Lies (range (T.frames 0)) f) (y : Arg n c) : T.ideal K i y = img (T.subst i y f) := h ▸ ideal_img T l y
 
 theorem _root_.QuaternionForms.DiscSeries.exists_data (h : T.IsKernel K) : ∃ (f : (𝒪 F)⟦X⟧) (m : ℕ) (p : Fin m → 𝒪 F) (b : Fin m → (𝒪 F)⟦X⟧),

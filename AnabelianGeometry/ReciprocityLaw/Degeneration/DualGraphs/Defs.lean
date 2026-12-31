@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Degeneration.HomologyCovers.SubgroupCusp
 import AnabelianGeometry.ReciprocityLaw.GoodPlaces.Defs
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingDefs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration

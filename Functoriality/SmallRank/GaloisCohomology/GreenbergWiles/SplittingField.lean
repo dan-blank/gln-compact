@@ -7,7 +7,6 @@ section
 
 open scoped NumberField Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace SplittingFieldTranslation
@@ -90,7 +89,6 @@ section
 
 open scoped NumberField Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace SplittingFieldTranslation
@@ -224,7 +222,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology.U
 open SplittingFieldTranslation
@@ -303,7 +300,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace SplittingFieldTranslation
@@ -356,7 +352,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace SplittingFieldTranslation
@@ -449,7 +444,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F NumberField IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace SplittingFieldTranslation
@@ -523,7 +517,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F NumberField Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 open SplittingFieldTranslation U
@@ -668,7 +661,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology.U
 open SplittingFieldTranslation
@@ -793,7 +785,6 @@ section
 
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology.U
 open SplittingFieldTranslation

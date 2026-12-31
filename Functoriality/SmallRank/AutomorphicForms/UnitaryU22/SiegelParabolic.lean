@@ -10,7 +10,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 structure SiegelLeviProjection₃ (A : Type) [CommRing A] [StarRing A] where
@@ -96,7 +95,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 section pgl
@@ -192,7 +190,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
@@ -278,7 +275,6 @@ section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.SiegelBlockRelations
 section sieg
@@ -409,7 +405,6 @@ open NumberField Matrix
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.SiegelBlockRelations
 section
@@ -530,7 +525,6 @@ end
 section
 open NumberField Matrix
 open UnitaryLift (cP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 theorem siegEx : SiegEx := SiegelBlockRelations.siegEx0
@@ -545,7 +539,6 @@ section
 open Matrix NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.SiegelCocycleIndex
 variable {F : Type} [Field F] [NumberField F]
@@ -628,7 +621,6 @@ end
 section
 open Matrix NumberField
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.SiegelCocycleIndex
 def IdxFin : Prop := ∀ (F : Type) [Field F] [NumberField F] (J : ∀ w : Pl F, Subgroup (TameTaylorWilesSystems.Gv w 2)), IsLev J →
@@ -646,8 +638,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 variable {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
@@ -742,7 +732,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriLevelLeviDecomposition
 variable {S G : Type} [CommRing S] [Group G]
@@ -838,8 +827,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArithmeticGroupCohomology.IwahoriLevelLeviDecomposition
 variable {R : Type} [CommRing R]
@@ -981,7 +968,6 @@ open NumberField Matrix
 open scoped Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace ReversedDiagonalTranspose
@@ -1081,7 +1067,6 @@ end
 section
 open MonoidAlgebra
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LevelIdealQuotient
@@ -1134,7 +1119,6 @@ end
 section
 open MonoidAlgebra IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LevelIdealQuotient
@@ -1257,7 +1241,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 

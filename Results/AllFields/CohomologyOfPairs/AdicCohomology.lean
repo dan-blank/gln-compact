@@ -3,7 +3,6 @@ import Results.Clauses.EtaleCohomology.Mixed.ExtTowers
 import Reciprocity.AllWeights.EtaleCohomology.KisinLocalConstancy.IntegralCohomologyFunctor
 import Reciprocity.AllWeights.Schemes.Bertini.ProjectiveSpace
 
-set_option autoImplicit false
 
 noncomputable section
 

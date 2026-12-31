@@ -6,7 +6,6 @@ open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V Ov cP Split LocalOddUnitary chosenPlaceAbove₂ uEig ixE)
 open AutomorphicComparison (Rp GLv invariantSubrepresentation)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryLiftFromAscent
 section gen

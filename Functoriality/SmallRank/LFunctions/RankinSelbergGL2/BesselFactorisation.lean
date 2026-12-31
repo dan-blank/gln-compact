@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.EqualRankStatements
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL RankinSelbergTheory.A1 RankinSelbergTheory.S1 RankinSelbergTheory.WhittakerModels
@@ -34,7 +32,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.BesselFactorisation
 open RankinSelbergTheory.SignTwist₂ (two_der gR gR_second_order_differential_equation realWhittakerRadial_polynomial_bound exists_realWhittakerRadial_ne_zero SlotAll aC)

@@ -2,7 +2,6 @@ import Functoriality.Icosahedral.QuinticInduction
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.MatrixAveraging
 open NumberField Filter Matrix
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace IcosahedralArtin.A
 open AutomorphicRepresentationsGL hiding WBC

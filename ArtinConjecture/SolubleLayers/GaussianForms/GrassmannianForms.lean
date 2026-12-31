@@ -1,7 +1,6 @@
 import Mathlib
 namespace ArtinSoluble.Lin
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] {ι m n p q : Type} [Fintype m] [Fintype n] [Fintype p] [Fintype q]
   [DecidableEq m] [DecidableEq n] [DecidableEq p] [DecidableEq q]
 

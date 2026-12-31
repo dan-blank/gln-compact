@@ -134,7 +134,6 @@ section
 open Matrix Topology NumberField
 open IwahoriModel (Rank)
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.InverseQuadraticConcavity
 
@@ -324,7 +323,6 @@ section
 open NumberField Matrix IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 open ModularityOverCMFields.CongruenceSubgroupTorsion (Bd nat_le val_ne expand)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.GeneralLinearApproximation
 variable {F Γ₀ ι : Type} [Field F] [LinearOrderedCommGroupWithZero Γ₀] {v : Valuation F Γ₀}
@@ -439,7 +437,6 @@ open NumberField Matrix IsDedekindDomain Topology
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLa rationalToAdelicGL₅ localComponentGL prodGL)
 open Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.GeneralLinearApproximation
 section idem
@@ -547,18 +544,15 @@ theorem partGL_holds : IntegralDuality.PartGL := by
 end UnitaryCusps.GeneralLinearApproximation
 end
 end
-section
 namespace UnitaryCusps.UnitarySymmetricSpace₂
 theorem partGL : IntegralDuality.PartGL := UnitaryCusps.GeneralLinearApproximation.partGL_holds
 theorem congruenceTorsionFree_holds₃ : IntegralDuality.CongruenceTorsionFree := UnitaryCusps.GeneralLinearApproximation.congruenceTorsionFree_holds
 end UnitaryCusps.UnitarySymmetricSpace₂
-end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 open Classical
 namespace UnitaryCusps.UnitarySymmetricSpace₂.UnitaryWeakApproximation
@@ -659,7 +653,6 @@ open NumberField Matrix Filter Topology
 open AdelicSymplecticBasics (Pl Fv)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps.UnitarySymmetricSpace₂.UnitaryWeakApproximation
 section an

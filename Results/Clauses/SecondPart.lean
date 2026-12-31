@@ -1,7 +1,6 @@
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Statement.EveryNumberField
 import AutomorphicForms.GeneralLinear.NumberFields.GaloisRepresentations.Reciprocity.Existence
 
-set_option autoImplicit false
 
 namespace Collection.AutomorphicMainTheorems
 

@@ -11,7 +11,6 @@ open MumfordTateTateForms.V (UniversalCover₂)
 open MumfordTateTateForms.N (mx)
 open PeriodBoundJetGap (Fld)
 open MvPolynomial Vl
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 open MumfordTateTateForms.AW

@@ -14,7 +14,6 @@ section
 open scoped Matrix Classical
 open PadicHodge Polynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PeriodModule
 namespace LimitCrystallineDeterminant
@@ -99,7 +98,6 @@ section
 open scoped Matrix Classical
 open PadicHodge
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PeriodModule
 namespace LimitWeightTwist
@@ -160,7 +158,6 @@ section
 open scoped Matrix Classical
 open PadicHodge
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PeriodModule
 namespace LimitHodgeTateWeights
@@ -229,7 +226,6 @@ section
 open scoped Matrix Classical
 open PadicHodge Polynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PeriodModule
 namespace FrobeniusAnnihilatorPolynomial

@@ -5,7 +5,6 @@ open scoped Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.c1
 

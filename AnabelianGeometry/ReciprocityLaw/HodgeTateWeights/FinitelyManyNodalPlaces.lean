@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalFrobenius
 import AnabelianGeometry.ReciprocityLaw.Layers.Basic
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedProfiniteNodal.Stabilisers.CyclotomicCharacter
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights

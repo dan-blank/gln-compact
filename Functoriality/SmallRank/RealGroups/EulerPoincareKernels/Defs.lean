@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.ShortNames
 section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 section hasIntegral_antiholomorphic_mul_gaussian_via_fock
@@ -112,7 +111,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 def FTr {E : Type} [AddCommGroup E] [Module ℂ E] (Q : E →ₗ[ℂ] E) (c : ℂ) : Prop :=
@@ -181,7 +179,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorMultiplicationMatrices
 variable {ι : Type} [Fintype ι] [LinearOrder ι] {R : Type} [CommRing R]
@@ -259,7 +256,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorMultiplicationMatrices
 variable {ι : Type} [Fintype ι] [LinearOrder ι] {R : Type} [CommRing R]
@@ -341,7 +337,6 @@ end
 end
 section
 open Matrix Equiv
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorMultiplicationMatrices
 variable {ι : Type} [Fintype ι] [LinearOrder ι] {R : Type} [CommRing R]
@@ -460,7 +455,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorMultiplicationMatrices
 variable {ι : Type} [Fintype ι] [LinearOrder ι] {R : Type} [CommRing R]
@@ -543,7 +537,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorMultiplicationMatrices
 variable {ι : Type} [Fintype ι] [LinearOrder ι] {R : Type} [CommRing R]
@@ -623,7 +616,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorMultiplicationMatrices
 variable {ι : Type} [Fintype ι] [LinearOrder ι]
@@ -706,7 +698,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 variable {ι : Type} [Fintype ι] [LinearOrder ι] {R : Type} [CommRing R]
@@ -744,7 +735,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.EulerPoincareKernelHomotopy
 variable {ι : Type} [Fintype ι] [LinearOrder ι]
@@ -870,7 +860,6 @@ end
 end
 section
 open Filter Topology MeasureTheory Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.EulerPoincareKernelHomotopy
 variable {Z Z' A A' E E' : Type} [TopologicalSpace Z] [TopologicalSpace Z'] [NormedAddCommGroup A] [NormedSpace ℝ A]
@@ -1018,7 +1007,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.EulerPoincareKernelHomotopy
 variable {G A ι κ : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
@@ -1197,7 +1185,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.EulerPoincareKernelHomotopy
 section par
@@ -1384,7 +1371,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.EulerPoincareKernelHomotopy
 variable {G A ι κ : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
@@ -1525,7 +1511,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.EulerPoincareKernelHomotopy
 variable {G A ι κ : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
@@ -1670,7 +1655,6 @@ end
 end
 section
 open MeasureTheory Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryGeometricSide
 variable {G A ι κ : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]

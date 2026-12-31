@@ -17,13 +17,11 @@ import Reciprocity.RegularWeight.EtaleCohomology.NearbyCycleOperators.OperatorCa
 import Reciprocity.RegularWeight.EtaleCohomology.Correspondences.Composition
 import Reciprocity.RegularWeight.EtaleCohomology.Modifications.OpenSubmodels
 import Reciprocity.RegularWeight.EtaleCohomology.Correspondences.WeightedFibreSums
-section
 noncomputable section
 namespace NearbyCycles
 theorem fibreFrameComparison_of_W (Λ : Type) [CommRing Λ] (l : ℕ) (hW : FibreTransportAtPoint.SheafCutArrowComparison Λ l) (hN : FibreTransportAtPoint.TrNat Λ) : FibreFrameComparison Λ l :=
   fibreFrameComparison_of Λ l (FibreTransportAtPoint.frameCutArrowComparison_of Λ l hW hN (FibreTransportAtPoint.trEx Λ))
 end NearbyCycles
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
@@ -244,14 +242,12 @@ theorem cmpWc_of (Λ : Type) [CommRing Λ] (l : ℕ) (hC : PointwisePullbackForm
 end NearbyCycles
 end
 end
-section
 namespace NearbyCycles
 namespace SheafWeightComparison
 theorem cmpWc (Λ : Type) [CommRing Λ] (l : ℕ) : WeightComparisonStatements.ClassesAgreeOnCutFibre Λ l :=
   cmpWc_of Λ l (FibreTransportCut.cutEta Λ l) (ExtensionUnitAtPoint.pullbackEqFrobeniusAtPoint_holds Λ l)
 end SheafWeightComparison
 end NearbyCycles
-end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section

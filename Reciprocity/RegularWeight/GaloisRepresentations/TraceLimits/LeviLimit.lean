@@ -38,7 +38,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace VariableSupportPredicate
@@ -88,7 +87,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace GenericElementSplitVariables
@@ -161,7 +159,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 
@@ -596,7 +593,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.ModuleCongruence
 
@@ -699,7 +695,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.ColumnMatrixCongruence
 open NormFunctor.ModuleCongruence
@@ -836,7 +831,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.EndomorphismSandwich
 open NormFunctor.ModuleCongruence NormFunctor.ColumnMatrixCongruence
@@ -944,7 +938,6 @@ theorem main : WeightedShifting.RegLift := by
 end NormFunctor.EndomorphismSandwich
 end
 end
-section
 namespace WeightedShifting
 
 theorem regLift_holds : RegLift := NormFunctor.EndomorphismSandwich.main
@@ -952,7 +945,6 @@ theorem regLift_holds : RegLift := NormFunctor.EndomorphismSandwich.main
 theorem defMatUOf_holds : DefMatUOf := fun hL hB => NormFunctor.MatricesFromTraceReduction.defMatU hL hB
 
 end WeightedShifting
-end
 section
 open NumberField MvPolynomial
 open AdelicSymplecticBasics (Pl Fv)
@@ -960,7 +952,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TwistedUnitarySatake
@@ -1021,7 +1012,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TwistedLeviSatake
@@ -1067,7 +1057,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SatakeExpansion
@@ -1094,13 +1083,11 @@ end SatakeDivisibilityStatements
 end WeightedShifting
 end
 end
-section
 namespace AutomorphicCohomology
 
 theorem cyclotomicTwistDirectSum_holds : WeightedShifting.CyclotomicTwistDirectSumReduction := NRCRjG.cyclotomicTwistDirectSum_of fldPt_holds denseD_holds tauR_holds satOne_holds
 
 end AutomorphicCohomology
-end
 section
 open NumberField MvPolynomial
 open AdelicSymplecticBasics (Pl Fv)
@@ -1110,7 +1097,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace VariableEvaluationMembership
@@ -1223,7 +1209,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PowerHomomorphism
@@ -1334,7 +1319,6 @@ end AutomorphicCohomology
 
 end
 end
-section
 noncomputable section
 namespace AutomorphicCohomology
 
@@ -1349,7 +1333,6 @@ theorem lGq_holds : WeightedShifting.LocalGlobalTaylorWilesReduction := Auxiliar
 
 end AutomorphicCohomology
 end
-end
 section
 open NumberField MvPolynomial
 open AdelicSymplecticBasics (Pl Fv)
@@ -1358,7 +1341,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace ResidueCardInfiniteOrder
@@ -1427,8 +1409,6 @@ end IntegralDuality
 
 end
 end
-section
-set_option linter.unusedVariables false
 namespace WeightedShifting
 theorem liftingTheExponentResidueCard_main : LiftingTheExponentResidueCard := liftingTheExponentResidueCard_holds
 theorem finOne_final : FinOne := finOne_of galoisClosureOfFinitePoints_holds frobAp_holds frobeniusPowerNormPolynomial_holds
@@ -1453,4 +1433,3 @@ theorem symmetricBoundaryPoint_of_vanishing (h : BlockDecompositionHypothesis) (
   bdPtS_of (trLim_holds core_holds) frobAp_holds cycEx_holds IntegralDuality.losUniformVanishing_holds traceEqOfEqOffCharacterKernel_holds (leviLim_main h) (faceLevi_final hV)
 theorem blockDecompositionHypothesis_holds : BlockDecompositionHypothesis := ⟨IntegralDuality.blkOfOf frobAp_holds IntegralDuality.losUniformVanishing_holds galoisValueApproximation_holds⟩
 end WeightedShifting
-end

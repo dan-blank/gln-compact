@@ -18,7 +18,6 @@ open UnitarySimilitudeShimura (RationalFiniteAdeles SplitE Far Over GLw KOs HFn 
 open UnitarySimilitudeShimura.ParahoricTrace₂ (KPw IsParahoricExtensionOfLeviFunction ctW IsDiagFirstEntryValuation)
 open UnitarySimilitudeShimura.Cg (IsCommutingSplitting SplitProductSubgroup)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 def nw {R : Type} [Ring R] (S N : R) : ℕ → R
@@ -179,7 +178,6 @@ open UnitarySimilitudeShimura.ParahoricTrace₂ (KPw)
 open UnitarySimilitudeShimura.Cg (IsCommutingSplitting SplitProductSubgroup)
 open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
 open QuaternionJacquetLanglands (IsSplitPlaceEmbedding pw FormsOfLevel₃)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 def TIb : Prop := ∀ (d : CMQuaternionData) s (l : ℕ) [Fact l.Prime] (c : Ctx d s l) (w : Pl d.K) (h : w ≠ s) (h' : w ≠ conjPlace d.K s)
@@ -257,7 +255,6 @@ section
 open scoped Classical
 open UnitarySimilitudeShimura (trOn)
 open Polynomial Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace TraceSeparation
@@ -454,8 +451,6 @@ end
 section
 open scoped Classical
 open MulAction
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace Db
@@ -654,7 +649,6 @@ open MulAction Matrix Polynomial
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (Match)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace Db
@@ -752,7 +746,6 @@ section
 open scoped Classical Matrix
 open UnitarySimilitudeShimura (trOn)
 open Polynomial Module Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace TraceSeparation
@@ -1007,7 +1000,6 @@ open UnitarySimilitudeShimura (HFn hk conv subgroupFixedVectors trOn rt DoubleCo
 open UnitarySimilitudeShimura.ParahoricTrace₂ (KPw IsParahoricExtensionOfLeviFunction ctW)
 open UnitarySimilitudeShimura.LocalHeckeLift (Sp up out_r)
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.TraceIdentityLemmas
 theorem fs_mul {α R : Type} [Ring R] [IsDomain R] (t : R) (f : α → R) : ∑ᶠ a, t * f a = t * ∑ᶠ a, f a :=
@@ -1195,8 +1187,6 @@ section
 open scoped Classical
 open MulAction
 open UnitarySimilitudeShimura (HFn trOn rt DoubleCosetFunctions)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace Db
@@ -1372,7 +1362,6 @@ open UnitarySimilitudeShimura (RationalFiniteAdeles SplitE Far Over GLw KOs HFn 
 open UnitarySimilitudeShimura.ParahoricTrace₂ (KPw)
 open UnitarySimilitudeShimura.Cg (IsCommutingSplitting SplitProductSubgroup)
 open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace Db
@@ -1504,8 +1493,6 @@ open UnitarySimilitudeShimura (RationalFiniteAdeles SplitE Far Over GLw KOs HFn 
 open UnitarySimilitudeShimura.ParahoricTrace₂ (KPw)
 open UnitarySimilitudeShimura.Cg (IsCommutingSplitting SplitProductSubgroup)
 open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace HilbertGaloisRepresentation
 open Db
@@ -1617,7 +1604,6 @@ open scoped NumberField TensorProduct Matrix Classical
 open NumberField IsDedekindDomain Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
 open _root_.UnitarySimilitudeShimura (RationalFiniteAdeles SplitE Far Over GLw KOs HFn hk conv subgroupFixedVectors trOn rt DoubleCosetFunctions HeckeIndicator₂ EigV IsResultantHeckeFunction qw CrisBox HasFrobeniusCharpoly)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.OpenCompactLevelSubgroups
 

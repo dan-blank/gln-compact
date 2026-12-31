@@ -5,7 +5,6 @@ import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.Order.Zorn
 import Mathlib.Basic.Complex.Basic
 
-set_option autoImplicit false
 
 open Module Submodule
 

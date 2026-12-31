@@ -5,7 +5,6 @@ import Mathlib.RingTheory.Ideal.Span
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 import Mathlib.Algebra.CharP.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.Defs
 
 open Filter Topology
-set_option linter.unusedSectionVars false
 
 namespace ArtinSoluble.P.Phase
 noncomputable section

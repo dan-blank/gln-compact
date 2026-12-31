@@ -8,7 +8,6 @@ import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Crystalline.RootTo
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.FamilyProperties
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 namespace ArtinSoluble.L.Crys.CrystallineJets
 open Lines
 open PadicHodge (Qp)

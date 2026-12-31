@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LFunctions.HeckeCharacters.EpsilonStability
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsComparison.WeilGroups
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsComparison.SymmetricPowerTerm
 
-set_option autoImplicit false
 
 open NumberField Complex
 

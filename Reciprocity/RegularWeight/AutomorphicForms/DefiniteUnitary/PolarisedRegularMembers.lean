@@ -14,8 +14,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.MemberPolarisation
 open RegularReciprocity.World
@@ -66,8 +64,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.MemberDataAssembly
 open RegularReciprocity.World NonPolarizableAndCovers.MemberPolarisation NonPolarizableAndCovers.TraceCharpolyIso
@@ -221,8 +217,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.BaseChangeMemberData
 open NonPolarizableAndCovers.MemberDataAssembly
@@ -290,8 +284,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.NonCuspidalMemberData
 open NonPolarizableAndCovers.MemberDataAssembly NonPolarizableAndCovers.BaseChangeMemberData
@@ -402,7 +394,6 @@ theorem exists_unitaryMemberData_of_isobaric (I : SpectralInputs) (hL : Conjugat
 end NonPolarizableAndCovers.NonCuspidalMemberData
 end
 end
-section
 namespace NonPolarizableAndCovers
 
 theorem weightAscentImplication_holds : NonPolarizableAndCovers.WeightAscentImplication := by
@@ -418,4 +409,3 @@ theorem weightAscentImplication_holds : NonPolarizableAndCovers.WeightAscentImpl
 theorem endGaloisOfEndWeights_holds : NonPolarizableAndCovers.EndGaloisOfEndWeights := SeparatedMemberWeights.endGaloisOfEndWeights_holds₂
 
 end NonPolarizableAndCovers
-end

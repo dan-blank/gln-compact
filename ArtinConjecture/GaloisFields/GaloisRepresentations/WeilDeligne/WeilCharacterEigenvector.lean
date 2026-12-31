@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalLemmas.JacquetModuleHypothes
 set_option autoImplicit false
 open NumberField IsDedekindDomain
 open scoped Matrix
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinGaloisProofs.l4
 open LocalCorrespondence (WD)

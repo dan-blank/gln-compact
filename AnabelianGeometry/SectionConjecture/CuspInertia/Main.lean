@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.CuspInertia.PrimeToPCover
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.BCu

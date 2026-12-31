@@ -3,10 +3,8 @@ import Mathlib.RingTheory.DedekindDomain.Factorization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.FieldTheory.RatFunc.Basic
-section
 namespace FermatProofs.S_AlgebraicCurve_RationalFunctionField_finite_setOf_ord_ne_zero
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -189,7 +187,6 @@ theorem solution {K : Type*} [Field K] {f : RatFunc K} (hf : f ≠ 0) :
   AlgebraicCurve.RationalFunctionField.rowMain hf
 end S_AlgebraicCurve_RationalFunctionField_finite_setOf_ord_ne_zero
 end FermatProofs
-end
 section
 
 open AlgebraicCurve

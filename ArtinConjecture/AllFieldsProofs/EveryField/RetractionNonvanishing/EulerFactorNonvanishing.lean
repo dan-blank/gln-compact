@@ -6,8 +6,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.RetractionNonvanishing.KrullCl
 import ArtinConjecture.AllFieldsProofs.EveryField.RetractionNonvanishing.Translates
 import ArtinConjecture.AllFieldsProofs.EveryField.RetractionNonvanishing.LevelChangeAndTwist
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionZeroLocus.MonoC

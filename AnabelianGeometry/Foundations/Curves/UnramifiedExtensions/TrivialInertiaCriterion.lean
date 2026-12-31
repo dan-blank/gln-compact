@@ -32,7 +32,6 @@ section
 variable {k L M : Type} [Field k] [Field L] [Field M] [Algebra k L] [Algebra k M]
   [Algebra L M] [IsScalarTower k L M] [FiniteDimensional L M] [IsGalois L M]
 
-set_option linter.unusedSectionVars false
 
 theorem inertia_trivial_iff_exists_uniformizer [IsAlgClosed k] (hF : IsFunField k L) (Q : HPlace k M) :
     galoisInertiaSet L M Q.1 = {1} ↔ ∃ t : L, IsUnif (LNormA_res (F' := L) Q) t ∧

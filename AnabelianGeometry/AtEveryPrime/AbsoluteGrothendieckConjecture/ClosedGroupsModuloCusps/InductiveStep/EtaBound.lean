@@ -23,7 +23,6 @@ def etaAtNearClassOfHypothesesAtEveryPrime : Prop := EtaExistsUnique p → EtaEm
 
 end
 
-section
 
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -109,9 +108,7 @@ end
 
 end
 
-end
 
-section
 
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -238,6 +235,5 @@ theorem etaAtNearClassOfHypotheses_holds_atEveryPrime (p : ℕ) [Fact p.Prime] :
 
 end
 
-end
 
 end AbsoluteGrothendieck.ClosedSurfaceClasses.EigensectionInduction

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.GL2ConverseTheorem.CongruenceSubgroupG
 section
 open MeasureTheory Filter Topology Complex Set NumberField Matrix Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.GL2ConverseAnalysis
@@ -242,7 +241,6 @@ end
 section
 open MeasureTheory Filter Topology Complex Set NumberField Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.GL2ConverseAnalysis

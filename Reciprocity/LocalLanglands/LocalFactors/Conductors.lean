@@ -4,7 +4,6 @@ import Functoriality.SmallRank.EllipticCurves.Conductor.LevelEqualsConductor
 import Functoriality.SmallRank.PadicGroups.LocalLanglandsRankOne.GaloisSide
 import Functoriality.SmallRank.LFunctions.EpsilonFactors.DeligneTheorems
 
-set_option autoImplicit false
 
 open Complex
 

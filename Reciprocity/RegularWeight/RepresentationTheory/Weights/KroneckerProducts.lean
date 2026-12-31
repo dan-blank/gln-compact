@@ -16,7 +16,6 @@ section
 open scoped Matrix
 open WeilDeligneTheory (Mat)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NearbyCycles
 namespace PiKroneckerProduct
@@ -350,7 +349,6 @@ section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace ExistsIntegralHeckeValues

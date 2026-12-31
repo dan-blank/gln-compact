@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Degree.FinitelyGen
 import ArtinConjecture.AllFields.Chains.HomologicalDimension
 import ArtinConjecture.AllFields.Chains.Syzygy
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

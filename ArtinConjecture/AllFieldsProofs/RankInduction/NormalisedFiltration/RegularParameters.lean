@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.BlockSpace
 import ArtinConjecture.AllFieldsProofs.RankInduction.GaugeRegularParameters.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.GaugedNormalField
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {𝔩 : Ideal (𝔹 O D)}

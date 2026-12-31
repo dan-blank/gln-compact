@@ -1,6 +1,5 @@
 import Mathlib
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.UnitriangularMatrices
-section
 
 namespace CellEstimates.MirabolicSeriesAndConstantTerms
 open MeasureTheory Filter Topology
@@ -147,8 +146,6 @@ lemma JJ_indicator_mul_eq (hD : IsFundamentalDomain Γ D ν) (hs : ∀ υ, Summa
       by_cases h1 : c k y υ = 1 <;> by_cases h2 : ∀ i < k, c i y υ = 1 <;> simp [h1, h2]
 
 end CellEstimates.MirabolicSeriesAndConstantTerms
-end
-section
 
 namespace CellEstimates.MirabolicSeriesAndConstantTerms
 open Matrix MeasureTheory
@@ -248,8 +245,6 @@ instance instSecondCountableTopologyGeneralLinearGroupFin [SecondCountableTopolo
   Units.isEmbedding_embedProduct.secondCountableTopology
 
 end CellEstimates.MirabolicSeriesAndConstantTerms
-end
-section
 
 namespace CellEstimates.MirabolicSeriesAndConstantTerms
 open Matrix MeasureTheory
@@ -396,4 +391,3 @@ theorem lemma51coef : MirabolicSeriesWhittakerCoefficient := by
   exact tsum_congr fun y => (if_pos (mem_last.mp y.2)).symm
 
 end CellEstimates.MirabolicSeriesAndConstantTerms
-end

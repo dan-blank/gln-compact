@@ -3,7 +3,6 @@ import Results.Clauses.NumberFields.ReciprocityModels.Main
 import Results.Clauses.GaloisRepresentations.WeightMonodromy.Main
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.GaloisMain
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter
 

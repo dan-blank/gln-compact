@@ -23,8 +23,6 @@ open LocalLiftingRing (Cf OE)
 open AutomorphyLiftingStatement (Ol Ql)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TorsionModuleCogenerator
@@ -180,8 +178,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl transl)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeTranslationMatching
@@ -271,8 +267,6 @@ open AutomorphyLiftingStatement (Ol Ql)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl transl)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeAnnihilation
@@ -376,7 +370,6 @@ end HeckeAnnihilation
 end AutomorphicCohomology
 end
 end
-section
 
 noncomputable section
 namespace AutomorphicCohomology
@@ -387,14 +380,11 @@ theorem killC_of_iwasawa_of_shapiro (hI : IwasawaOrbitShapiro.AdelicIwasawaAppro
 end CohomologyAnnihilation
 end AutomorphicCohomology
 end
-end
 section
 
 open scoped Classical
 open ArithmeticGroupCohomology (Level)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FixedVectorRestriction
@@ -501,8 +491,6 @@ section
 open scoped Classical
 open ArithmeticGroupCohomology (Level)
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AbstractOrbitDecomposition
@@ -575,10 +563,7 @@ end AbstractOrbitDecomposition
 end AutomorphicCohomology
 end
 end
-section
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace OrbitRepresentatives
@@ -642,7 +627,6 @@ theorem reps {P Γ : Type} [Group P] [Group Γ] (jP : P →* G) (ι : Γ →* P)
 end OrbitRepresentatives
 end AutomorphicCohomology
 end
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -652,8 +636,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace OrbitDecomposition
@@ -775,7 +757,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅)
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 theorem neatLevelCohomologicalDimension_holds : CohomologicalDimensionGL.NeatLevelCohomologicalDimension := by
@@ -804,7 +785,6 @@ theorem neatLevelCohomologicalDimension_holds : CohomologicalDimensionGL.NeatLev
 end AutomorphicCohomology
 end
 end
-section
 noncomputable section
 namespace IntegralDuality
 namespace CohomologyClassBasics
@@ -815,7 +795,6 @@ theorem cls_eq_iff {f f' : coch 𝒜 ℬ M q} {x x'} (h : IsCls f x) (h' : IsCls
 theorem cls_zero : IsCls (0 : coch 𝒜 ℬ M q) 0 := ProductRepNaturality.cls_zero
 end CohomologyClassBasics
 end IntegralDuality
-end
 end
 section
 
@@ -845,7 +824,6 @@ end CohomologyClassScalars
 end AutomorphicCohomology
 end
 end
-section
 
 noncomputable section
 namespace AutomorphicCohomology
@@ -855,12 +833,9 @@ theorem bdAnn_of_flagK (h : HypercohomologyNormStatements.FlagStabiliserAnnihila
 end BoundaryAnnihilator
 end AutomorphicCohomology
 end
-end
-section
 namespace AutomorphicCohomology
 theorem bdAnn_of_indM (h : InducedModuleCommutation.IndM) : Classicality.T.BdAnn :=
   BoundaryAnnihilator.bdAnn_of_flagK (FlagKillingConjugation.flagK_of_standardParabolicAnnihilation (ParabolicKillingOfEmbedding.standardParabolicAnnihilation_of_embedding (EmbeddingExistence.parabolicInducedEmbedding_of_annihilation_of_vanishing
     (CohomologyAnnihilation.killC_of_iwasawa_of_shapiro adelicIwasawaApproximation_holds (orbSh_of_con OrbitDecomposition.orbCon_holds) (InducedClassVanishing.clsV_of_indM h))
     (CohomologicalDimensionGL.topC_of_cohomologicalDimension_of_inducedVanishing neatLevelCohomologicalDimension_holds inducedCohomologyVanishing_holds))))
 end AutomorphicCohomology
-end

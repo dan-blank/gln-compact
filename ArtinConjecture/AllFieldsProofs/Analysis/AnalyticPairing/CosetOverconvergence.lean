@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.HolderOverconvergence
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.CosetCongruence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing

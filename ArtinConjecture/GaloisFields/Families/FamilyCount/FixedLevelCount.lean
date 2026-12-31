@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.FamilyCount.FixedVector
 import ArtinConjecture.GaloisFields.Families.FamilyCount.SameCentralCharacter
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField
 open scoped Classical
 noncomputable section

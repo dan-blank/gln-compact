@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.FieldConstruction
 import ArtinConjecture.GaloisFields.AutomorphicForms.Towers.FieldLemmas
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain DworkFamily.St
 noncomputable section
 namespace ArtinGaloisProofs.tower

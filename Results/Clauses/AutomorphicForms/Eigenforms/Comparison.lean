@@ -5,7 +5,6 @@ import Results.Clauses.AutomorphicForms.Eigenforms.GL2Steps
 import Results.Clauses.AutomorphicForms.Eigenforms.FormsAndRepresentations
 import Results.Clauses.GaloisRepresentations.Artin.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter

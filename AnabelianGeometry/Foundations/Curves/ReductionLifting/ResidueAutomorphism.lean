@@ -26,7 +26,6 @@ theorem algEquiv_mem_goodRed_ring_of_unique {F'' K Fb : Type} [Field F''] [Field
   change σ.symm (σ a) ∈ G''.A
   rwa [AlgEquiv.symm_apply_apply]
 
-set_option linter.unusedVariables false in
 omit [Algebra E F] in
 theorem galoisKeepsReduction_psi {F'' K Fb Fb1 : Type} [Field F''] [Field K] [Field Fb] [Field Fb1]
     [Algebra E F''] [Algebra F F''] [Algebra (IsLocalRing.ResidueField O) K]

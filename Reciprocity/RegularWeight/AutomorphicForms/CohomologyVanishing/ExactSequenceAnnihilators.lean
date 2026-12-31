@@ -8,7 +8,6 @@ section
 open ChangeOfWeight ChangeOfWeight.CochainCone CategoryTheory Filter
 open scoped Classical Pointwise
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace ShortExactAnnihilation₂

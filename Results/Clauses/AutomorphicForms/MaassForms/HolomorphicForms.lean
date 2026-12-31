@@ -7,7 +7,6 @@ import Results.Clauses.AutomorphicForms.Newforms.Assembly
 import Results.Clauses.GaloisRepresentations.DeligneNewforms.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Statement
 
-set_option autoImplicit false
 
 open Complex
 open UpperHalfPlane hiding I

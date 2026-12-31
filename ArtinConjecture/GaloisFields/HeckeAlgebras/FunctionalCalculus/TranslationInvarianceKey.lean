@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.FunctionalCalculus.SmoothingCommutesKey
 import ArtinConjecture.GaloisFields.Adeles.Unimodularity.Main
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory
 open scoped Classical Pointwise
 noncomputable section

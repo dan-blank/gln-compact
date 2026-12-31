@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.Definitions.FinitePlaces
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.LocalParameters
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open AutomorphicComparison (Rp GLv)

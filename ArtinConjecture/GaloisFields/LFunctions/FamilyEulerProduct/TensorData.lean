@@ -1,12 +1,10 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyEulerProduct.ConjugateForm
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology ComplexConjugate
 noncomputable section
 open scoped Classical
 namespace ArtinGaloisProofs.TensorFunctionalEquation
 
-section newton
 
 def psm (s : Multiset ℂ) (k : ℕ) : ℂ := (s.map fun x => x ^ k).sum
 
@@ -46,7 +44,6 @@ theorem esymm_eq_of_powerSum_eq {a b : Multiset ℂ} {N : ℕ} (h : ∀ m, 1 ≤
     have hk' : (k : ℂ) ≠ 0 := by exact_mod_cast hk0.ne'
     have := ha.trans (hsum ▸ hb.symm)
     exact mul_left_cancel₀ hk' this
-end newton
 
 section notw
 variable {k : DworkFamily.St.Fld} [NumberField k] [NumberField.IsCMField k]

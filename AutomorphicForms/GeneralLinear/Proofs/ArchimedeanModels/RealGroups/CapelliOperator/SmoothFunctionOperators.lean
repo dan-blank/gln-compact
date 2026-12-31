@@ -9,7 +9,6 @@ noncomputable section
 namespace GeneralLinearForms.Proofs₂.CapelliDeterminantFormula
 open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.GodementJacquet GeneralLinearForms.ArchimedeanWhittaker GeneralLinearForms.ArchimedeanModels
 
-section pure
 
 theorem prod_apply {M : Type} [AddCommGroup M] {ι : Type} (F : ι → AddMonoid.End M) (l : List ι) (f : M) :
     (l.map F).prod f = l.foldr (fun b h => F b h) f := by
@@ -29,7 +28,6 @@ theorem columnDet_units_conj {R : Type} [Ring R] {n : ℕ} (m : Rˣ) (d : Fin n 
   refine Finset.sum_congr rfl fun σ _ => ?_
   rw [prod_conj m fun b => d (σ b) b, mul_smul_comm, smul_mul_assoc]
 
-end pure
 
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
 

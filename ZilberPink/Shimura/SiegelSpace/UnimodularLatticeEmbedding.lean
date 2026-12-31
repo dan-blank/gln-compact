@@ -1,6 +1,5 @@
 import ZilberPink.Shimura.SiegelSpace.SymplecticBasis
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.PS
 open Matrix

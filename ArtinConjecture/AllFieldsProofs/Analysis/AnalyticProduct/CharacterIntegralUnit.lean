@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.AlgebraicWeigh
 import ArtinConjecture.AllFields.EveryField.Operators.MeasureConstantTerm
 import ArtinConjecture.AllFields.EveryField.Analysis.Classical.CentralActionLattice
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Filter Topology Function

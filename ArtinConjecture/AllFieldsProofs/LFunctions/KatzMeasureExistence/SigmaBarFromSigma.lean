@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.ConjugateTran
 import ArtinConjecture.SolubleLayers.ZetaCocycles.LimitKatzMeasure
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Twists
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsLemmas.KatzSigmaBarFromSigma

@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.SchemesToFields.EtalePath
 import AnabelianGeometry.SectionConjecture.SchemesToFields.Genus
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.SchemesToFields

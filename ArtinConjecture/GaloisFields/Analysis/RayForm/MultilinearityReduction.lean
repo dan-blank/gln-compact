@@ -5,7 +5,6 @@ open scoped Classical ContDiff ComplexOrder
 noncomputable section
 namespace ArtinGalois.RayForm
 open ArtinGalois.Z
-set_option linter.unusedSectionVars false
 
 def RayLinAt {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N) (b : X.ι ≃ Fin X.q ⊕ Fin X.q' ⊕ Unit)
     (φ : Setup.Test (K := K) (N := N)) (z' : X.SimplexChains X.q) (x' : X.H) (a' : FiniteAdelicGeneralLinear₂ K N) : Prop :=

@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Degeneration.Skeleta.NodalFlags
 import AnabelianGeometry.ReciprocityLaw.Degeneration.Skeleta.NodalGluing
 import AnabelianGeometry.ReciprocityLaw.Degeneration.Skeleta.Operations
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration

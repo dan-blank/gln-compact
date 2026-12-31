@@ -1,8 +1,6 @@
 import Functoriality.Statements.Statements.LanglandsQuotients.InfinitePlaces
 section
 open Matrix MeasureTheory Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.InducedModuloSubmodule
 open SymplecticTransfer (rt)
@@ -123,8 +121,6 @@ end
 end
 section
 open Matrix MeasureTheory Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace InducedModule.InducedModuloSubmodule
 open SymplecticTransfer (rt)
@@ -196,8 +192,6 @@ end
 end
 section
 open Matrix MeasureTheory Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.InducedModuloSubmodule
 open SymplecticTransfer (rt)

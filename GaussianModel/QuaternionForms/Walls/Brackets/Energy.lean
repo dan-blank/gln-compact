@@ -4,7 +4,6 @@ import GaussianModel.QuaternionForms.Walls.Brackets.Pushforward
 namespace QuaternionForms.Walls
 open Set Filter Topology MeasureTheory Brackets
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2Space X] {H : Set (X → ℝ≥0∞)} [Boxed H]
   {I : (X → ℝ) → Multiset (Form X) → ℝ} {φ : X → ℝ} {c : Multiset (Form X)}

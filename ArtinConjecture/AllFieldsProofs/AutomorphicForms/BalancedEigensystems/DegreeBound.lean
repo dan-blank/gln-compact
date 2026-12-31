@@ -14,8 +14,6 @@ open AutomorphicCohomology.TwistCharacterVanishing (nuH OperatorCoefficientsRela
 open ArtinGalois.ArchimedeanStandardDatum (GeneralLinearDatum₂ GiN SymmetricSpaceGL₂ A0 LatticeDatumChoices₃ loI IsStandardCuspSystem₂)
 open scoped ArtinGalois.ArchimedeanStandardDatum
 open ArtinGaloisProofs.t5_a2i (nu_lev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI
 attribute [-instance] AutomorphicCohomology.IntegralHermitianFactorization.dCP LocallySymmetricDeRham.AdelicUnitaryGroupFour.dCP

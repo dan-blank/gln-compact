@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.MatrixAveraging
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.TensorProductBaseCase
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.N.Pd

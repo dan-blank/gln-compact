@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicGroups.Characters.ConvolutionOperators
 open scoped Topology ENNReal ComplexConjugate Classical InnerProductSpace Pointwise
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SmoothConvolutionOperator
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext orb_lc)

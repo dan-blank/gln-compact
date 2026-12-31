@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Base
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Reduction
 
-set_option autoImplicit false
 
 open Filter Fintype
 

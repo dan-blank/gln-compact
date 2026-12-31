@@ -9,7 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalSpectrum.Main
 section
 open scoped Topology InnerProductSpace ComplexConjugate
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsIdentity
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction
@@ -94,7 +93,6 @@ open MeasureTheory Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsIdentity
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction
@@ -243,7 +241,6 @@ open scoped Topology InnerProductSpace ComplexConjugate
 open MeasureTheory Filter
 open AutomorphicComparison (Rp GLv)
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsIdentity
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction SimpleTraceFormula.Sep
@@ -338,7 +335,6 @@ open MeasureTheory Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsIdentity
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction SimpleTraceFormula.Sep
@@ -438,7 +434,6 @@ open MeasureTheory Filter
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsIdentity
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction SimpleTraceFormula.Sep
@@ -529,7 +524,6 @@ section
 open scoped Topology InnerProductSpace ComplexConjugate Classical
 open MeasureTheory Filter
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ApproxIdentitySeparation
 open LocalHarmonicAnalysis SymplecticTransfer SimpleTraceFormulaKernel TensorTestFunction SimpleTraceFormula.Sep JacquetLanglandsIdentity

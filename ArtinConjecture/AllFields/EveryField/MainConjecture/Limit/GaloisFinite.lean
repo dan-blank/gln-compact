@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.GaloisForms.GroupDeterminant
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.GaloisForms
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.MC.DeterminantLimit.GaloisLimit
 open ArtinSoluble Function
 variable {p n : ℕ} [Fact p.Prime] {K : LimitField p} {S Z : Set (Place p)} {N Q M Λ A ι κ σ I X : Type} [Monoid N] [Group Q] [AddCommGroup M]

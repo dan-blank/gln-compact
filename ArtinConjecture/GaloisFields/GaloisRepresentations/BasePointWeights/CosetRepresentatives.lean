@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.BasePointWeights.CMUnramified
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Classical Pointwise NumberField
 open NumberField DworkFamily.St
 open ArtinGalois.Data (Cosets sqrtF I1 I2 I3 I4 I5 I6 I7 I8)

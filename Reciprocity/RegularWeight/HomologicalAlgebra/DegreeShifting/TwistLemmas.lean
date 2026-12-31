@@ -4,8 +4,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.DegreeShifting.HeckeActionSt
 section
 open MvPolynomial
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TwistedSumCongruence
@@ -61,7 +59,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeightedShifting.CokernelPullbackInjective
@@ -152,7 +149,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting.LocalComparisonStatement
 def Loc : Prop := ∀ (S T Λ ΓP ΓM 𝔊 𝔐 N : Type) [CommRing S] [CommRing T] [Algebra S T] [CommRing Λ] [Group ΓP] [Group ΓM]

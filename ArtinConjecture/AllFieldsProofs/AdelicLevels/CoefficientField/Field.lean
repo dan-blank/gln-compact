@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.TransportDefs
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.CongruenceSubgroupIndex
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharacterValueField
 open NumberField

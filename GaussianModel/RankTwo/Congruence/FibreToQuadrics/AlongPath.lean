@@ -43,7 +43,6 @@ variable {τ : Scale} {L Ω : Lin} [World L] [Sheaves L] [Places L] [Tensor Ω] 
   {R : S.Realises Y} {Θ : Integers.Theta L} {Q : Square Θ} [Q.Crossings] {ℋ : Huge L S} {H : ℝ → ℝ} {φ : Lattices.Lat → ℝ} {v v' c : ℝ} {F : FarLegs R Θ H}
   {𝒦 : Kinds φ} {y : ℕ → Frame ℋ.K ℋ.Q.P × ℋ.K.Mod Unit} {M : DegreeOneModuleWithFarModel F.toCoeff v} {E : BoundedBasesWithSubsystem ℋ 𝒦 y v'} {P : Arithmetic.Path W}
   {B : P.Chosen R (Canonical R)} {d : P.I → ℝ}
-set_option linter.unusedSectionVars false
 
 theorem BoundedBasesWithSubsystem.Over.exists_deep [ValuedLimits] (O : E.Over P) (A : B.Residue Q d) (big : Tendsto d P.𝒰 atTop) (unit : P.HasUnit Q c) :
     ∃ (θ : _) (V : ValuedProd P.𝒰 O.K θ) (x : Point V.K.Res O.limit.K) (deep : SitedFieldEmbedding A.k V.K.Res),

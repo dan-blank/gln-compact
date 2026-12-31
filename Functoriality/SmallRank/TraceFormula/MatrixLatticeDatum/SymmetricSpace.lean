@@ -8,8 +8,6 @@ import Functoriality.SmallRank.PadicGroups.Characters.ConvolutionOperators
 section
 open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 def entryMultiset {N : ℕ} (v : Fin N → ℂ) : Multiset ℂ := Multiset.map v Finset.univ.val
@@ -53,7 +51,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical ENNReal NNReal
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.HaarMeasureScaling
 open SimpleTraceFormula
@@ -100,8 +97,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical ENNReal NNReal
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open SimpleTraceFormula

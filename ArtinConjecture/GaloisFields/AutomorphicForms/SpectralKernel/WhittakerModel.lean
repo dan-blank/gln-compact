@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerModels.Uniqueness
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.SpectralMeasureLocalStep

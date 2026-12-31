@@ -6,7 +6,6 @@ import Functoriality.Statements.AutomorphicForms.ModelComparison.CuspForms
 import Functoriality.SmallRank.PadicGroups.UnitaryGeneric.ExponentBound
 section
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Lang
 open PiTensorProduct Function
@@ -126,7 +125,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Lang
 open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo IsSubquotientRep mem_parabolicInducedSpace)
@@ -226,7 +224,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace InducedModule.Lang
@@ -410,7 +407,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace InducedModule.Lang

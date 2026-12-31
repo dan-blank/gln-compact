@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.HolderOverconvergence
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.ThinOrders
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial Classical
 namespace ArtinAllFieldsProofs.AnalyticPairing.ShiftOverAux
@@ -9,7 +8,6 @@ open ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter 
 open ArtinSoluble.C.Rec (Pole)
 open _root_.ArtinAllFields.EF.Op (mu HasAdicSumModPowers IsCont)
 open Vec.OverconvergentVectorExistence (compactSubgroupGL)
-set_option linter.unusedSectionVars false
 variable {p N : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] [HasQuad K] [NeZero N] {F : Model 𝔈 K} {s : Bool}
   {G Λ : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] {E : Edge p G} {S : Vec.Site K E}
   [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [IsAdicComplete (IsLocalRing.maximalIdeal Λ) Λ] [PComplete p Λ] [Algebra (Z2 p) Λ]

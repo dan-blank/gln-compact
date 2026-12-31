@@ -10,8 +10,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 structure SpectralExpansionFamily (E : Type) [Field E] [NumberField E] (N : ℕ) : Type 1 where
@@ -148,8 +146,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace ExpansionSeparation
@@ -292,8 +288,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace ExpansionSeparation
@@ -473,8 +467,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace ExpansionSeparation
@@ -542,8 +534,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace BoxProductExpansion
@@ -658,8 +648,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace BoxProductExpansion
@@ -751,13 +739,10 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace BoxProductExpansion
 
-section es
 theorem esymm_cons_succ₂ (x : ℂ) (s : Multiset ℂ) (k : ℕ) :
     (x ::ₘ s).esymm (k + 1) = s.esymm (k + 1) + x * s.esymm k := by
   simp only [Multiset.esymm, Multiset.powersetCard_cons, Multiset.map_add, Multiset.sum_add, Multiset.map_map,
@@ -816,7 +801,6 @@ theorem esymm_add_eq_sum_filter_product (A B : Multiset ℂ) {a b k : ℕ} (ha :
       by_contra h
       exact hn ⟨by omega, by omega⟩ hp'
     · rw [esymm_eq_zero_of_card_lt₄ A (j := p.1), zero_mul]; omega
-end es
 
 section twist
 variable {E : Type} [Field E] [NumberField E] {N a b : ℕ} {w : Pl E} (μ : AutomorphicRepresentationsGL.Hecke E)
@@ -918,8 +902,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace BoxProductExpansion
@@ -1002,7 +984,6 @@ theorem functional_sum_heckeOperator_eq_eigenvalue_mul {L : (GLv (Fin a) w → �
   exact Finset.sum_congr rfl fun p hp => by rw [h1 p hp _ hHc hHb]; ring
 end hl
 
-section sc
 theorem twist_pow_mul_rearrange (r m e f : ℂ) (hr : r ≠ 0) (hm : m ≠ 0) (i j a' b' : ℕ) :
     ((r ^ 2) ^ (i * j))⁻¹ * ((m ^ (i * (j + b')))⁻¹ * r ^ (i * (j + b'))) * ((m ^ (j * (i + a')))⁻¹ * r ^ (j * (i + a'))) *
       (r ^ (i * a') * e) * (r ^ (j * b') * f) =
@@ -1017,7 +998,6 @@ theorem term2 (r m e f : ℂ) (hr : r ≠ 0) (hm : m ≠ 0) (i j a' b' : ℕ) :
   simp only [inv_pow, ← pow_mul, mul_inv, inv_inv]
   field_simp
   ring
-end sc
 end BoxProductExpansion
 end UnitaryTraceFormula
 end
@@ -1030,8 +1010,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace BoxProductExpansion
@@ -1190,13 +1168,10 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace BoxProductExpansion
 
-section gen
 theorem finsum_mem_eq_sum_ite {ι : Type} (s : Set ι) (g : ι → ℂ) (Z : Finset ι) (h : ∀ a, g a ≠ 0 → a ∈ Z) :
     ∑ᶠ a ∈ s, g a = ∑ a ∈ Z, if a ∈ s then g a else 0 := by
   rw [finsum_mem_def, finsum_eq_sum_of_support_subset (s := Z)]
@@ -1276,7 +1251,6 @@ theorem fp_split {ι : Type} (s : Set ι) (T : Finset ι) (F : ι → ℂ) (hT :
   rw [finprod_mem_union' Set.disjoint_sdiff_right ?_ ?_, finprod_mem_coe_finset]
   · exact (T.finite_toSet).inter_of_left _
   · exact hf.subset fun w hw => ⟨hw.1.1, hw.2⟩
-end gen
 end BoxProductExpansion
 end UnitaryTraceFormula
 end
@@ -1289,8 +1263,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 namespace BoxProductExpansion
@@ -1401,8 +1373,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 theorem hL0 : HeckePreservesSpherical := fun hO E _ _ w N t => by

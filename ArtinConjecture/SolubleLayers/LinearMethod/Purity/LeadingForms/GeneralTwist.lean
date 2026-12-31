@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LeadingForms.Tower
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.PurityWithLines
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.StablePair
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Purity₂
 open Filter Chars PurityLeadingForms PreBlocks
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Local.Maps
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EisensteinLadder.Lo
 open ArtinSoluble Gal Iwasawa IsLocalRing Fld.Lev
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {O R R' Ω : Type} [CommRing O] [IsCoef p O] [CommRing R] [CommRing R']

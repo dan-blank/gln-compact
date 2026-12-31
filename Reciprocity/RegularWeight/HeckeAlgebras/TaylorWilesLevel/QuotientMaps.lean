@@ -6,8 +6,6 @@ section
 
 open CategoryTheory
 open NormFunctor (diamondEliminationIdeal)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IdealQuotientMaps
@@ -53,8 +51,6 @@ end
 section
 
 open CategoryTheory
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace QuotientClassSurjection
@@ -104,7 +100,6 @@ open ChangeOfWeight Filter CategoryTheory MvPolynomial IsDedekindDomain NumberFi
 open NormFunctor (IwahoriPowerSubgroupPi permElementPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace QuotientFunctorLifting
@@ -129,8 +124,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi permElementPi)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace QuotientFunctorInverseMaps
@@ -195,8 +188,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi permElementPi)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace QuotientFunctorNormRange
@@ -247,8 +238,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi permElementPi)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace QuotientFunctorLevelMaps
@@ -291,8 +280,6 @@ section
 
 open NormFunctor
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace InvariantSumRepresentatives
@@ -358,8 +345,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi permElementPi MaximalCompactAtQ)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetTranslateSum

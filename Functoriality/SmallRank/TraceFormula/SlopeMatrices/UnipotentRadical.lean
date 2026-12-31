@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.UnitaryGro
 section
 open scoped NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix UnitarySimilitudeShimura.B1
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.ParahoricSlopeMatrices
 section mat
@@ -140,7 +139,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix UnitarySimilitudeShimura.B1
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.ParahoricSlopeMatrices
 section unip
@@ -300,7 +298,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix UnitarySimilitudeShimura.B1
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.ParahoricSlopeMatrices
 section mat
@@ -410,7 +407,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix UnitarySimilitudeShimura.B1 Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.ParahoricSlopeMatrices
 section ad
@@ -500,7 +496,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix UnitarySimilitudeShimura.B1 Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.ParahoricSlopeMatrices
 section ad
@@ -871,7 +866,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix UnitarySimilitudeShimura.B1 Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.ParahoricSlopeMatrices
 section glob
@@ -955,7 +949,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix UnitarySimilitudeShimura.B1 Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.ParahoricSlopeMatrices
 section mat
@@ -1022,7 +1015,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Matrix UnitarySimilitudeShimura.B1 Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.ParahoricSlopeMatrices
 section glob

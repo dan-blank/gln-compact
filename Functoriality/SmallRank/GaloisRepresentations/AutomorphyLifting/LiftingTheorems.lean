@@ -18,7 +18,6 @@ import Functoriality.SmallRank.GaloisRepresentations.LiftingTheorems.LiftingTheo
 import Functoriality.SmallRank.AutomorphicForms.InductionCuspidality.OddDegreeImage
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.AttachedBaseChange
 import Functoriality.SmallRank.AutomorphicForms.DworkAutomorphy.GrothendieckQuasiUnipotence
-section
 
 namespace AutomorphyLifting
 open AutomorphicTensorProduct.TensorProductFromCohomology
@@ -48,4 +47,3 @@ theorem l2 : IharaAvoidanceParahoricOddRank := iharaAvoidanceParahoricOddRank_of
   _root_.TameTaylorWilesSystems.chi _root_.TameTaylorWilesSystems.L.iA _root_.TameTaylorWilesSystems.tameGal PerfectRingCohomology.boxCrystallineQuotientExists_holds PerfectRingCohomology.dimLe PerfectRingCohomology.dimEq
 end LiftingTheoremHypotheses
 end AutomorphyLifting
-end

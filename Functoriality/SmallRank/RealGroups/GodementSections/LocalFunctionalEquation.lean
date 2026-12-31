@@ -19,8 +19,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.JacquetIntegral
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal NNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R
@@ -223,7 +221,6 @@ theorem asmF (hV : Conv) : FunctionalEquationsOfLocalGodement := by
 end ArchimedeanWhittakerTheory.ArchimedeanLocalIntegrands
 end
 end
-section
 namespace ArchimedeanWhittakerTheory
 open GodementSections
 theorem localFunctionalEquation_of_godementJacquet (k : GodementStepPreservesGauge) (d : Dual) (b : EqualRankFromAdjacentRank) (g : GodementJacquetForJacquetIntegrals) (j : GodementEqJacquetIntegral) : ArchimedeanLocalFunctionalEquation :=
@@ -231,8 +228,6 @@ theorem localFunctionalEquation_of_godementJacquet (k : GodementStepPreservesGau
 theorem functionalEquations_of_godementJacquet (f : FunctionalEquationsOfLocalGodement) (k : GodementStepPreservesGauge) (d : Dual) (b : EqualRankFromAdjacentRank) (g : GodementJacquetForJacquetIntegrals) (j : GodementEqJacquetIntegral) : R.FEs :=
   f iwasawaMeasureFormula_holds whB (gauge_integrable_of_iwasawaMeasureFormula iwasawaMeasureFormula_holds) k godementTranslationProperty_holds j (apI j) (localFunctionalEquation_of_godementJacquet k d b g j) exC gk0
 end ArchimedeanWhittakerTheory
-end
-section
 namespace ArchimedeanWhittakerTheory
 open GodementSections
 theorem kerG : GodementStepPreservesGauge := GaugeTorusIntegral.kerG iwasawaMeasureFormula_holds
@@ -240,11 +235,8 @@ theorem functionalEquations_of_slice_bound (s : GodementUnfolding.SliceM) (a : J
   have d := GodementUnfolding.dual_of iwasawaMeasureFormula_holds s
   functionalEquations_of_godementJacquet (ArchimedeanLocalIntegrands.asmF UnitaryWhittaker.absolute_convergence_holds) kerG d (SchwartzFiniteDifferences₂.equalRank_functionalEquation_step iwasawaMeasureFormula_holds (gauge_integrable_of_iwasawaMeasureFormula iwasawaMeasureFormula_holds) d) (a iwasawaMeasureFormula_holds gk0 (fgs iwasawaMeasureFormula_holds)) j
 end ArchimedeanWhittakerTheory
-end
-section
 namespace ArchimedeanWhittakerTheory
 open GodementSections
 theorem dual : Dual := GodementUnfolding.dual_of iwasawaMeasureFormula_holds SchwartzFourierTransform.sliceM
 theorem functional_equations : R.FEs := functionalEquations_of_slice_bound SchwartzFourierTransform.sliceM asmJ (godementEqJacquetIntegral_of_iw_of_gk0 iwasawaMeasureFormula_holds gk0)
 end ArchimedeanWhittakerTheory
-end

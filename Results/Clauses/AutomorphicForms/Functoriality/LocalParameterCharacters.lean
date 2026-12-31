@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.Transfer.FinitePlaces
 import Results.Clauses.AutomorphicForms.Transfer.InfinitePlaces
 import Results.Clauses.AutomorphicForms.Transfer.Existence
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

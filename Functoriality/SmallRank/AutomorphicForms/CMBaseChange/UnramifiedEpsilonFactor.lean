@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.WeakProductRanks
 section
 open NumberField Filter
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CMBaseChange
@@ -106,7 +105,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CMBaseChange

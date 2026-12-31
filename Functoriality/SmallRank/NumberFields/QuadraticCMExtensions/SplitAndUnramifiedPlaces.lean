@@ -5,7 +5,6 @@ import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.CharacterDecomp
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 namespace BaseChangeAndInduction.Q
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 

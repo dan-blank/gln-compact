@@ -867,12 +867,10 @@ theorem ringTheoreticFiniteness_holds : RingTheoreticFiniteness := MinimalPrimeR
 end UniformisedCompactification
 end
 end
-section
 namespace UniformisedCompactification
 theorem coreC_of₂ (eis : EisensteinSeriesBoundaryValues) (nz : ExistsAdaptedSeries) (arc : CuspFormArcDecay) (aeis : EisensteinSeriesAreSections) (afam : ExistsSectionFamily) (abr : BranchLiftsWithMonodromy) : CoreC :=
   coreC_of' tQA ringTheoreticFiniteness_holds eis nz arc aeis (sectionsAreForms_of_holomorphic piHol') afam alTop' abr algebraicity_integral
 end UniformisedCompactification
-end
 section
 open CategoryTheory AlgebraicGeometry MvPolynomial
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂)
@@ -1250,19 +1248,16 @@ theorem algebraic_section_properties (hAN : EisensteinSeriesBoundaryValues) (hTD
   exact ⟨hE, sectionsAreForms_of_holomorphic piHol', existsSectionFamily_of_series hE hAN hfam hNz, alTop', hBr, algebraicity_integral⟩
 end UniformisedCompactification
 end
-section
 namespace UniformisedCompactification
 theorem coreC_of₃ (nz : ExistsAdaptedSeries) (arc : CuspFormArcDecay) (fam : SeriesFamilyNoCommonZero)
     (nzi : ∀ (F : Type) [Field F] [NumberField F] [NumberField.IsCMField F], InteriorNonvanishingSeparation₂ F) : CoreC :=
   have h := algebraic_section_properties eisensteinSeriesBoundaryValues_holds (fun F _ _ _ => majorant_polynomial_along_disc F) (fun F _ _ _ => freeProperlyDiscontinuous_holds F) fam nzi
   coreC_of₂ eisensteinSeriesBoundaryValues_holds nz arc h.1 h.2.2.1 h.2.2.2.2.1
 end UniformisedCompactification
-end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.HermitianPlaneTermSizes
 open UniformisedCompactification.EisensteinNonvanishing UniformisedCompactification.MajorantFiniteness
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1401,7 +1396,6 @@ theorem interior_geometry_of_series (F : Type) [Field F] [NumberField F] [IsCMFi
 end UniformisedCompactification.HermitianPlaneTermSizes
 end
 end
-section
 namespace UniformisedCompactification
 theorem nzIAll (F : Type) [Field F] [NumberField F] [NumberField.IsCMField F] : InteriorNonvanishingSeparation₂ F :=
   MonodromySquareZero.interiorNonvanishing_of_geometry (HermitianPlaneTermSizes.interior_geometry_of_series F)
@@ -1409,12 +1403,9 @@ theorem seriesFamilyNoCommonZero_holds : SeriesFamilyNoCommonZero := seriesFamil
   exists_family_of_series_products F (MonodromySquareZero.eisenstein_moderateGrowth_of_growth eisensteinHermitianForm_growth_holds) (MonodromySquareZero.bvF klingen_boundaryValue_holomorphic) (MonodromySquareZero.nzF (EisensteinNonvanishing.klingenDominantTerm_holds F)) (nzIAll F)
     (standardSequencePropertiesOver_of_witt F (htInfA F) witt_isotropic_subspace_eq_cusp) witt_isotropic_subspace_eq_cusp (freeProperlyDiscontinuous_holds F)
 end UniformisedCompactification
-end
-section
 namespace UniformisedCompactification
 theorem coreC : CoreC := coreC_of₃ existsAdaptedSeries_holds cuspFormArcDecay_holds seriesFamilyNoCommonZero_holds fun F _ _ _ => nzIAll F
 end UniformisedCompactification
-end
 section
 open NumberField
 namespace UniformisedCompactification

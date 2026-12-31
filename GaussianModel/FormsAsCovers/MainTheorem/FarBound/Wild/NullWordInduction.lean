@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.DeepFamilies
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Far.Wild
 open GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand.Variety Filter Topology Words Words.Lat Orders

@@ -11,7 +11,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass eulerPolynomial₂)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.da
@@ -122,7 +121,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass eulerPolynomial₂)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.da

@@ -1229,8 +1229,6 @@ end CyclicBaseChange
 end
 end
 section
-end
-section
 open Filter Topology MeasureTheory Set Polynomial
 open scoped Classical
 noncomputable section
@@ -1790,11 +1788,9 @@ end EulerProductPowerSums
 end CyclicBaseChange.L
 end
 end
-section
 noncomputable section
 namespace CyclicBaseChange.L
 theorem eul : Eul := EulerProductPowerSums.eulP
 theorem zB : InverseSquareNormSumBound := EulerProductPowerSums.zBP
 end CyclicBaseChange.L
-end
 end

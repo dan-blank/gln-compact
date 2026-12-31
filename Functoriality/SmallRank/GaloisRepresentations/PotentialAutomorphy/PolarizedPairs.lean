@@ -10,7 +10,6 @@ section
 open NumberField Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL.La
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
 variable {n l : ℕ} [Fact l.Prime] {F k : Fld} {c : G} {ι : Ql l ≃+* ℂ}
@@ -108,7 +107,6 @@ section
 open NumberField Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL.La
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
 variable {n l : ℕ} [Fact l.Prime] {F k : Fld} {c : G} {ι : Ql l ≃+* ℂ} {R R' : Rep n (Ql l)} {μ : G → Ql l} {e : ℤ}
@@ -162,7 +160,6 @@ section
 open NumberField Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL.La
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
 variable {n l : ℕ} [Fact l.Prime] {F k : Fld} {c : G} {ι : Ql l ≃+* ℂ}
@@ -180,7 +177,6 @@ section
 open NumberField Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL.PotentialAutomorphySpecializations
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory La
 variable {n l : ℕ} [Fact l.Prime]
@@ -204,7 +200,6 @@ section
 open NumberField Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL.PotentialAutomorphySpecializations
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory La LocalLiftingRing
 variable {n l : ℕ} [Fact l.Prime] {F k E₀ : Fld} {ι : Ql l ≃+* ℂ}

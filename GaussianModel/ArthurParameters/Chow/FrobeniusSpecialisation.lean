@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Chow.FrobeniusThickeningGraph
 import GaussianModel.ArthurParameters.Degeneration.Specialisation.Main
 import GaussianModel.ArthurParameters.Degeneration.ReesDegeneration.SmoothDivisors
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Cut.Special.Leads
 open RamanujanBound Variety Function CategoryTheory

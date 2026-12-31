@@ -1,7 +1,6 @@
 import ZilberPink.ShimuraEffective.GaloisOrbits.MumfordTateSize
 import ZilberPink.Siegel.WeaklySpecial.ComplexStructure
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds.P.Rel
 open Matrix ShimuraZilberPink ShimuraZilberPink.MumfordTateSizeEstimates.MumfordTateSize ShimuraZilberPink.GaloisOrbits.RationalSubspaceSize Polynomial

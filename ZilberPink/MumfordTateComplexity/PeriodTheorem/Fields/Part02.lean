@@ -1,6 +1,5 @@
 import ZilberPink.MumfordTateComplexity.EstimateStatements
 
-set_option autoImplicit false
 
 open NumberField Height
 

@@ -37,7 +37,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching
 namespace PrimesOverSamePlace
@@ -127,7 +126,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField
 open scoped Matrix Pointwise Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalGlobalTorsion.T
 

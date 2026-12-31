@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.ClassicalVecto
 
 open Filter Topology
 open scoped Matrix
-set_option linter.unusedSectionVars false
 
 namespace ArtinSoluble.P.Phase.Main
 open LT ConjugationScalar

@@ -124,7 +124,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
 namespace MiddleDegreeVanishing.SG.DvrValuativeLifting
@@ -254,9 +253,6 @@ theorem ext_lift (se : ShEx) (ob : ObjectBaseChangeCompatibility) (gi : GoodIso)
 end MiddleDegreeVanishing.SG.DvrValuativeLifting
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -392,10 +388,8 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace MiddleDegreeVanishing.SG.QuasiInversePairBaseChange
@@ -490,7 +484,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace MiddleDegreeVanishing.SG.LevelIsoBaseChangeTransport
@@ -614,8 +607,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
 namespace MiddleDegreeVanishing.SG
@@ -781,7 +772,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
 namespace MiddleDegreeVanishing.SG.HeckeGraphConditionDescent
@@ -896,7 +886,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
 namespace MiddleDegreeVanishing.SG.HeckeGraphConditionDescent
@@ -964,7 +953,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
 namespace MiddleDegreeVanishing.SG.HeckeGraphConditionDescent
@@ -1113,7 +1101,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsLocalRing
 noncomputable section
 namespace MiddleDegreeVanishing.SG.HeckeGraphConditionDescent

@@ -3,7 +3,6 @@ noncomputable section
 namespace ArtinSoluble.Iwasawa
 variable {A B C G : Type} [CommRing A] [CommRing B] [CommRing C] [CommGroup G] [TopologicalSpace G]
   [IsTopologicalGroup G] [CompactSpace G] [TotallyDisconnectedSpace G]
-set_option linter.unusedSectionVars false
 namespace Integral
 open Classical
 

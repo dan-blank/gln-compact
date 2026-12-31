@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.Rigidity.PairCrystalline
 import ArtinConjecture.GaloisFields.GaloisRepresentations.DeformationData.FieldConditions
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option maxHeartbeats 800000
 open scoped Matrix
 open IsLocalRing LocalLiftingRing CharactersWithLocalConditions AutomorphyLiftingStatement ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.BNodes33

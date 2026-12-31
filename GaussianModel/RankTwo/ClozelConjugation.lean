@@ -14,7 +14,6 @@ import Reciprocity.LocalLanglands.Conjugates.ChosenObjects
 import Reciprocity.LocalLanglands.Conjugates.InfinitePlaces
 import Reciprocity.LocalLanglands.Conjugates.Purity
 
-set_option autoImplicit false
 
 namespace Collection.Top
 

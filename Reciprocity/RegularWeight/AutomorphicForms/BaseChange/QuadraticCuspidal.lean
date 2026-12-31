@@ -11,7 +11,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.IntegralDuality.LevelChangeM
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace QuadraticCuspidalBaseChange
@@ -149,7 +148,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField DworkFamily.St
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace QuadraticTowerStep
@@ -206,7 +204,6 @@ end
 section
 open scoped NumberField Polynomial Matrix Pointwise Classical
 open Polynomial NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace QuadraticTowerIteration
@@ -308,7 +305,6 @@ end
 end
 section
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.KernelCocycleTwist
 open WeightedShifting.AlternatingMapExtension
@@ -366,7 +362,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.CohomologyClassDetection
 open WeightedShifting WeightedShifting.AlternatingMapExtension WeightedShifting.LatticeMonomialCochains
@@ -410,8 +405,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
 open WeightedShifting (Kills)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonPolarizableAndCovers.J.SplitAnnihilationAdditivity
@@ -478,8 +471,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
 open WeightedShifting (Kills)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonPolarizableAndCovers.J.ShortExactAnnihilation
@@ -545,8 +536,6 @@ end
 section
 open CategoryTheory groupCohomology
 open ArithmeticGroupCohomology (Level Fn transl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 namespace FunctionMultiplicationTransfer

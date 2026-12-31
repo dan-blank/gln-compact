@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Defs
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.WeakTopology
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.CompleteSubmoduleRetraction.SubMeas
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology IsLocalRing

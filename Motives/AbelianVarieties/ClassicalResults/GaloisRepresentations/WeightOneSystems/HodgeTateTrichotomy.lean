@@ -6,7 +6,6 @@ import Results.Clauses.GaloisRepresentations.DeligneNewforms.ArtinType
 import Results.Clauses.PadicHodgeTheory.HodgeNumbers.SatakeFromPointCounts
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.HodgeTateWeights
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField

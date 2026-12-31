@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.Defs
 import ArtinConjecture.AllFields.EveryField.Analysis.CriticalModule.IntegralBase
 import ArtinConjecture.AllFields.EveryField.Analysis.CriticalModule.DualLattices
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Factorial
 import AnabelianGeometry.CoveringTowers.Algebra.Reflexive
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic
 

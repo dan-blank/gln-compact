@@ -3,7 +3,6 @@ import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.ChebotarevDe
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM.CyclicExtensionFrobenius
@@ -81,7 +80,6 @@ end
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter
 open scoped Classical Matrix
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace EllipticTateModule.UnitaryHeckeCharacterCM.CyclicExtensionFrobenius

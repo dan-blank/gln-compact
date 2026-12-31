@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwistedSolutions.Twist
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwistedSolutions.Coordinates
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RankOneTwistCoordinates
 open ArtinAllFieldsProofs.TwoBlockLinking ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing Ideal.Quotient

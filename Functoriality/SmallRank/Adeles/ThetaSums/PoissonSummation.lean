@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.Adeles.ThetaSums.MinimalVectorMajorants
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory
 open AutomorphicRepresentationsGL

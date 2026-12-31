@@ -1,6 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.BlockMatrices
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

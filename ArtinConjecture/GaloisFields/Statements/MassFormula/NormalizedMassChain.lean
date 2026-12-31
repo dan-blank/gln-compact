@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.MassFormula.MassChain
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.StandardSystems
 import ArtinConjecture.GaloisFields.Statements.TestFunctions.LocalTestFunctions
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

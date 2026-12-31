@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Filling
 
-set_option autoImplicit false
 
 noncomputable section
 

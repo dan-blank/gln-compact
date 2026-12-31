@@ -207,7 +207,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.HilbertFormLemmas
 section
@@ -410,7 +409,6 @@ open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Polyno
 open LocalHarmonicAnalysis.LinkedSegments (cl supp dm)
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.HilbertFormLemmas
 section

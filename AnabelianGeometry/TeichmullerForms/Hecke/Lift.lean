@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Hecke.Disc
 import AnabelianGeometry.TeichmullerForms.Hecke.Rueckert
 import ZilberPink.Siegel.WeaklySpecial.LocalFiniteness
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

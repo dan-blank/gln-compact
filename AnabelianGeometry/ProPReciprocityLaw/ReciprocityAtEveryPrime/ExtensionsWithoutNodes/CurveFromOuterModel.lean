@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.ExtensionsWi
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.SmoothCase.Completion
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Towers.SurfaceGroup
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Smooth
 

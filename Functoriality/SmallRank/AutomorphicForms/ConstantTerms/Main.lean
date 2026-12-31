@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.TranslationAnnihil
 import Functoriality.SmallRank.Analysis.ExponentialPolynomials.ShiftEquations
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.WhittakerExpansion
 import Functoriality.SmallRank.Lattices.HeckeHeights.Statement
-section
 
 namespace CellEstimates.MirabolicSeriesAndConstantTerms
 open MeasureTheory
@@ -98,8 +97,6 @@ theorem heckeFormula : HeckeFormula := by
   simp [Measure.real, μC, μCL]
 
 end CellEstimates.MirabolicSeriesAndConstantTerms
-end
-section
 
 namespace CellEstimates.MirabolicSeriesAndConstantTerms
 open CellEstimates.ExpPolynomialsAndLatticeHeights
@@ -258,8 +255,6 @@ lemma char_exp {r : ℕ} {χ : (Fin r → ℝ) → ℂ} (hd : Differentiable ℝ
   exact (mul_inv_eq_one₀ (Complex.exp_ne_zero _)).mp this
 
 end CellEstimates.MirabolicSeriesAndConstantTerms
-end
-section
 
 namespace CellEstimates.MirabolicSeriesAndConstantTerms
 open CellEstimates.ExpPolynomialsAndLatticeHeights
@@ -351,4 +346,3 @@ lemma exists_D {r : ℕ} {B I : Type} [AddCommGroup B] [Module ℂ B]
     simpa [sub_eq_zero] using this
 
 end CellEstimates.MirabolicSeriesAndConstantTerms
-end

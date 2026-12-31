@@ -9,8 +9,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V cP Split)
 open AutomorphicComparison (Rp GLv)
 open DefiniteUnitaryGroup (act)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.MultiplicityBound
 open UnitaryBaseChange UnitaryBaseChange.DefiniteUnitaryForms₃

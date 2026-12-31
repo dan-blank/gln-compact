@@ -184,7 +184,6 @@ theorem clPer (p : ℕ) [Fact p.Prime] (h1 : RationalDecompletionOverCoefficient
 
 end PhiModuleTheory.Y
 end
-section
 
 namespace PhiModuleTheory.Y
 
@@ -194,8 +193,6 @@ theorem h1t (p : ℕ) [Fact p.Prime] : PeriodModule.H1t p := by
   exact ⟨y, hy, fun h hh => hy2 h hh⟩
 
 end PhiModuleTheory.Y
-end
-section
 
 namespace PhiModuleTheory.Y
 open PhiModuleTheory.T
@@ -204,4 +201,3 @@ theorem decAMain : PeriodModule.RationalDecompletionOverCoefficients p := decA p
 theorem canCMain : PeriodModule.ApproximateInvariantsRational p := approximateInvariants_rationalPolynomial p (normalisedTracesExist_holds p) (twistPerturbation_holds p) (tateSenCoordinatewise_holds p)
 theorem clPerMain : PeriodModule.ClPer p := clPer p (decAMain p) (canCMain p) (deRham_separated p)
 end PhiModuleTheory.Y
-end

@@ -1,7 +1,6 @@
 import Results.Clauses.NumberFields.HasseWeilTransport.Defs
 import Reciprocity.FontaineMazur.SatoTate.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain AlgebraicGeometry CategoryTheory ReciprocityAllWeights.EtaleCohomologyOfVarieties
 

@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.CompatibleSystems.TraceIntegrality
 import AnabelianGeometry.Foundations.Statements.HeckeCongruence.Part02
 
-set_option linter.unusedVariables false
 
 noncomputable section
 

@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.JointSatoTate.AdicSatoTateGroup
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.RealExponents
 import Results.Clauses.LFunctions.Varieties.Statement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

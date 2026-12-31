@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Correspondences.CohomologicalSteps
 import Reciprocity.AllWeights.EtaleCohomology.KisinLocalConstancy.IntegralCohomologyFunctor
 import Functoriality.SmallRank.EtaleCohomology.PoincareDuality.ClopenPoints
 
-set_option autoImplicit false
 
 noncomputable section
 

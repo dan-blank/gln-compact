@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Normalization.HartogsExtensionToAffine
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_RationalMap_exists_specializes_ringKrullDim_le_one_of_not_mem_domain
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000
 
-set_option autoImplicit false
 
 universe u
 
@@ -158,10 +156,8 @@ theorem solution
   SchemeRationalMapLemmas.C4.main hX u x hx
 end S_AlgebraicGeometry_Scheme_RationalMap_exists_specializes_ringKrullDim_le_one_of_not_mem_domain
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

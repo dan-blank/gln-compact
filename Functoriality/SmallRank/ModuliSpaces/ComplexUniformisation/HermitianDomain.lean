@@ -81,7 +81,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 set_option warn.classDefReducibility false
 open scoped ComplexOrder
 noncomputable section
@@ -130,7 +129,6 @@ end
 end
 section
 open Matrix Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace GeneralLinearPathConnected
@@ -184,7 +182,6 @@ end
 end
 section
 open Matrix Topology ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace UnitaryTwoPathConnected
@@ -280,7 +277,6 @@ end
 end
 section
 open Matrix Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace ComplexSimilitudePaths
@@ -342,7 +338,6 @@ end
 end
 section
 open Matrix Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace ScalarParabolicPaths
@@ -404,7 +399,6 @@ end
 end
 section
 open Matrix Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace BlockDiagonalPaths
@@ -460,7 +454,6 @@ end
 end
 section
 open Matrix Topology
-set_option linter.unusedSectionVars false
 open scoped ComplexOrder
 noncomputable section
 namespace MiddleDegreeVanishing
@@ -561,7 +554,6 @@ end
 end
 section
 open Matrix Topology
-set_option linter.unusedSectionVars false
 open scoped ComplexOrder
 noncomputable section
 namespace MiddleDegreeVanishing
@@ -664,7 +656,6 @@ end
 section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
-set_option linter.unusedSectionVars false
 set_option warn.classDefReducibility false
 open scoped ComplexOrder
 noncomputable section
@@ -741,7 +732,6 @@ end
 section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 def UniformisationLocalHomeomorph₂ : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (c : UnitarySimilitudeSetting F) (i : MiddleDegreeVanishing.SG.Lev c.D)
@@ -814,7 +804,6 @@ end
 end
 section
 open NumberField Matrix Topology
-set_option linter.unusedSectionVars false
 set_option warn.classDefReducibility false
 open scoped ComplexOrder
 noncomputable section

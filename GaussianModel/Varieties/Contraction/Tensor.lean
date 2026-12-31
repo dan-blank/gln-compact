@@ -4,7 +4,6 @@ noncomputable section
 namespace GaussianVarieties.Contract
 open Filter Matrix TensorProduct Submodule Module
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 
 variable {A Λ : Type} [CommRing A] [IsDomain A] [IsPrincipalIdealRing A] {G : Local A} [Ring Λ]
 

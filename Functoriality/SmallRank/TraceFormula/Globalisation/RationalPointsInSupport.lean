@@ -11,7 +11,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Glob
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -116,7 +115,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Glob
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -253,7 +251,6 @@ open MeasureTheory Filter Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ ev rationalToAdelicGL₄ scA aI finitePlaceEmbeddingGL)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Glob
 section abs
@@ -375,7 +372,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.LocalComponentMaps
 theorem conj_aeval {E A A' M : Type} [CommRing E] [Ring A] [Algebra E A] [Ring A'] [Algebra E A'] [Ring M]

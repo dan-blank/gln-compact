@@ -7,7 +7,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TorusElementCommutation
@@ -56,7 +55,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TorusCentralAction
@@ -110,7 +108,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TorusExponentStrictAntitone
@@ -152,7 +149,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralHeckeScalar

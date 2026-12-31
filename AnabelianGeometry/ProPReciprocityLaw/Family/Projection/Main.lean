@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Projection.Tangents
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family

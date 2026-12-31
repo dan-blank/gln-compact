@@ -8,7 +8,6 @@ import Functoriality.SmallRank.LocalFields.WeilGroup.WildInertia
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.AnalyticCurves
 import Functoriality.SmallRank.GaloisRepresentations.PolarisedDeformations.SmallExtensions
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.AbstractAutomorphicData
-section
 
 noncomputable section
 namespace NearbyCycles
@@ -24,7 +23,6 @@ theorem kap_tendsto (f : ℕ → ℕ) : Tendsto (kap f) atTop atTop := by
   exact Nat.le_findGreatest (le_of_max_le_left hn) (le_of_max_le_right hn)
 end SlowIndex
 end NearbyCycles
-end
 end
 section
 
@@ -211,8 +209,6 @@ section
 open scoped NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement Filter Topology
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NearbyCycles
 namespace CyclotomicCharacterFrobeniusNorm

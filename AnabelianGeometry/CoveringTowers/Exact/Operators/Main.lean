@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Operators.Rigid
 import AnabelianGeometry.CoveringTowers.Exact.Operators.TraceIdeal
 import AnabelianGeometry.CoveringTowers.Exact.Translation.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact
 

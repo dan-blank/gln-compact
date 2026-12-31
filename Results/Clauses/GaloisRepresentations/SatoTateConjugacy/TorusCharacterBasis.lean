@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.FreelyPermutedCharacters
 import Results.Clauses.AutomorphicForms.JointSatoTate.Chebotarev
 
-set_option autoImplicit false
 
 noncomputable section
 

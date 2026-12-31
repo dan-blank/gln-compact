@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.LeadingTerm.Diago
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.LeadingTerm.InfiniteOrderLine
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.LeadingTerm.IntegralPoints
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionTameTwist

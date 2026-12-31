@@ -4,7 +4,6 @@ noncomputable section
 namespace ShtukaTheory.Abelian.Twist
 open Matrix Polynomial TensorProduct
 
-set_option linter.unusedSectionVars false
 
 variable {ι κ δ K L Λ : Type} [Fintype ι] [Fintype κ] [Fintype δ] [DecidableEq ι] [DecidableEq κ] [DecidableEq δ]
   [Field K] [Field L] [Field Λ]

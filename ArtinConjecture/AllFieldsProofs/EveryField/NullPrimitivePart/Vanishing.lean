@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Exchange.Join.CharacterPartDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PrimitiveNullHomotopy
 open CategoryTheory CategoryTheory.Limits IsLocalRing ArtinAllFields.EF.RankInduction₂.Ex Function

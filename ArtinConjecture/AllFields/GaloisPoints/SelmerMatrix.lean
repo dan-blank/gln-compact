@@ -13,7 +13,6 @@ variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {A ι
   [Fintype ι] [DecidableEq ι] [Fintype m] [DecidableEq m] [Fintype m']
 open Matrix
 
-set_option linter.unusedSectionVars false
 variable [IsCNL A] [PComplete p A]
 
 section

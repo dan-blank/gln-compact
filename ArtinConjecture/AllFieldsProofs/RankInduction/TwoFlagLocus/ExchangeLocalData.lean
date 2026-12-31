@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.BlowupFlag
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.ExchangeEntries
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoFlagLocus.B.T

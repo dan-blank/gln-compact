@@ -1,7 +1,6 @@
 import Results.AllFields.LHomomorphisms.Examples
 import Results.AllFields.LHomomorphisms.ExamplesCharacters
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Rest.Ex in
 theorem MainClauses.ArithmeticGeometry.Rest.Ex.result : Result :=

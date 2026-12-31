@@ -3,7 +3,6 @@ import AnabelianGeometry.PadicSection.Covers.Raynaud.Kummer
 import AnabelianGeometry.PadicSection.Covers.Raynaud.Theta
 import AnabelianGeometry.ProPGrothendieckConjecture.Affinoids.CountableDescent
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers

@@ -1,13 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top
 
-set_option autoImplicit false
 
 universe u
 
-set_option autoImplicit false
 
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Hom.resLE_comp_ι Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_top_assoc Spec.map_inj Spec.map_comp_assoc Scheme.toSpecΓ_naturality_assoc Proj.opensRange_awayι Scheme.Hom SpecMap_preimage_basicOpen Proj.basicOpenIsoSpec isPullback_opens_inf Spec Spec.map RingedSpace.isUnit_res_basicOpen Scheme.Opens.toSpecΓ_preimage_basicOpen Scheme Proj.awayι Scheme.Hom.comp_base Proj Proj.awayι_preimage_basicOpen Scheme.Cover.glueMorphisms Proj.basicOpenIsoSpec_inv_ι toSpecΓ_SpecMap_ΓSpecIso_inv Proj.basicOpen Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_assoc IsAffineOpen Scheme.Modules Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE Scheme.Cover.hom_ext Scheme.Opens.toSpecΓ_SpecMap_appLE Proj.SpecMap_awayMap_awayι Scheme.Hom.comp_preimage Proj.awayToSection Proj.basicOpenIsoSpec_hom toSpecΓ RingedSpace Scheme.Cover Scheme.ΓSpecIso ProjSpace.π ProjSpace.X_mem_one ProjSpace.awayι_comp_π ProjSpace.ratio ProjSpace.val_algebraMap"
@@ -766,10 +763,8 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.exists_projPresentation_of_iSup_eq_top' f M N σ U hU hframe
 end S_AlgebraicGeometry_Scheme_Modules_exists_projPresentation_of_iSup_eq_top
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

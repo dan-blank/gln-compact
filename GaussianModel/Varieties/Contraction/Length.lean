@@ -6,7 +6,6 @@ namespace GaussianVarieties.Contract
 open Filter Topology Module RamanujanBound Function Finset
 open Jets (rlen Idx kos kos_apply)
 open Fintype (card)
-set_option linter.unusedSectionVars false
 
 variable {A Λ J : Type} [CommRing A] [IsDomain A] [IsPrincipalIdealRing A] {G : Local A} [Ring Λ] [Fintype J]
   {T P : G.I → Type} [∀ i, Ring (T i)] [∀ i, Algebra A (T i)] [∀ i, AddCommGroup (P i)] [∀ i, Module A (P i)] [∀ i, Module (T i) (P i)]

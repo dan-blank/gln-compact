@@ -28,7 +28,6 @@ theorem valued_algebraMap (r : R) :
 
 end Local
 
-section Projections
 
 def archEval (w : InfinitePlace K) : InfiniteAdeleRing K →+* w.Completion where
   toFun a := a w
@@ -60,7 +59,6 @@ def glArch : GL (Fin 2) (AdeleRing R K) →* GL (Fin 2) (InfiniteAdeleRing K) :=
 def glFin : GL (Fin 2) (AdeleRing R K) →* GL (Fin 2) (FiniteAdeleRing R K) :=
   Matrix.GeneralLinearGroup.map (adeleFin R K)
 
-end Projections
 
 section FiniteAdelic
 

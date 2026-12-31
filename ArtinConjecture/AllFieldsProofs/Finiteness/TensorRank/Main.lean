@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.Eilenber
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsExact
 import ArtinConjecture.AllFieldsProofs.Finiteness.TensorRank.GroupRingRank
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

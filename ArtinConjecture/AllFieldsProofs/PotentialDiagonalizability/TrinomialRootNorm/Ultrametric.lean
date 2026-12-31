@@ -1,6 +1,5 @@
 import Mathlib.NumberTheory.Padics.Complex
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.UltrametricRootNormEstimate
 

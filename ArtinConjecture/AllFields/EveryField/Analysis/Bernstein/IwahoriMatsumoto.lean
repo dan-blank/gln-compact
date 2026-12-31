@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Bernstein.DoubleCosets
 import ArtinConjecture.AllFields.EveryField.Analysis.Bernstein.IwahoriDecompositionFactor
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.An.Bern
 open ArtinSoluble ArtinSoluble.L IwahoriModuleEnd Equiv
 variable {N : ℕ}

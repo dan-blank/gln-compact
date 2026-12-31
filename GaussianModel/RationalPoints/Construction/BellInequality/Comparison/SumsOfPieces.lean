@@ -10,7 +10,6 @@ open scoped Classical
 variable {L : Lin} [World L] [Sheaves L] [Places L] {Z : Flow} {c : Curve L Z} [c.Spectral] [c.spectrum.Growth] {U I ι : Type} [AddCommGroup U] [Module ℝ U]
   [ShiftRightModule c.spectrum U] [Finite ι] {k : Type} [Field k] [Module k L.M] [Scalars k L] {K : Lin} [Ranked K] [Module k K.M] [Linear k K]
   {W : Stages c U I} {𝒰 : Ultrafilter I} {Λ : W.Limit 𝒰 k K} {X : W.Family ι} {Y : K.Sub ι} {E E' : K.Sub Unit} {s : ∀ n, Set (W n).J}
-set_option linter.unusedSectionVars false
 
 def keep (s : ∀ n, Set (W n).J) (X : W.Family ι) : W.Family ι := fun n j => if j ∈ s n then X n j else (W n j).bot
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Basic.Characters
 import AnabelianGeometry.CoveringTowers.Exact.Fixed.Preliminaries
 import AnabelianGeometry.CoveringTowers.Surface.FixedVectors
 
-set_option autoImplicit false
 
 noncomputable section
 

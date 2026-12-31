@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.ArtinianLifting.DescendedOb
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwistedSolution.TwistedRing
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwistedSolution.PowersAndCharts
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SquareZeroCorrection
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinAllFields.Gal.Pres ArtinSoluble ArtinSoluble.CA DiscreteCohomology Dual ArtinAllFieldsProofs.BasePointObstruction ArtinAllFieldsProofs.LiftOfKilledObstruction TensorProduct

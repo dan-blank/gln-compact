@@ -45,13 +45,11 @@ def ptFunAt : Prop :=
 
 end PtLeaves
 
-section PtAll
 
 def ptOne (P : ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ), Prop) : Prop :=
   ∀ (k L A : Type) [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] (l : ℕ), P k L A l
 
 def LayerIsFunctionField : Prop := ptOne fun k L A _ _ _ _ _ l => ptFunAt (k := k) (L := L) (A := A) (l := l)
-end PtAll
 
 end G
 end PadicSections

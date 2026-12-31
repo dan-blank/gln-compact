@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.Nebentypus.AlgebraicFiniteFactorisation
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Topology
 open scoped Classical
 noncomputable section

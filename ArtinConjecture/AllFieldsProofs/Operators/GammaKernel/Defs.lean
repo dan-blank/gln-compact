@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.GammaKernel.OnePlaceStage
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernel.ProductFunctions
 import ArtinConjecture.AllFields.EveryField.Operators.ClassicalVectors
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

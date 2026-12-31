@@ -9,8 +9,6 @@ open IwahoriModel (Rank)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa localComponentGL localToAdelicGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SiegelLeviProjection₂
@@ -81,8 +79,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open IwahoriModel (Rank)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LocalSiegelParabolicEmbedding
@@ -108,11 +104,9 @@ end LocalSiegelParabolicEmbedding
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem satakeSiegelGenerator_holds : SatakeGeneratorStatements.SatakeSiegelGenerator := UnitaryGeneratorCongruence.satakeSiegelGenerator_of LocalSiegelParabolicEmbedding.locEmb
 end WeightedShifting
-end
 section
 open scoped NumberField Classical
 open NumberField
@@ -120,8 +114,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ prodGL localComponentGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ConjugatePlacePrimeNorm
@@ -189,8 +181,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ prodGL localComponentGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CongruenceLevelNeat
@@ -248,8 +238,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ prodGL localComponentGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IntermediateLevelNeat

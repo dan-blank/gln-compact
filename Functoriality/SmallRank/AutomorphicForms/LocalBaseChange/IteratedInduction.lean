@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.RealStandardModu
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.LocalNonvanishing
 section
 open Matrix
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.ShintaniLocalBaseChange
@@ -41,7 +40,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.ShintaniLocalBaseChange
@@ -97,8 +95,6 @@ end
 section
 open Matrix PowerSeries Finset
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.ArchimedeanBaseChange
 open BadulescuRenardClassification Loc ShintaniLocalBaseChange
@@ -283,8 +279,6 @@ end
 section
 open Matrix PowerSeries Finset
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.ArchimedeanBaseChange
 open BadulescuRenardClassification Loc ShintaniLocalBaseChange

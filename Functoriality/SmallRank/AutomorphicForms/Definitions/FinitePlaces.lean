@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.Definitions.ArchimedeanPlaces
 import Functoriality.SmallRank.Statements.SymplecticTransfer.ThetaEisensteinDefs
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv toV)

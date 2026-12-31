@@ -8,8 +8,6 @@ namespace FiniteSubfieldFrobenius
 
 open Polynomial
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 
 variable {K : Type} [Field K] (p : ℕ) [hp : Fact p.Prime] [CharP (HE.Cl K) p]
 

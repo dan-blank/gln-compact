@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.StandardMeasureDataGeneral
 
-set_option autoImplicit false
 
 open IsDedekindDomain NumberField
 

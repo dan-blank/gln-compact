@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.MatrixGroups
 open scoped NumberField Topology ENNReal ComplexConjugate ContDiff
 open MeasureTheory Filter Matrix
 open AutomorphicRepresentationsGL (GA RP CP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.R.FiniteOrderFactorisation
 open SimpleTraceFormula SimpleTraceFormula.Soft SimpleTraceFormula.TensorTestFunction

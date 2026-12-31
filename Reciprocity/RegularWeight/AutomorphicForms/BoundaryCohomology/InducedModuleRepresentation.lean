@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.CharacteristicZeroLift.Substat
 import Reciprocity.RegularWeight.Families.PatchedFunctor.VariableIdeals
 section
 open CategoryTheory ArithmeticGroupCohomology MiddleDegreeVanishing.FunctionModuleTranslation
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicCohomology

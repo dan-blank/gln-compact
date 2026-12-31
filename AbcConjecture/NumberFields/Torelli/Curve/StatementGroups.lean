@@ -1,6 +1,5 @@
 import AbcConjecture.NumberFields.Torelli.Curve.DivisorSystems
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AbcNumberFields.Torelli
 open Complex MeasureTheory Set Filter Metric

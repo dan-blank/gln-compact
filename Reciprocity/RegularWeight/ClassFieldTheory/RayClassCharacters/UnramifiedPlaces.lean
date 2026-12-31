@@ -14,8 +14,6 @@ import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.ChebotarevDe
 import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.FrobeniusMatching
 import Functoriality.SmallRank.EllipticCurves.LocalGlobalCompatibility.FrobeniusRoots
 import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.GaloisGroups
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CyclotomicUnramifiedStatement
@@ -95,9 +93,6 @@ theorem not_same (L : Fld) [NumberField L] [IsCMField L] (c : G) (hc : Automorph
 end CyclotomicUnramifiedStatement
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace AuxiliaryCharacterPower
@@ -135,9 +130,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace RayClassExistenceStatements
@@ -167,9 +159,6 @@ def ExtEx : Prop := ∀ (L : Fld) [NumberField L] [IsCMField L] (l : ℕ) [Fact 
 end RayClassExistenceStatements
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CyclotomicUnramifiedProof
@@ -185,8 +174,6 @@ theorem ovW (L : Fld) [NumberField L] (P : Ideal Zb) (hP : P.IsMaximal) : ∃ w 
 end CyclotomicUnramifiedProof
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 namespace PlaceUnderConjugate
@@ -225,8 +212,6 @@ theorem conjPlace_ne_of_decomposition_le (L : Fld) [NumberField L] [IsCMField L]
 end PlaceUnderConjugate
 end WeightedShifting
 end
-end
-section
 noncomputable section
 namespace WeightedShifting
 open NumberField CharactersWithLocalConditions
@@ -321,5 +306,4 @@ theorem place_existence_holds : RayClassExistenceStatements.AuxiliaryPrimeAndPla
     exact fun h => hOff' l (by simp [B]) Fact.out (hm.isPrime.mem_of_pow_mem n h)
 
 end WeightedShifting
-end
 end

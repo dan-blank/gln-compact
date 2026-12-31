@@ -5,8 +5,6 @@ open NumberField MeasureTheory
 open AdelicSymplecticBasics (Pl)
 open AutomorphicRepresentationsGL (Cusp)
 open SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.AllPlaces
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC

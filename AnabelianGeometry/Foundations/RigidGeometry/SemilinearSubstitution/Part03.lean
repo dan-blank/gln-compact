@@ -26,7 +26,6 @@ theorem legendrePointMap_add_ct {κ : Type} [Field κ] [Algebra κ K] [Algebra �
   exact legendrePointMap_congr (RingHom.ext hΦψ) _ _ c
 
 end U5Uk
-section U5Uk2
 
 theorem frobeniusTwist_fs {ι X A : Type} [AddCommGroup A] (F : Finset ι) (cq : ι → ℤ) (key : ι → X) (G : X → A) :
     (∑ q ∈ F, cq q • Finsupp.single (key q) (1 : ℤ)).sum (fun x m => m • G x) = ∑ q ∈ F, cq q • G (key q) := by
@@ -57,5 +56,4 @@ theorem norm_sub_frobeniusTwistMap_symm_lt_one {l : ℕ} [Fact l.Prime] (σ : Au
   simp only [RingHomPrimePowerMap, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
   exact lt_of_le_of_lt h3 h1
 
-end U5Uk2
 end PadicSections.G.LocalCurveModels

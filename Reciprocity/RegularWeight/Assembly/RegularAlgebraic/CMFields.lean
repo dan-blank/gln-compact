@@ -3,9 +3,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.WeightedShifting.Main
 import Reciprocity.RegularWeight.Assembly.Reciprocity.GaloisRepresentationExistence
 import Reciprocity.RegularWeight.Assembly.RegularAlgebraic.PolarisedTwist
 import Reciprocity.RegularWeight.NumberFields.CMFields.ChineseRemainderElement
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace NonPolarizableAndCovers.Fin0
 open RegularReciprocity RegularReciprocity.St
 variable (rk : WeightedShifting.SiegelBlockStatements.RkW)
@@ -13,8 +10,6 @@ include rk
 theorem intS_of_rank_pos (s : Prop) : ∀ n, 0 < n → J.InteriorClassesShiftFamilies s n := WeightedShifting.intS_holds s
 theorem geometric_potSemistable_and_deRham (p1 : W0.PotentialAutomorphyAll .pst) : W0.GeoC .pst False ∧ W0.GeoC .dR False := FromInteriorCohomology.geometric_potSemistable_and_deRham (intS_of_rank_pos rk _) ReciprocityAssembly.galoisRepExistsAlmostEverywhere_holds p1
 end NonPolarizableAndCovers.Fin0
-end
-section
 namespace NonPolarizableAndCovers.End
 open RegularReciprocity RegularReciprocity.St
 theorem rkW : WeightedShifting.SiegelBlockStatements.RkW := by
@@ -25,4 +20,3 @@ theorem rkW : WeightedShifting.SiegelBlockStatements.RkW := by
   exact ⟨P, P', h1, h2, fun Y hY => h3 Y hY⟩
 theorem geometric_potSemistable_and_deRham (p1 : W0.PotentialAutomorphyAll .pst) : W0.GeoC .pst False ∧ W0.GeoC .dR False := Fin0.geometric_potSemistable_and_deRham rkW p1
 end NonPolarizableAndCovers.End
-end

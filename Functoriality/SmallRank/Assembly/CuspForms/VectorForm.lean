@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.Temperedness.CommutingEndomorphi
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.NumberTheoreticLemmas
 open NumberField IsDedekindDomain Filter Polynomial Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg
 namespace CuspFormVectorClauses

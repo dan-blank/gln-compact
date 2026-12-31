@@ -5,7 +5,6 @@ import Motives.AbelianVarieties.Weights.NumberField.GaloisGroup
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace Weights.Purity
 open Weights.Statement Weights.Rep Weights.Field Module Filter Polynomial
 

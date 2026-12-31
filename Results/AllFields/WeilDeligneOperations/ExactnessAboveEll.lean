@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.PureRepresentations.FontaineSemisimplification
 
-set_option autoImplicit false
 
 open PeriodRingTheory NumberField Matrix FontaineMazurTheory.Automorphy.CMFields FontaineMazurTheory.Automorphy.CMFields.Above
 

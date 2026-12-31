@@ -3,8 +3,6 @@ import Functoriality.SmallRank.Topology.AlexanderSpanier.Statements
 import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.Defs
 section
 open LocalLiftingRing CharactersWithLocalConditions AutomorphyLiftingStatement TensorProductLifting IsLocalRing NumberField
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UniformisedCompactification.GroupCohomologyBaseChange
 open ArithmeticGroupCohomology
@@ -112,8 +110,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UniformisedCompactification.GroupCohomologyBaseChange
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.CupProductInjectivity₂
@@ -271,8 +267,6 @@ end
 end
 section
 open CategoryTheory groupCohomology LocalLiftingRing CharactersWithLocalConditions AutomorphyLiftingStatement TensorProductLifting
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UniformisedCompactification.GroupCohomologyBaseChange
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.CupProductInjectivity₂
@@ -424,8 +418,6 @@ open CategoryTheory groupCohomology LocalLiftingRing CharactersWithLocalConditio
 open AutomorphyLiftingStatement hiding Pl
 open TensorProductLifting
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UniformisedCompactification.GroupCohomologyBaseChange
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.CupProductInjectivity₂

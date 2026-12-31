@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.RankOrbits.IntegralSumInterchange
 import ArtinConjecture.GaloisFields.Statements.Orbits.ConjugationMeasure
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory
 open scoped Classical ENNReal
 noncomputable section

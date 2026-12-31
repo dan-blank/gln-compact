@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Statement.Schemes
 import AnabelianGeometry.SectionConjecture.Statement.FunctionFields
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.SchemesToFields

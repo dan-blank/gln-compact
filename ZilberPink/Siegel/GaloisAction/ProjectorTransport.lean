@@ -1,7 +1,6 @@
 import ZilberPink.MumfordTateComplexity.DescentStatements
 import ZilberPink.Siegel.GaloisConjugation.Basic
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MarkingGaloisAction
 open Matrix Complex SiegelZilberPink.P1

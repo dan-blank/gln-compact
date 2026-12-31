@@ -9,7 +9,6 @@ open IwahoriModel (Rank)
 open LocalLiftingRing (OE)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 open Classicality

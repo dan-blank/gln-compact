@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.DimensionShifting
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.RestrictionLemmas
 open CategoryTheory groupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps ArithmeticGroupCohomology.LevelDescentCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArithmeticGroupCohomology

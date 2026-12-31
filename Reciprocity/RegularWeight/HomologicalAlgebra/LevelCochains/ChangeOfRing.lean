@@ -235,8 +235,6 @@ open ArithmeticGroupCohomology (Level Fn transl)
 open DerivedPatching (Cx cc)
 open NormFunctor.InvariantVectorLiftKernel NormFunctor.FunctionReductionMap
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor.C
 
@@ -1018,11 +1016,9 @@ end
 end NormFunctor.OccurrenceLimitExistence
 end
 end
-section
 
 theorem NormFunctor.C.occurrence_limit_holds : NormFunctor.C.LimitHeckeSystemsComparison := by
   intro l _ E F _ _ m q D 𝒢 Γ _ _ K I₀ X₀ Y a₀ ι d W U j fd hF
   have hfg := NormFunctor.OccurrenceFiniteGeneration.fin_gen a₀ ι W (NormFunctor.C.patched_limit_complex NormFunctor.C.minimal_model_over_finite_local_quotient) NormFunctor.C.operatorsModHomotopyFiniteArtinRees_holds NormFunctor.C.coRedM fd D hF j
   exact ⟨fun y hy ho => NormFunctor.OccurrenceKernelIdeal.part1 Y a₀ ι W U j hfg y hy ho,
     fun θ hθC hθ => NormFunctor.OccurrenceLimitExistence.part2 Y a₀ ι W U j fd hfg θ hθC hθ⟩
-end

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.ClassFieldTheory.ConjugateFrobenius.HeckeCha
 import ArtinConjecture.SolubleLayers.LinearMethod.ClassFieldTheory.ArtinMapComparison
 import Functoriality.SmallRank.PadicHodgeTheory.HodgeTate.Subcharacters
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped NumberField Pointwise
 open IsDedekindDomain
 noncomputable section

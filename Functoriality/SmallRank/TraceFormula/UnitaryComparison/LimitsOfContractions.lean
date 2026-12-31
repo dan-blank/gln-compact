@@ -3,7 +3,6 @@ section
 
 open scoped Topology Classical ComplexConjugate InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.Spec
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]

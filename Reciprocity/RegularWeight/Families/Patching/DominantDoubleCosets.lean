@@ -77,12 +77,10 @@ end T
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
 namespace IndicatorCocharacter
-set_option linter.unusedSectionVars false
 open EichlerShimuraIwahori.BernsteinThetaCommutation EichlerShimuraIwahori.IwahoriHeckeStatements
 
 theorem lamD_eq_diagonal_uniformizer_pow {K : Type} [Field K] (L : DiscretelyValuedFieldData K) (m k : ℕ) :
@@ -183,13 +181,10 @@ theorem perJ (hD : T.DominantDoubleCosetMul) (h2 : IwahoriHeckeIntertwinerRelati
 end IndicatorCocharacter
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
 namespace IndicatorCocharacter
-set_option linter.unusedSectionVars false
 open EichlerShimuraIwahori.BernsteinThetaCommutation EichlerShimuraIwahori.IwahoriHeckeStatements
 
 theorem finOfFinA {A T : Type} [CommRing A] [CommRing T] (α : A →+* T) (p : ℕ) (hp : IsUnit ((p : T)))
@@ -311,13 +306,10 @@ theorem raPkgOf (hD : T.DominantDoubleCosetMul) (hH : T.IwahoriHeckeRepresentati
 end IndicatorCocharacter
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
 namespace IndicatorCocharacter
-set_option linter.unusedSectionVars false
 open EichlerShimuraIwahori.BernsteinThetaCommutation EichlerShimuraIwahori.IwahoriHeckeStatements
 
 section
@@ -455,7 +447,6 @@ theorem uNzOf (hD : T.DominantDoubleCosetMul) (hH : T.IwahoriHeckeRepresentation
 end IndicatorCocharacter
 end ChangeOfWeight
 end
-end
 section
 
 open scoped Classical
@@ -557,7 +548,6 @@ section
 
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation NormFunctor Filter MvPolynomial
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace ChangeOfWeight

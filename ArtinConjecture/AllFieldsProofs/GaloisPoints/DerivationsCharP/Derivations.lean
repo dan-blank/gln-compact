@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.GaloisPoints.ZariskiTangent
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CohenStructure
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CharPDerivations
 open ArtinAllFields.Gal IsLocalRing

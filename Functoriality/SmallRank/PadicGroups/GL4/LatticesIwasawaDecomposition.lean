@@ -2,7 +2,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 import ForMathlib.Compatibility.Statements
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeIwasawaGLFour
 variable {F O : Type} [Field F] [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra O F]
@@ -159,7 +158,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeIwasawaGLFour
 variable {F O : Type} [Field F] [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra O F]
@@ -355,7 +353,6 @@ end
 end
 section
 open Matrix IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeIwasawaGLFour
 variable {F O : Type} [Field F] [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra O F]
@@ -472,7 +469,6 @@ end
 end
 section
 open Matrix IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeIwasawaGLFour
 variable {F O : Type} [Field F] [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra O F]
@@ -583,7 +579,6 @@ end
 end
 section
 open Matrix IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeIwasawaGLFour
 variable {F O : Type} [Field F] [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra O F]
@@ -714,7 +709,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeIwasawaGLFour
 variable {k : Type} [Field k]
@@ -843,7 +837,6 @@ end
 section
 open Matrix Finset Module
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeIwasawaGLFour
 
@@ -929,7 +922,6 @@ end
 section
 open Matrix Finset Module IsLocalRing
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeIwasawaGLFour
 variable {F O : Type} [Field F] [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra O F]
@@ -1141,7 +1133,6 @@ end
 section
 open Matrix Finset Module IsLocalRing
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.LatticeIwasawaGLFour
 variable {F O : Type} [Field F] [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra O F]

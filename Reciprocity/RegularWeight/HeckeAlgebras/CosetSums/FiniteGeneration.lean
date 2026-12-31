@@ -15,8 +15,6 @@ open AutomorphicComparison (GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace IwahoriDoubleCosetGeneration
@@ -150,7 +148,6 @@ end IwahoriDoubleCosetGeneration
 end IntegralDuality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -162,5 +159,4 @@ theorem finiteIwahoriMatsumoto_holds (hR : EichlerShimuraIwahori.IwahoriHeckeSta
 end HeckeFiniteGenerationBernstein
 end Classicality
 
-end
 end

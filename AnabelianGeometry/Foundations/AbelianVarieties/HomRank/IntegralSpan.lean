@@ -11,7 +11,6 @@ open Matrix PadicSections.G.HomRankSetup PadicSections.G.PadicNormPowBound Padic
 
 variable {l : ℕ} [Fact l.Prime] {A : Type} [AddCommGroup A] {n n' : Type} [Fintype n] [Fintype n']
 
-set_option linter.unusedSectionVars false
 
 theorem smul_q (c : ℤ_[l]) (a : Matrix n' n ℚ_[l]) : c • a = (c : ℚ_[l]) • a := by
   rw [← PadicInt.algebraMap_apply, algebraMap_smul]

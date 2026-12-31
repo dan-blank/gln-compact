@@ -95,7 +95,6 @@ open scoped Matrix Pointwise Classical
 open ArithmeticGroupCohomology (Level PGa PGq rationalToAdelicPGL localToAdelicPGL localToAdelicGL localComponentGL prodSubgroupPGL prodGL)
 open Matrix (ProjGenLinGroup)
 open DerivedPatching.IwahoriCharacterSystem
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PrimaryPartSmallLevel
@@ -223,7 +222,6 @@ end
 section
 open scoped Classical
 open DerivedPatching.IwahoriCharacterSystem
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PrimaryPartSmallLevel
@@ -363,7 +361,6 @@ open scoped Matrix Pointwise Classical
 open ArithmeticGroupCohomology (Level PGa PGq rationalToAdelicPGL localToAdelicPGL localToAdelicGL localComponentGL prodSubgroupPGL prodGL)
 open Matrix (ProjGenLinGroup)
 open DerivedPatching.IwahoriCharacterSystem DerivedPatching.PGLTwoSmallLevel
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PrimaryPartSmallLevel
@@ -473,7 +470,6 @@ open scoped Matrix Pointwise Classical
 open ArithmeticGroupCohomology (Level PGa PGq rationalToAdelicPGL localToAdelicPGL localToAdelicGL localComponentGL prodSubgroupPGL prodGL)
 open Matrix (ProjGenLinGroup)
 open DerivedPatching.IwahoriCharacterSystem DerivedPatching.PGLTwoSmallLevel
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PrimaryPartSmallLevel
@@ -568,7 +564,6 @@ open scoped Matrix Pointwise Classical
 open ArithmeticGroupCohomology (Level PGa PGq rationalToAdelicPGL localToAdelicPGL localToAdelicGL localComponentGL prodSubgroupPGL prodGL)
 open Matrix (ProjGenLinGroup)
 open DerivedPatching.IwahoriCharacterSystem DerivedPatching.PGLTwoSmallLevel MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PrimaryPartSmallLevel
@@ -626,7 +621,6 @@ open scoped Matrix Pointwise Classical
 open ArithmeticGroupCohomology (Level PGa PGq rationalToAdelicPGL localToAdelicPGL localToAdelicGL localComponentGL prodSubgroupPGL prodGL)
 open Matrix (ProjGenLinGroup)
 open DerivedPatching.IwahoriCharacterSystem DerivedPatching.PGLTwoSmallLevel MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PrimaryPartSmallLevel
@@ -710,7 +704,6 @@ open scoped Matrix Pointwise Classical
 open ArithmeticGroupCohomology (Level PGa PGq rationalToAdelicPGL localToAdelicPGL localToAdelicGL localComponentGL prodSubgroupPGL prodGL)
 open Matrix (ProjGenLinGroup)
 open DerivedPatching.IwahoriCharacterSystem DerivedPatching.PGLTwoSmallLevel MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PrimaryPartSmallLevel
@@ -813,7 +806,6 @@ open scoped Matrix Pointwise Classical
 open ArithmeticGroupCohomology (Level PGa PGq rationalToAdelicPGL localToAdelicPGL localToAdelicGL localComponentGL prodSubgroupPGL prodGL)
 open DerivedPatching.IwahoriCharacterSystem DerivedPatching.PGLTwoSmallLevel MvPolynomial
 open ArithmeticGroupCohomology.PrimaryPartSmallLevel
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 theorem pglDescent_of_levelDescent (hAct : ArithmeticGroupCohomology.ActMk) (hLG : ArithmeticGroupCohomology.LocGlob) (hLC : ArithmeticGroupCohomology.LocComm) (hSy : ArithmeticGroupCohomology.SiegelSystemExists) (hLD : ArithmeticGroupCohomology.LevDesc)
@@ -908,8 +900,6 @@ section
 open MonoidAlgebra
 open scoped Classical
 open DerivedPatching.IwahoriCharacterSystem
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace LocalComponentCharacters

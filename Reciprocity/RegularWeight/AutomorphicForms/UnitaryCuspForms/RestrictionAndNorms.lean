@@ -12,7 +12,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SectionRestrictionMapDefs
@@ -90,7 +89,6 @@ open IwahoriModel.VH (UUa siegel)
 open NormFunctor (diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SectionRestrictionLinearity
@@ -137,7 +135,6 @@ open IwahoriModel.VH (UUa siegel)
 open NormFunctor (diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace QuotientClassAdditivity
@@ -206,7 +203,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockInvariantQuotient
@@ -382,7 +378,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockEvaluationClause
@@ -643,7 +638,6 @@ end PowerCongruenceResultantNorm
 end Classicality
 end
 end
-section
 
 namespace Classicality
 
@@ -651,7 +645,6 @@ theorem clB_holds : FamilyConstructionStatements.FamilyAtQMiddleClause := BlockE
 
 end Classicality
 
-end
 section
 
 open scoped Classical

@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Surface.Demushkin
 import AnabelianGeometry.CoveringTowers.Surface.Lyndon
 
-set_option autoImplicit false
 
 noncomputable section
 

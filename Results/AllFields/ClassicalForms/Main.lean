@@ -18,7 +18,6 @@ import Results.AllFields.ClassicalForms.Eigenforms
 import Results.AllFields.ArchimedeanWeights.MultiplicityOne
 import Results.AllFields.EigenvalueQuarter.LevelConductor
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Congruence
 

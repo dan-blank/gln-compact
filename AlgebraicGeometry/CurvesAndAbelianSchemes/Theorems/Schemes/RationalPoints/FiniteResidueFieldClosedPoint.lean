@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_finite_residueField_stalk_of_isClosed_of_locallyOfFiniteType
 
-set_option autoImplicit false
 
 universe u
 
@@ -117,10 +115,8 @@ theorem solution
   FermatLemmas.FiniteResidue.main πY y hy hyR
 end S_AlgebraicGeometry_finite_residueField_stalk_of_isClosed_of_locallyOfFiniteType
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -1,6 +1,5 @@
 import Mathlib
 import Functoriality.SmallRank.EtaleCohomology.ArtinVanishing.Statement
-section
 noncomputable section
 namespace EtaleCohomologyTheory
 open Cardinal in
@@ -30,7 +29,6 @@ theorem trdeg_le_of_surjectiveOnStalks {κ Ω : Type} [Field κ] [Field Ω] [Alg
   refine h1.trans ?_
   simpa using Cardinal.mk_range_le (f := fun i : Fin m => ψ (MvPolynomial.X i))
 end EtaleCohomologyTheory
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite

@@ -89,7 +89,6 @@ def SelfTwistConjugatePlace : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k
 end AutomorphicTensorProduct
 end
 end
-section
 namespace AutomorphicTensorProduct
 structure Core : Prop where
   gl : In
@@ -116,7 +115,6 @@ structure TensorProductIngredients : Prop where
   dw : WildClassBreaks
   sel : W2 → HilbertNinetyBaseFields → Pow → RamanujanOverBaseField → SelbergOverBaseField
 end AutomorphicTensorProduct
-end
 section
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical

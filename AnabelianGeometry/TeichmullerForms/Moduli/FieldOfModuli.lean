@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.BaseChange
 import AnabelianGeometry.TeichmullerForms.Moduli.Weierstrass
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.FieldOfModuli

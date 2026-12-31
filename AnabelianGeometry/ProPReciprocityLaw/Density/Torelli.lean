@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.Germs
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Levels
 import AnabelianGeometry.TeichmullerForms.Moduli.Burnside
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Density.Torelli

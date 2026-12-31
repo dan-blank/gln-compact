@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Discriminant.Sublattices
 import AnabelianGeometry.ProPReciprocityLaw.Index.Discriminant.Margulis
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Discriminant

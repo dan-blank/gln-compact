@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.TruncationTail.Differentiability
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 4000000
 open MeasureTheory Complex Filter Topology
 open scoped Classical

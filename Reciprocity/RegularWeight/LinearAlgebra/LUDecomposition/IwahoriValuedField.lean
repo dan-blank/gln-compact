@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.IwahoriLocalRing
 import Reciprocity.RegularWeight.HeckeAlgebras.DoubleCosets.PositiveTorus
 import Reciprocity.RegularWeight.Families.Classicality.StrictMapsAndIsogenies
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality
@@ -75,8 +74,6 @@ theorem fac_p_aux : ChangeOfWeight.LocalMatrixDictionary.T.IwahoriFactorisationâ
 end LoLq
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -91,8 +88,6 @@ theorem resFinHolds : T.ResFin := by
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -153,8 +148,6 @@ end
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -225,8 +218,6 @@ end
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -341,5 +332,4 @@ end
 
 end LocalMatrixDictionary
 end ChangeOfWeight
-end
 end

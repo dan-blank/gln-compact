@@ -6,7 +6,6 @@ import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.TwistedCount
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.Statement
 import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.DecompositionAndGeometricGroups
 section
-set_option linter.unusedSectionVars false
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial IntermediateField
 open DworkFamily DworkFamily.M DworkFamily.M.MonodromyTraceIdentity
@@ -128,7 +127,6 @@ end TotallyRealModularity.D.t
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial IntermediateField
 open DworkFamily DworkFamily.M DworkFamily.M.MonodromyTraceIdentity
@@ -312,7 +310,6 @@ end TotallyRealModularity.D.t
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial IntermediateField
 open DworkFamily DworkFamily.M DworkFamily.M.MonodromyTraceIdentity
@@ -507,7 +504,6 @@ end TotallyRealModularity.D.t
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial IntermediateField
 open DworkFamily DworkFamily.M DworkFamily.M.MonodromyTraceIdentity
@@ -744,7 +740,6 @@ end TotallyRealModularity.D.t
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing Polynomial IntermediateField
 open DworkFamily DworkFamily.M DworkFamily.M.MonodromyTraceIdentity

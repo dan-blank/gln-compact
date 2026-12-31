@@ -2,8 +2,6 @@ import Functoriality.Statements.Statements.AutomorphicRepresentations.BorelJacqu
 import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.LatticeCuspMeans
 open NumberField MeasureTheory Set Filter Topology Matrix
 open scoped Pointwise Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

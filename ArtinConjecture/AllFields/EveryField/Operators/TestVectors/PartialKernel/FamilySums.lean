@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.MatrixCocycleDefs
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Filter Function IsLocalRing
 namespace ArtinAllFields.EF.Op.TestVectors₂.PartialKernel

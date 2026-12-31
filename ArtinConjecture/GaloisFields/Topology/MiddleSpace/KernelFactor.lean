@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.HermitianSpaces.SchwartzFunctions
 import ArtinConjecture.GaloisFields.Topology.MiddleSpace.CellData
 import ArtinConjecture.GaloisFields.Topology.EquivariantCells.Defs
 set_option autoImplicit false
-set_option linter.unusedVariables false
 noncomputable section
 open Matrix NumberField IsDedekindDomain TensorProduct
 open scoped Classical

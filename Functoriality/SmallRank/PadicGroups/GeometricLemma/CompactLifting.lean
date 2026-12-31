@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.SymplecticTransfer.PrimitiveLocalStatements
 open Set Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 namespace SymplecticTransfer.GeometricLemmaDoubleCoset
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
   [LocallyCompactSpace G] [SecondCountableTopology G]

@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.Families.ConjugateForm.ConjugateIdeals
 import ArtinConjecture.GaloisFields.Families.FormBaseChange.CharacterSumTransport
 import ArtinConjecture.GaloisFields.Families.FormBaseChange.Level
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
 noncomputable section

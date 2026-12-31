@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.ArchimedeanSu
 import Functoriality.SmallRank.AutomorphicForms.SmoothCuspForms.RapidDecay
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.KirillovKernel
 open AutomorphicRepresentationsGL

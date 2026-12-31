@@ -135,7 +135,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 def ForallRingSeqUltrafilter (P : ∀ (R : ℕ → Type) [∀ n, CommRing (R n)], Ultrafilter ℕ → Prop) : Prop :=
@@ -215,7 +214,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 structure HeckeMonoidDatum (Γ 𝒢 σ : Type) [Group Γ] [Group 𝒢] : Type where
@@ -409,7 +407,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 def RepTower.sub {R : ℕ → Type} [∀ n, CommRing (R n)] {Γ : Type} [Group Γ] (𝒩 : RepTower R Γ) (H : Subgroup Γ) : RepTower R H where
@@ -493,7 +490,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section pm
@@ -615,7 +611,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section

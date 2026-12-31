@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Algebra.RegularPowerSeries.CoordinatePrimes
 import ArtinConjecture.GaloisFields.Algebra.TwistedTrace.SpecialPrimeStatements
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 open MvPowerSeries IsLocalRing ArtinGalois.FA
 namespace ArtinGaloisProofs.F8A_setup

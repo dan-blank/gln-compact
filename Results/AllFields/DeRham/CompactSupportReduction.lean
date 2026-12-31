@@ -2,7 +2,6 @@ import Results.AllFields.NormalCone.Statement
 import Results.AllFields.DeRham.UnionDefs
 import Reciprocity.AllWeights.Schemes.Bertini.ProjectiveSpace
 
-set_option autoImplicit false
 
 open CategoryTheory
 

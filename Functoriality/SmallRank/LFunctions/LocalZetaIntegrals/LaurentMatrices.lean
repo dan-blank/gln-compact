@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LFunctions.LocalFactors.RationalSeries
 open Matrix Filter LocalFactorsTheory
 open scoped Matrix.Norms.Operator Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.LC
 variable {σ : Type} [Fintype σ] {q : ℝ}

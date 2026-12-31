@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.Projectors.EquivariantImage
 
-set_option autoImplicit false
 
 noncomputable section
 

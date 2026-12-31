@@ -95,7 +95,6 @@ end PhiModuleTheory.C.RadiusDigitCarries
 end
 section
 
-set_option linter.unusedSectionVars false
 
 open scoped BigOperators
 
@@ -282,7 +281,6 @@ end PhiModuleTheory.C.RadiusDominantIndices
 end
 section
 
-set_option linter.unusedSectionVars false
 
 open scoped BigOperators
 
@@ -427,7 +425,6 @@ end PhiModuleTheory.C.RadiusIndexProduct
 end
 section
 
-set_option linter.unusedSectionVars false
 
 open scoped BigOperators
 
@@ -615,7 +612,6 @@ end PhiModuleTheory.C.RadiusIndexPerturbation
 end
 section
 
-set_option linter.unusedSectionVars false
 
 open scoped BigOperators
 open Filter Topology
@@ -770,7 +766,6 @@ end PhiModuleTheory.C.RadiusUnitCriterion
 end
 section
 
-set_option linter.unusedSectionVars false
 
 open scoped BigOperators
 

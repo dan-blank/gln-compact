@@ -6,7 +6,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section
@@ -66,7 +65,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 def FactorsThroughEquivariantly {A Δ : Type} [CommRing A] [Monoid Δ] (t : Δ) (M M₀ : ProfiniteCoefficientModule A Δ) : Prop :=
@@ -86,7 +84,6 @@ section
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section

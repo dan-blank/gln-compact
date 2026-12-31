@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.TwistPolynomials.Dominance.AdditiveCharacte
 noncomputable section
 namespace ArtinSoluble.G.CharacterDominance
 open Iwasawa IsLocalRing
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 variable {p : ℕ} [Fact p.Prime] {D : R.Setting p} {C : Ctx D} {L L' : LimitField p} {v : Place p} {S : Set (Place p)} {g h : 𝔾 p}
   {R R' : Subalgebra C.X.Λ C.O} {B T : Type} [CommRing B] [CommGroup T] {χ χ₀ : C.UnitValuedFunctions} {γ : 𝔾 p → T} {ρ θ : T →* C.Oˣ} {u u' : C.Oˣ}

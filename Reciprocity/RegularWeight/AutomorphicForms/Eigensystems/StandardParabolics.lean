@@ -14,7 +14,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriP
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ParabolicKilling
@@ -45,7 +44,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriP
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ShiftRestrictionEmbedding
@@ -128,7 +126,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriP
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ClassKillingTop
@@ -164,7 +161,6 @@ open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace EmbeddingFromClass
@@ -203,7 +199,6 @@ open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 theorem parabolicRestrictionClass_holds : ClassKillingTop.ParabolicRestrictionClass := by
@@ -226,7 +221,6 @@ open LocalLiftingRing (Cf OE)
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ParabolicKillingReduction
@@ -305,14 +299,12 @@ end DimensionShiftKilling
 end AutomorphicCohomology
 end
 end
-section
 
 namespace AutomorphicCohomology
 namespace ParabolicKillingOfEmbedding
 theorem standardParabolicAnnihilation_of_embedding (hE : ShiftRestrictionEmbedding.ParabolicInducedEmbedding) : ParabolicKilling.StandardParabolicAnnihilation := ParabolicKillingReduction.standardParabolicAnnihilation_of_shift DimensionShiftKilling.shiftK CohomologyRestrictScalars.cohomologyRestrictScalars_holds hE
 end ParabolicKillingOfEmbedding
 end AutomorphicCohomology
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -323,7 +315,6 @@ open Classicality Classicality.T
 open scoped Classical
 open scoped Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace FlagKillingConjugation

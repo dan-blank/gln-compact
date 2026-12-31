@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.PadicForms
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical
 open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.OrbitSum
 import ArtinConjecture.GaloisFields.Statements.Slices.UniformOrderCentralCharacter
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Matrix
 open scoped Classical
 noncomputable section

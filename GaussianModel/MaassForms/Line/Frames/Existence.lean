@@ -3,7 +3,6 @@ import GaussianModel.MaassForms.Line.ReducedFrames
 import GaussianModel.MaassForms.AdicConstants.Tensor
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace Maass.Line
 open GaussianFoundations Adic Filter Topology Polynomial Matrix Module
 variable {ℓ : ℕ} [Fact ℓ.Prime] {σ : Scale} {E : Type} [NontriviallyNormedField E] [IsUltrametricDist E] [CharZero E] (F : Quadratic ℓ E)

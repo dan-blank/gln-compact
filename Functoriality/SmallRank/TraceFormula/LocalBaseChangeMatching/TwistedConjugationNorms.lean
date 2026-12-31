@@ -1349,7 +1349,6 @@ open Matrix Filter NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
 open AutomorphicRepresentationsGL (GA)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Unit
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyComplex F] [Field L] [NumberField L] [Algebra F L] [IsGalois F L]

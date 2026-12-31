@@ -494,11 +494,9 @@ theorem genericEigenvalueElement_holds : SemistableCompatibility.T.GenericEigenv
 end
 end SemistableCompatibility.GenericElementExistence
 end
-section
 
 namespace SemistableCompatibility
 
 theorem genericEigenvalueElement_holds₂ (p : ℕ) [Fact p.Prime] : SemistableCompatibility.T.GenericEigenvalueElement p := SemistableCompatibility.GenericElementExistence.genericEigenvalueElement_holds
 
 end SemistableCompatibility
-end

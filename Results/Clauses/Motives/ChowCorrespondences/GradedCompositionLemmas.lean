@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.CorrespondenceRing.CompositionSteps
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.Theorems
 
-set_option autoImplicit false
 
 noncomputable section
 

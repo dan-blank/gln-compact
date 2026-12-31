@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.MassDefs
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.DistinguishedPolynomialComparison
 open Polynomial ArtinAllFields ArtinAllFields.EisensteinLadder

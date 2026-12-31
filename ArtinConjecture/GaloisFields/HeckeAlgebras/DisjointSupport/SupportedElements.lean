@@ -117,7 +117,6 @@ lemma comm_of {U : Subgroup (FiniteAdelicGL₁₁ D)} {ρ : Representation R U M
   exact (LinearMap.congr_fun e2 _).symm
 end fu
 
-section mask
 lemma adelicRestrictToPlaces_mul (C : RamanujanSelberg.Pl D.K → Prop) (a b : FiniteAdelicGL₁₁ D) :
     ArtinGaloisProofs.LocalLevelHeckeOperator.adelicRestrictToPlaces D C (a * b) = ArtinGaloisProofs.LocalLevelHeckeOperator.adelicRestrictToPlaces D C a * ArtinGaloisProofs.LocalLevelHeckeOperator.adelicRestrictToPlaces D C b :=
   ArtinGaloisProofs.LocalLevelHeckeOperator.adelicGroup_eq_of_localComponent_eq D fun w => by
@@ -225,6 +224,5 @@ lemma canon {G : Type} [Group G] (H : Subgroup G) (P : G → Prop) (Cs : Finset 
     apply rep_congr
     have := H.mul_mem (H.inv_mem (self_spec c hc).2) hxy
     simpa [mul_assoc] using this
-end mask
 
 end ArtinGaloisProofs.OperatorSupportExpansion

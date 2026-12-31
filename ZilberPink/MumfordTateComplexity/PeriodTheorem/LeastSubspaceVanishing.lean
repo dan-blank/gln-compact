@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.MumfordTateComplexity.PeriodStatements
 
-set_option autoImplicit false
 namespace MumfordTateComplexity
 
 private def coeffSpace {ι : Type} (r : ℕ) (f : Fin r → (ι → ℝ) → ℂ) (L : AddSubgroup (ι → ℤ))

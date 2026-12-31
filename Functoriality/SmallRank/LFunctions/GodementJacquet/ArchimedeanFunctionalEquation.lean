@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.DualConjugateTwis
 section
 open Matrix MvPolynomial MeasureTheory Complex
 open scoped Real NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.E1
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -158,7 +157,6 @@ end
 section
 open Matrix MvPolynomial MeasureTheory Complex
 open scoped Real NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetArchimedean
 open RankinSelbergTheory.E1

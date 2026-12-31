@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Cusps
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Groups
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Profinite
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Punctured
 open Function Forms.Rigidity

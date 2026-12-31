@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.AW.TowerWithFamilies ArtinGalois.A6 ArtinGalois.LabelledConfigurationBounds ArtinGalois.A9 ArtinGalois.HankelTransformContinuation
 
-set_option linter.unusedSectionVars false
 
 theorem exists_finset_mem_iff_len_le {P : Places} (hfin : ∀ Y : ℝ, {μ : P.P →₀ ℕ | (len μ : ℝ) ≤ Y}.Finite) (L : ℝ) :
     ∃ S : Finset (P.P →₀ ℕ), ∀ μ, μ ∈ S ↔ (len μ : ℝ) ≤ L :=

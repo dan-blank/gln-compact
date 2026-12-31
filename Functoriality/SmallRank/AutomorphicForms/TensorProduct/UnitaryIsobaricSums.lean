@@ -28,7 +28,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.SatakeForm
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicTensorProduct
@@ -144,7 +143,6 @@ theorem t1 (I : In) (F : Fl) (ts : T1s) (pn : PatchN) : T1 := by
 end AutomorphicTensorProduct
 end
 end
-section
 namespace AutomorphicTensorProduct
 theorem supercuspidalGlobalisation_holds₂ : SupercuspidalGlobalisation₂ := globalisation_bernstein_component SimpleTraceFormula.soft (SimpleTraceFormula.smoothedCuspFormsBounded_of_adelicGroupProperties SimpleTraceFormula.soft) (SimpleTraceFormula.cuspidalSpectrumComparison_of_adelicGroupProperties SimpleTraceFormula.soft (SimpleTraceFormula.smoothedCuspFormsBounded_of_adelicGroupProperties SimpleTraceFormula.soft)) SimpleTraceFormula.supercuspidalCoefficients_holds
 theorem own (C : Core) : TensorProductIngredients :=
@@ -160,4 +158,3 @@ theorem tensorCuspidalOfNoSelfTwist_of_core (C : Core) : TensorCuspidalOfNoSelfT
 theorem finalT1 (C : Core) : T1 := t1 C.gl fl (t1s C.gl (w2' C (own C)) (hilbertNinetyBaseFields_holds C (own C)) (tensor_product_spherical_at_finset C.gl) types (tensorCuspidalOfNoSelfTwist_of_core C)
   (strongMultiplicityOneNonunitary_holds C.gl) (TensorLocalData.exactOf C.gl segment_irreducible_product_holds (segment_global_statement_of_inputs C.gl)) (sameType_of C.gl) (archimedean_jpss_data_exists_arch_factor_unique C.gl)) (quadratic_descents_patch C.gl fl (strongMultiplicityOneNonunitary_holds C.gl))
 end AutomorphicTensorProduct
-end

@@ -2,7 +2,6 @@ import ZilberPink.Siegel.HeightBound.Orbits.SimpleRootCovering
 import ZilberPink.Siegel.HeightBound.Orbits.Relations
 import ZilberPink.Siegel.HeightBound.PunctureStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.I
 open Filter Topology Matrix MvPolynomial

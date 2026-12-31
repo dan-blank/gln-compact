@@ -1,6 +1,5 @@
 import Results.Clauses.Schemes.ProjectiveSpace.FirstOrderPoints
 
-set_option autoImplicit false
 
 noncomputable section
 

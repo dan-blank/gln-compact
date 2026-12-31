@@ -1,14 +1,12 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.TwistingSheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorPowerMonoidal
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_tensorPowSection_smul_monoidalV2
 
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry"
 
-set_option autoImplicit false
 
 open AlgebraicGeometry.Scheme.Modules in
 
@@ -23,7 +21,6 @@ theorem solution {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules} {U : X.Opens
     try rfl
 end S_AlgebraicGeometry_Scheme_Modules_tensorPowSection_smul_monoidalV2
 end FermatProofs
-end
 section
 
 universe u
@@ -35,10 +32,8 @@ theorem AlgebraicGeometry.Scheme.Modules.tensorPowSection_smul_monoidalV2
     AlgebraicGeometry.Scheme.Modules.tensorPowSection (g • s) n =
       g ^ n • AlgebraicGeometry.Scheme.Modules.tensorPowSection s n := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_tensorPowSection_smul_monoidalV2.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_linearMap_sections_tensorPow_twistObj_monoidalV2
 
-set_option autoImplicit false
 
 universe u
 
@@ -277,7 +272,6 @@ theorem solution
   main 𝔓 m
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_exists_linearMap_sections_tensorPow_twistObj_monoidalV2
 end FermatProofs
-end
 section
 
 universe u

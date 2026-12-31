@@ -2,7 +2,6 @@ import Results.AllFields.LawsOfLifts.Steps
 import Results.AllFields.LawsOfLifts.ContinuousClassFunctions
 import Results.AllFields.LawsOfLifts.SatakeElements
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix MulAction

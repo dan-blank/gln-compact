@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.Twi
 import ArtinConjecture.AllFieldsProofs.EveryField.StageFrame.ChainTwist
 import ArtinConjecture.AllFieldsProofs.EveryField.StageFrame.TwistedQuotient
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction
 open CategoryTheory _root_.ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ ArtinAllFields.Zeta ArtinAllFields.Zeta.FrameConstruction ArtinAllFieldsProofs.FineGroupModule ArtinAllFieldsProofs.StepFrameModP

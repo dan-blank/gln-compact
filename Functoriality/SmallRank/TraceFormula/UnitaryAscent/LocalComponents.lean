@@ -1,8 +1,5 @@
 import Functoriality.SmallRank.TraceFormula.EigenspaceSeparation.BlockTraces
 import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.AscentDescent
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open NumberField in
@@ -21,14 +18,11 @@ theorem loc : LocalComponentProperty := fun _ E _ _ _ n 𝔅 _ _ _ _ _ A Z _ _ =
       h3 ρ ρ' ((LocB.localComponent_units_iff_occurs Z M N w ρ).1 a) ((LocB.localComponent_units_iff_occurs Z M N w ρ').1 b)⟩
 end UnitaryBaseChange
 end
-end
 section
 open scoped Topology
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V cP Split)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace LocT

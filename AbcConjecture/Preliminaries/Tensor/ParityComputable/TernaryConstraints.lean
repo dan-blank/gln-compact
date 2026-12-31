@@ -27,7 +27,6 @@ public import Mathlib.Data.Real.Basic
 
 @[expose] public section
 
-set_option linter.unusedSectionVars false
 namespace Comp
 open Finset Classical
 open W (F)

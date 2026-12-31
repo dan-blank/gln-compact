@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Companions.LocalTorus
 import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.IdentityPrinciple
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option synthInstance.maxHeartbeats 100000
 noncomputable section
 open scoped Classical PowerSeries

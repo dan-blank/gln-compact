@@ -12,7 +12,6 @@ theorem clozel : ArtinGalois.ZZ.Clozel := ArtinSoluble.X.ClozelJ.Clozel_holds
 
 namespace ScalarProjection
 open Matrix
-set_option linter.unusedSectionVars false
 
 structure Fixes (O : Subring ℂ_[p]) (σ : ℂ_[p] ≃+* ℂ_[p]) : Prop where
   eq : ∀ o : O, σ o = o

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Defs
 import Functoriality.SmallRank.Statements.CMFields.QuadraticSteps
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.R
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory

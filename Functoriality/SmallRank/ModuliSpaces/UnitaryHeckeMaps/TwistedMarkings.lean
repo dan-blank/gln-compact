@@ -7,7 +7,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryUniformisation.ComponentActio
 section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace MarkingTwist
@@ -169,7 +168,6 @@ section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 open UnitaryShimuraModels (evalAt)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace MarkingTwist
@@ -261,7 +259,6 @@ section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
 open UnitaryShimuraModels (evalAt)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 open MarkingTwist in

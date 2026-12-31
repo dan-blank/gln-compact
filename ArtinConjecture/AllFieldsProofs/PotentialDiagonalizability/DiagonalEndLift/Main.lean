@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.DiagonalEndLif
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.DiagonalEndLift.TupleReduction
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Main02
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiagonalDatumLift
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

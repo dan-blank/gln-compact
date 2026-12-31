@@ -1413,7 +1413,6 @@ end SymPowerExclusions
 end CyclicBaseChange
 end
 end
-section
 namespace CyclicBaseChange
 
 theorem exclusive (h : SysEx) (b : Basic) : Exclusive := by
@@ -1423,4 +1422,3 @@ theorem exclusive (h : SysEx) (b : Basic) : Exclusive := by
   exact ⟨fun hdi => SymPowerExclusions.not_dihedral 𝒮 b h2 hd hall hdi, fun hbd => SymPowerExclusions.not_bounded 𝒮 b hd hall hbd⟩
 
 end CyclicBaseChange
-end

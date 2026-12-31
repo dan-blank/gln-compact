@@ -15,7 +15,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.BaseChangeCharacters
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence
@@ -104,7 +103,6 @@ theorem t3 (h : SupercuspidalCorrespondenceExists) (I : AutomorphicTensorProduct
 end LocalLanglandsCorrespondence
 end
 end
-section
 namespace LocalLanglandsCorrespondence.M
 open AutomorphicRepresentationsGL
 theorem rs : RecS := recS galA
@@ -130,4 +128,3 @@ theorem fin3 (C : AutomorphicTensorProduct.Core) (f : BaseChangeAndInduction.Inf
   have I := inp C f g
   ⟨M.t3' I (AutomorphicTensorProduct.finalT1 C), M.t3x_of_t1 I (AutomorphicTensorProduct.finalT1 C), M.et I, M.exX_holds I, M.bg I, M.vi I, M.af I, M.up I, exP, parameterRestrictionInduction_holds, M.rs, M.rt, M.ri⟩
 end LocalLanglandsCorrespondence
-end

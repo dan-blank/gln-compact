@@ -535,7 +535,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace CocartesianEtaleIntegrality

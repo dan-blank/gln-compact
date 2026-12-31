@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Complexes.EigenvectorBaseChange
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ThinOperatorCompressionProduct.ThinHeckeCommutation
 open CategoryTheory ArtinAllFields.EF.RankInduction₂

@@ -15,7 +15,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial Filter
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open AutomorphicTensorProduct (Isob cf WBC twI satI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.D.s
 

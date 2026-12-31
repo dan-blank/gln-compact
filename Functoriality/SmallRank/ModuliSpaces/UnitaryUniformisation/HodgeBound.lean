@@ -175,7 +175,6 @@ open _root_.UnitaryShimuraModels.AbS
 open MiddleDegreeVanishing
 open UnitarySimilitudeShimura.RingValuedSectionValues (evalAt_comp evalAt_spec evR)
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace CoverPointsLatticeBasis
@@ -300,7 +299,6 @@ open _root_.UnitaryShimuraModels.AbS
 open MiddleDegreeVanishing
 open UnitarySimilitudeShimura.RingValuedSectionValues (evR)
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 attribute [local instance] CoverPointsLatticeBasis.chartSectionsAlgebra₂

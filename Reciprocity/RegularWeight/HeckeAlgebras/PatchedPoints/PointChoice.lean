@@ -12,7 +12,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace NilpotentSideConditions
@@ -37,7 +36,6 @@ end Classicality
 
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -49,5 +47,4 @@ namespace InteriorCohomologyKernel
 theorem asm_holds : Asm := CuspidalLimitParts.asm_of CuspidalLimitParts.genericChoiceWithApproximation_holds CuspidalLimitParts.patchedPointOperatorValues_holds CuspidalLimitParts.cuspLimitOfLevelBound_holds
 end InteriorCohomologyKernel
 end Classicality
-end
 end

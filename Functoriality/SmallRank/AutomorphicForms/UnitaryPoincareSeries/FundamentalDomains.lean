@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.AbstractUnfolding
 section
 open MeasureTheory Filter Set
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer.AbstractUnfolding
@@ -130,8 +129,6 @@ end
 section
 open MeasureTheory Filter Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingAverage
 open SymplecticTransfer.AbstractUnfolding UnitaryConverseTheorem.FundamentalDomainUnfolding
@@ -361,8 +358,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingRepresentatives
 open SymplecticTransfer.AbstractUnfolding UnitaryConverseTheorem.FundamentalDomainUnfolding

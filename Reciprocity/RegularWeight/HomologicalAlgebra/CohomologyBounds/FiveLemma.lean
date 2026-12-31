@@ -137,8 +137,6 @@ section
 
 open ChangeOfWeight Classicality CategoryTheory
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace InducedComplexShortExact
@@ -242,8 +240,6 @@ section
 
 open ChangeOfWeight Classicality CategoryTheory
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace IdealDevissageExactness
@@ -504,7 +500,6 @@ end IntegralDuality
 
 end
 end
-section
 
 namespace IntegralDuality
 
@@ -516,7 +511,6 @@ theorem existsUnipotentQuotient_holds : Classicality.T.ExistsUnipotentQuotient :
 
 end IntegralDuality
 
-end
 section
 
 open ChangeOfWeight CategoryTheory Classicality NumberField
@@ -527,8 +521,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent u
 open ArithmeticGroupCohomology (GLa)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.LevelPartAtL
 section
@@ -605,8 +597,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂ siegel)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.QuotientSectionFunctors
 variable [Rank] {L : Fld} [NumberField L] [IsCMField L] {l : ℕ} [Fact l.Prime] {S : Finset (Pl L)} {Jt : AutomorphicCohomology.LocalLevelFamily L}

@@ -7,7 +7,6 @@ namespace PerfectRingCohomology
 namespace CechAcyclicModels
 noncomputable section
 variable {ι : Type} [LinearOrder ι]
-set_option linter.unusedSectionVars false
 abbrev Tuple₂ (ι : Type) (n : ℕ) := Fin (n + 1) → ι
 abbrev C (ι : Type) (n : ℕ) := Tuple₂ ι n →₀ ℤ
 abbrev im {n : ℕ} (s : Tuple₂ ι n) : Finset ι := Finset.univ.image s
@@ -100,7 +99,6 @@ namespace PerfectRingCohomology
 namespace CechAcyclicModels
 noncomputable section
 variable {ι : Type} [LinearOrder ι]
-set_option linter.unusedSectionVars false
 theorem bd_supp' (n : ℕ) (s : Tuple₂ ι (n + 1)) : bd n (single s 1) ∈ supported ℤ ℤ {t | im t ≤ im s} :=
   supported_mono (fun _ h => h.2) (bd_supp n s (fun _ _ => True) (fun _ _ _ _ => trivial) trivial)
 def mn {n : ℕ} (s : Tuple₂ ι n) : ι := Finset.univ.inf' Finset.univ_nonempty s
@@ -270,7 +268,6 @@ namespace PerfectRingCohomology
 namespace CechAcyclicModels
 noncomputable section
 variable {R : Type} [CommRing R] {ι : Type} [LinearOrder ι] (G : Finset ι ⥤ ModuleCat.{u} R)
-set_option linter.unusedSectionVars false
 theorem Gmm {S T U : Finset ι} (a : S ⟶ T) (b : T ⟶ U) (c : S ⟶ U) (y : G.obj S) :
     G.map b (G.map a y) = G.map c y := by
   rw [← ConcreteCategory.comp_apply, ← G.map_comp, Subsingleton.elim (a ≫ b) c]
@@ -342,7 +339,6 @@ namespace PerfectRingCohomology
 namespace CechAcyclicModels
 noncomputable section
 variable {R : Type} [CommRing R] {ι : Type} [LinearOrder ι] (G : Finset ι ⥤ ModuleCat.{u} R)
-set_option linter.unusedSectionVars false
 abbrev AllTuples : ∀ n, Tuple₂ ι n → Prop := fun _ _ => True
 abbrev StrictMonoTuples₂ : ∀ n, Tuple₂ ι n → Prop := fun _ s => StrictMono s
 def cs (n : ℕ) (y : (orderedCech G).X n) : (unorderedCech G).X n := dual G AllTuples StrictMonoTuples₂ (cc n) y

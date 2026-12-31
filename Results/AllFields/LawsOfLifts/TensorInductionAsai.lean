@@ -2,7 +2,6 @@ import Results.AllFields.LawsOfLifts.TwistSatake
 import Results.Clauses.GaloisRepresentations.LGroup.Representations
 import Functoriality.SmallRank.LFunctions.Asai.Statement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

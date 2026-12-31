@@ -68,8 +68,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open NormFunctor (TaylorWilesLevelData LvJ IxS TwOf placesOverSplitPrimes IsHeckeEigenvalueOfRep)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace NormFunctor.HeckePointExtension
@@ -163,8 +161,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open NormFunctor (TaylorWilesLevelData LvJ IxS TwOf placesOverSplitPrimes IsHeckeEigenvalueOfRep)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace NormFunctor.TwistRenameValues
@@ -257,7 +253,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open NormFunctor (IsHeckeEigenvalueOfRep)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting

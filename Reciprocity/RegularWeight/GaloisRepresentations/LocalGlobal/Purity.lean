@@ -5,7 +5,6 @@ open scoped NumberField Classical Polynomial
 open Polynomial
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.FullCompatibilityAwayFromP
 

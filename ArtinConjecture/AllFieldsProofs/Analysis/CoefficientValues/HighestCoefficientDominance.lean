@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.CriticalModule.Overconverge
 import ArtinConjecture.AllFields.EveryField.Analysis.Measure.Rules
 import ArtinConjecture.AllFields.EveryField.Analysis.BoundaryVector.Fubini
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.AnalyticCoefficientValues.DominantUnitDifference

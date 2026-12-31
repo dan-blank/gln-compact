@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.DegreeTransferCentralNorm
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Polynomial
 noncomputable section

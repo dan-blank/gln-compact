@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.PatchedFunctors.StageFunctors
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Patching
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiscComplexOpenFace
 open CategoryTheory Limits ArtinAllFields.EF.Sh

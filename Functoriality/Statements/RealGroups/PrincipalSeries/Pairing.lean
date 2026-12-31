@@ -7,9 +7,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.Duality
 section
 open Matrix MeasureTheory Complex
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.HermitianDualPairing
 open SymplecticTransfer (rt)
@@ -103,9 +100,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.HermitianDualPairing
 open SymplecticTransfer (rt)
@@ -274,9 +268,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.HermitianDualPairing
 open SymplecticTransfer (rt)

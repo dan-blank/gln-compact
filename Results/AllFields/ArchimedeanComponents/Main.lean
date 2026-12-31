@@ -11,7 +11,6 @@ import Results.AllFields.ArchimedeanComponents.DiagonalCoefficient
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 import Functoriality.SmallRank.Assembly.CuspForms.DefinitionComparison
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Infinity
 

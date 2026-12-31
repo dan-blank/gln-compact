@@ -1,8 +1,6 @@
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import Mathlib.LinearAlgebra.Quotient.Basic
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 open Matrix
 namespace ArtinGaloisProofs.FiniteLevelHomotopy

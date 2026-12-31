@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.VertexExtension
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.VertexWeights
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.MultiplierComposition
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts

@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Iwasawa.Free
 import AnabelianGeometry.CoveringTowers.Iwasawa.Integral
 import AnabelianGeometry.CoveringTowers.Iwasawa.Local
 
-set_option autoImplicit false
 
 noncomputable section
 

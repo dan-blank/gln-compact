@@ -51,7 +51,6 @@ namespace IsRat
 variable {y : A.M.F} {R B : ℝ}
 theorem mono (h : IsRat d y R B) {R' B' : ℝ} (hR : R ≤ R') (hB : B ≤ B') : IsRat d y R' B' :=
   ⟨h.fin, h.mean, h.range.mono hR, h.ht.trans hB⟩
-set_option linter.unusedVariables false
 theorem zero (hA : HeightLaws d C) : IsRat d 0 0 0 :=
   ⟨.zero, Fil.mean_zero, ⟨Fil.const_step_of_le (by simp), fun _ => Fil.const_step_of_lt⟩, d.D_zero.le⟩
 theorem g (hA : HeightLaws d C) (h : IsRat d y R B) (g : Ren) : IsRat d (g • y) R B :=
@@ -86,7 +85,6 @@ theorem round (hA : HeightLaws d C) (h : IsRat d y R B) {δ R' : ℝ} (hδ : 0 <
     exact (step a).trans (h.range.2 _ (by linarith))
   · exact (D_addConst _ _).trans_le (hD.trans h.ht)
 end IsRat
-set_option linter.unusedVariables false in
 theorem D_mesh (hA : HeightLaws d C) {z : A.M.F} (h : A.Fin' z) {ϑ : ℝ} (hϑ : 0 < ϑ) {r : ℕ} (hz : OnMesh z ϑ (r * ϑ)) :
     (∀ a, A.Fin' (Fil.ind (z.step a))) ∧
     ϑ * ∑ v : Fin (2 * r), d.D (Fil.ind (z.step (((v : ℕ) + 1 - r) * ϑ))) = d.D z := by

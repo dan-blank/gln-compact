@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.GreenbergWiles.Cocy
 import ArtinConjecture.SolubleLayers.SelmerGroups.GlobalDuality.PrincipalIdealTheorem
 namespace ArtinSoluble.PoitouTate₃.GreenbergWiles₃.Glob
 open Function
-set_option linter.unusedSectionVars false
 variable {Γ Δ ι X Y W M N Q M' N' Q' A : Type} [Group Γ] [Group Δ] [AddCommGroup M] [AddCommGroup N] [AddCommGroup Q]
   [AddCommGroup M'] [AddCommGroup N'] [AddCommGroup Q'] [AddCommGroup A] {p d n : ℕ} [Fact p.Prime] [Fintype ι]
   {𝓕 : Filter Γ} {D : ι → Subgroup Γ} {ρ : Γ → M →+ M} {σ : Γ → N →+ N} {τ : Γ → Q →+ Q} {ρ' : Γ → M' →+ M'}

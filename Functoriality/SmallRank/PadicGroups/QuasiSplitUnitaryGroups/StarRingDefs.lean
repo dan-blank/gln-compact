@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.UnitaryGro
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.DoubleCosetCount
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)

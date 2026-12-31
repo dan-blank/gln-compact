@@ -298,7 +298,6 @@ end
 section
 open scoped Classical
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeOperatorPowers
@@ -406,7 +405,6 @@ section
 open scoped Classical
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeOperatorPowers

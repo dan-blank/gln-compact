@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.CongruenceRelation.Main
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalClassFieldTheory
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal ArtinAllFieldsProofs.CrystallinePath
 namespace ArtinAllFieldsProofs.RepresentationRootsUnique

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.OrbitInertia
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Orbit.Twist

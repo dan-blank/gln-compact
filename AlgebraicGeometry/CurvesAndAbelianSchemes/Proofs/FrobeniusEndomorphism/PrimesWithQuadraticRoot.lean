@@ -9,7 +9,6 @@ import Mathlib.Tactic.Positivity
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_FrobeniusEndo_exists_prime_gt_and_quadratic_root
 
-set_option autoImplicit false
 
 namespace FrobeniusEndo
 

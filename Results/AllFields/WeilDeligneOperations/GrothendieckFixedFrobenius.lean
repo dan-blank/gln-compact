@@ -1,7 +1,6 @@
 import Results.AllFields.WeilDeligneOperations.LieComposite
 import Results.Clauses.AutomorphicForms.Functoriality.WeilDeligneOperations
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix Kronecker

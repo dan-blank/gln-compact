@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.StandardFlag
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.RelationCalculus
 import Reciprocity.RegularWeight.ModuliSpaces.Correspondences.PointTransport
 import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjections
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false

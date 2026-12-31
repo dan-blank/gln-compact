@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LieTheory.KoszulComplexModel.Defs
 import ArtinConjecture.AllFieldsProofs.RepresentationTheory.AlgebraicRepresentations.TensorProductIrreducible
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical Matrix
 open NumberField ArtinAllFieldsProofs.P3_11 ArtinAllFieldsProofs.P3_11.KosG

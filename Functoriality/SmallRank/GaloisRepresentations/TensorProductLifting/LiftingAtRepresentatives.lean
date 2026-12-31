@@ -9,7 +9,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Patching.MinimalLifting
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing
-set_option linter.unusedSectionVars false
 
 namespace PolarisedDeformation
 open th3

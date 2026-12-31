@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.AdmissibleTransla
 import ArtinConjecture.GaloisFields.Statements.RelativeTraceFormula.SystemExistence
 import ArtinConjecture.GaloisFields.LFunctions.SatakePowerSums.Main
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

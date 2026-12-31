@@ -5,8 +5,6 @@ import Mathlib
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace RelativeFrobeniusEtaleIso
 theorem spec_cancel {K : Type} [Field K] (ψ : CommRingCat.of K ⟶ CommRingCat.of K) {X : SmallScheme₂}
@@ -107,8 +105,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace FrobeniusArrowDerived
 variable {Λ : Type} [CommRing Λ] {X : SmallScheme₂} (Fr : X ⟶ X) (β : pb Λ (𝟙 X) ⟶ pb Λ Fr) [IsIso β]
@@ -154,8 +150,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace FrobeniusNatTransEtale
 open RelativeFrobeniusEtaleIso FrobeniusArrowDerived
@@ -184,8 +178,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing Opposite
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace RelativePullbackConjugate
 variable {X Y : SmallScheme₂} (g : Y ⟶ X) (FX : X ⟶ X) (FY : Y ⟶ Y) (G : Y ⟶ X) (hX : g ≫ FX = G) (hY : FY ≫ g = G)
@@ -256,8 +248,6 @@ open CategoryTheory Limits
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace DerivedCompNaturality
 open EtaleCohomologyTheory
@@ -312,8 +302,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing Opposite
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace DerivedPullbackIdentity
 open RelativePullbackConjugate DerivedCompNaturality
@@ -354,8 +342,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing Opposite
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace FrobeniusArrowComposition
 open FrobeniusArrowDerived DerivedPullbackIdentity

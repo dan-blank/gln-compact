@@ -10,7 +10,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
   [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] {H0 : Subgroup (padicInertiaSubgroup p)} {ρ : H0 →* MulAut F} {V : Subgroup F}
-set_option linter.unusedSectionVars false
 
 variable (ρ) in
 def FunctionalHasOrder (L : (V → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p]) (a b : ℕ) : Prop := ∀ n : ℕ, ∃ C : ℝ, ∀ k : ℕ,

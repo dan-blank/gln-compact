@@ -7,7 +7,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.TorsionSheavesShort.Loca
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.TorsionSheavesShort.LocalComparison.ChartsAbsorbPoles
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Far.Steady
 open Finset Filter Grand.Limit

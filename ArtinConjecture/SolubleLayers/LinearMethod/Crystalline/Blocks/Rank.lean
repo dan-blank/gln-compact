@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Sections
 import ArtinConjecture.SolubleLayers.Algebra.Presentations.Demushkin
 open Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.CrystallineBlocks
 open Blk Chars
 

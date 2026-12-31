@@ -11,7 +11,6 @@ theorem nonneg_iff_quotient_nonneg_of_div_rem {q x ε a : ℤ} (l : 0 ≤ ε) (u
   rintro rfl
   exact ⟨fun h => by by_contra! n; nlinarith, fun h => by nlinarith⟩
 variable {p : ℕ} [Fact p.Prime] {X : ClosedCurveField p} {Q : Type} [Group Q] [TopologicalSpace Q] {A : Cu X Q}
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

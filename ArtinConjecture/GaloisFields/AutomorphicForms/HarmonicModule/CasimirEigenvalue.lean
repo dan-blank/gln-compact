@@ -6,8 +6,6 @@ open scoped NumberField Matrix Topology Classical Kronecker Matrix.Norms.Operato
 open NumberField MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.WignerCasimirEigenvalue
 open ArtinGalois.ArchimedeanStandardDatum

@@ -431,7 +431,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality.HeckeEigenvalueField
 open Classicality.ScalarMatrixEigenvalues Classicality.UltrafilterThetaScalars Classicality.UltrafilterThetaConstancy Classicality.UnramifiedTwistCharacter Classicality.IntegralCharacterApproximation Classicality.TwistedRepFiniteCoefficients Classicality.FrobeniusSeparation Classicality.ConstantSequenceLimit Classicality.HeckeValueConvergence
@@ -519,7 +518,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality.TwistedConditionAtEll
 open Classicality.ScalarMatrixEigenvalues Classicality.UltrafilterThetaScalars Classicality.UltrafilterThetaConstancy
@@ -548,8 +546,6 @@ open ArithmeticGroupCohomology (GLa localToAdelicGL localComponentGL rationalToA
 open AutomorphyLiftingStatement (Ql Ol)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.TwistCongruence
 open NonPolarizableAndCovers.LocalComponentValuation

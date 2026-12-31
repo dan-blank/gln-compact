@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.LanglandsLifts.Steps
 import Reciprocity.LocalLanglands.Induction.Burnside
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Statement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix

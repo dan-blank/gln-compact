@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.CharacterSpaces.AdicCompletion
 import ArtinConjecture.AllFields.PatchedComplexes.Measures.LinearForms
 import ArtinConjecture.AllFields.PatchedComplexes.Measures.Support
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Pat.RankOne₂
 open ArtinSoluble IsLocalRing
 variable {p q r : ℕ} {A B G U : Type} [CommRing A] [CommRing B] [CommGroup G] [CommGroup U]

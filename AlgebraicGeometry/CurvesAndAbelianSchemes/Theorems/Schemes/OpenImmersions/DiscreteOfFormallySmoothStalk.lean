@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OpenImmersions.OfStalkIsomorphism
-section
 namespace FermatProofs.S_IsDiscreteValuationRing_bijective_algebraMap_of_flat_of_isLocalHom_of_isFractionRing
 
-set_option autoImplicit false
 
 open IsLocalRing
 
@@ -77,10 +75,8 @@ theorem solution
       _ = x := by rw [this, one_mul]
 end S_IsDiscreteValuationRing_bijective_algebraMap_of_flat_of_isLocalHom_of_isFractionRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open IsLocalRing
 
@@ -94,10 +90,8 @@ theorem IsDiscreteValuationRing.bijective_algebraMap_of_flat_of_isLocalHom_of_is
     (π : O') (hπ0 : π ≠ 0) (hπ : (Ideal.span {π}).IsPrime) :
     Function.Bijective (algebraMap O' O) := by p2m_exact_reverting @_root_.FermatProofs.S_IsDiscreteValuationRing_bijective_algebraMap_of_flat_of_isLocalHom_of_isFractionRing.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isOpenImmersion_of_formallySmooth_stalk_of_isFractionRing_of_isDiscreteValuationRing
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -221,10 +215,8 @@ theorem solution
   OpenImmersionNearDVR.main v x π hπ0 hπ hfrac hfs
 end S_AlgebraicGeometry_exists_isOpenImmersion_of_formallySmooth_stalk_of_isFractionRing_of_isDiscreteValuationRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 

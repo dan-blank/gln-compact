@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.CoefficientDefs
 import ArtinConjecture.AllFields.EveryField.BlockStep.LawsDefs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Patching
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FiniteSlopeHomology
 open CategoryTheory ArtinAllFields.CyclicPatchedModules ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ IsLocalRing HomologicalComplex

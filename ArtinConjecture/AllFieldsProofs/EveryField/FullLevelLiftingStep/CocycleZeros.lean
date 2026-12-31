@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.LocalOrth
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.ConjugationActionTrivial
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.ResidualTriviality
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.OrderLiftingStep

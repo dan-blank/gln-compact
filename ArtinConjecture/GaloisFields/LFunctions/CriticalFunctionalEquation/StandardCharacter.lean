@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.BoundedParameters.Norm
 import ArtinConjecture.GaloisFields.LFunctions.FactorComparison.FamilyFactors
 import Mathlib
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain HeightOneSpectrum Filter Topology WithZero
 open scoped Classical

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Statements
 import AnabelianGeometry.ReciprocityLaw.Layers.Basic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois
 open Matrix

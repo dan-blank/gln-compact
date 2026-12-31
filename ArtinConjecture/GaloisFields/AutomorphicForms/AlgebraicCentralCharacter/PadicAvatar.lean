@@ -14,7 +14,6 @@ open NumberField IsDedekindDomain Filter
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SumAlgebraicCentralCharacter
 

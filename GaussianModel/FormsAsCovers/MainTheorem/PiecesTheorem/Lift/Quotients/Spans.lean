@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Quotients.Conv
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Interior.Main
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

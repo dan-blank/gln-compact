@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.GeometricStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tate
 open AnabelianReciprocityLaw AnabelianReciprocityLaw.DeRham

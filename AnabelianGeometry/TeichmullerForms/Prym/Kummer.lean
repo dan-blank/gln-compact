@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Multiplication
 import AnabelianGeometry.TeichmullerForms.Prym.Values
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

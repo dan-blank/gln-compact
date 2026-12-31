@@ -10,7 +10,6 @@ namespace TowerAutomorphismLift
 open B HR AffineCurveCorrespondences ConstantCompositumTower CompositumOrbitFinite Polynomial
 open scoped Pointwise
 
-set_option linter.unusedSectionVars false
 
 variable {K : Type} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
 
@@ -57,7 +56,6 @@ namespace TowerAutomorphismLift
 
 open B HR AffineCurveCorrespondences ConstantCompositumTower CompositumOrbitFinite Polynomial
 
-set_option linter.unusedSectionVars false
 
 variable {K : Type} [Field K] {p : ℕ} [hp : Fact p.Prime] [CharP K p]
 

@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.GaloisAction.TransformationLaw
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.PS
 open Matrix Complex SiegelZilberPink SiegelZilberPink.ThetaGaloisAction

@@ -11,8 +11,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.DegreeNormPower
 import Functoriality.SmallRank.ModuliSpaces.PELDatum.AdelicIdempotents
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
 noncomputable section
@@ -309,7 +307,6 @@ theorem up_inj (φ : N →ₗ[R] M) (hφ : Function.Injective φ) (y : PP L hc (
 end Crystallinity.NeronModelTangent
 end
 end
-section
 noncomputable section
 namespace Crystallinity.TorsionNonDivisibility
 section top
@@ -392,11 +389,9 @@ theorem fin_alg {R : Subring W} {A P E y h r t₀ r₀ : W} (C J : ℕ) (hA : A 
 end top
 end Crystallinity.TorsionNonDivisibility
 end
-end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.TorsionNonDivisibility
 open UnitaryShimuraModels UnitarySimilitudeShimura UnitaryShimuraModels.PELDatumExistence UnitaryShimuraModels.PELDatumLattice UnitaryShimuraModels.PELDivisionPlaceModule
@@ -560,7 +555,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.TorsionNonDivisibility
 open UnitaryShimuraModels UnitarySimilitudeShimura UnitaryShimuraModels.PELDatumExistence UnitaryShimuraModels.PELDatumLattice UnitaryShimuraModels.PELDivisionPlaceModule
@@ -740,7 +734,6 @@ end
 end Crystallinity
 end
 end
-section
 noncomputable section
 namespace Crystallinity
 open UnitaryShimuraModels
@@ -841,11 +834,8 @@ theorem etaleIsogeny_auxiliary_statement : Kol := fun M Γ _ _ _ l d H hl hd hca
 
 end Crystallinity
 end
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 noncomputable section
 namespace Crystallinity
@@ -1070,8 +1060,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace Crystallinity.TorsionNonDivisibility
 open UnitaryShimuraModels UnitarySimilitudeShimura UnitaryShimuraModels.PELDatumExistence UnitaryShimuraModels.PELDatumLattice UnitaryShimuraModels.PELDivisionPlaceModule

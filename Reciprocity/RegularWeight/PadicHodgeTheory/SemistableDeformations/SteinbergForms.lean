@@ -13,7 +13,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.T
 def StPt : Prop := AllK fun k _ _ => ∀ w : Pl k, IsLargeCMField k 2 → cP w ≠ w → ∃ m₀ : ℕ, ∀ m : ℕ, m₀ ≤ m →
@@ -140,7 +139,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.T
 def IwahoriCuspFormGaloisRep : Prop := AllL fun k _ _ p _ ι => ∀ (n : ℕ) (P : Cusp k (Fin (n + 1))) a (r : Rep (n + 1) (Ol p)) (w : Pl k)

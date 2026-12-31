@@ -3,7 +3,6 @@ import ZilberPink.SiegelEffective.OptimalSubvarieties.FormalTheorem
 import ZilberPink.SiegelEffective.OptimalSubvarieties.FieldsOfDefinition
 import ZilberPink.SiegelEffective.OptimalSubvarieties.Constants
 
-set_option autoImplicit false
 namespace SiegelEffective
 open SiegelZilberPinkAssembly
 

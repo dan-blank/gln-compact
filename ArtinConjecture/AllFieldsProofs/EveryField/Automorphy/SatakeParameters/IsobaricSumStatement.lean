@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.SatakeParameters.Ca
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.SatakeParameters.FrobeniusStatement
 import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.SatakeParameters.ElementarySymmetricStatement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EfAuto
 open NumberField

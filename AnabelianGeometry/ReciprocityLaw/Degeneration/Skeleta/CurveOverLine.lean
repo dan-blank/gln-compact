@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Degeneration.Skeleta.CurveGroups
 import AnabelianGeometry.ReciprocityLaw.Layers.Places
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlaceFields
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Curve

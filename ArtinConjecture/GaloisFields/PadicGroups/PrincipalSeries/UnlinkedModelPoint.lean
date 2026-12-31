@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.PrincipalSeries.IrreducibleMonod
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 open Matrix Filter Topology
 open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo)

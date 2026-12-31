@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
 
-set_option autoImplicit false
 
 open TensorProduct
 
@@ -332,10 +330,8 @@ theorem solution
   exact hcompatk c
 end S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -360,10 +356,8 @@ theorem AlgebraicGeometry.exists_ringEquiv_stalk_pullback_localization_tensorPro
             ((pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap A k)))).appTop ((Scheme.ΓSpecIso (CommRingCat.of k)).inv c))) =
           algebraMap ((X.presheaf.stalk z) ⊗[A] k) (Localization.AtPrime 𝔮) (1 ⊗ₜ[A] c)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_of_germ_snd.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_stalk
 
-set_option autoImplicit false
 
 universe u
 
@@ -764,10 +758,8 @@ theorem solution
   exact StalkPullbackTensorProduct.main z f U hU (StalkPullbackTensorProduct.isoSpec_hom_algU z U hU) p halgZ halgX hpU (fun r => rfl)
 end S_AlgebraicGeometry_exists_ringEquiv_stalk_pullback_localization_tensorProduct_stalk_stalk
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 

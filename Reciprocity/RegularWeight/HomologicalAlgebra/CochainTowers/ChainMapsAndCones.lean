@@ -305,8 +305,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace InvariantNormInclusion
@@ -385,8 +383,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace InclusionNormRelations
@@ -454,8 +450,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace NormTransferAssembly
@@ -543,7 +537,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IdealPowerExactSequence
@@ -578,7 +571,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BoundsForIdealPowers

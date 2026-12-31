@@ -1,12 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections
 
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections.AlgebraicGeometry"
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
@@ -95,7 +93,6 @@ theorem solution {X : AlgebraicGeometry.Scheme.{u}} {L L' M M' : X.Modules} (φ 
   TensorHomSections.tensorHom_app_tensorSections φ ψ s t
 end S_AlgebraicGeometry_Scheme_Modules_tensorHom_app_tensorSections
 end FermatProofs
-end
 section
 
 universe u

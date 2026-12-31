@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Forms.DeRhamStatement
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Abelian
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

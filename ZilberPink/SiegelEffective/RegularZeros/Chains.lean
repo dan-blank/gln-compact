@@ -4,7 +4,6 @@ import ZilberPink.SiegelEffective.RegularZeros.RowElimination
 import ZilberPink.ModularCurvesEffective.Khovanskii.ModularCount
 import ZilberPink.Khovanskii.Main
 
-set_option autoImplicit false
 
 namespace SiegelEffective.AV
 

@@ -4,8 +4,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedTruncation.AbstractCountingBo
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 open NumberField Matrix Module MeasureTheory Set
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C
 namespace Cl

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Parabolic.Defs
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.FibreSystem
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Degree.Devissage
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

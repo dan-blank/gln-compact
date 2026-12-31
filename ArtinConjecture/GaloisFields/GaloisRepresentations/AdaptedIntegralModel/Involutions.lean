@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.T
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.SignConjugation
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.SymmetricDiagonalization
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Matrix
 open ArtinGalois.Lift
 noncomputable section

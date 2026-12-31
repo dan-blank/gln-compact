@@ -1,7 +1,6 @@
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.CohomologyStatements
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.TateTwistDefs
 
-set_option autoImplicit false
 
 noncomputable section
 

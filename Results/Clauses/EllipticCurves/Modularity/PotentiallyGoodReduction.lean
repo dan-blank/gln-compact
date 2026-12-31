@@ -6,7 +6,6 @@ import Functoriality.SmallRank.EllipticCurves.TateModule.Main
 import Reciprocity.FontaineMazur.EllipticCurves.SatoTate.IntegralJInvariant
 import Reciprocity.FontaineMazur.Automorphy.CMFields.FinitePlaces.AwayFromEll
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix FontaineMazurTheory.Automorphy.CMFields
 

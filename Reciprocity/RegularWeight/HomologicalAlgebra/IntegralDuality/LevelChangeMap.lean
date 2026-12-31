@@ -14,7 +14,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientRepresentation coefficientModule)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ShapiroCoefficientMap
 section grp
@@ -102,7 +101,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Fn transl)
 open AutomorphicCohomology (coefficientRepresentation coefficientModule)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ShapiroCoefficientIso
 open IntegralDuality.ShapiroCoefficientMap
@@ -207,14 +205,11 @@ def cohIso (j : ℕ) : AutomorphicCohomology.coefficientCohomology a ρ ι j ≃
 end IntegralDuality.ShapiroCoefficientIso
 end
 end
-section
 namespace IntegralDuality
 theorem shP : ShP := by
   intro Λ T Γ 𝒢 N _ _ _ _ _ _ _ ι L L' Γ' e a a' ρ ρ' hS hW hχ hρ hop j
   exact ⟨ShapiroCoefficientIso.cohIso hS hχ hρ hop hW j⟩
 end IntegralDuality
-end
-section
 noncomputable section
 namespace IntegralDuality
 theorem tripleLongExactSequence_holds : TripleLongExactSequence := tripleLongExactSequence_of_elem elem
@@ -233,9 +228,6 @@ theorem intN2 : InteriorConnectingNaturality := intN2_of elem coefficientLongExa
 theorem bdK : BdK := bdK_of elem tripleLongExactSequence_holds relativeLongExactSequence_holds strataRestrictionInjective_holds stratumRestrictionSurjective_holds cmp mapLaw
 end IntegralDuality
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CochainMapFunctoriality
 open CategoryTheory MonoidalCategory
@@ -371,5 +363,4 @@ theorem cm_id (hL : MapLaw) (𝒮 : InvariantDownwardFamily Γ Y) (M : Rep.{0} k
     coefMap InvariantDownwardFamily.all 𝒮 (𝟙 M) q x = x :=
   hL.1 Γ (Γ × Y) k InvariantDownwardFamily.all.fr 𝒮.fr M (Mor.ofLe (fun _ h => h) fun _ _ h => h).fr (𝟙 M) q x (fun _ => rfl) (fun _ => rfl)
 end IntegralDuality.CochainMapFunctoriality
-end
 end

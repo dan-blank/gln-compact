@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Divi
 import Mathlib.Algebra.Ring.Action.End
 import Mathlib.LinearAlgebra.Dimension.Finrank
 
-set_option autoImplicit false
 
 noncomputable section
 

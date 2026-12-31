@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.SiegelEffective.RegularZeros.AveragedCount
 
-set_option autoImplicit false
 
 namespace SiegelEffective.AV
 

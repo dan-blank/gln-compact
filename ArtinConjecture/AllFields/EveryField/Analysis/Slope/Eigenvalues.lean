@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Multiplicities.Semi
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Weights.Nakayama
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.An.SmallSlope
 open CategoryTheory HomologicalComplex CochainComplex Sh RankInduction₂.InductionComplexes _root_.ArtinAllFields.Cx

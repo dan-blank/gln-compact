@@ -4,7 +4,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.Resolution
 import Results.Clauses.Schemes.Modifications.OpenInSmoothProjective
 import AlgebraicGeometry.Resolution.Principalization.MarkedOrderReduction.PullbackCompare
 
-set_option autoImplicit false
 
 noncomputable section
 

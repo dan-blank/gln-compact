@@ -2,7 +2,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.StandardAdditiveCharact
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.LocalReciprocity
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain NumberField WithZero WeilDeligneTheory.F
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.A
 section

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.SatakeForm.UnramifiedRestriction
 import Functoriality.SmallRank.AutomorphicForms.FieldTransport.RamificationResidueDegree
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AdmissibleField.In (IndFin ResFin)

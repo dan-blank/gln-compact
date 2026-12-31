@@ -1,7 +1,6 @@
 import Results.AllFields.MaassForms.SmoothLift
 import Results.AllFields.RestrictedTensorProducts.LocalGroups
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open NumberField.mixedEmbedding (normAtPlace mixedSpaceOfRealSpace)

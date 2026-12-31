@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.Lagrangians.MixedModel
 import ForMathlib.Compatibility.Lemmas
 import ArtinConjecture.SolubleLayers.Lagrangians.OrthogonalSums
 import ArtinConjecture.SolubleLayers.Lagrangians.Cocycle
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.T.Weil
 open Finset Module

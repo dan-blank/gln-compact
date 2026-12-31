@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.Adeles.UnitaryGroup.Rank
 section
 open Polynomial TensorProduct
 open scoped Classical
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel.IwahoriLevelModel₂.MonogenicCotangentSpace
 variable {R : Type} [CommRing R] (f : R[X]) (h0 : f.eval 0 = 0)
@@ -172,7 +171,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.style.haveILetI false
 noncomputable section
 namespace IwahoriModel.IwahoriLevelModel₂.ZeroSectionValuation
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
@@ -217,7 +215,6 @@ end IwahoriModel.IwahoriLevelModel₂.ZeroSectionValuation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -319,7 +316,6 @@ end IwahoriModel.ZeroSectionBaseChange
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -522,8 +518,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix IsLocalRing
@@ -574,8 +568,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
@@ -675,8 +667,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix

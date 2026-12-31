@@ -2,11 +2,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.RingTheory.Noetherian.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Modules.FiniteOfExact
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.ConnectingHom
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_left
 
-set_option linter.unusedSectionVars false
-set_option autoImplicit false
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_left.AlgebraicGeometry CategoryTheory"
 
@@ -65,7 +62,6 @@ theorem solution {R : Type u} [CommRing R] [IsNoetherianRing R] {V : Scheme.{u}}
       exact Module.Finite.of_ker_le_range_of_isNoetherianRing (δ j) (S.inc.HSuccMap K (j + 1)) (hS j)
 end S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_affSES_left
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry

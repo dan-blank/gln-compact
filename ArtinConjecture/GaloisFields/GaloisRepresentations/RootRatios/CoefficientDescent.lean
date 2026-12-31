@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.RootRatios.FrameComparison
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Basic
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open ArtinSoluble ArtinSoluble.R ArtinGalois.ReciprocityTheoremAssembly IsLocalRing Polynomial
 open scoped Classical
 noncomputable section

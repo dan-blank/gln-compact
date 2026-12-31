@@ -2,7 +2,6 @@ import Results.AllFields.Constituents.Coarsening
 import Results.AllFields.NonSemisimple.Steps
 import Functoriality.Statements.PadicGroups.Segments.SubquotientDuals
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal

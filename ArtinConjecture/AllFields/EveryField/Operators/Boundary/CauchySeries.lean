@@ -6,7 +6,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Stage
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Theta.Cauchy
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Kunneth.BoundaryKatz
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.Op.BoundaryOperators
 open Filter Finset Ch _root_.ArtinAllFields.Cx

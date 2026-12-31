@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_forall_eq_zero_and_mem_range_of_isWeaklyRegular_complex
 
-set_option autoImplicit false
 
 universe u v
 
@@ -183,10 +181,8 @@ theorem solution
     hreg (fun _ => htors0) (fun j _ => htors j)
 end S_Module_forall_eq_zero_and_mem_range_of_isWeaklyRegular_complex
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -203,10 +199,8 @@ theorem Module.forall_eq_zero_and_mem_range_of_isWeaklyRegular_complex
     (0 < rs.length → ∀ z : K 0, δ 0 z = 0 → z = 0) ∧
       ∀ i : ℕ, i + 1 < rs.length → ∀ z : K (i + 1), δ (i + 1) z = 0 → z ∈ LinearMap.range (δ i) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_forall_eq_zero_and_mem_range_of_isWeaklyRegular_complex.solution
 end
-section
 namespace FermatProofs.S_Module_exists_surjective_linearMap_ext_of_exact_of_free
 
-set_option autoImplicit false
 
 universe u
 
@@ -681,10 +675,8 @@ theorem solution
         (by omega) φ
 end S_Module_exists_surjective_linearMap_ext_of_exact_of_free
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -706,11 +698,8 @@ theorem Module.exists_surjective_linearMap_ext_of_exact_of_free
         Function.Surjective π ∧
           ∀ φ, π φ = 0 ↔ ∃ ψ : K (i + 2) →ₗ[R] M, (φ : K (i + 1) →ₗ[R] M) = ψ ∘ₗ δ (i + 1) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_exists_surjective_linearMap_ext_of_exact_of_free.solution
 end
-section
 namespace FermatProofs.S_Module_subsingleton_ext_and_length_ext_eq_length_of_isWeaklyRegular_of_ofList_eq_maximalIdeal
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 universe u
 
@@ -1053,10 +1042,8 @@ theorem solution
   good_of_isFiniteLength rs hreg hmax N (isFiniteLength_of_tors N htors)
 end S_Module_subsingleton_ext_and_length_ext_eq_length_of_isWeaklyRegular_of_ofList_eq_maximalIdeal
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -1071,10 +1058,8 @@ theorem Module.subsingleton_ext_and_length_ext_eq_length_of_isWeaklyRegular_of_o
     (∀ i : ℕ, i ≠ rs.length → Subsingleton (Abelian.Ext (ModuleCat.of R N) (ModuleCat.of R R) i)) ∧
       Module.length R (Abelian.Ext (ModuleCat.of R N) (ModuleCat.of R R) rs.length) = Module.length R N := by p2m_exact_reverting @_root_.FermatProofs.S_Module_subsingleton_ext_and_length_ext_eq_length_of_isWeaklyRegular_of_ofList_eq_maximalIdeal.solution
 end
-section
 namespace FermatProofs.S_Module_length_quotient_range_eq_length_dual_quotient_of_isRegular_of_exact
 
-set_option autoImplicit false
 
 universe u
 
@@ -1106,10 +1091,8 @@ theorem solution
   rfl
 end S_Module_length_quotient_range_eq_length_dual_quotient_of_isRegular_of_exact
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -1129,10 +1112,8 @@ theorem Module.length_quotient_range_eq_length_dual_quotient_of_isRegular_of_exa
     Module.length R (K (n + 1) ⧸ LinearMap.range (δ n)) =
       Module.length R (Module.Dual R (K 0) ⧸ LinearMap.range (δ 0).dualMap) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_length_quotient_range_eq_length_dual_quotient_of_isRegular_of_exact.solution
 end
-section
 namespace FermatProofs.S_Module_exists_hom_dual_quotient_range_dualMap_linearEquiv_ker_lTensor_natural
 
-set_option autoImplicit false
 
 universe u
 
@@ -1249,10 +1230,8 @@ theorem solution
     exact Φ_apply_eq_rid_lTensor B (t : B ⊗[R] K₀) φ
 end S_Module_exists_hom_dual_quotient_range_dualMap_linearEquiv_ker_lTensor_natural
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -1272,10 +1251,8 @@ theorem Module.exists_hom_dual_quotient_range_dualMap_linearEquiv_ker_lTensor_na
       (∀ (B : Type u) [AddCommGroup B] [Module R B] (t : LinearMap.ker (d.lTensor B)) (φ : Module.Dual R K₀),
           (e B).symm t (Submodule.Quotient.mk φ) = TensorProduct.rid R B (φ.lTensor B (t : B ⊗[R] K₀))) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_exists_hom_dual_quotient_range_dualMap_linearEquiv_ker_lTensor_natural.solution
 end
-section
 namespace FermatProofs.S_Module_nonempty_dual_quotient_range_dualMap_linearEquiv_quotient_of_forall_surjective_iff
 
-set_option autoImplicit false
 
 universe u
 
@@ -1448,7 +1425,6 @@ theorem core [Module.Finite R E] (I : Ideal R) (hI : I ≤ 𝔪) (hIN : ∃ N : 
 
 end Core
 
-section Dict
 
 omit [IsLocalRing R] in
 theorem mem_ker_lTensor_iff_baseChange {A : Type u} [CommRing A] [Algebra R A] {K₀ K₁ : Type u}
@@ -1456,7 +1432,6 @@ theorem mem_ker_lTensor_iff_baseChange {A : Type u} [CommRing A] [Algebra R A] {
     z ∈ LinearMap.ker (d.lTensor A) ↔ d.baseChange A z = 0 := by
   rw [LinearMap.mem_ker, ← LinearMap.baseChange_eq_ltensor]
 
-end Dict
 
 end SeesawPin29
 
@@ -1532,10 +1507,8 @@ theorem solution
   exact core I hI hIN ψ₀ hψ₀ hU' hW'
 end S_Module_nonempty_dual_quotient_range_dualMap_linearEquiv_quotient_of_forall_surjective_iff
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -1555,10 +1528,8 @@ theorem Module.nonempty_dual_quotient_range_dualMap_linearEquiv_quotient_of_fora
             LinearMap.rTensor K₀ (Submodule.factor hJ') w = z) ↔ I ≤ J')) :
     Nonempty ((Module.Dual R K₀ ⧸ LinearMap.range d.dualMap) ≃ₗ[R] (R ⧸ I)) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_nonempty_dual_quotient_range_dualMap_linearEquiv_quotient_of_forall_surjective_iff.solution
 end
-section
 namespace FermatProofs.S_Module_toNat_length_ker_add_sum_neg_one_pow_toNat_length_eq_neg_one_pow_mul_toNat_length_quotient
 
-set_option autoImplicit false
 
 universe u
 
@@ -1689,10 +1660,8 @@ theorem solution
       simp
 end S_Module_toNat_length_ker_add_sum_neg_one_pow_toNat_length_eq_neg_one_pow_mul_toNat_length_quotient
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

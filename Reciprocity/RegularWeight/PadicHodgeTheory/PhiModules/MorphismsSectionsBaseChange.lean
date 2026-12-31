@@ -691,7 +691,6 @@ section
 
 open scoped BigOperators
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.C
 namespace FrobeniusEquivalence
@@ -895,7 +894,6 @@ section
 
 open scoped BigOperators
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.C
 namespace BoundedDigitSeries
@@ -1166,7 +1164,6 @@ section
 
 open scoped BigOperators
 
-set_option linter.unusedSectionVars false
 
 namespace PhiModuleTheory.C
 namespace CarryBound₂

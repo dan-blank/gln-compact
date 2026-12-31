@@ -12,7 +12,6 @@ section
 open Main.LayerFamilies Fam.Tr L.Construct
 open DworkFamily.St (Gal)
 
-set_option synthInstance.maxHeartbeats 200000 in
 include M in
 theorem CrystallineEulerFactor.isInd (hF : Main.FamilyTheorems) : ∃ π α : Z.Form, Like G.φ0 π ∧ π.G = Gal G.D.K ∧ π.N = J.p ∧ α.G = Gal (G.D.K ⊔ G.A.M) ∧
     (α.IsPadicAvatar B.ι fun g => (psiEta (G := G) 1 g : ℂ_[J.p])) ∧ π.IsInd α := by

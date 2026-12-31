@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Large.Limits
 import AnabelianGeometry.ProPReciprocityLaw.Index.Large.Fibres
 import AnabelianGeometry.ProPReciprocityLaw.Index.Large.Specialisations
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Large

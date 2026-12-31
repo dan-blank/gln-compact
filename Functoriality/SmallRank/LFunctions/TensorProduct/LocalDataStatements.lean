@@ -583,11 +583,9 @@ theorem tens (I : In) (hA : GenericClassSegments) (hB : SegmentPairLFactors) (hC
 end AutomorphicTensorProduct.TensorLocalData
 end
 end
-section
 namespace AutomorphicTensorProduct
 theorem tens_ (I : In) (hA : GenericClassSegments) (hB : SegmentPairLFactors) (hC : IrreducibleProductProperties) (hG : UnitaryCuspSmallCentres) : Tens := TensorLocalData.tens I hA hB hC hG
 end AutomorphicTensorProduct
-end
 section
 open NumberField Filter Polynomial
 open scoped Classical
@@ -606,7 +604,6 @@ theorem sph_tw (I : In) {A : Isob k} {η : Hecke k} {v : Pl k} (e : lch η v = 1
   obtain ⟨g', -⟩ := I.glob k ρ.rk (ρ.f.tw η) v ρ.2
   have h : localComponentClass (ρ.f.tw η) v = localComponentClass ρ.f v := by rw [(ht η).1, e, tw_one]
   exact Red.sph_iso (LocalHarmonicAnalysis.LinkedSegments.iso_of_class_eq₂ (x := ptV k v) g g' h.symm) (s ρ hρ)
-set_option linter.unusedSectionVars false
 variable [IsCMField k] {n : ℕ}
 theorem exists_stable_twist_trivial_at [Fact CharCusp] (I : In) (T : Types k (2 * n + 1)) (l : ArithProgressionWeights k) {X Z : Isob k}
     {A : Cusp k (Fin (2 * n + 1)) → Isob k} (hZ : Unit Z) (hX0 : X ≠ 0) (hF : IsExactTensorFamily T l Z A) (G : Finset (Pl k)) :

@@ -4,8 +4,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.Ad
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.NetPairing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.WeierstrassEquation
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace WeierstrassCurve.Affine
 
@@ -34,7 +32,6 @@ theorem addX_add_addX_negY_mul_sq' [DecidableEq F] {x₁ x₂ y₁ y₂ : F}
 
 end WeierstrassCurve.Affine
 
-set_option linter.unusedSectionVars false
 
 open WeierstrassCurve.Affine
 open Polynomial
@@ -59,7 +56,6 @@ structure SymAddHyps (q : K) : Prop where
     pointX q (u ^ 2) * ((curve q).Ψ₂Sq).eval (pointX q u) =
       ((curve q).Φ 2).eval (pointX q u)
 
-section TatePoint
 
 lemma equation_point (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0) (hu : OffLattice q u) :
     (curve q).toAffine.Equation (pointX q u) (pointY q u) := by
@@ -75,6 +71,5 @@ lemma nonsingular_point (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0) (h
   (WeierstrassCurve.Affine.equation_iff_nonsingular_of_Δ_ne_zero
     (Δ_ne_zero hq0 hq)).mp (equation_point hq0 hq hu0 hu)
 
-end TatePoint
 
 end TateCurve

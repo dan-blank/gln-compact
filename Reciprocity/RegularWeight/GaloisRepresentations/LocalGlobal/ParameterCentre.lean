@@ -25,7 +25,6 @@ open scoped NumberField Classical Polynomial
 open Polynomial
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.FullCompatibilityAwayFromP
 
@@ -144,7 +143,6 @@ section
 open scoped NumberField Classical
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.FullCompatibilityAwayFromP
 
@@ -277,7 +275,6 @@ theorem RegularReciprocity.LocalGlobal₂.levOfK : RegularReciprocity.LocalGloba
   (RegularReciprocity.SphericalLocalCompatibility.attSt RegularReciprocity.RegularAlgebraicPatching.twAbsL) RegularReciprocity.SphericalLocalCompatibility.unrRev RegularReciprocity.SphericalLocalCompatibility.unrSph RegularReciprocity.SphericalLocalCompatibility.sphInv
 
 end
-section
 noncomputable section
 namespace RegularReciprocity.PrimitiveSumExponent
 
@@ -289,4 +286,3 @@ theorem sumExp : RegularReciprocity.FullCompatibilityAwayFromP.SumExp := Regular
 end RegularReciprocity.PrimitiveSumExponent
 end
 
-end

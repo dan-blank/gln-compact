@@ -9,7 +9,6 @@ import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.SubspaceProjectio
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cl
 variable {k : Fld} [NumberField k] [IsCMField k]

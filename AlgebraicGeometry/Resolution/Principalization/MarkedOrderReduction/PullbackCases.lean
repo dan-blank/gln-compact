@@ -48,7 +48,6 @@ private theorem proj_base_eqToHom_base {X : Scheme.{u}} (d : BlowupData X) {a b 
   subst hab
   simp
 
-section OneStep
 
 private def oneStepMap {X Y : Scheme.{u}} (g : Y ⟶ X) (t : BlowupData X) (t' : BlowupData Y)
     (ht' : t'.length = 1) (q : t'.obj 1 ⟶ t.obj 1) :
@@ -189,7 +188,6 @@ def ofOneStep {X Y : Scheme.{u}} (g : Y ⟶ X) (t : BlowupData X) (t' : BlowupDa
   center_ne_top := oneStep_center_ne_top t' ht' hne
   omitted := oneStep_omitted g t t' ht ht'
 
-end OneStep
 
 theorem comap_eq_top_of_dead {X Y T : Scheme.{u}} (g : Y ⟶ X) (π : T ⟶ X)
     (I : T.IdealSheafData)
@@ -210,7 +208,6 @@ theorem comap_eq_top_of_dead {X Y T : Scheme.{u}} (g : Y ⟶ X) (π : T ⟶ X)
     exact absurd (hb y).symm (hdead (u.base y) hz y)
   exact (Scheme.IdealSheafData.support_eq_bot_iff _).mp hsupp
 
-section Dead
 
 private def Dead {X Y : Scheme.{u}} (g : Y ⟶ X) (t : BlowupData X) : Prop :=
   ∀ i : ℕ, i < t.length → ∀ z : ↥(t.obj i), z ∈ (t.center i).support →
@@ -394,9 +391,7 @@ noncomputable def markedOrderReductionDef7 {X Y : Scheme.{u}} (g : Y ⟶ X) [Alg
   center_ne_top := dead_center_ne_top e he
   omitted := dead_omitted g t hdead e he
 
-end Dead
 
-section Tail
 
 private theorem tail_objEq {X' : Scheme.{u}} (s' : BlowupData X')
     (n : BlowupData (s'.obj s'.length)) (j : ℕ) (hj : j ≤ s'.toSeq.length) :
@@ -586,9 +581,7 @@ noncomputable def ofConcatEmpty {X X' : Scheme.{u}} (φ : X' ⟶ X) (s' : Blowup
   center_ne_top := tail_center_ne_top φ s' s n hn c
   omitted := tail_omitted φ s' s n hn c
 
-end Tail
 
-section Lifts
 
 theorem isIso_pullback_snd_of_comap_eq_top {Y T T' : Scheme.{u}} {π : T' ⟶ T}
     {I : T.IdealSheafData} (hB : IsBlowup π I) (u : Y ⟶ T) (htop : I.comap u = ⊤) :
@@ -650,9 +643,7 @@ theorem exists_lift_of_forall_comap_eq_top {X Y : Scheme.{u}} (g : Y ⟶ X) (t :
         exists_lift_succ_of_comap_center_eq_top g t i hi' u hu (h i hi' u hu)
       exact ⟨v, hv⟩
 
-end Lifts
 
-section Skip
 
 private theorem exists_mem_support_center_concat {X : Scheme.{u}} (s : BlowupData X)
     (n : BlowupData (s.obj s.length)) :
@@ -815,7 +806,6 @@ theorem nonempty_concatSkip {X X' : Scheme.{u}} (φ : X' ⟶ X) (s' : BlowupData
   exact ⟨ofConcatEmpty φ s' (s.concat n).toSeq (emptyBlowupData (s'.obj s'.length)) hE
     (PullbackComparison.concat s n s' (emptyBlowupData (s'.obj s'.length)) c e₀)⟩
 
-end Skip
 
 end PullbackComparison
 

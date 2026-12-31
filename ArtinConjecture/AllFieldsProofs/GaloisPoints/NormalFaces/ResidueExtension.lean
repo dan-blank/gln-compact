@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.GaloisPoints.NormalFaces.FacesNormal
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.NormalFaces.NormalityAscent
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CohenStructure
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YNice
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.Gal nonZeroDivisors

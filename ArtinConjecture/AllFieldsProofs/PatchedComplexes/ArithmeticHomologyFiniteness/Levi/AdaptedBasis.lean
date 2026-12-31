@@ -1,9 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFiniteness.Parabolic.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 namespace ArtinAllFieldsProofs.NeatLevelResolution.ParabolicLevi
 open ArtinAllFields.EF.Sh ArtinAllFields.Cx ArtinAllFields.Ch

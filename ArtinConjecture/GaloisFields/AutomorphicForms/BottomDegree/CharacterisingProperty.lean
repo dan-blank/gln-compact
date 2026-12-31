@@ -3,7 +3,6 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Analysis.Complex.Basic
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped TensorProduct
 noncomputable section
 namespace ArtinGaloisProofs.BottomDegreeCharacterisation

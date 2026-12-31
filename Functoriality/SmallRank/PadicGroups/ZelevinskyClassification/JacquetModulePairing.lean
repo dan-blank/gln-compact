@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.CuspidalSupp
 import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.GelfandKazhdanLemma
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.DescendingProductExponents
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals Polynomial LocalHarmonicAnalysis.GelfandKazhdan
@@ -125,8 +124,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Polynomial
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.DescendingProductExponents
@@ -341,8 +338,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Polynomial
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.DescendingProductExponents
@@ -391,9 +386,7 @@ theorem jacE : JacquetSegmentEmbeddingCriterion := fun x n m k σ Δ β α h g =
 end LocalHarmonicAnalysis.DescendingProductExponents
 end
 end
-section
 namespace LocalHarmonicAnalysis
 open AutomorphicRepresentationsGL WeilDeligneTheory AutomorphicComparison
 theorem z91 : ZelevinskySegmentUniqueQuotient := DescendingProductExponents.z91
 end LocalHarmonicAnalysis
-end

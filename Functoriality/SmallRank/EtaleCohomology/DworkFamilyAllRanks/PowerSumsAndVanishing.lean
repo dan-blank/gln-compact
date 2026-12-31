@@ -6,7 +6,6 @@ import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.Theorems
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.ModuleBaseChange
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.TraceExtension
 import Functoriality.SmallRank.GaloisRepresentations.Basics.BrauerNesbitt
-section
 
 namespace DworkFamily.DworkGeometryAllRanks.PowerSumVandermonde
 
@@ -89,7 +88,6 @@ theorem card_of_power_sum_mul {K : Type} [Field K] [CharZero K] (A B : Multiset 
   exact ⟨Nat.dvd_one.1 (Dvd.intro _ hc), Nat.dvd_one.1 (Dvd.intro_left _ hc)⟩
 
 end DworkFamily.DworkGeometryAllRanks.PowerSumVandermonde
-end
 section
 
 open CategoryTheory Limits AlgebraicGeometry MvPolynomial EtaleCohomologyTheory.CoefficientVectorLinearForm CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -1152,7 +1150,6 @@ end T
 end DworkFamily.DworkGeometryAllRanks
 end
 end
-section
 
 namespace DworkFamily.DworkGeometryAllRanks
 
@@ -1168,8 +1165,6 @@ theorem exp_repaired : PowerSumVandermonde.PowerSumsDetermineNonzeroMultiset := 
 
 end DworkFamily.DworkGeometryAllRanks
 
-end
-section
 
 noncomputable section
 namespace DworkFamily.DworkGeometryAllRanks.JacobiEigenspaceCharacterAnyRank
@@ -1272,7 +1267,6 @@ lemma rank_one [CharZero K] {W : Type} [AddCommGroup W] [Module K W] [FiniteDime
 
 end Tr
 end DworkFamily.DworkGeometryAllRanks.JacobiEigenspaceCharacterAnyRank
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry MvPolynomial EtaleCohomologyTheory.CoefficientVectorLinearForm CharactersWithLocalConditions

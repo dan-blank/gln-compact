@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.CompactForm
 import Results.Clauses.LFunctions.RankinSelberg.ArchimedeanParameters
 import Functoriality.Statements.Statements.CompletedLFunctions.Statement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

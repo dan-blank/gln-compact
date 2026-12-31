@@ -45,7 +45,6 @@ theorem stalkColimitOfSystem_of_parts (hP : PieceCalculus Λ) (hM : ModelPropert
   · exact GeometricPointStalkColimit.isCohomologyColimitAt_of_mem_F hP s s₀ hF tw (fun m => ((hM O K hl hL).1 (tw.μs m).B).2.2.1) x h₂
   · exact hO O K hl hL ν A J Δ S d μ s s₀ hc hsp hF hYY ht hpt tw x h₁ h₂
 end
-section
 namespace GeometricPointStalkColimit
 variable {Λ : Type} [CommRing Λ] {X T T' : SmallScheme₂}
 theorem apb_comp_cart {K L : D Λ X} (α : DerivedArrowOver (𝟙 X) 0 K L) (a : T ⟶ X) :
@@ -95,7 +94,6 @@ theorem res_bij {K : D Λ X} (hK : Bdd K) (a : T ⟶ X) (b : T' ⟶ T) (hb : Acy
     Function.Bijective fun c : PullbackHypercohomologyAlong K a n => c.res b (b ≫ a) :=
   (hb.acyc (DerivedArrowOver.tr_isCartesianOfDegree K b a (b ≫ a) rfl) ((DerivedArrowOver.cart_isCartesianOfDegree a K).bdd hK)) n n (by simp)
 end GeometricPointStalkColimit
-end
 section
 namespace GeometricPointStalkColimit
 variable {Λ : Type} [CommRing Λ] {X : SmallScheme₂}
@@ -153,7 +151,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing
-section
 namespace NearbyCycleTower
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 structure NearbyCycleProperties (Λ : Type) [CommRing Λ] (O K : Type) [CommRing O] [Field K] [Algebra O K] [Trait O K] : Prop where
@@ -184,8 +181,6 @@ theorem psi_push (hA : NearbyCycleProperties Λ O K) {A' A : IntegralModel₂ O 
   rw [← hA.eq A' A a d w] at h
   exact DerivedArrowOver.IsPush.of_comp _ _ h (hA.push A')
 end NearbyCycleTower
-end
-section
 namespace NearbyCycleTower
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 theorem subset_closed_of_reductions_mem {B : IntegralModel₂ O K}
@@ -272,8 +267,6 @@ theorem le_P (tw : ModificationTower ν Δ S d μ) {m m' : ℕ} (h : m ≤ m') (
     rw [st_pt]; exact h1
 end tw
 end NearbyCycleTower
-end
-section
 namespace NearbyCycleTower
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 theorem psi_congr {A' A : IntegralModel₂ O K} (a : A'.M ⟶ A.M) {d d' : A'.G ⟶ A.G} (h : d = d') (w : d ≫ A.g = A'.g ≫ a)
@@ -325,8 +318,6 @@ theorem beta_spec (H : TwHyp Λ A) (m : ℕ) :
       (TruncationPiece.lo (s₀.pre (tw.os m).r) (tw.P s m) (DerivedArrowOver.id _)).comp (tw.φ s m) (tw.os m).r 0) ⟨β, hβ⟩
 end tw
 end NearbyCycleTower
-end
-section
 namespace NearbyCycleTower
 open NearbyCycleTower
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
@@ -394,8 +385,6 @@ theorem rho_rho (H : TwHyp Λ A)
     NearbyCycleTower.psi_comp H.ps _ _ _ _ _ _ _ h4 (by rw [d_step tw h h']; exact (tw.st m m'' _).wd),
     psi_congr _ (d_step tw h h') _ (tw.st m m'' (h.trans h')).wd, rho_spec tw s H m m'' (h.trans h')]
 end NearbyCycleTower
-end
-section
 namespace NearbyCycleTower
 open NearbyCycleTower NearbyCycleTower
 variable {Λ : Type} [CommRing Λ] {l : ℕ} {O K : Type} [CommRing O] [Field K] [CharZero K] [Algebra O K] [Trait O K]
@@ -425,7 +414,6 @@ theorem tower_arrows_compatible (hP : PieceCalculus Λ) (hM : ModelProperties Λ
   ⟨beta_rho tw s s₀ (twHyp_of_properties hP hM hO hl hL Δ) (pre_le_tower_piece hM hl hL tw s s₀ hF hYY ht hpt) (tower_piece_le hM hO hl hL tw s),
     rho_rho tw s (twHyp_of_properties hP hM hO hl hL Δ) (tower_piece_le hM hO hl hL tw s)⟩
 end NearbyCycleTower
-end
 end NearbyCycles
 end
 end
@@ -489,7 +477,6 @@ open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing
-section
 namespace ValuationDegreeEvaluation
 variable {O : Type} [CommRing O]
 theorem v_one [Nontrivial O] (ν : TraitValuation O) : ν.v 1 = 0 := by
@@ -547,8 +534,6 @@ theorem gen_basicOpen (B : IntegralModel₂ O K) (V : B.M.Opens) {t₀ : O} (h0 
   exact fun h => h0 ((IsFractionRing.injective O K) (by rw [h, map_zero]))
 end mdl
 end ValuationDegreeEvaluation
-end
-section
 namespace ValuationDegreeEvaluation
 open ValuationDegreeEvaluation
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
@@ -679,8 +664,6 @@ theorem div_near_fin (hpc : ∀ (T : Set μ.B.M), IsLocallyClosed T → T ⊆ μ
   obtain ⟨a, h, t, ht, hv, hd⟩ := hV j hj
   exact ⟨a, hU'V.trans h, t, ht, hv, div_mono hU'V h j hd⟩
 end ValuationDegreeEvaluation
-end
-section y0
 namespace ValuationDegreeEvaluation
 variable {Λ : Type} [CommRing Λ] {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
 theorem v_unit [Nontrivial O] (ν : TraitValuation O) {u : O} (hu : IsUnit u) : ν.v u = 0 := by
@@ -782,7 +765,6 @@ theorem y0_eq (hpc : ∀ (T : Set μ.B.M), IsLocallyClosed T → T ⊆ μ.B.sp �
       exact (hfact y hy.1.1.1 j hj).2 ((mem_basicOpen_prod S σ hy.1.1.1).1 hy.1.1.2 j hj)
     · exact hz0 (hsp hzs)
 end ValuationDegreeEvaluation
-end y0
 section
 variable (Λ : Type) [CommRing Λ] (l : ℕ)
 def StrictStalkColimitOnAffine : Prop := ForallTraits l fun O K _ _ _ _ => ∀ (ν : TraitValuation O) (A : IntegralModel₂ O K) (J : Type) (Δ : DegreeFunctions ν A J) (S : Finset J)

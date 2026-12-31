@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.Operators.UnitDeterminantTranslation.Main
 import ArtinConjecture.AllFieldsProofs.Operators.OverconvergentIndicators.Lemmas
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.PrincipalUnitsSite
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

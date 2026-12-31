@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Members.Eigenbasis
 import AnabelianGeometry.ProPReciprocityLaw.Count.Members.Galois
 import AnabelianGeometry.ProPReciprocityLaw.Count.Reduction
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Members

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.ValuesOnCycles.TermOnBoxes
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelLift.Assembly
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernelCycles.CoboundaryCycles
 import ArtinConjecture.AllFieldsProofs.Operators.PreKernel.Basic
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
 
-set_option autoImplicit false
 
 universe u v
 
@@ -367,10 +365,8 @@ theorem solution
   exact FiniteTypeDimensionFormula.main k n hn P
 end S_Ideal_height_add_ringKrullDim_quotient_eq_ringKrullDim_of_finiteType
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 

@@ -8,7 +8,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.InvariantTensors.I
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart05.Part05
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart06.Part07
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Big

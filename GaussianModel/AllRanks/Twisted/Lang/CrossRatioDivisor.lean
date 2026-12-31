@@ -5,7 +5,6 @@ open GaussianFoundations GaussianFoundations.Galois Lin.Sub Maass Mirror Filter 
 open Finset hiding mem_pow mem_inf
 open scoped Pointwise
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {G : HaarGroup} {P I : Type} [MulAction G P] [Points G P] {C : Curve Ω G P} {v : C.Var}
   {α : Profile G} {r t δ ε : ℝ} {φ χ φ' χ' ω f s j j' jz jp Δ : Ω.Map Unit Unit} {E : Ω.Sub Unit} {b m m' : G → ℝ}

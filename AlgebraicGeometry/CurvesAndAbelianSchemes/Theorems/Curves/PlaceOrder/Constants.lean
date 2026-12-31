@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_ord_algebraMap
 
 open IsDedekindDomain WithZero IsLocalRing
@@ -45,7 +44,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
   AlgebraicCurve.Place.rowMain v c
 end S_AlgebraicCurve_Place_ord_algebraMap
 end FermatProofs
-end
 section
 
 open AlgebraicCurve

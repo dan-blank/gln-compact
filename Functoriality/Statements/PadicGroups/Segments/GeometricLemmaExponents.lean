@@ -1,8 +1,6 @@
 import Functoriality.Statements.PadicGroups.Segments.JointExponents
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.JointExponentGeometricLemma

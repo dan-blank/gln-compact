@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.Statements.EpsilonFactors.ContinuityPieces
-set_option autoImplicit false
 noncomputable section
 namespace ArtinSoluble.X.Fr.FunctionalEquationTransport
 open LocalCorrespondence Matrix MeasureTheory NumberField

@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.PointsWithModels
 import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ShimuraDatum
 section
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField IsDedekindDomain
 open scoped Matrix
@@ -208,8 +206,6 @@ end UnitaryShimuraModels.PointsWithModels
 end
 end
 section
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField IsDedekindDomain
 open scoped Matrix

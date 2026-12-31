@@ -4,7 +4,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import Mathlib.RingTheory.RegularLocalRing.Defs
 import Mathlib.RingTheory.KrullDimension.Basic
 import Mathlib.FieldTheory.IsAlgClosed.Basic
-section
 namespace FermatProofs.S_IsRegularLocalRing_spanFinrank_ker_add_finrank_cotangentSpace
 
 universe u v
@@ -235,7 +234,6 @@ theorem solution {P : Type u} {S : Type v}
   exact le_antisymm (spanFinrank_ker_add_le f hf) (spanFinrank_maximalIdeal_le f hf)
 end S_IsRegularLocalRing_spanFinrank_ker_add_finrank_cotangentSpace
 end FermatProofs
-end
 section
 
 universe u v
@@ -248,7 +246,6 @@ theorem IsRegularLocalRing.spanFinrank_ker_add_finrank_cotangentSpace {P : Type 
     (RingHom.ker f).spanFinrank + Module.finrank (ResidueField S) (CotangentSpace S) =
       Module.finrank (ResidueField P) (CotangentSpace P) := by p2m_exact_reverting @_root_.FermatProofs.S_IsRegularLocalRing_spanFinrank_ker_add_finrank_cotangentSpace.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_forall_isRegularLocalRing_of_isAlgClosed
 
 universe u v
@@ -676,7 +673,6 @@ theorem solution (k : Type u) [Field k] [IsAlgClosed k]
 end
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_of_forall_isRegularLocalRing_of_isAlgClosed
 end FermatProofs
-end
 section
 
 universe u
@@ -690,10 +686,8 @@ theorem AlgebraicGeometry.SmoothOfRelativeDimension.of_forall_isRegularLocalRing
     SmoothOfRelativeDimension n
       (Spec.map (CommRingCat.ofHom (algebraMap k R)) : Spec _ ⟶ Spec (CommRingCat.of k)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_forall_isRegularLocalRing_of_isAlgClosed.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_smoothOfRelativeDimension_of_forall_isClosed_isRegularLocalRing_stalk
 
-set_option autoImplicit false
 
 universe u
 
@@ -752,10 +746,8 @@ theorem solution
   exact ⟨IsRegularLocalRing.of_ringEquiv e.symm, by rw [ringKrullDim_eq_of_ringEquiv e]; exact hdim⟩
 end S_AlgebraicGeometry_smoothOfRelativeDimension_of_forall_isClosed_isRegularLocalRing_stalk
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

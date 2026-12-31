@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.NumberFields.FieldChains.LimitFields
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 open NumberField Filter Topology ArtinSoluble ArtinSoluble.Ultra
 open DworkFamily.St (Fld Gal AbsGaloisRat)

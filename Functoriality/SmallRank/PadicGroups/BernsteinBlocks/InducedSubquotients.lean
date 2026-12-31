@@ -8,8 +8,6 @@ import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.CompactCoeffici
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Module
 open scoped Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -216,8 +214,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Module
 open scoped Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -434,8 +430,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Module
 open scoped Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -631,8 +625,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Module
 open scoped Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -846,8 +838,6 @@ end
 end
 section
 open Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer SymplecticTransfer.LB Complex
@@ -1008,8 +998,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Module
 open scoped Pointwise NNReal TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB
@@ -1203,8 +1191,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Module
 open scoped Pointwise NNReal TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB

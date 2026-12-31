@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.CoefficientSystem.Bound
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.CoefficientSystem.Continuity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.CoefficientFactorBound
 open NumberField IsDedekindDomain

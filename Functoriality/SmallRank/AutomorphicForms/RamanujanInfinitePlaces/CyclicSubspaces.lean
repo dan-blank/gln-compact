@@ -10,8 +10,6 @@ import Functoriality.SmallRank.RealGroups.Capelli.SmoothFamilies
 section
 open Set Filter Topology Function MeasureTheory
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.V.HilbertDerivativeAdmissibility
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.HarishChandraAdmissibility LocalHarmonicAnalysis.GlobalFlathSymplectic ContinuousLinearMap
@@ -134,8 +132,6 @@ end
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.V.HilbertDerivativeAdmissibility
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath
@@ -207,7 +203,6 @@ end
 section
 open NumberField MeasureTheory Matrix Filter
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.V
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -287,8 +282,6 @@ end
 section
 open MeasureTheory Filter
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.V.InvariantSubspaceAdmissibility
 open LocalHarmonicAnalysis (UnitaryContinuousRep)
@@ -378,8 +371,6 @@ end
 section
 open MeasureTheory Matrix Filter
 open scoped InnerProductSpace ComplexConjugate Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.V.InvariantSubspaceAdmissibility
 open LocalHarmonicAnalysis (UnitaryContinuousRep)
@@ -507,8 +498,6 @@ end
 section
 open MeasureTheory Matrix Filter
 open scoped InnerProductSpace ComplexConjugate Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.V
 open LocalHarmonicAnalysis (UnitaryContinuousRep)
@@ -628,8 +617,6 @@ end
 section
 open MeasureTheory Matrix Metric Set
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.V.CoefficientHolderDecay
 open LocalHarmonicAnalysis.Lr (nM nb LowerLeftBlockIndex dk nM_mul_nM)
@@ -765,8 +752,6 @@ end
 section
 open MeasureTheory Matrix Metric Set Topology
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.V.CoefficientHolderDecay
 open LocalHarmonicAnalysis.Lr (nM nb LowerLeftBlockIndex dk nM_mul_nM)
@@ -879,8 +864,6 @@ end
 section
 open MeasureTheory Set
 open scoped ENNReal InnerProductSpace ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.V.CoefficientHolderDecay
 open LocalHarmonicAnalysis (UnitaryContinuousRep)
@@ -1004,8 +987,6 @@ end
 section
 open MeasureTheory Matrix Set
 open scoped ENNReal InnerProductSpace ComplexConjugate Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.V.CoefficientHolderDecay
 open LocalHarmonicAnalysis (UnitaryContinuousRep)
@@ -1106,8 +1087,6 @@ end
 section
 open MeasureTheory Matrix Set
 open scoped ENNReal InnerProductSpace ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.V
 open LocalHarmonicAnalysis (UnitaryContinuousRep)
@@ -1176,8 +1155,6 @@ end
 section
 open MeasureTheory Filter
 open scoped ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.V.CoefficientExponentVanishing
 section erg
@@ -1270,8 +1247,6 @@ end
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.V.CoefficientExponentVanishing
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L RankinSelbergTheory.UnitaryExponents
@@ -1406,8 +1381,6 @@ end
 section
 open NumberField Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.V.CoefficientExponentVanishing
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -1475,12 +1448,8 @@ theorem CyclicBaseChange.V.zer (𝕜 : Type) [RCLike 𝕜] : CyclicBaseChange.V.
 end
 end
 section
-end
-section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.V.HilbertDerivativeAdmissibility
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.GlobalFlathSymplectic LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors ContinuousLinearMap
@@ -1594,8 +1563,6 @@ end
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.V.HilbertDerivativeAdmissibility
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.HarishChandraAdmissibility LocalHarmonicAnalysis.GlobalFlathSymplectic LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors ContinuousLinearMap
@@ -1662,8 +1629,6 @@ end
 end
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.V
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

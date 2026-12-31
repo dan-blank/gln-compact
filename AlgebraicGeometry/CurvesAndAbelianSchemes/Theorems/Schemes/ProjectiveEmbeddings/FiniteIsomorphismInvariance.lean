@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_of_iso
 
-set_option autoImplicit false
 
 universe u
 
@@ -46,7 +44,6 @@ theorem solution
   · rw [map_app, map_app, ← Scheme.Modules.Hom.app_smul, 𝔓.app_ratio_smul i j]
 end S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_of_iso
 end FermatProofs
-end
 section
 
 universe u

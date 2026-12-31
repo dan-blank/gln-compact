@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Operators.MeasureTwist.UniversalCharacter
 import ArtinConjecture.AllFieldsProofs.Operators.UniversalTwist.Gluing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open Matrix Filter Topology Function IsLocalRing

@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.Algebra.FixedPointDerivations.DerivationLoca
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 200000
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 open scoped BigOperators
 namespace ArtinGaloisProofs.F8A_tw

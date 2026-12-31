@@ -3,8 +3,6 @@ import ForMathlib.Compatibility.ShortNames
 section
 open Module
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Sw
 section alg
@@ -141,9 +139,6 @@ section
 open Module Matrix
 open LocalHarmonicAnalysis
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.Sw
 open UnitaryBaseChange.SmoothVectorEstimates
@@ -218,9 +213,6 @@ section
 open Module Matrix
 open LocalHarmonicAnalysis
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.Sw
 open UnitaryBaseChange.SmoothVectorEstimates
@@ -378,9 +370,6 @@ section
 open Module Matrix
 open LocalHarmonicAnalysis
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.Sw
 open UnitaryBaseChange.SmoothVectorEstimates
@@ -464,8 +453,6 @@ end
 end
 section
 open Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Sw
 variable {C Y : Type} [AddCommGroup C] [Module ℂ C] [AddCommGroup Y] [Module ℂ Y] (F : Set (C →ₗ[ℂ] Y))
@@ -539,9 +526,6 @@ section
 open Module Matrix
 open LocalHarmonicAnalysis
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.Sw
 open UnitaryBaseChange.SmoothVectorEstimates
@@ -690,9 +674,6 @@ section
 open MeasureTheory Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.SmoothVectorEstimates
 variable {G A : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]

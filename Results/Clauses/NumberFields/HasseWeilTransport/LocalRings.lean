@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import Functoriality.SmallRank.Statements.UnitaryShimura.WeilCohomology
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain UnitarySimilitudeShimura
 

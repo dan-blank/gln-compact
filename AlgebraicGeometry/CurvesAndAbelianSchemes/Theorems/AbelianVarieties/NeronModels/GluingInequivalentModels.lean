@@ -5,10 +5,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.OpenImmersions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronEffectiveDescent
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronFiniteEtaleEnlargement
-section
 namespace FermatProofs.S_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes
 
-set_option autoImplicit false
 
 open Topology
 
@@ -39,11 +37,8 @@ theorem _root_.Topology.IsConstructible.mem_of_mem_closure_of_forall_specializes
     · exact Or.inr (ht' hx fun y hy => hgen y (Or.inr hy))
 end S_Topology_IsConstructible_mem_of_mem_closure_of_forall_specializes
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_mem_image_of_mem_closure_image_of_forall_specializes
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry Topology
 
@@ -58,11 +53,8 @@ theorem _root_.AlgebraicGeometry.mem_image_of_mem_closure_image_of_forall_specia
     (by rintro _ ⟨c, hc, rfl⟩; exact hgen c hc)
 end S_AlgebraicGeometry_mem_image_of_mem_closure_image_of_forall_specializes
 end FermatProofs
-end
-section
 namespace FermatProofs.GenericFibreImageImmersion
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
@@ -183,11 +175,8 @@ theorem _root_.NeronModelInfra.isOpenImmersion_toImage_and_range_toImage_and_ran
       rw [← hx, ← Scheme.Hom.comp_apply, Scheme.Hom.toImage_imageι]
 end GenericFibreImageImmersion
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint
 
-set_option autoImplicit false
 
 universe u
 
@@ -313,11 +302,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_isIso_stalkMap_gen
   BirationalStalkIso.main π hgen hbir γ
 end S_AlgebraicGeometry_Scheme_Hom_isIso_stalkMap_of_isIso_stalkMap_genericPoint
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
 
-set_option autoImplicit false
 
 universe u
 
@@ -350,11 +336,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.isIntegral_image_and_isIso_stalkMap_
   exact ⟨this, genericPoint_eq_of_isOpenImmersion f.toImage, inferInstance⟩
 end S_AlgebraicGeometry_Scheme_Hom_isIntegral_image_and_isIso_stalkMap_toImage_genericPoint
 end FermatProofs
-end
-section
 namespace FermatProofs.ImageStalkMapIso
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 
@@ -515,11 +498,8 @@ theorem _root_.NeronModelInfra.isIso_stalkMap_imageInc_fst_of_fst_eq
   exact AlgebraicGeometry.Scheme.Hom.isIso_stalkMap_of_isIso_stalkMap_genericPoint π hgen hbir η hηne
 end ImageStalkMapIso
 end FermatProofs
-end
-section
 namespace FermatProofs.ExtensionOfStalkIso
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 
@@ -622,12 +602,9 @@ theorem _root_.NeronModelInfra.exists_nhds_extension_of_isIso_stalkMap_imageInc_
   rw [E1, E2, Category.assoc, Category.assoc, pullback.condition]
 end ExtensionOfStalkIso
 end FermatProofs
-end
-section
 namespace FermatProofs.ClosureAvoidanceOfIntegral
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Topology
 
@@ -695,12 +672,9 @@ theorem _root_.NeronModelInfra.not_mem_closure_image_fst_closure_range_of_forall
   exact hne U hU u hu
 end ClosureAvoidanceOfIntegral
 end FermatProofs
-end
-section
 namespace FermatProofs.ClosureAvoidanceOfNoExtension
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Topology
 
@@ -970,12 +944,9 @@ theorem _root_.NeronModelInfra.not_mem_closure_image_fst_closure_range_of_forall
   rwa [← U₁.ι.isOpenEmbedding.isEmbedding.closure_eq_preimage_closure_image] at h3
 end ClosureAvoidanceOfNoExtension
 end FermatProofs
-end
-section
 namespace FermatProofs.ClosedImmersionOfInequivalent
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 
@@ -1213,11 +1184,8 @@ theorem _root_.NeronModelInfra.exists_opens_forall_isClosedImmersion_of_forall_n
   exact IsClosedImmersion.iff_isPreimmersion.mpr ⟨hpre, hclosed⟩
 end ClosedImmersionOfInequivalent
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_glue_forall_isOpenImmersion_of_forall_isOpenImmersion
 
-set_option autoImplicit false
 
 universe u
 
@@ -1294,11 +1262,8 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_glue_forall_isOpenImmersion_of_fo
     · exact hk i
 end S_AlgebraicGeometry_Scheme_exists_glue_forall_isOpenImmersion_of_forall_isOpenImmersion
 end FermatProofs
-end
-section
 namespace FermatProofs.ModelGluingOfClosedImmersion
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 
@@ -1521,12 +1486,9 @@ theorem _root_.NeronModelInfra.exists_model_openCover_of_forall_isClosedImmersio
     exact Set.mem_iUnion.mp hx
 end ModelGluingOfClosedImmersion
 end FermatProofs
-end
-section
 namespace FermatProofs.InequivalentModelGluing
 attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 
@@ -1585,4 +1547,3 @@ theorem _root_.NeronModelInfra.exists_model_openCover_of_forall_ne_not_exists_ex
   exact ⟨X, g, eX, V, j, hsm, hsep, hlft, hqc, hiX, hξV, hgen, hopen, hcomp, hcov⟩
 end InequivalentModelGluing
 end FermatProofs
-end

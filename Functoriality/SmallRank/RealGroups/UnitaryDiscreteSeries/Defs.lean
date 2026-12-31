@@ -2,7 +2,6 @@ import Functoriality.SmallRank.RepresentationTheory.UnitaryRepresentations.Hilbe
 section
 open MeasureTheory Matrix
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -116,7 +115,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -212,7 +210,6 @@ end
 section
 open Matrix
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.OscillatorCoefficientDecay
 variable {P R : Type} [Fintype P] [DecidableEq P] [Fintype R] [DecidableEq R] {A : Type} [Ring A] [Algebra ℂ A]
@@ -299,7 +296,6 @@ end
 end
 section
 open Matrix PowerSeries Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace PP
@@ -465,7 +461,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.O
 variable {κ : Type} [Fintype κ] [DecidableEq κ]
@@ -613,7 +608,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.O
 variable {κ : Type} [Fintype κ] [DecidableEq κ]
@@ -796,8 +790,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.O
@@ -951,8 +943,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.O
@@ -1111,8 +1101,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.O
@@ -1289,8 +1277,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.O
@@ -1503,8 +1489,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.O
@@ -1650,7 +1634,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Dual

@@ -11,7 +11,6 @@ noncomputable section
 namespace AbcFoundations
 open HCone Hadamard
 set_option warn.classDefReducibility false
-set_option linter.unusedSectionVars false
 universe u
 
 namespace ModelOn

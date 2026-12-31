@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Representability.ClosedConditions
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClosedConditionRepresentability
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Function ArtinAllFields.EF

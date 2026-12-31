@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.SiegelMethodStatements
 import AbcConjecture.NumberFields.ThetaHeights.ThetaImage.Statements.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.Bridge

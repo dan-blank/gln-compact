@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.LimitCore.StageCharacters
 import ArtinConjecture.AllFieldsProofs.BlockStep.LimitLaws.LimitClasses
 import ArtinConjecture.AllFields.EveryField.BlockStep.FormalDisc.DiscLetters
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageLimitDictionary
 open CategoryTheory ArtinAllFields.EF.BlockStep₂ ArtinAllFields.EF.Sh ArtinAllFields.EF ArtinAllFields.CyclicPatchedModules

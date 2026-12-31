@@ -157,8 +157,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 noncomputable section
 namespace UnitaryShimuraModels.SpecialisationDegrees
@@ -252,7 +250,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open WithConv
 noncomputable section
@@ -409,7 +406,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 noncomputable section
 namespace UnitaryShimuraModels.SpecialisationDegrees
@@ -540,8 +536,6 @@ theorem chevalley_structure (k : Type) [Field k] [IsAlgClosed k] {G : SmallSchem
 end UnitaryShimuraModels.SpecialisationDegrees
 end
 end
-section
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.SpecialisationDegrees
 
@@ -664,11 +658,8 @@ theorem final_count {l C δ n d g a v : ℕ} (hl : l.Prime) (hd : 0 < d) (hC : C
     omega
 end UnitaryShimuraModels.SpecialisationDegrees
 end
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 noncomputable section
 namespace UnitaryShimuraModels
@@ -778,8 +769,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 noncomputable section
 namespace UnitaryShimuraModels
@@ -959,8 +948,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian WithConv
 noncomputable section
 namespace UnitaryShimuraModels

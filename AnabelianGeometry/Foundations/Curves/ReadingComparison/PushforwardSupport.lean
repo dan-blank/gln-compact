@@ -58,7 +58,6 @@ theorem nonneg_and_lt_one_of_nr {X : ModelInDiscsAtInfinity N τ S.C} {i : Fin N
     (hN : LiftsPointOnDiscs X E i u p δ) : 0 ≤ δ ∧ δ < 1 :=
   ⟨(inv_nonneg.2 (Nat.cast_nonneg l)).trans (P.ul.2.2.1.trans hN.1), hN.2.1⟩
 end PXsV8
-section PXsV8b
 theorem exists_mem_support_eq_of_ph {Ω F E : Type} [Field Ω] [Field F] [Field E] [Algebra Ω F] [Algebra Ω E] (q : F →ₐ[Ω] E)
     {D' : HDiv Ω E} {D'' : HDiv Ω F} (hP : ZarhinThetaJacobians.IsDivisorPushforward q D' D'') (g : HPlace Ω E → HPlace Ω F)
     (hg : ∀ W ∈ D'.support, (g W).1 = W.1.comap q.toRingHom) : ∀ V ∈ D''.support, ∃ W ∈ D'.support, V = g W := by
@@ -71,5 +70,4 @@ theorem exists_mem_support_eq_of_ph {Ω F E : Type} [Field Ω] [Field F] [Field 
   rw [if_neg]
   intro h'
   exact h (Subtype.ext (h'.symm.trans (hg W hW).symm))
-end PXsV8b
 end PadicSections.G.LocalCurveModels

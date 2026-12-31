@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Covers
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.CauchyInequality
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity.MochizukiProPIsomorphism

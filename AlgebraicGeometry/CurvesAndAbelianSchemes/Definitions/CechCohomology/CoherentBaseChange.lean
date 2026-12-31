@@ -6,7 +6,6 @@ import Mathlib.RingTheory.Finiteness.Defs
 import Mathlib.RingTheory.Spectrum.Prime.Defs
 import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
 
-set_option autoImplicit false
 
 noncomputable section
 

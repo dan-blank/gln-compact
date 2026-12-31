@@ -3,7 +3,6 @@ import GaussianModel.Varieties.Fibre.FrobeniusGraph.GenericBasis
 import GaussianModel.Cohomology.Field.HardClosedExistence
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open Filter Topology Module RamanujanBound RamanujanBound.Variety Function Finset Contract GaussianCohomology GaussianFoundations.Laurent ClassSpace Jets

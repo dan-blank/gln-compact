@@ -4,7 +4,6 @@ import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.WeightMonodromy
 import Results.Clauses.NumberFields.HasseWeilTransport.GaloisIsomorphismOfPairs
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.UnramifiedAwayFromEll
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.DescentOverNumberFields
 open _root_.MainClauses.ArithmeticGeometry.Ring

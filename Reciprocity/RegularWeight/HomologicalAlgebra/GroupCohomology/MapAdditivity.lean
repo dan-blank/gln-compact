@@ -4,7 +4,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Cocy
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Defs
 section
 open CategoryTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GroupCohomologyMapAdditivity
@@ -52,8 +51,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace InducedMapUniqueness
@@ -88,7 +85,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AbstractCochainKernel
@@ -171,7 +167,6 @@ end
 end
 section
 open MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialEvaluationIdeal

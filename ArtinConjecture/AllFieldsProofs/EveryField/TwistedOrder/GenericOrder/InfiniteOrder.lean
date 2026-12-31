@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.GenericOrder.Twis
 import ArtinConjecture.AllFields.EveryField.Companions.HyperplaneJets
 import ArtinConjecture.AllFields.EveryField.Companions.TameTwists.KernelSize
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionTameTwist

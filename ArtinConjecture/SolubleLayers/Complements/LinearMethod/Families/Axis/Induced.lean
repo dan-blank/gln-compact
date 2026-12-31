@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Families.Automorph
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 namespace ArtinSoluble.L.Fam.Tr
 open Filter Topology IsLocalRing Main.LayerFamilies
 open Z (Form)

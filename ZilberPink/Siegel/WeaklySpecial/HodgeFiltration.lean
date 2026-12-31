@@ -3,7 +3,6 @@ import ZilberPink.Siegel.LieAlgebraStatements
 import ZilberPink.Siegel.WeaklySpecial.ComplexStructure
 import ZilberPink.Siegel.WeaklySpecial.TraceProjector
 import ZilberPink.Siegel.WeaklySpecial.SpecialDomains
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink

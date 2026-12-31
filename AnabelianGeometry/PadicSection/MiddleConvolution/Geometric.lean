@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Basic.Order
 import AnabelianGeometry.PadicSection.MiddleConvolution.ClassicalTheorems
 import AnabelianGeometry.PadicSection.MiddleConvolution.Unramified
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution

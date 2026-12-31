@@ -8,7 +8,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField
 import ArtinConjecture.AllFields.EveryField.RankInduction.Complexes.PrincipalSeriesTriangle
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

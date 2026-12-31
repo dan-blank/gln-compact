@@ -4,8 +4,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedSpectralSide.DeterminantTwist
 import Functoriality.SmallRank.LFunctions.TensorProduct.ArchimedeanFactor
 import Reciprocity.RegularWeight.AutomorphicForms.GeneralLinearCohomology.AutomorphicFunctions
 import Functoriality.SmallRank.LieTheory.PerelomovPopov.GelfandWords
-section
-set_option linter.unusedVariables false
 namespace AutomorphicCohomology.FiniteMultisetPigeonhole
 theorem pick {X Y : Type*} {C : Set X} {A : Set Y} (G : Y → X → Prop) (hC : C.Finite)
     (h : ∀ V : Finset Y, (∀ y ∈ V, y ∈ A) → ∃ B ∈ C, ∀ y ∈ V, G y B) : ∃ B ∈ C, ∀ y ∈ A, G y B := by
@@ -117,12 +115,9 @@ theorem sub_wt {N r : ℕ} (a : Fin N → ℤ) (ha : Antitone a) (s : ℂ) (M : 
     push_cast
     ring
 end AutomorphicCohomology.FiniteMultisetPigeonhole
-end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.SphericalSatakeTwist
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K]
@@ -181,8 +176,6 @@ end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace RegularAlgebraicTwist

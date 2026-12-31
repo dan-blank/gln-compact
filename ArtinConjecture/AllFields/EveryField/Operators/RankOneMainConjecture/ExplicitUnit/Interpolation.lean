@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.Expl
 import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.Defs
 import ArtinConjecture.AllFields.EveryField.Operators.EulerCycles.IdelicWeights
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Existence
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical PowerSeries Topology
 namespace ArtinAllFields.EF.MC.ExplicitLocalUnit

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.GaloisPoints.SpotTriples.TorsionVanishing
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.SpotTriples.WildPrimeExists
 import ArtinConjecture.AllFields.GaloisPoints.ArrowsWithCharts
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open Matrix ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.Gal
 
 noncomputable section

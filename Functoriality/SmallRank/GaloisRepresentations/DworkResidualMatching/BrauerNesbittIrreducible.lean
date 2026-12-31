@@ -117,7 +117,6 @@ lemma schur [IsAlgClosed K] (hn : 0 < n) (ρ : H →* GL (Fin n) K)
 end DworkFamily.C.BrauerNesbittIrreducible₂
 end
 end
-section
 namespace DworkFamily.C.ProjectiveNormaliserDeterminant
 variable {G A : Type} [Group G] [CommGroup A]
 
@@ -150,8 +149,6 @@ theorem exists_k {n m : ℕ} (hn : 0 < n) (hc : Nat.Coprime n m) :
     exact ⟨0, fun y hy => by simpa using (by simpa using hy : y = 1).symm⟩
 
 end DworkFamily.C.ProjectiveNormaliserDeterminant
-end
-section
 namespace DworkFamily.R.B
 open DworkFamily.C.ProjectiveNormaliserDeterminant
 variable {M A Γ : Type} [Group M] [CommGroup A] [Group Γ]
@@ -272,10 +269,8 @@ theorem main (E : Env s T Φ d p n) (hp : 1 ≤ p) (hn : 0 < n) (hcop : Nat.Copr
     show ((β (c * g * c⁻¹))⁻¹ ^ k) ^ (p - 1) * a (c * g * c⁻¹) * (((β g)⁻¹ ^ k) ^ (p - 1) * a g) = 1
     rw [e3, e1, mul_mul_mul_comm, ← hβ, ← pow_add, ← pow_mul, ← two_mul, e4, inv_mul_cancel]
 end DworkFamily.R.B
-end
 section
 open Matrix
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace DworkFamily.C.SymmetricFormCongruence
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {F : Type} [Field F]
@@ -399,7 +394,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace DworkFamily.C.SymmetricFormCongruence
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {F : Type} [Field F]

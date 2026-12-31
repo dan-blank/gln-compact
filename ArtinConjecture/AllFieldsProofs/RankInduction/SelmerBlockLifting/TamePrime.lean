@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.LinkingOverField.Basic
 import ArtinConjecture.AllFieldsProofs.RankInduction.SelmerBlockLifting.Diagonalization
 import ArtinConjecture.AllFields.EveryField.RankInduction.Unobstructedness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinAllFieldsProofs.BlockJoinCoordinates
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient ArtinAllFieldsProofs.TwoBlockLinking

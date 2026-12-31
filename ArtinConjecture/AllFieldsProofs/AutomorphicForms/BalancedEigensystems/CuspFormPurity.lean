@@ -13,8 +13,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open ArtinGalois.ArchimedeanStandardDatum (GeneralLinearDatum₂ GiN SymmetricSpaceGL₂ A0 LatticeDatumChoices₃ loI)
 open AutomorphicCohomology (GfN)
 open scoped ArtinGalois.ArchimedeanStandardDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsLemmas.CuspFormPurity₂
 

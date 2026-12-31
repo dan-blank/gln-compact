@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.Implications
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Polynomial Topology Matrix
 open scoped Classical Pointwise TensorProduct
 noncomputable section

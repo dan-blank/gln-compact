@@ -7,7 +7,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Ring.Main
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Transport.Main
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.SlowGrowth.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison
 

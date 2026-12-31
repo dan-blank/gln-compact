@@ -6,7 +6,6 @@ import Results.Clauses.AutomorphicForms.IsobaricReciprocity.SemisimpleDecomposit
 import Results.Clauses.AutomorphicForms.LanglandsParameters.ArchimedeanPlaces
 import Functoriality.Statements.ArchimedeanWeilGroups.MapToGaloisGroup
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

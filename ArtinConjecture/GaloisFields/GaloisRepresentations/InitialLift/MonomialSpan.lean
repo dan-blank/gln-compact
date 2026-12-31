@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.Automorphy.IntermediateStatements
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 noncomputable section
 namespace ArtinGaloisProofs.LiftOfSeedRepresentation

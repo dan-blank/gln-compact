@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Density.Hensel.Newton
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
 set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.EF.MC.ParallelDensity.HenselNewtonIteration
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Filter

@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.Fa
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.FormalGroups.GroupLawOfFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.FormalGroups.HomOfNaturalTransformation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianImageOfHomomorphism
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_exists_formallySmooth_chart_of_section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -454,11 +452,8 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Smooth_exists_formallySmooth_ch
 
 end S_AlgebraicGeometry_Smooth_exists_formallySmooth_chart_of_section
 end FermatProofs
-end
-section
 namespace FermatProofs.S_Algebra_FormallySmooth_existsUnique_algHom_apply_eq_of_isNilpotent
 
-set_option autoImplicit false
 
 open scoped BigOperators
 
@@ -786,11 +781,8 @@ theorem _root_.Algebra.FormallySmooth.existsUnique_algHom_apply_eq_of_isNilpoten
   exact (eq_of_isNilpotent hx hgen J hφI hφ'.1 (fun i => (hφx i).trans (hφ'.2 i).symm) hJ).symm
 end S_Algebra_FormallySmooth_existsUnique_algHom_apply_eq_of_isNilpotent
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvPowerSeries_existsUnique_apply_eq_adicEval_of_natural_of_isNilpotent
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -828,11 +820,8 @@ theorem _root_.MvPowerSeries.existsUnique_apply_eq_adicEval_of_natural_of_isNilp
 end
 end S_MvPowerSeries_existsUnique_apply_eq_adicEval_of_natural_of_isNilpotent
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian CerednikDrinfeld.QM
 open MvPowerSeries
@@ -1531,4 +1520,3 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_mvFormalGroup_kerne
     fun u hu hadd => K.clause_d hL u hu hadd, K.clause_e hL⟩
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_mvFormalGroup_kernelOfReduction_of_smooth
 end FermatProofs
-end

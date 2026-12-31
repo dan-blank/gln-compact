@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.ShtukaModuli.Extension.Lamination
 import GaussianModel.Ramanujan.Laminations.Symbols.Main
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Carrier
 open Matrix Cartan Word Chevalley Ground

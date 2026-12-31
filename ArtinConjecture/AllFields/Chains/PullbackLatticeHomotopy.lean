@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Chains.Pullback
 noncomputable section
 open scoped Classical
 open Function
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Ch
 variable {R G Γ I J 𝒜 B M N W Y : Type} [CommRing R] [Group G] [Group Γ] [AddCommGroup B] [Module R B] [AddCommGroup M] [AddCommGroup N]
   [AddCommGroup W] [Module R W] {𝔉 : Fib G I} {D : ℕ} {α : G →* Equiv.Perm 𝒜} {good : Set 𝒜} {f : List 𝒜 → List I → ℤ}

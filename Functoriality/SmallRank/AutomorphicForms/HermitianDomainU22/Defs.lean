@@ -1257,8 +1257,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 namespace UniformisedCompactification.FlatFrameCoordinates
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 

@@ -7,7 +7,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.Artinian
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.OrdinaryFibreFieldIndependence
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.OrdinaryClosedFibre
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

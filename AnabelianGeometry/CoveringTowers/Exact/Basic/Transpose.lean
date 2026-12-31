@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Lifting
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Matlis
 
-set_option autoImplicit false
 
 noncomputable section
 

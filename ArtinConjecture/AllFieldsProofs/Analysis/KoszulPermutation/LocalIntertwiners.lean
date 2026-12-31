@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.Existence
 import ArtinConjecture.AllFields.EveryField.Analysis.IwahoriHecke.BernsteinRelations
 import ArtinConjecture.AllFieldsProofs.Analysis.KoszulPermutation.RepresentedOperators
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.KoszulPermutation.PermTw

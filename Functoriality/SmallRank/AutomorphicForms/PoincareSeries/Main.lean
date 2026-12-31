@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.UnipotentHaarMeas
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.AbstractUnfolding
 open AdelicSymplecticBasics

@@ -597,7 +597,6 @@ theorem fLt_main (cl : SubquotientClosure l) (fl : SubquotientIsFontaineLaffaill
 end
 end LocalGlobalTorsion.T.FontaineLaffailleCoverFactor
 end
-section
 
 namespace LocalGlobalTorsion.T
 
@@ -608,12 +607,9 @@ theorem fLt_of (h1 : ∀ (p : ℕ) [Fact p.Prime], LocalGlobalTorsion.FontaineLa
 
 end LocalGlobalTorsion.T
 
-end
-section
 
 namespace LocalGlobalTorsion.T
 theorem fLt_holds : FLt := fLt_of (fun p _ => LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.subquotientClosure_holds p) (fun p _ => LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.subquotientIsFontaineLaffaille_of_quoK_of_rebase p (LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.subquotientClosure_holds p)
   (LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.finiteSubquotientIsQuotient_holds p) (LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.quoK_holds p) (LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.epsK_holds p) (LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.rebase_holds p) (LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.finiteFontaineLaffailleIsSubquotient_of_closure₂ p (LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.subquotientClosure_holds p)))
   (fun p _ => LocalGlobalTorsion.FontaineLaffailleDualNumbers₂.grid_property_holds p)
 end LocalGlobalTorsion.T
-end

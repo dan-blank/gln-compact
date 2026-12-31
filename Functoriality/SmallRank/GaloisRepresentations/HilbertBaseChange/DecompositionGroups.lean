@@ -5,8 +5,6 @@ open scoped NumberField Classical Pointwise
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
 open LocalCoefficients.Loc (WeilGroupRankOne.weil WeilGroupRankOne.rc)
 open UnitarySimilitudeShimura.FromSplitPrimes (completionNorm pk placeBelow_le_placeBelow)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace HilbertGaloisRepresentation.A
 

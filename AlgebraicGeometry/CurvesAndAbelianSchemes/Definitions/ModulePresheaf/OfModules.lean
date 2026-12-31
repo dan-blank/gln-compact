@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.Orde
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import Mathlib.AlgebraicGeometry.Modules.Sheaf
 
-set_option autoImplicit false
 
 noncomputable section
 

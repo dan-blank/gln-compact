@@ -12,7 +12,6 @@ noncomputable section
 namespace AbelianSurfaceModularity
 namespace GaloisCharacterHeckeWeights
 open EllipticTateModule.UnitaryHeckeCharacterCM.UnitaryHeckeCharacter
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {k : Fld}
 
 lemma r1v (χ : G → (Ql l)ˣ) (g : G) : (WeilDeligneTheory.r1 χ g).val 0 0 = (χ g : Ql l) := by simp [WeilDeligneTheory.r1, TensorProductLifting.dg]
@@ -84,7 +83,6 @@ noncomputable section
 namespace AbelianSurfaceModularity
 namespace GaloisCharacterHeckeWeights
 open EllipticTateModule.UnitaryHeckeCharacterCM.UnitaryHeckeCharacter
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {k : Fld} {χ : G → (Ql l)ˣ} {m : Ideal Zb → ℤ} {w : ℕ}
 
 def wm (m : Ideal Zb → ℤ) (j : Qb →+* Ql l) : ℤ := m (Classical.choose (exI j))
@@ -187,7 +185,6 @@ set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AbelianSurfaceModularity
 namespace GaloisCharacterHeckeWeights
-set_option linter.unusedSectionVars false
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k]
 
 lemma exIota (j : Qb →+* Ql l) (φ : Qb →+* ℂ) : ∃ ι : Ql l ≃+* ℂ, ∀ x, ι (j x) = φ x := by

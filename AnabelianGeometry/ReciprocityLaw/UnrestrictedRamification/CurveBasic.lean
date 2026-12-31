@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Complements.Extension
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong
 

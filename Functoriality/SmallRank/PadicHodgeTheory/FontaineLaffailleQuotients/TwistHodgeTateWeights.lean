@@ -2,7 +2,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Crystallinity.WeightCombina
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.DeRhamLaws
 open scoped Matrix Classical TensorProduct
 open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalGlobalTorsion.T.CrystallineUntwisting
 variable {l : ℕ} [Fact l.Prime] {n m : ℕ} {k : Fld} {P : Ideal Zb}

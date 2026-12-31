@@ -12,7 +12,6 @@ section
 open scoped Classical
 open Function
 noncomputable section
-set_option linter.style.haveILetI false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace TateCohomologyHigman
 variable {Γ : Type} [Group Γ] [Fintype Γ] {l : ℕ} {d : ModuleIntegerInvariant Γ} {X Y Z M : Type} [AddCommGroup X]
@@ -266,7 +265,6 @@ section
 open scoped Classical TensorProduct
 open Function
 noncomputable section
-set_option linter.style.haveILetI false
 namespace PolarisedDeformation.GreenbergWilesCohomology.TateCohomologyHigman
 
 theorem local_zmod {l : ℕ} (hl : l.Prime) (k : ℕ) : IsLocalRing (ZMod (l ^ (k + 1))) := by
@@ -394,7 +392,6 @@ section
 open scoped Classical
 open Function
 noncomputable section
-set_option linter.style.haveILetI false
 namespace PolarisedDeformation.GreenbergWilesCohomology.TateCohomologyHigman
 variable {Γ : Type} [Group Γ] [Fintype Γ] {l : ℕ} {X Y F : Type} [AddCommGroup X]
   [Module (IntegralGroupRing₂ Γ) X] [AddCommGroup Y] [Module (IntegralGroupRing₂ Γ) Y] [AddCommGroup F] [Module (IntegralGroupRing₂ Γ) F]
@@ -580,7 +577,6 @@ section
 open scoped Classical
 open Function
 noncomputable section
-set_option linter.style.haveILetI false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace TateCohomologyHigman
 variable {Γ : Type} [Group Γ] [Fintype Γ] {l : ℕ} {X M Y Y' : Type} [AddCommGroup X]
@@ -766,7 +762,6 @@ section
 
 open scoped NumberField Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace ContinuousAuxiliaryCharacter
@@ -895,7 +890,6 @@ section
 
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace ContinuousAuxiliaryCharacter
@@ -955,7 +949,6 @@ section
 
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace ContinuousAuxiliaryCharacter
@@ -1064,7 +1057,6 @@ section
 
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace ContinuousAuxiliaryCharacter
@@ -1142,7 +1134,6 @@ section
 
 open scoped NumberField Classical ComplexConjugate
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace ContinuousAuxiliaryCharacter
@@ -1238,7 +1229,6 @@ section
 
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace ContinuousAuxiliaryCharacter
@@ -1296,7 +1286,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace StabilizerModules
@@ -1451,7 +1440,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace StabilizerModules
@@ -1541,7 +1529,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace StabilizerModules
@@ -1691,7 +1678,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace StabilizerModules
@@ -1850,7 +1836,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace StabilizerModules
@@ -2000,7 +1985,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 
@@ -2042,7 +2026,6 @@ theorem build (h : T.CohomologicallyTrivialModule) : T.Build := by
 end PolarisedDeformation.GreenbergWilesCohomology
 end
 end
-section
 
 namespace PolarisedDeformation.GreenbergWilesCohomology
 theorem formAll : T.FormAll := fun _ E O =>
@@ -2083,4 +2066,3 @@ theorem formAll : T.FormAll := fun _ E O =>
 theorem algebraicDualityBound_greenbergWiles : T.AlgebraicGreenbergWilesBound := algebraicDualityBound_of_nakayamaRim_cartan_euler₂ pDker cartan euler
 theorem algOb' : T.AlgebraicObstructionBound := algOb pDker cartan euler
 end PolarisedDeformation.GreenbergWilesCohomology
-end

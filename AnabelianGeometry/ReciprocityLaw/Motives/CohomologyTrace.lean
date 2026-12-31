@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Motives.Scalars
 import AnabelianGeometry.ReciprocityLaw.Motives.TorsionBases
 import AnabelianGeometry.ReciprocityLaw.Motives.Transfers
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section

@@ -15,8 +15,6 @@ namespace AbcFoundations.Tiling
 variable {A B ι κ : Type} [Fintype A] [Fintype B] [Fintype ι] [Fintype κ] (F : Flat)
 
 namespace End
-section
-set_option linter.unusedSectionVars false
 theorem rad_nonneg (e : End A) : 0 ≤ e.rad := Real.iSup_nonneg fun _ => norm_nonneg _
 theorem norm_le_rad (e : End A) (l) : ‖e.d l‖ ≤ e.rad :=
   le_ciSup (f := fun l => ‖e.d l‖) (Finite.bddAbove_range _) l
@@ -90,7 +88,6 @@ theorem plain_flip : (plain A).flip.Plain :=
 theorem plain_scale (t : ℝ) : ((plain A).scale t).Plain :=
   plain_of_equiv _ (fun _ => smul_zero t) (fun _ => (tot_scale ..).trans (by simp [tot, plain]))
     (Equiv.funUnique Unit A) fun _ _ => (ite_eq_chi_mul 1).trans (mul_one _)
-end
 end End
 
 theorem pair_img {s : ℝ} {t t' u u' : End A} (h : t.Img t') (h' : u.Img u') : (pair s t u).Img (pair s t' u') :=

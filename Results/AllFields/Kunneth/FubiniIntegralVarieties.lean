@@ -2,7 +2,6 @@ import Results.AllFields.TensorMotives.Steps
 import Results.AllFields.Kunneth.BirationalModel
 import Results.AllFields.Kunneth.HyperplaneClasses
 
-set_option autoImplicit false
 
 noncomputable section
 

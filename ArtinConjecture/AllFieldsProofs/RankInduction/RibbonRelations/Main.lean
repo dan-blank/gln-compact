@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.TwoFlags
 import ArtinConjecture.AllFieldsProofs.RankInduction.RibbonRelations.Algebra
 import ArtinConjecture.AllFieldsProofs.RankInduction.RibbonRelations.Twist
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RibbonRelationsTwist
 open ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ Gal IsLocalRing Ideal.Quotient Filter

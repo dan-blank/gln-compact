@@ -2,7 +2,6 @@ import Results.Clauses.Motives.ChowCohomology.CupProductLimit
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.SectionsWithSupports
 import Functoriality.SmallRank.EtaleCohomology.Pushforward.FiniteMorphisms
 
-set_option autoImplicit false
 
 noncomputable section
 

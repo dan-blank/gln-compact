@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.Rigid
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Weil.Cover
 import AnabelianGeometry.TeichmullerForms.LGroup.Curves.Embeddings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent

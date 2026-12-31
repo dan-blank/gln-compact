@@ -2,7 +2,6 @@ import Results.AllFields.NonUnitaryPairs.ProductsOverParts
 import Results.AllFields.NonUnitaryPairs.SatakeTwistedContragredients
 import Results.Clauses.LFunctions.Poles.TateCharacter
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

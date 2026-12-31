@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.Ramified.Soergel.HodgeEliasWilliamson
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Soergel
 open Matrix Cartan Satake Finsupp

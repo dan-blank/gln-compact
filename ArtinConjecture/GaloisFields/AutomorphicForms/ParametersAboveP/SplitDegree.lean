@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.AxisInduction.Statements
 import ArtinConjecture.GaloisFields.Families.BlockPolynomials.DegreeOnePlaces
 import ArtinConjecture.GaloisFields.AutomorphicForms.DihedralDescent.PlacesAndFrobenius
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Polynomial Topology Matrix
 open scoped Classical Pointwise
 noncomputable section

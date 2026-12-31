@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_nonempty_cechEquiv_ofModules_of_iso
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -127,7 +125,6 @@ theorem solution
 end
 end S_AlgebraicGeometry_OModulePresheaf_nonempty_cechEquiv_ofModules_of_iso
 end FermatProofs
-end
 section
 
 universe u

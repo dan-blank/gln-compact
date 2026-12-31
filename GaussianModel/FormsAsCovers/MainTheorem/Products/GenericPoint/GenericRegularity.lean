@@ -93,7 +93,6 @@ theorem cost_exists_constant_of_span_eq (σ) : ∃ c, ∀ {P ι : Type} [Divisor
 
 set_option maxHeartbeats 800000 in
 variable (d) in
-set_option maxHeartbeats 800000 in
 theorem exists_rounds (σ N : ℕ) {q : ℕ} (fit : σ ≤ N ∧ start d σ N + σ < q) (A : ℝ) : ∃ C ≥ (1 : ℝ), ∀ {P ι κ : Type} [Divisors P] [Finite κ] {X : Summit.Model P d} {H} {F : Lat.Frame ι X H}
     {W : Lat.Stage F} (S : Site W) {Z : W.Sub} {e : ℕ} {r : ℝ} {𝒦 : Filter ℕ} [𝒦.NeBot] (𝒯 : Finset (ι → Transport.Test H)) {o : κ → Lat.Point} {T}, letI w := grid q 1 e 1
     F.span w = σ → (∀ τ ∈ 𝒯, F.Bounds w τ A) → S.g.Pos → S.g .slow = 1 → 𝒦 ≤ atTop → 0 < r → (∀ᶠ K in 𝒦, IsBoxed w (S.g + S.L.up K) Z (side d σ N) (r * K)) →

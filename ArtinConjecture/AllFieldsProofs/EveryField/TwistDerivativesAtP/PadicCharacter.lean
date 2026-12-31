@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.PowerSeriesEvaluation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open IsLocalRing ArtinSoluble ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP

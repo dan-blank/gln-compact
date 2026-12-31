@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Embeddings
 import AnabelianGeometry.ReciprocityLaw.DeRham.MultiplierForm
 import AnabelianGeometry.ReciprocityLaw.DeRham.AxSenTate
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong
 open Filter Topology Weights

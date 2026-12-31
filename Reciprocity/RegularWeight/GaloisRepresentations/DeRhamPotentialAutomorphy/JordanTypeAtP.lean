@@ -9,7 +9,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.SteinbergBlocks.Statement
 import Functoriality.SmallRank.AutomorphicForms.BrauerDescent.Statement
 import Reciprocity.RegularWeight.GaloisRepresentations.DeRhamCase.Statements
 import Reciprocity.RegularWeight.GaloisRepresentations.DeRhamCase.InductionLemmas
-section
 
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
 
@@ -18,8 +17,6 @@ theorem jTp_holds' (hL : SemistableCompatibility.T.SemistableLocalLaws) : JTp :=
     (JordanTypeOverP.twistedSymPowerProductType_of JordanTypeOverP.tensor_jordanType_holds JordanTypeOverP.crJ_holds)
 
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
-end
-section
 
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
 namespace DeRhamClosure
@@ -29,7 +26,6 @@ theorem deRhamSymProduct_of (hL : SemistableCompatibility.T.SemistableLocalLaws)
 end DeRhamClosure
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
-end
 section
 
 open scoped Matrix Pointwise Classical

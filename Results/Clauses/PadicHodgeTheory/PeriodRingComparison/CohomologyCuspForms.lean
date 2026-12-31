@@ -11,7 +11,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.WeilGrou
 import Reciprocity.AllWeights.PadicHodgeTheory.PeriodRingComparison.CompatibilityAtEll
 import Reciprocity.AllWeights.GaloisRepresentations.FrobeniusSemisimplicity.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

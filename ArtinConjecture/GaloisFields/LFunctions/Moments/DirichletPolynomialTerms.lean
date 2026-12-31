@@ -6,7 +6,6 @@ noncomputable section
 namespace ArtinGaloisProofs.e_moments
 open DworkFamily.St ArtinGalois.FieldTowers ArtinGalois.Pair ArtinGalois.InducedDatumApproximation
 
-set_option linter.unusedSectionVars false
 variable {k : Fld} [NumberField k] [IsCMField k]
 
 theorem two_le_q (w : RamanujanSelberg.Pl k) : (2 : ℝ) ≤ RamanujanSelberg.q w := by

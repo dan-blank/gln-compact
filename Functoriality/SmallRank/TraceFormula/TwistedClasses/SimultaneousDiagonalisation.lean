@@ -2,7 +2,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.GeometricSums
 import Functoriality.SmallRank.ClassFieldTheory.CMExtension.ArtinMap
 open scoped NumberField TensorProduct Classical ComplexConjugate Matrix
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Ct
 section syl

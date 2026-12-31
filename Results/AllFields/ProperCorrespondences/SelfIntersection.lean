@@ -1,6 +1,5 @@
 import Results.AllFields.ProperCorrespondences.SelfIntersectionLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Contraction.IntersectionNumbers.PairingRightAdjoint
 import GaussianModel.Varieties.Contraction.Rounding.Main
 
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract

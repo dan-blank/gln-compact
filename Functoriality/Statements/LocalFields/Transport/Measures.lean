@@ -2,9 +2,6 @@ import Functoriality.Statements.LocalFields.Transport.Defs
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 open Matrix MeasureTheory
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace LocalFieldTransport
 namespace MeasureDataTransport

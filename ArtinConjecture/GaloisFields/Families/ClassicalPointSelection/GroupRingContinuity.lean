@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Families.Bases.WeightGroup
 import ArtinConjecture.GaloisFields.Families.IwasawaAlgebra.UltrafilterLimits
 import ArtinConjecture.GaloisFields.Families.IwasawaAlgebra.LimitMap
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Polynomial Topology Matrix IsLocalRing
 open scoped Classical Pointwise TensorProduct
 noncomputable section

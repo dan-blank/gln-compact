@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.DemushkinPresentation
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.PoitouTate
 import ArtinConjecture.AllFields.GaloisPoints.TangentDimension.BorelFiltration
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YDeep2
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing Module

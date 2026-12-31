@@ -10,7 +10,6 @@ import Results.Clauses.EllipticCurves.SatoTate.ThreeLaws
 import Results.Clauses.EllipticCurves.SatoTate.IndependenceMain
 import Results.Clauses.Statements.Definitions.ChosenObjects
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Law
 

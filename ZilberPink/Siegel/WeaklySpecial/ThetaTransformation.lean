@@ -2,7 +2,6 @@ import Mathlib
 import ZilberPink.Siegel.SiegelMethodStatements
 import ZilberPink.Siegel.WeaklySpecial.SymplecticAction
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix Complex MvPolynomial

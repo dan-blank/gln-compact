@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.FourierTransform.TestSet
 import ArtinConjecture.AllFields.EveryField.Operators.FourierTransform.RadicalIntegral
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.EF.Op.FourierTransform₂

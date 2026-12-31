@@ -1,7 +1,6 @@
 import Mathlib
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.C.PluckerMaximum
 variable {K : Type} [Field K] {N k : ℕ}
@@ -104,7 +103,6 @@ end
 end
 section
 open Matrix Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.C.PluckerMaximum
 variable {𝕜 : Type} [RCLike 𝕜] {N k : ℕ}
@@ -156,8 +154,6 @@ end
 end
 section
 open Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -199,9 +195,6 @@ end C
 end TwistedTraceFormula
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.MaximalDegreePolygon
 
@@ -255,10 +248,6 @@ theorem hull_le_affine {n : ℕ} {f : ℕ → ℝ} {α β : ℝ} (h : ∀ i ≤ 
 
 end TwistedTraceFormula.C.MaximalDegreePolygon
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.MaximalDegreePolygon
 
@@ -329,10 +318,6 @@ theorem hull_eq_of_gap {n : ℕ} (f : ℕ → ℝ) {k : ℕ} (h0 : 0 < k) (hk : 
 
 end TwistedTraceFormula.C.MaximalDegreePolygon
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.MaximalDegreePolygon
 
@@ -424,10 +409,6 @@ theorem hull_shift {n : ℕ} {f g : ℕ → ℝ} {c : ℝ} (h : ∀ i ≤ n, f i
 
 end TwistedTraceFormula.C.MaximalDegreePolygon
 end
-end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.IntervalPolygonConcatenation
 open TwistedTraceFormula.C.MaximalDegreePolygon
@@ -493,11 +474,8 @@ theorem incr {n : ℕ} {g : ℕ → ℝ} (hc : IsConcaveUpTo n g) {i j b : ℕ} 
 
 end TwistedTraceFormula.C.IntervalPolygonConcatenation
 end
-end
 section
 open Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.MaximalDegreePolygon
 open TwistedTraceFormula.C
@@ -592,8 +570,6 @@ end
 end
 section
 open Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C.MaximalDegreePolygon
 open TwistedTraceFormula.C
@@ -667,8 +643,6 @@ end
 end
 section
 open Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.C
 open MaximalDegreePolygon

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Linear.RelativeChains
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Linear.Germs
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Equivariant
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.Kron.Lin

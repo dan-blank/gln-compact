@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.InvariantFamilies
 import Functoriality.SmallRank.Statements.CuspForms.Defs
 import Functoriality.SmallRank.TraceFormula.TwistedSpectralSide.IteratedConstantTerms
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory Matrix
 open scoped Classical
 noncomputable section

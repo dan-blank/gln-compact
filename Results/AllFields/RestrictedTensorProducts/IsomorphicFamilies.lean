@@ -3,7 +3,6 @@ import Functoriality.Statements.ArchimedeanExactness.UnitarySumLift
 import Functoriality.Statements.AutomorphicForms.Parameters.Uniqueness
 import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 
-set_option autoImplicit false
 
 open NumberField NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 

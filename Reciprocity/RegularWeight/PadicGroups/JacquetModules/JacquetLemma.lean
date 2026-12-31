@@ -2,8 +2,6 @@ import Functoriality.SmallRank.PadicGroups.JacquetModules.ParabolicSubgroups
 import Functoriality.SmallRank.PadicGroups.ParahoricTypes.CommonEigenfunctional
 section
 open SymplecticTransfer.LB (cv fx action_sub_mem_coinvariantsKer action_mem_coinvariantsKer_of_conj)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace JacquetLemmaCore

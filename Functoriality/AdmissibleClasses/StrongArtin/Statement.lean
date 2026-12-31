@@ -1,7 +1,6 @@
 import Functoriality.Icosahedral.AdmissibleExactness
 open NumberField Filter MeasureTheory
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleClasses.P.V
 open IcosahedralArtin

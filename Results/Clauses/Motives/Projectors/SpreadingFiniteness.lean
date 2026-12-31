@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Projectors.Steps
 import Functoriality.SmallRank.EtaleCohomology.ShimuraTower.SmoothProjectiveBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 

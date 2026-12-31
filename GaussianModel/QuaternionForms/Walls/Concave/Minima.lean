@@ -6,7 +6,6 @@ namespace QuaternionForms.Walls.Concave
 open Set Filter Topology
 open scoped ENNReal NNReal
 
-set_option linter.unusedSectionVars false
 
 variable {X : Type} [TopologicalSpace X] (H : Set (X → ℝ≥0∞))
 

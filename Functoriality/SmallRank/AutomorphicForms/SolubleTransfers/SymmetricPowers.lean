@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.SymmetricPowerInduction
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC

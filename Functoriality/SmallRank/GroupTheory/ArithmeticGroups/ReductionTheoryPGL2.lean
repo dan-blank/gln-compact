@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 section
 open NumberField Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace HermitianFormAction
@@ -116,7 +115,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace HermitianFormAction
@@ -248,7 +246,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace PGLTwoReductionCM
@@ -370,7 +367,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace PGLTwoReductionCM
@@ -517,7 +513,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open ModularityOverCMFields.PGLTwoReductionCM in
@@ -548,7 +543,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace HermitianFormAction
@@ -636,7 +630,6 @@ section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace HermitianFormAction
@@ -706,7 +699,6 @@ section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields
 namespace HermitianFormAction
@@ -800,7 +792,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv toV)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 open ModularityOverCMFields.PGLTwoReductionCM in
@@ -875,8 +866,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace UnipotentInvariantForms

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.InducedEmbeddings
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Lc
 open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo IsSubquotientRep mem_parabolicInducedSpace)

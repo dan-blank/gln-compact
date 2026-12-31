@@ -13,7 +13,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical Pointwise
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.A
 def rhoP [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {m q k : ℕ} {D : GlobalLiftingData l E m} (Z : PatchedRingCoordinates D q k) (ψ : Pt Z.R) (hr : Rank.r = m)
@@ -88,7 +87,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.A
 def FrPre : Prop := ∀ [Rank] (l : ℕ) [Fact l.Prime] (L : Fld) [NumberField L] [IsCMField L] (J : LvJ L Rank.r)

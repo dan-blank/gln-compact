@@ -7,7 +7,6 @@ import Motives.AbelianVarieties.Shtukas.Basic.Places
 import Motives.AbelianVarieties.Shtukas.Galois.Frobenius
 open scoped FiniteCoverTheory.Flags
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ShtukaTheory.Shtuka

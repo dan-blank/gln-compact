@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.IsobaricSums
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.HeckeCharacter
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
 open AutomorphicRepresentationsGL hiding WBC

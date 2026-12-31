@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlaceCompletion
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalBasic
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part11.Lemmas.Part15
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.LocalCurves

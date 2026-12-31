@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.CosetCoefficients
-section
 
 namespace CellEstimates.MirabolicSeriesAndConstantTerms
 open Matrix MeasureTheory Filter Topology
@@ -45,4 +44,3 @@ lemma cont_lc {T X Z : Type} [TopologicalSpace T] [TopologicalSpace Z] {f : T â†
     (hf (p t)).continuousAt.congr ((hp t).mono fun s hs => by simp only [hs])
 
 end CellEstimates.MirabolicSeriesAndConstantTerms
-end

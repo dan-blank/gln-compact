@@ -1,6 +1,5 @@
 import Results.AllFields.ClassicalForms.Steps
 
-set_option autoImplicit false
 
 open Filter Matrix Complex
 open scoped Classical Topology Matrix.Norms.Operator

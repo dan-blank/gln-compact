@@ -7,7 +7,6 @@ public import Mathlib.Data.Fin.Tuple.Sort
 public import Mathlib.Algebra.Order.Star.Real
 public import Mathlib.LinearAlgebra.Matrix.Block
 
-set_option autoImplicit false
 
 @[expose] public section
 

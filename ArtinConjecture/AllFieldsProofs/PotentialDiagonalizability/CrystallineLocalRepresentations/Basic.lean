@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.DeRham
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedCrystalline
 import Functoriality.SmallRank.PadicHodgeTheory.TameInertiaWeights.EmbeddingsKrasner
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.CrystallineOpenSubgroup
 

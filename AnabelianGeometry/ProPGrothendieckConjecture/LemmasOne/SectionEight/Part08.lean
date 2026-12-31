@@ -62,7 +62,6 @@ theorem exists_close_to_constant_coeff_residue_is_value {S : Sv P r} (X : ModelI
   rw [e]
   exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt (hn n h) (by rw [norm_neg]; exact lt_of_le_of_lt (hdc n) hρ1))
 end
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

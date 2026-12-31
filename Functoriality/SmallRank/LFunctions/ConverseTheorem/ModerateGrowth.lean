@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.ConverseTheorem.MirabolicInvariance
 import Functoriality.SmallRank.Adeles.GeneralLinearGroup.RestrictedProduct
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.MirabolicAutomorphy
 open UnitaryConverseTheorem.Cp

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.Averaging.Statement
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Components
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical

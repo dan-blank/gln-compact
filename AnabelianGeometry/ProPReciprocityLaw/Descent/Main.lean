@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Descent.LocalCurve
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Models
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Schemes
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Descent
 open Filter AnabelianReciprocityLaw

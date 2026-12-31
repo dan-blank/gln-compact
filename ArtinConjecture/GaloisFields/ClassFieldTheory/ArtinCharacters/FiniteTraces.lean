@@ -11,7 +11,6 @@ open NumberField
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.ClassFieldTheoryCharacters
-set_option linter.unusedSectionVars false
 variable {F : DworkFamily.St.Fld} [NumberField F] {ρ : DworkFamily.St.AbsGaloisRat → GL (Fin 1) ℂ}
 
 theorem nil_one {N : Matrix (Fin 1) (Fin 1) ℂ} (h : IsNilpotent N) : N = 0 := by

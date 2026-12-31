@@ -1,6 +1,5 @@
 import Mathlib.LinearAlgebra.Matrix.ToLin
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ComplementaryBlockProjection
 open Matrix

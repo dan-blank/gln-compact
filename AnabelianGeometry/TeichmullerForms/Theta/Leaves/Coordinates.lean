@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Tower.DensityZeroMixtures
 import AnabelianGeometry.TeichmullerForms.Theta.TheoremOfTheCube.Defs
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.Analytic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Leaves

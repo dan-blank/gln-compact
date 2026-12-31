@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.PolydiscDifferentialForms
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.RestrictedSeries
-section
 
 namespace ChangeOfWeight.NullFamilyForms
 
@@ -56,8 +55,6 @@ theorem IsResF.deRhamDifferential_restricted {ω : FormCoefficients ι A} (h : I
     Ideal.mul_mem_left _ _ (Ideal.mul_mem_left _ _ hj)
 
 end ChangeOfWeight.NullFamilyForms
-end
-section
 
 namespace ChangeOfWeight.NullFamilyForms
 
@@ -107,4 +104,3 @@ theorem dRes_dRes (ω : Finset ι → RestrictedSeriesSubalgebra I ι) : dRes (d
 
 end ChangeOfWeight.NullFamilyForms
 
-end

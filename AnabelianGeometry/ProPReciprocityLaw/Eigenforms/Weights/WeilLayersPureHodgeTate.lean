@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Statements
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.ThirdPart.Part05.Part03
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.Part02
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Weights

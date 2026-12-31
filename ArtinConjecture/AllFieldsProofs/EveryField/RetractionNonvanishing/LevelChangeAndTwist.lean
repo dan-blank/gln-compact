@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.GlobalTwistDefs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Annihilation
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Determinant.Edge
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical PowerSeries
 namespace ArtinAllFieldsProofs.RetractionZeroLocus.FamilySpecialization

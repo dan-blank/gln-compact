@@ -1,6 +1,5 @@
 import Results.Clauses.PadicHodgeTheory.HodgeNumbers.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 

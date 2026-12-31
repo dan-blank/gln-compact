@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Operations
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Cauchy
 import AnabelianGeometry.TeichmullerForms.Prym.Embeddings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Continuation

@@ -1,7 +1,6 @@
 import Results.AllFields.TensorInduction.Statement
 import Results.AllFields.LHomomorphisms.ExamplesCriterion
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex Kronecker

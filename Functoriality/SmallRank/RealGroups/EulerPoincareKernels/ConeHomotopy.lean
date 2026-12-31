@@ -8,8 +8,6 @@ import Functoriality.SmallRank.RealGroups.ChainMapKernels.LinearCombinations
 section
 open Matrix Filter Topology
 open scoped ComplexOrder MatrixOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.FockAlgebraHomotopy
 open UnitaryBaseChange Sy
@@ -69,8 +67,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set
 open scoped ContDiff Kronecker Matrix.Norms.Operator Pointwise unitInterval Nat
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.FockAlgebraHomotopy
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas TwistedTraceFormula.RingValuedConvolution
@@ -127,8 +123,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set
 open scoped ContDiff Kronecker Matrix.Norms.Operator Pointwise unitInterval Nat
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.FockAlgebraHomotopy
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas TwistedTraceFormula.RingValuedConvolution
@@ -236,8 +230,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set
 open scoped ContDiff Kronecker Matrix.Norms.Operator Pointwise unitInterval Nat
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.FockAlgebraHomotopy
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas TwistedTraceFormula.RingValuedConvolution
@@ -329,8 +321,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set
 open scoped ContDiff Kronecker Matrix.Norms.Operator Pointwise unitInterval
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.FockAlgebraHomotopy
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas TwistedTraceFormula.RingValuedConvolution
@@ -452,8 +442,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set
 open scoped ContDiff Kronecker Matrix.Norms.Operator Pointwise unitInterval
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.FockAlgebraHomotopy
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas TwistedTraceFormula.RingValuedConvolution
@@ -532,8 +520,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set
 open scoped ContDiff Kronecker Matrix.Norms.Operator Pointwise unitInterval
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.FockAlgebraHomotopy
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas TwistedTraceFormula.RingValuedConvolution
@@ -595,8 +581,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set
 open scoped ContDiff Kronecker Matrix.Norms.Operator Pointwise unitInterval
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.FockAlgebraHomotopy
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas TwistedTraceFormula.RingValuedConvolution
@@ -665,8 +649,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set
 open scoped ContDiff Kronecker Matrix.Norms.Operator Pointwise unitInterval
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.FockAlgebraHomotopy
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas TwistedTraceFormula.RingValuedConvolution
@@ -772,8 +754,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.EulerPoincareHomotopy₂
 open UnitaryBaseChange
@@ -806,9 +786,6 @@ theorem ht_iter {S A : GC N → CochainMatrix N δ} (hS : IsHomotopicToOne w μ 
 end TwistedTraceFormula.EulerPoincareHomotopy₂
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 theorem twConv : ∀ N, TensorConvolutionCompat (N := N) := fun N δ _ _ w μ hμ Φ₁ Φ₂ _ _ => by
@@ -819,12 +796,9 @@ theorem htIter : ∀ N, HtIterP (N := N) := fun N δ _ _ w μ hμ S A j hS hA =>
   exact (EulerPoincareHomotopy₂.ht_iter μ hS hA j).2
 end TwistedTraceFormula
 end
-end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.HomotopyToIdentity
 open UnitaryBaseChange
@@ -850,8 +824,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set
 open scoped ContDiff Kronecker Matrix.Norms.Operator Pointwise unitInterval
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.FockAlgebraHomotopy
 open UnitaryBaseChange LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas TwistedTraceFormula.RingValuedConvolution

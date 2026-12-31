@@ -62,8 +62,6 @@ end
 section
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TransferCuspidality.GaloisTypeDescent
 
@@ -135,8 +133,6 @@ end
 section
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TransferCuspidality
 

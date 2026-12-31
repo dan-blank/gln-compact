@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.GaloisAction.ThetaSeries
 import ZilberPink.Siegel.HeightBound.ThetaConstantSystems
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.SiegelGenusDoubling

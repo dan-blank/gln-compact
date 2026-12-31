@@ -6,7 +6,6 @@ open Grand.Limit Stage Finset Row Slices
 
 variable {P ι : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} {H : (convex P).Convex} {F : Frame ι X H} {W : Stage F} {𝒟 : Family W} {Δ : Deform F} {g g' t o : Point}
   {I J T A B Y Z : W.Part} {η τ ρ : ℝ} {R q : ℕ} {f u v : ℚ≥0} {b : Bridge 𝒟 R (Dir.fast.by (R * f))} {S : Stairs 𝒟 (g + Dir.fast.by (R * f)) f R}
-set_option linter.unusedSectionVars false
 
 theorem excess_le_excess_map_add_excess_inf_comap (z : W.Scalar t) (g) (I J K : W.Part) : exc g I J ≤ exc (g + t) (z.endo.map I) K + exc g (I ⊓ z.endo.comap K) J := by
   rw [z.scalar_excess_map_eq_comap, ← excess_inf_right₂]; exact excess_mono₂ le_rfl inf_le_right g

@@ -14,7 +14,6 @@ import Mathlib.RingTheory.Valuation.LocalSubring
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_ValuationSubring_isDiscreteValuationRing_comap_of_liesOverPrime
 
-set_option autoImplicit false
 
 open IsDiscreteValuationRing IsLocalRing IsDedekindDomain.HeightOneSpectrum
 open scoped NumberField Pointwise

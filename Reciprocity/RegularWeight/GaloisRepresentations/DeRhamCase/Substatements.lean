@@ -16,7 +16,6 @@ open SemistableCompatibility (DrW IsWeilDelignePure IsWeilDelignePureZeroMonodro
 open SemistableCompatibility.I (HasWp HasMonodromyCharacter NZp IsStableFinitePlaceSet RankTwoBlockWithMonodromy)
 open RegularReciprocity (W0)
 namespace DeRhamInducedPairPreparation
-set_option linter.dupNamespace false
 
 structure DeRhamInducedTensorData (p n : ℕ) [Fact p.Prime] (I : Type) where
   N : ℕ

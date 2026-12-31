@@ -13,7 +13,6 @@ variable {E K n : Type} [Field E] [NumberField E] [Field K] [NumberField K] [Alg
 def bK : Module.Basis n E K := B.b.map Matrix.uniqueLinearEquiv
 def dK : Module.Basis n E K := B.d.map Matrix.uniqueLinearEquiv
 
-set_option linter.unusedSectionVars false
 theorem fieldBasis_apply₂ (i : n) : bK B i = B.b i 0 0 := rfl
 theorem dualFieldBasis_apply (i : n) : dK B i = B.d i 0 0 := rfl
 

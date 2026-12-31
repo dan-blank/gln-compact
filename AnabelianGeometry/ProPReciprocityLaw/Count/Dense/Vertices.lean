@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Dense.Goursat
 import AnabelianGeometry.ProPReciprocityLaw.Count.Dense.Tangent
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Dense

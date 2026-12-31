@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.MaassForms.HeckeEigenvalueBound
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.DedekindDomains.CompletionIntegersAdicComplete
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FiniteAdeles
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace RayClassStatements
@@ -24,10 +22,6 @@ def KerNbhd : Prop := ∀ (L : Fld) [NumberField L] (U : Subgroup (AutomorphicRe
 end RayClassStatements
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace HenselUnits
@@ -100,10 +94,6 @@ theorem henselU : RayClassStatements.HenselU := by
 end HenselUnits
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace KernelNeighbourhood
@@ -167,5 +157,4 @@ theorem kerNbhd : RayClassStatements.KerNbhd := by
       rw [map_mul, h2 w hw, mul_one, map_one] at e; exact e
 end KernelNeighbourhood
 end WeightedShifting
-end
 end

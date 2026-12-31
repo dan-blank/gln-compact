@@ -11,7 +11,6 @@ import ArtinConjecture.GaloisFields.RepresentationTheory.WeylModuleLattice.Main
 import ArtinConjecture.GaloisFields.HeckeAlgebras.AbstractCount.Main
 import ArtinConjecture.GaloisFields.HeckeAlgebras.AbstractCount.AlgebraicCount
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 

@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.LocalComparison.SplitGroup
 import ArtinConjecture.GaloisFields.PadicGroups.KirillovModel.AveragingOperators
 import ArtinConjecture.GaloisFields.PadicGroups.KirillovModel.UnipotentAveraging
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Topology
 open scoped Classical
 noncomputable section

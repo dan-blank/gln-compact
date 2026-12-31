@@ -1,7 +1,6 @@
 import Results.AllFields.NonUnitaryPairs.IsobaricLFunction
 import Results.AllFields.NonUnitaryPairs.FiniteProducts
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

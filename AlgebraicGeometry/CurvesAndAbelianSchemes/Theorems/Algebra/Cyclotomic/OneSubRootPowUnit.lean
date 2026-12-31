@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AdjoinRoot_isUnit_one_sub_root_pow_of_isUnit_of_not_dvd
 
-set_option autoImplicit false
 
 open Polynomial
 
@@ -91,10 +89,8 @@ theorem solution
   exact isUnit_of_mul_isUnit_left hm'
 end S_AdjoinRoot_isUnit_one_sub_root_pow_of_isUnit_of_not_dvd
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open Polynomial
 

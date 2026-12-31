@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.TopFieldSteps
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.WeakTransfers
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Filter
 noncomputable section
 namespace ArtinGaloisProofs.suppK1

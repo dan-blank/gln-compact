@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.CellEstimates.Statement
 import Functoriality.SmallRank.AutomorphicForms.CellEstimates.Statement
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CellEstimates
 variable {F : Type} [Field F] [NumberField F]

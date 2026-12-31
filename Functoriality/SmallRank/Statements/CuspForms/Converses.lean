@@ -5,7 +5,6 @@ section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -31,7 +30,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 namespace FiniteInfinitePlaceEmbedding
@@ -92,9 +90,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace RamanujanSelberg
 namespace FiniteInfinitePlaceEmbedding
@@ -120,7 +115,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -134,8 +128,6 @@ end
 section
 open Topology Filter
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.GlobalConverseIntegrability
 open AutomorphicComparison (Rp)

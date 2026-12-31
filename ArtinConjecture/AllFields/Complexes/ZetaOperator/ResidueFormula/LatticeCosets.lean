@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.ZetaOperator.AmalgamEnds.CosetClasses
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.ParabolicAmalgam.Group
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.AmalgamFibreDefs
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.Zeta.ResidueFormula
 open Matrix Ch ArtinAllFields.Cx Lc AmalgamFibre Edge

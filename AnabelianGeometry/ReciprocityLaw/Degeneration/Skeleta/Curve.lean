@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.Skeleta.CurvePlaces
 import AnabelianGeometry.ReciprocityLaw.Degeneration.Skeleta.LocalStatements
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration

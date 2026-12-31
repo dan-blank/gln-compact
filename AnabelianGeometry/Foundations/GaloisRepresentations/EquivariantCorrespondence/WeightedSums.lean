@@ -48,7 +48,6 @@ section I
 variable {l : ℕ} [Fact l.Prime] {k : FinitePadicSubfield l} {ρ : ℝ} {f r r' : ℕ} {R Ω κ F F' : Type} [NormedCommRing R] [Field Ω] [Field κ]
   [Field F] [Field F'] [Algebra Ω F] [Algebra Ω F'] {P : HeightTwoPeriodRing k ρ f R} {b : ConstantFieldWithResidueMap l Ω κ} {M : GaussModel b F} {M' : GaussModel b F'}
   {τ : Au l → ConstantPreservingAut₃ Ω F} {τ' : Au l → ConstantPreservingAut₃ Ω F'} {S : Sv P r} {S' : Sv P r'}
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

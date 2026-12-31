@@ -5,7 +5,6 @@ open scoped Classical ContDiff ComplexOrder
 noncomputable section
 namespace ArtinGaloisProofs.AlternatingMapIntegrals
 open ArtinGaloisProofs.ThetaIntegralHolomorphy
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma single_dotProduct_mulVec_single₃ (Q : Matrix X.δ X.δ ℂ) (s t : X.δ) : Pi.single s 1 ⬝ᵥ Q *ᵥ Pi.single t 1 = Q s t := by

@@ -9,7 +9,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.Subvarieties
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Uniformisation
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Place
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands
 open Filter Matrix Module ProP.Count ProP.Count.Members ProP.Motives

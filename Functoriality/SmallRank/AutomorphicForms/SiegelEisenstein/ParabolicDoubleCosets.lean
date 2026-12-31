@@ -7,7 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.DualConjugateTwis
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FieldIsomorphismTransport
 section
 open Matrix Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.SiegelBruhatDecomposition
 open SymplecticTransfer UnitaryLift EisensteinContinuation.L
@@ -156,7 +155,6 @@ end
 end
 section
 open Matrix Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.SiegelBruhatDecomposition
 open SymplecticTransfer UnitaryLift EisensteinContinuation.L
@@ -283,7 +281,6 @@ end
 end
 section
 open Matrix Module NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.SiegelBruhatDecomposition
 open SymplecticTransfer UnitaryLift EisensteinContinuation.L
@@ -432,7 +429,6 @@ end
 end
 section
 open Matrix Module NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.SiegelBruhatDecomposition
 open SymplecticTransfer UnitaryLift EisensteinContinuation.L
@@ -494,7 +490,6 @@ end
 section
 open Matrix Module NumberField
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.SiegelBruhatDecomposition
 open SymplecticTransfer UnitaryLift EisensteinContinuation.L
@@ -600,7 +595,6 @@ end
 section
 open Matrix Module NumberField MeasureTheory
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.SiegelBruhatDecomposition
 open SymplecticTransfer UnitaryLift EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding
@@ -676,7 +670,6 @@ end
 section
 open Matrix Module NumberField MeasureTheory
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.SiegelBruhatDecomposition
 open SymplecticTransfer UnitaryLift EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding
@@ -752,7 +745,6 @@ end
 section
 open Matrix Module NumberField MeasureTheory
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.SiegelBruhatDecomposition
 open SymplecticTransfer UnitaryLift EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding
@@ -897,7 +889,6 @@ end
 end
 section
 open Matrix Module NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.SiegelBruhatDecomposition
 open SymplecticTransfer UnitaryLift EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding
@@ -963,7 +954,6 @@ end
 end
 section
 open Matrix Module NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.SiegelBruhatDecomposition
 open SymplecticTransfer UnitaryLift EisensteinContinuation.L SymplecticTransfer.AbstractUnfolding

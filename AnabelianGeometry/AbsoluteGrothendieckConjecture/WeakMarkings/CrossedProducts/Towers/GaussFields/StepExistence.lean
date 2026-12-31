@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.AlgebraicForms
 
-section
 namespace AbsoluteGrothendieck.WeakMarkings.U.W72
 open AbsoluteGrothendieck.WeakMarkings.U.L0
 variable (p : ℕ) [Fact p.Prime]
@@ -10,4 +9,3 @@ theorem stepsExist_of_embeddings_of_transports (hE : GaussFieldDataExistence p) 
   Sex.stepsExist_of_hypotheses_holds p hE hM hP
 
 end AbsoluteGrothendieck.WeakMarkings.U.W72
-end

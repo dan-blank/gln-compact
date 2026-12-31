@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.CochainModel.FrobeniusReciprocity
 set_option autoImplicit false
-set_option linter.unusedVariables false
 noncomputable section
 open CategoryTheory
 open scoped Classical

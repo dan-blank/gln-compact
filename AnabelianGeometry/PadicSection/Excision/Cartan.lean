@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Excision.Connected
 import AnabelianGeometry.PadicSection.Excision.Laurent
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Excision

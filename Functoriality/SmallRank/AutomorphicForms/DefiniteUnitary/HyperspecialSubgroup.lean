@@ -12,7 +12,6 @@ section
 open scoped NumberField TensorProduct WithZeroTopology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix WithZero DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 
 namespace UnitaryBaseChange.DefiniteUnitaryForms₃
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -88,8 +87,6 @@ open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (act HasNonzeroFixedVector Hyp)
 open UnitaryBaseChange.InertHeckeOperators UnitaryBaseChange.AdelicMatching UnitaryBaseChange.LocC
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃
@@ -159,8 +156,6 @@ open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (act HasNonzeroFixedVector Hyp)
 open UnitaryBaseChange.InertHeckeOperators UnitaryBaseChange.AdelicMatching UnitaryBaseChange.LocC
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃
@@ -272,8 +267,6 @@ open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (AdConj conjPlace cPl_cPl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃
@@ -314,8 +307,6 @@ open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (act HasNonzeroFixedVector Hyp)
 open UnitaryBaseChange.InertHeckeOperators UnitaryBaseChange.AdelicMatching UnitaryBaseChange.LocC
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃
@@ -418,8 +409,6 @@ open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex cP Split LocalOddUnit
 open AutomorphicComparison (Rp GLv)
 open WeilDeligneTheory (Mat)
 open DefiniteUnitaryGroup (act HasNonzeroFixedVector Hyp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 namespace DefiniteUnitaryForms₃

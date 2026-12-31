@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.IntermediateStatements
 import AnabelianGeometry.ReciprocityLaw.Motives.Defs
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.MatrixCoefficients
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Motives
 open Matrix Polynomial ProPGrothendieck.FW

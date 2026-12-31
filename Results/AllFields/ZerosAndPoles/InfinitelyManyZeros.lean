@@ -1,7 +1,6 @@
 import Results.AllFields.ZerosAndPoles.Steps
 import Results.AllFields.ZerosAndPoles.HadamardFactorisation
 
-set_option autoImplicit false
 
 open Complex Filter Topology
 

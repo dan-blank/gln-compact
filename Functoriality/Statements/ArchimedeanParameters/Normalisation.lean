@@ -11,8 +11,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 open NumberField Matrix Complex Filter
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.ArchReciprocityNormalisation
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

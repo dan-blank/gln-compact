@@ -8,7 +8,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -51,7 +50,6 @@ open NumberField MvPolynomial
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -128,11 +126,9 @@ end ChainRingAnnihilation
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 
 theorem killDiv_holds : KillDiv := ChainRingAnnihilation.killDiv
 theorem killPr_holds : ProductIdealAnnihilationHalfPrecision := ChainRingAnnihilation.killPr
 end WeightedShifting
 
-end

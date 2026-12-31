@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafar
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.InertiaLifting
 import Results.Clauses.AbelianVarieties.Endomorphisms.GoodReductionLemmas
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.NeronOggShafarevich₂

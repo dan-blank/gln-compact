@@ -7,7 +7,6 @@ import Results.Clauses.AbelianVarieties.Modularity.GaloisForm
 import Results.Clauses.EllipticCurves.Modularity.Main
 import Results.Clauses.Statements.Definitions.ChosenObjects
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.AbelianModularity
 

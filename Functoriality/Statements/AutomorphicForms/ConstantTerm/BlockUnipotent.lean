@@ -8,7 +8,6 @@ import Functoriality.Statements.Adeles.ParabolicSubgroups.IwasawaDecomposition
 section
 open NumberField Matrix Finset
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.BlockUnipotent₂
 open RamanujanSelberg (Blk blk uni)
@@ -206,8 +205,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AutomorphicRepComparison.V.BlockUnipotent₂
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -338,7 +335,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V
 namespace BlockUnipotent₂

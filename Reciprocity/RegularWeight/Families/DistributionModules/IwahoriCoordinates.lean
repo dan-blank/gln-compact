@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.Families.DistributionModules.AnalyticKernels
 import Reciprocity.RegularWeight.Families.AnalyticFunctions.TranslatedCoordinates
-section
 
 noncomputable section
 open Matrix ChangeOfWeight ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries ChangeOfWeight.LoFn
@@ -103,8 +102,6 @@ theorem iwahori_action_coordinates (hCM : T.ClaimMat) {s : ℕ} (hH : Hyp L s) {
 
 end PhiModuleTheory.D.IwahoriCoordinates
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries ChangeOfWeight.LoFn
@@ -132,5 +129,4 @@ theorem iwahoriCosetAnalyticAction_holds : IwahoriCosetAnalyticAction := by
     rfl
 
 end PhiModuleTheory.D
-end
 end

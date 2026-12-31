@@ -1,10 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.TwistCochainBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.FormsToTwistSections
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_forall_H0_twist_exists_isHomogeneous_of_baseChange_field
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 universe u
 
@@ -386,10 +383,8 @@ theorem solution
   exact this
 end S_AlgebraicGeometry_ProjSpace_forall_H0_twist_exists_isHomogeneous_of_baseChange_field
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

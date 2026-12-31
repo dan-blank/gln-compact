@@ -4,7 +4,6 @@ import Results.Clauses.AbelianVarieties.TateModules.Centre
 import Results.Clauses.AbelianVarieties.TateModules.FrobeniusTraceField
 import Results.Clauses.AbelianVarieties.InfinitePlaces.ArtinianAlgebras
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

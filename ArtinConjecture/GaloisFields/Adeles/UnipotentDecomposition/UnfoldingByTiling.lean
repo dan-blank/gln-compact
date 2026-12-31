@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Adeles.UnipotentDecomposition.UnfoldingNonnegative
 import ArtinConjecture.GaloisFields.Adeles.UnipotentDecomposition.MiddleBlockStabiliser
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory
 open scoped Classical ENNReal
 noncomputable section

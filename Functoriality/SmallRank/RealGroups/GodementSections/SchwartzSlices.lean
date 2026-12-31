@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.GaugeCalculus
 import Functoriality.SmallRank.Statements.BaseChangeAndInduction.Part04
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.GodementSections.EuclideanFourierIntegrals
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr

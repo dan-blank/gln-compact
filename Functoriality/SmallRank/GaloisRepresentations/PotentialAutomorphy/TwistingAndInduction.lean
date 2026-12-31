@@ -8,7 +8,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL.PotentialAutomorphyCyclicTowers
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {n l : ℕ} [Fact l.Prime]
@@ -37,7 +36,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL.PotentialAutomorphyCyclicTowers
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {n l : ℕ} [Fact l.Prime]

@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.BaseChangeMap.SymmetricFunctio
 import ArtinConjecture.GaloisFields.Families.SolubleDescent.HeckePolynomialSplitting
 import ArtinConjecture.GaloisFields.Families.SolubleDescent.DegreeOnePlaces
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField Filter Polynomial
 noncomputable section

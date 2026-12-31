@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Layers.Existence
 import AnabelianGeometry.CoveringTowers.Lefschetz.Homology
 
-set_option autoImplicit false
 
 noncomputable section
 

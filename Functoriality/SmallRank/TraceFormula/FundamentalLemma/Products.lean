@@ -2,9 +2,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.LatticeDualityVolum
 section
 open UnitaryTraceFormula.Fl Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.SchwartzProductAlgebras
 variable {F : Type} [NormedField F] [Gd F]
@@ -197,9 +194,6 @@ end
 section
 open UnitaryTraceFormula.Fl Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.SchwartzProductAlgebras
 variable {F : Type} [NormedField F] [Gd F] {a b : F}
@@ -360,9 +354,6 @@ end
 section
 open UnitaryTraceFormula.Fl Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.SchwartzProductAlgebras
 variable {F : Type} [NormedField F] [Gd F] {a b : F}
@@ -547,9 +538,6 @@ end
 section
 open UnitaryTraceFormula.Fl Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.SchwartzProductAlgebras
 variable {F : Type} [NormedField F] [Gd F] {a b : F} {q : ℕ} {ϖ : F}
@@ -750,9 +738,6 @@ end
 section
 open UnitaryTraceFormula.Fl Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.SchwartzProductAlgebras
 variable {F : Type} [NormedField F] [Gd F] {a b : F} {q : ℕ} {ϖ : F}
@@ -931,9 +916,6 @@ end
 section
 open UnitaryTraceFormula.Fl Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.SchwartzProductAlgebras
 variable {F : Type} [NormedField F] [Gd F] {a b : F} {q : ℕ} {ϖ : F} {ψ : AddChar F ℂ}
@@ -1155,9 +1137,6 @@ end
 section
 open UnitaryTraceFormula.Fl Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.SchwartzProductAlgebras
 

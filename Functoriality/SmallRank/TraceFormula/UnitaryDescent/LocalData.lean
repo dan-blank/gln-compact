@@ -3,8 +3,6 @@ section
 open scoped Classical
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 open InertHeckeOperators (IsLocalProductDecomposition)
@@ -142,8 +140,6 @@ section
 open scoped Classical
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 variable {G P : Type} [Group G] {R : Rp G} {J : Subgroup G} {e : P → G → G} (d : ∀ p, ProjectorPlaceData R J (e p))
@@ -331,8 +327,6 @@ section
 open scoped Classical
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 open InertHeckeOperators (IsLocalProductDecomposition)
@@ -461,8 +455,6 @@ section
 open scoped Classical
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 open InertHeckeOperators (IsLocalProductDecomposition)
@@ -616,8 +608,6 @@ section
 open scoped Classical
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 open InertHeckeOperators (IsLocalProductDecomposition)
@@ -718,8 +708,6 @@ section
 open scoped Classical
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent
 def PT : Prop := ∀ (G : Type) [Group G] (M : Rp G) (N V : Submodule ℂ M.Y) [FiniteDimensional ℂ V], IsSemisimpleRepresentation₂ M → IsIrreducibleSubrepresentation M N → Fn M V →
@@ -735,8 +723,6 @@ end
 section
 open scoped Classical
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryDescentAscent.Pt
 

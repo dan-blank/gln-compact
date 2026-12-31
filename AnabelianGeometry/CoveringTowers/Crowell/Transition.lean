@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Crowell.Transport
 
-set_option autoImplicit false
 
 noncomputable section
 

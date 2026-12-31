@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.RankOne.Main
 import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
 noncomputable section

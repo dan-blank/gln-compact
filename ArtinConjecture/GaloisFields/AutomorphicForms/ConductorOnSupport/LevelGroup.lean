@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralKernel.LocalEmbeddi
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section

@@ -9,7 +9,6 @@ import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.Grothendie
 import PadicHodgeTheory.DeRham.Global.Main
 import Reciprocity.FontaineMazur.WeightMonodromy
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix Filter Polynomial Module.End
 open scoped IntermediateField

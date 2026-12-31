@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.IdeleNorms.LevelAboveStatement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain
 

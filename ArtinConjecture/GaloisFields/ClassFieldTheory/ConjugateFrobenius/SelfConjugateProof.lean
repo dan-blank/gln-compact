@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.ClassFieldTheory.ConjugateFrobenius.ComplexConjugation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open scoped NumberField Pointwise
 open IsDedekindDomain

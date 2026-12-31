@@ -10,7 +10,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.SymmetricExteriorSquares
 import Results.Clauses.AutomorphicForms.Functoriality.PropertiesMain
 import Results.Clauses.LFunctions.DualFunctionalEquation.Main
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.LGroupGaloisRepresentations in
 theorem MainClauses.ArithmeticGeometry.lGroups : Words ∧ LGroupGaloisRepresentationsTheorem :=

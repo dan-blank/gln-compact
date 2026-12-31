@@ -2,8 +2,6 @@ import Functoriality.TensorProducts.AnalyticContinuation.PhragmenLindelof
 import Functoriality.SmallRank.LFunctions.ArchimedeanRankinSelberg.IntegralRepresentationProducts
 open MeasureTheory Filter Topology Set Metric
 open scoped Real NNReal ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z
 namespace EntireFamilies

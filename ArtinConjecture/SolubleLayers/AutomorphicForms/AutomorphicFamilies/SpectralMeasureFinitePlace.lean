@@ -9,7 +9,6 @@ open NumberField Filter Topology MeasureTheory ArtinGalois.AdelicMeasuresSpectra
 namespace ArtinSoluble.X.Fr.FinitePlaceSpectralMeasure
 open A12.P3 A12.P3.SmoothApproximation SpectralMeasureRelation
 open scoped ArtinSoluble.X.A12.P3.SmoothApproximation.PoincareLemmaSymmetricSpace Classical
-set_option linter.unusedSectionVars false
 variable {k : Type} [Field k] [NumberField k] [IsCMField k] {r : ℕ} {Z : Fix k r} {Sg : Finset (RamanujanSelberg.Pl k)} {w w' β β' : RamanujanSelberg.G k r → ℂ} {v : RamanujanSelberg.Pl k} {j L : ℕ} {B : ℝ}
 
 theorem sum_ind {ι M : Type} [AddCommGroup M] [Module ℂ M] (P : M → Prop) (lin : ∀ (a : ℂ) {x y}, P x → P y → P (a • x + y)) {x} (h : P x) (s : Finset ι) (c : ι → ℂ)

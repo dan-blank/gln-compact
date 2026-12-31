@@ -10,7 +10,6 @@ import Functoriality.SmallRank.LFunctions.EulerProductComparison.LocalFactorsOfP
 import Functoriality.SmallRank.LocalFields.WeilGroup.ChangeOfField
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.SolubleArtinAutomorphy

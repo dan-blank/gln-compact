@@ -7,7 +7,6 @@ import ArtinConjecture.GaloisFields.Families.LevelComparison.CoefficientStabilit
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SphericalCommutativity.Main
 import ArtinConjecture.GaloisFields.Families.Occurrence.CentralEigenvalues
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain CategoryTheory
 open scoped Classical
 noncomputable section

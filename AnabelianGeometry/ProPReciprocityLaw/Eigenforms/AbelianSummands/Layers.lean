@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Motives.GlobalMembersLevel
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands

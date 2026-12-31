@@ -8,7 +8,6 @@ section
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 open AutomorphicRepresentationsGL hiding WBC
@@ -173,7 +172,6 @@ section
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 open AutomorphicRepresentationsGL hiding WBC
@@ -324,7 +322,6 @@ section
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 open AutomorphicRepresentationsGL hiding WBC

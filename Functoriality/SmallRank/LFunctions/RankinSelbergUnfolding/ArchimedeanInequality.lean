@@ -10,8 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.SmoothCuspForms.RapidDecay
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2 ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.Ker
@@ -129,8 +127,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2 ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.Ker
@@ -231,8 +227,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2 ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.Ker
@@ -354,8 +348,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2 ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.Ker
@@ -449,8 +441,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2 ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.Ker
@@ -566,8 +556,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnfoldingMajorant
 open AutomorphicRepresentationsGL RankinSelbergTheory.C2

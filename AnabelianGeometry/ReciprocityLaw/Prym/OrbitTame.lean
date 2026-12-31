@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.OrbitTameResolvent
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Main.Part02
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part02.Lemmas.Part24
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Orbit

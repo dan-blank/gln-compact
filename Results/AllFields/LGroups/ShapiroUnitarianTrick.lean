@@ -1,7 +1,6 @@
 import Results.AllFields.LHomomorphisms.ChartLemmas
 import Results.AllFields.LGroups.FormsStatement
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

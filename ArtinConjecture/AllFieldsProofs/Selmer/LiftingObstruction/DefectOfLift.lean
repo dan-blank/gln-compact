@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.Selmer.ObstructionCocycle.DefectObstructi
 import ArtinConjecture.AllFieldsProofs.Selmer.ObstructionCocycle.CorrectedLift
 import ArtinConjecture.AllFieldsProofs.Selmer.ObstructionCocycle.ScalarParts
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SquareZeroLiftDefects
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.EventuallyVersal

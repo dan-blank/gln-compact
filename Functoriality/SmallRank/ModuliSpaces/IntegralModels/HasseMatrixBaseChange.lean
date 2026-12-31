@@ -10,7 +10,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.Markings
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField
 open scoped TensorProduct
@@ -295,7 +294,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian
 open NumberField
 open scoped TensorProduct
@@ -370,7 +368,6 @@ end MiddleDegreeVanishing.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section

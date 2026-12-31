@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places ArtinGalois.AW.TowerWithFamilies ArtinGalois.A6 ArtinGalois.LabelledConfigurationBounds ArtinGalois.A9 ArtinGalois.HankelTransformContinuation
 
-set_option linter.unusedSectionVars false
 variable {B : Base}
 
 def lengthCutoffWeight (Y : ℝ) (μ : B.P →₀ ℕ) : ℂ := (η₀ (Real.log (len μ / Y)) : ℂ) / fact μ

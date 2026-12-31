@@ -1,6 +1,5 @@
 import Results.AllFields.RestrictedTensorProducts.Steps
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix PiTensorProduct Module
 open scoped TensorProduct Classical

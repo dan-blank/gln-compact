@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.HomologicalAlgebra.Towers.Defs
 import Reciprocity.RegularWeight.HomologicalAlgebra.CochainTowers.Statements
 import Reciprocity.RegularWeight.Families.Classicality.StrictMapsAndIsogenies
-section
 
 noncomputable section
 
@@ -167,8 +166,6 @@ end SemilinearInducedMaps
 end Classicality
 
 end
-end
-section
 
 noncomputable section
 
@@ -336,8 +333,6 @@ end TowerFibreMaps
 end Classicality
 
 end
-end
-section
 
 noncomputable section
 
@@ -524,8 +519,6 @@ end SemilinearInverseMaps
 end Classicality
 
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -577,5 +570,4 @@ theorem zeroAt_quot {M₁ M₂ M₃ M' N : Type} [AddCommGroup M₁] [Module S M
 
 end QuotientSupportVanishing
 end Classicality
-end
 end

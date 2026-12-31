@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne
 
-set_option autoImplicit false
 
 open Set Order TopologicalSpace Topology
 
@@ -70,10 +68,8 @@ theorem solution
   ProperClosedSubsetDimension.main hZ hY hYZ hne
 end S_IsIrreducible_topologicalKrullDim_add_one_le_of_isClosed_of_ne
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

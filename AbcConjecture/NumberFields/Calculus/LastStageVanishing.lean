@@ -38,7 +38,6 @@ theorem exists_newS_of_ev_ne (p : ℕ) [Fact p.Prime] (r : Pt p κ (O (JetTheory
 
 end chain
 
-section constants
 private theorem cC_nonneg (k s j : ℕ) : 0 ≤ cC k s j := by
   unfold cC qC eC
   split_ifs
@@ -65,7 +64,6 @@ theorem latticeBound_mono {k s i j : ℕ} (hij : i ≤ j) : rB k s i ≤ rB k s 
   have : 0 ≤ (k : ℝ) ^ 2 / (3 * eC k) := div_nonneg (sq_nonneg _) (by have := errorConst_nonneg k; positivity)
   linarith
 
-end constants
 
 section count
 variable {ι κ φ : Type} [Fintype ι] [Fintype κ] [Fintype φ] {n s k : ℕ}

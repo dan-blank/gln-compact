@@ -14,7 +14,6 @@ variable [MeasurableSpace G] [BorelSpace G] {μ ν : Measure G} [IsFiniteMeasure
 namespace Characters
 variable (h : Characters μ χ)
 include h
-set_option linter.unusedSectionVars false
 
 theorem comm (i x y) : χ i (x * y) = χ i (y * x) := by
   obtain ⟨_, _, _, π, -, -, -, e⟩ := h.rep i

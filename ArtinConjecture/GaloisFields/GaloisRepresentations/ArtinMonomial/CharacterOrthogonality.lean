@@ -6,7 +6,6 @@ open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.ArtinFiniteLevels
-set_option linter.unusedSectionVars false
 open DworkFamily.St (Qb AbsGaloisRat Fld Gal Zb)
 open ArtinGalois.Aut ArtinGalois.Par
 

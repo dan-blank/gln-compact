@@ -3,7 +3,6 @@ import Mathlib.Data.ZMod.QuotientRing
 import Mathlib.Algebra.Exact
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 

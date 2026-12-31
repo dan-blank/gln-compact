@@ -9,7 +9,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.Ind
 import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.ReciprocityThroughFace
 import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.HighQuotient
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction
 open CategoryTheory _root_.ArtinAllFields.Cx ArtinAllFields.Ch ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ ArtinAllFields.Zeta ArtinAllFieldsProofs.FineGroupModule ArtinAllFieldsProofs.StepFrameModP

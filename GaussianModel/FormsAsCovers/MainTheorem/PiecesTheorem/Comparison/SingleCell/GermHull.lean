@@ -112,7 +112,6 @@ theorem exists_spreading [NeZero d] {j : C₀ →+* Up Γ.E} (holds : Sites.Hold
 
 end FormsAsCovers.Summit.Fibres.Finer.FibreRefinement
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace FormsAsCovers.Summit.Fibres.Finer.FibreRefinement
 open GaussianFoundations GaussianFoundations.Laurent QuaternionForms RamanujanBound Ram Grand Grand.Variety Filter Topology Products Products.Rough Prime.Yoneda Prime.Hulls
@@ -169,7 +168,6 @@ theorem exists_spread [HasLengths M] {𝓢 : Subring (Up Γ.E)} {loc : 𝓢 →+
 end Likeness
 end FormsAsCovers.Summit.Fibres.Finer.FibreRefinement
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace FormsAsCovers.Summit.Fibres.Finer.FibreRefinement
 open GaussianFoundations GaussianFoundations.Laurent QuaternionForms RamanujanBound Ram Grand Grand.Variety Filter Topology Products Products.Rough Prime.Yoneda Prime.Hulls

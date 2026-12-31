@@ -7,8 +7,6 @@ import Functoriality.SmallRank.AutomorphicForms.HermitianDomainU22.MajorantNorms
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy
@@ -243,8 +241,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy
@@ -390,8 +386,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy
@@ -492,8 +486,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy
@@ -611,8 +603,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy
@@ -739,8 +729,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy
@@ -862,8 +850,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace SemidefiniteMonodromy
@@ -1055,7 +1041,6 @@ section
 open NumberField Matrix
 open scoped ComplexOrder MatrixOrder Matrix.Norms.L2Operator
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification
 namespace PeterssonGrowthMinkowski
 open MajorantStandardSequence

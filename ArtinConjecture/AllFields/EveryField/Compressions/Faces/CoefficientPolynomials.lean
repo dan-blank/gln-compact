@@ -3,7 +3,6 @@ noncomputable section
 namespace ArtinAllFields.EF.Rat.CompressionFaces
 open MonoidAlgebra
 variable {A B R Q : Type} [CommRing A] [CommRing B] [CommRing R] [CommRing Q] {M M' : Type*} [Monoid M] [Monoid M'] {x : A →+* R} {v c : M → R} {F G : A[M]}
-set_option linter.unusedSectionVars false
 
 @[simp] theorem lin_zero : lin x v 0 = 0 := by simp [lin]
 @[simp] theorem lin_single (T a) : lin x v (single T a) = x a * v T := by simp [lin]

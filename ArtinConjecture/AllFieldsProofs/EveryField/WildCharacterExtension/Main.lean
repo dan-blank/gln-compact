@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Descent.Character
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Annihilation
 import ArtinConjecture.AllFields.GaloisPoints.LocalGenerators
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.WildCharacterExtension.WildPlaceExtension
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.Companions₂ ArtinAllFields.EF.MC

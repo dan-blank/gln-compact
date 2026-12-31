@@ -75,7 +75,6 @@ theorem exists_tracks (h : 𝒟.Def g I) : ∃ I', 𝒟'.Def g I' ∧ c.Tracks g
     exact ⟨_, .solve (s := fun n => ⟨(s n).a, (s n).b, (u · · n)⟩) ⟨y.left, y.right, y.zero, o⟩ a b,
       (Tracks.solve t r fun h k => .solve y h k l).sup (.principal (m.base (Family.Def.solve y p q).has))⟩
 
-set_option linter.unusedVariables false in
 def map (m : c.Maps π 𝒟 𝒟') (g : Point) (I : E.Part) : E'.Part := ⨆ J' : {J' // 𝒟'.Def g J' ∧ ∃ J ≤ I, c.Tracks g J J'}, π.map J'.1 ⊔ 𝒟'.bot
 
 theorem sits_map (t : c.Tracks g I I') : Sits g (m.map g I) (π.map I' ⊔ 𝒟'.bot) :=

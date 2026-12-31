@@ -865,10 +865,8 @@ theorem lvSupp (Λ : Type) [Field Λ] (l : ℕ) : CartesianOffSpecialFibre Λ l 
 end NearbyCycles
 end
 end
-section
 noncomputable section
 namespace NearbyCycles
 theorem lvLift (Λ : Type) [Field Λ] (l : ℕ) : SpecialFibreTriangleLift Λ l := lvLift_of Λ l (lvSupp Λ l)
 end NearbyCycles
-end
 end

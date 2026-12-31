@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.ApproximateLifting.CentralLifting
 import ArtinConjecture.AllFieldsProofs.EveryField.TruncatedPowerSeriesRing.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.GaloisApproximation
 open ArtinSoluble ArtinSoluble.L Gal ArtinAllFields.EF.EveryFieldAutomorphy
@@ -10,7 +9,6 @@ variable {p : ℕ} [Fact p.Prime]
 namespace LinkingRepresentations
 open IsLocalRing
 
-set_option linter.unusedSectionVars false
 variable {n : ℕ} {E : PField p} [FiniteDimensional ℚ_[p] E] {j : ℕ} {H H₀ : LimitField p}
 
 abbrev qm {R : Type} [CommRing R] (J : Ideal R) : Mat n R →+* Mat n (R ⧸ J) := (Ideal.Quotient.mk J).mapMatrix

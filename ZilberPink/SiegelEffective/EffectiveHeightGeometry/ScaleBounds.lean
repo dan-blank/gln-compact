@@ -1,5 +1,4 @@
 import ZilberPink.SiegelEffective.ScaleArithmetic
-set_option autoImplicit false
 namespace SiegelEffective
 variable {j R g : ℕ}
 theorem LeR.lit {x : ℝ} (h : |x| ≤ 65536) : LeR j R x := LeR.num h

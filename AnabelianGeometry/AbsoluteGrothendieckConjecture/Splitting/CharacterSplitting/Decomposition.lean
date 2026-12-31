@@ -12,7 +12,6 @@ variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [Compa
   [TotallyDisconnectedSpace F] {W N : Subgroup F} {g h : ℕ} {s : ProPSurfaceGroupDuality.Gen g 0 → W} {ab : F → Fin h → ℤ_[p]}
   {ψ : W →* (padicIntMvPowerSeries p h)ˣ} {M : Subgroup F} {k : ℕ} {Ξ : Set (Fin h → ℂ_[p])}
 open AbsoluteGrothendieck.WeightTowerSplitting.ChainComplexLemmas AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂
-set_option linter.unusedSectionVars false
 
 theorem sh_decomp (hH : sh_H W N g h s ab ψ) (hL : sh_L W ab M k Ξ) [Fintype Ξ] :
     ∃ r : Ξ → (Fin (al p s ab ψ N).R → ℂ_[p]) →ₗ[ℂ_[p]] ContinuousPadicComplexHoms p M,

@@ -2,10 +2,8 @@ import Mathlib.Analysis.MellinTransform
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.BesselKernel
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
 
-set_option autoImplicit false
 
 open LanglandsTunnell.ArchBessel
 
@@ -67,10 +65,8 @@ theorem solution (ν : ℂ) (x : ℝ) (hx : 0 < x) :
     _ = C * (t ^ ((m : ℝ) + a - 1) * Real.exp (-(x / 2) * t)) := by rw [hpow]
 end S_LanglandsTunnell_ArchBessel_integrableOn_exp_neg_mul_add_inv_mul_cpow
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open LanglandsTunnell.ArchBessel
 

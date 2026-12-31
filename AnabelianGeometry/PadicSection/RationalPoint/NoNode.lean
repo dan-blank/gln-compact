@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.RationalPoint.Statements
 import AnabelianGeometry.PadicSection.RationalPoint.NoNodeGraph
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalCurves.TreeAndVertexCurves
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point
 open NoNode

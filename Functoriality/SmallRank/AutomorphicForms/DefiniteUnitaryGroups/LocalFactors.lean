@@ -453,7 +453,6 @@ end
 section
 
 open scoped Matrix Classical
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 noncomputable section

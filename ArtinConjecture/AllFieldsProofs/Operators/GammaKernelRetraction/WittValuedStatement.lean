@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.EisensteinKroneckerDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open Filter Topology
 
 namespace ArtinAllFieldsProofs.WittBasisExpansion

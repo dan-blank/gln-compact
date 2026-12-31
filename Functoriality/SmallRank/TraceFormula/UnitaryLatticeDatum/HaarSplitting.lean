@@ -6,8 +6,6 @@ open scoped NumberField Matrix Topology Classical ENNReal NNReal
 open NumberField MeasureTheory Matrix
 open UnitaryLift (V OddUnitaryIndex OddFormMatrix ixE)
 open LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumSpectrum
 section split
@@ -137,8 +135,6 @@ open NumberField MeasureTheory Matrix
 open UnitaryLift (V OddUnitaryIndex OddFormMatrix ixE)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct φK)
 open LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumSpectrum
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -216,8 +212,6 @@ open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer EisensteinContinuation.N
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumSpectrum
 section hs
@@ -288,8 +282,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumSpectrum
 open SymplecticTransfer UnitaryLift EisensteinContinuation.N UnitaryWhittaker UnitaryWhittaker.FlathDecomposition
@@ -378,8 +370,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumSpectrum
 open SymplecticTransfer
@@ -465,8 +455,6 @@ section
 open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory Matrix
 open UnitaryLift (V OddUnitaryIndex OddFormMatrix ixE Ov Split)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumSpectrum
 open LocalHarmonicAnalysis SimpleTraceFormula
@@ -509,8 +497,6 @@ section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped InnerProductSpace Classical
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.LatticeDatumSpectrum
 open SymplecticTransfer UnitaryLift EisensteinContinuation.N UnitaryWhittaker
@@ -586,8 +572,6 @@ open scoped Topology Classical InnerProductSpace
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer EisensteinContinuation.N
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ArchFactorIntertwining
 open UnitaryBaseChange.FlathDecompositionLemmas UnitaryBaseChange.LatticeDatumSpectrum

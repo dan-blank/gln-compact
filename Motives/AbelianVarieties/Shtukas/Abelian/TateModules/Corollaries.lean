@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Shtukas.Abelian.TateModules.Endomorphisms
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.TateModuleRepresentations
 open Filter Module Weights.Field Weights.Rep Representation TensorProduct Function

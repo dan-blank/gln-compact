@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts.I
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts.Periods
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.BlockDefs
-set_option linter.unusedSectionVars false
 open TensorProduct Matrix
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineLifts

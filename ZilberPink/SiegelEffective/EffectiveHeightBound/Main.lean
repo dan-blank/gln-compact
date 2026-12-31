@@ -3,7 +3,6 @@ import ZilberPink.SiegelEffective.EffectiveHeightGeometry.Main
 import ZilberPink.SiegelEffective.EffectiveHeightBound.Part01
 import ZilberPink.SiegelEffective.EffectiveHeightBound.Part02
 import ZilberPink.SiegelEffective.EffectiveHeightBound.Part03
-set_option autoImplicit false
 namespace SiegelEffective
 open SiegelZilberPink SiegelZilberPink.SiegelHeightBound SiegelZilberPinkAssembly
 

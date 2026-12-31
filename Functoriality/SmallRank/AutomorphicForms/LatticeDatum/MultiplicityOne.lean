@@ -7,8 +7,6 @@ open NumberField MeasureTheory
 open AdelicSymplecticBasics (Pl)
 open AutomorphicRepresentationsGL (GA Cusp)
 open SimpleTraceFormula LocalHarmonicAnalysis UnitaryBaseChange UnitaryBaseChange.MatrixLatticeDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.MatrixAlgebraLatticeDatum
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} (d : LatticeDatumChoices E n)
@@ -68,8 +66,6 @@ open NumberField MeasureTheory
 open AdelicSymplecticBasics (Pl)
 open AutomorphicRepresentationsGL (GA Cusp)
 open SimpleTraceFormula LocalHarmonicAnalysis UnitaryBaseChange UnitaryBaseChange.MatrixLatticeDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.MatrixAlgebraLatticeDatum
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} (d : LatticeDatumChoices E n)

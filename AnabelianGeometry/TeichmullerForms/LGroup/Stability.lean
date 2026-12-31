@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Stability.Lift
 import AnabelianGeometry.TeichmullerForms.LGroup.Configuration
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup

@@ -22,7 +22,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.BaseChange.SphericityStatement
 section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.SchurTwistCharacter
 section schur
@@ -216,7 +215,6 @@ end
 section
 open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedVariables false
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section
 namespace EichlerShimuraIwahori.SolubleChainIrreducibility
@@ -281,7 +279,6 @@ theorem step {E E' : Fld} [NumberField E] [NumberField.IsCMField E] [NumberField
     fun b hb => UnitarySimilitudeShimura.SupercuspidalBaseChange.wt_of C I hd hN un un' W' hb, W'⟩
 
 end step
-section chain
 
 theorem comm_sup_ne {Γ : Type} [Group Γ] (N : Subgroup Γ) [N.Normal] (hs : Group.IsSolvable (Γ ⧸ N)) (hne : N ≠ ⊤) :
     ⁅(⊤ : Subgroup Γ), ⊤⁆ ⊔ N ≠ ⊤ := by
@@ -380,15 +377,12 @@ theorem chain_of_sol : ∀ (n : ℕ) (E E' : Fld), (Gal E').relIndex (Gal E) = n
     nlinarith
   exact chain_trans c1 (ih _ lt L E' rfl sL)
 
-end chain
 end EichlerShimuraIwahori.SolubleChainIrreducibility
 end
 end
 section
 open scoped Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section
 namespace EichlerShimuraIwahori.IntermediateCMFields
@@ -548,7 +542,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori
 

@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.OpenCoverFullyFaithful
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.OpenCoverEssentiallySurjective
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isStackFor_openCover
 
-set_option autoImplicit false
 
 universe v u
 
@@ -23,7 +21,6 @@ theorem solution (Y : Scheme.{u}) (𝒰 : Y.OpenCover) :
   exact { faithful := inferInstance, full := inferInstance, essSurj := inferInstance }
 end S_AlgebraicGeometry_Scheme_Modules_isStackFor_openCover
 end FermatProofs
-end
 section
 
 universe u

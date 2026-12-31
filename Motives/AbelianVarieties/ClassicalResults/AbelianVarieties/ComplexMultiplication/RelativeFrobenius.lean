@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.WeilPairing.ReductionS
 import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 import Results.Clauses.AbelianVarieties.GroupSchemes.FrobeniusEndomorphism
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication

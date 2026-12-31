@@ -219,7 +219,6 @@ section
 
 open scoped NumberField Pointwise Classical
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IntermediateField
-set_option linter.style.haveILetI false
 
 namespace TameTaylorWilesSystems.A2
 noncomputable section
@@ -748,8 +747,6 @@ section
 
 open scoped NumberField Pointwise Classical
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace TameTaylorWilesSystems
 namespace UnitaryFormTowers
@@ -813,8 +810,6 @@ section
 
 open scoped NumberField Pointwise Classical
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace TameTaylorWilesSystems
 namespace UnitaryFormTowers
@@ -959,8 +954,6 @@ section
 
 open scoped NumberField Pointwise Classical
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace TameTaylorWilesSystems
 namespace UnitaryFormTowers
@@ -1322,7 +1315,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -1415,7 +1407,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -1500,7 +1491,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -1570,7 +1560,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -1621,7 +1610,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1

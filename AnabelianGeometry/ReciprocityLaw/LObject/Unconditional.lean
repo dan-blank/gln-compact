@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.LObject.CuspCyclotomic
 import AnabelianGeometry.ReciprocityLaw.LObject.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 

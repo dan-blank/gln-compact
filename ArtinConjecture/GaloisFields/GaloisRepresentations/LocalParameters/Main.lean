@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.LocalParameters.Unitar
 import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.SumOfCharacters
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option linter.style.haveILetI false
 open NumberField
 noncomputable section
 

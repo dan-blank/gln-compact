@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfSmooth
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
 
-set_option autoImplicit false
 
 universe u
 
@@ -24,10 +22,8 @@ theorem solution
   exact GeometricallyReduced.isReduced_of_flat_of_isLocallyNoetherian f
 end S_AlgebraicGeometry_Smooth_isReduced_of_isReduced_of_isLocallyNoetherian
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

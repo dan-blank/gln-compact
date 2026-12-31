@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.RightEquivariance
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Matrix Classical Kronecker
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)

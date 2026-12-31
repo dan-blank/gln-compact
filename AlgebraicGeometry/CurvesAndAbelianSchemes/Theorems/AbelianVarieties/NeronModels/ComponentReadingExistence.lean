@@ -7,10 +7,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.TopFo
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.TopDifferentialsAffineSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerLocalBasis
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Reduced
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_nonempty_basis_kaehlerDifferential_stalk_of_fromSpecStalk_comp_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -78,10 +76,8 @@ theorem solution
     (KaehlerDifferential.map R R Γ(Y, W) (Y.presheaf.stalk y))⟩
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_nonempty_basis_kaehlerDifferential_stalk_of_fromSpecStalk_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -94,10 +90,8 @@ theorem AlgebraicGeometry.SmoothOfRelativeDimension.nonempty_basis_kaehlerDiffer
     (halg : Y.fromSpecStalk y ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R (Y.presheaf.stalk y)))) :
     Nonempty (Module.Basis (Fin n) (Y.presheaf.stalk y) (Ω[Y.presheaf.stalk y⁄R])) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_nonempty_basis_kaehlerDifferential_stalk_of_fromSpecStalk_comp_eq.solution
 end
-section
 namespace FermatProofs.TopFormMapNonvanishing
 
-set_option autoImplicit false
 
 universe u
 
@@ -191,10 +185,8 @@ theorem solution
   TopFormFrameNonvanishing.main K A F M d b ω hω
 end TopFormMapNonvanishing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -207,10 +199,8 @@ theorem NeronModelInfra.TopFormOrder.topFormMap_ne_zero_of_bijective_smul_of_isL
     (ω : ⋀[A]^d (Ω[A⁄K])) (hω : Function.Bijective fun g : A => g • ω) :
     TopFormOrder.topFormMap K K A F d ω ≠ 0 := by p2m_exact_reverting @_root_.FermatProofs.TopFormMapNonvanishing.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_IsAffineOpen_isLocalization_primeCompl_of_isPreimmersion_of_forall_specializes
 
-set_option autoImplicit false
 
 universe u
 
@@ -307,10 +297,8 @@ theorem solution
     rw [← sub_eq_zero, ← mul_sub, hc]
 end S_AlgebraicGeometry_IsAffineOpen_isLocalization_primeCompl_of_isPreimmersion_of_forall_specializes
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -325,11 +313,9 @@ theorem AlgebraicGeometry.IsAffineOpen.isLocalization_primeCompl_of_isPreimmersi
     (hφ : Spec.map (CommRingCat.ofHom (algebraMap Γ(X, V) F)) ≫ hV.fromSpec = φ) :
     IsLocalization (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_IsAffineOpen_isLocalization_primeCompl_of_isPreimmersion_of_forall_specializes.solution
 end
-section
 namespace FermatProofs.ComponentReadingDataExistence
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -698,11 +684,9 @@ theorem solution
 end
 end ComponentReadingDataExistence
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite open AlgebraicGeometry hiding smoothOfRelativeDimension_of_smooth_of_genericFibre open NeronModelInfra hiding isIndexOneExtension_stalk_of_smooth_of_forall_specializes open GoodReductionJacobian
 

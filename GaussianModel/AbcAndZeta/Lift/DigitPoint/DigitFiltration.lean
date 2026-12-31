@@ -196,7 +196,6 @@ section Compact
 variable (ha : ∀ i, (a i).IsCompactlySupported)
 include ha
 
-set_option linter.unusedSectionVars false in
 theorem eventually_inner_sum_eq (b : κ → DigitProfile) :
     ∀ᶠ k : Stage F in stageUltrafilter F, ⟪A.digitFiltrationModP k a, A.digitFiltrationModP k b⟫ =
       profileInner a b :=

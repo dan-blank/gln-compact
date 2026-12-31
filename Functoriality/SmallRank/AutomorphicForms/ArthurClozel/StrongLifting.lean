@@ -7,7 +7,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Basics.WeilDelignePurity
 open NumberField Matrix
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL.ArthurClozelStrongLifting
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory SymmetricPowerDeduction.Loc
 section

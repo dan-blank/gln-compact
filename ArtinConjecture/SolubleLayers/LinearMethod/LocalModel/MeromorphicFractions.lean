@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.FractionsDefs
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Fractions.Main
 noncomputable section
 open Filter Topology Function
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.C.Rec.Disc
 variable {p : ℕ} [Fact p.Prime] {ι κ X Y V V' : Type} [Fintype ι] [Fintype κ] {D : Disc p ι X} {Z Z' : Set X}
   {g g' w : X → ℂ_[p]}

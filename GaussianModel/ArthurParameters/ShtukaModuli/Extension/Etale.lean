@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.ShtukaModuli.Extension.ValuationCentres
 import GaussianModel.Ramanujan.Variety.Smooth.RegularAlong
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Carrier.Extend
 open MvPolynomial

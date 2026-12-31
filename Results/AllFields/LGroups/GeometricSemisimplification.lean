@@ -2,7 +2,6 @@ import Results.AllFields.LGroups.GeometricEntries
 import Results.AllFields.Transfers.SatakeElements
 import Results.AllFields.LGroups.AttachedRepresentations
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix

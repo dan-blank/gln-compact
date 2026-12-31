@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Topology.CapProduct.Leibniz
 import ArtinConjecture.GaloisFields.Topology.TruncationTriangulation.OrbitRepresentatives
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory
 open scoped Classical
 noncomputable section

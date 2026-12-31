@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.FactorPermutation.ActionOnPlaces
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.Involution
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open NumberField IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.ConjugateCompletionIso

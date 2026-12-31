@@ -6,7 +6,6 @@ open scoped ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitSchurOrthogonality
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m : ℕ} {ψ : AddChar x.K Circle}
 
 theorem delta' {σ : LocalCorrespondence.Irr x (m + 1)} (hg : ∃ W ∈ σ.Wh ψ, W ≠ 0) (hc : Continuous ψ) (hψ : ψ ≠ 1)

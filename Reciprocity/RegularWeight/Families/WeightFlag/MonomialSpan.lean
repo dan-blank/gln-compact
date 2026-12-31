@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.Families.Distributions.ConcretePoints
 import Reciprocity.RegularWeight.Families.Distributions.WeightedDivisibility
 import Reciprocity.RegularWeight.Families.Classicality.AnnihilatorChain
 import Reciprocity.RegularWeight.Families.DeRhamComplex.SplitJacobian
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -80,8 +79,6 @@ theorem phi_apply (hτ : ∀ e, L.τ e L.ϖp ≠ 0) (hτu : ∀ e, ¬ IsUnit (L.
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -140,8 +137,6 @@ theorem classicalMonomialPoly_isWeightedHomogeneous (R : Type) [CommRing R] (c :
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -223,8 +218,6 @@ end keyW
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -309,8 +302,6 @@ theorem eq_topMonomialIndex_of_weightSortKey_eq_zero {c : EmbeddingMonomialIndex
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -367,8 +358,6 @@ theorem sum_classicalMonomialWeight (c : EmbeddingMonomialIndex L D lam) (e : D)
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -431,8 +420,6 @@ theorem domLe_shiftedWeight (c : EmbeddingMonomialIndex L D lam) (e : L.Emb) : D
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -500,8 +487,6 @@ theorem pieceWeight_shiftedWeight (hlam : ∀ e, Antitone (lam e)) (c : Embeddin
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -581,8 +566,6 @@ theorem weightSortKey_lt_of_rowLe {c c' : EmbeddingMonomialIndex L D lam} (hle :
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -680,8 +663,6 @@ end ZeroOffCoordinates
 end PhiModuleTheory.O
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -750,8 +731,6 @@ end TwistedCocycleZeroOff
 end PhiModuleTheory.O
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -790,8 +769,6 @@ end DegreeDominanceOffSubset
 end PhiModuleTheory.O
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -874,8 +851,6 @@ end WeightBoundedSeriesExistence
 end PhiModuleTheory.O
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -898,8 +873,6 @@ theorem chartD : ChartD := by
 end PhiModuleTheory.O
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -960,8 +933,6 @@ theorem passOneOf (hFl : PartialFormsFlag) : PassOne := by
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -1067,8 +1038,6 @@ end
 end PointExtensionRestriction
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentLeftTranslation
@@ -1166,5 +1135,4 @@ theorem decomp {Q : MvPolynomial (D × UnipotentCoordinates.PositiveRoot L.m) O}
     rw [smul_add]
 
 end PhiModuleTheory.O.UnipotentLeftTranslation
-end
 end

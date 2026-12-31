@@ -92,7 +92,6 @@ theorem not_forall_adjointCubic_eq_zero {M Mi : Matrix (Fin 2) (Fin 2) F} (h : M
 end DeRhamReciprocity.F.AdjointCubicRelation
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F
@@ -157,8 +156,6 @@ theorem le_mul {f g : End K V} (hc : Commute f g) (α : K) :
 end GeneralizedEigenspaceMul
 end DeRhamReciprocity.F
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F
@@ -217,7 +214,6 @@ theorem pure_mul {f g : End K V} (hc : Commute f g) (N : K → ℝ) (hN : ∀ x 
 
 end PureGradingMul
 end DeRhamReciprocity.F
-end
 end
 section
 

@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusTrace
 import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
-set_option autoImplicit false
 
 universe r s v
 

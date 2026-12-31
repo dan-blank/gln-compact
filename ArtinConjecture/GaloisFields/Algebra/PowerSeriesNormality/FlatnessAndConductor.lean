@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.Algebra.PowerSeriesNormality.DiscriminantCon
 import ArtinConjecture.SolubleLayers.Algebra.Normality.NormalDomains
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSimpArgs false
 noncomputable section
 
 namespace ArtinGaloisProofs.PowerSeriesExtensionFlat

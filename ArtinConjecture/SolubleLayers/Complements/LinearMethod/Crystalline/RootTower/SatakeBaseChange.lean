@@ -15,7 +15,6 @@ private theorem satAt_unique {K : DworkFamily.St.Fld} [NumberField K] {n} {φ : 
   obtain ⟨Φ, hΦ⟩ := Z.Form.FC.exists_frob (LocalCorrespondence.lf w)
   exact (((e V a v).1 h).2 Φ hΦ).symm.trans (((e V b v).1 k).2 Φ hΦ)
 
-set_option synthInstance.maxHeartbeats 200000
 
 theorem eulerAt_baseChange (hF : Main.FamilyTheorems) {l : ArtinGalois.Fam.DatumLiesOver G.D G'.D} {b} (bc : ArtinGalois.Fam.IsFamilyBaseChangeMap G'.fam G.fam l b) {g : G.fam.TT →+* R} (hg : Germ.IsGerm G.fam g)
     (hg' : Germ.IsGerm G'.fam (g.comp b)) {w : RamanujanSelberg.Pl G.D.K} {w' : RamanujanSelberg.Pl G'.D.K} (hw : (J.p : NumberField.RingOfIntegers G.D.K) ∈ w.asIdeal) {e : ℕ}

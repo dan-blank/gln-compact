@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.Families.CuspidalPoints.ProductLevelIsLevel
 import ArtinConjecture.GaloisFields.Families.CuspidalPoints.SatakeParameters
 import ArtinConjecture.GaloisFields.Families.CuspidalPoints.SemilinearEigenclasses
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix NumberField
 open scoped Classical

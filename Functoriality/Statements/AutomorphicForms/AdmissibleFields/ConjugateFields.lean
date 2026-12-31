@@ -35,7 +35,6 @@ import Functoriality.Statements.AutomorphicForms.AdmissibleFields.ComplexExponen
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField
 namespace ConjugateSubfieldClosure
@@ -155,7 +154,6 @@ end
 section
 open NumberField
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField
 namespace ConjugateSubfieldClosure
@@ -260,7 +258,6 @@ end
 end
 section
 open NumberField
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField
@@ -302,9 +299,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.TensorSphericalPlaces
@@ -343,9 +337,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.TensorSphericalPlaces
@@ -442,8 +433,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.TensorSphericalPlaces
@@ -524,8 +513,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField
@@ -606,7 +593,6 @@ theorem strongArtinClause_of_artinMatching (H : Prerequisites₂) (R : Admissibl
 end AdmissibleField
 end
 end
-section
 namespace AdmissibleField.AdmissibleFieldTransfers
 open AdmissibleField.In
 variable (H : Prerequisites₂)
@@ -628,8 +614,6 @@ theorem clause6 : BaseChangeClause := baseChangeClause_of_lifts H (lift H) (exac
 theorem clause4 : SymmetricPowerClause := symmetricPowerClause_of_exact H (exactA H J)
 theorem clause5 : StrongArtinClause := strongArtinClause_of_artinMatching H (radAdm H) (artinMatchingEverywhere_holds H) J
 end AdmissibleField.AdmissibleFieldTransfers
-end
-section
 namespace AdmissibleField.AdmissibleFieldTransfers
 open AdmissibleField.In
 variable (H : Prerequisites₂)
@@ -641,7 +625,6 @@ theorem clauses : AllAdm fun K _ _ => Clauses K := fun K _ _ a =>
 theorem exactAll : Exact ∧ ExRes ∧ ExInd ∧ ExSym ∧ ArtinMatchingEverywhere ∧ Lifts ∧ WeakTensorProductsExist ∧ T3A :=
   ⟨exactA H ArchimedeanWeilGroup.infAll, exactRestriction_holds H, exactInduction_holds H, exactSymmetricPower_holds H ArchimedeanWeilGroup.infAll, artinMatchingEverywhere_holds H, lift H, weakTensorProductsExist_holds H, t3A H⟩
 end AdmissibleField.AdmissibleFieldTransfers
-end
 section
 open NumberField
 namespace AdmissibleField.AdmissibleFieldTransfers

@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Statements.SolubleTransfers.TensorProducts
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.N.Pd
@@ -64,7 +62,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.N
 theorem tPa (I : AutomorphicTensorProduct.In) (T : TPn) (Q : SplitImaginaryQuadraticExists₂) (Cm : Cmp) (TF : TwF) (AO : ComplexCyclicInductionAndBaseChange) (NU : NonUnitaryIsobaricCyclicTransfer) : TPa := tensor_product_admissible I T Q Cm TF AO NU

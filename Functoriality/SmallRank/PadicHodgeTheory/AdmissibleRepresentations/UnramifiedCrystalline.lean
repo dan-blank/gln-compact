@@ -191,9 +191,7 @@ theorem eps_crys (h : T.HodgeTateDeRhamProperties p) : Crys ⊤ (dgL fun _ : Fin
 end
 end PadicHodge.V
 end
-section
 
 namespace PadicHodge
 theorem local_admissibility_laws (p : ℕ) [Fact p.Prime] : T.HodgeTateDeRhamProperties p := W.local_admissibility_laws_of_unramified (crystalline_weight_zero_of_unramified p)
 end PadicHodge
-end

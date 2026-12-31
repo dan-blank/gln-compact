@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalConstants.BrauerOrthogonalit
 import Functoriality.Statements.Assembly.LocalLanglands.Part01
 import Functoriality.Statements.AutomorphicForms.LocalGlobal.CompletionModels
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Matrix IsDedekindDomain
 open scoped Classical

@@ -2,7 +2,6 @@ import Results.AllFields.Lifts.Reduction
 import Results.AllFields.Lifts.ModelLemmas
 import Results.Clauses.NumberFields.ReciprocityModels.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

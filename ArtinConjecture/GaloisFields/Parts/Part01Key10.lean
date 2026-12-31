@@ -2,9 +2,6 @@ import ArtinConjecture.GaloisFields.Parts.Part01Key11
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.Parts.Part01Key02
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField MeasureTheory Filter Topology Set
 open scoped Classical Pointwise
 noncomputable section

@@ -4,7 +4,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.Unramifi
 import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.PurePairs
 import Reciprocity.FontaineMazur.Traces.Galois.BaseField
 
-set_option autoImplicit false
 
 open FontaineMazurTheory.Automorphy.CMFields ReciprocityAllWeights.LocalGlobalCompatibility ReciprocityAllWeights.WeightMonodromy₂ IsNilpotent
 

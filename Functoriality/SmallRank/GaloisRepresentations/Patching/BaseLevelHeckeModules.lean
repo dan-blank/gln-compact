@@ -1,7 +1,5 @@
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.BaseLevelHeckeMatrices
 import Functoriality.SmallRank.GaloisRepresentations.Patching.ResidualData
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Classical NumberField
@@ -242,9 +240,6 @@ end
 end LR.BaseLevelHeckeModules
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Classical NumberField
@@ -486,9 +481,6 @@ end
 end LR.BaseLevelHeckeModules
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -720,4 +712,3 @@ end
 end LR.BaseLevelHeckeModules
 end
 end RankTwoModularityLifting
-end

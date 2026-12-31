@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.Ramified.Soergel.Defs
 import GaussianModel.ArthurParameters.Satake.Stalk
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Soergel
 open Matrix Cartan Satake

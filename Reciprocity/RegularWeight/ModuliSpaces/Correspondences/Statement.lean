@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.Defs
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.ReductionSystems
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.HodgeBundleHasseInvariant
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -134,7 +133,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -210,7 +208,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
 open scoped Matrix
 noncomputable section
@@ -271,7 +268,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing

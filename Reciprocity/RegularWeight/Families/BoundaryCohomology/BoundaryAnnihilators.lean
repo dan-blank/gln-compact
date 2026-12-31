@@ -40,7 +40,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace BoundaryAnnihilationPlaces
@@ -113,7 +112,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace BoundaryAnnihilation₂
@@ -178,7 +176,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace BoundaryPointStatements₂
@@ -312,8 +309,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation
 namespace DiagonalPrecisionReduction
@@ -442,7 +437,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace BoundaryPointStatements₂
@@ -506,7 +500,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace BoundaryPointStatements₂
@@ -552,7 +545,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace QuotientPowerVanishing

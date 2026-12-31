@@ -174,8 +174,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.T
 def HeckeAbs : Prop := UnitaryTraceFormula.AllK fun E _ _ => ∀ (n : ℕ) (π : Cusp E (Fin n)) (i : AutomorphicRepresentationsGL.CP E), n = 1 →
@@ -226,8 +224,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.ExponentRealPartCases
 variable {k : Fld} [NumberField k] [IsCMField k]
@@ -508,12 +504,10 @@ theorem ramanujan_posRank_satake_norm (T : DeRhamReciprocity.SharedTransferHypot
 end SemistableCompatibility
 end
 end
-section
 
 namespace SemistableCompatibility
 theorem ramanujanConjSelfDualAlmostEverywhere_of (T : DeRhamReciprocity.SharedTransferHypotheses) : SemistableCompatibility.T.RamanujanConjSelfDualAlmostEverywhere := ramanujan_posRank_satake_norm T
 end SemistableCompatibility
-end
 section
 
 open scoped Matrix Pointwise Classical

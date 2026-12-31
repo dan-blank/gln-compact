@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.Pairing
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 600000
 noncomputable section
 open scoped Classical TensorProduct

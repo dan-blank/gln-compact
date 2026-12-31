@@ -9,7 +9,6 @@ open scoped ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitSchurOrthogonality
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m : ℕ}
 
 abbrev CongruenceSubgroupFamily (x : LocalCorrespondence.LF) (m l : ℕ) : Subgroup (x.G m) := PrincipalCongruenceSubgroupGL x.v (Fin m) l

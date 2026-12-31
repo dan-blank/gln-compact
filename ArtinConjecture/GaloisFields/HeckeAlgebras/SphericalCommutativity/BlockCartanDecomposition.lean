@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SphericalCommutativity.CosetRepresentatives
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Classical
 open IsDedekindDomain NumberField Matrix
 noncomputable section

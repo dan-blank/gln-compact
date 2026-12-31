@@ -3,8 +3,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.GeometricSums
 import Functoriality.SmallRank.Adeles.AlgebrasWithInvolution.StrongApproximation
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace MiddleDegreeVanishing.LandherrRankFour
 theorem hyperbolicForm_mul_self (A : Type) [CommRing A] : UnitaryLift.EvenFormMatrix 2 A * UnitaryLift.EvenFormMatrix 2 A = 1 := by
@@ -127,7 +125,6 @@ end
 section
 open NumberField Matrix
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.LandherrRankFour
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]

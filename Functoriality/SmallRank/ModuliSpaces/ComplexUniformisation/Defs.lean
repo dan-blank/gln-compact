@@ -227,7 +227,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace MatrixMoebiusCocycle
@@ -315,7 +314,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace «un-hol»
@@ -396,7 +394,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped Classical ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace «un-hol»
@@ -636,7 +633,6 @@ end
 section
 open NumberField Matrix CategoryTheory AlgebraicGeometry
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace RationalStabilizerTriviality
@@ -773,7 +769,6 @@ end
 section
 open NumberField Matrix Complex Module
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open UniformisedCompactification

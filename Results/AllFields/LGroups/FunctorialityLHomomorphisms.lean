@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.HolomorphicRepresentations
 import Results.Clauses.AutomorphicForms.Functoriality.CentralWeights
 import Results.Clauses.AutomorphicForms.Transfer.GlobalParameter
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

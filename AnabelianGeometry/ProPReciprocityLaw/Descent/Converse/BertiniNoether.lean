@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Gauss
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.Valuations
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent.Converse

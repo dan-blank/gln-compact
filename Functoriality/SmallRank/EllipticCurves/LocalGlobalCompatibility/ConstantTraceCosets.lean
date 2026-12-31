@@ -157,7 +157,6 @@ open scoped Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial Filter
 open AutomorphicRepresentationsGL (incl)
 open AutomorphicTensorProduct (und fd)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.ConstantTraceCosets
 variable {k K : Fld} [NumberField k] [NumberField K] {l : ℕ} [Fact l.Prime]
@@ -266,8 +265,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polyno
 open AutomorphicRepresentationsGL (incl Cusp UC resP)
 open AutomorphicTensorProduct (und fd cf)
 open WeilDeligneTheory (ptV Z mv)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace TotallyRealModularity.ConstantTraceCosets
 variable {k K : Fld} [NumberField k] [NumberField K]
@@ -314,7 +311,6 @@ section
 open scoped Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial Filter
 open WeilDeligneTheory AutomorphicRepresentationsGL.GaloisRepresentationBasics SymmetricPowerDeduction.Loc
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.ConstantTraceCosets
 variable {x y : Pt} {s : G}
@@ -467,8 +463,6 @@ open scoped Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial Filter
 open AutomorphicRepresentationsGL (incl Cusp UC resP)
 open WeilDeligneTheory (ptV Z mv)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace TotallyRealModularity.ConstantTraceCosets
 variable {k : Fld} [NumberField k]
@@ -501,8 +495,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polyno
 open AutomorphicRepresentationsGL (Cusp)
 open WeilDeligneTheory (ptV Z LocalInertiaGroup)
 open SymmetricPowerDeduction.Loc (ParameterLFactorInv)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace TotallyRealModularity.ConstantTraceCosets
 variable {k : Fld} [NumberField k]

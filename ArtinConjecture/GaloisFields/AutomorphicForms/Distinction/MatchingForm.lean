@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.LocalPeriods.RightTranslation
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeriodInvariance.Main
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.FixedPointIsomorphism
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate

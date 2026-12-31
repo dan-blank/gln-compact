@@ -7,7 +7,6 @@ public import AbcConjecture.Foundations.DiagonalArgument.Splitting.Defs
 namespace AbcFoundations.Diagonal.Splitting.Cloud
 open Finset SortingNetworks Classical
 open Fintype (card)
-set_option linter.unusedSectionVars false
 noncomputable section
 variable {𝓦 : WordAlphabet} {V P S J E H G Λ : Type} [Fintype V] [Fintype S] [Fintype J] [Fintype E] [Fintype H] [Fintype G]
 

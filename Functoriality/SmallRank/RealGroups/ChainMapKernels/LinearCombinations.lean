@@ -6,8 +6,6 @@ import Functoriality.SmallRank.RealGroups.GelfandInvariants.NelsonBoundSmoothVec
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.ChevalleyEilenbergAlgebra TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing
@@ -92,8 +90,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.J
 open UnitaryBaseChange TwistedTraceFormula
@@ -150,8 +146,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.J
 open UnitaryBaseChange TwistedTraceFormula
@@ -245,8 +239,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.ChevalleyEilenbergAlgebra TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing
@@ -316,8 +308,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.ChevalleyEilenbergAlgebra TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing
@@ -392,8 +382,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.ChevalleyEilenbergAlgebra TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing
@@ -442,8 +430,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.SelfAdjointFunctionalCalculus
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.ChevalleyEilenbergAlgebra TwistedTraceFormula.GelfandInvariantAction₂ TwistedTraceFormula.BumpSmoothing

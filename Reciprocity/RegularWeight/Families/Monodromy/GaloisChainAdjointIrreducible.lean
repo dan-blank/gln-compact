@@ -463,7 +463,6 @@ theorem irrAd_holds : IrrAd := by
 end DeRhamReciprocity.MonodromyResidualImage.AdjointIrreducibleTower
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage
 
@@ -472,7 +471,6 @@ theorem baseCaseAssembly_holds : BaseCaseAssemblyAllPrimes :=
 
 end DeRhamReciprocity.MonodromyResidualImage
 
-end
 section
 
 open scoped Matrix
@@ -551,7 +549,6 @@ end DeRhamReciprocity.MonodromyResidualImage
 
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage
 open AdjointIrreducibility
@@ -570,7 +567,6 @@ theorem adjointIrreducibleLifts_holds : AdjointIrreducibleLifts := by
 
 end DeRhamReciprocity.MonodromyResidualImage
 
-end
 section
 
 open scoped Matrix Pointwise Classical

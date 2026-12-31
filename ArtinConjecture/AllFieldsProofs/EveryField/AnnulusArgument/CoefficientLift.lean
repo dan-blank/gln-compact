@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.AnnulusRing
 import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.GaloisChartTransport
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CoefficientLiftEvaluation

@@ -70,7 +70,6 @@ end
 section
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.VerticalStripDecay
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

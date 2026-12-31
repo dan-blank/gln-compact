@@ -13,7 +13,6 @@ open SimpleTraceFormula (cv adj TwistedOrbitalIntegral₂ ElementCentralizer qm 
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 def WeightedGeometricSide : Prop := ∀ (H : Type) [Group H] [TopologicalSpace H] [MeasurableSpace H] [LG H] (μ : Measure H) [IsTwoSidedHaarMeasure μ]
@@ -118,7 +117,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace NaturalCharacterExpressions
@@ -234,7 +232,6 @@ open scoped Classical SimpleTraceFormula
 open MeasureTheory Matrix NumberField
 open SimpleTraceFormula (LG)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace NaturalCharacterExpressions
@@ -332,7 +329,6 @@ section
 open scoped Classical InnerProductSpace Topology
 open Filter
 open SimpleTraceFormula (HasTr finiteRankTrace₃ TraceCalculus)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.FiniteTraceCalculus
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
@@ -468,7 +464,6 @@ section
 open scoped Classical InnerProductSpace Topology
 open Filter Function
 open SimpleTraceFormula (HasTr finiteRankTrace₃ TraceCalculus)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.FiniteTraceCalculus
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {W : Type} [Fintype W] [DecidableEq W]
@@ -620,7 +615,6 @@ open SimpleTraceFormula (cp)
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ ev reE abI adelicDet principalIdele₂ IdeleGroup₃ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.CutoffInvariance
 variable {F : Type} [Field F] [NumberField F]
@@ -902,7 +896,6 @@ open SimpleTraceFormula (cp ElementCentralizer)
 open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ ev reE abI adelicDet principalIdele₂ IdeleGroup₃ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.CutoffInvariance
 variable {F : Type} [Field F] [NumberField F]
@@ -1059,7 +1052,6 @@ end
 section
 open scoped Classical ENNReal NNReal Pointwise
 open MeasureTheory Filter Matrix Topology Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.DiagonalTorusHeights
 section abs
@@ -1144,7 +1136,6 @@ open NumberField Matrix Polynomial
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ ev reE rationalToAdelicGL₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuadraticPolynomialClasses
 section poly
@@ -1238,7 +1229,6 @@ open NumberField Matrix Polynomial
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ ev reE rationalToAdelicGL₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuadraticPolynomialClasses
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F]
@@ -1342,7 +1332,6 @@ open NumberField Matrix Polynomial
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ ev reE rationalToAdelicGL₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.QuadraticPolynomialClasses
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F]
@@ -1439,7 +1428,6 @@ section
 open scoped Topology ENNReal Pointwise
 open MeasureTheory Filter Function Set
 open SimpleTraceFormula SimpleTraceFormula.BruhatQuotientIntegral
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.G1
 theorem lintegral_withDensity_eq_lintegral_mul_right {X : Type} [MeasurableSpace X] {m : Measure X} {w G : X → ℝ≥0∞} (mw : Measurable w) (hG : Measurable G) :
@@ -1613,7 +1601,6 @@ open SimpleTraceFormula (ElementCentralizer cp IsTwistedConjProperMod FiniteAdel
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ ev reE coE abI adelicDet principalIdele₂ IdeleGroup₃ scA aI)
 open Subgroup (mem_centralizer_singleton_iff)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.DiagonalTorusHeights
 theorem proper_centralizer_mul_central {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] {g z : H} (hz : ∀ x, z * x = x * z)
@@ -1773,7 +1760,6 @@ open MeasureTheory Filter Matrix NumberField Topology
 open SimpleTraceFormula (ElementCentralizer IsTwistedConjProperMod qm Inv LG IsTwoSidedHaarMeasure IsLocallyConstantCompactSupport₂ TwistedOrbitalIntegral₂)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.EllipticClassComparison
 open Subgroup (mem_centralizer_singleton_iff)

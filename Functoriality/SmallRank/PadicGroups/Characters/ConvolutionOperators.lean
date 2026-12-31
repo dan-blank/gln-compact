@@ -10,7 +10,6 @@ section
 open scoped Topology ENNReal ComplexConjugate Classical InnerProductSpace Pointwise
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SmoothConvolutionOperator
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext orb_lc)
@@ -138,7 +137,6 @@ section
 open scoped Topology ENNReal ComplexConjugate Classical InnerProductSpace Pointwise
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SmoothConvolutionOperator
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext orb_lc)
@@ -228,7 +226,6 @@ section
 open scoped Topology ENNReal ComplexConjugate Classical InnerProductSpace Pointwise
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SmoothConvolutionOperator
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext orb_lc)
@@ -363,7 +360,6 @@ section
 open scoped Topology ENNReal ComplexConjugate Classical
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SimpleSupercuspidal
 structure NormalisedCharacterType (G : Type) [Group G] [TopologicalSpace G] where
@@ -556,7 +552,6 @@ section
 open scoped Topology ENNReal ComplexConjugate Classical
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SimpleSupercuspidal.NormalisedCharacterType
 open SmoothConvolutionOperator
@@ -737,7 +732,6 @@ section
 open scoped Topology ENNReal ComplexConjugate Classical Pointwise
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SupercuspidalOrbitalVanishing
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext orb_lc)
@@ -920,7 +914,6 @@ open scoped Topology ENNReal ComplexConjugate Classical Pointwise
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
 open DefiniteUnitaryGroup (HasChar)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.SupercuspidalOrbitalVanishing
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext orb_lc)

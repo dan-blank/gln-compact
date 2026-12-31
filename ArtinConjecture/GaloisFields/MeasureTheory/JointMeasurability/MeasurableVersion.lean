@@ -2,7 +2,6 @@ import Mathlib.MeasureTheory.Function.LpSpace.Complete
 import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Filter Topology
 noncomputable section
 namespace ArtinGaloisProofs.FastAeConvergence

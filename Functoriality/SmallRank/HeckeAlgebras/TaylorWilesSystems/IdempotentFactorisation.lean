@@ -4,7 +4,6 @@ import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.DoubleCos
 section
 open Matrix IsLocalRing Module
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TameTaylorWilesSystems.IdempotentFactorisation
 
@@ -167,7 +166,6 @@ end
 section
 open Matrix IsLocalRing Polynomial
 open scoped Classical IsMulCommutative
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TameTaylorWilesSystems.IdempotentFactorisation
 
@@ -868,7 +866,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TameTaylorWilesSystems.IdempotentFactorisation
 variable {Γ : Type} [Group Γ] {R : Type} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -960,7 +957,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TameTaylorWilesSystems.IdempotentFactorisation
 variable {Γ : Type} [Group Γ] {R : Type} [CommRing R] {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -1030,7 +1026,6 @@ end
 section
 
 open scoped Matrix Classical
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -1086,7 +1081,6 @@ end
 section
 
 open scoped Matrix Classical
-set_option linter.unusedSectionVars false
 
 namespace TameTaylorWilesSystems
 namespace S1
@@ -1174,7 +1168,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TameTaylorWilesSystems
 namespace IdempotentFactorisation
@@ -1255,7 +1248,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TameTaylorWilesSystems
 
@@ -1301,7 +1293,6 @@ end
 section
 open Matrix IsLocalRing
 open scoped Classical IsMulCommutative
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TameTaylorWilesSystems
 namespace IdempotentFactorisation

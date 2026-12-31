@@ -4,7 +4,6 @@ import Results.Clauses.Motives.Correspondences.WeightsSeparateDegrees
 import Results.Clauses.Motives.Projectors.Assembly
 import Functoriality.SmallRank.EtaleCohomology.ShimuraTower.SmoothProjectiveBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.SerreFactors.PolesStatement
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Statement
 import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.PurePairs
 
-set_option autoImplicit false
 
 noncomputable section
 

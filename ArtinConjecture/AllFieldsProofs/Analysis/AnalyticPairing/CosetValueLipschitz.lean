@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticPairing.HolderOverconvergence
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.WeakTopology
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Polynomial
 namespace ArtinAllFieldsProofs.AnalyticPairing.ShVal

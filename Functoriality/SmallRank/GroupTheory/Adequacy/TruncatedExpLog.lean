@@ -133,7 +133,6 @@ section
 open scoped Matrix
 open Polynomial
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.Q.TruncatedExpLog

@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.Slices.Product.NearlyIso
 import GaussianModel.FormsAsCovers.MainTheorem.Products.Spans.Defs
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Products.Narrow
 open Grand Grand.Limit RamanujanBound Filter Topology Finset Products.Lat Products.Lat.Stage Products.Lat.Product
 open Order.Ideal (principal)

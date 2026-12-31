@@ -25,7 +25,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.FiniteOrderPoints.
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.FiniteOrderPoints.TangentFormSimilitude
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.BigMonodromy.BilinearFormsOnAlexanderModule
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Big

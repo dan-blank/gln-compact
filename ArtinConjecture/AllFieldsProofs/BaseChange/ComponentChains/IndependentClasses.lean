@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Levels
 import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.KummerCocycles
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GoodComponentLevelChain
 open ArtinSoluble Iwasawa ArtinAllFields ArtinAllFields.Fld ArtinAllFields.BaseChange₃

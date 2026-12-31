@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Prym.Embeddings
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Motives
 open Polynomial IntermediateField

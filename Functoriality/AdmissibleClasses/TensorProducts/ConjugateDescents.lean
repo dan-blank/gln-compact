@@ -2,9 +2,6 @@ import Functoriality.AdmissibleClasses.IteratedClass.Towers
 import Functoriality.AdmissibleClasses.TensorProducts.CyclicSteps
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleClasses.T

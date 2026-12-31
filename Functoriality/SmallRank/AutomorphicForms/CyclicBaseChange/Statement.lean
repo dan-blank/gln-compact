@@ -10,7 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.SymmetricPowerDeduction.Paramete
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C
 open AutomorphicRepresentationsGL hiding WBC
@@ -122,8 +121,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp
@@ -185,8 +182,6 @@ end
 section
 open NumberField Matrix Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.C.BlockParameterFamily
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R UnitaryWhittaker.BlockParameterCone
@@ -654,7 +649,6 @@ end
 section
 open NumberField Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R UnitaryWhittaker UnitaryWhittaker.GammaStripBound BaseChangeAndInduction

@@ -2,7 +2,6 @@ import Mathlib
 import ZilberPink.SiegelEffective.EffectiveStatements.Sizes
 import ZilberPink.SiegelEffective.EffectiveSizes.GoodLevelData
 
-set_option autoImplicit false
 namespace SiegelZilberPink
 
 open Matrix

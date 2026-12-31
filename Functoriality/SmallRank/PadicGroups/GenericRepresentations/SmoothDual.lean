@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.WhittakerUniqueness
 import Functoriality.SmallRank.PadicGroups.JacquetModules.GenericSupport
 open Set Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Red
 open SymplecticTransfer LB

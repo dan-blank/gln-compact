@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.Definitions.SmoothRepresentation
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.HarrisTaylorStatement
 section
 open Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Hs
 open AutomorphicComparison
@@ -100,16 +99,12 @@ theorem norm_mono {H : Fin n → ℝ} (h : InPositiveChamber H) (i : Fin n) {t :
 end LocalHarmonicAnalysis.Hs
 end
 end
-section
 namespace LocalHarmonicAnalysis
 def CuspidalExponentsSmall : Prop := ∀ (x : WeilDeligneTheory.Pt) (n : ℕ) (π : AutomorphicRepresentationsGL.Cusp x.k (Fin n)), 0 < n → π.Unitary → SymmetricPowerDeduction.Loc.Small (π.par x)
 end LocalHarmonicAnalysis
-end
-section
 namespace LocalHarmonicAnalysis.Ja
 open AutomorphicRepresentationsGL SymplecticTransfer
 open AutomorphicComparison (Rp GLv)
 def R1 : Prop := ∀ (x : WeilDeligneTheory.Pt) (m : ℕ) (σ : Rp (GLv (Fin m) x.v)), SC σ → ∀ (n : ℕ) (β : Blocks n) (e : ∀ i, β.B i ≃ Fin m),
   β.r = 2 → ¬ IrrFn (AutomorphicComparison.ParabolicInducedSpace β (fun i => (reidx (e i) σ).tw (rhoB β.r i)) 0)
 end LocalHarmonicAnalysis.Ja
-end

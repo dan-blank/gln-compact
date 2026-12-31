@@ -1,7 +1,6 @@
 import ZilberPink.Shimura.CanonicalModels.Statements
 import ZilberPink.Shimura.HermitianDomains.Chart
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.CanonicalModels.DomainSpanProjector
 open Matrix Complex Filter Topology ShimuraZilberPink.L

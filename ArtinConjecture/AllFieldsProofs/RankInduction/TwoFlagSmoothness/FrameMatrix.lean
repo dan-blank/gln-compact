@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagSmoothness.Defs
 import ArtinConjecture.AllFields.GaloisPoints.GroupIdentities
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ExchangeFrameAlgebra
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂

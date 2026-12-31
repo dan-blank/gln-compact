@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicGroups.BernsteinBlocks.LeviSubgroups
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Red
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB LocalHarmonicAnalysis.Jac
@@ -104,7 +103,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Red
@@ -274,7 +272,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Red

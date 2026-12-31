@@ -9,7 +9,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.CompactForm
 import Results.Clauses.AutomorphicForms.Transfer.GlobalParameter
 import Reciprocity.FontaineMazur.Character.Pole.PoleOrderImplication
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

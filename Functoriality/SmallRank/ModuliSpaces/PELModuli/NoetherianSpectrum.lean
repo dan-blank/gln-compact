@@ -50,8 +50,6 @@ end
 section
 open Polynomial TensorProduct
 noncomputable section
-set_option linter.style.haveILetI false
-set_option linter.deprecated false
 namespace UnitaryShimuraModels
 namespace Adm
 variable {R : Type} [CommRing R]
@@ -129,7 +127,6 @@ end
 section
 open TensorProduct Module
 noncomputable section
-set_option linter.style.haveILetI false
 namespace UnitaryShimuraModels
 namespace Adm
 variable {T : Type} [CommRing T] {V : Type} [AddCommGroup V] [Module T V]
@@ -187,7 +184,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 noncomputable section
-set_option linter.style.haveILetI false
 namespace UnitaryShimuraModels
 open AbS
 namespace Adm
@@ -234,7 +230,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
 noncomputable section
-set_option linter.style.haveILetI false
 namespace UnitaryShimuraModels
 open AbS
 namespace Adm
@@ -279,7 +274,6 @@ end
 section
 open Polynomial NumberField
 noncomputable section
-set_option linter.style.haveILetI false
 namespace UnitaryShimuraModels
 namespace Adm
 variable {k : Type} [Field k] [NumberField k] (D : Dat k) {R : Type} [CommRing R] (s : 𝓞 k →+* R)
@@ -351,7 +345,6 @@ end
 section
 open TensorProduct Module
 noncomputable section
-set_option linter.style.haveILetI false
 namespace UnitaryShimuraModels
 namespace Adm
 variable {T : Type} [CommRing T] {V : Type} [AddCommGroup V] [Module T V]
@@ -406,7 +399,6 @@ end
 section
 open CategoryTheory AlgebraicGeometry TensorProduct Module NumberField IsLocalRing
 noncomputable section
-set_option linter.style.haveILetI false
 namespace UnitaryShimuraModels
 open AbS
 namespace Adm
@@ -575,15 +567,12 @@ theorem admClopen_of_lie_of_marking (hEx : LieEx) (hD : ExistsUniqueLieDifferent
 end UnitaryShimuraModels
 end
 end
-section
 namespace UnitaryShimuraModels
 
 theorem admClopen_of_marking (hWD : Adm.MarkingWellDefined) (hSp : Adm.MarkingSpecializationInvariant) : AdmClopen :=
   admClopen_of_lie_of_marking lieEx_holds lieD_holds lieBC_holds hWD hSp
 
 end UnitaryShimuraModels
-end
-section
 noncomputable section
 namespace UnitaryShimuraModels
 namespace UniformisationClosure
@@ -708,7 +697,6 @@ theorem countable_cosets (i : Lev D) (hr : i.r = 0) :
 end UniformisationClosure
 end UnitaryShimuraModels
 end
-end
 section
 open NumberField
 noncomputable section
@@ -786,7 +774,6 @@ end LevelGroupFixedPoints
 end UnitaryShimuraModels
 end
 end
-section
 noncomputable section
 namespace UnitaryShimuraModels.GoodReductionCriterion₂
 def TateModuleUnipotence : Prop := ∀ {p : ℕ} [Fact p.Prime] {M : Type} [AddCommGroup M] {G : Type} [Monoid G] [DistribMulAction G M]
@@ -950,5 +937,4 @@ theorem T1_div (l : ℕ) (hl : l.Prime) (c : D.Z) (hfin : Finite {x : D.V ⧸ D.
   conv_rhs => rw [this, add_smul, mul_smul v, natCast_zsmul, h1', smul_zero, add_zero, mul_comm, mul_smul,
     natCast_zsmul]
 end UnitaryShimuraModels.GoodReductionCriterion₂
-end
 end

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurve
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SmoothProperCurveFiniteMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_exists_baseChange
 
-set_option autoImplicit false
 
 universe u
 
@@ -550,7 +548,6 @@ theorem solution
   ⟨𝔉.baseChangeData R', rfl, rfl, rfl, 𝔉.levelSetsGenericallyEtale_baseChange R'⟩
 end S_AlgebraicGeometry_SmoothProperCurve_FiniteMapData_exists_baseChange
 end FermatProofs
-end
 section
 
 universe u

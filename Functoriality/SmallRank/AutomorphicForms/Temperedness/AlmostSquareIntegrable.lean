@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.Main
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

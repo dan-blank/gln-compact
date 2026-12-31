@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.ExtGeometricPointsFlat
-section
 namespace FermatProofs.S_AlgebraicGeometry_SchemeHomOver_ext_of_forall_point_of_isReduced_of_isAlgClosed
 
-set_option autoImplicit false
 
 universe u
 
@@ -35,10 +33,8 @@ theorem solution
   exact h ⟨x.1, by rw [x.2, hid]⟩
 end S_AlgebraicGeometry_SchemeHomOver_ext_of_forall_point_of_isReduced_of_isAlgClosed
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

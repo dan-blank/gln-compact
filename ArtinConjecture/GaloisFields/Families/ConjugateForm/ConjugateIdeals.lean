@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.Families.FormBaseChange.PlacesBelow
 import ArtinConjecture.GaloisFields.GaloisRepresentations.BasePoint.PlacesAboveP
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
 noncomputable section

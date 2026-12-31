@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.LocalConstants.Propositions
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField
 open scoped Classical
 noncomputable section

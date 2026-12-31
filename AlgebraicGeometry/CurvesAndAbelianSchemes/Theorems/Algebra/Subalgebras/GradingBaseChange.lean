@@ -1,9 +1,7 @@
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Subalgebra_exists_gradedAlgebra_isBaseChange_of_bijective_of_decompose_mem
 
-set_option autoImplicit false
 
 open TensorProduct DirectSum
 
@@ -115,7 +113,6 @@ theorem coe_decompose (a : A) (n : ℕ) :
   · rfl
   · simp [DFinsupp.notMem_support_iff.mp hn]
 
-section BaseChange
 
 theorem h𝒜 (n : ℕ) : ∀ a ∈ 𝒜 S' A' 𝒜' A n, A.val a ∈ 𝒜' n := fun _ ha => ha
 
@@ -196,7 +193,6 @@ theorem isBaseChange (hbij : Function.Bijective (G S' A' A)) (n : ℕ) : IsBaseC
   IsBaseChange.of_equiv (LinearEquiv.ofBijective (gn S' A' 𝒜' A n) (bijective_gradedPieceMap S' A' 𝒜' A hhom hbij n))
     (fun x => by simp [LinearMap.liftBaseChange_tmul])
 
-end BaseChange
 
 end GradedDescent
 p2m_reactivate "FermatProofs.S_Subalgebra_exists_gradedAlgebra_isBaseChange_of_bijective_of_decompose_mem.GradedDescent"
@@ -248,10 +244,8 @@ theorem solution
     exact key ⟨_, (DirectSum.decompose 𝒜' x i).2⟩
 end S_Subalgebra_exists_gradedAlgebra_isBaseChange_of_bijective_of_decompose_mem
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

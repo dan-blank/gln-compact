@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.DiagonalCondition.Points
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.AdicCompleteness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 set_option maxRecDepth 4000
 namespace ArtinAllFieldsProofs.DecompositionCharFormalGroup

@@ -6,7 +6,6 @@ section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction.SolubleCyclicTower
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -34,7 +33,6 @@ section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La AutomorphicTensorProduct TotallyRealFunctoriality.QuadraticStepLifting

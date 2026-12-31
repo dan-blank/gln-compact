@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.LObject.FoxCocycles
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObjectEntireness

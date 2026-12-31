@@ -1,10 +1,8 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.HolomorphicDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ContinuationTwist.RulesTwistHol
 open ArtinSoluble ArtinSoluble.L Filter Topology
-set_option linter.unusedSectionVars false
 variable {G C V : Type} [CommGroup G] [TopologicalSpace G] [NormedField C] [NormedAddCommGroup V] [NormedSpace C V]
 
 theorem poly_mul (a : G →₀ V) (χ χ₀ : Chars G C) :

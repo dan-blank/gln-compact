@@ -17,7 +17,6 @@ import Results.Clauses.LFunctions.LanglandsLifts.Main
 import Results.Clauses.AutomorphicForms.Functoriality.Main
 import Results.Clauses.GaloisRepresentations.LGroup.DescentMain
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.WeilForm
 open MainClauses.ArithmeticGeometry

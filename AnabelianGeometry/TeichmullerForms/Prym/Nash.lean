@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Nash.Taylor
 import AnabelianGeometry.TeichmullerForms.Hecke.SmoothPoints
 import AnabelianGeometry.TeichmullerForms.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

@@ -5,10 +5,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobi
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.EndomorphismExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawAction
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.FlatDescent
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_smoothOfRelativeDimension_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -177,10 +175,8 @@ theorem solution
 
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_smoothOfRelativeDimension_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -191,10 +187,8 @@ theorem AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_of_smoothOfRelativeD
     [SmoothOfRelativeDimension a (f ≫ g)] [SmoothOfRelativeDimension b f] [Surjective f] [Smooth g] :
     SmoothOfRelativeDimension (a - b) g ∧ b ≤ a := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_smoothOfRelativeDimension_of_surjective.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_surjective_of_field
 
-set_option autoImplicit false
 
 universe u
 
@@ -211,10 +205,8 @@ theorem solution
 
 end S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_surjective_of_field
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -225,10 +217,8 @@ theorem AlgebraicGeometry.SmoothOfRelativeDimension.of_comp_of_surjective_of_fie
     (g h : ℕ) [SmoothOfRelativeDimension g (q ≫ fQ)] [SmoothOfRelativeDimension h q] [Surjective q]
     [QuasiCompact q] : SmoothOfRelativeDimension (g - h) fQ ∧ h ≤ g := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmoothOfRelativeDimension_of_comp_of_surjective_of_field.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_smoothOfRelativeDimension_of_isPullback_action_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -259,10 +249,8 @@ theorem solution
 
 end S_GoodReductionJacobian_RelativeGroupLaw_smoothOfRelativeDimension_of_isPullback_action_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

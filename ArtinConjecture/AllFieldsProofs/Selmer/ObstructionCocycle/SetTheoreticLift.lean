@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.Selmer.ContinuousSections.ArtinRees
 import ArtinConjecture.AllFieldsProofs.Selmer.ContinuousSections.IntegerUnits
 import ArtinConjecture.AllFieldsProofs.Selmer.ContinuousSections.JacobsonRadical
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CorrectedLiftSolution
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.EventuallyVersal ArtinAllFieldsProofs.SquareZeroLiftDefects

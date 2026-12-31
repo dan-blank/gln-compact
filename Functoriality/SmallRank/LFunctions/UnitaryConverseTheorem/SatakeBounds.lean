@@ -3,11 +3,8 @@ import Functoriality.SmallRank.LFunctions.ConverseTheorem.LocalFactors
 import Functoriality.SmallRank.LFunctions.ConverseTheorem.EulerProduct
 import Functoriality.SmallRank.LFunctions.ConverseTheorem.WhittakerSeries
 section
-section
 open NumberField Filter Topology Complex Matrix Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.SatakeBounds
@@ -177,8 +174,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.SatakeBounds
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.Eu
@@ -199,13 +194,9 @@ theorem localFactorFunction_of_notMem (L : D.L) (b ξ) {v} (h : v ∉ D.S) : Loc
 end SolubleTowers.UnitaryConverse.SatakeBounds
 end
 end
-end
-section
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.SatakeBounds
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.Eu
@@ -262,8 +253,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.SatakeBounds
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.Eu
@@ -348,8 +337,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.SatakeBounds
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.Eu
@@ -394,13 +381,9 @@ theorem cc_id {π : Cusp k (Fin n)} (hn : 0 < n) (u : π.Unitary) {l} (hl : Tota
 end SolubleTowers.UnitaryConverse.SatakeBounds
 end
 end
-end
-section
 section
 open NumberField Matrix MeasureTheory Filter Topology Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.SatakeBounds
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.Eu
@@ -525,13 +508,9 @@ theorem tEul : EulerProductReduction₂ := by
 end SolubleTowers.UnitaryConverse
 end
 end
-end
-section
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.WhittakerProductTranslates
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.WhittakerSeries
@@ -596,8 +575,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.WhittakerProductTranslates
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.WhittakerSeries
@@ -711,6 +688,5 @@ namespace SolubleTowers.UnitaryConverse
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp
 theorem tUV : SeriesEqualityReduction := WhittakerProductTranslates.tUV
 end SolubleTowers.UnitaryConverse
-end
 end
 end

@@ -6,8 +6,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.GindikinKarpel
 section
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.LanglandsExponentBounds
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.F SymplecticTransfer LocalHarmonicAnalysis.HarishChandraAdmissibility AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath
@@ -40,7 +38,6 @@ end
 section
 open Matrix MeasureTheory Finset
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.LanglandsExponentBounds
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath
@@ -172,7 +169,6 @@ end
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.LanglandsExponentBounds
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath
@@ -210,7 +206,6 @@ end
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.LanglandsExponentBounds
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath
@@ -291,7 +286,6 @@ end
 end
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.LanglandsExponentBounds
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -337,8 +331,6 @@ theorem comb {n : ℕ} (w : Fin n → ℝ) (aw : Antitone w) (S lo hi : ℝ)
 end InducedModule.LanglandsExponentBounds
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 open LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L in
 theorem InducedModule.langlandsExponentBounds_holds : InducedModule.LanglandsExponentBounds := by
@@ -356,5 +348,4 @@ theorem InducedModule.langlandsExponentBounds_holds : InducedModule.LanglandsExp
   intro i
   obtain ⟨x, rfl⟩ := β'.surj i
   exact InducedModule.LanglandsExponentBounds.comb _ (an.comp_monotone β'.mono) _ lo hi H hs x
-end
 end

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.ChangeOfDatum.CommonBaseChange
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 200000
 open NumberField IsDedekindDomain Filter Polynomial

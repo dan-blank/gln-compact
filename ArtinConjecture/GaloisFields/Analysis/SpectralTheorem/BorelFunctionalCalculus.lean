@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Analysis.SpectralTheorem.SesquilinearForm
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory BoundedContinuousFunction Complex
 open scoped InnerProductSpace ComplexConjugate
 noncomputable section

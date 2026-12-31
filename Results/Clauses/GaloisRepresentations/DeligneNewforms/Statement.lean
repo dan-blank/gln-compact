@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.Newforms.Statement
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Complex Polynomial
 

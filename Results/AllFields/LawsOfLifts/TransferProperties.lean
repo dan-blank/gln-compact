@@ -2,7 +2,6 @@ import Results.AllFields.LawsOfLifts.Steps
 import Results.AllFields.BlockLifts.Main
 import Results.AllFields.LHomomorphisms.Criterion
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -31,7 +31,6 @@ lemma alphaOf_spec (d : Dg m r n) (hv : d.Valid) (θ : d.s → ℝ) (b : Fin m) 
   simp [alphaOf, h, hl]
 
 end theta
-section analytic
 lemma diff_le {ι : Type} [MeasurableSpace ι] (μ : Measure ι) (c₀ : ℂ) (pre f₀ f₁ : ι → ℂ) (C D : ℝ)
     (hpre : Integrable pre μ) (h₀ : AEStronglyMeasurable f₀ μ) (h₁ : AEStronglyMeasurable f₁ μ)
     (hb₀ : ∀ θ, ‖f₀ θ‖ ≤ C) (hb₁ : ∀ θ, ‖f₁ θ‖ ≤ C) (hD : ∀ θ, ‖f₀ θ - f₁ θ‖ ≤ D) :
@@ -81,7 +80,6 @@ lemma continuous_integrable_kc_vertical_line (hKc : ArtinGalois.MeanValueInterme
         exact mul_le_mul (le_abs_self K) h2 h3 (abs_nonneg K)
     _ = |K| / σ * (1 + ‖θ‖) ^ (-(2 : ℝ)) * σ := by field_simp
     _ ≤ |K| / σ * (1 + ‖θ‖) ^ (-(2 : ℝ)) * ‖(σ : ℂ) + θ * I‖ := by gcongr
-end analytic
 
 section pre
 variable {B : Base} (W : TowerWithFamilies B) (c : Consts) (i : W.Fam) {m r n : ℕ}

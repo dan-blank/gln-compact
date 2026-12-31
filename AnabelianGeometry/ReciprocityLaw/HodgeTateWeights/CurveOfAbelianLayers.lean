@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Main
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.AbelianWeightsUnconditional
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights
 

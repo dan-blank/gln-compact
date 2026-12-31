@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Covers.Lifting.Hensel
 import AnabelianGeometry.PadicSection.Covers.Lifting.Deformation
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers.Lift
 

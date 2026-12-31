@@ -142,8 +142,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace IntegersPrimeTo
@@ -284,8 +282,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace IntegersPrimeTo
@@ -390,8 +386,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace IntegersPrimeTo
@@ -476,8 +470,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace IntegersPrimeTo
@@ -584,8 +576,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UniformisedCompactification
 namespace IntegersPrimeTo

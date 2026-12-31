@@ -45,11 +45,8 @@ import Functoriality.Statements.AutomorphicForms.ModelComparison.FormalSumsMain
 section
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TransferCuspidality.MatchingFamilyInduction
-section roots
 
 def psk (k : ℕ) : Multiset ℂ →+ ℂ where
   toFun m := (m.map (· ^ k)).sum
@@ -78,7 +75,6 @@ theorem powerSum_nthRoots {f : ℕ} (hf : 0 < f) (z : ℂ) (k : ℕ) :
   · have h1 : ζ ^ k ≠ 1 := fun h => hk ((hζ.pow_eq_one_iff_dvd k).1 h)
     rw [geom_sum_eq h1, ← pow_mul, mul_comm k f, pow_mul, hζ.pow_eq_one, one_pow]
     simp
-end roots
 section ind
 variable {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
 
@@ -302,8 +298,6 @@ end
 section
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TransferCuspidality.MatchingFamilyInduction
 section infl
@@ -355,8 +349,6 @@ end
 section
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TransferCuspidality.MatchingFamilyInduction
 section conjn
@@ -631,7 +623,6 @@ theorem auxiliaryStatement_holds : ClassFunctionMatching → FiniteLevelGaloisCo
 end TransferCuspidality
 end
 end
-section
 namespace TransferCuspidality.CuspidalityAssembly
 theorem matchingFunctoriality₂ : MatchingFunctoriality := matchingFunctoriality_of_classFunctionMatching classFunctionMatching₂
 theorem finite : FiniteLevelGaloisComparison := auxiliaryStatement_holds classFunctionMatching₂
@@ -652,8 +643,6 @@ theorem extraOf (t : AdmissibleTransfers) (m : Main) (b : SolubleTowers.BaseChan
     galIrrAll, types t m, finArtin localIsogenyCalculus_holds adjAll (cyc b) admissibleOfPrimeCyclic_holds m.2.2.1 m.2.2.2.2.1 m.2.2.2.2.2.1 critAll soluble
       (desc localIsogenyCalculus_holds adjAll (cyc b) s classFunctionMatching₂ matchingFunctoriality₂ artinQ finiteGroupCharacterTheory invariant_irreducible_extends soluble_tower_closure finite soluble)⟩
 end TransferCuspidality.CuspidalityAssembly
-end
-section
 namespace TransferCuspidality.R
 open TransferCuspidality.CuspidalityAssembly
 theorem basic_representation_family_dictionary : SatakeFamilyBasics := rd0 localIsogenyCalculus_holds AutomorphicRepComparison.checks
@@ -676,4 +665,3 @@ theorem mainOf (k : AutomorphicRepComparison.AutomorphicHypotheses) (d : Automor
         e.2.2.2.2.1 a ε rec h F hF K hK
       ⟨x.1, x.2.1, x.2.2, y.1, y.2⟩⟩⟩⟩
 end TransferCuspidality.R
-end

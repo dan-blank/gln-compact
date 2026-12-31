@@ -203,12 +203,10 @@ theorem core (hS : T.SplitPrimesBoundedPPart) (hR : ModularityOverCMFields.M.Fro
 end ModularityOverCMFields.GaloisClosureCompletion
 end
 end
-section
 noncomputable section
 namespace ModularityOverCMFields.U
 
 theorem equalResidueDegreeFieldExists_holds : EqualResidueDegreeFieldExists := ModularityOverCMFields.GaloisClosureCompletion.core EllipticTateModule.L.sel ModularityOverCMFields.M.frobenius_eigenvalue_roots (WeilDeligneTheory.solvableExtPrescribedCompletions_of_cft_of_cheb ClassFieldsTheory.classFieldTheory_of_reciprocity ClassFieldsTheory.chebotarev_holds₂) TotallyRealModularity.chebotarevDegreeOne_holds
 
 end ModularityOverCMFields.U
-end
 end

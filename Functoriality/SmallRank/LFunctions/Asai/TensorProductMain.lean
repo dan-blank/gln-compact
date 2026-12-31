@@ -581,7 +581,6 @@ section
 open NumberField IsDedekindDomain Filter
 open scoped Classical ComplexConjugate
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L.UnitaryCuspFormChoice
 open AutomorphicRepresentationsGL hiding WBC
@@ -650,7 +649,6 @@ section
 open NumberField IsDedekindDomain Filter
 open scoped Classical ComplexConjugate
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L.UnitaryCuspFormChoice
 open AutomorphicRepresentationsGL hiding WBC
@@ -765,7 +763,6 @@ section
 open NumberField IsDedekindDomain Filter
 open scoped Classical ComplexConjugate
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L.UnitaryCuspFormChoice
 open AutomorphicRepresentationsGL hiding WBC
@@ -830,7 +827,6 @@ section
 open NumberField IsDedekindDomain Filter
 open scoped Classical ComplexConjugate
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 namespace UnitaryCuspFormChoice
@@ -1056,7 +1052,6 @@ theorem pick (I : AutomorphicTensorProduct.In) (te : A.TensorProductExists₃) (
 end CyclicBaseChange.L
 end
 end
-section
 namespace CyclicBaseChange.A
 theorem flickerIntegralPole_holds : FlickerIntegralPole := asP (globP dominatedFamilyContinuation_holds) (dist hkE)
 theorem asF' (I : AutomorphicTensorProduct.In) : AsF := asF I flickerIntegralPole_holds (unramifiedHeckeExtension_of_extension (SolubleTowers.extC SolubleTowers.extA)) (splitStrongMultiplicityOne_of_split (SolubleTowers.splitC I))
@@ -1069,4 +1064,3 @@ theorem fS' : FrobeniusSchurSign := fS (frobeniusSchurCM_of (asF' O.core.gl) (bC
 theorem a1c' : A1c := a1c (fS' O) ip' (tensorProductExists_of_hypotheses O) dual_cusp_form_properties meanB plK'
 theorem a1' : A1 := a1 (a1c' O) ip' (tensorProductExists_of_hypotheses O) dual_cusp_form_properties meanB plK'
 end CyclicBaseChange.A
-end

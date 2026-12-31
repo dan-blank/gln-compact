@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.ConverseTheorem.CharacterMultiplicities
 import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.WeilGroupInclusion
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix
 noncomputable section

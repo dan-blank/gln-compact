@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.SymplecticModels.LeviGelfandKazhdan
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.MirabolicEmbeddings
 open NumberField IsDedekindDomain Matrix Filter Topology Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.FourierJacobiUniqueness
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB Jac MirabolicRankinSelberg

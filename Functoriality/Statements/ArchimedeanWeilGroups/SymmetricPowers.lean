@@ -1,7 +1,6 @@
 import Functoriality.Statements.ArchimedeanParameters.LocalStatements
 open MvPolynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup
 namespace BinaryFormSymmetricPower

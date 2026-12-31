@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
 import Functoriality.SmallRank.LFunctions.NonVanishing.AsaiFactor
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.AsaiFactorProduct
 open AutomorphicRepresentationsGL hiding WBC

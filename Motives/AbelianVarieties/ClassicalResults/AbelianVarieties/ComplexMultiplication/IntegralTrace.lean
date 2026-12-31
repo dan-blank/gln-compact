@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.Properties.Basic
 import Motives.AbelianVarieties.ClassicalResults.Families.WeilPairing.ReductionSymplectic
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.TateModule.FrobeniusSemisimple
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.ComplexMultiplication

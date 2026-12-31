@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Basic.Places
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.InertiaAndRamification
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Curve

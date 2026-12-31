@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Embeddings
 import AnabelianGeometry.ProPReciprocityLaw.Count.Edges.Growth
 import AnabelianGeometry.ProPReciprocityLaw.Count.Edges.Tensors
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Edges

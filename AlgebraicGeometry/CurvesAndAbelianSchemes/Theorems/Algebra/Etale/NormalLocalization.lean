@@ -1,8 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-set_option autoImplicit false
 universe u
 open scoped TensorProduct
 
@@ -226,7 +224,6 @@ theorem solution
   rw [hρa₀, hmu]
 end S_Algebra_Etale_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
 end FermatProofs
-end
 section
 
 universe u

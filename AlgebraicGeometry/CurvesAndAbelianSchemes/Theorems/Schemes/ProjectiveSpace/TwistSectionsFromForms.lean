@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpac
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.CohomologyOfSaturatedMap
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.SerreVanishingSaturated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpaceCech.TwistCohomologyFinite
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_twistObj_top_forall_res_eq_of_mem_H0_twist
 
-set_option autoImplicit false
 
 universe u
 
@@ -195,12 +193,9 @@ theorem _root_.AlgebraicGeometry.ProjSpace.exists_twistObj_top_forall_res_eq_of_
   exact hgf i s
 end S_AlgebraicGeometry_ProjSpace_exists_twistObj_top_forall_res_eq_of_mem_H0_twist
 end FermatProofs
-end
-section
 
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_Presentation_forall_H_zero_shift_eq_sec_mk_of_subsingleton_H_one
 
-set_option autoImplicit false
 
 universe u
 
@@ -337,11 +332,8 @@ theorem _root_.ProjSpaceCech.GradedModule.Presentation.forall_H_zero_shift_eq_se
   rfl
 end S_ProjSpaceCech_GradedModule_Presentation_forall_H_zero_shift_eq_sec_mk_of_subsingleton_H_one
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_exists_forall_H_zero_pi_FD_shift_eq_sec_mk
 
-set_option autoImplicit false
 
 universe u
 
@@ -639,12 +631,9 @@ theorem _root_.ProjSpaceCech.GradedModule.exists_forall_H_zero_pi_FD_shift_eq_se
   exact sec_mk_num_congr _ _ _ _ (hind s s₀) _ _
 end S_ProjSpaceCech_GradedModule_exists_forall_H_zero_pi_FD_shift_eq_sec_mk
 end FermatProofs
-end
-section
 
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_exists_forall_H_zero_shift_eq_sec_mk_of_isFG
 
-set_option autoImplicit false
 
 universe u
 
@@ -668,11 +657,8 @@ theorem _root_.ProjSpaceCech.GradedModule.exists_forall_H_zero_shift_eq_sec_mk_o
     (hdK d ((le_max_left _ _).trans hd) 1 le_rfl) (hd₁ d ((le_max_right _ _).trans hd)) c
 end S_ProjSpaceCech_GradedModule_exists_forall_H_zero_shift_eq_sec_mk_of_isFG
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion
 
-set_option autoImplicit false
 
 universe u
 
@@ -944,11 +930,8 @@ theorem _root_.AlgebraicGeometry.ProjSpace.exists_isHomogeneous_forall_xMul_pow_
     frac_congr (show e + a + N = e + (a + N) by omega)]
 end S_AlgebraicGeometry_ProjSpace_exists_isHomogeneous_forall_xMul_pow_apply_eq_of_isClosedImmersion
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_forall_mem_grade_exists_isHomogeneous_forall_apply_eq_of_isClosedImmersion
 
-set_option autoImplicit false
 
 universe u
 
@@ -1543,12 +1526,9 @@ theorem _root_.AlgebraicGeometry.ProjSpace.exists_forall_mem_grade_exists_isHomo
   rfl
 end S_AlgebraicGeometry_ProjSpace_exists_forall_mem_grade_exists_isHomogeneous_forall_apply_eq_of_isClosedImmersion
 end FermatProofs
-end
-section
 
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_forall_H0_twist_exists_isHomogeneous_forall_val_eq_of_isClosedImmersion
 
-set_option autoImplicit false
 
 universe u
 
@@ -1587,4 +1567,3 @@ theorem _root_.AlgebraicGeometry.ProjSpace.exists_forall_H0_twist_exists_isHomog
   rw [hj, ProjSpace.restrictFun_restrictFun]
 end S_AlgebraicGeometry_ProjSpace_exists_forall_H0_twist_exists_isHomogeneous_forall_val_eq_of_isClosedImmersion
 end FermatProofs
-end

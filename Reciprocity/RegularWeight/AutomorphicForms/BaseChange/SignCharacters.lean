@@ -11,7 +11,6 @@ import Functoriality.SmallRank.GaloisRepresentations.UnitaryGroups.TransposeSemi
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RegularAlgebraicWeight
@@ -95,7 +94,6 @@ end
 section
 open scoped NumberField Polynomial Classical
 open NumberField Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RegularAlgebraicWeight

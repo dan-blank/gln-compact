@@ -2,7 +2,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.Statement
 import Functoriality.Statements.Statements.AutomorphicRepresentations.CuspidalTransfers
 import Functoriality.Statements.Statements.AutomorphicRepresentations.LanglandsConverse
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix PiTensorProduct NumberField.InfinitePlace.Completion
 open scoped TensorProduct Classical

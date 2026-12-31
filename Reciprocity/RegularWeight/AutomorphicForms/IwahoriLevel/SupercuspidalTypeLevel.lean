@@ -8,8 +8,6 @@ import Reciprocity.RegularWeight.PadicGroups.SupercuspidalTypes.LatticeFiltratio
 import Reciprocity.RegularWeight.AutomorphicForms.IwahoriLevel.ConjugateIwahori
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.Basic
 import Reciprocity.RegularWeight.AutomorphicForms.CharacteristicZeroLift.Substatements
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SupercuspidalTypeCharacter
@@ -84,9 +82,6 @@ theorem product_level_with_supercuspidal_type : WeightedShifting.TensorDecomposi
 end SupercuspidalProductLevel
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 open scoped Matrix
@@ -166,7 +161,6 @@ end SupercuspidalPlaceMembership
 theorem decTensZ_of (h1 : TensorDecompositionStatements.DecAlg) : DecTensZ := SupercuspidalPlaceMembership.aux h1 CoefficientRingComplexification.geometricSumRingEvaluation_holds SupercuspidalProductLevel.product_level_with_supercuspidal_type
 end WeightedShifting
 end
-end
 section
 open scoped NumberField Classical
 open NumberField
@@ -180,8 +174,6 @@ open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryP
 open ArithmeticGroupCohomology (Level)
 open UnitaryCusps.Face (sPlus)
 open WeightedShifting.UnitaryIwahoriStatements (unitaryIwahoriLevel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace LocalIsotypicDimensionBounds
@@ -267,8 +259,6 @@ open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryP
 open ArithmeticGroupCohomology (Level)
 open UnitaryCusps.Face (sPlus)
 open WeightedShifting.UnitaryIwahoriStatements (unitaryIwahoriLevel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace EvaluationVanishing
@@ -346,8 +336,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (sPlus)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace EigenformLift

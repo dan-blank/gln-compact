@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.ThetaSums.AdelicVectors
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace Sf
@@ -142,7 +141,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace Sf

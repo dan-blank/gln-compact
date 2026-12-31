@@ -7,7 +7,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.PrimeDegreePlac
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.At
 open AutomorphicRepresentationsGL hiding WBC
@@ -156,7 +155,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC

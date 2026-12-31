@@ -6,7 +6,6 @@ import Functoriality.SmallRank.LFunctions.Asai.TensorProductMain
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 namespace WeakBaseChange₃
@@ -185,9 +184,7 @@ end WeakBaseChange₃
 end CompletedLFunctionTheory
 end
 end
-section
 namespace CompletedLFunctionTheory
 theorem wT : WeakTransfersAdmissible := fun kit kd => ⟨WeakBaseChange₃.wbc kit kd, WeakBaseChange₃.weakTensorProductAdmissible_of_hypotheses kit kd⟩
 theorem a1y : A1y := fun fs te => WeakBaseChange₃.a1k fs te CyclicBaseChange.A.ip' CyclicBaseChange.A.dual_cusp_form_properties CyclicBaseChange.A.meanB CyclicBaseChange.A.plK'
 end CompletedLFunctionTheory
-end

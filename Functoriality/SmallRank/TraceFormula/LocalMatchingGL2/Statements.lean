@@ -431,7 +431,6 @@ end
 section
 open scoped NumberField ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.TwoByTwoMatrixLemmas
 variable {K : Type} [Field K] [NumberField K] [IsCMField K]
@@ -543,7 +542,6 @@ end
 section
 open scoped NumberField ComplexOrder Topology WithZeroTopology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.TwoByTwoMatrixLemmas
 variable {K : Type} [Field K] [NumberField K] [IsCMField K]

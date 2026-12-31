@@ -10,7 +10,6 @@ import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.AllFields.Monodromy.PointsAndMoments
 import ArtinConjecture.AllFieldsProofs.BaseChange.NormFibre.LinearCuts
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LinearFormCutsDescent
 open ArtinSoluble Iwasawa IsLocalRing ArtinAllFields ArtinAllFields.BaseChange₃ ArtinAllFields.BaseChange₃.CutAux

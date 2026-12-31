@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.Local.Statements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Local
 open AbsoluteGrothendieck.L0 (Qb)

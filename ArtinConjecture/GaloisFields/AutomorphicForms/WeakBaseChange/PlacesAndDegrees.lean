@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.GlobalData.SmallerField
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.CuspFormClasses
 import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.UnitarySumParameters
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 noncomputable section
 open NumberField DworkFamily.St IsDedekindDomain
 namespace ArtinGaloisProofs.BaseChangeSatake

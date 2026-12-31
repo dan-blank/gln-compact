@@ -3,7 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.Mu
 import Mathlib.Combinatorics.SimpleGraph.Basic
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 
-set_option autoImplicit false
 noncomputable section
 
 open scoped MatrixGroups

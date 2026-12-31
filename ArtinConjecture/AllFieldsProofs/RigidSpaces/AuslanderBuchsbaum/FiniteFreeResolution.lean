@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.AuslanderBuchsbaum.FreenessCriterion
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.AuslanderBuchsbaum.SyzygyDepth
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RRegular2
 open IsLocalRing RingTheory.Sequence

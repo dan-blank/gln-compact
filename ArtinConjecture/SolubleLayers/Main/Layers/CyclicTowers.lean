@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.Assembly.SolubleTransfers.BaseChangeInduction
-set_option autoImplicit false
 namespace CyclicBaseChange.C.Wide
 open AutomorphicRepresentationsGL CharactersWithLocalConditions SolubleTowers
 structure ClosedUnderCyclicExtension (𝒜 : Fld → Prop) : Prop where
@@ -28,7 +27,6 @@ theorem closedUnderCyclicExtension_of_solvable {𝒜 : Fld → Prop} (h : ∀ (k
 end CyclicBaseChange.C.Wide
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.C.Wide
@@ -122,9 +120,6 @@ end CyclicBaseChange.C.Wide
 
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.C.Wide
 open AutomorphicRepresentationsGL hiding WBC
@@ -174,8 +169,6 @@ end CyclicBaseChange.C.Wide
 
 open NumberField Filter Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.C.Wide
 open AutomorphicRepresentationsGL hiding WBC
@@ -184,7 +177,6 @@ open UnitaryConverseTheorem.SolubleBaseChangeInduction (Q0 rationals_le AllAutom
 variable {𝒜 : Fld → Prop}
 section
 open SolubleTowers.NonUnitaryCyclicLifts
-set_option backward.isDefEq.respectTransparency false in
 theorem baseChange_tower_aux (U : ClosedUnderCyclicExtension 𝒜) (I : AutomorphicTensorProduct.In) (hN : NonUnitaryIsobaricCyclicTransfer) (h : ArthurClozel₂ 𝒜) (hI : InfCharCompatibility 𝒜) {n : ℕ} {k K : Fld} (t : PrimeCyclicTowerLe n k K) :
     ∀ [NumberField k] [NumberField K] (hle : k ≤ K), 𝒜 k → ∀ A : Isob k,
     ∃ A', rank A' = rank A ∧ (AutomorphicTensorProduct.Unit A → AutomorphicTensorProduct.Unit A' ∧ A.card ≤ A'.card ∧ ∀ φ, isobaricInfinitesimalCharacter A' φ = isobaricInfinitesimalCharacter A (φ.comp (incl hle))) ∧

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.HaarMeasures
 import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 import Functoriality.SmallRank.Statements.SymplecticTransfer.FlatSectionStatements
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.LC
 open AdelicSymplecticBasics

@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.EtaleCohomology.Correspondences.Composition
 import Reciprocity.RegularWeight.EtaleCohomology.Correspondences.LocalPurity
 import Reciprocity.RegularWeight.EtaleCohomology.MiddleDegreeVanishing.GenericFiniteness
 import Reciprocity.RegularWeight.EtaleCohomology.NearbyCycleOperators.ModelsAndPoints
-section
 noncomputable section
 namespace NearbyCycles
 namespace DoubleWeightedSum
@@ -42,7 +41,6 @@ theorem finsum_finsum_weighted_eq_finsum {B V : Type} {M : Type*} [AddCommGroup 
   rw [Fintype.sum_sigma]
 end DoubleWeightedSum
 end NearbyCycles
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
@@ -131,14 +129,12 @@ theorem FibreProductWeightStatements.compWtF : FibreProductWeightStatements.Comp
 end NearbyCycles
 end
 end
-section
 noncomputable section
 namespace NearbyCycles
 variable (Λ : Type) [CommRing Λ] {l : ℕ}
 theorem CompositeWeightCoherence.compWt_of_modelProperties (hP : PieceCalculus Λ) (hM : ModelProperties Λ l) : CompositeWeightCoherence.CompWt Λ l :=
   CompositeWeightProof.compWt hP hM (FibreProductWeightStatements.compWtF Λ l)
 end NearbyCycles
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing

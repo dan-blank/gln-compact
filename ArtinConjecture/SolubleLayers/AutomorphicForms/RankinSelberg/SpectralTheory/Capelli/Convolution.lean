@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.PoincareSeries.GeneralisedE
 import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 open NumberField ArtinGalois.AdelicMeasuresSpectralDensities MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.X.A12.CapelliOperator
 section gen

@@ -24,7 +24,6 @@ private theorem exists_chart (D : Digits W) {σ : Type} [Fintype σ] [DecidableE
   exact ⟨g, fun γ hγ α => (D.eqv γ hγ g _ ((unif_pi_iff.1 names).1 α)).trans
     (congrArg _ (funext fun ω => congrFun (congrFun hg ω) α))⟩
 
-set_option linter.unusedSectionVars false in
 theorem Digits.power (D : Digits W) {σ : Type} [Fintype σ] [DecidableEq σ] (q : σ → ℕ) (hq : ∀ α, 0 < q α)
     {E : σ → NameSampleSpace → ZMod p} {E' : (Σ α, Fin (q α)) → NameSampleSpace → ZMod p} (hE : Unif fun ω α => E α ω)
     (hE' : Unif fun ω a => E' a ω) : ∃ (M₀ : FiniteLengthSystem.{0} (Kb p)) (φ ψ : M₀.toPP.Hom W.M.toPP)

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.LinkingOverField.DerivationCocycles
 import ArtinConjecture.AllFieldsProofs.RankInduction.Linking.GaloisRepresentation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BlockSelmerTransfer
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient ArtinAllFieldsProofs.TwoBlockLinking

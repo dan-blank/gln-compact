@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Steps
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Isogenies.SmallDiscValues
 
-set_option autoImplicit false
 
 open scoped Manifold Topology Real
 open UpperHalfPlane hiding I

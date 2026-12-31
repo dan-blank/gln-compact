@@ -4,7 +4,6 @@ import Motives.AbelianVarieties.Shtukas.Abelian.Curves.Height
 import Motives.AbelianVarieties.Shtukas.Shtuka.Vectors
 import Motives.AbelianVarieties.Shtukas.Shtuka.GaloisLevels
 
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ShtukaTheory.Abelian.Vectors

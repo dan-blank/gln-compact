@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.FibreFamily
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Pointwise
 noncomputable section

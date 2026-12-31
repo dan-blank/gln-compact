@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.DoubleCosetCount
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.MinimalSlice
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Topology Filter
 noncomputable section
 namespace ArtinGaloisProofs.SliceMinorEstimates

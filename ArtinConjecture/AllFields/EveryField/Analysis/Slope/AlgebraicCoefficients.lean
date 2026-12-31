@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.CriticalModule.FreeSmoothCo
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.Analysis.Slope.Weights
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Polynomial Matrix
 namespace ArtinAllFields.EF.An.SmallSlope
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc RatioSeries CritCl Filter

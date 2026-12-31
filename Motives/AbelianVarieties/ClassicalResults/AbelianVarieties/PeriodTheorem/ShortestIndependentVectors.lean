@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.PeriodTheorem.Defs
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.MahlerCompactness
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.PeriodTheorem

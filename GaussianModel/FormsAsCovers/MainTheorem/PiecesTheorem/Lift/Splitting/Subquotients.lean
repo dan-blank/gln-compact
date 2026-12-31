@@ -7,7 +7,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.HodgeBound.ThetaVertic
 import GaussianModel.FormsAsCovers.MainTheorem.Transport.StabilityConditions.LimitComplex
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

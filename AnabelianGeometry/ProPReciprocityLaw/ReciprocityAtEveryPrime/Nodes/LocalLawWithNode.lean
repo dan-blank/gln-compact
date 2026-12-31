@@ -2,7 +2,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NodalSurfac
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.GraphOfPuncturedCurves
 import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.GraphOfPuncturedCurves.PuncturedCurveOfUniversalCover
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes
 

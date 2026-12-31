@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.ZetaMe
 import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.WeakSumCoefficients
 import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.WeakSumPadicIntegral
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ThetaMeasures.MeasureCoefficientBound.WeakSum
@@ -18,7 +17,6 @@ variable {p N : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] {𝔈 : Curve p} {K : PFiel
   [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [IsAdicComplete (IsLocalRing.maximalIdeal Λ) Λ] [PComplete p Λ] [Algebra (Z2 p) Λ]
   [HasQuad K] [Algebra (NormalClosureIntegers K)[X] Λ] [IsScalarTower (Z2 p) (NormalClosureIntegers K)[X] Λ] [IsAddTorsionFree Λ]
   {B : Type} [Ring B] [Algebra (NormalClosureIntegers K)[X] B] {P : Par N} {ρ : GL (Fin N) K → B} {Z : (G → Pole p (F.Idx N) → B) →ₗ[(NormalClosureIntegers K)[X]] Λ}
-set_option linter.unusedSectionVars false
 
 theorem IsCc.isSch_univ_of_isCc {X W : Type} [TopologicalSpace X] [AddCommGroup W] {g : X → W} (hg : IsCc g) : IsSch (Set.univ : Set X) g :=
   ⟨hg.smooth, hg.compact, Set.subset_univ _⟩

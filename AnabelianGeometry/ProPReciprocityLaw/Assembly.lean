@@ -12,7 +12,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.Main
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Conclusion
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.ReciprocityAtEveryPrime.Nodes.FreePr
 import AnabelianGeometry.CoveringTowers.Profinite.Layer
 import AnabelianGeometry.CoveringTowers.Profinite.Power
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Nodes.Invariants
 open Function Multiplicative Density.Measures

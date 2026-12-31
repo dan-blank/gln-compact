@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Steps
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Discs.SymplecticTransition
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Transport

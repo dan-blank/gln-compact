@@ -7,7 +7,6 @@ open scoped NumberField Topology Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain NumberField Filter BaseChangeAndInduction.QuadraticCharacterInduction
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke ev afH plE completionTransportEquiv localIdeleEmbedding₂ cjI finiteAdeleNorm₂ nmI incl)
 open LocalCoefficients.BaseChangeRankOne (IsUnramifiedLocalChar heckeCharCompNorm)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealModularity.IdeleCharacterExtension₃

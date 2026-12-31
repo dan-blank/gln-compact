@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.RankOne.CentreConditions.IndependentCondi
 import ArtinConjecture.AllFields.EveryField.Companions.Lemmas
 import ArtinConjecture.AllFields.EveryField.Companions.PositionLimit
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RegularTaylorPoint

@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Free
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.GaussFieldTheorems
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.PointsAndTransports.EtaBound
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -14,9 +13,7 @@ theorem etaComponentsGrowthBound_of_step_atEveryPrime (hC : InCAtEveryPrime p) (
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms
 
-end
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
@@ -27,4 +24,3 @@ theorem w75_InC_atEveryPrime : InCAtEveryPrime p := ⟨W71.freeModule_existence_
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.PointsSpecialisationsForms
 
-end

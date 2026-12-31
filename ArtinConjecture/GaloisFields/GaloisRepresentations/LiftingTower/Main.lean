@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.LiftingTower.InductionInvariant
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.DeformationLinkStatements ArtinGaloisProofs.LiftingTowerInduction
 

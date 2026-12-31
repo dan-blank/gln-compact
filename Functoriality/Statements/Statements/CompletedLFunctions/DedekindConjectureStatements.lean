@@ -1,7 +1,6 @@
 import Functoriality.Statements.Statements.CompletedLFunctions.FactorisationConductorStatements
 import Functoriality.Statements.Statements.CompletedLFunctions.DedekindConjecture
 open NumberField Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts WBC

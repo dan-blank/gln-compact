@@ -4,7 +4,6 @@ open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
 noncomputable section
 namespace TransferCuspidality.InducedFamilyMackeyFormula
-set_option linter.unusedSectionVars false
 variable {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
 
 theorem induction_iso_of_isGaloisConjugate (L1 : BaseChangeSatakeIdentities F K) (σ : Gal(K/F)) (b b' : Fam K) (h : IsGaloisConjugate σ b b') : Iso (automorphicInductionSatake F b) (automorphicInductionSatake F b') := by

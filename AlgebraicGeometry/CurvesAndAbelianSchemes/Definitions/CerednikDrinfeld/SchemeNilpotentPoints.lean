@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FormalUpperHalfPlaneCharts
 
-set_option autoImplicit false
 
 noncomputable section
 

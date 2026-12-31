@@ -1,15 +1,10 @@
 import ForMathlib.Compatibility.Statements
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechGradedModule
-section
 namespace FermatProofs.S_ProjSpaceCech_Twist_d_sq
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -113,25 +108,18 @@ theorem solution (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (i : ℕ) :
 end
 end S_ProjSpaceCech_Twist_d_sq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
 theorem ProjSpaceCech.Twist.d_sq (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (i : ℕ) :
     ProjSpaceCech.Twist.d R n d (i + 1) ∘ₗ ProjSpaceCech.Twist.d R n d i = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_ProjSpaceCech_Twist_d_sq.solution
 end
-section
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_nonempty_HEquiv_FD
 
-set_option autoImplicit false
 set_option maxHeartbeats 6400000
 set_option synthInstance.maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 universe u
 
@@ -534,10 +522,8 @@ theorem solution (R : Type u) [CommRing R] (n : ℕ) (d₀ : ℤ) (i : ℕ) :
 end
 end S_ProjSpaceCech_GradedModule_nonempty_HEquiv_FD
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -9,7 +9,6 @@ import ArtinConjecture.AllFields.BaseChange.Towers.ZetaChangeOfLevel
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.SelmerDeterminant
 import ArtinConjecture.AllFields.BaseChange.Towers.UnitsKummerClasses
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 open Matrix ArtinSoluble ArtinSoluble.CA ArtinAllFields ArtinAllFields.Gal ArtinAllFields.Fld IsLocalRing Module
 

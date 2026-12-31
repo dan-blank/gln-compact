@@ -12,7 +12,6 @@ import Functoriality.SmallRank.Statements.CMFields.InductionDescent
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace TotallyRealFunctoriality.Ba
 open AutomorphicRepresentationsGL hiding WBC
@@ -159,7 +158,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace TotallyRealFunctoriality.Ba
 open AutomorphicRepresentationsGL hiding WBC
@@ -358,7 +356,6 @@ open scoped Topology
 noncomputable section
 namespace TotallyRealFunctoriality.Rx
 open BaseChangeAndInduction SymmetricPowerDeduction AutomorphicRepresentationsGL Ba
-set_option linter.unusedSectionVars false
 variable {k : Type} [Field k] [NumberField k] {ι : Type} {r : ι → ℕ}
 def realPlaceNumeratorProduct (A : Multiset ι) (d : ∀ i, InducedArchimedeanData k (r i)) (w : RP k) (e : ℕ) (x : ℂ) : ℂ :=
   (A.map fun σ => ∏ i, nR ((d σ).e w i + e) ((d σ).u w i) x).prod

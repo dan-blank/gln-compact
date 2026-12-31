@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_IsAffineOpen_eq_of_appLE_eq_and_exists_appLE_eq_of_ringHom
 
-set_option autoImplicit false
 
 universe u
 
@@ -110,10 +108,8 @@ theorem solution
     · exact congrArg CommRingCat.Hom.hom hev
 end S_AlgebraicGeometry_IsAffineOpen_eq_of_appLE_eq_and_exists_appLE_eq_of_ringHom
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

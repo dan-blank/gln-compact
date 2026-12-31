@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.CuspForms
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Monodromy
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois
 open NumberField Filter Topology Matrix Polynomial

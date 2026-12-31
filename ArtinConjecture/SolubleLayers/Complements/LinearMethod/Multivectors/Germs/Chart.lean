@@ -8,7 +8,6 @@ open ArtinGalois.Fam ArtinGaloisProofs.F9_germ Iwasawa Filter
 open DworkFamily.St (Ql)
 open Fam.Partner (moreF)
 set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 200000
 variable {B : ArtinGalois.Fam.Base} {D D' : Datum B} {c : Coef B} {φ0 : RamanujanSelberg.G D.K D.N → ℂ} {𝔊 : Loci D c} (𝓕 : FamilyThroughAnchor 𝔊 φ0)
 
 theorem evSr_push {χ : Arith D'} {f : WeightDiamondIwasawaAlgebra D' c →+* Ql B.p} (fin : IsOfFinOrder χ.μ) (h : EvSr χ f) (ν : WeightGroup D × Dg D →ₜ* WeightGroup D' × Dg D')

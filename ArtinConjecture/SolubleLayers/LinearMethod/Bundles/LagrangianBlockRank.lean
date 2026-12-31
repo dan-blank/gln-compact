@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.Specialisation
 noncomputable section
 namespace ArtinSoluble.L.LagrangianBundles.BundleSplitting
 open Function Charts Matrix R.Divides
-set_option linter.unusedSectionVars false
 variable {ι G A k : Type} [Fintype ι] [DecidableEq ι] [Group G] [Fintype G] [DecidableEq G] [CommRing A] [Field k]
 
 theorem exists_complementaryMinor {X : Matrix ι (ι ⊕ ι) A} {P : Matrix (ι ⊕ ι) ι A} (h : X * P = 0) {a} (u : IsUnit (pluckerVector₂ P a)) : ∃ c, ∀ b, complementaryMinor X b = c * pluckerVector₂ P b := by

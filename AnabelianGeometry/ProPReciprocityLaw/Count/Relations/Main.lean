@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Relations.Cyclotomic
 import AnabelianGeometry.ProPReciprocityLaw.Count.Relations.Hodge
 import AnabelianGeometry.ProPReciprocityLaw.Count.Relations.Model
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count
 open Finset Relations

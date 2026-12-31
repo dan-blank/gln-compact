@@ -3,8 +3,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineBox.Statements
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData FramedDeformation.CrystallineBox FramedDeformation.CrystallineBox.AdmissibleRankRepresentation
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.AdmissibleLatticeOperators
 variable {p : ℕ} [Fact p.Prime]
@@ -105,8 +103,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData FramedDeformation.CrystallineBox FramedDeformation.CrystallineBox.AdmissibleRankRepresentation EichlerShimuraIwahori.AdmissibleLatticeOperators
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.LatticeLevelStep
 variable {p : ℕ} [Fact p.Prime] {N : ℕ}
@@ -226,8 +222,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData EichlerShimuraIwahori.AdmissibleLatticeOperators
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.FrobeniusIterateKilledModule
 variable {p : ℕ} [Fact p.Prime]
@@ -334,8 +328,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData EichlerShimuraIwahori.FrobeniusIterateKilledModule
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.FiniteKilledFactorisation
 variable {p : ℕ} [Fact p.Prime]
@@ -404,8 +396,6 @@ end
 section
 open scoped Matrix
 open PadicHodge BreuilKisin BreuilKisin.LimitsOfData EichlerShimuraIwahori.AdmissibleLatticeOperators EichlerShimuraIwahori.FrobeniusIterateKilledModule
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.KilledModuleClosure
 variable {p : ℕ} [Fact p.Prime] {N : ℕ} {A : ℕ → Matrix (Fin N) (Fin N) ℤ_[p]} {f E : ℕ}
@@ -471,8 +461,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.Z PadicHodge.G Ideal BreuilKisin BreuilKisin.LimitsOfData EichlerShimuraIwahori.AdmissibleLatticeOperators EichlerShimuraIwahori.FrobeniusIterateKilledModule EichlerShimuraIwahori.FiniteKilledFactorisation EichlerShimuraIwahori.KilledModuleClosure
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.AdmissibleLatticeLimit
 variable {p : ℕ} [Fact p.Prime]

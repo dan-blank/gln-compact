@@ -6,7 +6,6 @@ import Functoriality.SmallRank.LFunctions.TensorProduct.ArchimedeanFactor
 section
 open NumberField Filter Complex Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.ArchimedeanFunctionalEquation
 open AutomorphicRepresentationsGL hiding WBC
@@ -59,7 +58,6 @@ end
 section
 open NumberField Filter Complex Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.ArchimedeanFunctionalEquation
 open AutomorphicRepresentationsGL hiding WBC
@@ -152,7 +150,6 @@ end
 section
 open NumberField Filter Complex Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.ArchimedeanFunctionalEquation
 open AutomorphicRepresentationsGL hiding WBC
@@ -229,10 +226,8 @@ theorem archimedean_niceness_of_tate (hMul : Mul22) (hT : TateG) (hFE : RankinSe
 end BaseChangeAndInduction.ArchimedeanFunctionalEquation
 end
 end
-section
 noncomputable section
 namespace BaseChangeAndInduction
 theorem datum_archimedean_niceness [Fact AutomorphicRepresentationsGL.CharCusp] (hMul : Mul22) (hT : TateG) (hFE : RankinSelbergTheory.GlobalFunctionalEquation₂) : QuadraticBaseChangeDatum.ArchimedeanGammaIdentity₃ := ArchimedeanFunctionalEquation.archimedean_niceness_of_tate hMul hT hFE
 end BaseChangeAndInduction
-end
 end

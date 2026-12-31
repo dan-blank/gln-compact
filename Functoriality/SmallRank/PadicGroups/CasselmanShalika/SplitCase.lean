@@ -2,8 +2,6 @@ import Functoriality.SmallRank.PadicGroups.CasselmanShalika.SplitTorusCharacter
 import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.SphericalWhittaker
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)

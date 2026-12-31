@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.Defs
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sy
 variable {n : ℕ}

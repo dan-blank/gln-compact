@@ -6,8 +6,6 @@ import Functoriality.SmallRank.Adeles.UnitaryGroups.LocalEmbeddings
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker SymplecticTransfer.AbstractUnfolding
@@ -127,8 +125,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingRepresentatives
 open SymplecticTransfer UnitaryLift UnitaryWhittaker SymplecticTransfer.AbstractUnfolding
@@ -183,8 +179,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker
@@ -254,8 +248,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker
@@ -345,8 +337,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker
@@ -393,8 +383,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker
@@ -455,8 +443,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker
@@ -588,8 +574,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker
@@ -684,8 +668,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker
@@ -773,8 +755,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.FundamentalDomainUnfolding
 open SymplecticTransfer UnitaryLift UnitaryWhittaker
@@ -865,8 +845,6 @@ theorem core (hB : Base) (hU : Unr E) (hn : 1 ≤ n) (hG : Glob ψ m) (h34 : Rea
 end UnitaryConverseTheorem.FundamentalDomainUnfolding
 end
 end
-section
 namespace UnitaryConverseTheorem
 theorem t35 : UnitaryWhittaker.UnfoldingIdentityOfBound := fun hB _ _ _ _ _ _ _ _ _ _ _ _ hU hn hG _ h34 => FundamentalDomainUnfolding.core hB hU hn hG h34
 end UnitaryConverseTheorem
-end

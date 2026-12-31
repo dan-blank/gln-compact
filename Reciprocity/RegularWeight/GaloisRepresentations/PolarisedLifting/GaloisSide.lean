@@ -8,7 +8,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.DeformationPaths.GlobalDa
 import Reciprocity.RegularWeight.GaloisRepresentations.DeformationPaths.GlobalDataStrong
 import Reciprocity.RegularWeight.GaloisRepresentations.DeformationPaths.TangentBound
 import Functoriality.SmallRank.Assembly.TensorProduct.FromCohomology
-section
 
 namespace FramedDeformation
 theorem goodDgp : GtSt.GoodDecompositionGroups := fun l _ F T c v hF _ hT hc => good_decompositionGroup l F T c hF hT hc v
@@ -19,11 +18,8 @@ theorem gTop2_of_tangentBound (hT : T.TanBd) (hF : PolarisedDeformation.K.Fl) : 
   strongGlobalSetup_holds globalPatchedRing_holds pathEx_holds existsTaylorWilesPrimes_holds locEx_holds (offFam_holds elemPath_holds)
     (chainEx_holds hT linPath_holds) hF LinearPaths.tower_holds goodDgp
 end FramedDeformation
-end
-section
 
 namespace FramedDeformation
 theorem gTop : T.GTop := gTop_of tanBd_holds AutomorphicTensorProduct.TensorProductFromCohomology.fieldConstructions_unconditional
 theorem gTop2_holds : T.StrongGlobalData := gTop2_of_tangentBound tanBd_holds AutomorphicTensorProduct.TensorProductFromCohomology.fieldConstructions_unconditional
 end FramedDeformation
-end

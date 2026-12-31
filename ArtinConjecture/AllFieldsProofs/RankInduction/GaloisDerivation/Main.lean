@@ -15,7 +15,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.GaloisDerivation.TorsionDet
 import ArtinConjecture.AllFieldsProofs.RankInduction.GaloisDerivation.GroupLift
 import ArtinConjecture.AllFieldsProofs.RankInduction.GaloisDerivation.Frames
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.GaloisDeformationChart
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing TrivSqZeroExt Polynomial

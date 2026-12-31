@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.BesselSupport
 import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer AdelicSymplecticBasics
@@ -186,7 +185,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.GelfandKazhdan
 open SymplecticTransfer AdelicSymplecticBasics

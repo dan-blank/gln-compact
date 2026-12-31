@@ -38,7 +38,6 @@ import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.Rigidity
 import Motives.AbelianVarieties.ClassicalResults.Families.WeilPairing.RiemannForm
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.AlgebraicFibre
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.VersalFamily
 

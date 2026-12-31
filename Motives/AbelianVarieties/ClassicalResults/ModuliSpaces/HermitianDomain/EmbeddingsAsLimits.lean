@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.ClassicalResults.Motives.HalfTwist.PrincipleBLemmas
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂
 open Polynomial IntermediateField

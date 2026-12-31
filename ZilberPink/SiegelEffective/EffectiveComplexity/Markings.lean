@@ -3,7 +3,6 @@ import ZilberPink.SiegelEffective.EffectiveComplexity.RationalMatrixSpaces
 import ZilberPink.SiegelEffective.EffectiveSizes.SiegelQuadraticForm
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.ReductionModuloLevel
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.MumfordTateComplexityBound
 open Matrix Complex

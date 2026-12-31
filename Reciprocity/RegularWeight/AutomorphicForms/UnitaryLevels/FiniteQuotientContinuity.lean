@@ -37,7 +37,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 
@@ -80,7 +79,6 @@ section
 open CategoryTheory Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace ExactSequenceFiniteness
@@ -183,8 +181,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq UUa rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace ProductLevelSPart
@@ -311,7 +307,6 @@ section
 open ChangeOfWeight Filter CategoryTheory Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace InducedFinitenessVanishing
@@ -398,7 +393,6 @@ section
 
 open CategoryTheory Rep
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace QuotientProductLevel
@@ -495,7 +489,6 @@ section
 
 open CategoryTheory ArithmeticGroupCohomology.Top
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace QuotientProductGeometry

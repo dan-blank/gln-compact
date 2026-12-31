@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProducts.SegmentLemmas
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.ShiftZeroMember
 open AutomorphicRepresentationsGL hiding WBC
@@ -123,7 +122,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.ShiftZeroMember
 open AutomorphicRepresentationsGL hiding WBC
@@ -288,7 +286,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.ShiftZeroMember
 open AutomorphicRepresentationsGL hiding WBC

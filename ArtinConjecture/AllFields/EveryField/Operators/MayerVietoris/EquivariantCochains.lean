@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.Complexes.KroneckerClass.Linear.Germs
 noncomputable section
 open scoped Classical Pointwise
 open Function Set
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Op.MayerVietoris₅
 open Kron ArtinSoluble.Z.K
 variable {Γ L X M : Type} [AddCommGroup M] [TopologicalSpace X] [T2Space X] [LocallyCompactSpace X] [TotallyDisconnectedSpace X]

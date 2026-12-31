@@ -6,7 +6,6 @@ import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.IdempotentFactor
 import Functoriality.SmallRank.Statements.AutomorphyLifting.GaloisModel
 import Reciprocity.RegularWeight.GaloisRepresentations.PolarisedPair.Defs
 import Functoriality.SmallRank.GaloisRepresentations.TensorProductLifting.UnipotentTensorKernel
-section
 
 namespace DeRhamReciprocity.W
 namespace DecreasingMultisetSort
@@ -64,8 +63,6 @@ theorem srt_map_const_sub (c : ℤ) {m : Multiset ℤ} {i : ℕ} (h : i < m.card
 
 end DecreasingMultisetSort
 end DeRhamReciprocity.W
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.W
@@ -132,7 +129,6 @@ def tEquiv (x y δ0 u0 : Γ) (hδ : δ0 ∈ Δ) (hu : u0 ∈ U) (hy : y = δ0 * 
 
 end DoubleCosetTransversal
 end DeRhamReciprocity.W
-end
 end
 section
 
@@ -1236,7 +1232,6 @@ end TensorIrreducibleSpan
 end DeRhamReciprocity
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity
@@ -1253,5 +1248,4 @@ theorem tensorProductSpans_holds : TensorProductSpans := by
 
 end DeRhamReciprocity
 
-end
 end

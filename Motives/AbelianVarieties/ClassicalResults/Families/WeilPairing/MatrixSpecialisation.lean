@@ -3,7 +3,6 @@ import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 import Results.Clauses.AbelianVarieties.WeilPairing.Points
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RiemannForm.LevelPairingUnique
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.VersalFamily

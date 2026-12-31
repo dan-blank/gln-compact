@@ -75,7 +75,6 @@ theorem dim_comap_of_isUnit [DecidableEq ι] {g : Matrix ι ι R} (hg : IsUnit g
   obtain ⟨_, right_inverse⟩ := hg.exists_right_inv
   simp [Sub.comap, dim_infComap, Sub.map_top_of_mul_eq_one right_inverse]
 
-section Suprema
 
 theorem mem_iInf {I : Type*} [Finite I] {A : I → M.Sub ι} {x} : x ∈ ⨅ j, A j ↔ ∀ j, x ∈ A j := by
   have := Fintype.ofFinite I
@@ -88,7 +87,6 @@ theorem relVal_iInf_comap_le {τ : J → Type} [∀ j, Fintype (τ j)] {t : ∀ 
   exact relVal_le_sum _ (fun _ => 0) t (fun x hx j _ _ => maps j (Sub.mem_map_of_mem hx))
     (by simp [mem_iInf])
 
-end Suprema
 
 end RankModule
 

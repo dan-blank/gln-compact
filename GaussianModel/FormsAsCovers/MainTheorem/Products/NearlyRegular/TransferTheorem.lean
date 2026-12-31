@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.ExactOpera
 import GaussianModel.FormsAsCovers.MainTheorem.Products.NearlyRegular.SubmoduleRounding
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

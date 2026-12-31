@@ -140,7 +140,6 @@ end BlockClusterCondition
 end DeRhamReciprocity.F
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F
@@ -160,8 +159,6 @@ theorem inducedHasTwoClustersBlockWeights_holds : InducedHasTwoClustersBlockWeig
 end DeRhamReciprocity.F.PotentiallyCrystallineClusters
 
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F
@@ -178,8 +175,6 @@ end CrystallineProductTransfer
 end DeRhamReciprocity.F
 
 end
-end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.F
@@ -191,8 +186,6 @@ end CrystallineProductTransfer
 end DeRhamReciprocity.F
 
 end
-end
-section
 
 namespace DeRhamReciprocity.F.LocalGlobalFieldsAssembly
 
@@ -206,8 +199,6 @@ theorem filPre_of_yStep (hY : DeRhamReciprocity.F.RankTwoBlockExtension) : DeRha
 
 end DeRhamReciprocity.F.LocalGlobalFieldsAssembly
 
-end
-section
 
 namespace DeRhamReciprocity.F
 open FillerHypotheses PotentiallyCrystallineWeights
@@ -233,8 +224,6 @@ theorem fil_of_parts (hw : ClusteredWeightChoice.WeightChoiceWithClusters) (hT :
       WeightChoice.LastTowerStatements.blocksCrystallineOverTower_holds)
     InducedTensorStatements₂.jordanTypeTensorInduced_holds TensorCrystallineAssembly.inducedPotentiallyCrystalline_holds ProductCrystallineReduction.symProductPotCrystalline_holds ProductCrystallineReduction.inductionPotCrystalline_holds CrystallineProductTransfer.weightClusterArgument_holds hH)
 end DeRhamReciprocity.F
-end
-section
 
 namespace DeRhamReciprocity.F
 open PotentiallyCrystallineWeights
@@ -243,4 +232,3 @@ theorem hypT_of_yStep (hR : BigAutomorphicHodgeTateRegular) (hY : RankTwoBlockEx
 theorem fil_of_leaves (hR : BigAutomorphicHodgeTateRegular) (hC : BlockFamilyStatements.TowerForCurveSplit) (hI : CurveTowerCMGalois.IwahoriUnipotentBigImage) (hw : ClusteredWeightChoice.WeightChoiceWithClusters) : FIL :=
   fil_of_parts hw WeightChoice.LastTowerStatements.lastTowerExists_holds (hypT_of_yStep hR (yStep_closed hC hI))
 end DeRhamReciprocity.F
-end

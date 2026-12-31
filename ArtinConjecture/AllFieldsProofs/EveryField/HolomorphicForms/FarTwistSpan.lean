@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.RigidExponentials
 import ArtinConjecture.AllFields.EveryField.Companions.PositionLimit
 import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.FarTwists
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix
 namespace ArtinAllFieldsProofs.CochainLinearForms.FarHelp
@@ -26,7 +25,6 @@ theorem exists_rel {r : K.fixingSubgroup → Matrix ν ν R} {ρ : Blk.Continuou
 
 end Link
 
-set_option linter.unusedSectionVars false
 variable {p N : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] [NeZero N] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] [HasQuad K] {𝒯 : Torus K} {t : Bool} {C : CompleteFieldOverPadicComplex p}
   {m : Emb p K → ℤ}
 

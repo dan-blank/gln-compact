@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.TameSchwartz
 noncomputable section
 open Function Filter
 namespace ArtinSoluble.L.Op.AcyclicCarriers
-set_option linter.unusedSectionVars false
 section
 variable {V W : Type} [AddCommGroup V] [AddCommGroup W] {L L' : AddSubgroup V} {m n : ℕ} {x : V}
 

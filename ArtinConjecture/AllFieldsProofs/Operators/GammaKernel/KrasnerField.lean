@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.UnramifiedQuadratic
 import Mathlib.Analysis.Normed.Field.Krasner
 import Mathlib.Analysis.Normed.Field.Approximation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open ArtinSoluble Polynomial
 open scoped IntermediateField
 

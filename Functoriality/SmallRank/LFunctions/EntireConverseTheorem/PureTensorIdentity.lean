@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.Statement
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.PureTensorIdentity
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.WhittakerSeries
@@ -70,8 +68,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.PureTensorIdentity
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.WhittakerSeries

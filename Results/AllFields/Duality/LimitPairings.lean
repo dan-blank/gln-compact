@@ -1,7 +1,6 @@
 import Results.AllFields.WeightFiltration.Defs
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.ModuleBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 

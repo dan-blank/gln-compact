@@ -5,7 +5,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.CuspidalWeightsAlgebra.Eigensy
 import ArtinConjecture.AllFieldsProofs.EveryField.CuspidalWeightsAlgebra.CompleteNoetherianLocal
 import ArtinConjecture.AllFieldsProofs.EveryField.CuspidalWeightsAlgebra.DiscreteValuationRing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.ClassicalPointWeights

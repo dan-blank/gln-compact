@@ -4,8 +4,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.KernelFaces.BlockMatrices
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.TensorMapFactor
 import ArtinConjecture.AllFieldsProofs.Operators.KappaUniqueness.CyclotomicCharacter
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Function Matrix Topology Filter

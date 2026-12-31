@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.InducedModules
 import ArtinConjecture.AllFieldsProofs.EveryField.RestrictionNullHomotopy.NullHomotopy
 import ArtinConjecture.AllFieldsProofs.EveryField.RestrictionNullHomotopy.Cone
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.ConeNullhomotopicModP

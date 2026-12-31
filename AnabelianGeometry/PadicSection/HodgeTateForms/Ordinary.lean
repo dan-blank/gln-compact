@@ -3,7 +3,6 @@ import AnabelianGeometry.PadicSection.HodgeTateForms.Kummer
 import AnabelianGeometry.PadicSection.HodgeTateForms.Cartier
 import AnabelianGeometry.PadicSection.HodgeTateForms.Hasse
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms

@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Covers.SmoothModels.Defs
 import AnabelianGeometry.PadicSection.Covers.SmoothModels.Gauss
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GoodReduction.PlaceReductionStatement
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers.Model

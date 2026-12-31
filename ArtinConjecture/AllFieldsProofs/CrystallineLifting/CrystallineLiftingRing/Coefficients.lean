@@ -3,8 +3,6 @@ import ArtinConjecture.GaloisFields.PadicHodgeTheory.KisinCrystallineRing.Main
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import Functoriality.SmallRank.PadicHodgeTheory.TameInertiaWeights.EmbeddingsKrasner
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallineLiftingRing
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal ArtinAllFieldsProofs.CrystallinePath

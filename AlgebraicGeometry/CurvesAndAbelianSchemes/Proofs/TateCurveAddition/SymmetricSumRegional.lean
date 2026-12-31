@@ -187,8 +187,6 @@ theorem groupD_diffSq_pure_eq_sum_lines : ∀ {K : Type u_1} [NontriviallyNormed
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve~SymAddHyps"
@@ -198,7 +196,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section IndexSets
 
 def SolsIcoFirstIndex (M : ℕ) : Finset (Σ _ : ℕ × ℕ × ℕ × ℕ, ℕ) :=
   (Sols M).sigma fun x => Finset.Ico 1 x.1
@@ -214,9 +211,7 @@ theorem solsIcoThirdIndex_eq (M : ℕ) : SolsIcoThirdIndex M = (Sols M).sigma fu
 theorem TIdx_eq_divisors_sigma_Sols (M : ℕ) :
     TIdx M = ((Finset.Ico 1 M).sigma fun i => i.divisors).sigma fun p => Sols (M - p.1) := rfl
 
-end IndexSets
 
-section UniversalConstants
 
 def intRowCoeff (M k j : ℕ) : ℤ :=
   (-4) * (∑ p ∈ (SolsIcoFirstIndex M).filter (fun p => p.2 = k ∧ p.1.2.2.1 = j),
@@ -254,9 +249,7 @@ def intVRowCoeff (M j : ℕ) : ℤ :=
     + (-2) * (∑ x ∈ (Sols M).filter (fun x => x.2.2.1 = j),
         -((5 * x.1 ^ 3 : ℕ) : ℤ) * (x.2.2.1 : ℤ))
 
-end UniversalConstants
 
-section Cast
 
 theorem intRowCoeff_cast (M k j : ℕ) :
     ((intRowCoeff M k j : ℤ) : K)
@@ -318,9 +311,7 @@ theorem intVRowCoeff_cast (M j : ℕ) :
   push_cast
   ring
 
-end Cast
 
-section PartialSumDecomposition
 
 set_option maxHeartbeats 6400000 in
 
@@ -441,12 +432,9 @@ theorem interior_eq_sum_lines [CharZero K] (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 
   linear_combination (-4 : K) * hE1 + (-4 : K) * hE2 + (-2 : K) * hF + (-2 : K) * hG
     + (-1 : K) * hH + (-2 : K) * hI + (-2 : K) * hJ + hmix + hubin + hvbin
 
-end PartialSumDecomposition
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve~SymAddHyps"
@@ -456,7 +444,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section IndexSets
 
 def SolsRangePairIndex (M : ℕ) : Finset (Σ _ : Σ _ : ℕ × ℕ × ℕ × ℕ, ℕ, ℕ) :=
   ((Sols M).sigma fun x => Finset.range x.1).sigma fun p => Finset.range p.1.2.2.1
@@ -523,9 +510,7 @@ theorem divisorNestedIcoIndex_eq (M : ℕ) :
 theorem divisorIcoPairIndex_eq (M : ℕ) :
     DivisorIcoPairIndex M = (M.divisors.sigma fun d => Finset.Ico 1 d).sigma fun p => Finset.Ico 1 p.1 := rfl
 
-end IndexSets
 
-section UniversalConstants
 
 def bdryRowCoeff (M k j : ℕ) : ℤ :=
   (∑ q ∈ (SolsRangePairIndex M).filter
@@ -581,9 +566,7 @@ def bdryVRowCoeff (M j : ℕ) : ℤ :=
     + (-2) * (∑ q ∈ (DivisorIcoIndex M).filter (fun q => q.2 = j),
         (q.1 : ℤ) * (q.1 : ℤ) ^ 2 * ((q.1 - q.2 : ℕ) : ℤ))
 
-end UniversalConstants
 
-section Cast
 
 theorem bdryRowCoeff_cast (M k j : ℕ) :
     ((bdryRowCoeff M k j : ℤ) : K)
@@ -683,9 +666,7 @@ theorem bdryVRowCoeff_cast (M j : ℕ) :
   push_cast
   ring
 
-end Cast
 
-section ConstantBin
 
 theorem boundaryConst_eq_zero [CharZero K] {M : ℕ} (hM : 0 < M) :
     (-2 : K) * (∑ d ∈ M.divisors, ∑ j ∈ Finset.Icc 1 d,
@@ -730,9 +711,7 @@ theorem boundaryConst_eq_zero [CharZero K] {M : ℕ} (hM : 0 < M) :
     linear_combination (-2 : K) * hA
   linear_combination constantBin_eq_zero (K := K) hM + 2 * hcB - hcC
 
-end ConstantBin
 
-section PartialSumDecomposition
 
 set_option maxHeartbeats 25600000 in
 
@@ -918,12 +897,9 @@ theorem boundaryOuter_eq_sum_lines [CharZero K] (hu0 : u ≠ 0) (hv0 : v ≠ 0) 
     ring
   linear_combination hAf + hAc - 2 * hBf - 2 * hBc + hCf + hCc + hmix + hubin + hvbin + hzero
 
-end PartialSumDecomposition
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 p2m_open "TateCurve~SymAddHyps"
@@ -933,7 +909,6 @@ open FLT.DivisorConvolution
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section IndexSets
 
 def DivisorPairIndex (M : ℕ) : Finset (Σ _ : Σ _ : ℕ, ℕ, ℕ) :=
   ((Finset.Ico 1 M).sigma fun a => a.divisors).sigma fun p => (M - p.1).divisors
@@ -956,9 +931,7 @@ theorem diffXIndexSet_eq (M : ℕ) :
     DiffXIndexSet M = (((Finset.Ico 1 M).sigma fun a => a.divisors).sigma
       fun p => (M - p.1).divisors).sigma fun q => Finset.Ico 1 q.1.2 := rfl
 
-end IndexSets
 
-section TentSums
 
 def diffTentRowCoeff (M k j : ℕ) : ℤ :=
   (∑ q ∈ (DivisorPairIndex M).filter (fun q => q.1.2 = k ∧ q.1.2 = j),
@@ -1231,9 +1204,7 @@ theorem diffTentV_sum_eq_rowCoeff_sums [CharZero K] (hu0 : u ≠ 0) (hv0 : v ≠
     exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => by ring
   linear_combination h1 + h2 + h3 + hswap
 
-end TentSums
 
-section XColBlock
 
 def dXColRowCoeff (M k j : ℕ) : ℤ :=
   (∑ r ∈ (DiffXIndexSet M).filter
@@ -1419,9 +1390,7 @@ theorem dXColV_sum_eq_rowCoeff_sums [CharZero K] (hu0 : u ≠ 0) (hv0 : v ≠ 0)
     exact Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun j _ => by ring
   linear_combination h1 + h2 + h3 + hswap
 
-end XColBlock
 
-section DifferenceSquareSums
 
 def dDiffRowCoeff (M k j : ℕ) : ℤ :=
   (∑ q ∈ (TIdx M).filter
@@ -1927,9 +1896,7 @@ theorem dDiff_sum_eq_rowCoeff_sums [CharZero K] (hu0 : u ≠ 0) (hv0 : v ≠ 0) 
   have h5v := dDiff_pure_merge (K := K) v M
   linear_combination h0 + h1 + h2 + 2 * h3u + 2 * h3v + h4 + 2 * h5u + 2 * h5v
 
-end DifferenceSquareSums
 
-section DifferencePartialSums
 
 def dRowCoeff (M k j : ℕ) : ℤ :=
   2 * diffTentRowCoeff M k j + 2 * diffTentRowCoeff M j k + dDiffRowCoeff M k j
@@ -2071,9 +2038,7 @@ theorem crossInterior_eq_sum_lines [CharZero K] (hu0 : u ≠ 0) (hu1 : u ≠ 1) 
   linear_combination hsplit + 2 * hTu + 2 * hTv + hDD + (-2) * hXu + (-2) * hXv
     + hmix + hubin + hvbin
 
-end DifferencePartialSums
 
-section TotalSymmetricSum
 
 def sumRowCoeff (M k j : ℕ) : ℤ :=
   intRowCoeff M k j + bdryRowCoeff M k j + dRowCoeff M k j
@@ -2156,12 +2121,9 @@ theorem addDefectSumCoeff_eq_sum_lines [CharZero K] (hu0 : u ≠ 0) (hv0 : v ≠
     ring
   linear_combination habs + hint + hbdry + hD + hmix + hubin + hvbin
 
-end TotalSymmetricSum
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open IsUltrametricDist Filter Finset
@@ -2172,12 +2134,9 @@ p2m_open "TateCurve~SymAddHyps"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {q u v : K}
 
-section RegionSwap
 
 namespace ExpansionRegion p2m_export "TateCurve.ExpansionRegion" "params" end ExpansionRegion
-end RegionSwap
 
-section SpectatorPairs
 
 lemma auxiliaryUnit_mul_ne_one (hq0 : q ≠ 0) (hq1 : ‖q‖ < 1) {n m : ℕ} (hnm : n ≠ m) :
     auxiliaryUnit q n * auxiliaryUnit q m ≠ 1 := by
@@ -2246,7 +2205,6 @@ lemma expansionRegion_auxiliaryUnit_pair (hq0 : q ≠ 0) (hq1 : ‖q‖ < 1) {n 
   · rw [hdivnorm]; exact hq1
   · rw [hdivnorm, mul_one]; exact hq1
 
-end SpectatorPairs
 
 section UFreeColumn
 
@@ -2476,8 +2434,6 @@ end Composition
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open IsUltrametricDist Finset
@@ -2488,7 +2444,6 @@ p2m_open "TateCurve~SymAddHyps"
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {q u v : K}
 
-section MonomialConversion
 
 theorem Fz_one (a : ℤ) : Fz (1 : K) a = 0 := by
   unfold Fz
@@ -2594,9 +2549,7 @@ theorem sum_fzMonoCoeff_eq_zero (M : ℕ) (c : ℕ → ℤ) :
   rw [Finset.sum_congr rfl (fun n _ => by rw [Fz_one, mul_zero])]
   simp
 
-end MonomialConversion
 
-section RowIdentity
 
 private theorem region_side_conditions_S1Final {q' u' v' : K} (hreg : ExpansionRegion q' u' v') :
     u' ≠ 0 ∧ v' ≠ 0 ∧ u' ≠ 1 ∧ v' ≠ 1 ∧ u' * v' ≠ 1 ∧ u' * v'⁻¹ ≠ 1 := by
@@ -2643,7 +2596,6 @@ theorem addDefectSumCoeff_eq_threeBin [CharZero K] {q' u' v' : K}
     congr 1
     exact Finset.sum_congr rfl fun n _ => by ring
 
-end RowIdentity
 
 section Headline
 

@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.HeightBound.PunctureStatements
 
-set_option autoImplicit false
 
 open Complex Filter Topology Metric Function Function.Periodic Matrix
 open SiegelZilberPink.AxSchanuelOnArc (SymmetricCoordinateSpace UpperTriangleIndex sym HS UpperHalfPlaneSet₃)

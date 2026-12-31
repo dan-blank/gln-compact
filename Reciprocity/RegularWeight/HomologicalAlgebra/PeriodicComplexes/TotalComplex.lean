@@ -4,10 +4,7 @@ import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.FunctionSpaces
 import Reciprocity.RegularWeight.AutomorphicForms.DeRhamCohomology.Defs
 import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.HeckeSystem
 import Reciprocity.RegularWeight.HeckeAlgebras.UnitaryOperators.Projection
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace AutomorphicCohomology
@@ -141,11 +138,7 @@ theorem dL_dL_eq_zero (hM : ∀ l (v : F), w l ^ M • v = v) : ∀ (T : List ι
 end PeriodicTotalDifferential
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace AutomorphicCohomology
@@ -218,11 +211,7 @@ theorem sup_add {T : List ι} {n : ℕ} {x y : (ι → ℕ) → F} (hx : Sup T n
 end TateVanishingSupport
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace AutomorphicCohomology
@@ -326,11 +315,7 @@ theorem dL_support_degree_succ {T : List ι} (hT : T.Nodup) {n : ℕ} {x : (ι �
 end PeriodicSupportSubmodule
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace AutomorphicCohomology
@@ -487,11 +472,7 @@ theorem stair {l : ι} {T : List ι} (hT : (l :: T).Nodup) (h0 : Tate w M F ∅ 
 end StaircaseExactness
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace AutomorphicCohomology
@@ -542,11 +523,7 @@ theorem main : ∀ (T : List ι), T.Nodup → ∀ (F : Type) [AddCommGroup F] [M
 end TotalComplexExactness
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open CategoryTheory
@@ -597,11 +574,7 @@ abbrev TotalCycleRep (j : ℕ) : Rep.{0} k H := Rep.of (totalCocycleRepresentati
 end TotalComplexRepresentations
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open CategoryTheory
@@ -661,11 +634,7 @@ theorem totalTermRep_proj_bijective (j : ℕ) : Function.Bijective fun (x : Tota
 end TotalTermProjectionBijective
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open CategoryTheory
@@ -706,11 +675,7 @@ theorem cls (hM : ∀ l (v : E.V), w l ^ Mo • v = v) (hEx : TotalComplexExactO
 end ShortExactClass
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open CategoryTheory
@@ -801,11 +766,7 @@ def Nbar (hy : ∀ l (v : N), (y l * (1 + Pp l)) • v = v) (hord : ∀ l (v : N
 end PeriodicNormQuotient
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open CategoryTheory ChangeOfWeight
@@ -914,11 +875,7 @@ theorem exN_ind (w : ι → R) (Mo : ℕ) (hEx : TotalComplexExactOn w Mo (FX P 
 end InducedPeriodicExactness
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open CategoryTheory ChangeOfWeight
@@ -970,11 +927,7 @@ end deg0
 end DifferentialAtZero
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open CategoryTheory ChangeOfWeight
@@ -1025,11 +978,7 @@ theorem Lift_smul (c : MvPolynomial σ R) : ∀ m : Ind P (EliminationQuotientFu
 end NormLiftLinear
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open CategoryTheory ChangeOfWeight
@@ -1059,11 +1008,7 @@ theorem nX_injective (hT : TateConditionForList (twistedVariable δ y) Mo (FX P 
 end NormMapInjective
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open CategoryTheory ChangeOfWeight
@@ -1104,11 +1049,7 @@ def coresolutionAugmentation : Rep.res Hs.subtype (indRep P (EliminationQuotient
 end DegreeZeroLinearMap
 end AutomorphicCohomology
 end
-end
-section
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open CategoryTheory ChangeOfWeight
@@ -1185,12 +1126,9 @@ theorem exists_shortExact_into_power_indRep (hct : CTv F Mo δ Pp) : ∃ 𝒦 : 
 end InducedCoresolutionClass
 end AutomorphicCohomology
 end
-end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level Induces)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CoefficientModuleHom
@@ -1245,8 +1183,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace OperatorTransfer
@@ -1265,8 +1201,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace PolynomialOperatorTransfer

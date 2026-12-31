@@ -12,18 +12,15 @@ import Functoriality.SmallRank.LFunctions.TensorProduct.ArchimedeanFactor
 import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.NonunitaryBaseChange
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.UnitaryTwists
 import Functoriality.SmallRank.GaloisRepresentations.Automorphy.QuadraticDescent
-section
 noncomputable section
 namespace RegularReciprocity
 theorem uniq (B : Basic) : World.Uniq :=
   ⟨AutomorphicUniqueness.uniqG B RamanujanSelberg.dnF, AutomorphicUniqueness.uniqA B RamanujanSelberg.dnF CyclicBaseChange.Top.inn CyclicBaseChange.Top.inn.exp⟩
 end RegularReciprocity
 end
-end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace RegularAlgebraicPatching

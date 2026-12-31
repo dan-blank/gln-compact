@@ -8,7 +8,6 @@ open ProPGrothendieck.SurfaceGroupOuterActions.C (IsZeroExtendedHom)
 open ProPGrothendieck.MonodromyTensorLemmas.K (IsSlotTensor ac PreservesLinesSemilinearly od lf wg)
 open AbsoluteGrothendieck.IwasawaAlgebraModules (th)
 open scoped MvPowerSeries.WithPiTopology Classical Matrix
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {h : ℕ} {ev : Pt p h} {D : CharacterVariety.DerivationFamily p h}
 theorem vecMul_J_dotProduct_eq_neg_mu {R : Type} [CommRing R] {g} (ρ w : Fin g ⊕ Fin g → R) : ρ ᵥ* Matrix.J _ _ ⬝ᵥ w = -SurfaceGroupOuterActions.mu ρ w := by simp [Matrix.J, Matrix.vecMul_fromBlocks, dotProduct, SurfaceGroupOuterActions.mu, Matrix.vecMul_neg, sub_eq_add_neg, sum_add_distrib]
 theorem map_comp_vecMul_J {R S : Type} [CommRing R] [CommRing S] (e : R →+* S) {g} (ρ : Fin g ⊕ Fin g → R) : e ∘ (ρ ᵥ* Matrix.J _ _) = (e ∘ ρ) ᵥ* Matrix.J _ _ := funext fun i => by rw [Function.comp, e.map_vecMul, Matrix.map_J]

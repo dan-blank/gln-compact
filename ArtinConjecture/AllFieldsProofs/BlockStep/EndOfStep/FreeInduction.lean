@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.PatchedFunctorDefs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.InducedModules
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiscComplexOpenFace.EndsSplit3X
 open CategoryTheory Limits ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ IsLocalRing

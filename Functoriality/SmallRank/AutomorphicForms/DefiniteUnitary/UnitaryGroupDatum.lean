@@ -21,7 +21,6 @@ open UnitaryTraceFormula.SplitPlaceFrame (pG jG FixesSphericalVector)
 open UnitaryTraceFormula.UnitaryOrbitalIntegral (U1)
 open UnitaryBaseChange (IsIrreducibleSubrepresentation rationalUnitaryInclusion)
 open scoped UnitaryBaseChange SimpleTraceFormula TR LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.U
@@ -144,7 +143,6 @@ open UnitaryTraceFormula.SplitPlaceFrame (pG jG FixesSphericalVector)
 open UnitaryTraceFormula.UnitaryOrbitalIntegral (U1)
 open UnitaryBaseChange (IsIrreducibleSubrepresentation rationalUnitaryInclusion)
 open scoped UnitaryBaseChange SimpleTraceFormula TR LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.U
@@ -293,7 +291,6 @@ open UnitaryTraceFormula.SplitPlaceFrame (pG jG FixesSphericalVector)
 open UnitaryTraceFormula.UnitaryOrbitalIntegral (U1)
 open UnitaryBaseChange (IsIrreducibleSubrepresentation rationalUnitaryInclusion)
 open scoped UnitaryBaseChange SimpleTraceFormula TR LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.U
@@ -381,7 +378,6 @@ section
 open scoped Matrix Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open TameTaylorWilesSystems.UnitaryDatumConstruction₂ (trM cjH conjHom_apply₄)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.U.DefiniteUnitaryDeepLevel
@@ -500,7 +496,6 @@ open scoped Matrix Classical NumberField
 open NumberField IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 open AutomorphicComparison (Rp GLv)
 open scoped UnitaryBaseChange SimpleTraceFormula TR LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.U

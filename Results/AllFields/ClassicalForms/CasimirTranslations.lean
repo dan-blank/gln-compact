@@ -1,6 +1,5 @@
 import Results.AllFields.ClassicalForms.SmoothFunctions
 
-set_option autoImplicit false
 
 open NumberField Matrix
 open scoped Classical

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.LowRankTerms.MeanBound
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section

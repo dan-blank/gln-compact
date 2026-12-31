@@ -2,8 +2,6 @@ import ZilberPink.SiegelEffective.ScaleArithmetic
 import ZilberPink.SiegelEffective.ThetaConstantsClass.ReducedPoint
 import ZilberPink.SiegelEffective.ThetaConstantsClass.ComplexFunctions
 
-set_option autoImplicit false
-set_option linter.deprecated false
 noncomputable section
 namespace SiegelEffective
 namespace PfaffianBoxChart

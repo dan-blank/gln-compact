@@ -3,8 +3,6 @@ import Functoriality.Statements.Statements.AutomorphicRepresentations.CasselmanS
 section
 open Matrix Module Complex
 open scoped ContDiff ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.RankOneQuotientMaps
 open SymplecticTransfer (rt)
@@ -134,8 +132,6 @@ end
 section
 open Matrix Module Complex
 open scoped ContDiff ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.RankOneQuotientMaps
 open SymplecticTransfer (rt)
@@ -265,12 +261,9 @@ theorem exQuot (hE : Ext ℂ) (gN : IsGK N) (gP0 : IsGK P0) (h : HasNonzeroMapTo
 end AutomorphicRepComparison.RankOneQuotientMaps
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 theorem aExC : ComplexPrincipalSeriesQuotientParameter := fun n l u N hN gN =>
   RankOneQuotientMaps.exQuot LocalHarmonicAnalysis.Lr.ext gN (LocalHarmonicAnalysis.Lr.E.gk _) (InducedModule.QuotientMapComposite.map_to_quotient_of_surjection hN (InducedModule.QuotientMapComposite.IsLieCompactModuleImage.refl (LocalHarmonicAnalysis.Lr.E.gk _)))
 end AutomorphicRepComparison
-end
 end

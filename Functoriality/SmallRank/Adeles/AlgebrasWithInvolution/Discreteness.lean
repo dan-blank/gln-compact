@@ -3,7 +3,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedClasses.SimultaneousDiagonali
 import Functoriality.SmallRank.Lattices.ClassNumberFiniteness.AdelicLatticeFiniteness
 open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField MeasureTheory Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 namespace Sf

@@ -16,7 +16,6 @@ open JetModuleSystems.S (one)
 open MumfordTateTateForms.LG Rc Cx Cx.Pt
 open JetTheory (NameSampleSpace Ren coord iv nm variableMap₂)
 open HadamardCones (IsometryFamily)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 variable {K₀ : IntermediateField ℚ ℂ} {n g : ℕ} {Φ : Raw K₀ n g} {K : IntermediateField ℚ ℂ} [NumberField K]

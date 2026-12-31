@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.FrobeniusEndomorphism
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Iwasawa.Characters
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Iwasawa
 

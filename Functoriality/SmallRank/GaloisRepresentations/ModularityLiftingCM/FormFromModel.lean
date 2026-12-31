@@ -4,7 +4,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Filter
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open TotallyRealModularity (hp2 pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ModelFieldAutomorphy
 open TotallyRealModularity.Se

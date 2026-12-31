@@ -3,8 +3,6 @@ open scoped NumberField Classical Pointwise ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A Filter WithZero
 open ClassFieldsTheory hiding Pl
 open UnitaryTraceComparison.CMClassFieldTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.UnramifiedReciprocity
 variable {K : Type} [Field K] [NumberField K] [IsCMField K]

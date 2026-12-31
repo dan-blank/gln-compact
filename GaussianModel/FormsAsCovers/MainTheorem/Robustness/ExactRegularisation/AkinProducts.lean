@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.Covers.RelationInLimit
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open CategoryTheory GaussianFoundations.Laurent QuaternionForms RamanujanBound Tests.Filtration Finset Filter Topology Transport Compare
 open Grand.Limit (Divisors IsConvex majorant)

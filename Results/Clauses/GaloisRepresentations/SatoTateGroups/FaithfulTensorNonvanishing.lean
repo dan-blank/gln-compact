@@ -2,7 +2,6 @@ import Results.Clauses.LieTheory.MaximalCompactSubgroups.TensorRepresentations
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.HaarMean
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.WeylCriterionMean
 
-set_option autoImplicit false
 
 noncomputable section
 

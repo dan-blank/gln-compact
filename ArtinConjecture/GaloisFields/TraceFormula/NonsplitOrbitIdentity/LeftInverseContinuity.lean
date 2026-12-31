@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.NonsplitOrbitIdentity.LeftInver
 import ArtinConjecture.GaloisFields.TraceFormula.NonsplitOrbitalConvergence.Continuity
 import ArtinConjecture.GaloisFields.TraceFormula.NonsplitOrbitalConvergence.CoordinateBounds
 set_option autoImplicit false
-set_option linter.all false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter

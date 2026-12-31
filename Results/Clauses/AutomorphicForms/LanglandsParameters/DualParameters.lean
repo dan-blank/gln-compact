@@ -5,7 +5,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.BrauerNesbitt
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.Steps
 import Reciprocity.LocalLanglands.Consequences.BaseChange
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix

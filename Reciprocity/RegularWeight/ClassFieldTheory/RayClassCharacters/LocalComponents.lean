@@ -3,9 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FiniteAdeles
 import Reciprocity.RegularWeight.AutomorphicForms.BoundaryFaces.InductionCases
 import Reciprocity.RegularWeight.ClassFieldTheory.RayClassCharacters.ProductFormula
 import Reciprocity.RegularWeight.AutomorphicForms.CharacteristicZeroLift.Substatements
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace RayClassLocalComponents
@@ -41,7 +38,6 @@ theorem unr_pow {l : ℕ} [Fact l.Prime] (η : LocalGlobalTorsion.RC L A) (ψ : 
 end RayClassLocalComponents
 end WeightedShifting
 end
-end
 section
 open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
@@ -49,7 +45,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localToAdelicGL lo
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace UnramifiedDeterminantCharacter
@@ -106,9 +101,6 @@ end UnramifiedDeterminantCharacter
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace RayClassProductFormula
@@ -186,7 +178,6 @@ theorem rcProd_of (hK : RayClassStatements.KerNbhd) : RayClassStatements.RcProd 
 end RayClassProductFormula
 end WeightedShifting
 end
-end
 section
 open scoped NumberField
 open AdelicSymplecticBasics (Pl Fv)
@@ -194,8 +185,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace MonicAnnihilatingPolynomial

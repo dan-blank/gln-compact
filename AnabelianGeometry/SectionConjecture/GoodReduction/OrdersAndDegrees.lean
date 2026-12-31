@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.GoodReduction.RegularDifferentials
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.AlmostAllGoodReduction

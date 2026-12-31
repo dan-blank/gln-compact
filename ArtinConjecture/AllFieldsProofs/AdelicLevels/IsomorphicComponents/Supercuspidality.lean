@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.BaseChangeMultiplicity.DescentOfConstituents
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.IsoLocalComponents
 

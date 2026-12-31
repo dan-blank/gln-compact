@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.Gauss
 import AnabelianGeometry.TeichmullerForms.Transfer.Norms
 import AnabelianGeometry.TeichmullerForms.Transfer.TopForms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch.Boundary

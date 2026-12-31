@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Statements.UnitaryShimuraVariety.ShimuraDatum
 import Functoriality.SmallRank.ModuliSpaces.IntegralModels.HodgeBundleAmple
 section
 open NumberField IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AbelianSurfaceModularity.EndomorphismReduction
 variable (N : Fld) [NumberField N] (P : Ideal Zb) [P.IsMaximal]
@@ -80,7 +79,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 open GoodReductionJacobian.RelativeGroupLaw
-set_option linter.style.haveILetI false
 noncomputable section
 namespace AbelianSurfaceModularity
 namespace EndomorphismReduction

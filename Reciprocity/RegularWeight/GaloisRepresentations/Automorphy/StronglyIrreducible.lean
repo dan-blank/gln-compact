@@ -170,7 +170,6 @@ theorem bigExist_of' (T : DeRhamReciprocity.SharedTransferHypotheses) (B : Regul
 end RegularReciprocity.BigAutomorphicExistence
 end
 end
-section
 
 namespace RegularReciprocity.ReciprocityAssembly₂
 
@@ -179,4 +178,3 @@ theorem bigExist_of (ell : SemistableCompatibility.I.T.EllipticBlockGeneral) (ge
 
 end RegularReciprocity.ReciprocityAssembly₂
 
-end

@@ -213,7 +213,6 @@ section
 open scoped Matrix Classical
 open WeilDeligneTheory (Mat)
 open UnitaryBaseChange.UClH NonPolarizableAndCovers.SingleFactorModel
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.FactorDegreeBound
 variable {n d : ℕ}
@@ -473,7 +472,6 @@ theorem modEx_holds : ModEx := by
 end NonPolarizableAndCovers
 end
 end
-section
 namespace NonPolarizableAndCovers
 open UnitaryTraceFormula
 theorem act : Act := act_holds gauss_holds cell_holds
@@ -496,8 +494,6 @@ theorem weightInterpolation_of_galoisDefinite (g : GaloisDefiniteAllForms) : Gal
 theorem geometricDefinite_of_galoisDefinite (g : GaloisDefiniteAllForms) (c : CrystallineConstituents) : PointsDeRhamInBox := definiteGeometricImplication_holds h (iwahori_refinements_holds h) slope_holds₂ (weightInterpolation_of_galoisDefinite h g) glue limG c
 end
 end NonPolarizableAndCovers
-end
-section
 namespace NonPolarizableAndCovers
 open UnitaryTraceFormula
 theorem iwLoc : IwahoriRefinements := iwahori_refinements_holds Top.in1
@@ -506,7 +502,6 @@ theorem geometricDefinite_holds : PointsDeRhamInBox := geometricDefinite_of_galo
 theorem cuspFormPointExists_holds : CuspFormPointExists := conjugateSelfDualDescent_holds Top.in1 Top.down conjugateSelfDualPolarisation_holds₃ Top.galW iwLoc
 theorem geoBox_of (t : IwahoriBaseChange) : GeoBox := geoBox_holds pLC glue t cuspFormPointExists_holds geometricDefinite_holds
 end NonPolarizableAndCovers
-end
 section
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 namespace NonPolarizableAndCovers
@@ -514,7 +509,6 @@ theorem geoBox : GeoBox := geoBox_of iwahoriBaseChange_holds
 theorem towS : SplitBaseChangeRefinement := splitBaseChangeRefinement_of_steps UnitaryTraceFormula.qF UnitaryTraceFormula.pLC UnitaryTraceFormula.conjugateSelfDualPolarisation_holds₃ CyclicBaseChange.Top.inn CyclicBaseChange.T.op.op4.op3.supercuspidalCorrespondenceExists_holds CyclicBaseChange.T.op.op4.op3.recT CyclicBaseChange.T.op.op4.op3.X2'
 end NonPolarizableAndCovers
 end
-section
 namespace NonPolarizableAndCovers
 open UnitaryTraceFormula
 theorem locF : LocalCrystallineInputs := ⟨EichlerShimuraIwahori.rDw, fun l _ => ⟨EichlerShimuraIwahori.laws_holds l, EichlerShimuraIwahori.cpT l, SemistableCompatibility.fStr_holds, SemistableCompatibility.eig_holds, SemistableCompatibility.filB_holds⟩⟩
@@ -523,4 +517,3 @@ theorem detD : DeterminantWeightsAndFrobenius := determinantWeightsOfRankOne_hol
 theorem sphericalPointProperty_holds : SphericalPointProperty := sphericalPointImplication_holds Top.in1 pLC locF FramedDeformation.CrystallineBox.crystallineDefiniteBox_holds EichlerShimuraIwahori.esD glue detD
 theorem nh0 : NewtonAboveHodge₂ := newtonHodgeImplication_holds locM locF glue slope_holds₂
 end NonPolarizableAndCovers
-end

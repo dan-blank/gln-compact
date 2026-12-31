@@ -113,7 +113,6 @@ end
 section
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EllipticTateModule.ImaginaryQuadraticHeckeChar
 theorem ext_hom {A B : Type} [CommGroup A] [CommGroup B] (f : B →* A) (g : B →* Qbˣ) (h : f.ker ≤ g.ker) :
@@ -744,7 +743,6 @@ end
 section
 open scoped NumberField Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EllipticTateModule.ImaginaryQuadraticHeckeChar
 variable {l : ℕ} [Fact l.Prime]
@@ -802,7 +800,6 @@ end
 section
 open scoped NumberField Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EllipticTateModule.ImaginaryQuadraticHeckeChar
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k] {r : ℕ} [Fact r.Prime] {δ : k} {σ : k ≃ₐ[ℚ] k}
@@ -859,7 +856,6 @@ end
 section
 open scoped NumberField Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EllipticTateModule.ImaginaryQuadraticHeckeChar
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k] {r : ℕ} [Fact r.Prime] {δ : k} {σ : k ≃ₐ[ℚ] k}
@@ -891,7 +887,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EllipticTateModule.ImaginaryQuadraticHeckeChar
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k] {r : ℕ} [Fact r.Prime] {δ : k} {σ : k ≃ₐ[ℚ] k}
@@ -974,7 +969,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EllipticTateModule.ImaginaryQuadraticHeckeChar
 variable {l : ℕ} [Fact l.Prime] {k : Fld} [NumberField k] {r : ℕ} [Fact r.Prime] {δ : k} {σ : k ≃ₐ[ℚ] k}
@@ -1068,7 +1062,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EllipticTateModule.ImaginaryQuadraticHeckeChar
 variable {r : ℕ} {δ : Qb}
@@ -1139,7 +1132,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A Filter EllipticTateModule.ImaginaryQuadraticHeckeChar
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EllipticTateModule
 theorem psi : T.ImaginaryQuadraticCMCharExists := by

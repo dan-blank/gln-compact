@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Clifford
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -13,7 +13,6 @@ open PP MvPolynomial Vl
 namespace UltrafilterModuleSystem
 variable {b : Base} {R G : ℕ → Type} [∀ j, CommRing (R j)] [∀ j, Group (G j)] {S : UltrafilterModuleSystem b R G} {V : Type} [Fintype V] [DecidableEq V]
   {ι κ ν ν' μ : ExponentialSizeIndexSets b} {e e' r n : BoxSides b V} {ψ : PolynomialModuleFamily R V ν} {ψ' : PolynomialModuleFamily R V ν'} {c : ℝ}
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 theorem cone_modular_points (hL : S.Laws) (hG : S.GenLaws) (H : Tendsto b.H₀ b.U atTop) : IsClosedUnderAddSmul {u | S.Mod (ι := ι) e u} ∧ IsClosed {u | S.Mod (ι := ι) e u} := by

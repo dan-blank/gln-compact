@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.LocalOperators.CoprimeFactorisation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Polynomial
 open scoped Classical
 noncomputable section

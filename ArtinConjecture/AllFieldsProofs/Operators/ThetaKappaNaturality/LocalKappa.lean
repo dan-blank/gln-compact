@@ -3,8 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.SemilocalMeasure
 import ArtinConjecture.AllFields.EveryField.Operators.WittRing
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.PrincipalUnitsSite
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ThetaMeasures.ThetaMap

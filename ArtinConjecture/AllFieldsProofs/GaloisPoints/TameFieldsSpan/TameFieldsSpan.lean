@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.GaloisPoints.NormalityAndFlatness
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YLetters1
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Module ArtinAllFields ArtinAllFields.Gal

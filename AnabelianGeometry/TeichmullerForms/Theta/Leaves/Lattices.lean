@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.LagrangianHalf.Power
 import AnabelianGeometry.TeichmullerForms.Siegel.Theta.SymplecticForm
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Leaves

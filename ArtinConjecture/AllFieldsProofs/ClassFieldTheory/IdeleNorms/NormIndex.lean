@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.IdeleNorms.NormIndexStatement
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzArtinFormalism.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical

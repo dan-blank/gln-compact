@@ -405,7 +405,6 @@ end
 end LocalDataAssembly
 end EichlerShimuraIwahori
 end
-section
 
 namespace SemistableCompatibility
 
@@ -420,4 +419,3 @@ theorem localDataAtPlaceWithRelations_of (p : ℕ) [Fact p.Prime] (n₀ m : ℕ)
 
 end SemistableCompatibility
 
-end

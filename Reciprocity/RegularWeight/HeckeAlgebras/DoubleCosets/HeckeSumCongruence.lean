@@ -7,7 +7,6 @@ section
 open ArithmeticGroupCohomology (Level)
 open NormFunctor (opS)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace HeckeSumCongruence
@@ -52,8 +51,6 @@ open ArithmeticGroupCohomology (Level)
 open NormFunctor (opS)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa IsLocalUnitaryEmbedding)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace LocalOperatorUniqueness
@@ -119,8 +116,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace UnitaryLevelSection
@@ -202,8 +197,6 @@ end
 section
 
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace OperatorSumEvaluation
@@ -259,8 +252,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace PlacesOverOperatorCore
@@ -366,7 +357,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 open Classicality Classicality.InteriorCohomologyKernel
@@ -401,7 +391,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace KernelOperatorCoefficients
@@ -574,7 +563,6 @@ open CharactersWithLocalConditions (Fld)
 open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq)
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace HeckeIdealAnnihilation

@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.TestVectors.ThetaOperator
 import ArtinConjecture.AllFields.EveryField.Operators.Cocycle
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Eigenvalues.Basic
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Topology Function Filter
 namespace ArtinAllFields.EF.Op.TestVectors₂.PartialKernel

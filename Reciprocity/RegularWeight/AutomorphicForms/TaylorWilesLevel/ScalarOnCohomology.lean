@@ -5,8 +5,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level)
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.ScalarOnGroupCohomology
 
@@ -118,7 +116,6 @@ open NumberField CharactersWithLocalConditions
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLa localToAdelicGL)
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 

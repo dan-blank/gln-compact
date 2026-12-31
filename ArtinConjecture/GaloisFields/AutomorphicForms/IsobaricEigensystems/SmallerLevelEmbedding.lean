@@ -10,7 +10,6 @@ open NumberField CategoryTheory groupCohomology
 open AutomorphicCohomology (TS principalLevel₂ matRep coefficientCohomology coefficientModule standardParabolic)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅)
 open AutomorphicCohomology.CocycleAdditiveEquivalence (cohAdd cohAdd_pi pullbackCocycle_val cocycles_ext_iCocycles iCocycles_smul_apply pi_smul)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.l1a
 open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems

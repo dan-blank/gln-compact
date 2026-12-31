@@ -2,7 +2,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.InverseTranspos
 import Functoriality.SmallRank.Adeles.ThetaSums.MellinTransforms
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.GodementJacquetGlobal
 open AutomorphicRepresentationsGL

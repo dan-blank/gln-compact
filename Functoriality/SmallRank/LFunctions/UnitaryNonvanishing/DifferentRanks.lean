@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.LocalFactorsOnClas
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.N.B
 open AutomorphicRepresentationsGL hiding WBC
@@ -106,7 +105,6 @@ end
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.N.B
 open AutomorphicRepresentationsGL hiding WBC
@@ -274,7 +272,6 @@ end
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.N.B
 open AutomorphicRepresentationsGL hiding WBC
@@ -359,7 +356,6 @@ end
 section
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.N.B
 open AutomorphicRepresentationsGL hiding WBC

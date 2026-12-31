@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.
 import Functoriality.SmallRank.PadicHodgeTheory.TameInertiaWeights.EmbeddingsKrasner
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.DecompositionGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped IntermediateField
 namespace ArtinAllFieldsProofs.KrasnerRealisation

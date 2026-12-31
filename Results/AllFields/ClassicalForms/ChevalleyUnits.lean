@@ -2,7 +2,6 @@ import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.ClassicalForms.ScalarMatrices
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.RankinSelbergPairs.ChevalleyCongruenceTheorem
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix Complex MeasureTheory Topology
 open scoped Classical

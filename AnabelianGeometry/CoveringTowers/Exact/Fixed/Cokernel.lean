@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Matlis
 import AnabelianGeometry.CoveringTowers.Exact.Fixed.Density
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Fixed
 

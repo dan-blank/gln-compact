@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CharacterFamily.UniversalCharacter
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 open IsLocalRing PeriodModule PeriodModule.UnitValueMap PeriodModule.ExpSeriesCongruence
 open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement
 open ArtinAllFieldsProofs.CrystallinePath (H0 K0 IsChi IsUnr UnramifiedQuadraticBase)

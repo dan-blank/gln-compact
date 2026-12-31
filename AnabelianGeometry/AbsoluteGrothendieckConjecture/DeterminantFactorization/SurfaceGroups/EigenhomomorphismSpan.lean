@@ -64,7 +64,6 @@ theorem gr_hom_conj {W : Subgroup V} {ψ : W → ℂ_[p]} (hψ : isContinuousHom
   rw [hψ.2, hψ.2, gr_hom_inv p hψ]
   ring
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

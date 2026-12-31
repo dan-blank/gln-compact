@@ -9,8 +9,6 @@ import Functoriality.SmallRank.ModuliSpaces.UnitaryShimuraModels.ModelExistence
 import Reciprocity.RegularWeight.AbelianVarieties.HeckeIsogenies.IsogenyLevelIsomorphisms
 import Functoriality.SmallRank.Assembly.UnitaryShimuraVariety.HeckeMapsAndModels
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
@@ -38,8 +36,6 @@ end NonPolarizableAndCovers
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
@@ -66,8 +62,6 @@ end NonPolarizableAndCovers
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
@@ -197,8 +191,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
@@ -287,7 +279,6 @@ end NonPolarizableAndCovers.IntegralFrameAtPoint
 end
 end
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open IwahoriModel (Rank)
 variable [Rank]
@@ -423,7 +414,6 @@ end NonPolarizableAndCovers.IsogenyLiftUniqueness
 end
 end
 section
-set_option linter.unusedVariables false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain
 noncomputable section
 namespace NonPolarizableAndCovers
@@ -472,8 +462,6 @@ end NonPolarizableAndCovers
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency.types false
 open IwahoriModel (Rank)
 variable [Rank]

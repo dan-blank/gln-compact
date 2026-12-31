@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.Places
 import AnabelianGeometry.ReciprocityLaw.LObjectEntireness.PoleProduct
 import AnabelianGeometry.ReciprocityLaw.LFunctions.Pole
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObjectEntireness

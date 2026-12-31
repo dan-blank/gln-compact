@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 import ArtinConjecture.AllFields.EveryField.RankInduction.AnalyticRingDefs
 import ArtinConjecture.AllFields.EveryField.RankInduction.SeriesRings
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SmoothOfDerivations
 open IsLocalRing ArtinSoluble.CA MvPowerSeries ArtinAllFields.EF

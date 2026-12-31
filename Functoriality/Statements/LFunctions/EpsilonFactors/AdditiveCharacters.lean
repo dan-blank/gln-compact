@@ -6,7 +6,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.AdditiveCharacter
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 section
 open NumberField IsDedekindDomain Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CompletedLFunctionTheory.StandardAdditiveCharacters
 open SymplecticTransfer AdelicSymplecticBasics
@@ -94,7 +93,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CompletedLFunctionTheory.StandardAdditiveCharacters
 open SymplecticTransfer AdelicSymplecticBasics

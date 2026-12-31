@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.LocalCharacters
 import Functoriality.SmallRank.LFunctions.ArchimedeanRankinSelberg.ThreeCircles
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.IrreducibleSupportProducts

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.HyperplaneLatt
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.SoftFiltration
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.TrivialLineBundles
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Positions
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 600000
 noncomputable section
 open scoped Classical Pointwise

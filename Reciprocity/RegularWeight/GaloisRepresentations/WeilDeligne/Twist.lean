@@ -102,7 +102,6 @@ end
 section
 open scoped TensorProduct Matrix
 open PadicHodge PadicHodge.W EichlerShimuraIwahori
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory.G.PeriodTPowerAction
 variable {p : ℕ} [Fact p.Prime]
@@ -295,10 +294,8 @@ theorem wdTwist (p : ℕ) [Fact p.Prime] : ∀ n (H : Subgroup (Γ p)) (ρ τ : 
 
 end PhiModuleTheory.G
 end
-section
 
 namespace PhiModuleTheory.G
 theorem wdTw (p : ℕ) [Fact p.Prime] : SemistableCompatibility.T.WdTw p := fun n H ρ τ c r N e h =>
   ⟨_, wdTwist p n H ρ τ c r N e h⟩
 end PhiModuleTheory.G
-end

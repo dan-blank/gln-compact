@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.InducedEmbeddings
 import Functoriality.SmallRank.Assembly.AutomorphicComparison.LocalNonvanishing
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EfAuto
 open AutomorphicRepresentationsGL AutomorphicComparison

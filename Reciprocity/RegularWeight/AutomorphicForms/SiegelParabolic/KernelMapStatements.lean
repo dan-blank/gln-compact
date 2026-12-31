@@ -16,7 +16,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriPowerSubgroupPi piQ diamondElementPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 def kernelSum {Z Z' V : Type} [AddCommGroup V] (k : Z' → Multiset Z) (f : Z → V) : Z' → V := fun z' => ((k z').map f).sum
@@ -138,7 +137,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace T
@@ -155,7 +153,6 @@ section
 open ChangeOfWeight Filter CategoryTheory CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace AdjoinVariableDefs
@@ -191,7 +188,6 @@ section
 open ChangeOfWeight CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace AdjoinedEvaluationRep
@@ -239,8 +235,6 @@ open CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi MaximalCompactAtQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace KernelOperatorDoubleCoset
@@ -295,8 +289,6 @@ open CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi MaximalCompactAtQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace KernelInducedMap
@@ -372,8 +364,6 @@ open CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi MaximalCompactAtQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IntertwiningClosure
@@ -424,8 +414,6 @@ open CategoryTheory
 open NormFunctor (IwahoriPowerSubgroupPi MaximalCompactAtQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace KernelHeckeCompat

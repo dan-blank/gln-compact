@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.GaloisPoints.DeepPrimeRoots.RootLocusDime
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.DeepPrimeRoots.TameRelation
 import ArtinConjecture.AllFields.GaloisPoints.ArrowsWithCharts
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YDeep2
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing Module

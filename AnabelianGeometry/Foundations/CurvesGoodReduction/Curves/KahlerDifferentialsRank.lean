@@ -58,7 +58,6 @@ theorem finrank_kaehlerDifferential_eq_card {ι : Type u} [Fintype ι] {x : ι �
 end Om
 
 
-section KaehlerRankOne₂
 
 theorem finrank_kaehler_funField_eq_one_univ : ∀ (k F : Type u) [Field k] [IsAlgClosed k] [Field F] [Algebra k F],
     IsFunField k F → Module.finrank F (Ω[F⁄k]) = 1 := by
@@ -83,7 +82,6 @@ theorem finrank_kaehler_funField_eq_one_univ : ∀ (k F : Type u) [Field k] [IsA
 theorem finrank_kaehler_funField_eq_one : ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F],
     IsFunField k F → Module.finrank F (Ω[F⁄k]) = 1 := finrank_kaehler_funField_eq_one_univ
 
-end KaehlerRankOne₂
 
 end V
 end PadicSections

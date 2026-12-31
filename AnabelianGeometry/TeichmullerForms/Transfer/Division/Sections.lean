@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.Division.Canonical
 import AnabelianGeometry.TeichmullerForms.Transfer.Division.Fibres
 import AnabelianGeometry.TeichmullerForms.Transfer.FibreDivision
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer

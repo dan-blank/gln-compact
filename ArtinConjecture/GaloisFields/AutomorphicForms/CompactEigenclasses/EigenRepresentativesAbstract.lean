@@ -6,8 +6,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsStarShapedChart Disc)
 open AutomorphicCohomology
 open AutomorphicCohomology.PrimitiveOfKilling AutomorphicCohomology.DiscreteLatticeParabolic
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.CompactEigenRepresentative
 variable {G A ι κ Gf δ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G]

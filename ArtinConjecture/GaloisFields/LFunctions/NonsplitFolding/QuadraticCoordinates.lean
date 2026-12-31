@@ -8,7 +8,6 @@ noncomputable section
 namespace ArtinGaloisProofs.a5y_fold
 open LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal ArtinGalois.EllipticWhittakerLocal.QL ArtinGaloisProofs.SupercuspidalFixedPlace
 open ArtinGaloisProofs.InertUnramifiedVector (σσ σe σδ two_δ_ne norm_e deltaUnitriangular_apply)
-set_option linter.unusedSectionVars false
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k]
   {G : Glob F k} (Q : QL G) {n : ℕ}
 

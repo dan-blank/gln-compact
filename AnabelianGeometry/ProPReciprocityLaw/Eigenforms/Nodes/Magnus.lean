@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianU
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.OpenCurves.OpenCurveAbove
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.OpenCurves.HomomorphismsDetectCusps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes.Library

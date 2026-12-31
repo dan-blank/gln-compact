@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Algebra.Koszul
 import AnabelianGeometry.CoveringTowers.Cyclic.Acyclic
 import AnabelianGeometry.CoveringTowers.Cyclic.Coresolution
 
-set_option autoImplicit false
 
 noncomputable section
 

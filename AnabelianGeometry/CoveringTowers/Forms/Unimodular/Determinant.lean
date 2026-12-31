@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Forms.Unimodular.Newton
 import AnabelianGeometry.CoveringTowers.Forms.Unimodular.Similitude
 import AnabelianGeometry.CoveringTowers.Traces.Interpolant
 
-set_option autoImplicit false
 
 noncomputable section
 

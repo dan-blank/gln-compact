@@ -20,7 +20,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section alg
@@ -94,7 +93,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section lim
@@ -155,7 +153,6 @@ section
 open scoped NumberField Matrix Classical Topology
 open NumberField Polynomial Filter
 open CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section pts
@@ -193,7 +190,6 @@ section
 open scoped Matrix Classical Topology Kronecker
 open Filter
 open CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section ch
@@ -285,7 +281,6 @@ section
 open scoped Matrix Classical Topology
 open Filter Polynomial
 open CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section comb
@@ -396,7 +391,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 
@@ -429,7 +423,6 @@ section
 open scoped NumberField Classical Topology
 open NumberField Filter
 open CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section res
@@ -528,7 +521,6 @@ section
 open scoped NumberField Classical Topology
 open NumberField Filter
 open CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section tw
@@ -639,8 +631,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open ComplexEmbedding (conjugate)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section nm
@@ -716,8 +706,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open ComplexEmbedding (conjugate)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section sp
@@ -793,8 +781,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula PadicHodge
 open ComplexEmbedding (conjugate)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section sl
@@ -919,8 +905,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula PadicHodge
 open ComplexEmbedding (conjugate)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section em
@@ -977,8 +961,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula PadicHodge
 open ComplexEmbedding (conjugate)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 section fc
@@ -1104,7 +1086,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula PadicHodge
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 
@@ -1134,8 +1115,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula PadicHodge
 open ComplexEmbedding (conjugate)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 
@@ -1166,8 +1145,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula PadicHodge
 open ComplexEmbedding (conjugate)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SemistableCompatibility.LocalGlobalCompatOfFlag
 
@@ -1288,7 +1265,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula PadicHodge
 open ComplexEmbedding (conjugate)
-set_option linter.unusedVariables false
 noncomputable section
 namespace SemistableCompatibility.HodgeTatePoint
 

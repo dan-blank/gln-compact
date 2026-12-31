@@ -9,7 +9,6 @@ noncomputable section
 namespace JetModuleSystems.S
 open AbcFoundations HCone HeightLimitLattices PeriodBoundConeSystems Classical MvPolynomial Module Vl
 open MumfordTateTateForms.N (mx)
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 open PeriodBoundJetGap (Fld)
 

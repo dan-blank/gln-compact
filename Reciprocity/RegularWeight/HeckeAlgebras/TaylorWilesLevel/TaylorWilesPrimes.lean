@@ -166,7 +166,6 @@ section
 
 open scoped Classical NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor

@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.NoetherianSpectrum
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs02
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section

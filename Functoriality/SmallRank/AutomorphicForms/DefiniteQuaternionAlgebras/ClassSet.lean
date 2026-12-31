@@ -6,7 +6,6 @@ section
 open scoped NumberField Topology Matrix Classical
 open IsDedekindDomain NumberField Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.Cl
 variable {F : Type} [Field F] [NumberField F]
@@ -158,7 +157,6 @@ open scoped NumberField Topology Matrix Classical Quaternion Pointwise
 open IsDedekindDomain NumberField Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ RP reE)
 open UnitaryTraceComparison.AdelicTopologyLemmas (minkowski_lattice_and_dual dualB)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.Cl
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F]
@@ -344,7 +342,6 @@ section
 open scoped NumberField Topology Matrix Classical Quaternion Pointwise
 open IsDedekindDomain NumberField Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ RP reE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.Cl
 variable {F : Type} [Field F] [NumberField F]

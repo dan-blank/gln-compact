@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.Statement
 import Results.Clauses.AutomorphicForms.Newforms.Statement
 import Results.Clauses.EtaleCohomology.Automorphy.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

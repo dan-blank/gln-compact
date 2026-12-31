@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Adeles.AlgebrasWithInvolution.MatrixFrames
 import Reciprocity.RegularWeight.AutomorphicForms.DeRhamCohomology.Defs
 section
 open scoped Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TwistedComplexByRepresentation
@@ -90,8 +88,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.IntegralHermitianFactorization
 variable [Rank]
@@ -196,8 +192,6 @@ section
 open scoped Classical Topology
 open NumberField MeasureTheory Filter
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DegreeProjectionDecomposition
@@ -271,8 +265,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AnnihilationTransport

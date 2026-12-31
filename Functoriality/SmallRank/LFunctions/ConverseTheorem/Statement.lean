@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.CuspidalZetaIntegra
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp
 open AutomorphicRepresentationsGL hiding WBC
@@ -129,8 +127,6 @@ end
 end
 section
 open NumberField Filter MeasureTheory Complex Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.RamifiedWhittakerFunctions
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis.MirabolicRankinSelberg

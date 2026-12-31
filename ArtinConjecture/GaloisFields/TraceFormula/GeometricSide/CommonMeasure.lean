@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.GeometricSide.MeasureIdentity
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField Filter Topology Complex MeasureTheory
 open scoped ENNReal

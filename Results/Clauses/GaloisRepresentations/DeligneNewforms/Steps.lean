@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.Newforms.Statement
 import Reciprocity.FontaineMazur.DeRham.StatementNonnegativeWeights
 
-set_option autoImplicit false
 
 open NumberField Filter
 

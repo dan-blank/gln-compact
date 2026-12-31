@@ -6,8 +6,6 @@ section
 open scoped NumberField Matrix
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ParabolicIwasawa
@@ -49,8 +47,6 @@ section
 open scoped NumberField Matrix
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IntegralBlockDiagonal
@@ -135,7 +131,6 @@ end IntegralBlockDiagonal
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 
@@ -143,5 +138,4 @@ theorem locIw_holds : LocalIwasawaDecomposition₂ := fun _ _ _ _ a b p hp =>
   ⟨ParabolicIwasawa.exists_blockParabolic_iwasawa (a + b) a, IntegralBlockDiagonal.map_eq a b p hp⟩
 
 end WeightedShifting
-end
 end

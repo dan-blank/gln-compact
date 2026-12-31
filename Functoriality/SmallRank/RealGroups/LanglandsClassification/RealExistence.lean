@@ -1,11 +1,6 @@
 import Mathlib
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Statement
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.RealStandardModules
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.D
 def sw {α : Type} (a : ℕ) (u : ℕ → α) : ℕ → α := fun i => if i = a then u (a + 1) else if i = a + 1 then u a else u i
@@ -130,12 +125,9 @@ theorem Game.c22 (h : a + 3 < n) (l : (u a).re < (u (a + 1)).re) (l' : (u (a + 2
     simp only [p1, p2, p3] at this <;> simp (disch := omega) only [sw_apply_left, sw_apply_right, sw_apply_of_ne_of_ne, fl_apply_of_eq, fl_apply_of_ne, add_assoc, Nat.reduceAdd] at this <;> linarith
 end LocalHarmonicAnalysis.Lr.D
 end
-end
 section
 open Matrix MeasureTheory Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.D
 open SymplecticTransfer (rt)
@@ -290,8 +282,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.D
 open SymplecticTransfer (rt)
@@ -445,8 +435,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.D
 open SymplecticTransfer (rt)
@@ -638,8 +626,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.D
 open SymplecticTransfer (rt)
@@ -798,8 +784,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.D
 open SymplecticTransfer (rt)
@@ -957,8 +941,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.D
 open SymplecticTransfer (rt)
@@ -1133,8 +1115,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.D
 open SymplecticTransfer (rt)
@@ -1262,8 +1242,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.D
 open SymplecticTransfer (rt)

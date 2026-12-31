@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.Linking.Statements
 import ArtinConjecture.AllFieldsProofs.RankInduction.Linking.TrivialSolution
 import ArtinConjecture.AllFieldsProofs.RankInduction.DerivationCorrespondence.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoBlockLinking
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient

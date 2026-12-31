@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.SmoothCuspForms.RapidDecaySiegelSets
 import Functoriality.SmallRank.LFunctions.RankinSelberg.DecayStatements
 open NumberField MeasureTheory Set Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.A2
 open AutomorphicRepresentationsGL

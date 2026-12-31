@@ -8,7 +8,6 @@ import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.Conditional
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.HodgeTateConditions
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.HodgeTateDeterminant
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts
 

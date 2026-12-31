@@ -19,7 +19,6 @@ import Reciprocity.RegularWeight.Families.Patching.PowerSeriesTorsion
 import Reciprocity.RegularWeight.Families.Patching.HeckeSubringExtension
 import Reciprocity.RegularWeight.Families.ChangeOfWeight.CoefficientFunctor
 import Reciprocity.RegularWeight.HeckeAlgebras.PatchedCohomology.LevelRingSplitting
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -83,8 +82,6 @@ end
 end ScaledCohomologyLattices
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -124,8 +121,6 @@ end
 end ScaledCohomologyLattices
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -162,8 +157,6 @@ theorem b_adj {A Δ Tp : Type} [CommRing A] [Monoid Δ] [One Tp] {U : Ultrafilte
 end ScaledCohomologyLattices
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -192,7 +185,6 @@ end
 
 end ScaledCohomologyLattices
 end ChangeOfWeight
-end
 end
 section
 
@@ -536,7 +528,6 @@ theorem powerSeriesDimensionBound_holds : ChangeOfWeight.T.PowerSeriesDimensionB
 end ChangeOfWeight
 end
 end
-section
 
 namespace ChangeOfWeight
 
@@ -544,7 +535,6 @@ theorem plainConeHolds : T.PlainCone :=
   T.plainConeOf piConeHolds piPowHolds (patchedOperatorRingIdentification_of_boundedTorsion powerSeries_torsion_holds) powerSeriesQuotientLength_holds powerSeriesGoingDown_holds powerSeriesDimensionBound_holds powerSeries_point_holds lengthTransferUpToTorsion_holds dimensionTransferUpToTorsion_holds
 
 end ChangeOfWeight
-end
 section
 
 open scoped Classical
@@ -554,7 +544,6 @@ open FramedDeformation (TaylorWilesPrimes GlobalLiftingData)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.HeckeVariableExtension₂
 open ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.LoFn ChangeOfWeight.LoCm ChangeOfWeight.MinorMonomialLattice PhiModuleTheory.D
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.StandardModuleFiniteness
 section
@@ -644,7 +633,6 @@ open FramedDeformation (TaylorWilesPrimes GlobalLiftingData)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.HeckeVariableExtension₂
 open ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.LoFn ChangeOfWeight.LoCm ChangeOfWeight.MinorMonomialLattice PhiModuleTheory.D
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.PlainConeAtPoint
 open NonPolarizableAndCovers.StandardModuleFiniteness

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.MaassRamanujan.RamanujanFromBase
 import Functoriality.SmallRank.LFunctions.EulerProductComparison.LocalFactorsOfPairs
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.Sl
 open AutomorphicRepresentationsGL hiding WBC ev

@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.ScaleArithmetic
 
-set_option autoImplicit false
 namespace SiegelEffective
 open SiegelZilberPink
 namespace LeR

@@ -31,7 +31,6 @@ theorem scalarGL_inv {A : Type} [CommRing A] (N : ℕ) (z : Aˣ) :
     (RamanujanSelberg.blockScalarDiagonal N z : GL (Fin N) A)⁻¹ = RamanujanSelberg.blockScalarDiagonal N z⁻¹ := by
   rw [eq_comm, eq_inv_iff_mul_eq_one, ← scalarGL_mul₄, inv_mul_cancel, scalarGL_one₃]
 
-set_option linter.unusedSectionVars false
 variable {k : Fld} [NumberField k] [IsCMField k]
 
 theorem bar_mul (g : GlobalChoices k) {N : ℕ} (x y : RamanujanSelberg.G k N) : g.bar (x * y) = g.bar x * g.bar y := by

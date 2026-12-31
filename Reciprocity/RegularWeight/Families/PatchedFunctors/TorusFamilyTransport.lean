@@ -462,7 +462,6 @@ end T
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -474,5 +473,4 @@ theorem torHs_of (hD : ShapiroGhostComparison) (hT : NormTowerSupportTorsionPoin
 end T
 end ChangeOfWeight
 
-end
 end

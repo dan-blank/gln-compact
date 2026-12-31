@@ -3,7 +3,6 @@ import Results.Clauses.IntegralRepresentations.RationalPrimeSum
 import Results.Clauses.IntegralRepresentations.OrderOfGrowth
 import Results.Clauses.IntegralRepresentations.CompletionExistence
 
-set_option autoImplicit false
 
 namespace MainClauses.IntegralRep
 

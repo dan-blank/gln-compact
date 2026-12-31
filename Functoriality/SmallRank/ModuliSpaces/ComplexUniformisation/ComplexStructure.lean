@@ -10,7 +10,6 @@ import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.AnalyticData
 section
 open NumberField Matrix Complex
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open UniformisedCompactification
@@ -60,7 +59,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped ComplexOrder ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open UniformisedCompactification
@@ -113,7 +111,6 @@ end
 section
 open NumberField Matrix Complex Module
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open UniformisedCompactification
@@ -164,7 +161,6 @@ end
 section
 open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 theorem val_gcd {A Γ : Type} [CommRing A] [LinearOrderedCommGroupWithZero Γ] (V : Valuation A Γ)
@@ -323,7 +319,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open _root_.UnitaryShimuraModels.AbS
@@ -377,7 +372,6 @@ end
 end
 section
 open NumberField Matrix Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -441,7 +435,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
@@ -503,7 +496,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
@@ -614,7 +606,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped ComplexOrder ComplexConjugate Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open UniformisedCompactification
@@ -668,7 +659,6 @@ end
 end
 section
 open NumberField Matrix Complex Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open UniformisedCompactification
@@ -732,7 +722,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] (c : UnitarySimilitudeSetting F)
@@ -807,7 +796,6 @@ end
 section
 open NumberField Matrix Complex Module
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open UniformisedCompactification
@@ -847,7 +835,6 @@ end
 section
 open NumberField Matrix Complex Module
 open scoped ComplexConjugate Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open UniformisedCompactification
@@ -942,7 +929,6 @@ end
 section
 open NumberField Matrix Complex Module
 open scoped ComplexOrder ComplexConjugate Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.TorusRiemannForm
 open MiddleDegreeVanishing MiddleDegreeVanishing.UnIff UniformisedCompactification
@@ -1027,7 +1013,6 @@ end
 section
 open NumberField Matrix Complex Module
 open scoped ComplexOrder ComplexConjugate Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.TorusRiemannForm
 open MiddleDegreeVanishing MiddleDegreeVanishing.UnIff UniformisedCompactification
@@ -1122,7 +1107,6 @@ end
 section
 open NumberField Matrix Complex Module
 open scoped ComplexOrder ComplexConjugate Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.TorusRiemannForm
 open MiddleDegreeVanishing MiddleDegreeVanishing.UnIff UniformisedCompactification
@@ -1245,7 +1229,6 @@ end
 section
 open NumberField Matrix Complex Module
 open scoped ComplexOrder ComplexConjugate Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.TorusRiemannForm
 open MiddleDegreeVanishing MiddleDegreeVanishing.UnIff UniformisedCompactification
@@ -1321,7 +1304,6 @@ end
 section
 open NumberField Matrix Complex Module
 open scoped ComplexOrder ComplexConjugate Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UniformisationExists₃
 open DerivedPatching.TorusRiemannForm MiddleDegreeVanishing.UnIff UniformisedCompactification

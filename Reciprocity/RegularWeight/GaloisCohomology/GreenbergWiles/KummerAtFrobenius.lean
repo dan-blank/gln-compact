@@ -13,7 +13,6 @@ namespace OneUnitsKummerFrobenius
 def U1 (P : Ideal Zb) (x : Qb) : Prop :=
   ∃ n d : Zb, n ∈ P ∧ d ∉ P ∧ algebraMap Zb Qb d * (x - 1) = algebraMap Zb Qb n
 
-set_option linter.unusedSectionVars false
 variable {P : Ideal Zb} [hP : P.IsMaximal]
 
 theorem U1.mul {x y : Qb} (hx : U1 P x) (hy : U1 P y) : U1 P (x * y) := by
@@ -133,7 +132,6 @@ end OneUnitsKummerFrobenius
 end FramedDeformation.GreenbergWiles₄
 end
 end
-section
 
 namespace FramedDeformation.ElementaryAbelianNormalSubgroup
 
@@ -230,7 +228,6 @@ theorem elem [Finite Q] (p : ℕ) (N : Subgroup Q) (hp : p.Prime) (hN : N.Normal
     exact hv'.2
 
 end FramedDeformation.ElementaryAbelianNormalSubgroup
-end
 section
 
 open scoped Classical
@@ -574,7 +571,6 @@ lemma term_fixed (c : H) (q : ↥H ⧸ L.subgroupOf H) (hf : c • q = q) :
 end FramedDeformation.CorestrictionFixedTerms
 end
 end
-section
 
 namespace FramedDeformation.CongruenceLevelEstimate
 variable {K 𝓡 F : Type} [Group K] [Ring 𝓡] [NormedField F] [IsUltrametricDist F]
@@ -684,4 +680,3 @@ theorem est {l : ℕ} (A : K →* 𝓡) (χ : K →* F) (S : Set 𝓡) (fin : S.
         exact (mul_le_of_le_one_right (norm_nonneg _) (hχ _)).trans a1
     exact fun g hg => this n₂ (n₀ + n₁ + j) (by omega) le_rfl g hg
 end FramedDeformation.CongruenceLevelEstimate
-end

@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalClassFieldTheory
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.PrincipalUnits
 import ArtinConjecture.SolubleLayers.LinearMethod.WeightLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 1000000

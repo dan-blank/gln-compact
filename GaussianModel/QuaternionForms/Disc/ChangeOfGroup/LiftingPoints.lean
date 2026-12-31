@@ -146,7 +146,6 @@ end Change
 
 namespace Disc
 open Change
-set_option linter.unusedSectionVars false
 variable [VComplete F] [VComplete F'] {e : Const F →ᵣ 𝒪 E}
 
 theorem exists_lift (Δ' : Disc S') (h : S'.IsQuot S φ π) (r : ConstResidue F) (x : ι → Point e) (d : ∀ i, (x i).depth ≠ 0) :

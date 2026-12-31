@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.PolarisedAbelianScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_level_clauses_of_forall_isPullback_away
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -260,10 +258,8 @@ theorem solution
       ← congrArg Subtype.val (PolarisedDescentLevel.map_finComb L (L' i) (push (g i) (hg i)) (hΦ i _) _ (fun j => (e j : ℕ))), he, hQ']
 end S_AlgebraicGeometry_PolarisedAbelianScheme_level_clauses_of_forall_isPullback_away
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct

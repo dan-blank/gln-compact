@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Image.Asymmetry
 import AnabelianGeometry.CoveringTowers.First.Points
 
-set_option autoImplicit false
 
 noncomputable section
 

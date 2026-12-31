@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.HeckeOperators
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix NumberField
 open scoped Classical

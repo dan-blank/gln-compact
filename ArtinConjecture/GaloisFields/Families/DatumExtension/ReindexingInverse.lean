@@ -6,7 +6,6 @@ open DworkFamily.St (Fld Qb Zb AbsGaloisRat Gal DecompositionGroupAt IsFrob)
 open ArtinGalois.Fam (PlaceLiesAbove Lies Base Datum)
 open LocalCorrespondence (lf)
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinGaloisProofs.DatumExtensionRelation
 
 section bc

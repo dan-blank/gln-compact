@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.TrivialSlices.HybridSupNorm
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.Involution
 import ArtinConjecture.GaloisFields.AutomorphicForms.ThetaSpectralDecomposition.LocalComponentsAction
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix
 open scoped Classical
 noncomputable section

@@ -507,9 +507,7 @@ theorem moretBaillyPopKrasner_of (mb : MoretBaillyTheory.MoretBaillyPop) (gi : M
 end MoretBaillyTheory
 end
 end
-section
 namespace MoretBaillyTheory
 theorem moretBaillyPopKrasner_holds : MoretBaillyPopKrasner := moretBaillyPopKrasner_of mb gi placeExtension_holds (eqv placeExtension_holds (dec placeExtension_holds)) (planeModelEquation_of_statements placeExtension_holds (dec placeExtension_holds))
 theorem moretBaillyTotallyReal_holds : MoretBaillyTotallyReal := moretBaillyTotallyReal_of moretBaillyPopKrasner_holds localCompletionsExist₂
 end MoretBaillyTheory
-end

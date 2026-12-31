@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.SmoothCrossing.Defs
 import ArtinConjecture.AllFields.PatchedComplexes.Frames.Boundary
 import ArtinConjecture.AllFields.EisensteinDivisor.Continuation.Sheet.Coordinates
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.CyclicPatchedModules.SmoothCrossing.CrossingBoundary
 open ArtinSoluble ArtinSoluble.CA Iwasawa IsLocalRing Fld.Lev EisensteinContinuation₃

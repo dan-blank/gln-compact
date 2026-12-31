@@ -1,6 +1,5 @@
 import Mathlib.Analysis.MellinTransform
 
-set_option autoImplicit false
 
 noncomputable section
 

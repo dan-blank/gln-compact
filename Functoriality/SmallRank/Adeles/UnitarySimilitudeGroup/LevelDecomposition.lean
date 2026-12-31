@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Adeles.UnitarySimilitudeGroup.WeightedOrbitSums
 open scoped Classical
 open MulAction
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.AdelicSimilitudeGroup
 open WeightedOrbitSum₂ Hk

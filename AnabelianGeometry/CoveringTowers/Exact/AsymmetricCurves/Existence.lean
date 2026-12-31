@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.JohnsonElement
 import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.TrigonalMonodromy
 import AnabelianGeometry.CoveringTowers.Example.Conclusion
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

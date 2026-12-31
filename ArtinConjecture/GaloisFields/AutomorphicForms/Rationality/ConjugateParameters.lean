@@ -5,8 +5,6 @@ set_option maxHeartbeats 800000
 open scoped NumberField Topology Classical
 open NumberField IsDedekindDomain Filter AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.F8B_rat
 open ArtinGaloisProofs.l1c

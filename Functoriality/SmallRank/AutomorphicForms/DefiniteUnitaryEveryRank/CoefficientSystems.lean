@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryEveryRank.Defs
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace AutomorphyLifting
 namespace E

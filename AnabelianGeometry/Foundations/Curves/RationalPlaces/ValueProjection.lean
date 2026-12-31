@@ -6,7 +6,6 @@ noncomputable section
 
 namespace PadicSections.G.ThetaVarieties
 
-set_option linter.unusedSectionVars false
 
 variable {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] (C : Cv K Ω)
   (hF : B.IsFunField Ω C.F)

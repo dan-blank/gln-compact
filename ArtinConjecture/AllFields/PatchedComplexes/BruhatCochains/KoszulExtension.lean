@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.PatchedComplexes.BruhatCochains.Cochain
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Topology
 namespace ArtinAllFields.Cx.BruhatCochains
 open Finset Kron.EulerLocalisation

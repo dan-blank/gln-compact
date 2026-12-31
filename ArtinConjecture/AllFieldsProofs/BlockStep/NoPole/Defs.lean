@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.Zeros
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.NoPoleAtZeros
 open ArtinSoluble Iwasawa ArtinAllFields ArtinAllFields.EF.BlockStep₂

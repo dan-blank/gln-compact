@@ -3,7 +3,6 @@ import Functoriality.Statements.AutomorphicForms.Parameters.BoundedTempered
 import Functoriality.Statements.AutomorphicForms.ModelComparison.CuspForms
 import Functoriality.Statements.AutomorphicForms.Parameters.StrongMultiplicityOne
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 

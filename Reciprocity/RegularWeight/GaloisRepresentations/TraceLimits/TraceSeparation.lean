@@ -16,7 +16,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TraceSeparationStatements
@@ -72,8 +71,6 @@ end TraceSeparationStatements
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace TraceSeparationAssembly
@@ -154,9 +151,6 @@ theorem sepLim_parts (hW : TraceSeparationOnNoncongruentSet) (hX : TraceGramExte
 end TraceSeparationAssembly
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace CharacterSquareKernel
@@ -203,9 +197,6 @@ theorem sqA_holds : SqA := by
 end CharacterSquareKernel
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UltrafilterSeparation
@@ -256,21 +247,16 @@ theorem ultralimitSeparation_of (h : UltralimitSeparationAlongUltrafilter) : Ult
 end UltrafilterSeparation
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 namespace WeightedShifting
 theorem sepLim_of (hS : WeightedShifting.SeqRepH) (hU : WeightedShifting.UltraO) (hD : WeightedShifting.Div) (hW : WeightedShifting.TraceSeparationStatements.TraceSeparationOnNoncongruentSet) (hX : WeightedShifting.TraceSeparationStatements.TraceGramExtension)
     (hL : WeightedShifting.UltrafilterSeparation.UltralimitSeparationAlongUltrafilter) : WeightedShifting.SepLim :=
   WeightedShifting.TraceSeparationAssembly.sepLim_parts hW hX (WeightedShifting.UltrafilterSeparation.ultralimitSeparation_of hL) WeightedShifting.CharacterSquareKernel.sqA_holds
 end WeightedShifting
-end
 section
 open MvPolynomial
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IntegralPolynomialLipschitz
@@ -321,7 +307,6 @@ open MvPolynomial
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -364,7 +349,6 @@ open MvPolynomial
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -464,7 +448,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -509,7 +492,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -589,7 +571,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SatakeSupportAnnihilation
@@ -712,7 +693,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -754,7 +734,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -804,7 +783,6 @@ open AdelicSymplecticBasics (Pl)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -892,7 +870,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace HeckePowerPolynomialStatement
@@ -918,7 +895,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -1072,7 +1048,6 @@ end PadicIntegerInclusion
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 
 theorem galoisClosureOfFinitePoints_holds : ClosureOfFinitelyManyPoints := GaloisClosureCondition.galoisClosureOfFinitePoints_proof
@@ -1080,11 +1055,9 @@ theorem galoisClosureOfFinitePoints_holds : ClosureOfFinitelyManyPoints := Galoi
 theorem finOne_of (hC : ClosureOfFinitelyManyPoints) (hF : FrobAp) (hP : HeckePowerPolynomialStatement.FrobeniusPowerNormPolynomial) : FinOne := PadicIntegerInclusion.finOne hC hF hP
 
 end WeightedShifting
-end
 section
 open CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -1159,7 +1132,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace FaceTraceLimitStatements
@@ -1219,8 +1191,6 @@ end FaceTraceLimitStatements
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SemisimpleSumStatements
@@ -1238,9 +1208,6 @@ def DirectSumSemisimple₂ : Prop := ∀ (L H : Type) [Field L] [Group H] (a₁ 
 end SemisimpleSumStatements
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SemisimpleDirectSumProof
@@ -1300,5 +1267,4 @@ theorem directSumSemisimple_holds : WeightedShifting.SemisimpleSumStatements.Dir
     ← Matrix.mul_assoc, h11, h22, Matrix.one_mul, Matrix.one_mul]
 end SemisimpleDirectSumProof
 end WeightedShifting
-end
 end

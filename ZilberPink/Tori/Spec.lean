@@ -2,8 +2,6 @@ import Mathlib
 import ZilberPink.Tori.Defs
 
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ZilberPinkTori.TorusSpecialization
 

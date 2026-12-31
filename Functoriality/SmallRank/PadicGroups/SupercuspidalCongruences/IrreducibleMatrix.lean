@@ -1,8 +1,6 @@
 import Mathlib
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IrreducibleMatrixFiniteField
 open Matrix
@@ -117,11 +115,8 @@ theorem ex_retract (p k : ℕ) [Fact p.Prime] (hk : 0 < k) (A : Type) [AddCommGr
   simpa [f, ζ] using this
 end UnitaryTraceFormula.IrreducibleMatrixFiniteField
 end
-end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IrreducibleMatrixFiniteField
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -243,8 +238,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IrreducibleMatrixFiniteField
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -357,8 +350,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IrreducibleMatrixFiniteField
 open AdelicSymplecticBasics (Pl Fv toV)

@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.GlobalSectionsFlatBaseChange
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_appTop_of_bijective_appTop_pullback_snd_of_faithfullyFlat
 
-set_option autoImplicit false
 
 universe u
 
@@ -68,10 +66,8 @@ theorem solution
   exact hφbij
 end S_AlgebraicGeometry_bijective_appTop_of_bijective_appTop_pullback_snd_of_faithfullyFlat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

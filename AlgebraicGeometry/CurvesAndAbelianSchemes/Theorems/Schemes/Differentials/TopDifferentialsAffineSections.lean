@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Differentials.KaehlerAffineSections
-section
 namespace FermatProofs.S_exteriorPower_exists_linearEquiv_baseChange
 
 open scoped TensorProduct
@@ -175,7 +174,6 @@ theorem solution
     fun a m => ExteriorPowerBaseChange.toBaseChange_tmul_iotaMulti R A M n a m⟩
 end S_exteriorPower_exists_linearEquiv_baseChange
 end FermatProofs
-end
 section
 
 open scoped TensorProduct
@@ -188,10 +186,8 @@ theorem exteriorPower.exists_linearEquiv_baseChange
         e (a ⊗ₜ exteriorPower.ιMulti R n m) =
           a • exteriorPower.ιMulti A n (fun i => (1 : A) ⊗ₜ[R] m i) := by p2m_exact_reverting @_root_.FermatProofs.S_exteriorPower_exists_linearEquiv_baseChange.solution
 end
-section
 namespace FermatProofs.S_IsLocalizedModule_of_forall_apply_iotaMulti_eq
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -239,10 +235,8 @@ theorem solution
   exact key x (by rw [exteriorPower.ιMulti_span]; trivial)
 end S_IsLocalizedModule_of_forall_apply_iotaMulti_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -255,10 +249,8 @@ theorem IsLocalizedModule.of_forall_apply_iotaMulti_eq
     (hF : ∀ m : Fin n → M, F (exteriorPower.ιMulti R n m) = exteriorPower.ιMulti A n (fun i => f (m i))) :
     IsLocalizedModule S F := by p2m_exact_reverting @_root_.FermatProofs.S_IsLocalizedModule_of_forall_apply_iotaMulti_eq.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry TopologicalSpace
 
@@ -610,10 +602,8 @@ theorem solution
   exact ⟨TopDifferentialsSectionsAffine.top_injective f d hU, TopDifferentialsSectionsAffine.top_surjective f d hU⟩
 end S_AlgebraicGeometry_Scheme_Hom_topToSections_bijective_of_isAffineOpen
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite AlgebraicGeometry
 

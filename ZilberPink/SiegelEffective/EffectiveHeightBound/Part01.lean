@@ -12,9 +12,7 @@ import ZilberPink.Siegel.HeightBound.Orbits.ModelCovering
 import ZilberPink.Siegel.HeightBound.Branches.RationalPoints
 import ZilberPink.Siegel.HeightBound.Branches.FunctionsAlongBranch
 import ZilberPink.Siegel.GaloisAction.Degree
-set_option autoImplicit false
 noncomputable section
-section
 namespace SiegelZilberPink.ThetaNullArithmetic
 open MvPolynomial SiegelZilberPink.ScaleAuxiliaryFunction
 theorem effectiveDiscriminantBound_holds : SiegelZilberPink.SiegelHeightBound.EffectiveDiscriminantBound := fun _ hR => ⟨2, le_trans (by norm_num) hR, fun k _ _ => SiegelZilberPink.ThetaNullArithmetic.DiscriminantBound₂.P.P7 k⟩
@@ -84,9 +82,7 @@ theorem effectiveDerivationSizeBound_of_parts (H : P3) (H3' : H3) : EffectiveDer
     · exact (HasPolyHouseBound.var i).mono (by omega) (one_le_pow₀ (by norm_num))
   · rw [← pow_mul, ← pow_add]; exact pow_le_pow_right₀ (by norm_num) (by omega)
 end SiegelZilberPink.ThetaNullArithmetic
-end
 
-section
 namespace SiegelZilberPink.ScaleAuxiliaryFunction
 open Polynomial
 theorem ax_n (p1 : P1) (p3 : P3) (sg : SiegelLemmaRows) (refl : InversionAlgebraicIndependent) (ext : IntegralHomExtension₂) (h4 : H4) (h6 : H6) (prim : SmallPrimitiveElement₂)
@@ -268,9 +264,7 @@ theorem ax_n (p1 : P1) (p3 : P3) (sg : SiegelLemmaRows) (refl : InversionAlgebra
   obtain ⟨-, g', rfl⟩ := (hs r).1 (Multiset.mem_add.2 (.inr hr))
   exact sub_mem ((O.valuation_le_one_iff _).1 (vO _ _ su.1)) ((O.valuation_le_one_iff _).1 (vO (g' * g ι) _ su.1))
 end SiegelZilberPink.ScaleAuxiliaryFunction
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.OneClassEstimate
 open NumberField
 theorem effectiveAuxiliaryPrime_holds : EffectiveAuxiliaryPrime := by
@@ -304,9 +298,7 @@ theorem effectiveAuxiliaryPrime_holds : EffectiveAuxiliaryPrime := by
     exact Nat.mul_le_mul_right _ (Nat.pow_le_pow_left Y2 5)
   nlinarith
 end SiegelZilberPink.SiegelHeightBound.OneClassEstimate
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.I
 open MvPolynomial
 open SiegelZilberPink.ScaleAuxiliaryFunction
@@ -397,9 +389,7 @@ theorem effectiveThetaRelationBound_of_effectiveRelationBound (r : EffectiveRela
     · simpa using K ((x (I.ρ c)).mul (x (I.ρ' c))) PS.one (by omega) (by omega) (by norm_num)
         (by simpa using (h4 c hc).2)
 end SiegelZilberPink.SiegelHeightBound.I
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.HeightFractionEquations
 open SiegelZilberPink.ScaleAuxiliaryFunction MvPolynomial Filter Topology
 theorem effectiveEquationsBound_of (p3 : ScaleAuxiliaryFunction.P3) (h3 : ScaleAuxiliaryFunction.H3) (disc : ScaleAuxiliaryFunction.DiscriminantAsResultant) : EffectiveEquationsBound := by
@@ -540,9 +530,7 @@ theorem effectiveEquationsBound_of (p3 : ScaleAuxiliaryFunction.P3) (h3 : ScaleA
     simp only [jZ_eq_aeval, aeval_X]
     linear_combination (aeval T r * T 0 * aeval T J ^ a₀) * eb - (T 0 * aeval T J ^ a₀) * e4
 end SiegelZilberPink.SiegelHeightBound.HeightFractionEquations
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.I
 open Filter Topology Matrix MvPolynomial
 open SiegelZilberPink.AxSchanuelOnArc SiegelZilberPink.ScaleAuxiliaryFunction
@@ -660,9 +648,7 @@ theorem cov_n (l2 : L2) (a2 : SiegelZilberPink.A2) (j2 : AxSchanuelOnArc.J2) (jg
   exact ⟨J, 𝒮, Γ, ρ, h1, _, h2, rfl, (congrArg sym (db false)).trans ((j2 g).1 τ D.loc.1),
     (congrArg sym (db true)).trans ((j2 g).1 τ' D.loc.2.1), rfl⟩
 end SiegelZilberPink.SiegelHeightBound.I
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.R
 open Matrix Complex Filter Topology
 open SiegelZilberPink.AxSchanuelOnArc (SymmetricCoordinateSpace sym upperTriangleCoords HS Tot Fib IsCov UpperHalfPlaneSet₃ actF actV SiegelComplexStructureOfCoords)
@@ -761,9 +747,7 @@ theorem effectiveArithmeticBound_of_parts (l2 : L2) (p1 : ScaleAuxiliaryFunction
   rw [SiegelComplexStructureOfCoords, show sym (actV γ (prV false p.2.1)) = _ from sym_coord_of_isSymm (ThetaGaloisAction.complexStructure_act_int l2 γ hτ).1.1]
   exact ((hC _ k _ (gd.red.2.1 _ hγ) i1 (i2 _ ho) i j).trans n2).trans (by linarith [Real.add_one_le_exp ((Y + W) ^ e)])
 end SiegelZilberPink.SiegelHeightBound.R
-end
 
-section
 namespace SiegelZilberPink.SiegelHeightBound.R
 open Matrix Complex Filter Topology
 open SiegelZilberPink.AxSchanuelOnArc (SymmetricCoordinateSpace sym upperTriangleCoords HS Tot Fib IsCov UpperHalfPlaneSet₃ actF actV SiegelComplexStructureOfCoords)
@@ -844,9 +828,7 @@ theorem effectiveRelationSystemBound_of_system (H : SiegelNullsSystem) : Effecti
     · exact (p _).mono (by omega) n3
     · exact (p' _).mono (by omega) n3
 end SiegelZilberPink.SiegelHeightBound.R
-end
 
-section
 namespace SiegelZilberPink.MarkingGaloisAction
 open Matrix Complex SiegelZilberPink.P1
 attribute [local instance] LieRing.ofAssociativeRing LieAlgebra.ofAssociativeAlgebra
@@ -935,4 +917,3 @@ theorem deg_n (smk : MarkingOfThetaConjugate) (aut : F.ComplexAutomorphismExtens
   rw [pow_add, pow_add, pow_add, pow_one]
   exact Nat.mul_le_mul (mo.rank.trans (by omega)) (rk.trans (Nat.mul_le_mul b1 (Nat.mul_le_mul b2 b2)))
 end SiegelZilberPink.MarkingGaloisAction
-end

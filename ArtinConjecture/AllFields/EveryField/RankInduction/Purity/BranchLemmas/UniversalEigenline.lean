@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.BranchLemmas.FrameComplexes
 import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.BranchLemmas.ArtinianProjector
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂.Purity₃.BranchLemmas
 open CategoryTheory IsLocalRing Gal
 open Pat (OO ultraLimitHom StageIndex₂)

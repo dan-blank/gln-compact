@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelRetraction.BasisExpansion
 import ArtinConjecture.AllFieldsProofs.Operators.GammaKernelRetraction.WittValuedStatement
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open Filter Topology
 
 namespace ArtinAllFieldsProofs.WittBasisExpansion

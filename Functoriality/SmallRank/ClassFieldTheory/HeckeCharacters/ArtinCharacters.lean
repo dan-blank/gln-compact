@@ -4,7 +4,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.HeckeCharacter
 import Functoriality.SmallRank.GaloisRepresentations.Basics.FrobeniusEigenvalues
 open NumberField IsDedekindDomain Filter Topology
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory

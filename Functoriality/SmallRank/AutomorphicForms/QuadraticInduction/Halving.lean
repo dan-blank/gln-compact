@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.Patching
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.CharacterLPolynomials
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealFunctoriality
 open AutomorphicRepresentationsGL hiding WBC

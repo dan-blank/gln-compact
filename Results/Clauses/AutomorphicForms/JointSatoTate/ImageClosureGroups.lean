@@ -5,7 +5,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.RealExponents
 import Results.Clauses.LFunctions.RankinSelberg.RiemannHypothesis
 import Results.Clauses.LFunctions.Poles.TateCharacter
 
-set_option autoImplicit false
 
 noncomputable section
 

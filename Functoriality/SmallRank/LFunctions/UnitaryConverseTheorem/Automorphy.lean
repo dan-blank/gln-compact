@@ -4,11 +4,8 @@ import Functoriality.SmallRank.LFunctions.ConverseTheorem.MirabolicInvariance
 import Functoriality.SmallRank.LFunctions.ConverseTheorem.ModerateGrowth
 import Functoriality.SmallRank.LFunctions.ConverseTheorem.Automorphy
 section
-section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.Automorphy₂
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.MirabolicAutomorphy
@@ -290,13 +287,9 @@ end
 end SolubleTowers.UnitaryConverse.Automorphy₂
 end
 end
-end
-section
 section
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.Automorphy₂
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.MirabolicAutomorphy
@@ -385,8 +378,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.Automorphy₂
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.MirabolicAutomorphy
@@ -463,13 +454,9 @@ theorem U_zero (H : Ctx L W) {ξ} (hξ : ξ ∈ Pif (LocalWhittakerSpaces D.φ))
 end SolubleTowers.UnitaryConverse.Automorphy₂
 end
 end
-end
-section
 section
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.Automorphy₂
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.MirabolicAutomorphy
@@ -530,8 +517,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.UnitaryConverse.Automorphy₂
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.MirabolicAutomorphy
@@ -639,6 +624,5 @@ theorem _root_.SolubleTowers.UnitaryConverse.tAut : AutomorphyReduction := by
       ← phi_eq_whittakerSeries H hξ _ hg2, ← hΨξ ξ hξ, hcon ξ hξ] at h0
     simpa using h0
 end SolubleTowers.UnitaryConverse.Automorphy₂
-end
 end
 end

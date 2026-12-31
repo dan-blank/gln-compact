@@ -5,7 +5,6 @@ import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.PrimeDegreePlac
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.b6b
@@ -64,7 +63,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.b6b
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct mm2
@@ -132,7 +130,6 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace PolarisedDeformation.b6b
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction AutomorphicTensorProduct mm2

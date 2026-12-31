@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.Letters
 import ArtinConjecture.AllFieldsProofs.EveryField.PolarMeasure.TorusJet
 import ArtinConjecture.AllFieldsProofs.EveryField.PolarMeasure.FiniteDifferences
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.PolarMeasureRelations
 open ArtinAllFields ArtinAllFields.EF.BlockStep₂ ArtinSoluble Iwasawa ArtinAllFields.CyclicPatchedModules

@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Adeles.ThetaSums.MirabolicUnfolding
 import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 import Functoriality.SmallRank.LFunctions.UnitaryConverse.SemilocalStatements
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Matrix
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate

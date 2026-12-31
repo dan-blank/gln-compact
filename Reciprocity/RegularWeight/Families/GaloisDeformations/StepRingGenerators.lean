@@ -305,7 +305,6 @@ theorem dilatedRingExistence_parts (p : ℕ) [Fact p.Prime] (hJ : DepthOneDilati
 
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 
@@ -314,7 +313,6 @@ theorem dilatedRingExistence_of (p : ℕ) [Fact p.Prime] (h1 : DilationExists p)
   dilatedRingExistence_parts p (jDil_of p h1) (jCg_holds p) (jEta_of p h6 h7) (jRho_of p h2) (jTan_of p h5 h9 h8) (jUni_holds p) h3 h4
 
 end PeriodModule
-end
 section
 
 open scoped Matrix
@@ -420,7 +418,6 @@ theorem periodPointLaw_of (p : ℕ) [Fact p.Prime] (hX : PeriodModule.PeriodPoin
 end
 end PeriodModule
 end
-section
 
 namespace PeriodModule
 
@@ -436,7 +433,6 @@ theorem curveThroughDiagonalPoints_of (p : ℕ) [Fact p.Prime] (hCF : CurveFam p
     (fun v i h1 h2 => ⟨(hdgY v i h1 h2).1, (hdgY v i h1 h2).2.1⟩) hdg0 hdg1 hdd hU hηv hK1
 
 end PeriodModule
-end
 section
 
 open IsLocalRing
@@ -718,7 +714,6 @@ theorem xPLimG_of (p : ℕ) [Fact p.Prime] (h : PeriodModule.RefinedLimitFirstBl
 end PeriodModule
 end
 end
-section
 
 namespace PeriodModule
 variable (p : ℕ) [Fact p.Prime]
@@ -733,23 +728,16 @@ theorem stepRingP_holds : StepRingP p :=
 theorem stepRingUAll : StepRingU p := stepRingU_of_stepRingP p (stepRingP_holds p)
 
 end PeriodModule
-end
-section
 
 namespace UnitaryCusps.StepRingEndpoints
 theorem baseYHolds (hB : ∀ (p : ℕ) [Fact p.Prime], ChangeOfWeight.T.BaseOf p) : StepEndsAreBasePoints :=
   ChangeOfWeight.StepRingBasePoints.endsAreBasePoints_holds hB
 end UnitaryCusps.StepRingEndpoints
-end
-section
 
 theorem UnitaryCusps.StepRingEndpoints.genYHolds : UnitaryCusps.StepRingEndpoints.StepUValuesGeneric := ChangeOfWeight.GenericWeightParameters.genY_main
-end
-section
 
 namespace ChangeOfWeight.WeightChangeSteps
 theorem ringOf_holds : T.RingOf :=
   ringOf_of_aux (fun p _ => PeriodModule.stepRingUAll p) UnitaryCusps.StepRingEndpoints.stepDimEqHolds UnitaryCusps.StepRingEndpoints.vdOfHolds
     (UnitaryCusps.StepRingEndpoints.baseYHolds fun p _ => ChangeOfWeight.baseOfHolds p) UnitaryCusps.StepRingEndpoints.genYHolds
 end ChangeOfWeight.WeightChangeSteps
-end

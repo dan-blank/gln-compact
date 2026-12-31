@@ -23,7 +23,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateLaw.BlockMatrixClosure
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.MixedTraces
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.MixedAssembly
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.SatoTateMaximalCompact
 

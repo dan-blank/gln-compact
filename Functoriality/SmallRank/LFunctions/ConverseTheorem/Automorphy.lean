@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.AdditiveCharacter
 section
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.MirabolicAutomorphy
 open UnitaryConverseTheorem.Cp
@@ -130,8 +128,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.MirabolicAutomorphy
 open UnitaryConverseTheorem.Cp
@@ -224,8 +220,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.MirabolicAutomorphy
 open UnitaryConverseTheorem.Cp

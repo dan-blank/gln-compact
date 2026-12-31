@@ -29,7 +29,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Filter
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.NebentypusCharacter
 open Se

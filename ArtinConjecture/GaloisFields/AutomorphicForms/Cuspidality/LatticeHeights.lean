@@ -8,9 +8,6 @@ open LocallySymmetricDeRham (ParabolicData Cusps latticeImage)
 open AutomorphicCohomology (GfN eN KfN gray)
 open ArtinGalois.ArchimedeanStandardDatum (A0 LatticeDatumChoices₃ GiN SymmetricSpaceGL₂ eH)
 open scoped ArtinGalois.ArchimedeanStandardDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinGaloisProofs.CuspConditionTotallyComplex
 attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI
@@ -66,7 +63,6 @@ theorem gam_cases {γ : GiN E n × GfN E n} (hγ : γ ∈ latticeImage d.g) : �
 theorem gE_mem (η : GL (Fin (n + 1)) E) (m : ℤ) : eH E n (gE η m) ∈ latticeImage d.g :=
   Subgroup.mem_map.2 ⟨gE η m, Soft.mem_Gam.2 ⟨(η, m), rfl⟩, rfl⟩
 end lat
-section ht
 open TwistedTraceFormula.C.MinorNorms in
 theorem deg_cont {N : ℕ} (h1 : DegreeInvariance) (W : Submodule E (Fin N → E)) : Continuous fun x : AdelicGeneralLinear E N => deg x W := by
   rw [continuous_iff_continuousAt]
@@ -184,5 +180,4 @@ theorem ht_meas [LG (GiN E n)] (h1 : DegreeInvariance) (j : Fin n) (y : GfN E n)
   refine Measurable.sub (Measurable.iInf fun U => ?_) (Measurable.iSup fun U => ?_)
   · exact (((cU _).sub (cU _)).div_const _).measurable
   · exact (((cU _).sub (cU _)).div_const _).measurable
-end ht
 end ArtinGaloisProofs.CuspConditionTotallyComplex

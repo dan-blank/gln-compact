@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkNormalDiscreteValuation
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
-set_option autoImplicit false
 universe u
 open CategoryTheory AlgebraicGeometry Topology
 
@@ -123,10 +121,8 @@ theorem solution
     (((Ring.krullDimLE_one_iff.mp inferInstance) P hPp).resolve_left hnotmin)
 end S_AlgebraicGeometry_Smooth_isDiscreteValuationRing_stalk_of_forall_specializes
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

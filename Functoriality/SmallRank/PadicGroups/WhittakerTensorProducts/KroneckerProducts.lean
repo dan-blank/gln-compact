@@ -9,8 +9,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.FixedUniformiser
 section
 open Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Cl
 open LocalFactorsTheory
@@ -214,8 +212,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Cl
 open LocalFactorsTheory
@@ -372,7 +368,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.BlockParabolicSections
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac
@@ -431,7 +426,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift.BlockParabolicSections
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Jac
@@ -576,8 +570,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open AdelicSymplecticBasics (Pl Fv)
@@ -673,8 +665,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open AdelicSymplecticBasics (Pl Fv)
@@ -760,8 +750,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open AdelicSymplecticBasics (Pl Fv)
@@ -891,8 +879,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Cl
 open AdelicSymplecticBasics (Pl Fv)
@@ -985,8 +971,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Cl
 open AdelicSymplecticBasics (Pl Fv)
@@ -1073,8 +1057,6 @@ end
 end
 section
 open NumberField Filter Topology Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open SymplecticTransfer SymplecticTransfer.LB SymplecticTransfer.LA AdelicSymplecticBasics LocalHarmonicAnalysis.Jac LocalFactorsTheory
@@ -1166,8 +1148,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open AdelicSymplecticBasics (Pl Fv)
@@ -1262,8 +1242,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open AdelicSymplecticBasics (Pl Fv)
@@ -1348,8 +1326,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open AdelicSymplecticBasics (Pl Fv)
@@ -1425,8 +1401,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv)

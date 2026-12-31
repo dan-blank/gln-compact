@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.Rigidity.PointExistence
 import ArtinConjecture.GaloisFields.PadicHodgeTheory.Slopes.PowersInOpenSubgroup
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 
 open scoped Classical NumberField Polynomial
 open Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.Data ArtinGalois.B8 ArtinGalois.BImp ArtinGalois.BNodes

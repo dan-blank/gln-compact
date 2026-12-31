@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi.PadicDiscs
 import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi.Equations
 import AnabelianGeometry.TeichmullerForms.Moduli.Specialization
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

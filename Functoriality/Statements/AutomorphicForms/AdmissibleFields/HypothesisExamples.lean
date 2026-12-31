@@ -1,15 +1,12 @@
 import Functoriality.Statements.AutomorphicForms.AdmissibleFields.TotallyRealComposita
 import Functoriality.SmallRank.Statements.SolubleTransfers.TotallyRealExtension
-section
 namespace AdmissibleField
 theorem checkFields : CheckFields := SolubleGaloisTower.checkFields
 theorem checkKernel : CheckKernel := SolubleGaloisTower.checkKernel
 theorem checkMore : SolubleConjugationFieldExamples := SolubleGaloisTower.checkMore
 end AdmissibleField
-end
 section
 open NumberField RamanujanSelberg SolubleTowers
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField
 namespace AdmissibleHypotheses

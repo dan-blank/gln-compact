@@ -11,8 +11,6 @@ public import AbcConjecture.Preliminaries.Tensor.SpectralPoints.RandomExtension
 @[expose] public section
 namespace TensorPlane
 open Finset SpectralPoints Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 variable {K V J X Y : Type} [Field K] [Fintype V] [DecidableEq V] [Inhabited V] [Fintype J] [DecidableEq J]
   [Fintype X] [Fintype Y] {φ : BundledTensor K V → ℝ}

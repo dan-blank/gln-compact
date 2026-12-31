@@ -42,7 +42,6 @@ theorem pq_pq_eq_self [FiniteDimensional ℂ_[p] (ContinuousTwistedCocycles ψ)]
   exact mem_of_bilinear_double_annihilator (β.domRestrict₁₂ (ContinuousTwistedCocycles (invCharacter ψ)) (ContinuousTwistedCocycles ψ)) (W.comap (ContinuousTwistedCocycles ψ).subtype) (fun r o => b (n.le ((mem_pq_iff_bilinear_eq_zero pr le_rfl _).2 ⟨r.2, fun s k => o ⟨s, k⟩⟩))) (t := ⟨t, k⟩) fun s m => l _ ((w _).2 ⟨s.2, fun r o => m ⟨r, mz o⟩ o⟩)
 end
 attribute [local irreducible] invCharacter vl uc bq CocycleSectionsAlongFamily sc ContinuousTwistedCocycles TwistedCoboundaries pq HoldsOffThinSubset BoundedCharacterFunctions
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option synthInstance.maxHeartbeats 200000 in
 set_option maxHeartbeats 3200000 in

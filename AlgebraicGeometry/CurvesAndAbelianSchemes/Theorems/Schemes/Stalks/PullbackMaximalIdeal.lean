@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_maximalIdeal_stalk_pullback_le_of_sections_of_isAffine
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
@@ -239,10 +237,8 @@ theorem solution
     exact hle ht2
 end S_AlgebraicGeometry_maximalIdeal_stalk_pullback_le_of_sections_of_isAffine
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 
@@ -256,10 +252,8 @@ theorem AlgebraicGeometry.maximalIdeal_stalk_pullback_le_of_sections_of_isAffine
       (maximalIdeal _).map ((pullback.fst pY pZ).stalkMap w).hom ⊔
         (maximalIdeal _).map ((pullback.snd pY pZ).stalkMap w).hom := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_maximalIdeal_stalk_pullback_le_of_sections_of_isAffine.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_maximalIdeal_stalk_pullback_le_of_sections
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 
@@ -382,10 +376,8 @@ theorem solution
 
 end S_AlgebraicGeometry_maximalIdeal_stalk_pullback_le_of_sections
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
 

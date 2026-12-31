@@ -5,7 +5,6 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.ReducedOfEtale
 import Functoriality.SmallRank.PadicGroups.SupercuspidalCongruences.FourierInversion
-section
 namespace EichlerShimuraIwahori.LinearFormNonZeroDivisor
 open Polynomial
 variable {A : Type} [CommRing A]
@@ -46,10 +45,8 @@ theorem content {T : Type} [Fintype T] {b : ℕ} {x u : A} (hx : IsIdempotentEle
   have x2 : x * x = x := hx
   exact ⟨x * p, by linear_combination (-x) * hpq - q * x2⟩
 end EichlerShimuraIwahori.LinearFormNonZeroDivisor
-end
 section
 open TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori.IntegralClosureLocalization
 
@@ -219,7 +216,6 @@ end
 end
 section
 open TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori.SpreadingDescent
 open EichlerShimuraIwahori.IntegralClosureLocalization
@@ -305,7 +301,6 @@ end
 end
 section
 open TensorProduct
-set_option linter.style.haveILetI false
 noncomputable section
 namespace EichlerShimuraIwahori.ReducedFibreVanishing
 open EichlerShimuraIwahori.IntegralClosureLocalization
@@ -355,7 +350,6 @@ theorem vanish [Algebra.FiniteType O R] {Ω : Type} [Field Ω] [IsAlgClosed Ω] 
 end EichlerShimuraIwahori.ReducedFibreVanishing
 end
 end
-section
 noncomputable section
 namespace EichlerShimuraIwahori.SectionAnnihilatorFactor
 variable {A : Type} [CommRing A]
@@ -448,11 +442,9 @@ theorem drop {ι : Type} [Fintype ι] (e : ι → A) (he : CompleteOrthogonalIde
       ← Finset.sum_subtype (Finset.univ.filter fun i => e i ≠ 0) (fun i => by simp) e, Finset.sum_filter_ne_zero]
 end EichlerShimuraIwahori.SectionAnnihilatorFactor
 end
-end
 section
 open scoped Matrix Classical Topology
 open AutomorphyLiftingStatement UnitarySimilitudeShimura.Cl UnitaryTraceFormula.SmallMatrixCongruences Crystallinity.HeckeEigenvalueField₂
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.TwistedTranslationSum
 variable {l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {G Γ κ κ' : Type} [Group G] [Group Γ] [Fintype κ] [DecidableEq κ]

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.DyadicTree
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts.GraphClasses

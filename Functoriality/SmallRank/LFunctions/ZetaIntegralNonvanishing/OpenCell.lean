@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 open Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E5
 open AdelicSymplecticBasics

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.Defs
 import AnabelianGeometry.ReciprocityLaw.GoodPlaces.Defs
 import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw

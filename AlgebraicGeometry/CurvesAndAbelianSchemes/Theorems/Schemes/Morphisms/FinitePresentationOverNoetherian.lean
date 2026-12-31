@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian
 
 set_option maxHeartbeats 1600000
@@ -19,7 +18,6 @@ theorem solution
   infer_instance
 end S_AlgebraicGeometry_locallyOfFinitePresentation_of_comp_eq_of_isLocallyNoetherian
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry CategoryTheory

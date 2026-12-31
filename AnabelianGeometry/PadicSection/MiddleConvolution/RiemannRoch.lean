@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.Hurwitz.CanonicalDivisors
 import AnabelianGeometry.PadicSection.Basic.Genus
 import AnabelianGeometry.PadicSection.Covers.Canonical
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution

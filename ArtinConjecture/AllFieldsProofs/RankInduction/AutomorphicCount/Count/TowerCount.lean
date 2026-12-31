@@ -13,7 +13,6 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.NonemptyTowe
 import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
 import Functoriality.SmallRank.Assembly.UnitaryBaseChange.DefiniteUnitaryGroups
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy
 

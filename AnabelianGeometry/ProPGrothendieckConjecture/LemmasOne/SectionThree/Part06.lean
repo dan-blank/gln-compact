@@ -62,7 +62,6 @@ theorem norm_multipleLevelParameter_unit (e : E.toSv.Z) (n : ℕ) (hn : 0 < n) (
   refine norm_levelParameter_smul_eq E e _ n (Padic.norm_natCast_eq_one_iff.2 ?_)
   exact ((Nat.coprime_pow_right_iff hn _ _).1 (ZMod.val_coe_unit_coprime u)).symm
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -126,7 +125,6 @@ theorem norm_galois_eigenvalue_eq_one (e : E.toSv.Z) (he : e ≠ 0) {σ : Au l} 
     rw [e1] at h1
     exact absurd (h1.trans ((hG m _ hm.le).2 le_rfl)) (not_le.2 hlt)
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem no_galois_stable_line (e : E.toSv.Z) (he : e ≠ 0) (h0 : E.toSv.at e 0 = 0) (hs : ∀ σ, IsIsometryFixingField k σ → ∃ c : ℚ_[l], E.V.g σ e = c • e) : False := by
   have hp : l.Prime := Fact.out

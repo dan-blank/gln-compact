@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.NumberFields.Globalization.SimpleExtensions
 import ArtinConjecture.GaloisFields.GaloisRepresentations.InducedTrace.Main
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField Polynomial
 open scoped IntermediateField
 noncomputable section

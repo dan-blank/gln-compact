@@ -3,7 +3,6 @@ set_option autoImplicit false
 open NumberField Matrix MeasureTheory Complex Filter
 open scoped Classical ContDiff ComplexOrder Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinGaloisProofs.FiberIntegralSmoothness
 open ArtinGalois.Z ArtinGalois.ConeSegmentHomotopy ArtinGaloisProofs.ThetaIntegralHolomorphy
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N) {m : ℕ}

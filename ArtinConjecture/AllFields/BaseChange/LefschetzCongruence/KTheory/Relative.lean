@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.KTheory.PuppeSequence
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.KTheory.MilnorSquares
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.ComplexKTheory.KTheoryExactness
 open Function Set unitInterval
 

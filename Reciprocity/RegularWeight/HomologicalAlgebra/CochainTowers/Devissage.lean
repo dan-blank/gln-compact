@@ -8,7 +8,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DevissageFirstClause
@@ -50,7 +49,6 @@ section
 
 open ChangeOfWeight CategoryTheory MvPolynomial
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedCochainAdditiveMaps
@@ -139,7 +137,6 @@ section
 open ChangeOfWeight Filter CategoryTheory MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TowerIsoLift
@@ -196,9 +193,7 @@ end TowerIsoLift
 end Classicality
 end
 end
-section
 
-set_option linter.unusedVariables false
 namespace Classicality
 namespace BaseChangeOfTowerIso
 theorem baseCh_of_baseChangeTowerIso (h : CoeffBaseChangeDefs.BaseChangeTowerIso) : T.BaseCh := baseCh_red h UltraproductTowerIso.twIsoK
@@ -206,12 +201,10 @@ end BaseChangeOfTowerIso
 theorem baseChange_of_levelwise_maps (h : LevelwiseBaseChange.BaseChangeLevelwiseMaps) : T.BaseCh := BaseChangeOfTowerIso.baseCh_of_baseChangeTowerIso (LevelwiseBaseChange.asm TowerIsoLift.twLift h)
 end Classicality
 
-end
 section
 
 open ChangeOfWeight ChangeOfWeight.CochainCone Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace KoszulNakayamaNullhomotopy
@@ -338,7 +331,6 @@ open ChangeOfWeight CategoryTheory MvPolynomial
 open NormFunctor (diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CochainQuotientFactorization
@@ -434,7 +426,6 @@ open ChangeOfWeight Filter CategoryTheory MvPolynomial
 open NormFunctor (diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 theorem kosNak_holds : T.KoszulNakayama := KoszulNakayamaNullhomotopy.kosNak

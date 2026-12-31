@@ -2,13 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.Tangen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension.TangentOfPairUnique
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeTangentPoints.FactorThroughOpen
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeTangentPoints.TranslationNaturality
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_IsTangentOfPair_exists_comp_map_fst_eq_and_isTangentOfPair_comp_map_add
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option synthInstance.maxHeartbeats 400000
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
 
@@ -191,7 +186,6 @@ theorem thickeningMap_sigma (f : W' →ₗ[ResidueField T'] W) (m : (ResidueFiel
 
 end Tensor
 
-section Double
 
 theorem lTensor_fst_mix (m₁ m₂ : (ResidueField T' ⊗[T'] C) ⊗[ResidueField T'] V) :
     LinearMap.lTensor (ResidueField T' ⊗[T'] C) (LinearMap.fst (ResidueField T') V V)
@@ -259,7 +253,6 @@ theorem thickeningMap_add_eq_fst_add_snd_sub (e : thickening T' (V × V) C) :
     simp only [map_add, hx, hy]
     abel
 
-end Double
 
 end PTSumAux
 
@@ -530,11 +523,9 @@ theorem solution
 end
 end S_AlgebraicGeometry_SmallExtension_IsTangentOfPair_exists_comp_map_fst_eq_and_isTangentOfPair_comp_map_add
 end FermatProofs
-end
 section
 attribute [-simp] AlgebraicGeometry.SmallExtension.tensorToDualHom_tmul
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
 
@@ -563,10 +554,8 @@ theorem AlgebraicGeometry.SmallExtension.IsTangentOfPair.exists_comp_map_fst_eq_
         (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id (ResidueField T') (ResidueField T' ⊗[T'] C))
           (TrivSqZeroExt.map (LinearMap.fst (ResidueField T') V V + LinearMap.snd (ResidueField T') V V))).toRingHom) ≫ W) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmallExtension_IsTangentOfPair_exists_comp_map_fst_eq_and_isTangentOfPair_comp_map_add.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_tangentCoords_comp_map_add_eq_add
 
-set_option autoImplicit false
 
 open TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
 
@@ -620,10 +609,8 @@ theorem solution
   rw [TrivSqZeroExtTangentPartMap.vPart_map', TrivSqZeroExtTangentPartMap.vPart_map', TrivSqZeroExtTangentPartMap.vPart_map', LinearMap.add_comp, TensorProduct.map_add_right, LinearMap.add_apply, map_add]
 end S_AlgebraicGeometry_SmallExtension_tangentCoords_comp_map_add_eq_add
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
 
@@ -641,11 +628,8 @@ theorem AlgebraicGeometry.SmallExtension.tangentCoords_comp_map_add_eq_add
       tangentCoords T' V C ((Algebra.TensorProduct.map (AlgHom.id (ResidueField T') (ResidueField T' ⊗[T'] C))
         (TrivSqZeroExt.map (LinearMap.snd (ResidueField T') V V))).toRingHom.comp ψ) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_SmallExtension_tangentCoords_comp_map_add_eq_add.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add.AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension FermatProofs.S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add.AlgebraicGeometry.SmallExtension NeronModelInfra GoodReductionJacobian"
 
@@ -811,10 +795,8 @@ theorem solution
   exact tangentCoords_comp_map_add_eq_add V C (chartRingHom (V × V) C Ue T₁)
 end S_AlgebraicGeometry_SmallExtension_isTangentCoordsOfPairAt_add
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension
   NeronModelInfra GoodReductionJacobian

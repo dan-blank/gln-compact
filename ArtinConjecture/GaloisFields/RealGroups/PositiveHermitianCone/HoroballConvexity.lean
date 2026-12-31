@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.SymmetricSpaces.HermitianMatrixCells
 import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.GeneralLinearGeometry
 open Matrix Topology NumberField
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 set_option autoImplicit false
 noncomputable section
 namespace ArtinGaloisProofs.t6_conv

@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Kobayashi.TateAlgebra
 import AnabelianGeometry.TeichmullerForms.Rigidity.Frames
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Kobayashi.Padic

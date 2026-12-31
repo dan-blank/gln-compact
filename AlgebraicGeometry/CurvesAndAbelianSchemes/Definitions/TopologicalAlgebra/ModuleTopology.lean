@@ -32,7 +32,6 @@ instance Pi.instTopologicalModule {ι : Type*} (R : Type*) [Ring R] [Topological
 
 end IsTopologicalModuleDep
 
-section
 
 class IsBiscalar (R S : Type*) {A B : Type*} [Semiring R] [Semiring S] [AddCommMonoid A]
     [AddCommMonoid B] [Module R A] [Module R B] [Module S A] [Module S B] (f : A → B) where
@@ -70,9 +69,7 @@ def AlgEquiv.changeScalars (f : A ≃ₐ[S] B) [IsBiscalar S S' f.toAlgHom] :
 
 end algebra
 
-end
 
-section
 
 theorem ModuleTopology.isModuleTopology (R : Type*) [TopologicalSpace R] (S : Type*) [Add S]
     [SMul R S] : @IsModuleTopology R _ S _ _ (moduleTopology R S) where
@@ -250,4 +247,3 @@ theorem t2Space' {K V : Type*} [Field K] [AddCommGroup V] [Module K V]
 
 end IsModuleTopology
 
-end

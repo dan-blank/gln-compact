@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Members.Parts
 import AnabelianGeometry.ProPReciprocityLaw.Count.Members.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Levels
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Members
 open Filter Motives

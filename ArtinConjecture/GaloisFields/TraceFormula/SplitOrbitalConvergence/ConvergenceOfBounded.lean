@@ -8,8 +8,6 @@ open scoped Classical ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitOrbitalConvergence
 open ArtinGalois.EllipticWhittakerLocal ArtinGaloisProofs.EntryBoundsBallVolumes
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k]
   {G : Glob F k} (Q : QS G)

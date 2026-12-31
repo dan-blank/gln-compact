@@ -2,7 +2,6 @@ import Results.AllFields.AbelianVarieties.Steps
 import Results.AllFields.AbelianVarieties.SatakeTransport
 import Results.Clauses.AbelianVarieties.AbstractNumberField.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter

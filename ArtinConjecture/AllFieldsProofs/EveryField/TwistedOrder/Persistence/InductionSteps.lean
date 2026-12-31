@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.Persistence.Euler
 import ArtinConjecture.AllFields.BaseChange.FormalExpansion.Expansion
 import ArtinConjecture.AllFields.EveryField.Analysis.MatrixCoefficients.TwoVariables.Purity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionTameTwist

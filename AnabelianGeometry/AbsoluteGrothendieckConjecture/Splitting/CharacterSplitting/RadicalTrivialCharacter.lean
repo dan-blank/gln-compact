@@ -12,7 +12,6 @@ variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [Compa
   [TotallyDisconnectedSpace F] {W N : Subgroup F} {g h : ℕ} {s : ProPSurfaceGroupDuality.Gen g 0 → W} {ab : F → Fin h → ℤ_[p]}
   {ψ : W →* (padicIntMvPowerSeries p h)ˣ} {M : Subgroup F} {k : ℕ} {Ξ : Set (Fin h → ℂ_[p])}
 open AbsoluteGrothendieck.WeightTowerSplitting.ChainComplexLemmas AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂
-set_option linter.unusedSectionVars false
 
 theorem annihilates_iff_mem_radical_at_trivial_character (hH : sh_H W N g h s ab ψ) (x : Fin (al p s ab ψ N).R → ℂ_[p]) :
     ((∀ z ∈ (al p s ab ψ N).SpanOfValuesAt 1, x ⬝ᵥ z = 0) ∧ ∀ z ∈ (al p s ab ψ N).orthogonalComplementAt 1, x ⬝ᵥ z = 0) ↔

@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Transport.FreeAction.TwistedBaseC
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand Grand.Variety Set Function
 

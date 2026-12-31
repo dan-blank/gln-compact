@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankOne.LaplaceSumSmithForm.ShuffleSum
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LaplaceSumSmithForm
 open ArtinAllFieldsProofs.RankOneLaplace

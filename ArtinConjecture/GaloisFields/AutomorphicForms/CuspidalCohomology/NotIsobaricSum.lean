@@ -5,7 +5,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 800000
 open scoped Classical
 open NumberField Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.c1
 open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems ArtinGalois.Aut

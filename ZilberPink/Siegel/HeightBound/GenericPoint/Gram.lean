@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.HeightBound.GeometricStatements
 
-set_option autoImplicit false
 
 open Matrix
 

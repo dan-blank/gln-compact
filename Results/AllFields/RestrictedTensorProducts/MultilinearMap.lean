@@ -1,6 +1,5 @@
 import Results.AllFields.RestrictedTensorProducts.Steps
 
-set_option autoImplicit false
 
 open Filter Module Function
 open scoped Classical

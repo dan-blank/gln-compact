@@ -17,7 +17,6 @@ def ReductionDatumOfSetEq {E : Type} [Field E] {O : ValuationSubring E} {F : Typ
   fin := h ▸ R.fin
   inj := fun P hP Q hQ W h1 h2 => R.inj P (h ▸ hP) Q (h ▸ hQ) W h1 h2
 
-set_option linter.unusedVariables false in
 theorem towerLiftConclusion_of_kummer_reduction (hD : UnramifiedLTowerHasGoodReduction) (E : Type) [Field E] (O : ValuationSubring E)
     (F : Type) [Field F] [Algebra E F] (Fb : Type) [Field Fb]
     [Algebra (IsLocalRing.ResidueField O) Fb] (S : Set (HPlace E F)) (l : ℕ) (hE : IsClosedEquicharRankOneValuedField E O)

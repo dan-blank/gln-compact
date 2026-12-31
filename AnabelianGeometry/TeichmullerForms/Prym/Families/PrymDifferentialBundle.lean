@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Projector
 import AnabelianGeometry.TeichmullerForms.Moduli.CoverBasic
 import AnabelianGeometry.TeichmullerForms.Moduli.SeriesBasic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.Families

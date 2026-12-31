@@ -8,8 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuaternionToUnitary.UnitaryDatum
 section
 open scoped NumberField
 open NumberField Module
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace HilbertGaloisRepresentation.LinearlyDisjointNorms
 section gen
@@ -30,7 +28,6 @@ theorem norm_algebraMap_eq_of_quadratic_not_le (A B : IntermediateField F E) (hA
   refine IntermediateField.LinearDisjoint.norm_algebraMap (IntermediateField.LinearDisjoint.of_finrank_sup ?_) t x
   rw [t, IntermediateField.finrank_top', hA, ← Module.finrank_mul_finrank F B E, hB, mul_comm]
 end gen
-section sq2
 section sq
 variable {F K F' K' : Type} [Field F] [Field K] [Field F'] [Field K'] [Algebra F K] [Algebra F F'] [Algebra K K']
   [Algebra F' K'] [Algebra F K'] [IsScalarTower F K K'] [IsScalarTower F F' K'] [FiniteDimensional F K']
@@ -65,7 +62,6 @@ end sq
 theorem adeleMap_algebraMap₅ {E K : Type} [Field E] [NumberField E] [Field K] [NumberField K] [Algebra E K] (a : E) :
     UnitaryTraceComparison.CMClassFieldTheory.FiniteAdeleInclusion₃ E K (algebraMap E (AutomorphicRepresentationsGL.FiniteAdeles₄ E) a) = algebraMap K (AutomorphicRepresentationsGL.FiniteAdeles₄ K) (algebraMap E K a) :=
   AutomorphicRepresentationsGL.ext_ev fun u => (UnitaryTraceComparison.CMClassFieldTheory.ex_algebraMap_fu u).2 a
-end sq2
 end HilbertGaloisRepresentation.LinearlyDisjointNorms
 namespace HilbertGaloisRepresentation.A
 open CharactersWithLocalConditions
@@ -112,8 +108,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke Cusp IsLocalCentralCharacter localIdeleEmbedding₂)
 open CharactersWithLocalConditions
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace HilbertGaloisRepresentation.LinearlyDisjointNorms
 section
@@ -197,8 +191,6 @@ open scoped NumberField Classical
 open NumberField Matrix Filter
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace HilbertGaloisRepresentation.LinearlyDisjointNorms
 theorem ideleNorm_one_finite {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] (u : (FiniteAdeles₄ L)ˣ) :

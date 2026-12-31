@@ -10,8 +10,6 @@ open scoped Pointwise
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat OddFormMatrix mG tA LocalCocharacter doubleCosetVolume)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 theorem card_vol {H C : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H]
@@ -112,8 +110,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat OddFormMatrix mG tA LocalCocharacter)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -204,8 +200,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat OddFormMatrix mG tA LocalCocharacter)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -288,8 +282,6 @@ open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat OddFormMatrix mG tA LocalCocharacter)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -397,8 +389,6 @@ open NumberField Matrix Topology
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat OddFormMatrix mG tA LocalCocharacter)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -529,8 +519,6 @@ open NumberField Matrix Topology
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat OddFormMatrix mG tA LocalCocharacter)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -630,8 +618,6 @@ open NumberField Matrix Topology
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat OddFormMatrix mG tA LocalCocharacter)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {v : V E}
@@ -833,8 +819,6 @@ open NumberField Matrix Filter Topology
 open UnitaryLift (V Split LocalOddUnitary chosenPlaceAbove₂ uEig mat LocalCocharacter mG tA anisotropicDiagonalElement OddUnitaryBorelRadical SemilocalCompletion)
 open AutomorphicComparison (Rp)
 open SymplecticTransfer (IsRightInvariantSpace rt FSmooth)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriExponentSpaces
 
@@ -934,8 +918,6 @@ open NumberField Matrix Filter Topology
 open UnitaryLift (V Split LocalOddUnitary chosenPlaceAbove₂ uEig mat LocalCocharacter mG tA anisotropicDiagonalElement OddUnitaryBorelRadical SemilocalCompletion)
 open AutomorphicComparison (Rp)
 open SymplecticTransfer (IsRightInvariantSpace rt FSmooth)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriExponentSpaces
 
@@ -1009,8 +991,6 @@ open NumberField Matrix Filter Topology
 open UnitaryLift (V Split LocalOddUnitary chosenPlaceAbove₂ uEig mat LocalCocharacter mG tA anisotropicDiagonalElement OddUnitaryBorelRadical SemilocalCompletion)
 open AutomorphicComparison (Rp)
 open SymplecticTransfer (IsRightInvariantSpace rt FSmooth)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriExponentSpaces
 
@@ -1071,8 +1051,6 @@ open NumberField Matrix Filter Topology
 open UnitaryLift (V Split LocalOddUnitary chosenPlaceAbove₂ uEig mat LocalCocharacter mG tA anisotropicDiagonalElement OddUnitaryBorelRadical SemilocalCompletion)
 open AutomorphicComparison (Rp)
 open SymplecticTransfer (IsRightInvariantSpace rt FSmooth)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriExponentSpaces
 
@@ -1209,8 +1187,6 @@ open NumberField Matrix Filter Topology
 open UnitaryLift (V Split LocalOddUnitary chosenPlaceAbove₂ uEig mat LocalCocharacter mG tA anisotropicDiagonalElement OddUnitaryBorelRadical SemilocalCompletion)
 open AutomorphicComparison (Rp)
 open SymplecticTransfer (IsRightInvariantSpace rt FSmooth)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriExponentSpaces
 
@@ -1291,8 +1267,6 @@ open NumberField Matrix Filter Topology
 open UnitaryLift (V Split LocalOddUnitary chosenPlaceAbove₂ uEig mat LocalCocharacter mG tA anisotropicDiagonalElement OddUnitaryBorelRadical SemilocalCompletion)
 open AutomorphicComparison (Rp)
 open SymplecticTransfer (IsRightInvariantSpace rt FSmooth)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriExponentSpaces
 
@@ -1378,8 +1352,6 @@ open NumberField Matrix Filter Topology
 open UnitaryLift (V Split LocalOddUnitary chosenPlaceAbove₂ uEig mat LocalCocharacter mG tA anisotropicDiagonalElement OddUnitaryBorelRadical SemilocalCompletion)
 open AutomorphicComparison (Rp)
 open SymplecticTransfer (IsRightInvariantSpace rt FSmooth)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriExponentSpaces
 
@@ -1493,8 +1465,6 @@ open NumberField Matrix Filter Topology
 open UnitaryLift (V Split LocalOddUnitary chosenPlaceAbove₂ uEig mat LocalCocharacter mG tA anisotropicDiagonalElement OddUnitaryBorelRadical SemilocalCompletion)
 open AutomorphicComparison (Rp)
 open SymplecticTransfer (IsRightInvariantSpace rt FSmooth)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.IwahoriExponentSpaces
 

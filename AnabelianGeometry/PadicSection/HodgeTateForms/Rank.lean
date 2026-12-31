@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.HodgeTateForms.Disc
 import AnabelianGeometry.PadicSection.HodgeTateForms.Kummer
 import AnabelianGeometry.PadicSection.HodgeTateForms.Unramified
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Forms

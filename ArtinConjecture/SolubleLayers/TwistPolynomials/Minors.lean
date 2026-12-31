@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.TwistPolynomials.Minors.Loewy
 import ArtinConjecture.SolubleLayers.GaussianForms.IntegralGauge
 namespace ArtinSoluble.G
 open Matrix Charts
-set_option linter.unusedSectionVars false
 variable {σ σ' ι κ R R' R'' K K' : Type} [CommRing R] [CommRing R'] [CommRing R''] [Field K] [Field K']
 variable [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ]
 

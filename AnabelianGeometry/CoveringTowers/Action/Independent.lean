@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Action.Basic
 import AnabelianGeometry.CoveringTowers.Surface.InfiniteIndex
 
-set_option autoImplicit false
 
 noncomputable section
 

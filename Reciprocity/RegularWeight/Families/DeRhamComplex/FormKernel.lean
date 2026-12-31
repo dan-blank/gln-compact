@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.Families.DeRhamComplex.SplitJacobian
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.FormKernelRepresentation
@@ -67,8 +66,6 @@ end
 
 end PhiModuleTheory.O.FormKernelRepresentation
 end
-end
-section
 
 namespace PhiModuleTheory.O
 open ChangeOfWeight ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D
@@ -92,4 +89,3 @@ theorem reprD : PartialFormKernelRepresents := by
   exact FormKernelRepresentation.partialFormKernel_represents h k γ.2 p j b b'
 
 end PhiModuleTheory.O
-end

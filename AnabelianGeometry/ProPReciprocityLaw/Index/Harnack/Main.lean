@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Harnack.Plane
 import AnabelianGeometry.ProPReciprocityLaw.Index.Harnack.Thick
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index

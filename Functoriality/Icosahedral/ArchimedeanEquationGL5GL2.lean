@@ -5,8 +5,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryExponents.Statements
 import Functoriality.SmallRank.Statements.CuspForms.Defs
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IcosahedralArtin.Cv
 open AutomorphicRepresentationsGL hiding WBC

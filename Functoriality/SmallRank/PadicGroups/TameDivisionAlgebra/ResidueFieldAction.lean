@@ -63,7 +63,6 @@ variable {k D : Type} [NontriviallyNormedField k] [IsUltrametricDist k] [ProperS
   [NormedDivisionRing D] [IsUltrametricDist D] [NormedAlgebra k D] [FiniteDimensional k D]
   {F κ : Type} [Field F] [Field κ] [Algebra F κ] [Fintype F] [Fintype κ] (r : Res k F) (ρ : Res D κ)
   (hρ : ∀ a, ρ.red (inc D a) = algebraMap F κ (r.red a))
-set_option linter.unusedSectionVars false
 
 include hρ in
 theorem leib (θ : closedUnitBallSubring₉ D) (y : D) (z : Dˣ) (hT : ρ.red (cjD z θ) = ρ.red θ)

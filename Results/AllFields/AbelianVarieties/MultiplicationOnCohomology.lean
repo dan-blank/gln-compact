@@ -4,7 +4,6 @@ import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.ModuleBaseChange
 import Results.Clauses.AbelianVarieties.GroupSchemes.GroupLaws
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.LineBundles.JacobianExistenceOfFiniteBySections
 
-set_option autoImplicit false
 
 open CategoryTheory Limits AlgebraicGeometry MonObj MonoidalCategory CartesianMonoidalCategory EtaleCohomologyTheory
 

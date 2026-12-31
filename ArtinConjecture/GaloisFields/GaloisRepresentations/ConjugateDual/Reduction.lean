@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part02
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Complex
 open scoped Classical
 noncomputable section

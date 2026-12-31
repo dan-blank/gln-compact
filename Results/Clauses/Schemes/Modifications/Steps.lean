@@ -1,6 +1,5 @@
 import Results.Clauses.Schemes.Modifications.ResolutionStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Adeles.IntegrandMajorant.SupportCovering
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory IsDedekindDomain
 open scoped Classical ENNReal
 noncomputable section

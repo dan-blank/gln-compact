@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.Analysis.Dirac.ClassicalFunctions
 noncomputable section
 namespace ArtinAllFields.EF.An
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology
-set_option linter.unusedSectionVars false
 variable {p N h : ℕ} [Fact p.Prime] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] (F : Model 𝔈 K) {s : Bool} {ι V V' : Type} {c c' : ℝ}
   [NormedAddCommGroup V] [NormedSpace ℂ_[p] V] [CompleteSpace V] [NormedAddCommGroup V'] [NormedSpace ℂ_[p] V'] [CompleteSpace V'] {f g : GL (Fin N) K → V}
 

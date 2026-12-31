@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.CoefficientExtension.NormalisationFinite
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 noncomputable section
 open Polynomial

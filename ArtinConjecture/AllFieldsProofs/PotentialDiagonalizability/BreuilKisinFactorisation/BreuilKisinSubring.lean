@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.Main02
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.AuxiliaryFields.Frame
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.BreuilKisinMatrixChain
 open PadicHodge

@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.Analysis.IntegralTransforms.GammaVerticalStrips
 import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.SphericalWhittaker
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.C4
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial

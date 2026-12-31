@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyFunctionalEquation.LocalConductor
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain
 noncomputable section
 open scoped Classical

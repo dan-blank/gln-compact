@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.FamilyPeriods.FamilyRi
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.WeilReciprocity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.CrystallinePath
 namespace ArtinAllFieldsProofs.TwistedFamilyCongruence

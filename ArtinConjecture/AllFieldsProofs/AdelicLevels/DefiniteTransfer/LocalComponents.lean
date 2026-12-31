@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.SmoothVectors
 import Functoriality.SmallRank.TraceFormula.MatrixLatticeDatum.FiniteComponents
 import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.Lift
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open AdelicSymplecticBasics (Pl Fv)
 open scoped NumberField Classical Topology UnitaryBaseChange
 noncomputable section

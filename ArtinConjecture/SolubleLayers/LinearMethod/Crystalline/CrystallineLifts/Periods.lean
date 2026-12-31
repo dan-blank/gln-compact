@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts.FontaineRings
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts.PolarParts
-set_option linter.unusedSectionVars false
 open TensorProduct Matrix
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineLifts

@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Families.Diagonal
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Families.DeterminantAtPoint
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Families.PeriodEquality
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallinePath
 variable {p : ℕ} [Fact p.Prime]

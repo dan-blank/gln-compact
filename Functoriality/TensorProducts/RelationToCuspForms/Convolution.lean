@@ -1,7 +1,5 @@
 import Functoriality.TensorProducts.RelationToCuspForms.Statement
 open Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FontaineMazurTheory.Z.LocalConvolution
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections

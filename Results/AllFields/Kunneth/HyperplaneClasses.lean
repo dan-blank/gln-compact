@@ -2,7 +2,6 @@ import Results.Clauses.Motives.Correspondences.ChowUnconditionalSteps
 import Results.Clauses.Motives.TraceMap.Product
 import Results.Clauses.Motives.TraceMap.LinearSubspaceWeights
 
-set_option autoImplicit false
 
 noncomputable section
 

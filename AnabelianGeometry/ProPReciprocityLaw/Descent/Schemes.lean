@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Places
 import AnabelianGeometry.ReciprocityLaw.Schemes.Main
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP

@@ -11,8 +11,6 @@ import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.Main
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.LiftStatements
 section
 open NumberField Matrix Filter Topology LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SeparationOfConstants
 open UnitaryLift SymplecticTransfer.LocalZetaIntegrals
@@ -129,8 +127,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SeparationOfConstants
 open UnitaryLift SymplecticTransfer.LocalZetaIntegrals
@@ -255,8 +251,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SeparationOfConstants
 open UnitaryLift SymplecticTransfer.LocalZetaIntegrals
@@ -374,8 +368,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SeparationOfConstants
 open UnitaryLift SymplecticTransfer.LocalZetaIntegrals
@@ -483,8 +475,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology LocalFactorsTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 namespace SeparationOfConstants
@@ -594,7 +584,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open UnitaryLift SeparationOfConstants

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SliceApproximation.ClosedBox
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NumberField.AdelicHaarMeasure
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.SliceCentralCharacter IsDedekindDomain IsDedekindDomain.HeightOneSpectrum NumberField
 noncomputable section
 namespace ArtinGaloisProofs.SlicePoincareMembership

@@ -432,7 +432,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open EtaleCohomologyTheory (SmallScheme₂ Sp specMapOfRingHom₂ GPt)
 noncomputable section
@@ -693,7 +692,6 @@ theorem DerivedPatching.ring_points_of_chevalley : UniformisedCompactification.C
   exact ⟨ν, _, (comp_quotient_mk_comp_eq_of_comp_dm ψ hψ).1, (comp_quotient_mk_comp_eq_of_comp_dm ψ hψ).2⟩
 
 end
-section
 noncomputable section
 namespace DerivedPatching.RegularSequenceDepth
 theorem exReg {B : Type} [CommRing B] [IsNoetherianRing B] (I : Ideal B)
@@ -787,7 +785,6 @@ theorem ring_depth_aux : UniformisedCompactification.RDepth := by
   obtain ⟨b, hb, hbc⟩ := (Ideal.mem_map_iff_of_surjective _ Ideal.Quotient.mk_surjective).1 hc
   exact ⟨a, ha, b, hb, hr, RegularSequenceDepth.regQuot a c b hbc hcr⟩
 end DerivedPatching.RegularSequenceDepth
-end
 end
 section
 open CategoryTheory AlgebraicGeometry Opposite

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.Asai.Holomorphy
 import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.LocalCharacters
 section
 open Matrix Finset Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.LittlewoodOddColumns
 open SymplecticTransfer WhittakerFunctionals RankinSelbergTheory CMBaseChange
@@ -127,7 +126,6 @@ end
 end
 section
 open Matrix Finset Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral
 open SymplecticTransfer WhittakerFunctionals RankinSelbergTheory CMBaseChange LittlewoodOddColumns
@@ -204,8 +202,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergParityCases
 open AutomorphicRepresentationsGL hiding SC
@@ -287,8 +283,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergParityCases
 open AutomorphicRepresentationsGL hiding SC
@@ -406,8 +400,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergParityCases
 open AutomorphicRepresentationsGL hiding SC
@@ -511,8 +503,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergParityCases
 open AutomorphicRepresentationsGL hiding SC
@@ -678,8 +668,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A.AsaiPoleTheorem
 open CMBaseChange
@@ -722,8 +710,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal ComplexOrder
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.A.AsaiPoleTheorem
 open CMBaseChange

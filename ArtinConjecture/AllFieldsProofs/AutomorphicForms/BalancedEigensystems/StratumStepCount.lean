@@ -15,8 +15,6 @@ open ArtinGalois.ArchimedeanStandardDatum (GeneralLinearDatum₂ GiN SymmetricSp
 open scoped ArtinGalois.ArchimedeanStandardDatum
 open ArtinGaloisProofs.t5_a2i (nu_lev)
 open ArtinAllFieldsProofs.P3_11 (IsBalancedOfWeight IsPureOfWeight₃ BalancedEigensystemUpperBound stp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsLemmas.CuspFormPurity₂
 attribute [local instance] loI

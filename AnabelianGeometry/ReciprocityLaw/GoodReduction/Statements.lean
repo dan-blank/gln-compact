@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.IntermediateStatements
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.ClassGroup
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Reduction

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.ThirdPart.Part05.P
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.Part02
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.HomologyCharacter.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights
 open ProPGrothendieck

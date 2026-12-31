@@ -4,7 +4,6 @@ section
 open NumberField
 open scoped Matrix TensorProduct ComplexConjugate ComplexOrder
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PeriodMap₃.TraceFormLinearAlgebra
 variable {N : ℕ}
@@ -115,7 +114,6 @@ section
 open NumberField CharactersWithLocalConditions UnitaryShimuraModels
 open scoped Matrix TensorProduct ComplexConjugate ComplexOrder
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PeriodMap₃.TraceFormLinearAlgebra
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -219,7 +217,6 @@ section
 open NumberField CharactersWithLocalConditions UnitaryShimuraModels
 open scoped Matrix TensorProduct ComplexConjugate ComplexOrder
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.PeriodMap₃.TraceFormLinearAlgebra
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]

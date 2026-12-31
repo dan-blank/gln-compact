@@ -7,8 +7,6 @@ open AdelicSymplecticBasics (Pl)
 open AutomorphicRepresentationsGL (GA Cusp coE CP)
 open SimpleTraceFormula LocalHarmonicAnalysis UnitaryBaseChange
 open ArtinGalois.ArchimedeanStandardDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.TotallyComplexLatticeDatum
 section smoothInverse

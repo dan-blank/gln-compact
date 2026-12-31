@@ -6,8 +6,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanZetaIntegrals.Gauges
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace CyclicBaseChange.I
@@ -104,8 +102,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace CyclicBaseChange.I
@@ -181,8 +177,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace CyclicBaseChange.I
@@ -258,8 +252,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace CyclicBaseChange.I

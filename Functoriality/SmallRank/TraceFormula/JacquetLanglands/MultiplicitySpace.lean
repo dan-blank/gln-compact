@@ -6,7 +6,6 @@ section
 open scoped Topology InnerProductSpace
 open MeasureTheory Filter
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas
 open LocalHarmonicAnalysis SymplecticTransfer TensorTestFunction SimpleTraceFormula.Sep
@@ -263,7 +262,6 @@ section
 open scoped Topology InnerProductSpace
 open MeasureTheory Filter
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas
 open LocalHarmonicAnalysis SymplecticTransfer TensorTestFunction SimpleTraceFormula.Sep EisensteinContinuation.N UnitaryTraceComparison.CommonComponents

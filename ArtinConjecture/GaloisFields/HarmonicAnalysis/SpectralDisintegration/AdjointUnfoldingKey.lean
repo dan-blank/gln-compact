@@ -1,8 +1,5 @@
 import ArtinConjecture.GaloisFields.HarmonicAnalysis.SpectralDisintegration.AdjointTestFunctionKey
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField Filter Complex MeasureTheory
 open scoped Classical ENNReal

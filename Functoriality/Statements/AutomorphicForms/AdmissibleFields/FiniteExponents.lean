@@ -11,7 +11,6 @@ import Functoriality.SmallRank.AutomorphicForms.AutomorphicInduction.SplitPlaceI
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.FinitePlaceExponents
@@ -68,7 +67,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.FinitePlaceExponents
@@ -214,7 +212,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.FinitePlaceExponents

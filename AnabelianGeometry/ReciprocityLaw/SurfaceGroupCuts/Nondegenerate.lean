@@ -7,7 +7,6 @@ import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.Local
 import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.Rigidity
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingExists
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts
 variable (periodic : PeriodicOfDegenerate)

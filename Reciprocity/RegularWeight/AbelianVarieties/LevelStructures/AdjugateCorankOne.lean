@@ -76,8 +76,6 @@ end UpdateColAdjugate
 end UnitaryVanishing
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryVanishing
 namespace MaximalIdealFibreSum
@@ -183,8 +181,6 @@ theorem fib_sum {B A : Type} [CommRing B] [CommRing A] [Algebra κ B] [Algebra �
 end MaximalIdealFibreSum
 end UnitaryVanishing
 end
-end
-section
 noncomputable section
 namespace UnitaryVanishing
 namespace CovectorLinearAlgebra
@@ -230,8 +226,6 @@ theorem cov_lin (B : Matrix (Fin r) (Fin r) (TrivSqZeroExt κ M)) (ρ : Fin r �
 end CovectorLinearAlgebra
 end UnitaryVanishing
 end
-end
-section
 noncomputable section
 namespace UnitaryVanishing
 namespace FrobeniusVectorKernel
@@ -305,5 +299,4 @@ theorem keyL (hA : ∀ b < h, d b * A b = A ((b + 1) % h) * (d b).map (frobenius
 
 end FrobeniusVectorKernel
 end UnitaryVanishing
-end
 end

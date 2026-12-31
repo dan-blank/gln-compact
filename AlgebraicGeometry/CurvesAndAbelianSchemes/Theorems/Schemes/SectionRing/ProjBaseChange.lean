@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_HomogeneousLocalization_Away_isPushout_map_of_isBaseChange
 
-set_option autoImplicit false
 
 universe u
 
@@ -230,10 +228,8 @@ theorem solution
   exact (CommRingCat.isPushout_of_isPushout S S' (HomogeneousLocalization.Away 𝓡 r) (HomogeneousLocalization.Away 𝓡' (θ r))).flip
 end S_HomogeneousLocalization_Away_isPushout_map_of_isBaseChange
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -257,10 +253,8 @@ theorem HomogeneousLocalization.Away.isPushout_map_of_isBaseChange
           (Submonoid.powers (({ ϑ.toRingHom with map_mem := fun h => hϑdeg _ _ h } : 𝓡 →+*ᵍ 𝓡') r))).comp
         ((GradedRing.projZeroRingHom' 𝓡').comp (algebraMap S' R')))) := by p2m_exact_reverting @_root_.FermatProofs.S_HomogeneousLocalization_Away_isPushout_map_of_isBaseChange.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_isPullback_projMap_of_isBaseChange
 
-set_option autoImplicit false
 
 universe u
 
@@ -303,10 +297,8 @@ theorem solution
   · simp only [Iso.refl_hom, Category.comp_id, Category.id_comp]
 end S_AlgebraicGeometry_GradedOAlgebra_isPullback_projMap_of_isBaseChange
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

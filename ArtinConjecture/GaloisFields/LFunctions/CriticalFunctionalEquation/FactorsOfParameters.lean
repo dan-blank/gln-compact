@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.CriticalFunctionalEquation.LocalFactorsIndependent
 import ArtinConjecture.GaloisFields.LFunctions.CriticalFunctionalEquation.GammaAtInfinity
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Complex ArtinSoluble ArtinSoluble.Z ArtinGalois ArtinGalois.Z ArtinGalois.ZZ
 open scoped Classical Matrix

@@ -2,8 +2,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.CompactSubgro
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -141,8 +139,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -354,8 +350,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Rat
 open AdelicSymplecticBasics (Pl Fv toV)

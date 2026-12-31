@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.InfinitesimalCharacters
 import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.CasimirOperator
 open Matrix PowerSeries
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CasimirFiniteness
 def Dom (f : PowerSeries ℂ) (g : PowerSeries ℝ) : Prop := ∀ j, ‖coeff j f‖ ≤ coeff j g

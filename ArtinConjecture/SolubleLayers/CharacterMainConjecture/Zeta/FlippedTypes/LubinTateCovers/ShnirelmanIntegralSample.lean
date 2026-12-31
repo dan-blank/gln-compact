@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.Operators
 open Filter Topology
 namespace ArtinSoluble.P.Phase.LT
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {T : Type} [NormedField T] [CharP T p] [PerfectRing T p] [IsUltrametricDist T]
   {f : ℕ} {κ : Type} [Field κ] [Fintype κ] [CharP κ p] {L : LT p T f κ} {d : Type} [Fintype d] [DecidableEq d]
   {R : Type} [NormedCommRing R] [NormOneClass R] [IsUltrametricDist R] [CompleteSpace R] {τ : Teich p T R}

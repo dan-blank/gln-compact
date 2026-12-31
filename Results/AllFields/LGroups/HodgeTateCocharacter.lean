@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.SatakeLemmas
 import Results.Clauses.AutomorphicForms.Functoriality.GaloisCompatibility
 import Results.Clauses.AutomorphicForms.LanglandsParameters.SpecialRepresentation
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

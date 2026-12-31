@@ -2,7 +2,6 @@ import Results.AllFields.Lifts.Statement
 import Results.AllFields.LawsOfLifts.Statement
 import Results.AllFields.WeilDeligne.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

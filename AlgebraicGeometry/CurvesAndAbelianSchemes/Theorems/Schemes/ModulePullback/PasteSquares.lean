@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackComp_pullbackCongr_pasteSquares_app
 
-set_option autoImplicit false
 
 universe u
 
@@ -166,7 +164,6 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.sqIso_hom_app_paste_eq a b d e s₀ s₁ s r p m G E F H M
 end S_AlgebraicGeometry_Scheme_Modules_pullbackComp_pullbackCongr_pasteSquares_app
 end FermatProofs
-end
 section
 
 universe u

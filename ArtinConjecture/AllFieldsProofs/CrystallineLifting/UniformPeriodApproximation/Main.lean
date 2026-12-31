@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.UniformPeriodApproxima
 open scoped TensorProduct Matrix
 
 noncomputable section
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 4000000
 namespace ArtinAllFieldsProofs.BoundedSuccessiveApproximation
 open PadicHodge PadicHodge.Z PadicHodge.G

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.AllFields.EveryField.Analysis.Block.SupportsClosed
 import ArtinConjecture.AllFields.PatchedComplexes.Patching.LimitDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.EfAuto.FrameLiftP
@@ -114,7 +113,6 @@ def integersInclusionPoint : (integersDomain E).Pt where
 end ints
 
 
-section conj
 theorem exists_conj (k : Type) [Field k] [NumberField k] :
     ∃ F : PField p, FiniteDimensional ℚ_[p] F ∧ ∀ (σ : k →ₐ[ℚ] PadicAlgCl p) (a : k), σ a ∈ F := by
   let b := Module.finBasis ℚ k
@@ -135,7 +133,6 @@ theorem exists_conj (k : Type) [Field k] [NumberField k] :
   refine sum_mem fun i _ => ?_
   rw [Algebra.smul_def, map_mul, AlgHom.commutes, eq_ratCast]
   exact mul_mem (SubfieldClass.ratCast_mem _ _) (hb i)
-end conj
 
 section spec
 variable {D : Setting p} {𝔫 : Sh.Num D.K} (V : Block D 𝔫) {S : D.K.Lev} {δ : Chars D (PadicAlgCl p)}

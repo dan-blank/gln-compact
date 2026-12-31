@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Operator
 noncomputable section
 open Matrix
 namespace ArtinSoluble.L.Op.ThetaComparison
-set_option linter.unusedSectionVars false
 open Loc
 open C.Rec (Pole M)
 open Z.K (cob push)

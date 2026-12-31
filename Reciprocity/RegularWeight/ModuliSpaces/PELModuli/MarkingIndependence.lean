@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.LevelStructure
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.Defs
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.IsogenyRelation
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -63,7 +62,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section

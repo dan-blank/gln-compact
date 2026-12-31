@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.TameInertiaWeights.EmbeddingsKra
 section
 
 open Matrix PadicHodge
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.MatrixFunctionToGL
 open EichlerShimuraIwahori.TupleKroneckerPowers EichlerShimuraIwahori.VectorizedLeftMultiplication EichlerShimuraIwahori.StableSpanScalarAction
@@ -59,7 +58,6 @@ end
 section
 
 open Matrix CharactersWithLocalConditions AutomorphyLiftingStatement PadicHodge
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.LocalOpenSubgroupContinuity
 open EichlerShimuraIwahori.TupleKroneckerPowers EichlerShimuraIwahori.VectorizedLeftMultiplication EichlerShimuraIwahori.StableSpanScalarAction EichlerShimuraIwahori.KroneckerScalarCriterion EichlerShimuraIwahori.NonSeparableElementsSpan EichlerShimuraIwahori.MatrixFunctionToGL

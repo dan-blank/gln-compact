@@ -1,6 +1,5 @@
 import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.PeriodMatrices
 
-set_option autoImplicit false
 
 open Matrix Module
 

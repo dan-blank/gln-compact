@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Ample.PeriodMetric
 import AnabelianGeometry.TeichmullerForms.Hecke.Analytification
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Affine
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.Ample

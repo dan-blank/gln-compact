@@ -12,8 +12,6 @@ open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.ThirdPlaceOverSplitPrime
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L] [IsCMField L]
@@ -202,8 +200,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open scoped Pointwise
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.ConjugateFrobeniusElements
 open NonPolarizableAndCovers.ThirdPlaceOverSplitPrime
@@ -263,8 +259,6 @@ open UnitaryLift (cP)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.DeepCongruenceLevel
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L] [IsCMField L] {m : ℕ}
@@ -363,8 +357,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open ArithmeticGroupCohomology (GLa localToAdelicGL localComponentGL)
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.LocalComponentValuation
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L] [IsCMField L] {m : ℕ}
@@ -492,8 +484,6 @@ open AdelicSymplecticBasics (Pl Fv toV)
 open ArithmeticGroupCohomology (GLa localToAdelicGL localComponentGL rationalToAdelicGL₅ prodGL)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.RationalPointApproximation
 open NonPolarizableAndCovers.LocalComponentValuation
@@ -654,8 +644,6 @@ section
 open NumberField
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.UnitPartCharacter
 variable {p : ℕ} [Fact p.Prime]
@@ -782,8 +770,6 @@ section
 open NumberField
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.TwistCharacterOnTorus
 open NonPolarizableAndCovers.UnitPartCharacter

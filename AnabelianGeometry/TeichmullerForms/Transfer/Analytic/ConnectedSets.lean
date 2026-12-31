@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.NearbyPoints
 import AnabelianGeometry.TeichmullerForms.Transfer.Charts
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Analytic

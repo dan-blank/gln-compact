@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.RealGroups.LocallySymmetricDeRham.Defs
 open scoped Matrix Topology
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FlowProjection

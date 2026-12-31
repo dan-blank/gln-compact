@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.Duality.CharacterTwist
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsInduction
 import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Reduction.ClassCharacterTwist
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction

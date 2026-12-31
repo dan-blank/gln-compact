@@ -11,7 +11,6 @@ import Functoriality.SmallRank.AutomorphicForms.Ramanujan.PrincipalSeriesReducti
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField.TensorProductOfSums
 open AutomorphicRepresentationsGL hiding WBC
@@ -68,8 +67,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField.TensorProductOfSums
 open AutomorphicRepresentationsGL hiding WBC
@@ -177,8 +174,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField.TensorProductOfSums
 open AutomorphicRepresentationsGL hiding WBC

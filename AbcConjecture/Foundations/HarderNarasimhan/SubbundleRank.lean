@@ -101,7 +101,6 @@ theorem const_bot (e : ℕ) : (const (⊥ : M.Sub Unit)).b e = ⊥ := directSumS
 
 section
 variable [Infinite K] {𝔟 𝔟'}
-set_option linter.unusedSectionVars false
 omit [Infinite K] in
 private theorem length_sup_subbundle_eq (𝔟 𝔟' : Subbundle₂ M) (e : ℕ) : FiniteLengthSystem.lg (M := M) (𝔟.b e ⊔ 𝔟'.b e) =
     FiniteLengthSystem.lg (𝔟.b e) + FiniteLengthSystem.lg (𝔟'.b e) - FiniteLengthSystem.lg ((𝔟.inf 𝔟').b e) :=

@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Shtukas.Noise.Basic
 import Motives.AbelianVarieties.Shtukas.State.Basic
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ShtukaTheory.Fibre

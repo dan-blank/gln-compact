@@ -210,7 +210,6 @@ theorem real_of {w : ℂ} {q : ℕ} (hq : 0 < q) (h : ∀ α : ℂ, α ^ 2 - w *
 end DerivedPatching.CompatibleSystemDichotomy
 end
 end
-section
 noncomputable section
 namespace DerivedPatching.CompatibleSystemDichotomy
 
@@ -281,13 +280,11 @@ theorem sq_fin [CharZero M] [FiniteDimensional ℚ M] : {q : ℕ | q.Prime ∧ �
     (fun q h q' h' e => eq_of_adj h.1 h'.1 (hg q h) (hg q' h') e) Set.finite_univ
 end DerivedPatching.CompatibleSystemDichotomy
 end
-end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField Polynomial
 open EllipticTateModule (SplC ez um md zO normOfPlaceUnder IsQuadraticExtensionFld)
 open TotallyRealModularity.G (CrystallineSystemMemberOddWeight repOverIntegralClosure)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.CompatibleSystemDichotomy
 open ModularityOverCMFields.FrobeniusPolynomialPairs
@@ -380,7 +377,6 @@ end
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 open DerivedPatching.CompatibleSystemDichotomy ModularityOverCMFields.AlgebraicHeckeCharacter
@@ -463,11 +459,9 @@ theorem DerivedPatching.K.bigImageDichotomy_auxiliary_holds : DerivedPatching.K.
       fun c => g.2.2.2 (by linear_combination (q : kl l) ^ 2 * c)⟩
 end
 end
-section
 
 namespace DerivedPatching
 theorem sysOf (h : ModularityOverCMFields.WithoutGenericity.FontaineMazurOfRamanujanBound) : CompatibleSystemModularity.RankTwoCompatibleSystemModularityCM := K.sysOfM h K.compatible_system_dichotomy K.diagonal_characters_system K.compatible_system_two_characters K.bigImageDichotomy_auxiliary_holds
 theorem sysOf' (h : ModularityOverCMFields.WithoutGenericity.FontaineMazurCrystallineCMSplit) : CompatibleSystemModularity.RankTwoCompatibleSystemModularityCM :=
   sysOf (h.imp fun _ h p _ F _ _ ι r a b c d e _ => h p F ι r a b c d e)
 end DerivedPatching
-end

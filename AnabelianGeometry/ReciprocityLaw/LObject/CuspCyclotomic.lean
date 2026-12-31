@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LObject.CuspCharacter
 import AnabelianGeometry.ReciprocityLaw.LObject.BranchCycle
 import AnabelianGeometry.ReciprocityLaw.Layers.FundamentalGroupComparison
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject

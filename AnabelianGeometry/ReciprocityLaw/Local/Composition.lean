@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Local.PadicGaloisGroup
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Local

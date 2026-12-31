@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.GlobalStatements
 import AnabelianGeometry.ReciprocityLaw.DeRham.Restriction
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingLayers
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham

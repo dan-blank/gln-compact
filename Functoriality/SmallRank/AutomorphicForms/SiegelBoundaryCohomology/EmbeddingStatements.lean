@@ -5,7 +5,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 def upperBlockNilpotent {A : Type} [CommRing A] (B : Matrix (Fin 2) (Fin 2) A) : Matrix (Fin 4) (Fin 4) A :=
@@ -49,8 +48,6 @@ def BlocksU : Prop := ∀ (Λ R : Type) [CommRing Λ] [Group R] (k b c : ℕ) (A
 end ArithmeticGroupCohomology
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace SiegelIntegralityBlocks
@@ -148,11 +145,9 @@ theorem lv_yfun_sub_eq_ellOfBeta_sub (hn : (n : Λ) = 0) [NeZero n] (lv : V →�
 end SiegelIntegralityBlocks
 end ArithmeticGroupCohomology
 end
-end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace SiegelIntegralityBlocks
@@ -287,7 +282,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace SiegelIntegralityBlocks
@@ -402,7 +396,6 @@ open NumberField Matrix
 open scoped Classical
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace SiegelIntegralityBlocks
@@ -487,7 +480,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace SiegelIntegralityBlocks
@@ -559,7 +551,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace EmbeddingValuationBounds
@@ -781,7 +772,6 @@ open scoped Classical
 open UnitaryLift (cP)
 open AdelicSymplecticBasics (Pl)
 open TameTaylorWilesSystems (Fv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace EmbeddingValuationBounds

@@ -1,8 +1,6 @@
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.Statement
 import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.UltrametricProducts
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 noncomputable section
 namespace ArtinGaloisProofs.rks_nu

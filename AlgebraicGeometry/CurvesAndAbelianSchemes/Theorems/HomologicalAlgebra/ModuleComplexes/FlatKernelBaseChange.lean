@@ -1,10 +1,8 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoChartCech
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_Flat_flat_ker_and_bijective_kerBaseChangeHom_of_forall_ker_le_range
 
-set_option autoImplicit false
 
 universe u
 
@@ -203,10 +201,8 @@ theorem solution
     rw [hbc, ← LinearMap.comp_apply, ← LinearMap.lTensor_comp, subtype_comp_δ]
 end S_Module_Flat_flat_ker_and_bijective_kerBaseChangeHom_of_forall_ker_le_range
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

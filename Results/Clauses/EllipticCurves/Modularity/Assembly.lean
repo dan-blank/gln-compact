@@ -3,7 +3,6 @@ import Results.Clauses.EtaleCohomology.Automorphy.WeilDeligneIndependence
 import Results.Clauses.GaloisRepresentations.PureRepresentations.FontaineSemisimplification
 import Reciprocity.FontaineMazur.EllipticCurves.SatoTate.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

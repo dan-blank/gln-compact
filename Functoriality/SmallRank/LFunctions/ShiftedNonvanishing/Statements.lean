@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.UnitaryNonvanishing.Statements
 import Functoriality.SmallRank.LFunctions.UnitaryConverse.Hypotheses
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open AdelicSymplecticBasics (Pl Fv)

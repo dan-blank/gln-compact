@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AbelianSchemes.RelativeGroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_forall_exists_sub_algebraMap_mem_and_exists_derivation_stalk_one
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -465,10 +463,8 @@ theorem solution
   exact InvariantDerivationAtUnit.sub_ι_ρ₀_mem k g L a
 end S_GoodReductionJacobian_RelativeGroupLaw_forall_exists_sub_algebraMap_mem_and_exists_derivation_stalk_one
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -485,10 +481,8 @@ theorem GoodReductionJacobian.RelativeGroupLaw.forall_exists_sub_algebraMap_mem_
       ∃ D : Derivation k (G.presheaf.stalk e) (G.presheaf.stalk e),
         ∀ a : G.presheaf.stalk e, D a - algebraMap k (G.presheaf.stalk e) (φ a) ∈ IsLocalRing.maximalIdeal (G.presheaf.stalk e) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_forall_exists_sub_algebraMap_mem_and_exists_derivation_stalk_one.solution
 end
-section
 namespace FermatProofs.S_IsLocalRing_isReduced_of_forall_exists_derivation_of_charZero
 
-set_option autoImplicit false
 
 open MvPolynomial
 
@@ -843,10 +837,7 @@ theorem solution
   exact hF0 (pow_eq_zero_iff hr0 |>.1 hFr)
 end S_IsLocalRing_isReduced_of_forall_exists_derivation_of_charZero
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem IsLocalRing.isReduced_of_forall_exists_derivation_of_charZero
     (k : Type) [Field k] [CharZero k] (A : Type) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [Algebra k A]
@@ -854,11 +845,8 @@ theorem IsLocalRing.isReduced_of_forall_exists_derivation_of_charZero
     (hder : ∀ φ : A →ₗ[k] k, (∀ a ∈ (IsLocalRing.maximalIdeal A) ^ 2, φ a = 0) → (∀ c : k, φ (algebraMap k A c) = 0) →
       ∃ D : Derivation k A A, ∀ a : A, D a - algebraMap k A (φ a) ∈ IsLocalRing.maximalIdeal A) :
     IsReduced A := by p2m_exact_reverting @_root_.FermatProofs.S_IsLocalRing_isReduced_of_forall_exists_derivation_of_charZero.solution
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_isReduced_stalk_one_of_charZero
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -875,10 +863,8 @@ theorem solution
   exact IsLocalRing.isReduced_of_forall_exists_derivation_of_charZero k (G.presheaf.stalk e) hk hder
 end S_GoodReductionJacobian_RelativeGroupLaw_isReduced_stalk_one_of_charZero
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

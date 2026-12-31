@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.SiegelEisenstein.ConjugateDualRe
 section
 open Matrix Module NumberField MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SiegelIntertwiningOperator
 open SymplecticTransfer UnitaryLift
@@ -147,8 +145,6 @@ end
 section
 open Matrix Module NumberField MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SiegelIntertwiningOperator
 open SymplecticTransfer UnitaryLift
@@ -265,8 +261,6 @@ end
 section
 open Matrix Module NumberField MeasureTheory Filter Topology
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.SiegelIntertwiningOperator
 open SymplecticTransfer UnitaryLift

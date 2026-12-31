@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.ArtinOperations.ConstituentFamily
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open Polynomial NumberField
 noncomputable section
 namespace ArtinGaloisProofs.ArtinFamilyOperations

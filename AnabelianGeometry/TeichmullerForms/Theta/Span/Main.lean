@@ -5,7 +5,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Immersion
 import AnabelianGeometry.TeichmullerForms.Siegel.Sections
 import AnabelianGeometry.TeichmullerForms.Siegel.Uniqueness
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta

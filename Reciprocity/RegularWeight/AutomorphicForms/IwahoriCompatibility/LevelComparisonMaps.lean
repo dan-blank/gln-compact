@@ -8,7 +8,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open NonPolarizableAndCovers.X NonPolarizableAndCovers.X.P NonPolarizableAndCovers.EvaluationCompatibility
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace QuotientLevelMaps
@@ -76,7 +75,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open NonPolarizableAndCovers.X NonPolarizableAndCovers.X.P NonPolarizableAndCovers.EvaluationCompatibility NonPolarizableAndCovers.QuotientLevelMaps
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace CohomologyLevelMaps

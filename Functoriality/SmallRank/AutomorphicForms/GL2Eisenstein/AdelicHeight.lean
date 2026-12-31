@@ -11,9 +11,6 @@ section
 open NumberField Matrix Module
 open AdelicSymplecticBasics (Pl Fv toV)
 open TwistedTraceFormula.C TwistedTraceFormula.C.MinorNorms
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.UpperTriangularParabolicGL2
 variable {K : Type} [Field K] [NumberField K] {N k : ℕ}
@@ -160,9 +157,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.UpperTriangularParabolicGL2
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField SymplecticTransfer WhittakerFunctionals EisensteinContinuation.K SimpleTraceFormula.CuspFormSmoothing
@@ -364,9 +358,6 @@ open AdelicSymplecticBasics (Pl Fv toV)
 open TwistedTraceFormula.C TwistedTraceFormula.C.MinorNorms
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct jG tG isClosedEmbedding_jG aT)
 open LocalHarmonicAnalysis.Red (IsUpperUnitriangularGL dU)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.UpperTriangularParabolicGL2
 variable {K : Type} [Field K] [NumberField K]
@@ -500,9 +491,6 @@ open AdelicSymplecticBasics (Pl Fv toV)
 open TwistedTraceFormula.C TwistedTraceFormula.C.MinorNorms SimpleTraceFormula
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct jG tG isClosedEmbedding_jG aT)
 open LocalHarmonicAnalysis.Red (IsUpperUnitriangularGL dU)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.UpperTriangularParabolicGL2
 variable {K : Type} [Field K] [NumberField K]
@@ -625,9 +613,6 @@ section
 open NumberField Matrix Module
 open AdelicSymplecticBasics (Pl Fv toV)
 open TwistedTraceFormula.C TwistedTraceFormula.C.MinorNorms SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.UpperTriangularParabolicGL2
 variable {K : Type} [Field K] [NumberField K]
@@ -749,9 +734,6 @@ open NumberField MeasureTheory Filter Matrix Module
 open AdelicSymplecticBasics (Pl Fv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.MatrixLatticeDatum TwistedTraceFormula.C
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0 eH)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.UpperTriangularParabolicGL2
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E]
@@ -862,9 +844,6 @@ open NumberField MeasureTheory Filter Matrix Module
 open AdelicSymplecticBasics (Pl Fv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.MatrixLatticeDatum TwistedTraceFormula.C
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0 eH)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.UpperTriangularParabolicGL2
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E]
@@ -1002,11 +981,8 @@ theorem isCuspData_of_degree_properties (d1 : DegreeInvariance) (d2 : DegreeSupe
 end LocallySymmetricDeRham.UpperTriangularParabolicGL2
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 theorem cusp2_holds : CuspsExistGLTwo := fun d1 d2 E _ _ _ _ u => ⟨UpperTriangularParabolicGL2.cU u d1 d2, UpperTriangularParabolicGL2.isCuspData_of_degree_properties u d1 d2⟩
 end LocallySymmetricDeRham
-end
 end

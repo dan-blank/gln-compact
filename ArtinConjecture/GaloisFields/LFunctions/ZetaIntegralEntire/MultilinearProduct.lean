@@ -5,7 +5,6 @@ open scoped Classical ComplexOrder TensorProduct
 noncomputable section
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 
 section gen
 variable {M N₁ N₂ N₃ : Type} [AddCommGroup M] [Module ℝ M] [AddCommGroup N₁] [Module ℝ N₁]

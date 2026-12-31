@@ -2,7 +2,6 @@ import Functoriality.Statements.AutomorphicForms.Cuspidality.LocalIdentities
 section
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TransferCuspidality.PlacesOfExtension
 section
@@ -110,7 +109,6 @@ end
 section
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TransferCuspidality.PlacesOfExtension
 
@@ -212,7 +210,6 @@ end
 section
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TransferCuspidality.PlacesOfExtension
 section

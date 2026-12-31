@@ -5,7 +5,6 @@ open scoped Classical ComplexOrder
 noncomputable section
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ}
 
 def fw (w : RamanujanSelberg.Pl K) : FiniteAdelicGeneralLinear₂ K N →* ℝ where
@@ -95,7 +94,6 @@ end ArtinGaloisProofs.ThetaIntegralHolomorphy
 
 namespace ArtinGaloisProofs.ThetaIntegralHolomorphy
 open ArtinGalois.Z ArtinGaloisProofs.StabilizerFiniteness
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma normPhi (y : K) : ∏ σ : X.Φ, ‖σ.1 y‖ ^ 2 = |((Algebra.norm ℚ y : ℚ) : ℝ)| := by

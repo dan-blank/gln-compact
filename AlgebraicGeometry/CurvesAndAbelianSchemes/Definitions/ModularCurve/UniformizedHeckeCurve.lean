@@ -2,7 +2,6 @@ import Mathlib.SetTheory.Cardinal.Finite
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ComplexPlaces
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModularFormHeckeOperator
 
-set_option autoImplicit false
 
 noncomputable section
 

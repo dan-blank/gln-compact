@@ -6,8 +6,6 @@ import Mathlib.RingTheory.DedekindDomain.Instances
 import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 import Mathlib.RingTheory.Adjoin.PowerBasis
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinGaloisProofs.PointRingEvaluation

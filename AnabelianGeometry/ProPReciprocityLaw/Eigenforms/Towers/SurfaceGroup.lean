@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Generic
 import AnabelianGeometry.CoveringTowers.Surface.InfiniteIndex
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Towers
 open Tower

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.LocalVectorProduct
 import ArtinConjecture.AllFields.EveryField.Operators.TameConstantTerm.Coordinates
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxSize 2000
 noncomputable section
 open scoped Classical

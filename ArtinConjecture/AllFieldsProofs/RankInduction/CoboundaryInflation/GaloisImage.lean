@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.CoboundaryInflation.Diagona
 import ArtinConjecture.AllFields.EveryField.RankInduction.Unobstructedness
 import ArtinConjecture.AllFields.EveryField.RankInduction.Levels
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CoboundaryInflationAlgebra
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient ArtinAllFieldsProofs.TwoBlockLinking

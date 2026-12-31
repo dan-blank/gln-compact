@@ -5,8 +5,6 @@ section
 open scoped Topology Pointwise
 open MeasureTheory Filter
 open SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspHeightOrbitBound
@@ -51,8 +49,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Operator Pointwise
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothingOperatorForms
@@ -234,8 +230,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Operator Pointwise
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothingOperatorForms
@@ -341,8 +335,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Operator Pointwise
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothingOperatorForms
@@ -449,8 +441,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Operator Pointwise
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothingOperatorForms
@@ -565,8 +555,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Operator Pointwise
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothingOperatorForms
@@ -779,8 +767,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Operator Pointwise
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace SmoothingOperatorForms
@@ -876,8 +862,6 @@ section
 open scoped Matrix Topology Classical ContDiff Pointwise
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace RightConvolutionHeight
@@ -1047,8 +1031,6 @@ section
 open scoped Matrix Topology Classical ContDiff
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace RightConvolutionHeight

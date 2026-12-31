@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.TateInvariants
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Cochains
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Descent

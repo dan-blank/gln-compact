@@ -24,8 +24,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity.EvenRankSigns
 open UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide
@@ -236,8 +234,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity.EvenRankSigns
 open UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide
@@ -444,8 +440,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity.EvenRankHermitianForm
 open UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide
@@ -628,8 +622,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity
 open UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide Crystallinity.EvenRankHermitianForm
@@ -698,8 +690,6 @@ open AutomorphicRepresentationsGL (Cusp coE CP Hecke chC rhoB)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.CrystallineWeightTwist
 variable {k : Fld} [NumberField k] [IsCMField k] {N : ℕ}
@@ -828,8 +818,6 @@ open AutomorphicRepresentationsGL (Cusp coE CP Hecke chC rhoB)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.CrystallineWeightTwist
 open Crystallinity.WeightCharacterTwist
@@ -942,8 +930,6 @@ open AutomorphicRepresentationsGL (Cusp coE CP Hecke chC rhoB)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Crystallinity.CrystallineWeightTwist
 open PadicHodge (localPullbackRep)
@@ -1083,7 +1069,6 @@ theorem crystallineOverBaseFieldOf₂ : CrystallineOverBaseFieldOf := by
 end Crystallinity
 end
 end
-section
 namespace Crystallinity
 open UnitaryTraceFormula
 theorem fsK : FsK := fSK localInputs hL0 localTraceProperties_holds gPK cAR
@@ -1097,8 +1082,6 @@ theorem crB : CrB := cRB (UnitaryTraceFormula.SpectralExpansionConsequences.in1 
 theorem crystallineEvenRankCM_holds : CrystallineEvenRankCM := tOW qF pLC conjugateSelfDualPolarisation_holds₃ (crB s)
 end CrystallinityAssembly
 end Crystallinity
-end
-section
 namespace Crystallinity
 open UnitaryTraceFormula
 theorem fsE : FsE := fSE localInputs hL0 localTraceProperties_holds gPK cAR
@@ -1112,4 +1095,3 @@ theorem crystallineOverBaseField₂ : CrystallineOverBaseField := crystallineOve
 theorem crW : CrW := crystallinityFromBaseField qF pLC conjugateSelfDualPolarisation_holds₃ placeOfEmbeddingExists_holds residually_multiplicity_free_statement (crystallineOverBaseField₂ s)
 end CrystallinityAssembly
 end Crystallinity
-end

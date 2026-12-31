@@ -1,6 +1,5 @@
 import Mathlib.RingTheory.Valuation.ValuationSubring
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
 
 namespace IntegralClosurePrufer
@@ -410,8 +409,6 @@ theorem solution
       exact IntegralClosurePrufer.mem_of_agree O O' O'' hO hO'' hagree hx
 end S_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
 end FermatProofs
-end
-section
 
 theorem ValuationSubring.mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic
     {E F : Type*} [Field E] [Field F] [Algebra E F]
@@ -422,4 +419,3 @@ theorem ValuationSubring.mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_
     (∀ x : F, x ∈ O' ↔ ∃ b s : integralClosure O F, O'.valuation (s : F) = 1 ∧ x * s = b) ∧
     (∀ O'' : ValuationSubring F, (∀ x : E, algebraMap E F x ∈ O'' ↔ x ∈ O) →
       (∀ b : integralClosure O F, O'.valuation (b : F) < 1 ↔ O''.valuation (b : F) < 1) → O'' = O') := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_mem_iff_exists_integralClosure_valuation_eq_one_mul_eq_of_isAlgebraic.solution
-end

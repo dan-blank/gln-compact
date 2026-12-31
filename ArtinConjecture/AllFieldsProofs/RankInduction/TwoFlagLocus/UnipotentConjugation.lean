@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.BlowupLoci
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoFlagLocus.B
@@ -70,7 +69,6 @@ theorem one_mem_tri (up : Bool) : (1 : Mat n R) ∈ tri n R up := by
   rintro rfl
   cases up <;> simp [Out] at h
 
-set_option linter.unusedSectionVars false
 variable {up : Bool} {N : Mat n R} (hN : N ∈ tri n R up) (hd : ∀ i, N i i = 0) (h2 : N * N = 0)
 include hN hd h2
 

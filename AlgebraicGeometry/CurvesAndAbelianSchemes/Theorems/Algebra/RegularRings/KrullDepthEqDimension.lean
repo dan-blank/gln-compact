@@ -5,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.KrullAss
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.KrullFreeOfMaximalDepth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.QuotientRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.RegularElementQuotient
-section
 namespace FermatProofs.S_IsRegularLocalRing_depth_self_eq_ringKrullDim
 
 open IsLocalRing RingTheory
@@ -324,4 +323,3 @@ theorem _root_.IsRegularLocalRing.depth_self_eq_ringKrullDim
   norm_cast
 end S_IsRegularLocalRing_depth_self_eq_ringKrullDim
 end FermatProofs
-end

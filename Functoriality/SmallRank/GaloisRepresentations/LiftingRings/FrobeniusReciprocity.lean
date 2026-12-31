@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.GaloisRepresentations.LiftingRings.CharacterTwistStatement
-section
 
 namespace LiftingRingComputation
 
@@ -33,8 +32,6 @@ theorem irr_iff (ρ : Representation C G V) : ρ.IsIrreducible ↔ (∃ v : V, v
     · exact Or.inr (Subrepresentation.ext h)
 
 end LiftingRingComputation
-end
-section
 
 namespace LiftingRingComputation
 
@@ -69,4 +66,3 @@ variable [CharZero F] [IsGalois F Ω]
 end Dyadic
 
 end LiftingRingComputation
-end

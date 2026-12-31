@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Image.Adjoint
 import AnabelianGeometry.CoveringTowers.Exact.Image.Averaging
 import AnabelianGeometry.CoveringTowers.Exact.Image.Symplectic
 
-set_option autoImplicit false
 
 noncomputable section
 

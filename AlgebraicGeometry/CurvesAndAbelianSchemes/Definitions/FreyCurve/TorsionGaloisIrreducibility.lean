@@ -4,7 +4,6 @@ import Mathlib.Algebra.GroupWithZero.Action.Basic
 import Mathlib.Algebra.Module.ZMod
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 
-set_option autoImplicit false
 
 universe r s v
 

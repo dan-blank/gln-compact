@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicGroups.WhittakerFunctionals.OpenCell
 import Functoriality.SmallRank.PadicGroups.Decompositions.SymplecticBruhat
 import Functoriality.SmallRank.Statements.SymplecticTransfer.GeneralLinearStatements
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer SymplecticTransfer.GeometricLemmaDoubleCoset SymplecticTransfer.G2 SymplecticTransfer.G1 SymplecticTransfer.G4 AdelicSymplecticBasics

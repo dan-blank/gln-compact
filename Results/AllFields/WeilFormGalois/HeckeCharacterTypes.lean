@@ -5,7 +5,6 @@ import Results.AllFields.Lifts.FinitePlaces
 import Results.AllFields.Lifts.Charts
 import Results.AllFields.WeilDeligne.ReadingsGaloisTransport
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

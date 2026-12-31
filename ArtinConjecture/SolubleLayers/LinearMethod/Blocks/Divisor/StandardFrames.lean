@@ -5,7 +5,6 @@ namespace ArtinSoluble.L.Blk
 open Div Tilt
 open LocalCoefficients.Gal (al)
 open O (iT)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {R : Type}
   [NormedCommRing R] [NormedAlgebra (PadicAlgCl p) R] [NormOneClass R] [IsUltrametricDist R] [CompleteSpace R]
 

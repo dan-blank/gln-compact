@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.HodgeTate.Eigenbasis
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Statement
 open scoped TensorProduct Matrix Classical
 open Finset PadicHodge MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.S
 variable {p : ℕ} [Fact p.Prime]

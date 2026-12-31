@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianUnramifiedOfUnit
-section
 namespace FermatProofs.S_AlgebraicGeometry_eq_of_comp_eq_of_formallyUnramified_of_preconnectedSpace
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -81,10 +79,8 @@ theorem solution
   UnramifiedRigidity.eq_of_comp_eq u₁ u₂ hg p hp
 end S_AlgebraicGeometry_eq_of_comp_eq_of_formallyUnramified_of_preconnectedSpace
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -97,10 +93,8 @@ theorem AlgebraicGeometry.eq_of_comp_eq_of_formallyUnramified_of_preconnectedSpa
     (p : Z ⟶ T) [Nonempty Z] (hp : p ≫ u₁ = p ≫ u₂) :
     u₁ = u₂ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_eq_of_comp_eq_of_formallyUnramified_of_preconnectedSpace.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_eq_of_isTorsionPoint_of_comp_eq
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -201,10 +195,8 @@ theorem solution
   TorsionPointRigidity.eq_of_isTorsionPoint_of_comp_eq G hcomm n hn t x y hx hy p hp
 end S_GoodReductionJacobian_RelativeGroupLaw_eq_of_isTorsionPoint_of_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

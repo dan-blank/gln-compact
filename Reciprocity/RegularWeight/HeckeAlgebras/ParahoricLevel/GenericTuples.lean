@@ -772,14 +772,12 @@ theorem goodChain (hW : T.WeilDeligneOfDiagonalFrobenius p) : T.GoodChain p := b
 end SemistableCompatibility
 end
 end
-section
 
 namespace SemistableCompatibility.D
 variable (p : ℕ) [Fact p.Prime]
 theorem goodChainC : T.GoodChain p := _root_.SemistableCompatibility.goodChain (_root_.SemistableCompatibility.weilDeligneDiagonal p)
 end SemistableCompatibility.D
 
-end
 section
 
 open PadicHodge
@@ -814,7 +812,6 @@ end
 end CyclotomicCharacterValues
 end SemistableCompatibility
 end
-section
 
 namespace SemistableCompatibility
 variable (p : ℕ) [Fact p.Prime]
@@ -828,7 +825,6 @@ theorem chrL_holds : SemistableCompatibility.T.CrystallineCharacterLaws₂ p whe
   nrm := CrystallineCharacterNormalisation.exists_chrB_frobenius_congr_prod
 
 end SemistableCompatibility
-end
 section
 
 open scoped Matrix Classical
@@ -1293,18 +1289,13 @@ end SemistableCompatibility.TwistedPointRelations
 
 theorem SemistableCompatibility.twU {p : ℕ} [Fact p.Prime] {n₀ m : ℕ} : SemistableCompatibility.T.TwU p (n₀ := n₀) (m := m) := SemistableCompatibility.TwistedPointRelations.twU_holds₂
 end
-section
 
 namespace SemistableCompatibility.BlockY
 theorem tanAtS : T.TanAtS := tanAtS_of BlockC.boxSLaw
 theorem atPWS_of_localDataAtPlaceWithRelations (hY : ∀ (p : ℕ) [Fact p.Prime] (n₀ m : ℕ), T.LocalDataAtPlaceWithRelations p (n₀ := n₀) (m := m)) : T.SemistableLocalConditionsAtP :=
   atPW_semistable_of_localData hY BlockC.famSt tanAtS (fun p _ => genericEigenvalueElement_holds₂ p) Main0.locS (fun _ _ _ _ => twU) (fun _ _ => farK) genClOf
 end SemistableCompatibility.BlockY
-end
-section
 
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
 
 namespace SemistableCompatibility.BlockY
 theorem localDataAtPlaceWithRelations_of' (p : ℕ) [Fact p.Prime] (n₀ m : ℕ) (hTB : T.TupleTensorBasePointSingle p (n₀ := n₀) (m := m)) :
@@ -1316,7 +1307,6 @@ theorem localDataAtPlaceWithRelations_of' (p : ℕ) [Fact p.Prime] (n₀ m : ℕ
 theorem atPWS_of_tupleTensorBasePointSingle (hTB : ∀ (p : ℕ) [Fact p.Prime] (n₀ m : ℕ), T.TupleTensorBasePointSingle p (n₀ := n₀) (m := m)) : T.SemistableLocalConditionsAtP :=
   atPWS_of_localDataAtPlaceWithRelations fun p _ n₀ m => localDataAtPlaceWithRelations_of' p n₀ m (hTB p n₀ m)
 end SemistableCompatibility.BlockY
-end
 section
 
 open scoped Matrix Pointwise

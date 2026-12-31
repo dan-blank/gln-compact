@@ -4,7 +4,6 @@ import Functoriality.SmallRank.HarmonicAnalysis.UnitaryRepresentations.PeterWeyl
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.GaussIntegral
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory MeasureTheory.Measure Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open SymplecticTransfer (rt)
@@ -134,7 +133,6 @@ end
 end
 section
 open Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open SymplecticTransfer (rt)
@@ -242,7 +240,6 @@ end
 section
 open Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open SymplecticTransfer (rt)
@@ -394,7 +391,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -567,7 +563,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -657,7 +652,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open SymplecticTransfer (rt)
@@ -810,7 +804,6 @@ end
 section
 open Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open SymplecticTransfer (rt starGL)
@@ -946,7 +939,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open SymplecticTransfer (rt starGL starGLHom)

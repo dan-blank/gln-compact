@@ -833,7 +833,6 @@ end ke
 end PolarisedDeformation
 end
 end
-section
 
 noncomputable section
 namespace PolarisedDeformation
@@ -877,5 +876,4 @@ theorem K.monomialIrreducibility_statement : K.Til :=
     ke.sumset_arithProgression_mul, fun r s t => ⟨ke.multisetSumset_comm₃ s t, ke.multisetSumset_assoc r s t⟩⟩
 
 end PolarisedDeformation
-end
 end

@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.Noise.Defs
 import Motives.AbelianVarieties.Shtukas.State.Defs
 import Motives.AbelianVarieties.Shtukas.Basic.AdicSize
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ShtukaTheory

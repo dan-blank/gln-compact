@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.VisiblePointCurve
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.ClassFromTower
 
-section
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower
 variable (p : ℕ) [Fact p.Prime]
@@ -10,4 +9,3 @@ theorem visibleClassFromTower_holds₁₀_atEveryPrime (hI : InAtEveryPrime p) :
 
 end AbsoluteGrothendieck.WeakMarkings.U.LevelTower
 
-end

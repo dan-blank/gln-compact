@@ -20,7 +20,6 @@ theorem frequently_colour {ι : Type} [Countable ι] (φ : ℝ → ι) : ∀ᶠ 
 
 variable {G B S : Type} [AddCommGroup G] [Module ℝ G] [Ring B] [SetLike S B] {𝒜 : G → S} {h : G} [DecidableEq G] [AddSubgroupClass S B] [GradedRing 𝒜]
   {C C' : Type*} [Category C] [Abelian C] [SemiLength C] [Category C'] [Abelian C'] [SemiLength C'] {δ ε : ℝ} {s : B} {X Y Z : GrMod 𝒜 C}
-set_option linter.unusedSectionVars false
 
 theorem len_short (e : Short X Y Z) (a) : len (Y.obj a) = len (X.obj a) + len (Z.obj a) := (e.map (GrMod.eval 𝒜 C a)).add isAdditive_len
 

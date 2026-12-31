@@ -2,7 +2,6 @@ import ZilberPink.Shimura.GaloisOrbits.Statements
 import ZilberPink.Shimura.Finiteness.GroupAction
 import ZilberPink.MumfordTateComplexity.RationalMatrixSpaces
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.GaloisOrbits.RationalSubspaceSize
 open Matrix ShimuraZilberPink.LieLatticeDatum

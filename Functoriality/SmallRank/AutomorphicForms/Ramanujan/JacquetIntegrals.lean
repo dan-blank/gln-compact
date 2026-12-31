@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.SplitPlaceEntireness.BlockProduct
 open NumberField Filter Matrix MeasureTheory
 open scoped Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.JacquetIntegralLines
 open UnitaryWhittaker.SplitPlaceEntireness

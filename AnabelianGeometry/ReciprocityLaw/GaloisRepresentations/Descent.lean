@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Induction
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionPlaces
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionTraces
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Galois
 open NumberField Filter Topology Matrix Polynomial

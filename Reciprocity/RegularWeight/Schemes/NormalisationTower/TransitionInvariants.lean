@@ -2,8 +2,6 @@ import Reciprocity.RegularWeight.Schemes.NormalisationTower.ActionOnSections
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps.NormalisationTower
 open UnitarySimilitudeShimura IwahoriModel.IwahoriLevelModel₂
@@ -137,7 +135,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps.NormalisationTower
 open UnitarySimilitudeShimura IwahoriModel.IwahoriLevelModel₂
@@ -186,7 +183,6 @@ noncomputable section
 namespace UnitaryCusps.NormalisationTower
 open UnitarySimilitudeShimura IwahoriModel.IwahoriLevelModel₂
 namespace TransitionFiniteEtale
-set_option linter.unusedSectionVars false
 variable {k : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
   [StarModule k B] {C : AdConj k}
 

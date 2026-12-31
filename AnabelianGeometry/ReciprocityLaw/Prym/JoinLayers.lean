@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.Basic
 import AnabelianGeometry.ReciprocityLaw.Layers.Existence
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.FrobeniusDense
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Join

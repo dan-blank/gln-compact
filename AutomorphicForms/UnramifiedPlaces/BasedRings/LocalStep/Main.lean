@@ -1,6 +1,5 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.LocalStep.SmallSingularPart
 import AutomorphicForms.UnramifiedPlaces.BasedRings.LocalStep.IdealApproximation
-set_option autoImplicit false
 open Filter Topology
 open scoped Classical
 noncomputable section

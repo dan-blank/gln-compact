@@ -8,7 +8,6 @@ open NumberField Filter CharactersWithLocalConditions AutomorphyLiftingStatement
 open AutomorphicComparison (Rp GLv)
 open QuaternionJacquetLanglands (U2 FormsOfLevel₃ FormsOfOpenLevel Const Has IsIsotypic₂ IsSplitPlaceEmbedding pw IntegralUnitaryLevel LocalUnitarySubgroup FiniteAdelicGL2)
 open UnitarySimilitudeShimura (GLw KOs EigV hk subgroupFixedVectors HeckeIndicator₂ SplitE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.UnitaryGroupElements
 variable {d : CMQuaternionData}
@@ -143,7 +142,6 @@ open NumberField Filter CharactersWithLocalConditions AutomorphyLiftingStatement
 open AutomorphicComparison (Rp GLv)
 open QuaternionJacquetLanglands (U2 FormsOfLevel₃ FormsOfOpenLevel Const Has IsIsotypic₂ IsSplitPlaceEmbedding pw IntegralUnitaryLevel LocalUnitarySubgroup FiniteAdelicGL2)
 open UnitarySimilitudeShimura (GLw KOs EigV hk subgroupFixedVectors HeckeIndicator₂ SplitE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.A.UnitaryGroupElements
 section gen

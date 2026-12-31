@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.TwistPolynomials.Basic
 namespace ArtinSoluble.L.Purity₂.Lines
 open PreBlocks StableLifts
 open ArtinSoluble.G (ev)
-set_option linter.unusedSectionVars false
 variable {k Γ ι ιω κ E : Type} [Field k] [CharZero k] [Group Γ] [AddCommGroup E] [Module k E] {B : Blocks k Γ} {N L L' K₁ : Subgroup Γ} (Λ : Lines B)
   [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] [Fintype ιω] [DecidableEq ιω]
 

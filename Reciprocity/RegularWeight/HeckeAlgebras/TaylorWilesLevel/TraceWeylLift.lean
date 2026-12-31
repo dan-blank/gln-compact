@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCuspForms.RestrictionAn
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.LevelIdeal
 import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.TranslationRepresentation
 import Reciprocity.RegularWeight.HeckeAlgebras.TraceRelations.DoubleCosetSystems
-section
 
 namespace Classicality
 namespace TraceIdentityFromHecke
@@ -12,7 +11,6 @@ theorem trKey_of (hH : TraceHeckeCompatibility.TraceHeckeIdentity) : TracePreser
 theorem doubleCosetCardCongruentOne_holds : CosetCountStatement.DoubleCosetCardCongruentOne := CosetCountProof.doubleCosetCardCongruentOne₂
 end TraceIdentityFromHecke
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -22,7 +20,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TraceRepresentativeProperties
@@ -86,8 +83,6 @@ open ArithmeticGroupCohomology (GLa GLq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TraceDownConstruction
@@ -257,8 +252,6 @@ open CharactersWithLocalConditions (Fld)
 open NumberField
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TraceRepresentativeIndependence
@@ -370,8 +363,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TraceLevelInvariance
@@ -423,8 +414,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TraceRepresentativeExistence
@@ -487,7 +476,6 @@ open ArithmeticGroupCohomology (GLa GLq localComponentGL)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace AdelicLocalProjection
@@ -520,7 +508,6 @@ open ArithmeticGroupCohomology (GLa GLq localComponentGL)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel MaximalCompactAtQ IwahoriPowerSubgroupPi GQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DoubleCosetSystemLemmas

@@ -7,8 +7,6 @@ import Mathlib.FieldTheory.PrimitiveElement
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
 open scoped Pointwise TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB
@@ -239,8 +237,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB Jac
@@ -324,8 +320,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.JacquetGenericSupport
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB Jac
@@ -517,8 +511,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Jac
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB

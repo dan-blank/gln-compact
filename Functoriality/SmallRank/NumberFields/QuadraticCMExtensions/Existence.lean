@@ -11,7 +11,6 @@ section
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section
-set_option linter.style.haveILetI false
 namespace BaseChangeAndInduction.Q
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La
 
@@ -125,11 +124,8 @@ end BaseChangeAndInduction
 end
 end
 section
-end
-section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticRadicalTower
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La
@@ -226,7 +222,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticRadicalTower
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La AutomorphicTensorProduct.GrunwaldSplitAuxiliaryPlaces
@@ -289,7 +284,6 @@ end
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticRadicalTower
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicRepresentationsGL AutomorphicRepresentationsGL.La

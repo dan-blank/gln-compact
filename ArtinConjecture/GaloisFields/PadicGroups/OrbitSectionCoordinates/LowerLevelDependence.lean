@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.PadicGroups.OrbitSectionCoordinates.BlockEntries
 import ArtinConjecture.GaloisFields.PadicGroups.OrbitSectionCoordinates.CoordinateMatching
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter
 open scoped Classical ComplexConjugate Topology

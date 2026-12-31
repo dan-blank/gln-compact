@@ -15,7 +15,6 @@ open AutomorphicComparison (GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP rationalToAdelicGL₄ finitePlaceEmbeddingGL)
 open SimpleTraceFormula (cp GF FiniteAdelicGLAwayFrom₂ SimpleSupercuspidalType IsLocallyConstantCompactSupport₂ BiInv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace DedekindConjecture
 section loc
@@ -59,7 +58,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ finitePlaceEmbeddingGL jR Cusp scA aI PsiE UnitaryMaximalCompact)
 open SimpleTraceFormula (cp SimpleSupercuspidalType IsLocallyConstantCompactSupport₂ SmI Gam AdelicUnipotentRadicals Triv CuspFn AutomorphicKernel cv adj)
 open RankinSelbergTheory (G ArchimedeanGL₃ GF AdelicRowVector ArchimedeanRowVector IsSmoothBoundedCuspidal RightDerivativesBounded₂ Fix IsRationalFundamentalDomain PartialWhittakerCoefficient χb cb pW Adm AdmΦ IsSec EqualRankIntegral₂ IsLocalFactorData LfK pureTensor₃ lr ad adI)
-set_option linter.unusedVariables false
 noncomputable section
 namespace DedekindConjecture
 section defs
@@ -101,7 +99,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ finitePlaceEmbeddingGL jR Cusp scA aI UnitaryMaximalCompact)
 open SimpleTraceFormula (cp SimpleSupercuspidalType IsLocallyConstantCompactSupport₂ SmI Gam AdelicUnipotentRadicals CuspFn AutomorphicKernel cv adj FiniteAdelicGLAwayFrom₂)
 open RankinSelbergTheory (G ArchimedeanGL₃ GF AdelicRowVector ArchimedeanRowVector IsRationalFundamentalDomain AdmΦ pureTensor₃ lr ad adI act rv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace DedekindConjecture
 section defs
@@ -186,8 +183,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain
 open scoped Classical nonZeroDivisors
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace DedekindConjecture.goods
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -209,8 +204,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain
 open scoped Classical nonZeroDivisors
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace DedekindConjecture.goods
 open AdelicSymplecticBasics (Pl Fv toV)

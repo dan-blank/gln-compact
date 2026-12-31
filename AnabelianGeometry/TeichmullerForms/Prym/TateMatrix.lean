@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Isogenies
 import AnabelianGeometry.TeichmullerForms.Prym.AbelMaps
 import AnabelianGeometry.TeichmullerForms.Prym.TorsionClasses
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym.TateMatrix

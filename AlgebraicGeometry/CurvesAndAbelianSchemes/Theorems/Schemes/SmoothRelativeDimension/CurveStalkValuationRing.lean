@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
 
 universe u
@@ -85,7 +84,6 @@ theorem solution {K : Type u} [Field K] {C : Scheme.{u}} (c : C ⟶ Spec (CommRi
 end
 end S_AlgebraicGeometry_valuationRing_stalk_of_smoothOfRelativeDimension_one
 end FermatProofs
-end
 section
 
 universe u

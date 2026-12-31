@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.HeckeAlgebras.Refinements.LocalIwahoriSubgroup
 import Reciprocity.RegularWeight.Families.LocalDatum.MatrixGroupComparison
 import Reciprocity.RegularWeight.Statements.WeightChange.LocalFamily
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -68,8 +67,6 @@ end
 end IntegralMatrixEmbedding
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -131,8 +128,6 @@ end
 end IntegralMonoidMembership
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -178,5 +173,4 @@ end
 
 end CentralScalarSplitting
 end EichlerShimuraIwahori
-end
 end

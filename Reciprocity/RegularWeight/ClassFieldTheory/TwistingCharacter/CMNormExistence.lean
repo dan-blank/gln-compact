@@ -74,7 +74,6 @@ section
 
 open NumberField
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NearbyCycles.LocalBasisMatrix
 
@@ -580,7 +579,6 @@ section
 open NumberField IsDedekindDomain
 open AdelicSymplecticBasics (Pl Fv)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NearbyCycles.AbsNormProductFormula
 open NonPolarizableAndCovers.LocalComponentValuation NonPolarizableAndCovers.UnitPartCharacter NonPolarizableAndCovers.UniformiserNorm
@@ -724,8 +722,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open CharactersWithLocalConditions (G Gal Fld)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.ThetaCharacterValues
 variable {l : ℕ} [Fact l.Prime] {L : Fld} [NumberField L] [IsCMField L] {m : ℕ} {Θ : Classicality.ThD l L m}
@@ -783,8 +779,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open CharactersWithLocalConditions (G Gal Fld)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.TwistingCharacterValues
 open NonPolarizableAndCovers.LocalComponentValuation NonPolarizableAndCovers.TwistCongruence NonPolarizableAndCovers.ThetaCharacterValues
@@ -889,8 +883,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.UniformiserNormDivisibility
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L] [IsCMField L]
@@ -935,8 +927,6 @@ open AutomorphyLiftingStatement (Ql Ol)
 open CharactersWithLocalConditions (G Gal Fld)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NonPolarizableAndCovers.TwistExistence
 open NonPolarizableAndCovers.ThirdPlaceOverSplitPrime NonPolarizableAndCovers.ConjugateFrobeniusElements NonPolarizableAndCovers.DeepCongruenceLevel NonPolarizableAndCovers.LocalComponentValuation NonPolarizableAndCovers.TwistCongruence NonPolarizableAndCovers.ThetaCharacterValues NonPolarizableAndCovers.TwistingCharacterValues NonPolarizableAndCovers.UniformiserNormDivisibility

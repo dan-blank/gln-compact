@@ -19,8 +19,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces)
 open Classicality (IwahoriHeckeIdentityData scQ cfT offDiagonalThetaProduct ApH scaledHeckeEigenvalues)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IntegralWeightRestricted
@@ -87,8 +85,6 @@ end
 section
 open scoped Matrix Classical
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace KernelOperatorStatements
@@ -121,8 +117,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace KernelOperatorHecke
@@ -204,8 +198,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace KernelOperatorCosetSum
@@ -306,8 +298,6 @@ open AutomorphicComparison (GLv)
 open CharactersWithLocalConditions (Fld)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ComponentAwayFromPlace
@@ -394,8 +384,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (GLv)
 open CharactersWithLocalConditions (Fld)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeKernelLift
@@ -507,8 +495,6 @@ open AutomorphicComparison (GLv)
 open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LocalOperatorKernel
@@ -574,8 +560,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace KernelOperatorIdeal
@@ -664,8 +648,6 @@ end
 section
 open scoped Matrix Classical
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TwistedConvolutionCommute
@@ -728,8 +710,6 @@ section
 open scoped Matrix Classical NumberField
 open NumberField
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GenericElementSubring
@@ -849,8 +829,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeMatrixLift
@@ -944,8 +922,6 @@ end
 section
 open scoped Matrix Classical
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace InvariantFunctionKernel
@@ -1005,8 +981,6 @@ end
 section
 open scoped Matrix Classical
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace OperatorRelation
@@ -1129,8 +1103,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces)
 open Classicality (IwahoriHeckeIdentityData scQ cfT offDiagonalThetaProduct ApH scaledHeckeEigenvalues)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace RelationGenerators
@@ -1230,8 +1202,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (Hcs InteriorCohomology unitaryIsotropicSubspaces)
 open Classicality (IwahoriHeckeIdentityData scQ cfT offDiagonalThetaProduct ApH scaledHeckeEigenvalues)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace AutomorphicCohomology
@@ -1442,7 +1412,6 @@ variable [Rank]
 theorem bdK_holds : HyperspecialHeckeStatements.BdK := HyperspecialModuleStatements.bdK_of HyperspecialHeckeModule.hkZ_holds HyperspecialLevelLink.lnK InducedPolynomialModule.inducedPolynomialModule_holds
 end AutomorphicCohomology
 end
-section
 noncomputable section
 namespace AutomorphicCohomology
 variable [IwahoriModel.Rank]
@@ -1450,5 +1419,4 @@ theorem integralWeightTrivialNear_holds : IntegralWeightRestricted.IntegralWeigh
 theorem mkK_holds : IwahoriHyperspecialStatements.MkK := IntegralWeightRestricted.mkK_of_hkZ_of_bdK HyperspecialHeckeModule.hkZ_holds bdK_holds integralWeightTrivialNear_holds
 theorem iwahoriGaloisDeterminantOf_holds : Classicality.T.IwahoriGaloisDeterminantOf := IwahoriFromHyperspecial.iwahoriGaloisDeterminantOf_of3 mkK_holds hyperspecialEigenvalues_holds dualBasisPolynomialDecomposition_holds
 end AutomorphicCohomology
-end
 end

@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.HomologicalAlgebra.Towers.Defs
 open CategoryTheory Classicality ChangeOfWeight
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace CochainCohomologyIso

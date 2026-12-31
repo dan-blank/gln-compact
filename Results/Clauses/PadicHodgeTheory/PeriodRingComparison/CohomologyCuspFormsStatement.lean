@@ -3,7 +3,6 @@ import Results.Clauses.EtaleCohomology.Automorphy.Statement
 import Results.Clauses.PadicHodgeTheory.HodgeNumbers.Statement
 import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.PurityDefs
 
-set_option autoImplicit false
 
 noncomputable section
 

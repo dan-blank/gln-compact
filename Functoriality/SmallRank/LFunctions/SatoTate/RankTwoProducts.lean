@@ -9,8 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.MaassRamanujan.EulerProductCompa
 import Functoriality.SmallRank.LFunctions.SatoTate.FusionRules
 import Functoriality.SmallRank.LFunctions.SatoTate.WeightsAndPlaces
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.PoleOrder
-section
 namespace ArtinSatoTate
 theorem wiener_ikehara_chebyshev : WienerIkeharaChebyshev := wI lap tauberianTheorem_holds
 end ArtinSatoTate
-end

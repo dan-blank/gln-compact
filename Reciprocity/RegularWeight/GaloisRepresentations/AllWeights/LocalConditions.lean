@@ -18,8 +18,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace FamilyLocalConditions
@@ -99,7 +97,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -137,7 +134,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open NormFunctor (LvJ levelArithmeticSubgroup arithmeticSubgroupEmbedding AnnihilatesLatticeCohomology IntegersModPrimePow)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -201,7 +197,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup)
 open NormFunctor (TaylorWilesLevelData LvJ levelAwayFromPrime levelArithmeticSubgroup arithmeticSubgroupEmbedding sphericalHeckeMultiset IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ AnnihilatesLatticeCohomology IntegersModPrimePow LatOf IsHyperspecialOutsideLevel AdmissibleFieldData IsPrincipalCongruenceLevel IsHeckeEigenvalueOfRep TorsionRepOfLevel TorsionLocalCondition mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -395,7 +390,6 @@ theorem dvd_norm_sub_one (L : Fld) [NumberField L] (l : ℕ) [hl : Fact l.Prime]
 end NormCongruentOne
 end WeightedShifting
 end
-section
 namespace WeightedShifting
 
 theorem liftingTheExponentPlaces_holds : LiftingTheExponentPlaces := by
@@ -406,10 +400,8 @@ theorem liftingTheExponentPlaces_holds : LiftingTheExponentPlaces := by
 
 end WeightedShifting
 
-end
 section
 open NumberField MvPolynomial
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -426,8 +418,6 @@ end GammaExistence
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 theorem gamEx_of_nz (hN : GenericElementStatements.GenericElementNonvanishing₃) : GamEx := GammaExistence.gamEx_of hN GenericElementStructure.str
 end WeightedShifting
-end

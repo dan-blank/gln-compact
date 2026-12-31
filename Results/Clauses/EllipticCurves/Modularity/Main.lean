@@ -8,7 +8,6 @@ import Results.Clauses.EllipticCurves.Modularity.EulerProduct
 import Results.Clauses.EllipticCurves.Modularity.OverRationals
 import Results.Clauses.LFunctions.Varieties.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Elliptic
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.GoodReduction.AlmostAllValuations
 import AnabelianGeometry.SectionConjecture.CuspInertia.Main
 import AnabelianGeometry.SectionConjecture.Completions.DecompositionAndInertia
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.CompletionGoodReduction

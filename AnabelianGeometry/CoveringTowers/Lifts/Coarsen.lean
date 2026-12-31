@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Lifts.Basic
 import AnabelianGeometry.CoveringTowers.Lifts.Coprime
 import AnabelianGeometry.CoveringTowers.Lifts.Kernel
 
-set_option autoImplicit false
 
 noncomputable section
 

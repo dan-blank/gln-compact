@@ -1,12 +1,10 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_Grassmannian_exists_chart_equiv_linearMap
 
 open scoped TensorProduct
 open TensorProduct
 
-set_option autoImplicit false
 
 namespace GrassmannianChartLinearMap
 
@@ -239,10 +237,8 @@ theorem solution
       exact congrArg (fun ψ : HomX R x B => ψ.1 m i) h⟩
 end S_Module_Grassmannian_exists_chart_equiv_linearMap
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 

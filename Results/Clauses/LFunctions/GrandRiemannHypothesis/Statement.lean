@@ -3,7 +3,6 @@ import Results.Clauses.LFunctions.SerreFactors.ConductorStatement
 import Results.Clauses.LFunctions.RankinSelberg.Statement
 import Results.Clauses.LFunctions.LanglandsLifts.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open scoped Classical

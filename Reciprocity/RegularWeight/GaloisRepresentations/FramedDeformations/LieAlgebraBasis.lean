@@ -221,7 +221,6 @@ theorem derivationQuasiProjectorTransfer_holds : DerivationQuasiProjectorTransfe
 end FramedDeformation.TangentBoundStatements
 end
 end
-section
 
 theorem FramedDeformation.GlobalPatchedRing.chart_holds : FramedDeformation.GlobalPatchedRing.Chart := FramedDeformation.BlockMatrixChart.chart
 theorem FramedDeformation.GlobalPatchedRing.copDom_holds : FramedDeformation.GlobalPatchedRing.CopDom := FramedDeformation.PowerSeriesExtension.copDom
@@ -230,7 +229,6 @@ theorem FramedDeformation.GlobalPatchedRing.ptGlue_holds : FramedDeformation.Glo
 theorem FramedDeformation.GlobalPatchedRing.patchedRingTangent_of_derivationsEqSelmer_qTr (h1 : FramedDeformation.GlobalPatchedRing.DerivationsEqSelmer) (h2 : FramedDeformation.GreenbergWiles₄.QTr) : FramedDeformation.GlobalPatchedRing.PatchedRingTangent :=
   FramedDeformation.TangentBoundAssembly.patchedRingTangent_of_parts h1 h2 FramedDeformation.TangentBoundStatements.finiteMapsPassToUltralimit_holds FramedDeformation.TangentBoundStatements.integralPointsPassToUltralimit_holds FramedDeformation.TangentBoundStatements.derivationQuasiProjectorTransfer_holds FramedDeformation.TangentBoundStatements.integralLiftIsCNLLift_holds
 
-end
 section
 
 open scoped Matrix Classical
@@ -761,12 +759,9 @@ theorem frmLvl : FramedDeformation.FramingLevelStatements.FrmLvl := by
 end FramedDeformation.FramingAtLevel
 end
 end
-section
 
 theorem FramedDeformation.FramingLevelStatements.frmLvl_holds : FramedDeformation.FramingLevelStatements.FrmLvl := FramedDeformation.FramingAtLevel.frmLvl
 
-end
-section
 
 namespace FramedDeformation.GlobalPatchedRing
 
@@ -777,7 +772,6 @@ theorem patchedRingPoints_of_ptGLvl (h1 : FramedDeformation.FramingLevelStatemen
 
 end FramedDeformation.GlobalPatchedRing
 
-end
 section
 
 open scoped Matrix Classical

@@ -109,7 +109,6 @@ end CrystallineLineProof
 end DeRhamReciprocity.N
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -122,7 +121,6 @@ theorem crysCh_of (hI : IntegralCharacterStatement.ConditionalIntegralLineCharac
 end CrystallineLineCharacter
 end DeRhamReciprocity.N
 
-end
 end
 section
 

@@ -5,13 +5,11 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.Kronec
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.HeckeGaloisEichlerShimura
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.ModularCurve.JExpansionFrobeniusIdentity
 
-set_option autoImplicit false
 
 noncomputable section
 
 open AlgebraicCurve Polynomial
 
-set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 
 namespace ModularCurve
@@ -63,8 +61,6 @@ noncomputable section
 
 open AlgebraicCurve Polynomial
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 800000
 
 namespace ModularCurve
 
@@ -476,8 +472,6 @@ noncomputable section
 
 open AlgebraicCurve Polynomial
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 800000
 
 namespace ModularCurve
 
@@ -851,8 +845,6 @@ noncomputable section
 
 open AlgebraicCurve Polynomial
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 800000
 
 namespace ModularCurve
 
@@ -973,8 +965,6 @@ noncomputable section
 
 open AlgebraicCurve
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 800000
 
 namespace ModularCurve
 
@@ -1186,8 +1176,6 @@ noncomputable section
 
 open AlgebraicCurve
 
-set_option synthInstance.maxHeartbeats 400000
-set_option maxHeartbeats 800000
 
 namespace ModularCurve
 

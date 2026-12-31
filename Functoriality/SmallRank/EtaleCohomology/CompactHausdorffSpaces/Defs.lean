@@ -644,7 +644,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
-set_option linter.unusedSectionVars false
 variable {T : Type} [TopologicalSpace T] [CHaus T]
 theorem evalPoint_inj {t t' : T} (h : evalPoint t = evalPoint t') : t = t' := by
   by_contra hne
@@ -1001,7 +1000,6 @@ end
 end
 section
 open Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCohomology
 namespace CompactQuotientSpace

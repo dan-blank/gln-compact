@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Deep.Classes
 import AnabelianGeometry.CoveringTowers.Exact.Deep.Stabilizer
 import AnabelianGeometry.CoveringTowers.Exact.Members.Steps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact
 

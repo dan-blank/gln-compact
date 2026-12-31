@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.VectorBundleRank
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Summands
 open Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys.CrystallineBlocks
 open Blk Chars
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] [HasQuad K] {R A X : Type}

@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts.C
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts.TatePairingAnnihilator
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Blocks.Characters
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.TwistWeights
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Crys.CrystallineLifts
 open PadicHodge (Qp)

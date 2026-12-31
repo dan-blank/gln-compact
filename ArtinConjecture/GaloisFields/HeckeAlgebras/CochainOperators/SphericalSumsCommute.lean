@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.HeckeWords.CommutingOperators
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.SphericalSumsCommute

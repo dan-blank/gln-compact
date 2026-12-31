@@ -39,7 +39,6 @@ variable {𝓕 : Filter Γ} {D : ι → Subgroup Γ} {n : ℕ} {ρ : Γ → M �
 theorem Z.lev (h : Z 𝓕 ρ) : ∀ᶠ j in 𝓕, ∀ a, h.1 (a * j) = h.1 a := h.2.2.mono fun j hj a => by simp [h.2.1, hj]
 
 namespace Ctx
-set_option linter.unusedSectionVars false
 variable [Finite A] [IsAddCyclic A] [Fintype ι] [Nonempty ι] (C : Ctx p d 𝓕 D α)
 include C
 

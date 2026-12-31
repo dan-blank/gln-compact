@@ -3,8 +3,6 @@ import ZilberPink.ModularCurves.Statement
 import ZilberPink.ModularCurves.Defs
 import ZilberPink.ModularCurves.GeneralField.Statements
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ModularCurvesEffective
 

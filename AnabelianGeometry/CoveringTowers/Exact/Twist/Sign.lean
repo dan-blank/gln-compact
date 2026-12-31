@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Defs
 import AnabelianGeometry.CoveringTowers.Profinite.Level
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Twist.Sign
 

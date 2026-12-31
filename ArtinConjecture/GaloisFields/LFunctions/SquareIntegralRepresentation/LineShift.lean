@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places
 
-set_option linter.unusedSectionVars false
 variable {P : Places}
 
 structure Side (P : Places) (U : Type) where

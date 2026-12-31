@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.VersalDeformation.Defs
 import ArtinConjecture.AllFieldsProofs.Selmer.FreeComplement.Main
 import ArtinConjecture.AllFieldsProofs.Selmer.FreeComplement.Saturation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.UniversalSolutionDeterminant
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.EventuallyVersal

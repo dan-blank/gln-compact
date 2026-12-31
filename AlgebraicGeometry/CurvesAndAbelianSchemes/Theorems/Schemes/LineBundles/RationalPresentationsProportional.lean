@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_forall_eq_mul_of_presentations
 
-set_option autoImplicit false
 
 universe u
 
@@ -181,10 +179,8 @@ theorem solution
   AlgebraicGeometry.Scheme.Modules.exists_forall_eq_mul_of_presentations' M φ φ' hnat hnat' hsmul hsmul' hinj hinj' hsec
 end S_AlgebraicGeometry_Scheme_Modules_exists_forall_eq_mul_of_presentations
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

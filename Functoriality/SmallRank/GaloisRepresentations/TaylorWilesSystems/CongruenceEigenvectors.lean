@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.HeckeAlgebras.CongruenceInterpolation.CommonEigenvector
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.CongruenceReduction
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField

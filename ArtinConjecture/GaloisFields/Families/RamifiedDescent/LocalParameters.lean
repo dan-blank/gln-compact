@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.RamifiedDescent.ToralDescent
 import ArtinConjecture.GaloisFields.Families.CyclicDescent.PartsStatement
 import ArtinConjecture.GaloisFields.AutomorphicForms.ParametersAboveP.Main
 set_option autoImplicit false
-set_option linter.all false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000
 open NumberField IsDedekindDomain Filter

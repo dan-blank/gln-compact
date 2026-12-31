@@ -2,7 +2,6 @@ import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.Statemen
 import Reciprocity.AllWeights.GaloisRepresentations.FrobeniusSemisimplicity.Statement
 import Reciprocity.LocalLanglands.Compatibility.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Polynomial Matrix Filter FontaineMazurTheory.Automorphy.CMFields
 

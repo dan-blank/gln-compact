@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LFunctions.ZetaIntegralNonvanishing.OpenCell
 import Functoriality.SmallRank.AutomorphicForms.ThetaSeries.WeilRepresentation
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E5
 open AdelicSymplecticBasics

@@ -6,7 +6,6 @@ noncomputable section
 namespace ArtinGaloisProofs.PeterssonPositivity
 open DworkFamily.St ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.SliceCentralCharacter ArtinGalois.AutomorphicHeckeAnalysis.MassGlobalUnfolding ArtinGaloisProofs.IdeleNormCharacters₂ Matrix
 
-set_option linter.unusedSectionVars false
 
 variable {k : Fld} [NumberField k] [IsCMField k] {N : ℕ}
 

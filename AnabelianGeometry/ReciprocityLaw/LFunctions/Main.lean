@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.LFunctions.CyclotomicTheorem
 import AnabelianGeometry.ReciprocityLaw.LFunctions.Pole
 import AnabelianGeometry.ReciprocityLaw.Composition
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LFunctions
 

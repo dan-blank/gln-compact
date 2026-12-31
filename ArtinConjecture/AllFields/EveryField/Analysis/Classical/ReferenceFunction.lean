@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Classical.CentralActionLattice
 open scoped Polynomial
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.An.ClassicalWeights
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc ArtinSoluble.L.Vec Filter Topology Function IsLocalRing
 open ArtinSoluble.C.Rec (Pole)

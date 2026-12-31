@@ -5,7 +5,6 @@ import Results.AllFields.SplitGroups.FreeActionBound
 import Results.AllFields.SplitGroups.PlaneWave
 import Results.AllFields.SplitGroups.CosetCount
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SectionsAndComplements.Close.SplitReductiveGroups

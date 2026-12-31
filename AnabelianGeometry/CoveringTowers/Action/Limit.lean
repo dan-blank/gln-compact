@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Action.Basic
 import AnabelianGeometry.CoveringTowers.Iwasawa.Limit
 
-set_option autoImplicit false
 
 noncomputable section
 

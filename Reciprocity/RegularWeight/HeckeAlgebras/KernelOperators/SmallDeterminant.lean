@@ -10,7 +10,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SmallDeterminantSupportPoint
@@ -35,7 +34,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SmallDeterminantFromSupportPoint

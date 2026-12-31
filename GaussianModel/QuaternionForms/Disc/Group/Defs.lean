@@ -117,7 +117,6 @@ structure Profile (D : Type) [TopologicalSpace D] where
   compact' : HasCompactSupport toFun
 
 namespace Profile
-set_option linter.unusedSectionVars false
 
 instance : FunLike (Profile D) D ℝ := ⟨toFun, fun ⟨_, _, _, _⟩ ⟨_, _, _, _⟩ _ => by congr⟩
 

@@ -33,7 +33,6 @@ variable {p K dep} {S : Type*} [CommRing S] [Algebra K S] {F G : JetRing K dep}
 theorem hasseDeriv_eq_coeff_taylor (I : WittIndex dep →₀ ℕ) (F : JetRing K dep) :
     hasseDeriv p K I F = (taylor p K dep F).coeff I := rfl
 
-section Translate
 
 theorem translate_eq_eval (y : ι → WittVector p S) : translate dep y =
     eval K dep fun l => WittVector.map C (y l) + genericWittPoint p S dep l := by
@@ -93,9 +92,7 @@ theorem translate_mem_weightLE {M : Type*} [AddCommMonoid M] [PartialOrder M]
   pullback_mem_weightLE
     (fun l ↦ add_mem (weightLE_mono (hω l) (monomial_mem_weightLE 0 _)) (X_mem_weightLE l)) hF
 
-end Translate
 
-section Rules
 
 @[simp]
 theorem hasseDeriv_zero (F : JetRing K dep) : hasseDeriv p K 0 F = F :=
@@ -117,7 +114,6 @@ theorem hasseDeriv_mul_pow_char_pow_of_lt [CharP K p] {m : ℕ} (hI : ∀ v, I v
     obtain rfl : L + J = I := by simpa using mem
     rw [vanishes le_add_self (by rintro rfl; simp at ne), mul_zero]
 
-end Rules
 
 section Support
 

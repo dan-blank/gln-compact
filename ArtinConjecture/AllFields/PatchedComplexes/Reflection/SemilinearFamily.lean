@@ -9,7 +9,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.Reflection.Twist
 noncomputable section
 namespace ArtinAllFieldsProofs.ConjugatedBruhatMaps
 open CategoryTheory IsLocalRing ArtinAllFields ArtinAllFields.CyclicPatchedModules ArtinSoluble.CA
-set_option linter.unusedSimpArgs false
 
 theorem mem_seq {A M : Type} [CommRing A] [AddCommGroup M] [Module A M] {r : ℕ} (a : Fin r → A) {z : M}
     (h : z ∈ Ideal.span (Set.range a) • (⊤ : Submodule A M)) : ∃ w : Fin r → M, z = ∑ k, a k • w k := by

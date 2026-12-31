@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Steps
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Parts.Rows
 
-set_option autoImplicit false
 
 open scoped MatrixGroups Topology UpperHalfPlane
 open Matrix MumfordTateTateForms MumfordTateTateForms.LG MumfordTateTateForms.LG.LevelRing

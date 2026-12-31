@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.EveryPlace.Statement
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Eigen
 open RamanujanSelberg

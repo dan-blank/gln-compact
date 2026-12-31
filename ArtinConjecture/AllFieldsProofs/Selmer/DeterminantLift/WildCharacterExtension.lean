@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.VersalDeformation.Defs
 import ArtinConjecture.AllFieldsProofs.Selmer.WildDeterminant.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DeterminantCharacterLift
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.EventuallyVersal

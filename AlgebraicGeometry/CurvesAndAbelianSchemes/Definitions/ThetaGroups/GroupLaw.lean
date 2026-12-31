@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.Action
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.ThetaGroup
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -148,7 +147,6 @@ end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry.Polarisation
 
-set_option linter.unusedVariables false in
 
 def PtGrp {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
     {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) : Type := SchemeHomOver t f

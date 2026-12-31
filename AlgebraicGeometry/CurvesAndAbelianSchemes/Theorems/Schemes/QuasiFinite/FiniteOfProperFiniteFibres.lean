@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import Mathlib.AlgebraicGeometry.AlgClosed.Basic
-section
 namespace FermatProofs.S_AlgebraicGeometry_isFinite_of_finite_setOf_exists_section_of_isAlgClosed
 
-set_option autoImplicit false
 
 universe u
 
@@ -35,10 +33,8 @@ theorem solution
   exact Module.Finite.of_quasiFinite
 end S_AlgebraicGeometry_isFinite_of_finite_setOf_exists_section_of_isAlgClosed
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -50,10 +46,8 @@ theorem AlgebraicGeometry.isFinite_of_finite_setOf_exists_section_of_isAlgClosed
     (hfin : {x : X | ∃ s : Spec (.of k) ⟶ X, s ≫ f = 𝟙 _ ∧ s (IsLocalRing.closedPoint k) = x}.Finite) :
     IsFinite f := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_isFinite_of_finite_setOf_exists_section_of_isAlgClosed.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isFinite_of_isProper_of_finite_setOf_comp_eq
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 
@@ -158,10 +152,8 @@ theorem solution
   exact IsZariskiLocalAtTarget.of_iSup_eq_top (P := @IsFinite) V hcov hVfin
 end S_AlgebraicGeometry_isFinite_of_isProper_of_finite_setOf_comp_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra
 

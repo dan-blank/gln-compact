@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.UnitaryLevels.ProjectionAndSec
 import Reciprocity.RegularWeight.AutomorphicForms.UnitaryLevels.LevelMapAlgebra
 import Reciprocity.RegularWeight.AutomorphicForms.UnitaryLevels.LeviSectionComponents
 import Reciprocity.RegularWeight.AutomorphicForms.SiegelParabolic.LeviEmbedding
-section
 
 noncomputable section
 namespace IntegralDuality
@@ -13,7 +12,6 @@ theorem rmN : Classicality.SectionRestrictionMapDefs.RmN := rmN_of_dcL Classical
 
 end IntegralDuality
 
-end
 end
 section
 
@@ -30,7 +28,6 @@ open IntegralDuality.UnitaryBlockComponents (blk)
 open IntegralDuality.PlaceTransportTheta (trP thH leviEmbedding cPc)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 theorem rcLev : RcLev := by

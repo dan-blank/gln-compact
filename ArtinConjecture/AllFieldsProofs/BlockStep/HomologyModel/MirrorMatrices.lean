@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.HomologyModel.Defs
 import ArtinConjecture.AllFields.EveryField.BlockStep.LawsDefs
 import ArtinConjecture.AllFields.PatchedComplexes.Frames.GradedMapCalculus
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageRingChange
 open ArtinAllFields ArtinAllFields.CyclicPatchedModules ArtinAllFields.EF.BlockStep₂ CategoryTheory

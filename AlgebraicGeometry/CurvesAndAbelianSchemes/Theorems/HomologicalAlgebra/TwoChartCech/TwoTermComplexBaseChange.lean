@@ -8,10 +8,8 @@ import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import Mathlib.Algebra.Module.Projective
 import Mathlib.Algebra.Module.FinitePresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -357,7 +355,6 @@ end
 p2m_reactivate "FermatProofs.S_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective.TwoChartCech.Truncation FermatProofs.S_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective.TwoChartCech"
 end S_TwoChartCech_exists_twoTermComplex_kerMapBaseChange_bijective
 end FermatProofs
-end
 section
 
 universe u

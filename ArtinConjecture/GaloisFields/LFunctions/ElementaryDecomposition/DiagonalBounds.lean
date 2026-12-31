@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.ElementaryDecomposition.UnipotentProduct
 import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory Matrix ArtinGalois.LocalZetaUnfolding ArtinGalois.Z
 open scoped Classical
 noncomputable section

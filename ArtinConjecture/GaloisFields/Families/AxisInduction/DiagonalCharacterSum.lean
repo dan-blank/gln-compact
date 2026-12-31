@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.ParametersAboveP.ExtensionC
 import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.AbelianRepresentations
 import ArtinConjecture.GaloisFields.GaloisRepresentations.InertiaMultiplicity.BijectiveExtension
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.WeilDeligneDiagonalSum
 open LocalCorrespondence (WD)

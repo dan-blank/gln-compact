@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.RealGroups.ArchimedeanTestFunction.CentralConvolution
 import ArtinConjecture.GaloisFields.RepresentationTheory.PolynomialRepresentations.QRDecomposition
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix MeasureTheory Filter
 open scoped ComplexConjugate Topology
 noncomputable section

@@ -11,7 +11,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnitTorsionStatements
@@ -54,7 +53,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BoundaryPointStatements
@@ -105,7 +103,6 @@ open CharactersWithLocalConditions (Fld)
 open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralScalarLimit
@@ -197,7 +194,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnitTorsionStatements
@@ -226,7 +222,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace BlockScalarStatements
@@ -262,7 +257,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InteriorCohomologyKernel
@@ -298,7 +292,6 @@ def Goal (𝒢 : PointGaloisData Z) (o : F.Lc.V → Bool) (k : ℕ) (y : F.Unita
     CuspLim 𝒢.ι U F.PlacesWithAuxiliary (F.pv F.v₀) wt κ (F.yT y) a
 end
 
-section
 def SpreadNz : Prop := T.SidonMultisetUnique → T.ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 => ∀ o (Φ : PowerSeriesCellFamily Z o) M s, Φ.Ok → IsSidonDirection (Z := Z) (o := o) M s →
   ∃ N k₀ : ℕ, ∀ k ≥ k₀, ∀ y : F.UnitaryPolynomialRing →+* Ql l, IsIntegralPoint₂ ((Φ.𝒳t.al (IxU Rank.r)).comp MvPowerSeries.C) y →
     (∀ t, ‖y t - Φ.pointOnThirdRing t‖ ≤ ‖(l : Ql l)‖ ^ N) →
@@ -317,7 +310,6 @@ def Lev : Prop := SpreadNz → T.TwLaw → T.IntPt → T.ConeInt → T.OperatorQ
   T.ForallBoundedGaloisData fun l _ E L _ _ q U _ _ F Z 𝒢 => ∀ o (Φ : PowerSeriesCellFamily Z o) M s, Φ.Ok → IsSidonDirection (Z := Z) (o := o) M s →
   ∃ N k₀ : ℕ, ∀ k ≥ k₀, ∀ y : F.UnitaryPolynomialRing →+* Ql l, IsIntegralPoint₂ ((Φ.𝒳t.al (IxU Rank.r)).comp MvPowerSeries.C) y →
     (∀ t, ‖y t - Φ.pointOnThirdRing t‖ ≤ ‖(l : Ql l)‖ ^ N) → IsClassicalModuleAt Φ k y → Goal 𝒢 o k y
-end
 end InteriorCohomologyKernel
 end Classicality
 end
@@ -329,7 +321,6 @@ open CharactersWithLocalConditions (Fld)
 open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GenericElementNonvanishing₂
@@ -361,7 +352,6 @@ open IwahoriModel (Rank)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace GenericElementValue

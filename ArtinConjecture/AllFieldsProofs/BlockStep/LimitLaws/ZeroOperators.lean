@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.LawsTransfer
 import ArtinConjecture.AllFields.PatchedComplexes.Patching.LimitMap
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.KroneckerKernel
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageLimitDictionary
 open CategoryTheory ArtinAllFields.CyclicPatchedModules ArtinAllFields.EF.BlockStep₂ ArtinAllFields.EF.Sh

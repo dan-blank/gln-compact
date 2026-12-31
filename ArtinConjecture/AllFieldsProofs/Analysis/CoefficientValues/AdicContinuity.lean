@@ -1,9 +1,7 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.CriticalModule.Overconvergence
 import ArtinConjecture.AllFields.EveryField.Analysis.Measure.Rules
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFieldsProofs.AnalyticCoefficientValues.ContAux
 open ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology
 open _root_.ArtinAllFields.EF.Op (IsCont)

@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Parts.Part01Key06
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open Filter Topology Set Matrix
 noncomputable section
 namespace ArtinGaloisProofs.ArchimedeanOneParameterSmoothness

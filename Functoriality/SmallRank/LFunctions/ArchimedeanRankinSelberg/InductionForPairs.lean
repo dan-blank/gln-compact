@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergPoles.LocalIntegral
 section
 open Matrix MeasureTheory MeasureTheory.Measure Filter Topology Set
 open scoped Classical ENNReal NNReal ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.GaussianPairInduction
 open AutomorphicRepresentationsGL SymplecticTransfer LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.Jac ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.GodementSections.G4 ArchimedeanWhittakerTheory.GodementSections.G1 MvPolynomial
@@ -123,17 +121,13 @@ theorem sB0 (hI : IwasawaMeasureFormula) (hP : PGF) (hG : GS) : SB := by
 end CyclicBaseChange.I.GaussianPairInduction
 end
 end
-section
 namespace CyclicBaseChange.I
 theorem gS (hI : ArchimedeanWhittakerTheory.GodementSections.IwasawaMeasureFormula) : GS := GaussianPairInduction.gS0 hI
 theorem sB (hI : ArchimedeanWhittakerTheory.GodementSections.IwasawaMeasureFormula) (hP : PGF) (hG : GS) : SB := GaussianPairInduction.sB0 hI hP hG
 end CyclicBaseChange.I
-end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.IntegralRepresentationProducts
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections GaussianPairInduction
@@ -229,8 +223,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.IntegralRepresentationProducts
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections GaussianPairInduction

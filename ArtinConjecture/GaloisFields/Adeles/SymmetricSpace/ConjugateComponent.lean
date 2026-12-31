@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Adeles.SymmetricSpace.SingleSupport
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section

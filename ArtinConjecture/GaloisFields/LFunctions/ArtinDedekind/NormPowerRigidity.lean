@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Chebotarev
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.ReciprocityStatements
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.UnramifiedEulerFactors
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Matrix IsDedekindDomain Filter
 open scoped Classical Pointwise

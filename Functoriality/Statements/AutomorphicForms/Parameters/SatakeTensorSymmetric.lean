@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Assembly.CuspForms.Main
 import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

@@ -7,7 +7,6 @@ import ZilberPink.Siegel.WeaklySpecial.CuspDecay
 import ZilberPink.Siegel.WeaklySpecial.GridVanishing
 import ZilberPink.Siegel.WeaklySpecial.ConeImmersion
 
-set_option autoImplicit false
 
 namespace SiegelZilberPink
 open Matrix Complex Filter Topology

@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.Ramanujan.TensorPowers
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.ParameterPairCount
 open AutomorphicRepresentationsGL hiding WBC
@@ -116,8 +114,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.ParameterPairCount
 open AutomorphicRepresentationsGL hiding WBC

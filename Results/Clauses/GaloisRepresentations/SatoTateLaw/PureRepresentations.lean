@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateLaw.CorollarySteps
 import Results.Clauses.EtaleCohomology.Automorphy.HasseWeil
 import Reciprocity.FontaineMazur.DeRham.Kummer.ReductionToIntegrality
 
-set_option autoImplicit false
 
 noncomputable section
 

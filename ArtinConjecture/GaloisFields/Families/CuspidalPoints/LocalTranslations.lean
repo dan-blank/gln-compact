@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.Families.CuspidalPoints.SemilinearEigenclass
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SelectedVectors.GlobalOperatorExistence
 import ArtinConjecture.GaloisFields.AutomorphicForms.Twists.SatakeParameters
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Classical
 open CategoryTheory NumberField IsDedekindDomain Matrix
 noncomputable section

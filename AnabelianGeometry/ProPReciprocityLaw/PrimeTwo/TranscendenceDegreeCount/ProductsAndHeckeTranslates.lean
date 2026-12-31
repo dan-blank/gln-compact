@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Steps
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Transport
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two

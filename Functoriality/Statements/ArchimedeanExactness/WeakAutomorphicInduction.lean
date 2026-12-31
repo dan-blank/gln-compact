@@ -1,7 +1,6 @@
 import Functoriality.Statements.ArchimedeanExactness.WeakTensorProduct
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.WeakInductionArchExactness
 open AutomorphicRepresentationsGL hiding WBC

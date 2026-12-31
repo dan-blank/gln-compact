@@ -5,8 +5,6 @@ open scoped Classical
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
 open NormFunctor (GQ IwahoriPowerSubgroupPi IwahoriPowerSubgroup)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace UOperatorCosetSums

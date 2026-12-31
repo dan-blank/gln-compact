@@ -1,7 +1,6 @@
 import Mathlib
 import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Module.Equiv.Defs
-section
 noncomputable section
 namespace NearbyCycles
 namespace NatDirectSystemFiveLemma
@@ -66,8 +65,6 @@ theorem five_lemma_injective (f₁ : NHom P₁ P₂) (f₂ : NHom P₂ P₃) (f�
 end NatDirectSystemFiveLemma
 end NearbyCycles
 end
-end
-section
 noncomputable section
 namespace NearbyCycles
 namespace ColimitPropertyTransport
@@ -92,5 +89,4 @@ theorem colimit_conditions_transfer (α : ∀ m, A m →ₗ[Λ] B m) (β : ∀ m
     rw [h3, h', map_zero]
 end ColimitPropertyTransport
 end NearbyCycles
-end
 end

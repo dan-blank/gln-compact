@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.GaloisAction.MarkingsIsogenyKey
 import ZilberPink.Siegel.GaloisAction.ThetaSeries
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaGaloisAction

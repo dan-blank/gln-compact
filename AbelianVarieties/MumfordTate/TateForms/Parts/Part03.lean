@@ -127,7 +127,6 @@ theorem parts_lemma32 : PartsDef16 (0 : MvPolynomial σ ℤ) 0 0 := ⟨by simp, 
 
 end Size
 
-section Arith
 
 theorem LGETw_digits (b : ℕ) (hb : 0 < b) :
     ∀ (L e : ℕ), e < b ^ L → ∑ t ∈ range L, b ^ t * (e / b ^ t % b) = e
@@ -206,6 +205,5 @@ theorem parts_lemma35 (c B n : ℕ) : ∃ K0, ∀ κ ≥ K0, 2 ≤ κ ∧
     _ ≤ κ * (κ * κ) := Nat.mul_le_mul (by omega) le_rfl
     _ = κ ^ 3 := by ring
 
-end Arith
 
 end MumfordTateTateForms.LG

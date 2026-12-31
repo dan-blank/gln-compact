@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.SchemesToFields.GaloisFundamentalGroup
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.SchemesToFields

@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Prime.Action
 import AnabelianGeometry.ProPReciprocityLaw.Motives.FaltingsDictionary
 import AbelianVarieties.MumfordTate.ThetaModels.PointConjugates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Prime

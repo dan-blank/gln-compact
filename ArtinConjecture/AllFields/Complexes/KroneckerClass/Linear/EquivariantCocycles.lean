@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Linear.Global
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.Kron.Lin

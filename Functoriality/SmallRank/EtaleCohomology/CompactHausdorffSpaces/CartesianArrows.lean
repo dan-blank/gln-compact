@@ -12,7 +12,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace PullbackArrow
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {S Y : SmallScheme₂}
 def IsPullbackArrow (g : Y ⟶ S) {m : ℤ} {M N : D Λ S} (ψ' : DerivedArrowOver (𝟙 Y) m ((derivedEtalePullback Λ g).obj M) ((derivedEtalePullback Λ g).obj N))
     (ψ : DerivedArrowOver (𝟙 S) m M N) : Prop :=
@@ -188,7 +187,6 @@ noncomputable section
 namespace UniformisedCohomology
 namespace MayerVietorisTriangle
 open PullbackArrow
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {S Y A B C : SmallScheme₂}
 structure MayerVietorisData (K : D Λ S) (pA : A ⟶ S) (pB : B ⟶ S) (pC : C ⟶ S) (rA : C ⟶ A) (rB : C ⟶ B) (hA : rA ≫ pA = pC)
     (hB : rB ≫ pB = pC) where
@@ -496,7 +494,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace ClosedSubsetPullbackSquare
-set_option linter.unusedSectionVars false
 variable {T T' Y : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T']
   [TopologicalSpace Y] [CHaus Y]
 theorem exists_bound (φ : C(T', T)) {Z : Set T} (hZ : IsClosed Z) (g : C(T', ℂ)) (hg : ∀ t, φ t ∈ Z → g t = 0) :
@@ -702,7 +699,6 @@ noncomputable section
 namespace UniformisedCohomology
 namespace MayerVietorisPointwise
 open PullbackArrow MayerVietorisTriangle ClosedSubsetPullbackSquare
-set_option linter.unusedSectionVars false
 variable {Λ : Type} [CommRing Λ] {S S' Y : SmallScheme₂}
 theorem isCartesianOfDegree_pullback_of_image (P : S' ⟶ S) (ev : Y ⟶ S') (g : Y ⟶ S) (hg : ev ≫ P = g) {M N : D Λ S} {ψ : DerivedArrowOver (𝟙 S) 0 M N}
     {ψ' : DerivedArrowOver (𝟙 S') 0 ((derivedEtalePullback Λ P).obj M) ((derivedEtalePullback Λ P).obj N)} (hψ : IsPullbackArrow P ψ' ψ)

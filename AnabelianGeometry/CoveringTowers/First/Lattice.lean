@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Crowell.Hopf
 import AnabelianGeometry.CoveringTowers.First.Divided
 import AnabelianGeometry.CoveringTowers.First.Symplectic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.First
 

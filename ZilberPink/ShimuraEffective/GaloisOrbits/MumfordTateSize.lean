@@ -9,7 +9,6 @@ import ZilberPink.ShimuraEffective.GaloisOrbits.RationalSubspaceSize
 import ZilberPink.Shimura.HermitianDomains.Chart
 import ZilberPink.Shimura.CanonicalModels.SpanProjector
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.MumfordTateSizeEstimates.MumfordTateSize
 open Matrix ShimuraZilberPink.L

@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.Defs
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.ThetaGaloisAction

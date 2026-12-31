@@ -18,7 +18,6 @@ open WeilDeligneTheory (ptV)
 open PolarisedDeformation
 open BaseChangeAndInduction.CharacterScalarProductTower (Hy unitary_singleton_of_unitary₃ support_singleton_of_supercuspidal)
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction.ConjugateUnramifiedTwist
 variable {K K' : Fld} [NumberField K] [NumberField K'] {n : ℕ}
@@ -87,7 +86,6 @@ theorem localComponentClass_baseChange (S : Hy) (hFl : PolarisedDeformation.K.Fl
 
 variable {m t : ℕ} {θ : G → ℂˣ} {P : Ideal Zb}
 
-set_option backward.isDefEq.respectTransparency false in
 theorem galoisConjUnramifiedTwist_of_depthZeroType₂ (b3l : BaseChangeAndInduction.B3l) (b3ab : BaseChangeAndInduction.DepthZeroTypeSupercuspidal) (seed : Seed) (hFl : PolarisedDeformation.K.Fl) (up : PolarisedDeformation.K.Up) (lo : PolarisedDeformation.K.Lo)
     (bc : PolarisedDeformation.K.BaseChangeSupercuspidalSplit) (S : Hy) [IsCMField K] {π : Cusp K (Fin m)} (hP : P.IsMaximal) (hm : m.Prime) (m2 : m ≠ 2)
     (hK : Fd K) (u : π.Unitary) (hs : Spl K P) (hd : Dec P ≤ Gal K) (ht : t.Prime) (t1 : m + 1 < t)
@@ -182,8 +180,6 @@ open AutomorphicComparison (Rp)
 open PolarisedDeformation
 open AutomorphicRepresentationsGL (Cusp)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl Cu cl_eq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.ConjugateUnramifiedTwist

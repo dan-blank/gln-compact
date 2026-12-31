@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.Specialisation
 import Mathlib.RingTheory.NoetherNormalization
 import Mathlib.RingTheory.Algebraic.Integral
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

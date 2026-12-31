@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.TiltNorm
 import Mathlib.RingTheory.WittVector.FrobeniusFractionField
 open scoped TensorProduct Classical
 open Polynomial PadicHodge PadicHodge.Z PadicHodge.W
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.LangTheoremAinf
 variable {p : ℕ} [Fact p.Prime]

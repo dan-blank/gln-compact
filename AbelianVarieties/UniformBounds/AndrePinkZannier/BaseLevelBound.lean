@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.UniformBounds.Main
 
-set_option autoImplicit false
 namespace SiegelEffective.U
 open SiegelZilberPink
 

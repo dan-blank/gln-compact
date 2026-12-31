@@ -6,8 +6,6 @@ import Functoriality.SmallRank.PadicGroups.TemperedGL2.LocalField
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.KFinitePetersson
 open NumberField Matrix Set
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.A
 namespace SphericalHeckeEigenfunctions

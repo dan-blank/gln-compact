@@ -5,7 +5,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace BarComplexPullback
-set_option linter.unusedSectionVars false
 open FiniteFibreCoverPushForward BarTraceCompatibility BarChainComplex
 variable {T T' : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T'] {Λ : Type} [CommRing Λ]
 
@@ -95,7 +94,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace PullbackOnChains
-set_option linter.unusedSectionVars false
 open FiniteFibreCoverPushForward BarTraceCompatibility BarComplexPullback BarChainComplex
 variable {T T' : Type} [TopologicalSpace T] [CHaus T] [TopologicalSpace T'] [CHaus T'] {Λ : Type} [CommRing Λ]
   {G D S S' : Type} [Group G] [TopologicalSpace D] [MulAction G D] [MulAction G S] [MulAction G S']

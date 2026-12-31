@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.AuxiliaryStatements
 import ZilberPink.Siegel.IdealDenominators.KillingOperator
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink
 open Matrix

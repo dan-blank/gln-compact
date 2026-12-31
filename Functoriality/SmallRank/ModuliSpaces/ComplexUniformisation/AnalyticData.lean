@@ -59,7 +59,6 @@ end
 section
 open NumberField Matrix Complex CategoryTheory AlgebraicGeometry
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace UniformisationExists₃
@@ -166,7 +165,6 @@ end
 end
 section
 open NumberField Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace UniformisationExists₃
@@ -296,7 +294,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 open Complex Multiplicative
 noncomputable section
@@ -392,7 +389,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField Matrix
 open Complex Multiplicative
 noncomputable section
@@ -485,7 +481,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open NumberField Matrix Complex Multiplicative
 noncomputable section
 namespace MiddleDegreeVanishing

@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Freeness
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Freeness.GaloisInvariants
 import ArtinConjecture.SolubleLayers.LinearMethod.Bundles.Asymmetry
 import ArtinConjecture.SolubleLayers.FittingIdeals.Comparison.GlobalCocycles
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.Rep.Free
 open ArtinSoluble.R hiding Setting

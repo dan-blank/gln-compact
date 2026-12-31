@@ -4,7 +4,6 @@ import GaussianModel.FiniteCovers.Statement.ClassicalModularForms
 import AutomorphicForms.EigenvalueOneQuarter.Statement
 import Functoriality.SmallRank.Statements.CuspForms.Defs
 
-set_option autoImplicit false
 
 open NumberField Filter Complex
 open UpperHalfPlane hiding I

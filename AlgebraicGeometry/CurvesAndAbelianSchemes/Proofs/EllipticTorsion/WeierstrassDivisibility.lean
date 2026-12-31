@@ -29,7 +29,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.El
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_WeierstrassCurve_Affine_Point_exists_zsmul_eq_of_isAlgClosed
 
-section EllipticNetIdentities
 
 namespace Deep
 namespace Gen
@@ -89,9 +88,7 @@ theorem isCoprime_ΨSq_succ [W.IsElliptic] (n : ℕ) :
 
 end Deep.Gen
 
-end EllipticNetIdentities
 
-section DivisionPolynomialInduction
 
 namespace Deep
 namespace Gen
@@ -152,9 +149,7 @@ theorem smul_formula_or_zero [W.IsElliptic] {n : ℕ} (_hn : 0 < n) {x₀ y₀ :
 
 end Deep.Gen
 
-end DivisionPolynomialInduction
 
-section MultiplicationFormula₂
 
 namespace Deep
 namespace Gen
@@ -233,9 +228,7 @@ theorem isCoprime_Φ_ΨSq [IsAlgClosed K] [W.IsElliptic] {n : ℕ} (hn : 0 < n) 
 
 end Deep.Gen
 
-end MultiplicationFormula₂
 
-section MultiplicationSurjective
 
 namespace Deep
 namespace Gen
@@ -339,7 +332,6 @@ theorem DivisionPolynomialMultiple.exists_zsmul_eq_of_isAlgClosed {K : Type*} [F
     (P : E.toAffine.Point) : ∃ Q : E.toAffine.Point, n • Q = P :=
   Deep.Gen.exists_zsmul_eq (F := K) (K := K) E hn P
 
-end MultiplicationSurjective
 
 theorem solution {K : Type*} [Field K] [IsAlgClosed K] [DecidableEq K] (E : WeierstrassCurve K) [E.IsElliptic] {n : ℤ} (hn : n ≠ 0) (P : E.toAffine.Point) : ∃ Q : E.toAffine.Point, n • Q = P :=
   DivisionPolynomialMultiple.exists_zsmul_eq_of_isAlgClosed E hn P

@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Measures
 noncomputable section
 namespace ArtinSoluble.C.Zeta.TateFactorsClassNumber
 open Z Filter Topology
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {K : LimitField p} {T : Set (Place p)} {T' : ℕ → Set QPlace} {F : ℕ → IntermediateField ℚ Qb}
   [∀ m, NumberField (F m)] (hF : IsFieldSeq K.toSubgroup fun m => grp (F m))
   {A : Type} [CommGroup A] [Finite A] [TopologicalSpace A] [DiscreteTopology A]

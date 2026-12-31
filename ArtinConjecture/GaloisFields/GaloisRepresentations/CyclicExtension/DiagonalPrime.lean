@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.CyclicExtension.EtaleTransport
 import ArtinConjecture.GaloisFields.Algebra.TwistedTrace.SpecialPrimeStatements
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open IsLocalRing
 noncomputable section

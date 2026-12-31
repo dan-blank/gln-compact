@@ -8,7 +8,6 @@ noncomputable section
 
 variable {K : Type} [NontriviallyNormedField K] [IsUltrametricDist K] [CharZero K] {d : ℕ}
 
-section OneVariableDerivationKernel
 
 theorem subfield_coeff_mul_mem {F : Type*} [Field F] (S : Subfield F) {A B : Polynomial F}
     (hA : ∀ i, A.coeff i ∈ S) (hB : ∀ i, B.coeff i ∈ S) : ∀ i, (A * B).coeff i ∈ S := by
@@ -51,7 +50,6 @@ theorem norm_eval_lt_one_of_norm_coeff_lt_one {F : Type*} [NormedField F] [IsUlt
   rw [norm_mul, norm_pow, ht, one_pow, mul_one]
   exact hA i
 
-end OneVariableDerivationKernel
 
 theorem iterate_gaussCompletionPderiv_add (j : Fin (d + 1)) (n : ℕ) (a b : GaussCompletion K d) :
     (gaussCompletionPderiv K d j)^[n] (a + b) = (gaussCompletionPderiv K d j)^[n] a + (gaussCompletionPderiv K d j)^[n] b := by

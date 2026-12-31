@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.StepDataExistence.ProductXi
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.StepDataExistence.SpecialFibreClosed
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EmbeddingComponentSubfield
 open PadicHodge PadicHodge.O ArtinAllFieldsProofs.PotentialDiagonalisability

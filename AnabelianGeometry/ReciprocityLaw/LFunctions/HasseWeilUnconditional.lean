@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.LFunctions.HasseWeil
 import Results.Clauses.AbelianVarieties.AbstractNumberField.Main
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.PeriodTheorem.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LFunctions
 

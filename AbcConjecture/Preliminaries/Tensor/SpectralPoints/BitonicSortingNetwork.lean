@@ -6,7 +6,6 @@ public import Mathlib.Algebra.CharP.Two
 
 namespace SpectralPoints.BitonicSorter
 open SortingNetworks
-set_option linter.unusedSectionVars false
 
 abbrev ComparatorLayer (u : ℕ) := List (Bits u × Fin u)
 def cs {u} (b : ZMod 2) (p : Bits u) : Bits (u + 1) := Fin.cons b p

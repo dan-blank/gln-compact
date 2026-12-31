@@ -8,8 +8,6 @@ import Functoriality.Statements.RealGroups.PrincipalSeries.HermitianDual
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.StableSumOfImages
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -126,8 +124,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.StableSumOfImages
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -245,8 +241,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.StableSumOfImages
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -339,8 +333,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.StableSumOfImages
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -541,8 +533,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.StableSumOfImages
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

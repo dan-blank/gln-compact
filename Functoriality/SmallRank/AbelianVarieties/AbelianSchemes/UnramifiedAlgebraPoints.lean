@@ -10,7 +10,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechTrivialisa
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.SubgroupBaseChange
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Proper.FiniteFlatSectionValuationRing
-section
 noncomputable section
 namespace UnitaryShimuraModels
 namespace FiniteSubgroupOrder
@@ -62,7 +61,6 @@ theorem card_algHom_eq_finrank (K A : Type) [Field K] [IsAlgClosed K] [CommRing 
 
 end FiniteSubgroupOrder
 end UnitaryShimuraModels
-end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -601,7 +599,6 @@ end FiniteSubgroupOrder
 end UnitaryShimuraModels
 end
 end
-section
 noncomputable section
 namespace UnitaryShimuraModels
 namespace FiniteSubgroupOrder
@@ -716,7 +713,6 @@ theorem idemZ_holds : PrimaryTorsionIdempotentExists := by
 
 end FiniteSubgroupOrder
 end UnitaryShimuraModels
-end
 end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -973,7 +969,6 @@ end FrobeniusSymmetricTensors
 end UnitaryShimuraModels
 end
 end
-section
 noncomputable section
 namespace UnitaryShimuraModels
 open FiniteSubgroupOrder
@@ -983,13 +978,11 @@ theorem ordCalc_of_ordTor (hI : IsogOf) (hb : PointBaseChange) (ht : OrdTor) : O
 
 end UnitaryShimuraModels
 end
-end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 open AbS
@@ -1101,7 +1094,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open IsLocalRing
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 open AbS
@@ -1199,7 +1191,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing NumberField
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 open AbS
@@ -1327,7 +1318,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing NumberField
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 open AbS
@@ -1378,7 +1368,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 open IsLocalRing NumberField
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels
 open AbS

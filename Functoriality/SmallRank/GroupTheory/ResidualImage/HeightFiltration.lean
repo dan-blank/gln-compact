@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.GroupTheory.ResidualImage.AdjointStatement
-section
 namespace ResidualImage
 open Matrix
 variable {k : Type} [Field k] {m : ℕ}
@@ -169,8 +168,6 @@ theorem normalizer_upper {G : Subgroup (GL (Fin m) k)} (hG : Simple G) (g : GL (
   exact key m b b.2 a (by omega)
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix
 variable {k : Type} [Field k] {m : ℕ}
@@ -353,8 +350,6 @@ theorem subsingleton_H1_of_torus_unitriangular (ℓ : ℕ) [Fact ℓ.Prime] [Cha
   rw [this a, this b]
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix
 variable {k : Type} [Field k] {m : ℕ}
@@ -530,8 +525,6 @@ theorem Coc.exists_diag {G : Subgroup (GL (Fin m) k)} (hK : KeyHom G) {C : GL (F
   exact h3.scalar
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix
 variable {k : Type} [Field k] {m : ℕ}
@@ -748,8 +741,6 @@ theorem RootData.keyHom (R : RootData G F X) (h5 : R5 G F X) : KeyHom G := by
 end
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix Polynomial
 variable {k : Type} [Field k] {m : ℕ}
@@ -890,8 +881,6 @@ theorem GoodSpan.semisimpleSpan {H : Subgroup (GL (Fin m) k)} (h : GoodSpan H) :
     rintro _ ⟨σ, h1, h2, h3⟩; exact ⟨σ, h1, h2, h3.semisimple⟩)) h
 
 end ResidualImage
-end
-section
 namespace ResidualImage
 open Matrix
 variable {k : Type} [Field k] {m : ℕ}
@@ -994,4 +983,3 @@ theorem GoodSpan.conj {G H : Subgroup (GL (Fin m) k)} (h : GoodSpan G) (P : GL (
   exact ⟨P * σ * P⁻¹, hGH ⟨σ, h1, rfl⟩, (matrixConjAlgHom_apply P _).symm, h2.conj P⟩
 
 end ResidualImage
-end

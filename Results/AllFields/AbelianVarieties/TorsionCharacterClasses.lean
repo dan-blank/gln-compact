@@ -1,6 +1,5 @@
 import Results.AllFields.AbelianVarieties.MultiplicationCochains
 
-set_option autoImplicit false
 
 open CategoryTheory Limits AlgebraicGeometry MonObj EtaleCohomologyTheory
 

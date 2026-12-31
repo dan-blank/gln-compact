@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.LeadingForms.LeadingForm
 import ArtinConjecture.SolubleLayers.LinearMethod.Purity.GenericTwist
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Purity₂
 open Filter Chars PurityLeadingForms Gen Sys
 variable {p : ℕ} [Fact p.Prime] {C ι σ : Type} [NontriviallyNormedField C] [CompleteSpace C] [IsUltrametricDist C] [IsAlgClosed C]

@@ -191,29 +191,21 @@ end IntegralDuality
 
 end
 end
-section
 noncomputable section
 namespace IntegralDuality
 theorem limit_occurrence_holds : TwistedLatticeFiltration.OcL := PatchedLimitAssembly.limit_occurrence_of_invariantsActOnLimit PatchedLimitAssembly.olI limitAnnihilatorsKillBase_holds invariantsActOnLimit_holds
 end IntegralDuality
 end
-end
-section
 namespace IntegralDuality
 theorem ocTor : IntegralDuality.TwistedLatticeFiltration.LatticeTorsionUniformBound := LatticeTorsionArgument.ocTor_of generalLinear_geometricData partGL pullS finTop_holds cohV
 end IntegralDuality
-end
-section
 noncomputable section
 namespace IntegralDuality
 theorem occ0_of_opGen (h : ChangeOfWeight.T.OpGen) : ChangeOfWeight.T.PatchedFibreOccurrence := limit_occurrence_holds (ocS_of CohomologyClassOccurrence.ocE) ocTor ocF h
 end IntegralDuality
 end
-end
-section
 noncomputable section
 namespace IntegralDuality
 theorem occurrence_zero_holds : ChangeOfWeight.T.PatchedFibreOccurrence := occ0_of_opGen ChangeOfWeight.T.opGen_holds
 end IntegralDuality
-end
 end

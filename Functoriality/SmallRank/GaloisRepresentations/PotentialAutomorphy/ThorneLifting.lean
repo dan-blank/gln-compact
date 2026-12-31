@@ -8,7 +8,6 @@ import Functoriality.SmallRank.PadicHodgeTheory.TameInertiaWeights.EmbeddingsKra
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.IntegralPoints
 open NumberField IsDedekindDomain Matrix Filter Topology
 open scoped Pointwise Classical IntermediateField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.LB
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory LocalLiftingRing

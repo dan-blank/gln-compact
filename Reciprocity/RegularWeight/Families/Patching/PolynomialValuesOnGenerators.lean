@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.Families.Patching.ChainMapCohomology
 import Mathlib.RingTheory.Filtration
 import Mathlib.Algebra.Module.Torsion.Basic
 import Mathlib.RingTheory.Ideal.Quotient.Index
-section
 
 namespace ChangeOfWeight.PolynomialValuesGeneration
 open PolynomialEvaluationFiniteness SpanAnnihilation
@@ -67,8 +66,6 @@ theorem part2 (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) {ι : Type} [Fi
   exact kill_all 𝔇 t u M D hD sq π hspan _ hh
 
 end ChangeOfWeight.PolynomialValuesGeneration
-end
-section
 
 namespace ChangeOfWeight.CombinationExtensionality
 open AnnihilationInductionStep FiltrationAnnihilation PolynomialValuesGeneration SpanAnnihilation ScalarAnnihilationEvaluation CompatibleFamilyCombination
@@ -146,8 +143,6 @@ theorem ext_of (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) {ι : Type} [F
   exact h1.symm
 
 end ChangeOfWeight.CombinationExtensionality
-end
-section
 
 namespace ChangeOfWeight.GenerationInductionStep
 open AnnihilationInductionStep FiltrationAnnihilation PolynomialValuesGeneration SpanAnnihilation ScalarAnnihilationEvaluation CompatibleFamilyCombination CombinationExtensionality
@@ -186,8 +181,6 @@ theorem step (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) {ι : Type} [Fin
   rw [e2, e1, Submodule.coe_sum, Finset.sum_apply, ← Finset.sum_coe_sort s0]
 
 end ChangeOfWeight.GenerationInductionStep
-end
-section
 
 namespace ChangeOfWeight.GeneratorPolynomialValues
 open AnnihilationInductionStep FiltrationAnnihilation PolynomialValuesGeneration SpanAnnihilation ScalarAnnihilationEvaluation CompatibleFamilyCombination CombinationExtensionality GenerationInductionStep
@@ -265,8 +258,6 @@ theorem part1 (𝔇 : PatchedFunctor A Δ Tp U) (t : Tp) (u : A) {ι : Type} [Fi
   exact part1b 𝔇 t u M D sq π S s0 hD hspan f c hc
 
 end ChangeOfWeight.GeneratorPolynomialValues
-end
-section
 
 namespace ChangeOfWeight.AdmissibleTransitionMaps
 open KilledUltraproductFinite CompatibleFamilyCombination
@@ -335,8 +326,6 @@ theorem compatible_levelTransition {P : ProfiniteCoefficientModule A Δ} (hP : A
     exact compatible_levelTransition hP j y hy l d
 
 end ChangeOfWeight.AdmissibleTransitionMaps
-end
-section
 
 namespace ChangeOfWeight.LimitSurjectivity
 open KilledUltraproductFinite CompatibleFamilyCombination AdmissibleTransitionMaps
@@ -381,8 +370,6 @@ theorem lim_base {P : ProfiniteCoefficientModule A Δ} (hP : Adm 𝔇 P) (hb : �
   exact ⟨Function.LeftInverse.injective i2, Function.RightInverse.surjective i1⟩
 
 end ChangeOfWeight.LimitSurjectivity
-end
-section
 
 namespace ChangeOfWeight.ArtinReesFiltration
 variable {A : Type} [CommRing A] {Δ : Type} [Monoid Δ] (I : Ideal A)
@@ -459,8 +446,6 @@ theorem artinRees [IsNoetherianRing A] {N : Type} [AddCommGroup N] [Module A N] 
   rwa [← Subtype.ext hwv]
 
 end ChangeOfWeight.ArtinReesFiltration
-end
-section
 
 namespace ChangeOfWeight.AdmissibleShortExact
 open KilledUltraproductFinite CompatibleFamilyCombination AdmissibleTransitionMaps LimitSurjectivity ArtinReesFiltration
@@ -545,4 +530,3 @@ theorem shortExact_sub_quotient (hfQ : ∀ l, Finite ((N ⧸ S) ⧸ (𝔇.I ^ l 
         exact neg_mem hw
 
 end ChangeOfWeight.AdmissibleShortExact
-end

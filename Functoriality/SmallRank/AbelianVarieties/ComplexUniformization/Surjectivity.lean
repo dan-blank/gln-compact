@@ -10,7 +10,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.GoodReduction
 section
 open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.ProfiniteIntegerUnits
 theorem val_gcd {A Γ : Type} [CommRing A] [LinearOrderedCommGroupWithZero Γ] (V : Valuation A Γ)
@@ -203,7 +202,6 @@ end
 section
 open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels.ProfiniteIntegerUnits
 variable {k E₀ : Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
@@ -275,7 +273,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate MonoidalCategory
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 open AbS
@@ -339,7 +336,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 open scoped Matrix TensorProduct ComplexConjugate MonoidalCategory
 open Matrix Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 open AbS

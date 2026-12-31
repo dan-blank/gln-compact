@@ -10,8 +10,6 @@ import Functoriality.SmallRank.ModuliSpaces.BailyBorel.Koecher
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.AnalyticData
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section
@@ -73,8 +71,6 @@ end MiddleDegreeVanishing.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField Matrix
 noncomputable section
@@ -132,8 +128,6 @@ end MiddleDegreeVanishing.SG
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
 noncomputable section

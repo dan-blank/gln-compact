@@ -2,9 +2,6 @@ import Functoriality.Statements.RealGroups.LanglandsQuotients.LastBlock
 import Functoriality.Statements.RealGroups.LanglandsQuotients.DataUnique
 import Functoriality.Statements.RealGroups.LanglandsQuotients.InfinitePlaces
 open Matrix MeasureTheory Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.IsRegularModulo
 open SymplecticTransfer (rt)

@@ -1,7 +1,5 @@
 import Mathlib
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open MeasureTheory Filter Topology Set
 
 noncomputable section

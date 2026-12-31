@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.ComplexGLnCohomology.CochainInvariance
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.GelfandInvariantAction₂
 open UnitaryBaseChange UnitaryBaseChange.ChevalleyEilenbergAlgebra UnitaryBaseChange.SmoothVectorEstimates
@@ -127,8 +125,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.GelfandInvariantAction₂
 open UnitaryBaseChange UnitaryBaseChange.ChevalleyEilenbergAlgebra UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.Sy

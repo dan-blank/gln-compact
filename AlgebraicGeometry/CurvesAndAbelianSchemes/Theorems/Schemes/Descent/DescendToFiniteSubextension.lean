@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_intermediateField_finiteDimensional_comp_pullback_map_eq_of_isAlgebraic
 
-set_option autoImplicit false
 
 open scoped IntermediateField
 
@@ -139,7 +137,6 @@ scoped instance : IsFiltered (FiniteIntermediateField₂ k K) := inferInstance
 
 scoped instance : IsCofiltered (FiniteIntermediateField₂ k K)ᵒᵖ := inferInstance
 
-section RingOf
 
 noncomputable def ringOf {W : Scheme.{0}} {B : CommRingCat.{0}} (g : W ⟶ Spec B) : B ⟶ Γ(W, ⊤) :=
   (Scheme.ΓSpecIso B).inv ≫ g.appTop
@@ -159,7 +156,6 @@ theorem ringOf_comp_specMap {W : Scheme.{0}} {B B' : CommRingCat.{0}} (g : W ⟶
   simp only [ringOf, Scheme.Hom.comp_appTop]
   rw [← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc]
 
-end RingOf
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_exists_intermediateField_finiteDimensional_comp_pullback_map_eq_of_isAlgebraic.FinSubfield"
 
 section Limit
@@ -385,10 +381,8 @@ theorem solution
   · rw [Category.assoc, pullback.lift_snd, Category.assoc, pullback.lift_snd, ← Category.assoc, hf, pullback.lift_snd]
 end S_AlgebraicGeometry_exists_intermediateField_finiteDimensional_comp_pullback_map_eq_of_isAlgebraic
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

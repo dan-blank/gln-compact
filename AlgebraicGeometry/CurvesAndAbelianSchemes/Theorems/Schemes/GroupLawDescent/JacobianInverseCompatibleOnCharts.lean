@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianUnitSectionChartCompatibility
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_inv_comp_eq_inv_comp_of_charts
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -39,10 +37,8 @@ theorem solution
   rw [hy', hinv]
 end S_GoodReductionJacobian_RelativeGroupLaw_inv_comp_eq_inv_comp_of_charts
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

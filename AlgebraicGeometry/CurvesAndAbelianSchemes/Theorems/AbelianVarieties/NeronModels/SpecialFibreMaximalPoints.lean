@@ -1,11 +1,9 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNeronModel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
-section
 namespace FermatProofs.SpecialFibreMaximalPoints
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra
 
@@ -99,7 +97,6 @@ theorem exists_open_isolating [QuasiSober X] [T0Space X] [TopologicalSpace.Noeth
 
 end Top
 
-section SmoothField
 
 theorem exists_preconnected_nhd {X : Scheme.{u}} [TopologicalSpace.NoetherianSpace X] (x : X) :
     ∃ U : X.Opens, x ∈ U ∧ _root_.IsPreconnected (U : Set X) := by
@@ -159,7 +156,6 @@ theorem unique_component_of_smooth {k : Type u} [Field k] {X : Scheme.{u}} (g : 
   intro x Z hZ hxZ
   exact (AlgebraicGeometry.isOpen_irreducibleComponent_of_isDomain_stalk (isDomain_stalk_of_smooth g) x).2 Z hZ hxZ
 
-end SmoothField
 
 theorem main
     {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
@@ -269,11 +265,9 @@ theorem solution
   MaxSpecial.main f
 end SpecialFibreMaximalPoints
 end FermatProofs
-end
 section
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra
 

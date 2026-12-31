@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Cusps
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingExists
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedProfiniteNodal.SurfaceGroups.ProfiniteMaps
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.AtPlace
 open Subgroup DoubleCoset Module AbsoluteGrothendieck Weights.Filling

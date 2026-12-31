@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.TraceMaps
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.ApproximateSolutions
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.ColonCapturing
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch.Lifting

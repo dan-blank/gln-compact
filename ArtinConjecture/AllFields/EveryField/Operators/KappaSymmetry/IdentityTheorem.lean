@@ -1,5 +1,4 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.AlgebraicWeights
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Filter Topology Function IsLocalRing

@@ -2,7 +2,6 @@ import Results.AllFields.ProperMotives.Steps
 import Results.Clauses.EtaleCohomology.Mixed.ExtTransport
 import Results.Clauses.Motives.Projectors.LefschetzTraceFormula
 
-set_option autoImplicit false
 
 noncomputable section
 

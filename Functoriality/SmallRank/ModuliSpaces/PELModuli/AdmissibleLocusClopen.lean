@@ -5,7 +5,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Markings
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.ShimuraVarietyExistence
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.LieAlgebraStatements
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section

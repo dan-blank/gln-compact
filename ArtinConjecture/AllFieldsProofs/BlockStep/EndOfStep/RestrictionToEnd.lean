@@ -5,9 +5,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.OpenFace.Shapiro
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Kunneth.RowPresentation
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ParabolicInduction.ParabolicGroup
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 open scoped Classical Pointwise TensorProduct
 open Matrix Function Topology Filter

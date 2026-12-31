@@ -2,7 +2,6 @@ import Results.Clauses.EllipticCurves.Modularity.Steps
 import Reciprocity.FontaineMazur.EllipticCurves.TateModule
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.UnramifiedAwayFromEll
 
-set_option autoImplicit false
 
 open NumberField Matrix
 open scoped Classical

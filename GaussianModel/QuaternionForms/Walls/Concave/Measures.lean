@@ -6,7 +6,6 @@ namespace QuaternionForms.Walls.Concave
 open Brackets Set Function Filter Topology MeasureTheory
 open scoped ENNReal NNReal
 
-set_option linter.unusedSectionVars false
 
 variable {X ι κ β : Type} [Fintype ι] [Fintype κ]
 

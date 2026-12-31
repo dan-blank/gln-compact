@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Motives.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Steps
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Uniformisation.ClassGroup
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives

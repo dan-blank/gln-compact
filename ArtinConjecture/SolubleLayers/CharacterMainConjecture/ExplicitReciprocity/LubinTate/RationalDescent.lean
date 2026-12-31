@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Symbols.WiebeDescent
 noncomputable section
 open Filter Topology
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.C.Rec.Disc.ReciprocityFractions
 variable {p : ℕ} [Fact p.Prime] {ι X V : Type} [Fintype ι] [TopologicalSpace V] {R : Subring ℂ_[p]} [hR : IsRingOfIntegersOfClosed R]
   {e g u w r P Q A : X → ℂ_[p]}

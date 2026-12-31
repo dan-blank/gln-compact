@@ -7,7 +7,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.UnramifiedQuad
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Logarithm
 noncomputable section
 open Filter Topology Function
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Vec.OverconvergentProduct
 open C.Rec Loc
 variable {p : ℕ} [hp : Fact p.Prime] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] {N : ℕ} {F : Model 𝔈 K}

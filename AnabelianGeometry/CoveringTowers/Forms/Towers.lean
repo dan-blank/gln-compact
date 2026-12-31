@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Forms.Transport
 import AnabelianGeometry.CoveringTowers.Profinite.Main
 import AnabelianGeometry.CoveringTowers.Surface.Example
 
-set_option autoImplicit false
 
 noncomputable section
 

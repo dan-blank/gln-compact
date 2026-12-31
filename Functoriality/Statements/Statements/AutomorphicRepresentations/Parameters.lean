@@ -6,7 +6,6 @@ import Functoriality.Statements.Statements.AdmissibleFields.ComplexPlaces
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

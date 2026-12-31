@@ -1,7 +1,6 @@
 import Results.AllFields.FiniteOrderAutomorphisms.ActionLaws
 import Results.AllFields.FiniteOrderAutomorphisms.LefschetzNumbersSubfieldTrace
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -4,7 +4,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Taylor.Tower
 import AbelianVarieties.MumfordTate.TateForms.Families.TorsionTower.Generic
 import AbelianVarieties.MumfordTate.TateForms.GaloisRepresentations.TorsionTower.GaloisFromTowers
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index

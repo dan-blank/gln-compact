@@ -1,7 +1,6 @@
 import Results.AllFields.LanglandsGroupUniqueness.OverRationals
 import Results.Clauses.AutomorphicForms.LanglandsParameters.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

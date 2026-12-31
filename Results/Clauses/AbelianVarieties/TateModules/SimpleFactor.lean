@@ -1,7 +1,5 @@
 import Results.Clauses.AbelianVarieties.Statements.GaloisSteps
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

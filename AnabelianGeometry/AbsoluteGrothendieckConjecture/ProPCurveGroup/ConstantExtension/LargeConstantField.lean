@@ -24,7 +24,6 @@ theorem aleph0_le_trdeg_largeConstantField : Cardinal.aleph0 ≤ Algebra.trdeg k
   have hi := ((MvPolynomial.algebraicIndependent_X ℕ k).map' hf).cardinalMk_le_trdeg
   simpa using hi
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

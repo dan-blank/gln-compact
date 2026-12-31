@@ -3,7 +3,6 @@ import AnabelianGeometry.PadicSection.Basic.Places
 import AnabelianGeometry.SectionConjecture.HypothesisComparison.KrullTopology
 import AnabelianGeometry.ProPGrothendieckConjecture.HomConjecture.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.MochizukiProPIsomorphism

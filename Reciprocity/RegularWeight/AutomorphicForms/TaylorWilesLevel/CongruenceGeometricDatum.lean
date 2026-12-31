@@ -6,8 +6,6 @@ section
 open NumberField CharactersWithLocalConditions
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLq GLa rationalToAdelicGL₅ localComponentGL prodGL localToAdelicGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace ProjectionToPlacesOverL
@@ -205,8 +203,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLq GLa rationalToAdelicGL₅ prodGL)
 open AutomorphicCohomology (coefficientModule coefficientCohomology)
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace ComplexBaseChangeIso

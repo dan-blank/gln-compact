@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.Chains.Homotopy
 import ArtinConjecture.AllFields.Chains.Orbits
 import ArtinConjecture.AllFields.Chains.ToCochainComplex
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.FreeActionSlice

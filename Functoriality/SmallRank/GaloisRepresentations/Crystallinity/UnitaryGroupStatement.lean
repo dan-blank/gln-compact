@@ -2,7 +2,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Crystallinity.ArbitraryWeig
 open scoped NumberField Matrix Classical
 open NumberField
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity
 def FrameTwoNegativePlaces : Prop := ForallCMFields fun E _ _ _ => UnitaryLift.Unr E → ∀ (b : ℕ) (i₀ i₁ : AutomorphicRepresentationsGL.CP E), i₀ ≠ i₁ →

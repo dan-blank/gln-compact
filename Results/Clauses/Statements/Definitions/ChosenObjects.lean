@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.SerreFactors.PolesStatement
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.LocalLanglandsUniqueness
 import Reciprocity.FontaineMazur.Character.Pole.PoleOrderImplication
 
-set_option autoImplicit false
 
 open NumberField Matrix Filter SymmetricPowerDeduction.Loc
 

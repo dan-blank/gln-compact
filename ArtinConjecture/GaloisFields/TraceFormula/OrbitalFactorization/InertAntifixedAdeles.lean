@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalKernels.FactorizationMeasure
 import ArtinConjecture.GaloisFields.Adeles.Characters.PlacesAbove
 import ArtinConjecture.GaloisFields.Families.GaloisAction.AdelicRingHomUniqueness
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Topology IsDedekindDomain
 open scoped Classical
 noncomputable section

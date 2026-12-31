@@ -4,7 +4,6 @@ import Functoriality.SmallRank.EtaleCohomology.ProjectiveLineComparison.Statemen
 import Functoriality.SmallRank.EtaleCohomology.ProjectiveLineComparison.SphereCharts
 import Functoriality.SmallRank.EtaleCohomology.ProjectiveLineComparison.InverseLimits
 import Functoriality.SmallRank.EtaleCohomology.ProjectiveLineComparison.PlacesCompact
-section
 noncomputable section
 open Filter Topology
 namespace UniformisedCohomology
@@ -51,8 +50,6 @@ theorem zeros_finite {f : ℂ → ℂ} (hf : ∀ x, MeromorphicAt f x) {x0 : ℂ
 end MeromorphicZerosFinite
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace MeromorphicMatrixAlgebra
@@ -92,8 +89,6 @@ theorem meromorphicAt_matrix_inv {A : ℂ → Matrix (Fin N) (Fin N) ℂ} (hA : 
 end MeromorphicMatrixAlgebra
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology
 namespace UniformisedCohomology
@@ -143,8 +138,6 @@ theorem analyticAt_trs (hc : IsMatrixCocycle U R g) (hF : IsFrm U g S1 F PF) (hG
 end TransitionMatrixAnalytic
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology
 namespace UniformisedCohomology
@@ -187,8 +180,6 @@ theorem ent_bound {K : Set ℂ} (hK : IsCompact K) {τ : ℂ → Matrix (Fin N) 
 end RationalMatrixGrowth
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology
 namespace UniformisedCohomology
@@ -270,8 +261,6 @@ theorem cartan_factorisation_of_frames (hc : IsMatrixCocycle U R g) (hF : IsFrm 
 end CartanRationalStep
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology Set
 namespace UniformisedCohomology
@@ -340,8 +329,6 @@ theorem rat_rot (hu : u ≠ 0) {K : Set ℂ} (hR : RationalApproximationOn N K) 
 end CartanRotation
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology
 namespace UniformisedCohomology
@@ -417,8 +404,6 @@ theorem cstep (hc : IsMatrixCocycle U R g) (hG : IsFrm U g S G PG) (hS : IsOpen 
 end RectangleCartanStep
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology
 namespace UniformisedCohomology
@@ -545,8 +530,6 @@ theorem sec_of (hN : 0 < N) (hc : IsMatrixCocycle U R g) {a₀ : ι} {ρ : ℝ} 
 end MeromorphicSectionExtension
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 theorem stInf (hNeu : CartanOfBoundedSplittingNeumann) (hSplA : StSplA) (hRationalMatrixFunctionalEquation : StRatA) : StInf := by
@@ -576,8 +559,6 @@ theorem stInf (hNeu : CartanOfBoundedSplittingNeumann) (hSplA : StSplA) (hRation
   exact MeromorphicSectionExtension.sec_of hN hc ha₀ hG hS (by linarith) (by linarith) h2 hBS w A hf1 hd1 hB1 hf2 hrel
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology Classical
 namespace UniformisedCohomology
@@ -614,8 +595,6 @@ theorem loc_cases {K K₁ K₂ S T : Set ℂ} (hT1 : S ∩ T ⊆ interior K₁ �
 end LocalFrameCases
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology Classical
 namespace UniformisedCohomology
@@ -696,8 +675,6 @@ theorem glue_abs (hc : IsMatrixCocycle U R g) (hF : IsFrm U g S1 F PF) (hG : IsF
 end MatrixFrameGluing
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology Set
 namespace UniformisedCohomology
@@ -735,8 +712,6 @@ theorem exists_interval_avoiding_finite {X : Set ℝ} (hX : X.Finite) {b' b : �
 end RectangleGapInterval
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology Set
 namespace UniformisedCohomology
@@ -779,8 +754,6 @@ theorem frame_gluing_rectangle_of_cartan (hC : CartanLemmaRectangle) (hRt : StRa
     exact mem_interior_closedRect (by linarith) (by linarith) hz3 hz4
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 open Filter Topology Set
 namespace UniformisedCohomology
@@ -834,8 +807,6 @@ theorem frame_gluing_vertical_of_cartan (hC : CartanLemmaRectangle) (hRt : StRat
     refine mem_interior_preimage_neg_I_mul (mem_interior_closedRect ?_ ?_ ?_ ?_) <;> simp only [rot_re, rot_im] <;> linarith
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace SegmentCauchyIntegral
@@ -942,8 +913,6 @@ theorem diff_seg {g γ : ℝ → ℂ} {M δ : ℝ} (huv : u ≤ v) (hg : Continu
 end SegmentCauchyIntegral
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace CircleCauchyIntegral
@@ -1016,8 +985,6 @@ theorem circleIntegral_dslope_eq (hρ : 0 < ρ) {z : ℂ} (hz : ‖z‖ ≠ ρ) 
 end CircleCauchyIntegral
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace AnnulusSplittingHolomorphic
@@ -1159,8 +1126,6 @@ end
 end AnnulusSplittingHolomorphic
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace AnnulusSplittingBound
@@ -1243,8 +1208,6 @@ theorem bounded_splitting_annulus (hr : 0 < r) (hrR : r < R) : IsBoundedAdditive
 end AnnulusSplittingBound
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace RectangleSideIntegrable
@@ -1347,8 +1310,6 @@ theorem boundaryIntegral_sub_const_mul {F W : ℂ → ℂ} (c : ℂ) (hF : SideI
 end RectangleSideIntegrable
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace RectangleCauchyTransform
@@ -1462,8 +1423,6 @@ theorem G_right (hab : a < b) (φ : ℂ → ℂ) {z : ℂ} (hz : b ≤ z.re) :
 end RectangleCauchyTransform
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace RectangleSplittingHolomorphic
@@ -1625,8 +1584,6 @@ end
 end RectangleSplittingHolomorphic
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace RectangleSplittingBound
@@ -1677,8 +1634,6 @@ theorem bounded_splitting_rectangle (hab : a < b) (hpq : p < q) : IsBoundedAddit
 end RectangleSplittingBound
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 
@@ -1688,8 +1643,6 @@ theorem stSplA : StSplA := fun _ _ hr hrR => ⟨_, _, _, AnnulusSplittingBound.b
 
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 theorem meromorphicCocycleSection_of_frame (hS : FrameOverEverySquare) (hI : StInf) : MeromorphicCocycleSection := by
@@ -1704,12 +1657,9 @@ theorem meromorphicCocycleSection_of_splitting (hNeu : CartanOfBoundedSplittingN
   meromorphicCocycleSection_of_frame (sweep_of (frame_gluing_rectangle_of_cartan (cartan_rectangle_of_neumann_of_splitting hNeu hSR) hRR) (frame_gluing_vertical_of_cartan (cartan_rectangle_of_neumann_of_splitting hNeu hSR) hRR)) hI
 end UniformisedCohomology
 end
-end
-section
 namespace UniformisedCohomology
 theorem meromorphicCocycleSection_holds : MeromorphicCocycleSection := meromorphicCocycleSection_of_splitting stNeu stSplR stRatR (stInf stNeu stSplA stRatA)
 end UniformisedCohomology
-end
 section
 open EtaleCohomologyTheory
 noncomputable section

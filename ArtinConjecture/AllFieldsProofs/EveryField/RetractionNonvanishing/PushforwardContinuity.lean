@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Determinant.Forms
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.Continuity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RetractionZeroLocus.ContPush
 open ArtinSoluble IsLocalRing Filter Topology

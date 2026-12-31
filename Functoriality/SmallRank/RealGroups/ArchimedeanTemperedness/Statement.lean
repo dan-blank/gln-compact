@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.TensorProduct.LocalFactorsOnClas
 import Functoriality.SmallRank.LFunctions.ShiftedNonvanishing.Statements
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory
 open AutomorphicRepresentationsGL RankinSelbergTheory

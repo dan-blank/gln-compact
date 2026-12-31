@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.ChowCorrespondences.GradedCompositionPairing
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.ClassicalForms.CuspidalRepresentations
 import Results.Clauses.AutomorphicForms.Eigenforms.CuspidalSpectrum
 
-set_option autoImplicit false
 
 open NumberField Matrix Filter
 open scoped Classical

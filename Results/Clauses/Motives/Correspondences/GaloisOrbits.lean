@@ -2,7 +2,6 @@ import Results.Clauses.Motives.CorrespondenceRing.CompositionSteps
 import Results.Clauses.Motives.Correspondences.ChowSpreadingOut
 import Results.Clauses.Schemes.ProjectiveSpace.GenericSmoothness
 
-set_option autoImplicit false
 
 noncomputable section
 

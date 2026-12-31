@@ -3,7 +3,6 @@ import Results.Clauses.AbelianVarieties.GroupSchemes.KernelAndImage
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianEtaleOfUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.RelativeGroupLaw.JacobianMultiplicationSurjectiveOfFlat
 
-set_option autoImplicit false
 
 open CategoryTheory Limits AlgebraicGeometry MonObj
 

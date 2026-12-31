@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.AnticyclotomicBase.InitialPoints
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP.ClsHom
 open ArtinSoluble

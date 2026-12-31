@@ -12,7 +12,6 @@ variable (𝔸 R) in
 def Big : Type 1 := Quotient (isIsomorphicSetoid (𝔸.Large R))
 
 namespace Big
-set_option linter.unusedSectionVars false
 variable {E E' E'' : Big 𝔸 R} {M M' M'' : IsomorphismClass 𝔸 R}
 
 def mk (X : 𝔸.Large R) : Big 𝔸 R := Quotient.mk _ X

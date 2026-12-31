@@ -6,8 +6,6 @@ import Functoriality.SmallRank.PadicGroups.GenericRepresentations.JacquetModules
 import Functoriality.SmallRank.PadicGroups.BernsteinZelevinsky.Main
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.Twists
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.PrincipalSeriesSegments

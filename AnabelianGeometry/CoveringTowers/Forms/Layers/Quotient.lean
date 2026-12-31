@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Forms.Layers.Residual
 import AnabelianGeometry.CoveringTowers.Forms.Layers.Weil
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -7,7 +7,6 @@ import Results.Clauses.EtaleCohomology.Mixed.RelativeCohomologyFunctoriality
 import Results.Clauses.EtaleCohomology.Mixed.Filtrations
 import Results.Clauses.EtaleCohomology.Mixed.InverseLimits
 
-set_option autoImplicit false
 
 noncomputable section
 

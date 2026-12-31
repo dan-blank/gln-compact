@@ -6,7 +6,6 @@ import Results.Clauses.EllipticCurves.Modularity.Main
 import Results.Clauses.GaloisRepresentations.Artin.Main
 import Results.Clauses.Motives.Projectors.EquivariantImage
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain AlgebraicGeometry Filter Complex Matrix

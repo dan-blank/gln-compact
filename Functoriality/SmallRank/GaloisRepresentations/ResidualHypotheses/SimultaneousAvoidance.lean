@@ -15,7 +15,6 @@ import Functoriality.SmallRank.Statements.CMFields.WithoutGenericity
 import Functoriality.SmallRank.GaloisRepresentations.GlobalLifts.Adequacy
 import Functoriality.SmallRank.EllipticCurves.GaloisImage.TeichmullerSection
 import Functoriality.SmallRank.Curves.DiagonalCurves.PlacesAndInertia
-section
 noncomputable section
 namespace ModularityOverCMFields.GroupElementAvoidance
 variable {Γ W ι : Type*} [Group Γ] [Group W]
@@ -140,7 +139,6 @@ theorem pick (D : Dat Z P ρ A) (n : ℕ) (c : Γ)
       · rw [map_mul]; exact hsn
       · exact fun e => h i' h' (key i' (MK i' h' hm) _ e)
 end ModularityOverCMFields.GroupElementAvoidance
-end
 end
 section
 open scoped Matrix

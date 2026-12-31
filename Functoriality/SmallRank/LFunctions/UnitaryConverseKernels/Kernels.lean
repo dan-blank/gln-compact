@@ -11,8 +11,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryConverseKernels.IdempotentCut
 import Functoriality.SmallRank.LFunctions.UnitaryConverseKernels.AdditiveConductor
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KD
@@ -68,8 +66,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KD
@@ -107,8 +103,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KD
@@ -202,8 +196,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KD
@@ -227,8 +219,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KD
@@ -331,8 +321,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KernelWhittakerFamily
@@ -381,8 +369,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KD
@@ -484,8 +470,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KD
@@ -603,8 +587,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KD
@@ -614,7 +596,6 @@ open UnitaryLift (GG EvenUnitaryGroup OddUnitaryBorelRadical RealSubfieldPlacesO
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
 variable {κ b0 : ℝ} {ψ : UnramifiedTraceCharacter E} {m : BorelRadicalQuotientMeasure E n} {σ0 : Sigma0 ψ n κ} {ℒ : LT E n} {φ : UnitaryLift.Datum σ0.S n b0}
 
-section
 theorem ev_sum_in (F : Finset (Pl E)) (y : AutomorphicRepresentationsGL.FiniteAdeles₄ E) {w : Pl E} (hw : w ∈ F) :
     AutomorphicRepresentationsGL.ev w (∑ v ∈ F, AutomorphicRepresentationsGL.upd v 0 (AutomorphicRepresentationsGL.ev v y)) = AutomorphicRepresentationsGL.ev w y := by
   rw [map_sum, Finset.sum_eq_single w (fun v _ hv => by rw [AutomorphicRepresentationsGL.ev_update_ne (Ne.symm hv), map_zero])
@@ -645,7 +626,6 @@ theorem chi_fin (ψ : UnramifiedTraceCharacter E) (y : AutomorphicRepresentation
     by_cases hw : w ∈ F
     · rw [ev_sum_in F y hw, sub_self, norm_zero]; exact zero_le_one
     · rw [ev_sum_out F y hw, sub_zero]; exact hF w hw
-end
 
 section
 variable {S : Finset (Pl E)}
@@ -783,8 +763,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KernelLocalCharacters
@@ -884,8 +862,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KD
@@ -920,7 +896,6 @@ theorem cpow_split {x y z : ℝ} (hx : 0 < x) (hy : 0 < y) (hz : 0 < z) (s c : �
   ring
 end
 
-section
 theorem zero_lt_detNormOutside (S : Finset (Pl E)) (a : GL (Fin n) E) : 0 < dS S a :=
   fp_pos fun v => norm_pos_iff.2 ((map_ne_zero (toV v.1)).2 (det_map_ne a (RingHom.id E)))
 theorem zero_lt_SDAt {pk : LocalPack m σ0 φ} {ξ} (d : pk.AdmissibleSectionData ℒ ξ) : 0 < LocalConstantProduct d := fp_pos d.pos
@@ -1004,9 +979,7 @@ theorem wF_cell (hL : LocalSectionProperties) (hn : 1 ≤ n) {pk : LocalPack m �
       simp only [wv, pV_ratG_mG]; rw [hloc v, if_neg hv]
     rw [hF, finprod_eq_prod _ hfin]
     exact Finset.prod_eq_zero (i := v) (by simp [h0]) h0
-end
 
-section
 theorem kernel_eq_ite_on_cell (hI : UnitaryLift.IwasawaPropertiesAll) (hL : LocalSectionProperties) (hO : UnitaryLift.UnramifiedAdditiveDatumAll) (hU : UnitaryLift.Unr E) (hn : 1 ≤ n) {pk : LocalPack m σ0 φ} {ξ}
     (hp : Pure (φ.P ψ) ξ) (d : pk.AdmissibleSectionData ℒ ξ) {ς s0 : ℝ} (j : ℕ) (hb : 0 ≤ b0) (hς : b0 + 2 ≤ ς) (N : ℕ) (hN0 : N ≠ 0)
     (hN : Lvl b0 1 d.fA N ∧ 2 ∣ N) (a : GL (Fin n) E) (u : ℝ) (hu : 0 < u) :
@@ -1054,7 +1027,6 @@ theorem kernel_eq_ite_on_cell (hI : UnitaryLift.IwasawaPropertiesAll) (hL : Loca
     push_cast
     ring
   · simp
-end
 end KD
 end UnitaryConverseTheorem
 end

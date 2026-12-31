@@ -5,7 +5,6 @@ noncomputable section
 namespace ArtinGaloisProofs.WeylModuleTensorBasis
 open ArtinGalois.Fam Matrix
 
-set_option linter.unusedSectionVars false
 variable {L : Type} [Field L] [CharZero L] {n m : ℕ}
 
 def fo (x : TensorPowerDetModel L n m) : TensorPowerDetModel L n m →ₗ[L] L := ∑ J, co J x • co J

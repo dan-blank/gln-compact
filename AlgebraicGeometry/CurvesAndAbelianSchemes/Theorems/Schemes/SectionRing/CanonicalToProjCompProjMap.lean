@@ -1,11 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CanonicalMapToProj
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.ProjPresentation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_comp_projMap
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 universe u
 
@@ -147,10 +144,8 @@ theorem solution
         | rfl
 end S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_comp_projMap
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

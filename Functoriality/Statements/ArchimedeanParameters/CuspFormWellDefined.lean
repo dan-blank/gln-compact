@@ -14,8 +14,6 @@ section
 open NumberField Complex Filter Matrix
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.ReciprocityPlaceSetup
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands WBC
@@ -111,8 +109,6 @@ section
 open NumberField Complex Filter Matrix
 open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.ReciprocityRepEigenvalues
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands WBC

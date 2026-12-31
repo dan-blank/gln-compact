@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 noncomputable section
 namespace ArtinSoluble.G.Descent
 open MvPowerSeries Finset
-set_option linter.unusedSectionVars false
 variable {ι ι' R S : Type} [CommRing R] [CommRing S] [Fintype ι] [DecidableEq ι] [Fintype ι'] [DecidableEq ι']
 
 def logDerivSeries (π : ι' → ι) (c : Finset ι' → R) (i : ι') : MvPowerSeries ι R := slope (fun J => C (c J)) (fun a => X (π a)) {i}

@@ -4,7 +4,6 @@ import Functoriality.SmallRank.TraceFormula.ConjugationCharts.NormedAlgebra
 section
 open scoped TensorProduct
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {K A : Type} [Field K] [CharZero K] [Ring A] [Algebra K A] [FiniteDimensional K A] {n : ℕ}
@@ -85,7 +84,6 @@ end
 section
 open scoped TensorProduct
 open Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.ConjugationCharts
 variable {K A : Type} [Field K] [CharZero K] [Ring A] [Algebra K A] [FiniteDimensional K A] {n : ℕ}

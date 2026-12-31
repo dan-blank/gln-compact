@@ -3,8 +3,6 @@ import Functoriality.Statements.ArchimedeanWeilGroups.StandardParameters
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
 open NumberField Matrix Complex Filter Representation
 open scoped Classical DirectSum
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.WeakRelationFormalLift
 open ArchimedeanLanglandsParameter (W Rec IsParameterOfIsobaricSum IsOrderedWeightBasis tw FormTemperedAtEmbedding WellDef UnitaryCuspidalSum)

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.NumberFields.PrescribedSplitting.ExponentNonzero
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField Polynomial Ideal
 namespace ArtinGaloisProofs.SplitPrimesGaloisFields
 

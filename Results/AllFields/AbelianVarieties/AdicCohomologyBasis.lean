@@ -2,7 +2,6 @@ import Results.AllFields.AbelianVarieties.CohomologySteps
 import Results.AllFields.AbelianVarieties.TorsionCharacters
 import Reciprocity.AllWeights.EtaleCohomology.KisinLocalConstancy.IntegralCohomologyFunctor
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry MonObj EtaleCohomologyTheory Matrix
 

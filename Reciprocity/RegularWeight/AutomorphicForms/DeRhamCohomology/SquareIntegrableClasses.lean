@@ -14,8 +14,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed LocallySymmetricDeRham.SmoothParametricIntegrals
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal (FiniteHilbertPower QuotientL2Space rightTranslateL2 matOp mOp_apply inner_hc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SquareIntegrableClasses
@@ -105,8 +103,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal (matOp rightTranslateL2)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HarmonicProjectionStatements
@@ -139,8 +135,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal (FiniteHilbertPower QuotientL2Space rightTranslateL2 matOp mOp_apply inner_hc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ClassMapInnerProduct
@@ -215,8 +209,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal (FiniteHilbertPower QuotientL2Space rightTranslateL2 matOp mOp_apply inner_hc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DegreePartSpan
@@ -312,8 +304,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal (FiniteHilbertPower QuotientL2Space rightTranslateL2 matOp mOp_apply inner_hc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TotalProjection
@@ -483,8 +473,6 @@ open scoped Matrix Topology Classical ComplexConjugate Kronecker
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HarmonicProjection
@@ -536,9 +524,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed LocallySymmetricDeRham.SmoothParametricIntegrals
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.CasimirKillsHarmonicCochain
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ConvolutionKernelAdjoint
@@ -721,9 +706,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed LocallySymmetricDeRham.SmoothParametricIntegrals
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.CasimirKillsHarmonicCochain AutomorphicCohomology.ConvolutionKernelAdjoint
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ClassInnerProductCutoff
@@ -903,9 +885,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContin
 open SymplecticTransfer hiding dg LocalDataObligation
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.CasimirKillsHarmonicCochain AutomorphicCohomology.ConvolutionKernelAdjoint AutomorphicCohomology.ClassInnerProductCutoff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace KernelOperatorOnForms
@@ -1028,9 +1007,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContin
 open SymplecticTransfer hiding dg LocalDataObligation
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.CasimirKillsHarmonicCochain AutomorphicCohomology.ConvolutionKernelAdjoint AutomorphicCohomology.ClassInnerProductCutoff AutomorphicCohomology.KernelOperatorOnForms
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace WeakHarmonicCasimirEigenspace
@@ -1176,9 +1152,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContin
 open SymplecticTransfer hiding dg LocalDataObligation eps
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.CasimirKillsHarmonicCochain AutomorphicCohomology.ConvolutionKernelAdjoint AutomorphicCohomology.ClassInnerProductCutoff AutomorphicCohomology.KernelOperatorOnForms AutomorphicCohomology.WeakHarmonicCasimirEigenspace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace KernelRepresentative
@@ -1294,9 +1267,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContin
 open SymplecticTransfer hiding dg LocalDataObligation eps
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.CasimirKillsHarmonicCochain AutomorphicCohomology.ConvolutionKernelAdjoint AutomorphicCohomology.ClassInnerProductCutoff AutomorphicCohomology.KernelOperatorOnForms AutomorphicCohomology.WeakHarmonicCasimirEigenspace AutomorphicCohomology.KernelRepresentative
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace RegularityProof
@@ -1395,8 +1365,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.SmoothParametricIntegrals LocallySymmetricDeRham.CasimirKillsHarmonicCochain
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CuspidalProjectionClass
@@ -1472,8 +1440,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.SmoothParametricIntegrals LocallySymmetricDeRham.CasimirKillsHarmonicCochain
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SmoothFixedVectors
@@ -1585,8 +1551,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.SmoothParametricIntegrals LocallySymmetricDeRham.CasimirKillsHarmonicCochain
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace WeakAdjointness
@@ -1666,8 +1630,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.SmoothParametricIntegrals LocallySymmetricDeRham.CasimirKillsHarmonicCochain
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CuspidalClassHecke
@@ -1763,8 +1725,6 @@ open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.SmoothParametricIntegrals LocallySymmetricDeRham.CasimirKillsHarmonicCochain
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace TensorSignIdentities
@@ -1857,11 +1817,9 @@ end CuspidalPartProof
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 theorem harmonicProjection_holds : HarmonicProjection₂ := HarmonicProjection.harmonicProjection_of_regularity RegularityProof.pReg_holds CuspidalPartProof.cuspidalPartHarmonic_holds
 end AutomorphicCohomology
-end
 section
 open scoped Matrix Topology Classical ComplexConjugate Kronecker InnerProductSpace Pointwise
 open MeasureTheory Filter
@@ -1869,9 +1827,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContin
 open SymplecticTransfer hiding dg LocalDataObligation eps
 open LocallySymmetricDeRham (complexify₂ contr ParabolicData Cusps latticeImage Repr OpenLev IsIsotypicVector)
 open LocallySymmetricDeRham.CodifferentialOrthogonal LocallySymmetricDeRham.CasimirKillsHarmonicCochain AutomorphicCohomology.ConvolutionKernelAdjoint AutomorphicCohomology.ClassInnerProductCutoff AutomorphicCohomology.KernelOperatorOnForms AutomorphicCohomology.KernelRepresentative
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace AutomorphicCohomology
 namespace RegularClassVectors
@@ -1975,8 +1930,6 @@ open NumberField MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 attribute [local instance] TwistedTraceFormula.complexPlaceLinearOrder
 namespace AutomorphicCohomology

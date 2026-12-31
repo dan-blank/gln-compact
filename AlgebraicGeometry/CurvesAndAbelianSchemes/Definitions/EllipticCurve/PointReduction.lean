@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
 import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
 
-set_option autoImplicit false
 
 noncomputable section
 

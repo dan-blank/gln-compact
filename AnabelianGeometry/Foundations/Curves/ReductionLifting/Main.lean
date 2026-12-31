@@ -32,7 +32,6 @@ theorem exists_normal_subgroup_card_prime {G : Type} [Group G] [Finite G] {l : â
   Â· rw [Nat.card_zpowers, Subgroup.orderOf_coe, hw]
 
 
-set_option linter.unusedVariables false in
 theorem towerLiftConclusion_of_finrank_eq_prime_pow (hL : DivisibleDivisorFunctionLifting) (hS : KummerStepGoodReduction) (hN : ReductionOfNonPowerIsNonPower)
     (hD : UnramifiedLTowerHasGoodReduction) (hT : ReductionDatumTransport) (E : Type) [Field E] (O : ValuationSubring E)
     (F : Type) [Field F] [Algebra E F] (Fb : Type) [Field Fb]

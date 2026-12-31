@@ -1,7 +1,6 @@
 import Reciprocity.LocalLanglands.Archimedean.GammaEpsilonQuotient
 import Reciprocity.FontaineMazur.Automorphy.CMFields.InfinitePlaces.Statement
 
-set_option autoImplicit false
 
 open Complex FontaineMazurTheory.Automorphy.CMFields LocalLanglandsTheory.Arch
 

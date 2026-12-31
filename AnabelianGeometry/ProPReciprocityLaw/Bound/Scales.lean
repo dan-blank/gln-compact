@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximation
 import AbelianVarieties.MumfordTate.TateForms.Statements.AbelianFamily.ArithmeticLemmas
 
-set_option autoImplicit false
 
 open Filter NumberField
 

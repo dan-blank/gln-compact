@@ -7,7 +7,6 @@ import Functoriality.SmallRank.Adeles.GeneralLinearGroup.AwayFromFiniteSet
 section
 open Matrix Set
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.EllipticCentraliserCocompact
 open LocalHarmonicAnalysis.FlathNumberField
@@ -52,7 +51,6 @@ end
 section
 open Matrix Set
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.EllipticCentraliserCocompact
 open LocalHarmonicAnalysis.FlathNumberField
@@ -176,7 +174,6 @@ open scoped NumberField Topology Classical
 open Matrix Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.EllipticCentraliserCocompact
 open SimpleTraceFormula.SupercuspidalOrbitalVanishing (cm ex_cyc intertwiner_eq_aeval_mul_cyclicBasis comm_aeval mul_cm_comp irr_iff)
@@ -235,7 +232,6 @@ open scoped NumberField Topology Classical
 open Matrix Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.EllipticCentraliserCocompact
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
@@ -273,7 +269,6 @@ open scoped NumberField Topology Classical Pointwise
 open Matrix Polynomial MeasureTheory Set
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.EllipticCentraliserCocompact
 open LocalHarmonicAnalysis.FlathNumberField
@@ -342,8 +337,6 @@ end
 end
 section
 open scoped NumberField Topology Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SimpleTraceFormula
 theorem ap4 (hs : AdelicGroupProperties) (hp : ConjugationProperFinitePlace) (h1 : AdelicProperAwayFromS) (h2 : AdelicProperArchimedean) : AdelicProperElliptic := fun K _ _ n hn c hc γ hγ =>
@@ -354,7 +347,6 @@ end
 end
 section
 open scoped NumberField Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 theorem ap : AdelicGroupProperties → ConjugationProperFinitePlace → AdelicToriProperties := fun hs hp K _ _ n hn =>

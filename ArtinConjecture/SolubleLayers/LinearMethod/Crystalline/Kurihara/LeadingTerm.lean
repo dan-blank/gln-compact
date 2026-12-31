@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Taylor
 open Filter Topology
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys
 open Chars
 variable {p : ℕ} [Fact p.Prime] {C V W A G ι : Type} [NontriviallyNormedField C] [NormedAddCommGroup V] [NormedSpace C V]

@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.FrobeniusCosetAdjustm
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.MonogenicCotangent
 import Reciprocity.RegularWeight.ModuliSpaces.IwahoriModel.IntegralEchelonForm
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
 open scoped Classical
@@ -43,7 +42,6 @@ end IwahoriModel.LieDeterminantCokernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open scoped Classical
 noncomputable section
@@ -149,7 +147,6 @@ end IwahoriModel.LieDeterminantCokernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
 open scoped Classical
@@ -192,7 +189,6 @@ end IwahoriModel.LieDeterminantCokernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
 open scoped Classical TensorProduct
@@ -261,7 +257,6 @@ end IwahoriModel.LieDeterminantCokernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
 open scoped Classical TensorProduct
@@ -303,7 +298,6 @@ end IwahoriModel.IwahoriLevelModel₂
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
 open scoped Classical
@@ -340,7 +334,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
 open scoped Classical
@@ -356,7 +349,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
 open scoped Classical TensorProduct
@@ -443,7 +435,6 @@ end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
 open scoped Classical TensorProduct
@@ -650,7 +641,6 @@ end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
 open scoped Classical TensorProduct
@@ -782,7 +772,6 @@ end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open scoped Classical TensorProduct
 noncomputable section
@@ -819,7 +808,6 @@ end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
 open scoped Classical TensorProduct
@@ -864,7 +852,6 @@ end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open UnitaryShimuraModels UnitaryShimuraModels.AbS
 open scoped Classical

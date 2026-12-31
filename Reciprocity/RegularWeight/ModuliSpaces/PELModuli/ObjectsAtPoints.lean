@@ -19,7 +19,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.PolarizationKerne
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.DescentFromPoints
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Defs
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -116,7 +115,6 @@ end IwahoriModel.ModuliPoints.IsogenyQuotientAtPlace
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -225,7 +223,6 @@ end IwahoriModel.ModuliPoints.IsogenyQuotientAtPlace
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -340,7 +337,6 @@ end IwahoriModel.ModuliPoints.IsogenyQuotientAtPlace
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -361,7 +357,6 @@ end IwahoriModel.ModuliPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 namespace IwahoriModel.LocDone
@@ -379,7 +374,6 @@ theorem polOf : SG.PolOf := SG.polarisation_of_height_rank localIsogenyCalculus_
 end IwahoriModel.LocDone
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NumberField
@@ -539,7 +533,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NumberField IsLocalRing
@@ -648,7 +641,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NumberField IsLocalRing

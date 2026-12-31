@@ -8,7 +8,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 section
 open scoped Matrix Classical NumberField
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.IwahoriCuspidalSupport
 open EichlerShimuraIwahori.IwahoriOperatorsJacquetModule EichlerShimuraIwahori.CuspidalSupportIwahoriEigenvector
@@ -63,7 +62,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.IwahoriCuspidalSupport
 open RegularReciprocity.RestrictedParameterSupport (ptK plK)
@@ -120,11 +118,9 @@ theorem supIw_of (S : AutomorphicRepresentationsGL.SupercuspidalCorrespondenceEx
 end RegularReciprocity.IwahoriCuspidalSupport
 end
 end
-section
 namespace RegularReciprocity.IwahoriCuspidalSupport
 
 theorem supIw : RegularReciprocity.RestrictedParameterSupport.IwahoriSphericalSupport := supIw_of LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal
 
 end RegularReciprocity.IwahoriCuspidalSupport
 
-end

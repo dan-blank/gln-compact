@@ -414,7 +414,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
 open scoped Classical
 
-set_option linter.style.haveILetI false
 noncomputable section
 namespace NormFunctor
 namespace RationalBaseGalois
@@ -485,7 +484,6 @@ end
 section
 
 open CategoryTheory groupCohomology ArithmeticGroupCohomology.HochschildSerrePairMaps ArithmeticGroupCohomology.LevelDescentCohomology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NormFunctor.CochainDifferentials
@@ -607,7 +605,6 @@ end
 section
 
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NormFunctor.CohomologyIsoCommuting
 open ArithmeticGroupCohomology (Level)

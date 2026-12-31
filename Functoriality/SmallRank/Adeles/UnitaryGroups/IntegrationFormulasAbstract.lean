@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RepresentationTheory.Admissibility.PolynomialIden
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ParabolicIntegrationFormulas
 variable {H L : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H] [T2Space H]
@@ -135,8 +133,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ParabolicIntegrationFormulas
 variable {H L : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [LocallyCompactSpace H] [T2Space H]
@@ -246,8 +242,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnipotentLayerIntegration
 theorem lintegral_unfold_fundamentalDomain {W : Type} [Group W] [MeasurableSpace W] [MeasurableMul W] {Γ : Subgroup W} [Countable Γ] {μ : Measure W}
@@ -349,8 +343,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnipotentLayerIntegration
 variable {N V U T : Type} [Group N] [Group V] [Group U] [AddCommGroup T]
@@ -427,8 +419,6 @@ end
 section
 open MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnipotentLayerIntegration
 variable {N V U T : Type} [Group N] [TopologicalSpace N] [IsTopologicalGroup N] [LocallyCompactSpace N] [T2Space N]

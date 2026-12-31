@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.Artin.Main
 import Results.Clauses.NumberFields.ReciprocityModels.FiniteGroupUnitary
 import Reciprocity.LocalLanglands.WeilGroups.FrobeniusElements
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix

@@ -8,7 +8,6 @@ section
 
 open scoped NumberField TensorProduct Matrix Classical WithZeroTopology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement DefiniteUnitaryGroup WithZero
-set_option linter.unusedSectionVars false
 namespace UnitaryTraceComparison.Loc
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
@@ -75,8 +74,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula TR
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.AttachedGaloisRepresentation
 

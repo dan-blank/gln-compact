@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Lattices.StableLattice.IntegerEmbedding
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

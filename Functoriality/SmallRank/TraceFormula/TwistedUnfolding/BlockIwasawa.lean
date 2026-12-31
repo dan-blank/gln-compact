@@ -6,9 +6,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedTruncation.Statement
 import Functoriality.SmallRank.TraceFormula.TwistedTruncation.LeviCovering
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -91,10 +88,6 @@ end
 section
 open Set MeasureTheory TopologicalSpace
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-set_option linter.deprecated false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -228,8 +221,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -272,8 +263,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

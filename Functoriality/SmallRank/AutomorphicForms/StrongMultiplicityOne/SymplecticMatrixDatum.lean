@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathSymplectic.WhittakerFunctio
 section
 open Set Filter Topology MeasureTheory Matrix
 open scoped Matrix.Norms.Operator ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂.X
 open SymplecticTransfer IntertwinerWhittakerLemmas RealWhittakerUniqueness AdelicSymplecticBasics
@@ -52,8 +50,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂.X
@@ -118,8 +114,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Matrix.Norms.Operator ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.StrongMultiplicityOne₂
 open SymplecticTransfer IntertwinerWhittakerLemmas AdelicSymplecticBasics

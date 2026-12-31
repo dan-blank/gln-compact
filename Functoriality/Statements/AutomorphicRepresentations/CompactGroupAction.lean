@@ -4,8 +4,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.InverseTranspos
 section
 open MeasureTheory Filter Topology
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.CompactGroupAction
 section repro
@@ -221,8 +219,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped ComplexConjugate Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 section spc
 open Set Topology

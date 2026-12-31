@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LFunctions.Hecke.FunctionalEquation
 set_option autoImplicit false
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter Topology WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.GaloisCharOfHecke
 

@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.Steps
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.MixedRepresentations
 
-set_option autoImplicit false
 
 noncomputable section
 

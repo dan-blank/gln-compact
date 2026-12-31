@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.Eigenforms.CasimirEigenvalue
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 namespace MainClauses.ArithmeticGeometry.Eigen

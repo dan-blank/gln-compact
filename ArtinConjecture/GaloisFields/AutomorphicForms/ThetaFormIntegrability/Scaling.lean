@@ -6,7 +6,6 @@ open scoped Classical ComplexOrder ContDiff
 noncomputable section
 namespace ArtinGaloisProofs.OmegaIntegrability
 open ArtinGalois.Z ArtinGalois.QuotientStokesForms ArtinGaloisProofs.StabilizerFiniteness ArtinGaloisProofs.ThetaIntegralHolomorphy
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N)
 
 lemma contDiff_hm_entry₂ (σ : X.Φ) (i j : Fin N) : ContDiff ℝ ∞ fun x : X.H => hm (x σ) i j := by

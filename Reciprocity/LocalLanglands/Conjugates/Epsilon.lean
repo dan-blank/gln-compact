@@ -2,7 +2,6 @@ import Reciprocity.LocalLanglands.Conjugates.Propositions
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.HenniartEpsilonFactors
 import Functoriality.SmallRank.PadicGroups.LocalLanglandsRankOne.TateZetaIntegrals
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open MeasureTheory WithZero WeilDeligneTheory WeilDeligneTheory.F LocalCorrespondence.EpsilonAgreesDeligne

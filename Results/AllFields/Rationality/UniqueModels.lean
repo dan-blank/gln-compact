@@ -2,7 +2,6 @@ import Results.AllFields.Rationality.UniqueModelsStatement
 import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SchurLemmaHeisenberg
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.RationalityOfParameters
 open AutomorphicComparison (Rp)

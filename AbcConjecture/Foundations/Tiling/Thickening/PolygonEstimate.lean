@@ -5,7 +5,6 @@ public import AbcConjecture.Foundations.Tiling.Thickening.RegisterLabelChains
 
 @[expose] public section
 
-set_option linter.unusedSectionVars false
 
 open Finset
 noncomputable section

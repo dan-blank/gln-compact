@@ -1,7 +1,6 @@
 import Mathlib
 open ValuativeRel
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCorrespondence
 namespace PadicEmbeddingLocalField

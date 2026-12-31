@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.PowerSeriesUn
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.WittCoefficients
 import ArtinConjecture.AllFields.EveryField.Operators.LocalMeasure.AdicIntegral
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.LocalFields.Main
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Filter Topology Function IsLocalRing

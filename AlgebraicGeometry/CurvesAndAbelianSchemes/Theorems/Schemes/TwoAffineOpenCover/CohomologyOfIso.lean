@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicGeometry.TwoChartCechSections
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_of_iso
 
-set_option autoImplicit false
 
 universe u
 
@@ -213,7 +211,6 @@ theorem solution
   AlgebraicGeometry.Scheme.TwoAffineOpenCover.Trans.main x x' φ hφ 𝒱' M' M e
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_linearEquiv_sectionsOf_of_iso
 end FermatProofs
-end
 section
 
 universe u

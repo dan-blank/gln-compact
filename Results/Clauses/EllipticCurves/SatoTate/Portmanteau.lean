@@ -3,7 +3,6 @@ import Reciprocity.FontaineMazur.SatoTate.Mean
 import Reciprocity.FontaineMazur.EllipticCurves.SatoTate.NormalisedTraces
 import Mathlib.MeasureTheory.Measure.HasOuterApproxClosed
 
-set_option autoImplicit false
 
 noncomputable section
 

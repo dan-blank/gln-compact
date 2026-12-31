@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.Artin.RootsOfUnity
 import Results.Clauses.AutomorphicForms.Transfer.FinitePlaces
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

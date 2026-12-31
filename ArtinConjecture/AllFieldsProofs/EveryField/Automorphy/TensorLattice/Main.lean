@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.Automorphy.TensorLattice.Algeb
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Patching
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical TensorProduct

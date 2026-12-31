@@ -10,8 +10,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.DiagonalBlockLevels
 variable {F : Fld} [NumberField F] [IsCMField F] {b c : ℕ} {S : Finset (Pl F)} {a : Pl F} {o : Pl F → Fin (b + c) → ℕ}
@@ -40,8 +38,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.J.LeviBranching
 open Matrix Finset NonPolarizableAndCovers.J.MultiplicativeLaurentMatrix NonPolarizableAndCovers.J.DiagonalCocharacter NonPolarizableAndCovers.J.CocharacterGrading NonPolarizableAndCovers.J.IdempotentAdaptedBasis NonPolarizableAndCovers.J.BlockEntryIntegrality NonPolarizableAndCovers.J.BranchingAssembly NonPolarizableAndCovers.J.LeviBlockAlgebraicity NonPolarizableAndCovers.J.DiagonalBlockLevels
@@ -118,11 +114,8 @@ theorem branching_main : Brn := by
 end NonPolarizableAndCovers.J.LeviBranching
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.J
 theorem branching_holds : NonPolarizableAndCovers.J.Brn := NonPolarizableAndCovers.J.LeviBranching.branching_main
 end NonPolarizableAndCovers.J
-end
 end

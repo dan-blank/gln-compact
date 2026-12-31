@@ -1,6 +1,5 @@
 import ZilberPink.SiegelEffective.ThetaDerivatives.Jets
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.P
 open SiegelZilberPink Matrix Complex Filter Topology

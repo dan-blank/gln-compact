@@ -3,7 +3,6 @@ import Results.AllFields.ClassicalForms.BorelJacquetCuspForms
 import Functoriality.Statements.ArchimedeanParameters.CuspFormParameter
 import Functoriality.Statements.AutomorphicForms.Parameters.StrongMultiplicityOne
 
-set_option autoImplicit false
 
 open NumberField Matrix Filter
 open scoped Classical

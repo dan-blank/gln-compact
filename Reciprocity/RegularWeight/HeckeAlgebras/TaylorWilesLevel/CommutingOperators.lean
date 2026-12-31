@@ -7,7 +7,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.GoodPlaces
 import Reciprocity.RegularWeight.Algebra.CompleteLocalRings.MatrixUltralimits
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.CommonEigenvectors
 import Reciprocity.RegularWeight.HeckeAlgebras.TaylorWilesLevel.BlockPath
-section
 
 noncomputable section
 namespace FramedDeformation.LocallyNilpotentCommuting
@@ -185,8 +184,6 @@ end abs
 
 end FramedDeformation.LocallyNilpotentCommuting
 end
-end
-section
 
 noncomputable section
 namespace FramedDeformation.GeneralizedEigenspaceSemisimple
@@ -284,7 +281,6 @@ theorem nil_abs (ι : K ≃+* ℂ) (A : MvPolynomial σv R →+* Module.End K V)
       rwa [h0, zero_smul, sub_zero] at this) d hZ (Φ y) (hmem y hy)
 
 end FramedDeformation.GeneralizedEigenspaceSemisimple
-end
 end
 section
 
@@ -489,7 +485,6 @@ end
 section
 open NumberField Matrix
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GlDMain
 

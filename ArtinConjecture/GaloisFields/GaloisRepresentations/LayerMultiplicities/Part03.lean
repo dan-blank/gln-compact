@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.LayerMultiplicities.Pa
 import ArtinConjecture.GaloisFields.GaloisRepresentations.LayerMultiplicities.CompletionMapUnique
 import ArtinConjecture.GaloisFields.GaloisRepresentations.LocalParameters.Isomorphism
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField
 noncomputable section
 namespace ArtinGaloisProofs.layerMult

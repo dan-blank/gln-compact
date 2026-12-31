@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.ModelComparison.L2Derivatives
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped RestrictedProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -139,7 +138,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -341,12 +339,8 @@ end AutomorphicRepresentationsGL.Loc
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
@@ -489,12 +483,8 @@ end AutomorphicRepresentationsGL.CM
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 abbrev M2 := Matrix (Fin 2) (Fin 2) ℝ
@@ -599,11 +589,7 @@ end AutomorphicRepresentationsGL.CM
 end
 end
 section
-set_option linter.unusedVariables false
-set_option linter.deprecated false
-set_option linter.unusedSimpArgs false
 open Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 section gen

@@ -10,7 +10,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ComplexConjSequenceEigenvalues
@@ -72,7 +71,6 @@ open NumberField CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 
@@ -101,7 +99,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TwistChoiceDefs
@@ -124,7 +121,6 @@ section
 open AutomorphyLiftingStatement (Ql Ol)
 open Polynomial IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ScalarTwistEigenvalues
@@ -209,7 +205,6 @@ open CharactersWithLocalConditions (Fld G Gal Qb)
 open AutomorphyLiftingStatement (Ql Ol)
 open IsLocalRing
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ComplexConjFrobeniusCongruence
@@ -294,7 +289,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TwistAssembly
@@ -355,7 +349,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PlaceIndexingDefs

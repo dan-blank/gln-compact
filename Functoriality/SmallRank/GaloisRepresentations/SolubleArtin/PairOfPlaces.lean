@@ -2,8 +2,6 @@ import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.PlacesInExtens
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.PointCocycles
 open AutomorphicRepresentationsGL hiding WBC
@@ -159,8 +157,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC

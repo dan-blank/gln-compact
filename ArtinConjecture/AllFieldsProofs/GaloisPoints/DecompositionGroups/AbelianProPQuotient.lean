@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.Monodromy.LocalFiniteGeneration
 import ArtinConjecture.SolubleLayers.ClassicalTheorems.LocalEulerCharacteristic.CocycleCount
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.DecompositionGroups.EulerCharacteristic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.YLocal

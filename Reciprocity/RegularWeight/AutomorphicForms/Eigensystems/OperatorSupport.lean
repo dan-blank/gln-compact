@@ -13,8 +13,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace GenericElementOffSubset
@@ -88,8 +86,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open MvPolynomial (X C)
 namespace AutomorphicCohomology
@@ -134,8 +130,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open MvPolynomial (X C)
 namespace AutomorphicCohomology
@@ -207,8 +201,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open IntegralDuality (powerTorsionSubmodule)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 open MvPolynomial (X C)
 namespace AutomorphicCohomology
@@ -245,10 +237,8 @@ end GenericSupportConclusion
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 theorem liftAOf_holds [IwahoriModel.Rank] : LiftAOf :=
   fun a b c d e f g i j => GenericSupportConclusion.finalA (unitaryBridgeImplication_holds (AbstractCohomologyComparison.bridgeOf c d j) e f g) HeckeSupportLevel.shrunkLevelAction_holds sphSc_holds small_holds
     a b c d e f g i j
 end AutomorphicCohomology
-end

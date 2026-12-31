@@ -11,7 +11,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Seminorms
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -134,8 +133,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ComplexOrder ENNReal ContDiff FourierTransform
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Ker
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -148,8 +145,6 @@ end
 section
 open NumberField Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -297,8 +292,6 @@ end
 section
 open Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanWhittakerEstimates
 open BaseChangeAndInduction
@@ -379,8 +372,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.Coef
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification RankinSelbergTheory
@@ -463,8 +454,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.HeckeCharacterDensity
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -572,8 +561,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.HeckeCharacterDensity
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -710,8 +697,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWhittakerTheory.ArchimedeanHeightBounds
 open AutomorphicRepresentationsGL RankinSelbergTheory

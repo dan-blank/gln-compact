@@ -4,7 +4,6 @@ import Reciprocity.RegularWeight.Families.ChangeOfWeight.CoefficientFunctor
 import Reciprocity.RegularWeight.Families.Patching.UltraproductAnnihilation
 import Reciprocity.RegularWeight.Families.ConeFunctor.Support
 import Reciprocity.RegularWeight.HeckeAlgebras.DoubleCosets.MultiplicityOneProduct
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -261,8 +260,6 @@ end
 end IwahoriCosetAction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -425,8 +422,6 @@ end
 end IwahoriCosetAction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -627,8 +622,6 @@ end
 end IwahoriCosetAction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -676,8 +669,6 @@ theorem heckeDivisibility_of_snake (hS : Pk.T.Snake) (hE : Pk.T.LimEx) (hC : Pk.
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -687,11 +678,8 @@ theorem finCritHolds (hS : Pk.T.Snake) (hE : Pk.T.LimEx) (hC : Pk.T.LimCof) (hQ 
 
 end ChangeOfWeight
 end
-end
-section
 
 namespace ChangeOfWeight
 theorem finiteSlopeLimitFinite_holds : ChangeOfWeight.FiniteSpanClosure.T.FcQ := finiteSlopeLimitFinite_of_snake snake_lemma_holds limit_exact_holds limit_cofinal_holds
 theorem finitenessCriterion_holds : ChangeOfWeight.T.FinCrit := finCritHolds snake_lemma_holds limit_exact_holds limit_cofinal_holds finiteSlopeLimitFinite_holds
 end ChangeOfWeight
-end

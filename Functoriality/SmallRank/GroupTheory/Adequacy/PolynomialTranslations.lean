@@ -8,7 +8,6 @@ noncomputable section
 namespace AutomorphyLifting.Q
 namespace ColumnSubspaceUnipotents
 
-set_option linter.unusedSectionVars false
 
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 

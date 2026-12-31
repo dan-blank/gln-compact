@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.ExactBaseChange.FrobeniusEigenvalues
 import ArtinConjecture.GaloisFields.AutomorphicForms.ExactBaseChange.Restriction
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical Matrix
 noncomputable section

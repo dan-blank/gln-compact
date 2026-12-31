@@ -8,8 +8,6 @@ import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.AbstractAutomorp
 import Functoriality.SmallRank.HeckeAlgebras.CongruenceInterpolation.SphericalAtGoodPlaces
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.ChangeOfCoefficients
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.Main
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -151,9 +149,6 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -342,9 +337,6 @@ end
 end LR.FixedVectorLifting
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -550,9 +542,6 @@ end
 end LR.HeckeModuleSystems.TaylorWilesLattices
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -778,9 +767,6 @@ end
 end LR.HeckeModuleSystems.TaylorWilesLattices
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -1000,9 +986,6 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -1224,9 +1207,6 @@ end
 end LR.FixedVectorLifting
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -1386,9 +1366,6 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -1481,9 +1458,6 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField
@@ -1524,4 +1498,3 @@ end
 end LR
 end
 end AutomorphyLifting
-end

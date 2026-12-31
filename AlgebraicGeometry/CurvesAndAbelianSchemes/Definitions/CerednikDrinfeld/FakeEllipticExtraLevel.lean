@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Smooth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.FakeEllipticModuli
 
-set_option autoImplicit false
 
 noncomputable section
 

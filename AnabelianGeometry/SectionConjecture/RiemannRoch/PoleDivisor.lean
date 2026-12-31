@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.RiemannRoch.FirstConsequences
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.DimensionDifferenceBound
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂.RiemannRochCurve

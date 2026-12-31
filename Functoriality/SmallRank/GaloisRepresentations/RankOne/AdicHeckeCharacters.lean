@@ -6,7 +6,6 @@ import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.Parameters
 set_option backward.isDefEq.respectTransparency false
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Filter Topology WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Gal
 variable {l : ℕ} [Fact l.Prime]

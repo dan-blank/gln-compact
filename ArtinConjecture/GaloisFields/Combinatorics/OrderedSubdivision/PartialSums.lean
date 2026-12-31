@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.Triangulation.OrderedSubdivision
 import ArtinConjecture.GaloisFields.Topology.FanSubdivision.GeneratorSets
 
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 
 noncomputable section
 namespace ArtinGaloisProofs.FanOrdering

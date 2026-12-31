@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Grade
 import AnabelianGeometry.CoveringTowers.Crowell.Basic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Lifting
 

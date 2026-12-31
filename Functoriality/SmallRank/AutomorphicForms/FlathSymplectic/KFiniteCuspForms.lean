@@ -6,8 +6,6 @@ section
 open NumberField IsDedekindDomain
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer
@@ -147,8 +145,6 @@ section
 open NumberField IsDedekindDomain
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer

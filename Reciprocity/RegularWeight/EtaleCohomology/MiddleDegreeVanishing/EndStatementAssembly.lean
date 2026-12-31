@@ -888,11 +888,9 @@ theorem galoisPushforwardDevissage_of_zlift (hG : GaloisPushforwardStalk) (hZ : 
 end NearbyCycles
 end
 end
-section
 namespace NearbyCycles
 theorem galoisPushforwardDevissage_holds : GaloisPushforwardDevissage := galoisPushforwardDevissage_of_zlift galStk TranslationDifferenceLift.zlift
 end NearbyCycles
-end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
@@ -989,13 +987,11 @@ theorem spcMdl : SpecialisationForSmoothModel := by
 end NearbyCycles
 end
 end
-section
 noncomputable section
 namespace NearbyCycles
 theorem spcDeep_holds : SpecialisationAtGaloisLevel := spcDeep galoisPushforwardDevissage_holds cohomologyCoefficientChange_holds
 theorem extFin_all : ExtFin := extFin_holds galoisPushforwardDevissage_holds derivedCoefficientChange_holds
 end NearbyCycles
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing

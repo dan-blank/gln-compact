@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.Profinite
 import AnabelianGeometry.ReciprocityLaw.Layers.Cusps
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Statement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP
 open Function

@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.Slices.Rounding.Defs
 import GaussianModel.FormsAsCovers.MainTheorem.Products.DefinableSubspaces.CoverAsEndomorphism
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Products.Second
 open CategoryTheory GaussianFoundations.Laurent QuaternionForms Grand Grand.Limit RamanujanBound Filter Finset Products.Lat Products.Lat.Stage First Products.Union
 open Order.Ideal (principal)

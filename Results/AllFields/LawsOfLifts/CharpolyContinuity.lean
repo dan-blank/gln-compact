@@ -2,7 +2,6 @@ import Mathlib.Analysis.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 import Mathlib.Topology.Instances.Matrix
 
-set_option autoImplicit false
 
 open Matrix
 

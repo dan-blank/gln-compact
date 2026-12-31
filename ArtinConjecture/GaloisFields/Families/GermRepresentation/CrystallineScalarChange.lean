@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.PadicPeriods.Criterion
 
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open scoped Matrix Kronecker
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc
 noncomputable section

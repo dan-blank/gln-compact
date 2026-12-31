@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Positions.Jumps
 noncomputable section
 open scoped Classical
 open Matrix Module NumberField
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Op.StandardFlagCohomology
 open Ch ArtinAllFields.Cx EndAndLeviPositions
 open Kron.RestrictionOfScalars (up ex)

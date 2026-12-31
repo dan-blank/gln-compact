@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.CanonicalLifts.ProjectiveIsomorphismIsometry
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.AppellHumbert.FactorGrowth
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLifts₂

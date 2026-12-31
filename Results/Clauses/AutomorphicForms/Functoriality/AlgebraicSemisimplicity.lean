@@ -13,7 +13,6 @@ import Results.Clauses.LieTheory.MaximalCompactSubgroups.HaarMean
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.SelfAdjointGroups
 import Results.Clauses.Motives.Projectors.NewtonIdentities
 
-set_option autoImplicit false
 
 open Matrix
 

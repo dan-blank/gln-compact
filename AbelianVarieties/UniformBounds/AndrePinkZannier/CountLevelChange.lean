@@ -1,7 +1,6 @@
 import AbelianVarieties.UniformBounds.RelativeStatements
 import ZilberPink.SiegelEffective.AtypicalForm.OptimalEquations
 
-set_option autoImplicit false
 noncomputable section
 open SiegelZilberPink SiegelEffective SiegelEffective.U MvPolynomial
 

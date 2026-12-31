@@ -3,7 +3,6 @@ import Reciprocity.FontaineMazur.Automorphy.CMFields.InfinitePlaces.Traces
 import Reciprocity.FontaineMazur.Comparison.DeRham.Reformulation
 import Reciprocity.FontaineMazur.DeRham.Kummer.DeRhamLattice
 
-set_option autoImplicit false
 
 open NumberField Matrix FontaineMazurTheory.Checks.DeRhamExamples
 

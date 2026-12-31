@@ -91,7 +91,6 @@ theorem eval_infComap (t : Matrix κ ι R) (d : Pres R A ι) (d' : Pres R A κ) 
     exact ⟨Sum.elim x x', Sum.forall.2 ⟨hx, hx'⟩, ⟨⟨hk, hk'⟩, e.symm⟩, rfl⟩
 end Eval
 
-section Onto
 theorem onto_gen (a : A) : (gen a : Pres R A Unit).Onto := fun _ z => ⟨z, funext Empty.rec, act_one z⟩
 
 omit [Fintype κ] in
@@ -121,7 +120,6 @@ theorem Onto.infComap (t : Matrix κ ι R) {d : Pres R A ι} {d' : Pres R A κ} 
   obtain ⟨x', hk', hp'⟩ := h' ((y ∘ .inl) ∘ .inr) (act R t z - y ∘ .inr)
   refine ⟨Sum.elim x x', ?_⟩
   simp only [Sum.elim_inl, Sum.elim_inr, hk, hk', hp, hp', neg_sub, add_sub_cancel, Sum.elim_comp_inl_inr, and_self]
-end Onto
 
 theorem exists_fin (d : Pres R A ι) :
     ∃ (n m : ℕ) (a : Fin n → A) (k : Matrix (Fin m) (Unit × Fin n) R) (p : Matrix ι (Unit × Fin n) R),

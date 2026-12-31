@@ -2,8 +2,6 @@ import Functoriality.Statements.PadicGroups.Segments.CompactCentralElement
 import Functoriality.SmallRank.PadicGroups.SquareIntegrable.InvariantInnerProduct
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.JacquetModuleCentralElement

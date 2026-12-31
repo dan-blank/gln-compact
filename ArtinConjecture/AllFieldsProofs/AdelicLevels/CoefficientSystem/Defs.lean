@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.UnitaryStatements
 import ArtinConjecture.GaloisFields.AutomorphicForms.CoefficientLattice.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.CoefficientFactorBound
 open NumberField IsDedekindDomain

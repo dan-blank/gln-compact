@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlaceCompletion
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Curves
 import AnabelianGeometry.ProPReciprocityLaw.Descent.ModelCover
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP

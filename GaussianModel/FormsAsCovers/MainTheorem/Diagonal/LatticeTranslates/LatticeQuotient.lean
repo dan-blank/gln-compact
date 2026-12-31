@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.LatticeTranslates.Main
 import GaussianModel.FormsAsCovers.MainTheorem.Diagonal.Sheaves.QuotientComparison
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

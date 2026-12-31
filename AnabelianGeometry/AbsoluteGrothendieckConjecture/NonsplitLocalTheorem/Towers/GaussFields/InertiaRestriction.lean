@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -57,9 +56,7 @@ theorem hasWeight_of_eigenConditionOn {V : Subgroup X.F} {ψ : V → ℂ_[p]} {k
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -88,9 +85,7 @@ theorem exists_mem_weightOneFormSet_eq_form (M : Mod X) (hF : M.IsFull) {ψ : M.
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -169,9 +164,7 @@ theorem mem_span_weightOneFormSet₃ (M : Mod X) (hF : M.IsFull) (c0 : Fin M.h �
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
-end
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -203,9 +196,7 @@ theorem open_subgroup_inertia_restriction : Alg_Cut p := by
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
 open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
 variable (p : ℕ) [Fact p.Prime]
@@ -215,4 +206,3 @@ theorem ex_main (he : isCompatibleRootsOfUnity p (eps p)) (hG : ∀ g : ℕ, Non
     (@adapted_data_of_senCommutes p _ (senCommutesTwistedEquivariantMap_holds p)) (@map_of_lattices_holds p _) (@open_subgroup_inertia_restriction p _) he hG
 
 end AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
-end

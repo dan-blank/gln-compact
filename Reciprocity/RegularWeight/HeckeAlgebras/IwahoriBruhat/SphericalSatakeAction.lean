@@ -6,7 +6,6 @@ import Functoriality.SmallRank.PadicGroups.Iwahori.Decomposition
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace MinusculeUnramifiedEigenvalue

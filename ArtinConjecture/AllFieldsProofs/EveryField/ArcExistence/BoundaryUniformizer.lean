@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.BoundaryExtension
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.RankInduction.Complexes
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped PowerSeries
 namespace ArtinAllFieldsProofs.ArcExistence

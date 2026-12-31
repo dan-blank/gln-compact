@@ -220,7 +220,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis
 open scoped Classical ComplexOrder Matrix.Norms.Operator
@@ -302,8 +301,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis
 open scoped Classical ComplexConjugate ComplexOrder ENNReal NNReal Matrix.Norms.Operator
@@ -414,8 +411,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.ConjugateAdditiveCharacters
 open scoped Classical ComplexOrder Matrix.Norms.Operator
@@ -473,8 +468,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.ConjugateAdditiveCharacters
 open scoped Classical ComplexOrder Matrix.Norms.Operator
@@ -533,8 +526,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.ConjugateAdditiveCharacters
 open scoped Classical ComplexOrder Matrix.Norms.Operator
@@ -653,8 +644,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.PoleEstimates
 open scoped Classical ComplexOrder Matrix.Norms.Operator
@@ -1171,8 +1160,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.PoleAnalysisTranslates
 open ArchimedeanWhittakerTheory.Jac
@@ -1270,8 +1257,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.PoleAnalysisTranslates
 open AutomorphicRepresentationsGL ArchimedeanUnfolding₂
@@ -1348,8 +1333,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.PoleAnalysisTranslates
 open AutomorphicRepresentationsGL ArchimedeanUnfolding₂ ArchimedeanWhittakerTheory.Jac
@@ -1483,8 +1466,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.PoleAnalysisTranslates
 open AutomorphicRepresentationsGL ArchimedeanUnfolding₂ ArchimedeanWhittakerTheory.Jac
@@ -1560,8 +1541,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.PoleAnalysisTranslates
 open AutomorphicRepresentationsGL ArchimedeanUnfolding₂ ArchimedeanWhittakerTheory.Jac
@@ -1668,8 +1647,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped ENNReal NNReal ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.PoleAnalysis.PoleAnalysisTranslates
 open AutomorphicRepresentationsGL ArchimedeanUnfolding₂ ArchimedeanWhittakerTheory.Jac

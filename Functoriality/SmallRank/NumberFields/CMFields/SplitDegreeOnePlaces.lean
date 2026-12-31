@@ -133,7 +133,6 @@ end PrimeOneModFiftyThree
 end DerivedPatching
 end
 end
-section
 
 namespace LocalGlobalTorsion
 namespace AdmissibleCharacterExistence
@@ -146,4 +145,3 @@ theorem splitPlace_localStatement_holds : TameCharacterOrder53 := fun _ _ q _ h 
 
 end AdmissibleCharacterExistence
 end LocalGlobalTorsion
-end

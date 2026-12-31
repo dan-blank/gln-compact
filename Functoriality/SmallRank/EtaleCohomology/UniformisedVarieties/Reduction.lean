@@ -38,9 +38,7 @@ theorem mainCond
 end UniformisedCohomology
 end
 end
-section
 namespace UniformisedCohomology
 theorem mainThm : Main := mainCond fun _ _ _ _ _ _ _ _ _ _ h => UniformisedCompactification.CoverTraceComparison.stHcTr h
 theorem convexCellThm : ConvexCell := convexCell
 end UniformisedCohomology
-end

@@ -7,7 +7,6 @@ import Reciprocity.RegularWeight.Families.Patching.HeckeActionTransfer
 import Reciprocity.RegularWeight.HeckeAlgebras.PatchedCohomology.InvariantRingAction
 import Reciprocity.RegularWeight.Families.PatchedFunctors.LaurentFamily
 import Reciprocity.RegularWeight.Families.Patching.UltraproductAnnihilation
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -117,8 +116,6 @@ end
 end MonicMonomialReduction
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -210,12 +207,9 @@ theorem hGenOf (h : T.AnchoredAnnihilation) : T.HeckeGenerationHypothesis := by
     rw [mul_smul, hPk i j v, smul_zero]
 end ChangeOfWeight
 end
-end
-section
 
 namespace ChangeOfWeight
 open ChangeOfWeight.T in
 theorem occurrence_base_holds : T.PatchedFibreOccurrence := IntegralDuality.occ0_of_opGen opGen_holds
 theorem hGenHolds : T.HeckeGenerationHypothesis := hGenOf anchored_killing_holds
 end ChangeOfWeight
-end

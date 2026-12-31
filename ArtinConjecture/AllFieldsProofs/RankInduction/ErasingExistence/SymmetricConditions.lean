@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.LocalErasing.Main
 import ArtinConjecture.AllFieldsProofs.RankInduction.ErasingExistence.Main
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.LocalErasingSmoothness

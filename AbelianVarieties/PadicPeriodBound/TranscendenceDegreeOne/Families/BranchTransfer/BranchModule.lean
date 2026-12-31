@@ -15,7 +15,6 @@ open TranscendenceDegreeOne.E.Cx hiding X
 open MumfordTateTateForms.N (mx)
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 section
 variable {R S N N' I : Type} [CommRing R] [Ring S] [Fintype N] [Fintype N'] [DecidableEq N] [DecidableEq N'] (ε : N' ↪ N)
 def KeepsBranch (t : Matrix N N R) : Prop := ∀ x ∉ Set.range ε, ∀ y, t x (ε y) = 0 ∧ t (ε y) x = 0

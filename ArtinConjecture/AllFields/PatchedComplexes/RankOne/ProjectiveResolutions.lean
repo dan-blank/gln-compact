@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.PatchedComplexes.Frames.GradedMapCalculus
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Pat.RankOne₂
 open CategoryTheory ArtinAllFields.CyclicPatchedModules Module
 variable {A L M N : Type} [CommRing A] [AddCommGroup L] [Module A L] [AddCommGroup M] [Module A M] [AddCommGroup N] [Module A N] {P Q Y : Cx A}

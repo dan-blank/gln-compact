@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Schemes.SmoothOverDedekind.SmoothnessSpreading
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.ModuliSchemeExistence
 import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.CountablyManyConjugates
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -161,7 +160,6 @@ end MiddleDegreeVanishing.SG.IsogenyThroughLevelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -332,8 +330,6 @@ end MiddleDegreeVanishing.SG.IsogenyThroughLevelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -496,8 +492,6 @@ end MiddleDegreeVanishing.SG.IsogenyThroughLevelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -668,8 +662,6 @@ end MiddleDegreeVanishing.SG.IsogenyThroughLevelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -768,8 +760,6 @@ end MiddleDegreeVanishing.SG.IsogenyThroughLevelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -897,8 +887,6 @@ end MiddleDegreeVanishing.SG.IsogenyThroughLevelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
@@ -999,8 +987,6 @@ end MiddleDegreeVanishing.SG.IsogenyThroughLevelPoints
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section

@@ -96,7 +96,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDescent₂
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly
 namespace TopCoefficientConjugate
@@ -145,7 +144,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDescent₂
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly
 namespace RootRatioGenericity
@@ -213,7 +211,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDescent₂
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly
 namespace GaloisInputOfGeneric
@@ -283,7 +280,6 @@ end GaloisInputOfGeneric
 end ReciprocityAssembly
 end
 end
-section
 
 namespace ReciprocityAssembly
 
@@ -291,4 +287,3 @@ theorem ginOf_holds : ChangeOfWeight.WeightDescent₂.T.GaloisInputNearBaseOfGen
 
 end ReciprocityAssembly
 
-end

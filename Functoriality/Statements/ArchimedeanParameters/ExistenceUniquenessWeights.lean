@@ -13,7 +13,6 @@ import Functoriality.Statements.ArchimedeanParameters.GaloisRepresentations
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup
 namespace ArchParameterExistence
@@ -74,7 +73,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArchimedeanWeilGroup
@@ -119,8 +117,6 @@ end
 section
 open NumberField Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.ArchReciprocityDictionary
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -202,9 +198,7 @@ theorem iRec (h : ArchimedeanWeilGroup.ArchimedeanWeilGroupFacts) (ht : Automorp
 end ArchimedeanWeilGroup
 end
 end
-section
 namespace ArchimedeanWeilGroup
 theorem archimedeanDictionary_holds : AutomorphicRepComparison.ArchimedeanDictionary :=
   ⟨iEx wAll, iTr, iStd wAll, iRec wAll iTr, iLoc wAll, iRes wAll, iInd wAll, iGal wAll⟩
 end ArchimedeanWeilGroup
-end

@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.UnitaryConverse.Main
 import Functoriality.SmallRank.LFunctions.ShiftedNonvanishing.Statements
 open NumberField IsDedekindDomain Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.ShiftedNonvanishingConditional
 open AdelicSymplecticBasics (Pl Fv toV)

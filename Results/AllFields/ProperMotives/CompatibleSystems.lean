@@ -3,7 +3,6 @@ import Results.AllFields.ProperMotives.ProjectorMain
 import Results.Clauses.EtaleCohomology.SmoothProper.LFunctionMain
 import Results.Clauses.Motives.TraceMap.Naturality
 
-set_option autoImplicit false
 
 noncomputable section
 

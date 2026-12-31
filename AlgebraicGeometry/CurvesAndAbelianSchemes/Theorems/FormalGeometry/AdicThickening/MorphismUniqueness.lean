@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.FormalGeometry.AdicThickenings.IsomorphismCriterion
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_iff_comp_eq_of_isSeparated
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -26,10 +24,8 @@ theorem solution
     rw [← hψ', Category.assoc, Category.assoc, h1, h2]
 end S_AlgebraicGeometry_exists_isClosedImmersion_iff_comp_eq_of_isSeparated
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -40,10 +36,8 @@ theorem AlgebraicGeometry.exists_isClosedImmersion_iff_comp_eq_of_isSeparated
     ∃ (Z : Scheme.{u}) (j : Z ⟶ T), IsClosedImmersion j ∧
       ∀ {T' : Scheme.{u}} (ψ : T' ⟶ T), ψ ≫ u = ψ ≫ v ↔ ∃ ψ' : T' ⟶ Z, ψ' ≫ j = ψ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_iff_comp_eq_of_isSeparated.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_eq_of_forall_adicThickening_comp_eq_of_isAdicComplete_of_isClosedImmersion_proj
 
-set_option autoImplicit false
 
 universe u
 
@@ -122,10 +116,8 @@ theorem solution
   exact (cancel_epi j).mp hEq
 end S_AlgebraicGeometry_eq_of_forall_adicThickening_comp_eq_of_isAdicComplete_of_isClosedImmersion_proj
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

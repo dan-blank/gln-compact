@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.HeckeAlgebras.SphericalRepresentations.ShintaniFormula
 import Functoriality.SmallRank.PadicGroups.WhittakerFunctionals.PrincipalSeries
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Sph
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan SymplecticTransfer.GeometricLemmaDoubleCoset SymplecticTransfer.G2

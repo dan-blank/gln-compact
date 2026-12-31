@@ -7,7 +7,6 @@ open NumberField Matrix MeasureTheory Filter Topology
 noncomputable section
 namespace ArtinGaloisProofs.SplitPlaceFold
 open SymplecticTransfer LocalCorrespondence LocalCorrespondence.LF LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m : ℕ}
 
 def ConvergesForLargeRe (Φ : (Fin (m + 1) → x.K) → ℂ) (W W' : x.G (m + 1) → ℂ) : Prop :=

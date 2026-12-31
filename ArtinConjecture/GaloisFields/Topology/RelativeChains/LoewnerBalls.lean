@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Analysis.RelativeWhitneyForms.PushedVertices
 import ArtinConjecture.GaloisFields.Topology.Subdivision.WeakApproximation
 import ArtinConjecture.GaloisFields.Lattices.MahlerCriterion.InfinitePlaceTuples
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix Topology
 open scoped Classical ComplexOrder
 noncomputable section

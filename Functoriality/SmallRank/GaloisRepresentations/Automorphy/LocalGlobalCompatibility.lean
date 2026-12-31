@@ -18,7 +18,6 @@ theorem exists_ext (k : Fld) {L : Type} [Field L] [IsAlgClosed L] (τ : k →+* 
   let _ := τ.toAlgebra
   let j : Qb →ₐ[k] L := IsAlgClosed.lift
   exact ⟨j.toRingHom, RingHom.ext fun x => j.commutes x⟩
-set_option linter.unusedSectionVars false
 variable (K : GaloisRepresentationFacts) (P : GalP) (D : T.WeilDeligneFacts) (Q : PadicHodgeFacts)
 include K in
 theorem twistedParam_eq_shift (π : FC m) (R hR) : π.normalizedTwistParameter R hR = shift ((1 - (m : ℝ)) / 2) (π.par R hR) :=
@@ -47,7 +46,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m l : ℕ} [Fact l.Prime]
@@ -134,7 +132,6 @@ section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphyLiftingStatement.World WeilDeligneTheory SymmetricPowerDeduction.Loc
 variable {m l : ℕ} [Fact l.Prime]

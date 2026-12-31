@@ -5,7 +5,6 @@ import Functoriality.SmallRank.LFunctions.Asai.Statement02
 import Functoriality.SmallRank.AutomorphicForms.SatoTate.GL3Pieri
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts WBC

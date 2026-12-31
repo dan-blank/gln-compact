@@ -7,7 +7,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinNonvanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -91,7 +90,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinNonvanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -171,7 +169,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinNonvanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -303,7 +300,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinNonvanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -361,7 +357,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinNonvanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -430,7 +425,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.EisensteinNonvanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -523,7 +517,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.HermitianPlaneTermSizes
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -612,7 +605,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.HermitianPlaneTermSizes
 open UniformisedCompactification.EisensteinNonvanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -735,7 +727,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.HermitianPlaneTermSizes
 
 structure IsOrthonormalFramePair (p z : Matrix RankFourIndex (Fin 2) ℂ) : Prop where
@@ -837,7 +828,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.HermitianPlaneTermSizes
 
 def nuW (l z : Matrix RankFourIndex (Fin 2) ℂ) : ℝ :=
@@ -961,7 +951,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.HermitianPlaneTermSizes
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
 
@@ -1121,7 +1110,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.HermitianPlaneTermSizes
 open UniformisedCompactification.EisensteinNonvanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1279,7 +1267,6 @@ section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.UnitaryWeakApproximation₂
 open UniformisedCompactification.HermitianPlaneTermSizes
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]

@@ -5,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.KrullAssociatedPrimeBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.RegularElementQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
-section
 namespace FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing
 
 open IsLocalRing RingTheory
@@ -465,7 +464,6 @@ theorem isRegularLocalRing_quotient_span_singleton
 end Exchange
 p2m_reactivate "FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.QuotSMulTop"
 
-section Carriers
 
 def JointRegularElementSelection : Prop :=
   ∀ (R : Type u) [CommRing R] [IsRegularLocalRing R]
@@ -488,10 +486,8 @@ def QuotientInductionStep : Prop :=
     Module.Free (R ⧸ Ideal.span {x}) (QuotSMulTop x M) →
     Module.Free R M
 
-end Carriers
 p2m_reactivate "FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.QuotSMulTop"
 
-section Assembly
 
 theorem free_of_depth_eq_ringKrullDim_aux
     (hsel : JointRegularElementSelection.{u, v})
@@ -569,7 +565,6 @@ theorem free_of_depth_eq_ringKrullDim
   free_of_depth_eq_ringKrullDim_aux hsel hdrop hstep
     ((maximalIdeal R).spanFinrank) R M rfl H
 
-end Assembly
 p2m_reactivate "FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.QuotSMulTop"
 
 section DepthConsequencesWire
@@ -640,7 +635,6 @@ p2m_reactivate "FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegular
 
 p2m_reactivate "FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.QuotSMulTop"
 
-section PositiveDepth
 
 theorem depth_self_pos_of_isRegularLocalRing (R : Type u) [CommRing R] [IsRegularLocalRing R]
     (hdim : 0 < ringKrullDim R) : 0 < Module.depth R R := by
@@ -655,10 +649,8 @@ theorem regularPositiveDepth_holds : RegularPositiveDepth.{u} := by
   intro R _ _ hdim
   exact depth_self_pos_of_isRegularLocalRing R hdim
 
-end PositiveDepth
 p2m_reactivate "FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.QuotSMulTop"
 
-section Unconditional
 
 theorem free_of_depth_eq_ringKrullDim_unconditional
     (R : Type u) [CommRing R] [IsRegularLocalRing R]
@@ -667,7 +659,6 @@ theorem free_of_depth_eq_ringKrullDim_unconditional
   free_of_depth_eq_ringKrullDim_of_landed_siblings regularPositiveDepth_holds.{u}
     depthDropQuotient_holds.{u, v} R M H
 
-end Unconditional
 p2m_reactivate "FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.PowerSeries FermatProofs.S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing.DepthRegularRingsAndInertia.QuotSMulTop"
 
 end No4PatchingCore
@@ -686,4 +677,3 @@ theorem _root_.Module.free_of_depth_eq_ringKrullDim_of_isRegularLocalRing
   DepthRegularRingsAndInertia.No4PatchingCore.free_of_depth_eq_ringKrullDim_unconditional R M H
 end S_Module_free_of_depth_eq_ringKrullDim_of_isRegularLocalRing
 end FermatProofs
-end

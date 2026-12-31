@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.CochainOperators.MonoidAction
 set_option autoImplicit false
 open IsDedekindDomain
 open scoped RestrictedProduct
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.LocalElementExistence

@@ -6,7 +6,6 @@ import AbcConjecture.Foundations.JetTheory.FrameCones.FrameLevels
 
 @[expose] public section
 open scoped NNReal BigOperators
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbcFoundations.WittJets.LevelFrame
 open HCone JetTheory SubspacePoints

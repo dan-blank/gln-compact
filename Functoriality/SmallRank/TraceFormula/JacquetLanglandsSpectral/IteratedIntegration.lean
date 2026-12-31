@@ -9,8 +9,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.Main
 section
 open scoped Classical
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorFunctionIntegrals
 section pi
@@ -132,8 +130,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorFunctionIntegrals
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N SimpleTraceFormula
@@ -254,8 +250,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex NumberField Topology
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG AdelicUnipotentRadicals Op LC IsLocallyConstantCompactSupport₂)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorFunctionIntegrals
 section cal
@@ -393,8 +387,6 @@ end
 section
 open scoped Topology InnerProductSpace ComplexConjugate ENNReal
 open MeasureTheory Filter Complex
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.CuspidalHolomorphicConstituents
 open LocalHarmonicAnalysis SimpleTraceFormula
@@ -528,8 +520,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula InnerProductSp
 open MeasureTheory Filter Matrix Complex NumberField Topology
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG AdelicUnipotentRadicals Op LC IsLocallyConstantCompactSupport₂)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorFunctionIntegrals
 theorem hasWeightType_of_isPair₂ (hS : RealGL2BasicProperties) {f : Bool → RealGL2 → ℂ} (h : IsPair f) (b : Bool) : HasWeightType₂ (kw b) (kw b) (f b) := by
@@ -646,8 +636,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula InnerProductSp
 open MeasureTheory Filter Matrix Complex NumberField Topology
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG AdelicUnipotentRadicals Op LC IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorFunctionIntegrals
 theorem dS_const_mul {H : Type} [Group H] (j : RealGL2 →* H) (z c : ℂ) (φ : H → ℂ) (g : H) :
@@ -728,8 +716,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula InnerProductSp
 open MeasureTheory Filter Matrix Complex NumberField Topology
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG AdelicUnipotentRadicals Op LC IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorFunctionIntegrals
 theorem continuousCompactSupport_of_smoothPair (hS : RealGL2BasicProperties) {e : Bool → RealGL2 → ℂ} (hE : SmP e) (b : Bool) : IsContinuousCompactSupport₈ (e b) :=
@@ -853,8 +839,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula InnerProductSp
 open MeasureTheory Filter Matrix Complex NumberField Topology
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG AdelicUnipotentRadicals Op LC IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorFunctionIntegrals
 section main
@@ -944,8 +928,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula InnerProductSp
 open MeasureTheory Filter Matrix Complex NumberField Topology
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG AdelicUnipotentRadicals Op LC IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorFunctionIntegrals
 section main
@@ -1066,8 +1048,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula InnerProductSp
 open MeasureTheory Filter Matrix Complex NumberField Topology
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG AdelicUnipotentRadicals Op LC IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.TensorFunctionIntegrals
 theorem hvec (hT : SimpleTraceFormula.AdelicGroupProperties) (hS : RealGL2BasicProperties) (hPR : TensorFunctionCalculus) (hSM : TensorSmoothing) (hJ : SL2InvariantCuspFormVanishing) (hH : WeightTwoKilledByLowering) (hCh : ChainRelation)
@@ -1113,8 +1093,6 @@ open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG AdelicUnipotentRadicals
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR Cusp)
 open LocalHarmonicAnalysis (C2S cuspidalL2Space_closed_invariant back fwd)
 open EisensteinContinuation.N (jH rtL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.CuspidalHolomorphicConstituents
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] [LG (AdelicGL2₂ F)] [Countable (ΓA F)] (m : CompatibleHaarMeasures F) [IsTwoSidedHaarMeasure m.μ]
@@ -1262,8 +1240,6 @@ open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG AdelicUnipotentRadicals
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR Cusp)
 open LocalHarmonicAnalysis (C2S cuspidalL2Space_closed_invariant back fwd)
 open EisensteinContinuation.N (jH rtL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace QuaternionJacquetLanglands.CuspidalHolomorphicConstituents
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] [LG (AdelicGL2₂ F)] [Countable (ΓA F)] (m : CompatibleHaarMeasures F) [IsTwoSidedHaarMeasure m.μ]

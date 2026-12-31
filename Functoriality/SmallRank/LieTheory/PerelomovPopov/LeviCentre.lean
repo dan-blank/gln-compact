@@ -15,8 +15,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryComparison.Statement
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.ArchimedeanLocalInduction
 open UnitaryWhittaker UnitaryWhittaker.Hs
@@ -153,8 +151,6 @@ end
 end
 section
 open Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.ArchimedeanLocalInduction
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
@@ -310,8 +306,6 @@ end
 section
 open Matrix
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.LeviCentralExponent
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.ArchimedeanBaseChange
@@ -397,8 +391,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.LeviLieAction
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {H : Type} [Group H]
@@ -576,8 +568,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.SmoothLieOperators
 open Complex (I)
@@ -706,8 +696,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CharacterLieDerivative
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
@@ -864,8 +852,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.ConstantTermDegree
 open Complex (I)
@@ -1008,9 +994,6 @@ end
 section
 open Matrix Filter Topology
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.S.ConstantTermDegree
 open MatrixPowerCommutators AutomorphicRepresentationsGL
@@ -1190,9 +1173,6 @@ end
 section
 open Matrix Filter Topology MeasureTheory Set NumberField
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.S.ConstantTermDegree
 open SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath EisensteinContinuation.N ContinuousLinearMap
@@ -1326,8 +1306,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.ArchimedeanLocalInduction
 open LeviLieAction
@@ -1527,8 +1505,6 @@ section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.ArchimedeanLocalInduction
 open LeviLieAction

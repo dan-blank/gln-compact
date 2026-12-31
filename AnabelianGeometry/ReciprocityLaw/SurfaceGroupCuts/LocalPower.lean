@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.SurfaceGroupCuts.LocalDefs
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalBasic
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NodalDataProfiniteIntegers.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Cuts

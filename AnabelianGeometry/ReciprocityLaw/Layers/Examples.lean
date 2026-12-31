@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.FundamentalGroup
 import AnabelianGeometry.ReciprocityLaw.Layers.DirectProduct
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.CompatibleLayers
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 open Layers

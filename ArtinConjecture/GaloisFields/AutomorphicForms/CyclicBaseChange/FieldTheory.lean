@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Assembly.BaseChange.FieldTowers
 import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.Implications
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.all false
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
 noncomputable section

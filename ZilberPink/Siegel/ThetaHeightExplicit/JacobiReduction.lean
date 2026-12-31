@@ -5,7 +5,6 @@ import AbcConjecture.NumberFields.ThetaHeights.ThetaImage.Statements.Main
 import AbcConjecture.NumberFields.ThetaHeights.SiegelReduction.Symplectic
 import AbcConjecture.NumberFields.Preliminaries.Matrix.JacobiReduced
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.N

@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Exact.Deep.Subspaces
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Deep
 

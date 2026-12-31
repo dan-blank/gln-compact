@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Curves
 import AnabelianGeometry.ReciprocityLaw.FunctionField
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Step
 

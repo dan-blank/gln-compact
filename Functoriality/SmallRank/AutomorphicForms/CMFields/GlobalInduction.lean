@@ -4,7 +4,6 @@ import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.InductionMackey
 open scoped Matrix Classical Pointwise NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement SymmetricPowerDeduction.Loc WeilDeligneTheory
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.CM
 variable {k k' : Fld} [NumberField k] [NumberField k']

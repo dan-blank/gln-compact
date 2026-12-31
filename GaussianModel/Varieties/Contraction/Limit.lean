@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Contraction.IntegralKernel
 import GaussianModel.Varieties.Relation.Test
 
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract

@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Semistable
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Contraction
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Morse
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.StableReduction

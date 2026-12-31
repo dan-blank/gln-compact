@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Operators.KernelFaces.KernelCochain
 import ArtinConjecture.AllFields.EveryField.Operators.ThetaDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ThetaMeasures.TwistedClassFunction

@@ -1,10 +1,8 @@
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RankOneLaplace
 open ArtinSoluble ArtinSoluble.L Filter Topology IsLocalRing
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {G Λ C : Type} [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G] [IsFiniteZpModule p G] [CommRing Λ] [IsLocalRing Λ]
   [NormedField C] {ι : Λ →+* C}
 

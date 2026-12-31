@@ -5,7 +5,6 @@ namespace ArtinSoluble.L.Crys.CrystallineJets
 open Polynomial Multivectors
 variable {J : ArtinGalois.Fam.Base} {Δ : Main.Data J} {c : ArtinGalois.Fam.Coef J} {G G' : Main.Ground Δ c} {R : Type} [CommRing R]
 
-set_option synthInstance.maxHeartbeats 200000
 
 theorem satake_weight_eq_one_baseChange {l : ArtinGalois.Fam.DatumLiesOver G.D G'.D} {b} (bc : ArtinGalois.Fam.IsFamilyBaseChangeMap G'.fam G.fam l b) {χ χ' x} (h : G.fam.Cl χ x) (h' : G'.fam.Cl χ' (x.comp b))
     (one : χ.μ = 1) : χ'.μ = 1 := MonoidHom.ext fun w => by

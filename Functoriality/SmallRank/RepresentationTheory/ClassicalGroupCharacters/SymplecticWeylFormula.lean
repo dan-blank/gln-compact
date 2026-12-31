@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.RepresentationTheory.ClassicalGroupCharacters.CharacterStatements
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.WeylCharacterFormula
 open Matrix Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.SymplecticWeylCharacter
 open SymplecticTransfer LocalHarmonicAnalysis.CasselmanShalikaSymplectic

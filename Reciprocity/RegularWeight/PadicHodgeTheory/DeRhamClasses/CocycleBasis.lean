@@ -7,7 +7,6 @@ namespace PhiModuleTheory.X
 namespace CocycleSubspace
 open PadicHodge NormedDualRepresentation BoundedScaling
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p}
 
 theorem alg_apply (c : E) (σ : Sg E) : (algebraMap E (DDr E) c) σ = G.fD p (σ c) := rfl
@@ -104,7 +103,6 @@ namespace PhiModuleTheory.X
 namespace BasisModCoboundaries
 open PadicHodge NormedDualRepresentation BoundedScaling CocycleSubspace
 noncomputable section
-set_option linter.unusedSectionVars false
 
 theorem bmod {K M : Type} [Field K] [AddCommGroup M] [Module K M] (S B1 : Submodule K M)
     [FiniteDimensional K S] [FiniteDimensional K B1] :
@@ -193,7 +191,6 @@ namespace PhiModuleTheory.X
 namespace ComplementaryEigenElement
 open PadicHodge NormedDualRepresentation CocycleSubspace
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {B : Type} [CommRing B] [Algebra E B] (R : SemistablePeriodData E B)
 
 theorem eig_mul {a b : ℕ} {x y : B} (hx : R.Eig a x) (hy : R.Eig b y) : R.Eig (a + b) (x * y) := by
@@ -277,7 +274,6 @@ namespace PhiModuleTheory.X
 namespace TwistInvariantsVanish
 open PadicHodge NormedDualRepresentation CocycleSubspace ComplementaryEigenElement
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {B : Type} [CommRing B] [Algebra E B] (R : SemistablePeriodData E B)
   {ι : Type} [Fintype ι] [DecidableEq ι]
 
@@ -391,7 +387,6 @@ namespace PhiModuleTheory.X
 namespace ExtendedRowMatrix
 open PadicHodge NormedDualRepresentation CocycleSubspace TwistInvariantsVanish
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {B : Type} [CommRing B] [Algebra E B] (R : SemistablePeriodData E B)
   {ι : Type} [Fintype ι] [DecidableEq ι]
 
@@ -470,7 +465,6 @@ namespace PhiModuleTheory.X
 namespace EigenLiftInvariant
 open PadicHodge NormedDualRepresentation CocycleSubspace ComplementaryEigenElement TwistInvariantsVanish ExtendedRowMatrix
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {B : Type} [CommRing B] [Algebra E B] (R : SemistablePeriodData E B)
 
 section
@@ -561,7 +555,6 @@ namespace PhiModuleTheory.X
 namespace CyclotomicTrivialSetting
 open PadicHodge NormedDualRepresentation BoundedScaling CocycleSubspace ComplementaryEigenElement TwistInvariantsVanish
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {B : Type} [CommRing B] [Algebra E B] (R : SemistablePeriodData E B)
 
 theorem cyclotomicCharacter_isCharacter_of_t (hB : PeriodDataBasicProperties R) (H : Subgroup (Γ p)) : IsDel R H R.t (cyclotomicCharacterCoeffField E) :=
@@ -669,7 +662,6 @@ namespace PhiModuleTheory.X
 namespace ActionAdditivity
 open PadicHodge
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {B : Type} [CommRing B] [Algebra E B] (R : SemistablePeriodData E B)
   {κ : Type} [Fintype κ] (M : Γ p → Matrix κ κ E) (g : Γ p)
 
@@ -716,7 +708,6 @@ namespace PhiModuleTheory.X
 namespace CocycleFamilyConstruction
 open PadicHodge NormedDualRepresentation CocycleSubspace ComplementaryEigenElement TwistInvariantsVanish EigenLiftInvariant CyclotomicTrivialSetting ActionAdditivity
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {B : Type} [CommRing B] [Algebra E B] (R : SemistablePeriodData E B)
   {ι : Type} [Fintype ι] [DecidableEq ι] {H : Subgroup (Γ p)} {W : Γ p → Matrix ι ι E}
   {ks : Sg E → ℕ} {τ : B} {δ : Γ p → E} {s : ℕ}
@@ -796,7 +787,6 @@ namespace PhiModuleTheory.X
 namespace CocycleFamilyIndependence
 open PadicHodge NormedDualRepresentation CocycleSubspace ComplementaryEigenElement TwistInvariantsVanish CyclotomicTrivialSetting ActionAdditivity CocycleFamilyConstruction
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {B : Type} [CommRing B] [Algebra E B] (R : SemistablePeriodData E B)
   {ι : Type} [Fintype ι] [DecidableEq ι] {H : Subgroup (Γ p)} {W : Γ p → Matrix ι ι E}
   {ks : Sg E → ℕ} {τ : B} {δ : Γ p → E} {s : ℕ}
@@ -870,7 +860,6 @@ namespace PhiModuleTheory.X
 namespace FixedFieldIndependent
 open PadicHodge NormedDualRepresentation BoundedScaling CyclotomicTrivialSetting
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {ι : Type} [Fintype ι] [DecidableEq ι] {H : Subgroup (Γ p)}
   {W : Γ p → Matrix ι ι E} {δ : Γ p → E} {s : ℕ}
 
@@ -931,7 +920,6 @@ namespace PhiModuleTheory.X
 namespace InvariantBasisVectors
 open PadicHodge CocycleSubspace ExtendedRowMatrix
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {ι : Type} [Fintype ι] [DecidableEq ι] {ks : Sg E → ℕ} {r : ℕ}
 
 theorem deRhamTensor_sum_apply₂ {α : Type} (s : Finset α) (f : α → DDr E) (σ : Sg E) : (∑ k ∈ s, f k) σ = ∑ k ∈ s, f k σ :=
@@ -989,7 +977,6 @@ namespace PhiModuleTheory.X
 namespace CoefficientVanishingOfDivisibility
 open PadicHodge CocycleSubspace ComplementaryEigenElement ExtendedRowMatrix InvariantBasisVectors
 noncomputable section
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {E : PadicCoeffField p} {B : Type} [CommRing B] [Algebra E B] (R : SemistablePeriodData E B)
   {ι : Type} [Fintype ι] [DecidableEq ι] {H : Subgroup (Γ p)} {W : Γ p → Matrix ι ι E}
   {ks : Sg E → ℕ} {τ : B} {δ : Γ p → E} {r : ℕ}
@@ -1051,7 +1038,6 @@ namespace PhiModuleTheory.X
 namespace UpperBoundArithmetic
 open PadicHodge NormedDualRepresentation CocycleSubspace BasisModCoboundaries ComplementaryEigenElement ExtendedRowMatrix EigenLiftInvariant CyclotomicTrivialSetting CocycleFamilyConstruction CocycleFamilyIndependence FixedFieldIndependent InvariantBasisVectors CoefficientVanishingOfDivisibility
 noncomputable section
-set_option linter.unusedSectionVars false
 
 theorem arith (e s r w k : ℕ) (hk : k ≤ e)
     (h : e * s + r * s * e + e * s + w * e + (e - k) * (w * r) ≤ e * ((w + s) * (r + 1) + 0)) :

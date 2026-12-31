@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisCohomology.LatticeCocycles.NormBound
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace PadicSections

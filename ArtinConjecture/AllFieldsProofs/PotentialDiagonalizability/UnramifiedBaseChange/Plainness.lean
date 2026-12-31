@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.UnramifiedBaseChange.Norm
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.RootOfUnityAdjunction
 open PadicHodge ArtinSoluble ArtinSoluble.L ArtinAllFields.EF.EveryFieldAutomorphy

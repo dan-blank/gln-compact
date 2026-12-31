@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.BlockStep.FormalDisc.SimpleZeroStabi
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField.Transport
 import ArtinConjecture.AllFieldsProofs.BlockStep.LimitCore.UnitBasisTransfer
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageLimitDictionary
 open CategoryTheory ArtinAllFields.EF.BlockStep₂ ArtinAllFields.EF.Sh ArtinAllFields.EF ArtinAllFields.CyclicPatchedModules

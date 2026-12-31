@@ -7,8 +7,6 @@ import Functoriality.SmallRank.RealGroups.TwistedConstantTerm.HermitianProjectio
 section
 open Matrix Module
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -131,8 +129,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -314,8 +310,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -445,8 +439,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -528,8 +520,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -597,8 +587,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -671,8 +659,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -732,7 +718,6 @@ theorem kap_star (hst : ∀ m : GC N, inM I m.val → Lop w I F m = Rop w I F m)
     Lop w I (kap w I d F s) m = Rop w I (kap w I d F s) m := by
   rw [Lop_kap w I d hF hd, Rop_kap w I d hF, hst _ (by rw [Units.val_mul]; exact mul_mem_blockLevi (inM_aa_of_blockwise_const I d hd s) hm)]
 end fl
-section dd
 def ContractionCommutator (G : GC N → CochainMatrix N δ) (m : GC N) : CochainMatrix N δ := Lop w I (fun y => io d δ * G y) m + Rop w I (fun y => io d δ * G y) m
 theorem mM_xiM_eq_self : mM I (xiM d) = xiM d := by
   ext a b
@@ -760,7 +745,6 @@ theorem contractionCommutator_eq {G : GC N → CochainMatrix N δ} (h : SmoothMa
   have e3 : Rop w I (fun y => io d δ * G y) m = io d δ * Rop w I G m := by
     simp only [Rop, dRm_mulL h, mul_add, Finset.mul_sum, mul_neg, mul_assoc]
   rw [ContractionCommutator, e3, ← e1]; abel
-end dd
 end ArchimedeanBlockDecomposition
 end TwistedTraceFormula
 end
@@ -768,8 +752,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -849,8 +831,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -956,8 +936,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -1035,8 +1013,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -1084,8 +1060,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -1169,8 +1143,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -1245,8 +1217,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -1401,8 +1371,6 @@ end
 section
 open Matrix Module MeasureTheory Filter Topology
 open scoped Kronecker Matrix.Norms.Operator ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -1529,8 +1497,6 @@ end
 section
 open Matrix
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition
@@ -1548,8 +1514,6 @@ end
 section
 open Matrix
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace ArchimedeanBlockDecomposition

@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_TrivSqZeroExt_isLocalRing
 
-set_option autoImplicit false
 
 open TrivSqZeroExt DualNumber
 
@@ -17,11 +15,7 @@ theorem solution {R : Type*} {M : Type*} [CommRing R] [AddCommGroup M] [Module R
     rwa [fst_sub, fst_one]
 end S_TrivSqZeroExt_isLocalRing
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem TrivSqZeroExt.isLocalRing {R : Type*} {M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [Module Rᵐᵒᵖ M] [IsCentralScalar R M] [IsLocalRing R] : IsLocalRing (TrivSqZeroExt R M) := by p2m_exact_reverting @_root_.FermatProofs.S_TrivSqZeroExt_isLocalRing.solution
-end

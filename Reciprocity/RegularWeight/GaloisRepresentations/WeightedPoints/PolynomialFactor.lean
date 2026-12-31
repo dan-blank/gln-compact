@@ -11,7 +11,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting NormFunctor.CoefficientPolynomialSubring NormFunctor.GenericElementVariables
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.PolynomialFactorDivisibility
@@ -80,7 +79,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting NormFunctor.CoefficientPolynomialSubring NormFunctor.GenericElementVariables WeightedShifting.PolynomialFactorDivisibility
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.ResultantFactorDivisibility
@@ -162,7 +160,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting NormFunctor.CoefficientPolynomialSubring NormFunctor.GenericElementVariables WeightedShifting.PolynomialFactorDivisibility
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting.HeckeIndexRenaming
@@ -275,7 +272,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -297,7 +293,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -390,7 +385,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 
@@ -449,7 +443,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes)
 open NormFunctor (LvJ IxS TwOf placesOverSplitPrimes heckeComparisonPlaces₂ IsHyperspecialOutsideLevel AdmissibleFieldData IsHeckeEigenvalueOfRep TorsionRepOfLevel mkT incO elementarySymmetricValue Cmn)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 
@@ -530,8 +523,6 @@ theorem main (hR : ResultantLift) : LiftFactorsDivide := by
 end WeightedShifting.FactorDivisibilityOfResultantLift
 end
 end
-section
 namespace WeightedShifting
 theorem liftFactorsDivide_holds : LiftFactorsDivide := FactorDivisibilityOfResultantLift.main resultantLift_holds
 end WeightedShifting
-end

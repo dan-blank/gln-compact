@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.SystemCentralCharacter.ArchimedeanFactor
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter Matrix MeasureTheory
 open NumberField.InfinitePlace.Completion
 open scoped Classical ComplexConjugate

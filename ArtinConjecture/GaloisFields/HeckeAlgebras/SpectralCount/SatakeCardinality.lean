@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralCount.HeckeOperator
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.HeckeData
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)

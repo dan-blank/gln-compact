@@ -2,7 +2,6 @@ import Results.AllFields.MackeyObstruction.Statement
 import Results.AllFields.MackeyObstruction.ConjugateRepresentation
 import Results.Clauses.GaloisRepresentations.LGroup.ParameterExtension
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry AllSums Transfer
 open CharactersWithLocalConditions (Gal)

@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Assembly.BaseChangeAndInduction.ConverseTheorem
 import Functoriality.SmallRank.LFunctions.SolubleConverseTheorem.Statement
-section
 noncomputable section
 namespace SolubleTowers.UnitaryConverseRankTwo
 section
@@ -57,7 +56,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
@@ -88,7 +86,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
@@ -112,7 +109,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
@@ -155,7 +151,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
@@ -182,7 +177,6 @@ end
 section
 open NumberField Filter Complex Topology Metric
 open scoped Classical
-set_option linter.unusedSectionVars false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
@@ -204,7 +198,6 @@ end
 section
 open NumberField Filter Complex Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
@@ -251,14 +244,11 @@ end
 end
 end SolubleTowers.UnitaryConverseRankTwo
 end
-end
-section
 noncomputable section
 namespace SolubleTowers.UnitaryConverseRankTwo
 section
 open NumberField Filter Complex Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
@@ -301,8 +291,6 @@ end
 section
 open NumberField Filter MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.LocalWhittakerBounds₃
 open BaseChangeAndInduction.Cp
@@ -367,8 +355,6 @@ end
 section
 open NumberField Filter MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.LocalWhittakerBounds₃
 open BaseChangeAndInduction.Cp
@@ -471,8 +457,6 @@ end
 section
 open NumberField Filter MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.LocalWhittakerBounds₃
 open BaseChangeAndInduction.Cp
@@ -517,14 +501,11 @@ end
 end
 end SolubleTowers.UnitaryConverseRankTwo
 end
-end
-section
 noncomputable section
 namespace SolubleTowers.UnitaryConverseRankTwo
 section
 open MeasureTheory Filter Topology Complex Set NumberField Matrix Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.GL2ConverseAnalysis
 open AutomorphicRepresentationsGL hiding WBC
@@ -622,7 +603,6 @@ end
 section
 open MeasureTheory Filter Topology Complex Set NumberField Matrix Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.GL2ConverseAnalysis
@@ -729,14 +709,11 @@ end
 end
 end SolubleTowers.UnitaryConverseRankTwo
 end
-end
-section
 noncomputable section
 namespace SolubleTowers.UnitaryConverseRankTwo
 section
 open MeasureTheory Filter Topology Complex Set NumberField Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.GL2ConverseAnalysis
@@ -916,7 +893,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
@@ -961,7 +937,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 section
 open BaseChangeAndInduction BaseChangeAndInduction.Cp
 open AutomorphicRepresentationsGL hiding WBC
@@ -1000,8 +975,6 @@ end
 end
 end SolubleTowers.UnitaryConverseRankTwo
 end
-end
-section
 noncomputable section
 namespace SolubleTowers.UnitaryConverseRankTwo
 section
@@ -1034,7 +1007,6 @@ theorem cogdell_piatetski_shapiro_rank_two_of_automorphy (hs : UnitaryConverseTh
 end
 end
 section
-section
 open BaseChangeAndInduction BaseChangeAndInduction
 theorem converseRankTwoUnitary_of_spectral (hs : UnitaryConverseTheorem.LeviDiscreteSpectrumComponents) (ha : UnitaryConverseTheorem.ExistsCuspidalRealisation₂) (hb : UnitaryConverseTheorem.HeckeRelationsLocalMaps₂) (hA : RankTwoSeriesConvergence) (hB : LowerUnipotentInvariance) (hF : RankTwoLocalFamily)
     (hE : ClassE) : SolubleTowers.Cv.CogdellPiatetskiShapiroRankTwoUnitary :=
@@ -1042,12 +1014,9 @@ theorem converseRankTwoUnitary_of_spectral (hs : UnitaryConverseTheorem.LeviDisc
 theorem converseRankTwoUnitary_of_local (hA : RankTwoSeriesConvergence) (hB : LowerUnipotentInvariance) (hF : RankTwoLocalFamily) (hE : ClassE) : SolubleTowers.Cv.CogdellPiatetskiShapiroRankTwoUnitary :=
   converseRankTwoUnitary_of_spectral UnitaryConverseTheorem.tSpec UnitaryConverseTheorem.existsCuspidalRealisation UnitaryConverseTheorem.heckeRelationsLocalMaps hA hB hF hE
 end
-end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 section
 open BaseChangeAndInduction AutomorphicTensorProduct
 open BaseChangeAndInduction BaseChangeAndInduction.Cp BaseChangeAndInduction.LocalWhittakerBounds₃
@@ -1138,9 +1107,6 @@ end
 end
 end SolubleTowers.UnitaryConverseRankTwo
 end
-end
-section
 namespace SolubleTowers.Cv
 theorem converseTheoremRankTwoUnitary_holds : CogdellPiatetskiShapiroRankTwoUnitary := UnitaryConverseRankTwo.converseRankTwoUnitary_of_local (UnitaryConverseRankTwo.rankTwoSeriesConvergence_of_localFamily UnitaryConverseRankTwo.rankTwoLocalFamily_holds) (UnitaryConverseRankTwo.lowB BaseChangeAndInduction.tate_thesis_unitary_hecke UnitaryConverseRankTwo.rankTwoLocalFamily_holds) UnitaryConverseRankTwo.rankTwoLocalFamily_holds UnitaryConverseRankTwo.classe
 end SolubleTowers.Cv
-end

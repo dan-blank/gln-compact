@@ -7,7 +7,6 @@ namespace PCurvatureTheory.Zero.Expo
 open Polynomial Filter IsLocalRing Finset
 open HahnSeries (single ofPowerSeries)
 open scoped PowerSeries LaurentSeries
-set_option linter.unusedSectionVars false
 
 variable {F κ ι : Type} [Field F] [NumberField F] [Field κ] [Fintype ι] [DecidableEq ι]
   {q : κ[X]} {G : ℕ → Matrix ι ι κ[X]} {p N C : ℕ} {S : Sys F ι}

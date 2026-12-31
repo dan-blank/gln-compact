@@ -165,7 +165,6 @@ theorem tAlg_holds : FramedDeformation.NewtonHeckeAlgebra.T.TraceAlgebraOperator
 end FramedDeformation.NewtonHeckeAlgebra
 end
 end
-section
 
 theorem FramedDeformation.UnramifiedSmoothConstituents.twId_holds (hGr : FramedDeformation.TruncationLift.T.Gram) : FramedDeformation.UnramifiedSmoothConstituents.T.TwId :=
   FramedDeformation.TruncationReduction.twId_of FramedDeformation.MembershipDivisibility.mem_holds
@@ -173,7 +172,6 @@ theorem FramedDeformation.UnramifiedSmoothConstituents.twId_holds (hGr : FramedD
       FramedDeformation.MembershipDivisibility.div_holds (FramedDeformation.NewtonHeckeAlgebra.xiN_holds FramedDeformation.NewtonHeckeAlgebra.newtonHecke_statement_holds))
     FramedDeformation.NewtonHeckeAlgebra.newton_identities_with_loss hGr
 
-end
 section
 
 open scoped Matrix Classical TensorProduct
@@ -610,13 +608,10 @@ theorem span_holds : FramedDeformation.TruncationLift.T.Span := by
 end FramedDeformation.TraceSpanProof
 end
 end
-section
 
 theorem FramedDeformation.UnramifiedSmoothConstituents.torsionBoxCondition_holds : FramedDeformation.UnramifiedSmoothConstituents.T.TorsionBoxCondition :=
   FramedDeformation.WeightBoxConclusion.torsionBoxCondition_of FramedDeformation.GramDeterminantLowerBound₂.gram_holds FramedDeformation.TraceSpanProof.span_holds
 
-end
-section
 
 theorem FramedDeformation.UnramifiedSmoothConstituents.cons_holds (h : FramedDeformation.DefiniteSystemTruncation.T.RepresentationFromTraces) : FramedDeformation.UnramifiedSmoothConstituents.T.Cons :=
   FramedDeformation.ReducedHomConstruction.cons_of h FramedDeformation.GradedNearnessStatements.thNear_holds FramedDeformation.GradedNearnessStatements.thPol_holds FramedDeformation.GradedNearnessStatements.grdNear_holds
@@ -625,8 +620,6 @@ theorem FramedDeformation.DefiniteSystemTruncation.lg0_of_representationFromTrac
   FramedDeformation.LocalGlobalAssembly.lg0_of (FramedDeformation.UnramifiedSmoothConstituents.cons_holds h) FramedDeformation.UnramifiedSmoothConstituents.unramifiedSmooth_holds (FramedDeformation.UnramifiedSmoothConstituents.twId_holds FramedDeformation.GramDeterminantLowerBound₂.gram_holds)
     FramedDeformation.UnramifiedSmoothConstituents.torsionBoxCondition_holds
 
-end
-section
 
 theorem FramedDeformation.DefiniteSystemTruncation.pZeroC_main (hG : FramedDeformation.T.GTop) (hDS : FramedDeformation.DefiniteSystemTruncation.T.DefSys) (hLG : FramedDeformation.DefiniteSystemTruncation.T.LG0) (hAt : AutomorphyLifting.E.At)
     (hUp : PolarisedDeformation.K.Up) (hDe : AutomorphyLifting.E.TowerDescentEveryRank) : FramedDeformation.T.PZeroC :=
@@ -637,4 +630,3 @@ theorem FramedDeformation.DefiniteSystemTruncation.pZeroC_main2 (hG : FramedDefo
     (hDe : AutomorphyLifting.E.TowerDescentEveryRank) : FramedDeformation.T.PZeroC :=
   FramedDeformation.DefiniteSystemTruncation.pZeroC_main hG hDS (FramedDeformation.DefiniteSystemTruncation.lg0_of_representationFromTraces FramedDeformation.DefiniteSystemTruncation.representationFromTraces_holds) hAt hUp hDe
 
-end

@@ -6,7 +6,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocal
 open AutomorphicComparison (Rp)
 open WeilDeligneTheory (Mat Pt)
 
-set_option linter.unusedSectionVars false
 namespace DefiniteUnitaryGroup
 
 section

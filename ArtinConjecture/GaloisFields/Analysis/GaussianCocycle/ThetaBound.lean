@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Analysis.GaussianCocycle.HermitianPartForm
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 open Matrix MeasureTheory ArtinSoluble.Z.K ArtinGalois.Z
 open scoped ComplexOrder
 noncomputable section

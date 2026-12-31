@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.GraphLayer
 import AnabelianGeometry.ReciprocityLaw.DeRham.GraphVertex
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalWeights
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham
 

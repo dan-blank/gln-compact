@@ -5,10 +5,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Hil
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.EventualMaximalGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.MacaulayPowerStrictMono
-section
 namespace FermatProofs.S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add
 
-set_option autoImplicit false
 
 namespace GreenNum
 
@@ -164,11 +162,8 @@ theorem _root_.Nat.macaulayPow_add_add_le_macaulayPow_add_of_le_add (d x y u v :
   omega
 end S_Nat_macaulayPow_add_add_le_macaulayPow_add_of_le_add
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le
 
-set_option autoImplicit false
 
 namespace GreenHyperplaneRestriction
 
@@ -967,4 +962,3 @@ theorem _root_.MvPolynomial.exists_forall_eval_ne_zero_macaulayPow_finrank_piece
   exact this
 end S_MvPolynomial_exists_forall_eval_ne_zero_macaulayPow_finrank_piece_sup_add_le
 end FermatProofs
-end

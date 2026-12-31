@@ -8,7 +8,6 @@ import Functoriality.Statements.RealGroups.PrincipalSeries.ImagesFinitelyGenerat
 section
 open NumberField Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -46,8 +45,6 @@ section
 open NumberField Matrix
 open NumberField.InfinitePlace
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

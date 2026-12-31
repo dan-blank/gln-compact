@@ -13,7 +13,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
   [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] {H0 : Subgroup (padicInertiaSubgroup p)} {ρ : H0 →* MulAut F} {V : Subgroup F}
-set_option linter.unusedSectionVars false
 
 theorem commutatorValueOperator_apply_eq_at_one {G K : Type} [Group G] [Field K] {g : ℕ} (b : Fin g × Bool → G) (r s i j : Fin g × Bool) (φ : G → K)
     (w : G) : commutatorValueOperator b r s i j φ w = commutatorValueOperator b r s i j (fun v => φ (w * v)) 1 := by

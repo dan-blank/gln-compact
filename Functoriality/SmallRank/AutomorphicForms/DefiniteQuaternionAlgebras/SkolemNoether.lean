@@ -4,7 +4,6 @@ open NumberField Matrix Filter MeasureTheory
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP FiniteAdeles₄ finitePlaceEmbeddingGL Cusp Hecke reE ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.UAlg
 variable {F : Type} [Field F] [NumberField F] (Q : Quat F)

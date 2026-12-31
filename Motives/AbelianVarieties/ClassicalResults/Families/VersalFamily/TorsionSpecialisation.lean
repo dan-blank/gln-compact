@@ -5,7 +5,6 @@ import Results.Clauses.AbelianVarieties.Endomorphisms.LatticeCoordinates
 import Results.Clauses.AbelianVarieties.GroupSchemes.TorsionPointsShort
 import Results.Clauses.AbelianVarieties.GroupSchemes.NeronModel
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.VersalFamily

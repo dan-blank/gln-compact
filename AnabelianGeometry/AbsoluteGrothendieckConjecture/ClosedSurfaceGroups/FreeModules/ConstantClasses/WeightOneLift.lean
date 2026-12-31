@@ -1,7 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.Notation
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.FreeModules.ConstantClasses.Statement
 
-section
 
 namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Lft
 
@@ -76,4 +75,3 @@ theorem lt_main (p : ℕ) [Fact p.Prime] : Lft_Cut p := by
   exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun r _ => by ring
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Lft
-end

@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.GelfandInvariants.ActionOnCochains
 section
 open MeasureTheory Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange

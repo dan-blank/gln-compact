@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Count.Reduction
 import AnabelianGeometry.ProPReciprocityLaw.Count.Prime.MumfordTate
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Conjugates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Prime

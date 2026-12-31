@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.ShtukaModuli.Chart.RationalTransfer
 import GaussianModel.ArthurParameters.ShtukaModuli.Chart.Points
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Carrier
 open Matrix Cartan Word Chevalley Ground

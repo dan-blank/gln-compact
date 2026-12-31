@@ -14,7 +14,6 @@ namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.U
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.Up.L0
 
 
-section
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.LatticeTransports
 open AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceClasses.L0
 variable (p : ℕ) [Fact p.Prime]
@@ -23,4 +22,3 @@ theorem stepsExist_of_transportsAndPairsExist₄ (hE : BasicObjectsExist₂ p) (
   LatticeConjugation₂.step_exists_of_pullbackForms p hE hM hP
 
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.CompleteCurveLocalTheorem₂.LatticeTransports
-end

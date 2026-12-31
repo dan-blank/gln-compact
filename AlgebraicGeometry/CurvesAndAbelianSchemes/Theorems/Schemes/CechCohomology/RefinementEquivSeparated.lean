@@ -4,10 +4,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.RowsExac
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Leray.AugmentationCommutesWithDifferential
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialUnitPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.VanishingOnOpenOfCover
-section
 namespace FermatProofs.S_DoubleComplex_exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentation
 
-set_option autoImplicit false
 
 universe u
 
@@ -342,11 +340,8 @@ theorem solution
     exact ⟨hE, rfl⟩
 end S_DoubleComplex_exists_HTot_equiv_mk_eq_mk_single_of_rows_exact_of_augmentation
 end FermatProofs
-end
-section
 namespace FermatProofs.S_DoubleComplex_exists_HTot_transpose_equiv_mk_eq_mk_swap
 
-set_option autoImplicit false
 
 universe u
 
@@ -464,11 +459,8 @@ theorem solution
   exact ⟨hSz, rfl⟩
 end S_DoubleComplex_exists_HTot_transpose_equiv_mk_eq_mk_swap
 end FermatProofs
-end
-section
 namespace FermatProofs.S_DoubleComplex_exists_HTot_equiv_of_levelwise_equiv_pinned
 
-set_option autoImplicit false
 
 universe u
 
@@ -555,11 +547,8 @@ end TotalHomologyLevelwiseEquiv
 
 end S_DoubleComplex_exists_HTot_equiv_of_levelwise_equiv_pinned
 end FermatProofs
-end
-section
 namespace FermatProofs.OrderedDifferentialOfExtension
 
-set_option autoImplicit false
 
 universe u
 
@@ -673,11 +662,8 @@ theorem _root_.AlgebraicGeometry.OModulePresheaf.od_oext_eq_oext_d
 
 end OrderedDifferentialOfExtension
 end FermatProofs
-end
-section
 namespace FermatProofs.OrderedRestrictionOfExtension
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -706,11 +692,8 @@ end OrderedCochainIdentities
 
 end OrderedRestrictionOfExtension
 end FermatProofs
-end
-section
 namespace FermatProofs.OrderedUnitPullbackExtension
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -766,12 +749,8 @@ theorem _root_.AlgebraicGeometry.OModulePresheaf.ores_orderedUnitPullback_oext
   OrderedCochainIdentities.ores_orderedUnitPullback_oext πX πY h 𝒲 𝒦 lam hlam n z
 end OrderedUnitPullbackExtension
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_dTot_eq_single_biAug_unitPullback_sub_single_id
 
-set_option autoImplicit false
-set_option linter.unusedSimpArgs false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -1100,11 +1079,8 @@ theorem solution
       exact key
 end S_AlgebraicGeometry_OModulePresheaf_Leray_exists_dTot_eq_single_biAug_unitPullback_sub_single_id
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_exists_levelwise_equiv_transpose_id
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -1179,12 +1155,9 @@ theorem solution
     rfl
 end S_AlgebraicGeometry_OModulePresheaf_Leray_exists_levelwise_equiv_transpose_id
 end FermatProofs
-end
-section
 
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_HSucc_equiv_unitPullback_id_of_isSeparated
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits TensorProduct AlgebraicGeometry
 
@@ -1312,4 +1285,3 @@ theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_HSucc_equiv_unitPullback
       exact (smul_zero _).symm
 end S_AlgebraicGeometry_OModulePresheaf_exists_HSucc_equiv_unitPullback_id_of_isSeparated
 end FermatProofs
-end

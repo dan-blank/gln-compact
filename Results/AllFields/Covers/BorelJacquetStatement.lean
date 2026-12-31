@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.Covers.EveryPlaceStatement
 import Results.Clauses.AutomorphicForms.AbstractNumberField.Statement
 import AutomorphicForms.GeneralLinear.Assembly.Statements.GaussianFieldTowers
 
-set_option autoImplicit false
 
 open NumberField Filter
 

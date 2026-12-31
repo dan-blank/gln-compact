@@ -1,6 +1,5 @@
 import Results.Clauses.AutomorphicForms.Functoriality.AlgebraicRepresentations
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix MvPolynomial Kronecker

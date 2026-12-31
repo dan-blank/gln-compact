@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.FormalDegree.WhittakerPairing
 import ArtinConjecture.GaloisFields.PadicGroups.SupercuspidalTestFunctions.PairingKirillovForms
 import ArtinConjecture.GaloisFields.PadicGroups.CompactInduction.DualWhittakerPiece
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section

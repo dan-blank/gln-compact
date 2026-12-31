@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Families.DatumExtension.MatrixValuationTorsi
 import ArtinConjecture.GaloisFields.Families.Statements.Defs
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.GrunwaldPrimeDegree
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped WithZero
 open NumberField IsDedekindDomain
 noncomputable section

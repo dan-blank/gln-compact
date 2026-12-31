@@ -10,7 +10,6 @@ section
 open ChangeOfWeight MvPolynomial IsDedekindDomain NumberField CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CoefficientChangeSpanning
@@ -154,7 +153,6 @@ open AdelicSymplecticBasics (Fv)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace T
@@ -182,7 +180,6 @@ open AdelicSymplecticBasics (Fv)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace HalfSetOfPlaces
@@ -261,7 +258,6 @@ open AdelicSymplecticBasics (Fv)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace LocalPlaceEmbeddings
@@ -367,7 +363,6 @@ open AdelicSymplecticBasics (Fv)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace T
@@ -463,7 +458,6 @@ open AdelicSymplecticBasics (Fv)
 open UnitaryLift (cP)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace PlacesOverPrimeNonempty

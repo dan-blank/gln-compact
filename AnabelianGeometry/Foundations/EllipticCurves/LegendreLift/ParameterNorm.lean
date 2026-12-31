@@ -35,7 +35,6 @@ theorem norm_le_rho_of_norm_lt_one (P : HeightTwoPeriodRing k ρ f R) (c : ℂ_[
   ((P.cs ⟨c, hc⟩).2.2.2.1) h
 end U2A
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

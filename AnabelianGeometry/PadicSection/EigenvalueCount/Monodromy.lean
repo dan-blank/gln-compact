@@ -1,6 +1,5 @@
 import AnabelianGeometry.PadicSection.EigenvalueCount.Statements
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Count
 open Filter Topology Module Polynomial

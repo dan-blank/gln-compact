@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.KernelOfSurjection
-section
 namespace FermatProofs.S_Module_Flat_ker_baseChange_eq_bot_and_ker_le_range_of_flat_of_exact
 
-set_option autoImplicit false
 
 universe u
 
@@ -77,10 +75,8 @@ theorem solution
     exact ⟨y, by rw [LinearMap.baseChange_eq_ltensor]⟩
 end S_Module_Flat_ker_baseChange_eq_bot_and_ker_le_range_of_flat_of_exact
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.Curves.KummerHurwitz.PositiveCharacteristic
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.Main02
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.ResidueOrders
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line.Residue

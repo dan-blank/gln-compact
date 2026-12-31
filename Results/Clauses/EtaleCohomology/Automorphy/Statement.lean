@@ -5,7 +5,6 @@ import Reciprocity.FontaineMazur.Automorphy.Statement
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.EulerFactors.Statement
 import Reciprocity.FontaineMazur.Automorphy.HasseWeil.SerreGammaFactor.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 

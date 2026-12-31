@@ -1,7 +1,6 @@
 import ZilberPink.Siegel.ThetaHeightExplicit.Defs
 import ZilberPink.Siegel.ThetaHeightComparison.Height
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.N

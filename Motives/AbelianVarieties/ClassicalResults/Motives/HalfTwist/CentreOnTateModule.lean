@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.Motives.HalfTwist.SimpleFactorL
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.TateModule.HomologyAndWeil
 import Results.Clauses.AbelianVarieties.TateModules.SimpleFactor
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂.SimpleFactorLinearAlgebra

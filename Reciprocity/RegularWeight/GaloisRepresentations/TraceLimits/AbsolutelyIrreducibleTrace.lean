@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.GaloisRepresentations.Basics.BrauerNesbitt
 section
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 noncomputable section
 namespace WeightedShifting
@@ -77,7 +76,6 @@ end WeightedShifting
 end
 end
 section
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 noncomputable section
 namespace WeightedShifting
@@ -121,8 +119,6 @@ end SpanBaseChange
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace SemisimpleSplitting
@@ -195,5 +191,4 @@ theorem semisimple_of_splitting (ρ : H →* Mat n L) (A : H →* Mat a L) (B : 
     exact add_mem (h1 _) (h2 _)
 end SemisimpleSplitting
 end WeightedShifting
-end
 end

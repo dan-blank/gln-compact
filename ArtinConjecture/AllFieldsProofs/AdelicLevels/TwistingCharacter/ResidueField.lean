@@ -6,11 +6,9 @@ import Reciprocity.RegularWeight.GaloisRepresentations.WeilDeligne.SymmetricPowe
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.TwistingCharacter.MovingElement
 import ArtinConjecture.SolubleLayers.ZetaCocycles.AlgebraicCharacterExistence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DeterminantTwistingCharacter.Res
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.EligibleFormCount
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime]
 
 theorem norm_sub_pow_lt {a b : PadicHodge.Qp p} (h : ‖a - b‖ < 1) (hb : ‖b‖ ≤ 1) (n : ℕ) : ‖a ^ n - b ^ n‖ < 1 := by

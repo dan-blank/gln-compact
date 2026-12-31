@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.Composition
 import Functoriality.SmallRank.AutomorphicForms.WeakLifts.ResidueDegreeSum
 open NumberField Filter Topology Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open AutomorphicRepresentationsGL hiding WBC

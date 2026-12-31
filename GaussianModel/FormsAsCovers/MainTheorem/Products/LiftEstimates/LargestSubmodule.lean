@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.TwistQuoti
 import GaussianModel.FormsAsCovers.MainTheorem.Products.LiftEstimates.BallEstimates
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

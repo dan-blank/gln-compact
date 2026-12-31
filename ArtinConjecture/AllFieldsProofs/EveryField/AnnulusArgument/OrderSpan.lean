@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.ApproximateCha
 import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.Pigeonhole
 import ArtinConjecture.AllFieldsProofs.EveryField.AnnulusArgument.MatrixSubmoduleGenerators
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.CoefficientLiftEvaluation

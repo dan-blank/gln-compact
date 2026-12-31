@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.Puiseux
 import ArtinConjecture.AllFieldsProofs.EveryField.ArcExistence.GeometricBounds
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.ArcExistence

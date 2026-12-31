@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.ShtukaModuli.Covering.Ball
 import GaussianModel.ArthurParameters.ShtukaModuli.UniversalGerm
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Carrier
 open Matrix Cartan Word Chevalley Ground

@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.CompactInduction.CentralCharacte
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMasses.NewtonSums
 import ArtinConjecture.GaloisFields.LieTheory.WeylIntegrationSpecialUnitary.Eigenvalues
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter MeasureTheory Matrix
 open scoped Classical ComplexConjugate
 noncomputable section

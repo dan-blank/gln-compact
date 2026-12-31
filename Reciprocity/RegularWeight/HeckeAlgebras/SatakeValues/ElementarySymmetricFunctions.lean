@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.Polynomial.Vieta
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.RingTheory.MvPolynomial.Symmetric.FundamentalTheorem
-section
 
 namespace Classicality
 namespace EsymmOfSumsAndRoots
@@ -91,7 +90,6 @@ theorem eq_of_esymm {K : Type} [Field K] (s t : Multiset K) (h : Multiset.card s
   rw [← roots_multiset_prod_X_sub_C s, hp, roots_multiset_prod_X_sub_C]
 end EsymmOfSumsAndRoots
 end Classicality
-end
 section
 
 open MvPolynomial

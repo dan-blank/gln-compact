@@ -8,7 +8,6 @@ variable {I : Type} {𝒰 : Ultrafilter I} {K K' : I → Lin} [∀ i, Sited (K i
   {T U : Type*} [MetricSpace T] [MeasurableSpace T] [BorelSpace T] [MetricSpace U] [MeasurableSpace U] [BorelSpace U]
   {Λ : SitedUltraproduct 𝒰 K Ω} {Λ' : SitedUltraproduct 𝒰 K' Ω'} {v v' : ∀ i, Set T → (K i).Sub Unit} {u u' : Label Ω T} {V : Set T} {ε δ : ℝ} {S : Set Site}
 
-set_option linter.unusedSectionVars false
 
 namespace SitedUltraproduct
 

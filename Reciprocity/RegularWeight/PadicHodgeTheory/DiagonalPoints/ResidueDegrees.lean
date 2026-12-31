@@ -626,7 +626,6 @@ section
 
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory ClassFieldsTheory.LT PadicHodge Filter Topology
-set_option linter.unusedSectionVars false
 
 namespace PeriodModule
 namespace CharacterWeightSlope

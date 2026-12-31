@@ -3,7 +3,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.AscentDescent
 import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.RightEquivariance
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LevelElementDecomposition
 open NumberField

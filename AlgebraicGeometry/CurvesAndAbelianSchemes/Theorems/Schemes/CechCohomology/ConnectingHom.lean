@@ -2,11 +2,8 @@ import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import Mathlib.RingTheory.Noetherian.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Hom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechCohomology.DifferentialSquareZero
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_AffSES_exists_connectingHom
 
-set_option linter.unusedSectionVars false
-set_option autoImplicit false
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_AffSES_exists_connectingHom.AlgebraicGeometry CategoryTheory"
 
@@ -202,7 +199,6 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.o
     LES.ker_HSuccMap_zero_le_range_delta0 K S, fun i => LES.ker_HSuccMap_succ_le_range_delta K S i⟩
 end S_AlgebraicGeometry_OModulePresheaf_AffSES_exists_connectingHom
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry

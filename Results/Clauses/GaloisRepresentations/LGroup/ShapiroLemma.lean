@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.Statement
 import Reciprocity.LocalLanglands.Consequences.ShapiroCocycle
 import Mathlib.FieldTheory.Galois.Profinite
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Topology

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LFunctions.EpsilonFactors.BrauerInduction
 section
 open scoped NumberField Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F ClassFieldsTheory.H IsDedekindDomain NumberField Finset MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.X
 lemma sum_fiber_eq_zero_of_power_sums_vandermonde {I : Type} [Fintype I] (c f : I → ℂ) (h : ∀ n : ℕ, ∑ i, c i ^ n * f i = 0) (c₀ : ℂ) :
@@ -169,7 +168,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Finset MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.X
 variable {x y z : Pt} {n : ℕ} {θ : G → ℂ}
@@ -318,7 +316,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Finset MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.X
 def Adm (x : Pt) (ψ : AddChar x.K Circle) (y : Pt) (χ χ' : y.Kˣ →* ℂˣ) (ψ' : AddChar y.K Circle)
@@ -470,7 +467,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Finset MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.X
 def eD : EpsFun := fun x ψ dx θ =>
@@ -712,7 +708,6 @@ end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F IsDedekindDomain NumberField Filter MeasureTheory WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ClassFieldsTheory.H
 variable {k : Fld} [NumberField k]

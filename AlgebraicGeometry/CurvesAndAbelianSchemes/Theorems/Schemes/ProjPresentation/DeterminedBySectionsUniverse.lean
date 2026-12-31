@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjPresentation.PreimageBasicOpen
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_toProj_eq_of_forall_sections_eq_univ
 
-set_option autoImplicit false
 
 universe u
 
@@ -212,10 +210,8 @@ theorem solution
   rw [fac 𝔓.toProj i V hVU, fac 𝔔.toProj i V hVQ, chartRing_eq 𝔓 𝔔 h i V hV' hVU hVQ]
 end S_AlgebraicGeometry_Scheme_Modules_ProjPresentation_toProj_eq_of_forall_sections_eq_univ
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

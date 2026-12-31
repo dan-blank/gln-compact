@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.ZetaCocycles.PartialLFunctionProducts
 import ArtinConjecture.SolubleLayers.ZetaCocycles.LimitKatzMeasure
 import ArtinConjecture.AllFieldsProofs.Statements.KatzMeasureRankOne.Properties
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsLemmas.KatzRationalityApproximation

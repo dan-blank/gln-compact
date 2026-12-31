@@ -11,7 +11,6 @@ open CategoryTheory
 open scoped Classical
 open ArithmeticGroupCohomology (Level IsCoc IsCob IsLatticeSubgroup headProd Induces Fn)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def Kills {T : Type} [CommRing T] (I : Ideal T) (M : Type) [AddCommGroup M] [Module T M] : Prop := ∀ t ∈ I, ∀ x : M, t • x = 0
@@ -100,7 +99,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (Level IsCoc IsCob IsLatticeSubgroup headProd Induces Fn)
 open AutomorphicCohomology (coefficientCohomology coefficientModule)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 def IsARep {S Γ : Type} [CommRing S] [Group Γ] (p k : ℕ) (lam : Γ →* Multiplicative (ZMod (p ^ k)))
@@ -174,7 +172,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace IncreasingSequenceExpansion
@@ -221,7 +218,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LerayHypothesisLinearForm
@@ -272,7 +268,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace MonomialCocycleStatements
@@ -327,7 +322,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace ProductKillingPullback
@@ -433,7 +427,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace MonomialCocycleProof
@@ -507,7 +500,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace SameCocyclesChangeOfRing
@@ -565,7 +557,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace MonomialCochainCohomologyMap
@@ -620,7 +611,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace StrictMonoExpansion

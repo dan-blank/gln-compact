@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.LocalConstants.Propositions
 
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Matrix LocalCorrespondence LocalCorrespondence.LF
 open scoped Kronecker
 

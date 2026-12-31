@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.PropertiesStatement
 import Results.Clauses.AutomorphicForms.Functoriality.LinearAlgebraSteps
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.KroneckerProduct
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix MvPolynomial Module

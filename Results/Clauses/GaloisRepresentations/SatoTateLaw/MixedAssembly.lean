@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.ArithmeticSteps
 
-set_option autoImplicit false
 
 noncomputable section
 

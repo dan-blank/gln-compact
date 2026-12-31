@@ -7,7 +7,6 @@ import Mathlib.LinearAlgebra.TensorProduct.Tower
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.FieldTheory.Finiteness
 
-set_option autoImplicit false
 
 noncomputable section
 

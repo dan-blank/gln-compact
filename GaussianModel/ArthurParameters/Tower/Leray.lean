@@ -6,7 +6,6 @@ open CategoryTheory RamanujanBound Variety Spectator Function Filter
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 variable {k : Type} [Field k] {q : ℕ} {X : Variety k}
 

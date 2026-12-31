@@ -17,8 +17,6 @@ noncomputable section
 namespace DworkFamily.F.CyclotomicInductionSwitch
 open PolarisedDeformation DworkFamily DworkFamily.ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 section gen
 variable {N n u : ℕ}
@@ -97,8 +95,6 @@ noncomputable section
 namespace DworkFamily.F.CyclotomicInductionSwitch
 open PolarisedDeformation DworkFamily DworkFamily.ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 
 variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
@@ -266,8 +262,6 @@ noncomputable section
 namespace DworkFamily.F.CyclotomicInductionSwitch
 open PolarisedDeformation DworkFamily DworkFamily.ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 section seed
 variable {l N n u : ℕ} [Fact l.Prime] {K : Fld} {jl : Qb →+* Ql l} {ιl : Ql l ≃+* ℂ} {Jl : Jac l jl}
@@ -382,8 +376,6 @@ noncomputable section
 namespace DworkFamily.F.CyclotomicInductionSwitch
 open PolarisedDeformation DworkFamily DworkFamily.ClearedFamilyPolarisation
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 lemma big_iso {l m : ℕ} [Fact l.Prime] {K : Fld} {r r₂ : Rep m (kl l)} (i : Iso (Gal K) r r₂) (b : Big K r) : Big K r₂ := by
   refine ⟨irr_iso (iso_mono inf_le_left i) b.1, ?_, b.2.2⟩

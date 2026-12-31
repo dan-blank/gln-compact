@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.GaloisPoints.SystemOfParameters
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.Site
 noncomputable section
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.DerivationDualNumbers
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EisensteinContinuation₃ ArtinAllFields.EisensteinLadder
 

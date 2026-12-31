@@ -2,7 +2,6 @@ import Functoriality.Statements.RealGroups.LanglandsLemma.Defs
 import Functoriality.Statements.Statements.LanglandsQuotients.Duality
 open Matrix MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.LanglandsLemma
 open SymplecticTransfer (rt)

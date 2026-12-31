@@ -3,7 +3,6 @@ import AnabelianGeometry.PadicSection.Covers.Basic
 import AnabelianGeometry.PadicSection.Covers.EmbeddingCocycle
 import AnabelianGeometry.PadicSection.Basic.Places
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers

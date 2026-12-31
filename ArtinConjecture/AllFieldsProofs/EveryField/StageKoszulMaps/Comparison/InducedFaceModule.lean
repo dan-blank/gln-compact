@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.StageFrame.FrobeniusReciprocit
 import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.WeightCharacter
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.OpenFace.Twist
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction

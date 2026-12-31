@@ -6,8 +6,6 @@ import Functoriality.Statements.ArchimedeanParameters.LocalComparison
 import Functoriality.Statements.ArchimedeanParameters.CuspFormWellDefined
 import Functoriality.Statements.ArchimedeanParameters.CombinedStatement
 open Matrix MeasureTheory
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArchimedeanWeilGroup.TrivialLanglandsQuotient
 open LocalHarmonicAnalysis.Lr AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc

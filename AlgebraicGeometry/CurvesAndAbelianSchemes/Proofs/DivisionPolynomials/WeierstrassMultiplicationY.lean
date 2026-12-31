@@ -29,7 +29,6 @@ import Mathlib.Data.Set.Card
 import Mathlib.Algebra.Module.Torsion.Basic
 namespace FermatProofs.S_WeierstrassCurve_Affine_Point_zsmul_y_mul_psi_cube
 
-section MultipleCoordinates
 
 namespace DivisionPolynomialMultiple
 
@@ -59,11 +58,9 @@ theorem zsmul_some_eq_some_jac {F : Type*} [Field F] [DecidableEq F] (V : Weiers
 
 end DivisionPolynomialMultiple
 
-end MultipleCoordinates
 
 universe u v
 
-section M4WilesOmega
 
 namespace WeierstrassCurve
 p2m_export "WeierstrassCurve" "Affine map Jacobian.nonsingular_of_Z_ne_zero Jacobian.Point.toAffineAddEquiv_symm_apply mk Jacobian Affine.Point.some Jacobian.Point.ext Jacobian.Point.fromAffine Jacobian.Point.toAffineAddEquiv_apply ΨSq toAffine Affine.Point Jacobian.Point.toAffineAddEquiv Jacobian.Point baseChange Jacobian.Point.toAffineLift_of_Z_ne_zero Jacobian.Point.mk ψDbl twoω Universal.curve Universal.map_specialize ω ω_eq_map_of_twoω_eq Affine.Point.smul_some_eq_zero_iff map_specialize ψc ωe two_mul_ωe map_ωe smulEval zsmul_eq_smulEval evalEval_ψ_sq evalEval_φ"
@@ -91,9 +88,7 @@ theorem ω_eq_ωe (n : ℤ) : W.ω n = W.ωe n := by
 
 end WeierstrassCurve
 
-end M4WilesOmega
 
-section M4WilesOmegaXY
 
 namespace M4Wiles
 
@@ -122,7 +117,6 @@ theorem zsmul_coords {n : ℤ} {x y : F} (h : W.toAffine.Nonsingular x y) {x' y'
 
 end M4Wiles
 
-end M4WilesOmegaXY
 
 open Polynomial
 open scoped Polynomial.Bivariate

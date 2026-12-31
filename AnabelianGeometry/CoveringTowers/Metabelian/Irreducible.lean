@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Metabelian.Dichotomy
 import AnabelianGeometry.CoveringTowers.Metabelian.Eigenvalues
 import AnabelianGeometry.CoveringTowers.Metabelian.Plane
 
-set_option autoImplicit false
 
 noncomputable section
 

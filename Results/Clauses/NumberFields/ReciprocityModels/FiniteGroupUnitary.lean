@@ -1,7 +1,6 @@
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Matrix

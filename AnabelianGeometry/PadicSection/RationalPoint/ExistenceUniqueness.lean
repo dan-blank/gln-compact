@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.RationalPoint.Pullback
 import AnabelianGeometry.PadicSection.RationalPoint.Sections
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point
 

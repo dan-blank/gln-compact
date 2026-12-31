@@ -6,7 +6,6 @@ import Functoriality.SmallRank.GaloisRepresentations.UnitaryGroups.TransposeSemi
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cg
 
@@ -73,7 +72,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cg
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -125,7 +123,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cg
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -207,7 +204,6 @@ end
 section
 open scoped NumberField Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cg
 open UnitarySimilitudeShimura.SemisimpleMatrixFamilies
@@ -272,7 +268,6 @@ end
 section
 open scoped NumberField Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cg
 open UnitarySimilitudeShimura.SemisimpleMatrixFamilies

@@ -5,7 +5,6 @@ open NumberField Polynomial Filter Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.UnitaryTorusNorm UnitaryBaseChange.Ct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedConjugacyHermitianForms
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -90,7 +89,6 @@ open NumberField Polynomial Filter Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.UnitaryTorusNorm UnitaryBaseChange.Ct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedConjugacyHermitianForms
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -144,7 +142,6 @@ section
 open scoped NumberField Matrix Classical TensorProduct
 open NumberField Polynomial Matrix UniqueFactorizationMonoid
 open UnitaryBaseChange UnitaryBaseChange.UnitaryTorusNorm UnitaryBaseChange.Ct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedConjugacyHermitianForms
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]

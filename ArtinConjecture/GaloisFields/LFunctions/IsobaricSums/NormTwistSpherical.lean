@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Assembly.CuspForms.Main
 import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.SphericalWhittaker
 import Functoriality.SmallRank.EllipticCurves.RealJInvariant.QuadraticCharacter
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 set_option synthInstance.maxHeartbeats 400000
 open NumberField IsDedekindDomain Matrix

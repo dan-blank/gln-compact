@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Chart
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.FixedField
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChartFlagComparison.KoszulTensor
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.StageOverChart

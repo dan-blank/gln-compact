@@ -1055,7 +1055,6 @@ end
 section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 section loc
@@ -1109,7 +1108,6 @@ end
 end
 section
 open NumberField Filter
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 open AutomorphicTensorProduct CharactersWithLocalConditions
@@ -1131,7 +1129,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 open AutomorphicRepresentationsGL hiding WBC
@@ -1164,8 +1161,6 @@ def TemperedOfHalfIntegralAtInfinity : Prop := AllK fun k _ => IsTotallyRealOrCM
 end CyclicBaseChange
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange
 namespace ParameterMultisetUniqueness
@@ -1235,11 +1230,8 @@ end ParameterMultisetUniqueness
 theorem smI : SmI := fun X Y h hp hq => ParameterMultisetUniqueness.aux _ X Y rfl h hp hq
 end CyclicBaseChange
 end
-end
 section
 open NumberField IsDedekindDomain Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.ExactUnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -1319,8 +1311,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.UnramifiedBlockEpsilon
 open UnitaryLift (V RealSubfieldPlacesOutside ZZ FamilyOverPlaces IsUnramifiedFamily IsSat invAsaiLValueAtOne yV Ov FamilyBlockIndex cO Datum)
@@ -1373,7 +1363,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 open AutomorphicRepresentationsGL RankinSelbergTheory
@@ -1411,7 +1400,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -1462,7 +1450,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.OnePlacePolynomialBounds
 theorem interp {X : Type} (U : Submodule ℂ (X → ℂ)) [FiniteDimensional ℂ U] :
@@ -1588,8 +1575,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I
 namespace ConvolvedKernels
@@ -1810,7 +1795,6 @@ end ConvolvedKernels
 end CyclicBaseChange.I
 end
 end
-section
 noncomputable section
 namespace CyclicBaseChange.I
 
@@ -1820,12 +1804,9 @@ theorem tCG : ThreeCirclesContinuation := ThreeCirclesHartogs.auxiliary_statemen
 
 end CyclicBaseChange.I
 end
-end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I
 namespace ConvolvedKernels

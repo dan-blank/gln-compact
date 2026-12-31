@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Approximation
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Statements.PeriodBound.Statement
 import AbelianVarieties.MumfordTate.TateForms.GaloisRepresentations.TorsionTower.Tower
 
-set_option autoImplicit false
 
 open Filter MumfordTateTateForms.LG MumfordTateTateForms.LG.Raw
 

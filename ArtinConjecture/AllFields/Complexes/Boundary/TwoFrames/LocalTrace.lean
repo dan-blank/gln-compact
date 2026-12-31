@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.Boundary.AdelicParabolic
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.ZetaCorrespondence
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Bd.Two
 open Matrix Ch ArtinAllFields.Cx Lc Md
 open Kron (IsTest IsDist)

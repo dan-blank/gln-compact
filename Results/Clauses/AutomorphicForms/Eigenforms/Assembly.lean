@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Eigenforms.TemperedBounds
 import Results.Clauses.AutomorphicForms.Eigenforms.CuspidalSpectrum
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.Complements.Theorem
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Eigen
 

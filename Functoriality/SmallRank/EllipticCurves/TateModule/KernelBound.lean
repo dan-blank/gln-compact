@@ -682,8 +682,6 @@ theorem ord (hP : T.PointMapAdditive) (hL : T.LocalParallelogramLaw) (hG : T.For
 end EllipticTateModule
 end
 end
-section
-set_option linter.unusedSectionVars false
 namespace EllipticTateModule.TorsionKernelCardinality
 variable {l : ℕ} [Fact l.Prime] {A B : Type} [AddCommGroup A] [AddCommGroup B]
 
@@ -799,4 +797,3 @@ theorem B1.tri (h : B1 l t) {e : ℕ → Fin 2 → A} (he : Bas l e) (r : A →+
     simp only [row, mul_assoc]
   simpa [this] using hd
 end EllipticTateModule.TorsionKernelCardinality
-end

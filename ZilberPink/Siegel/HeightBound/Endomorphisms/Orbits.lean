@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.HeightBound.Endomorphisms.Conjugation
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.G
 open Matrix Complex Filter Topology Metric

@@ -1,13 +1,11 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn_monoidalV2
 
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn_monoidalV2.AlgebraicGeometry"
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory CategoryTheory.Limits CategoryTheory.MonoidalCategory.Limits"
@@ -166,7 +164,6 @@ theorem solution {X : AlgebraicGeometry.Scheme.{u}} {M : X.Modules}
   AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_isFrameOn' hM x
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isFrameOn_monoidalV2
 end FermatProofs
-end
 section
 
 universe u

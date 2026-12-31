@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.Statements.SymplecticTransfer.Defs
 import Functoriality.SmallRank.LFunctions.DirichletSeriesPositivity.Places
 open NumberField IsDedekindDomain MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics

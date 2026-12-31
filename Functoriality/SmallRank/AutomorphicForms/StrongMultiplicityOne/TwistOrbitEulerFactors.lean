@@ -8,7 +8,6 @@ import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.CyclicT
 section
 open NumberField Filter Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.LocalDegreesAndTwists
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct BaseChangeAndInduction
@@ -67,7 +66,6 @@ section
 open scoped NumberField Topology Classical
 open IsDedekindDomain NumberField Filter
 open AdelicSymplecticBasics (Fv)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SimpleTraceFormula.LocalDegreesAndTwists

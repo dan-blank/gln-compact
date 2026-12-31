@@ -15,8 +15,6 @@ section
 open NumberField MeasureTheory Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 section ops
@@ -73,7 +71,6 @@ end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 def DataComp : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (e : Pl K → ℕ) (C₀ : ℝ),
@@ -87,7 +84,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K]
@@ -114,8 +110,6 @@ section
 open NumberField MeasureTheory Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -171,7 +165,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 def FinCuspD : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (m : ℕ) (e : Pl K → ℕ) (d : ℕ) (C : ℝ),
@@ -236,7 +229,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 namespace IsobaricInfinityTypes
@@ -289,8 +281,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CasimirFiniteness
 theorem dual_ev {X : Type} (V : Submodule ℂ (X → ℂ)) [FiniteDimensional ℂ V] :
@@ -373,8 +363,6 @@ end
 section
 open Set Filter Topology Function Matrix NumberField
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CasimirFiniteness
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL LocalHarmonicAnalysis.GlobalFlathSymplectic
@@ -436,8 +424,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.C
 section gen
@@ -599,8 +585,6 @@ end
 section
 open Set Filter Topology Function Matrix NumberField
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CasimirFiniteness
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors
@@ -707,8 +691,6 @@ end
 section
 open Set Filter Topology Function Matrix NumberField
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CasimirFiniteness
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors
@@ -846,8 +828,6 @@ section
 open Set Filter Topology Function Matrix NumberField
 open AdelicSymplecticBasics (Pl)
 open scoped ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CasimirFiniteness
 open SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc
@@ -1014,8 +994,6 @@ end
 section
 open NumberField Matrix Filter Topology MeasureTheory
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.LeviCongruenceConjugation
 open AdelicSymplecticBasics (Pl Fv)

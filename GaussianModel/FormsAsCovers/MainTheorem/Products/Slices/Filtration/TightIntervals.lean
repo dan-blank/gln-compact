@@ -6,7 +6,6 @@ open Grand.Limit Stage Finset
 
 variable {P ι : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} {H : (convex P).Convex} {F : Frame ι X H} {W : Stage F} {𝒟 : Family W} {Δ : Deform F} {g g' o t s : Point}
   {I J K I' J' : W.Part} {w : Weight} {e e' M l κ μ : ℝ}
-set_option linter.unusedSectionVars false
 
 theorem grid_one (q a) : grid q a 0 0 = Dir.one.by (a / q) := by simp [grid]
 theorem grid_two (q b) : grid q 0 b 0 = Dir.two.by (b / (2 * q)) := by simp [grid]

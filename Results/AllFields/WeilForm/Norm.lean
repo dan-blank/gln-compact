@@ -1,7 +1,6 @@
 import Results.AllFields.WeilForm.Ideles
 import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

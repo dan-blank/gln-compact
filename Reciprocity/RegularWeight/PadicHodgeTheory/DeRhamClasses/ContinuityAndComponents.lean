@@ -6,9 +6,6 @@ section
 
 open scoped Matrix Classical Topology
 open Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.DeRhamTensorComponents
 open PadicHodge PadicHodge.G
@@ -457,9 +454,6 @@ section
 
 open scoped Matrix Classical Topology
 open Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.EmbeddingCharacters
 open PadicHodge PadicHodge.G PhiModuleTheory.X.DeRhamTensorComponents
@@ -608,9 +602,6 @@ section
 
 open scoped Matrix Classical Topology
 open Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 
 namespace PhiModuleTheory.X.MatrixMapConvergence
 open PadicHodge PadicHodge.G PhiModuleTheory.X.DeRhamTensorComponents PhiModuleTheory.X.EmbeddingCharacters

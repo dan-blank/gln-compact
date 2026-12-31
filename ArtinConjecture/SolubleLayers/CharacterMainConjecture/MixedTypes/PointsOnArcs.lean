@@ -4,7 +4,6 @@ noncomputable section
 namespace ArtinSoluble.C.Mix.PointsOnArcs
 open Iwasawa PowerSeries Filter Topology IsLocalRing IsUltrametricDist
 open PadicHodge (Qp)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {K : LimitField p} {T : Set (Place p)} {W G H : Type} [CommRing W] [IsDomain W] [Algebra ℤ_[p] W]
   [Algebra W (𝕌 p)] [CA.IsCNL W] [PComplete p W] [Coef p W] [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G]
 

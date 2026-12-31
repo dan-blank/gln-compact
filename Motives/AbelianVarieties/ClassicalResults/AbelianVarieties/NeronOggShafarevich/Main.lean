@@ -13,7 +13,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafar
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.Patching
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.AbelianSchemeDescent
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.NeronOggShafarevich₂
 

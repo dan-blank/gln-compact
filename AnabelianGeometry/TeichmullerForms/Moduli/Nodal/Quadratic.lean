@@ -1,8 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Families
 import AnabelianGeometry.TeichmullerForms.Moduli.Nodal.Quotient
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

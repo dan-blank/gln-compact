@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Deformations.SmallExtensionPairRing
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 100000
 
 noncomputable section

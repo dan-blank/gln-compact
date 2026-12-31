@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Homomorphisms
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Motives.SubvarietiesComplexStructure
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Motives.CurveMembers
 open Matrix Family Subvarieties

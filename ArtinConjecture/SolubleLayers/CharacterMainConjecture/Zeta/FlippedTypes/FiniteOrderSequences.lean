@@ -11,7 +11,6 @@ open Filter Topology Lines
 open PadicHodge (Qp Γ σC)
 open P (toPadicComplex₂)
 open scoped Nat
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {B : Z.Base p} {t : Typ B} {K : LimitField p} {T : Set (Place p)} (fixed : IsFixedField K.toSubgroup)
   (fr : Frame t K) (i : Fin fr.n) (z : P.Roots p) {χ η : Z.Twist K}
   {W : Type} [CommRing W] [IsDomain W] [Algebra ℤ_[p] W] [Algebra W (𝕌 p)] [Coef p W] [CA.IsCNL W] [PComplete p W]

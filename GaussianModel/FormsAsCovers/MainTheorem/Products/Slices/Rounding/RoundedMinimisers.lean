@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.Slices.Rounding.RegularR
 import GaussianModel.FormsAsCovers.MainTheorem.Products.Slices.Rounding.StrictQuotient
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Products.Second
 open CategoryTheory GaussianFoundations.Laurent QuaternionForms Grand Grand.Limit RamanujanBound Finset Products.Lat Products.Lat.Stage First
 open Order.Ideal (principal)

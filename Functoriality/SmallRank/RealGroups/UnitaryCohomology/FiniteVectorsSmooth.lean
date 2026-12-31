@@ -4,8 +4,6 @@ section
 open Matrix MeasureTheory Topology
 open scoped Matrix.Norms.Operator InnerProductSpace
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryBaseChange.SmoothVectorEstimates
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryFactorCohomology
 variable {N : ℕ} {s : Fin N → ℤˣ} {ι κ : Type} [Fintype ι] [LinearOrder ι] [Fintype κ] [DecidableEq κ]
@@ -40,9 +38,6 @@ section
 open Matrix MeasureTheory Topology
 open scoped Matrix.Norms.Operator InnerProductSpace
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryWhittaker UnitaryWhittaker.Adm
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryFactorCohomology
 variable {N : ℕ} {s : Fin N → ℤˣ} {π : UnitaryContinuousRep (UC (sgM s))} (d : Diff π)
@@ -120,9 +115,6 @@ section
 open Matrix MeasureTheory Topology
 open scoped Matrix.Norms.Operator InnerProductSpace
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryWhittaker UnitaryWhittaker.Adm
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryFactorCohomology
 variable {N : ℕ} {s : Fin N → ℤˣ} {π : UnitaryContinuousRep (UC (sgM s))} (d : Diff π)
@@ -202,9 +194,6 @@ section
 open Matrix MeasureTheory Topology
 open scoped Matrix.Norms.Operator InnerProductSpace Kronecker
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryWhittaker UnitaryWhittaker.Adm UnitaryBaseChange.SmoothVectorEstimates
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryFactorCohomology
 variable {N : ℕ} {s : Fin N → ℤˣ} {ι κ δ : Type} [Fintype ι] [LinearOrder ι] [Fintype κ] [DecidableEq κ]
@@ -247,9 +236,6 @@ section
 open Matrix MeasureTheory Topology
 open scoped Matrix.Norms.Operator InnerProductSpace Kronecker
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryWhittaker UnitaryWhittaker.Adm UnitaryBaseChange.SmoothVectorEstimates
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.KFiniteVectorsSmooth
 open UnitaryBaseChange.UnitaryFactorCohomology
@@ -279,9 +265,6 @@ section
 open Matrix MeasureTheory Topology
 open scoped Matrix.Norms.Operator InnerProductSpace Kronecker
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryWhittaker UnitaryWhittaker.Adm UnitaryBaseChange.SmoothVectorEstimates
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryFactorCohomology
 variable {N : ℕ} {s : Fin N → ℤˣ} {ι κ δ : Type} [Fintype ι] [LinearOrder ι] [Fintype κ] [DecidableEq κ]
@@ -393,9 +376,6 @@ section
 open Matrix MeasureTheory Topology
 open scoped Matrix.Norms.Operator InnerProductSpace Kronecker
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryWhittaker UnitaryWhittaker.Adm UnitaryBaseChange.SmoothVectorEstimates
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryFactorCohomology
 variable {N : ℕ} {s : Fin N → ℤˣ}
@@ -446,9 +426,6 @@ section
 open Matrix MeasureTheory Topology
 open scoped Matrix.Norms.Operator InnerProductSpace Kronecker
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryWhittaker UnitaryWhittaker.Adm UnitaryBaseChange.SmoothVectorEstimates
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryFactorCohomology
 theorem V1_of (hV : StV) (N : ℕ) : ∃ k0 : ℕ, ∀ k ≥ k0, V1 N k := by
@@ -505,9 +482,6 @@ section
 open Matrix MeasureTheory Topology
 open scoped Matrix.Norms.Operator InnerProductSpace Kronecker
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryWhittaker UnitaryWhittaker.Adm UnitaryBaseChange.SmoothVectorEstimates
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryFactorCohomology
 variable {N : ℕ} {s : Fin N → ℤˣ} {ι κ δ : Type} [Fintype ι] [LinearOrder ι] [Fintype κ] [DecidableEq κ]
@@ -631,9 +605,6 @@ section
 open Matrix MeasureTheory Topology
 open scoped Matrix.Norms.Operator InnerProductSpace Kronecker
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryWhittaker UnitaryWhittaker.Adm UnitaryBaseChange.SmoothVectorEstimates
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryFactorCohomology
 section
@@ -690,9 +661,6 @@ section
 open Matrix MeasureTheory Topology
 open scoped Matrix.Norms.Operator InnerProductSpace Kronecker
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryWhittaker UnitaryWhittaker.Adm UnitaryBaseChange.SmoothVectorEstimates
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryFactorCohomology
 variable {N : ℕ} {s : Fin N → ℤˣ} {ι κ : Type} [Fintype ι] [LinearOrder ι] [Fintype κ] [DecidableEq κ]

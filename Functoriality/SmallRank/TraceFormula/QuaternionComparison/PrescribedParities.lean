@@ -8,7 +8,6 @@ section
 open scoped NumberField Classical Pointwise ComplexConjugate
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A Filter WithZero UnitaryTraceComparison.CMClassFieldTheory
 open ClassFieldsTheory hiding Pl
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.PrescribedParities
 variable {K : Type} [Field K] [NumberField K] [IsCMField K]
@@ -115,7 +114,6 @@ section
 open scoped NumberField Classical Pointwise
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup WithZero Polynomial
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.PrescribedParities
 variable (d : CMQuaternionData)

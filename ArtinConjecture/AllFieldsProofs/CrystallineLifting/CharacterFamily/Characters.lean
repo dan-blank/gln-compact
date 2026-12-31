@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CharacterFamily.Degree
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineCharacters.UnramifiedPowers
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallineUnitCharacters
 open PadicHodge PeriodModule.UnitValueMap

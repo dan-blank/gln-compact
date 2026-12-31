@@ -7,7 +7,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.RankOneMainConjecture.Expl
 import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.Systems.ShearAlgebra
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.SenTheory.Circle
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.CA IsLocalRing
 open ArtinSoluble.L.Loc (Curve Model Z2)

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Topology.MiddleSpace.KernelFactor
 import ArtinConjecture.GaloisFields.Topology.MiddleSpace.Triangulation
 set_option autoImplicit false
-set_option linter.unusedVariables false
 noncomputable section
 open Matrix NumberField IsDedekindDomain
 open scoped Classical

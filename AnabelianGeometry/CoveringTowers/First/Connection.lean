@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Crowell.Hopf
 import AnabelianGeometry.CoveringTowers.First.MonadConnection
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.First
 

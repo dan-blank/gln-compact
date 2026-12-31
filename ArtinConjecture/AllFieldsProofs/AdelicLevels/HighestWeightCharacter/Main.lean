@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.HighestWeightCharacter.Congr
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.HighestWeightCharacter.Norm
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.HighestWeightCharacter.RationalValues
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.CharacterCongruences
 open NumberField

@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.Growth.IsobaricSums
 import Results.Clauses.NumberFields.ReciprocityModels.CuspForms
 import Functoriality.Statements.LFunctions.CompletedLFunctions.RootNumbers
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

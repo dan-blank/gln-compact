@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Defs
 noncomputable section
 open scoped Classical
 open Matrix Function Topology Filter
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.Sh.Face
 open Ch _root_.ArtinAllFields.Cx Lc
 variable {p N M : ℕ} [Fact p.Prime] {K R W : Type} [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R] [AddCommGroup W] [Module R W]

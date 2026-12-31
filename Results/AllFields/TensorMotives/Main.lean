@@ -13,7 +13,6 @@ import Results.AllFields.TensorMotives.SmoothProperVarieties
 import Results.AllFields.TensorMotives.CharacteristicPolynomials
 import Results.AllFields.TensorMotives.AutomorphicSide
 
-set_option autoImplicit false
 
 open CategoryTheory Limits
 

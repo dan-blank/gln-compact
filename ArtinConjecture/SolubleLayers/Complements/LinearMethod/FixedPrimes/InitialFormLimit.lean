@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.Complements.LinearMethod.FixedPrimes.Realis
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.FixedPrimes.Realisation.Approximants
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 set_option maxHeartbeats 6000000
 noncomputable section
 namespace ArtinSoluble.L.Fix

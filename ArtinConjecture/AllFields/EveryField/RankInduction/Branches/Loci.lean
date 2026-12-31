@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Branches.Branch
 import ArtinConjecture.AllFields.EveryField.RankInduction.GaloisRibbon
 import ArtinConjecture.AllFields.EveryField.RankInduction.GaloisDerivations
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂
 open ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing LocalRingUniversalProperty
 variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsScal p O] {D : Setting p} {A : D.Cls} {n : ℕ} {S T : D.K.Lev} {m k b : ℕ}

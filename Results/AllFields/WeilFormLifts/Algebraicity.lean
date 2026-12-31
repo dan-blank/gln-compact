@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.AlgebraicSemisimplicity
 import Results.Clauses.AutomorphicForms.Functoriality.CharactersToWeilDeligne
 import Results.Clauses.AutomorphicForms.Functoriality.BlockDiagonalEmbedding
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

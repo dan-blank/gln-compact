@@ -6,7 +6,6 @@ import Mathlib.Algebra.FreeAlgebra.Cardinality
 import Mathlib.Analysis.Complex.Cardinality
 import Mathlib.Analysis.Complex.Polynomial.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

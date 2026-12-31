@@ -5,7 +5,6 @@ open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField
 open AutomorphyLiftingStatement hiding Pl
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
-set_option linter.unusedVariables false
 
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section

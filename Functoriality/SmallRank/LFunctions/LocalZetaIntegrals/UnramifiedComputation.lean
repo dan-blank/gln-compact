@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.LocalFactors.ConeSum
 import Functoriality.SmallRank.Adeles.AdelicGroups.IwasawaDecomposition
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.LC
 open AdelicSymplecticBasics
@@ -132,7 +131,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.LC
 open AdelicSymplecticBasics
@@ -205,7 +203,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
 open scoped Kronecker
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.LC
 open AdelicSymplecticBasics

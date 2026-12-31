@@ -814,7 +814,6 @@ end EtaleCohomologyTheory
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory Limits AlgebraicGeometry CharactersWithLocalConditions NumberField IsDedekindDomain
 noncomputable section
 namespace EtaleCohomologyTheory
@@ -945,7 +944,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EtaleCohomologyTheory
 open UnitarySimilitudeShimura
@@ -1031,10 +1029,8 @@ theorem finiteLevel_concentration_aux (Λ : Type) [CommRing Λ] (n : ℕ) [Coef 
 end EtaleCohomologyTheory
 end
 end
-section
 namespace EtaleCohomologyTheory
 alias levUnr := levUnr'
 alias finiteLevel_concentration := finiteLevel_concentration_aux
 alias finiteLevel_lefschetz := finiteLevel_lefschetz_aux
 end EtaleCohomologyTheory
-end

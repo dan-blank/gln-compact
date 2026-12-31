@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Density.Clifford
 import AnabelianGeometry.CoveringTowers.Algebra.Charpoly
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Big

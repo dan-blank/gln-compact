@@ -24,7 +24,6 @@ variable (R) in
 def Embedded.norm (e : Embedded X S) (u : S.ι → ℕ) : Seminorm ℝ (ClassSpace X R) :=
   sSup {p | ∀ E : X.Rep R, e.Positive E → p E.cl ≤ E.dimH 0 ((S.width + 1) • e.unit u)}
 
-set_option linter.unusedVariables false in
 def Λ (X : Variety Qbar) [Embedded X S] (γ : Germs F R) : Type := Fin (Module.finrank ℝ (ClassSpace X R)) → ℝ
 
 variable [e : Embedded X S] (γ : Germs F R)

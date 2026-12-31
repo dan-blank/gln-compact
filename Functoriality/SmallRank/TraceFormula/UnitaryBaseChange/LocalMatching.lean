@@ -8,7 +8,6 @@ open NumberField MeasureTheory Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange
 def MatrixAlgebraWithInvolution₂ (n : ℕ) (A : Type) : Type := Matrix (OddUnitaryIndex n) (OddUnitaryIndex n) A
@@ -164,7 +163,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.AdelicMatching
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -268,7 +266,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.AdelicMatching
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -330,7 +327,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.AdelicMatching
 
@@ -405,7 +401,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.AdelicMatching
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -466,7 +461,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.AdelicMatching
 section gen
@@ -558,7 +552,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.AdelicMatching
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -652,7 +645,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.AdelicMatching
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -737,7 +729,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.AdelicMatching
 section gen
@@ -833,7 +824,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.AdelicMatching
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}
@@ -893,7 +883,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open NumberField Polynomial Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE orb cP Split)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.AdelicMatching
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}

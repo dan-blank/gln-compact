@@ -2,7 +2,6 @@ import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.CentralOperators
 import Functoriality.SmallRank.HeckeAlgebras.UnitarySimilitude.HeckeIsomorphisms
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors
@@ -166,7 +165,6 @@ end
 section
 open scoped Classical Matrix NumberField
 open Matrix IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 namespace HeckeEigenvectors

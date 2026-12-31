@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.De
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.HeckeGaloisEichlerShimura
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.PermutationRepresentationInertia
 
-set_option autoImplicit false
 
 namespace CerednikDrinfeld
 

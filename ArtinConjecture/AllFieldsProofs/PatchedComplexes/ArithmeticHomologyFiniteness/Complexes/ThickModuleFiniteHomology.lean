@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.BlockPoles.Defs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsExact
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ArithmeticHomologyFiniteness.CompactInduction.SplitSequences
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 open CategoryTheory Limits

@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawFibre
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RelativeGroupLaw.JacobianRelativeDimensionOverLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.KrullFibreDimension
-section
 namespace FermatProofs.S_AlgebraicGeometry_eq_of_isStandardSmoothOfRelativeDimension_appLE_of_smoothOfRelativeDimension
 
-set_option autoImplicit false
 
 universe u
 
@@ -77,10 +75,8 @@ theorem solution
   exact_mod_cast r₁.symm.trans r₂
 end S_AlgebraicGeometry_eq_of_isStandardSmoothOfRelativeDimension_appLE_of_smoothOfRelativeDimension
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -93,10 +89,8 @@ theorem AlgebraicGeometry.eq_of_isStandardSmoothOfRelativeDimension_appLE_of_smo
     (w : F) (hw : w ∈ W) (e : W ≤ g ⁻¹ᵁ U)
     (hm : (g.appLE U W e).hom.IsStandardSmoothOfRelativeDimension m) : m = n := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_eq_of_isStandardSmoothOfRelativeDimension_appLE_of_smoothOfRelativeDimension.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isStandardSmoothOfRelativeDimension_appLE_fiberToSpecResidueField
 
-set_option autoImplicit false
 
 universe u
 
@@ -157,10 +151,8 @@ theorem solution
   exact hxV
 end S_AlgebraicGeometry_exists_isStandardSmoothOfRelativeDimension_appLE_fiberToSpecResidueField
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -174,10 +166,8 @@ theorem AlgebraicGeometry.exists_isStandardSmoothOfRelativeDimension_appLE_fiber
       (_ : f.asFiber x ∈ V') (e' : V' ≤ (f.fiberToSpecResidueField (f.base x)) ⁻¹ᵁ U'),
       ((f.fiberToSpecResidueField (f.base x)).appLE U' V' e').hom.IsStandardSmoothOfRelativeDimension m := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_isStandardSmoothOfRelativeDimension_appLE_fiberToSpecResidueField.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_forall_fiber
 
-set_option autoImplicit false
 
 universe u
 
@@ -205,10 +195,8 @@ theorem solution
   exact ⟨U, hU, V, hV, hxV, e, hm⟩
 end S_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_forall_fiber
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -219,10 +207,8 @@ theorem AlgebraicGeometry.smoothOfRelativeDimension_of_smooth_of_forall_fiber
     (h : ∀ y : Y, SmoothOfRelativeDimension n (f.fiberToSpecResidueField y)) :
     SmoothOfRelativeDimension n f := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_forall_fiber.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_smoothOfRelativeDimension_of_forall_topologicalKrullDim_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -275,11 +261,9 @@ theorem solution
   exact hd
 end S_GoodReductionJacobian_RelativeGroupLaw_smoothOfRelativeDimension_of_forall_topologicalKrullDim_eq
 end FermatProofs
-end
 section
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ
 
-set_option autoImplicit false
 
 universe u
 

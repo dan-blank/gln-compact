@@ -41,7 +41,6 @@ end
 namespace Carrier
 variable {k : Type} [Field k] [IsAlgClosed k] [Fact (ringChar k).Prime] {X : Variety k} [X.Projective] [IsDomain X.A] [X.Integral] {Γ : Type} [Group Γ]
   {C : X.Covering Γ} [C.Smooth] {T : Bool → Cone k} {𝒦 : Carrier C T}
-set_option linter.unusedSectionVars false
 variable {c : 𝒦.Sites}
 
 theorem exists_split {s : X.A} (h : s ∈ X.deg (𝒦.L c.1)) :

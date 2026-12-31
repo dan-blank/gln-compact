@@ -2,7 +2,6 @@ import Mathlib
 import Functoriality.SmallRank.GroupTheory.LarsenPink.TriangularNilpotentMatrices
 import Functoriality.SmallRank.ClassFieldTheory.HasseNorm.FieldWithInvolution
 import Functoriality.SmallRank.TraceFormula.UnitaryTori.UnitaryDeterminantEisenstein
-section
 namespace UnitaryBaseChange
 def SLApprox : Prop := ∀ (R : Type) [Field R] (O : Subring R) (P : Type) [Fintype P] (K : P → Type)
   [∀ p, NormedField (K p)] (σ : ∀ p, R →+* K p) (N : ℕ),
@@ -11,7 +10,6 @@ def SLApprox : Prop := ∀ (R : Type) [Field R] (O : Subring R) (P : Type) [Fint
     ∃ b : Matrix.SpecialLinearGroup (Fin N) R, (∀ i j, (b : Matrix (Fin N) (Fin N) R) i j ∈ O) ∧
       ∀ p i j, ‖σ p ((b : Matrix (Fin N) (Fin N) R) i j) - (g p : Matrix (Fin N) (Fin N) (K p)) i j‖ < ε
 end UnitaryBaseChange
-end
 section
 open Matrix
 noncomputable section
@@ -107,7 +105,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix ComplexConjugate ComplexOrder Topology
 open NumberField Matrix Polynomial IsDedekindDomain AutomorphyLiftingStatement UnitaryTraceComparison.LandherrPencil Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 section
@@ -198,7 +195,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix ComplexConjugate ComplexOrder Topology
 open NumberField Matrix Polynomial IsDedekindDomain AutomorphyLiftingStatement UnitaryTraceComparison.LandherrPencil Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -259,7 +255,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix ComplexConjugate ComplexOrder Topology
 open NumberField Matrix Polynomial IsDedekindDomain AutomorphyLiftingStatement UnitaryTraceComparison.LandherrPencil Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 section alg
@@ -377,7 +372,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix ComplexConjugate ComplexOrder Topology
 open NumberField Matrix Polynomial IsDedekindDomain AutomorphyLiftingStatement UnitaryTraceComparison.LandherrPencil Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 theorem ev {T Y : Type} [TopologicalSpace T] [TopologicalSpace Y] {f : T → Y} (hf : Continuous f) {x : T} {Z : Y}
@@ -439,7 +433,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix ComplexConjugate ComplexOrder Topology
 open NumberField Matrix Polynomial IsDedekindDomain AutomorphyLiftingStatement UnitaryTraceComparison.LandherrPencil Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.Sf
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

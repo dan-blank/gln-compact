@@ -3,7 +3,6 @@ import Results.Clauses.Motives.CorrespondenceRing.CompositionSteps
 import Results.Clauses.Schemes.ProjectiveSpace.GenericSmoothness
 import Functoriality.SmallRank.EtaleCohomology.ShimuraTower.SmoothProjectiveBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.Defs
 import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.AlgebraicWeights
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RankOneLaplace

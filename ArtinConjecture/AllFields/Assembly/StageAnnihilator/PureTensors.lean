@@ -1,6 +1,5 @@
 import Mathlib
 noncomputable section
-set_option linter.unusedSectionVars false
 open Function Topology
 open scoped Classical Pointwise
 namespace ArtinAllFields.Top.StageAnnihilator

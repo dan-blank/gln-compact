@@ -7,8 +7,6 @@ import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.Pair
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
 import Functoriality.SmallRank.Algebra.FiniteAlgebras.PointsSeparate
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.InducedPrime
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.FreeSubmodulesOverPid
 variable {R : Type} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
@@ -119,9 +117,6 @@ theorem exists_ext {M P N : Type} [AddCommGroup M] [Module R M] [AddCommGroup P]
   simp [p, hz]
 end ModularityOverCMFields.FreeSubmodulesOverPid
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.FreeSubmodulesOverPid
 variable {R : Type} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
@@ -223,9 +218,6 @@ theorem factor_inj [Module.Free R C0] (d1 : C1 →ₗ[R] C0) {N : Type} [AddComm
   rw [← sec_eq d1 s1 hs F hF x, ← this]; rfl
 end ModularityOverCMFields.FreeSubmodulesOverPid
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.FreeSubmodulesOverPid
 variable {R : Type} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
@@ -328,10 +320,8 @@ theorem cocycles_fg_modulo_coboundaries [Module.Free R C0] [Module.Free R Cm] (d
   rw [← this]; ring
 end ModularityOverCMFields.FreeSubmodulesOverPid
 end
-end
 section
 open CategoryTheory ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification.UniversalCoefficientTorsion
 
@@ -373,8 +363,6 @@ end gen
 end UniformisedCompactification.UniversalCoefficientTorsion
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification.UniversalCoefficientTorsion
 open ModularityOverCMFields.FreeSubmodulesOverPid
@@ -602,10 +590,8 @@ theorem main : Module.Finite R Hr ∧ ∃ Φ : Hr →+ Hc, (∀ z, Φ (P.pr z) =
 end Frame
 end UniformisedCompactification.UniversalCoefficientTorsion
 end
-end
 section
 open CategoryTheory ArithmeticGroupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification.UniversalCoefficientTorsion
 variable {Γ 𝒢 : Type} [Group Γ] [Group 𝒢] (ι : Γ →* 𝒢) (K : Subgroup 𝒢)
@@ -786,7 +772,6 @@ end
 end
 section
 open CategoryTheory ArithmeticGroupCohomology ModularityOverCMFields.FreeSubmodulesOverPid
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification.UniversalCoefficientTorsion
 
@@ -896,7 +881,6 @@ end
 end
 section
 open CategoryTheory ArithmeticGroupCohomology ModularityOverCMFields.FreeSubmodulesOverPid
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification.UniversalCoefficientTorsion
 variable {Γ 𝒢 : Type} [Group Γ] [Group 𝒢] (ι : Γ →* 𝒢) (K : Subgroup 𝒢)
@@ -979,7 +963,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification.GroupCohomologyBaseChange
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.CupProductInjectivity₂
@@ -1147,7 +1130,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification.GroupCohomologyBaseChange
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.CupProductInjectivity₂
@@ -1307,7 +1289,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification.GroupCohomologyBaseChange
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.CupProductInjectivity₂ ArithmeticGroupCohomology.StratumEmbeddingCup ArithmeticGroupCohomology.FiniteLengthDevissage ArithmeticGroupCohomology.HochschildSerrePairMaps
@@ -1484,8 +1465,6 @@ end
 section
 open scoped TensorProduct
 open LocalLiftingRing CharactersWithLocalConditions AutomorphyLiftingStatement TensorProductLifting
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UniformisedCompactification.GroupCohomologyBaseChange
 section sep
@@ -1596,8 +1575,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UniformisedCompactification.GroupCohomologyBaseChange
 open ArithmeticGroupCohomology ArithmeticGroupCohomology.CupProductInjectivity₂

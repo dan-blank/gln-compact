@@ -1,7 +1,6 @@
 import Results.AllFields.Duality.PairingChangeOfRings
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.ModuleBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 

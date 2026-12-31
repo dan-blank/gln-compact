@@ -108,8 +108,6 @@ open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement L
 open AutomorphicRepresentationsGL (Cusp)
 open _root_.TameTaylorWilesSystems hiding Aut
 open _root_.TameTaylorWilesSystems.UnitaryFormTowers
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace AutomorphyLifting
 namespace UnitaryLevelSystem
@@ -255,7 +253,6 @@ section
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace AutomorphyLifting
 namespace IntegralAutomorphicCongruence
@@ -333,7 +330,6 @@ section
 
 open scoped Matrix Classical NumberField Kronecker
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedSectionVars false
 
 namespace AutomorphyLifting
 namespace IntegralAutomorphicCongruence

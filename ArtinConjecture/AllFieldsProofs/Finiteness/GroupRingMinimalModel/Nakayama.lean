@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.BlockDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 open scoped Classical
@@ -8,7 +7,6 @@ open scoped Classical
 namespace ArtinAllFieldsProofs.GroupRingMinimalModel
 open IsLocalRing
 
-set_option linter.unusedSectionVars false
 variable {A : Type} [CommRing A] {M : Type} [AddCommGroup M] [Module A M] {P : Type} [Group P]
 
 def augmentationSubmodule (ρ : P → M →ₗ[A] M) (X : Submodule A M) : Submodule A M := ⨆ q, X.map (ρ q - LinearMap.id)

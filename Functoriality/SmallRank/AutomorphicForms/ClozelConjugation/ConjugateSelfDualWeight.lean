@@ -4,7 +4,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Basics.ArchimedeanWeights
 open NumberField
 open scoped Classical
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UClW
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.GaloisRepresentationBasics

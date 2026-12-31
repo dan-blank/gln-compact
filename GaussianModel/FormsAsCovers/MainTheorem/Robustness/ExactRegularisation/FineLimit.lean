@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Transport.StabilityConditions.Mai
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes GenericFibreTheory.Rational Finset Filter Topology Transport Transport.Frame
 open FormsAsCovers.Summit.Model (dim reach)

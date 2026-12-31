@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Basic.Faithful
 import AnabelianGeometry.CoveringTowers.Exact.Classes.Induction
 import AnabelianGeometry.CoveringTowers.Exact.Members.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 

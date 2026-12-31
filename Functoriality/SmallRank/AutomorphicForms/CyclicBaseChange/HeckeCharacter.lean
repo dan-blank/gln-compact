@@ -10,8 +10,6 @@ section
 open NumberField IsDedekindDomain Filter Topology WithZero
 open scoped Classical Pointwise
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction.IsobaricSumExponents
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL TotallyRealAndCMFunctoriality TotallyRealAndCMFunctoriality.CharacterBounds
@@ -126,8 +124,6 @@ section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical Pointwise
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction.IsobaricSumExponents
 open AutomorphicRepresentationsGL hiding WBC

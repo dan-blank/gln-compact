@@ -1,6 +1,5 @@
 import Results.AllFields.AbelianVarieties.CechDescent
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory Limits AlgebraicGeometry Opposite Abelian EtaleCohomologyTheory

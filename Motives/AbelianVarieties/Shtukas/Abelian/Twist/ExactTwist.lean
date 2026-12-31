@@ -8,7 +8,6 @@ namespace ShtukaTheory.Abelian.Twist
 open Matrix Filter Topology Gauge Galois
 open scoped Kronecker
 
-set_option linter.unusedSectionVars false
 
 variable {ι κ δ L : Type} [Fintype ι] [Fintype κ] [Fintype δ] [DecidableEq ι] [DecidableEq κ] [DecidableEq δ]
   {ℓ : ℕ} [Fact ℓ.Prime] [NormedField L] [CharZero L]

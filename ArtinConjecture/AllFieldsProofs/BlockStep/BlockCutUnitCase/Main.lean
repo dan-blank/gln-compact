@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.BlockCut.CyclesModuloBoundaries
 import ArtinConjecture.AllFields.PatchedComplexes.Frames.GradedMapCalculus
 import ArtinConjecture.AllFieldsProofs.BlockStep.BlockCut.PolynomialMatrices
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TriangularCompressionAlgebra
 open ArtinAllFields.CyclicPatchedModules (deg_cons)

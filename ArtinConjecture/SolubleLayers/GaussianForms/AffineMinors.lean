@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.GaussianForms.Hessian
 namespace ArtinSoluble.Lin
 open Function
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] {ι m n : Type} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] {r : m → ι} {c : n → ι}
 
 namespace Affine

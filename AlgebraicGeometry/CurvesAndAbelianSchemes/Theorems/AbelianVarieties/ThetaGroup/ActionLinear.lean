@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.GroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.LevelGroup
-section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_ThetaPt_act_add_and_act_baseScalar_smul
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation
 open scoped BigOperators
@@ -49,10 +47,8 @@ theorem solution
   ⟨act_add f L 𝓛 t θ, act_smul f L 𝓛 t θ⟩
 end S_AlgebraicGeometry_Polarisation_ThetaPt_act_add_and_act_baseScalar_smul
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation
 open scoped BigOperators

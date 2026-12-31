@@ -101,7 +101,6 @@ theorem pushforward_filtration_mem_nearOriginSubgroup (hN1 : N1) (hW1 : W1) (hE2
 theorem norm_flat₂ (Y : TiltedEllipticCover E B) (z : ℂ_[l]) : ‖Y.fl z‖ = ‖z‖ := by
   rw [← (Y.tt.1.iv.1 (Y.fl z)).1, Y.tt.1.iv.2 z]
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

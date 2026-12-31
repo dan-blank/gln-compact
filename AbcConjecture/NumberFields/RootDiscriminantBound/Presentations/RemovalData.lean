@@ -130,7 +130,6 @@ lemma two_le_digits : 2 ≤ digits F := by
 
 end Sizes
 
-section Bounds
 
 private lemma flag_count_le {m n r g : ℕ} (hm : m ≤ n) (hn : 1 ≤ n) (hr : r ≤ 9 * g) (hg : 2 ≤ g) :
     40 * m ^ 4 * (r + g) * (r + 1) ^ m ≤ (100 * n * g) ^ (n + 3) := by
@@ -181,7 +180,6 @@ private lemma flagSize_le {m n : ℕ} {g X Λ : ℝ} (hm : m ≤ n) (hn : 1 ≤ 
           mul_nonneg (pow_nonneg (Nat.cast_nonneg n) 6) hY0]
     _ = _ := by ring
 
-end Bounds
 
 section Flags
 variable {F : Type} [Field F] [NumberField F]

@@ -3,7 +3,6 @@ import GaussianModel.Varieties.Fibre.FormalJets.Defs
 import GaussianModel.Varieties.Fibre.Cubic.BoundedFamily
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open RamanujanBound RamanujanBound.Variety Function Jets Filter Topology Module Contract Finset

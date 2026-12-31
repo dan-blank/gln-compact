@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.Steps
 import AnabelianGeometry.ReciprocityLaw.Prym.MotiveCyclic
 import AnabelianGeometry.ReciprocityLaw.Prym.MotiveWeil
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym

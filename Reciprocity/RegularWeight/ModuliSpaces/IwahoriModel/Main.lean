@@ -118,7 +118,6 @@ end IwahoriModel.IwahoriLevelModel₂
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 namespace IwahoriModel
@@ -129,7 +128,6 @@ end IwahoriLevelModel₂
 end IwahoriModel
 end
 section
-set_option linter.unusedSectionVars false
 open scoped NumberField TensorProduct Matrix Classical
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup
 noncomputable section

@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.VolumeForm.DiscIdentity
 namespace ArtinSoluble.L.Multivectors.MultivectorExtension.HartogsExtension₂
 open Filter Topology Chars Polydisc Function
 open Blk (H twist IsSec Off)
-set_option linter.unusedSectionVars false
 
 theorem update_induction_on_coordinates {ι : Type} [Finite ι] [DecidableEq ι] {E : ι → Type} {P : (∀ i, E i) → Prop} (S : ∀ i, Set (E i)) (t : ∀ i, E i) (base : ∀ s, (∀ i, s i ∈ S i) → P s)
     (step : ∀ s i, (∀ x ∈ S i, P (update s i x)) → P (update s i (t i))) : P t := by

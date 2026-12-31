@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.AffineDilatation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AffineDilatation_isSMulRegular_and_map_eq_span_singleton
 
-set_option autoImplicit false
 
 universe u
 
@@ -45,10 +43,8 @@ theorem solution
   ⟨AffineDilatation.BasicProps.isSMulRegular I a, AffineDilatation.BasicProps.map_eq_span I a ha⟩
 end S_AffineDilatation_isSMulRegular_and_map_eq_span_singleton
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

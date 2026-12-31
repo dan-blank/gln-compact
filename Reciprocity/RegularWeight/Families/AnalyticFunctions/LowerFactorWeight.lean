@@ -1,5 +1,4 @@
 import Mathlib
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoFn
@@ -66,8 +65,6 @@ theorem upart_one {ϖ : O} (hϖ : (ϖ : F) ≠ 0) (hu : ¬ IsUnit ϖ) : upart ϖ
 
 end ChangeOfWeight.LoFn
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCm
@@ -102,5 +99,4 @@ theorem quot_finite {A : Type} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
   exact Submodule.finite_quotient_smul _ (Module.Finite.fg_top)
 
 end ChangeOfWeight.LoCm
-end
 end

@@ -2,7 +2,6 @@ import Mathlib.MeasureTheory.Group.FundamentalDomain
 import Mathlib.MeasureTheory.Group.Prod
 open MeasureTheory Filter Set
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 namespace SymplecticTransfer.GodementMeasure
 section char
 variable {H : Type} [Group H] [MeasurableSpace H] [MeasurableMul H] {μ : Measure H}

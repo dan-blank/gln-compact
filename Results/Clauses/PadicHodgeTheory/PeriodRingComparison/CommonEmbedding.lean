@@ -1,7 +1,6 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.DeRhamUniqueness
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.SemistableInMaximal
 
-set_option autoImplicit false
 
 noncomputable section
 

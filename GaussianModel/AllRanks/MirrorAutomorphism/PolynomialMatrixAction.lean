@@ -6,7 +6,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass RankTwoForms.Planes Fi
 open GaussianFoundations.Motives (Qbar)
 open scoped Kronecker
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {σ : Scale} {R : (σ → Qbar) → Prop} {k : Lin} [Tensor k] {𝓜 : Ordinary R k} {Q Q' : Width σ} {ι ι' ι'' : σ → Type} {κ κ' κ'' : Type}
   [Fintype κ] [Fintype κ'] [Fintype κ''] [∀ i, Fintype (ι i)] [∀ i, Fintype (ι' i)] [∀ i, Fintype (ι'' i)] {d : σ → ℤ} {ω : σ → ℤ[X]}

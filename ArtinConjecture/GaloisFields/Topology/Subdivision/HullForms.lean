@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LinearAlgebra.HermitianForms.VariationalInequality
 import ArtinConjecture.GaloisFields.Assembly.FundamentalChain.FineChain
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SubdivisionArgument
 open ArtinGalois.Z Matrix

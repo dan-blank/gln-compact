@@ -8,7 +8,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.Persistence.TameT
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.Persistence.EulerFactorPullback
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.Persistence.InductionSteps
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RetractionTameTwist

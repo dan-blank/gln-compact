@@ -5,7 +5,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafar
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.DivisionField
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.NeronOggShafarevich.InertiaLifting
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

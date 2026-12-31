@@ -3,7 +3,6 @@ import Results.Clauses.LFunctions.Varieties.SignAndGrowth
 import Results.Clauses.GaloisRepresentations.PureRepresentations.SatakeParametersWeights
 import Results.Clauses.LFunctions.RankinSelberg.RiemannHypothesis
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain Matrix Filter Complex Polynomial SymmetricPowerDeduction.Loc

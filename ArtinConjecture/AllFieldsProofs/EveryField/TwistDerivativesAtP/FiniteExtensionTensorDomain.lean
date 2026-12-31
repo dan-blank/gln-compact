@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Ring
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.ScalarExtension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open TensorProduct ArtinAllFields.EF.MC ArtinSoluble.CA IsLocalRing
 

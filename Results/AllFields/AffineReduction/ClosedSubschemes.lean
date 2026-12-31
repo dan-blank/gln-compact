@@ -2,7 +2,6 @@ import Mathlib.AlgebraicGeometry.AffineSpace
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 import Mathlib.AlgebraicGeometry.Noetherian
 
-set_option autoImplicit false
 
 noncomputable section
 

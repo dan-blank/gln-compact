@@ -46,7 +46,6 @@ structure IsFixedDetGlobalLift (w : G → (Ol l)ˣ) (F : Fld) (T : Finset (Ideal
   lift : IsLift E (Gal F) ρb (maximalIdeal A.R) r
   det : Det w E (Gal F) r
   unr : ∀ P : Ideal Zb, P.IsMaximal → PolarisedDeformation.GreenbergWilesCohomology.Out F T P → Unram F P r
-set_option linter.unusedVariables false
 def All (p : ∀ (l : ℕ) [Fact l.Prime] (w : G → (Ol l)ˣ) (E : Cf l), Fld → Finset (Ideal Zb) → Rep 2 (kl l) → Prop) : Prop :=
   ∀ (l : ℕ) [Fact l.Prime] (w : G → (Ol l)ˣ) (E : Cf l) F T ρb, TeichmullerResidualData w F T E ρb → p l w E F T ρb
 def Retr : Prop := ∀ (l : ℕ) [Fact l.Prime] (w : G → (Ol l)ˣ) (E : Cf l) (F : Fld) (P : Ideal Zb) (ρb : Rep 2 (kl l)) (R : CompleteNoetherianLocalAlgebra E) (ρ : Rep 2 R.R)

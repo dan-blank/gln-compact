@@ -5,7 +5,6 @@ import Mathlib.Data.PNat.Defs
 import Mathlib.Algebra.Module.Submodule.LinearMap
 import Mathlib.LinearAlgebra.Quotient.Defs
 
-set_option autoImplicit false
 
 namespace CerednikDrinfeld
 

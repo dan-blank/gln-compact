@@ -1,6 +1,4 @@
 import Functoriality.Statements.PadicGroups.NewVector.Defs
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeilDeligneDictionary.LaurentMultipleSeries
 open WeilDeligneDictionary.GenericNewVector (Tor Uni SymL esym)

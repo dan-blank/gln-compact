@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.Factorisation
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate InnerProductSpace ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.H
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification SymplecticTransfer LocalHarmonicAnalysis.NumberFieldFlath

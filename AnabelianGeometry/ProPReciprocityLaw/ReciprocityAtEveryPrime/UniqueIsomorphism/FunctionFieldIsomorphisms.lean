@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.Curves
 import AnabelianGeometry.ReciprocityLaw.Layers.Places
 import AnabelianGeometry.ReciprocityLaw.Schemes.Comparison
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Dyadic.Uniqueness

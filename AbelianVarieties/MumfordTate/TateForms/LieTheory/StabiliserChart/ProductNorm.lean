@@ -7,7 +7,6 @@ namespace MumfordTateTateForms
 
 variable {g n : ℕ}
 
-section lmC51W3
 
 theorem list_prod_matrix_eq_one {ι : Type} {E : Type} (F : ι → E → Mat ℂ n) {x : E} (l : List ι)
     (h1 : ∀ a ∈ l, F a x = 1) : (l.map fun a => F a x).prod = 1 := by
@@ -123,6 +122,5 @@ theorem matrixNorm_list_prod_sub_one_le (l : List (Mat ℂ n)) {r : ℝ} (hr0 : 
           rw [h4]
           nlinarith
 
-end lmC51W3
 
 end MumfordTateTateForms

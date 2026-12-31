@@ -307,7 +307,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NearbyCycles
 namespace GenericFibreTraceExtensionality
@@ -392,7 +391,6 @@ end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NearbyCycles
 open IntegralModel₂ MiddleDegreeVanishing CorrespondenceFibreProduct CompositeZigzag PointwiseEtaleTrace GenericFibreTraceExtensionality CompositePresentationTrace

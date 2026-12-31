@@ -5,8 +5,6 @@ import Functoriality.SmallRank.HeckeAlgebras.DegreeShiftingUnramified.Subquotien
 import Functoriality.SmallRank.HeckeAlgebras.DegreeShifting.LocalLevels
 import Functoriality.SmallRank.GaloisRepresentations.LocalGlobalUnramified.Statements
 import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.IwahoriCharacter
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -41,9 +39,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -137,9 +132,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -231,5 +223,4 @@ end VH
 end
 end
 end MiddleDegreeVanishing
-end
 end

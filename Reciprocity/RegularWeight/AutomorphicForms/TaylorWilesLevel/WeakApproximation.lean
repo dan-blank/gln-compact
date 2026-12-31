@@ -18,8 +18,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL localToAdelicGL)
 open NormFunctor (LvJ levelArithmeticSubgroup)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -95,8 +93,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL localToAdelicGL)
 open NormFunctor (LvJ levelArithmeticSubgroup)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -136,8 +132,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL localToAdelicGL)
 open NormFunctor (LvJ levelArithmeticSubgroup)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -231,8 +225,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL localToAdelicGL)
 open NormFunctor (LvJ levelArithmeticSubgroup)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -293,11 +285,9 @@ end OrbitStabiliserAssembly
 end WeightedShifting
 end
 end
-section
 noncomputable section
 namespace WeightedShifting
 theorem dnS_holds (hO : PlaceProjectionOrbitDecomposition) : DnS :=
   OrbitStabiliserAssembly.dnS_of hO TaylorWilesWeakApproximation.weakApproximationDense_holds StabiliserSubgroupEquiv.basePointStabiliser_holds
 end WeightedShifting
-end
 end

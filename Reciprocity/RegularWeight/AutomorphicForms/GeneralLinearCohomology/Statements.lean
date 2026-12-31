@@ -16,8 +16,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level LocalisationVanishes GLa GLq rationalToAdelicGL₅ localToAdelicGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (N : ℕ)
@@ -139,8 +137,6 @@ open scoped NumberField Matrix
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ParabolicLevelStatements
@@ -210,8 +206,6 @@ end
 end
 section
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IntegralPolynomialFactor
@@ -340,8 +334,6 @@ end
 section
 open scoped NumberField Matrix Topology Classical Kronecker
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.TensorUniformDenominator
 section tn
@@ -415,8 +407,6 @@ section
 open scoped NumberField Matrix Topology Classical Kronecker
 open NumberField Matrix
 open ArithmeticGroupCohomology (GLq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.TensorEntries
 open AutomorphicCohomology.TensorUniformDenominator
@@ -476,8 +466,6 @@ section
 open scoped NumberField Matrix Topology Classical Kronecker
 open NumberField Matrix
 open ArithmeticGroupCohomology (GLq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.EmbeddingBijection
 open AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.RationalRepDecomposition₂ AutomorphicCohomology.TensorEntries
@@ -541,8 +529,6 @@ section
 open scoped NumberField Matrix Topology Classical Kronecker
 open NumberField Matrix
 open ArithmeticGroupCohomology (GLq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HighestWeightPieces
@@ -610,7 +596,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅)
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LeviReduction
@@ -642,7 +627,6 @@ end
 end
 section
 open scoped Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace RationalParabolicEmbedding
@@ -711,7 +695,6 @@ end
 section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace BlockCongruences
@@ -764,7 +747,6 @@ section
 open scoped Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (localComponentGL GLa)
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LeviImageOfLevel
@@ -843,8 +825,6 @@ open scoped NumberField Matrix
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (prodGL localComponentGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AdelicIwasawaDecomposition
@@ -942,8 +922,6 @@ open scoped NumberField Matrix
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LocalSatakeStatements
@@ -970,8 +948,6 @@ open scoped NumberField Matrix
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace HeckeIdealAction
@@ -1040,8 +1016,6 @@ open scoped NumberField Matrix
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LeviSatakeAssembly
@@ -1180,8 +1154,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace RetractionInjectivity
@@ -1240,20 +1212,16 @@ end RetractionInjectivity
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 namespace LeviSatakeFromLocal
 theorem leviSatakeAction_of_locSat (h : LocalSatakeStatements.LocSat) : ParabolicLevelStatements.LeviSatakeAction := LeviSatakeAssembly.leviSatakeAction_of RetractionInjectivity.cosetAlgebraInjective_holds h
 end LeviSatakeFromLocal
 end AutomorphicCohomology
-end
 section
 open scoped NumberField Matrix Kronecker
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace UnipotentRadicalStructureProof

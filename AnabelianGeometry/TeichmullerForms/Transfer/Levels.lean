@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.DivisionStatement
 import AnabelianGeometry.TeichmullerForms.Transfer.Inertia
 import AnabelianGeometry.TeichmullerForms.Transfer.MinkowskiSerre
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer

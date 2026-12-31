@@ -5,7 +5,6 @@ public import AbcConjecture.Preliminaries.Tensor.SpectralPoints.Metric
 
 namespace SpectralPoints
 open Finset
-set_option linter.unusedSectionVars false
 
 section
 variable {α β : Type} [AddCommMonoid α] [AddCommMonoid β] {P : α → Prop} {Q : β → Prop}

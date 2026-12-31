@@ -4,7 +4,6 @@ import Reciprocity.FontaineMazur.SatoTate.Statement
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.TateTwistLemmas
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Topology RingOfIntegers Polynomial FontaineMazurTheory.SatoTate
 

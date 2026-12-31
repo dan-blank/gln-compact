@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Statement
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.CyclotomicFields
 import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DeterminantTwistingCharacter.RootFixingElement
 open ArtinSoluble ArtinSoluble.L

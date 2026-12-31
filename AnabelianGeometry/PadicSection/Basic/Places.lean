@@ -1,6 +1,5 @@
 import AnabelianGeometry.PadicSection.Basic.Galois
 
-set_option autoImplicit false
 
 noncomputable section
 open SectionsAndComplements.FunctionField₂

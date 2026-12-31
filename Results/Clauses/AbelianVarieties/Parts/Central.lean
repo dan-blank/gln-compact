@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Statements.Statement
 import Results.Clauses.AbelianVarieties.InfinitePlaces.CentralCharacter
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms.Central

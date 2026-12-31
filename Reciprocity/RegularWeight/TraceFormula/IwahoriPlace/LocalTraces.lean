@@ -12,7 +12,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriPlaceLocalTraces
 variable {E : Type} [Field E] [NumberField E] {w : Pl E}
@@ -93,7 +92,6 @@ open NumberField Matrix
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.ExponentialSumRegrouping
 open EichlerShimuraIwahori.IwahoriPlaceLocalTraces
@@ -169,7 +167,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriTestFunctionFamily
 open EichlerShimuraIwahori.IwahoriPlaceLocalTraces
@@ -224,7 +221,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.TraceFormulaLocalTerms
 open EichlerShimuraIwahori.IwahoriPlaceLocalTraces EichlerShimuraIwahori.IwahoriTestFunctionFamily
@@ -302,7 +298,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.TraceFormulaExponentialSums
 open EichlerShimuraIwahori.IwahoriPlaceLocalTraces EichlerShimuraIwahori.IwahoriTestFunctionFamily EichlerShimuraIwahori.TraceFormulaLocalTerms
@@ -376,7 +371,6 @@ open UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriPacketTraces
 open EichlerShimuraIwahori.IwahoriPlaceLocalTraces EichlerShimuraIwahori.IwahoriTestFunctionFamily EichlerShimuraIwahori.TraceFormulaLocalTerms EichlerShimuraIwahori.TraceFormulaExponentialSums
@@ -502,7 +496,6 @@ open UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.TraceTermPositivity
 open EichlerShimuraIwahori.IwahoriPlaceLocalTraces EichlerShimuraIwahori.IwahoriTestFunctionFamily EichlerShimuraIwahori.IwahoriPacketTraces
@@ -633,8 +626,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriTraceComparison
 open EichlerShimuraIwahori.IwahoriPlaceLocalTraces EichlerShimuraIwahori.IwahoriTestFunctionFamily EichlerShimuraIwahori.TraceFormulaLocalTerms EichlerShimuraIwahori.TraceFormulaExponentialSums EichlerShimuraIwahori.TraceTermPositivity
@@ -783,7 +774,6 @@ open UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide Crystallinity.
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.TraceTermPositivityVariant
 open EichlerShimuraIwahori.IwahoriPlaceLocalTraces EichlerShimuraIwahori.IwahoriTestFunctionFamily EichlerShimuraIwahori.IwahoriPacketTraces
@@ -917,8 +907,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide Crystallinity.EvenRankSigns
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.IwahoriTraceComparisonVariant
 open EichlerShimuraIwahori.IwahoriPlaceLocalTraces EichlerShimuraIwahori.IwahoriTestFunctionFamily EichlerShimuraIwahori.TraceFormulaLocalTerms EichlerShimuraIwahori.TraceFormulaExponentialSums EichlerShimuraIwahori.TraceTermPositivityVariant
@@ -1059,7 +1047,6 @@ open NumberField Filter
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.EndoscopicSignSwap
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E]
@@ -1130,8 +1117,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open AutomorphicRepresentationsGL (Cusp)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula UnitaryTraceFormula UnitaryTraceFormula.EvenRankSpectralSide
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.HalfSystemExistence
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E]
@@ -1349,7 +1334,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.FrobeniusCharpolyStability
 open EichlerShimuraIwahori.IwahoriCharpolyStatements
@@ -1422,7 +1406,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
 open NonPolarizableAndCovers (HasIwahoriEigenvector refinementEigenvalue fundamentalCoweight)
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.FrobeniusCharpolyIsobaricSum
 open EichlerShimuraIwahori.IwahoriCharpolyStatements EichlerShimuraIwahori.FrobeniusCharpolyStability

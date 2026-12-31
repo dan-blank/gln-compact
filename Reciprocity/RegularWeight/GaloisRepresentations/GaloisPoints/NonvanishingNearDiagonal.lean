@@ -145,7 +145,6 @@ end FixedGaloisDatum
 end NormFunctor
 end
 end
-section
 
 noncomputable section
 namespace NormFunctor
@@ -155,7 +154,6 @@ theorem fixGalOfM : ChangeOfWeight.T.FixGalOf := FixedGaloisDatum.fixGalOf
 
 end C
 end NormFunctor
-end
 end
 section
 

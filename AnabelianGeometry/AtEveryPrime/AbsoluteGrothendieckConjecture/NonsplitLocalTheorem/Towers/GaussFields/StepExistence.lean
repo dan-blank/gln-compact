@@ -2,7 +2,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.AlgebraicForms
 
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W72
 open AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -13,4 +12,3 @@ theorem stepsExist_of_embeddings_of_transports₂_atEveryPrime (hE : GaussPointE
 
 end AbsoluteGrothendieck.CrossedProductExtension.W72
 
-end

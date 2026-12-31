@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Eigenforms.ComparisonStatement
 import Results.Clauses.AutomorphicForms.LanglandsParameters.WeilDeligneStatement
 import AutomorphicForms.GeneralLinear.NumberFields.GaloisRepresentations.LanglandsGroupCovers.EmbeddingsStatement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix GaussianFoundations LanglandsGroupTheory
 

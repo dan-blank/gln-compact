@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.RigidSpaces.Etale
 import ArtinConjecture.AllFields.RigidSpaces.RegularLocalRings
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CohenCoefficientRings
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RTangent2
 open IsLocalRing ArtinAllFields TensorProduct

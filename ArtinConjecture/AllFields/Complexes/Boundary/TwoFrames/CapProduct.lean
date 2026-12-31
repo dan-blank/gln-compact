@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Ends.Functions
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Ends.Shapiro
 noncomputable section
 open scoped Classical
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Bd.Two
 open Ch ArtinAllFields.Cx Lc Md
 open Kron (IsTest IsDist)

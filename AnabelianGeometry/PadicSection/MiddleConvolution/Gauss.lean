@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.MiddleConvolution.SelfProduct
 import AnabelianGeometry.PadicSection.MiddleConvolution.Valuations
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution.Square

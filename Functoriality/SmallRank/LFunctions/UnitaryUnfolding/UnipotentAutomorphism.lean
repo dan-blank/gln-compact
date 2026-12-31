@@ -8,8 +8,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift
@@ -108,8 +106,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology
 open scoped ENNReal ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift
@@ -220,8 +216,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift
@@ -347,8 +341,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift
@@ -412,8 +404,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift
@@ -501,8 +491,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker.UnfoldingPlaceByPlace
 open SymplecticTransfer UnitaryLift

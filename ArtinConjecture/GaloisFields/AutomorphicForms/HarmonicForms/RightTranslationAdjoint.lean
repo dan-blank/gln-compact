@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.CohomologyModel.PairingHeckeAdjoi
 import ArtinConjecture.GaloisFields.AutomorphicForms.ParabolicCohomology.Main
 import Reciprocity.RegularWeight.AutomorphicForms.DeRhamCohomology.ConjugateStar
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator ComplexConjugate
 noncomputable section

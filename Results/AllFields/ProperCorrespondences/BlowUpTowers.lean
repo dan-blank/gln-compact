@@ -2,7 +2,6 @@ import Results.AllFields.ProperCorrespondences.Steps
 import Results.Clauses.EtaleCohomology.SmoothProper.ProjectiveModification
 import Results.Clauses.EtaleCohomology.SmoothProper.DisjointUnion
 
-set_option autoImplicit false
 
 noncomputable section
 

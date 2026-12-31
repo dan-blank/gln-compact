@@ -34,7 +34,6 @@ noncomputable section
 
 namespace Hironaka
 
-section Transport
 
 theorem list_map_comap_id (B : Scheme.{u}) (E : List B.IdealSheafData) :
     List.map (fun D : B.IdealSheafData => D.comap (𝟙 B)) E = E := by
@@ -75,9 +74,7 @@ theorem bdry_eq_boundary {k : Type u} [Field k] {X : Scheme.{u}}
       rw [BlowupData.bdry_succ, ih (Nat.le_of_lt hlt)]
       exact (s.boundary_succ i hlt).symm
 
-end Transport
 
-section TopFacts
 
 abbrev recCall (T : MarkedTriple.{u}) (A : Principalization.{u}) :
     (S : MarkedTriple.{u}) → S.dim ≤ T.dim → S.Seq :=
@@ -174,9 +171,7 @@ theorem phaseOneTriple_valid (hG : GeomInputs.{u}) {T : MarkedTriple.{u}} (hT : 
   exact ⟨hbase.charZero, hbase.locallyOfFiniteType, hnz, hmult, hbase.quasiCompact, hbase.smooth,
     hbase.snc⟩
 
-end TopFacts
 
-section Round
 
 theorem isMarked_phaseOneCall (hG : GeomInputs.{u}) {n : ℕ} {A B : Principalization.{u}}
     (hspec : IsOrderRedSpec (fun d => d ≤ n) A B) {T : MarkedTriple.{u}} (hT : T.Valid)
@@ -418,9 +413,7 @@ theorem phaseOneInv_phaseOneStep_lt (hG : GeomInputs.{u}) (hinv : IsoInvariance.
     nonMonomialPart_phaseOneTail_top hG hspec hT hdim s hcont]
   exact maxOrderNat_final_lt_phaseOneInv hG hspec hT hdim s hcont
 
-end Round
 
-section LoopOutput
 
 private theorem phaseOneInv_emptyMarkedData (T : MarkedTriple.{u}) :
     phaseOneInv T (emptyMarkedData T.structMap T.ideal T.mult T.boundary) =
@@ -624,7 +617,6 @@ theorem orderAt_topNonMonomial_phaseOne_lt (hG : GeomInputs.{u}) (hinv : IsoInva
     exact hnc ⟨by rw [hmax]; exact hle, by rw [hmax]; exact hne⟩
   exact orderAt_lt_of_maxOrderNat_lt (topNonMonomial T (phaseOne hinv T (recCall T A))) hB hlt x
 
-end LoopOutput
 
 end Hironaka
 

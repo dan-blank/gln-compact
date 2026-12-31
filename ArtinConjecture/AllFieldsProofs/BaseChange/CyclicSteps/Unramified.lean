@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Levels.WideLevels
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclicStepsUnramified
 open ArtinSoluble ArtinSoluble.C ArtinSoluble.C.Lev Module

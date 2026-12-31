@@ -7,8 +7,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelberg.Defs
 import Functoriality.SmallRank.LFunctions.RankinSelberg.EqualRankStatements
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.Sph
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalHarmonicAnalysis.GelfandKazhdan
@@ -69,8 +67,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EisensteinWhittakerGL2
 open AutomorphicRepresentationsGL RankinSelbergTheory.GlobalIntegralRelations
@@ -200,8 +196,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EisensteinWhittakerGL2
 open AutomorphicRepresentationsGL RankinSelbergTheory.GlobalIntegralRelations
@@ -263,8 +257,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EisensteinWhittakerGL2
 open AutomorphicRepresentationsGL
@@ -332,8 +324,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EisensteinWhittakerGL2
 open AutomorphicRepresentationsGL RankinSelbergTheory.GlobalIntegralRelations
@@ -411,8 +401,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EisensteinWhittakerGL2
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc
@@ -527,8 +515,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnramifiedPrincipalSeriesFamily
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc RankinSelbergTheory.EisensteinWhittakerGL2
@@ -570,8 +556,6 @@ end
 section
 open NumberField Matrix Filter Topology Set
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EisensteinWhittakerGL2
 open AutomorphicRepresentationsGL
@@ -650,8 +634,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.UnramifiedPrincipalSeriesFamily
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc RankinSelbergTheory.EisensteinWhittakerGL2
@@ -706,8 +688,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EisensteinWhittakerGL2
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc RankinSelbergTheory.UnramifiedPrincipalSeriesFamily
@@ -823,8 +803,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EisensteinWhittakerGL2
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc RankinSelbergTheory.UnramifiedPrincipalSeriesFamily
@@ -888,8 +866,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EisensteinWhittakerGL2
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc RankinSelbergTheory.UnramifiedPrincipalSeriesFamily
@@ -1012,8 +988,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EisensteinWhittakerGL2
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc RankinSelbergTheory.UnramifiedPrincipalSeriesFamily RankinSelbergTheory.GlobalIntegralRelations

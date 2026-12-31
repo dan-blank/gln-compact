@@ -1,5 +1,4 @@
 import ZilberPink.Shimura.Analysis.Statements
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.CanonicalModels
 open Matrix Complex Filter Topology

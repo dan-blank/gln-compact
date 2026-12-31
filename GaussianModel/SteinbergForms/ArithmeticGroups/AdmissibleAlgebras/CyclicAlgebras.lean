@@ -5,7 +5,6 @@ import Mathlib.Algebra.Central.Basic
 noncomputable section
 namespace SteinbergForms.Hasse
 open Module TensorProduct Finset Function
-set_option linter.unusedSectionVars false
 
 variable {F K A A' : Type} [Field F] [Field K] [Algebra F K] [FiniteDimensional F K] [Ring A] [Algebra F A] [Ring A'] [Algebra F A']
 

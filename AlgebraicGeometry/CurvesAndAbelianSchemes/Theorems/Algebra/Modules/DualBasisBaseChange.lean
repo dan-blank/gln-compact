@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq
 
-set_option autoImplicit false
 
 universe u v w w'
 
@@ -36,10 +34,8 @@ theorem solution
       simp only [map_add, add_smul, Finset.sum_add_distrib]
 end S_IsBaseChange_exists_dual_comp_eq_algebraMap_and_sum_smul_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w w'
 

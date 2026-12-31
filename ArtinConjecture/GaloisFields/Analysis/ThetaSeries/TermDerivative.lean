@@ -1,9 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.ZetaCocycle.ThetaSeries
 import ArtinConjecture.GaloisFields.Analysis.ThetaSeries.CauchyEstimate
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.deprecated false
 open NumberField Matrix MeasureTheory Complex ArtinSoluble.Z.K Filter Topology
 open scoped Classical ContDiff ComplexOrder
 noncomputable section

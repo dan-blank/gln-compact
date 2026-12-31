@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Lift.Constants.Comm
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.RankDescent.AlmostIsomorphicModules
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Robustness.Compare
 

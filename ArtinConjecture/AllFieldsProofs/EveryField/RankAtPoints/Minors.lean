@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.MainConjecture.PositionDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 open scoped Matrix
 noncomputable section

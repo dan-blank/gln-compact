@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.ArchimedeanComponent.UnitaryStru
 import Functoriality.SmallRank.AutomorphicForms.CuspidalSpectrum.Lemmas
 open scoped Topology InnerProductSpace ENNReal
 open MeasureTheory Filter ContinuousLinearMap
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CuspidalSubspaceClosure
 open LocalHarmonicAnalysis SymplecticTransfer EisensteinContinuation.N SimpleTraceFormula

@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.Mixed.ModificationInjective
 import Results.Clauses.EtaleCohomology.Mixed.Excision
 import Functoriality.SmallRank.EtaleCohomology.PoincareDuality.OffDiagonal
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Local.CuspsStatement
 import AnabelianGeometry.ReciprocityLaw.Local.GeometricField
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Local.Ascent

@@ -162,7 +162,6 @@ def AdelicN.nd (hW : W.Nonempty) (hg : Generates C W)
 
 end TameTaylorWilesSystems.SupercuspidalCongruence
 end
-section
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 open Module
@@ -211,8 +210,6 @@ theorem common_eig (S : Set (End ℂ V)) (hS : ∀ f ∈ S, ∀ g ∈ S, f * g =
 end
 
 end TameTaylorWilesSystems.SupercuspidalCongruence
-end
-section
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 open Module Polynomial
@@ -271,8 +268,6 @@ theorem nil_of_eig (Z : A) (hZ : ∀ χ : A →ₐ[O] ℂ, IsEigensystem M χ �
 end
 
 end TameTaylorWilesSystems.SupercuspidalCongruence
-end
-section
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 open Module Polynomial
@@ -348,8 +343,6 @@ theorem eig_surj (hint : ∀ x : A, IsIntegral ℤ x) (hred : ∀ x : A, IsNilpo
   exact hφZ (by rw [hred Z ⟨k, this⟩, map_zero])
 
 end TameTaylorWilesSystems.SupercuspidalCongruence
-end
-section
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 open CellEstimates.HeckeCongruences Finset Module
@@ -407,8 +400,6 @@ theorem eval_MC (X) (f : forms Γ K (thC θ)) :
   rfl
 
 end TameTaylorWilesSystems.SupercuspidalCongruence
-end
-section
 
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 open CellEstimates.HeckeCongruences Finset Module
@@ -466,14 +457,12 @@ theorem eig_forms (Ts : Set (Module.End O (forms Γ K θ))) (hcomm : ∀ X ∈ T
   exact ⟨f, f0, hf⟩
 
 end TameTaylorWilesSystems.SupercuspidalCongruence
-end
 section
 
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup
 open CellEstimates.HeckeCongruences (forms Place IsHecke)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -532,7 +521,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup
 open CellEstimates.HeckeCongruences (forms Place IsHecke)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -633,7 +621,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -688,7 +675,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -763,7 +749,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -838,7 +823,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -902,7 +886,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -1031,7 +1014,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -1085,7 +1067,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup
 open AutomorphicRepresentationsGL (Cusp)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 structure Ctx (m : ℕ) (K : Fld) [NumberField K] [IsCMField K] (T : Finset (Ideal Zb)) (t : Ideal Zb → ℕ)
@@ -1151,7 +1132,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocal
 open AutomorphicRepresentationsGL (Cusp)
 open CellEstimates.HeckeCongruences (forms Place IsHecke StabTriv DoubleCosetSpace₂)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {m : ℕ} {K : Fld} [NumberField K] [IsCMField K] {T : Finset (Ideal Zb)} {t : Ideal Zb → ℕ}
@@ -1190,7 +1170,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocal
 open AutomorphicRepresentationsGL (Cusp)
 open CellEstimates.HeckeCongruences (forms Place IsHecke StabTriv DoubleCosetSpace₂ mat)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {m : ℕ} {K : Fld} [NumberField K] [IsCMField K] {T : Finset (Ideal Zb)} {t : Ideal Zb → ℕ}
@@ -1235,7 +1214,6 @@ open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocal
 open AutomorphicRepresentationsGL (Cusp)
 open CellEstimates.HeckeCongruences (forms Place IsHecke StabTriv DoubleCosetSpace₂ mat)
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {m : ℕ} {K : Fld} [NumberField K] [IsCMField K] {T : Finset (Ideal Zb)} {t : Ideal Zb → ℕ}
@@ -1307,7 +1285,6 @@ section
 open scoped NumberField TensorProduct Matrix Topology Classical Pointwise
 open IsDedekindDomain NumberField AutomorphyLiftingStatement CharactersWithLocalConditions DefiniteUnitaryGroup
 
-set_option linter.unusedSectionVars false
 namespace TameTaylorWilesSystems.SupercuspidalCongruence
 
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]

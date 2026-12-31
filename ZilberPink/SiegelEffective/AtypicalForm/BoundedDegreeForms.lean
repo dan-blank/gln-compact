@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.ThetaEquations.PolynomialGrowth
 import ZilberPink.SiegelEffective.OptimalSubvarieties.FieldDegrees
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.X
 open MvPolynomial

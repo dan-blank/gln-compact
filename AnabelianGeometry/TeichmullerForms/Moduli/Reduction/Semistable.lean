@@ -1,8 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Logarithmic
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Discs
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.StableReduction

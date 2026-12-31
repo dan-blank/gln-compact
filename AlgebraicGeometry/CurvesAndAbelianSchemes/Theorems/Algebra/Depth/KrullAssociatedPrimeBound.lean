@@ -1,7 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.PatchingSystem
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes
 
 open IsLocalRing RingTheory
@@ -1161,7 +1160,6 @@ theorem solution
   DepthRegularRingsAndInertia.Module.depth_le_ringKrullDim_quotient_of_mem_associatedPrimes M hp
 end S_Module_depth_le_ringKrullDim_quotient_of_mem_associatedPrimes
 end FermatProofs
-end
 section
 
 open IsLocalRing RingTheory

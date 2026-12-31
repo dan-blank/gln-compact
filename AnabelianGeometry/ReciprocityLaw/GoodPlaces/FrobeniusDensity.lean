@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Density
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Chebotarev
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.GoodPlaces

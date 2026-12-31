@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Rank.Classes
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Rank.Coordinates
 
-set_option autoImplicit false
 
 open Submodule PadicInt
 

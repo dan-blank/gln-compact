@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.WeightBound.GammaUpperBound
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex Filter Topology Set
 open scoped ComplexConjugate
 noncomputable section

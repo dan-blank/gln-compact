@@ -6,7 +6,6 @@ section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphyLiftingStatement (Ql Ol)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology.RamificationPadicEstimate
 variable {F : Type} [Field F] [NumberField F]
@@ -96,8 +95,6 @@ theorem exists_integral_congr_of_norm_sub_le (p : ℕ) [hp : Fact p.Prime] (z : 
 end AutomorphicCohomology.RamificationPadicEstimate
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace QuotientByGenerators
@@ -139,9 +136,6 @@ theorem quo_of_mem {R : Type} [CommRing R] {x : MonoidAlgebra R 𝒢} (hx : x �
 end QuotientByGenerators
 end AutomorphicCohomology
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace QuotientSectionReflection
@@ -189,5 +183,4 @@ theorem refl (Λ Λ' : Type) [CommRing Λ] [CommRing Λ'] [CharZero Λ'] {w : Mo
   exact MonoidAlgebra.map_zero _
 end QuotientSectionReflection
 end AutomorphicCohomology
-end
 end

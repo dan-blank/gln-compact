@@ -1,7 +1,6 @@
 import Mathlib
 import ArtinConjecture.AllFieldsProofs.LFunctions.EulerProductFactorisation.CharacterProductStatement
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 
 noncomputable section
 open scoped Classical

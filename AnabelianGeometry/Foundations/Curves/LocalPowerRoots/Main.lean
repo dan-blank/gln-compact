@@ -54,7 +54,6 @@ theorem finite_liesOverGaussPoint (hM0 : M0) (hF : IsFunField Ω F) (x : F) : {V
 
 end
 
-section
 
 theorem modelExistence_of_picTorsionFinite (hDm : GaussModelUnitStatement) (hM0 : M0) (hM2 : M2) (hM5 : M5) (hFin : PadicSections.V.PicTorsionFiniteCharZeroOrAlgOverFinite) : ModelExistenceStatement := by
   intro l _ Ω κ F _ _ _ _ b hF
@@ -105,5 +104,4 @@ theorem modelExistence_of_picTorsionFinite (hDm : GaussModelUnitStatement) (hM0 
   · rw [mul_pow_div_mul_pow_cancel hx0]; exact h1 w' hw'
   · rw [mul_pow_div_mul_pow_cancel hx0]; exact h2 Q hQ
 
-end
 end PadicSections.G.LocalCurveModels

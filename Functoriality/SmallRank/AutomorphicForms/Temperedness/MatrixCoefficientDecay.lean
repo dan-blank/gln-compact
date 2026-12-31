@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.JacquetExponents.ContractingOperator
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg.CoefficientDecayFromExponents
@@ -131,7 +130,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg.CoefficientDecayFromExponents.MatrixCoefficientDecay
@@ -233,7 +231,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Topology
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg.CoefficientDecayFromExponents.MatrixCoefficientDecay
@@ -323,7 +320,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Topology
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace RamanujanSelberg.CoefficientDecayFromExponents
@@ -375,8 +371,6 @@ theorem vol : Vol := fun K _ _ n v => by
 end RamanujanSelberg.CoefficientDecayFromExponents
 end
 end
-section
 namespace RamanujanSelberg
 theorem l2F : L2F := CoefficientDecayFromExponents.asm CoefficientDecayFromExponents.cov CoefficientDecayFromExponents.vol (CoefficientDecayFromExponents.dec CoefficientDecayFromExponents.spec)
 end RamanujanSelberg
-end

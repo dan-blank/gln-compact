@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.CuspidalPoints.SatakeParameters
 import ArtinConjecture.GaloisFields.Families.CuspidalPoints.SemilinearEigenclasses
 import ArtinConjecture.GaloisFields.RepresentationTheory.Burnside.Main
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix NumberField Filter
 open scoped Classical TensorProduct

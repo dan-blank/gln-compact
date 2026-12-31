@@ -859,13 +859,11 @@ theorem baseChangeAlong_of_smooth [IsQuasiCompactSeparated X] [IsQuasiCompactSep
 end EtaleCohomologyTheory
 end
 end
-section
 namespace EtaleCohomologyTheory
 alias existsUnique_map_shriek := existsUnique_map_shriekPushforward
 alias IsAffineLineOver.isPush' := homotopyInvariance_isPush_affineLine
 alias smooth_base_change := baseChangeAlong_of_smooth
 end EtaleCohomologyTheory
-end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
@@ -1476,13 +1474,11 @@ theorem indep_main [IsSeparated f] (he : e.IsExt0) {V V' : SmallScheme₂} {v : 
 end EtaleCohomologyTheory
 end
 end
-section
 namespace EtaleCohomologyTheory
 alias exists_ptCl := ind_exists_ptCl
 alias exists_chart_at := ind_exists_chart_at
 alias IsPtCl.indep := indep_main
 end EtaleCohomologyTheory
-end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
@@ -2089,9 +2085,7 @@ theorem exists_perfOn_norm_of_isChart [IsProper f] (hf : UniversalPushforwardBas
 end EtaleCohomologyTheory
 end
 end
-section
 namespace EtaleCohomologyTheory
 alias exists_poincareDuality_of_isChart := exists_perfOn_norm_of_isChart
 alias cohomologicalDimension_le_of_trdeg := cohomology_vanishing_of_trdeg_le
 end EtaleCohomologyTheory
-end

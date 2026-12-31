@@ -1,8 +1,6 @@
 import Functoriality.Statements.NumberFields.Places.FrobeniusElements
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TransferCuspidality.ClassFunctionFamilies
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]

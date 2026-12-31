@@ -4,7 +4,6 @@ import ZilberPink.Shimura.SiegelSpace.StableLatticeDenominators
 import ZilberPink.Siegel.WeaklySpecial.ComplexStructure
 import ZilberPink.Siegel.WeaklySpecial.SymplecticAction
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds.P.ZarhinTrick₂
 open Matrix ShimuraZilberPink.PS

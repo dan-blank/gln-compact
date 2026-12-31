@@ -40,7 +40,6 @@ theorem reduced (hInv : T.FreeCoefficientInvariantsAreNorms) {A R 𝕋 ι W K Δ
 end ChangeOfWeight.DimensionShifting₂
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight.DimensionShifting₂
@@ -110,7 +109,6 @@ theorem pow_smul_quot_range_eq_zero {X Y : FiniteCoefficientModule A K} (f : Fin
   exact ⟨x'', Subtype.ext hx''⟩
 
 end ChangeOfWeight.DimensionShifting₂
-end
 end
 section
 
@@ -198,7 +196,6 @@ theorem chain (hEex : T.Eex) (hInv : T.FreeCoefficientInvariantsAreNorms) {A R �
 end ChangeOfWeight.DimensionShifting₂
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -235,8 +232,6 @@ theorem dexHolds : T.Dex := by
 
 end ChangeOfWeight
 end
-end
-section
 
 namespace ChangeOfWeight.CommutingOperatorCoinvariants
 
@@ -307,8 +302,6 @@ theorem elim_iff (δ P : ι → R) (m : ℕ) (hu : ∀ i (v : V), (1 + P i) ^ (m
 
 end
 end ChangeOfWeight.CommutingOperatorCoinvariants
-end
-section
 
 namespace ChangeOfWeight.CommutingOperatorCoinvariants
 
@@ -385,8 +378,6 @@ theorem mul_one_add_pow_pow_smul_eq_self {P : ι → R} {m : ℕ} (hδ : ∀ i, 
 
 end
 end ChangeOfWeight.CommutingOperatorCoinvariants
-end
-section
 
 namespace ChangeOfWeight.CommutingOperatorCoinvariants
 
@@ -423,7 +414,6 @@ theorem all_good [NeZero M] {h : ℕ} {η : Fin h → A} {c : ι → Fin h → R
 
 end
 end ChangeOfWeight.CommutingOperatorCoinvariants
-end
 section
 
 open NormFunctor (diamondEliminationIdeal)

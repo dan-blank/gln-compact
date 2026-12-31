@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_ValuationSubring_henselianLocalRing_of_isAlgClosed
 
-set_option autoImplicit false
 
 open IsLocalRing Polynomial
 
@@ -125,8 +123,5 @@ theorem solution {L : Type*} [Field L] [IsAlgClosed L] (A : ValuationSubring L) 
   ValuationSubring.HenselianOfAlgClosed.henselianLocalRing A
 end S_ValuationSubring_henselianLocalRing_of_isAlgClosed
 end FermatProofs
-end
-section
 
 theorem ValuationSubring.henselianLocalRing_of_isAlgClosed {L : Type*} [Field L] [IsAlgClosed L] (A : ValuationSubring L) : HenselianLocalRing A := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_henselianLocalRing_of_isAlgClosed.solution
-end

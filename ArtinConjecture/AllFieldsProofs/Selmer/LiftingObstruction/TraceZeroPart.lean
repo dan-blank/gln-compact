@@ -8,7 +8,6 @@ import ArtinConjecture.AllFieldsProofs.Selmer.LiftingObstruction.DualSelmerLayer
 import ArtinConjecture.AllFieldsProofs.Selmer.LiftingObstruction.FiniteLayers
 import ArtinConjecture.AllFieldsProofs.Selmer.LiftingObstruction.TameChartCoefficients
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.SquareZeroLiftDefects
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.EventuallyVersal

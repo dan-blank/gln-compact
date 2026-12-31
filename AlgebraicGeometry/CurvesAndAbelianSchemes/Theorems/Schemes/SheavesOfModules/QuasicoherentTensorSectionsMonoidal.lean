@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensorBasic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.OfModules
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.QuasicoherentTensorSections
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_lift_tensorSectionsBilin_of_isQuasicoherent_monoidalV2
 
-set_option autoImplicit false
 
 universe u
 
@@ -90,4 +88,3 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.bijective_lift_tensorSectionsBil
   QuasicoherentTensorSections.theta_bijective L M π hL hM U
 end S_AlgebraicGeometry_Scheme_Modules_bijective_lift_tensorSectionsBilin_of_isQuasicoherent_monoidalV2
 end FermatProofs
-end

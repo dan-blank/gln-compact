@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Contraction.TestVanishing
 import GaussianModel.Varieties.Contraction.Seminorms
 
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.SmoothRepresentations.SchurLemmaHeise
 import Functoriality.SmallRank.HarmonicAnalysis.WeilRepresentation.GroupChunk
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
 open scoped ENNReal NNReal ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.PoissonWeilSplitting
 open SymplecticTransfer AdelicSymplecticBasics LocalHarmonicAnalysis.Red LocalHarmonicAnalysis.Four WhittakerFunctionals SymplecticTransfer.AdelicThetaCover

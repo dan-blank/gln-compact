@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.AlgebraicSemisimplicity
 import Functoriality.SmallRank.GaloisRepresentations.HarrisTrick.ChebotarevElement
 import Functoriality.SmallRank.TraceFormula.UnitaryComparison.HighestWeightVectors
 
-set_option autoImplicit false
 
 open Matrix
 

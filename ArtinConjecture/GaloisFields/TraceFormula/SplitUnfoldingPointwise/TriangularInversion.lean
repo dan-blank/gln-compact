@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SplitOrbitalIntegrals.PointwiseUnfolding
 import ArtinConjecture.GaloisFields.LFunctions.LocalFunctionalEquation.ZetaIntegral
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open MeasureTheory Matrix
 open scoped Classical

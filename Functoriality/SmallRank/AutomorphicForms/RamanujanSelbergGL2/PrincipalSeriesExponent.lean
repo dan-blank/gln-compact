@@ -21,7 +21,6 @@ import Functoriality.SmallRank.PadicGroups.TemperedGL2.Main
 import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.HeckeCosets
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -122,7 +121,6 @@ end
 section
 open NumberField Matrix Complex
 open NumberField.InfinitePlace.Completion
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -312,7 +310,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace GT
 open AutomorphicRepresentationsGL hiding IsCusp
@@ -361,11 +358,9 @@ theorem equiv0 (smf : TotallyRealFunctoriality.SmallExponentRigidity) (sch : Sup
 end GT
 end
 end
-section
 namespace GT
 theorem equiv (k : CharactersWithLocalConditions.Fld) [NumberField k] :
     (RamanujanAll k ∧ SelbergReal k ∧ SelbergComplex k) ↔ ∀ π : AutomorphicRepresentationsGL.UC k, π.1.1 = 2 → TotallyRealAndCMFunctoriality.Tempered π :=
   have h := AutomorphicTensorProduct.hasCoh AutomorphicTensorProduct.etCoh
   equiv0 (smfCoh h) (schCoh h) bdd smT (AutomorphicTensorProduct.TensorProductFromCohomology.tensorProduct_hypotheses_of h) k
 end GT
-end

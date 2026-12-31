@@ -7,7 +7,6 @@ section
 
 open scoped Topology Classical ComplexConjugate InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.Spec
 variable {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
@@ -141,7 +140,6 @@ section
 
 open scoped Topology Classical ComplexConjugate InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.Spec
 variable {H : Type} [Group H] [TopologicalSpace H] (π : LocalHarmonicAnalysis.UnitaryContinuousRep H)
@@ -335,7 +333,6 @@ section
 
 open scoped Topology Classical ComplexConjugate InnerProductSpace
 open MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.Spec
 open SymplecticTransfer LocalHarmonicAnalysis EisensteinContinuation.N
@@ -404,7 +401,6 @@ end
 section
 
 open scoped Topology Classical ComplexConjugate InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.Vec
 open Spec
@@ -478,7 +474,6 @@ section
 
 open scoped Topology Classical ComplexConjugate InnerProductSpace
 open Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.CommonComponents
 open SymplecticTransfer LocalHarmonicAnalysis Spec
@@ -510,7 +505,6 @@ section
 
 open scoped Topology Classical ComplexConjugate InnerProductSpace
 open Filter MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceComparison.CommonComponents
 open SymplecticTransfer LocalHarmonicAnalysis Spec

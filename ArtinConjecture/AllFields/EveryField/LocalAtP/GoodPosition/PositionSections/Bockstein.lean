@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.Crystalline
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Galois
 open scoped Matrix TensorProduct
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.LocalAtP.Kinds
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Blk ArtinSoluble.L.Blk.Sen
 variable {p : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {C R S ν n n' : Type}

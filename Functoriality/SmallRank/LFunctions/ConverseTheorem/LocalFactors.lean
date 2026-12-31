@@ -4,8 +4,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.HeckeEigenvalueBound
 import Functoriality.SmallRank.LFunctions.RankinSelberg.DensityTheorem
 open NumberField Filter Topology Complex Matrix Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.Eu

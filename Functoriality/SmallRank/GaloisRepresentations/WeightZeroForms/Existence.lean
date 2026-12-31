@@ -15,8 +15,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing NumberField MvPolynomial PolarisedDeformation PolarisedDeformation.th1
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace DerivedPatching.GaloisRepresentationBaseField
 variable {l : ℕ} [Fact l.Prime] {E : Cf l} {F : Fld} [NumberField F]
@@ -161,8 +159,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing NumberField MvPolynomial PolarisedDeformation PolarisedDeformation.th1
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace DerivedPatching
 

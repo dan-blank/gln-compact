@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.ClassFieldTheory.ConjugateFrobenius.RamifiedPlaces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped NumberField Pointwise
 open IsDedekindDomain
 noncomputable section

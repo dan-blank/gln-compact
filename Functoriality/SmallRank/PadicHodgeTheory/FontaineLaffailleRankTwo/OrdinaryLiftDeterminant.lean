@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.PadicHodgeTheory.FontaineLaffailleRankTwo.OrdinaryRepresentations
 section
 open Matrix PadicHodge IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement TameTaylorWilesSystems Filter Topology
-set_option linter.unusedSimpArgs false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace TotallyRealModularity.FontaineLaffaille.o
 variable {l : ℕ} [Fact l.Prime]
@@ -204,11 +202,9 @@ theorem loc2 (hl : 10 < l) {F : Fld} {P : Ideal Zb} (i : ZMod l →+* kl l)
 end TotallyRealModularity.FontaineLaffaille.o
 end
 end
-section
 namespace TotallyRealModularity.FontaineLaffaille
 theorem rk2 (p : ℕ) [Fact p.Prime] : NonsplitCrystallineExtension p := o.nonsplitCrystallineExtension_holds p
 
 theorem ordOf : OrdOf := fun hyp => ⟨o.ordBox hyp, 10, fun _ _ _ _ i _ hl fdF hPm hlP hd hz hdet ho =>
   ⟨o.exists_crystalline_lift_of_ordinaryDistinguished hyp hl i fdF hPm hlP hd hz hdet ho, fun _ hσ hb _ hg => o.loc2 hl i fdF hPm hlP hd hdet hσ hb hg⟩⟩
 end TotallyRealModularity.FontaineLaffaille
-end

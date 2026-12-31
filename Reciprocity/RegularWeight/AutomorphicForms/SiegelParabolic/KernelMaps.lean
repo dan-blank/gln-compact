@@ -38,7 +38,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 open KernelInducedMap LaurentIntertwiner InducedMapEquivariance InducedMapNaturality in
@@ -80,8 +79,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace GLExtensionIndexMap
@@ -153,8 +150,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace ScalarExtensionOfLevelInput
@@ -230,7 +225,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq)
 open IwahoriModel (Rank)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 theorem zScal_of (hH : T.PackageOfSlowGrowth) (hC : T.CEx) (hPk : T.PackageExists) (hQ : T.AuxiliaryLevelDataExists) (hLev : T.LevelChange) (hKer : T.KerMap) (hBC : T.BaseCh)
@@ -264,7 +258,6 @@ open ChangeOfWeight Filter IsLocalRing
 open LocalLiftingRing (Cf OE)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UniformizerPowerCancellation
@@ -352,7 +345,6 @@ open ChangeOfWeight CategoryTheory MvPolynomial
 open Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace IntertwinedOperatorRenaming
@@ -516,7 +508,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS)
 open Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace IdentityKernelOperator
@@ -640,7 +631,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdeli
 open NormFunctor (LvJ levelAwayFromPrime opS)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 open Classicality
@@ -754,7 +744,6 @@ open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdeli
 open NormFunctor (LvJ levelAwayFromPrime opS IwahoriPowerSubgroupPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 open Classicality
@@ -855,7 +844,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IwahoriPowerSubgroupPi)
 open Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality
 namespace KernelMaps
@@ -992,7 +980,6 @@ end IntegralDuality
 
 end
 end
-section
 
 namespace Classicality
 namespace SiegelCochainTowers
@@ -1006,4 +993,3 @@ theorem zInBig : T.ZInBig := CoefficientFieldEnlargement.zInBig
   zRoots_holds IndexMapTransitivity.zRelTr
 end SiegelCochainTowers
 end Classicality
-end

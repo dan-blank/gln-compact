@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.FlatTropicalDista
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.GoodReductionProperties
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Functoriality
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two
 open Matrix Family Reduction.Rosati Real

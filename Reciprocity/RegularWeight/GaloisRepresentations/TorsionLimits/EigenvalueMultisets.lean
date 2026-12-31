@@ -10,7 +10,6 @@ open NumberField CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace EigenvalueMultisetRestriction
@@ -81,7 +80,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Classical
 open AdelicSymplecticBasics (Pl)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralValueRayProducts
@@ -159,7 +157,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ResidualCentralCharacterKey
@@ -245,7 +242,6 @@ open NumberField CharactersWithLocalConditions
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 
@@ -305,7 +301,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UltralimitBoundDefs
@@ -366,7 +361,6 @@ section
 open Filter
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PolynomialClosenessVanishing
@@ -482,7 +476,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 open scoped Matrix Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace StableSubspaceGramExpansion
@@ -546,7 +539,6 @@ section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 open scoped Matrix Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IntegerRingSpanFinite

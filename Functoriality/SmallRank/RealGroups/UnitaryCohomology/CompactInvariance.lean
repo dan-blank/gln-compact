@@ -9,9 +9,6 @@ section
 open Matrix Filter Topology
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryBaseChange.UCs
 open UnitaryBaseChange.SmoothVectorEstimates
@@ -81,18 +78,14 @@ theorem csInf' (n : ℕ) (δ : Type) [Fintype δ] [DecidableEq δ] (w : (complex
 end UnitaryBaseChange.UCs
 end
 end
-section
 noncomputable section
 namespace UnitaryBaseChange.Wt
 theorem csInf : CsInf := fun n δ _ _ w π dW hw x h => UnitaryBaseChange.UCs.csInf' n δ w π dW hw x h
 end UnitaryBaseChange.Wt
 end
-end
 section
 open Matrix Complex Module Filter Topology
 open scoped ComplexConjugate Kronecker ContDiff Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.Wt
 open AutomorphicRepresentationsGL.Loc UnitaryBaseChange.Sy LocalHarmonicAnalysis.NumberFieldFlath
@@ -153,8 +146,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology Module
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open UnitaryBaseChange.Wt

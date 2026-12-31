@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LieTheory.WignerLemma.Statement
 import Functoriality.SmallRank.RealGroups.GelfandInvariants.ActionOnCochains
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.GelfandInvariantAction₂
 open UnitaryBaseChange UnitaryBaseChange.ChevalleyEilenbergAlgebra
@@ -78,8 +76,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.GelfandInvariantAction₂
 open UnitaryBaseChange UnitaryBaseChange.ChevalleyEilenbergAlgebra
@@ -169,8 +165,6 @@ end
 section
 open Matrix Filter Topology Function
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.GelfandInvariantAction₂
 open UnitaryBaseChange UnitaryBaseChange.ChevalleyEilenbergAlgebra
@@ -295,8 +289,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology Function Set
 open scoped Kronecker Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.GelfandInvariantAction₂
 open UnitaryBaseChange UnitaryBaseChange.ChevalleyEilenbergAlgebra LocalHarmonicAnalysis

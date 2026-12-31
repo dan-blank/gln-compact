@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.MirabolicUnfold
 import Functoriality.SmallRank.LFunctions.EulerProducts.ProductHaarMeasure
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical ENNReal ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 400000
 noncomputable section
 namespace UnitaryConverseTheorem.UnfoldingMajorants

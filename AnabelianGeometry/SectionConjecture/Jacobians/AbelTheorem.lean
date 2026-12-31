@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Jacobians.AbelTheoremDivisors
 import AnabelianGeometry.SectionConjecture.Jacobians.NoRationalCurves
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

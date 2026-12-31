@@ -22,7 +22,6 @@ import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.CompactLanglandsG
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.HilbertNinetyIdeleClasses
 import Results.Clauses.GaloisRepresentations.SatoTateGroups.AlgebraicSubgroup
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Name
 

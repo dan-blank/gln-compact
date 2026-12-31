@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.CrystallineComparison.Theta
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Fontaine.Frames
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Periods.Points
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Comparison

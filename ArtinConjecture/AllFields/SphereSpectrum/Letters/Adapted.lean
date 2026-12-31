@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.SphereSpectrum.Letters.LeadingCoefficient
 import ArtinConjecture.AllFields.PatchedComplexes.Measures.LinearForms
 import ArtinConjecture.AllFields.PatchedComplexes.Points.InitialPointDefs
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.SphereSpectrum.LeadingCoefficient₂
 open ArtinSoluble Fld CyclicPatchedModules Iwasawa IsLocalRing
 variable {p N : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {S : F.Lev} {O κ G Γ : Type} [CommRing O] [IsCoef p O] [Field κ] [CharP κ p]

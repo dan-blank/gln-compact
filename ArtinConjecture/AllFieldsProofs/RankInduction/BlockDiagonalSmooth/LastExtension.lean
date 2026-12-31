@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.BlockDiagonalSmooth.ExtensionPoints
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace ArtinAllFieldsProofs.BlockDiagonalPoints

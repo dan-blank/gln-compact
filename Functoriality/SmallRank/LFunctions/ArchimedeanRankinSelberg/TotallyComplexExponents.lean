@@ -6,8 +6,6 @@ import Functoriality.SmallRank.RealGroups.ArchimedeanTemperedness.TateFactorOrde
 section
 open NumberField Matrix Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ComplexArchimedeanExponents
 open AutomorphicRepresentationsGL hiding WBC ev
@@ -54,8 +52,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.ComplexArchimedeanExponents
 open AutomorphicRepresentationsGL hiding ev WBC

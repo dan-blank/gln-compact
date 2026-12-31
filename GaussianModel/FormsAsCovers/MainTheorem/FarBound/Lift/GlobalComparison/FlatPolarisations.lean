@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Lift.RegularityBound
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Far.Lift.Same
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes RamanujanBound.Slicing FormsAsCovers.Language Transport GenericFibreTheory.Rational ZeroObject

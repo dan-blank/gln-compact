@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.ArchimedeanFibreIntegral.TopPairing
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.KernelIntegralOmega

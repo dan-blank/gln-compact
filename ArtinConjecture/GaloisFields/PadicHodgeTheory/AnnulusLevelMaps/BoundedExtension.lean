@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.FrobeniusMaxToCrystalline
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Ideal PadicHodge
 namespace ArtinGaloisProofs.lvl178
 noncomputable section

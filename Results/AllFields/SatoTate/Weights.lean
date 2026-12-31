@@ -1,7 +1,6 @@
 import Results.AllFields.BlockLifts.Main
 import Results.Clauses.LFunctions.Growth.ExponentsAndPoles
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

@@ -12,7 +12,6 @@ import Results.AllFields.WeilFormLifts.Function
 import Results.AllFields.WeilFormLifts.GaloisSide
 import Results.AllFields.WeilFormLifts.Global
 
-set_option autoImplicit false
 
 namespace SectionsAndComplements.Close.Gr
 

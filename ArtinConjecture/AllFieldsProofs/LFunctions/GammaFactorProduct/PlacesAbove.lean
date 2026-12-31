@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.GammaFactorProduct.PlacesAbove
 import ArtinConjecture.AllFieldsProofs.ClassFieldTheory.IdeleNorms.LevelAbove
 import ArtinConjecture.AllFieldsProofs.Lattices.SelfDualVolume.CompletionEmbeddings
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain
 open ArtinSoluble.Z.K (Induces)

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.AuxiliaryOperators.InvolutionDiagonal
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

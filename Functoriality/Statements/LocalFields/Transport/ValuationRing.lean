@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.LocalField
 open Filter Topology IsDedekindDomain ValuativeRel
 open scoped WithZero
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalFieldTransport
 namespace FieldIsoValuationRing

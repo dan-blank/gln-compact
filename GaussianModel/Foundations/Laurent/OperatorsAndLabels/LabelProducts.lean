@@ -150,7 +150,6 @@ instance instOne : One (Label R G) := ⟨const R 1⟩
 instance instMul : Mul (Label R G) := ⟨fun a b => (a.pair b).map fun p => p.1 * p.2⟩
 instance instInv : Inv (Label R G) := ⟨fun a => a.map (·⁻¹)⟩
 
-set_option linter.unusedSectionVars false
 variable {a b c d : Label R G} (φ : R →ₒ R')
 
 theorem one_def : (1 : Label R G) = const R 1 := rfl

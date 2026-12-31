@@ -4,7 +4,6 @@ open scoped Topology Classical InnerProductSpace
 open LocalHarmonicAnalysis SimpleTraceFormula SymplecticTransfer
 open UnitaryBaseChange.FlathDecompositionLemmas
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsLemmas.JO3_d11_ClassExp2
 

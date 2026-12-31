@@ -2,8 +2,6 @@ import Functoriality.Statements.Statements.AdmissibleFields.UnramifiedLines
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped TensorProduct Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.DualSubquotientProduct
@@ -112,8 +110,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory Polynomial
 open scoped Pointwise NNReal ENNReal TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField.DualSubquotientProduct
@@ -183,8 +179,6 @@ theorem up_u : AdmissibleField.UnramifiedLineDominance.UpU := by
 end AdmissibleField.DualSubquotientProduct
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleField
 theorem dualOfSubquotient_holds : AdmissibleField.UnramifiedLineDominance.DualOfSubquotient := by
@@ -194,5 +188,4 @@ theorem dualOfSubquotient_holds : AdmissibleField.UnramifiedLineDominance.DualOf
   exact ⟨n, ρ', β, π', g', (LocalHarmonicAnalysis.GeometricLemma.dl_cl_eq_cl_of_isDual g g' e).symm, d', q'⟩
 theorem upU : AdmissibleField.UnramifiedLineDominance.UpU := DualSubquotientProduct.up_u
 end AdmissibleField
-end
 end

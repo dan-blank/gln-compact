@@ -10,8 +10,6 @@ open ArtinSoluble.X.Katz ArtinSoluble.X.Katz.MatrixCoordinates₂
 open ArtinSoluble.C.Zeta.Flip.ThetaClass (HaarVolumes.ab HaarVolumes.ball HaarVolumes.dif)
 open scoped Classical
 namespace ArtinAllFieldsLemmas.SelfDualVolumeWittUnit
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 variable {K : Type} [Field K] [NumberField K] (V : Finset (RamanujanSelberg.Pl K))
 
 def scal : ArtinGalois.Z.FiniteAdeles₈ K →+ SquareMatrix₂ 1 (ArtinGalois.Z.FiniteAdeles₈ K) := .mk' (fun a => .of fun _ _ => a) fun _ _ => rfl

@@ -1,7 +1,6 @@
 import Results.AllFields.LHomomorphisms.ExamplesStatement
 import Results.AllFields.LGroups.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex Kronecker

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Operators.StandardFlagCohomology.ClosedSupportChains
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Filter Topology
 namespace ArtinAllFields.EF.Op.StandardFlagCohomology

@@ -11,8 +11,6 @@ open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex ixE cP Split LocalOdd
 open AutomorphicComparison (Rp GLv)
 open UnitaryTraceComparison (dc)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.MultiplicityBound
 open UnitaryBaseChange UnitaryBaseChange.UnitaryDescentAscent UnitaryBaseChange.AdelicMatching UnitaryBaseChange.InertHeckeOperators

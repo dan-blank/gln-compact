@@ -7,7 +7,6 @@ import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 import ArtinConjecture.AllFieldsProofs.BaseChange.FibreTangentSpace.Derivatives
 import ArtinConjecture.AllFieldsProofs.BaseChange.FibreTangentSpace.Components
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFieldsProofs.TowerLinkDeterminant
 open ArtinSoluble Iwasawa ArtinAllFields ArtinAllFields.Fld ArtinAllFields.BaseChange₃ IsLocalRing
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {F F' : Fld E} {S : F.Lev} {ψ ξ : F.G → ℤ_[p]} {𝔭 : Ideal S.Λ} [𝔭.IsPrime]

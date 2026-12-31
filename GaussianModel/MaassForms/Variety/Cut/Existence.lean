@@ -6,7 +6,6 @@ namespace Maass.Varieties
 open GaussianFoundations GaussianFoundations.Galois Filter Topology Finset Real
 open scoped Nat
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] {ι : Type} [Fintype ι] {𝓕 : Varieties Ω ι}
   {X V C T : ∀ n, Sys (Ω n)} {j : I → ℕ} {a b : ι → ℝ} {κ : I → ℝ} {τ σ ε Λ Λ' : ℝ}

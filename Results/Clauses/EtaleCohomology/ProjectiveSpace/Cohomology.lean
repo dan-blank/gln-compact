@@ -1,7 +1,6 @@
 import Results.Clauses.EtaleCohomology.ProjectiveSpace.StandardHyperplane
 import Results.Clauses.EtaleCohomology.ProjectiveSpace.AcyclicComplement
 
-set_option autoImplicit false
 
 noncomputable section
 

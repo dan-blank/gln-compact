@@ -149,7 +149,6 @@ end DeRhamReciprocity.F
 
 end
 end
-section
 
 namespace DeRhamReciprocity.F.WeightSeparationBound
 
@@ -218,7 +217,6 @@ theorem pin (a b c : ℤ) (d : ℕ) (S : Multiset ℤ) (hd : (d : ℤ) + 1 = |b 
       subst x y; rfl
 
 end DeRhamReciprocity.F.WeightSeparationBound
-end
 section
 
 open scoped Matrix Pointwise Classical

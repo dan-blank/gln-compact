@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Reduction
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Weight.Steinitz
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Count.Relations

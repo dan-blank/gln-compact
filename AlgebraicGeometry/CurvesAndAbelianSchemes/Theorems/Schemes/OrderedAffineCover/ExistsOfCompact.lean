@@ -1,10 +1,8 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_OrderedAffineCover_nonempty_of_compactSpace
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory TopologicalSpace
 
@@ -27,7 +25,6 @@ theorem solution (V : Scheme.{u}) [CompactSpace V] : Nonempty V.OrderedAffineCov
   exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨W, hWS⟩, hxW⟩
 end S_AlgebraicGeometry_Scheme_OrderedAffineCover_nonempty_of_compactSpace
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry

@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Adeles.UnitaryGroup.Rank
 import ForMathlib.Compatibility.ShortNames
 import Reciprocity.RegularWeight.AutomorphicForms.UnitaryCusps.StabilityTheorem
 section
-set_option linter.unusedSectionVars false
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding
 open scoped Classical
 noncomputable section
@@ -76,7 +75,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding
 open scoped Classical
 noncomputable section
@@ -140,7 +138,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -233,7 +230,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -339,7 +335,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -428,7 +423,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
 noncomputable section
@@ -527,7 +521,6 @@ end UnitaryCusps
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField NumberField.InfinitePlace NumberField.mixedEmbedding
 open scoped Classical
 noncomputable section

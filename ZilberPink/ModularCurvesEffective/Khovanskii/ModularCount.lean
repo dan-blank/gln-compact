@@ -2,8 +2,6 @@ import Mathlib
 import ZilberPink.ModularCurvesEffective.Khovanskii.ChainLinear
 import ZilberPink.Khovanskii.IndexedPointStatements
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ModularCurvesEffective.K.KhovanskiiModularChain
 

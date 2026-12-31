@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.ClassNumber.Lo
 noncomputable section
 namespace ArtinSoluble.L.Purity₂.WreathDefect
 open Filter Topology PadicInt
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {K M : PField p} [FiniteDimensional ℚ_[p] K] [FiniteDimensional ℚ_[p] M]
 
 theorem red_eq_zero {x : ℤ_[p]} : toZMod x = 0 ↔ (p : ℤ_[p]) ∣ x := by rw [← RingHom.mem_ker, ker_toZMod, maximalIdeal_eq_span_p, Ideal.mem_span_singleton]

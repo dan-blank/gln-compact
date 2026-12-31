@@ -3,7 +3,6 @@ import GaussianModel.FiniteCovers.Algebraicity.Noise.LocalTerms
 open scoped FiniteCoverTheory.Flags
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 open FiniteCoverTheory.Shtuka₂ FiniteCoverTheory.Flags Filter
 

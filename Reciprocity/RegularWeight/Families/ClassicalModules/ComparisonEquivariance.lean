@@ -13,7 +13,6 @@ import Reciprocity.RegularWeight.Families.ClassicalModules.FamilyFibre
 import Reciprocity.RegularWeight.Families.RefinedPoints.ClassicalAccumulation
 import Reciprocity.RegularWeight.Analysis.BinomialWeights.CoefficientRing
 import Reciprocity.RegularWeight.Families.Classicality.TwistedCocycleKernel
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCc
@@ -97,8 +96,6 @@ theorem gMap_adic_continuous {ι : Type} [Fintype ι] (bb : Module.Basis ι O (c
 end
 end ChangeOfWeight.LoCc
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCc
@@ -151,8 +148,6 @@ theorem coordinateFunctionMod_mem_span {S : Finset L.Emb} {μ : L.Emb → Fin L.
 end
 end ChangeOfWeight.LoCc
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCc
@@ -251,8 +246,6 @@ theorem ker_eq
 end
 end ChangeOfWeight.LoCc
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCc
@@ -320,8 +313,6 @@ theorem exists_pow_smul_mem_range_gMap (hLin : LeftInverseUpToScalar)
 end
 end ChangeOfWeight.LoCc
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.LoCc
@@ -356,8 +347,6 @@ theorem clCmp_of (hDec : ClassicalTensorDecomposition) (hR : ClassicalMonomialEx
 
 end ChangeOfWeight.LoCc
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.LoCm ChangeOfWeight.LoCc
@@ -430,8 +419,6 @@ theorem act_apply [IsLocalRing O] {ϖ : O} (hL : LocalHypotheses₂ L s ϖ) (lam
 
 end ChangeOfWeight.ClassicalSpaceComparison
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.LoCm ChangeOfWeight.LoCc
@@ -498,8 +485,6 @@ theorem tensL_apply (hc : classicalSpace ν₀ s Sᶜ = classicalSpace μ s Sᶜ
 
 end ChangeOfWeight.ClassicalSpaceComparison
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.LoCm ChangeOfWeight.LoCc
@@ -560,8 +545,6 @@ theorem tens_surj (hc : classicalSpace ν₀ s Sᶜ = classicalSpace μ s Sᶜ) 
 
 end ChangeOfWeight.ClassicalSpaceComparison
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.WeightedDegreeTruncation
@@ -664,8 +647,6 @@ end
 
 end PhiModuleTheory.WeightedDegreeTruncation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.SeriesSubstitutionBound
@@ -809,8 +790,6 @@ end
 
 end PhiModuleTheory.SeriesSubstitutionBound
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.SubstitutionEvaluation
@@ -841,8 +820,6 @@ end PhiModuleTheory.SubstitutionEvaluation
 
 theorem ChangeOfWeight.evSubHolds : ChangeOfWeight.T.EvSub := PhiModuleTheory.SubstitutionEvaluation.evSubMain
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AdicLimitSumFiniteness
@@ -923,8 +900,6 @@ theorem wf_tor {g : L.IntegralMatrix₂} (hg : g ∈ L.TpS) (p p' : Pt L s S) :
 end
 end ChangeOfWeight.AdicLimitSumFiniteness
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AdicLimitSumFiniteness
@@ -987,8 +962,6 @@ theorem weightMatrixCocycle_eq_evF_of_iwahori (hϖA : algebraMap O A ϖ ∈ maxi
 end
 end ChangeOfWeight.AdicLimitSumFiniteness
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AdicLimitSumFiniteness
@@ -1041,8 +1014,6 @@ theorem exists_baseKernel (hϖA : algebraMap O A ϖ ∈ maximalIdeal A) {c₀ : 
 end
 end ChangeOfWeight.AdicLimitSumFiniteness
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AdicLimitSumFiniteness
@@ -1115,8 +1086,6 @@ theorem factor_eq_zero {I J : Ideal A} (x : A) (hJ : J = I ⊔ Ideal.span {x}) (
 end
 end ChangeOfWeight.AdicLimitSumFiniteness
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AdicLimitSumFiniteness
@@ -1220,8 +1189,6 @@ theorem famExHolds : T.FamEx := by
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.LoFn ChangeOfWeight.LoCm ChangeOfWeight.LoCc
@@ -1296,8 +1263,6 @@ theorem decPHolds : ChangeOfWeight.LoCc.ClassicalTensorDecomposition := by
 
 end ChangeOfWeight.LoCc
 end
-end
-section
 
 namespace ChangeOfWeight
 
@@ -1305,11 +1270,8 @@ theorem clCmpHolds : ChangeOfWeight.T.ClCmp :=
   ChangeOfWeight.LoCc.clCmp_of ChangeOfWeight.LoCc.decPHolds ChangeOfWeight.LoCc.rowPHolds ChangeOfWeight.LoCc.linPHolds ChangeOfWeight.LoCc.imLHolds
 
 end ChangeOfWeight
-end
-section
 
 namespace ChangeOfWeight
 theorem locExOf (h7 : PhiModuleTheory.O.ClEnd) : T.LocEx :=
   locExHolds famExHolds clCmpHolds accNHolds badFinHolds stdExHolds PhiModuleTheory.D.classicalQuotientSmallSlope_holds h7 PhiModuleTheory.O.badEx
 end ChangeOfWeight
-end

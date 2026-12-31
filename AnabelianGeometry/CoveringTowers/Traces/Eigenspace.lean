@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Traces.Average
 import AnabelianGeometry.CoveringTowers.Traces.Stabilizer
 
-set_option autoImplicit false
 
 noncomputable section
 

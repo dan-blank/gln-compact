@@ -2,8 +2,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedTruncation.PolygonInvariance
 section
 open NumberField Matrix Module Filter Topology
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C
@@ -128,8 +126,6 @@ end
 section
 open NumberField Matrix Module Filter Topology
 open scoped Matrix.Norms.Operator Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 namespace C

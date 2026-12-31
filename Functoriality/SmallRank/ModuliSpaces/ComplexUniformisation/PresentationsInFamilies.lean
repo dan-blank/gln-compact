@@ -9,7 +9,6 @@ import Functoriality.SmallRank.AbelianVarieties.ComplexUniformization.RiemannFor
 section
 open CategoryTheory AlgebraicGeometry NumberField Matrix Complex Filter Topology
 open scoped Real
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace «un-hol»
@@ -144,7 +143,6 @@ end
 section
 open CategoryTheory AlgebraicGeometry NumberField Matrix Complex
 open scoped ComplexOrder TensorProduct
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace «un-hol»
@@ -343,8 +341,6 @@ theorem unHol (per : UniformisationInFamilies) (hob : MiddleDegreeVanishing.SG.O
 end MiddleDegreeVanishing
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace MarkingRealMap
@@ -579,5 +575,4 @@ theorem weil_mv [IsNoetherianRing T] (hF : FamilyPeriodData X ch.r ch.σ exz lam
 end
 end MarkingRealMap
 end MiddleDegreeVanishing
-end
 end

@@ -3,7 +3,6 @@ import Results.Clauses.GaloisRepresentations.WeightMonodromy.Statement
 import Results.Clauses.AutomorphicForms.JointSatoTate.Statement
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.InducedEmbeddings
 
-set_option autoImplicit false
 
 open NumberField Filter
 open scoped TensorProduct Classical

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistedOrder.Continuation.TaylorUniformLimit
 import ArtinConjecture.AllFields.EveryField.Companions.HyperplaneJets
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical PowerSeries
 namespace ArtinAllFieldsProofs.RetractionTameTwist.ContAux

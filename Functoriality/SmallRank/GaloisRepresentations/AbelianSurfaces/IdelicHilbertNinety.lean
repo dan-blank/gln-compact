@@ -11,7 +11,6 @@ import Functoriality.SmallRank.LocalFields.WeilGroup.RegularNilpotent
 section
 open scoped NumberField Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A Filter WithZero
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbelianSurfaceModularity.IdelicHilbert90
 variable {L : Type} [Field L] [NumberField L] {σ : L ≃+* L} {v w : HeightOneSpectrum (𝓞 L)}
@@ -167,7 +166,6 @@ end
 section
 open scoped NumberField Classical Topology Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.R WeilDeligneTheory.A Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbelianSurfaceModularity.IdelicHilbert90
 variable {F : Fld} [NumberField F] {σ : F ≃+* F} {c : G} {φ : Qb →+* ℂ}

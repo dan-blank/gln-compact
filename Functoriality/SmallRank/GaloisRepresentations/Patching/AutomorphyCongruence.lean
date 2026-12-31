@@ -4,7 +4,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Patching.MinimalLifting
 
 open scoped Matrix Classical NumberField
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems IsLocalRing
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting

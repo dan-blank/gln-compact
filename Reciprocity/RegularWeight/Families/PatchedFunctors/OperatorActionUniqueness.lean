@@ -431,7 +431,6 @@ end CollarAnnihilation
 end EichlerShimuraIwahori
 end
 end
-section
 noncomputable section
 namespace EichlerShimuraIwahori.V
 open NearbyCycles
@@ -446,11 +445,8 @@ theorem t4_of (h : NearbyCycleOperatorFacts Λ l) (h1 : StA1 Λ l) (h2 : Annihil
 end EichlerShimuraIwahori.V
 
 end
-end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.InertiaOnCells
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing EichlerShimuraIwahori.V EichlerShimuraIwahori.ClosedPointImage EichlerShimuraIwahori.CellPieceInvariance EichlerShimuraIwahori.IdentityTwistRelation EichlerShimuraIwahori.CellRelationImage
@@ -486,8 +482,6 @@ theorem X_none_sub_one_kills_cell (h : NearbyCycleOperatorFacts Λ l) (h1 : StA1
 end EichlerShimuraIwahori.InertiaOnCells
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.V
 open NearbyCycles
@@ -500,7 +494,6 @@ theorem congruenceRelationOnCell_of {Λ : Type} [CommRing Λ] {l : ℕ} (h : Nea
 
 end EichlerShimuraIwahori.V
 
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
@@ -529,8 +522,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 namespace WeightCondition
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing ResidueFrobeniusLeg CorrespondenceClosedImmersion FrobeniusCorrespondenceArrows FrobeniusCorrespondenceOperator FrobeniusLegTarget FrameHypotheses FrameCompatibilityAtPoint
@@ -593,8 +584,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 namespace EichlerShimuraIwahori
 open NearbyCycles NearbyCycles.IntegralModel₂ MiddleDegreeVanishing FrobeniusCorrespondenceArrows FrobeniusCorrespondenceOperator FrameHypotheses WeightCondition
 theorem V.pullbackRealisedByPointCounts_of (Λ : Type) [CommRing Λ] (l k : ℕ) [Coef Λ l k] (hP : PieceCalculus Λ) (hM : ModelProperties Λ l) :
@@ -641,7 +630,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.GaloisIntertwiningGenerators
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology EichlerShimuraIwahori.V EtaleCohomologyTheory NearbyCycles.IntegralModel₂ EichlerShimuraIwahori.LimitCohomologyOperator EichlerShimuraIwahori.PullbackTraceAsOperator EichlerShimuraIwahori.IwahoriGaloisCompatibility EichlerShimuraIwahori.HeckeCoefficientCount EichlerShimuraIwahori.FixedVectorSurjectivity EichlerShimuraIwahori.HeckeEquivariantComparison EichlerShimuraIwahori.GenericFrobeniusInertia EichlerShimuraIwahori.EllAdicOperatorRingHom
@@ -737,7 +725,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.FrobeniusInertiaAnnihilation
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology EichlerShimuraIwahori.V EtaleCohomologyTheory NearbyCycles.IntegralModel₂ EichlerShimuraIwahori.LimitCohomologyOperator EichlerShimuraIwahori.PullbackTraceAsOperator EichlerShimuraIwahori.IwahoriGaloisCompatibility EichlerShimuraIwahori.HeckeCoefficientCount EichlerShimuraIwahori.FixedVectorSurjectivity EichlerShimuraIwahori.HeckeEquivariantComparison EichlerShimuraIwahori.GenericFrobeniusInertia EichlerShimuraIwahori.EllAdicOperatorRingHom
@@ -776,7 +763,6 @@ end
 section
 open scoped NumberField TensorProduct Matrix Classical
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EichlerShimuraIwahori.V.IwahoriStalkLift
 open UnitarySimilitudeShimura UnitarySimilitudeShimura.ShimuraTowerCohomology EtaleCohomologyTheory EichlerShimuraIwahori.GenericFrobeniusInertia EichlerShimuraIwahori.GaloisIntertwiningGenerators EichlerShimuraIwahori.FrobeniusInertiaAnnihilation

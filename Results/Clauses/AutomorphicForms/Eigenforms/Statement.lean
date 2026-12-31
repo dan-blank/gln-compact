@@ -6,7 +6,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.Statements.Spectrum.CuspidalS
 import Reciprocity.LocalLanglands.GodementJacquet.ParameterStatement
 import Functoriality.SmallRank.Statements.CuspForms.Converses
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix MeasureTheory
 open NumberField.InfinitePlace.Completion (ringEquivRealOfIsReal ringEquivComplexOfIsComplex)

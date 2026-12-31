@@ -3,7 +3,6 @@ import Results.AllFields.Rationality.InducedSocle
 import Reciprocity.LocalLanglands.Conjugates.BernsteinZelevinsky
 import Functoriality.SmallRank.PadicGroups.BernsteinZelevinsky.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.SmoothnessAtP.PrincipalUnitRoots
 import ArtinConjecture.AllFields.EveryField.RankInduction.Levels
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LiftingAtP
 open ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Function

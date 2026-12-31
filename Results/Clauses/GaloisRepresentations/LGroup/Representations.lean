@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.LGroup.Statement
 import Reciprocity.LocalLanglands.Induction.InducedRepresentation
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open Filter Matrix Complex Topology

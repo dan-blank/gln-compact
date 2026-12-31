@@ -7,7 +7,6 @@ open scoped NumberField Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.HeckeCommutation
 variable {E : Type} [Field E] [NumberField E] {N : ℕ}

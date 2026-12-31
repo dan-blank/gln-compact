@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.Statement.FundamentalGroups
 import AnabelianGeometry.ReciprocityLaw.Layers.Places
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CurveGroupPresentation.Theorems
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Layers.SectionRiemann

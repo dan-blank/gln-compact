@@ -11,7 +11,6 @@ import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.PrincipalSeriesQ
 import Functoriality.SmallRank.LFunctions.RankinSelbergData.NonvanishingRightOfHalf
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.N.FiniteQuotientAverages
 variable {d r : ℕ}
@@ -153,8 +152,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.N.FiniteQuotientAverages
 open AutomorphicRepresentationsGL hiding WBC
@@ -232,8 +229,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.N.FiniteQuotientAverages
 open AutomorphicRepresentationsGL hiding WBC
@@ -330,8 +325,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.N.FiniteQuotientAverages
 open AutomorphicRepresentationsGL hiding WBC
@@ -415,8 +408,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.N.FiniteQuotientAverages
 open AutomorphicRepresentationsGL hiding WBC
@@ -567,8 +558,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.N.FiniteQuotientAverages
 open AutomorphicRepresentationsGL hiding WBC
@@ -680,10 +669,7 @@ end kf
 end SolubleTowers.N.FiniteQuotientAverages
 end
 end
-section
-set_option linter.unusedVariables false
 namespace SolubleTowers.N
 theorem allDescentProperties_of_hypotheses (I : AutomorphicTensorProduct.In) (hW : WsA) (hX : ExactLiftsAreWeakLifts) (hS : SyA) (hXC : WeakCyclicLiftsExact₂) (hAC : CyclicInductionAndBaseChange) (hA : MtA) (hT : TwF) : AllDescentProperties :=
   fun n q c hc => ⟨FiniteQuotientAverages.des c I hW hX hAC hA hT q hc, FiniteQuotientAverages.fin c I, FiniteQuotientAverages.flatSystemDescent_of_relfinrank_le c I hW hX hS hXC hAC hA hT q hc⟩
 end SolubleTowers.N
-end

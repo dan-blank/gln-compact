@@ -374,7 +374,6 @@ theorem ptMk : PtMk := by
 end UniformisedCohomology
 end
 end
-section
 noncomputable section
 namespace UniformisedCohomology
 namespace PlaceFieldRestriction
@@ -428,7 +427,6 @@ open PlaceFieldRestriction in
 theorem ptFn : PtFn := fun _ _ _ _ x hx =>
   ⟨⟨algClosed x, gen x, gen_trans hx, alg_over x⟩, gen x, rfl, gen_trans hx, alg_over x⟩
 end UniformisedCohomology
-end
 end
 section
 open Polynomial EtaleCohomologyTheory EtaleCohomologyTheory.AffineLineCharts

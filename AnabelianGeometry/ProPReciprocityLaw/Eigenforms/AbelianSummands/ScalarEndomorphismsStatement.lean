@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.StableLines
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands

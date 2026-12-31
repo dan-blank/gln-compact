@@ -1,7 +1,6 @@
 import Mathlib
 import ZilberPink.Siegel.SizeStatements
 import ZilberPink.SiegelEffective.EffectiveSizes.InverseBounds
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink

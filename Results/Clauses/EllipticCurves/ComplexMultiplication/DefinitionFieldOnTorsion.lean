@@ -1,7 +1,6 @@
 import Results.Clauses.EllipticCurves.ComplexMultiplication.DefinitionFieldSteps
 import Results.Clauses.EllipticCurves.ComplexMultiplication.ConjugatesOnTorsion
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import Results.Clauses.AbelianVarieties.Assembly.InfinitePlaces
 import Results.Clauses.AbelianVarieties.InfinitePlaces.DegreeOnePrimes
 import Results.Clauses.AbelianVarieties.Assembly.AllClauses
 
-set_option autoImplicit false
 
 namespace MainClauses.AbelianCuspForms
 

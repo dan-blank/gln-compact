@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.Retractions
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.Companions.HyperplaneJets
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Matrix
 namespace ArtinAllFieldsProofs.PowerSeriesAlongArc

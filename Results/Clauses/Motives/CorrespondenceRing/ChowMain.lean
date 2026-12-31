@@ -9,7 +9,6 @@ import Results.Clauses.Motives.ChowCorrespondences.Composition
 import Results.Clauses.Motives.Correspondences.GaloisOrbits
 import Results.Clauses.Motives.ChowCorrespondences.GaloisDescent
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Chow
 

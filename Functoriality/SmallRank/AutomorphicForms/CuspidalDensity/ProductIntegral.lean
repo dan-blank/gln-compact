@@ -8,7 +8,6 @@ import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.EventuallyConst
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsotypicModules
 section
 open MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {G : ι → Type} [∀ i, MeasurableSpace (G i)]
@@ -102,7 +101,6 @@ end
 end
 section
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
 open AdelicSymplecticBasics (Pl Fv)
@@ -237,7 +235,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -323,7 +320,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -369,7 +365,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -431,7 +426,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -505,7 +499,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -598,7 +591,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -637,7 +629,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -706,7 +697,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity

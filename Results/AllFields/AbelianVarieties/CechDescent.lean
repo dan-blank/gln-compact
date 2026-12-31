@@ -2,7 +2,6 @@ import Results.AllFields.AbelianVarieties.CohomologySteps
 import Functoriality.SmallRank.EtaleCohomology.Cech.ExtraDegeneracy
 import Functoriality.SmallRank.EtaleCohomology.Foundations.DerivedAdjunction
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open CategoryTheory Limits AlgebraicGeometry Opposite Abelian EtaleCohomologyTheory

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.UnitaryGroups.AutomorphicForms
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.FiniteAdeles
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open NumberField Matrix Topology IsDedekindDomain ArtinGalois.UGrp ArtinGalois.UGrpF
 namespace ArtinGaloisProofs.AdelicGroupInfiniteSplitting

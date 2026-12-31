@@ -7,7 +7,6 @@ import Functoriality.Statements.AutomorphicForms.CentralCharacter.DeterminantTwi
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.Stab
 open SymplecticTransfer (rt)
@@ -110,7 +109,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.Stab
 open SymplecticTransfer (rt)
@@ -200,7 +198,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 open SymplecticTransfer (rt)

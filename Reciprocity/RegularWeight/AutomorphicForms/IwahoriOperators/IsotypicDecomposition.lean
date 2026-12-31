@@ -9,7 +9,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.IwahoriPatching.Statement
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.SmallIwahoriLevels
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.AbstractAutomorphicData
 import Functoriality.SmallRank.PadicGroups.ParahoricTypes.LocalFieldParahorics
-section
 
 theorem FramedDeformation.IwahoriNilpotenceConditions.nilLin_holds : FramedDeformation.IwahoriNilpotenceConditions.T.NilLin := by
   intro K _ _ M _ _ m e s U W Y hWY hW hd hY hc _ T hT h0
@@ -19,7 +18,6 @@ theorem FramedDeformation.IwahoriPlaceData.wNil_of (hY : FramedDeformation.Iwaho
     FramedDeformation.IwahoriPlaceData.T.IwahoriOperatorNilpotence :=
   FramedDeformation.IwahoriNilpotenceAssembly.wNil_asm FramedDeformation.IwahoriNilpotenceConditions.nilLin_holds hY hL hS
 
-end
 section
 
 open scoped Matrix Classical NumberField TensorProduct Pointwise
@@ -411,7 +409,6 @@ theorem FramedDeformation.IsotypicDecompositionConditions.pieceW_holds : FramedD
 
 end
 end
-section
 
 noncomputable section
 namespace FramedDeformation.IsotypicDecompositionConditions
@@ -427,4 +424,3 @@ end FramedDeformation.IsotypicDecompositionConditions
 
 end
 
-end

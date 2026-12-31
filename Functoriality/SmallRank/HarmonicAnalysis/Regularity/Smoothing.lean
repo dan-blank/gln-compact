@@ -8,8 +8,6 @@ import Functoriality.SmallRank.TraceFormula.TwistedAssembly.LevelSubgroup
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.ArchimedeanSmoothing
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField EisensteinContinuation.K UnitaryConverseTheorem.A TwistedTraceFormula.S.BlockUnipotentRadical
@@ -172,8 +170,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.ArchimedeanSmoothing
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField EisensteinContinuation.K UnitaryConverseTheorem.A TwistedTraceFormula.S.BlockUnipotentRadical
@@ -307,8 +303,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory NumberField
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.ArchimedeanSmoothing
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField EisensteinContinuation.K UnitaryConverseTheorem.A TwistedTraceFormula.S.BlockUnipotentRadical
@@ -465,8 +459,6 @@ end
 section
 open Matrix Set Filter Topology MeasureTheory NumberField
 open scoped Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.ArchimedeanSmoothing
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField EisensteinContinuation.K UnitaryConverseTheorem.A TwistedTraceFormula.S.BlockUnipotentRadical
@@ -531,8 +523,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S SymplecticTransfer EisensteinContinuation.N

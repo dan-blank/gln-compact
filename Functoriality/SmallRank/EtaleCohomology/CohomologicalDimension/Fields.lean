@@ -547,7 +547,6 @@ theorem subsingleton_cohomology_field_of_degree_two {Λ : Type} [CommRing Λ] {l
 end EtaleCohomologyTheory
 end
 end
-section
 noncomputable section
 namespace EtaleCohomologyTheory
 open MvPolynomial
@@ -648,8 +647,6 @@ theorem common_zero' (k : Type) [Field k] [IsAlgClosed k] {σ : Type} [Fintype �
 
 end EtaleCohomologyTheory
 end
-end
-section
 noncomputable section
 namespace EtaleCohomologyTheory
 open MvPolynomial
@@ -720,8 +717,6 @@ theorem exists_polynomials_descend_of_coeffs_mem_span {σ M : Type} [Fintype M] 
 
 end EtaleCohomologyTheory
 end
-end
-section
 noncomputable section
 namespace EtaleCohomologyTheory
 open MvPolynomial
@@ -785,8 +780,6 @@ theorem good_fg (t : K) (E : Submodule k K) (Z : Submodule k K) (hZ : Z.FG)
 
 end EtaleCohomologyTheory
 end
-end
-section
 noncomputable section
 namespace EtaleCohomologyTheory
 open MvPolynomial
@@ -893,8 +886,6 @@ theorem tsen_exists_ne_zero_eval_eq_zero_of_span [IsAlgClosed k] (t : K) {m : �
 
 end EtaleCohomologyTheory
 end
-end
-section
 noncomputable section
 namespace EtaleCohomologyTheory
 open MvPolynomial
@@ -1008,8 +999,6 @@ theorem tsen_C1 [IsAlgClosed k] (hK : Algebra.trdeg k K ≤ 1) {n d : ℕ} (hd :
 
 end EtaleCohomologyTheory
 end
-end
-section
 noncomputable section
 namespace EtaleCohomologyTheory
 open MvPolynomial
@@ -1071,7 +1060,6 @@ theorem stTsen : TsenNormSurjective := by
   exact mul_right_cancel₀ (pow_ne_zero _ hy) h1
 
 end EtaleCohomologyTheory
-end
 end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite

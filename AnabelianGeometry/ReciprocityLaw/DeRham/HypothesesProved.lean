@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.RingExistence
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.ModularityHypotheses
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Unconditional
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham
 

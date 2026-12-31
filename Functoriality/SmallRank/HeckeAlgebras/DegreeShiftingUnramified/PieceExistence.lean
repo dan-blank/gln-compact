@@ -3,8 +3,6 @@ import Functoriality.SmallRank.HeckeAlgebras.DegreeShifting.IwahoriPieceExistenc
 import Functoriality.SmallRank.HeckeAlgebras.DegreeShiftingUnramified.Defs
 import Functoriality.SmallRank.HeckeAlgebras.DegreeShiftingUnramified.SubquotientExistence
 import Functoriality.SmallRank.GaloisRepresentations.LocalGlobalUnramified.Statements
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -85,9 +83,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -161,9 +156,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -266,9 +258,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -345,5 +334,4 @@ end UnramifiedPieceExistence
 end
 end
 end MiddleDegreeVanishing
-end
 end

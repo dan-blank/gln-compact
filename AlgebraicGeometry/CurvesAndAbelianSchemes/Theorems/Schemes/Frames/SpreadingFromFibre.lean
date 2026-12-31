@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.FrameOfPullbackFrame
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_basicOpen_forall_exists_frame
 
-set_option autoImplicit false
 
 universe u
 
@@ -36,7 +34,6 @@ theorem solution
   exact hgZ hx ⟨x, hx', rfl⟩
 end S_AlgebraicGeometry_Scheme_Modules_exists_basicOpen_forall_exists_frame
 end FermatProofs
-end
 section
 
 universe u
@@ -52,12 +49,10 @@ theorem AlgebraicGeometry.Scheme.Modules.exists_basicOpen_forall_exists_frame
       ∃ (i : ι) (U : X.Opens), x ∈ U ∧ ∀ V : X.Opens, V ≤ U →
         Function.Bijective fun g : Γ(X, V) => g • (M.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (m i) : Γ(M, V)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_basicOpen_forall_exists_frame.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_basicOpen_forall_exists_frame_of_frame_pullback
 
 universe u
 
-set_option autoImplicit false
 section beta_solution
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
@@ -98,7 +93,6 @@ theorem solution
 end beta_solution
 end S_AlgebraicGeometry_Scheme_Modules_exists_basicOpen_forall_exists_frame_of_frame_pullback
 end FermatProofs
-end
 section
 
 universe u

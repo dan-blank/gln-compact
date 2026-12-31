@@ -2,7 +2,6 @@ import Results.Clauses.GaloisRepresentations.ArtinFormalism.FrobeniusClasses
 import Results.Clauses.EtaleCohomology.Automorphy.CommonIsobaricSum
 import Results.Clauses.AutomorphicForms.Transfer.FormalProperties
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Topology

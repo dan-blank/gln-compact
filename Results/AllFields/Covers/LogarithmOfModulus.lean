@@ -3,7 +3,6 @@ import Results.AllFields.Covers.DirectSums
 import Results.AllFields.Covers.UnitaryUpToTwist
 import Reciprocity.LocalLanglands.WeilGroups.FrobeniusElements
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

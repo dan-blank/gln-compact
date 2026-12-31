@@ -1,7 +1,6 @@
 import Mathlib
 import Functoriality.SmallRank.EtaleCohomology.ProjectiveLineComparison.Statements
 import Mathlib.Analysis.Complex.RemovableSingularity
-section
 noncomputable section
 namespace UniformisedCohomology
 open Set
@@ -67,8 +66,6 @@ theorem totallyDisconnected_of_finite_images [∀ i, T2Space (R i)] (π : ∀ i,
 end
 end UniformisedCohomology
 end
-end
-section
 noncomputable section
 namespace UniformisedCohomology
 open Filter Topology
@@ -132,7 +129,6 @@ theorem fold_fin (w : ℂ) : {c : OnePoint ℂ | fold c = w}.Finite := by
         Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_pow, Polynomial.eval_X]
       linear_combination -hn
 end UniformisedCohomology
-end
 end
 section
 open CategoryTheory EtaleCohomologyTheory

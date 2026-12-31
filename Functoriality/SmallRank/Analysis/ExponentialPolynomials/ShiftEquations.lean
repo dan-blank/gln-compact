@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.Analysis.ExponentialPolynomials.Statement
-section
 
 namespace CellEstimates.ExpPolynomialsAndLatticeHeights
 open Complex MeasureTheory Set
@@ -145,8 +144,6 @@ lemma lin_base {α β : ℝ} (hirr : Irrational (α / β)) (a : ℂ) (Q : Polyno
   exact ⟨_, Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hj), rfl⟩
 
 end CellEstimates.ExpPolynomialsAndLatticeHeights
-end
-section
 
 namespace CellEstimates.ExpPolynomialsAndLatticeHeights
 open Complex Set Polynomial
@@ -320,8 +317,6 @@ lemma expPoly_surj {t : ℝ} (ht : t ≠ 0) (a : ℂ) {g : ℝ → ℂ} (hg : g 
     exact ⟨b • f', Submodule.smul_mem _ _ h1, by rw [map_smul, h2]⟩
 
 end CellEstimates.ExpPolynomialsAndLatticeHeights
-end
-section
 
 namespace CellEstimates.ExpPolynomialsAndLatticeHeights
 open Complex Set Polynomial
@@ -480,4 +475,3 @@ theorem lemma53 : ExponentialPolynomialOfTwoRecurrences := by
   simpa using this
 
 end CellEstimates.ExpPolynomialsAndLatticeHeights
-end

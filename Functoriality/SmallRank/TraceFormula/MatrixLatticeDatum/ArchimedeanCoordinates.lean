@@ -6,8 +6,6 @@ section
 open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory Matrix
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI coE)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.MatrixLatticeDatum
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅] [StarRing 𝔅]
@@ -99,8 +97,6 @@ open scoped NumberField Matrix Topology Classical TensorProduct
 open NumberField MeasureTheory Matrix
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI coE)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.MatrixLatticeDatum
 section ph
@@ -192,8 +188,6 @@ open scoped NumberField Matrix Topology Classical TensorProduct
 open NumberField MeasureTheory Matrix
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI coE)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.MatrixLatticeDatum
 section w
@@ -292,8 +286,6 @@ open scoped NumberField Matrix Topology Classical TensorProduct ComplexConjugate
 open NumberField MeasureTheory Matrix
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI coE)
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.MatrixLatticeDatum
 section st

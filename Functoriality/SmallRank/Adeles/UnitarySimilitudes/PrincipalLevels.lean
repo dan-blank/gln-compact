@@ -29,7 +29,6 @@ import Functoriality.SmallRank.Assembly.UnitaryShimuraVariety.GenericSmoothness
 import Functoriality.SmallRank.ModuliSpaces.ComplexUniformisation.RiemannForm
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -83,10 +82,8 @@ end MiddleDegreeVanishing
 end
 end
 section
-section
 open NumberField Matrix
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -182,7 +179,6 @@ end
 
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -264,7 +260,6 @@ end
 
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {χ : AutomorphicRepresentationsGL.FiniteAdeles₄ F →+ UnitaryShimuraModels.RatModInt} {ξ : F}
@@ -329,11 +324,8 @@ theorem tors (hχ : UnitaryShimuraModels.PELDatumExistence.IsChi χ) (y : Unitar
 end MiddleDegreeVanishing.SetEx
 end
 end
-end
-section
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {χ : AutomorphicRepresentationsGL.FiniteAdeles₄ F →+ UnitaryShimuraModels.RatModInt} {ξ : F}
@@ -387,7 +379,6 @@ end
 
 section
 open NumberField Matrix IsDedekindDomain
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {χ : AutomorphicRepresentationsGL.FiniteAdeles₄ F →+ UnitaryShimuraModels.RatModInt} {ξ : F}
@@ -432,7 +423,6 @@ end
 section
 open NumberField Matrix Module
 open scoped nonZeroDivisors
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -493,7 +483,6 @@ end
 section
 open NumberField Matrix Module
 open scoped nonZeroDivisors
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -548,11 +537,8 @@ theorem ex_e (hI : ∀ j, I j ≠ 0) (h1 : ∀ j a, algebraMap F (AutomorphicRep
 end MiddleDegreeVanishing.SetEx
 end
 end
-end
-section
 section
 open NumberField Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -631,7 +617,6 @@ end
 section
 open NumberField
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable (F : Type) [Field F] [NumberField F] [IsCMField F]
@@ -676,7 +661,6 @@ end
 section
 open NumberField Matrix Module
 open scoped nonZeroDivisors
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {χ : AutomorphicRepresentationsGL.FiniteAdeles₄ F →+ UnitaryShimuraModels.RatModInt} {ξ : F}
@@ -753,7 +737,6 @@ end
 
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {χ : AutomorphicRepresentationsGL.FiniteAdeles₄ F →+ UnitaryShimuraModels.RatModInt} {ξ : F}
@@ -798,11 +781,8 @@ theorem isCompact_integralDualSumLattice (hχ : UnitaryShimuraModels.PELDatumExi
 end MiddleDegreeVanishing.SetEx
 end
 end
-end
-section
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {χ : AutomorphicRepresentationsGL.FiniteAdeles₄ F →+ UnitaryShimuraModels.RatModInt} {ξ : F}
@@ -901,7 +881,6 @@ end
 
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {χ : AutomorphicRepresentationsGL.FiniteAdeles₄ F →+ UnitaryShimuraModels.RatModInt} {ξ : F}
@@ -976,7 +955,6 @@ end
 
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {χ : AutomorphicRepresentationsGL.FiniteAdeles₄ F →+ UnitaryShimuraModels.RatModInt} {ξ : F}
@@ -1021,11 +999,8 @@ end MiddleDegreeVanishing.SetEx
 end
 end
 
-end
-section
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 variable {F : Type} [Field F] [NumberField F] [IsCMField F] {χ : AutomorphicRepresentationsGL.FiniteAdeles₄ F →+ UnitaryShimuraModels.RatModInt} {ξ : F}
@@ -1099,7 +1074,6 @@ end
 
 section
 open NumberField Matrix Module Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 
@@ -1210,7 +1184,6 @@ end
 
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.SetEx
 
@@ -1267,10 +1240,8 @@ theorem settEx : MiddleDegreeVanishing.UnitarySettingExists := MiddleDegreeVanis
 end MiddleDegreeVanishing
 end
 end
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 open Complex Matrix
 noncomputable section
@@ -1374,12 +1345,10 @@ theorem MiddleDegreeVanishing.unIff' (un0 : _root_.UnitaryShimuraModels.Differen
   exact ⟨MiddleDegreeVanishing.UniformisationPointEquality.rel_fwd un0 hs u u' hZ', fun ⟨γ, hγ, ⟨h, hd, hZe⟩, hx⟩ => MiddleDegreeVanishing.UniformisationPointEquality.rel_of_rational_translate u u' hZ hγ hd hZe hx⟩
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 theorem orbDense : OrbDense := fun _ _ _ _ Z₀ hZ₀ _ hZ => RationalOrbitDensity.orb_core Z₀ _ hZ₀ hZ
 end MiddleDegreeVanishing
-end
 end
 section
 open CategoryTheory AlgebraicGeometry Filter Topology
@@ -1535,7 +1504,6 @@ end
 section
 open NumberField Matrix CategoryTheory AlgebraicGeometry Topology
 open EtaleCohomologyTheory (Sp specMapOfRingHom₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace ContinuousInjectiveLocalInverse
@@ -1615,7 +1583,6 @@ theorem localUniformisation_of_lifts_of_relation_of_smooth (uh : UniformisationH
 end MiddleDegreeVanishing
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 theorem heckeMapEtale_of (hf : MiddleDegreeVanishing.SG.HeckeMapsOverField) : HeckeMapsEtale.HeckeMapEtale := by
@@ -1624,10 +1591,8 @@ theorem heckeMapEtale_of (hf : MiddleDegreeVanishing.SG.HeckeMapsOverField) : He
   exact ⟨a, h1, h3, fun p p' u u' x hr hL hL' hx => h4 ℂ (RingHom.id ℂ) p p' u u' x hr hL hL' hx⟩
 end MiddleDegreeVanishing
 end
-end
 section
 open NumberField Matrix Complex Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open UniformisedCompactification
@@ -1669,7 +1634,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 open NumberField Matrix CategoryTheory AlgebraicGeometry Complex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
@@ -1752,7 +1716,6 @@ end
 end
 section
 open NumberField Matrix Complex Module
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.UnIff
 open UniformisedCompactification
@@ -1818,7 +1781,6 @@ theorem unSurj (hUN : UnitarySimilitudeShimura.AbelianUniformisation) : Uniformi
 end MiddleDegreeVanishing
 end
 end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 open MiddleDegreeVanishing.SG.Done in
@@ -1831,11 +1793,8 @@ theorem uniformisation_of_presentations (po : PresOf) (pc : PresCmp) : UniEnd :=
   uniEnd grpEx (vbU ui us ue entry levelStructureCalculus_holds₃ relCalc (localUniformisation_of_lifts_of_relation_of_smooth uh ui sm)) sm MiddleDegreeVanishing.settEx UniformisedCompactification.quasiProjective_open_immersion_finite_holds
 end MiddleDegreeVanishing
 end
-end
-section
 noncomputable section
 namespace MiddleDegreeVanishing
 theorem complex_uniformisation : UniEnd := uniformisation_of_presentations presOf presCmp
 end MiddleDegreeVanishing
-end
 end

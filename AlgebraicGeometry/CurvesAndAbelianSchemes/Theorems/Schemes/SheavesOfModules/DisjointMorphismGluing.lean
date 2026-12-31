@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleDescent.OpenCoverFullyFaithful
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_existsUnique_map_pullback_eq_of_iSup_eq_top_of_disjoint
 
-set_option autoImplicit false
 
 universe v u
 
@@ -72,10 +70,8 @@ theorem solution
     exact hΦ' i
 end S_AlgebraicGeometry_Scheme_Modules_existsUnique_map_pullback_eq_of_iSup_eq_top_of_disjoint
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe v u
 

@@ -1,8 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.Operators.FourierRiemannSums.Estimates
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 open scoped Classical
 open Matrix NumberField

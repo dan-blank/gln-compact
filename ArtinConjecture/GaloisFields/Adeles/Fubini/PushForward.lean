@@ -1,8 +1,5 @@
 import ArtinConjecture.GaloisFields.Adeles.Fubini.Projection
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.deprecated false
 open NumberField MeasureTheory IsDedekindDomain Topology Filter
 open scoped Classical
 noncomputable section

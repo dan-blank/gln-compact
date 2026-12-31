@@ -2,7 +2,6 @@ import Functoriality.TensorProducts.Statements.AnalyticLocalTheorem
 import Functoriality.SmallRank.RealGroups.GodementSections.LocalFunctionalEquation
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace FontaineMazurTheory.Z
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections

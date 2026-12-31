@@ -3,8 +3,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.LocalData
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.WeilPairingCalculus
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Isogenies
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField IsDedekindDomain
@@ -27,8 +25,6 @@ end NonPolarizableAndCovers
 end
 end
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open NumberField

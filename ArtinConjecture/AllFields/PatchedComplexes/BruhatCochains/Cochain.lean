@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Euler.KuhnTriangulation
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Topology
 namespace ArtinAllFields.Cx.BruhatCochains
 open ArtinSoluble.Z.K (cob cob_cons cob_map prism)

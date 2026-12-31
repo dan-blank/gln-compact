@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.Transport.Connection
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Analytic
 import AbelianVarieties.MumfordTate.TateForms.FormalGeometry.SeriesSummation.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Transport

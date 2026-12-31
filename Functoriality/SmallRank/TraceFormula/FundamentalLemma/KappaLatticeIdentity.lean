@@ -7,7 +7,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.JacquetRallisInduct
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 variable {F : Type} [NormedField F] {A : Type} [CommRing A] [Algebra F A] {a b : F}
@@ -53,7 +52,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 def unitNormParitySign {F : Type} [NormedField F] (ϖ : F) {A : Type} [CommRing A] [Algebra F A] (t : Aˣ) : ℤ := (-1) ^ (algebraNormValuation ϖ t).natAbs
@@ -120,7 +118,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.KappaLatticeIdentity
 theorem cast_fs {ι : Type} (f : ι → ℕ) : ((∑ᶠ x, f x : ℕ) : ℤ) = ∑ᶠ x, (f x : ℤ) := by
@@ -164,7 +161,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.KappaLatticeIdentity
 variable {F : Type} [NormedField F] {A : Type} [CommRing A] [Algebra F A] {a b : F}
@@ -231,7 +227,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.KappaLatticeIdentity
 variable {A₁ A₂ : Type} [CommRing A₁] [CommRing A₂] {k₁ k₂ : ℕ}
@@ -348,7 +343,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 section uniformiserDecomposition_holds
@@ -396,7 +390,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.KappaLatticeIdentity
 variable {F : Type} [NormedField F] {A : Type} [CommRing A] [Algebra F A] {a b : F}
@@ -455,7 +448,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.KappaLatticeIdentity
 variable {F : Type} [NormedField F] {A : Type} [CommRing A] [Algebra F A] {a b : F}
@@ -581,7 +573,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 section defs
@@ -649,8 +640,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.OrbitalClassFunction
 open UnitaryTraceFormula.Fl
@@ -811,8 +800,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.ProductLatticeIndex
 open UnitaryTraceFormula.SchwartzProductAlgebras UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -944,8 +931,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.ProductLatticeIndex
 open UnitaryTraceFormula.SchwartzProductAlgebras UnitaryTraceFormula.Fl.LatticeVolumeRatio
@@ -1089,8 +1074,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.LatticeSignEpsilon
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex
@@ -1198,9 +1181,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl.OrbitalClassFunction
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.OrbitalIntegralFormula
@@ -1280,8 +1260,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.Fl
 open OrbitalClassFunction

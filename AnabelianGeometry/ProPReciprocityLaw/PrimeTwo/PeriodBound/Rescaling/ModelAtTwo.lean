@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Rescaling.Etale
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Rescaling.Theta
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.One
 
-set_option autoImplicit false
 
 noncomputable section
 

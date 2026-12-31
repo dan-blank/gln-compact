@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.States.Hyperplane
 import AnabelianGeometry.TeichmullerForms.Theta.Nilsequences.Main
 
-set_option autoImplicit false
 
 open Filter Metric Set
 open scoped Pointwise

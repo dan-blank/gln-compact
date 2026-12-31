@@ -9,7 +9,6 @@ open AutomorphyLiftingStatement hiding Pl
 open scoped Matrix Classical
 open UnitaryLift (cP)
 open TameTaylorWilesSystems (Pl Fv)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace LocalGlobalTorsion.T.UnramifiedGluing
@@ -95,10 +94,8 @@ theorem glue_of (hcw : FiniteLocalAlgebraPoints.CovWDescR) : GluingUnramified :=
 end LocalGlobalTorsion.T.UnramifiedGluing
 end
 end
-section
 
 namespace LocalGlobalTorsion.T
 theorem gluingUnramified_of_cover_descent (hcw : RepresentationGluing.FiniteLocalAlgebraPoints.CovWDescR) : GluingUnramified := UnramifiedGluing.glue_of hcw
 theorem glueU_holds : GluingUnramified := gluingUnramified_of_cover_descent RepresentationGluing.covWDescR_holds
 end LocalGlobalTorsion.T
-end

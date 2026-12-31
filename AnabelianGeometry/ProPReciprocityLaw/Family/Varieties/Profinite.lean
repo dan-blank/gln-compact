@@ -5,7 +5,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Moduli
 import AnabelianGeometry.TeichmullerForms.Siegel.Galois.Products
 import AnabelianGeometry.TeichmullerForms.Siegel.StrongApproximation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Varieties.Profinite

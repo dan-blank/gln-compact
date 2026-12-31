@@ -3,7 +3,6 @@ import Results.AllFields.Lifts.Main
 import Results.AllFields.LawsOfLifts.Main
 import Results.AllFields.WeilDeligne.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix

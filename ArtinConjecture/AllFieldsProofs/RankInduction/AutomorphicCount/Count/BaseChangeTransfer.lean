@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.EllipticConjugatePlace.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.GeneralLinearCount.ConjugatePlaceMultiplicity
 import Functoriality.SmallRank.Assembly.UnitaryBaseChange.ConditionalLift
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy
 open scoped Classical UnitaryBaseChange

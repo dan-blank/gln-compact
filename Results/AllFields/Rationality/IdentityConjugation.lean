@@ -1,6 +1,5 @@
 import Reciprocity.LocalLanglands.Conjugates.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 namespace SectionsAndComplements.Close.RationalityOfParameters.GhChoicesIso

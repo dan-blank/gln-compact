@@ -6,7 +6,6 @@ import Functoriality.SmallRank.TraceFormula.OrbitalIntegrals.MatrixIntegrality
 import Reciprocity.RegularWeight.HomologicalAlgebra.WeightedShifting.TwistedCupProduct
 import Reciprocity.RegularWeight.AutomorphicForms.BoundaryFaces.GlobalIwasawa
 section
-set_option linter.unusedVariables false
 open Matrix
 noncomputable section
 namespace WeightedShifting
@@ -69,7 +68,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 open Matrix
 noncomputable section
@@ -115,7 +113,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 open Matrix
 noncomputable section
@@ -182,7 +179,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 open Matrix
 noncomputable section
@@ -240,7 +236,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 open Matrix
 noncomputable section
@@ -329,7 +324,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 open Matrix
 noncomputable section
@@ -376,7 +370,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 open Matrix
 noncomputable section
@@ -454,7 +447,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 open Matrix
 noncomputable section
@@ -570,9 +562,6 @@ theorem siegelUnipotentCrossedHom_holds (hB : SiegelBlockStatements.LatticeHasIn
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace IntegralMatrixNorms
@@ -721,7 +710,6 @@ end factors
 end IntegralMatrixNorms
 end WeightedShifting
 end
-end
 section
 open NumberField
 open CharactersWithLocalConditions WeilDeligneTheory
@@ -729,7 +717,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLq)
 open IwahoriModel (Rank)
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace ReindexedDeltaProduct
@@ -943,9 +930,6 @@ end ReindexedDeltaProduct
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LatticeDeterminantNonzero
@@ -1073,10 +1057,6 @@ end main
 end LatticeDeterminantNonzero
 end WeightedShifting
 end
-end
-section
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace PlaceOverEmbedding
@@ -1275,20 +1255,15 @@ end loc
 end PlaceOverEmbedding
 end WeightedShifting
 end
-end
-section
 namespace WeightedShifting
 theorem normDetTwistedWeightLattice_of_cx (hC : TensorLatticeShifting.TwistedWeightDirectSummand) : NormDetTwistedWeightLattice := LatticeDeterminantNonzero.normDetTwistedWeightLattice_of_cx_of_loc hC PlaceOverEmbedding.loc_holds
 end WeightedShifting
-end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv toV)
 open Matrix
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUq rationalToAdelicUnitary₂ unitaryLocalComponent ix4 siegel)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -1390,7 +1365,6 @@ open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting

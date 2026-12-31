@@ -86,7 +86,6 @@ theorem dep (I J c : Matrix (Fin 4) (Fin 4) F) (a b : F) (hIJ : I * J = -(J * I)
   exact (smul_eq_zero.1 h1).resolve_right hv0'
 end AbelianSurfaceModularity.VanishingTernaryForm
 end
-section
 namespace AbelianSurfaceModularity.VanishingTernaryForm
 variable {p : ℕ} [Fact p.Prime]
 
@@ -156,7 +155,6 @@ theorem red3 : Red 3 3 := by
     ((3 : ℕ) : ZMod 9) * a = 0 ∧ ((3 : ℕ) : ZMod 9) * b = 0 ∧ ((3 : ℕ) : ZMod 9) * c = 0
   decide +kernel
 end AbelianSurfaceModularity.VanishingTernaryForm
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
 namespace AbelianSurfaceModularity.VanishingTernaryForm
@@ -621,10 +619,8 @@ theorem gm0 : LiftedOrderStructure := by
 end AbelianSurfaceModularity.TraceFreeAnticommuting
 end
 end
-section
 theorem AbelianSurfaceModularity.IsIntegralPureCoefficients.gm : AbelianSurfaceModularity.IsIntegralPureCoefficients.LiftedOrderStructure := AbelianSurfaceModularity.TraceFreeAnticommuting.gm0
 theorem AbelianSurfaceModularity.IsIntegralPureCoefficients.dl : AbelianSurfaceModularity.IsIntegralPureCoefficients.DL := AbelianSurfaceModularity.TraceFreeAnticommuting.dl0
-end
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement AbelianSurfaceModularity.IsIntegralPureCoefficients
 open scoped Matrix
@@ -889,7 +885,6 @@ theorem cl (hP : T.EndomorphismActionPieces) (hO : T.PieceOddDeterminant) (hBJ :
 end AbelianSurfaceModularity
 end
 end
-section
 namespace AbelianSurfaceModularity.L
 theorem det : T.WeightTwoCharIsCyclotomic := AbelianSurfaceModularity.det wt unramifiedAtLFiniteOrder_holds
 theorem odd : T.PieceOddDeterminant := AbelianSurfaceModularity.odd endomorphismActionPieces_holds det ordinaryDistinguishedPrimes_holds ord
@@ -899,9 +894,6 @@ theorem i4 (O : TotallyRealModularity.OrdBox) : T.I4 := AbelianSurfaceModularity
   (beta endomorphismActionPieces_holds odd det (pord endomorphismActionPieces_holds) (gl2 O) ordinaryDistinguishedPrimes_holds ord pa jh modularSumInduction_holds)
   (gamma endomorphismActionPieces_holds odd det (pord endomorphismActionPieces_holds) (gl2 O) ordinaryDistinguishedPrimes_holds ord pa mt (SystemCharacterData.eta endomorphismActionPieces_holds h90) (SystemCharacterData.ind m1 modularSumInduction_holds) SystemCharacterData.coefficientIntegralityPurity_holds₂) ordinaryDistinguishedPrimes_holds ord pa
 end AbelianSurfaceModularity.L
-end
-section
 namespace AbelianSurfaceModularity
 theorem i4T : T.I4 := L.i4 TotallyRealModularity.FontaineLaffaille.ordBox
 end AbelianSurfaceModularity
-end

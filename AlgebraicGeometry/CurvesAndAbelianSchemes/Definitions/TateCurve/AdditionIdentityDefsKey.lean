@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionIdentities
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open IsUltrametricDist Filter
@@ -36,7 +34,6 @@ variable {q u v}
 end Defect
 
 end TateCurve
-set_option linter.unusedSectionVars false
 
 open WeierstrassCurve.Affine
 
@@ -55,8 +52,6 @@ def DiffHyp : Prop :=
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open IsUltrametricDist Filter Finset
@@ -85,8 +80,6 @@ end Region
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 
@@ -119,25 +112,19 @@ end Coefficients
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section TripleSplit
 
 noncomputable def cauchyMulIntTriple (c d e : ℕ → K) (N : ℕ) : K :=
   ∑ i ∈ Finset.Ico 1 N, c i * cauchyMulInt d e (N - i)
 
-end TripleSplit
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 
@@ -146,15 +133,12 @@ open scoped NNReal
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {q u v : K}
 
-section PsiCoeff
 
 variable (u) in
 
 noncomputable def psiCoeffFull (N : ℕ) : K := 2 * yCoeffFull u N + xCoeffFull u N
 
-end PsiCoeff
 
-section Coefficients
 
 variable (u v) in
 
@@ -167,12 +151,9 @@ noncomputable def addDefectDiffCoeff (N : ℕ) : K :=
     - cauchyMul (xCoeffFull (u * v⁻¹)) (cauchyMul (xCoeffFull v) (xCoeffFull v)) N
     + cauchyMul (psiCoeffFull u) (psiCoeffFull v) N
 
-end Coefficients
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 
@@ -181,25 +162,20 @@ namespace TateCurve
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v w : K}
 
-section TatePsiTerm
 
 variable (w) in
 
 noncomputable def tatePsiFunction : K := 2 * yfun w + tateXTerm w
 
-end TatePsiTerm
 
 end TateCurve
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 namespace TateCurve
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 variable {u v : K}
 
-section TateNormalForm
 
 variable (u v) in
 
@@ -210,7 +186,6 @@ noncomputable def svComplex (M : ℕ) : K :=
         * (2 * ((tateXTerm u - tateXTerm v) * (xCoeff u (M - a) - xCoeff v (M - a)))))
     + (tatePsiFunction u * psiCoeffFull v M + psiCoeffFull u M * tatePsiFunction v)
 
-end TateNormalForm
 
 end TateCurve
 

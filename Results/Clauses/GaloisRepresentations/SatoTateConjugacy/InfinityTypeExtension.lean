@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateConjugacy.CongruenceUnits
 import Functoriality.SmallRank.ClassFieldTheory.HeckeCharacters.Parameters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField IsDedekindDomain

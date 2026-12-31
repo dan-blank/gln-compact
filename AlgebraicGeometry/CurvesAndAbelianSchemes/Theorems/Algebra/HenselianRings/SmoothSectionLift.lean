@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.HenselianRings.EtaleSectionLift
-section
 namespace FermatProofs.S_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
 
-set_option autoImplicit false
 
 universe u
 
@@ -108,7 +106,6 @@ theorem solution
   HenselSmoothLift.exists_lift_of_isSmoothAt S φ
 end S_HenselianLocalRing_exists_algHom_lift_of_isSmoothAt
 end FermatProofs
-end
 section
 
 universe u

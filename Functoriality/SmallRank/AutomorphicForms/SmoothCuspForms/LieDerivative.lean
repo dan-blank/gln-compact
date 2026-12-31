@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Seminorms
 open NumberField Matrix MeasureTheory Filter Topology Set NormedSpace
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ComplexOrder ENNReal ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.S1
 open AutomorphicRepresentationsGL RankinSelbergTheory.A1

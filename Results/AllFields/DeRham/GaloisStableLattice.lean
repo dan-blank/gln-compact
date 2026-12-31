@@ -1,6 +1,5 @@
 import Reciprocity.AllWeights.PadicHodgeTheory.DeRhamComparison.StableLattice
 
-set_option autoImplicit false
 
 noncomputable section
 

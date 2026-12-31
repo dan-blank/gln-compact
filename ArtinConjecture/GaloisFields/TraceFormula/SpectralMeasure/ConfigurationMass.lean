@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralMeasure.LiftsOfOne
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Complex
 noncomputable section
 open scoped Classical

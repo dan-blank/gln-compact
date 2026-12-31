@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Products.SubspaceLattice.RankFunc
 import GaussianModel.FormsAsCovers.MainTheorem.Products.SubspaceLattice.SubspaceTransfer
 import GaussianModel.FormsAsCovers.MainTheorem.Products.FirstSlices.LowChainMinimisers
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

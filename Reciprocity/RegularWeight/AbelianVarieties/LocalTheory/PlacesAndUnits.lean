@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.Defs
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -172,7 +171,6 @@ end IwahoriModel.PlacesAboveResidueChar
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open scoped TensorProduct

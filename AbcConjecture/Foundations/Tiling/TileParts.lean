@@ -13,7 +13,6 @@ namespace AbcFoundations.Tiling
 open PowerParts
 variable {ρ κ : Type} [Fintype ρ] [DecidableEq ρ] [Fintype κ] [DecidableEq κ] {I : Finset Bit} {E : Finset ℝ}
 
-set_option linter.unusedSectionVars false
 
 omit [Fintype ρ] [DecidableEq ρ] [Fintype κ] [DecidableEq κ] in
 theorem tileWt_eq (s : Sys Bit ρ κ) (j : ℕ) : tileWt s I E j = fun v a => idxWt s I E j v a.1 := by

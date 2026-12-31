@@ -2,8 +2,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.EmbeddingInGe
 import Functoriality.SmallRank.RepresentationTheory.ClassicalGroupCharacters.KoikeCauchyDeterminant
 import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.CompactIntegration
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.SplitTorusWhittaker
 open AdelicSymplecticBasics (Pl Fv toV)

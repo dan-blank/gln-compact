@@ -13,7 +13,6 @@ open GeneralLinearForms.GammaMultiplicativity (IsCongruenceRightInvariant SmN)
 open GeneralLinearForms.Pairs
 
 variable {K : Type} [Field K] [NumberField K] [AdeleTopologyProperties K] {v : Pl K} {L : Place v} {n m : ℕ} {t : kv v} {w w' : GLv v n → ℂ} {Φ : (Fin m → kv v) → ℂ}
-set_option linter.unusedSectionVars false
 
 theorem FewRoots.norm_le {d β} (h : FewRoots v d β) : ∀ z ∈ β, ‖z‖ ≤ 1 := fun z hz => by
   obtain ⟨r, -, e⟩ := h.2 z hz

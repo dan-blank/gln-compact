@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.Nebentypus.WeightPart
 import ArtinConjecture.GaloisFields.Families.EigenspaceCount.ProductLevel
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SelectedVectors.GlobalOperatorExistence
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory Matrix NumberField IsDedekindDomain Filter
 open scoped Classical

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.Selmer.DualSelmerCondition.QuotientLayers
 import ArtinConjecture.AllFieldsProofs.Selmer.DualSelmerCondition.ZeroRing
 import ArtinConjecture.AllFieldsProofs.Selmer.DualSelmerCondition.FiniteLayers
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DualSelmerFiniteLayers
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinAllFieldsProofs.SquareZeroLiftDefects ArtinAllFieldsProofs.EventuallyVersal

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.HomologicalAlgebra.UnipotentRadicalCohomology.KoszulEquivarianceStatements
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open Matrix
 open ArtinAllFieldsProofs.P3_11

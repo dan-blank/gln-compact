@@ -20,7 +20,6 @@ import Reciprocity.RegularWeight.Families.MonomialModules.RegularSequenceOfPoint
 import Functoriality.SmallRank.Algebra.PatchingAlgebra.Defs
 import Reciprocity.RegularWeight.Families.PatchedFunctor.RegularSequences
 import Reciprocity.RegularWeight.PadicGroups.Iwahori.LocalDatum
-section
 
 noncomputable section
 
@@ -205,8 +204,6 @@ end NonPolarizableAndCovers.GenericUnitriangularPolynomial
 
 
 end
-end
-section
 
 noncomputable section
 
@@ -436,8 +433,6 @@ end NonPolarizableAndCovers.LocalDatumIwahoriGenerators
 
 
 end
-end
-section
 
 noncomputable section
 
@@ -619,8 +614,6 @@ end NonPolarizableAndCovers.TorusActionLinearity
 
 
 end
-end
-section
 
 noncomputable section
 
@@ -816,13 +809,11 @@ end NonPolarizableAndCovers.ClassicalFunctionSpan
 
 
 end
-end
 section
 
 open ChangeOfWeight Classicality CategoryTheory MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace ModuleTransportFunctors
@@ -1030,7 +1021,6 @@ section
 open ChangeOfWeight Classicality Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace SeriesActionBaseChange
@@ -1185,7 +1175,6 @@ section
 open ChangeOfWeight Classicality Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace FinitenessCoefficientExtension
@@ -1462,7 +1451,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 def LimitIsTowerLimit : Prop := ∀ (A Γ 𝒢 Δ Tp Y : Type) [CommRing A] [Group Γ] [Group 𝒢] [Monoid Δ] [One Tp] [MulAction Γ Y]
@@ -1501,7 +1489,6 @@ def PowerSeriesFreeExtension : Prop := ∀ (l : ℕ) [Fact l.Prime] (E E' : Cf l
 end NonPolarizableAndCovers
 end
 end
-section
 
 noncomputable section
 
@@ -1667,7 +1654,6 @@ theorem classicalSpaceCommutesBaseChange_holds : NonPolarizableAndCovers.Classic
 
 end NonPolarizableAndCovers
 
-end
 end
 section
 
@@ -1871,7 +1857,6 @@ section
 open ChangeOfWeight Classicality Filter CategoryTheory MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace LevelTransportIsomorphism
@@ -1932,7 +1917,6 @@ section
 open ChangeOfWeight Classicality Filter
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace OperatorRenamingFiniteness
@@ -2026,7 +2010,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace CoefficientExtensionTower

@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.SelmerGroups.Cohomology.Exactness
 noncomputable section
 namespace ArtinSoluble.DiscreteCohomology
 open Function
-set_option linter.unusedSectionVars false
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [CompactSpace G]
   {K K' H H' N N' : Subgroup G} {R : Type} [Ring R] {M₁ M M' : Type} [AddCommGroup M₁] [Module R M₁]
   [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M'] {k n : ℕ}

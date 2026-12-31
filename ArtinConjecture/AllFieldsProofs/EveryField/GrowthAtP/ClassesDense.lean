@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.LocalAtP.AnticyclotomicBase.InitialPoints
 import ArtinConjecture.AllFieldsProofs.EveryField.GrowthAtP.ClassesAnti
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GrowthAtP.ClsDense
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.LocalAtP ArtinSoluble ArtinAllFields.Gal Filter ArtinAllFieldsProofs.GrowthAtP.ClsHom ArtinAllFieldsProofs.GrowthAtP.ClsAnti

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.NearEquivalence.InductionStep
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField
 open scoped Classical
 noncomputable section

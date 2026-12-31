@@ -6,7 +6,6 @@ import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionPlaces
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Decomposition
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalBasic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.AtPlace
 open NumberField Subgroup Weights

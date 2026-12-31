@@ -5,7 +5,6 @@ import Results.Clauses.GaloisRepresentations.Artin.DirectSums
 import Functoriality.SmallRank.EllipticCurves.Conductor.LevelEqualsConductor
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 
 open LocalLanglandsTheory MainClauses.ArithmeticGeometry.Artin in
 theorem MainClauses.ArithmeticGeometry.artin_correspondence_holds : MainClauses.ArithmeticGeometry.Artin.Correspondence := by

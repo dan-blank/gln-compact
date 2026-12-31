@@ -1,6 +1,5 @@
 import Reciprocity.AllWeights.Schemes.Bertini.HomogeneousCoordinates
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -6,7 +6,6 @@ open Complex Matrix
 
 variable {n : Type} [Fintype n] [DecidableEq n] {Ω Ω' : Matrix n n ℂ} {F : RealVector n → ℂ} {m : ℕ}
 
-section
 
 theorem expPiI_intCast_eq_zpow (k : ℤ) : expPiI k = (-1) ^ k := by
   rw [expPiI, mul_comm, exp_int_mul, exp_pi_mul_I]
@@ -236,7 +235,6 @@ theorem exists_eigenPart_eq_smul [NeZero m] (h : IsPeriodMatrix Ω) (hm : Even m
     realSymplectic_self_eq_zero, add_neg_cancel, levelTranslate_one_zero]
   simp [expPiI_zero]
 
-end
 
 theorem IsPeriodMatrix.exists_eq_sum_levelTranslate (h : IsPeriodMatrix Ω) (hm : Even m)
     (h0 : m ≠ 0) (hF : IsHolomorphicSection Ω 1 F)

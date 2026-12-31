@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartFiniteness.Stagewis
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChartFlagComparison.ComparisonMap
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.BasicTestFiniteness

@@ -2,7 +2,6 @@ import GaussianModel.Ramanujan.Variety.Koszul.Complex
 import GaussianModel.Ramanujan.Pairing.TotalModule
 import GaussianModel.QuaternionForms.Length.Gauge
 
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Robustness.Link
 

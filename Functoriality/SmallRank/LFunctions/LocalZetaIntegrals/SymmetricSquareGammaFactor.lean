@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LFunctions.LocalZetaIntegrals.SphericalFunctionalEquation
 import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.SphericalLaurentFactors
 open AdelicSymplecticBasics

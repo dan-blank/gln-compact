@@ -4,7 +4,6 @@ open NumberField Filter
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.ClassFieldTheoryCharacters
-set_option linter.unusedSectionVars false
 variable {F : DworkFamily.St.Fld} [NumberField F]
 
 def rhoOf (ψ : ↥(CharactersWithLocalConditions.Gal F) →* ℂˣ) : DworkFamily.St.AbsGaloisRat → GL (Fin 1) ℂ := fun g =>

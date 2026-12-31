@@ -10,7 +10,6 @@ open NormFunctor.DiamondLaurentRing (DiamondLaurentAlgebra diamondLaurentDeltaUn
 open ArithmeticGroupCohomology (Level)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section
@@ -72,7 +71,6 @@ open ChangeOfWeight Filter CategoryTheory MvPolynomial
 open NormFunctor (ratioNormIdeal diamondAugmentationIdeal diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section
@@ -163,7 +161,6 @@ open NormFunctor (ratioNormIdeal diamondAugmentationIdeal diamondEliminationIdea
 open ArithmeticGroupCohomology (Level)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 structure AuxiliaryLocalData (F : Type) [Field F] [NumberField F] (l q : ℕ) (U : Ultrafilter ℕ) : Type where
@@ -288,7 +285,6 @@ open ChangeOfWeight Filter CategoryTheory MvPolynomial IsDedekindDomain NumberFi
 open NormFunctor (diamondEliminationIdeal)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section

@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.Shtukas.FixedLattice.FrobeniusRing
 import Motives.AbelianVarieties.Shtukas.Noise.IntegralMaps
 
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ShtukaTheory.Speed
 open Filter Module TensorProduct Fibre
 

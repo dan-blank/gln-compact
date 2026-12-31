@@ -88,7 +88,6 @@ open scoped Classical
 noncomputable section
 namespace TransferCuspidality.JacquetShalikaCriterion
 
-section multisets
 
 theorem multiset_map_finset_sum₈ {ι : Type} (s : Finset ι) (M : ι → Multiset ℂ) (g : ℂ → ℂ) :
     (∑ i ∈ s, M i).map g = ∑ i ∈ s, (M i).map g := by
@@ -131,7 +130,6 @@ theorem pairs_div_map (A B : Multiset ℂ) (c c' : ℂ) :
   apply Multiset.map_congr rfl; intro y _
   simp only [Function.comp]; rw [mul_div_mul_comm]
 
-end multisets
 
 variable {F : Type} [Field F] [NumberField F]
 

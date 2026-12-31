@@ -4,7 +4,6 @@ import Functoriality.SmallRank.EtaleCohomology.AffineLine.ProjectiveLine
 import Functoriality.SmallRank.EtaleCohomology.PoincareDuality.OffDiagonal
 import Functoriality.SmallRank.EtaleCohomology.Foundations.ArrowCalculus
 
-set_option autoImplicit false
 
 noncomputable section
 

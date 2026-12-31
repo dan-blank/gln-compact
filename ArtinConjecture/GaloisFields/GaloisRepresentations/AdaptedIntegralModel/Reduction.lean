@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.RegularFunctions
 import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.MatricesNearIdentity
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Matrix
 open AutomorphyLiftingStatement
 noncomputable section

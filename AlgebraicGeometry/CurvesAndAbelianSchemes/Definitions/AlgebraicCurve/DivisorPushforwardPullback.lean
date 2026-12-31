@@ -6,7 +6,6 @@ import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.RingTheory.Norm.Basic
 import Mathlib.LinearAlgebra.Dimension.Free
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -350,7 +349,6 @@ end Place
 
 end AlgebraicCurve
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -477,7 +475,6 @@ end Divisor
 
 end AlgebraicCurve
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -602,7 +599,6 @@ end Divisor
 
 end AlgebraicCurve
 
-set_option autoImplicit false
 
 noncomputable section
 

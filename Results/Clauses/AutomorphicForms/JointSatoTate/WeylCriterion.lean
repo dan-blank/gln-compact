@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.NewformSatoTate.EquidistributedClasses
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.BurnsideBlocks
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.HaarMean
 
-set_option autoImplicit false
 
 noncomputable section
 

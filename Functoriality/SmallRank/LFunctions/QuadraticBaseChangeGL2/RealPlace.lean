@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Statements.BaseChangeAndInduction.Part04
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.ComplexGammaQuotient
 open AutomorphicRepresentationsGL hiding WBC
@@ -113,7 +112,6 @@ end
 section
 open NumberField Filter Complex Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.ComplexGammaQuotient
 open AutomorphicRepresentationsGL hiding WBC
@@ -245,6 +243,4 @@ theorem maass_archimedean_quadratic_baseChange (LG : GammaComparisonOverExtensio
     exact ComplexGammaQuotient.cplx_case LG gl FE G MS P1h WO C h1 π π' e u₁ u₂ u u' hM hu hW
 end AutomorphicTensorProduct
 end
-end
-section
 end

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.PatchedComplexes.Measures.LinearForms
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.MeasureDerivativeBaseChange
 open ArtinSoluble Iwasawa ArtinAllFields
 variable {p : ℕ} [Fact p.Prime] {Λ O G : Type} [CommRing Λ] [CA.IsCNL Λ] [PComplete p Λ] [CommRing O] [CA.IsCNL O] [PComplete p O]

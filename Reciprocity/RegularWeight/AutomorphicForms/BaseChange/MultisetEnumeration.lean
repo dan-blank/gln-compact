@@ -6,7 +6,6 @@ import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Topology.Instances.Matrix
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.Statement
-section
 namespace RegularReciprocity
 namespace SatakeBaseChange
 
@@ -33,7 +32,6 @@ theorem exists_finset_enumeration_multiset {α : Type*} (s : Multiset α) (a0 : 
 
 end SatakeBaseChange
 end RegularReciprocity
-end
 section
 open scoped NumberField Polynomial Matrix
 open Polynomial NumberField IsDedekindDomain DworkFamily.St
@@ -137,7 +135,6 @@ end
 section
 open scoped NumberField Pointwise
 open DworkFamily.St NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SplitDegreeOnePrimes
 
@@ -205,7 +202,6 @@ end
 section
 open scoped NumberField Pointwise Polynomial
 open DworkFamily.St NumberField Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.SplitDegreeOnePrimes
 

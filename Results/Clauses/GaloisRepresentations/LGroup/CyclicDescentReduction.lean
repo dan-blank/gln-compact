@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.Transfer.GaloisExtensions
 import Results.Clauses.LFunctions.Poles.NormCharacters
 import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.StrongLifting
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix

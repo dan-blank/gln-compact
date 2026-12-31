@@ -13,8 +13,6 @@ open AdelicSymplecticBasics (Pl)
 open UnitaryLift (cP)
 open CharactersWithLocalConditions (Fld)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace AuxiliaryPlacesGeneralLinearData
@@ -96,8 +94,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ siegel)
 open NormFunctor (HyperspecialFactorData GQ MaximalCompactAtQ)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace AuxiliaryPlacesGeneralLinearData
@@ -191,8 +187,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open NormFunctor (HyperspecialFactorData GQ MaximalCompactAtQ opS)
 open ArithmeticGroupCohomology (Level dbl)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace AuxiliaryPlacesGeneralLinearData
@@ -271,8 +265,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open NormFunctor (HyperspecialFactorData GQ MaximalCompactAtQ opS IsSys)
 open ArithmeticGroupCohomology (Level dbl)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace AuxiliaryPlacesGeneralLinearData
@@ -351,8 +343,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open NormFunctor (HyperspecialFactorData GQ MaximalCompactAtQ opS IsSys)
 open ArithmeticGroupCohomology (Level dbl)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace AuxiliaryPlacesGeneralLinearData
@@ -446,8 +436,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open NormFunctor (HyperspecialFactorData GQ MaximalCompactAtQ opS IsSys)
 open ArithmeticGroupCohomology (Level dbl)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace AuxiliaryPlacesGeneralLinearData
@@ -525,8 +513,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open NormFunctor (HyperspecialFactorData GQ MaximalCompactAtQ opS IsSys)
 open ArithmeticGroupCohomology (Level dbl)
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace AuxiliaryPlacesGeneralLinearData
@@ -572,9 +558,7 @@ end AuxiliaryPlacesGeneralLinearData
 end UnitaryCusps
 end
 end
-section
 
-set_option linter.unusedVariables false
 namespace UnitaryCusps
 
 theorem qglEx : Classicality.T.AuxiliaryLevelDataExists := by
@@ -585,4 +569,3 @@ theorem qglEx : Classicality.T.AuxiliaryLevelDataExists := by
     fun 𝒬 ix _ => ⟨AuxiliaryPlacesGeneralLinearData.tame_free 𝒬 (AuxiliaryPlacesGeneralLinearData.free_U _), AuxiliaryPlacesGeneralLinearData.tame_free 𝒬 (AuxiliaryPlacesGeneralLinearData.free_o _)⟩, AuxiliaryPlacesGeneralLinearData.comm_U _, AuxiliaryPlacesGeneralLinearData.comm_o _⟩
 
 end UnitaryCusps
-end

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.BaseChangeMap.ShiftStatement
 import ArtinConjecture.GaloisFields.Families.SeparatingHeckeElement.FinerLevel
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain Filter Polynomial Topology
 open scoped Classical
 noncomputable section

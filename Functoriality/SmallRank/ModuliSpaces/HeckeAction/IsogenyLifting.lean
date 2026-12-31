@@ -9,7 +9,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open NumberField
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryShimuraModels.IsogenyPointLifting
 open AbS Cl
@@ -101,8 +100,6 @@ section
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace SpecialisationMapLemmas
@@ -227,8 +224,6 @@ section
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace SpecialisationMapLemmas
@@ -315,8 +310,6 @@ section
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace SpecialisationMapLemmas
@@ -485,8 +478,6 @@ section
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace SpecialisationMapLemmas
@@ -532,8 +523,6 @@ section
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace SpecialisationMapLemmas
@@ -694,8 +683,6 @@ section
 open NumberField IsDedekindDomain IsLocalRing
 open scoped Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryShimuraModels
 namespace SpecialisationMapLemmas

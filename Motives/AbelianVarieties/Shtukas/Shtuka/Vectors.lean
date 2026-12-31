@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Shtukas.Shtuka.Lemmas
 import Motives.AbelianVarieties.Shtukas.Chart.BetaFlags
 
-set_option linter.unusedSectionVars false
 
 namespace ShtukaTheory.Shtuka
 open Filter TensorProduct

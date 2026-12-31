@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.LeadingMinors
 import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Reciprocity.RegularWeight.Statements.WeightChange.IwahoriMonoid
 import Reciprocity.RegularWeight.Families.AnalyticFunctions.LowerFactorWeight
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.LowerUpperIntegrality
@@ -72,8 +71,6 @@ theorem iwahori_LU [IsLocalRing O] {n k : Matrix (Fin m) (Fin m) O} {ϖ : O} (h�
 
 end ChangeOfWeight.IwahoriLUDecomposition
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality
@@ -156,8 +153,6 @@ theorem iwahori_UL_jacobson {ϖ : R} (hJ : ∀ y, IsUnit (ϖ * y + 1)) {g : Matr
 
 end ChangeOfWeight.GoodLowerTriangular
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality
@@ -302,8 +297,6 @@ theorem hasUpperLowerFactorization_diagonal (ϖ : R) (s : ℕ) (d : Fin m → R)
 
 end ChangeOfWeight.GoodLowerTriangular
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality
@@ -403,8 +396,6 @@ def cosAct (s : ℕ) (γ : L.IntegralMatrix₂) (c : Cos L s) : Cos L s :=
 end
 end ChangeOfWeight.UnipotentCoordinates
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular
@@ -496,8 +487,6 @@ theorem cosAct_tor (hϖ : L.ϖp ∈ nonZeroDivisors L.Op) {s : ℕ} {d : Fin L.m
 
 end ChangeOfWeight.UnipotentCoordinates
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality
@@ -588,8 +577,6 @@ theorem isUni_umat (ϖ : R) (s : ℕ) (y : PositiveRoot m → R) : IsUni (Scaled
 
 end ChangeOfWeight.UnipotentCoordinates
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular
@@ -658,8 +645,6 @@ def lowB {s : ℕ} {S : Finset L.Emb} (γ : L.IntegralMatrix₂) (p : Pt L s S) 
 end
 end ChangeOfWeight.UnipotentCoordinates
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular
@@ -730,8 +715,6 @@ theorem embeddedMatrix_mul_pointMatrix_factorization (hJ : ∀ y, IsUnit (L.ϖp 
 
 end ChangeOfWeight.UnipotentCoordinates
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular
@@ -827,8 +810,6 @@ theorem ptAct_mul (hJ : ∀ y, IsUnit (L.ϖp * y + 1)) (hϖ : L.ϖp ∈ nonZeroD
 
 end ChangeOfWeight.UnipotentCoordinates
 end
-end
-section
 
 noncomputable section
 open Matrix ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.GoodLowerTriangular
@@ -963,8 +944,6 @@ theorem monoid_action_lower_cocycle (hJ : ∀ y, IsUnit (L.ϖp * y + 1)) (hϖ : 
 
 end ChangeOfWeight.UnipotentCoordinates
 end
-end
-section
 
 noncomputable section
 open ChangeOfWeight.UnipotentCoordinates
@@ -1046,5 +1025,4 @@ theorem actF_one_and_actF_mul {s : ℕ} {S : Finset L.Emb} (H : Subgroup (S × F
 
 end
 end ChangeOfWeight.LoFn
-end
 end

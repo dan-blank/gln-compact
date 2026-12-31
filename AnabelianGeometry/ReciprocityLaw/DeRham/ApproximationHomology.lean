@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.ApproximationDefs
 import AnabelianGeometry.ReciprocityLaw.DeRham.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Specialisation

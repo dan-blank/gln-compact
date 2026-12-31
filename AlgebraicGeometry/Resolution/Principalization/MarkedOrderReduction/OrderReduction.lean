@@ -81,7 +81,6 @@ def appendCall (hinv : IsoInvariance.{u}) (s : MarkedBlowupData p I m E)
 
 end Remark
 
-section Algorithm
 
 def topTriple (T : MarkedTriple.{u})
     (s : MarkedBlowupData T.structMap T.ideal T.mult T.boundary)
@@ -193,7 +192,6 @@ def orderRedAlg (hinv : IsoInvariance.{u}) (T : MarkedTriple.{u})
   else
     (orderRedData hinv T rc).toMarkedSeq
 
-end Algorithm
 
 end Hironaka
 

@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.Families.LocalLiftingRings.CohenNormalizatio
 import Mathlib.RingTheory.LocalRing.Quotient
 import Mathlib.RingTheory.Artinian.Ring
 set_option autoImplicit false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing TensorProduct
 
 noncomputable section

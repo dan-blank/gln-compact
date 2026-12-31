@@ -2,7 +2,6 @@ import Results.Clauses.PadicHodgeTheory.PeriodRings.Statement
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.Statement
 import Reciprocity.AllWeights.PadicHodgeTheory.PeriodRingComparison.WeilDeligneStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

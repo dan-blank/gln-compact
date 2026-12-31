@@ -16,7 +16,6 @@ open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG AutomorphicKernel Adeli
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 section defs
@@ -116,7 +115,6 @@ section
 open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula InnerProductSpace
 open MeasureTheory Filter Matrix Complex Topology
 open SimpleTraceFormula (cv adj HasTr IsotypicProjection₂ Iso onM)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S1
 def tU (G : Type) [Group G] [TopologicalSpace G] : SymplecticTransfer.URep G where
@@ -205,7 +203,6 @@ open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG AutomorphicKernel Adeli
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 section defs
@@ -280,7 +277,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex NumberField Topology
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ BiInv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S1
 section e
@@ -354,7 +350,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex NumberField Topology
 open SimpleTraceFormula (cv adj IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSupport₂ BiInv)
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ jR)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.S1
 theorem continuous_of_smooth_of_hasCompactSupport {a : RealGL2 → ℂ} (h1 : AutomorphicRepresentationsGL.SmoothG a) (h2 : HasCompactSupport a) : Continuous a := by
@@ -406,8 +401,6 @@ section
 open scoped Classical
 open MeasureTheory Filter Matrix NumberField Topology
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.DiagonalParts
 section ring
@@ -525,8 +518,6 @@ open scoped Classical ComplexConjugate
 open MeasureTheory Filter Matrix NumberField Topology
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI)
 open SimpleTraceFormula (AutomorphicKernel)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.DiagonalParts
 variable {F : Type} [Field F] [NumberField F]
@@ -611,7 +602,6 @@ theorem Φ_surj (S : SimpleTraceFormula.Soft F 2) : Function.Surjective (Φ S) :
   show el (diagonalUnit₄ a b) k * rationalToAdelicGL₄ F _ η = s.1
   rw [e, show rationalToAdelicGL₄ F _ η = el η 0 by simp [el], latticeElement_mul, add_zero]
   simp [η]
-set_option synthInstance.maxHeartbeats 400000 in
 theorem cuspidal_kernel_of_constantTerm_vanishes (S : SimpleTraceFormula.Soft F 2) [SimpleTraceFormula.LG (AdelicGL2₂ F)] [Countable (ΓA F)] {φ : AdelicGL2₂ F → ℂ} (c : Continuous φ)
     (s : HasCompactSupport φ) (h0 : KernelConstantTermVanishes φ) (x : AdelicGL2₂ F) : SymplecticTransfer.Cuspidal (ΓA F) (SimpleTraceFormula.AdelicUnipotentRadicals F 2) (AutomorphicKernel (ΓA F) φ x) := by
   have hΓ : ∀ Q : Set (AdelicGL2₂ F), IsCompact Q → (Q ∩ (ΓA F : Set (AdelicGL2₂ F))).Finite := S.disc two_pos _ l2
@@ -674,8 +664,6 @@ section
 open scoped Classical ComplexConjugate Pointwise
 open MeasureTheory Filter Matrix NumberField Topology
 open SimpleTraceFormula (AutomorphicKernel cv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace QuaternionJacquetLanglands.DiagonalParts
 section abs
@@ -777,7 +765,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Topology
 open SimpleTraceFormula (LG IsTwoSidedHaarMeasure Op LC HasTr IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄ finiteRankTrace₃)
 open AutomorphicRepresentationsGL (RP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace QuaternionSpectralTraces
@@ -889,7 +876,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Topology
 open SimpleTraceFormula (LG IsTwoSidedHaarMeasure Op LC HasTr IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄ finiteRankTrace₃)
 open AutomorphicRepresentationsGL (RP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace QuaternionSpectralTraces
@@ -995,7 +981,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Topology
 open SimpleTraceFormula (LG IsTwoSidedHaarMeasure Op LC HasTr IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄ finiteRankTrace₃)
 open AutomorphicRepresentationsGL (RP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 namespace QuaternionSpectralTraces
@@ -1146,7 +1131,6 @@ open SimpleTraceFormula (cv IsTwoSidedHaarMeasure LG IsLocallyConstantCompactSup
 open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (RP Cusp Fixes Iw)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands
 def CharacterIndependenceAtLevel : Prop := ∀ (G : Type) [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G] (μ : Measure G) [IsTwoSidedHaarMeasure μ],
@@ -1203,7 +1187,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex
 open SimpleTraceFormula (cv adj AutomorphicKernel HasTr Op LC Adm IsSmoothingFunction LG IsTwoSidedHaarMeasure)
 open AutomorphicRepresentationsGL (RP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.CuspidalKernelTraces
 section abs
@@ -1377,7 +1360,6 @@ theorem jz_inv_mul_finite_component (s : Multiplicative (RP F → ℝ)) (x : Ade
   show (1 : FiniteAdelicGL2 F)⁻¹ * x.2 = x.2; simp
 end cen
 
-section sgn
 theorem sum_sign_prod_eq_prod_sub {W : Type} [Fintype W] [DecidableEq W] (x : W → Bool → ℂ) :
     ∑ b : W → Bool, ((∏ w, sg (b w) : ℝ) : ℂ) * ∏ w, x w (b w) = ∏ w, (x w true - x w false) := by
   have : ∀ w, x w true - x w false = ∑ b : Bool, ((sg b : ℝ) : ℂ) * x w b := fun w => by
@@ -1390,14 +1372,11 @@ theorem tn_sub_eq_signed_sum {F : Type} [Field F] [NumberField F] (x : RP F → 
   simp only [tn, Pi.sub_apply, ← mul_assoc, ← Finset.sum_mul]
   congr 1
   exact (sum_sign_prod_eq_prod_sub fun w b => x w b (g.1.1 w)).symm
-end sgn
 
-section pair
 theorem isPair_hasWeightType (hS : RealGL2BasicProperties) {f : Bool → RealGL2 → ℂ} (h : IsPair f) (b : Bool) : HasWeightType₂ (kw b) (kw b) (f b) := by
   obtain ⟨G, hG, e⟩ := h; rw [e]; exact hS.2.2.2.1 G hG b
 theorem pair_cc (hS : RealGL2BasicProperties) {f : Bool → RealGL2 → ℂ} (h : IsPair f) (b : Bool) : IsContinuousCompactSupport₈ (f b) := (isPair_hasWeightType hS h b).cc
 theorem isPair_of_smoothPair₂ (hS : RealGL2BasicProperties) {f : Bool → RealGL2 → ℂ} (h : SmP f) : IsPair f := (hS.2.2.2.2.1 f h).1
-end pair
 end CuspidalKernelTraces
 end QuaternionJacquetLanglands
 end
@@ -1407,7 +1386,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex
 open SimpleTraceFormula (cv adj AutomorphicKernel HasTr Op LC Adm IsSmoothingFunction LG IsTwoSidedHaarMeasure)
 open AutomorphicRepresentationsGL (RP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.CuspidalKernelTraces
 
@@ -1541,7 +1519,6 @@ theorem adm_Pb (hP : TensorFunctionCalculus) (hS : RealGL2BasicProperties) (hA :
   simpa only [inv_one, one_mul] using this
 end gl
 
-section mass
 theorem exists_integral_mt_snd_eq_const_mul (hS : RealGL2BasicProperties) (hM : AbelMultiplicativity) (μ : Measure RealGL2) (hμ : μ.IsHaarMeasure) {κ : ℝ} (hκ₀ : 0 < κ) (hκ : Pol μ κ)
     {ε : Bool → RealGL2 → ℂ} (hε : IsPair ε) (hm : ∫ s, mass (ε false) s ≠ 0) :
     ∃ C : ℂ, C ≠ 0 ∧ ∀ t, IsPair t → ∫ s, mt κ (snd μ ε t) s = C * ∫ s, mass (t false) s := by
@@ -1562,7 +1539,6 @@ theorem exists_integral_mt_snd_eq_const_mul (hS : RealGL2BasicProperties) (hM : 
   rw [e1, show snd μ ε t false = cv μ (cv μ (ε false) (ε false)) (cv μ (t false) (cv μ (ε false) (ε false))) from rfl, B, A, Sq]
   simp only [← hk]
   ring
-end mass
 end CuspidalKernelTraces
 end QuaternionJacquetLanglands
 end
@@ -1572,7 +1548,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex
 open SimpleTraceFormula (cv adj AutomorphicKernel HasTr Op LC Adm IsSmoothingFunction LG IsTwoSidedHaarMeasure)
 open AutomorphicRepresentationsGL (RP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.CuspidalKernelTraces
 theorem sf {G : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LG G] (μ : Measure G) [IsTwoSidedHaarMeasure μ] : SFinite μ :=
@@ -1711,7 +1686,6 @@ open scoped ComplexConjugate Classical ENNReal SimpleTraceFormula
 open MeasureTheory Filter Matrix Complex
 open SimpleTraceFormula (cv adj AutomorphicKernel HasTr Op LC Adm IsSmoothingFunction LG IsTwoSidedHaarMeasure)
 open AutomorphicRepresentationsGL (RP)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace QuaternionJacquetLanglands.CuspidalKernelTraces
 
@@ -1880,7 +1854,6 @@ theorem ti0 (hX : CompatibleMeasuresExist) (hMC : MassConvolution) (hSep : Produ
 end QuaternionJacquetLanglands.CuspidalKernelTraces
 end
 end
-section
 noncomputable section
 namespace QuaternionJacquetLanglands.CuspidalKernelTraces
 
@@ -1890,5 +1863,4 @@ theorem cuspidalKernelTraceIdentity_of_cocompactLattice (hX : CompatibleMeasures
   ti0 hX hMC hSep hLV hP hSm hSp hSD hG hC hS hLat hSTF hA hN hT
     (QuaternionJacquetLanglands.abelMultiplicativity_of_abelInjectivity hS QuaternionJacquetLanglands.IwasawaHaarMeasure₂.iwasawaIntegration_holds QuaternionJacquetLanglands.abelTransformEquality_holds (QuaternionJacquetLanglands.AbelTransformInjectivity.abelInjectivity_of_abelTransformEquality hS QuaternionJacquetLanglands.abelTransformEquality_holds))
 end QuaternionJacquetLanglands.CuspidalKernelTraces
-end
 end

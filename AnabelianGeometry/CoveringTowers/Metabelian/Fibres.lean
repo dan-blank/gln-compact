@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Crowell.Fibre
 import AnabelianGeometry.CoveringTowers.Crowell.Topology
 import AnabelianGeometry.CoveringTowers.Metabelian.Irreducible
 
-set_option autoImplicit false
 
 noncomputable section
 

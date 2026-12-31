@@ -3,7 +3,6 @@ import Mathlib.RingTheory.MvPolynomial.Symmetric.Defs
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.B3break
 variable {p : ℕ} [Fact p.Prime]

@@ -7,7 +7,6 @@ import Functoriality.Statements.AutomorphicForms.Cuspidality.LocalIdentities
 import Functoriality.SmallRank.Statements.CMFields.QuadraticSteps
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

@@ -97,7 +97,6 @@ open scoped NumberField Matrix Classical ComplexConjugate
 open NumberField Polynomial Filter Matrix
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.TwistedConjugacyHermitianForms
 variable {N : ℕ}
@@ -218,7 +217,6 @@ open NumberField Polynomial Matrix WithZero
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open SimpleTraceFormula (cp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {N a : ℕ}
@@ -276,7 +274,6 @@ open NumberField Polynomial Matrix WithZero
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open SimpleTraceFormula (cp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.IdempotentGramDeterminant
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {N a : ℕ}

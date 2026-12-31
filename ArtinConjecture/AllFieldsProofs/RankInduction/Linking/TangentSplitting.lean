@@ -1,8 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.Linking.TrivialSolution
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSimpArgs false
-set_option linter.unnecessarySeqFocus false
 noncomputable section
 namespace ArtinAllFieldsProofs.TwoBlockLinking
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient Polynomial TrivSqZeroExt

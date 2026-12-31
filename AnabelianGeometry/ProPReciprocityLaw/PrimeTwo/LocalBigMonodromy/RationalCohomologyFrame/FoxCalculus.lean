@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Descent.CrossedHoms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.FoxCalculus₂

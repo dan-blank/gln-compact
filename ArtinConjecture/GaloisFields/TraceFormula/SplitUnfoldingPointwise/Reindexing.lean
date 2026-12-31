@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.SplitUnfoldingPointwise.IndexEq
 import ArtinConjecture.GaloisFields.TraceFormula.SplitUnfoldingPointwise.PushforwardMeasure
 import ArtinConjecture.GaloisFields.TraceFormula.SplitUnipotentFourier.TriangularChange
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open Matrix MeasureTheory
 open scoped Classical

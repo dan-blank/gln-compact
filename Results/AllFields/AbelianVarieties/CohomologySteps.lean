@@ -2,7 +2,6 @@ import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.AdicCohomology
 import Functoriality.SmallRank.EtaleCohomology.Sections.ConstantSheaf
 import Results.Clauses.AbelianVarieties.Statements.AlgebraicSteps
 
-set_option autoImplicit false
 
 open CategoryTheory Limits AlgebraicGeometry Opposite Abelian MonObj EtaleCohomologyTheory
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.TameGaloisActi
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.LocalMaximumPrinciple
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.RiemannInequality
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line
 open Pointwise IntermediateField

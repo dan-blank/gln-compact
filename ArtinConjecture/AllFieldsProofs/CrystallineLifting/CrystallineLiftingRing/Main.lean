@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallineLiftingRing
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallineLiftingRing.UniversalProperty
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallineLiftingRing.TopologicalGenerators
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallineLiftingRing
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal ArtinAllFieldsProofs.CrystallinePath

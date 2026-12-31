@@ -138,7 +138,6 @@ end RegularWeightDescent
 end DeRhamReciprocity
 end
 end
-section
 
 namespace DeRhamReciprocity
 
@@ -151,4 +150,3 @@ theorem regAd_holds : RegAd := RegularWeightDescent.regAd
 
 end DeRhamReciprocity
 
-end

@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.Statements.SymmetricPowerDeduction.LocalParameters
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.LocalParameters
-section
 
 namespace PhiModuleTheory.N
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc
@@ -13,7 +12,6 @@ def SegInj (l : SymmetricPowerDeduction.Loc) : Prop := ∀ a b : l.Irr, l.cu a =
 def MonodromyRankComparison : Prop := ∀ (l : SymmetricPowerDeduction.Loc) (φ ψ : l.Par), l.Laws → SegInj l → (∀ a, 0 < l.dim (l.cu a)) →
   sup φ = sup ψ → Unlinked ψ → (∀ k, rkP l k φ ≤ rkP l k ψ) ∧ ((∀ k, rkP l k φ = rkP l k ψ) → φ = ψ)
 end PhiModuleTheory.N
-end
 section
 
 open scoped Classical

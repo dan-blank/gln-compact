@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.CurveStalkValuationRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
-section
 namespace FermatProofs.S_AlgebraicCurve_exists_closedPoint_range_stalk_eq
 
 universe u
@@ -151,7 +150,6 @@ theorem solution
   exact ⟨x, isClosed_singleton_of_ne_genericPoint c x hxη, hrange⟩
 end S_AlgebraicCurve_exists_closedPoint_range_stalk_eq
 end FermatProofs
-end
 section
 
 open CategoryTheory AlgebraicGeometry

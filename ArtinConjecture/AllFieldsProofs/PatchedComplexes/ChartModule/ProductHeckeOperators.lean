@@ -2,9 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChartDefs
 import ArtinConjecture.AllFields.IwahoriLevel.HeckeAlgebra
 import ArtinConjecture.AllFields.Assembly.PrincipalSeries.AdelicMatrices
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 open scoped Classical Pointwise
 open Finset

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Charts
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.HeckeFiniteness
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Multiplicity
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.WeightsCommutativeAlgebra
 open ArtinAllFields ArtinAllFields.EF.Sh ArtinAllFields.Gal

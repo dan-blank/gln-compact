@@ -2,13 +2,11 @@ import ArtinConjecture.AllFieldsProofs.Analysis.ThetaAnalyticContinuation.Measur
 import ArtinConjecture.AllFields.EveryField.Analysis.CriticalModule.Overconvergence
 import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Measures
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ThetaMeasures.MeasureCoefficientBound.zm
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.An ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc Filter Topology
 open ArtinSoluble.C.Rec (Pole)
-set_option linter.unusedSectionVars false
 
 section Lin
 variable {p N : ℕ} [Fact p.Prime] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] [NeZero N] {F : Model 𝔈 K}

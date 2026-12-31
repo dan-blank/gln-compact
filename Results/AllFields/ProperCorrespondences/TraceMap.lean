@@ -2,7 +2,6 @@ import Results.AllFields.ProperCorrespondences.Modifications
 import Results.AllFields.ProperMotives.EquivariantChowLemma
 import Results.Clauses.Motives.Correspondences.ChowUnconditionalSteps
 
-set_option autoImplicit false
 
 noncomputable section
 

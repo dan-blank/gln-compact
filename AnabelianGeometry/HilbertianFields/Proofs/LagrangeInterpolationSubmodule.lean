@@ -1,5 +1,4 @@
 import Mathlib
-set_option autoImplicit false
 namespace HilbertianFields.HilbertianProofs.LagrangeInterpolation₂
 open Polynomial
 open scoped Classical

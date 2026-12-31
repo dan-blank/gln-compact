@@ -1,8 +1,5 @@
 import Mathlib
 import Functoriality.SmallRank.RealGroups.ComplexGLnCohomology.CasimirTensors
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorWeightCohomology
 open Finset
@@ -104,11 +101,8 @@ theorem twoRhoArrangement_wt (Ï€ : Equiv.Perm (Fin n)) (c) : twoRhoArrangement Ï
   omega
 end UnitaryBaseChange.ExteriorWeightCohomology
 end
-end
 section
 open Matrix Complex Module
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorWeightCohomology
 open AutomorphicRepresentationsGL hiding ev
@@ -322,8 +316,6 @@ end
 section
 open Matrix Complex Module
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.ExteriorWeightCohomology
 open AutomorphicRepresentationsGL hiding ev

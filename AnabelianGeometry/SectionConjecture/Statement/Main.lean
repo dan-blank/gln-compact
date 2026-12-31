@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.MochizukiHomTheorem
 import AnabelianGeometry.PadicSection.Main
 import AnabelianGeometry.ReciprocityLaw.LocalToGlobalMain
 
-set_option autoImplicit false
 
 theorem SectionsAndComplements.sectionConjecture : SectionsAndComplements.SectionConjecture :=
   sectionConjecture_good FunctionField₂.RiemannRochCurve.lib MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.section_riemannExistence MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.section_hom

@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.ObjectsAtPoints
 import Reciprocity.RegularWeight.AbelianVarieties.IsogenyKernels.AdjointComputation
 import Reciprocity.RegularWeight.AbelianVarieties.IsogenyKernels.KernelPointCounts
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

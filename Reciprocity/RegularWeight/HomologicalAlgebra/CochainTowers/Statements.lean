@@ -6,7 +6,6 @@ section
 
 open ChangeOfWeight Filter CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 variable {l : ℕ} [Fact l.Prime]
@@ -62,7 +61,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open NormFunctor (ratioNormIdeal diamondAugmentationIdeal diamondEliminationIdeal)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section
@@ -183,7 +181,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical TensorProduct
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section

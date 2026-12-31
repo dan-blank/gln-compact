@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.DeRham.ApproximationUltrapower
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.HomologyField
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.DeRham.Specialisation

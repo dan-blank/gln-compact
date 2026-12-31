@@ -20,14 +20,9 @@ instance : SupSet (Cv Λ M) := ⟨fun S => (exists_sSup S).choose⟩
 instance instCompleteLattice : CompleteLattice (Cv Λ M) := completeLatticeOfSup _ fun S => (exists_sSup S).choose_spec
 theorem rk_modular (x y : Cv Λ M) : rk (x ⊔ y) + rk (x ⊓ y) = rk x + rk y :=
   CurveLattice.rk_modular isLUB_pair isGLB_pair
-set_option linter.unusedSectionVars false in
 theorem rk_strict : StrictMono (rk : Cv Λ M → ℝ) := CurveLattice.rk_strict
-set_option linter.unusedSectionVars false in
-set_option linter.unusedVariables false in
 theorem rk_up (a : ℕ → Cv Λ M) (h : Monotone a) (hb : BddAbove (Set.range fun n => rk (a n))) :
     ∃ b, (∀ n, a n ≤ b) ∧ Tendsto (fun n => rk (a n)) atTop (𝓝 (rk b)) := CurveLattice.rk_up a h
-set_option linter.unusedSectionVars false in
-set_option linter.unusedVariables false in
 theorem rk_down (a : ℕ → Cv Λ M) (h : Antitone a) (hb : BddBelow (Set.range fun n => rk (a n))) :
     ∃ b, (∀ n, b ≤ a n) ∧ Tendsto (fun n => rk (a n)) atTop (𝓝 (rk b)) := CurveLattice.rk_down a h
 private theorem bot_ev' (s : OnePoint K) : (⊥ : Cv Λ M).1 s = ⊥ :=
@@ -60,10 +55,8 @@ theorem gen_inf (f : ℕ) {𝔟 𝔟' : Subbundle₂ M} (h : 𝔟.FinDeg) (h' : 
 theorem gen_join (f : ℕ) {𝔟 𝔟' : Subbundle₂ M} (h : 𝔟.FinDeg) (h' : 𝔟'.FinDeg) :
     gen Λ f (𝔟.join 𝔟') (h.join h') = gen Λ f 𝔟 h ⊔ gen Λ f 𝔟' h' :=
   IsLUB.unique (CurveLattice.isLUB_of_tendsto (x := gen Λ f 𝔟 h) (y := gen Λ f 𝔟' h') (CurveLattice.tendsto_at_join h h' f)) isLUB_pair
-set_option linter.unusedSectionVars false in
 theorem gen_pull (f : ℕ) {𝔟 : Subbundle₂ M} (h : 𝔟.FinDeg) :
     gen Λ (f + 1) (𝔟.pull Λ) ((𝔟.pull_rank_degree Λ).2.1.2 h) = gen Λ f 𝔟 h := Subtype.ext (CurveLattice.at_pull 𝔟 f)
-set_option linter.unusedSectionVars false in
 theorem isCurvePoint_const_fun (S : M.Sub Unit) : IsCurvePoint Λ fun _ => S := CurveLattice.isCurvePoint_const S
 def cst (Λ : Lev K) (S : M.Sub Unit) : Cv Λ M := ⟨_, isCurvePoint_const_fun S⟩
 theorem cst_inf (S T : M.Sub Unit) : cst Λ (S ⊓ T) = cst Λ S ⊓ cst Λ T :=

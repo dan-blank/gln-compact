@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.FibreIntegralDerivative.Con
 import ArtinConjecture.GaloisFields.AutomorphicForms.FibreIntegralSmooth.ExponentialDecay
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
-set_option linter.unusedSectionVars false
 open NumberField Matrix Complex MeasureTheory
 open scoped Classical ContDiff ComplexOrder Nat
 noncomputable section

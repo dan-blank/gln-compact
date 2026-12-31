@@ -215,7 +215,6 @@ section
 
 open ChangeOfWeight Filter MvPolynomial
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MonomialModuleTwist

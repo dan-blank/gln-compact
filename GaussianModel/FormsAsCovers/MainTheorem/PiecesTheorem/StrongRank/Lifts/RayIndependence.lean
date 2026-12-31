@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Lifts.Ex
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.StrongRank.Lifts.FixedGridHypotheses
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Continuation.HolomorphicDefs
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRingTheorems
 noncomputable section
-set_option linter.unusedSectionVars false
 local notation:10000 n "!" => Nat.factorial n
 namespace ArtinAllFields.EF.An.Runge
 open ArtinSoluble ArtinSoluble.L Filter Topology IsUltrametricDist

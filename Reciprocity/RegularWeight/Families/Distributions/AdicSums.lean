@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
-section
 
 namespace PhiModuleTheory.D.NullFamilyProducts
 open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries
@@ -120,8 +119,6 @@ theorem ker_row_null (hK : Ker A Δ ϖ 𝔪 B J deg K) (δ : Δ) (j : J) :
 end
 
 end PhiModuleTheory.D.NullFamilyProducts
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.AdicSumStrictExactness
@@ -282,8 +279,6 @@ end
 
 end PhiModuleTheory.D.AdicSumStrictExactness
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.AdicSumContinuousHom
@@ -405,8 +400,6 @@ end
 
 end PhiModuleTheory.D.AdicSumContinuousHom
 end
-end
-section
 
 namespace PhiModuleTheory.D
 
@@ -419,8 +412,6 @@ theorem homK : KernelEquivariantMap := by
   exact AdicSumContinuousHom.hom_main hK hK' hM hM' hT hE
 
 end PhiModuleTheory.D
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -507,8 +498,6 @@ end
 end UniformizerPowerDivision
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -595,8 +584,6 @@ theorem eq_zero_of_uniformizer_smul_eq_zero (M : ProfiniteCoefficientModule A Δ
 end CoordinateTorsionFree
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -691,8 +678,6 @@ theorem smK : SmK := by
 
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -766,5 +751,4 @@ theorem chainK : ChainK := by
   exact this
 
 end PhiModuleTheory.D
-end
 end

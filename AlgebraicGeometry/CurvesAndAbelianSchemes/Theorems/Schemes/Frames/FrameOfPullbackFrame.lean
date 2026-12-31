@@ -2,10 +2,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Func
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.OpenImmersionUnit
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.GeneratorPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.AdjunctionUnitComposition
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_pullback
 
-set_option autoImplicit false
 
 universe u
 
@@ -242,7 +240,6 @@ theorem solution
   FrameSpecSol.main p M hM m z h
 end S_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_pullback
 end FermatProofs
-end
 section
 
 universe u

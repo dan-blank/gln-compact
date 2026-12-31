@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Linear.EquivariantCocycles
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Basic
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.KatzMeasureDefs
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinAllFields.Kron.Lin

@@ -1,6 +1,5 @@
 import Results.Clauses.AbelianVarieties.Statements.AdjointTrace
 
-set_option autoImplicit false
 
 namespace MainClauses.AbelianCuspForms
 

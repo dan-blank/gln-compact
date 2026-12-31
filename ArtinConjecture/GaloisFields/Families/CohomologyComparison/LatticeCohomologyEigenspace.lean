@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.LevelComparison.ProductLevel
 import ArtinConjecture.GaloisFields.Families.LevelComparison.CoefficientStability
 import ArtinConjecture.GaloisFields.Families.CoefficientLattice.FinitelyGenerated
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open CategoryTheory NumberField IsDedekindDomain
 open scoped Classical

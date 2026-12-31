@@ -8,7 +8,6 @@ public import AbcConjecture.Foundations.Preliminaries.ProbabilityLemmas.Support
 noncomputable section
 namespace AbcFoundations.VarCalculus
 open Supp
-set_option linter.unusedSectionVars false
 variable {N : Type} [Alphabet N] [DecidableEq N] {I I' : Finset N} {Y Y' Z : Var N}
 
 def mix (I : Finset N) (a b : Omega N) : Omega N := fun n => if n ∈ I then b n else a n

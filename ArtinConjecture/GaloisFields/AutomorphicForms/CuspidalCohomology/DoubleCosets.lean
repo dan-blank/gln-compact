@@ -7,7 +7,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
 open AutomorphicCohomology.DoubleCosetOrbitIsotypic (cmp_loc cmp_loc_ne)
 open ArtinGaloisProofs.l1a (mem_prod loc_mem comm_of)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.c1
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] {N : ℕ}

@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.RepresentationTheory.SchurFunctions.JacobiTrudi
 open Matrix Finset Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer

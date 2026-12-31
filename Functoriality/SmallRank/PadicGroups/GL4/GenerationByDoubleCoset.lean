@@ -223,8 +223,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace IsogenyTorsionLift
@@ -357,8 +355,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace ExtremeTypeIsogenySplitting
@@ -506,8 +502,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace SpecializationMapInjectivity
@@ -659,8 +653,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing GoodReductionJacobian
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace AbelianSchemeIsogenyKernel
@@ -750,8 +742,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing GoodReductionJacobian
 open scoped TensorProduct
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace IsogenyAtPlaceDescent
@@ -848,8 +838,6 @@ section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField GoodReductionJacobian
 open scoped TensorProduct Matrix
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace MultiplierDescentReduction

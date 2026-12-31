@@ -6,7 +6,6 @@ import Functoriality.SmallRank.LFunctions.AutomorphicLFunctions.AlgebraicPropert
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.SymmetricSquarePoles
@@ -44,7 +43,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Pointwise Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.SymmetricSquarePoles

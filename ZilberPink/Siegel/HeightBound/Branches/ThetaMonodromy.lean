@@ -1,6 +1,5 @@
 import ZilberPink.Siegel.HeightBound.EquationStatements
 import ZilberPink.Siegel.GaloisAction.MarkingsExistence
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.R

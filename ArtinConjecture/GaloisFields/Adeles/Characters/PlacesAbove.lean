@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.LocalAveraging
 import ArtinConjecture.GaloisFields.Adeles.Conjugation.Involution
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Topology
 open scoped Classical
 noncomputable section

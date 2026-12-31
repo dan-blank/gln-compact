@@ -13,8 +13,6 @@ open AutomorphicCohomology (GfN eN KfN pulledBackGeneralLinearLevel cohomologyBo
 open AutomorphicCohomology.TwistCharacterVanishing (nuH OperatorCoefficientsRelated)
 open AutomorphicCohomology.CharacterTwistCohomology (twist twist_single twist_coeff twist_ideal)
 open AutomorphicCohomology.GroupAlgebraIdealTwist (map_twist twist_map)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.t5_a2i
 section nu

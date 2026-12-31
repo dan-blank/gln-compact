@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonProduct.SlabMeasur
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SpectralMeasure.OperatorsCommute
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpectralIdentity.PeterssonSesquilinear
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate
 noncomputable section
@@ -79,7 +78,6 @@ theorem hecke_adjoint_setIntegral_slab (gl : ArtinGalois.SliceCentralCharacter.G
     ArtinGaloisProofs.HeckeSpectralMeasurePair.card_inv v hJ hJ']
 end adj
 
-section alg
 
 theorem exists_univ_map_eq_multiset {N : ℕ} (a : Multiset ℂ) (h : a.card = N) : ∃ t : Fin N → ℂ, Finset.univ.val.map t = a := by
   subst h
@@ -110,6 +108,5 @@ theorem esymm_compl_eq_prod_mul_conj {N : ℕ} (t : Fin N → ℂ) (ht : ∀ j, 
       rw [map_prod, ← Finset.prod_inv_distrib]
       exact Finset.prod_congr rfl fun j _ => (Complex.inv_eq_conj (ht j)).symm
     rw [hc, ← hp, mul_comm (∏ i ∈ Sᶜ, t i), mul_assoc, mul_inv_cancel₀ h0, mul_one]
-end alg
 
 end ArtinGaloisProofs.PeterssonFiniteVolume₂

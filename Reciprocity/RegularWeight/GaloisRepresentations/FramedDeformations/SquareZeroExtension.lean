@@ -1314,7 +1314,6 @@ theorem blockGroup_rigidity : GlobalPatchedRing.BlockGroupRigidity := by
 end FramedDeformation.GradedRigidityProof
 end
 end
-section
 
 namespace FramedDeformation.GlobalPatchedRing
 
@@ -1326,7 +1325,6 @@ theorem blockGroupRigidity_holds : FramedDeformation.GlobalPatchedRing.BlockGrou
 
 end FramedDeformation.GlobalPatchedRing
 
-end
 section
 
 open scoped Matrix Classical

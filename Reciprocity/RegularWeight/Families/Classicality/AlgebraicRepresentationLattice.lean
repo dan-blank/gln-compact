@@ -14,7 +14,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PolynomialActionHighestWeight
@@ -110,7 +109,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OffPlaceComponent
@@ -219,7 +217,6 @@ section
 open ChangeOfWeight
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OffPlaceComponent
@@ -351,7 +348,6 @@ section
 open ChangeOfWeight
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OffPlaceComponent
@@ -429,7 +425,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OffPlaceComponent
@@ -474,7 +469,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OffPlaceComponent
@@ -565,9 +559,7 @@ end OffPlaceComponent
 end Classicality
 end
 end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OnePlaceClassicality
@@ -592,7 +584,6 @@ theorem mod_of (hO : PolynomialActionHighestWeight.Off) (hR : PolynomialActionHi
   exact ⟨M', g, hg, h1, h2, h3, h4, h5, h6, h7⟩
 end OnePlaceClassicality
 end Classicality
-end
 end
 section
 
@@ -1344,14 +1335,12 @@ end RestrictionToPlace
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem classicality_at_place₂ (hR : PolynomialActionHighestWeight.Rep) (hO : PolynomialActionHighestWeight.Off) : T.ClS :=
   OnePlaceClassicality.classicality_of_rep_of_mod hR (OnePlaceClassicality.mod_of hO RestrictionToPlace.res_holds)
 end Classicality
 
-end
 section
 
 open scoped Matrix
@@ -1561,7 +1550,6 @@ end DualProductConjugation
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace DeepTriangularDecomposition
@@ -1569,13 +1557,11 @@ theorem conj_holds : Conj := DualProductConjugation.conj
 end DeepTriangularDecomposition
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MinorRepresentation
@@ -1991,7 +1977,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IntegralMinorAction
@@ -2171,7 +2156,6 @@ end NormalisedRepOfMinors
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace PolynomialActionHighestWeight
@@ -2181,13 +2165,11 @@ theorem rep_holds (hM : IntegralMinorAction.MinRepD) : Rep := MinorRepresentatio
 end PolynomialActionHighestWeight
 end Classicality
 
-end
 section
 
 open ChangeOfWeight IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OffPlaceComponent
@@ -2251,7 +2233,6 @@ section
 open ChangeOfWeight IsLocalRing
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OffPlaceComponent
@@ -2310,7 +2291,6 @@ section
 open ChangeOfWeight
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OffPlaceComponent
@@ -2366,7 +2346,6 @@ section
 open ChangeOfWeight MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace OffPlaceComponent
@@ -2495,7 +2474,6 @@ end OffPlaceComponent
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace PolynomialActionHighestWeight
@@ -2505,7 +2483,6 @@ theorem off_holds (hPts : T.PtsId) (hIw : T.LocalIwahoriFactorisation) (hMC : T.
 end PolynomialActionHighestWeight
 end Classicality
 
-end
 section
 
 open Matrix
@@ -2869,7 +2846,6 @@ end RepresentationAgreement
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace IntegralMinorAction
@@ -2879,13 +2855,11 @@ theorem xiPart_holds (hH : PolynomialActionHighestWeight.MinorModelIrreducible) 
 end IntegralMinorAction
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MinorLattice
@@ -2939,8 +2913,6 @@ section
 
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace TriangularDecompositionMonoid
@@ -3031,8 +3003,6 @@ section
 
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace LowerTriangularIwahori
@@ -3124,8 +3094,6 @@ section
 
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace IwahoriTorusDecomposition
@@ -3199,8 +3167,6 @@ section
 
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace MonoidDecompositionJacobson
@@ -3448,7 +3414,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MonotoneWeightAssembly
@@ -3482,7 +3447,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriCharacterIntegrality
@@ -3541,7 +3505,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IntegralActionMul
@@ -3581,7 +3544,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IntegralActionAll
@@ -3637,7 +3599,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CompactTorusPart
@@ -3708,7 +3669,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MinorLatticeFree
@@ -3734,7 +3694,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ExponentUnitriangular
@@ -3789,7 +3748,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MonomialsInMinorLattice
@@ -3836,7 +3794,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MinorIndexEnumeration
@@ -3886,7 +3843,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TorusConjugationCharacter
@@ -3954,7 +3910,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TorusIntegrality
@@ -4009,7 +3964,6 @@ section
 open ChangeOfWeight Filter MvPolynomial IsLocalRing
 open scoped Classical Matrix
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MinorRepresentationAssembly
@@ -4037,8 +3991,6 @@ section
 
 open ChangeOfWeight IsLocalRing
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace ProportionalWeightMatrices
@@ -4199,7 +4151,6 @@ section
 open Matrix MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MinorCombinationMap
@@ -4342,7 +4293,6 @@ section
 open Matrix MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace MinorProductMatrix
@@ -4459,7 +4409,6 @@ section
 open Matrix MvPolynomial
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TwistedActionDeterminant

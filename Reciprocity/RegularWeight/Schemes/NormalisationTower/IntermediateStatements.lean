@@ -321,8 +321,6 @@ end
 section
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup NumberField IsDedekindDomain
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryCusps.NormalisationTower
 open UnitarySimilitudeShimura IwahoriModel.IwahoriLevelModel₂
@@ -416,7 +414,6 @@ lemma sec_cl {U : f.normalization.Opens} (hU : IsAffineOpen U) :
 
 end general
 
-section units
 lemma unit_of {R K : Type} [CommRing R] [Field K] (φ : R →+* K) (hφ : Function.Injective φ) {W : SmallScheme₃}
     (h' : W ⟶ Sp R) (h : W ⟶ Sp K) (hh : h' = h ≫ spectrumMap₂ φ) (V : W.Opens) (e : V ≤ h' ⁻¹ᵁ ⊤) (a : R)
     (ha : a ≠ 0) : IsUnit ((h'.appLE ⊤ V e).hom ((Scheme.ΓSpecIso (.of R)).inv.hom a)) := by
@@ -428,7 +425,6 @@ lemma unit_of {R K : Type} [CommRing R] [Field K] (φ : R →+* K) (hφ : Functi
   change IsUnit ((h.appLE _ V _).hom ((Scheme.Hom.appTop (Spec.map (CommRingCat.ofHom φ))).hom _))
   rw [← h1]
   exact ((isUnit_iff_ne_zero.mpr fun h0 => ha (hφ (by rw [h0, map_zero]))).map _).map _
-end units
 
 section loc
 variable {Z S : SmallScheme₃} (j : S ⟶ Z)

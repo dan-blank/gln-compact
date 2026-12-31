@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFieldsProofs.EveryField.InnerAction.Lattice
 import ArtinConjecture.AllFieldsProofs.EveryField.InnerAction.TraceCriterion
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ComplexesToMatrices
 

@@ -5,10 +5,8 @@ import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 import Mathlib.LinearAlgebra.TensorProduct.RightExactness
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_TwoChartCech_Mumford_bijective_kerMapBaseChange
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -111,7 +109,6 @@ theorem solution
 end
 end S_TwoChartCech_Mumford_bijective_kerMapBaseChange
 end FermatProofs
-end
 section
 
 universe u

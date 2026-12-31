@@ -1,6 +1,5 @@
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Rescaling.Family
 
-set_option autoImplicit false
 
 noncomputable section
 

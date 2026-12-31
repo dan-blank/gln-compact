@@ -65,9 +65,7 @@ theorem UniformUnitExponent.unitExp : UnitaryCusps.EmbeddingCoverWeights.UnitExp
 end PeriodModule
 end
 end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.WeightChangeSteps
 
@@ -75,7 +73,6 @@ theorem weightsAndDirectionsExist_of_kap (hK : UnitaryCusps.EmbeddingCoverWeight
   UnitaryCusps.EmbeddingCoverWeights.weightsAndDirectionsExist_of hK UnitaryCusps.EmbeddingCoverWeights.emCovHolds UnitaryCusps.EmbeddingCoverWeights.emSepHolds PeriodModule.UniformUnitExponent.unitExp
 
 end ChangeOfWeight.WeightChangeSteps
-end
 end
 section
 
@@ -170,8 +167,6 @@ theorem kapOfHolds (hCov : EmCov) (hSep : EmSep) : KapOf := by
 end EmbeddingCoverWeights
 end UnitaryCusps
 end
-section
 namespace ChangeOfWeight.WeightChangeSteps
 theorem weightsAndDirectionsExist_of₂ : T.WeightsAndDirectionsExist := weightsAndDirectionsExist_of_kap (UnitaryCusps.EmbeddingCoverWeights.kapOfHolds UnitaryCusps.EmbeddingCoverWeights.emCovHolds UnitaryCusps.EmbeddingCoverWeights.emSepHolds)
 end ChangeOfWeight.WeightChangeSteps
-end

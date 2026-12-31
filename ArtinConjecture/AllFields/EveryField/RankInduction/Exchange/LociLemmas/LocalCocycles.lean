@@ -4,7 +4,6 @@ noncomputable section
 open scoped Classical
 namespace ArtinAllFields.EF.RankInduction₂.LociLemmas
 open ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing Ideal.Quotient
-set_option linter.unusedSectionVars false
 variable {p n : ℕ} [Fact p.Prime] {E : ImagQuad p} {F : Fld E} {v : F.Prime} {B R M : Type} [CommRing B] [IsCNL B] [CommRing R] [AddCommGroup M] [Module B M]
 
 section

@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.PseudocharacterLifting.Symmetry
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.NyssenRouquierDualNumbers
 open ArtinAllFields.EF.RankInduction₂

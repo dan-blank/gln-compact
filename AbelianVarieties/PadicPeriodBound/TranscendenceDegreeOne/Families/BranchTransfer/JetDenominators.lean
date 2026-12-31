@@ -11,7 +11,6 @@ open TranscendenceDegreeOne.E.Cx hiding X
 open MumfordTateTateForms.N (mx Tri)
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 theorem num {n B T m u H Q : ℕ} (t : 2 * n + 2 ≤ T) (q : Q ≤ Real.exp (2 * T)) (q' : Q ≤ 3 ^ (T + 1)) (a : (m + u) * T ^ 4 ≤ H) (a' : H * T ≤ Q) (b : T ^ 3 ≤ m) :
     (∀ x ≤ m + u, (x ^ n : ℕ) ≤ Real.exp (T ^ 2) ∧ x ≤ Real.exp (T ^ 2) ∧ (x : ℝ) * T ^ 2 ≤ H) ∧
       ((((T ^ 3 : ℕ) : ℝ) + 1) * ((n * m : ℕ) + 1) * (B ^ (T * lb (n * m)) : ℕ)) ^ (2 * (n * m + T ^ 3)) ≤ Real.exp (8 * (n + 1) * (B + 1) * H) := by

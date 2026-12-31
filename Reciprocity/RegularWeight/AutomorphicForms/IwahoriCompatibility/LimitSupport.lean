@@ -307,8 +307,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IxS sphericalHeckeMultiset IsSys)
 open NonPolarizableAndCovers.X NonPolarizableAndCovers.X.P
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.ComplexVectorFunctions
 section
@@ -429,8 +427,6 @@ open NormFunctor (LvJ)
 open NonPolarizableAndCovers.ComplexVectorFunctions
 open NonPolarizableAndCovers.X NonPolarizableAndCovers.X.P
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.ComplexComparisonOperators
 section
@@ -509,8 +505,6 @@ open NormFunctor (LvJ IxS sphericalHeckeMultiset IsSys)
 open NonPolarizableAndCovers.ComplexVectorFunctions NonPolarizableAndCovers.ComplexComparisonOperators
 open NonPolarizableAndCovers.X NonPolarizableAndCovers.X.P
 open scoped Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.LocalOperatorComparison
 section
@@ -586,7 +580,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.X.P
 namespace InducedReductionSequence
@@ -650,8 +643,6 @@ end
 end
 section
 open ChangeOfWeight Filter NumberField IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.X.P
 namespace ConstantCoeffEquivFractionField
@@ -728,7 +719,6 @@ end ConstantCoeffEquivFractionField
 end NonPolarizableAndCovers.X.P
 end
 end
-section
 noncomputable section
 namespace NonPolarizableAndCovers.X.P
 theorem red_holds : Red := InducedReductionSequence.red_thm
@@ -739,7 +729,6 @@ theorem constantsRingProperties_holds : ConstantsRingProperties := by
   exact ⟨ConstantCoeffEquivFractionField.ccEqv.bijective, ConstantCoeffEquivFractionField.exists_isDiscreteValuationRing_powerSeries_zero, ConstantCoeffEquivFractionField.irr_C ok.irr, ConstantCoeffEquivFractionField.finRes ok.fin, ConstantCoeffEquivFractionField.adic ok.irr ok.cpl,
     ConstantCoeffEquivFractionField.frac, ConstantCoeffEquivFractionField.conv ok.irr⟩
 end NonPolarizableAndCovers.X.P
-end
 end
 section
 
@@ -777,7 +766,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel IxS sphericalHeckeMultiset IsSys)
 open NonPolarizableAndCovers.X NonPolarizableAndCovers.X.P
 open scoped Classical Matrix
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace EvaluationCompatibility

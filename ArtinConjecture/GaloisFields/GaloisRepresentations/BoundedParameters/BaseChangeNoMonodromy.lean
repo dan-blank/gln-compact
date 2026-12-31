@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.GaloisRepresentations.BoundedParameters.NoMonodromyDescent
 import ArtinConjecture.GaloisFields.PadicGroups.LocalParameters.SumParameterComparison
 set_option autoImplicit false
-set_option linter.all false
 open NumberField IsDedekindDomain Filter
 noncomputable section
 open ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.BoundedStepLemmas ArtinGaloisProofs.locBdJ ArtinGaloisProofs.LocalBoundGaloisDescent

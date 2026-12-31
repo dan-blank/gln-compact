@@ -14,8 +14,6 @@ import Functoriality.SmallRank.LFunctions.UnitaryConverse.TrivialDatum
 import Functoriality.SmallRank.LFunctions.UnitaryZetaIntegrals.Statements02
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.D
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -207,8 +205,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.D
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -366,8 +362,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.D
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -575,7 +569,6 @@ theorem tAsm4 : ConvergenceBoundFromCells := fun h1 h2 _ h4 h5 h6 h7 => by
 end UnitaryConverseTheorem
 end
 end
-section
 namespace UnitaryConverseTheorem
 theorem sec4 : UnitarySeriesConvergenceBound := (tAsm4 tStep tCells tDen tCount tStar t41 tAlg).1
 theorem lem56 : Lem56 := (tAsm4 tStep tCells tDen tCount tStar t41 tAlg).2
@@ -583,11 +576,8 @@ theorem lemU : SeriesMajorantOnStrip := tAsmU tCount tStar t41 tAlg
 theorem thmPk : MainTheoremFromIdentity := tPk sec4 sec5
 theorem nonvanishingFromIdentity_holds : NonvanishingFromIdentity := tNv lem56 lemU whittakerCoefficientFormula_holds
 end UnitaryConverseTheorem
-end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace LocalCongruenceSections
@@ -712,8 +702,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace LocalCongruenceSections
@@ -915,8 +903,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace LocalCongruenceSections
@@ -1050,8 +1036,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 theorem tLoc (hI : UnitaryLift.IwasawaPropertiesAll) (hE : UnitaryLift.ExtensionByZeroAll) : LocalSectionProperties := by
@@ -1064,7 +1048,6 @@ theorem tLoc (hI : UnitaryLift.IwasawaPropertiesAll) (hE : UnitaryLift.Extension
 end UnitaryConverseTheorem
 end
 end
-section
 namespace UnitaryConverseTheorem
 theorem averagingDataFromIdentity_of_local_inputs (hI : UnitaryLift.IwasawaPropertiesAll) (hE : UnitaryLift.ExtensionByZeroAll) (hO : UnitaryLift.UnramifiedAdditiveDatumAll) : AveragingDataFromIdentity := KD.localImpliesAveragingData_of_local_inputs hI hO (tLoc hI hE)
 theorem stPack (h : UnitaryLift.LocalFactorPackage) : StPack := fun E _ _ _ n κ ψ m σ0 ℒ hn hE hL h31 =>
@@ -1073,4 +1056,3 @@ theorem stPack (h : UnitaryLift.LocalFactorPackage) : StPack := fun E _ _ _ n κ
 theorem main (hI : UnitaryLift.IwasawaPropertiesAll) (hE : UnitaryLift.ExtensionByZeroAll) (hO : UnitaryLift.UnramifiedAdditiveDatumAll) (hP : UnitaryLift.LocalFactorPackage) (h31 : UnitaryZetaEquation) (h36 : UnitarySeriesHypotheses) :
     UnitaryLift.UnitaryLiftTheorem ∧ UnitaryLift.Lemma57 ∧ UnitaryLift.Lemma58 := tFin h31 (stPack hP) h36 (averagingDataFromIdentity_of_local_inputs hI hE hO) thmPk nonvanishingFromIdentity_holds
 end UnitaryConverseTheorem
-end

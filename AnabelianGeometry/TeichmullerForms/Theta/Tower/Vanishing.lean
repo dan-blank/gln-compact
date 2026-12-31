@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Theta.Tower.Evaluations
 import AnabelianGeometry.TeichmullerForms.Theta.CuspForms.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Tower

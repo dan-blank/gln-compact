@@ -3,7 +3,6 @@ import Results.Clauses.AutomorphicForms.LanglandsParameters.Statement
 import GaussianModel.FiniteCovers.Statement.UnramifiedPrimes
 import GaussianModel.FormsAsCovers.Statement
 
-set_option autoImplicit false
 
 open NumberField Filter
 

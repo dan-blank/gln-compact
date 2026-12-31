@@ -1,6 +1,4 @@
 import ZilberPink.Siegel.HeightBound.GeometricStatements
-set_option autoImplicit false
-set_option linter.deprecated false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound
 open Matrix Complex Filter Topology Metric

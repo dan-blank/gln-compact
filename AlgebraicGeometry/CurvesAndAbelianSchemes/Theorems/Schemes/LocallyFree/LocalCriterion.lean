@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.LocallyFreeOfRank
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_of_forall_exists_opens
 
 universe u
@@ -41,7 +40,6 @@ theorem solution {X : Scheme.{u}} {n : ℕ} {M : X.Modules}
     pullbackFreeIso' i.inv _
 end S_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_of_forall_exists_opens
 end FermatProofs
-end
 section
 
 universe u

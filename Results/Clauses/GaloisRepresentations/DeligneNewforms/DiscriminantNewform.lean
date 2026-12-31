@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.DeligneNewforms.CuspFormToNewform
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

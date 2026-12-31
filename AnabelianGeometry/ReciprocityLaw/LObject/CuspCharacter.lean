@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.LObject.CuspLoops
 import AnabelianGeometry.ReciprocityLaw.Layers.Levels
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.LObject

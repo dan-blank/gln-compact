@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Algebra.BorelWeilC
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Algebra.BorelWeilDecomposable
 namespace ArtinSoluble.L.Crys.BorelWeil₂
 open Function Matrix
-set_option linter.unusedSectionVars false
 variable {K H β A : Type} [DecidableEq K] [Fintype K] [DecidableEq H] [Fintype H] [CommRing A] {bK : K → β} {bH : H → β}
 
 def fr (s : K → H) : K → H → ℤ := fun k => Pi.single (s k) 1

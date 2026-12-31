@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Index.Action
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.MattuckTheorem.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index.GaloisModel

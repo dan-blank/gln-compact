@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.FunctionalCalculus.SmoothingBo
 import Functoriality.SmallRank.LFunctions.ExteriorSquare.LittlewoodCombinatorics
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.JointSpectralRepresentation
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Filter Complex MeasureTheory
 open scoped Classical
 noncomputable section

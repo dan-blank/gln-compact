@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Part02.Lemmas.Part39
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes.Graph
 open AbsoluteGrothendieck.MarkedGraphOfGroups ProPGrothendieck.SO.FiniteOrbits₃ ProPGrothendieck.MotivicMarkedExtensions.CurveAtEachPlace.V

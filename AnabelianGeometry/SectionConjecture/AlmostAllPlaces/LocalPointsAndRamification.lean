@@ -3,7 +3,6 @@ import AnabelianGeometry.SectionConjecture.Completions.DecompositionAndInertia
 import AnabelianGeometry.SectionConjecture.FundamentalGroups.LocalPoints
 import AnabelianGeometry.SectionConjecture.FundamentalGroups.SectionFixesOnePlace
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

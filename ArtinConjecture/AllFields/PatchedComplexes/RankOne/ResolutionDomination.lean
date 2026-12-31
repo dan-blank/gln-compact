@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.RankOne.BarDomination
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.RankOneChains.Operators
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.RankOneChains.Units
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Pat.RankOne₂
 open Ch ArtinAllFields.Cx Zeta Zeta.RankOneChains
 variable {p q r : ℕ} [hp : Fact p.Prime] {K R : Type} [Field K] [NumberField K] [CommRing R] [Algebra ℤ_[p] R] (X : Side p K) {S : Set (Pl K)}

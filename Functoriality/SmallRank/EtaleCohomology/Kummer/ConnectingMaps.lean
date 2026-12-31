@@ -6,7 +6,6 @@ section
 open CategoryTheory Limits Pretriangulated
 noncomputable section
 namespace EtaleCohomologyTheory
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 set_option backward.defeqAttrib.useBackward true
 variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
@@ -197,7 +196,6 @@ section
 open CategoryTheory Limits Pretriangulated
 noncomputable section
 namespace EtaleCohomologyTheory
-set_option linter.unusedVariables false
 variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B]
 structure kap_Pre (A : Type*) [Category* A] [Abelian A] where
   P : A ⥤ A

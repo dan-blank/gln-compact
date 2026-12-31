@@ -5,7 +5,6 @@ namespace QuaternionForms.Refine
 open GaussianFoundations.Laurent Set Function MulOpposite MeasureTheory Filter Topology
 open PowerSeries (X C)
 open scoped ENNReal PowerSeries
-set_option linter.unusedSectionVars false
 
 variable {F D ι : Type} [VField F] [VComplete F] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] (S : Scaling F D)
   {T : SeriesSpace F} {K : RIdeal (𝒪 F)⟦X⟧} {g : 𝔖} {V : Set (Pt (Pair F))}

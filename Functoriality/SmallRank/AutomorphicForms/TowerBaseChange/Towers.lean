@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.SplitStep
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.LocalComponents
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC

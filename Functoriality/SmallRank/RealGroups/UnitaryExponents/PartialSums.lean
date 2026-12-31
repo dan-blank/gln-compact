@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.CentralCharacter
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -210,7 +209,6 @@ end
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -319,7 +317,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L LocalHarmonicAnalysis.Lr.G LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors
@@ -469,7 +466,6 @@ end
 end
 section
 open NumberField Matrix Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.G LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors ShintaniLocalBaseChange

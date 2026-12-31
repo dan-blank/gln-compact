@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.Statements.LocalKernels.SpectralKernel
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.TestDataBounded
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.LocalDataOfSums
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory Topology
 open scoped Classical
 noncomputable section

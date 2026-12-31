@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LocalFields.KrasnerGlobalization.WeilGroupMap
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Polynomial
 open scoped IntermediateField
 noncomputable section

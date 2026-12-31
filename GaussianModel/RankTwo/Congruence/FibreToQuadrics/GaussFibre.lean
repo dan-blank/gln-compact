@@ -53,7 +53,6 @@ theorem Normal.on_fn (N : Normal S T) : On Tᶜ N.fn := N.on_eval _ S.on_member
 namespace Huge.Limit
 variable {τ : Scale} {L : Lin} [World L] [Sheaves L] [Places L] {W : AllFields τ L} {Y : Coordinate W} {R : S.Realises Y} {Θ : Integers.Theta L} {ℋ : Huge L S}
   {H : ℝ → ℝ} {φ : Lattices.Lat → ℝ} {v v' : ℝ} {F : FarLegs R Θ H} {𝒦 : Kinds φ} {y : ℕ → Frame ℋ.K ℋ.Q.P × ℋ.K.Mod Unit} {M : DegreeOneModuleWithFarModel F.toCoeff v} (Λ : ℋ.Limit 𝒦 y M)
-set_option linter.unusedSectionVars false
 
 theorem values (N : Normal S T) : Λ.valued.Values N.fn fun i z => N.eval (nearEmb S (turnEmb Λ.t S ℋ.f) (Λ.s i)) (((ℋ.Q.turn Λ.t).near (Λ.s i)).value z) := by
   have ty (i) := ((ℋ.generic.twist (.act S (nearTurn Λ.t))).twist (.act S (.of 1 (Λ.s i)))).type_const

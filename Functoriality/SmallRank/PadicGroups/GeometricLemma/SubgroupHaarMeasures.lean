@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.MatrixGroups
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 namespace SymplecticTransfer.GeometricLemmaDoubleCoset
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
   [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
@@ -140,7 +139,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 namespace SymplecticTransfer.GeometricLemmaDoubleCoset
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
   [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
@@ -278,7 +276,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 namespace SymplecticTransfer.GeometricLemmaDoubleCoset
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
   [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
@@ -453,7 +450,6 @@ end
 section
 open Set Filter Topology MeasureTheory
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 namespace SymplecticTransfer.GeometricLemmaDoubleCoset
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
   [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]

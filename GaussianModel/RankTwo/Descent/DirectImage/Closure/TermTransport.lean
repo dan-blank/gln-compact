@@ -8,7 +8,6 @@ open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topolog
 variable {Ω k k' : Lin} [Tensor Ω] [Complete Ω] [Tensor k] [Complete k] [IsRich k] [Tensor k'] [Complete k'] [IsRich k'] {S : GenericSurface Ω}
   {f : SitedFieldEmbedding S.const.lin k} {f' : SitedFieldEmbedding S.const.lin k'} {Y : Presented k S} {P : k.Sub Unit → Ω.Sub Unit → ℝ → Prop} {X : Sys (Fun k)} {T T₀ : Set Site}
   {x : Galois.Point k k'} {a e : ℝ} {𝒱 𝒲 : Finset (Sys Ω × ℝ × ℝ)} {ι : Type} [Finite ι]
-set_option linter.unusedSectionVars false
 
 namespace Image
 

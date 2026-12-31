@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Unit
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.TypeMultiplicity.IsotypicVectors
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.TypeMultiplicity.DefiniteFrame
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 

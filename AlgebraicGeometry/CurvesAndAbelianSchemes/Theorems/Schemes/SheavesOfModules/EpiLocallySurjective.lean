@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_Hom_epi_iff_locallySurjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -107,10 +105,8 @@ theorem _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_Hom_epi_iff_local
 end AlgebraicGeometry.Scheme.Modules
 end S_AlgebraicGeometry_Scheme_Modules_Hom_epi_iff_locallySurjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

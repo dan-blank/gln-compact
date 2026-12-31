@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.BaseChange.ConicCount.Defs
 import ArtinConjecture.AllFields.BaseChange.IntersectionLength.RegularIwasawaAlgebra
 import ArtinConjecture.AllFieldsProofs.BaseChange.ComponentChains.Height
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GoodComponentLevelChain
 open ArtinSoluble Iwasawa IsLocalRing

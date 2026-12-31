@@ -2,7 +2,6 @@ import Mathlib
 import ArtinConjecture.AllFieldsProofs.EveryField.InnerAction.TraceNilpotent
 import ArtinConjecture.AllFieldsProofs.EveryField.InnerAction.TranslationRepresentation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.ComplexesToMatrices
 

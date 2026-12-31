@@ -95,10 +95,8 @@ theorem diagonal_entries_integral_residue (F : Fld) (r : Rep 4 (Ol l)) (X : GL (
 end DerivedPatching.InertiaDiagonalization
 end
 end
-section
 
 theorem LocalGlobalTorsion.T.place_over_prime_holds : LocalGlobalTorsion.T.PlaceOverExists := fun F _ l hp => DerivedPatching.InertiaDiagonalization.exists_place_over_prime F l hp
 theorem LocalGlobalTorsion.T.inertia_normal_holds : LocalGlobalTorsion.T.InertiaNormal := DerivedPatching.InertiaDiagonalization.conj_mem_inertia_inf_gal
 theorem LocalGlobalTorsion.T.diagonal_entries_holds : LocalGlobalTorsion.T.ResidualDiagonalCharacters := fun _ _ F r X φ I hr hφ hI h1 h2 => DerivedPatching.InertiaDiagonalization.diagonal_entries_integral_residue F r X φ I hr hφ hI h1 h2
 
-end

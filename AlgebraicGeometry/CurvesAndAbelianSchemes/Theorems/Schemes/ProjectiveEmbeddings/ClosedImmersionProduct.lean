@@ -5,10 +5,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertSc
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ClosedImmersions.DualNumberCriterion
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatNoetherianLocal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveEmbeddings.ClosedImmersionTensor
-section
 namespace FermatProofs.S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 universe u
 
@@ -27,11 +25,8 @@ theorem _root_.AlgebraicGeometry.isAffineOpen_pullback_fst_preimage_inf_snd_prei
   exact isAffineOpen_opensRange φ
 end S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_closure_range_pullback_fst_appTop_union_range_snd_appTop_eq_top
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 universe u
 
@@ -174,11 +169,8 @@ theorem _root_.AlgebraicGeometry.closure_range_pullback_fst_appTop_union_range_s
   · rintro _ ⟨_, ⟨z, rfl⟩, rfl⟩; exact ⟨z, hsnd z⟩
 end S_AlgebraicGeometry_closure_range_pullback_fst_appTop_union_range_snd_appTop_eq_top
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage_and_closure_eq_top
 
-set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 universe u
 
@@ -283,8 +275,6 @@ theorem _root_.AlgebraicGeometry.isAffineOpen_pullback_fst_preimage_inf_snd_prei
   · exact AlgebraicGeometry.closure_range_pullback_fst_appTop_union_range_snd_appTop_eq_top a b
 end S_AlgebraicGeometry_isAffineOpen_pullback_fst_preimage_inf_snd_preimage_and_closure_eq_top
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_pullback_fst_tensor_pullback_snd
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Hom.congr_app Scheme.Opens.topIso_inv Surjective HasAffineProperty HasAffineProperty.iff_of_iSup_eq_top Scheme.Modules.pullback Scheme.Hom morphismRestrict_appTop Proj.basicOpenIsoSpec Scheme.preimage_basicOpen Spec Spec.map Proj.basicOpenToSpec Scheme.ΓSpecIso_inv_naturality Scheme Scheme.Hom.appTop Proj.mem_basicOpen Scheme.Hom.comp_appTop Proj Scheme.Hom.naturality IsClosedImmersion Proj.basicOpenIsoSpec_inv_ι Proj.isAffineOpen_basicOpen Proj.basicOpen Proj.basicOpenIsoAway_hom IsAffineOpen Scheme.Modules Scheme.Hom.preimage_iSup Scheme.Opens Proj.iSup_basicOpen_eq_top Scheme.Opens.ι_image_top Scheme.Opens.ι_appTop Proj.awayToSection Proj.basicOpenToSpec_app_top Proj.basicOpenIsoSpec_hom Scheme.Modules.map_smul Scheme.ΓSpecIso Scheme.Modules.ProjPresentation Scheme.Modules.ClosedImmersionBySections ProjSpace.π ProjSpace.irrelevant_le_span_X ProjSpace.X_mem_one ProjSpace.awayι_comp_π ProjSpace.ratio ProjSpace.ratio_self ProjSpace.adjoin_range_ratio Scheme.Modules.tensorSections Scheme.Modules.tensorSections_smul_left Scheme.Modules.tensorSections_smul_right Scheme.Modules.IsFrameOn Scheme.Modules.IsFrameOn.tensorSections_monoidalV2 Scheme.Modules.exists_projPresentation_of_iSup_eq_top Scheme.Modules.ProjPresentation.exists_projPresentation_pullback_sigma_eq_toProj_eq isAffineOpen_pullback_fst_preimage_inf_snd_preimage_and_closure_eq_top" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Hom.congr_app mem_basicOpen basicOpen_res Opens.topIso_inv basicOpen_of_isUnit Modules.pullback Hom mk Γ topIso preimage_basicOpen ΓSpecIso_inv_naturality Hom.appTop Hom.comp_appTop Hom.naturality affineOpens basicOpen Modules Hom.preimage_iSup Opens Opens.ι_image_top Opens.ι_appTop Modules.map_smul ΓSpecIso" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback presheaf Hom map_smul tensor" namespace IsFrameOn p2m_export "AlgebraicGeometry.Scheme.Modules.IsFrameOn" "mono map" end IsFrameOn end Modules end Scheme end AlgebraicGeometry
@@ -295,7 +285,6 @@ private alias _root_.AlgebraicGeometry.Scheme.Modules.IsFrameOn.tensorSections :
 
 end AlgebraicGeometry.Scheme.Modules.IsFrameOn
 p2m_export "" "AlgebraicGeometry.Scheme.Modules.IsFrameOn.tensorSections"
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_pullback_fst_tensor_pullback_snd.AlgebraicGeometry Opposite TopologicalSpace"
 
@@ -702,4 +691,3 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.ClosedImmersionBySections.pullba
   exact SegreClosedImmersion.closedImmersionBySections 𝔓 𝔔 hφ hψ
 end S_AlgebraicGeometry_Scheme_Modules_ClosedImmersionBySections_pullback_fst_tensor_pullback_snd
 end FermatProofs
-end

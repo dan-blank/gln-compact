@@ -20,7 +20,6 @@ import Functoriality.SmallRank.HeckeAlgebras.SphericalRepresentations.Main
 import Functoriality.SmallRank.PadicGroups.BernsteinBlocks.InducedSubquotients
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -73,7 +72,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -112,7 +110,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -166,7 +163,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -247,7 +243,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -319,7 +314,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -398,7 +392,6 @@ end
 end
 section
 open NumberField MeasureTheory Matrix Filter Topology
-set_option linter.unusedSectionVars false
 open scoped Classical
 noncomputable section
 namespace UnitaryWhittaker.AdelicProductDensity
@@ -455,7 +448,6 @@ end
 end
 section
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 open AdelicSymplecticBasics (Pl Fv)

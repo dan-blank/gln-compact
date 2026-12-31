@@ -2,7 +2,6 @@ import Results.AllFields.WeilFormLifts.Steps
 import Results.AllFields.Lifts.LGroupRepresentations
 import Results.AllFields.WeilForm.Reduction
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

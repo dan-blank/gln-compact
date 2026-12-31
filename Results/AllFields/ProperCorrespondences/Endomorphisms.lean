@@ -1,7 +1,6 @@
 import Results.AllFields.ProperCorrespondences.Statement
 import Results.AllFields.ProperMotives.CompatibleSystems
 
-set_option autoImplicit false
 
 noncomputable section
 

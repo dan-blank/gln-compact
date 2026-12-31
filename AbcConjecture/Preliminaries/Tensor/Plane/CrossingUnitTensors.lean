@@ -11,8 +11,6 @@ local notation:max "cf% " m:max p:max => AddMonoidAlgebra.coeff (p : MvPolynomia
 namespace TensorPlane
 open Finset MvPolynomial
 open scoped Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open Classical
 noncomputable section
 variable {R C D G K : Type} [CommRing R] [Fintype C] [Fintype D] [AddCommMonoid G] [Field K]

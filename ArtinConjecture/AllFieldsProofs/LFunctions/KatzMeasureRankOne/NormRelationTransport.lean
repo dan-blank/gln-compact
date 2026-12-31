@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.ZetaCocycles.LimitKatzMeasure
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Transfer
 import ArtinConjecture.SolubleLayers.ZetaCocycles.PlacesAboveP
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsLemmas.KatzNormRelationTransport

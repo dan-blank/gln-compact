@@ -12,7 +12,6 @@ import Functoriality.SmallRank.LFunctions.EulerProductComparison.FunctionalEquat
 section
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent.SupercuspidalWeilCharacters
@@ -91,9 +90,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent
@@ -263,9 +259,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent
@@ -454,15 +447,12 @@ end
 section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonSolubleDescent
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory hiding Mat
 open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
 namespace PlacesUnderMaximalIdeals
-section gen
 theorem norm_eq {k K : Type} [Field k] [NumberField k] [Field K] [NumberField K] (σ : k ≃+* K)
     (v : HeightOneSpectrum (𝓞 k)) (w : HeightOneSpectrum (𝓞 K))
     (h : ∀ x, x ∈ v.asIdeal ↔ RingOfIntegers.mapRingHom (σ : k →+* K) x ∈ w.asIdeal) :
@@ -506,7 +496,6 @@ theorem conjugatesField_self_of_ringEquiv {k : Fld} {s : G} (φ : k ≃+* k) (h�
     have h2 : s (s⁻¹ b) = b := s.apply_symm_apply b
     rw [h2] at h1
     exact (s.symm.injective h1)
-end gen
 variable {Ω : Type} [Field Ω] {ι : Ω ≃+* Qb} {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   [Algebra K Ω] [Algebra L Ω] [IsScalarTower K L Ω] (m : SubfieldModel₂ ι K) (m' : SubfieldModel₂ ι L)
 theorem le_k : m.k ≤ m'.k := fun x hx => by
@@ -692,7 +681,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent.SupercuspidalWeilCharacters
@@ -868,8 +856,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace NonSolubleDescent

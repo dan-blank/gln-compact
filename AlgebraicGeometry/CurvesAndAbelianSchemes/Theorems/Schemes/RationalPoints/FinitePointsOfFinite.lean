@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_finite_schemeHomOver_of_isFinite
 
-set_option autoImplicit false
 
 universe u
 
@@ -89,10 +87,8 @@ theorem solution
   GroupSchemeHomPoints.finite_schemeHomOver_of_isFinite p k t
 end S_AlgebraicGeometry_finite_schemeHomOver_of_isFinite
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 

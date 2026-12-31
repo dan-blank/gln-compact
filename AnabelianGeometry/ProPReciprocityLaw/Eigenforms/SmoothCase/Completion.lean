@@ -1,6 +1,5 @@
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlaceCompletion
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Smooth
 open Filter Topology IntermediateField

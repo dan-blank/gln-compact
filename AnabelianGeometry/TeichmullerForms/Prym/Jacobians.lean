@@ -1,7 +1,6 @@
 import AbcConjecture.NumberFields.Torelli.Curve.Main
 import AbcConjecture.NumberFields.Torelli.Jacobian.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

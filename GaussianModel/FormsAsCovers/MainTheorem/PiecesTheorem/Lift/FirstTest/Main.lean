@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Lift.Defs
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.HilbertFunctional.Defs
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

@@ -34,8 +34,6 @@ import Functoriality.SmallRank.PadicGroups.BernsteinBlocks.InducedSubquotients
 import Functoriality.SmallRank.PadicGroups.WhittakerAsymptotics.GeneralLinearBounds
 section
 open NumberField Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open SymplecticTransfer SymplecticTransfer.LB AdelicSymplecticBasics LocalHarmonicAnalysis.Jac
@@ -87,8 +85,6 @@ end
 end
 section
 open NumberField Filter Topology Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.Fl
 open SymplecticTransfer SymplecticTransfer.LB SymplecticTransfer.LA AdelicSymplecticBasics LocalHarmonicAnalysis.Jac LocalFactorsTheory

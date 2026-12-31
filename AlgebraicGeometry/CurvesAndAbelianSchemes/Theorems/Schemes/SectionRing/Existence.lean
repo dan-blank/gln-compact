@@ -3,14 +3,12 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Sec
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.ExistsFrameMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Frames.TensorPowerMonoidal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SheavesOfModules.SheafCondition
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections_monoidalV2
 
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections_monoidalV2.AlgebraicGeometry"
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
@@ -96,10 +94,8 @@ theorem solution
   UnitorSections.rightUnitor_hom_app_tensorSections N n g
 end S_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections_monoidalV2
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -109,14 +105,12 @@ theorem AlgebraicGeometry.Scheme.Modules.rightUnitor_hom_app_tensorSections_mono
     {X : Scheme.{u}} {N : X.Modules} {U : X.Opens} (n : Γ(N, U)) (g : Γ(X, U)) :
     (ρ_ N).hom.app U (AlgebraicGeometry.Scheme.Modules.tensorSections (L := N) (M := 𝟙_ X.Modules) n g) = g • n := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_rightUnitor_hom_app_tensorSections_monoidalV2.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections_monoidalV2
 
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.MonoidalCategory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections_monoidalV2.AlgebraicGeometry"
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
@@ -212,7 +206,6 @@ theorem solution {X : AlgebraicGeometry.Scheme.{u}} (P Q : X.PresheafOfModules) 
   SheafifyMu.sheafify_μ_app_tensorSections P Q x y
 end S_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections_monoidalV2
 end FermatProofs
-end
 section
 
 universe u
@@ -231,12 +224,10 @@ theorem AlgebraicGeometry.Scheme.Modules.sheafify_mu_app_tensorSections_monoidal
     ((SheafOfModules.sheafifyAdj X.sheaf.obj X.ringCatSheaf.property).unit.app (P ⊗ Q)).app (Opposite.op U)
       (x ⊗ₜ[Γ(X, U)] y) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_sheafify_mu_app_tensorSections_monoidalV2.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_associator_hom_app_tensorSections_monoidalV2
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal'
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u
@@ -352,12 +343,10 @@ theorem solution
   AssocSections.associator_hom_app_tensorSections l m n
 end S_AlgebraicGeometry_Scheme_Modules_associator_hom_app_tensorSections_monoidalV2
 end FermatProofs
-end
 section
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal'
 attribute [-simp] PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app
 
-set_option autoImplicit false
 
 universe u
 
@@ -371,10 +360,8 @@ theorem AlgebraicGeometry.Scheme.Modules.associator_hom_app_tensorSections_monoi
       AlgebraicGeometry.Scheme.Modules.tensorSections (L := L) (M := M ⊗ N) l
         (AlgebraicGeometry.Scheme.Modules.tensorSections m n) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_associator_hom_app_tensorSections_monoidalV2.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_tensorPowAdd_hom_app_tensorSections_tensorPowSection
 
-set_option autoImplicit false
 
 universe u
 
@@ -408,10 +395,8 @@ theorem solution
       ← tensorHom_id, tensorHom_app_tensorSections_monoidalV2, ih, Scheme.Modules.Hom.id_app, CategoryTheory.id_apply]
 end S_AlgebraicGeometry_Scheme_Modules_tensorPowAdd_hom_app_tensorSections_tensorPowSection
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -424,10 +409,8 @@ theorem AlgebraicGeometry.Scheme.Modules.tensorPowAdd_hom_app_tensorSections_ten
           (Scheme.Modules.tensorPowSection g m) (Scheme.Modules.tensorPowSection g n)) =
       Scheme.Modules.tensorPowSection g (m + n) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_tensorPowAdd_hom_app_tensorSections_tensorPowSection.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_GradedOAlgebra_exists_isSectionRing
 
-set_option autoImplicit false
 
 universe u
 
@@ -446,7 +429,6 @@ theorem app_map {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (i : V ⟶ U) (
   have h := φ.mapPresheaf.naturality i.op
   exact (congrFun (congrArg (fun k => (ConcreteCategory.hom k : Γ(M, U) → Γ(N, V))) h) s).symm
 
-set_option linter.unusedVariables false in
 
 def Sec (f : X ⟶ Spec (CommRingCat.of S)) (L : X.Modules) (n : ℕ) : Type u := Γ(L.tensorPow n, ⊤)
 
@@ -795,10 +777,8 @@ theorem solution
     SectionRingConstruction.ι f L, SectionRingConstruction.isSectionRing f L⟩
 end S_AlgebraicGeometry_GradedOAlgebra_exists_isSectionRing
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

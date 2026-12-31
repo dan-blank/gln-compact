@@ -1,9 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.TorsionParametrization
 namespace FermatProofs.S_TateCurve_point_mul_eq_add_of_norm_le_one
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option autoImplicit false
 
 noncomputable section
 

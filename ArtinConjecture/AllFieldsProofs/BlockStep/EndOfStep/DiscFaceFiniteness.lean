@@ -7,7 +7,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.EndOfStep.TwistedDatum.Discrimi
 import ArtinConjecture.AllFieldsProofs.BlockStep.EndOfStep.BettiBaseChange
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.BaseChange
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiscComplexOpenFace
 open CategoryTheory Limits ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂

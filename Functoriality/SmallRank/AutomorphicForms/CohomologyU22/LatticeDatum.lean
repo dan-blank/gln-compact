@@ -13,8 +13,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.AdelicUnitaryGroupFour
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -113,8 +111,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC φK)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.AdelicUnitaryGroupFour
 open UnitaryWhittaker UnitaryBaseChange.LatticeDatumSpectrum
@@ -207,8 +203,6 @@ section
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator ComplexOrder
 open NumberField Matrix
 open UnitaryBaseChange UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.AdelicUnitaryGroupFour
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
@@ -343,8 +337,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC φK)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.AdelicUnitaryGroupFour
 open UnitaryWhittaker UnitaryBaseChange.LatticeDatumSpectrum
@@ -441,8 +433,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (EvenUnitaryIndex EvenFormMatrix)
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct ArchimedeanCompletionProduct eC)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace AdelicUnitaryGroupFour

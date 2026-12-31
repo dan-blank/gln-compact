@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.FunctorialLifts
 import Reciprocity.AllWeights.AutomorphicForms.Descent.PrescribedSplitting
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix

@@ -1,7 +1,6 @@
 import Results.Clauses.EllipticCurves.SatoTate.ArithmeticSteps
 import Reciprocity.FontaineMazur.SatoTate.Mean
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Strata.IdempotentParab
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Basic
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Positions
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 open Matrix Module Function
 namespace ArtinAllFields.Cx.FlagStrata

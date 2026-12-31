@@ -1,6 +1,5 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Burnside
 
-set_option autoImplicit false
 
 noncomputable section
 

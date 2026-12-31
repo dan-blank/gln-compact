@@ -11,7 +11,6 @@ noncomputable section
 namespace ArtinGaloisProofs.ComplexPlaceAdditiveCharacter
 open DworkFamily.St ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.SliceCentralCharacter ArtinGaloisProofs.a12_conj
 variable {k : Fld} [NumberField k] [IsCMField k]
-set_option linter.unusedSectionVars false
 
 theorem infiniteAdeleInclusion_add (x y : InfiniteAdeleRing k) : inI (x + y) = inI x + inI y :=
   Prod.ext rfl (add_zero 0).symm

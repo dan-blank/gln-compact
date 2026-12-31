@@ -6,8 +6,6 @@ open scoped NumberField Matrix Topology Classical
 open NumberField MeasureTheory
 open AutomorphicRepresentationsGL (GA Cusp coE jC)
 open SimpleTraceFormula LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CuspidalSubspaceClosure
 open UnitaryBaseChange.MatrixLatticeDatum
@@ -75,8 +73,6 @@ end
 section
 open NumberField Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CuspidalSubspaceClosure
 open UnitaryTraceComparison UnitaryTraceComparison.Arc SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis.GlobalFlathSymplectic AutomorphicRepresentationsGL ContinuousLinearMap LocalHarmonicAnalysis.Lr UnitaryBaseChange.ConjugateCoefficientVector SimpleTraceFormula UnitaryBaseChange.MatrixLatticeDatum

@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Presentations
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Gal.Mx
 open ArtinSoluble IsLocalRing Matrix
 variable {A R M I I' ι l m n m' n' : Type} [CommRing A] [CommRing R] [Algebra A R] [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m]

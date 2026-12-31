@@ -10,7 +10,6 @@ import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BirigidifiedClasses
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.Rigidity
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -257,7 +256,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 noncomputable section
@@ -316,7 +314,6 @@ end SG
 
 end
 end
-section
 noncomputable section
 namespace SG
 open _root_.UnitaryShimuraModels
@@ -330,7 +327,6 @@ theorem Act_of (bc : AbelianSchemeBaseChangeExists) (hQ : LevelGroupActionPolari
 
 end SG
 
-end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
@@ -359,7 +355,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false

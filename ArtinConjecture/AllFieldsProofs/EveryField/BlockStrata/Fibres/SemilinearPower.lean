@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.FibreSystem
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Unipotent.Defs
 import ArtinConjecture.AllFieldsProofs.EveryField.BlockStrata.Fibres.CycleClasses
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical ArtinAllFields.Kron.EulerLocalisation
 namespace ArtinAllFieldsProofs.StrataBlockAnnihilation

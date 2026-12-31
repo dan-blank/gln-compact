@@ -44,7 +44,6 @@ theorem level_ord_eq_one (N : Subgroup Q) (hN : IsOpen (N : Set Q)) (hn : N.Norm
   rw [finsum_mem_eq_finite_toFinset_sum _ h1] at h3
   exact ProfiniteSurfaceGroupLocal.RiemannHurwitz₂.eq_one_of_sum_eq_of_le_card h1.toFinset _ _ (fun a ha => h2 a (h1.mem_toFinset.1 ha)) h3
     (by rw [hd, ← Set.ncard_eq_toFinset_card _ h1]; exact hc) V' (h1.mem_toFinset.2 h)
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -1,7 +1,6 @@
 import Results.AllFields.CohomologyOfPairs.Statement
 import Results.Clauses.EtaleCohomology.Automorphy.WeilConjectures
 
-set_option autoImplicit false
 
 noncomputable section
 

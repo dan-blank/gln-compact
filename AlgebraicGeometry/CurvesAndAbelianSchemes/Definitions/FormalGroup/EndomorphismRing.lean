@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FormalGroup.Basic
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -198,7 +197,6 @@ theorem coeff_single_subst {σ' : Type*} [Fintype σ'] {c : σ' → MvPowerSerie
 
 end Subst
 
-section LinearPart
 
 @[simp]
 theorem linearPart_zero :
@@ -243,7 +241,6 @@ theorem linearPart_subst_elim {m : ℕ} (F : MvFormalGroup g R)
   rw [Finset.sum_ite_eq, Finset.sum_ite_eq]
   simp
 
-end LinearPart
 
 section Transport
 

@@ -1,7 +1,6 @@
 import Mathlib
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open Polynomial Module Module.End
 noncomputable section
 namespace ArtinGaloisProofs.GermInertiaProjector

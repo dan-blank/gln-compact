@@ -1,7 +1,6 @@
 import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 
-set_option autoImplicit false
 
 open NumberField MeasureTheory
 open NumberField.mixedEmbedding (mixedSpace)

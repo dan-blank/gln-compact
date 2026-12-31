@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.CochainPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Combinatorics.Permutations.SignOfDeletedPermutation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Combinatorics.Tuples.SortingSuccAbove
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_d_unitPullback
 
-set_option autoImplicit false
 
 universe u
 
@@ -254,10 +252,8 @@ theorem solution
     rw [this, zero_smul]
 end S_AlgebraicGeometry_OModulePresheaf_d_unitPullback
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory Opposite TopologicalSpace AlgebraicGeometry
 

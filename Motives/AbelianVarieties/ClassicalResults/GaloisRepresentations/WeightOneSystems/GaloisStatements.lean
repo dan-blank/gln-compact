@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.SerreFactors.Statement
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Defs
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

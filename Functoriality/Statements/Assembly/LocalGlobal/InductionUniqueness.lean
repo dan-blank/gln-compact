@@ -39,9 +39,7 @@ theorem imEx (d : ModelNonempty) (o : ModelExtendsAlong) (f : ModelExtensionComp
 end WeilDeligneDictionary
 end
 end
-section
 namespace WeilDeligneDictionary
 theorem indUnique : AutomorphicRepComparison.LocalInductionUnique := induction_unique_of_operations ops
 theorem imExists : AutomorphicRepComparison.ImEx := imEx LocalCorrespondence.Fin0.modelNonempty_holds exists_model_extension Fin1.ovFact
 end WeilDeligneDictionary
-end

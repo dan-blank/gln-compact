@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.TiedLocusHalf.DualNumbers
 import ArtinConjecture.AllFieldsProofs.RankInduction.TiedLocusHalf.Gluing
 import ArtinConjecture.AllFields.EveryField.FieldsWeightsLevelsLemmas
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DualNumberChain
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal Filter IsLocalRing Ideal.Quotient

@@ -9,10 +9,8 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.Topology.Order.MonotoneConvergence
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.LanglandsTunnellWhittakerEquation
 
-set_option autoImplicit false
 
 open scoped Real NNReal
 open Filter Topology Set
@@ -712,10 +710,8 @@ theorem solution (ν : ℂ)
         ring
 end LanglandsTunnellWhittakerEquation
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped Real
 

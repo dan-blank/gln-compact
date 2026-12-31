@@ -9,7 +9,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergGeneric.GaugeEstimates
 import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.ArchimedeanInequality
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GenericDualIntegral
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial RankinSelbergTheory.C4 RankinSelbergTheory.LocalTestVectors Ld
@@ -197,7 +196,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
 open scoped Classical Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GenericDualIntegral
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial RankinSelbergTheory.C4 RankinSelbergTheory.LocalTestVectors Ld ArchimedeanWhittakerTheory
@@ -328,7 +326,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.GenericDualIntegral
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial RankinSelbergTheory.C4 RankinSelbergTheory.LocalTestVectors Ld ArchimedeanWhittakerTheory
@@ -435,8 +432,6 @@ theorem asmG_of_unfolding_of_gauge (U : UnfoldingModerateGrowth) (a : WhittakerG
 end RankinSelbergTheory.GenericDualIntegral
 end
 end
-section
 namespace RankinSelbergTheory.GenericDualIntegral
 theorem asmG_of_kernelUnfolding (c : KernelUnfolding) : ArchimedeanWhittakerTheory.CommonIntegralsOfBorelEisenstein := asmG_of_unfolding_of_gauge UnfoldingMajorant.unfoldingModerateGrowth_holds HeightIntegrability.gauLt HeightIntegrability.gauEq c
 end RankinSelbergTheory.GenericDualIntegral
-end

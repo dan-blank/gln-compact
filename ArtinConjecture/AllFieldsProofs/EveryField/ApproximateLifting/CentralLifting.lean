@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.ApproximateLifting.LiftingObst
 import ArtinConjecture.AllFieldsProofs.EveryField.CongruenceLift.MatrixFunction
 import ArtinConjecture.AllFieldsProofs.EveryField.CongruenceLift.GrunwaldWang
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.GaloisApproximation
 open ArtinSoluble ArtinSoluble.L Gal ArtinAllFields.EF.EveryFieldAutomorphy

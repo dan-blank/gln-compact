@@ -142,7 +142,6 @@ def LocalGlobalModUniformizer : Prop := ∃ C₀ : ℕ, ∀ (l : ℕ) [Fact l.Pr
 end DerivedPatching
 end
 end
-section
 
 noncomputable section
 namespace DerivedPatching.PrimaryPartComplex
@@ -201,8 +200,6 @@ theorem Prm_bij [𝔪.IsMaximal] [Finite M] : Function.Bijective
       simpa only [Submonoid.smul_def, OneMemClass.coe_one, one_smul, hr] using e
 end DerivedPatching.PrimaryPartComplex
 end
-end
-section
 
 noncomputable section
 namespace DerivedPatching.IwahoriInclusionTrace
@@ -411,8 +408,6 @@ theorem dat_of [Finite H₁] (hG : G ⊆ Tp) (hα : α ∈ Tp) (hβ : β ∈ Tp)
   · rw [hiu, add_smul, ← V, si]
 end DerivedPatching.IwahoriInclusionTrace
 end
-end
-section
 
 noncomputable section
 namespace DerivedPatching.IwahoriInclusionTrace
@@ -468,10 +463,8 @@ theorem HC_smul_eq_smul_add_sO {u : T} (h : ∀ m, a (u • m) = u • a m + sO 
 end rep
 end DerivedPatching.IwahoriInclusionTrace
 end
-end
 section
 open MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology
 namespace PrimaryPartSmallLevel

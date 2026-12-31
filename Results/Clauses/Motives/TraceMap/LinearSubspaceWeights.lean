@@ -3,7 +3,6 @@ import Results.Clauses.Schemes.ProjectiveSpace.FirstOrderPoints
 import Results.Clauses.Motives.TraceMap.TopDegreeInjectivity
 import Results.Clauses.Motives.TraceMap.SpecialisationWeights
 
-set_option autoImplicit false
 
 noncomputable section
 

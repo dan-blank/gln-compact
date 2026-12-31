@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.PoincareLemma
-section
 
 namespace PhiModuleTheory.O.BasisFormRows
 open ChangeOfWeight.NullFamilyForms
@@ -154,8 +153,6 @@ theorem dR_eq_sum_dR_basC {k : ℕ} {η : FormCoefficients ι B} (hη : IsDeg k 
 end
 
 end PhiModuleTheory.O.BasisFormRows
-end
-section
 
 namespace PhiModuleTheory.O.PartialEulerHomotopy
 open ChangeOfWeight.TateRestrictedSeries ChangeOfWeight.NullFamilyForms Finset
@@ -403,4 +400,3 @@ theorem isRestrictedForm_partialRescaling {I : Ideal B} {ω : FormCoefficients �
 end
 
 end PhiModuleTheory.O.PartialEulerHomotopy
-end

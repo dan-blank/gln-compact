@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.FreeCase.Part04
 import AnabelianGeometry.ProPGrothendieckConjecture.FreeCase.Part02
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart09.Part10
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 200000
 
 noncomputable section

@@ -8,7 +8,6 @@ namespace TranscendenceDegreeOne.E
 open AbcFoundations HCone HeightLimitLattices HeightLimitLattices.Gr HeightLimitLattices.WF FiniteLengthSystem PeriodBoundConeSystems JetModuleSystems Classical
 open MumfordTateTateForms.N (mx Tri)
 open MvPolynomial JetModuleSystems.Vl
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 section
 variable {σ ι κ μ ν k S S' : Type} [Fintype σ] [DecidableEq σ] [Fintype ι] [DecidableEq ι] [Fintype κ] [Fintype μ] [Fintype ν] [DecidableEq ν]

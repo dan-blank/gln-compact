@@ -6,10 +6,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpac
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointOfProjectivePieces
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.UniformHilbertPolynomialBound
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ClosedSubschemeFinitePresentation
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_app_awayToSection_linearForm_mul_eq_zero_imp_of_forall_mul_mem_imp
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial AlgebraicGeometry.HilbertFunctor
 
@@ -127,11 +125,8 @@ theorem _root_.AlgebraicGeometry.ProjSpace.app_awayToSection_linearForm_mul_eq_z
   exact h0
 end S_AlgebraicGeometry_ProjSpace_app_awayToSection_linearForm_mul_eq_zero_imp_of_forall_mul_mem_imp
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvPolynomial_finrank_piece_span_sup_linearForm_eq_macaulayPow_and_lt
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 
@@ -263,11 +258,8 @@ theorem _root_.MvPolynomial.finrank_piece_span_sup_linearForm_eq_macaulayPow_and
   omega
 end S_MvPolynomial_finrank_piece_span_sup_linearForm_eq_macaulayPow_and_lt
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvPolynomial_mem_of_forall_exists_X_pow_mul_mem_of_finrank_piece_succ_eq_macaulayPow
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 
@@ -523,11 +515,8 @@ theorem _root_.MvPolynomial.mem_of_forall_exists_X_pow_mul_mem_of_finrank_piece_
   exact hFmem
 end S_MvPolynomial_mem_of_forall_exists_X_pow_mul_mem_of_finrank_piece_succ_eq_macaulayPow
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_mem_span_sup_linearForm_iff_forall_app_eq_zero_of_maximal_growth
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial AlgebraicGeometry.HilbertFunctor
 
@@ -793,11 +782,8 @@ theorem _root_.AlgebraicGeometry.ProjSpace.mem_span_sup_linearForm_iff_forall_ap
 end
 end S_AlgebraicGeometry_ProjSpace_mem_span_sup_linearForm_iff_forall_app_eq_zero_of_maximal_growth
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_linearForm_section_maximal_growth
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry MvPolynomial AlgebraicGeometry.HilbertFunctor
 
@@ -878,4 +864,3 @@ theorem _root_.AlgebraicGeometry.ProjSpace.exists_linearForm_section_maximal_gro
     𝓘ℓ h𝓘 Z' ι' hker, hiv⟩
 end S_AlgebraicGeometry_ProjSpace_exists_linearForm_section_maximal_growth
 end FermatProofs
-end

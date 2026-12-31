@@ -5,7 +5,6 @@ open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.HeckeCharacterApproximation₂
 open ArtinGaloisProofs.HeckeCharacterOfForm
-set_option linter.unusedSectionVars false
 
 theorem norm_complexCharacter_eq_one₂ (k : ℤ) {u : ℂ} (hu : u.re = 0) {x : ℂ} (hx : x ≠ 0) : ‖ArchimedeanLanglandsParameter.complexQuasiCharacter k u x‖ = 1 := by
   have hn : 0 < ‖x‖ := norm_pos_iff.2 hx

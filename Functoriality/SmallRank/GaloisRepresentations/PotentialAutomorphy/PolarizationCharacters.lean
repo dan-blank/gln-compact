@@ -6,7 +6,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.HeckeCharacter
 open NumberField Matrix Filter
 open scoped Pointwise Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace AutomorphicRepresentationsGL.La
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory
 variable {n l : ℕ} [Fact l.Prime] {F k : Fld} {c : G}

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Curves.Statements.Part07
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym

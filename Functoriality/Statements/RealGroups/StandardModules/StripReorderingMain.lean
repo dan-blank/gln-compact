@@ -1,7 +1,6 @@
 import Functoriality.Statements.RealGroups.StandardModules.StripReordering
 open Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule
 namespace StripReordering

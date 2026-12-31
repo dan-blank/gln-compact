@@ -1,7 +1,6 @@
 import Motives.Shtukas.AbelianVarieties.Statement.Hypotheses
 import Results.Clauses.AbelianVarieties.Statements.Hypotheses
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms.Bridge

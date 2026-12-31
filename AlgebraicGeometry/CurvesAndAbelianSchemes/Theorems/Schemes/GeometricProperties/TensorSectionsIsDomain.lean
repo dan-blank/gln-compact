@@ -1,7 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.TwoAffineOpenCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_isDomain_tensorProduct_sections_of_geometricallyIntegral
 
 universe u
@@ -78,7 +77,6 @@ theorem solution
   SectionsTensorProductDomain.isDomain c U hU K hne
 end S_AlgebraicGeometry_isDomain_tensorProduct_sections_of_geometricallyIntegral
 end FermatProofs
-end
 section
 
 universe u

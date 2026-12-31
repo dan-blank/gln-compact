@@ -920,13 +920,11 @@ theorem patchedCoordsGenerate_holds : PatchedGenerationStatements.PatchedCoordsG
 end FramedDeformation.GlobalPatchedRing
 end
 end
-section
 
 namespace FramedDeformation.GlobalPatchedRing
 theorem patchedRingGeneration_holds : PatchedRingGeneration := PatchedGenerationStatements.patchedRingGeneration_of patchedFraming_holds patchedCoordsGenerate_holds denseSequencesSuffice_holds
 end FramedDeformation.GlobalPatchedRing
 
-end
 section
 
 open scoped Matrix Classical

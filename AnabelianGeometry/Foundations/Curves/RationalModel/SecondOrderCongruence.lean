@@ -7,7 +7,6 @@ noncomputable section
 
 namespace PadicSections.G.SecondOrderCongruence
 
-set_option linter.unusedSectionVars false
 
 variable {Ω F : Type} [Field Ω] [Field F] [Algebra Ω F]
 

@@ -5,7 +5,6 @@ import Results.Clauses.AbelianVarieties.GroupSchemes.BaseChange
 import Results.Clauses.AbelianVarieties.Endomorphisms.CotangentSpace
 import Results.Clauses.AbelianVarieties.Endomorphisms.LieAlgebra
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂.Desc

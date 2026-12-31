@@ -2,7 +2,6 @@ import Functoriality.AdmissibleClasses.IteratedClass.Towers
 import Functoriality.AdmissibleClasses.MainClauses.Statement
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace AdmissibleClasses.P.W
 open AutomorphicRepresentationsGL hiding WBC

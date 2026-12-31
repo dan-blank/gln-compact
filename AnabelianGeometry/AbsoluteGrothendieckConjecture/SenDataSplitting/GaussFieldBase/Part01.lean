@@ -58,7 +58,6 @@ def gaussFieldBaseDef2 : K ≃+* gaussFieldBaseDef1 G K :=
     ⟨fun a b h => Subtype.ext (gaussFieldBase_lemma6 G (congrArg Subtype.val h)),
      fun ⟨_, k, hk, rfl⟩ => ⟨⟨k, hk⟩, rfl⟩⟩
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option synthInstance.maxHeartbeats 200000 in
 set_option maxHeartbeats 1600000 in

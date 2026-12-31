@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.FlickerPeriods.AdelicBaseChange
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Topology Matrix IsDedekindDomain
 open ArtinGalois.AutomorphicHeckeAnalysis.PeriodTransferPoints
 noncomputable section

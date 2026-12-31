@@ -10,7 +10,6 @@ open Blk Blk.Tilt Loc
 variable {p : ℕ} [hp : Fact p.Prime] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] {F : Loc.Model 𝔈 K} (Λ : Legs F) {R S : Type}
   [NormedCommRing R] [NormedAlgebra (PadicAlgCl p) R] [NormOneClass R] [IsUltrametricDist R] [CompleteSpace R] [NormedAlgebra ℂ_[p] R] [IsScalarTower (PadicAlgCl p) ℂ_[p] R]
   [NormedCommRing S] [NormedAlgebra (PadicAlgCl p) S] [NormOneClass S] [IsUltrametricDist S] [CompleteSpace S] [NormedAlgebra ℂ_[p] S] [IsScalarTower (PadicAlgCl p) ℂ_[p] S]
-set_option linter.unusedSectionVars false
 variable {x : Blk.Per p R} {σ : Emb p K} {N : ℕ}
 
 theorem fontaineMap_smul_io (g : Weil p) (f) : fontaineMap (g • io Λ R f) = algebraMap _ _ (Hol.ev _ (move Λ.B1.D g (gen Λ)) f) := by

@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Dictionary
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Disc
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Assembly.RingsAndSystems
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Varieties

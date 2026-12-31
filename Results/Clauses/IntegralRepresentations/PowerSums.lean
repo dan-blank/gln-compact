@@ -1,6 +1,5 @@
 import Results.Clauses.IntegralRepresentations.IntermediateStatements
 
-set_option autoImplicit false
 
 namespace MainClauses.IntegralRep
 open Polynomial

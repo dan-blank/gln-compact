@@ -3,7 +3,6 @@ import Results.Clauses.AbelianVarieties.GroupSchemes.FiniteSubgroups
 import Results.Clauses.AbelianVarieties.Endomorphisms.GraphsAndIsogenies
 import Results.Clauses.AbelianVarieties.TateModules.Coordinates
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

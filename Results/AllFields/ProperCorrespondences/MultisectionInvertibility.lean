@@ -3,7 +3,6 @@ import Results.Clauses.Motives.Correspondences.ChowUnconditionalSteps
 import Results.Clauses.Motives.HomologicalMotives.ChowGysinMap
 import Results.Clauses.Motives.Chow.DegreeZeroCorrespondences
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.PadicGroups.ParahoricTypes.ParahoricOrders
 section
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction
@@ -100,7 +99,6 @@ end
 section
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction
@@ -258,7 +256,6 @@ end
 section
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction
@@ -366,7 +363,6 @@ end
 section
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction
@@ -476,7 +472,6 @@ end
 section
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction
@@ -675,7 +670,6 @@ end
 section
 open Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.L
 open AutomorphicRepresentationsGL WeilDeligneTheory BaseChangeAndInduction

@@ -4,10 +4,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.CyclicVectors
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 theorem univ_field {E : Type} [Field E] [Finite E] (B D s : E) (hd : B ^ 2 - 4 * D ≠ 0) (hs : s ≠ 0) :
@@ -119,10 +115,6 @@ end
 section
 open Polynomial Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [IsUltrametricDist K] [StarRing K] {N : ℕ}
@@ -297,10 +289,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [IsUltrametricDist K]
@@ -446,10 +434,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [IsUltrametricDist K] [StarRing K] [hf : Fact (∀ x : K, ‖star x‖ = ‖x‖)]
@@ -535,10 +519,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [IsUltrametricDist K] [StarRing K] [hf : Fact (∀ x : K, ‖star x‖ = ‖x‖)] {N : ℕ}
@@ -733,10 +713,6 @@ end
 section
 open Polynomial Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [IsUltrametricDist K] [StarRing K] [hf : Fact (∀ x : K, ‖star x‖ = ‖x‖)] {N : ℕ}
@@ -829,10 +805,6 @@ end
 section
 open Polynomial Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [IsUltrametricDist K] [StarRing K] [hf : Fact (∀ x : K, ‖star x‖ = ‖x‖)] {N : ℕ}
@@ -926,10 +898,6 @@ end
 section
 open Polynomial Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.CayleyTransform
 variable {K : Type} [NormedField K] [IsUltrametricDist K] [StarRing K] [hf : Fact (∀ x : K, ‖star x‖ = ‖x‖)] {N : ℕ}

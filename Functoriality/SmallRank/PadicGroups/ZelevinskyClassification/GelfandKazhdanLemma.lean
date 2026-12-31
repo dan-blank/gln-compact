@@ -3,8 +3,6 @@ import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.SegmentSubmo
 import Functoriality.SmallRank.PadicGroups.ZelevinskyClassification.CuspidalSupport
 section
 open Set Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.DescendingProductExponents
 open SymplecticTransfer LB LocalHarmonicAnalysis.GelfandKazhdan SymplecticTransfer.GeometricLemmaDoubleCoset
@@ -121,8 +119,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Polynomial
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalHarmonicAnalysis.DescendingProductExponents

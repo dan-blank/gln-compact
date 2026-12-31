@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.Pairing
 import ArtinConjecture.AllFields.Complexes.ZetaOperator.PoleLemma.ContinuousComplement
 import ArtinConjecture.AllFields.Complexes.OrdinaryChains.ZetaMap
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 600000
 noncomputable section
 open scoped Classical Pointwise

@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.Canoni
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CanonicalDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -113,7 +112,6 @@ theorem CanonicalLocalResidueDataK.res_eq_zero_of_ord_nonneg {v : Place K F}
 
 end Place
 
-section Single
 
 open scoped Classical in
 
@@ -145,7 +143,6 @@ open scoped Classical in
 theorem adeleSingle_coe (v : Place K F) (g : F) :
     (adeleSingle v g : Place K F → F) = Pi.single v g := rfl
 
-end Single
 
 variable (K F) in
 

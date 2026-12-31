@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.Points.Boundedness
 import AnabelianGeometry.TeichmullerForms.Moduli.Fields
 import AnabelianGeometry.TeichmullerForms.Moduli.LocalModels
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.GenericCurve

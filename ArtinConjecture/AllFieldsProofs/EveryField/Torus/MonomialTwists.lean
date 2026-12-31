@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.Torus.Characters
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.SectionAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 set_option synthInstance.maxHeartbeats 200000
 set_option maxHeartbeats 400000

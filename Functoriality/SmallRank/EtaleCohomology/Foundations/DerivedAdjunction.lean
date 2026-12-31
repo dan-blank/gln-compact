@@ -309,7 +309,6 @@ open CategoryTheory Limits DerivedCategory
 noncomputable section
 namespace EtaleCohomologyTheory
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 section
 variable {A B C : Type*} [Category* A] [Category* B] [Category* C] [Abelian A] [Abelian B] [Abelian C]
   [HasDerivedCategory A] [HasDerivedCategory B] [HasDerivedCategory C]

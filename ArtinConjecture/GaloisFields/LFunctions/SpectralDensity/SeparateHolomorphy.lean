@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.SpectralDensity.PolynomialBoxBounds
 import ArtinConjecture.GaloisFields.LFunctions.SpectralDensity.ProductIntegrands
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Complex Filter Set
 open scoped Classical ComplexConjugate Topology
 noncomputable section

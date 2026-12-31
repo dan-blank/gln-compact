@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.SubalgebraStages
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_SubalgebraStages_nonempty_isLimit_cone
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite
 
@@ -104,10 +102,8 @@ theorem solution
       rw [← hm' i.unop, Category.assoc, Category.assoc, leg_snd]
 end S_AlgebraicGeometry_SubalgebraStages_nonempty_isLimit_cone
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

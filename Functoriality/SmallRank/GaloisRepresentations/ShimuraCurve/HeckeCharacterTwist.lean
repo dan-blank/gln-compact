@@ -6,7 +6,6 @@ open UnitarySimilitudeShimura (RationalFiniteAdeles Opp SplitE GLw KOs hk subgro
 open UnitarySimilitudeShimura.Ex (AdelicCentre₂ WM)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
 open WeilDeligneTheory.F (atI isLocalIdeleAtFinitePlace_localIdele CompletionUnits mem_completionUnits_iff_valued completion_ord_eq_iff)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 variable {d : CMQuaternionData}

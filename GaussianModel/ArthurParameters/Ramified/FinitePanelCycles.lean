@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.Ramified.ChamberPanelClasses
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Ramified
 open Cartan Soergel LaurentPolynomial Satake Module

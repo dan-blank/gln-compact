@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.RigidSpaces.RegularLocalRings
 import Mathlib
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.HartshorneTwoEquationConnectedness
 open IsLocalRing ArtinAllFields

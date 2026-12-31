@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.GaloisPoints.ConeDefs
 import ArtinConjecture.AllFields.BaseChange.Towers.ZetaChangeOfLevel
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.TripleLevelChange

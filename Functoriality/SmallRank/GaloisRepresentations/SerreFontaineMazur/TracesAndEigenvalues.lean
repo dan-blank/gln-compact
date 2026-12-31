@@ -10,7 +10,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial Filter IsLocalRing
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.Se
 variable {l : ℕ} [Fact l.Prime]
@@ -137,7 +136,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Filter
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.Se
 variable {F : Type} [Field F] [NumberField F] {k : Fld} [NumberField k] {σ : k ≃+* F}
@@ -223,7 +221,6 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Filter
 open AutomorphicRepresentationsGL (Cusp)
 open EllipticTateModule (IsValuationRingOf)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.SerreFontaineMazurTraces
 open Se
@@ -294,7 +291,6 @@ end
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.OpenLevelForms
 open Se

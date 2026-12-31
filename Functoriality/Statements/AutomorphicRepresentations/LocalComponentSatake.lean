@@ -5,8 +5,6 @@ import Functoriality.Statements.AutomorphicForms.ModelComparison.Archimedean
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.LocalComponentSatake
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands
@@ -159,7 +157,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands

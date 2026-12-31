@@ -73,7 +73,6 @@ structure AtPoint : Prop where
   mem : ∀ g i j, ρ g i j ∈ order Λ R
 
 namespace AtPoint
-set_option linter.unusedSectionVars false
 
 theorem base (pt : IsPoint (algebraMap Λ R)) {ρ : MatRep K.toSubgroup ν Λ} (h : ρ.IsRep Λ S) : AtPoint Λ S (ρ.base R) :=
   ⟨pt, h.base R, fun _ _ _ => Subalgebra.algebraMap_mem _ _⟩

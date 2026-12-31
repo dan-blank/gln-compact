@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeParameters.Unitary
 import ArtinConjecture.GaloisFields.LFunctions.LocalContinuation.ConjugateDualRank
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open scoped Classical
 open NumberField Filter

@@ -10,7 +10,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (GLa absF finiteLatticeHeight prodGL localComponentGL atC IsLev)
 open UnitaryCusps.UnitarySymmetricSpace₂ (congruenceByInverse archimedeanHeight archimedeanDetNormSq detF rationalToFiniteAdelic)
 open IntegralDuality (IsGeneralLinearLevel)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.t6_ht
 

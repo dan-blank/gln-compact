@@ -27,7 +27,6 @@ end
 section
 open Matrix
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace BlockIndexUnipotentInverse
@@ -117,7 +116,6 @@ section
 open Matrix NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace SiegelParabolicMembership

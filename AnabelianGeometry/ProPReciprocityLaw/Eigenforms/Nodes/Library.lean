@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Magnus
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Weights.Frame
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part20.Lemmas.Part07
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes

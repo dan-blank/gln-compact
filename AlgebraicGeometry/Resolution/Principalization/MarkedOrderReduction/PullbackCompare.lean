@@ -293,7 +293,6 @@ theorem step_data {d' : BlowupData X'} {d : BlowupData X}
   rw [BlowupData.toSeq_blowupMap] at h
   exact h
 
-section Concat
 
 def concatIdx (s : BlowupData X) (t : BlowupData (s.obj s.length))
     (s' : BlowupData X') (t' : BlowupData (s'.obj s'.length))
@@ -1161,7 +1160,6 @@ def concat (s : BlowupData X) (t : BlowupData (s.obj s.length))
   center_ne_top := concat_center_ne_top s t s' t' c e
   omitted := concat_omitted s t s' t' c e
 
-end Concat
 
 end PullbackComparison
 

@@ -5,7 +5,6 @@ open scoped ComplexConjugate
 noncomputable section
 namespace ArtinGaloisProofs.SplitSchurOrthogonality
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.G1 WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace
-set_option linter.unusedSectionVars false
 variable {x : LocalCorrespondence.LF} {m : ℕ}
 
 theorem kirillovFunction_deltaVector_mul_right {σ : LocalCorrespondence.Irr x (m + 1)} {ψ : AddChar x.K Circle} {Λ : σ.V →ₗ[ℂ] ℂ} {l : ℕ} {e : σ.V}

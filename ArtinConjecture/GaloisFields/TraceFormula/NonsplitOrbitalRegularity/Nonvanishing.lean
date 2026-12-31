@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.NonsplitOrbitalRegularity.Prope
 import ArtinConjecture.GaloisFields.TraceFormula.NonsplitOrbitalConvergence.CoordinateBounds
 import ArtinConjecture.GaloisFields.TraceFormula.NonsplitBaseStep.UnipotentCommutation
 set_option autoImplicit false
-set_option linter.all false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter

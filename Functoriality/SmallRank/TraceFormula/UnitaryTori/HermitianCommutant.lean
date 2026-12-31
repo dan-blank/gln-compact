@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.LocalMatching.Sylvester
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.HermitianCommutant
 open LocalDoubleCosetMatching
@@ -114,7 +113,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryToriInequalities
 open UnitaryBaseChange.LocalDoubleCosetMatching SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics

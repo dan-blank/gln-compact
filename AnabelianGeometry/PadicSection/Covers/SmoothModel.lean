@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Covers.Defs
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Reduction.Part17
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers

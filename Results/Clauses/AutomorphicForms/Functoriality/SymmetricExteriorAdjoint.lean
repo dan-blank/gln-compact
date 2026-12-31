@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.Functoriality.AlgebraicRepresentations
 import Results.Clauses.LieTheory.MaximalCompactSubgroups.ZariskiClosure
 
-set_option autoImplicit false
 
 open Matrix MvPolynomial
 

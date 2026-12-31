@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.PadicHodgeTheory.SemistableBase.Main
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineCharacters.Restriction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open PadicHodge
 open scoped Matrix Polynomial

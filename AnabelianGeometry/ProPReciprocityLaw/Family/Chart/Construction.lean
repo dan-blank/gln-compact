@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Family.Chart.Presentation
 import AnabelianGeometry.ProPReciprocityLaw.Family.Chart.Unramified
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Family.Charts

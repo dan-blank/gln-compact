@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.FormTransport.UnconjugatedI
 import Functoriality.SmallRank.AutomorphicForms.ClozelConjugation.TwistedWeights
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator
 noncomputable section

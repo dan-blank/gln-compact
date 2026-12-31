@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.LevelStatements
 import ArtinConjecture.GaloisFields.AutomorphicForms.Slices.LevelOne
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory Topology
 open scoped Classical
 noncomputable section

@@ -15,7 +15,6 @@ open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace ApproximateHomomorphism
@@ -309,7 +308,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace NearbyCycles
 namespace IntegralGeneralLinearFactor
@@ -665,7 +663,6 @@ section
 open NumberField
 open scoped Classical
 
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NearbyCycles.GroupAlgebraInclusionCoeff

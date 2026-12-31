@@ -10,7 +10,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {d : ℕ} (P : gaussFieldModel p d) (K : IntermediateField (completedMaxUnramified p) ℂ_[p])
   [FiniteDimensional (completedMaxUnramified p) K]
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option synthInstance.maxHeartbeats 200000 in
 set_option maxHeartbeats 1600000 in

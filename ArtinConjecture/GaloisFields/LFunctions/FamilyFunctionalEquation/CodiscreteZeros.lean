@@ -1,13 +1,11 @@
 import ArtinConjecture.GaloisFields.LFunctions.FamilyFunctionalEquation.FixedPlaceConductor
 import ArtinConjecture.GaloisFields.LFunctions.FamilyFunctionalEquation.Continuation
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology
 noncomputable section
 open scoped Classical
 namespace ArtinGaloisProofs.TensorFunctionalEquation
 
-section CodiscreteVanishing
 
 theorem zero_of_open {h : ℂ → ℂ} (hm : MeromorphicOn h Set.univ) {U : Set ℂ} (hU : IsOpen U) (hne : U.Nonempty)
     (h0 : Set.EqOn h 0 U) : h =ᶠ[codiscrete ℂ] 0 := by
@@ -59,5 +57,4 @@ theorem eventually_codiscrete_comp_homeomorph (e : ℂ ≃ₜ ℂ) {P : ℂ → 
   have := ht h1
   filter_upwards [this] with y hy
   simpa using hy
-end CodiscreteVanishing
 end ArtinGaloisProofs.TensorFunctionalEquation

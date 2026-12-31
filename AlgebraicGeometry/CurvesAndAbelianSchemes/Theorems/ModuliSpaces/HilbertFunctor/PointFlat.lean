@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.GradedRings.HomogeneousLocalizationFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
-section
 namespace FermatProofs.S_HomogeneousLocalization_Away_flat_quotientMk_comp_of_forall_flat_piece
 
-set_option autoImplicit false
 
 universe u v
 
@@ -245,10 +243,8 @@ theorem solution
   exact RingHom.Flat.comp hB (RingHom.Flat.of_bijective e.symm.bijective)
 end S_HomogeneousLocalization_Away_flat_quotientMk_comp_of_forall_flat_piece
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v
 
@@ -265,10 +261,8 @@ theorem HomogeneousLocalization.Away.flat_quotientMk_comp_of_forall_flat_piece
       ((HomogeneousLocalization.fromZeroRingHom 𝒜 (Submonoid.powers f)).comp
         ((GradedRing.projZeroRingHom' 𝒜).comp (algebraMap S A)))).Flat := by p2m_exact_reverting @_root_.FermatProofs.S_HomogeneousLocalization_Away_flat_quotientMk_comp_of_forall_flat_piece.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_Point_flat_comp_of_ideal_basicOpen_eq_span
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -409,10 +403,8 @@ theorem solution
     (RingHom.Flat.comp hflat (RingHom.Flat.of_bijective eJ.bijective))
 end S_AlgebraicGeometry_HilbertFunctor_Point_flat_comp_of_ideal_basicOpen_eq_span
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
 attribute [local instance] MvPolynomial.gradedAlgebra
 

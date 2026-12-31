@@ -2,7 +2,6 @@ import Functoriality.TensorProducts.Statements.TowersPairFamilies
 import Functoriality.SmallRank.RealGroups.GodementSections.LocalFunctionalEquation
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace FontaineMazurTheory.Z
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections

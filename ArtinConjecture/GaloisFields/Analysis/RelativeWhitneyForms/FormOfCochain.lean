@@ -6,7 +6,6 @@ import ArtinConjecture.GaloisFields.Topology.ComponentFans.LocallyFiniteFan
 import ArtinConjecture.GaloisFields.Lattices.MahlerCriterion.CompactTruncation
 import ArtinConjecture.GaloisFields.Statements.LocallySymmetricSpaces.CapSurjectivity
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix Topology Function
 open scoped Classical ContDiff ComplexOrder
 noncomputable section

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.CochainModel.GaloisHeckeAction
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain
 open scoped Classical Matrix
 noncomputable section

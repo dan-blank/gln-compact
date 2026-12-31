@@ -4,8 +4,6 @@ import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.LocalCalculus
 section
 open Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.NelsonBound
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates Sum
@@ -96,9 +94,6 @@ end
 section
 open Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.NelsonBound
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates Sum
@@ -183,8 +178,6 @@ end
 section
 open Matrix Filter Topology LocalHarmonicAnalysis
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.NelsonBound
 open UnitaryBaseChange UnitaryBaseChange.SmoothVectorEstimates Sum

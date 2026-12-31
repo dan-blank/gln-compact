@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.Image.Derivation
 import AnabelianGeometry.CoveringTowers.Exact.Image.Generic
 import AnabelianGeometry.CoveringTowers.Exact.Image.Subring
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,7 +1,6 @@
 import Reciprocity.AllWeights.Assembly.MainTheorems.PeriodRingsAndGalois
 import Reciprocity.AllWeights.Assembly.MainTheorems.AllTransferTheorems
 
-set_option autoImplicit false
 
 namespace Collection.TransferMainTheorems
 

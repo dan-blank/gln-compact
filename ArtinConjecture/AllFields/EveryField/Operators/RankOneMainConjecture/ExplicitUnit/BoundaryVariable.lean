@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.MeasureSystem
 import ArtinConjecture.AllFields.EveryField.Analysis.ContinuationRules.Support
 import ArtinConjecture.AllFields.EveryField.Analysis.ContinuationRules.ReferenceFunction
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.RankOne.UniversalEdge
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFields.EF.MC.ExplicitLocalUnit
 open scoped Classical Matrix PowerSeries

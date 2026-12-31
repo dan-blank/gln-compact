@@ -3,7 +3,6 @@ import Functoriality.Statements.Statements.AdmissibleFields.ComplexPlaces
 import Functoriality.SmallRank.AutomorphicForms.TotallyRealBaseChange.RealPlaceInduction
 open NumberField Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup
 open AutomorphicRepresentationsGL hiding WBC

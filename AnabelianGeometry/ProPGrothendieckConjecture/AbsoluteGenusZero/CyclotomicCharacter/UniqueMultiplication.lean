@@ -49,7 +49,6 @@ theorem endomorphism_lift_unique_of_inertial (n : FieldPairCondition k₀ k) {σ
   obtain ⟨ψ, -, u⟩ := Pf.hW2 l 0 (IntegerSubring₃ k) ℂ_[l] E.K ℂ_[l] E.K E.D E.C E.C σ ρ Fact.out hl1 hl1 (q2_pos P) hρ1 (nearHom_of_isometry σ h.1.1 (q2_pos P).le) hc
   exact LinearMap.ext fun z => DFunLike.congr_fun ((u _ hx).trans (u _ hy).symm) z
 end
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

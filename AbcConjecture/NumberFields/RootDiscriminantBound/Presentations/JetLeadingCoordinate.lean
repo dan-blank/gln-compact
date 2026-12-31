@@ -5,7 +5,6 @@ noncomputable section
 namespace AbcNumberFields.DegreeFree
 open NumberField Module MvPolynomial Finset JetCalculus
 
-section Pieces
 
 private lemma normalJet_first {R : Type} [CommRing R] {r : ℕ} (i₁ : Fin r) (a : Fin r → R)
     (h : Fin r → MvPolynomial (Fin r) R) (ha : a i₁ = 0) (hh : h i₁ = 0) :
@@ -106,9 +105,7 @@ private lemma coeff_shift_prod {R : Type} [CommRing R] {r : ℕ} (i₁ i₂ : Fi
       · exact hνμ (by rw [hν, heq, ← hμ])
     · rfl
 
-end Pieces
 
-section Bounds
 
 private lemma mem_exps_iff {r m : ℕ} (μ : Fin r →₀ ℕ) :
     μ ∈ exps r m ↔ 1 ≤ μ.degree ∧ μ.degree < m := by
@@ -270,7 +267,6 @@ private lemma jetNorm_jet_le {F : Type} [Field F] [NumberField F] {r m : ℕ} {s
   have := hyj i
   nlinarith [pow_nonneg (by linarith : (0 : ℝ) ≤ Y) m]
 
-end Bounds
 
 private lemma constantCoeff_aeval_eq {R : Type} [CommRing R] {r r' : ℕ}
     {Φ : Fin r' → MvPolynomial (Fin r) R} (hΦ : ∀ i, constantCoeff (Φ i) = 0)

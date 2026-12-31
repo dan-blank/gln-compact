@@ -1,7 +1,6 @@
 import Results.AllFields.WeilDeligne.Statement
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.Statement
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix FontaineMazurTheory.Automorphy.CMFields
 

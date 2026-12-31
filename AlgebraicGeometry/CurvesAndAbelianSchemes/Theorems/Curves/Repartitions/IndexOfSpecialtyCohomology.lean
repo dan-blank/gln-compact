@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_indexOfSpecialty_eq_finrank_H1
 
-set_option autoImplicit false
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor HasPrincipalDivisors HasPrincipalDivisors.exists_divisor repartitions mem_repartitions_of_forall_le_exp repartitionsOf principalRepartitions mem_principalRepartitions_iff H1 adeleBdd adeleSpace adeleBdd_le_adeleSpace globalSub indexOfSpecialty mem_adeleSpace_iff adeleBddPrincipal indexOfSpecialty_eq"
@@ -113,11 +111,8 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [HasPrincipalDi
   exact LinearEquiv.finrank_eq (Submodule.Quotient.equiv _ _ e hmap)
 end S_AlgebraicCurve_indexOfSpecialty_eq_finrank_H1
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem indexOfSpecialty_eq_finrank_H1 {K F : Type*} [Field K] [Field F] [Algebra K F] [HasPrincipalDivisors K F] (D : Divisor K F) :
     indexOfSpecialty D = Module.finrank K (H1 D) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_indexOfSpecialty_eq_finrank_H1.solution
 end AlgebraicCurve
-end

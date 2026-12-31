@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.HarmonicForms.ComparisonMap
 import ArtinConjecture.GaloisFields.AutomorphicForms.HarmonicForms.ComparisonAdditive
 import ArtinConjecture.GaloisFields.AutomorphicForms.RepresentativeIndependence.RetractionInvariance
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator
 noncomputable section

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.SpectralDecomposition.WhittakerDensities
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section
@@ -61,7 +60,6 @@ theorem div_const_mem_whittakerModel₂ {x : LocalCorrespondence.LF} {n : ℕ} {
 end asm
 
 section gen
-set_option linter.unusedSectionVars false
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G]
 
 theorem ind_eq (U : Subgroup G) (b z : G) : leftCosetIndicator U b z = if (b : G ⧸ U) = z then 1 else 0 := by

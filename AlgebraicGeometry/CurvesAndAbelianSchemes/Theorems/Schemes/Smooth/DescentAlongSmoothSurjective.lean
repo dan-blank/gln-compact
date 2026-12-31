@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.FinitelyGenerated.FaithfullyFlatDescent
-section
 namespace FermatProofs.S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -350,7 +348,6 @@ theorem map_span_range_lift {n : ℕ} (tk : Finset (MvPolynomial (Fin n) A))
 
 end MapSpan
 
-section Assembly
 
 lemma fg_comap_of_surjective {P A' : Type*} [CommRing P] [CommRing A'] (f : P →+* A') (hf : Function.Surjective f)
     (hk : (RingHom.ker f).FG) (Q : Ideal A') (hQ : Q.FG) : (Q.comap f).FG := by
@@ -529,7 +526,6 @@ theorem main (R : Type u) (A : Type v) (B : Type w) [CommRing R] [CommRing A] [C
     Algebra.FinitePresentation.equiv (Ideal.quotientKerAlgEquivOfSurjective hπ')
   exact Algebra.FinitePresentation.trans (R := R) (A := MvPolynomial (Fin n) R) (B := A)
 
-end Assembly
 
 end FinitePresentationFlatDescent
 
@@ -544,10 +540,8 @@ theorem solution
 
 end S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -559,10 +553,8 @@ theorem Algebra.FinitePresentation.of_faithfullyFlat_of_finitePresentation
     [Module.FaithfullyFlat A B] [Algebra.FinitePresentation A B] [Algebra.FinitePresentation R B] :
     Algebra.FinitePresentation R A := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_FinitePresentation_of_faithfullyFlat_of_finitePresentation.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_flat_of_surjective
 
-set_option autoImplicit false
 
 universe u v w
 
@@ -662,10 +654,8 @@ theorem solution
 
 end S_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_flat_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -675,10 +665,8 @@ theorem AlgebraicGeometry.LocallyOfFinitePresentation.of_comp_of_flat_of_surject
     {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [Flat f] [LocallyOfFinitePresentation f] [Surjective f]
     [QuasiCompact f] [LocallyOfFinitePresentation (f ≫ g)] : LocallyOfFinitePresentation g := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_LocallyOfFinitePresentation_of_comp_of_flat_of_surjective.solution
 end
-section
 namespace FermatProofs.S_Algebra_injective_liftBaseChange_h1CotangentMap_of_ker_eq_span_range_of_forall_exists_alternating
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 universe u v w w'
@@ -1124,10 +1112,8 @@ theorem solution
     exact ⟨d, ⟨h1, h2⟩, h3⟩
 end S_Algebra_injective_liftBaseChange_h1CotangentMap_of_ker_eq_span_range_of_forall_exists_alternating
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w w'
 
@@ -1147,10 +1133,8 @@ theorem Algebra.injective_liftBaseChange_h1CotangentMap_of_ker_eq_span_range_of_
         (∀ j, d j j = 0) ∧ (∀ j l, d j l = -d l j) ∧ ∀ j, c j = ∑ l, f l * d j l) :
     Function.Injective ((Algebra.H1Cotangent.map R R S T).liftBaseChange T) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_injective_liftBaseChange_h1CotangentMap_of_ker_eq_span_range_of_forall_exists_alternating.solution
 end
-section
 namespace FermatProofs.S_Algebra_injective_liftBaseChange_h1CotangentMap_of_span_eq_top_of_forall_exists_isWeaklyRegular
 
-set_option autoImplicit false
 
 universe u v w w'
 
@@ -1538,10 +1522,8 @@ theorem solution
   WeaklyRegularH1Cotangent.main s hs H
 end S_Algebra_injective_liftBaseChange_h1CotangentMap_of_span_eq_top_of_forall_exists_isWeaklyRegular
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u v w w'
 
@@ -1561,10 +1543,8 @@ theorem Algebra.injective_liftBaseChange_h1CotangentMap_of_span_eq_top_of_forall
           (f.map (algebraMap (MvPolynomial ι S) (Localization.AtPrime m)))) :
     Function.Injective ((Algebra.H1Cotangent.map R R S T).liftBaseChange T) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_injective_liftBaseChange_h1CotangentMap_of_span_eq_top_of_forall_exists_isWeaklyRegular.solution
 end
-section
 namespace FermatProofs.S_Algebra_H1Cotangent_liftBaseChange_map_injective_of_etale
 
-set_option autoImplicit false
 
 universe u
 
@@ -1671,10 +1651,8 @@ theorem solution (R D T : Type u)
       (Localization.AtPrime m) F).mpr h3
 end S_Algebra_H1Cotangent_liftBaseChange_map_injective_of_etale
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -1685,10 +1663,8 @@ theorem Algebra.H1Cotangent.liftBaseChange_map_injective_of_etale (R D T : Type 
     [Algebra.Etale D T] :
     Function.Injective ((Algebra.H1Cotangent.map R R D T).liftBaseChange T) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_H1Cotangent_liftBaseChange_map_injective_of_etale.solution
 end
-section
 namespace FermatProofs.S_Algebra_H1Cotangent_liftBaseChange_map_injective_of_smooth
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 800000
 
 universe u
@@ -1941,10 +1917,8 @@ theorem solution (R S T : Type u)
 
 end S_Algebra_H1Cotangent_liftBaseChange_map_injective_of_smooth
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -1955,10 +1929,8 @@ theorem Algebra.H1Cotangent.liftBaseChange_map_injective_of_smooth (R S T : Type
     [Algebra.Smooth S T] :
     Function.Injective ((Algebra.H1Cotangent.map R R S T).liftBaseChange T) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_H1Cotangent_liftBaseChange_map_injective_of_smooth.solution
 end
-section
 namespace FermatProofs.S_Algebra_IsSmoothAt_of_isSmoothAt_of_smooth
 
-set_option autoImplicit false
 
 universe u
 
@@ -2046,10 +2018,8 @@ theorem solution (R S T : Type u) [CommRing R] [CommRing S] [CommRing T]
 
 end S_Algebra_IsSmoothAt_of_isSmoothAt_of_smooth
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -2059,10 +2029,8 @@ theorem Algebra.IsSmoothAt.of_isSmoothAt_of_smooth (R S T : Type u) [CommRing R]
     (h : Algebra.IsSmoothAt R 𝔓) (𝔭 : Ideal S) [𝔭.IsPrime] (h𝔭 : 𝔓.under S = 𝔭) :
     Algebra.IsSmoothAt R 𝔭 := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_IsSmoothAt_of_isSmoothAt_of_smooth.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation
 
-set_option autoImplicit false
 
 universe u
 
@@ -2111,10 +2079,8 @@ theorem solution
 
 end S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -2124,10 +2090,8 @@ theorem AlgebraicGeometry.Smooth.of_comp_of_smooth_of_surjective_of_locallyOfFin
     {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [Smooth f] [Surjective f] [QuasiCompact f]
     [Smooth (f ≫ g)] [LocallyOfFinitePresentation g] : Smooth g := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective_of_locallyOfFinitePresentation.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -2142,10 +2106,8 @@ theorem solution
 
 end S_AlgebraicGeometry_Smooth_of_comp_of_smooth_of_surjective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

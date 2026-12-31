@@ -195,7 +195,6 @@ end GenericityFromMonodromy
 end DeRhamReciprocity.N
 end
 end
-section
 
 namespace DeRhamReciprocity.N
 namespace GenericityFromMonodromy
@@ -212,8 +211,6 @@ end GenericMonodromyAssembly
 end GenericityFromMonodromy
 end DeRhamReciprocity.N
 
-end
-section
 
 namespace DeRhamReciprocity.N
 open PureGradingSl2Type in
@@ -226,4 +223,3 @@ theorem genericityFromPurityAnyMonodromy_holds : GenericityFromPurityAnyMonodrom
 theorem coreNOf_holds : CoreNOf := nonpolarisedFillerCore_implication_of F.BlockFamilyCore.coReg_holds F.BlockFamilyCore.coIrr_holds F.ProductAutomorphyPolarization.emptyProductEqCharacter_holds
   F.ProductAutomorphyPolarization.productSuccSplit_holds F.ProductAutomorphyPolarization.symProductIrreducibility_holds
 end DeRhamReciprocity.N
-end

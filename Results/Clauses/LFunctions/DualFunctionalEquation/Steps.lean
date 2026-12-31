@@ -1,6 +1,5 @@
 import Results.Clauses.LFunctions.DualFunctionalEquation.Statement
 
-set_option autoImplicit false
 
 open NumberField
 

@@ -5,7 +5,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobalAtP.Statements
 section
 open scoped NumberField Polynomial Classical Pointwise
 open NumberField Polynomial
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.FullCompatibilityAwayFromP
 open RegularReciprocity.SphericalLocalCompatibility
@@ -57,7 +56,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilGroupConjugation
 open RegularReciprocity.SphericalLocalCompatibility (normTwistedCuspForm)
@@ -157,7 +155,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField DworkFamily.St IsDedekindDomain
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity.WeilGroupConjugation
 open RegularReciprocity.SphericalLocalCompatibility (normTwistedCuspForm)

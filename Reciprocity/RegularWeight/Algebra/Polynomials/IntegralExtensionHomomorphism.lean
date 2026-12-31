@@ -8,7 +8,6 @@ import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.Defs
 import Functoriality.SmallRank.NumberFields.Towers.CMFields
 import Functoriality.SmallRank.GaloisRepresentations.LiftingTheorems.TowerPrescribedCompletion
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
-section
 
 noncomputable section
 namespace FramedDeformation.IntegralHomExtension
@@ -52,8 +51,6 @@ theorem extInt {A S K : Type} [CommRing A] [CommRing S] [Field K] [IsAlgClosed K
 
 end FramedDeformation.IntegralHomExtension
 end
-end
-section
 
 noncomputable section
 namespace FramedDeformation.IntegralExtensionDimension
@@ -120,7 +117,6 @@ theorem iso {O B : Type} [CommRing O] [Nontrivial O] [CommRing B] [Algebra O B] 
   exact this
 
 end FramedDeformation.IntegralExtensionDimension
-end
 end
 section
 
@@ -263,14 +259,12 @@ end FramedDeformation.EndomorphismDenseSet
 
 end
 end
-section
 
 theorem FramedDeformation.DefiniteSystemTruncation.autEnd_of (hD : FramedDeformation.DefiniteSystemTruncation.T.DefSys) (hM : NormFunctor.C.MidA) (hG : NormFunctor.C.GalOf) (hL : FramedDeformation.DefiniteSystemTruncation.T.LG0)
     (hC : FramedDeformation.DefiniteSystemTruncation.T.TorsionConditionClosed) (hN : NormFunctor.C.FiniteDomainCompleteLocal) : FramedDeformation.DefiniteSystemTruncation.T.AutEnd :=
   FramedDeformation.IndexChoiceAssembly.autEnd_asm FramedDeformation.EndomorphismDenseSet.cohomologicalNakayama_holds FramedDeformation.EndomorphismLimit.densityFromApproximation_holds FramedDeformation.EndomorphismDenseSet.subalgebraCompleteLocalDomain_holds FramedDeformation.EndomorphismLimit.endLim
     FramedDeformation.EndomorphismDenseSet.nearbyPointsGalois_holds₂ FramedDeformation.EndomorphismLimit.oClosed hD hM hG hL hC hN
 
-end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing LocalLiftingRing.A IsLocalRing Matrix.GeneralLinearGroup
@@ -322,18 +316,14 @@ theorem FramedDeformation.CyclotomicConjugationRationality.rat_holds : FramedDef
   exact (mem_span_prime_pow_iff_norm_le.1 (cong_mk.2 hu i j)).trans_lt hN
 
 end
-section
 
 theorem FramedDeformation.DefiniteSystemTruncation.conv_holds : FramedDeformation.DefiniteSystemTruncation.T.Conv :=
   FramedDeformation.GradedHomCoefficientField.conv_of FramedDeformation.CyclotomicConjugationRationality.epsConj_holds FramedDeformation.CyclotomicConjugationRationality.rat_holds
 
-end
-section
 
 theorem FramedDeformation.DefiniteSystemTruncation.InvUp_holds : FramedDeformation.DefiniteSystemTruncation.T.InvUp :=
   fun _ _ _ C hC => FramedDeformation.IntegralGeneralLinearLift.up_inv True C hC
 
-end
 section
 
 open scoped Matrix Classical

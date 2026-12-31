@@ -76,7 +76,6 @@ noncomputable section
 namespace UnitaryBaseChange.SatakeMultisetInversion
 open AutomorphicRepresentationsGL (Cusp Hecke IdeleGroup₃ principalIdele₂)
 open AutomorphyLiftingStatement (AdConj conjPlace)
-set_option linter.unusedSectionVars false
 section
 variable {E : Type} [Field E] [NumberField E] {n : ℕ} {π : Cusp E (Fin n)} {ω : Hecke E}
 theorem un (u : π.Unitary) (c : π.IsCC ω) (x) : ‖(ω.χ x : ℂ)‖ = 1 := by
@@ -196,7 +195,6 @@ namespace UnitaryBaseChange.SatakeMultisetInversion
 open AutomorphicRepresentationsGL (Cusp Hecke IdeleGroup₃ principalIdele₂ localIdeleEmbedding₂)
 open AutomorphyLiftingStatement (conjPlace)
 open DefiniteUnitaryGroup (cw)
-set_option linter.unusedSectionVars false
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ} {π : Cusp E (Fin n)} {ω : Hecke E}
 theorem unif (hU : UnitaryLift.Unr E) {w : AutomorphyLiftingStatement.Pl E} (hw : conjPlace E w = w) :
     ∃ p : DefiniteUnitaryGroup.Ew E w, cw (cjC E) hw p = p ∧ Valued.v p = exp (-1 : ℤ) := by

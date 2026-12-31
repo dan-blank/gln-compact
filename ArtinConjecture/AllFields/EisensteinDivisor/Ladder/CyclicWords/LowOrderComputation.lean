@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.CyclicWords.CyclicCutIndependence
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EisensteinLadder.Low
 open IsLocalRing
 variable {n : ℕ} {R S Γ Λ M : Type} [CommRing R] [CommRing S] [Monoid Γ] [DecidableEq Λ] [Fintype M] [DecidableEq M]

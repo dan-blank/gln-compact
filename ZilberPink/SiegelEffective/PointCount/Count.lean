@@ -6,7 +6,6 @@ import ZilberPink.Siegel.PointCounting.ThetaConstants
 import ZilberPink.Siegel.AxSchanuel.Assembly.SymmetricCoordinates
 import ZilberPink.Khovanskii.PfaffianCalculus.FunctionSpaces
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.C
 open SiegelZilberPink SiegelZilberPink.AxSchanuelOnArc SiegelZilberPink.Count SiegelZilberPink.Count.IdempotentFiltration Matrix MvPolynomial Filter Topology

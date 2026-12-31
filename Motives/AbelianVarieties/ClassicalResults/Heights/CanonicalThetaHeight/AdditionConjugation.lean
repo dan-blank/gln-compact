@@ -2,7 +2,6 @@ import Motives.AbelianVarieties.ClassicalResults.Heights.CanonicalThetaHeight.De
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamilySchemes.AdditionGraphClosed
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.HomogeneousCoordinates
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.CanonicalThetaHeight
 

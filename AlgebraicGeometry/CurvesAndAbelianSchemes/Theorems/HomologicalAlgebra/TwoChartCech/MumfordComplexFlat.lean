@@ -3,10 +3,8 @@ import Mathlib.RingTheory.Flat.Basic
 import Mathlib.RingTheory.Flat.Equalizer
 import Mathlib.LinearAlgebra.TensorProduct.Prod
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_TwoChartCech_Mumford_flat_K0
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -82,7 +80,6 @@ theorem solution
 end
 end S_TwoChartCech_Mumford_flat_K0
 end FermatProofs
-end
 section
 
 universe u v w

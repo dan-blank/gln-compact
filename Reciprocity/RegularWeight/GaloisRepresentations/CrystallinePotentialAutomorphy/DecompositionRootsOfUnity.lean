@@ -150,7 +150,6 @@ end CharacterPowerConstruction
 end DeRhamReciprocity.N
 end
 end
-section
 
 namespace DeRhamReciprocity.N
 
@@ -161,7 +160,6 @@ theorem exists_crystallineCharacterFamily_holds : ChrN :=
 
 end DeRhamReciprocity.N
 
-end
 section
 
 open scoped Matrix Pointwise Classical
@@ -268,7 +266,6 @@ theorem bkL : BkL := by
 end DeRhamReciprocity.N.CrystallineBlockConstruction
 end
 end
-section
 
 namespace DeRhamReciprocity.N.LocalTensorBlocks
 
@@ -278,7 +275,6 @@ theorem bkL_holds : BkL := DeRhamReciprocity.N.CrystallineBlockConstruction.bkL
 
 end DeRhamReciprocity.N.LocalTensorBlocks
 
-end
 section
 
 open scoped Classical

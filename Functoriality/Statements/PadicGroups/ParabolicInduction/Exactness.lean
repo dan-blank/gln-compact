@@ -6,8 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsotypicModules
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Main
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Fsp
 open SymplecticTransfer
@@ -168,8 +166,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Fsp
 open SymplecticTransfer (rt FSmooth rtL)
@@ -325,8 +321,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter
 open scoped Classical TensorProduct
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Fsp
 open SymplecticTransfer (rt FSmooth rtL)

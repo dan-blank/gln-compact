@@ -2,8 +2,6 @@ import Functoriality.SmallRank.LFunctions.ConverseTheorem.LocalGauges
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.Statement
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.C.CogdellPiatetskiShapiroConverse.WhittakerGauges
 open UnitaryConverseTheorem UnitaryConverseTheorem.Cp UnitaryConverseTheorem.Cp.LocalGauges

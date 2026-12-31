@@ -4,7 +4,6 @@ namespace ArtinSoluble.L.SliceTheory.SliceAmpleness
 open Matrix MatRep Function R.Setting.PointWeights
 open G (Distinct New Spec SkewPair rk)
 open G.Base (InducedSubgroupH bdd_union bdd_range xi_eq_one_of_mem eps_eq_one_of_mem conj_mem_of_mem)
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {X : R.Slice D.toR} {M : Meas X} {κ O O' ι σ : Type} [Field κ] [Infinite κ] [CharP κ p]
   [CommRing O] [CommRing O'] {v : Marked p} {w : ι → Marked p} {z : σ → Marked p} {c : ι → ι} {b : Bool} {F T : Set (Place p)}
   {I : Type}

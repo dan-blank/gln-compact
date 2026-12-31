@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModels.MappingProperty
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_genericFibre
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 
@@ -145,10 +143,8 @@ theorem solution
   exact ⟨U₂, hU₂, V₂, hV₂, hxV₂, e₂, hmd ▸ hm⟩
 end S_AlgebraicGeometry_smoothOfRelativeDimension_of_smooth_of_genericFibre
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
 

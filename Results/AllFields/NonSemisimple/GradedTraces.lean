@@ -1,7 +1,6 @@
 import Results.AllFields.NonSemisimple.Statement
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.PrimitiveTraces
 
-set_option autoImplicit false
 
 open Matrix Module Finset WeilDeligneTheory WeilDeligneTheory.P
 

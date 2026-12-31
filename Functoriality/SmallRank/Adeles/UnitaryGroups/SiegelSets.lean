@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Adeles.UnitaryGroups.UnimodularityFromLattice
 section
 open NumberField Matrix MeasureTheory Filter Set
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -29,7 +28,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Set
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red
@@ -131,7 +129,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Set
 open scoped Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker
 namespace Red

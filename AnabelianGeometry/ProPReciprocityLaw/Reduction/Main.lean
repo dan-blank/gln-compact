@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Reduction.Invariance
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Functoriality
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.PeriodLattice
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Reduction
 

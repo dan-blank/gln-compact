@@ -2,8 +2,6 @@ import Functoriality.SmallRank.Statements.CuspForms.Defs
 import Functoriality.SmallRank.AutomorphicForms.LocalBaseChange.IteratedInduction
 section
 open Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.CapelliConjugation
 section semi
@@ -124,8 +122,6 @@ end
 end
 section
 open Matrix Complex
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.CapelliConjugation
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -253,8 +249,6 @@ end
 section
 open Matrix Complex
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RamanujanSelberg.CapelliConjugation
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

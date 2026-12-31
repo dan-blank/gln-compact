@@ -1,7 +1,6 @@
 import Results.AllFields.ClassicalForms.Steps
 import GaussianModel.Foundations.Ideles.Adeles
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Filter Matrix Topology
 open scoped Classical nonZeroDivisors

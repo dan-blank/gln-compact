@@ -2,8 +2,6 @@ import Functoriality.SmallRank.EtaleCohomology.ProjectiveLineComparison.Statemen
 import Functoriality.SmallRank.EtaleCohomology.Foundations.ProjectiveObjects
 section
 open Topology Filter Set Metric
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace SphereChartCover
@@ -90,8 +88,6 @@ end
 end
 section
 open Topology Filter Set Metric
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace SphereChartLemmas
@@ -140,8 +136,6 @@ end
 end
 section
 open Topology Filter Set Metric
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace RiemannExistenceSections
@@ -277,7 +271,6 @@ end
 section
 open CategoryTheory EtaleCohomologyTheory
 noncomputable section
-set_option linter.style.haveILetI false
 namespace UniformisedCohomology
 
 theorem NegativeDegreeAndPointVanishing.neg {Λ : Type} [CommRing Λ] {X : SmallScheme₂} (F : Sh Λ X) (k : ℤ) (hk : k < 0) :
@@ -316,8 +309,6 @@ end
 end
 section
 open Topology Filter Set Metric
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace ChartFunctionGrowth
@@ -396,8 +387,6 @@ end
 end
 section
 open Topology Filter Set Metric
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace PlaceValueApproximation
@@ -464,8 +453,6 @@ end
 end
 section
 open Topology Filter Set Metric
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace KummerTruncationEstimate
@@ -514,8 +501,6 @@ end
 end
 section
 open Topology Filter Set Metric
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace KummerTruncationFinite
@@ -598,8 +583,6 @@ end
 end
 section
 open Topology Filter Set Metric
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace KummerTruncationInfinity
@@ -689,8 +672,6 @@ end
 end
 section
 open Topology Filter Set Metric Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace ChartModerateGrowth
@@ -764,8 +745,6 @@ end
 end
 section
 open Topology Filter Set Metric
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace PlaceValueLemmas
@@ -858,8 +837,6 @@ end
 end
 section
 open Topology Filter Set Metric
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UniformisedCohomology
 namespace PlacesOverChartSet

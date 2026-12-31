@@ -8,7 +8,6 @@ open CategoryTheory Limits RamanujanBound Variety Spectator Function Axes Pairin
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 variable {k : Type} [Field k] {q : ℕ} {X : Variety k} {R : Type} [Ring R] [BigLength R] {𝔏 𝔅 : (base k q).Alg} {𝒜 : X.Alg} {N N' : Spectator.Sheaf 𝔏}
 

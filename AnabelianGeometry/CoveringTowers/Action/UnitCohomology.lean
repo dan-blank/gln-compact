@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Action.LayerCohomology
 import AnabelianGeometry.CoveringTowers.Action.Logarithm
 import AnabelianGeometry.CoveringTowers.Action.MeasureCohomology
 
-set_option autoImplicit false
 
 noncomputable section
 

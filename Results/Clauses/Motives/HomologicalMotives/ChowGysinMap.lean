@@ -2,7 +2,6 @@ import Results.Clauses.Motives.HomologicalMotives.Steps
 import Functoriality.SmallRank.EtaleCohomology.WeilCohomology.EtalePropertiesLemmas
 import Reciprocity.AllWeights.EtaleCohomology.DelignePurity.TraceDuality
 
-set_option autoImplicit false
 
 noncomputable section
 

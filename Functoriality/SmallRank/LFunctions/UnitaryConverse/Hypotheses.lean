@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.Defs
 import Functoriality.SmallRank.LFunctions.UnitaryNonvanishing.MellinArgument
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -92,7 +90,6 @@ end
 end
 section
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 open UnitaryLift (UnramifiedTraceCharacter Sigma0 BorelRadicalQuotientMeasure LT LocalPack)

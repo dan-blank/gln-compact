@@ -1,6 +1,5 @@
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Lift.LiftLength
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.LFunctions.Asai.Statement
 section
 open Matrix Finset Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open SymplecticTransfer WhittakerFunctionals RankinSelbergTheory
@@ -207,7 +206,6 @@ end
 end
 section
 open Matrix Finset Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange
 open SymplecticTransfer WhittakerFunctionals RankinSelbergTheory

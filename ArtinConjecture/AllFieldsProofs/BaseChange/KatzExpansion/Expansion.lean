@@ -5,8 +5,6 @@ import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.FieldTheory.Separable
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace ArtinAllFields.BaseChange₃.KatzExpansion

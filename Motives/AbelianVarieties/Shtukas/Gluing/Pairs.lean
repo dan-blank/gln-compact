@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.Shtukas.Gluing.Orbit
 import Motives.AbelianVarieties.Shtukas.Gluing.IndependentElements
 import Motives.AbelianVarieties.Shtukas.Basic.Adic
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Gluing
 open Filter TensorProduct Theta

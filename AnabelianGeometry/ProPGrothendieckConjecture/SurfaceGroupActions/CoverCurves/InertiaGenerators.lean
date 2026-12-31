@@ -104,7 +104,6 @@ theorem eq_one_of_pow_eq_one_of_valuation_sub_one_lt₄ {Ω : Type} [Field Ω] (
   rw [Finset.sum_sub_distrib, h0] at h3
   simp [hn] at h3
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

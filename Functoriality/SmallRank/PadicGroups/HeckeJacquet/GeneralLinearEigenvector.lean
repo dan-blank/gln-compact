@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.QuotientIntegral
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.LiftStatements
 open scoped Classical
 open MeasureTheory Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.JacquetHeckeEigenvector
 open UnitaryTraceComparison SymplecticTransfer SymplecticTransfer.LB UnitaryBaseChange.ContractingHeckeOperators UnitaryBaseChange.LocalDoubleCosetMatching LocalHarmonicAnalysis.Jac LocalHarmonicAnalysis.Jac.JD AdelicSymplecticBasics

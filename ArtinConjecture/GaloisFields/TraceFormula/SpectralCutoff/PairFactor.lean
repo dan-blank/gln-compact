@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.TraceFormula.SpectralCutoff.WeightBound
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralCutoff.PairFactorDenominator
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralCutoff.ProductIntegral
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex MeasureTheory Filter Topology
 open scoped Classical ComplexConjugate
 noncomputable section

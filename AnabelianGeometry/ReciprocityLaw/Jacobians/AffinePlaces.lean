@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.Words.Words
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Jacobians.AffinePlaces

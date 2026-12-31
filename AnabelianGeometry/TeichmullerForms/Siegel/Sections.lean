@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Siegel.Relations
 import AnabelianGeometry.TeichmullerForms.Transfer.Statement
 import AnabelianGeometry.TeichmullerForms.Transfer.Norms
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.Sections

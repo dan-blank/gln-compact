@@ -566,7 +566,6 @@ end HodgeTateBasisOfSen
 end
 end PhiModuleTheory.T
 end
-section
 
 namespace PhiModuleTheory.T
 open SenDataBlock SenMatrixLift SenRestriction SenDualCharpoly SenOfHodgeTateBasis HodgeTateBasisOfSen
@@ -583,4 +582,3 @@ theorem senPolynomial_laws (p : ℕ) [Fact p.Prime] : NormalisedTracesExist p �
     dual := fun _ U ρ τ δ P hU e h => law_dual U ρ τ δ P hU e h }
 
 end PhiModuleTheory.T
-end

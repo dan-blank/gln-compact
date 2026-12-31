@@ -12,7 +12,6 @@ def RationalMapKeepsNearOrigin : Prop := ∀ (l : ℕ) (κ B : Type) [Field κ] 
   ∀ δ, IsRationalEndomorphism (algebraMap κ B a) (Set.range (algebraMap κ B)) δ → ∀ ρ : ℝ, 0 < ρ → ρ ≤ 1 →
     ∀ p ∈ NearOriginSubgroup (algebraMap κ B a) ρ, δ p ∈ NearOriginSubgroup (algebraMap κ B a) ρ
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
@@ -135,7 +134,6 @@ theorem exists_tiltedEllipticCover (hM0 : M0) (hL0 : L0) (hL2 : L2) (hW2 : W2) (
   show ‖tc (γ (CB.toCe.at (ψ z) n)) - fl w‖ ≤ ρ
   rw [hcat, local_parameter_class_pt CB γ hGa hno hw'1]; exact hd
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 theorem cover_over_tilt_of_rationalMapKeepsNearOrigin (hG0 : G0) (hG1 : G1) (hC1 : C1) (hM0 : M0) (hL0 : L0) (hL2 : L2) (hW2 : W2) (hN1 : N1) (hN4 : N4)
     (hG2 : G2) (hT2 : T2) (hRE : RationalMapKeepsNearOrigin) : G3 := by

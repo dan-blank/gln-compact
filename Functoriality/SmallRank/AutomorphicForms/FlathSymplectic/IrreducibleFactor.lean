@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathSymplectic.Lemmas
 import Functoriality.SmallRank.HarmonicAnalysis.UnitaryRepresentations.SchurOrthogonality
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer

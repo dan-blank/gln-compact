@@ -7,7 +7,6 @@ open scoped NumberField TensorProduct Matrix Classical
 open NumberField IsDedekindDomain Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
 open UnitarySimilitudeShimura (SplitE Over qw CrisBox)
 open UnitarySimilitudeShimura.Cr (genHom gal_of)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 variable {l n : ℕ} [Fact l.Prime] {k E₀ : Fld} [NumberField k] [IsCMField k]

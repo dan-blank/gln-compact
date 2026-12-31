@@ -7,8 +7,6 @@ open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo mem_parabolicInduce
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.ParahoricSubgroups
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {ι ι' : Type} [Fintype ι] [DecidableEq ι]
@@ -178,8 +176,6 @@ open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo mem_parabolicInduce
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.ParahoricSubgroups
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {ι ι' : Type} [Fintype ι] [DecidableEq ι]
@@ -368,8 +364,6 @@ open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo mem_parabolicInduce
 open AdelicSymplecticBasics (Pl Fv)
 open SymplecticTransfer hiding IndS dualP
 open SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AutomorphicRepresentationsGL
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicTensorProduct.ParahoricSubgroups
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {ι ι' : Type} [Fintype ι] [DecidableEq ι]

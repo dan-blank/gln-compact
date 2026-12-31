@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.Steps
 import Reciprocity.FontaineMazur.SatoTate.Arithmetic
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SpectralCutoff.MeanOnLine
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Complex MeasureTheory Filter
 open scoped Classical ComplexConjugate
 noncomputable section

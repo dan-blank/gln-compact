@@ -10,7 +10,6 @@ namespace AbcFoundations.Tiling
 variable {V : Type} {X Y : V → Type} [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)] [∀ v, Fintype (Y v)]
   {ℓ : ℕ} [hℓ : Fact ℓ.Prime] {m k : ℤ} {S : (∀ v, X v) → ℚ} {T : (∀ v, Y v) → ℚ}
 
-set_option linter.unusedSectionVars false
 
 private theorem one_lt_cast : (1 : ℚ) < ℓ := by exact_mod_cast hℓ.out.one_lt
 

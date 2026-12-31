@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.LFunctions.CriticalFunctionalEquation.PartialContinuation
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Complex Filter Polynomial ArtinSoluble ArtinSoluble.Z ArtinGalois ArtinGalois.Z ArtinGalois.ZZ
 open scoped Classical Topology

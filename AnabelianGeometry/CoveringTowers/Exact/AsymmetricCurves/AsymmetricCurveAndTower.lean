@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Exact.AsymmetricCurves.TrigonalStatement
 import AnabelianGeometry.CoveringTowers.Exact.Twist.Asymmetric
 import AnabelianGeometry.CoveringTowers.Example.Assembly
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Exact.Curve
 

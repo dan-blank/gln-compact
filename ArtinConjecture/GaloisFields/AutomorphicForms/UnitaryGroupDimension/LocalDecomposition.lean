@@ -4,7 +4,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.Statement
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.WeightsExist
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupDimension.FixedVectorFactorization
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped Classical
 open NumberField
 open AutomorphicComparison (Rp)

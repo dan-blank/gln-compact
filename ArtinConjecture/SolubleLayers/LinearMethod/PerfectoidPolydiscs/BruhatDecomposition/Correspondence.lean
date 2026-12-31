@@ -8,7 +8,6 @@ open scoped TensorProduct
 open Algebra.TensorProduct (includeLeft includeRight productMap)
 namespace ArtinSoluble.L.BerkovichSpaces.BruhatDecomposition
 open C.Rec Loc
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] {F : Model 𝔈 K} {Λ : Legs F}
   {R S I : Type} [CommRing R] [Algebra ℂ_[p] R] [CommRing S] [Algebra ℂ_[p] S] {Ω : Geo p} {N : ℕ}
 variable (𝔅 : FarguesFontaineRing Λ) (C : Cell F R I) (Z : Set (Pt p R)) (D : Set (Pt p S)) (f : R →ₐ[ℂ_[p]] S) (β : Bool → Hol Λ.B1.D →ₐ[ℂ_[p]] S) (M : ℝ)

@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.C
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.HilbertFunctor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.OpenCoverGluing
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
 
-set_option autoImplicit false
 
 universe u
 
@@ -36,10 +34,8 @@ theorem solution
     rfl
 end S_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -50,12 +46,8 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.comap_ofIdealTop
     (Scheme.IdealSheafData.ofIdealTop I).comap f
       = Scheme.IdealSheafData.ofIdealTop (I.map f.appTop.hom) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_IdealSheafData_comap_ofIdealTop.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_idealSheafData_ideal_basicOpen_eq_span
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 p2m_open "MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_idealSheafData_ideal_basicOpen_eq_span.AlgebraicGeometry HomogeneousLocalization"
 
@@ -315,10 +307,8 @@ theorem solution
     exact ⟨_, ⟨d, F, hF, hFI, rfl⟩, rfl⟩
 end S_AlgebraicGeometry_ProjSpace_exists_idealSheafData_ideal_basicOpen_eq_span
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
 attribute [local instance] MvPolynomial.gradedAlgebra
 

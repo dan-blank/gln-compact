@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.RankTwoTwist.Basic
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 set_option synthInstance.maxHeartbeats 200000
 
 open PadicHodge

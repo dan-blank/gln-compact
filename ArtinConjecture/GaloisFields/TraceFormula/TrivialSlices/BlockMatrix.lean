@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.HybridData.SobolevBound
 import ArtinConjecture.GaloisFields.RealGroups.SymmetricSpaceMinors.CornerMinors
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Matrix
 open ArtinGalois.AutomorphicAnalyticInputs ArtinGalois.AdelicMeasuresSpectralDensities ArtinGalois.AsaiFamilyMasses ArtinGalois.SliceCentralCharacter ArtinGalois.EllipticWhittakerLocal
 open scoped Classical

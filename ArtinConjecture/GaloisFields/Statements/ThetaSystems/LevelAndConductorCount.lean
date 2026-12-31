@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Statements.AdelicMeasures.Unimodularity
 import ArtinConjecture.GaloisFields.Statements.ThetaSystems.StandardConjugation
 import ArtinConjecture.GaloisFields.Statements.SpectralTheory.SpectralComparison
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Complex MeasureTheory Matrix
 open scoped Classical
 noncomputable section

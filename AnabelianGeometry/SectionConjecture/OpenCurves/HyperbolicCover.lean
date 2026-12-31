@@ -3,7 +3,6 @@ import AnabelianGeometry.SectionConjecture.FundamentalGroups.CuspsAndCentre
 import AnabelianGeometry.SectionConjecture.UnramifiedOutsideS.MaximalUnramified
 import AnabelianGeometry.SectionConjecture.ConstantExtensions.ExtensionOfPlaces
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.FunctionField₂

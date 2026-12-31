@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.GammaSpaces.StableHomology.Properties
 import ArtinConjecture.AllFieldsProofs.GammaSpaces.BrownLocalization.EqualityInLocalization
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 open CategoryTheory Limits
 

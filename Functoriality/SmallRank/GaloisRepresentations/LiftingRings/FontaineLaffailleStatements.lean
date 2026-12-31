@@ -524,7 +524,6 @@ section
 open Matrix Cardinal
 
 namespace TameTaylorWilesSystems.TameRingJordanTypes
-section
 open scoped IntermediateField.algebraAdjoinAdjoin in
 theorem trdeg_adj {F L : Type} [Field F] [Field L] [Algebra F L] (S : Set L) :
     Algebra.trdeg F (Algebra.adjoin F S) = Algebra.trdeg F (IntermediateField.adjoin F S) := by
@@ -590,7 +589,6 @@ theorem card_cancel' {c : Cardinal.{0}} {m n : ℕ} (h : (m + n : Cardinal.{0}) 
     have : m + n ≤ c + n := by exact_mod_cast h
     exact_mod_cast (by omega : m ≤ c)
   · exact (Cardinal.natCast_lt_aleph0.le).trans h1
-end
 
 variable {a : ℕ} {L : Type} [Field L]
 def EntriesInSubfield (W : Subfield L) (M : Matrix (Fin a) (Fin a) L) : Prop := ∀ i j, M i j ∈ W

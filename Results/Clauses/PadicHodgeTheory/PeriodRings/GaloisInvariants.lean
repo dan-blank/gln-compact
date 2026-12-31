@@ -1,7 +1,6 @@
 import Results.Clauses.PadicHodgeTheory.PeriodRings.Steps
 import Results.Clauses.PadicHodgeTheory.PeriodRings.ArithmeticFrobenius
 
-set_option autoImplicit false
 
 noncomputable section
 

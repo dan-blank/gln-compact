@@ -3,7 +3,6 @@ import GaussianModel.FormsAsCovers.Period.FibreIndependence
 import GaussianModel.FormsAsCovers.SheafTests.Complexes.Main
 
 noncomputable section
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Period.Local
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes RamanujanBound.Axes.Large Grand.GradedComplexes FormsAsCovers.Tests Mods Cox

@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_ValuationSubring_exists_residue_algebraMap_fixedField_inertiaSubgroupIn_eq
 
-set_option autoImplicit false
 
 open scoped Pointwise
 open Polynomial
@@ -244,10 +242,7 @@ theorem solution
   exact ⟨y, hy.trans hz⟩
 end S_ValuationSubring_exists_residue_algebraMap_fixedField_inertiaSubgroupIn_eq
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem ValuationSubring.exists_residue_algebraMap_fixedField_inertiaSubgroupIn_eq
     (A : ValuationSubring (AlgebraicClosure ℚ)) {q : ℕ} [Fact q.Prime] (hA : A.LiesOverPrime q)
@@ -256,11 +251,8 @@ theorem ValuationSubring.exists_residue_algebraMap_fixedField_inertiaSubgroupIn_
       (IsLocalRing.residue ↥A)
           ⟨algebraMap ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)
               (y : ↥(IntermediateField.fixedField (A.inertiaSubgroupIn ℚ))), y.2⟩ = x := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_residue_algebraMap_fixedField_inertiaSubgroupIn_eq.solution
-end
-section
 namespace FermatProofs.S_ValuationSubring_exists_mem_fixedField_inertiaSubgroupIn_sub_mem_nonunits
 
-set_option autoImplicit false
 
 namespace ResidueSurj
 
@@ -343,10 +335,7 @@ theorem solution
     exact hy.symm
 end S_ValuationSubring_exists_mem_fixedField_inertiaSubgroupIn_sub_mem_nonunits
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem ValuationSubring.exists_mem_fixedField_inertiaSubgroupIn_sub_mem_nonunits
     (F : Type) [Field F] [NumberField F] [Algebra F (AlgebraicClosure ℚ)]
@@ -354,4 +343,3 @@ theorem ValuationSubring.exists_mem_fixedField_inertiaSubgroupIn_sub_mem_nonunit
     (a : AlgebraicClosure ℚ) (ha : a ∈ P) :
     ∃ c : AlgebraicClosure ℚ, c ∈ IntermediateField.fixedField (P.inertiaSubgroupIn F) ∧ c ∈ P ∧
       ∃ h : a - c ∈ P, (⟨a - c, h⟩ : ↥P) ∈ IsLocalRing.maximalIdeal ↥P := by p2m_exact_reverting @_root_.FermatProofs.S_ValuationSubring_exists_mem_fixedField_inertiaSubgroupIn_sub_mem_nonunits.solution
-end

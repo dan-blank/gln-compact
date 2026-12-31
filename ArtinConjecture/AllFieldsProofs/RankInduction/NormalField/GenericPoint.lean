@@ -1,9 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.NormalField.Block
 import ArtinConjecture.AllFieldsProofs.RankInduction.NormalField.TorsionFree
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 
 namespace ArtinAllFieldsProofs.DualNumberNormalField
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing

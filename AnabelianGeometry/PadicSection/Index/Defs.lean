@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.Index.LocalDefs
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.DivisorClasses.Defs
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.BorderedMatri
 import Functoriality.SmallRank.PadicGroups.Characters.SupercuspidalCoefficients
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists
 set_option autoImplicit false
-set_option linter.all false
 open MeasureTheory Matrix Filter
 open scoped Topology
 noncomputable section

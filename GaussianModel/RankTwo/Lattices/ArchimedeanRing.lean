@@ -32,7 +32,6 @@ instance instIsAddHaarMeasureVolume : (volume : Measure (ArchOf F)).IsAddHaarMea
 instance : FunLike (ArchOf F) (InfinitePlace F) ℂ := ⟨Subtype.val, Subtype.val_injective⟩
 
 variable (x y : ArchOf F) (v : InfinitePlace F)
-set_option linter.unusedSectionVars false
 
 def of (f : InfinitePlace F → ℂ) (h : ∀ v, v.IsReal → (f v).im = 0) : ArchOf F := ⟨f, h⟩
 @[simp] theorem of_apply (f h) : of f h v = f v := rfl

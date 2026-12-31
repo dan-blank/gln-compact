@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.Frobenius
 import AnabelianGeometry.ReciprocityLaw.LocalToGlobal
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 open NumberField Filter Matrix Polynomial

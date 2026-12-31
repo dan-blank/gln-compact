@@ -13,8 +13,6 @@ section
 open NumberField IsDedekindDomain
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 1000000
 noncomputable section
 namespace LocalHarmonicAnalysis
@@ -145,8 +143,6 @@ section
 open NumberField IsDedekindDomain
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer
@@ -186,8 +182,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
@@ -323,8 +317,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 2000000
 noncomputable section
 namespace LocalHarmonicAnalysis.IntertwinerWhittakerLemmas

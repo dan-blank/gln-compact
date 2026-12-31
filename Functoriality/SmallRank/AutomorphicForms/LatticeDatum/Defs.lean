@@ -5,8 +5,6 @@ open NumberField MeasureTheory Matrix
 open AutomorphicRepresentationsGL (GA RP CP FiniteAdeles₄ rationalToAdelicGL₄ scA aI coE)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula LocalHarmonicAnalysis UnitaryBaseChange UnitaryBaseChange.MatrixLatticeDatum
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {n : ℕ}

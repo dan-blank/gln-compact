@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.HeightBound.AdmissibleAlgebraStatements
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.G
 open Matrix Complex Filter Topology Metric

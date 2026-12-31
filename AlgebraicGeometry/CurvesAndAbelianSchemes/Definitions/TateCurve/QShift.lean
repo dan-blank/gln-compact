@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.WeierstrassDefectCoefficients
 
-set_option autoImplicit false
 
 open scoped NNReal
 open IsUltrametricDist Filter
@@ -469,7 +468,6 @@ namespace TateCurve
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
-section Uniqueness
 
 set_option maxHeartbeats 1000000 in
 
@@ -620,9 +618,7 @@ lemma coeff_eq_of_forall_tsum_eq {a b : ℕ → K} {q₀ : K} (hq₀0 : q₀ ≠
   intro N
   exact sub_eq_zero.mp (hall N N le_rfl)
 
-end Uniqueness
 
-section Reindex
 
 def shiftPair : ℕ × ℕ → ℕ × ℕ := fun p => (p.1 + p.2, p.2)
 
@@ -651,7 +647,6 @@ lemma tsum_prod_eq_tsum_sum_antidiagonal {f : ℕ × ℕ → K} (hf : Summable f
   rw [tsum_fintype, ← Finset.sum_coe_sort (Finset.HasAntidiagonal.antidiagonal M) f]
   exact Finset.sum_congr rfl fun c _ => rfl
 
-end Reindex
 
 section Families
 

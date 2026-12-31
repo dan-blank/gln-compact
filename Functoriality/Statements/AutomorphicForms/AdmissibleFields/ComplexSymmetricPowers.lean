@@ -6,7 +6,6 @@ import Functoriality.SmallRank.Statements.Functoriality.ArtinAutomorphy
 section
 open NumberField
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField
@@ -77,7 +76,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AdmissibleField

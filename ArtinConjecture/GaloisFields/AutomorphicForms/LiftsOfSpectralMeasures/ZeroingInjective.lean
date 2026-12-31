@@ -1,9 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.LiftsOfSpectralMeasures.MeasureTransport
 import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.UnitarySumParameters
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField Filter Topology Complex MeasureTheory
 open scoped Classical
 noncomputable section

@@ -141,7 +141,6 @@ end
 section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsLocalRing
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EllipticTateModule.GoodReductionValuationRing
 section

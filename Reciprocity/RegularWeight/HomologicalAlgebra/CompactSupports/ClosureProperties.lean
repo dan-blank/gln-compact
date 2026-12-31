@@ -10,7 +10,6 @@ section
 open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsBox)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace CompactCoboundaryClosure
@@ -180,7 +179,6 @@ section
 open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsBox)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace ModuleOrientationFunctional
@@ -323,8 +321,6 @@ end ModuleOrientationFunctional
 end IntegralDuality
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ConeContraction
 variable {D D' Λ N : Type} [CommRing Λ] [AddCommGroup N] [Module Λ N]
@@ -451,10 +447,8 @@ theorem hom (u v : D' → D) (n : ℕ) (g : (Fin (n + 1) → D) → N) :
     abel
 end IntegralDuality.ConeContraction
 end
-end
 section
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.RelativeExactnessAlgebra
 open IntegralDuality.Top IntegralDuality.ConeContraction
@@ -546,7 +540,6 @@ section
 open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsSec IsInvariantOpen)
 open ArithmeticGroupCohomology.CoboundaryZigzag (cobd cobd_cobd cobd_sub cobd_cons cobd_low)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.DoubleComplexZigzag
 open IntegralDuality.Top
@@ -721,8 +714,6 @@ theorem exact_negligible_of_exact_vanishing {s : S × D → Γ} (hs : IsSec Γ s
 end IntegralDuality.DoubleComplexZigzag
 end
 end
-section
-set_option linter.unusedSectionVars false
 namespace IntegralDuality.Top
 
 theorem eqv : Eqv := by
@@ -730,12 +721,10 @@ theorem eqv : Eqv := by
   exact IntegralDuality.DoubleComplexZigzag.exact_negligible_of_exact_vanishing hs hU hE
 
 end IntegralDuality.Top
-end
 section
 open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ IsBox)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace HomeomorphPullback
@@ -867,7 +856,6 @@ open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ Cpc sat IsSec)
 open ArithmeticGroupCohomology.QuotientChainShortExact (clAt clOf clAt_sub clAt_fin clAt_ev clOf_fin clOf_of)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.AveragingCompactCochains
 open IntegralDuality.Top
@@ -999,7 +987,6 @@ open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ Cpc sat IsSec)
 open ArithmeticGroupCohomology.QuotientChainShortExact (clAt clOf clAt_sub clAt_fin clAt_ev clOf_fin clOf_of cpc_preimage_inv_smul clOf_union)
 open ArithmeticGroupCohomology.DiagonalVanishingSplitting (compactSupportSet_union₂ compactSupportSet_empty₂)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.AveragingCompactCochains
 open IntegralDuality.Top
@@ -1163,7 +1150,6 @@ open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ Cpc sat IsSec)
 open ArithmeticGroupCohomology.QuotientChainShortExact (clAt clOf clAt_fin clAt_ev clOf_fin clOf_of clAt_ne cpc_setOf_exists_smul_mem)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.AveragingCompactCochains
 open IntegralDuality.Top
@@ -1258,7 +1244,6 @@ open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ Cpc sat IsSec)
 open ArithmeticGroupCohomology.QuotientChainShortExact (clAt clOf clAt_ev)
 open ArithmeticGroupCohomology.DiagonalVanishingSplitting (compactSupportSet_empty₂)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.AveragingCompactCochains
 open IntegralDuality.Top
@@ -1411,7 +1396,6 @@ open Topology Filter
 open ArithmeticGroupCohomology.Top (AlexanderSpanierCochain₂ Cpc sat IsSec)
 open ArithmeticGroupCohomology.QuotientChainShortExact (clOf clOf_fin)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.AveragingCompactCochains
 open IntegralDuality.Top
@@ -1560,7 +1544,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.Top
 open IntegralDuality.AveragingCompactCochains
@@ -1579,7 +1562,6 @@ end
 section
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactCochainsAcyclic
 open IntegralDuality.Top
@@ -1638,7 +1620,6 @@ end IntegralDuality.CompactCochainsAcyclic
 
 open Topology Filter CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactCochainsAcyclic
 open IntegralDuality.Top

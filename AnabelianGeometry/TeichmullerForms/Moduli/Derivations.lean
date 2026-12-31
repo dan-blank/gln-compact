@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.SeriesBasic
 import AnabelianGeometry.TeichmullerForms.Moduli.Slice
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

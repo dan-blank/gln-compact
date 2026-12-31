@@ -59,7 +59,6 @@ theorem exists_isHom_trace_eq_prime_pow_mul_atEveryPrime {k : ℕ} {M : Subgroup
     rw [← this]
     simp only [map_mul, map_inv, hte]
 
-section
 
 variable (p) in
 def ConjugationPreservesIntersectionFormOfFixedPair : Prop :=
@@ -115,7 +114,6 @@ theorem existsConjugationFixedPairWithNonzeroIntersectionForm_holds : ExistsConj
   simp only [SecondMomentModules.om, map_sum, map_sub, map_mul, map_zero]
   exact x
 
-end
 
 variable (p) in
 theorem traceFromLevel_of_openSubgroupsAreSurfaceGroups_atEveryPrime (hsurfaceSubgroups : OpenSubgroupSurfaceQuotientAtEveryPrime p) : TransferPropertiesAtEveryPrime p := by

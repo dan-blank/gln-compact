@@ -1,9 +1,6 @@
 import Mathlib
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]
@@ -291,9 +288,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace LocallySymmetricDeRham.CommutingSl2Cochains
 variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℂ V]

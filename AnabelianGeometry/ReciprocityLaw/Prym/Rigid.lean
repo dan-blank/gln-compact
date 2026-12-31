@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.RigidComparison
 import AnabelianGeometry.ReciprocityLaw.Prym.RigidEigenspaces
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Part05.Lemmas.Part01
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym

@@ -10,7 +10,6 @@ import Functoriality.SmallRank.GaloisRepresentations.HilbertModularForms.Contrag
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.SupercuspidalGlobalisation
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.DeligneGammaFactor
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.LocalBrauerTheorem
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 section

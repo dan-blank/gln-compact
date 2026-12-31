@@ -2,7 +2,6 @@ import Results.Clauses.NumberFields.HasseWeilTransport.Statement
 import Results.Clauses.GaloisRepresentations.LGroup.Statement
 import Results.AllFields.Lifts.Instances
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

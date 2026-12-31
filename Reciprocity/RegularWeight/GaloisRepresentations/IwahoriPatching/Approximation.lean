@@ -189,7 +189,6 @@ theorem uni_main (hA : FramedDeformation.IwahoriSelfPatching.T.Alg) : FramedDefo
 end FramedDeformation.ZApD
 end
 end
-section
 
 namespace FramedDeformation.ZAsSt2
 
@@ -199,7 +198,6 @@ theorem uni_holds (hA : FramedDeformation.IwahoriSelfPatching.T.Alg) : FramedDef
 
 end FramedDeformation.ZAsSt2
 
-end
 section
 
 open scoped Matrix Classical Pointwise
@@ -209,7 +207,6 @@ open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
-set_option linter.unusedVariables false
 namespace FramedDeformation.LocalBoundStatements
 open FramedDeformation.IwahoriSelfPatching FramedDeformation.ZAsSt2
 
@@ -342,7 +339,6 @@ open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
-set_option linter.unusedVariables false
 namespace FramedDeformation.IwahoriLocalBound
 open FramedDeformation.IwahoriSelfPatching FramedDeformation.ZAsSt2 FramedDeformation.LocalBoundStatements Polynomial
 
@@ -441,7 +437,6 @@ open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AutomorphicRepresentationsGL (Cusp)
 
 noncomputable section
-set_option linter.unusedVariables false
 namespace FramedDeformation.InfinitePlaceCount
 open FramedDeformation.IwahoriSelfPatching FramedDeformation.ZAsSt2 FramedDeformation.LocalBoundStatements
 

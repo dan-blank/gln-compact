@@ -3,8 +3,6 @@ import AbelianVarieties.IsogenyEstimate.Defs
 import ZilberPink.ModularCurves.LocalBranches.Statements
 import ZilberPink.Modular.Statement
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ZilberPinkModular.S
 

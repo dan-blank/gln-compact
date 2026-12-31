@@ -6,8 +6,6 @@ import Functoriality.SmallRank.ModuliSpaces.PELModuli.KottwitzConditionClopen
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.Statements
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.GoodReduction
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.ObjectBaseChange
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -58,7 +56,6 @@ end SG
 
 end
 end
-section
 namespace SG
 open _root_.UnitaryShimuraModels
 export _root_.UnitaryShimuraModels (lieD_holds)
@@ -68,7 +65,6 @@ theorem admissible_clopen_of_marking₂ (hWD : Adm.MarkingWellDefined) (hSp : Ad
 
 end SG
 
-end
 section
 set_option backward.isDefEq.respectTransparency.types false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -196,9 +192,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -265,9 +258,6 @@ end
 end
 end MiddleDegreeVanishing
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing
 section
@@ -352,5 +342,4 @@ end SG.Adm
 end
 end
 end MiddleDegreeVanishing
-end
 end

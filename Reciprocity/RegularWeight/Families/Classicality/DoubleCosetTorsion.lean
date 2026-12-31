@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Families.Classicality.PoincareStatements
 import Reciprocity.RegularWeight.Families.Distributions.WeightedDivisibility
 import Reciprocity.RegularWeight.Families.DeRhamComplex.ExteriorDerivative
 import Reciprocity.RegularWeight.Families.DistributionModules.DoubleCosetContraction
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -16,8 +15,6 @@ theorem torsDc : DoubleCosetReachable := by
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.BasisFormCoefficients
@@ -85,8 +82,6 @@ end
 
 end PhiModuleTheory.O.BasisFormCoefficients
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.BasisFormCoefficients
@@ -132,8 +127,6 @@ end
 
 end PhiModuleTheory.O.BasisFormCoefficients
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.BasisFormCoefficients
@@ -201,8 +194,6 @@ end
 
 end PhiModuleTheory.O.BasisFormCoefficients
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.BasisFormCoefficients
@@ -269,8 +260,6 @@ end
 
 end PhiModuleTheory.O.BasisFormCoefficients
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -341,8 +330,6 @@ end
 end DeRhamCokernelTorsion
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.BasisFormCoefficients
@@ -404,8 +391,6 @@ end
 
 end PhiModuleTheory.O.BasisFormCoefficients
 end
-end
-section
 
 namespace PhiModuleTheory.O
 
@@ -416,4 +401,3 @@ theorem deRham_hom : DeRhamDifferentialEquivariant := by
     fun δ j' l => BasisFormCoefficients.pair_dMat L s S ϖ R ch k δ.1 j' l⟩
 
 end PhiModuleTheory.O
-end

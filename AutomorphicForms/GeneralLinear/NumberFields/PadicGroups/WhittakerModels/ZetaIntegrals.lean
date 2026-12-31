@@ -15,7 +15,6 @@ open GeneralLinearForms.Pairs
 
 variable {K : Type} [Field K] [NumberField K] [AdeleTopologyProperties K] {v : Pl K} {L : Place v} {n m : ℕ} {A B : GLv v m → ℂ} {a b : GLv v m → ℝ} {s : ℂ} {σ : ℝ} {t : kv v}
 namespace Zeta
-set_option linter.unusedSectionVars false
 
 theorem continuous_of_smooth_mod_unipotent (h : SmN v A) : Continuous A := let ⟨_, t0, ht⟩ := h.2; (isLocallyConstant_of_smoothOfLevel t0 ht).continuous
 theorem continuous_power (n : ℕ) (h : Continuous A) (s : ℂ) : Continuous (power n A s) := h.mul (((continuous_ofReal.comp (Units.continuous_val.matrix_det.norm.log fun g =>

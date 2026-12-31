@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.ChainMapCompression
 import ArtinConjecture.AllFieldsProofs.EveryField.ThinOperatorCompression.NullOperatorHomotopy
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ThinOperatorCompressionProduct.ThinHeckeCommutation
 open CategoryTheory ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂

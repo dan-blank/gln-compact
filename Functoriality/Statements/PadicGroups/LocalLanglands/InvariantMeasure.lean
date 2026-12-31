@@ -5,8 +5,6 @@ import Functoriality.Statements.PadicGroups.LocalLanglands.InvariantMeasureUniqu
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists
 open NumberField IsDedekindDomain Matrix MeasureTheory Set Function LocalCorrespondence LocalCorrespondence.LF
 open scoped NNReal ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCorrespondence
 namespace IwasawaInvariantMeasure

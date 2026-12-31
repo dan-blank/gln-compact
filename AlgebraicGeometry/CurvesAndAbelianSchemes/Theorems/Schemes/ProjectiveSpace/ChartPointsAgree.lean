@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq
 
-set_option autoImplicit false
 
 universe u
 
@@ -138,7 +136,6 @@ end lift
 
 end ProjPointEq
 
-set_option linter.unusedVariables false in
 theorem solution
     (R : Type u) [CommRing R] (n : ℕ) (B : Type u) [CommRing B] [Algebra R B]
     (a : Fin (n + 1) → B) (i j : Fin (n + 1)) (hi : IsUnit (a i)) (hj : IsUnit (a j))
@@ -157,10 +154,8 @@ theorem solution
   ProjPointEq.main R n a i j hj ψi hψi ψj hψj
 end S_AlgebraicGeometry_ProjSpace_specMap_comp_awayInclusion_eq_of_forall_apply_ratio_mul_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -293,7 +293,6 @@ section
 open scoped Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 open WeilDeligneTheory (Pt LocalInertiaGroup)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.EllipticConductor.NumberFieldRamificationGroups.RamificationGroupTransport
 section

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.LocalAtP.ParallelSolutions.Basic
 import ArtinConjecture.AllFields.EveryField.MainConjecture.MeasureSystem
 import ArtinConjecture.AllFieldsProofs.EveryField.TwistDerivativesAtP.IntegralPushforward
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.KuranishiAtP
 open ArtinAllFields.EF.LocalAtP ArtinAllFields.EF ArtinAllFields ArtinSoluble ArtinSoluble.CA ArtinAllFields.Gal Filter IsLocalRing

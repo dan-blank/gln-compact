@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.OperationsStatement
 import Reciprocity.RegularWeight.RepresentationTheory.InvariantForms.TruncatedExponential
 
-set_option autoImplicit false
 
 open Matrix Kronecker Polynomial TensorProduct
 

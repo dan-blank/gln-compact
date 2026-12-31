@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.PadicGroups.ParahoricTypes.LocalFieldParahorics
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.IdempotentFactorisation
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.AbstractDatum
-section
 
 noncomputable section
 namespace FramedDeformation.RestrictPowEigenvectorSpan
@@ -54,7 +53,6 @@ theorem span_of_gen {K V σ : Type} [Field K] [IsAlgClosed K] [AddCommGroup V] [
   | add x y _ _ hx hy => simpa using add_mem hx hy
 
 end FramedDeformation.RestrictPowEigenvectorSpan
-end
 end
 section
 
@@ -791,7 +789,6 @@ end
 end FramedDeformation.CoinductionEquivalence
 end
 end
-section
 
 noncomputable section
 namespace FramedDeformation.IdealSmulMembership
@@ -891,8 +888,6 @@ theorem mem_iff (hΦi : Function.Injective Φ) (hΦs : ∀ x ∈ span A (Set.ran
 end core
 end FramedDeformation.IdealSmulMembership
 end
-end
-section
 
 noncomputable section
 namespace FramedDeformation.AnnihilatorQuotientEquiv
@@ -1026,7 +1021,6 @@ theorem h0_equiv (hb : LinearIndependent O b)
   exact ⟨e1.trans ((Equiv.piCongrRight fun _ => g.toEquiv.symm).trans e0.symm)⟩
 
 end FramedDeformation.AnnihilatorQuotientEquiv
-end
 end
 section
 

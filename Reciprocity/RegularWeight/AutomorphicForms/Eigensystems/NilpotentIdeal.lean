@@ -1,8 +1,6 @@
 import Reciprocity.RegularWeight.AutomorphicForms.CharacteristicZeroLift.Substatements
 import Reciprocity.RegularWeight.AutomorphicForms.Eigensystems.FunctionComparison
 import Reciprocity.RegularWeight.AutomorphicForms.Eigensystems.Eigenvectors
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CommutingOperatorsNilpotent
@@ -59,11 +57,9 @@ end lift
 end CommutingOperatorsNilpotent
 end AutomorphicCohomology
 end
-end
 section
 open MvPolynomial
 open AutomorphyLiftingStatement (Ol Ql)
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DenominatorDescent
@@ -157,15 +153,12 @@ end DenominatorDescent
 end AutomorphicCohomology
 end
 end
-section
 namespace AutomorphicCohomology
 
 theorem jointEigencharacterNilpotence_holds : AutomorphicCohomology.CommutingOperatorsNilpotent.JointEigencharacterNilpotence := AutomorphicCohomology.QuotientActionNilpotent.prod_pointIdeal_pow_le_ker
 
 end AutomorphicCohomology
 
-end
-section
 namespace AutomorphicCohomology
 
 theorem CommutingOperatorsNilpotent.pointIdealChineseRemainder_holds : CommutingOperatorsNilpotent.PointIdealChineseRemainder := by
@@ -174,4 +167,3 @@ theorem CommutingOperatorsNilpotent.pointIdealChineseRemainder_holds : Commuting
 
 end AutomorphicCohomology
 
-end

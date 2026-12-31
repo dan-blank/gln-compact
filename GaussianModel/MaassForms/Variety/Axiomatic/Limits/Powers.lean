@@ -5,7 +5,6 @@ namespace Maass.Varieties.Printed.Limits
 open GaussianFoundations Filter Topology
 open Fintype (card)
 noncomputable section
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 open Volume NefSum

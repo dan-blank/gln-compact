@@ -5,7 +5,6 @@ import ZilberPink.Siegel.WeaklySpecial.RealSpan
 import ZilberPink.Siegel.WeaklySpecial.TangentSlice
 import ZilberPink.Siegel.WeaklySpecial.DomainsThroughPoint
 import ZilberPink.Siegel.WeaklySpecial.SpecialDomains
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink

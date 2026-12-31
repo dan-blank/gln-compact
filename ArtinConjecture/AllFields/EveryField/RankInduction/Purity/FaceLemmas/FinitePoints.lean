@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.FaceDefs
 import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.ModuleAnnihilators.FibreAnnihilator
 import ArtinConjecture.AllFields.EveryField.RankInduction.ThetaRules
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.RankInduction₂.Purity₃.FaceLemmas.MeasureRelations
 open CategoryTheory IsLocalRing Gal Polynomial

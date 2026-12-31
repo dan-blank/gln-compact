@@ -2,7 +2,6 @@ import Results.Clauses.AbelianVarieties.Statements.SubgroupSteps
 import Results.Clauses.AbelianVarieties.GroupSchemes.GroupLaws
 import Results.Clauses.AbelianVarieties.WeilPairing.Lemmas
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AbelianCuspForms

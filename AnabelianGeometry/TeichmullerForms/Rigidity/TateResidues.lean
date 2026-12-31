@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Rigidity.FiniteRankTrace
 import AnabelianGeometry.TeichmullerForms.Rigidity.PrincipalParts
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity.Tate

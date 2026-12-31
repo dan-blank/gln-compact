@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Steps
 
-set_option autoImplicit false
 
 open scoped MatrixGroups Topology UpperHalfPlane
 open Filter

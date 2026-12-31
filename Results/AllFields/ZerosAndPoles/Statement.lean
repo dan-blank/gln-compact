@@ -3,7 +3,6 @@ import Results.Clauses.LFunctions.Growth.Statement
 import Results.Clauses.AutomorphicForms.Functoriality.Statement
 import Results.Clauses.AutomorphicForms.JointSatoTate.Defs
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical

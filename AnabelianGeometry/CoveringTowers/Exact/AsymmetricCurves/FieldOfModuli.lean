@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Example.Hilbert
 import AnabelianGeometry.CoveringTowers.Example.Hyperelliptic
 
-set_option autoImplicit false
 
 noncomputable section
 

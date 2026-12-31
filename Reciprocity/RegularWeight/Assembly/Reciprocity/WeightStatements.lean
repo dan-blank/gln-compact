@@ -215,7 +215,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.PatchingBase.LevelsAndOpe
 import Reciprocity.RegularWeight.Families.InitialPoint.Main
 import Reciprocity.RegularWeight.HeckeAlgebras.KernelOperators.GenericityElement
 import Reciprocity.RegularWeight.HeckeAlgebras.KernelOperators.LevelComparison
-section
 
 namespace Classicality.End
 set_option maxHeartbeats 4000000 in
@@ -378,13 +377,10 @@ theorem plainA2 : ChangeOfWeight.T.PlainA2 := allEnd.2.2.2.2.2.1
 theorem concEx : ReciprocityAssembly.A.ConcretePatchedFunctorExists := allEnd.2.2.2.2.2.2.1
 theorem resEx : Classicality.T.ResEx := Classicality.resEx_of @Classicality.SiegelCochainTowers.resFld
 end Classicality.End
-end
-section
 namespace ReciprocityAssembly
 theorem a2all : Classicality.T.LimitPointConclusion ∧ ChangeOfWeight.T.PlainA2 ∧ ReciprocityAssembly.A.FrPre ∧ ReciprocityAssembly.A.ConcretePatchedFunctorExists ∧ ReciprocityAssembly.A.PatchedGaloisPointExistence :=
   ⟨@Classicality.End.a2End, @Classicality.End.plainA2, NormFunctor.C.frPreM Classicality.thetaV_holds Classicality.End.resEx, @Classicality.End.concEx, @ReciprocityAssembly.A.gInEx_holds⟩
 end ReciprocityAssembly
-end
 section
 
 open scoped Classical
@@ -437,8 +433,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ChangeOfWeight.WeightDescent₂.GramDeterminantBound
 
@@ -655,7 +649,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight
 
-set_option linter.unusedVariables false
 noncomputable section
 
 namespace UnitaryCusps.PatchedPowerSeriesAlgebra
@@ -798,7 +791,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight
 
-set_option linter.unusedVariables false
 noncomputable section
 
 namespace UnitaryCusps.PatchedPowerSeriesAlgebra
@@ -939,7 +931,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.InducedPrimeMaximal
 
@@ -995,7 +986,6 @@ theorem alpha_ne {lam : Em → Fin m → ℤ} {α : Pd.V → Fin m → PadicHodg
   exact Finset.prod_eq_zero (Finset.mem_univ l) (by simp [h0])
 end gen
 
-section ys
 theorem em_surj {l : ℕ} [Fact l.Prime] {E : Cf l} {O' : Subring E} {LB : ChangeOfWeight.LocalDataAtP O'} {LA : Classicality.LocalDataAtPrime l (OE E) E}
     {Dc : PhiModuleTheory.D.LocalDataDictionary O' LB LA} {R : Type} [CommRing R] {Pd : ChangeOfWeight.PlacesOverPData l LB.m R LB.Emb LB.IwahoriDoubleCoset₃} (C : ChangeOfWeight.PlaceComparison Dc Pd)
     (e : LB.Emb) : ∃ v δ, Pd.em v δ = e := by
@@ -1007,7 +997,6 @@ theorem max_of_ind {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {P : Ideal Zb} (
   obtain ⟨P', hP', -, hj⟩ := TotallyRealModularity.GoodModelTransport.ind_ex j
   have : P = P' := Ideal.ext fun z => (h z).trans (hj z).symm
   exact this ▸ hP'
-end ys
 
 open ChangeOfWeight.WeightChangeSteps in
 theorem _root_.ChangeOfWeight.WeightChangeSteps.ringsOf_of (hI : ∀ (p : ℕ) [Fact p.Prime], ChangeOfWeight.T.IdentP p) : ChangeOfWeight.WeightChangeSteps.T.RingsOf := by
@@ -1083,7 +1072,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace HeckeOperatorMonomial
@@ -1193,7 +1181,6 @@ open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ s
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings
 open AdelicSymplecticBasics (Fv)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.CompletionEmbeddingUniqueness
 
@@ -1259,12 +1246,10 @@ theorem tauGal_of (hP : ChangeOfWeight.T.PlaceLocalFieldTheory) : TauGal := by
 end ChangeOfWeight.WeightChangeSteps.T
 end
 end
-section
 
 namespace ChangeOfWeight
 theorem localExistence_holds : T.LocEx := locExOf PhiModuleTheory.O.clEnd
 end ChangeOfWeight
-end
 section
 
 open scoped Classical
@@ -1273,7 +1258,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.FiniteSurjectivity
 open ChangeOfWeight
@@ -1412,7 +1396,6 @@ theorem ReciprocityAssembly.stepHeckeSurjectivity_of (h1 : ChangeOfWeight.T.Heck
 
 end
 end
-section
 
 namespace ChangeOfWeight.SpanOfAllGenerators
 
@@ -1461,7 +1444,6 @@ theorem ChangeOfWeight.surjectivity_holds : ChangeOfWeight.T.GeneratorSequencesS
     refine ⟨s1, c0 + c0, fun g => ?_⟩
     obtain ⟨coef, hc⟩ := hs1 g
     exact ⟨coef, fun i j x => by rw [hpp]; exact hc i j x⟩
-end
 section
 
 open scoped Classical
@@ -1579,7 +1561,6 @@ theorem ChangeOfWeight.WeightDescent₂.smallExHolds : ChangeOfWeight.WeightDesc
 
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight.FinitenessOverCompleteLocal
@@ -1646,8 +1627,6 @@ end
 
 end ChangeOfWeight.FinitenessOverCompleteLocal
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.WeightDescent₂
@@ -1657,7 +1636,6 @@ theorem finOfHolds : ChangeOfWeight.WeightDescent₂.T.FinOf := fun I _ b _ _ hS
 
 end ChangeOfWeight.WeightDescent₂
 end
-end
 section
 
 open scoped Classical Matrix
@@ -1666,7 +1644,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDescent₂
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.TopCoefficientEquality
 open Polynomial
@@ -1756,7 +1733,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDescent₂
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly
 
@@ -1778,7 +1754,6 @@ end ReciprocityAssembly
 
 end
 end
-section
 namespace ReciprocityAssembly
 open ChangeOfWeight
 theorem galoisInputAtGenericPoint_holds : WeightDescent₂.T.GaloisInputAtGenericPointHolds :=
@@ -1805,4 +1780,3 @@ theorem endOfB : T.EndOfB :=
 theorem weight : T.LiftingWithWeightChange :=
   changeOfWeight_of_weightChangeLevel galM_false ⟨a2all.2.2.1, readyEx, ringEx, stepEx, galois_data_of_base, locInY, seedOfB, endOfB⟩
 end ReciprocityAssembly
-end

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.Statement
 import Functoriality.SmallRank.AutomorphicForms.UnitaryDefinitions.AscentDescent
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Defs
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)

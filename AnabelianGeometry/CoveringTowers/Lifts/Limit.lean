@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Lifts.Defs
 import AnabelianGeometry.CoveringTowers.Profinite.Cover
 import AnabelianGeometry.CoveringTowers.Profinite.InverseLimit
 
-set_option autoImplicit false
 
 noncomputable section
 

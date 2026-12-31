@@ -2,7 +2,6 @@ import Results.Clauses.EtaleCohomology.SmoothProper.LFunctionSteps
 import Results.Clauses.LFunctions.Varieties.Main
 import Results.Clauses.LFunctions.DualFunctionalEquation.Main
 
-set_option autoImplicit false
 
 noncomputable section
 

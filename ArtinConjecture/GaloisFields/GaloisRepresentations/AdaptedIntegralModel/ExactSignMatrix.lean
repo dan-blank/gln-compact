@@ -4,13 +4,11 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.AdaptedIntegralModel.E
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.StableLattice
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.ThorneLifting
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open scoped Matrix Topology Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Lift
 noncomputable section
 namespace ArtinGaloisProofs.SchurConjugationElimination
-section stage
 
 theorem fd_kF {δ s : Qb} {F : Fld} (ok : Ok δ s F) : FiniteDimensional ℚ (kF δ F) := by
   haveI := ok.tr.1
@@ -208,5 +206,4 @@ theorem stage3 {p : ℕ} [Fact p.Prime] (hp7 : 7 ≤ p) {δ s : Qb} {F : Fld} (o
     rw [e]
     exact IsNearIdentity.conj hPmI hQmI hPQ (((IsNearIdentity.diag_conj hε hZ3'N).mul (hYD g hg hg')).mul hZ3)
   · rw [hZv, hZD, hPDQ]
-end stage
 end ArtinGaloisProofs.SchurConjugationElimination

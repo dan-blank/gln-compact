@@ -7,7 +7,6 @@ import Functoriality.Statements.ArchimedeanParameters.Restriction
 import Functoriality.SmallRank.LocalFields.WeilGroup.NilpotentExpLog
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.UnipotentMatrices
 
-set_option autoImplicit false
 
 open NumberField Filter Topology
 

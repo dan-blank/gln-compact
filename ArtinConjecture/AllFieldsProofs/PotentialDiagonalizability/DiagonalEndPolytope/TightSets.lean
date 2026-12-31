@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.Unbroken.Defs
 import Reciprocity.RegularWeight.PadicHodgeTheory.Polytope.UnitMoves
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiagonalChainTightSets
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

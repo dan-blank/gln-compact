@@ -457,7 +457,6 @@ theorem Mo_isDomain : IsDomain (AmaxRing p) := by
   have := PhiModuleAlgebra.M_dom (p := p)
   exact (eM p).toMulEquiv.isDomain
 theorem mu_ne : algebraMap (Ainf p) (AmaxRing p) (mu1 p) ≠ 0 := fun h => m1_ne (p := p) (by rw [← eM_mu, h, map_zero])
-section
 theorem Mo_torsionFree : letI := (padicIntToAmax p).toAlgebra; ∀ y : AmaxRing p, (p : ℤ_[p]) • y = 0 → y = 0 := by
   letI := (padicIntToAmax p).toAlgebra
   intro y h
@@ -472,7 +471,6 @@ theorem Mo_adicComplete : letI := (padicIntToAmax p).toAlgebra; IsAdicComplete (
   rw [← IsAdicComplete.map_algebraMap_iff (S := AmaxRing p), Ideal.map_span, Set.image_singleton, map_natCast,
     ← IsAdicComplete.congr_ringEquiv _ (eM p), Ideal.map_span, Set.image_singleton, map_natCast]
   exact PadicHodge.isAdicComplete_MA_span_p
-end
 def σZ (g : Γ p) : letI := (padicIntToAmax p).toAlgebra; AmaxRing p →ₐ[ℤ_[p]] AmaxRing p :=
   letI := (padicIntToAmax p).toAlgebra; { σM g with commutes' := σM_z g }
 theorem σZ_apply (g : Γ p) (x : AmaxRing p) : σZ g x = σM g x := rfl

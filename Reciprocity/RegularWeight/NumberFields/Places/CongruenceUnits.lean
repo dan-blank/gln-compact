@@ -13,7 +13,6 @@ open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅ prodGL localComponentGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace PhiModuleTheory
 namespace DeepUnitScalarComparison
@@ -685,7 +684,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace PhiModuleTheory.WeightedKernelStatements

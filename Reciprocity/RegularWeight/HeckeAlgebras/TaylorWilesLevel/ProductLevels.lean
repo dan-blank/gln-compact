@@ -10,8 +10,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.LocalSphericalOperators
@@ -87,8 +85,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.TrivialLevelPlacesOver
@@ -192,8 +188,6 @@ section
 
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.StableSubspaceSemisimple
@@ -287,8 +281,6 @@ section
 
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.BlockSumSubspaces
@@ -391,8 +383,6 @@ section
 
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.DirectSumSemisimple
@@ -490,8 +480,6 @@ open CharactersWithLocalConditions Polynomial NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.BadPlacesFrobenius
@@ -558,8 +546,6 @@ open CharactersWithLocalConditions Polynomial NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section
@@ -624,8 +610,6 @@ open CharactersWithLocalConditions Polynomial NumberField
 open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 noncomputable section
@@ -715,8 +699,6 @@ open AutomorphyLiftingStatement hiding Pl
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace NormFunctor.EigensystemConclusion
@@ -793,7 +775,6 @@ theorem endG_of : NormFunctor.C.IrreducibleEigenclassIsCuspidal := by
 end NormFunctor.EigensystemConclusion
 end
 end
-section
 
 namespace NormFunctor.C
 
@@ -802,4 +783,3 @@ theorem seedG_holds : NormFunctor.C.EigenclassOfCuspForm := NormFunctor.TrivialL
 theorem endG_holds₂ : NormFunctor.C.IrreducibleEigenclassIsCuspidal := NormFunctor.EigensystemConclusion.endG_of
 
 end NormFunctor.C
-end

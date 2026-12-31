@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Theta.Leaves.Series
 import AnabelianGeometry.TeichmullerForms.Theta.HankelRank.Limits
 import AnabelianGeometry.TeichmullerForms.Theta.HankelRank.Density
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Theta.Leaves

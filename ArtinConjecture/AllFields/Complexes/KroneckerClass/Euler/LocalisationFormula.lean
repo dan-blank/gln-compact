@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Complexes.KroneckerClass.Euler.KuhnTriangulatio
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Euler.Index
 import ArtinConjecture.AllFields.Complexes.KroneckerClass.Basic.Action
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Pointwise
 namespace ArtinAllFields.Kron.EulerLocalisation
 open Matrix NumberField

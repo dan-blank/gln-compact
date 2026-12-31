@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.Defs
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.Valuations
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line

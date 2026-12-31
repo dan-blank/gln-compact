@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.RealExponents
 import Results.Clauses.LFunctions.DualFunctionalEquation.GeometricDual
 import Results.Clauses.AutomorphicForms.IsobaricReciprocity.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Polynomial

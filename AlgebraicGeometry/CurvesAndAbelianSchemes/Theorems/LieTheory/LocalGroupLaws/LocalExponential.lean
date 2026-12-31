@@ -1,9 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.SeveralComplexVariables.HolomorphicIsSmooth
-section
 namespace FermatProofs.S_LocalGroupLaw_exists_localExp_of_differentiableOn_of_comm_of_assoc
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open Topology Filter Metric Set
 
@@ -387,7 +384,6 @@ theorem ω'_symm (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ))
 
 end symmetry
 
-section poincare
 
 theorem seg_mem {R : ℝ} {y : E} (hy : y ∈ ball (0 : E) R) {t : ℝ} (ht : |t| ≤ 1) :
     (t : ℂ) • y ∈ ball (0 : E) R := by
@@ -594,7 +590,6 @@ theorem hasFDerivAt_lineInt {w : E → (E →L[ℂ] E)} {w' : E → (E →L[ℂ]
   rw [hI] at h
   exact h
 
-end poincare
 
 section main
 
@@ -834,10 +829,8 @@ theorem solution
   core hρ (contDiffOn_two_of_differentiableOn F hF) hzero_left hzero_right hcomm hassoc
 end S_LocalGroupLaw_exists_localExp_of_differentiableOn_of_comm_of_assoc
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open Topology
 

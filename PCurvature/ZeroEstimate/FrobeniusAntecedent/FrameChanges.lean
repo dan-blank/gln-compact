@@ -6,7 +6,6 @@ namespace PCurvatureTheory.Zero.Antecedent
 open Polynomial Matrix
 open scoped PowerSeries
 variable {R R' ι : Type*} [CommRing R] [CommRing R'] [Fintype ι] [DecidableEq ι] {D D' M M' p : ℕ}
-set_option linter.unusedSectionVars false
 
 def up : Matrix ι ι R[X] →+* Matrix ι ι R⟦X⟧ := coeToPowerSeries.ringHom.mapMatrix
 

@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Large.Envelope
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Large

@@ -667,7 +667,6 @@ end PolarisationSignProof
 end DeRhamReciprocity.MonodromyResidualImage.PolarisationMultiplierSign
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.PolarisationMultiplierSign
 
@@ -675,7 +674,6 @@ theorem polarisationMatrixSymmetric_holds : PolarisationMatrixSymmetric := Polar
 
 end DeRhamReciprocity.MonodromyResidualImage.PolarisationMultiplierSign
 
-end
 section
 
 open scoped Classical
@@ -895,7 +893,6 @@ end RootOfUnityReduction
 end DeRhamReciprocity.MonodromyResidualImage.PowerCosetSums
 end
 end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.PowerCosetSums
 
@@ -913,8 +910,6 @@ theorem cycEv_holds : CycEv := CyclotomicUnitEvaluation.cyc_ev
 
 end DeRhamReciprocity.MonodromyResidualImage.CyclotomicEmbeddingExponents
 
-end
-section
 
 namespace DeRhamReciprocity.MonodromyResidualImage.CyclotomicEmbeddingExponents
 namespace UnitEvaluationFromCyclotomic
@@ -931,4 +926,3 @@ theorem unitEval_holds : UnitEval := DeRhamReciprocity.MonodromyResidualImage.Cy
 
 end DeRhamReciprocity.MonodromyResidualImage.PowerCosetSums
 
-end

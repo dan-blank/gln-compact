@@ -312,7 +312,6 @@ theorem invariant_irreducible_extends_aux : InvariantIrreducibleExtends := by
 end TransferCuspidality.InvariantRepExtension
 end
 end
-section
 noncomputable section
 namespace TransferCuspidality
 
@@ -321,5 +320,4 @@ theorem invariant_irreducible_extends : InvariantIrreducibleExtends := Invariant
 theorem induced_representation_exists : InducedRepresentationExists := InducedRepBlockMatrices.induced_representation_exists_aux
 
 end TransferCuspidality
-end
 end

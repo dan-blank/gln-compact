@@ -10,7 +10,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.TaylorWilesLevel.CongruenceGeo
 section
 open CategoryTheory MonoidalCategory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ChainComparisonHomotopyEquiv
 open FreeResolutionFromExactness KerImHomotopyInvariance
@@ -66,7 +65,6 @@ end IntegralDuality.ChainComparisonHomotopyEquiv
 
 open CategoryTheory MonoidalCategory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CoinvariantChainIdentification
 open FreeResolutionFromExactness KerImHomotopyInvariance ChainComparisonHomotopyEquiv FreeCoinvariantsNaturality CochainMapFunctoriality
@@ -121,7 +119,6 @@ end
 end
 section
 open CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.ShortComplexHomologyIso
 open KerImHomotopyInvariance
@@ -155,7 +152,6 @@ end IntegralDuality.ShortComplexHomologyIso
 
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.IntegralChainIdentification
 open KerImHomotopyInvariance FreeResolutionFromExactness ChainComparisonHomotopyEquiv FreeCoinvariantsNaturality CoinvariantChainIdentification ShortComplexHomologyIso CochainMapFunctoriality
@@ -238,7 +234,6 @@ end
 section
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.HomologyFiniteType
 open KerImHomotopyInvariance FreeResolutionFromExactness ChainComparisonHomotopyEquiv FreeCoinvariantsNaturality CoinvariantChainIdentification ShortComplexHomologyIso IntegralChainIdentification CochainMapFunctoriality
@@ -310,7 +305,6 @@ end IntegralDuality.HomologyFiniteType
 
 open CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.CompactCohomologyFiniteType
 open KerImHomotopyInvariance FreeResolutionFromExactness FreeCoinvariantsNaturality IntegralChainIdentification
@@ -351,13 +345,10 @@ end IntegralDuality.CompactCohomologyFiniteType
 end
 end
 end
-section
 namespace IntegralDuality
 theorem groupHomology_finsupp_equiv_kerIm : HomT := HomologyFiniteType.groupHomology_finsupp_equiv_kerIm_holds
 theorem hcsFin : CompactCohomologyFiniteness := CompactCohomologyFiniteType.compactCohomologyFiniteness_holds
 end IntegralDuality
-end
-section
 namespace IntegralDuality
 
 theorem finTop (hD : IntegralDuality.Top.Dual) (hP : PiH) (hL : MapLaw) : FinTop :=
@@ -370,8 +361,6 @@ theorem baseCh (hD : IntegralDuality.Top.Dual) (hP : PiH) (hL : MapLaw) : BaseCh
 
 theorem locP (hD : IntegralDuality.Top.Dual) (hP : PiH) (hL : MapLaw) : CohomologyInvertingP := CohomologyBaseChangeLocalization.localization_of_duality hD hP hL
 end IntegralDuality
-end
-section
 noncomputable section
 namespace IntegralDuality
 theorem finTop_holds : FinTop := finTop Top.dual piH mapLaw
@@ -381,12 +370,9 @@ theorem locP_holds : CohomologyInvertingP := locP Top.dual piH mapLaw
 theorem vanQ : CohomologySeparatedness := vanQ_of finTop_holds finPres_holds
 end IntegralDuality
 end
-end
-section
 noncomputable section
 namespace IntegralDuality
 theorem topFin_holds : NormFunctor.TopFin := topFin_of generalLinear_geometricData partGL pullS finTop_holds
 theorem topC_holds : NormFunctor.TorsionSystemsToEigenclasses := topC_of generalLinear_geometricData partGL pullS finTop_holds baseCh_holds shP vanQ cohV psepV
 end IntegralDuality
-end
 end

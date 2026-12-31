@@ -6,7 +6,6 @@ import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamilyScheme
 import Results.Clauses.AbelianVarieties.GroupSchemes.TorsionPointsShort
 import Results.Clauses.AbelianVarieties.Endomorphisms.ComplexTorusLattice
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.FaltingsTheorems

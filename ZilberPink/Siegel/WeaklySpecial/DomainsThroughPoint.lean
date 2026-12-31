@@ -6,7 +6,6 @@ import ZilberPink.Siegel.WeaklySpecial.TraceProjector
 import ZilberPink.Siegel.WeaklySpecial.BoundedModel
 import ZilberPink.Siegel.WeaklySpecial.TangentSlice
 import ZilberPink.Siegel.WeaklySpecial.SliceChart
-set_option autoImplicit false
 
 noncomputable section
 namespace SiegelZilberPink

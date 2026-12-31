@@ -5,7 +5,6 @@ import AbelianVarieties.MumfordTate.ThetaModels.Foundations.ThetaFunction.Froben
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.ThetaFunction.SectionSpace
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.ThetaFunction.SymplecticChange
 
-section
 
 section
 open Abc.Galois Abc.HeightBound
@@ -34,4 +33,3 @@ end
 
 end
 
-end

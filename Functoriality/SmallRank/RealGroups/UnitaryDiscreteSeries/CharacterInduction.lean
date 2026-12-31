@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.QuasiSplitCoordi
 import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.BruhatFunctions
 section
 open Matrix MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryWhittaker.DualPairNonvanishing
 open SymplecticTransfer LocalHarmonicAnalysis
@@ -187,7 +185,6 @@ end
 end
 section
 open Matrix MeasureTheory
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryWhittaker.DualPairNonvanishing
 open SymplecticTransfer LocalHarmonicAnalysis

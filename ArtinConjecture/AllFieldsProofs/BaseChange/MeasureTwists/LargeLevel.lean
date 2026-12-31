@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BaseChange.MeasureTwists.Twist
 import ArtinConjecture.AllFieldsProofs.BaseChange.MeasureTwists.RegularQuotient
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.LargeLevelJetDerivation
 open ArtinAllFields ArtinAllFields.BaseChange₃ ArtinSoluble Iwasawa Fld IsLocalRing

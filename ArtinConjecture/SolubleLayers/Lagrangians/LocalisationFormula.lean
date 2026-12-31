@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.Lagrangians.ExteriorAlgebra
 import ArtinConjecture.SolubleLayers.Lagrangians.Inert
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.T
 open Finset Weil TensorProduct Function

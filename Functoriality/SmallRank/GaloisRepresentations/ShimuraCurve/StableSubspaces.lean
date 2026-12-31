@@ -10,7 +10,6 @@ section
 open scoped Classical
 open Filter Polynomial
 open UnitarySimilitudeShimura (trOn)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.StableSubspaces
 variable {L V : Type} [Field L] [AddCommGroup V] [Module L V] {U W : Submodule L V} {T T' Y : Module.End L V}
@@ -186,7 +185,6 @@ open scoped Classical
 open Filter
 open UnitarySimilitudeShimura (HFn hk conv subgroupFixedVectors trOn)
 open UnitarySimilitudeShimura.Hk UnitarySimilitudeShimura.D UnitarySimilitudeShimura.LocalHeckeLift
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.StableSubspaces
 section ind
@@ -361,7 +359,6 @@ open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter AutomorphicRepresentationsGL
 open UnitarySimilitudeShimura (HFn hk conv subgroupFixedVectors trOn Over CrisBox)
 open UnitarySimilitudeShimura.Hk UnitarySimilitudeShimura.D UnitarySimilitudeShimura.LocalHeckeLift
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.StableSubspaces
 section bc
@@ -529,7 +526,6 @@ open scoped Classical NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Polynomial Filter
 open UnitarySimilitudeShimura (HFn hk conv subgroupFixedVectors trOn Over GLw KOs HeckeIndicator₂ EigV IsResultantHeckeFunction qw SplitE rt DoubleCosetFunctions)
 open UnitarySimilitudeShimura.Hk UnitarySimilitudeShimura.D UnitarySimilitudeShimura.LocalHeckeLift
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.StableSubspaces
 section pr
@@ -708,7 +704,6 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 open UnitarySimilitudeShimura (HFn hk conv subgroupFixedVectors trOn Over GLw KOs HeckeIndicator₂ EigV IsResultantHeckeFunction qw SplitE rt DoubleCosetFunctions Far CrisBox HasFrobeniusCharpoly)
 open UnitarySimilitudeShimura.Hk UnitarySimilitudeShimura.D UnitarySimilitudeShimura.LocalHeckeLift
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.StableSubspaces
 section af
@@ -825,7 +820,6 @@ open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftin
 open UnitarySimilitudeShimura (HFn hk conv subgroupFixedVectors trOn Over GLw KOs HeckeIndicator₂ EigV IsResultantHeckeFunction qw SplitE rt DoubleCosetFunctions Far CrisBox HasFrobeniusCharpoly)
 open UnitarySimilitudeShimura.Hk UnitarySimilitudeShimura.D UnitarySimilitudeShimura.LocalHeckeLift
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.StableSubspaces
 theorem IsProductDecomposition.cen {Γ H A : Type} [Group Γ] [Group H] [Group A] {e : Γ ≃* H × A} {iH : H →* Γ} {iA : A →* Γ}

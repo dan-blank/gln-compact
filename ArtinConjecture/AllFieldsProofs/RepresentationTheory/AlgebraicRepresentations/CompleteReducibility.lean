@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LieTheory.KoszulComplexModel.Defs
 import ArtinConjecture.AllFieldsProofs.RepresentationTheory.AlgebraicRepresentations.OuterTensorDecomposition
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open Matrix AutomorphicCohomology.HighestWeightReduction AutomorphicCohomology.RationalRepDecomposition₂
 open scoped ComplexConjugate ComplexOrder

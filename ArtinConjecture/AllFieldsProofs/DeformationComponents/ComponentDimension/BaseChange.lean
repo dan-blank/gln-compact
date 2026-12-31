@@ -2,9 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.Statements.Componen
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies.Disc
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.Dimension
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallinePath
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing

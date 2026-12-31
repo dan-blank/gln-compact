@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Topology.AlexanderSpanier.Defs
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DiagonalVanishingSplitting
 open ArithmeticGroupCohomology.Top
@@ -150,7 +149,6 @@ end
 section
 open Topology Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.DiagonalVanishingSplitting
 open ArithmeticGroupCohomology.Top
@@ -290,7 +288,6 @@ end
 end
 section
 open Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArithmeticGroupCohomology.ThickPartCocompact
 open ArithmeticGroupCohomology.Top

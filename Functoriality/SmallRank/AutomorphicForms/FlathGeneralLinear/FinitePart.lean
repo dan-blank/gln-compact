@@ -7,8 +7,6 @@ import Functoriality.SmallRank.Statements.MaassForms.GL2Hypotheses
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RestrictedProductFlath
 open SymplecticTransfer AdelicSymplecticBasics
@@ -27,8 +25,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal InnerProductSpace TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.RestrictedProductFlath
 open SymplecticTransfer AdelicSymplecticBasics

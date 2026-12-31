@@ -9,7 +9,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.BothWeights
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurveWeights
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Weights
 

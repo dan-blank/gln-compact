@@ -9,7 +9,6 @@ open NumberField IsDedekindDomain Module
 open scoped Pointwise Classical
 noncomputable section
 namespace SolubleTowers.EulerFactorInduction₂
-set_option linter.all false
 
 theorem exists_eig {V : Type} [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V] (T : End ℂ V) (n : ℕ)
     (hn : n ≠ 0) (hT : T ^ n = 1) : ∃ (ι : Type) (_ : Fintype ι) (b : Basis ι ℂ V) (a : ι → ℂ),
@@ -156,7 +155,6 @@ open Module
 open scoped Pointwise Classical
 noncomputable section
 namespace SolubleTowers.EulerFactorInduction₂
-set_option linter.all false
 
 structure Dat (G H X : Type) [Group G] [Group H] [MulAction G X] where
   ι : H →* G
@@ -387,7 +385,6 @@ open NumberField IsDedekindDomain Module ArtinSatoTate
 open scoped Pointwise Classical
 noncomputable section
 namespace SolubleTowers.EulerFactorInduction₂
-set_option linter.all false
 
 variable {F K M : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Field M] [NumberField M]
   [Algebra F K] [Algebra K M] [Algebra F M] [IsScalarTower F K M] [IsGalois F M]
@@ -463,7 +460,6 @@ open NumberField IsDedekindDomain Module ArtinSatoTate
 open scoped Pointwise Classical
 noncomputable section
 namespace SolubleTowers.EulerFactorInduction₂
-set_option linter.all false
 
 variable {F K M : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Field M] [NumberField M]
   [Algebra F K] [Algebra K M] [Algebra F M] [IsScalarTower F K M] [IsGalois F M]
@@ -593,7 +589,6 @@ open scoped Pointwise Classical
 noncomputable section
 namespace SolubleTowers
 namespace EulerFactorInduction₂
-set_option linter.all false
 
 theorem half {n : ℕ} (hn : 2 ≤ n) {s : ℂ} (hs : 1 < s.re) : ‖(n : ℂ) ^ (-s)‖ ≤ 1 / 2 := by
   rw [Complex.norm_natCast_cpow_of_pos (by omega), Complex.neg_re]
@@ -649,9 +644,7 @@ theorem indL : ArtinLFunctionInduction := by
 end SolubleTowers
 end
 end
-section
 namespace SolubleTowers
 theorem artinIn : ArtinInside := artinInside (noInvR radical') indL
 theorem dedekindIn : DedekindInside := dedekindInside (noInvR radical') indL
 end SolubleTowers
-end

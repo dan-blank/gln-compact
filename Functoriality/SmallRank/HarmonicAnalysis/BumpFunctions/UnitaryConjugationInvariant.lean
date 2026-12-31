@@ -4,12 +4,9 @@ section
 open scoped NumberField Matrix Topology Classical ComplexConjugate ContDiff Matrix.Norms.Operator
 open NumberField MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CodifferentialOrthogonal
-section Q
 def frob {m : Type} [Fintype m] (B : Matrix m m ℂ) : ℝ := ∑ p, ∑ q, Complex.normSq (B p q)
 theorem frobeniusNormSq_eq_trace {m : Type} [Fintype m] (B : Matrix m m ℂ) : (frob B : ℂ) = (Bᴴ * B).trace := by
   simp only [frob, Matrix.trace, Matrix.diag, Matrix.mul_apply, Matrix.conjTranspose_apply, Complex.ofReal_sum]
@@ -28,7 +25,6 @@ theorem frobeniusNormSq_unitary_conj {m : Type} [Fintype m] [DecidableEq m] (B k
 theorem normSq_smooth : ContDiff ℝ ∞ fun z : ℂ => Complex.normSq z := by
   simp only [Complex.normSq_apply]
   exact (Complex.reCLM.contDiff.mul Complex.reCLM.contDiff).add (Complex.imCLM.contDiff.mul Complex.imCLM.contDiff)
-end Q
 section two
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] [LG (GiTwo E)] [LG (GLTwoFiniteAdelic E)]
 abbrev ArchMatrixAlgebraTwo (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] : Type := AutomorphicRepresentationsGL.CP E → Matrix (Fin (1 + 1)) (Fin (1 + 1)) ℂ
@@ -133,8 +129,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed LocallySymmetricDeRham.SmoothParametricIntegrals
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CodifferentialOrthogonal
@@ -259,8 +253,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Pointwise
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed LocallySymmetricDeRham.SmoothParametricIntegrals
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CodifferentialOrthogonal
@@ -315,8 +307,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate InnerProductSpace Pointwise
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange EisensteinContinuation.N SymplecticTransfer LocallySymmetricDeRham.SmoothRepresentativeWeakClosed LocallySymmetricDeRham.SmoothParametricIntegrals
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CodifferentialOrthogonal
@@ -454,8 +444,6 @@ open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open UnitaryTraceFormula (A0 StandardMatrixAlgebra e0)
 open ArithmeticGroupCohomology (PGa PGq rationalToAdelicPGL localToAdelicPGL prodSubgroupPGL prodGL IsLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CodifferentialOrthogonal

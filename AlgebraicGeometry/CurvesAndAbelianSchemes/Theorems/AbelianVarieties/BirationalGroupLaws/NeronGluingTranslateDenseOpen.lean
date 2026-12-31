@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronGluingTranslateDenseFibres
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronOpenImmersionOfQuasiFinite
-section
 namespace FermatProofs.NeronTranslateGluingQuasiFinite
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -13,7 +11,6 @@ universe u
 
 namespace GlueTranslateLawGraph
 
-section General
 
 theorem exists_lift_of_isClosedImmersion {D G Z : Scheme.{u}} [IsReduced D] (f : D ⟶ Z) (γ : G ⟶ Z)
     [IsClosedImmersion γ] (h : Set.range f.base ⊆ Set.range γ.base) : ∃ g : D ⟶ G, g ≫ γ = f := by
@@ -43,9 +40,7 @@ theorem inter_image_subset_closure {X Z : Type*} [TopologicalSpace X] [Topologic
   refine Set.inter_subset_inter_right _ ?_
   exact subset_trans (Set.image_mono h) (image_closure_subset_closure_image hc)
 
-end General
 
-section GlueDense
 
 theorem denseRange_lift {X : Scheme.{u}} (Vi Vj W : X.Opens) (hWi : W ≤ Vi) (hWj : W ≤ Vj)
     (hcl : ((Vi ⊓ Vj : X.Opens) : Set X) ⊆ closure (W : Set X)) :
@@ -199,7 +194,6 @@ theorem exists_sup_extension {B Z S : Scheme.{u}} [IsReduced B] (p : B ⟶ S) (s
   · rw [← hh₁, Category.assoc, hF, hft, reassoc_of% hid₁]
   · rw [← hh₂, Category.assoc, hF, hff, reassoc_of% hid₂]
 
-end GlueDense
 
 section Setup
 
@@ -1151,11 +1145,8 @@ theorem _root_.NeronModelInfra.exists_opens_locallyQuasiFinite_forall_exists_com
 end
 end NeronTranslateGluingQuasiFinite
 end FermatProofs
-end
-section
 namespace FermatProofs.NeronTranslateGluingDenseOpen
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -1493,4 +1484,3 @@ theorem _root_.NeronModelInfra.exists_opens_forall_dense_preimage_fibre_of_isPul
 end
 end NeronTranslateGluingDenseOpen
 end FermatProofs
-end

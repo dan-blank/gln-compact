@@ -13,7 +13,6 @@ noncomputable section
 
 namespace Hironaka
 
-section LiftChartCoreAux
 
 private theorem algebraMap_mem_nonZeroDivisors_of_flat {R A : Type u} [CommRing R]
     [CommRing A] [Algebra R A] [Module.Flat R A] {r : R} (hr : r ∈ nonZeroDivisors R) :
@@ -49,7 +48,6 @@ private theorem coord_mem_nonZeroDivisors {X : Scheme.{u}} {k : Type u} [Field k
   rw [halg] at key
   rwa [c.chartRingHom_X j] at key
 
-end LiftChartCoreAux
 
 section PrincipalGenerators
 

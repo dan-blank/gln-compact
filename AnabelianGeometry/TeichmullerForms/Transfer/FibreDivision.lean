@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.Transfer.Statement
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer
 open scoped Pointwise

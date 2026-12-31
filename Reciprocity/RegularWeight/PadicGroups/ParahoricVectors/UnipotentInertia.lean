@@ -138,7 +138,6 @@ open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (CyclotomicTowerGroup)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.MonodromyRankSemisimple
@@ -220,7 +219,6 @@ open AutomorphyLifting.E (IsAttachedHalfExponent hf)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (CyclotomicTowerGroup)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace NormFunctor.WeilDeligneMonodromyRank

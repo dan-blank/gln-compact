@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.LFunctions.LocalFactors.Statement
 open MvPolynomial LocalFactorsTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer.E2
 theorem char_indep {κ : Type} (T : Finset κ) (w : κ → ℝ) (b : κ → ℂ)

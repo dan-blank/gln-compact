@@ -7,7 +7,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Frames
 import AnabelianGeometry.ProPReciprocityLaw.Index.Main
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands
 

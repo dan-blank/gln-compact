@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.UnrestrictedRamification.MultiplierCompo
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.CurvePlace
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong
 open NumberField Filter Matrix Weights LocalCurve

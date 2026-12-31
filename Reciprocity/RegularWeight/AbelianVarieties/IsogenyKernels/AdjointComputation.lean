@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.Degrees
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.PairingsIsogenyAdjoints
 import Functoriality.SmallRank.AbelianVarieties.AbelianSchemes.BaseChange
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory
 noncomputable section
 namespace UnitaryCusps.AdjointBaseChange
@@ -109,7 +108,6 @@ end UnitaryCusps.AdjointBaseChange
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -179,7 +177,6 @@ end UnitaryCusps.DifferentialBaseChangeFrame
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -282,7 +279,6 @@ end UnitaryCusps.DifferentialBaseChangeFrame
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
 noncomputable section
@@ -334,7 +330,6 @@ end UnitaryCusps.DifferentialBaseChangeFrame
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField
 open scoped TensorProduct
 noncomputable section
@@ -393,7 +388,6 @@ end UnitaryCusps.DifferentialBaseChangeFrame
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField Polynomial
 noncomputable section
 namespace UnitaryCusps.DifferentialBaseChangeFrame
@@ -475,7 +469,6 @@ end UnitaryCusps.DifferentialBaseChangeFrame
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField Polynomial
 open scoped TensorProduct
 noncomputable section
@@ -644,7 +637,6 @@ end UnitaryCusps.DifferentialBaseChangeFrame
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing NumberField Polynomial
 open scoped TensorProduct
 noncomputable section
@@ -719,7 +711,6 @@ end UnitaryCusps.DifferentialBaseChangeFrame
 end
 end
 section
-set_option linter.unusedSectionVars false
 open NumberField
 noncomputable section
 namespace UnitaryVanishing
@@ -736,7 +727,6 @@ end UnitaryVanishing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open CategoryTheory AlgebraicGeometry
 noncomputable section
 namespace UnitaryCusps.AdjointBaseChange
@@ -799,11 +789,9 @@ theorem type_baseChange_holds : StepTypeBaseChange := by
 end UnitaryCusps.AdjointBaseChange
 end
 end
-section
 namespace UnitaryVanishing
 open IwahoriModel (Rank)
 variable [Rank]
 theorem conjugatePlaceDvdReversal_holds₂ (K : IwahoriModel.LocalIsogenyCalculus) : ConjugatePlaceDvdReversal := UnitaryCusps.AdjointBaseChange.conjugatePlaceDvdReversal_holds K
 theorem stepTypeBaseChange_holds (_K : IwahoriModel.LocalIsogenyCalculus) : StepTypeBaseChange := UnitaryCusps.AdjointBaseChange.type_baseChange_holds
 end UnitaryVanishing
-end

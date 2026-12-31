@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
 
 universe u
@@ -178,7 +177,6 @@ theorem solution
   exact isIntegral_of_irreducibleSpace_of_isReduced _
 end S_AlgebraicGeometry_geometricallyIntegral_of_isAlgClosed
 end FermatProofs
-end
 section
 
 universe u

@@ -8,8 +8,6 @@ open AutomorphicComparison (GLv)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CongruenceFiniteIndex

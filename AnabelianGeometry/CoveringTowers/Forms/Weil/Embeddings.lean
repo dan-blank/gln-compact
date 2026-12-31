@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Forms.Steps
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionPlaces
 
-set_option autoImplicit false
 
 noncomputable section
 

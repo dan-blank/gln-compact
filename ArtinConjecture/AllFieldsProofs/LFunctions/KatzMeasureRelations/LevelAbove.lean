@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzMeasureRelations.LevelAboveStatement
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 
 open scoped NumberField Pointwise
 open NumberField IsDedekindDomain ArtinSoluble ArtinSoluble.Z

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.CentralCharacterLaws.IdeleC
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.GlobalCentralLaw
 open ArtinGaloisProofs.F8B_cen ArtinGaloisProofs.a12_conj ArtinGalois.PW

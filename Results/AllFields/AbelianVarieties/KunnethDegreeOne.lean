@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.EtaleCohomology.Lefschetz.Kunneth
 
-set_option autoImplicit false
 
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory
 

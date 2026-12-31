@@ -1,7 +1,6 @@
 import AbelianVarieties.UniformBounds.RelativeStatements
 import ZilberPink.SiegelEffective.OptimalSubvarieties.SpecialDimensionCount
 
-set_option autoImplicit false
 noncomputable section
 open SiegelZilberPink SiegelEffective AndrePinkZannierTheory
 open SiegelEffective.SpecialDimensionCount (act_one_eq act_inv_act)

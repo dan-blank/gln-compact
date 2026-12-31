@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.BlockStep.ChainFunctors
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsProofs.StageRingChange.FaithfulStage
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.BlockStep₂ ArtinAllFields.EF.Sh ArtinAllFields.Cx CategoryTheory Topology

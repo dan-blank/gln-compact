@@ -1,7 +1,5 @@
 import Functoriality.Statements.AutomorphicForms.AdmissibleFields.ArtinKernels
 open NumberField IntermediateField SolubleTowers
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AdmissibleField
 namespace SolubleGaloisTower

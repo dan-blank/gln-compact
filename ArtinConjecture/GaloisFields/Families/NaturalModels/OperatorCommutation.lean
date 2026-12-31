@@ -74,7 +74,6 @@ theorem heckeOperators_comm_same_place (i j : ℕ)
   exact H.symm
 end same
 
-section diff
 
 theorem mask_mem_level (C : RamanujanSelberg.Pl D.K → Prop) : ∀ u ∈ LevelSubgroup D 0 cc, ArtinGaloisProofs.LocalLevelHeckeOperator.adelicRestrictToPlaces D C u ∈ LevelSubgroup D 0 cc := by
   intro u hu
@@ -178,7 +177,6 @@ theorem commExp {w w' : RamanujanSelberg.Pl D.K} (hne : w ≠ w')
   have hd : ArtinGaloisProofs.OperatorSupportExpansion.Disj (D := D) (· = w) (· = w') := fun u h h' => hne (h.symm.trans h')
   exact ArtinGaloisProofs.OperatorSupportExpansion.comm_of ψ ψ' Rs Rs' a b h1 h2 fun x hx y hy =>
     ⟨ArtinGaloisProofs.OperatorSupportExpansion.mul_comm_of_isSupportedOnPlaces_disjoint hd (hS x hx).1 (hS' y hy).1, ArtinGaloisProofs.OperatorSupportExpansion.gen_comm hd (hS x hx).2 (hS' y hy).2⟩
-end diff
 
 set_option maxHeartbeats 800000 in
 theorem twistedWeightOperatorsCommute_holds : TwistedWeightOperatorsCommute := by

@@ -1,7 +1,6 @@
 import Mathlib.RingTheory.Ideal.Cotangent
 import Mathlib.Algebra.TrivSqZeroExt.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgHom_exists_cotangent_linearMap_of_fst_eq
 
 universe u v x
@@ -28,7 +27,6 @@ theorem solution
   exact ⟨Ideal.Cotangent.lift g hg, fun a => (Ideal.Cotangent.lift_toCotangent g hg a).symm⟩
 end S_AlgHom_exists_cotangent_linearMap_of_fst_eq
 end FermatProofs
-end
 section
 
 universe u v x

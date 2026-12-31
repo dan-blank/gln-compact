@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.Algebra.RegularPowerSeries.CompletionQuotient
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 open IsLocalRing TrivSqZeroExt
 namespace ArtinGaloisProofs.F8A_setup
@@ -35,7 +33,6 @@ lemma eq_zero_of_mem_pow [IsLocalRing T] [IsNoetherianRing T] (x : T)
   exact hx
 end DerPow
 
-section Cast
 def derivationCastIntAlgebra {T : Type} [CommRing T] (i2 : Algebra ℤ T) {i1 : Algebra ℤ T}
     (D : @Derivation ℤ T T _ _ _ i1 _ _) : @Derivation ℤ T T _ _ _ i2 _ _ :=
   Eq.rec (motive := fun i _ => @Derivation ℤ T T _ _ _ i _ _) D (Subsingleton.elim i1 i2)
@@ -44,7 +41,6 @@ lemma derivationCastIntAlgebra_apply {T : Type} [CommRing T] (i2 : Algebra ℤ T
     (D : @Derivation ℤ T T _ _ _ i1 _ _) (x : T) : (derivationCastIntAlgebra i2 D) x = D x := by
   obtain rfl : i1 = i2 := Subsingleton.elim _ _
   rfl
-end Cast
 
 section LocDer
 variable {R : Type} [CommRing R] (M : Submonoid R) (S : Type) [CommRing S] [Algebra R S]

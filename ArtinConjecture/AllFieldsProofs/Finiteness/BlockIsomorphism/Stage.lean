@@ -5,7 +5,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Weights.HidaEigenva
 import ArtinConjecture.AllFields.EveryField.Analysis.TestComplex.KoszulBaseChange
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplex
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 

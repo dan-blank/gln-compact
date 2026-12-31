@@ -10,8 +10,6 @@ import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.SplitCentre
 import Functoriality.SmallRank.LFunctions.TensorProduct.ArchimedeanFactor
 section
 open MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IteratedConstantTerm
 open SymplecticTransfer ConstantTermBlocks
@@ -141,8 +139,6 @@ section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -184,8 +180,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -265,7 +259,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 open Complex (I)
@@ -286,7 +279,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 variable {n : ℕ} {H : Type} {Op : Fin n → Fin n → (H → ℂ) → (H → ℂ)} {S : (H → ℂ) → Prop}
@@ -372,7 +364,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 variable {n : ℕ} {H : Type} {Op : Fin n → Fin n → (H → ℂ) → (H → ℂ)} {S : (H → ℂ) → Prop}
@@ -444,8 +435,6 @@ section
 open NumberField MeasureTheory Matrix
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -496,8 +485,6 @@ end
 end
 section
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 variable {n : ℕ}
@@ -507,8 +494,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IteratedConstantTerm
 open SymplecticTransfer ConstantTermBlocks ConstantTermBlocks.SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField UnitaryConverseTheorem.A
@@ -558,8 +543,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IteratedConstantTerm
 open SymplecticTransfer ConstantTermBlocks ConstantTermBlocks.SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField UnitaryConverseTheorem.A
@@ -671,8 +654,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology NumberField
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.IteratedConstantTerm
 open SymplecticTransfer ConstantTermBlocks ConstantTermBlocks.SymplecticTransfer LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField UnitaryConverseTheorem.A
@@ -747,8 +728,6 @@ section
 open NumberField MeasureTheory Matrix Filter Topology
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct jG tG jG_tG_eq_self tG_jG_eq_self isClosedEmbedding_jG)
@@ -817,8 +796,6 @@ section
 open NumberField MeasureTheory Matrix Filter Topology
 open AdelicSymplecticBasics (Pl)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.BlockUnipotentRadical
 open LocalHarmonicAnalysis.FlathNumberField (AdeleRingProduct jG tG jG_tG_eq_self tG_jG_eq_self isClosedEmbedding_jG)
@@ -866,8 +843,6 @@ end
 section
 open NumberField Matrix
 open TwistedTraceFormula.S (BlockDiagonalMatrices₃ BlockUnipotentMatrices₂ BlockDiagonalCommutingPoints blockIndexEmbedding blkEq blockGLEmbedding eR eH)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.ArchimedeanBlockInduction
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
@@ -1037,7 +1012,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 namespace ProjectionCommutation

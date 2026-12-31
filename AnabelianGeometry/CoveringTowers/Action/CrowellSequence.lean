@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Action.Basic
 import AnabelianGeometry.CoveringTowers.Surface.Lyndon
 import AnabelianGeometry.CoveringTowers.Surface.Relator
 
-set_option autoImplicit false
 
 noncomputable section
 

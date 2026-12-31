@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.Growth.SelbergClassDefs
 import Results.Clauses.LFunctions.GrandRiemannHypothesis.OrderOfGrowth
 
-set_option autoImplicit false
 
 open Complex
 

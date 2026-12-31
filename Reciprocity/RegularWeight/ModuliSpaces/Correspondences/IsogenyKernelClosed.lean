@@ -9,12 +9,10 @@ import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.StandardFlag
 import Reciprocity.RegularWeight.AbelianVarieties.LevelStructures.TorsionBijections
 import Reciprocity.RegularWeight.AbelianVarieties.LocalTheory.HasseMatrixIsogeny
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
 noncomputable section
-set_option linter.style.haveILetI false
 namespace IwahoriModel.KillsKernelCriterion
 open _root_.MiddleDegreeVanishing.ZeroSectionKernelAffine (ker_aff pt_zero_iff exists_ideal_baseChange_le_ker_iff zeroSec)
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS
@@ -81,7 +79,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry IsLocalRing
@@ -122,7 +119,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry IsLocalRing

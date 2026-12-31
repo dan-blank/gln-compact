@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.RealGroups.OrbitDecay.KernelDerivativeBound
 import ArtinConjecture.GaloisFields.RealGroups.ArchimedeanTestFunction.ReproducingFunction
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open Matrix MeasureTheory Filter Topology Metric
 noncomputable section
 namespace ArtinGaloisProofs.SmoothKernelIntegral

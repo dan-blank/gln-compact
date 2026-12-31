@@ -3,7 +3,6 @@ import Mathlib.RingTheory.MvPolynomial.EulerIdentity
 import Mathlib.LinearAlgebra.Matrix.Rank
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 
-set_option autoImplicit false
 
 noncomputable section
 

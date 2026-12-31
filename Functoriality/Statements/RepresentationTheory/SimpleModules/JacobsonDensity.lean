@@ -1,7 +1,6 @@
 import Functoriality.Statements.Statements.LanglandsQuotients.IrreducibilityStatements
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.JacobsonDensityTensor
 open AutomorphicRepresentation (prods)
@@ -122,7 +121,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.JacobsonDensityTensor
 open AutomorphicRepresentation (prods)
@@ -269,7 +267,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.JacobsonDensityTensor
 open AutomorphicRepresentation (prods)

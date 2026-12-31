@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Topology.CapProduct.PrismReduction
 import ArtinConjecture.GaloisFields.Topology.CapProduct.PrismIdentity
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory
 open scoped Classical
 noncomputable section

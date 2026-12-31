@@ -9,7 +9,6 @@ variable {P ι : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} 
   {I J N T A B Y Z : W.Part} {e η τ γ y ζ C M l κ m δ s : ℝ} {R q k : ℕ} {f : ℚ≥0} {b : Bridge 𝒟 R (Dir.fast.by (R * f))}
 local notation "𝐞" => Dir.by Dir.one 1
 local notation "𝐟" => Dir.by Dir.two 1
-set_option linter.unusedSectionVars false
 
 variable (b) in
 def gate (c : Bool) (A B : W.Part) : W.Part := B ⊓ (b.π c).comap ((b.π c).map A ⊔ 𝒟.bot)

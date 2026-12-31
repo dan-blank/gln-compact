@@ -9,7 +9,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE Split chosenPlaceAbove₂ uEig avE)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange.ContractingHeckeOperators
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryBaseChange.SphericalGeneralLinearTransfer

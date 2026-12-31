@@ -5,7 +5,6 @@ import Results.Clauses.NumberFields.HasseWeilTransport.Main
 import Results.Clauses.AutomorphicForms.JointSatoTate.CompactUnitaryGroups
 import Reciprocity.LocalLanglands.WeilGroups.LocalMaps
 
-set_option autoImplicit false
 
 noncomputable section
 

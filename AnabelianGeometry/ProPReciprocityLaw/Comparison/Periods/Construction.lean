@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Comparison.PeriodSteps
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Periods.Points
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Periods.Limit
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Periods

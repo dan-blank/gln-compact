@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.PadicHodgeTheory.SemistableBase.Main
 import Reciprocity.RegularWeight.PadicHodgeTheory.RefinedPoints.TorsionLimits
 import Reciprocity.RegularWeight.Families.WeightChange.FramedBlocks
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped Matrix
 open IsLocalRing
 noncomputable section

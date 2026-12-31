@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Charpoly
 import AnabelianGeometry.CoveringTowers.Cyclic.DualFamily
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Cyclic.Intertwiner
 

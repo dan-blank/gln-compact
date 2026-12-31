@@ -9,7 +9,6 @@ open MeasureTheory Filter
 open AdelicSymplecticBasics (Pl Fv)
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.PoissonOperatorIdentity
 open BoundedConductorFiniteness

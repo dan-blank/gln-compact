@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.ThetaStatements
 import ZilberPink.MumfordTateComplexity.PeriodTheorem.Theta.Series
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.P
 open SiegelZilberPink Matrix Complex SiegelZilberPink.ThetaGaloisAction

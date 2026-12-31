@@ -16,8 +16,6 @@ open NormFunctor (LvJ IwahoriPowerSubgroupPi GQ IsHyperspecialOutsideLevel)
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality.InducedDoubleCosetOperators
 
@@ -91,7 +89,6 @@ open NormFunctor (LvJ IwahoriPowerSubgroupPi)
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace IntegralDuality.GeneralLinearInducedLevel
 def GeneralLinearLevelClauses : Prop := ForallGLData fun L _ _ m l q h _ U Λ 𝒬 Jl S ix O A 𝒢 σ _ _ _ _ J η c Pk P jp =>
@@ -122,8 +119,6 @@ open ArithmeticGroupCohomology (GLa localToAdelicGL localComponentGL prodGL)
 open ChangeOfWeight Classicality
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace CongruenceKernelFiniteIndex
@@ -244,8 +239,6 @@ open CategoryTheory
 open ArithmeticGroupCohomology (Level dbl transl)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace IntegralDuality
 namespace DeepCongruenceTriviality
@@ -368,9 +361,7 @@ end IntegralDuality
 
 end
 end
-section
 
 namespace IntegralDuality
 theorem generalLinearInducedModule_holds : IntegralDuality.GeneralLinearInducedModule := IntegralDuality.GeneralLinearInducedLevel.generalLinearInducedModule_of_level IntegralDuality.generalLinear_level_acts_trivially
 end IntegralDuality
-end

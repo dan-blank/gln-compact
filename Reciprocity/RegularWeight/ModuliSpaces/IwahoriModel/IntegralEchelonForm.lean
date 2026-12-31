@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Adeles.UnitaryGroup.Rank
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.LocalData
 import Mathlib
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open Matrix
@@ -204,7 +203,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open Matrix
@@ -385,7 +383,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open scoped TensorProduct
 open Polynomial
 noncomputable section
@@ -502,7 +499,6 @@ end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open Polynomial IsLocalRing
 open scoped Classical
@@ -714,7 +710,6 @@ end IwahoriModel.IwahoriLevelModel₂.KernelCotangentCokernel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 open Polynomial IsLocalRing
 open scoped Classical

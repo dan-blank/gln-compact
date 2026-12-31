@@ -9,7 +9,6 @@ variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D 
   [Pretriangulated D] [IsTriangulated D]
 
 namespace Twists
-set_option linter.unusedSectionVars false
 variable {σ : Stability D} {J : Type} {β θ l : ℝ} {size : ℝ → ℕ} (W : Twists σ J β size) {A B E M : D}
 
 include W in

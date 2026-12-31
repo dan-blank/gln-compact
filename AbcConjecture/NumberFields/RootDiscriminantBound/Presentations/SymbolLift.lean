@@ -107,7 +107,6 @@ private theorem exists_balanced_different : ∃ δ : 𝓞 F, δ ∈ differentIde
 
 end Field
 
-section Numerics
 
 private theorem card_finsuppAntidiag_le (r a : ℕ) :
     ((Finset.finsuppAntidiag (Finset.univ : Finset (Fin r)) a).card : ℝ) ≤ ((a : ℝ) + 1) ^ r := by
@@ -244,7 +243,6 @@ private theorem final_numeric (a r : ℕ) (Λ B D N : ℝ) (hΛ : 1 ≤ Λ) (hr 
   refine mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 ?_) hB0
   nlinarith only [mul_nonneg ha hL0, mul_nonneg (sq_nonneg (a : ℝ)) hL0, hL0]
 
-end Numerics
 
 theorem symbolLiftOf_holds : SymbolLiftOf := by
   intro hN hV hK hD hPow F _ _ r a s ℓ Λ B hP hB P hjet hle

@@ -541,18 +541,13 @@ theorem towerNakayama_holds : Classicality.T.TowerNakayama := by
 end Classicality
 end
 end
-section
 
-set_option linter.unusedVariables false
 namespace Classicality
 namespace FiniteUpToPFormImplications
 def DichotomyImpliesUniformForm : Prop := T.DichotomySecondBranch → T.DichotomyUniform
 end FiniteUpToPFormImplications
 end Classicality
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UniformAnnihilationNakayama
@@ -641,10 +636,7 @@ theorem nakayama_zeroAt_of_zeroAt_quotient (z : Ideal T) [z.IsPrime] (hp : (p : 
 end UniformAnnihilationNakayama
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace SequenceAnnihilationFiniteness
@@ -730,10 +722,7 @@ theorem seq_kill (z : Ideal T) [z.IsPrime] (hp : (p : T) ∉ z) {N : Type} [AddC
 end SequenceAnnihilationFiniteness
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace NoetherianAnnihilatorFiniteness
@@ -802,10 +791,7 @@ theorem noeth_ann {M : Type} [AddCommGroup M] [Module T M] {n : ℕ} (g : Fin n 
 end NoetherianAnnihilatorFiniteness
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace NotTorsionReduction
@@ -836,10 +822,7 @@ theorem reduce_fin {N : Type} [AddCommGroup N] [Module T N] (hN : IsFiniteUpToPo
 end NotTorsionReduction
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DichotomyUpToPProof
@@ -906,10 +889,7 @@ theorem dichotomyImpliesUltrafilterForm_holds : FiniteUpToPFormImplications.Dich
 end DichotomyUpToPProof
 end Classicality
 end
-end
-section
 
-set_option linter.unusedVariables false
 namespace Classicality
 namespace UniformNakayamaProof
 theorem nakayamaUniform_holds : T.NakayamaUniform := by
@@ -921,13 +901,11 @@ end UniformNakayamaProof
 
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InducedMapSectionLift
@@ -1017,7 +995,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace FunctorExactnessAnnihilation
@@ -1059,7 +1036,6 @@ section
 
 open ChangeOfWeight Filter
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace TowerConstructionClauses
@@ -1092,7 +1068,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace QuotientNilpotence
@@ -1167,7 +1142,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CochainMapExactness
@@ -1226,7 +1200,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace InclusionProjectionExactness
@@ -1337,7 +1310,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RegularElementLongExactProof
@@ -1421,14 +1393,12 @@ end RegularElementLongExactProof
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem twOf_holds (hL : T.TowerLongExactSequence) (hW : T.TwLaw) : T.TwOf :=
   TowerConstructionClauses.twOf_of hL hW QuotientNilpotence.cl1 InclusionProjectionExactness.cl2 RegularElementLongExactProof.cl3
 end Classicality
 
-end
 section
 
 open ChangeOfWeight Filter
@@ -1503,7 +1473,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace LimitMapSquares
@@ -1598,7 +1567,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralActionProducts
@@ -1664,7 +1632,6 @@ section
 
 open ChangeOfWeight Filter CategoryTheory
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 

@@ -1,5 +1,4 @@
 import Mathlib
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -137,9 +136,6 @@ def IwahoriHeckeSphericalGeneration : Prop := ∀ (K : Type) [Field K] (L : Disc
 end IwahoriHeckeStatements
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
 
 namespace EichlerShimuraIwahori
 namespace BernsteinRelationAlgebra
@@ -272,9 +268,6 @@ theorem intertwiner_mul_snd (ha : a * ai = 1) (ha' : ai * a = 1) (hb : b * bi = 
 end
 end BernsteinRelationAlgebra
 end EichlerShimuraIwahori
-end
-section
-set_option linter.unusedSimpArgs false
 
 namespace EichlerShimuraIwahori
 namespace HeckeGeneratorUnits
@@ -357,9 +350,6 @@ theorem unitsU (q m : ℕ) (hq : IsUnit (q • (1 : R))) (U T : ℕ → R) (hU0 
 end
 end HeckeGeneratorUnits
 end EichlerShimuraIwahori
-end
-section
-set_option linter.unusedSimpArgs false
 
 namespace EichlerShimuraIwahori
 namespace BernsteinThetaCommutation
@@ -525,9 +515,6 @@ theorem tauRing (hq : IsUnit (q • (1 : R))) (hUu : ∀ j, IsUnit (U j)) (hUc :
 end
 end BernsteinThetaCommutation
 end EichlerShimuraIwahori
-end
-section
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -600,9 +587,6 @@ end diag
 end IwahoriKernelFiniteness
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -676,9 +660,6 @@ theorem lInv_doubleCoset_kernel (g : G) : IsLeftInvariantKernel H (doubleCosetIn
 end KernelConvolutionRepresentatives
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -752,9 +733,6 @@ theorem mem_iwahoriSubgroup_of_det_inv_mem (g : GL (Fin m) K) (h1 : hasIntegralE
 end IwahoriSubgroupMembership
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -800,9 +778,6 @@ theorem rep_eq {r r' : K} (hr : r ∈ L.rep) (hr' : r' ∈ L.rep) (h : PiD L (r 
 end ResidueClassRepresentatives
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -893,9 +868,6 @@ theorem diag_conj_val (d : Fin m → Kˣ) (g : Matrix (Fin m) (Fin m) K) (a b : 
 end DiagonalConjugationEntries
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -972,9 +944,6 @@ theorem simpleRootUnipotent_mul_apply (i : ℕ) (hi : i + 1 < m) (c : K) (g : Ma
 end ElementaryUnipotentIwahori
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1116,9 +1085,6 @@ theorem rsS : IsDoubleCosetRepresentatives₂ (iwahoriSubgroup L m) (simpleRefle
 end SimpleReflectionDoubleCoset
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1224,9 +1190,6 @@ theorem blockGL_mul₂ (M M' N N' : Matrix (Fin 2) (Fin 2) K) (h : M * M' = 1) (
 end TwoByTwoBlockEmbedding
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1303,10 +1266,6 @@ theorem inv_mem_integers_of_not_uniformizer_dvd {x : K} (hx : x ∈ L.O) (hn : �
 end BlockEmbeddingIwahoriMembership
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1368,10 +1327,6 @@ theorem term_zero (F : GL (Fin m) K → A) (hF : ∀ g, ∀ k ∈ iwahoriSubgrou
 end RankTwoBruhatTerms
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1468,10 +1423,6 @@ theorem quadratic_relation_sum_representatives (F : GL (Fin m) K → A) (hF : �
 end HeckeQuadraticCount
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1573,10 +1524,6 @@ end prod
 end HeckeQuadraticRelation
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1631,10 +1578,6 @@ theorem eq_of_inv_mul_representative_mem_iwahoriSubgroup (j : ℕ) (X Y : Cut m 
 end DominantCosetRepresentatives
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1703,10 +1646,6 @@ theorem det_blockUnipotent (j : ℕ) (W : Fin m → Fin m → K) : ((upG j W : G
 end UpperUnipotentMatrices
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1794,10 +1733,6 @@ theorem rsL (j : ℕ) : IsDoubleCosetRepresentatives₂ (iwahoriSubgroup L m) (u
 end DominantDoubleCosetCover
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1910,10 +1845,6 @@ theorem heckeU_conv_heckeU {A : Type} [CommRing A] (j k : ℕ) :
 end DominantHeckeProduct
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -1985,10 +1916,6 @@ theorem integralUnitriangular_le_iwahoriSubgroup : IntegralUnitriangular L m ≤
 end IntegralUnitriangularSubgroup
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -2108,10 +2035,6 @@ end sums
 end TransversalSums
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -2172,10 +2095,6 @@ theorem stab_unitriangularRootVanishing (j : ℕ) : Stab (UnitriangularRootVanis
 end UnipotentRadicalStability
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -2273,10 +2192,6 @@ theorem nz_blk {M M' : Matrix (Fin 2) (Fin 2) K} (h : M * M' = 1) (hM : ∀ x y,
 end BlockConjugationStability
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -2322,10 +2237,6 @@ theorem transversal_dominant_of_ne_succ (j : ℕ) (hj : j ≠ i + 1) :
 end DominantElementTransversal
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped Classical
@@ -2406,10 +2317,6 @@ theorem tZ_mem_UZ (N : CutAwayMiddle m i → L.rep) : unipotentOfCutAwayMiddle N
 end MiddleEntrySplitting
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped Classical
@@ -2539,10 +2446,6 @@ theorem transversal_unipotent_mul_dominant (c : K) (hc : c ∈ L.O) :
 end UnipotentTwistedTransversal
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped Classical
@@ -2633,10 +2536,6 @@ theorem reflection_conv_heckeU_comm {A : Type} [CommRing A] (j : ℕ) (hj : j �
 end ReflectionDominantCommutation
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped Classical
@@ -2742,10 +2641,6 @@ theorem uniformizerCocharacter_comm_blockGL (M M' : Matrix (Fin 2) (Fin 2) K) (h
 end BiinvariantKernelConvolution
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped Classical
@@ -2882,10 +2777,6 @@ theorem w3_2 (a c d b : K) : mU L m i a * wS m i c * mU L m i b =
 end TripleConvolutionFolding
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped Classical
@@ -2940,10 +2831,6 @@ theorem expand3 (x : GL (Fin m) K) :
 end ConvolutionExpansion
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped Classical
@@ -3054,10 +2941,6 @@ theorem Q3_eq_Q2_of_not_uniformizer_dvd (hF : ∀ g, ∀ k ∈ iwahoriSubgroup L
 end RankTwoCosetSums
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 open scoped Classical
@@ -3143,9 +3026,6 @@ theorem relD : cosetKernelConvolution₂ (iwahoriSubgroup L m) (doubleCosetIndic
 end IwahoriBernsteinRelation
 end EichlerShimuraIwahori
 end
-end
-section
-set_option linter.unusedSimpArgs false
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -3244,8 +3124,6 @@ theorem ihTau_of (h : IwahoriHeckeKernelRelations) : IwahoriHeckeIntertwinerRela
 end IwahoriHeckeIntertwiners
 end EichlerShimuraIwahori
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -3380,8 +3258,6 @@ end IntegralParahoricChain
 end EichlerShimuraIwahori
 
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -3505,8 +3381,6 @@ end ParahoricCosetSets
 end EichlerShimuraIwahori
 
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -3680,8 +3554,6 @@ end ParahoricRowPartition
 end EichlerShimuraIwahori
 
 end
-end
-section
 
 namespace EichlerShimuraIwahori
 namespace NestedThetaCommutatorIdentity
@@ -3868,8 +3740,6 @@ theorem keyId (hθ : ∀ a b, Commute (θ a) (θ b)) (hG : ∀ i, i < k → Good
 
 end NestedThetaCommutatorIdentity
 end EichlerShimuraIwahori
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -4028,8 +3898,6 @@ end ParahoricIndicatorRecursion
 end EichlerShimuraIwahori
 
 end
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -4174,8 +4042,6 @@ end SphericalSpanStability
 end EichlerShimuraIwahori
 
 end
-end
-section
 
 namespace EichlerShimuraIwahori
 namespace ThetaDiscriminantDivisibility
@@ -4385,8 +4251,6 @@ theorem dvdDelta (hθ : ∀ a b, Commute (θ a) (θ b)) (m : ℕ) :
 
 end ThetaDiscriminantDivisibility
 end EichlerShimuraIwahori
-end
-section
 
 noncomputable section
 namespace EichlerShimuraIwahori
@@ -4453,4 +4317,3 @@ end EichlerShimuraIwahori
 
 end
 
-end

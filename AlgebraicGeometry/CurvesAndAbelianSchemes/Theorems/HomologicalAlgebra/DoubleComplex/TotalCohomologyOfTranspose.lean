@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.DoubleComplex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_DoubleComplex_nonempty_HTot_transpose_equiv
 
-set_option autoImplicit false
 
 universe u
 
@@ -134,10 +132,8 @@ theorem solution
   TotalCohomologyTranspose.main D n
 end S_DoubleComplex_nonempty_HTot_transpose_equiv
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -6,7 +6,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open ArithmeticGroupCohomology.LerayHirschCup (dG cupHomCochain)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LeftCupProduct
@@ -147,7 +146,6 @@ end
 section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CupProductEvaluation
@@ -214,7 +212,6 @@ end
 section
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace DeterminantCocycleKernel
@@ -282,7 +279,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace OmegaCocycleTransport
@@ -387,7 +383,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TopCupSign
@@ -452,7 +447,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace TwistedOmegaCocycle
@@ -508,7 +502,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace LowerCupCore
@@ -561,7 +554,6 @@ section
 open CategoryTheory
 open ArithmeticGroupCohomology (IsCoc IsCob headProd)
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeightedShifting
 namespace CupProductAnnihilation
@@ -624,7 +616,6 @@ end WeightedShifting
 end
 end
 section
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting

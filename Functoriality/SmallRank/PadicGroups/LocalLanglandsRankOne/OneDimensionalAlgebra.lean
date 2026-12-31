@@ -17,7 +17,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical
 open IsDedekindDomain NumberField AutomorphyLiftingStatement MeasureTheory DefiniteUnitaryGroup UnitaryTraceComparison Filter Matrix
 open AutomorphicRepresentationsGL (IdeleGroup₃ principalIdele₂ aI localIdeleEmbedding₂ adelicDet Hecke I1)
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Loc
 def Lam : Subgroup (Multiplicative ℝ) := (AddSubgroup.zmultiples (Real.log 2)).toSubgroup
@@ -156,7 +155,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalCoefficients.Stab
 open SymplecticTransfer AdelicSymplecticBasics AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg
@@ -308,7 +306,6 @@ open scoped NumberField Classical Topology WithZeroTopology
 open WeilDeligneTheory hiding ind dg
 open Matrix hiding zpow_neg zpow_neg_one zpow_mul zpow_add
 open WeilDeligneTheory.F ClassFieldsTheory.H IsDedekindDomain NumberField Filter MeasureTheory WithZero SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Stab
@@ -445,7 +442,6 @@ open scoped NumberField Classical Topology WithZeroTopology
 open WeilDeligneTheory hiding ind dg
 open Matrix hiding zpow_neg zpow_neg_one zpow_mul zpow_add
 open WeilDeligneTheory.F ClassFieldsTheory.H IsDedekindDomain NumberField Filter MeasureTheory WithZero SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg LocalHarmonicAnalysis.Ja LocalCoefficients.Loc
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Stab
@@ -598,17 +594,14 @@ lemma exists_zeta_indicator_quot_eq (m0 : 0 < m) : ∃ a : ℂ, a ≠ 0 ∧ ∀ 
 end LocalCoefficients.Stab
 end
 end
-section
 namespace LocalCoefficients
 theorem tate11 : Tate11 := Loc.tate11 ClassFieldsTheory.deligne41
 end LocalCoefficients
-end
 section
 open scoped NumberField Classical Topology WithZeroTopology
 open WeilDeligneTheory hiding ind dg
 open Matrix hiding zpow_neg zpow_neg_one zpow_mul zpow_add
 open WeilDeligneTheory.F ClassFieldsTheory.H IsDedekindDomain NumberField Filter MeasureTheory WithZero SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg LocalHarmonicAnalysis.Ja LocalCoefficients.Loc
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Stab
@@ -699,7 +692,6 @@ open scoped NumberField Classical Topology WithZeroTopology
 open WeilDeligneTheory hiding ind dg
 open Matrix hiding zpow_neg zpow_neg_one zpow_mul zpow_add
 open WeilDeligneTheory.F ClassFieldsTheory.H IsDedekindDomain NumberField Filter MeasureTheory WithZero SymplecticTransfer AutomorphicRepresentationsGL LocalHarmonicAnalysis LocalHarmonicAnalysis.MirabolicRankinSelberg LocalHarmonicAnalysis.Ja LocalCoefficients.Loc
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalCoefficients.Stab
@@ -825,7 +817,6 @@ theorem stab : ∀ n, 0 < n → Stab_ n
 end LocalCoefficients
 end
 end
-section
 namespace LocalCoefficients
 open AutomorphicRepresentationsGL WeilDeligneTheory
 theorem PrincipalSeriesSegments.fact_weilGroupTheorems : Fact WeilGroupTheorems := ⟨_root_.LocalCoefficients.wlf⟩
@@ -842,4 +833,3 @@ theorem ps_all : PsPair ∧ PsChar ∧ StChar ∧ StSt ∧ IsStChar :=
 theorem psIrr : PsIrr := PrincipalSeriesSegments.psIrr
 theorem psAll : PsAll := PrincipalSeriesSegments.psAll
 end LocalCoefficients
-end

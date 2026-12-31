@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.BlockStep.ChainDecomposition.ParabolicRep
 import ArtinConjecture.AllFieldsProofs.BlockStep.ChainDecomposition.Orbits
 import ArtinConjecture.AllFieldsProofs.BlockStep.ChainDecomposition.Coefficients
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.CoefficientDirectSum

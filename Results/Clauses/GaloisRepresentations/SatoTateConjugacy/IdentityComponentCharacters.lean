@@ -6,7 +6,6 @@ import Results.Clauses.GaloisRepresentations.LGroup.ShapiroLemma
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupUniqueness.SchurOrthogonality
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupIsogeny.Centre
 
-set_option autoImplicit false
 
 noncomputable section
 

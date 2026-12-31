@@ -23,7 +23,6 @@ theorem kernelFieldTower_x_sub_eq_linearParameter_atEveryPrime (a : Qb p) : (ker
       algebraMap M (kernelFixedField π) (algebraMap (Qb p) M a) = _
   rw [IsScalarTower.algebraMap_apply (Qb p) (RatFunc (Qb p)) M, RatFunc.algebraMap_eq_C, ← map_sub]
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -5,7 +5,6 @@ import Mathlib.RingTheory.MvPowerSeries.Derivative
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.PolydiscDifferentialForms
 import Reciprocity.RegularWeight.Algebra.PowerSeriesVariables.NilpotentEvaluation
 import Reciprocity.RegularWeight.RigidGeometry.TateSeries.IdentityTheorem
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -80,8 +79,6 @@ theorem pderiv_substF [Fintype σ] {y : σ → MvPowerSeries ι A} {f : MvPowerS
     (fun p => by simp only [substF_coe, pderiv_aeval, MvPowerSeries.pderiv_coe]) hf
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -146,8 +143,6 @@ theorem substA_identityCoordinates : substA I (identityCoordinates (I := I) (ι 
   exact Subtype.ext (substF_X_left f.2)
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -253,8 +248,6 @@ theorem IsDegRes.pbR {k : ℕ} {ω : Finset ι → RestrictedSeriesSubalgebra I 
   · rw [h K hK, map_zero, zero_mul]
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 namespace ChangeOfWeight.RestrictedSeriesDerivative
 
@@ -284,8 +277,6 @@ theorem pbR_apply_minor (y : ι → RestrictedSeriesSubalgebra I ι) (ω : Finse
   simp only [sortedWedge_eq_finsetMinor]
 
 end ChangeOfWeight.RestrictedSeriesDerivative
-end
-section
 
 namespace ChangeOfWeight.AdicLimitSumFiniteness
 open IsLocalRing ChangeOfWeight.TateRestrictedSeries
@@ -363,4 +354,3 @@ theorem evF_map_eq_map_evF {B ι : Type} [CommRing B] [Finite ι] (φ : A →+* 
 
 end
 end ChangeOfWeight.AdicLimitSumFiniteness
-end

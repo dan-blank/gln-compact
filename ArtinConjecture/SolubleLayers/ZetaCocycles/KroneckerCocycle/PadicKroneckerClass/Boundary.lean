@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Adele
 noncomputable section
 open Matrix NumberField IsDedekindDomain Filter Topology Set
 namespace ArtinSoluble.Z.K.PadicKroneckerClass
-set_option linter.unusedSectionVars false
 variable {k : Type} [Field k] [NumberField k] {p : ℕ} [Fact p.Prime] {X : CMTypeData k p} {n n' n'' I I' : Type} [Fintype n] [Fintype n']
   [Fintype n''] {S : Smoothing k n} {U : I → Set (n → Af k)} {T T' Z : Set (n → Af k)} {F F' : (n → Af k) → ℂ_[p]}
   {R : Subring ℂ_[p]} {r : ℕ}

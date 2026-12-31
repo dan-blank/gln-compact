@@ -2,7 +2,6 @@ import Results.Clauses.LFunctions.DualFunctionalEquation.Assembly
 import Results.Clauses.GaloisRepresentations.PureRepresentations.Main
 import Results.Clauses.LFunctions.SerreFactors.PolesConductorMain
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry
 

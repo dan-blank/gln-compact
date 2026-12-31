@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.BottomDegree
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open CategoryTheory
 open scoped Classical
 noncomputable section

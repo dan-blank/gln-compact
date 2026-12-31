@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.RealStandardModu
 section
 open Matrix MeasureTheory
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.G
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL.Loc
@@ -105,7 +104,6 @@ end
 end
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.G
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc
@@ -253,7 +251,6 @@ end
 end
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc G
@@ -333,7 +330,6 @@ end
 section
 open Matrix MeasureTheory Finset
 open scoped InnerProductSpace ComplexConjugate Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.I
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath G

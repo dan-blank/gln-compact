@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Etale.NormalLocalization
-section
 namespace FermatProofs.S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
-set_option autoImplicit false
 universe u
 
 theorem solution
@@ -63,10 +61,8 @@ theorem solution
     (MvPolynomial (Fin Pr.dimension) R) Sf q Sₚ
 end S_Algebra_Smooth_isDomain_and_isIntegrallyClosed_of_isLocalization_atPrime
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

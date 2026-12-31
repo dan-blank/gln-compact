@@ -2,7 +2,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.UnitaryConstituent
 section
 open Matrix
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TensorHermitianForm
 open AutomorphicRepresentation (prods)
@@ -103,7 +102,6 @@ end
 section
 open Matrix
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TensorHermitianForm
 open AutomorphicRepresentation (prods)

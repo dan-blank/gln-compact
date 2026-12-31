@@ -438,7 +438,6 @@ theorem quot_rank : Module.Finite ℤ (Additive Kˣ ⧸ Subgroup.toAddSubgroup (
 end
 end PhiModuleTheory.X.UnitQuotientRank
 end
-section
 
 namespace PhiModuleTheory.X
 namespace UnitGroupBall
@@ -587,7 +586,6 @@ theorem untAll (p : ℕ) [Fact p.Prime] : Unt p := by
     (quot_rank hp0 hp1).1 (quot_rank hp0 hp1).2
 
 end PhiModuleTheory.X
-end
 section
 
 open scoped Classical

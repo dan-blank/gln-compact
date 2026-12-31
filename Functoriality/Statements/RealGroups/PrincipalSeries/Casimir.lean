@@ -3,7 +3,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.Statement
 section
 open Matrix Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.CasimirScalarAction
 open SymplecticTransfer (rt)
@@ -117,7 +116,6 @@ end
 section
 open Matrix Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.CasimirScalarAction
 open SymplecticTransfer (rt)

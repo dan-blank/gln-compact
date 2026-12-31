@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Forms.Types
 import AnabelianGeometry.ReciprocityLaw.Statement
 
-set_option autoImplicit false
 
 noncomputable section
 

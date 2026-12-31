@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualBasisIrreducibility.
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Statement
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.Descent
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.UnipotentResidualBasis
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.EligibleFormCount

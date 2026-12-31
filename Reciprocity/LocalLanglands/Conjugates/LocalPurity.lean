@@ -1,7 +1,6 @@
 import Reciprocity.AllWeights.GaloisRepresentations.WeightMonodromy.PurePairs
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Main
 
-set_option autoImplicit false
 
 open Matrix Module.End
 

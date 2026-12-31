@@ -6,7 +6,6 @@ import Reciprocity.RegularWeight.Families.WeightChange.FramedBlocks
 import Reciprocity.RegularWeight.Families.GaloisDeformations.StepRingGenerators
 import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies.IntegralExtensions
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open IsLocalRing
 namespace ArtinAllFieldsProofs.LiftingRingDilation
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal

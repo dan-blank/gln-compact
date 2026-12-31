@@ -1,8 +1,6 @@
 import Mathlib
 import ArtinConjecture.AllFields.GaloisPoints.FramedLifting.TateDual
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 namespace ArtinAllFieldsProofs.TorsionSubmoduleDescendingChain
 open Matrix ArtinAllFields.Gal.Framed
 variable {G R ι : Type} [Group G] [CommRing R] [Fintype ι] [DecidableEq ι]

@@ -3,7 +3,6 @@ import Results.Clauses.LFunctions.SerreFactors.EulerFactorsAwayFromEll
 import Results.Clauses.LFunctions.SerreFactors.InvolutionsAndEmbeddings
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry
 

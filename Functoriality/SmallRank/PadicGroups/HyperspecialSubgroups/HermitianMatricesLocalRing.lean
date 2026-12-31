@@ -204,7 +204,6 @@ section
 
 open Matrix
 
-set_option linter.unusedSectionVars false
 
 namespace DefiniteUnitaryGroup
 section

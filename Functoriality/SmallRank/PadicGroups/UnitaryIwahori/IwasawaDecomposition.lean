@@ -5,8 +5,6 @@ import Functoriality.SmallRank.Adeles.UnitaryGroups.LocalEmbeddings
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.DiagonalConjugation
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.InertIwasawaDecomposition
 open UnitaryLift
@@ -76,8 +74,6 @@ section
 open NumberField Matrix Topology
 open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (V SemilocalCompletion Ov evO ixE Split LocalOddUnitary chosenPlaceAbove₂ mat cL cP cO Psi IsUnramifiedAdditiveDatum)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 theorem exists_addChar_trivial_on_ne_one {A : Type} [AddCommGroup A] (O : AddSubgroup A) {z : A} (hz : z ∉ O) :
@@ -174,7 +170,6 @@ theorem exists_ok_psi_of_unramified_of_not_split (hU : UnitaryLift.Unr E) (hs : 
 end UnitaryBaseChange.UnitaryIwahoriSubgroup
 end
 end
-section
 noncomputable section
 namespace UnitaryBaseChange.UnitaryIwahoriSubgroup
 theorem nakayama_not_top_le_smul_top {R W : Type} [CommRing R] [AddCommGroup W] [Module R W] [Module.Finite R W] (I : Ideal R) {y : W}
@@ -234,11 +229,8 @@ theorem exists_eig {W ι : Type} [AddCommGroup W] [Module ℂ W] [FiniteDimensio
   exact ⟨m, hm⟩
 end UnitaryBaseChange.UnitaryIwahoriSubgroup
 end
-end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.EquivariantSpanVanishing
 open UnitaryLift
@@ -331,8 +323,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.BorelEigenfunctional
 open UnitaryLift

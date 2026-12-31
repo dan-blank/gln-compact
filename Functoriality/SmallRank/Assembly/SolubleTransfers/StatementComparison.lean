@@ -13,7 +13,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.NumberTheoreticL
 section
 open NumberField Filter Matrix
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -66,7 +65,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.E5
 open AutomorphicRepresentationsGL hiding WBC
@@ -144,8 +142,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers.E5
 open AutomorphicRepresentationsGL hiding WBC
@@ -243,7 +239,6 @@ end
 section
 open NumberField Matrix IsDedekindDomain
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -346,9 +341,6 @@ end
 section
 open NumberField IntermediateField
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -519,8 +511,6 @@ end
 section
 open NumberField IntermediateField
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC
@@ -639,7 +629,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers.H
 namespace SolubleStatementLemmas

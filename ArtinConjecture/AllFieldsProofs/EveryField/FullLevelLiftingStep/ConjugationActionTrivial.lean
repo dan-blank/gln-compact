@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.MovingPla
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.TrivialAction
 import ArtinConjecture.AllFieldsProofs.EveryField.FullLevelLiftingStep.ConjugationActionSmooth
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.OrderLiftingStep

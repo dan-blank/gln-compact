@@ -11,7 +11,6 @@ open scoped NNReal ENNReal
 noncomputable section
 namespace AbcFoundations.Tiling
 open CokernelSymbol
-set_option linter.unusedSectionVars false
 
 variable (F : Flat) {A : Type} [Fintype A] [DecidableEq A] [Nonempty A] (c : End A) (n : ℕ) {δ h R : ℝ}
 

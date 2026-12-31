@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.LocalRibbon.BlockMap
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.RibbonLocalGluing
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA Filter IsLocalRing Ideal.Quotient

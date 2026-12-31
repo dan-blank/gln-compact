@@ -3,8 +3,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.EqualRankDualit
 import Functoriality.SmallRank.Adeles.ThetaSums.MirabolicUnfolding
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ENNReal Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.KirillovKernel
 open AutomorphicRepresentationsGL RankinSelbergTheory.D

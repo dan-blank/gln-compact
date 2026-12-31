@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.RepresentativeIndependence.
 import ArtinConjecture.GaloisFields.AutomorphicForms.RepresentativeIndependence.CompactEquivariance
 import Mathlib.LinearAlgebra.Alternating.Uncurry.Fin
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator
 noncomputable section

@@ -15,7 +15,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -95,7 +94,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -214,7 +212,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -345,7 +342,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -475,7 +471,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -549,7 +544,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -640,7 +634,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -690,7 +683,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -762,7 +754,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -920,7 +911,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -988,7 +978,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -1110,7 +1099,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -1225,7 +1213,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -1390,7 +1377,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -1530,7 +1516,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -1608,7 +1593,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -1676,7 +1660,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -1778,7 +1761,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hv
@@ -1896,7 +1878,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
 open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass)
 open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN ipI)
 open WeilDeligneTheory (ptV chQ)
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace PolarisedDeformation.hu

@@ -7,7 +7,6 @@ open IwahoriModel (Rank)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃)
 open ChangeOfWeight ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps ChangeOfWeight.WeightDictionary
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ReciprocityAssembly.ParahoricLevelEnd
 section

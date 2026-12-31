@@ -1,6 +1,5 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Stability.Annulus
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Stability

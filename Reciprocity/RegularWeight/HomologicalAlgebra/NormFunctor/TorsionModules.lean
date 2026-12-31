@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.GaloisPoints.ChangeOfWeig
 open NormFunctor (GQ MaximalCompactAtQ IwQ IwahoriPowerSubgroupPi fixedVectors₂ hkG diamondElementPi piQ permElementPi HyperspecialFactorData TaylorWilesLocalData₂ WQ ratioNormIdeal diamondEliminationIdeal diamondAugmentationIdeal)
 open Classicality NormFunctor.DoubleCosetFunctionSum NormFunctor.NormSubfunctorInclusion CategoryTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 
 noncomputable section
 attribute [local instance 2000] Pi.addCommGroup Pi.module

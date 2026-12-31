@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.ConstantExtension
 import AnabelianGeometry.TeichmullerForms.Prym.OpenSubgroups
 import AnabelianGeometry.TeichmullerForms.Prym.TorsionClasses
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Prym

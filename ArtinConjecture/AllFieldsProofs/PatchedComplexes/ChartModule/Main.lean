@@ -2,9 +2,6 @@ import ArtinConjecture.AllFieldsProofs.PatchedComplexes.ChartModule.DiamondOpera
 import ArtinConjecture.AllFields.Assembly.ChartLinearAlgebra
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.PatchingDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 open scoped Classical Pointwise Topology
 open Finset CategoryTheory

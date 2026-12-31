@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Action.CrowellSequence
 import AnabelianGeometry.CoveringTowers.Action.GroupRingCohomology
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Action
 

@@ -1,6 +1,5 @@
 import Results.AllFields.AbelianVarieties.CohomologySteps
 
-set_option autoImplicit false
 
 open CategoryTheory Limits AlgebraicGeometry Opposite Abelian EtaleCohomologyTheory
 

@@ -393,7 +393,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace UltraproductCharacterClass
@@ -458,7 +457,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting WeightedShifting.BlockTraceLimitStatements
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace NormFunctor
 namespace RenamingCompositumFields
@@ -553,7 +551,6 @@ open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
 open WeightedShifting.BlockTraceLimitStatements
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 

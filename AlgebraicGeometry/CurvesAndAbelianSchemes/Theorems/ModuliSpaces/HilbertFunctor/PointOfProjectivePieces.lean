@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.MacaulayGrowth.HilbertFunctionOfMaximalGrowth
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.GeneratedInOneDegree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.HilbertFunctor.PointOfTruncatedIdeal
-section
 namespace FermatProofs.S_Module_free_quotient_range_of_ker_baseChange_residueField_le
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -65,11 +63,8 @@ theorem _root_.Module.free_quotient_range_of_ker_baseChange_residueField_le
   TorFreenessCriterion.free_quotient_range f h
 end S_Module_free_quotient_range_of_ker_baseChange_residueField_le
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_free_piece_of_isLocalRing_of_forall_relation_mem_span
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -515,11 +510,8 @@ theorem _root_.AlgebraicGeometry.HilbertFunctor.free_piece_of_isLocalRing_of_for
     exact free_piece_add F hF d (hL d)
 end S_AlgebraicGeometry_HilbertFunctor_free_piece_of_isLocalRing_of_forall_relation_mem_span
 end FermatProofs
-end
-section
 namespace FermatProofs.S_MvPolynomial_relation_mem_span_of_forall_finrank_piece_succ_le
 
-set_option autoImplicit false
 
 namespace LinearSyzygies
 
@@ -1181,7 +1173,6 @@ theorem infinite_main [Infinite K] : ∀ (n : ℕ) (m : ℕ), 1 ≤ m → ∀ (g
 
 end InfiniteField
 
-section DegreeZero
 
 theorem of_degree_zero {n g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) K) (hF : ∀ i, (F i).IsHomogeneous 0)
     (a : Fin (n + 1) → K) (ha : a (Fin.last n) ≠ 0) :
@@ -1224,7 +1215,6 @@ theorem zero_degree_main : ∀ (n g : ℕ) (F : Fin g → MvPolynomial (Fin (n +
         (of_degree_zero F hF a ha)
         (zero_degree_main n g (fun i => phi a (F i)) hF') d c hc hcF
 
-end DegreeZero
 
 section Descent
 
@@ -1423,11 +1413,8 @@ theorem _root_.MvPolynomial.relation_mem_span_of_forall_finrank_piece_succ_le
   LinearSyzygies.main n m g F hF hmax d c hc hcF
 end S_MvPolynomial_relation_mem_span_of_forall_finrank_piece_succ_le
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_of_projective_piece_succ
 
-set_option autoImplicit false
 
 open MvPolynomial AlgebraicGeometry.HilbertFunctor
 open scoped TensorProduct
@@ -1697,4 +1684,3 @@ theorem _root_.AlgebraicGeometry.HilbertFunctor.exists_point_I_eq_of_projective_
            rankAtStalk_piece := hrank }, rfl⟩
 end S_AlgebraicGeometry_HilbertFunctor_exists_point_I_eq_of_projective_piece_succ
 end FermatProofs
-end

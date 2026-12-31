@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.GroupRingCancel
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.Statement
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.E
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk WBC

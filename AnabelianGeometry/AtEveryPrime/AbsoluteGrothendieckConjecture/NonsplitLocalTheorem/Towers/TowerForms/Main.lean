@@ -7,7 +7,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLoc
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerForms.BranchPointSum
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.TowerForms.Existence
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers
 open AbsoluteGrothendieck.CrossedProductExtension.W71
@@ -34,4 +33,3 @@ theorem gaussPointLambdaExists_holds₂_atEveryPrime : GaussPointLambdaExistsAtE
 
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers
 
-end

@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.UnramifiedConstituents
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers

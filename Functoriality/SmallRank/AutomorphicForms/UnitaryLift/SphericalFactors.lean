@@ -9,8 +9,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.EmbeddingInGe
 import Functoriality.SmallRank.AutomorphicForms.UnitaryLift.AdelicComponents
 section
 open NumberField Filter Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.SphericalUnramifiedFactors
@@ -71,8 +69,6 @@ end
 section
 open NumberField Filter Matrix
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift.SphericalUnramifiedFactors
@@ -220,8 +216,6 @@ end
 end
 section
 open NumberField Filter Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryLift

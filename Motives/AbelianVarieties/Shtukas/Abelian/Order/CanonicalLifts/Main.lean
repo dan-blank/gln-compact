@@ -9,7 +9,6 @@ import Motives.AbelianVarieties.Shtukas.Basic.AlmostAllPlaces
 import Motives.AbelianVarieties.Shtukas.Abelian.ReferenceVariety.ResidueFrobeniusFixedNumbers
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.Order.Lifts
 open Matrix Filter Gluing Theta

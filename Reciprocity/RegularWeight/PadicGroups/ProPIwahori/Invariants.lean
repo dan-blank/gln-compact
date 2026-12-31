@@ -4,7 +4,6 @@ import Functoriality.SmallRank.PadicGroups.ParahoricTypes.LocalFieldParahorics
 section
 open NumberField Matrix
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.GlDSt
 variable {F : Type} [Field F] [NumberField F] {v : AdelicSymplecticBasics.Pl F} {n : ℕ}
@@ -36,8 +35,6 @@ open BaseChangeAndInduction (nu ch Chr)
 open LocalCoefficients (chr)
 open AutomorphicRepresentationsGL.ZelevinskyClassification (tr sy)
 open AutomorphicTensorProduct.ParahoricSubgroups
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace FramedDeformation.IwahoriBorelFunctional
@@ -83,7 +80,6 @@ end
 section
 open NumberField Matrix
 open AutomorphicComparison (Rp GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FramedDeformation.PermutationEvaluationInjective
 variable {F : Type} [Field F] [NumberField F] {v : AdelicSymplecticBasics.Pl F} {n : ℕ}
@@ -136,8 +132,6 @@ section
 open NumberField Matrix
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer hiding IndS dualP
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.IwahoriRankBound
 variable {F : Type} [Field F] [NumberField F] {v : AdelicSymplecticBasics.Pl F} {n : ℕ}
@@ -233,8 +227,6 @@ open BaseChangeAndInduction (nu ch Chr)
 open LocalCoefficients (chr)
 open AutomorphicRepresentationsGL.ZelevinskyClassification (tr sy)
 open AutomorphicTensorProduct.ParahoricSubgroups
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace FramedDeformation.BorelCuspidalSupport
@@ -287,8 +279,6 @@ section
 open NumberField Matrix
 open AutomorphicComparison (Rp GLv)
 open SymplecticTransfer hiding IndS dualP
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation.IwahoriLexTriangularity
 variable {F : Type} [Field F] [NumberField F] {v : AdelicSymplecticBasics.Pl F} {m : ℕ}

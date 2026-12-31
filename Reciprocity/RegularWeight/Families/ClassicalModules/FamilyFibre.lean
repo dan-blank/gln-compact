@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.Analysis.BinomialWeights.CoefficientRing
 import Reciprocity.RegularWeight.Families.DistributionModules.IwahoriULDecomposition
 import Reciprocity.RegularWeight.Statements.WeightChange.LocalFamily
 import Reciprocity.RegularWeight.Families.ClassicalModules.LatticeFiniteness
-section
 
 noncomputable section
 open ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.LoFn ChangeOfWeight.LoCm PhiModuleTheory.D IsLocalRing
@@ -76,8 +75,6 @@ end
 
 end ChangeOfWeight.ClassicalEvaluationDivisibility
 end
-end
-section
 
 noncomputable section
 open ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.LoFn ChangeOfWeight.LoCm PhiModuleTheory.D IsLocalRing
@@ -135,8 +132,6 @@ end
 
 end ChangeOfWeight.ClassicalEvaluationDivisibility
 end
-end
-section
 
 noncomputable section
 open ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.LoFn ChangeOfWeight.LoCm PhiModuleTheory.D IsLocalRing
@@ -300,8 +295,6 @@ theorem locExHolds (h1 : T.FamEx) (h2 : T.ClCmp) (h3 : T.ClassicalIndexAccumulat
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm ChangeOfWeight.LoFn
@@ -356,8 +349,6 @@ theorem tau_dvd_p (ϖ : O) (hne : ∀ x : O, x ≠ 0 → ∃ c : ℕ, x ∣ ϖ ^
 
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
-end
-section
 
 noncomputable section
 open Matrix Finset IsLocalRing
@@ -403,8 +394,6 @@ def extendedMonoidModule [IsLocalRing A] (hR1 : R 1 = LinearMap.id)
 
 end ChangeOfWeight.PolynomialRepresentationEntries
 end
-end
-section
 
 noncomputable section
 open Matrix Finset IsLocalRing ChangeOfWeight.LoCm
@@ -475,8 +464,6 @@ theorem stdExtHolds : T.StdExt := by
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.PolynomialMatrixFunction ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm ChangeOfWeight.LoFn
@@ -538,8 +525,6 @@ theorem tens_B (hCl : T.ClRelC) (hτ : ∀ e, L.τ e L.ϖp ≠ 0) (hτu : ∀ e,
   simp only [Pi.smul_apply, smul_eq_mul]
 end ChangeOfWeight.LoSl
 end
-end
-section
 
 noncomputable section
 open Matrix Finset ChangeOfWeight.MinorMonomialLattice ChangeOfWeight.PolynomialMatrixFunction ChangeOfWeight.IwahoriLUDecomposition ChangeOfWeight.LowerUpperIntegrality ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.GoodLowerTriangular ChangeOfWeight.LoCm ChangeOfWeight.LoFn
@@ -684,5 +669,4 @@ theorem core (hCl : T.ClRelC) (hPr : T.ProductIndependence) (hCx : T.Independenc
   simp only [map_smul, Matrix.mulVec, dotProduct, Matrix.map_apply, Algebra.smul_def]
   rfl
 end ChangeOfWeight.LoSl
-end
 end

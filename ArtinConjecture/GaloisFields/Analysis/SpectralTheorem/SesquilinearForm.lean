@@ -4,7 +4,6 @@ import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.CStarAlgebra.ContinuousMap
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open MeasureTheory BoundedContinuousFunction Complex
 open scoped InnerProductSpace ComplexConjugate
 noncomputable section

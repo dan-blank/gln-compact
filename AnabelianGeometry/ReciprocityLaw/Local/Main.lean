@@ -6,7 +6,6 @@ import AnabelianGeometry.ReciprocityLaw.Local.Composition
 import AnabelianGeometry.ReciprocityLaw.Local.NodalOfGraph
 import AnabelianGeometry.ReciprocityLaw.Local.Weights
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Local
 

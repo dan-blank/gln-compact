@@ -377,7 +377,6 @@ theorem AbelianSchemeRigidity.homExt_of_fgSubalgebraInDvrSubfield (hD : AbelianS
 end UnitaryShimuraModels
 end
 end
-section
 noncomputable section
 namespace UnitaryShimuraModels.AbelianSchemeRigidity
 
@@ -446,8 +445,6 @@ end UnitaryShimuraModels.AbelianSchemeRigidity
 
 
 end
-end
-section
 noncomputable section
 namespace UnitaryShimuraModels
 
@@ -457,7 +454,6 @@ theorem homExt_of_bcEx (hBC : AbelianSchemeBaseChangeExists) : HomExt :=
       A hA hAtop K')) hBC
 
 end UnitaryShimuraModels
-end
 end
 section
 open IsLocalRing NumberField
@@ -1040,7 +1036,6 @@ end
 end
 section
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian NumberField
 noncomputable section
 namespace UnitaryShimuraModels.Hf

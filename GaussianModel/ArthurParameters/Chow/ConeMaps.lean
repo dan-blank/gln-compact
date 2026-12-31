@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.Chow.DirectImage02
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Chow
 open RamanujanBound Variety Set

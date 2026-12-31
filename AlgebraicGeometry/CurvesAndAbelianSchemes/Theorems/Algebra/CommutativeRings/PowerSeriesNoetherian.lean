@@ -4,7 +4,6 @@ import Mathlib.Data.Finsupp.Option
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import Mathlib.RingTheory.MvPowerSeries.Inverse
 import Mathlib.RingTheory.AdicCompletion.Noetherian
-section
 namespace FermatProofs.S_MvPowerSeries_isNoetherianRing_of_finite
 
 universe u v w
@@ -110,7 +109,6 @@ theorem solution {σ : Type u} {R : Type v} [Finite σ] [CommRing R]
   MvPowerSeriesNoetherian.isNoetherianRing_of_finite R σ
 end S_MvPowerSeries_isNoetherianRing_of_finite
 end FermatProofs
-end
 section
 
 universe u v w

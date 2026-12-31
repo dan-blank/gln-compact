@@ -97,8 +97,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped TensorProduct
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace BaseChangeAction
@@ -196,8 +194,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped TensorProduct
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace BaseChangeFunctor
@@ -247,8 +243,6 @@ section
 open ChangeOfWeight Filter CategoryTheory
 open scoped TensorProduct
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality
 namespace BaseChangeLevel
@@ -468,7 +462,6 @@ end KoszulConeHom
 end Classicality
 end
 end
-section
 
 noncomputable section
 namespace Classicality
@@ -526,5 +519,4 @@ theorem pow_bound {A X : Type} [CommRing A] [AddCommGroup X] [Module A X] [IsNoe
 
 end IdealTorsionFiniteness
 end Classicality
-end
 end

@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.PositionCondition
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Ascent
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.CrystallineLifts
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Boundary
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.L.Crys
 variable {p : ℕ} [Fact p.Prime] {C A ν : Type} [NormedField C] [NormedAlgebra ℚ_[p] C] [NormedAlgebra (PadicAlgCl p) C]
   [IsUltrametricDist C] [CompleteSpace C] [IsAlgClosed C] [NormedCommRing A] [NormedAlgebra C A] [IsJet C A]

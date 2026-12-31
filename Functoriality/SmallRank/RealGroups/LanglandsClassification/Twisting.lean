@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.Conjugation
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.ComplexStandardModules
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Lr.G
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification LocalHarmonicAnalysis.NumberFieldFlath AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors
@@ -226,6 +225,4 @@ theorem parC_iff_eq_of_irrGK_maps (I : T.LocInf) {π : Cusp K (Fin n)} {w M} (h 
       (BadulescuRenardClassification.maps_symm h.1 i ((k _ h.1.1).1 h.2))⟩
 end LocalHarmonicAnalysis.Lr
 end
-end
-section
 end

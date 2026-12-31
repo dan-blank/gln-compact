@@ -4,7 +4,6 @@ import AnabelianGeometry.CoveringTowers.Surface.Demushkin
 import AnabelianGeometry.CoveringTowers.Surface.Lyndon
 import AnabelianGeometry.CoveringTowers.Unique.Koszul
 
-set_option autoImplicit false
 
 noncomputable section
 

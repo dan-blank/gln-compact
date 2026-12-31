@@ -6,8 +6,6 @@ section
 open scoped Topology Classical
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CosetSumOperator
 variable {G : Type} [Group G]
@@ -115,8 +113,6 @@ open MeasureTheory
 open AutomorphicComparison (Rp)
 open UnitaryTraceComparison (dc)
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext orb_lc)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CosetSumOperator
 section alg
@@ -243,8 +239,6 @@ open scoped Topology Classical ENNReal
 open MeasureTheory
 open AutomorphicComparison (Rp)
 open LocalHarmonicAnalysis.GelfandKazhdan (dual_ext)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CosetSumOperator
 variable {G : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G] {μ : Measure G} [SimpleTraceFormula.IsTwoSidedHaarMeasure μ]
@@ -310,8 +304,6 @@ end
 section
 open scoped Topology Classical
 open AutomorphicComparison (Rp)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange.CosetSumOperator
 variable {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {J J' : Subgroup G} {R : Rp G} {f : G → ℂ}

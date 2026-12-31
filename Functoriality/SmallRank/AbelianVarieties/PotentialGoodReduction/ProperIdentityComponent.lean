@@ -10,7 +10,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.ValuationEx
 section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing
 noncomputable section
@@ -126,7 +125,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing
 noncomputable section
@@ -313,7 +311,6 @@ end
 section
 set_option backward.isDefEq.respectTransparency.types false
 set_option maxHeartbeats 1000000
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open IsLocalRing NumberField
 noncomputable section

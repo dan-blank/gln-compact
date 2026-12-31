@@ -6,7 +6,6 @@ open RamanujanBound Function Finset Module
 open Jets (rlen kos kos_apply kos_kos kos_add kos_comp gap gap_trans gap_comap gap_le gap_mono loss loss_pos)
 open Fintype (card)
 open RamanujanBound.Koszul (sign)
-set_option linter.unusedSectionVars false
 
 variable {Λ M Γ σ σ' τ Φ : Type} [Ring Λ] [BigLength Λ] [AddCommGroup M] [Module Λ M] [SeminormedAddCommGroup Γ]
   [Fintype σ] [LinearOrder σ] [Fintype σ'] [LinearOrder σ'] [Fintype τ] [LinearOrder τ] {ε r : ℝ}

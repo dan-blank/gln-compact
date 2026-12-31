@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Lefschetz.Fibre
 import AnabelianGeometry.CoveringTowers.Surface.Alexander
 import AnabelianGeometry.CoveringTowers.Traces.Interpolant
 
-set_option autoImplicit false
 
 noncomputable section
 

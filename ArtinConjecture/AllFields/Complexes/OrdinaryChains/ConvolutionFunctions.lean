@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.Complexes.OrdinaryChains.Local.Components
 noncomputable section
 open scoped Classical Pointwise
 open Matrix NumberField Function
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Cx
 open Ch Lc
 variable {p N : ℕ} {K R W : Type} [Field K] [NumberField K] [CommRing R] [AddCommGroup W] [Module R W] (X : Side p K) {S S' : Set (Pl K)}

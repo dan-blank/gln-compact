@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.ModelCoordinates
 noncomputable section
 namespace ArtinSoluble.L.Fam.Scal
 open Filter Topology Loc
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {B : Base p} {W : Basic} (V : Values B W) {K : PField p} [FiniteDimensional ℚ_[p] K] [HasQuad K]
 
 def u0 (t : Bool) (ϰ : Chars Kˣ ℂ_[p]) (n : ℕ) (χ : Chars Kˣ ℂ_[p]) : ℂ_[p] :=

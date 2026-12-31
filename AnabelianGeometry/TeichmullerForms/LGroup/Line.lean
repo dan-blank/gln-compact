@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.LGroup.Line.Family
 import AnabelianGeometry.TeichmullerForms.LGroup.TripodMap
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Line

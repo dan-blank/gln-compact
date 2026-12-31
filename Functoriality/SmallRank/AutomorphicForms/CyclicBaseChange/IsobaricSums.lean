@@ -8,8 +8,6 @@ import Functoriality.SmallRank.Statements.BaseChangeAndInduction.ConverseTheorem
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
 open AutomorphicRepresentationsGL hiding WBC
@@ -111,9 +109,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
 open AutomorphicRepresentationsGL hiding WBC
@@ -206,9 +201,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryConverseTheorem.SolubleBaseChangeInduction
 open AutomorphicRepresentationsGL hiding WBC

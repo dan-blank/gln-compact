@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.SeriesRings
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.UniversalComplex
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChartFlagComparison
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.MC.MainConjecturePropagation.ThetaPropagation.RankOneTheta
 open ArtinSoluble hiding eps

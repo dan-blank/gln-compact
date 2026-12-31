@@ -6,7 +6,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.ConjugateRestriction.M
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.FinitelyManyComponents.Main
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.ResiduallyTrivialRestriction.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.CrystallinePath
 open ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L

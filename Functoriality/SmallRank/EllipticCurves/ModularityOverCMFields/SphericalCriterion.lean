@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.Segment
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields.SphericalOfUnramifiedCharacter₂
@@ -104,7 +103,6 @@ end
 section
 open NumberField Filter Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ModularityOverCMFields

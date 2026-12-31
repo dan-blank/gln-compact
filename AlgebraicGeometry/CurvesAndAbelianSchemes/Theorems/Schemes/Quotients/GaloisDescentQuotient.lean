@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.Schemes.ProjectiveImmers
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FiniteGroupQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Descent.QuasiCompactSeparatedFaithfullyFlat
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FiniteQuotientQuasiProjective
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_forall_exists_isAffineOpen_invariant_of_isSeparated_of_finset
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory
 
@@ -72,10 +70,8 @@ theorem solution
       exact hy (g * h)
 end S_AlgebraicGeometry_Scheme_forall_exists_isAffineOpen_invariant_of_isSeparated_of_finset
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open AlgebraicGeometry CategoryTheory
 
@@ -87,10 +83,8 @@ theorem AlgebraicGeometry.Scheme.forall_exists_isAffineOpen_invariant_of_isSepar
     {G : Type v} [Group G] [Finite G] (ρ : G →* Aut X) :
     ∀ x : X, ∃ U : X.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_forall_exists_isAffineOpen_invariant_of_isSeparated_of_finset.solution
 end
-section
 namespace FermatProofs.S_Algebra_bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -249,10 +243,8 @@ theorem solution
           · intro h; exact absurd (Finset.mem_univ _) h
 end S_Algebra_bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
@@ -273,10 +265,8 @@ theorem Algebra.bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois
     Function.Bijective (Algebra.TensorProduct.lift (ι : C →ₐ[𝒪] A) (IsScalarTower.toAlgHom 𝒪 𝒪' A)
       (fun c l => Commute.all _ _) : C ⊗[𝒪] 𝒪' →ₐ[𝒪] A) := by p2m_exact_reverting @_root_.FermatProofs.S_Algebra_bijective_tensorProduct_lift_of_forall_iff_mem_range_of_galois.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_isPullback_of_quotient_of_galois_of_finite_action
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
@@ -461,10 +451,8 @@ theorem solution
   · simp
 end S_AlgebraicGeometry_Scheme_isPullback_of_quotient_of_galois_of_finite_action
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 open scoped TensorProduct
@@ -491,10 +479,8 @@ theorem AlgebraicGeometry.Scheme.isPullback_of_quotient_of_galois_of_finite_acti
         (by rw [← Scheme.Hom.comp_preimage, hq σ]) t = t}) :
     CategoryTheory.IsPullback q πM' πM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 𝒪'))) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_isPullback_of_quotient_of_galois_of_finite_action.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_forall_mem_forall_preimage_eq_of_isSeparated_of_finset
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -562,10 +548,8 @@ theorem solution
       exact Finset.inf_le (Finset.mem_univ (g * h))
 end S_AlgebraicGeometry_Scheme_exists_isAffineOpen_forall_mem_forall_preimage_eq_of_isSeparated_of_finset
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -580,7 +564,6 @@ theorem AlgebraicGeometry.Scheme.exists_isAffineOpen_forall_mem_forall_preimage_
 end
 section
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -595,12 +578,10 @@ theorem AlgebraicGeometry.Scheme.exists_isImmersion_proj_comp_of_isImmersion_pro
     ∃ (qpn : ℕ) (qpι : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (qpn + 1)) S)),
       IsImmersion qpι ∧ qpι ≫ ProjSpace.π S qpn = πX ≫ Spec.map (CommRingCat.ofHom (algebraMap S S')) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_isImmersion_proj_comp_of_isImmersion_proj_of_finite_free.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_quotient_isPullback_of_galois_of_finite_action
 attribute [-instance] AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensSubtypeForallMinMemAddSubgroupFamilies AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.instModulePreGlue AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensSubtypeForallMinMemAddSubgroupFamilies
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.glueComponent_glueMk AlgebraicGeometry.Scheme.Modules.UnitCocycle.mk.injEq AlgebraicGeometry.Scheme.Modules.UnitCocycle.mk.sizeOf_spec AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -708,12 +689,10 @@ theorem solution
   exact ⟨M, πM, q, hq, hcart, hsepM, hqcM, hfpM, hAFM, hQPM⟩
 end S_AlgebraicGeometry_Scheme_exists_quotient_isPullback_of_galois_of_finite_action
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.instSMulCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensSubtypeForallMinMemAddSubgroupFamilies AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.instModulePreGlue AlgebraicGeometry.Scheme.Modules.GlueOfCocycle.instModuleCarrierObjOppositeOpensCarrierCarrierCommRingCatPresheafOpOpensSubtypeForallMinMemAddSubgroupFamilies
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.glueComponent_glueMk AlgebraicGeometry.Scheme.Modules.UnitCocycle.mk.injEq AlgebraicGeometry.Scheme.Modules.UnitCocycle.mk.sizeOf_spec AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 

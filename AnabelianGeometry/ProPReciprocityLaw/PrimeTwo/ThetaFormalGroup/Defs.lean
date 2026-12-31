@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Transport
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Model.System
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two

@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.RealTowers
 import ArtinConjecture.AllFieldsProofs.EveryField.UnramifiedTwist.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.GaloisApproximation.LiftObstruction.DeepQ
 open ArtinSoluble

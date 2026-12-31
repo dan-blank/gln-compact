@@ -64,14 +64,12 @@ end T
 end FramedDeformation.HeckeModuleExtensionStatements
 end
 end
-section
 
 theorem FramedDeformation.HeckeModuleExtensionStatements.heckeModuleWithUExists_asm (hA : FramedDeformation.HeckeModuleExtensionStatements.T.HeckeModuleExtendedAction) (hR : FramedDeformation.HeckeModuleExtensionStatements.T.ExtendedActionRelations) : FramedDeformation.DefiniteIwahoriStatements.T.HeckeModuleWithUExists := by
   intro l _ E m D _ C ι wt R' U₀ w ϖ u φ e q Q n 𝒜 hW hOk polarization_condition hm hRc hCI hQ hDec
   obtain ⟨H, act, eM, hL, hWL, hext, hcomm⟩ := hA l E m D C ι wt R' U₀ w ϖ u φ e q Q n 𝒜 hW hOk polarization_condition hm hRc hCI hQ hDec
   exact ⟨H, act, ⟨hext, eM, hL⟩, hR l E m D C ι wt R' U₀ w ϖ u φ e q Q n 𝒜 hW hOk polarization_condition hm hRc hCI hQ hDec H act eM hL hWL hext hcomm⟩
 
-end
 section
 
 open scoped Matrix Classical NumberField TensorProduct

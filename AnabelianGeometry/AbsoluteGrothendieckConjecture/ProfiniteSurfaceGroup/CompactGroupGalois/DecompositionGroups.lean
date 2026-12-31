@@ -4,7 +4,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.KummerExt
 namespace AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.CompactGroupGalois
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal AbsoluteGrothendieck.ClassGroupPTorsion
 noncomputable section
-set_option linter.style.haveILetI false
 
 variable {M KK G : Type} [Field M] [Field KK] [Algebra M KK] [Group G] {af : G →* RingAut KK}
   {ι : KK →ₐ[M] AlgebraicClosure M} {ρ : GaM M →* G}

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.TraceFormula.OrdinaryFixedPoints.ParabolicSubgrou
 import Functoriality.SmallRank.Statements.UnitaryShimura.TowerCohomology
 open scoped NumberField TensorProduct Matrix Classical Topology
 open IsDedekindDomain NumberField CharactersWithLocalConditions AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura
 open B1 in

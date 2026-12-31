@@ -8,7 +8,6 @@ import Functoriality.SmallRank.LFunctions.TensorProduct.ArchimedeanFactor
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealFunctoriality.InductionCentralCharacter
 open AutomorphicRepresentationsGL hiding WBC
@@ -103,7 +102,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical Topology
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality.InductionCentralCharacter

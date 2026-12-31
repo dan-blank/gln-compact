@@ -4,7 +4,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.Uni
 import GaussianModel.FormsAsCovers.MainTheorem.Robustness.QuotientComparison.UniformModulus.GeneratorPoles
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Prime.Inner.Folding.Uniform
 
 open GaussianFoundations GaussianFoundations.Laurent QuaternionForms Grand Grand.Variety Filter Topology Finset Maass Matrix Summit.Prime.Strong Summit.Weak.Cone Pairs

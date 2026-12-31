@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.NumberFields.Globalization.LocalFieldRealiza
 import ArtinConjecture.GaloisFields.Families.DatumExtension.CompositumPlace
 import ArtinConjecture.GaloisFields.Families.FormBaseChange.DegreeOnePlaces
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField
 noncomputable section
 namespace ArtinGaloisProofs.globN

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.SelfDualLatticeClas
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices
@@ -38,7 +37,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices
@@ -116,7 +114,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices
@@ -188,8 +185,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices
@@ -329,8 +324,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices IntegralMatrixLattice
@@ -412,8 +405,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices IntegralMatrixLattice HermitianFormUniqueness
@@ -515,8 +506,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices IntegralMatrixLattice HermitianFormUniqueness NormOneScaling
@@ -637,10 +626,6 @@ end
 section
 open Polynomial Matrix Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices
@@ -737,8 +722,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices IntegralMatrixLattice HermitianFormUniqueness NormOneScaling
@@ -815,8 +798,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices
@@ -971,8 +952,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices
@@ -1070,8 +1049,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices
@@ -1164,9 +1141,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices UnitaryTraceFormula.IntegralClosureIndex
@@ -1281,8 +1255,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices UnitaryTraceFormula.IntegralClosureIndex

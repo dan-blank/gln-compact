@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonPositivity.IntegralPart
 import ArtinConjecture.GaloisFields.AutomorphicForms.CuspFormSpan.SphericalCuspidal
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory IsDedekindDomain
 open NumberField.InfinitePlace.Completion
 open scoped Classical

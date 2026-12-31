@@ -10,7 +10,6 @@ import Results.AllFields.Descent.PlacesAwayFromEll
 import Results.AllFields.Descent.PlacesAboveEll
 import Results.AllFields.Descent.WeightMonodromy
 
-set_option autoImplicit false
 
 theorem MainClauses.ArithmeticGeometry.DescentOverNumberFields.result : MainClauses.ArithmeticGeometry.DescentOverNumberFields.Result :=
   glue st_along st_sums st_moves st_fields st_gal st_trivial st_descent st_artin st_fontaineMazur st_away st_above st_weight

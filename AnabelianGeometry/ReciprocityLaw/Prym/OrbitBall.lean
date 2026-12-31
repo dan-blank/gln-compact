@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Prym.OrbitDefs
 import AnabelianGeometry.ReciprocityLaw.Prym.OrbitBallTower
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Orbit.Ball

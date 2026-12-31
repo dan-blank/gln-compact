@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.KroneckerProduct
 import Reciprocity.FontaineMazur.Local.Periods.HodgeTateRange.Main
 
-set_option autoImplicit false
 
 open Matrix Kronecker TensorProduct
 

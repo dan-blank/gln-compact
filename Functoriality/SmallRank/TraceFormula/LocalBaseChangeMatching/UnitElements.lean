@@ -7,7 +7,6 @@ open scoped NumberField Topology
 open Matrix Filter
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Unit
 open SimpleTraceFormula.AdelicGroupAwayFromS (mem_awayFromFinset_iff awayFromFinset_ext)
@@ -198,7 +197,6 @@ open scoped NumberField Topology Classical
 open Matrix Filter Polynomial
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Unit
 open SimpleTraceFormula.AdelicGroupAwayFromS (mem_awayFromFinset_iff awayFromFinset_ext Good)
@@ -320,7 +318,6 @@ open scoped NumberField Topology Classical
 open Matrix Filter Polynomial MeasureTheory NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Unit
 open SimpleTraceFormula.AdelicGroupAwayFromS (mem_awayFromFinset_iff awayFromFinset_ext Good)
@@ -457,7 +454,6 @@ open scoped NumberField Topology Classical
 open Matrix Filter Polynomial MeasureTheory NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Unit
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] {n d : ℕ} {S : Finset (Pl F)}

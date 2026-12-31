@@ -91,7 +91,6 @@ structure Model extends 𝒦.Graded where
     ¬ toGraded.M.irr ≤ P ↔ (∃ d : 𝒦.Deg, X.Ample d.1 ∧ ∃ a ∈ toGraded.M.deg d, a ∉ P) ∧ ∀ c, t c ∈ P → σ c ∉ P ∧ ∀ e, t e ∈ P → e = c
 
 attribute [simp] Model.val_t Model.val_σ
-set_option linter.unusedSectionVars false
 variable {𝒦} {d e : 𝒦.Deg} {f f' : Sec X} {g : X.G} {c : 𝒦.Sites}
 
 theorem low_apply : 𝒦.low g c = (T c.1).low ((𝒦.chart c.2).deg g) := rfl

@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Statements.SymplecticTransfer.LocalHypotheses
 section
 open NumberField IsDedekindDomain MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics
@@ -155,7 +154,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory MeasureTheory.Measure Filter Topology
 open scoped ENNReal NNReal
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SymplecticTransfer
 open AdelicSymplecticBasics

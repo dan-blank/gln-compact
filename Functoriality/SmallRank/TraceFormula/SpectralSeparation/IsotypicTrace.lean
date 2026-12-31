@@ -4,7 +4,6 @@ section
 open scoped Topology InnerProductSpace ComplexConjugate
 open Filter
 open ContinuousLinearMap (adjoint)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.Sep
 open LocalHarmonicAnalysis SymplecticTransfer
@@ -153,7 +152,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness
@@ -296,7 +294,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace IsotypicTrace
@@ -421,7 +418,6 @@ end
 end
 section
 open scoped InnerProductSpace
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula
 namespace BoundedConductorFiniteness

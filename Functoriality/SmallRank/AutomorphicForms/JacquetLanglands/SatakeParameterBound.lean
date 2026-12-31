@@ -7,9 +7,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄ opR)
 open AutomorphicRepresentationsGL (Cusp RP)
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.ambiguousOpen false
 noncomputable section
 namespace QuaternionJacquetLanglands.SatakeParameterBound₂
 open SymplecticTransfer

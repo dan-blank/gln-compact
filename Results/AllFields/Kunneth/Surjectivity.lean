@@ -1,7 +1,6 @@
 import Results.AllFields.TensorMotives.Steps
 import Results.AllFields.Kunneth.CohomologyRing
 
-set_option autoImplicit false
 
 noncomputable section
 

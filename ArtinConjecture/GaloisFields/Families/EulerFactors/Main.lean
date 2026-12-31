@@ -10,7 +10,6 @@ open DworkFamily.St (Fld Qb Zb Ql AbsGaloisRat Gal)
 open LocalCorrespondence (lf)
 set_option maxHeartbeats 800000
 
-set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
 theorem ArtinGalois.Fam.TwistedEulerPolynomialsAnalytic.n_join_holds : ArtinGalois.Fam.TwistedEulerPolynomialsAnalytic.N_join := by
   unfold ArtinGalois.Fam.TwistedEulerPolynomialsAnalytic.N_join

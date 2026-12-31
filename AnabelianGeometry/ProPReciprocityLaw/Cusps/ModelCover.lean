@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Groups
 import AnabelianGeometry.ProPReciprocityLaw.Descent.ModelCover
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Cusps.PuncturedModel

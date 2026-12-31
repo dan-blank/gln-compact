@@ -70,7 +70,6 @@ open CategoryTheory Limits Opposite Pretriangulated
 noncomputable section
 namespace EtaleCohomologyTheory
 namespace TriAb
-set_option linter.unusedSectionVars false
 variable {C D : Type*} [Category* C] [Category* D] [Preadditive C] [Preadditive D]
   [HasZeroObject C] [HasZeroObject D] [HasShift C ℤ] [HasShift D ℤ]
   [∀ n : ℤ, (shiftFunctor C n).Additive] [∀ n : ℤ, (shiftFunctor D n).Additive]

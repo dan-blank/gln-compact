@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Statements.AlgebraicSteps
 import AnabelianGeometry.ProPGrothendieckConjecture.Words.Words
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

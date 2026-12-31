@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Families.Theta.Slice
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.LocalExactness
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 namespace ArtinSoluble.L.Fam.Tr
 open Main.LayerFamilies
 

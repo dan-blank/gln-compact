@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.BlockStep.LimitCore.Linearity
 import ArtinConjecture.AllFieldsProofs.BlockStep.LimitCore.ClassFunctions
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ClassFunctionLimit
 open ArtinAllFields CategoryTheory _root_.ArtinAllFields.Cx ArtinAllFields.EF.Sh

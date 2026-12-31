@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.TateCurve.SymmetricAdditionDistinctPoints
 
-set_option autoImplicit false
 
-set_option linter.unusedSectionVars false
 
 open scoped NNReal
 
@@ -12,7 +10,6 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
   [CharZero K] [DecidableEq K]
 variable {q u v : K}
 
-section Helpers
 
 private lemma lt_of_mul_self_lt_mul_self {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (h : a * a < b * b) : a < b := by
@@ -88,9 +85,7 @@ private lemma AddParams.contra_mul (h : AddParams q u v) {a b : ℤ}
         rw [zpow_add₀ hq0]; ring
     _ = 1 := heq
 
-end Helpers
 
-section BoundedRangeSeparation
 
 private lemma contra_of_window (hq : ‖q‖₊ < 1) (h : AddParams q u v) {k m : ℤ}
     (hk2 : ‖q ^ k * u‖ ≤ 1) (hm2 : ‖q ^ m * v‖ ≤ 1)
@@ -199,7 +194,6 @@ private lemma contra_of_norm_lt (hq : ‖q‖₊ < 1) (h : AddParams q u v) {k m
   · rw [hβeq] at hcase
     exact (h.inv_right).contra_mul hcase
 
-end BoundedRangeSeparation
 
 theorem pointX_ne_of_addParams_of_psiTwo
     (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)

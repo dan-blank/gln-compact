@@ -14,7 +14,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleIdea
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IntegralOverAlgebraicallyClosed
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.IntegralOfSmoothConnected
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac.Picard

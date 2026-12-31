@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.BottSamelson.Plucker
 import GaussianModel.Ramanujan.Tube.FormalScheme.Foliations.PBases
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArthurParameters.Carrier
 open RamanujanBound Tube MvPolynomial Word

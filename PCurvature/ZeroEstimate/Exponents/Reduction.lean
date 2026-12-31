@@ -5,7 +5,6 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 noncomputable section
 namespace PCurvatureTheory.Zero.Expo
 open Polynomial Filter IsLocalRing
-set_option linter.unusedSectionVars false
 
 variable {F : Type} [Field F] [NumberField F] {O : ValuationSubring F} {p : ℕ}
 

@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Variation.Algebraic
 import AnabelianGeometry.TeichmullerForms.Transfer.Analytic.Liouville
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Continuation

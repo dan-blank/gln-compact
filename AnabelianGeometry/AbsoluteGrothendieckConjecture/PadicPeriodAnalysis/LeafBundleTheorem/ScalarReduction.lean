@@ -216,7 +216,6 @@ theorem scaledPartialDeriv_bound (n : ℕ) : ∀ f ∈ S.PolydiscTateAlgebra ⊤
 
 end Mono
 
-section Sep
 
 theorem isClosed_leafClassLattice : IsClosed (leafClassLattice S) := by
   have hK : IsCompact (S.lat 0 : Set (padicRationalSpace p S.h)) := by
@@ -259,9 +258,7 @@ theorem mu_small {δ : ℝ} (hδ : 0 < δ) :
   rw [div_lt_iff₀ hr]
   exact lt_of_le_of_lt (pow_le_pow_of_le_one (norm_nonneg _) hp1.le hn) hn1
 
-end Sep
 
-section Recenter
 
 theorem gauss_norm_le_of_recenter {μ : ℝ} (hμ : 0 < μ) (c c' : Cp) (h : ‖c' - c‖ ≤ μ) (Q : Polynomial Cp) :
     AbsoluteGrothendieck.PadicPeriodAnalysis.RungeTheorem.discGaussNorm c' μ Q ≤ AbsoluteGrothendieck.PadicPeriodAnalysis.RungeTheorem.discGaussNorm c μ Q := by
@@ -281,9 +278,7 @@ theorem gauss_norm_le_of_recenter {μ : ℝ} (hμ : 0 < μ) (c c' : Cp) (h : ‖
           (norm_nonneg _)
     _ ≤ _ := norm_coeff_mul_pow_le_gaussNorm R hμ.le k
 
-end Recenter
 
-section Decomp
 
 theorem exists_sum_mono_add_mono_eq_sum_distinct (n : ℕ) (s : Finset (padicRationalSpace p S.h)) (f : padicRationalSpace p S.h → S.PS)
     (hs : ∀ a ∈ s, a ∈ S.lat n ∧ f a ∈ S.PolydiscTateAlgebra ⊤)
@@ -358,7 +353,6 @@ theorem exists_eq_sum_mono_distinct_mod_T (n : ℕ) {x : S.Ainf} (hx : x ∈ S.A
       exact ⟨s', f', hs', hd', by rw [Finset.sum_insert hi, heq', heq, add_comm]⟩
   exact key Finset.univ
 
-end Decomp
 
 theorem six_of (N : leafBundle S L Y) (hsc : discIndicatorUniformLimit Y) : projectorLimitOfTriangular N := by
   classical

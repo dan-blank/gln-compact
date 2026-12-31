@@ -366,7 +366,6 @@ theorem cocyc {pol : Prop} {L : Fld} {a : G → OE E} {r₀ : G → BlockMatrix�
 end FramedDeformation.TangentVectorCocycle
 end
 end
-section
 
 noncomputable section
 namespace FramedDeformation.TangentBoundStatements₂
@@ -376,7 +375,6 @@ theorem cocyc_holds : Cocyc := fun _ _ _ _ _ _ _ _ _ _ _ y _ _ hl h => FramedDef
 
 end FramedDeformation.TangentBoundStatements₂
 
-end
 end
 section
 
@@ -811,10 +809,8 @@ theorem FramedDeformation.TangentBoundStatements₂.locOff_holds : FramedDeforma
   FramedDeformation.LocalTangentOfGeneration.localBound_away_of_inertia_generator FramedDeformation.InertiaTameGeneration.loGenI
 
 end
-section
 
 theorem FramedDeformation.tanBd_holds : FramedDeformation.T.TanBd :=
   FramedDeformation.TangentSpaceDimensionBound.tanBd FramedDeformation.TangentBoundStatements₂.det_holds FramedDeformation.TangentBoundStatements₂.pointOfLiftIsLift_holds FramedDeformation.TangentBoundStatements₂.cocyc_holds FramedDeformation.TangentBoundStatements₂.locOff_holds
     FramedDeformation.TangentBoundStatements₂.locReal_holds
 
-end

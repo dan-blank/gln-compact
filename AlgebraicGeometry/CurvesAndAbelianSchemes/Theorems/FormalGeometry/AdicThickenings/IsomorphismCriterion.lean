@@ -2,10 +2,8 @@ import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Schemes.AdicThickening
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_isIso_of_forall_isIso_adicThickening_of_isAdicComplete_of_isClosedImmersion_proj
 
-set_option autoImplicit false
 
 universe u
 
@@ -602,10 +600,8 @@ theorem solution
   FIso.isIso_main I γ f N ιΓ hιΓ hιΓγ N' ιX hιX hιXf ψ hψ ψn hψn hψn' hiso
 end S_AlgebraicGeometry_isIso_of_forall_isIso_adicThickening_of_isAdicComplete_of_isClosedImmersion_proj
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

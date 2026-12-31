@@ -59,7 +59,6 @@ structure IsEvenUnramifiedNebentypus (w : G → ℤ_[l]ˣ) (F : Fld) : Prop wher
   even : ∀ c ∈ Gal F, PolarisedDeformation.GreenbergWilesCohomology.Conj c → w c = 1
   unr : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∀ g ∈ Ine P ⊓ Gal F, w g = 1
 namespace T
-set_option linter.unusedVariables false
 def All (p : ∀ (l : ℕ) [Fact l.Prime] (w : G → ℤ_[l]ˣ) (E : Cf l), Fld → Finset (Ideal Zb) → Rep 2 (kl l) → Prop) : Prop :=
   ∀ (l : ℕ) [Fact l.Prime] (w : G → ℤ_[l]ˣ) (E : Cf l) F T ρb, NebentypusResidualData w F T E ρb → p l w E F T ρb
 def Glob : Prop := All fun _ _ w E F T ρb => ∃ (C : CompleteNoetherianLocalAlgebra E) (r : _) (γ : _), IsFr w F T ρb C r γ

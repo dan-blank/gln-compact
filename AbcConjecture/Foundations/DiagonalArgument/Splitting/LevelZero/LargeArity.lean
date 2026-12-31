@@ -11,8 +11,6 @@ open SpectralPoints (Bits)
 open W (F)
 open Comp (Lit)
 open Fintype (card)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 
 variable {l T T' z D₀ mo km σ₁ nb₀ : ℕ} [hz : Fact (2 ≤ z)] {𝓜 : WordOperationMenu l} {Vi : Val} {Pl U C : Type} [Fintype Pl]

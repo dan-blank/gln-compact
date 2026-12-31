@@ -6,7 +6,6 @@ namespace ClassFieldTheory
 open NumberField AlgebraicNumberTheory
 open scoped Classical IsMulCommutative
 
-set_option linter.unusedSectionVars false
 
 variable {K L M : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Field M] [NumberField M]
 

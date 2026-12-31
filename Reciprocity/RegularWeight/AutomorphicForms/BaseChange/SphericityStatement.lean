@@ -7,7 +7,6 @@ import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.InertiaLifting
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedVariables false
 noncomputable section
 namespace EichlerShimuraIwahori.SphericalAfterBaseChange
 
@@ -23,7 +22,6 @@ end
 section
 
 open CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 
 namespace EichlerShimuraIwahori.FrobeniusElementExistence
 noncomputable section

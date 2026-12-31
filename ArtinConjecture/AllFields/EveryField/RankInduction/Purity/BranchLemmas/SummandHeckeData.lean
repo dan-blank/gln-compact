@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SummandsAndTwists
 import ArtinConjecture.AllFields.EveryField.RankInduction.ComplexDefs
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂.Purity₃.BranchLemmas
 open IsLocalRing ArtinSoluble.CA Gal
 open Polynomial hiding C

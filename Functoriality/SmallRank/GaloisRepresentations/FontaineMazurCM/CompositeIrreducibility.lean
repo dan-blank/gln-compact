@@ -6,7 +6,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing I
 open AutomorphicRepresentationsGL (Cusp Hecke)
 open PolarisedDeformation (pt Sph HasIwahoriFixedVector UnramifiedWithFrobeniusCharpoly Lrg kp Spl)
 open TotallyRealModularity (hp2 pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.U
 namespace GenericPrimeChange

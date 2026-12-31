@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.Linking.GaloisRepresentation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace ArtinAllFieldsProofs.BlockJoinCoordinates
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinAllFields.Gal ArtinAllFields.Gal.Det ArtinSoluble ArtinAllFieldsProofs.TwoBlockLinking Matrix

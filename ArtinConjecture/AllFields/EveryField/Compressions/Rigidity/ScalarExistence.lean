@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.Compressions.Rigidity.MassAverage
 import ArtinConjecture.AllFields.EveryField.Compressions.Rigidity.LimitDefs
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Theta.Dictionary
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical ArtinAllFields.EF.RankInduction₂.Fr
 namespace ArtinAllFields.EF.Rat.CompressionRigidity.ScalarExistence
 open IsLocalRing Gal RankInduction₂ RankInduction₂.Purity₃ Filter ArtinSoluble.CA

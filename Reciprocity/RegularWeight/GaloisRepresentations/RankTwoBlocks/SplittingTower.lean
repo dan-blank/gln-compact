@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Families.Monodromy.WeightsAndCMType
 import Reciprocity.RegularWeight.PadicHodgeTheory.BlockWeights.GluingWeights
 import Reciprocity.RegularWeight.GaloisRepresentations.PolarisedPair.Defs
-section
 
 noncomputable section
 namespace DeRhamReciprocity
@@ -22,7 +21,6 @@ theorem seedF_holds : SeedF := SeedF.x_holds
 
 end DeRhamReciprocity
 
-end
 end
 section
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.DeRham.GeometricStatements
 import AnabelianGeometry.ProPReciprocityLaw.Statement
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Defs
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Motives
 open Filter Topology Matrix AnabelianReciprocityLaw AnabelianReciprocityLaw.DeRham

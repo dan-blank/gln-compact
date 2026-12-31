@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.GaussianForms.RankOne
 namespace ArtinSoluble.Lin
 open Matrix Polynomial
-set_option linter.unusedSectionVars false
 variable {K : Type} [Field K] [Infinite K] {ι m p q : Type} [Fintype m] [Fintype p] [Fintype q]
   [DecidableEq m] [DecidableEq p] [DecidableEq q]
 

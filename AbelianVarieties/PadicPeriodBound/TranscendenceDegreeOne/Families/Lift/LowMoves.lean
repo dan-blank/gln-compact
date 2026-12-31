@@ -11,7 +11,6 @@ open MumfordTateTateForms.N (mx Tri)
 open JetModuleSystems.S.Kv (le_one)
 open JetModuleSystems.S (one deg_map mulCoeffMatrix_map quasiIso_for_most_places)
 open MumfordTateTateForms.LU MumfordTateTateForms.LG TranscendenceDegreeOne.E.Cx Rc
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 variable {K₀ : IntermediateField ℚ ℂ} {n g : ℕ} {Φ : Raw K₀ n g} {K : IntermediateField ℚ ℂ} [NumberField K] {A : Arith} {l k δ : ℕ} {Ax : Type} [Fintype Ax]

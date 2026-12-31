@@ -4,7 +4,6 @@ import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ProjectiveMode
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ProjectiveModels.IntegralFibres
 import Motives.AbelianVarieties.ClassicalResults.Families.VersalFamily.HomogeneousCoordinates
 
-set_option autoImplicit false
 
 namespace AbelianMotives.ClassicalResults₂.Cv
 

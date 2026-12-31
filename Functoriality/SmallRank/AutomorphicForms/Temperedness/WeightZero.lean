@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Statements.CMFields.TensorSymmetricPowers
 import Functoriality.SmallRank.LFunctions.QuadraticBaseChangeGL2.ComplexParameters
 open NumberField Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CMBaseChange.ArchimedeanSeparation
 open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction.Ar ArchimedeanWhittakerTheory.InfinityTypeSeparation

@@ -11,7 +11,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace RoundingIntoIntegers
@@ -89,7 +88,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace ValuesAtEllStatements
@@ -115,7 +113,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace BoundaryPointStatements₂
@@ -173,7 +170,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace LiftWithNormLowerBound
@@ -221,7 +217,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace AuxiliaryPrimeBoundMono
@@ -269,7 +264,6 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 open Classicality Classicality.BoundaryPointStatements FramedDeformation.BoundaryPointStatements₂ FramedDeformation.PointApproximationStatements FramedDeformation.ValuesAtEllStatements FramedDeformation.LiftWithNormLowerBound FramedDeformation.AuxiliaryPrimeBoundMono
@@ -311,13 +305,10 @@ theorem PointApproximationStatements.ptEll1_holds (hV : ValEll) : PtEll1 := by
 end FramedDeformation
 end
 end
-section
 
-set_option linter.unusedVariables false
 theorem Classicality.boundaryPoint_of_integral_of_valuesAtEll (hI : FramedDeformation.PointApproximationStatements.PtInt) (hV : FramedDeformation.ValuesAtEllStatements.ValEll) (hP : WeightedShifting.SymmetricBoundaryPoint) : Classicality.BoundaryPointStatements.BdPt :=
   FramedDeformation.BoundaryPointStatements₂.bdPt_of (FramedDeformation.BoundaryPointStatements₂.internalPointsExist_of_integral hI (FramedDeformation.PointApproximationStatements.ptEll1_holds hV)) FramedDeformation.BoundaryPointStatements₂.hkC_holds FramedDeformation.BoundaryPointStatements₂.faceAnnihilationByCompactness_holds
     FramedDeformation.BoundaryPointStatements₂.sqS_holds FramedDeformation.BoundaryPointStatements₂.depthConstantLarge_holds FramedDeformation.BoundaryPointStatements₂.representationIsInternal_holds FramedDeformation.DiagonalPrecisionReduction.diag_holds hP
-end
 section
 
 open ChangeOfWeight Filter NumberField
@@ -326,7 +317,6 @@ open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace FramedDeformation
 namespace ApproximateInternalPoints

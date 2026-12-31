@@ -1,7 +1,6 @@
 import ZilberPink.SiegelEffective.TraceDivisibility.IntegralNullstellensatz
 import ZilberPink.SiegelEffective.TraceDivisibility.OverField
 
-set_option autoImplicit false
 noncomputable section
 namespace SiegelEffective.IntegralNullstellensatz
 open Matrix Finset MumfordTateComplexity.N MvPolynomial

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Theta.Ran
 import ArtinConjecture.AllFields.EveryField.Operators.Duality.Boundary
 import ArtinConjecture.AllFields.EveryField.RankInduction.ComplexDefs
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical
 namespace ArtinAllFields.EF.Rat.CompressionRigidity.ScalarExistence
 open Ch _root_.ArtinAllFields.Cx

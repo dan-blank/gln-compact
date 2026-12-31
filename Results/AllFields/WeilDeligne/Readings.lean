@@ -4,7 +4,6 @@ import Functoriality.Statements.LocalFields.Transport.Completions
 import Functoriality.Statements.AutomorphicForms.LocalGlobal.CompletionModels
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain
 

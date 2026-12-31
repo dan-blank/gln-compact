@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Module_Flat_lTensor_injective_of_exact_of_surjective_of_flat
 
-set_option autoImplicit false
 
 universe u
 
@@ -70,10 +68,8 @@ theorem solution
     (Finsupp.linearCombination_id_surjective R A)
 end S_Module_Flat_lTensor_injective_of_exact_of_surjective_of_flat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

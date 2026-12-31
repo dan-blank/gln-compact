@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.Germs
 import ArtinConjecture.AllFields.RigidSpaces.RegularLocalRings
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DecompositionCharacterLifts
 open IsLocalRing ArtinSoluble.CA ArtinAllFields ArtinAllFields.EF Function

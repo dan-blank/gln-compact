@@ -2,7 +2,6 @@ import GaussianModel.Varieties.Fibre.Value.SmithLength
 import GaussianModel.Varieties.Fibre.FormalJets.Main
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace GaussianVarieties.Fibre
 open Filter Module RamanujanBound Function Finset Contract Local Local.Value

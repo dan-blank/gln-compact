@@ -86,7 +86,6 @@ end
 section
 open NumberField UpperHalfPlane Matrix MeasureTheory Filter
 open scoped MatrixGroups ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MaassForm
 open SymplecticTransfer AdelicSymplecticBasics

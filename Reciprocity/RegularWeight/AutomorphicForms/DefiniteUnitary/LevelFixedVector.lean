@@ -9,8 +9,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.LevelFixedVector
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (q : HermitianMatrixFrame (A0 E n))
@@ -80,8 +78,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences NonPolarizableAndCovers.IwahoriTestVector NonPolarizableAndCovers.LevelFixedVector
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.FixedVectorExistence
 set_option maxHeartbeats 1000000 in
@@ -137,8 +133,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.HeckeMultiplicativity
 theorem antitone_fundamentalCoweight (N k : ℕ) : Antitone (fundamentalCoweight N k) := fun i j hij => by
@@ -245,8 +239,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.IwahoriLevelComparison
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (q : HermitianMatrixFrame (A0 E n))
@@ -279,8 +271,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.LocalHeckeEigenvector
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (q : HermitianMatrixFrame (A0 E n))
@@ -343,8 +333,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences NonPolarizableAndCovers.IwahoriOperatorSums NonPolarizableAndCovers.HeckeMultiplicativity NonPolarizableAndCovers.IwahoriLevelComparison NonPolarizableAndCovers.LocalHeckeEigenvector
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.LocalSatakeParameters
 variable {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {n : ℕ} (q : HermitianMatrixFrame (A0 E n))
@@ -406,8 +394,6 @@ open UnitaryLift (cP)
 open AutomorphicComparison (Rp GLv)
 open UnitaryBaseChange LocalHarmonicAnalysis SimpleTraceFormula
 open UnitaryTraceFormula UnitaryTraceFormula.MatrixAlgebraLatticeDatum OrbitalEulerProduct UnitaryTraceFormula.UnitaryOrbitalIntegral UnitaryBaseChange.CocompactLatticeForms UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.SmallMatrixCongruences NonPolarizableAndCovers.IwahoriLevelComparison NonPolarizableAndCovers.LocalSatakeParameters
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.EigenvectorExtension
 set_option maxHeartbeats 1000000 in
@@ -453,12 +439,10 @@ theorem ext_of_iwahoriRefinements (h0 : LocalInputs₃) (hl : HeckePreservesSphe
 end NonPolarizableAndCovers.EigenvectorExtension
 end
 end
-section
 namespace NonPolarizableAndCovers
 theorem vec_holds : EigenvectorImplication := fun h0 hl lr im => FixedVectorExistence.levelFixedVector_of_iwahoriOperatorsMultiply h0 hl lr im
 theorem ext_holds : ExtensionImplication := fun h0 hl lr im il => EigenvectorExtension.ext_of_iwahoriRefinements h0 hl lr im il
 end NonPolarizableAndCovers
-end
 section
 open scoped NumberField Matrix Classical
 open NumberField Filter
@@ -468,7 +452,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.AbsoluteValueComparison
 section two
@@ -522,7 +505,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.RatioClosenessIdentity
 open NonPolarizableAndCovers.AbsoluteValueComparison
@@ -612,7 +594,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.IwahoriDominantDiagonal
 open NonPolarizableAndCovers.AbsoluteValueComparison
@@ -701,8 +682,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.IwahoriLevelEmbedding
 open NonPolarizableAndCovers.AbsoluteValueComparison NonPolarizableAndCovers.IwahoriDominantDiagonal
@@ -756,8 +735,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.DominantCoweightGap
 open NonPolarizableAndCovers.AbsoluteValueComparison NonPolarizableAndCovers.IwahoriDominantDiagonal NonPolarizableAndCovers.IwahoriLevelEmbedding
@@ -832,8 +809,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.NormalisationFactorContinuity
 open NonPolarizableAndCovers.AbsoluteValueComparison NonPolarizableAndCovers.IwahoriDominantDiagonal NonPolarizableAndCovers.RatioClosenessIdentity NonPolarizableAndCovers.IwahoriLevelEmbedding
@@ -896,8 +871,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.FundamentalCoweightDiagonal
 open NonPolarizableAndCovers.AbsoluteValueComparison NonPolarizableAndCovers.IwahoriDominantDiagonal NonPolarizableAndCovers.IwahoriLevelEmbedding NonPolarizableAndCovers.NormalisationFactorContinuity
@@ -923,8 +896,6 @@ open AutomorphicComparison (Rp GLv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula UnitaryTraceFormula.SplitPlaceFrame UnitaryTraceFormula.UnitaryOrbitalIntegral
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 open NonPolarizableAndCovers.AbsoluteValueComparison NonPolarizableAndCovers.IwahoriDominantDiagonal NonPolarizableAndCovers.RatioClosenessIdentity NonPolarizableAndCovers.IwahoriLevelEmbedding NonPolarizableAndCovers.DominantCoweightGap NonPolarizableAndCovers.NormalisationFactorContinuity NonPolarizableAndCovers.FundamentalCoweightDiagonal
@@ -1064,7 +1035,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace EigenvalueInterpolation
@@ -1163,8 +1133,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace WeightGapFrobenius
@@ -1283,7 +1251,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers
 namespace GeometricLimitAssembly
@@ -1358,7 +1325,6 @@ end GeometricLimitAssembly
 end NonPolarizableAndCovers
 end
 end
-section
 namespace NonPolarizableAndCovers
 
 theorem galoisInterpolationImplication_holds : NonPolarizableAndCovers.GaloisInterpolationImplication := EigenvalueInterpolation.intg
@@ -1366,4 +1332,3 @@ theorem galoisInterpolationImplication_holds : NonPolarizableAndCovers.GaloisInt
 theorem definiteGeometricImplication_holds : NonPolarizableAndCovers.DefiniteGeometricImplication := GeometricLimitAssembly.geometric_of_interpolation_limit
 
 end NonPolarizableAndCovers
-end

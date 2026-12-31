@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.RigidSpaces.CohenMacaulay
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.FlatColonIdeals
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.AugmentedRing
 open IsLocalRing Ideal ArtinAllFields ArtinAllFields.CyclicPatchedModules

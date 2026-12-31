@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.MatrixCoefficients.PatchedHomology.Defs
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.TotalComplexLimit
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.RieszNullHomotopy

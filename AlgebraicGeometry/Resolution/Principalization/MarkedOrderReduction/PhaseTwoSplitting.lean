@@ -80,7 +80,6 @@ theorem MarkedBlowupSeq.ctrlMon_succ (t : MarkedBlowupSeq p J μ E) (M : X.Ideal
 
 end Families
 
-section PhaseTwo
 
 theorem valid_withNonMonomial_pow_sup_pow {T : MarkedTriple.{u}} (hT : T.Valid)
     {N : T.scheme.IdealSheafData} {s : ℕ} (hs : 1 ≤ s)
@@ -467,7 +466,6 @@ theorem orderAt_ctrlNonMon_final_lt (hG : GeomInputs.{u}) {T : MarkedTriple.{u}}
       (MarkedBlowupSeq.ctrlNonMon t N s t.length)
       (MarkedBlowupSeq.ctrlTransform t T.ideal T.mult t.length) hT.one_le_mult hs).1 hempty
 
-end PhaseTwo
 
 end Hironaka
 

@@ -2,14 +2,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.FunctionFields.
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CanonicalLocalResidue
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.AlgebraicCurves.ResidueTheoremRationalFunctions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Differentials.CanonicalDivisor
-section
 namespace FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver
 
-set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 6400000
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 open IsDedekindDomain
 namespace AlgebraicCurve
@@ -283,7 +279,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver.Alg
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"
@@ -394,10 +389,7 @@ theorem _root_.AlgebraicCurve.dCoordGenerates_of_isCurveOver {K F : Type*} [Fiel
 end
 end S_AlgebraicCurve_dCoordGenerates_of_isCurveOver
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 
 end AlgebraicCurve
-end

@@ -4,7 +4,6 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints.C
 export _root_.AbsoluteGrothendieck.TowerFormsPoints.CU (cyc_le_of_isOpen_of_mem form_add_right₂ additiveOn_apply_padicPower)
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints.CU
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints.CU
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints
@@ -79,9 +78,7 @@ theorem additive_factor_through_ab_form {X : Ctx p} (M : Mod X) {w : X.F → ℂ
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints.CU
-end
 
-section
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints.CU
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints
@@ -108,4 +105,3 @@ theorem eq_zero_of_sum_form_ab_eq_zero {X : Ctx p} (M : Mod X) (z : Pt M) (d : F
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints.CU
-end

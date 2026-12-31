@@ -471,7 +471,6 @@ end DeRhamReciprocity.DeRhamPotentialAutomorphy
 
 end
 end
-section
 
 namespace DeRhamReciprocity.DeRhamPotentialAutomorphy
 namespace TwistedWeightBlockBounds
@@ -546,4 +545,3 @@ theorem bound_tw {c : ℕ} (M : Fin c → Multiset ℤ) (T : Multiset ℤ) (u : 
 
 end TwistedWeightBlockBounds
 end DeRhamReciprocity.DeRhamPotentialAutomorphy
-end

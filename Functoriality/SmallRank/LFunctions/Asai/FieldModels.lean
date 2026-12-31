@@ -20,7 +20,6 @@ import Functoriality.SmallRank.LFunctions.ExteriorSquare.LittlewoodCombinatorics
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.A
@@ -133,18 +132,15 @@ theorem FieldModels.temperedRankAtMostFive_of_hypothesis (h : TotallyRealFunctor
 end CyclicBaseChange.A
 end
 end
-section
 namespace CyclicBaseChange.A
 theorem corrEx : FieldModelCorrespondenceExists := FieldModels.correspondenceExists_holds
 theorem modF : TotallyRealOrCMModelExists := FieldModels.modF0
 theorem modQ : CMQuadraticExtensionModelExists := FieldModels.cm_quadratic_extension_model_exists
 theorem tm5 (h : TotallyRealFunctoriality.C3T) : TemperedRankAtMostFive := FieldModels.temperedRankAtMostFive_of_hypothesis h
 end CyclicBaseChange.A
-end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.FormModelCorrespondence
@@ -206,7 +202,6 @@ theorem extSq_of (h : B1) : CyclicBaseChange.ExtSqSharp ∧ CyclicBaseChange.Ext
 end CyclicBaseChange.BumpFriedbergIntegral
 end
 end
-section
 namespace CyclicBaseChange
 namespace BumpFriedbergIntegral
 theorem unfolding_holds : BumpFriedbergUnfolding₂ := bumpFriedberg_unfolding_of_fourierExpansion interleavingExists_holds cmM cmG cmS (averagedFourierExpansion_of_interleaving interleavingExists_holds cmM cmG cmS) (intZ interleavingExists_holds cmM cmG)
@@ -216,4 +211,3 @@ end BumpFriedbergIntegral
 theorem extSqSharp : ExtSqSharp := (BumpFriedbergIntegral.extSq_of BumpFriedbergIntegral.b1Main).1
 theorem extSq : ExtSq := (BumpFriedbergIntegral.extSq_of BumpFriedbergIntegral.b1Main).2
 end CyclicBaseChange
-end

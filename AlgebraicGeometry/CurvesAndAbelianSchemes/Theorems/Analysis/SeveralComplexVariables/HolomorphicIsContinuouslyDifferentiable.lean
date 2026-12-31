@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Complex_contDiffOn_one_of_differentiableOn_pi
 
-set_option autoImplicit false
 
 open Complex Metric Topology Filter Set
 
@@ -129,12 +127,8 @@ theorem solution {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E
   OsgoodContDiffOne.main hU hf
 end S_Complex_contDiffOn_one_of_differentiableOn_pi
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem Complex.contDiffOn_one_of_differentiableOn_pi {n : ℕ} {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     [CompleteSpace E] {f : (Fin n → ℂ) → E} {U : Set (Fin n → ℂ)} (hU : IsOpen U)
     (hf : DifferentiableOn ℂ f U) : ContDiffOn ℂ 1 f U := by p2m_exact_reverting @_root_.FermatProofs.S_Complex_contDiffOn_one_of_differentiableOn_pi.solution
-end

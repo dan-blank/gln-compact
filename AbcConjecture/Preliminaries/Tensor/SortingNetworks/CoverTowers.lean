@@ -8,8 +8,6 @@ public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
 
 namespace SortingNetworks
 open Finset SpectralPoints
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open Classical
 noncomputable section
 variable {D D' D'' X X' Y Z : Type} [Fintype D] [Fintype D'] [Fintype D''] [Fintype X] [AddCommGroup Z]

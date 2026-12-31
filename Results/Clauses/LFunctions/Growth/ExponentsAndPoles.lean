@@ -1,7 +1,6 @@
 import Results.Clauses.LFunctions.Growth.UnitarySums
 import Results.Clauses.EtaleCohomology.Automorphy.WeilConjectures
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

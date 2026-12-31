@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.BrauerInduction.Families
 set_option autoImplicit false
-set_option autoImplicit false
 open NumberField
 noncomputable section
 namespace ArtinGalois.CharacterRestrictionTraces

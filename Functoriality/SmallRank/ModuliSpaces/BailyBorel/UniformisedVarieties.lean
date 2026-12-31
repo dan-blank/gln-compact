@@ -1363,7 +1363,6 @@ def SeriesFamilyNoCommonZero : Prop := AllF fun F _ _ _ => SiegAll F → ∀ (Γ
 end UniformisedCompactification
 end
 end
-section
 noncomputable section
 namespace UniformisedCompactification
 
@@ -1380,5 +1379,4 @@ theorem tVal : IdealIntegralDependenceProperties := by
     exact Cvx.val_int D K G M a hG hi
 
 end UniformisedCompactification
-end
 end

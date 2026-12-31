@@ -227,7 +227,6 @@ theorem exists_symplecticPairing_mulVec_eq_add {N : ℕ} {U : Mat ℤ (g + g)} {
 
 end CProdAux
 
-section CProdRes
 
 noncomputable def algEquivRestrictBaseHom {K K' : IntermediateField ℚ ℂ} (hK : K ≤ K') : (ℂ ≃ₐ[K'] ℂ) →* (ℂ ≃ₐ[K] ℂ) where
   toFun γ := AlgEquiv.ofRingEquiv (f := γ.toRingEquiv) fun a => γ.commutes ⟨a, hK a.2⟩
@@ -243,6 +242,5 @@ noncomputable def galoisRepRestrict {K K' : IntermediateField ℚ ℂ} (hK : K �
   ψ_ne := X.ψ_ne
   ψ_eq N hN γ := X.ψ_eq N hN _
 
-end CProdRes
 
 end MumfordTateTateForms

@@ -4,8 +4,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.RealQuotients
 section
 open Matrix MeasureTheory
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.PolynomialDensityCompact
 open SymplecticTransfer (rt)
@@ -70,8 +68,6 @@ end
 section
 open Matrix MeasureTheory
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.PolynomialDensityCompact
 open SymplecticTransfer (rt)
@@ -234,8 +230,6 @@ end
 section
 open Matrix MeasureTheory
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.PolynomialDensityCompact
 open SymplecticTransfer (rt)
@@ -305,8 +299,6 @@ end
 section
 open Matrix MeasureTheory
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.PolynomialDensityCompact
 open SymplecticTransfer (rt)
@@ -362,8 +354,6 @@ end
 section
 open Matrix MeasureTheory
 open scoped ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.PolynomialDensityCompact
 open SymplecticTransfer (rt)

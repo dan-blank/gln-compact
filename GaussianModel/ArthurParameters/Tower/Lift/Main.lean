@@ -11,7 +11,6 @@ open scoped PowerSeries LaurentSeries
 
 noncomputable section
 
-set_option linter.unusedSectionVars false
 
 variable {k : Type} [Field k] {p : ℕ} [Fact p.Prime] [CharP k p] {P : Variety k} [P.Projective] [P.Integral] {Γ Ω : Type} [Group Γ]
   [MeasurableSpace Ω] [MulAction Γ Ω] {𝒞 : Colours Ω} [𝒞.Invariant Γ] {π : P.Covering Γ} {O : π.Operators 𝒞} {B : P.Params} {q : ℕ} {𝔏 : (base k q).Alg} [Nonneg 𝔏]

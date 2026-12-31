@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.ZetaCocycles.LimitKatzMeasure
 import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.ConjugateTransport
 import ArtinConjecture.SolubleLayers.ZetaCocycles.PartialLFunctionProducts
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsLemmas.KatzMeasureTransportAtP

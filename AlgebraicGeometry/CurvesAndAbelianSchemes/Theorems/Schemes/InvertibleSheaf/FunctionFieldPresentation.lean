@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_functionField_presentation
 
-set_option autoImplicit false
 
 universe u
 
@@ -265,10 +263,8 @@ theorem solution
   FunctionFieldPresentation.main M hM
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_functionField_presentation
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

@@ -2,7 +2,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.OrbitDefs
 import AnabelianGeometry.ReciprocityLaw.Prym.OrbitInertia
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Part26.Main.Part01
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Orbit.Form

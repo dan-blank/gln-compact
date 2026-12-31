@@ -10,8 +10,6 @@ import Functoriality.SmallRank.LFunctions.EulerProducts.AdditiveEulerProduct
 section
 open MeasureTheory Filter Topology Pointwise Set
 open scoped ENNReal InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EqualRankIntegral
 open SymplecticTransfer EisensteinContinuation.N WhittakerL2Bounds
@@ -88,8 +86,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate ComplexOrder ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory
 namespace EqualRankIntegral
@@ -163,8 +159,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EqualRankIntegral
 open AutomorphicRepresentationsGL
@@ -261,8 +255,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EqualRankIntegral
 open AutomorphicRepresentationsGL
@@ -299,8 +291,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EqualRankIntegral
 open AutomorphicRepresentationsGL
@@ -356,8 +346,6 @@ end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ComplexOrder Matrix.Norms.Operator ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.EqualRankIntegral
 open AutomorphicRepresentationsGL

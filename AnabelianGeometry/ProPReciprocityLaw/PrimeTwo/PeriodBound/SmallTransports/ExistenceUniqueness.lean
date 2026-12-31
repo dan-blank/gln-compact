@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SmallTransports
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SmallTransports.Summation
 import AnabelianGeometry.ProPReciprocityLaw.Count.Periods.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc
 open Filter Topology MumfordTateTateForms.LG Two.SmallDisc.Flow

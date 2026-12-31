@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.GaloisPoints.GenericPoints.Minimal
 import ArtinConjecture.AllFieldsProofs.GaloisPoints.GenericPoints.Construction
 import ArtinConjecture.AllFields.GaloisPoints.Representability
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.YSeeds
 open ArtinAllFields ArtinAllFields.Gal ArtinSoluble ArtinSoluble.CA IsLocalRing Module Iwasawa TrivSqZeroExt

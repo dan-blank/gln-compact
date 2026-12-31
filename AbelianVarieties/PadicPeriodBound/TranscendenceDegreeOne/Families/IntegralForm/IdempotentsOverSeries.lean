@@ -7,7 +7,6 @@ open AbcFoundations HeightLimitLattices PeriodBoundConeSystems Classical JetModu
 open MvPowerSeries (coeff constantCoeff)
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 variable {n M m : ℕ} {R R' S α β γ : Type} [CommRing R] [CommRing R'] [Fintype β] [DecidableEq β]
 abbrev TruncationIdeal₄ (n M : ℕ) (R : Type) [CommRing R] : Ideal (PS n R) := Ideal.span (Set.range fun i => .X i ^ M)
 theorem van_iff {F : PS n R} : Van M F ↔ F ∈ TruncationIdeal₄ n M R := (series_vanishing_holds n M R F).1

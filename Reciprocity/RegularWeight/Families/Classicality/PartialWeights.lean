@@ -8,7 +8,6 @@ import Reciprocity.RegularWeight.Families.Classicality.DoubleCosetTorsion
 import Reciprocity.RegularWeight.Families.Classicality.AnnihilatorChain
 import Reciprocity.RegularWeight.Families.Classicality.StrictMaps
 import Reciprocity.RegularWeight.Families.DistributionModules.Filtration
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -114,8 +113,6 @@ end PointExtensionRestriction
 end PhiModuleTheory.O
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -172,8 +169,6 @@ end
 end PointExtensionRestriction
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -240,8 +235,6 @@ end
 end PointExtensionRestriction
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -284,8 +277,6 @@ end
 end PointExtensionRestriction
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -343,8 +334,6 @@ end
 end PointExtensionRestriction
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -396,8 +385,6 @@ end
 end PointExtensionRestriction
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -493,5 +480,4 @@ theorem partGenOf (hK : FormKerD) (hD : PartialDeRhamDifferentialEquivariant) (h
     P KP εP hKP hMP hRP (M 0) (ε 0) (hM 0) _ h0 (hgenM 0) hGK
 
 end PhiModuleTheory.O
-end
 end

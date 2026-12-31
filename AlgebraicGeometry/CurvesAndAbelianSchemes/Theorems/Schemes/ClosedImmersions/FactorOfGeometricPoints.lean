@@ -1,7 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IdealSheaves.ReducedInducedSubscheme
-section
 namespace FermatProofs.S_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced
-set_option autoImplicit false
 
 universe u
 
@@ -27,9 +25,7 @@ theorem solution
   rw [← cancel_mono i, hg, IsClosedImmersion.lift_fac]
 end S_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced
 end FermatProofs
-end
 section
-set_option autoImplicit false
 
 universe u
 
@@ -40,10 +36,8 @@ theorem AlgebraicGeometry.IsClosedImmersion.existsUnique_comp_eq_of_range_subset
     (H : Set.range f.base ⊆ Set.range i.base) :
     ∃! g : T ⟶ Y, g ≫ i = f := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_range_subset_of_isReduced.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_forall_geometricPoint_exists_comp_eq_of_flat
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Topology
 
@@ -131,10 +125,8 @@ theorem solution
   exact AlgebraicGeometry.IsClosedImmersion.existsUnique_comp_eq_of_range_subset_of_isReduced i φ hrange
 end S_AlgebraicGeometry_IsClosedImmersion_existsUnique_comp_eq_of_forall_geometricPoint_exists_comp_eq_of_flat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

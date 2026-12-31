@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.Statement
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.CommonPrime
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.GeometricSums
-section
 
 namespace CellEstimates.HeckeCongruences
 open scoped ComplexConjugate
@@ -111,8 +110,6 @@ lemma proj_diag (e : Matrix ι ι ℂ) (he : e * e = e) (hs : adj w e = e) (a : 
 end Adj
 
 end CellEstimates.HeckeCongruences
-end
-section
 
 namespace CellEstimates.HeckeCongruences
 open scoped ComplexConjugate
@@ -226,4 +223,3 @@ theorem thm62Matrix : HeckeAlgebraConnectedMatrixForm := by
     exact this k (by rw [pow_succ, hk, zero_mul])
 
 end CellEstimates.HeckeCongruences
-end

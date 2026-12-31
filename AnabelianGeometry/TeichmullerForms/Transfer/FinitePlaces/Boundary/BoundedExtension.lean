@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.Duality
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.Extension
 import AnabelianGeometry.TeichmullerForms.Transfer.FinitePlaces.MeanValue
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Transfer.Nonarch.Boundary

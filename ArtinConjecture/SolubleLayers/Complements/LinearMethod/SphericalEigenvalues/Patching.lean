@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.LevelComp
 import ArtinConjecture.SolubleLayers.Complements.LinearMethod.Assembly.FamilyProperties
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
-set_option synthInstance.maxHeartbeats 200000
 open Filter
 namespace ArtinSoluble.L.PatchedFamilies
 

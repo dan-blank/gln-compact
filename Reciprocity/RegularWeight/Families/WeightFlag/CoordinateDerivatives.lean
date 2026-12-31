@@ -7,7 +7,6 @@ import Reciprocity.RegularWeight.Families.Distributions.AdicSums
 import Reciprocity.RegularWeight.Families.Classicality.MixedTwistedModules
 import Reciprocity.RegularWeight.Families.Classicality.TwistedExponents
 import Reciprocity.RegularWeight.Families.Classicality.ZeroFormQuotient
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentInverseDerivation
@@ -96,8 +95,6 @@ end
 
 end PhiModuleTheory.O.UnipotentInverseDerivation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentInverseDerivation
@@ -176,8 +173,6 @@ end
 
 end PhiModuleTheory.O.UnipotentInverseDerivation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentInverseDerivation
@@ -251,8 +246,6 @@ end
 
 end PhiModuleTheory.O.UnipotentInverseDerivation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentInverseDerivation
@@ -338,8 +331,6 @@ end
 
 end PhiModuleTheory.O.UnipotentInverseDerivation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -416,8 +407,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -497,8 +486,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentInverseDerivation
@@ -599,8 +586,6 @@ end
 
 end PhiModuleTheory.O.UnipotentInverseDerivation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentInverseDerivation
@@ -646,8 +631,6 @@ end
 
 end PhiModuleTheory.O.UnipotentInverseDerivation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentInverseDerivation
@@ -700,8 +683,6 @@ end
 
 end PhiModuleTheory.O.UnipotentInverseDerivation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentInverseDerivation
@@ -796,8 +777,6 @@ end
 
 end PhiModuleTheory.O.UnipotentInverseDerivation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.UnipotentInverseDerivation
@@ -882,8 +861,6 @@ end
 
 end PhiModuleTheory.O.UnipotentInverseDerivation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -902,8 +879,6 @@ theorem jGauge : JGauge := by
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -956,8 +931,6 @@ end
 end FrameChangeMatrices
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -1003,5 +976,4 @@ end
 
 end FrameChangeMatrices
 end PhiModuleTheory.O
-end
 end

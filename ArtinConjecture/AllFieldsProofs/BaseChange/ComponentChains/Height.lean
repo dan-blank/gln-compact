@@ -2,7 +2,6 @@ import ArtinConjecture.SolubleLayers.Algebra.Measures.TorusHeight
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.Dimension
 import ArtinConjecture.AllFields.BaseChange.IntersectionLength.RegularIwasawaAlgebra
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.GoodComponentLevelChain
 open ArtinSoluble Iwasawa IsLocalRing

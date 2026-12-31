@@ -1,7 +1,6 @@
 import Results.Clauses.GaloisRepresentations.LGroup.DescentStatement
 import Results.Clauses.AutomorphicForms.LanglandsParameters.ComparisonStatement
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open scoped Classical ComplexConjugate Pointwise

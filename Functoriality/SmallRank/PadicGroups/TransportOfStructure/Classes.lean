@@ -2,7 +2,6 @@ import Functoriality.SmallRank.PadicGroups.TransportOfStructure.Formal
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.GaloisTransport
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace BaseChangeAndInduction
 open AutomorphicRepresentationsGL WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct

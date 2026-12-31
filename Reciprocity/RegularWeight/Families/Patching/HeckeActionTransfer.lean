@@ -1,7 +1,6 @@
 import Reciprocity.RegularWeight.Families.Patching.FiniteSlopeFunctor
 import Reciprocity.RegularWeight.Statements.WeightChange.OneParameterDatum
 import Reciprocity.RegularWeight.Statements.WeightChange.AbstractStep
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -14,7 +13,6 @@ def HeckeGenerationHypothesis : Prop := ForAllPatchedFunctors fun A _ Δ _ Tp _ 
     ∀ j (v : 𝒦.K j V), (((p : ℕ) : 𝔇.Tr p) ^ N * f) • v = g • v
 end T
 end ChangeOfWeight
-end
 end
 section
 
@@ -67,7 +65,6 @@ end T
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -104,8 +101,6 @@ theorem mem_of_lengthAtPrime_ne_zero (ξ : Ideal T) [ξ.IsPrime] (X : Type) [Add
 end PlainFunctorLocalLength
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.WeightStepBaseData
@@ -207,7 +202,6 @@ theorem monic_of_fin {S A : Type} [CommRing S] [CommRing A] {I : Type} (sA : S �
 end
 
 end ChangeOfWeight.WeightStepBaseData
-end
 end
 section
 
@@ -336,7 +330,6 @@ end T
 end ChangeOfWeight
 end
 end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -409,5 +402,4 @@ theorem lengthAtPrime_eq_krullDim_saturated (ξ : Ideal T) [ξ.IsPrime] (X : Typ
 
 end PlainFunctorLocalLength
 end ChangeOfWeight
-end
 end

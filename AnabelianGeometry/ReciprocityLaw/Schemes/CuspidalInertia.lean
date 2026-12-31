@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Schemes.Defs
 import AnabelianGeometry.ReciprocityLaw.Schemes.Centres
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Schemes

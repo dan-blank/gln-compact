@@ -8,7 +8,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.LocalIdentiti
 section
 open NumberField Filter
 open scoped Classical SimpleTraceFormula.SpectralComparison
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace TotallyRealFunctoriality
@@ -199,6 +198,4 @@ theorem local_factors_monomial_simple_supercuspidal (hSS : SimpleTraceFormula.Si
   field_simp
 end TotallyRealFunctoriality
 end
-end
-section
 end

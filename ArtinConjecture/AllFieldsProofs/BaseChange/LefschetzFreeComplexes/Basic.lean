@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzFreeComplexes.EulerCh
 import ArtinConjecture.AllFieldsProofs.BaseChange.LefschetzFreeComplexes.ElementwiseHomology
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 

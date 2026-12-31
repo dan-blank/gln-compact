@@ -1,7 +1,6 @@
 import GaussianModel.Varieties.Contraction.Rounding.Kernel
 import GaussianModel.Varieties.Contraction.Cubic
 
-set_option linter.unusedSectionVars false
 set_option maxSynthPendingDepth 5
 noncomputable section
 namespace GaussianVarieties.Contract

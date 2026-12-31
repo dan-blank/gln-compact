@@ -24,8 +24,6 @@ open CharactersWithLocalConditions (Fld)
 open AutomorphyLiftingStatement (Ol Ql)
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace InducedModuleKernel
@@ -93,8 +91,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level IsTorsionFreeLevel)
 open Classicality (IwahoriHeckeIdentityData scQ cfT offDiagonalThetaProduct ApH scaledHeckeEigenvalues)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace InducedPolynomialModule
@@ -227,7 +223,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriP
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AnnihilationScalarChange
@@ -277,7 +272,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriP
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace LevelAnnihilationClasses
@@ -333,7 +327,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IwasawaOrbitShapiro
@@ -375,8 +368,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SphericalHeckeIntegral
@@ -494,8 +485,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
 open scoped Classical
 
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace SphericalHeckeRestriction
@@ -567,7 +556,6 @@ open LocalLiftingRing (Cf OE)
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AnnihilationScalarChangeProof
@@ -598,7 +586,6 @@ open AdelicSymplecticBasics (Pl Fv toV)
 open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace UpperTriangularParabolic
@@ -764,7 +751,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅ localToAdelicGL localComponentGL prodGL dbl)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace OrbitDecomposition
@@ -795,8 +781,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace OrbitProductMap
@@ -826,8 +810,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace OrbitProductBijection
@@ -864,7 +846,6 @@ section
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace OrbitShapiro
@@ -878,14 +859,12 @@ end OrbitShapiro
 end AutomorphicCohomology
 end
 end
-section
 
 noncomputable section
 namespace AutomorphicCohomology
 theorem orbAbs_holds : OrbitDecomposition.OrbAbs := OrbitDecomposition.orbAbs_holds
 theorem orbSh_of_con (h : OrbitDecomposition.OrbCon) : IwasawaOrbitShapiro.OrbSh := OrbitShapiro.orbSh_of orbAbs_holds h
 end AutomorphicCohomology
-end
 end
 section
 
@@ -899,7 +878,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriP
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace InducedModuleCommutation
@@ -938,7 +916,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriP
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace InducedClassVanishing
@@ -976,7 +953,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriP
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CohomologicalDimensionGL
@@ -1003,7 +979,6 @@ open NormFunctor (LvJ levelAwayFromPrime IsHyperspecialOutsideLevel)
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace ProductLevelGL
@@ -1027,7 +1002,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa localComponentGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CohomologyDecomposition
@@ -1066,8 +1040,6 @@ section
 open CategoryTheory Classicality ChangeOfWeight
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CohomologyTransfer
@@ -1184,8 +1156,6 @@ open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL p
 open NormFunctor (LvJ)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace AugmentedConjugatePiece
@@ -1247,8 +1217,6 @@ open NormFunctor (LvJ IwahoriPowerSubgroupPi)
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 theorem CohomologyDecomposition.inducedCohomologyVanishing_of_additivity (hAdd : CohomologyDecomposition.CohAdd) (hDec : CohomologyDecomposition.DecCoh) (hLP : CohomologyDecomposition.ExistsAdelicPartAtL) : CohomologicalDimensionGL.InducedCohomologyVanishing := by
@@ -1280,8 +1248,6 @@ section
 
 open CategoryTheory groupCohomology
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace CohomologyVanishingTransport
@@ -1373,8 +1339,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (GLa localComponentGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace IdempotentMatrixProjection
@@ -1419,8 +1383,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DoubleCosetRepresentatives
@@ -1482,8 +1444,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DecompositionMapInjective
@@ -1533,8 +1493,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DecompositionMapInverse
@@ -1594,8 +1552,6 @@ section
 open CategoryTheory
 open scoped Classical
 
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicCohomology
 namespace DecompositionMapSurjective
@@ -1639,13 +1595,11 @@ theorem CohomologyDecomposition.decCoh_holds : CohomologyDecomposition.DecCoh :=
 end AutomorphicCohomology
 end
 end
-section
 
 namespace AutomorphicCohomology
 theorem inducedCohomologyVanishing_holds : CohomologicalDimensionGL.InducedCohomologyVanishing :=
   CohomologyDecomposition.inducedCohomologyVanishing_of_additivity CohomologyDecomposition.cohAdd_holds CohomologyDecomposition.decCoh_holds CohomologyDecomposition.lPart_holds
 end AutomorphicCohomology
-end
 section
 
 open ChangeOfWeight Filter NumberField MvPolynomial CategoryTheory
@@ -1658,7 +1612,6 @@ open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel IwahoriP
 open Classicality Classicality.T
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 namespace InducedModuleOperators

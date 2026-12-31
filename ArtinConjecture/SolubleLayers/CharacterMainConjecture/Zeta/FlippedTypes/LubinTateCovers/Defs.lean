@@ -4,7 +4,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.FractionsDefs
 noncomputable section
 namespace ArtinSoluble.C.Zeta.Flip.LubinTateCoverComparison
 open Rec Filter Topology Function
-set_option linter.unusedSectionVars false
 variable {p f : ℕ} [Fact p.Prime] {K₀ κ : Type} [NormedField K₀] [NormedAlgebra ℚ_[p] K₀] [FiniteDimensional ℚ_[p] K₀]
   [Field κ] [Fintype κ] [CharP κ p] {B : P.Boundary p ℂ_[p]} {d : Type} [Fintype d] [DecidableEq d]
 

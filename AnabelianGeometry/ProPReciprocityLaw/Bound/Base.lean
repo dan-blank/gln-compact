@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Scales
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Assembly.LegendreFamily.LevelThree
 
-set_option autoImplicit false
 
 open Filter Topology Fintype NumberField
 

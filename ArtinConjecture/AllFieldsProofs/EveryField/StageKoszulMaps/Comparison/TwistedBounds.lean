@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Comparison.Ass
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.TwistedBound
 import ArtinConjecture.AllFieldsProofs.Finiteness.FineGroupModule.Deformation.TwistedModule
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction
 open CategoryTheory _root_.ArtinAllFields.Cx ArtinAllFields.EF.Sh ArtinAllFields.EF.BlockStep₂ ArtinAllFields.Zeta ArtinAllFieldsProofs.FineGroupModule ArtinAllFieldsProofs.StepFrameModP

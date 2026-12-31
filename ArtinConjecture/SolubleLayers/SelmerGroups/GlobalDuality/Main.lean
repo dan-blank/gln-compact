@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.ClassicalTheorems.LocalDuality
 noncomputable section
 namespace ArtinSoluble.PoitouTate₃.GreenbergWiles₃.Glob
 open Function Filter
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [hp : Fact p.Prime] {ι X M M' A : Type} [Fintype ι] [AddCommGroup M] [AddCommGroup M'] [AddCommGroup A]
   {ρ : GQ → M →+ M} {ρ' : GQ → M' →+ M'} {B : M →+ M' →+ A} {U : Subgroup GQ} {J : Set GQ} {v : ι → QPlace}
   {inv : Subgroup GQ → QPlace → InvMap GQ}

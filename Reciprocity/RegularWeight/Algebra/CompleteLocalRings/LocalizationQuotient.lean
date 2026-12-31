@@ -136,7 +136,6 @@ end
 end ChangeOfWeight.LocalizationQuotientNoetherian
 end
 end
-section
 
 noncomputable section
 
@@ -178,8 +177,6 @@ theorem exists_dual {L : Type*} [Field L] {X : Type*} {d : ℕ} (w : Fin d → X
 
 end ChangeOfWeight.PointSpanDualIndependence
 end
-end
-section
 
 noncomputable section
 
@@ -213,8 +210,6 @@ theorem prod_ind (K : Type) [Field K] (ι : Type) [Fintype ι] [DecidableEq ι] 
 
 end ChangeOfWeight.PointSpanDualIndependence
 end
-end
-section
 
 noncomputable section
 
@@ -261,8 +256,6 @@ theorem ind_of_det {K : Type*} [Field K] {X : Type*} {d : ℕ} (w : Fin d → X 
 
 end ChangeOfWeight.PointSpanDualIndependence
 end
-end
-section
 
 noncomputable section
 
@@ -302,8 +295,6 @@ theorem linearIndependent_field_extension (F : Type) [Field F] (O : Subring F) (
 
 end ChangeOfWeight.PointSpanDualIndependence
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -388,8 +379,6 @@ theorem length_le_length_baseChange_of_faithfullyFlat [Module.FaithfullyFlat R S
 end FlatTensorLength
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -479,8 +468,6 @@ end
 end ScaledCohomologyLattices
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -520,8 +507,6 @@ end
 end ScaledCohomologyLattices
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -587,8 +572,6 @@ theorem adjoin_top {B H : Type} [CommRing B] [CommRing H] [Algebra B H] (y : H) 
 end ScaledCohomologyLattices
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -646,8 +629,6 @@ end
 end ScaledCohomologyLattices
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -717,8 +698,6 @@ end
 end ScaledCohomologyLattices
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -767,5 +746,4 @@ theorem unit_dvd {G : Type} [CommRing G] (p x : G) (hu : IsUnit (algebraMap G (L
 
 end ScaledCohomologyLattices
 end ChangeOfWeight
-end
 end

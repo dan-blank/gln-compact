@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.SpecialFibreLift.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.EmbeddingComponentsPointLift
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

@@ -5,7 +5,6 @@ namespace UnitaryVanishing
 open IwahoriModel (Rank)
 variable [Rank]
 open _root_.UnitaryShimuraModels (SmallScheme₄ Sp spm)
-set_option linter.unusedSectionVars false
 namespace CellOpenSet
 variable {c : AllPlacesAboveLSetting} {Jf : c.ι → Finset ℕ} {X : FlagLevelScheme c (sJ Jf)}
 

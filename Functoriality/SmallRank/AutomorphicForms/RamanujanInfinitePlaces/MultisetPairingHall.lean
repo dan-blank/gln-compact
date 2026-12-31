@@ -14,7 +14,6 @@ import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.Archime
 import Functoriality.SmallRank.RealGroups.ArchimedeanTemperedness.TateFactorOrders
 import Functoriality.SmallRank.Statements.Ramanujan.OneTemperedInfinitePlace
 import Functoriality.SmallRank.LFunctions.RankinSelberg.SeparatingWeights
-section
 namespace CyclicBaseChange.MultisetPairingHall
 variable {α β : Type*}
 open Classical in
@@ -83,11 +82,9 @@ theorem hall (R : α → α → Prop) (l l' : Multiset α) (n : ℕ) (hn : 0 < n
     obtain ⟨i, -, rfl⟩ := Multiset.mem_map.1 hp
     exact (Finset.mem_filter.1 (he i)).2
 end CyclicBaseChange.MultisetPairingHall
-end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.InfiniteExponentBound
 open AutomorphicRepresentationsGL hiding WBC
@@ -177,15 +174,12 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.TemperedFromInfinitePlace
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct
 open BaseChangeAndInduction.UnitarityOfLifts (uu yy U unitaryNormalisation_unitary f_eq)
 open BaseChangeAndInduction.Ar (wOf)
-section ms
 def K (M : Multiset (ℤ × ℂ)) (y : ℝ) : ℝ := (M.countP (fun x => x.2.re + y = -1 / 2) : ℝ) / 2
 theorem K_zero {M : Multiset (ℤ × ℂ)} (h : ∀ x ∈ M, x.2.re = 0) : K M 0 = 0 := by
   have : M.countP (fun x => x.2.re + 0 = -1 / 2) = 0 := Multiset.countP_eq_zero.2 fun x m => by
@@ -246,7 +240,6 @@ theorem cnt_pairs (X Y Q : Multiset (ℤ × ℂ)) (h : ∀ c : ℤ × ℂ, c.2.r
   have l2 := Multiset.card_le_card le
   rw [cR, ← Multiset.countP_eq_card_filter] at l2
   exact l2
-end ms
 variable {k : Fld} [NumberField k]
 theorem par_shift (σ : CF k) (w : CP k) : σ.f.parC w = ((U σ).f.parC w).map fun x => (x.1, x.2 + (yy σ : ℂ)) := by
   conv_lhs => rw [f_eq σ]
@@ -357,7 +350,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.InfiniteExponentBound
@@ -528,8 +520,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.TemperedFromInfinitePlace
@@ -697,7 +687,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace CyclicBaseChange.MultisetPairingHall
@@ -829,8 +818,6 @@ end
 section
 open NumberField IsDedekindDomain Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange
 open AutomorphicRepresentationsGL hiding WBC

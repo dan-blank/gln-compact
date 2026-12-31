@@ -3,7 +3,6 @@ import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.KummerCocycle
 import AnabelianGeometry.TeichmullerForms.Rigidity.Mochizuki.Cochains
 import AnabelianGeometry.TeichmullerForms.Rigidity.Hilbert90
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Rigidity.MochizukiProPIsomorphism

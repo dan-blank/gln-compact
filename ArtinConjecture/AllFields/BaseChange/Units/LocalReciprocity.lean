@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.BaseChange.Units.LocalPairing
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.BaseChange₃.UnitsAndCharacters
 open ArtinSoluble Function DiscreteCohomology Dual
 variable {p : ℕ} [hp : Fact p.Prime] {E : ImagQuad p} {F : Fld E} {N M : ℕ} [hN : PP p N] [PP p M] {v : F.Prime}

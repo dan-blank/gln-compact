@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Layers.Levels
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.InductionPlaces
 import AnabelianGeometry.ReciprocityLaw.GaloisRepresentations.FrobeniusDense
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym.Motive

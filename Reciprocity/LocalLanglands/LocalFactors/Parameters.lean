@@ -4,7 +4,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsCom
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.LocalLanglandsComparison.IrreducibleCharacter
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.CharacterDecomposition
 
-set_option autoImplicit false
 
 open Polynomial Matrix
 

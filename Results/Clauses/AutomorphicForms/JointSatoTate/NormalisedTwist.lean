@@ -1,7 +1,6 @@
 import Results.Clauses.AutomorphicForms.JointSatoTate.Moments
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.RealExponents
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 noncomputable section

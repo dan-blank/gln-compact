@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.Whittaker.GlobalIntegrals
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain MeasureTheory Matrix
 noncomputable section
 namespace ArtinGaloisProofs.AdelicIntegralLinearInvariance

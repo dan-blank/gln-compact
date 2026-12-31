@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.RankOrbits.FundamentalDomainIntegral
 import ArtinConjecture.GaloisFields.Statements.ConditionalForms.Part25
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MeasureTheory Topology
 open scoped Classical Pointwise
 noncomputable section

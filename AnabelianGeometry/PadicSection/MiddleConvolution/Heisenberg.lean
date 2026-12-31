@@ -1,6 +1,5 @@
 import AnabelianGeometry.SectionConjecture.FundamentalGroups.SurfaceGroups
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Convolution

@@ -14,7 +14,6 @@ import Reciprocity.RegularWeight.GaloisRepresentations.PreliminaryField.Quadrati
 import Reciprocity.RegularWeight.AutomorphicForms.AutomorphyLifting.HodgeTateWeightComparison
 import Reciprocity.RegularWeight.GaloisRepresentations.AutomorphyLifting.CrystallineLifting
 import Reciprocity.RegularWeight.PadicHodgeTheory.CrystallineRings.LiftingStatements
-section
 
 noncomputable section
 namespace SemistableCompatibility
@@ -26,7 +25,6 @@ theorem potentialAutomorphyAvoiding_pst {𝒞 : RegularReciprocity.Cls} (h : W0.
   exact ⟨L, l1, l2, l3, π, w, m1, m2, fun hk => by cases hk⟩
 end SemistableCompatibility
 end
-end
 section
 
 open NumberField IsDedekindDomain
@@ -34,13 +32,11 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
 open NormFunctor.SphericalLevelExistence
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
 namespace IwahoriLevelExistence
 variable {L : CharactersWithLocalConditions.Fld} [NumberField L]
-set_option linter.unusedSectionVars false
 
 theorem fixes_iwahori_of_over {m : ℕ} {π : Cusp L (Fin m)} {w : Pl L} {P : Ideal CharactersWithLocalConditions.Zb} (h : TameTaylorWilesSystems.Ov w P) (hs : PolarisedDeformation.HasIwahoriFixedVector π P) :
     AutomorphicRepresentationsGL.Fixes (π.loc w) (AutomorphicRepresentationsGL.Iw w m) := by
@@ -133,7 +129,6 @@ section
 
 open scoped Matrix Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
@@ -185,7 +180,6 @@ section
 open scoped Matrix Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing PolarisedDeformation NumberField NormFunctor
 open FramedDeformation (BlockMatrix₃ Trc LocalRepCondition)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
@@ -353,7 +347,6 @@ open scoped Matrix Classical Pointwise
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField
 open AutomorphyLiftingStatement hiding Pl
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
@@ -423,7 +416,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (Trc HasRepresentativeNear TaylorWilesPrimes CyclotomicTowerGroup BlockMatrix₃ GlobalLiftingData BlockLocalCondition OPt)
 open NormFunctor
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility
@@ -535,7 +527,6 @@ open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField
 open AutomorphyLiftingStatement hiding Pl
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedVariables false
 
 noncomputable section
 namespace SemistableCompatibility

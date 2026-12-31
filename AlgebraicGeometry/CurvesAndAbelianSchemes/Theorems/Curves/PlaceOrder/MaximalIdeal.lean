@@ -1,10 +1,8 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.AdelicIndex
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicCurve_Place_mk_mem_maximalIdeal_iff
 
-set_option autoImplicit false
 set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
@@ -39,7 +37,6 @@ namespace Divisor p2m_export "AlgebraicCurve.Divisor" "principal smul_def" end D
 variable {D : Divisor K F}
 end AlgebraicCurve
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -98,12 +95,9 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
   AlgebraicCurve.Place.mk_mem_maximalIdeal_iff₂ (K := K) (F := F) (v := v) (f := f) (hf := hf)
 end S_AlgebraicCurve_Place_mk_mem_maximalIdeal_iff
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem Place.mk_mem_maximalIdeal_iff {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) :
     (⟨f, hf⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring
       ↔ f = 0 ∨ 0 < v.ord f := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_mk_mem_maximalIdeal_iff.solution
 end AlgebraicCurve
-end

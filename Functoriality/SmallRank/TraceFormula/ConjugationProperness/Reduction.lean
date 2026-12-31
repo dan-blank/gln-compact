@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Statements.SimpleTraceFormula.GlobalJacquetLangla
 section
 open scoped NumberField TensorProduct Topology
 open NumberField Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 def MatrixCentralizerProper : Prop := SimpleTraceFormula.AdelicGroupProperties → Soft → AllF fun E _ _ _ n 𝔅 _ _ _ _ _ A Z =>
@@ -27,7 +26,6 @@ end
 section
 open scoped NumberField TensorProduct Topology Pointwise SimpleTraceFormula
 open NumberField SimpleTraceFormula Classical MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ConjugationProperness
 variable {E : Type} [Field E] [NumberField E] [IsCMField E] {𝔅 : Type} [DivisionRing 𝔅] [Algebra E 𝔅] [StarRing 𝔅]

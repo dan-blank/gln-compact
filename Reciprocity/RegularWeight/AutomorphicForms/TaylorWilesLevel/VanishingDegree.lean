@@ -6,8 +6,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions (Fld)
 open LocalLiftingRing (OE)
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace IntegralDuality.TaylorWilesLevelVanishing

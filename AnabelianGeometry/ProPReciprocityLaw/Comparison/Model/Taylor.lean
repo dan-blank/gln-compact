@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Comparison.Model.Inverse
 import AbelianVarieties.MumfordTate.TateForms.Analysis.TaylorSeries.Recursion
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison

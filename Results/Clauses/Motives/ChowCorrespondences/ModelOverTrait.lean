@@ -2,7 +2,6 @@ import Results.Clauses.Motives.ChowCorrespondences.DualBases
 import Results.Clauses.Motives.Projectors.LefschetzTraceFormula
 import Reciprocity.AllWeights.Schemes.Bertini.ProjectiveSpace
 
-set_option autoImplicit false
 
 noncomputable section
 

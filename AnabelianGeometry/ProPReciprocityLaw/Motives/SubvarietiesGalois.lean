@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.Defs
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Countable
 import AnabelianGeometry.ProPReciprocityLaw.Motives.SubvarietiesPoincare
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Motives
 open Filter Matrix Family IntermediateField

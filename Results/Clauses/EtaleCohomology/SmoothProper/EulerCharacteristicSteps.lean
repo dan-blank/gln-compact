@@ -1,7 +1,6 @@
 import Results.Clauses.EtaleCohomology.Mixed.DevissageStatement
 import Results.Clauses.EtaleCohomology.Mixed.ExcisionStatement
 
-set_option autoImplicit false
 
 noncomputable section
 

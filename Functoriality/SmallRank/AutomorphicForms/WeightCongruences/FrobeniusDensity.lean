@@ -2,7 +2,6 @@ import Functoriality.SmallRank.GaloisRepresentations.ConjugateSelfDual.FromSplit
 import Functoriality.SmallRank.AutomorphicForms.WeightCongruences.Statements
 open NumberField IsDedekindDomain Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.Cg
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL UnitarySimilitudeShimura.FromSplitPrimes

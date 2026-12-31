@@ -6,7 +6,6 @@ noncomputable section
 namespace Maass.Line
 open Adelic Filter Topology MeasureTheory
 attribute [-simp] Padic.eq_padicNorm
-set_option linter.unusedSectionVars false
 variable {ℓ : ℕ} [Fact ℓ.Prime] {r R : ℤ} {a b c : Fin 2 → ℚ} {u : Plane ℓ}
 
 theorem mem_square : u ∈ square ℓ ↔ ∀ i, (u i).1 ∈ Set.Ico 0 1 ∧ (u i).2 ∈ Zhat ℓ := Set.mem_univ_pi

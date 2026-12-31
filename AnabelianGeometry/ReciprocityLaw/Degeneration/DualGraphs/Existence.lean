@@ -4,7 +4,6 @@ import AnabelianGeometry.ReciprocityLaw.Degeneration.DualGraphs.FromSkeleton
 import AnabelianGeometry.ReciprocityLaw.Degeneration.DualGraphs.BettiNumbers
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.Main
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration

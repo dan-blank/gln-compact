@@ -9,7 +9,6 @@ import Reciprocity.RegularWeight.AutomorphicForms.BaseChange.Defs
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Statement
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace BaseChangeMemberGaloisRep

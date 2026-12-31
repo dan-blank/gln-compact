@@ -8,8 +8,6 @@ import Functoriality.SmallRank.RealGroups.GodementSections.ApproximateIdentity
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.NRAISp
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -129,8 +127,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set MvPolynomial
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.PolynomialSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -257,7 +253,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.CompactPictureSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections SymplecticTransfer AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -365,7 +360,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.CompactPictureSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections SymplecticTransfer AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -508,7 +502,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set
 open scoped Classical ComplexConjugate ENNReal
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I.CompactPictureSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections SymplecticTransfer AutomorphicRepresentationsGL.BadulescuRenardClassification
@@ -648,7 +641,6 @@ end
 end
 section
 open Matrix MeasureTheory Filter Topology Set
-set_option linter.unusedVariables false
 noncomputable section
 namespace CyclicBaseChange.I
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections
@@ -661,8 +653,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set Complex
 open scoped Classical ComplexConjugate ENNReal Real
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.PolynomialSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr
@@ -825,8 +815,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set MvPolynomial
 open scoped Classical ComplexConjugate ENNReal Real
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.PolynomialSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa
@@ -1037,8 +1025,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set MvPolynomial
 open scoped Classical ComplexConjugate ENNReal NNReal Real
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.PolynomialSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa.R
@@ -1213,8 +1199,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set MvPolynomial
 open scoped Classical ComplexConjugate ENNReal NNReal Real
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.PolynomialSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa.R
@@ -1395,8 +1379,6 @@ end
 section
 open Matrix MeasureTheory Filter Topology Set MvPolynomial
 open scoped Classical ComplexConjugate ENNReal NNReal Real
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace CyclicBaseChange.I.PolynomialSections
 open AutomorphicRepresentationsGL LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.Z ArchimedeanWhittakerTheory.GodementSections ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa ArchimedeanWhittakerTheory.GodementSections.MatrixFourierIwasawa.R
@@ -1567,7 +1549,6 @@ theorem cl3 (hK : KP) {Cc : ℂ} (c0 : Cc ≠ 0) (hM : IsIwasawaMeasureConstant 
 end CyclicBaseChange.I.PolynomialSections
 end
 end
-section
 noncomputable section
 namespace CyclicBaseChange
 theorem I.tate (hI : ArchimedeanWhittakerTheory.GodementSections.IwasawaMeasureFormula) (hG : I.PGF) (hK : I.KP) : I.Tate := by
@@ -1579,5 +1560,4 @@ theorem I.tate (hI : ArchimedeanWhittakerTheory.GodementSections.IwasawaMeasureF
   obtain ⟨P, rfl⟩ := I.PolynomialSections.exists_eq_FQ_of_pg hΨ
   exact ⟨_, I.PolynomialSections.cl2 hM hSm P hf.1 hh.1.1⟩
 end CyclicBaseChange
-end
 end

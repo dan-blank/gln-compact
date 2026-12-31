@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Selmer.ModPCharacterExtension.WildPlaces
 import ArtinConjecture.AllFieldsProofs.Selmer.ModPCharacterExtension.ExtensionModPowers
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.WildClassExtensionModP
 open ArtinAllFields ArtinAllFields.EF ArtinSoluble ArtinAllFields.Gal

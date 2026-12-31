@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.StageKoszulMaps.Koszul.Maps
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.Kunneth.RowDiagonal
 import ArtinConjecture.AllFields.EveryField.Operators.Boundary.CoefficientsNaturality
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical TensorProduct
 namespace ArtinAllFieldsProofs.StageKoszulMapReduction

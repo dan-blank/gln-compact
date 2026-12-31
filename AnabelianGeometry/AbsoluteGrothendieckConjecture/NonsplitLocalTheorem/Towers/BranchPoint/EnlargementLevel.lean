@@ -4,11 +4,9 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.Enlargement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.LimitOfZeros
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.E3 AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints
   AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
@@ -53,13 +51,10 @@ theorem isCuspidalPlace_conjugateTower_of_mem {T T' : Pre A} {f : X.F} {φ : T.K
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.En
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.E3 AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints
   AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
@@ -121,13 +116,10 @@ theorem points_agree_on_curve_of_forms_proportional (H : enlargementHypotheses�
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.En
-end
 
-section
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.E3 AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints
   AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints.KY Filter Topology
-set_option autoImplicit false
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
@@ -208,4 +200,3 @@ theorem cuspidalPlaceFixedByCuspGroup_of_limitOfZeros₃ (h : In p) (hnc : Cuspi
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82.En
-end

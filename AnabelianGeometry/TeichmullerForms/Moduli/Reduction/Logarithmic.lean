@@ -1,8 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Model
 import AnabelianGeometry.TeichmullerForms.Moduli.Reduction.Integral
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli.StableReduction

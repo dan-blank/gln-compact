@@ -2,7 +2,6 @@ import Results.AllFields.TensorMotives.Steps
 import Results.AllFields.Kunneth.PureSchemeProducts
 import Results.AllFields.Kunneth.CorrespondenceProduct
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import Functoriality.Statements.ArchimedeanWeilGroups.Structure
 import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.QuadraticExtensions
 open NumberField Matrix Complex
 open scoped Quaternion
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArchimedeanWeilGroup.ParameterAlgebra
 open AutomorphicRepresentationsGL (restrictRealParameterToComplex weilInductionComplexReal)

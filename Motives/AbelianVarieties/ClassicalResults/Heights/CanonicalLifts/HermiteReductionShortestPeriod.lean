@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.Mahle
 import Motives.AbelianVarieties.ClassicalResults.ModuliSpaces.SiegelFamily.PeriodMatrix
 import Motives.AbelianVarieties.Shtukas.Abelian.Curves.LatticeWithoutShortVector
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.CanonicalLiftHeight

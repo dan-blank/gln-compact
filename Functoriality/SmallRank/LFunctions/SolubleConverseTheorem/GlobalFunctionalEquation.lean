@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.CMFields.GlobalInduction
 import Functoriality.SmallRank.AutomorphicForms.SymmetricPowerDeduction.ParameterAlgebra
 open NumberField Filter Complex
 open scoped Classical Pointwise Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.Cv.CvG

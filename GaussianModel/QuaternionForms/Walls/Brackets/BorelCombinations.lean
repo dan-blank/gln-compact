@@ -4,7 +4,6 @@ noncomputable section
 namespace QuaternionForms.Walls.Brackets
 open Set Filter Topology MeasureTheory
 open scoped ENNReal
-set_option linter.unusedSectionVars false
 
 variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] {H : Set (X → ℝ≥0∞)} {S K : Set X} {φ f g : X → ℝ} {x : X} {d n k : ℕ}
   {μ : Multiset (X → ℝ) → Measure X} {m m' : Multiset (X → ℝ)}

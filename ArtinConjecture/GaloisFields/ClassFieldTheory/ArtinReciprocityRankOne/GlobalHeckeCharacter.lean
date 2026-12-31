@@ -5,7 +5,6 @@ open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.F8k_fwd
-set_option linter.unusedSectionVars false
 open DworkFamily.St (Fld Qb Zb AbsGaloisRat Gal)
 open ArtinGalois.Fam.F8B_hk2 (IsUnitaryHeckeCharacter₆ uF uC)
 

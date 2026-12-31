@@ -4,7 +4,6 @@ import Functoriality.Statements.AutomorphicForms.IrreducibleQuotient.InvarianceO
 import Functoriality.Statements.AutomorphicForms.IrreducibleQuotient.GoodPlaces
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace InducedModule.TypeSpaceFiniteDim
 open SymplecticTransfer (rt)

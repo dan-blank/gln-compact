@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsotypicModules
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.IdeleClassCompactness
 import Functoriality.SmallRank.PadicGroups.GenericRepresentations.ShalikaGenericity
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis.Ms
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.StrongMultiplicityOne₂ LocalHarmonicAnalysis.GelfandKazhdan

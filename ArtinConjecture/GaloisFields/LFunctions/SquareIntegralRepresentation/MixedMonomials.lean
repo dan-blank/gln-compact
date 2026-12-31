@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.A6Flat
 open ArtinGalois.AW ArtinGalois.AW.Places
 
-set_option linter.unusedSectionVars false
 variable {P : Places}
 
 def dg (μ : P.P →₀ ℕ) : ℕ := μ.sum fun _ k => k

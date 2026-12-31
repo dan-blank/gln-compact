@@ -1,6 +1,5 @@
 import Results.Clauses.NumberFields.ReciprocityModels.AdicDefs
 
-set_option autoImplicit false
 
 open NumberField Filter Topology RingOfIntegers
 

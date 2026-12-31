@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.HomologicalAlgebra.CellResolutions.LeftTranslation
 import ArtinConjecture.GaloisFields.Statements.LocallySymmetricSpaces.FiniteCellComplex
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 namespace ArtinGaloisProofs.IntegralCellResolution

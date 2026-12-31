@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Ramification
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Valuations.Henselian.AlgebraicallyClosedField
-section
 namespace FermatProofs.S_ValuationSubring_henselianLocalRing_inf_fixedField_of_le_inertiaSubgroupIn
 
-set_option autoImplicit false
 
 universe u
 
@@ -180,10 +178,8 @@ end
 p2m_reactivate "FermatProofs.S_ValuationSubring_henselianLocalRing_inf_fixedField_of_le_inertiaSubgroupIn.ValuationSubring FermatProofs.S_ValuationSubring_henselianLocalRing_inf_fixedField_of_le_inertiaSubgroupIn.ValuationSubring.InertiaFieldHenselian₂"
 end S_ValuationSubring_henselianLocalRing_inf_fixedField_of_le_inertiaSubgroupIn
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

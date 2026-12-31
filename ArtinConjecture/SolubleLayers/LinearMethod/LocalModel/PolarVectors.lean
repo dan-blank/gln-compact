@@ -6,7 +6,6 @@ open Filter Topology Function
 namespace ArtinSoluble.L.Loc
 open C.Rec Matrix
 
-set_option linter.unusedSectionVars false
 variable {p : ℕ} [Fact p.Prime] {𝔈 : Curve p} {K : PField p} [FiniteDimensional ℚ_[p] K] {N : ℕ}
 
 namespace LocalModelProperties

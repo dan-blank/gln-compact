@@ -1,7 +1,6 @@
 import Results.AllFields.WeightFiltration.GeometricStatements
 import Results.AllFields.ExtGroups.KoszulCocone
 
-set_option autoImplicit false
 
 noncomputable section
 

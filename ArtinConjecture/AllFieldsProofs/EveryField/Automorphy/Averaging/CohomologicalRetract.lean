@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.WeightsAndLevels
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
-set_option linter.unusedSectionVars false
 open CategoryTheory
 namespace ArtinAllFieldsProofs.EfAuto.AverageP
 

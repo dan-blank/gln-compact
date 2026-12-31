@@ -32,7 +32,6 @@ variable {Q H} {F : C.Frame Q H} {g : 𝔸.model.Hom C.total C.base.pull} {κ a 
   (S : C.Shared 𝔸) (s : ℚ) (r : ℝ) (w : Prime.Weight C.Λ)
 
 variable {P S s w} in
-set_option maxHeartbeats 1600000 in
 theorem Internal.Term.nonempty_dividingLine {rows shared : Set Site} {count : (rows ∪ shared).Countable} {apart} [NeZero δ.N] {x} (t : P.Term S s w count apart x) (degrees : t.T.degrees = S.B.C) :
     Nonempty (t.T.V.StandardDividingLine t.T.degrees) := by
   have found := And.intro t.aimed.tied ((𝔅.home.hosts.banded w.zone).exists_standard count apart tripleUltrafilter)

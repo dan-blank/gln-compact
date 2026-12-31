@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import Reciprocity.RegularWeight.LinearAlgebra.LUDecomposition.IwahoriValuedField
 import Reciprocity.RegularWeight.Families.LocalDatum.Uniformizer
 import Reciprocity.RegularWeight.Families.Patching.AdicCompletenessLocalBase
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -84,8 +83,6 @@ end
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -173,8 +170,6 @@ end
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -255,8 +250,6 @@ end
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 open Matrix
@@ -300,8 +293,6 @@ end
 
 end ChangeOfWeight.LoLb
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -385,8 +376,6 @@ end
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -448,8 +437,6 @@ end
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -524,8 +511,6 @@ end
 end LocalMatrixDictionary
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -599,5 +584,4 @@ theorem mult_one (t t' : LB.IwahoriDoubleCoset₃) (g : DeltaS D) (hg : LB.cls (
 end
 end LocalMatrixDictionary
 end ChangeOfWeight
-end
 end

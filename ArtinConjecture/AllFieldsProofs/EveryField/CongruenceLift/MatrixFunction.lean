@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.CongruenceLift.Idempotents
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.GaloisApproximation.LiftCore
 open ArtinSoluble ArtinSoluble.L Gal ArtinAllFields.EF.EveryFieldAutomorphy LiftAlg

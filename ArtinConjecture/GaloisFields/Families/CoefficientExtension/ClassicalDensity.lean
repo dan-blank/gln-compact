@@ -8,7 +8,6 @@ import ArtinConjecture.GaloisFields.Families.CoefficientExtension.LociProperties
 import ArtinConjecture.GaloisFields.Families.CoefficientExtension.ClassicalPoint
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open Filter ArtinSoluble
 open scoped TensorProduct nonZeroDivisors
 open DworkFamily.St (Ql)

@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.LocalFields.CompletionEmbeddings.Uniformizer
 import ArtinConjecture.GaloisFields.LocalFields.CompletionEmbeddings.ResidueDegreeOne
 import ArtinConjecture.GaloisFields.Families.FittingDecomposition.CohomologyParts
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField IsDedekindDomain CategoryTheory
 open scoped Classical
 noncomputable section

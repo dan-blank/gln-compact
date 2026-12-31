@@ -17,8 +17,6 @@ open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂ reindexGL₃)
 open ArithmeticGroupCohomology (IsLev Level)
 open LocallySymmetricDeRham (ParabolicData Cusps latticeImage OpenLev IsIsotypicVector pullLev CuspLev)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 variable [Rank] (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E]
@@ -174,8 +172,6 @@ open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open IwahoriModel (Rank)
 open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent IsLocalUnitaryEmbedding unitaryProductLevel₂)
 open ArithmeticGroupCohomology (IsLev Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology
 section fs
@@ -236,8 +232,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Ope
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham LocallySymmetricDeRham.BlockTriangularGrading
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.UnitaryWeightGrading
 variable [Rank] {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E]
@@ -326,8 +320,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Ope
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham LocallySymmetricDeRham.BlockTriangularGrading
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.UnitaryWeightGrading
 variable [Rank] {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {l : UnitaryWeight E} (u : UnitaryGroupDatum l)
@@ -427,8 +419,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Ope
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham LocallySymmetricDeRham.BlockTriangularGrading
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.UnitaryWeightGrading
 variable [Rank] {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {l : UnitaryWeight E} (u : UnitaryGroupDatum l) {j : ℕ}
@@ -540,8 +530,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Ope
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham LocallySymmetricDeRham.BlockTriangularGrading
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.UnitaryWeightGrading
 variable [Rank] {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {l : UnitaryWeight E} (u : UnitaryGroupDatum l) {j : ℕ}
@@ -698,8 +686,6 @@ open scoped NumberField TensorProduct Matrix Topology Classical Matrix.Norms.Ope
 open NumberField MeasureTheory Filter Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange LocallySymmetricDeRham LocallySymmetricDeRham.BlockTriangularGrading
 open IwahoriModel (Rank)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.UnitaryWeightGrading
 variable [Rank] {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsCMField E] {l : UnitaryWeight E} (u : UnitaryGroupDatum l)
@@ -803,8 +789,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicCohomology.CuspidalTypeExistence
 open AdelicSymplecticBasics (Pl Fv)

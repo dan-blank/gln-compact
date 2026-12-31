@@ -2,7 +2,6 @@ import AnabelianGeometry.SectionConjecture.Jacobians.Defs
 import Results.Clauses.AbelianVarieties.Assembly.GeometricTheorems
 import Results.Clauses.AbelianVarieties.Assembly.HypothesesFromFaltings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace SectionsAndComplements.Jac

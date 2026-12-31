@@ -1,11 +1,8 @@
 import Mathlib.AlgebraicGeometry.AffineScheme
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.OrderedAffineCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_d_comp_d
 
-set_option linter.unusedSectionVars false
-set_option autoImplicit false
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_d_comp_d.AlgebraicGeometry CategoryTheory"
 
@@ -100,7 +97,6 @@ theorem solution {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.o
   OModulePresheaf.DCompD.d_comp_d F K i
 end S_AlgebraicGeometry_OModulePresheaf_d_comp_d
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry

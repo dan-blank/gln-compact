@@ -883,7 +883,6 @@ end
 section
 open NumberField Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct.ArchimedeanEmbeddingFactors
 open AutomorphicRepresentationsGL BaseChangeAndInduction BaseChangeAndInduction.QuadraticCharacterInduction
@@ -1075,7 +1074,6 @@ end
 section
 open NumberField Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory BaseChangeAndInduction BaseChangeAndInduction.QuadraticCharacterInduction ArchimedeanEmbeddingFactors

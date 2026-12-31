@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_sum_smul
 
-set_option autoImplicit false
 
 universe u
 
@@ -92,7 +90,6 @@ theorem solution
   FrameSumSol.main M a t x h
 end S_AlgebraicGeometry_Scheme_Modules_exists_frame_of_frame_sum_smul
 end FermatProofs
-end
 section
 
 universe u

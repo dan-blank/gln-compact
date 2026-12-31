@@ -11,7 +11,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity
 def WeightZeroCongruence : Prop := AllL fun k _ _ p _ ι => ∀ n (l : AlgebraicWeight₂ (A0 k n)) (D : DefiniteUnitaryForms₂ l) Y (S : Finset (Pl k)) lam w₀, l.a = 0 →
@@ -48,7 +47,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryBaseChange UnitaryTraceFormula
-set_option linter.unusedVariables false
 noncomputable section
 namespace Crystallinity
 def IsArithmeticProgressionAt {E : Type} [Field E] {N : ℕ} (k₀ : ℕ) (l : Wt E N) (i : AutomorphicRepresentationsGL.CP E) : Prop :=

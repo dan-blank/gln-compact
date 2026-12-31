@@ -10,7 +10,6 @@ section
 open scoped Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField Polynomial Filter
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace DeRhamReciprocity.F.ConjugateSelfDualIffPolarised

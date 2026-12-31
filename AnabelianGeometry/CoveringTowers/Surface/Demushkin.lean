@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Profinite.Frattini
 import AnabelianGeometry.CoveringTowers.Surface.Approximation
 import AnabelianGeometry.CoveringTowers.Surface.Quadratic
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -8,7 +8,6 @@ import Functoriality.Statements.Adeles.ParabolicSubgroups.LeviSubgroup
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ComplexConjugate ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V.SpectralProjections
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -121,7 +120,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical ComplexConjugate ContDiff Matrix.Norms.Operator
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison.V
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

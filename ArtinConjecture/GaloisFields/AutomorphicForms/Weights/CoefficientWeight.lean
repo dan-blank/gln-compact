@@ -4,9 +4,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.IsobaricEigensystems.System
 import ArtinConjecture.GaloisFields.AutomorphicForms.Weights.HighestWeightModule
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.EmbeddingsAndPlaces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 open NumberField Matrix
 open scoped Classical
 noncomputable section

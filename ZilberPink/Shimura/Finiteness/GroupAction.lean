@@ -1,7 +1,6 @@
 import ZilberPink.Shimura.Reduction
 import ZilberPink.Siegel.ModularFormStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink
 open Matrix Complex MvPolynomial

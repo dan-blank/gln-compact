@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.BaseChange.FormalExpansion.Coordinates
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.SelmerAtPoints
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.LevelGroupCoordinates

@@ -12,7 +12,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.StandardAdditiveCharact
 import Functoriality.SmallRank.LFunctions.EpsilonFactors.DeligneTheorems
 open NumberField IsDedekindDomain Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace CompletedLFunctionTheory.La
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk Langlands GaloisRepresentationFacts

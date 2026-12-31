@@ -10,7 +10,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.HodgeTate
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.ZerosOfGenericForm
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.LocalBigMonodromy.Torelli
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two
 open Filter Density Forms.Rigidity

@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.UnipotentRadical
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open NumberField.InfinitePlace.Completion
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

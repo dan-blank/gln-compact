@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.AdelicLevels.CountingPlaces.PlacesAboveP
 import Functoriality.SmallRank.Adeles.GeneralLinearGroup.Basic
 import Mathlib
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.CyclotomicLocalResidues
 open ArtinSoluble ArtinSoluble.L NumberField ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinAllFieldsProofs.EligibleFormCount.Count

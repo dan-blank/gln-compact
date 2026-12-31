@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.Families.Classicality.MixedTwistedModules
 import Reciprocity.RegularWeight.Families.DeRhamComplex.Charts
 import Reciprocity.RegularWeight.Families.Distributions.WeightedDegrees
 import Reciprocity.RegularWeight.Families.AnalyticFunctions.WeightedBounds
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.FormKernelRepresentation
@@ -61,8 +60,6 @@ end
 
 end PhiModuleTheory.O.FormKernelRepresentation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.FormKernelRepresentation
@@ -116,8 +113,6 @@ end
 
 end PhiModuleTheory.O.FormKernelRepresentation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.FormKernelRepresentation
@@ -186,8 +181,6 @@ end
 
 end PhiModuleTheory.O.FormKernelRepresentation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.FormKernelRepresentation
@@ -223,8 +216,6 @@ end
 
 end PhiModuleTheory.O.FormKernelRepresentation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.FormKernelRepresentation
@@ -306,8 +297,6 @@ end
 
 end PhiModuleTheory.O.FormKernelRepresentation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.FormKernelRepresentation
@@ -337,8 +326,6 @@ end
 
 end PhiModuleTheory.O.FormKernelRepresentation
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.FormReindexChain
@@ -429,8 +416,6 @@ end
 
 end PhiModuleTheory.O.FormReindexChain
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.FormReindexChain
@@ -491,5 +476,4 @@ theorem chainOf_mono {A Δ : Type} [CommRing A] [Monoid Δ] {M : ProfiniteCoeffi
   exact ⟨n, Mc, G, h0, hs, fun j hj => hPQ _ (hP j hj), hses⟩
 
 end PhiModuleTheory.O.FormReindexChain
-end
 end

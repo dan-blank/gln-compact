@@ -4,7 +4,6 @@ noncomputable section
 open Polynomial IsLocalRing Filter Topology
 open scoped BoundedContinuousFunction
 namespace ArtinSoluble.TateAlg
-set_option linter.unusedSectionVars false
 
 theorem exists_preimage {E F : Type} [NormedAddCommGroup E] [NormedAddCommGroup F] [IsUltrametricDist E] [CompleteSpace E]
     (L : E →+ F) (hL : Continuous L) {ρ : ℝ} (h0 : 0 ≤ ρ) (h1 : ρ < 1) (h : ∀ g, ∃ v, ‖v‖ ≤ ‖g‖ ∧ ‖g - L v‖ ≤ ρ * ‖g‖) (g : F) :

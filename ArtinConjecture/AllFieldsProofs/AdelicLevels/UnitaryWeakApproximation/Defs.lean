@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.AscentDescent
 import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.UnitaryWeakApproximationAtP
 open NumberField

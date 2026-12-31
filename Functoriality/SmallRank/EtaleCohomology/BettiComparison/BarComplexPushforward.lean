@@ -9,7 +9,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCohomology
 namespace BarComplexPushforward
-set_option linter.unusedSectionVars false
 open FiniteFibreCoverPushForward BarTraceCompatibility BarChainComplex PointwiseBarDifferential BarFibreExactness BarSheafDifferential BarSheafExactness
 
 section fib
@@ -182,7 +181,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCompactification
 namespace CoverTraceComparison
-set_option linter.unusedSectionVars false
 set_option profiler true
 set_option profiler.threshold 3000
 open UniformisedCohomology UniformisedCohomology.BarComplexPushforward UniformisedCohomology.FiniteFibreCoverPushForward UniformisedCohomology.BarTraceCompatibility UniformisedCohomology.BarComplexPullback UniformisedCohomology.PullbackOnChains UniformisedCohomology.BarChainComplex UniformisedCohomology.BarSheafExactness
@@ -327,7 +325,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCompactification
 namespace CompactSupportPullback
-set_option linter.unusedSectionVars false
 open UniformisedCohomology UniformisedCohomology.FiniteFibreCoverPushForward UniformisedCohomology.BarTraceCompatibility
 variable {Λ : Type} [CommRing Λ]
 
@@ -459,7 +456,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCompactification
 namespace CompactSupportPullback
-set_option linter.unusedSectionVars false
 open UniformisedCohomology UniformisedCohomology.FiniteFibreCoverPushForward UniformisedCohomology.BarTraceCompatibility UniformisedCohomology.BarComplexPullback UniformisedCohomology.PullbackOnChains UniformisedCohomology.BarComplexFibres UniformisedCohomology.OpenPartExtension UniformisedCohomology.BarChainComplex UniformisedCohomology.BarCohomologyComparison
 variable {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D] {n : ℕ}
 
@@ -539,7 +535,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite EtaleCohomologyTheory
 noncomputable section
 namespace UniformisedCompactification
 namespace CompactSupportPullback
-set_option linter.unusedSectionVars false
 open UniformisedCohomology UniformisedCohomology.FiniteFibreCoverPushForward UniformisedCohomology.BarTraceCompatibility UniformisedCohomology.BarComplexPullback UniformisedCohomology.PullbackOnChains UniformisedCohomology.BarComplexFibres UniformisedCohomology.OpenPartExtension UniformisedCohomology.BarChainComplex UniformisedCohomology.BarCohomologyComparison
 variable {Λ : Type} [CommRing Λ] {G D : Type} [Group G] [TopologicalSpace D] [MulAction G D] {n : ℕ}
   (h : Hy Λ G D n) {U' U : UniformisationData₃ Λ G D} (m : U'.Mor U) (A : CompactAnalyticModel U) (A' : CompactAnalyticModel U') (φ : C(A'.T, A.T))

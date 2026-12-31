@@ -9,8 +9,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.ReciprocityStatements
 section
 open scoped NumberField Classical Pointwise
 open NumberField Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace TensorDualLaws
@@ -61,7 +59,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace ExactBaseChange
@@ -99,7 +96,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
 noncomputable section
 namespace RegularReciprocity
 namespace ExactBaseChange
@@ -128,8 +124,6 @@ end
 section
 open scoped NumberField Classical
 open NumberField
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace PrimeDegreeCyclicDescent

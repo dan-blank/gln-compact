@@ -17,7 +17,6 @@ open IwahoriModel.VH (UUq)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel levelAwayFromPrime piQ)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 variable [Rank]
@@ -141,7 +140,6 @@ open IwahoriModel.VH (rationalToAdelicUnitary₂ unitaryProductLevel₂)
 open NormFunctor (LvJ levelAwayFromPrime IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace T
@@ -218,7 +216,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace UnitPolynomialStatements
@@ -257,7 +254,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ScalarPointStatements
@@ -279,7 +275,6 @@ open ArithmeticGroupCohomology (GLa)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CoefficientFieldExtension
@@ -329,7 +324,6 @@ section
 open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ScalarExtensionStatements
@@ -350,7 +344,6 @@ open AutomorphyLiftingStatement (Ql)
 open LocalLiftingRing (Cf OE)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace EsymmSmallMembership
@@ -502,7 +495,6 @@ open LocalLiftingRing (Cf OE)
 open ArithmeticGroupCohomology (GLa GLq)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace StandardPointLift

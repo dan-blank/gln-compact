@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.SiegelChart.Existence
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.PeriodBound.Disc.Basic
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Two.SmallDisc.Flow
 open Filter Topology Matrix MumfordTateTateForms.LG ProP.Family

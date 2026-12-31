@@ -2,7 +2,6 @@ import Results.AllFields.ClassicalForms.Steps
 import Results.AllFields.MaassForms.HyperbolicAction
 import Results.AllFields.RestrictedTensorProducts.LocalGroups
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix Complex
 open NumberField.mixedEmbedding (normAtPlace mixedSpaceOfRealSpace)

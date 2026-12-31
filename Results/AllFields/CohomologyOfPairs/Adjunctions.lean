@@ -1,7 +1,6 @@
 import Results.AllFields.WeightFiltration.GeometricStatements
 import Results.Clauses.EtaleCohomology.Mixed.RelativeCohomologyTowers
 
-set_option autoImplicit false
 
 noncomputable section
 

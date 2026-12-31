@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Count.Periods.Main
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.AbelianSummands.FontaineComparison
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Summands

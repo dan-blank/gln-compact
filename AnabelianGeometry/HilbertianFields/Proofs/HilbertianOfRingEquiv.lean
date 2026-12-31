@@ -1,5 +1,4 @@
 import AnabelianGeometry.HilbertianFields.GroupStatements
-set_option autoImplicit false
 namespace HilbertianFields.HilbertianProofs
 open Polynomial
 

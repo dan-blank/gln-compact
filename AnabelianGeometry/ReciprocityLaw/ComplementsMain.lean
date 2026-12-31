@@ -10,7 +10,6 @@ import AnabelianGeometry.ReciprocityLaw.Complements.Uniqueness
 import AnabelianGeometry.ReciprocityLaw.Jacobians.Unconditional
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Kummer
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw
 open Complements

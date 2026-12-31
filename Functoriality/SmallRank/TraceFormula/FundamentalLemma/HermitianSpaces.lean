@@ -23,9 +23,6 @@ import Functoriality.SmallRank.TraceFormula.FundamentalLemma.TraceDual
 section
 open Polynomial Matrix Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices
@@ -298,10 +295,6 @@ end
 section
 open Polynomial Matrix Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices UnitaryTraceFormula.IntegralClosureIndex DotProductLattice
@@ -475,10 +468,6 @@ end
 section
 open Polynomial Matrix Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices UnitaryTraceFormula.IntegralClosureIndex DotProductLattice
@@ -645,9 +634,6 @@ end
 section
 open Polynomial Matrix Module
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices BinaryHermitianForms
@@ -682,8 +668,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open UnitaryTraceFormula.Fl
@@ -749,8 +733,6 @@ end
 section
 open Polynomial
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open UnitaryTraceFormula.Fl
@@ -840,8 +822,6 @@ end
 section
 open Polynomial Matrix
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.HermitianClassLattices ClassLatticeCorrespondence
@@ -923,8 +903,6 @@ theorem kappaIdentity_of (hEx : CEx) (hD : FrameLatticeSelfDual) (hB : SelfDualL
 end UnitaryTraceFormula.HermitianWeightedCorrespondence
 end
 end
-section
-set_option linter.unusedVariables false
 namespace UnitaryTraceFormula.HermitianWeightedCorrespondence
 open UnitaryTraceFormula.HermitianClassLattices
 
@@ -935,9 +913,6 @@ theorem tOK_red (hEx : CEx) (hB : SelfDualLatticeHasFrame) (hFin : FiniteFrameCl
   tOK_of (kappaIdentity_of hEx cDual hB cWt hFin hKap)
 
 end UnitaryTraceFormula.HermitianWeightedCorrespondence
-end
-section
-set_option linter.unusedVariables false
 namespace UnitaryTraceFormula.HermitianClassLattices
 
 theorem tSO : StableClassCount := HermitianWeightedCorrespondence.stableClassCount_reduction HermitianWeightedCorrespondence.cEx HermitianWeightedCorrespondence.cBack (HermitianWeightedCorrespondence.cFin_of HermitianWeightedCorrespondence.cEx HermitianWeightedCorrespondence.cDual HermitianWeightedCorrespondence.cBack)
@@ -946,12 +921,9 @@ theorem tOK : KappaCountCorrespondence :=
   HermitianWeightedCorrespondence.tOK_red HermitianWeightedCorrespondence.cEx HermitianWeightedCorrespondence.cBack (HermitianWeightedCorrespondence.cFin_of HermitianWeightedCorrespondence.cEx HermitianWeightedCorrespondence.cDual HermitianWeightedCorrespondence.cBack) HermitianWeightedCorrespondence.cKap
 
 end UnitaryTraceFormula.HermitianClassLattices
-end
 section
 open Polynomial UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices.ResultantIndex
 variable {F : Type} [NormedField F] {q : ℕ} {ϖ : F}
@@ -1056,8 +1028,6 @@ end
 section
 open Polynomial UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices.ResultantIndex
 variable {F : Type} [NormedField F] {q : ℕ} {ϖ : F}
@@ -1302,7 +1272,6 @@ end
 section
 open Polynomial UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.HermitianClassLattices
 open ResultantIndex
@@ -1338,9 +1307,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.LatticeSignParity
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.IntegralClosureIndex
@@ -1527,9 +1493,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace UnitaryTraceFormula.LatticeSignParity
 open UnitaryTraceFormula.Fl UnitaryTraceFormula.Fl.NormClassesAtFactor UnitaryTraceFormula.Fl.FourierQuadraticAlgebra
@@ -1692,14 +1655,11 @@ theorem etaUniformiserProduct_holds : EtaUniformiserProduct := by
 end UnitaryTraceFormula.LatticeSignParity
 end
 end
-section
 namespace UnitaryTraceFormula
 theorem latticeSignProduct_holds₂ : Fl.LatticeSignProduct := LatticeSignParity.latticeSignProduct_holds
 theorem prj : Fl.ProjectionStableLattices := LatticeSignParity.prj0
 theorem etaUniformiserProduct_holds₂ : Fl.EtaUniformiserProduct := LatticeSignParity.etaUniformiserProduct_holds
 end UnitaryTraceFormula
-end
-section
 namespace UnitaryTraceFormula
 open Fl
 theorem jacquetRallis_reduction (w2f : W2f) : JacquetRallisIdentity :=
@@ -1708,10 +1668,7 @@ theorem jacquetRallis_reduction (w2f : W2f) : JacquetRallisIdentity :=
 theorem unitaryFundamentalLemma_reduction (w2f : W2f) : UnitaryFundamentalLemma :=
   cay (hermitianOfLatticeLemma_of_stableClassCount HermitianClassLattices.tSO HermitianClassLattices.tOK (of_sub3 (jacquetRallis_reduction w2f) cw ws etaUniformiserProduct_holds₂ fs0 prj fib latticeSignProduct_holds₂ pw pw1 pw2))
 end UnitaryTraceFormula
-end
-section
 namespace UnitaryTraceFormula
 theorem fl : UnitaryFundamentalLemma := unitaryFundamentalLemma_reduction Fl.w2f
 theorem unitOrbitalIntegralBasics_holds : UnitOrbitalIntegralBasics := fl0
 end UnitaryTraceFormula
-end

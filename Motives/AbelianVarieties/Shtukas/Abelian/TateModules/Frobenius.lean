@@ -3,7 +3,6 @@ import Motives.AbelianVarieties.Shtukas.Abelian.Prime
 import Motives.AbelianVarieties.Weights.Representation.Eigenvalues
 
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Abelian.TateModuleRepresentations
 open Filter NumberField Polynomial Weights.Field Weights.Rep

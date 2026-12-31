@@ -169,7 +169,6 @@ theorem maps_right {e z} (good : z ∈ E.terms.good.sec e) (b) (eq : e + t = t')
 theorem single (m : t ∈ Icc p.w p.τ) {b R} (is : ((B.shadow Y t b).prod ((D.lattices b).shadow t)).IsUltralimitOf R (F.graph B t b ⊓ ((D.ambient b).Γ t).comap (.snd ..))) :
     E.T.len (fun q => R q ⊓ comap (.fst ..) ⊥) (fun _ => ⊥) = 0 := is.single ((inf_le_inf_right _ inf_le_left).trans (F.fits B m b).single)
 
-set_option maxHeartbeats 800000 in
 theorem relates (pT : 0 ≤ p.T) (pos : 0 ≤ a) (ma : a ∈ p.𝓑) (lo : p.w + a ≤ t) (hi : t ≤ p.τ) (pδ : 0 ≤ p.δ) (lt : 3 * p.δ < δ) {b R}
     (is : ((B.shadow Y t b).prod ((D.lattices b).shadow t)).IsUltralimitOf R (F.graph B t b ⊓ ((D.ambient b).Γ t).comap (.snd ..))) (o) {θ} (good : θ ∈ E.terms.good.sec a)
     (eq : E.terms.limit θ = c.Θ a) : letI M : Formal _ _ := ⟨0, moved g E {seed c a none}, moved g E (relations (((D.input Y.slow b).present s).side o))⟩
@@ -223,7 +222,6 @@ theorem defect (pos : 0 ≤ a) (m : t ∈ Icc p.w p.τ) (m' : t' ∈ Icc p.w p.�
   simp only [map_sub, map_mul]
 
 include F in
-set_option maxHeartbeats 800000 in
 theorem short (pT : 0 ≤ p.T) (pos : 0 ≤ a) (ma : a ∈ p.𝓑) (lo : p.w ≤ t) (hi : t + a ≤ p.τ) {r} (e : s.index r = .gens) (o b) :
     letI M : Formal _ _ := ⟨0, moved g E {seed c a none}, moved g E (relations (((D.input Y.slow b).present s).side o))⟩
     letI U := B.sheet.top ⟨0, moved g E {seed c a (some r)}, ∅⟩ (t + a) b

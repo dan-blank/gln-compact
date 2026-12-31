@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.Transport.StabilityConditions.Fun
 
 noncomputable section
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSectionVars false
 namespace FormsAsCovers.Summit.Robustness.Exact
 open CategoryTheory Limits Real Set RamanujanBound RamanujanBound.Slicing Filter Topology FormsAsCovers.Hall.Angles.Regular FormsAsCovers.Hall.Angles.Ordinary
 open Products.Spans (Seeds)

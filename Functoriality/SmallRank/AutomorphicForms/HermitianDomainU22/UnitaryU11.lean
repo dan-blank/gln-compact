@@ -368,7 +368,6 @@ section
 open NumberField Matrix Filter Topology ComplexConjugate
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.UnitaryOneOnePlace
 open MajorantStandardSequence MajorantFiniteness
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -536,7 +535,6 @@ section
 open NumberField Matrix Filter Topology ComplexConjugate
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.UnitaryOneOnePlace
 open MajorantStandardSequence MajorantFiniteness
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -767,7 +765,6 @@ section
 open NumberField Matrix Filter Topology ComplexConjugate
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.UnitaryOneOnePlace
 open MajorantStandardSequence MajorantFiniteness
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -942,7 +939,6 @@ section
 open NumberField Matrix Filter Topology ComplexConjugate
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.UnitaryOneOnePlace
 open MajorantStandardSequence MajorantFiniteness EisensteinNonvanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1107,7 +1103,6 @@ section
 open NumberField Matrix Filter Topology ComplexConjugate
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.UnitaryOneOnePlace
 open MajorantStandardSequence MajorantFiniteness EisensteinNonvanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]
@@ -1274,7 +1269,6 @@ section
 open NumberField Matrix Filter Topology ComplexConjugate
 open scoped ComplexOrder
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace UniformisedCompactification.UnitaryOneOnePlace
 open MajorantStandardSequence MajorantFiniteness EisensteinNonvanishing
 variable {F : Type} [Field F] [NumberField F] [IsCMField F]

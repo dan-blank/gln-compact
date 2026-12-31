@@ -108,7 +108,6 @@ theorem twistExample_key {M : IntermediateField (Qb p) X.Ω} {Y : ClosedProPSurf
     rw [Function.comp_apply, Pi.sub_apply, Function.comp_apply, e, va, add_sub_cancel_left, Pi.single_apply, apply_ite v, v1, Sum.swap_swap]
   rw [r] at this
   rcases i with i | i <;> simpa [sy, Pi.single_apply] using this
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

@@ -48,7 +48,6 @@ open scoped Matrix Classical NumberField
 open NumberField
 open QuaternionJacquetLanglands (Quat U2 IntegralUnitaryLevel pw productLevelSubgroup bc)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ RP reE ev)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankTwoModularityLifting
 namespace UnitaryAdelicDecomposition
@@ -768,7 +767,6 @@ theorem opsK : UnitaryCuspidalCalculusOfPair := by
 end CyclicBaseChange
 end
 end
-section
 
 namespace RankTwoModularityLifting
 structure In : Prop where
@@ -786,7 +784,6 @@ theorem lift2 (h : In) : TotallyRealModularity.Lift2 :=
   rankTwoLifting_of liftMain mono qDec (uGal h) d1 (d2 loc2 cnt) (u1 loci) (u2' QuaternionJacquetLanglands.U.quadraticCharacterUnramified_holds QuaternionJacquetLanglands.U.hil)
     (u3 loci QuaternionJacquetLanglands.U.hil QuaternionJacquetLanglands.U.alg) u4 pick cgOf notE dict BaseChangeAndInduction.Main.glob TotallyRealModularity.cc h.ji h.gj QuaternionJacquetLanglands.U.one
 end RankTwoModularityLifting
-end
 section
 open NumberField
 namespace CyclicBaseChange
@@ -829,18 +826,14 @@ theorem gl3 (h : SymmetricSquareAdjointLiftsGL3) : LevelStep ∧ SymmetricCubeLi
   satoTateGL3Reduction_holds sysEx basic pieri (systemLevelInductionOfBasedRing_holds basedRingLevelInduction_holds pieri basic) (sym2L_of_symmetricSquareAdjointLiftsGL3 h) pnt plN placeCountRealVersusNatural_holds (weyl3A pieri schurCharacterOrthogonalityGL3_holds dense3)
 end CyclicBaseChange
 end
-section
 namespace CyclicBaseChange
 theorem forallTotallyRealOrCM_exactCalculus (t : A.TensorProductExists₃) (d : A.Dua) : ForallTotallyRealOrCM fun F _ _ => ExactCalculus F := xEx t d RamanujanSelberg.tr modQ RamanujanSelberg.main temperedCalculus_of_totallyReal_or_CM temperedCalculusTransport_holds
 theorem exact23 (t : A.TensorProductExists₃) (d : A.Dua) : SymExact ∧ LiftExact :=
   ⟨symmetricPowerExactnessReduction_holds (forallTotallyRealOrCM_exactCalculus t d) RamanujanSelberg.dnF RamanujanSelberg.up RamanujanSelberg.rkL, schurLiftExactnessReduction_holds (forallTotallyRealOrCM_exactCalculus t d) RamanujanSelberg.dnF RamanujanSelberg.up RamanujanSelberg.upS' RamanujanSelberg.rkL pieri pieriA⟩
 end CyclicBaseChange
-end
-section
 namespace CyclicBaseChange
 theorem exactAll : SymExact ∧ LiftExact := exact23 (A.tensorProductExists_of_hypotheses (LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh)) A.dual_cusp_form_properties
 theorem symExact : SymExact := exactAll.1
 theorem liftExact : LiftExact := exactAll.2
 theorem exclusiveThm : Exclusive := exclusive sysEx basic
 end CyclicBaseChange
-end

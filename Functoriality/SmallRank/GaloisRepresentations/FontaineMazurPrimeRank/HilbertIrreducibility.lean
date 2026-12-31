@@ -839,7 +839,6 @@ end DworkFamily.F
 end
 end
 section
-set_option linter.style.haveILetI false
 open Polynomial
 noncomputable section
 namespace DworkFamily.F.HilbertSpecialisationGenerators
@@ -1042,7 +1041,6 @@ end DworkFamily.F.HilbertSpecialisationGenerators
 end
 end
 section
-set_option linter.style.haveILetI false
 open Polynomial
 noncomputable section
 namespace DworkFamily.F.HilbertSpecialisationGenerators

@@ -91,7 +91,6 @@ theorem open_span (N : Set (Mat n R)) : OpenOn ⊥ fun z : Point R => Submodule.
   rw [he, Submodule.mem_dualAnnihilator]
   exact (Submodule.span_le (p := LinearMap.ker u)).trans Set.image_subset_iff
 
-section fib
 variable (F n R) in
 abbrev Forms : Type := Ω[R⁄ℤ] × (F.Prime × Fin (n + 1) × Fin (n + 1) →₀ R)
 def fD (a : R) : Forms F n R := (KaehlerDifferential.D ℤ R a, 0)
@@ -168,7 +167,6 @@ theorem open_fib [h : FFinite p R] (P : GPt F n R) (J) : (∀ z : Point R, (p : 
     · exact l.2 (.inr ⟨v, m, (i, k), trivial, rfl⟩)
     · rw [Finset.mem_union, mem_wildLev, not_or] at m
       exact l.1.1 (.off v i k m.1 m.2)
-end fib
 
 theorem conj_of_frob [IsCNL R] [ResFin p R] [Algebra R k] (hp : (p : k) = 0) {P : GPt F n R} (h : IsPt b S R P) {d}
     (hd : d ∈ Der (algebraMap R k) (Set.range P.t)) {v} (hv : Deep v) (hη : ∀ i, d (P.η v i) = 0) {m : Mat n k}

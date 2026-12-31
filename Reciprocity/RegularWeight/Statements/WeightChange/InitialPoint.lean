@@ -13,7 +13,6 @@ open AutomorphicRepresentationsGL (Cusp)
 open FramedDeformation (TaylorWilesPrimes GlobalLiftingData OPt BlockMatrix₃ spanAlgebraMapPow TanLe CyclotomicTowerGroup)
 open FramedDeformation.GlobalPatchedRing FramedDeformation.PatchedFullnessStatements ChangeOfWeight.PatchingLocalRings ChangeOfWeight.WeightChangeSteps
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace ChangeOfWeight.InitialPointExistence
 def IsSeedTestElement {l m : ℕ} [Fact l.Prime] (R' : Rep m (Ol l)) (c : ℕ) (g : G) : Prop := (∀ i : ℕ, 0 < i → AutomorphyLiftingStatement.eps l g ^ i ≠ 1) ∧

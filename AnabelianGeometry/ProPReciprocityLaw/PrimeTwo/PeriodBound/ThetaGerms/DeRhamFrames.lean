@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Frames
 import AnabelianGeometry.ProPReciprocityLaw.Family.Varieties.Disc
 import AbelianVarieties.MumfordTate.TateForms.Families.TorsionTower.LevelRingDerivations
 
-set_option autoImplicit false
 
 noncomputable section
 

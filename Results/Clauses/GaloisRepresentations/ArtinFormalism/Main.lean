@@ -4,7 +4,6 @@ import Results.Clauses.GaloisRepresentations.ArtinFormalism.FiniteImage
 import Results.Clauses.GaloisRepresentations.ArtinFormalism.EulerFactors
 import Results.Clauses.AutomorphicForms.Functoriality.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Formal
 

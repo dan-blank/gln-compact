@@ -3,7 +3,6 @@ import Results.AllFields.Lifts.ArchimedeanParameters
 import Results.AllFields.BlockLifts.Main
 import Results.Clauses.AutomorphicForms.Functoriality.Main
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Complex

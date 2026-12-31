@@ -1,8 +1,5 @@
 import ArtinConjecture.GaloisFields.TraceFormula.OrbitalFactorization.InertLocalCoordinates
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField MeasureTheory Topology IsDedekindDomain
 open scoped Classical
 noncomputable section

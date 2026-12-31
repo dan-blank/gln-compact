@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.LValues.Integers
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Ring
 import ArtinConjecture.AllFields.Monodromy.PointsAndMoments
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped TensorProduct
 namespace ArtinAllFields.EF.MC.Val
 open ArtinSoluble ArtinSoluble.CA IsLocalRing Function Filter Iwasawa

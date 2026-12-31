@@ -1,7 +1,6 @@
 import Mathlib.AlgebraicGeometry.Morphisms.Separated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CartierDivisors.RelativeEffective
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits
 

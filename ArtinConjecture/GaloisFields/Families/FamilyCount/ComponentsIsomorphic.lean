@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Families.FamilyCount.SatakeComponents
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField
 open scoped Classical
 noncomputable section

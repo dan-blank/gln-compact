@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.IwahoriLevel.UnipotentIntegralEquivariance
 noncomputable section
 open scoped Classical Pointwise Topology
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Loc.IwahoriSchwartzHecke
 variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι] {F : Type} [NormedField F] [IsUltrametricDist F] [ProperSpace F]
   {Λ : Type} [CommRing Λ] {U : Subgroup Fˣ} {g k : GL ι F} {C : Set (GL ι F)} {ε δ : ℝ} {a : ι → Fˣ}

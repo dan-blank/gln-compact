@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Algebra.Burnside
 import AnabelianGeometry.CoveringTowers.Forms.Clifford.Mean
 
-set_option autoImplicit false
 
 noncomputable section
 

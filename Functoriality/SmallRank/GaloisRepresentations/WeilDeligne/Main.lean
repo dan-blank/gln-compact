@@ -15,7 +15,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.LocalNormCompatibility
 section
 open scoped Matrix Classical Kronecker
 open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory
 open SymmetricPowerDeduction in

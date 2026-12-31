@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.LevelGroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_isIntertwiner_of_forall_schrod_eta_apply_eq_of_bijective
 
-set_option autoImplicit false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel
@@ -115,10 +113,8 @@ theorem solution
   HeisenbergIntertwiner.main δ d B ω hδd ζ hζ hω e γ hγ v hv hbij
 end S_AlgebraicGeometry_ThetaLevel_exists_isIntertwiner_of_forall_schrod_eta_apply_eq_of_bijective
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel
@@ -132,10 +128,8 @@ theorem AlgebraicGeometry.ThetaLevel.exists_isIntertwiner_of_forall_schrod_eta_a
     (hbij : Function.Bijective fun c : LevelGroupAuxType δ → B => ∑ x : LevelGroupAuxType δ, c x • schrod δ d B ω (γ (Heis.theta x)) v) :
     ∃ U : Matrix (Fin n) (Fin n) B, IsIntertwiner δ d B ω e γ U := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_isIntertwiner_of_forall_schrod_eta_apply_eq_of_bijective.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_isUnit_sum_schrod_eta_single_apply_of_mem_gam
 
-set_option autoImplicit false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel
@@ -379,10 +373,8 @@ theorem solution
     exact ⟨0, isUnit_of_subsingleton _⟩
 end S_AlgebraicGeometry_ThetaLevel_exists_isUnit_sum_schrod_eta_single_apply_of_mem_gam
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel
@@ -395,12 +387,8 @@ theorem AlgebraicGeometry.ThetaLevel.exists_isUnit_sum_schrod_eta_single_apply_o
     :
     ∃ y₀ : LevelGroupAuxType δ, IsUnit ((∑ k : LevelGroupAuxType δ, schrod δ d B ω (γ (Heis.eta k)) (Pi.single y₀ 1)) y₀) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_isUnit_sum_schrod_eta_single_apply_of_mem_gam.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ThetaLevel_forall_schrod_eta_apply_eq_and_bijective_of_isUnit_sum_schrod_eta_single_apply
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel
@@ -636,10 +624,8 @@ theorem solution
   exact ⟨OrzechProperty.injective_of_surjective_endomorphism Φ hsurj, hsurj⟩
 end S_AlgebraicGeometry_ThetaLevel_forall_schrod_eta_apply_eq_and_bijective_of_isUnit_sum_schrod_eta_single_apply
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel
@@ -655,10 +641,8 @@ theorem AlgebraicGeometry.ThetaLevel.forall_schrod_eta_apply_eq_and_bijective_of
       Function.Bijective fun c : LevelGroupAuxType δ → B =>
         ∑ x : LevelGroupAuxType δ, c x • schrod δ d B ω (γ (Heis.theta x)) (∑ k' : LevelGroupAuxType δ, schrod δ d B ω (γ (Heis.eta k')) (Pi.single y₀ 1)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ThetaLevel_forall_schrod_eta_apply_eq_and_bijective_of_isUnit_sum_schrod_eta_single_apply.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ThetaLevel_exists_isIntertwiner_of_mem_gam
 
-set_option autoImplicit false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel
@@ -675,10 +659,8 @@ theorem solution
   exact AlgebraicGeometry.ThetaLevel.exists_isIntertwiner_of_forall_schrod_eta_apply_eq_of_bijective δ d hδd B hd ζ ω hζ hζu hω e γ hγ _ hv hbij
 end S_AlgebraicGeometry_ThetaLevel_exists_isIntertwiner_of_mem_gam
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped BigOperators
 open AlgebraicGeometry AlgebraicGeometry.ThetaLevel

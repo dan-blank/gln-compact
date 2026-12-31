@@ -1,6 +1,5 @@
 import Results.AllFields.WeilFormLifts.Defs
 
-set_option autoImplicit false
 
 open NumberField Filter Matrix
 

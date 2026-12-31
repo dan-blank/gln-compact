@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.BandUnits
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Hecke.Decomposition
 
 noncomputable section
-set_option linter.unusedSectionVars false
 
 namespace FormsAsCovers.Summit.Far.Wild
 

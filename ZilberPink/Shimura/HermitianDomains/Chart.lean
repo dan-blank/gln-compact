@@ -5,7 +5,6 @@ import ZilberPink.Siegel.PointCounting.Statement
 import ZilberPink.Siegel.ModularFormStatements
 import ZilberPink.Shimura.LieTheory.Statements
 
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.L
 open Matrix Complex Finset Topology

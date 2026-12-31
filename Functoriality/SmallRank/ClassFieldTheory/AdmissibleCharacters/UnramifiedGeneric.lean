@@ -10,8 +10,6 @@ open LocalGlobalTorsion LocalGlobalTorsion.AdmissibleCharacterExistence LocalGlo
 
 noncomputable section
 namespace LocalGlobalTorsion.UnramifiedAdmissibleExistence
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 variable {l : ℕ} [Fact l.Prime] {E E' : Cf l} {F : Fld} [NumberField F] [IsCMField F] {D : PGL2HeckeData F E}
 
 theorem exists_sel_normalCore_unramified {ι : Ql l ≃+* ℂ} {ρb : Rep 2 (kl l)} {ab : Pl F → kl l} {c : Pc D E'} {w₀ : Pl F} {X : Finset (Pl F)} {θ : RC F (OE E')}

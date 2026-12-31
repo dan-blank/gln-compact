@@ -1463,7 +1463,6 @@ section
 open scoped Matrix
 open PadicHodge PadicHodge.Z BreuilKisin BreuilKisin.LimitsOfData Polynomial
 
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility.PolynomialLimitFunctionals
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -1584,8 +1583,6 @@ section
 open scoped Matrix
 open PadicHodge PadicHodge.Z PadicHodge.G BreuilKisin BreuilKisin.LimitsOfData Polynomial SemistableCompatibility.PolynomialLimitFunctionals
 
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 attribute [local instance 2000] PadicHodge.instAlgebraPadicIntAinf PadicHodge.instCommRingBdR PadicHodge.instAlgebraBdRpBdR PadicHodge.instAlgebraPadicIntBdR PadicHodge.instAlgebraAinfPBdRp PadicHodge.instIsLocalizationBdRpDeRhamSubmonoidBdR
 namespace SemistableCompatibility.InvariantsFiniteGeneration
 noncomputable section
@@ -1725,7 +1722,6 @@ section
 open scoped Matrix
 open PadicHodge PadicHodge.Z BreuilKisin BreuilKisin.LimitsOfData Polynomial SemistableCompatibility.PolynomialLimitFunctionals SemistableCompatibility.InvariantsFiniteGeneration
 
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility.PPowerCoefficientCancel
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -1835,7 +1831,6 @@ section
 open scoped Matrix
 open PadicHodge PadicHodge.Z BreuilKisin BreuilKisin.LimitsOfData Polynomial
 
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility.CanonicalPeriodMatrix
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -1933,7 +1928,6 @@ section
 open scoped Matrix
 open PadicHodge PadicHodge.Z BreuilKisin BreuilKisin.LimitsOfData Polynomial SemistableCompatibility.PolynomialLimitFunctionals SemistableCompatibility.PPowerCoefficientCancel SemistableCompatibility.CanonicalPeriodMatrix
 
-set_option linter.unusedSectionVars false
 namespace SemistableCompatibility
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
@@ -2092,7 +2086,6 @@ theorem baseLimitImplication_holds : T.BaseLimitImplication p := by
 end
 end SemistableCompatibility
 end
-section
 
 namespace SemistableCompatibility
 structure SemistablePeriodLaws (p : ℕ) [Fact p.Prime] : Prop where
@@ -2125,4 +2118,3 @@ theorem algBox_B : SemistableCompatibility.CrystallineLimits.AlgBox := Crystalli
   ⟨(X p).1.iv, (X p).1.ops, (X p).1.int, semistable_limit_monodromy_bound_of_periodLaws (X p).1 (X p).2.1 (X p).2.2, semistableLimitOverPadicInt_of_periodLaws (X p).1 (X p).2.1 (X p).2.2,
     (X p).1.sq, (X p).1.law⟩
 end SemistableCompatibility
-end

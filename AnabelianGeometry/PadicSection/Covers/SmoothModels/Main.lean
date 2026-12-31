@@ -7,7 +7,6 @@ import AnabelianGeometry.PadicSection.Covers.SmoothModels.Regular
 import AnabelianGeometry.PadicSection.Covers.SmoothModels.ResidueBound
 import AnabelianGeometry.PadicSection.Covers.SmoothModels.Riemann
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Covers

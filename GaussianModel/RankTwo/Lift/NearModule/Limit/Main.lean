@@ -18,7 +18,6 @@ theorem exists_algebra {s : Set (Set Lattices.Lat)} (c : s.Countable) (m : ∀ U
 
 variable {τ : Scale} {L Ω : Lin} [World L] [Sheaves L] [Places L] [HasCopies L] {W : AllFields τ L} {Θ : Integers.Theta L} {Q : Square Θ} [Q.Crossings]
   [Tensor Ω] [Complete Ω] {S : GenericSurface Ω}
-set_option linter.unusedSectionVars false
 
 namespace Table
 variable {F : Far W} {f : SitedFieldEmbedding S.const.lin (FieldUltrapower F.𝒰 L)} {P : F.I → Type} {w : ∀ i, Weight (P i)} [∀ i, (w i).IsMean] {𝒯 : Table F f w} {Z : ∀ i, Stage L Ω (P i)}

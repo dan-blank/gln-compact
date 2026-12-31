@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ThetaGroups.GroupLaw
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.CompLocalSection
-section
 namespace FermatProofs.S_AlgebraicGeometry_Polarisation_ThetaPt_one_act
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -101,10 +99,8 @@ theorem solution
 end
 end S_AlgebraicGeometry_Polarisation_ThetaPt_one_act
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian AlgebraicGeometry.Polarisation
 

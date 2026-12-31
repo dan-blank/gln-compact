@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Forms.Values
 import AnabelianGeometry.ProPReciprocityLaw.BaseCases.Forms.Hecke
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Seeds
 

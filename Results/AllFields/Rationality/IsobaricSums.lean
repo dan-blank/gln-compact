@@ -4,7 +4,6 @@ import Reciprocity.LocalLanglands.Conjugates.Parameters
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.IsobaricSum
 import Results.Clauses.AutomorphicForms.Functoriality.LocalParameterCharacters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter

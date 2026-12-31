@@ -55,8 +55,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -140,8 +138,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -224,7 +220,6 @@ end
 section
 open NumberField Matrix
 open AdelicSymplecticBasics (Pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 namespace IsobaricInfinityTypes
@@ -344,13 +339,10 @@ theorem twBd_of (t1 : TwInf) : TwBd := by
 end TwistedTraceFormula.S
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 theorem dataComp' (h1 : FinCuspD) (t1 : TwInf) : DataComp' := dataComp'_of h1 (twBd_of t1) t1 twLvlD
 end TwistedTraceFormula.S
-end
 end
 section
 open Filter Topology
@@ -441,8 +433,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S
@@ -597,8 +587,6 @@ section
 open Set Filter Topology Function Matrix NumberField MeasureTheory
 open AdelicSymplecticBasics (Pl)
 open scoped ComplexConjugate InnerProductSpace ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.CasimirFiniteness
 open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL EisensteinContinuation.N SimpleTraceFormula SimpleTraceFormula.CuspidalSpectrum
@@ -699,7 +687,6 @@ theorem finCuspD : FinCuspD := by
 end TwistedTraceFormula.S
 end
 end
-section
 noncomputable section
 namespace TwistedTraceFormula
 namespace S
@@ -707,9 +694,6 @@ theorem opCLM_holds : PlaceKernelOperatorBounded := fun E _ _ n d δ _ _ μ hμ 
 end S
 end TwistedTraceFormula
 end
-end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula
 open S
@@ -719,11 +703,8 @@ theorem specLoc_of (hHN : HeckeN) (hI2 : S.InvSub2) (hEF : S.EigFn) (hIN : S.Inf
     levelE hT (limData finCuspD) (admFin finCuspD)
 end TwistedTraceFormula
 end
-end
 section
 open NumberField MeasureTheory Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.C
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -816,8 +797,6 @@ end
 end
 section
 open NumberField MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 theorem existsNonzeroConstantTermSmooth_holds : ExistsNonzeroConstantTermSmooth := by
@@ -870,8 +849,6 @@ open LocalHarmonicAnalysis.FlathNumberField (jG adeleRingProduct_ext)
 open AutomorphicRepresentationsGL (pj tG)
 open MvPolynomial (C X bind₁ totalDegree eval)
 open UnitaryTraceFormula.ArchimedeanBlockInduction (inParabolic_block_single blockGLEmbedding_val kap_eq)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LeviBlockAffinePolynomials
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -966,8 +943,6 @@ open TwistedTraceFormula.S (blockGLEmbedding blkEq bI IsInducedRepresentationEle
 open UnitaryConverseTheorem.B (r_val)
 open MvPolynomial (C X totalDegree eval)
 open UnitaryTraceFormula.ArchimedeanBlockInduction (blockGLEmbedding_val kap_eq kap_mul kap_one)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryTraceFormula.LeviBlockAffinePolynomials
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -1091,8 +1066,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S
 open UnitaryTraceFormula.LeviBlockAffinePolynomials in
@@ -1119,9 +1092,6 @@ end
 section
 open MeasureTheory Matrix Filter Topology
 open scoped Kronecker Matrix.Norms.Operator InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace TwistedTraceFormula.KernelIntegralOperator
 open UnitaryBaseChange UnitaryBaseChange.Sy LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryBaseChange.SmoothVectorEstimates UnitaryBaseChange.SP
@@ -1219,7 +1189,6 @@ end
 section
 open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula SymplecticTransfer EisensteinContinuation.N S UnitaryBaseChange.SmoothVectorEstimates
@@ -1246,8 +1215,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S SymplecticTransfer EisensteinContinuation.N
@@ -1378,7 +1345,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ}
@@ -1449,7 +1415,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 variable {K : CharactersWithLocalConditions.Fld} [NumberField K] {n : ℕ} {l : UnitaryConverseTheorem.Lev n} {ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i))}
@@ -1508,7 +1473,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 namespace UnipotentInvariantGelfandOperators
@@ -1625,7 +1589,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 namespace UnipotentInvariantGelfandOperators
@@ -1712,8 +1675,6 @@ end UnipotentInvariantGelfandOperators
 end TwistedTraceFormula.S
 end
 end
-section
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 theorem infCharOfConstantTerm' : InfCharOfConstantTermBlock := by
@@ -1728,7 +1689,6 @@ theorem infCharOfConstantTerm' : InfCharOfConstantTermBlock := by
   · exact UnipotentInvariantGelfandOperators.generating_identity_at_real_place hI hB smR smC h lam hA γ hγ γb hγb
   · exact UnipotentInvariantGelfandOperators.generating_identity_complexPlace hI hB smR smC h lam hA γ hγ γb hγb
 end TwistedTraceFormula.S
-end
 end
 section
 open scoped InnerProductSpace
@@ -1834,8 +1794,6 @@ open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (GLv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula
@@ -1864,8 +1822,6 @@ end
 section
 open scoped InnerProductSpace NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory Filter LocalHarmonicAnalysis
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula
 open UnitaryBaseChange UnitaryTraceFormula S

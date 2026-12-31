@@ -11,13 +11,11 @@ open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅ prodGL localComponentGL localToAdelicGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DeepLevelFirstClause
 open T UnitTorsionStatements CentralUnitDefs SatakeSubmultiset PrincipalValueDefs ScalarNearOneLevel LocalComponentDiagonalMembership AuxiliaryPlaceUniformizer
 section
-set_option linter.unusedSectionVars false
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ}
   {F : UnitaryHeckeFrame l E L q U} {Z : TwistedFamilyData F} {𝒢 : PointGaloisData Z}
 theorem cmp_t (v w : Pl L) : localComponentGL v (localToAdelicGL w (UnitaryTraceFormula.tk w Rank.r Rank.r)) =
@@ -84,13 +82,11 @@ open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅ prodGL localComponentGL localToAdelicGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace DeepLevelLaterClauses
 open T UnitTorsionStatements CentralUnitDefs SatakeSubmultiset PrincipalValueDefs ScalarNearOneLevel LocalComponentDiagonalMembership AuxiliaryPlaceUniformizer DeepLevelFirstClause
 section
-set_option linter.unusedSectionVars false
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ}
   {F : UnitaryHeckeFrame l E L q U} {Z : TwistedFamilyData F} {𝒢 : PointGaloisData Z}
 theorem cl2 (n : ℕ) (w : Pl L) (i j : F.𝒬₂.I n) (hi : F.ix₂ n i = (w, Rank.r, true)) (hj : F.ix₂ n j = (w, Rank.r, false)) :
@@ -167,13 +163,11 @@ open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PlacesOverPrimeModulus
 open T UnitTorsionStatements CentralUnitDefs SatakeSubmultiset PrincipalValueDefs ScalarNearOneLevel
 section
-set_option linter.unusedSectionVars false
 variable [Rank] {l : ℕ} [Fact l.Prime] {E : Cf l} {L : Fld} [NumberField L] [IsCMField L] {q : ℕ} {U : Ultrafilter ℕ}
   {F : UnitaryHeckeFrame l E L q U} {Z : TwistedFamilyData F} {𝒢 : PointGaloisData Z}
 theorem mem_modulus_of_lies_over [IsDiscreteValuationRing (OE E)] (hF : F.Ok) (h𝒢 : 𝒢.Ok) {w : Pl L} (hw : w ∈ UnitaryTraceFormula.ovP L l) : w ∈ modulusPlaces 𝒢 := by

@@ -12,7 +12,6 @@ import Functoriality.SmallRank.AutomorphicForms.HilbertModularForms.AutomorphyCo
 import Functoriality.SmallRank.AutomorphicForms.HilbertModularForms.WeightRaising
 import Functoriality.SmallRank.AutomorphicForms.HilbertModularForms.CentralCharacterSign
 import Functoriality.SmallRank.Assembly.SolubleTransfers.StatementComparison
-set_option linter.style.haveILetI false
 namespace SolubleTowers
 open H
 theorem H.raise' : Raise := raise (raiseC fourierSeriesBasicProperties_holds (hkC fourierSeriesBasicProperties_holds sA hkE) levX (finD fourierSeriesBasicProperties_holds red) (mulC_thm fourierSeriesBasicProperties_holds)

@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.GlobalData.Basic
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open scoped NumberField Classical
 open NumberField DworkFamily.St ArtinGalois.Data
 noncomputable section

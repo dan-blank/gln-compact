@@ -8,7 +8,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 variable {Γ H X R M : Type} [Group Γ] [Group H] [Fintype Γ] [AddCommGroup X] [Module (IntegralGroupRing₂ Γ) X]
@@ -94,7 +93,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 variable {Γ H X R M : Type} [Group Γ] [Group H] [Fintype Γ] [AddCommGroup X] [Module (IntegralGroupRing₂ Γ) X]
@@ -168,7 +166,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open Finset
@@ -279,7 +276,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open Finset
@@ -428,7 +424,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open Finset
@@ -507,7 +502,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open Finset
@@ -642,7 +636,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open Finset
@@ -710,7 +703,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open Finset
@@ -766,7 +758,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open Finset
@@ -855,7 +846,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open Finset
@@ -914,7 +904,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open Finset
@@ -978,7 +967,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open Finset
@@ -1045,7 +1033,6 @@ section
 
 open scoped Classical
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace PolarisedDeformation.GreenbergWilesCohomology
 namespace GroupRingCoefficients₂
 open Finset
@@ -1144,11 +1131,9 @@ theorem nBB (h : T.SplittingQuotientExistence) : T.CohomologicallyTrivialModule 
 end PolarisedDeformation.GreenbergWilesCohomology
 end
 end
-section
 
 namespace PolarisedDeformation.GreenbergWilesCohomology
 theorem build' : T.Build := build (nBB existsBoundaryModule_holds₂)
 theorem greenberg_wiles_inequality : GreenbergWilesInequality := gw algebraicDualityBound_greenbergWiles build' formAll objEx finHom recipNeg dualCocyclesOfKummerGenerators_holds
 theorem obstruction_bound_odd : LiftingObstructions := ob algOb' build' formAll objEx existsBoundaryModule_holds₂ equivariantHomEqDualInvariants_holds greenberg_wiles_inequality
 end PolarisedDeformation.GreenbergWilesCohomology
-end

@@ -16,7 +16,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 def BiActionSet {Γ ℋ 𝒢 : Type} [Group Γ] [Group ℋ] [Group 𝒢] (ι : Γ →* 𝒢) (j : ℋ →* 𝒢) : Type := 𝒢
@@ -168,7 +167,6 @@ open IwahoriModel.VH (UUa UUq rationalToAdelicUnitary₂ unitaryLocalComponent I
 open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 section

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.LFunctions.TruncationTail.TailConstant
 import ArtinConjecture.GaloisFields.LFunctions.TruncationTail.LargeRank
 import ArtinConjecture.GaloisFields.LFunctions.TruncationTail.Assembly
 set_option autoImplicit false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 4000000
 open NumberField Complex Filter Topology MeasureTheory
 open scoped Classical

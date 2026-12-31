@@ -5,7 +5,6 @@ import Functoriality.SmallRank.Algebra.PatchingAlgebra.Defs
 import Functoriality.SmallRank.EllipticCurves.ModularityOverCMFields.LiftingWithBounds
 import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.Defs
 import Functoriality.SmallRank.HomologicalAlgebra.DerivedPatching.MinimalModels
-section
 
 noncomputable section
 namespace DerivedPatching.UniversalCoefficients
@@ -143,10 +142,7 @@ theorem split [IsDomain R] [IsPrincipalIdealRing R] {Z : Type} [AddCommGroup Z] 
     exact Finset.sum_congr rfl fun i _ => by rw [map_smul, hz]
 end DerivedPatching.UniversalCoefficients
 end
-end
-section
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.UniversalCoefficients
 variable {R K : Type} [CommRing R] [IsDomain R] [IsPrincipalIdealRing R] [Field K] [Algebra R K]
@@ -360,11 +356,9 @@ theorem main (hφ : Function.Injective (algebraMap R K)) (d2 : C3 →ₗ[R] C2) 
   exact ⟨htop ▸ hfg.sup (Submodule.fg_span (Set.finite_range gen))⟩
 end DerivedPatching.UniversalCoefficients
 end
-end
 section
 
 open MvPolynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.UniversalCoefficients
 
@@ -1695,7 +1689,6 @@ end
 section
 
 open ArithmeticGroupCohomology DerivedPatching.PrimaryPartComplex
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.UniversalCoefficients
 variable {R S T 𝒢 Γ N : Type} [CommRing R] [CommRing S] [CommRing T] [Group 𝒢] [Group Γ] [Algebra S T]
@@ -1784,7 +1777,6 @@ end
 section
 
 open ArithmeticGroupCohomology DerivedPatching.PrimaryPartComplex CategoryTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace DerivedPatching.UniversalCoefficients
 section hom

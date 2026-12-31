@@ -6,8 +6,6 @@ import Functoriality.SmallRank.MeasureTheory.QuotientMeasures.ArchimedeanQuotien
 section
 open MeasureTheory
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.IntegralFactorisation
 def P (i : Fin 4) (z : ℂ) : ℝ := max (![z.re, -z.re, z.im, -z.im] i) 0
@@ -85,8 +83,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.IntegralFactorisation
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics
@@ -145,8 +141,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.IntegralFactorisation
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics
@@ -185,8 +179,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.IntegralFactorisation
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics
@@ -233,8 +225,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.IntegralFactorisation
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics
@@ -309,8 +299,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.IntegralFactorisation
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics
@@ -357,8 +345,6 @@ end
 section
 open NumberField MeasureTheory Set Filter
 open scoped ENNReal NNReal Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.IntegralFactorisation
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc SymplecticTransfer AdelicSymplecticBasics

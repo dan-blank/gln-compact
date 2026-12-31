@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Siegel.ConjugateTorus.Embedding
 import AbelianVarieties.ThetaFunctions.Chow.Products
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Siegel.ConjugateTorus

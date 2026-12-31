@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Algebra.Factorial
 import AnabelianGeometry.CoveringTowers.Algebra.PowerSeries
 import AnabelianGeometry.CoveringTowers.Iwasawa.PowerSeries
 
-set_option autoImplicit false
 
 noncomputable section
 

@@ -4,7 +4,6 @@ import Results.AllFields.Covers.UnitaryUpToTwist
 import Results.Clauses.AutomorphicForms.LanglandsParameters.Main
 import Results.Clauses.AutomorphicForms.Functoriality.LocalParameterCharacters
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Complex

@@ -7,7 +7,6 @@ open NumberField CategoryTheory
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL localComponentGL prodGL dbl)
 open AutomorphicCohomology.DoubleCosetOrbitIsotypic (cmp_loc cmp_loc_ne)
 open ArtinGaloisProofs.l1a (mem_prod loc_mem comm_of gl_ext)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.c1
 open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems

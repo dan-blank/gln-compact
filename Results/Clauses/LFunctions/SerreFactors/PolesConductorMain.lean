@@ -4,7 +4,6 @@ import Results.Clauses.LFunctions.SerreFactors.Conductor
 import Results.Clauses.LFunctions.Poles.Main
 import Functoriality.SmallRank.EllipticCurves.Conductor.LevelEqualsConductor
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry
 

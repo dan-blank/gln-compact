@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.InertiaLifting
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField CharactersWithLocalConditions Polynomial
 noncomputable section
 namespace ArtinGaloisProofs.GrunwaldWangTheorem

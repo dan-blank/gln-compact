@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Operators.BlockPoles.ParabolicInduct
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChartFiniteness
 import ArtinConjecture.AllFieldsProofs.Operators.FiniteTypeStageLemmas.WildCharacters
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical
 namespace ArtinAllFieldsProofs.FiniteTypeTowerStage

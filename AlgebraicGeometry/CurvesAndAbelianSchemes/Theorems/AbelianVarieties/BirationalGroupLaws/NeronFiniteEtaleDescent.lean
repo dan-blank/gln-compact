@@ -4,13 +4,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.Neron
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.FiniteFlatEquivalenceRelation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.NeronModels.JacobianAffineNeighbourhoodHenselian
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.BirationalGroupLaws.NeronEffectiveDescent
-section
 namespace FermatProofs.NeronFiniteEtaleDescentAction
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -838,12 +835,10 @@ theorem solution
   exact GroupLawDescentDatum.mul_actOnPoints f X' jY' (FractionRing R') LB' W m U hUW hU₁ hU₂ hjY'₁ hres' Φ.1 Φ.2 hP1 τ t' hτ x y
 end NeronFiniteEtaleDescentAction
 end FermatProofs
-end
 section
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -911,10 +906,8 @@ theorem NeronModelInfra.exists_descentAction_of_finite_etale_relativeGroupLaw_is
                 (pullback.snd (g' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
                   (Spec.map (CommRingCat.ofHom (algebraMap R R')))) g'))) := by p2m_exact_reverting @_root_.FermatProofs.NeronFiniteEtaleDescentAction.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_DescentAction_effective_of_isPullback_of_flat_surjective
 
-set_option autoImplicit false
 
 universe u
 
@@ -1003,7 +996,6 @@ theorem solution
   exact compat _ (pullback.lift_fst _ _ _) ((pullback.lift_snd _ _ _).trans (Category.comp_id _))
 end S_AlgebraicGeometry_DescentAction_effective_of_isPullback_of_flat_surjective
 end FermatProofs
-end
 section
 
 universe u
@@ -1022,10 +1014,8 @@ theorem AlgebraicGeometry.DescentAction.effective_of_isPullback_of_flat_surjecti
           (by rw [Category.comp_id, ← Category.assoc, he]) (by rw [Category.comp_id, Category.id_comp]) ≫ A.act =
         (DescentAction.canonical s f).act ≫ e.hom := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_DescentAction_effective_of_isPullback_of_flat_surjective.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_DescentAction_effective_of_finiteEtale
 
-set_option autoImplicit false
 
 universe u
 
@@ -1092,7 +1082,6 @@ theorem solution
   exact ⟨Y, f, e, he, hc⟩
 end S_AlgebraicGeometry_DescentAction_effective_of_finiteEtale
 end FermatProofs
-end
 section
 
 universe u
@@ -1107,12 +1096,10 @@ theorem AlgebraicGeometry.DescentAction.effective_of_finiteEtale
     (isAffineOpen_coverInter : ∀ S : Finset X', ∃ U : X'.Opens, IsAffineOpen U ∧ ∀ x ∈ S, x ∈ U) :
     A.Effective := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_DescentAction_effective_of_finiteEtale.solution
 end
-section
 namespace FermatProofs.NeronFiniteEtaleDescentGroupLaw
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 
@@ -1232,12 +1219,10 @@ theorem solution
       K LXK f e W m hmK X' U hUW hX'₁ hU₁ hU₂ R' g' LB' jY' hjY'₁ hjY'₂ hres' A hA₁ hA₂ hA
 end NeronFiniteEtaleDescentGroupLaw
 end FermatProofs
-end
 section
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] AlgebraicGeometry.DescentAction.toTriple_fst_assoc AlgebraicGeometry.DescentAction.invol_snd_assoc AlgebraicGeometry.DescentAction.unitMap_fst AlgebraicGeometry.DescentAction.flipMap_snd_assoc AlgebraicGeometry.DescentAction.actMap_snd_assoc AlgebraicGeometry.DescentAction.unitMap_fst_assoc AlgebraicGeometry.DescentAction.unitMap_snd AlgebraicGeometry.DescentAction.toTriple_fst AlgebraicGeometry.DescentAction.invol_invol AlgebraicGeometry.DescentAction.proj₁₃_snd AlgebraicGeometry.DescentAction.invol_invol_assoc AlgebraicGeometry.DescentAction.invol_act AlgebraicGeometry.DescentAction.actMap_fst_assoc AlgebraicGeometry.DescentAction.flipMap_fst_assoc AlgebraicGeometry.DescentAction.invol_act_assoc AlgebraicGeometry.DescentAction.invol_fst_assoc AlgebraicGeometry.DescentAction.proj₁₃_snd_assoc AlgebraicGeometry.DescentAction.mk.injEq AlgebraicGeometry.DescentAction.flipMap_fst AlgebraicGeometry.DescentAction.proj₁₃_fst AlgebraicGeometry.DescentAction.invol_fst AlgebraicGeometry.DescentAction.unitMap_snd_assoc AlgebraicGeometry.DescentAction.actMap_fst AlgebraicGeometry.DescentAction.toTriple_snd_assoc AlgebraicGeometry.DescentAction.invol_snd AlgebraicGeometry.DescentAction.actMap_snd AlgebraicGeometry.DescentAction.flipMap_snd AlgebraicGeometry.DescentAction.proj₁₃_fst_assoc AlgebraicGeometry.DescentAction.mk.sizeOf_spec AlgebraicGeometry.DescentAction.toTriple_snd RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

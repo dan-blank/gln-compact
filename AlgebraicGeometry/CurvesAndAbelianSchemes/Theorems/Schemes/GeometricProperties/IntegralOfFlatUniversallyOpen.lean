@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_GeometricallyIntegral_isIntegral_of_flat_of_universallyOpen
 
 universe u
@@ -30,7 +29,6 @@ theorem solution
     GeometricallyReduced.isReduced_of_flat_of_finite_irreducibleComponents f⟩
 end S_AlgebraicGeometry_GeometricallyIntegral_isIntegral_of_flat_of_universallyOpen
 end FermatProofs
-end
 section
 
 universe u

@@ -6,10 +6,6 @@ import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.Chebotarev
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.FrobeniusMatching
@@ -176,10 +172,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
-set_option linter.style.haveILetI false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.FrobeniusMatching
@@ -427,11 +419,9 @@ theorem mk (hX : GaloisCharactersWithGivenValues) (hE : Eig) (c : Cfg) : c.sys.M
 end SolubleTowers.FrobeniusMatching
 end
 end
-section
 noncomputable section
 namespace SolubleTowers
 theorem axB (hX : GaloisCharactersWithGivenValues) (hE : Eig) (hA : MtA) : AxB := fun c => ⟨FrobeniusMatching.base c, FrobeniusMatching.res hA c, FrobeniusMatching.mk hX hE c⟩
 theorem mtE : MtE := FrobeniusMatching.mtE
 end SolubleTowers
-end
 end

@@ -6,8 +6,6 @@ import Functoriality.SmallRank.Assembly.SolubleTransfers.StatementComparison
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers
@@ -116,7 +114,6 @@ end
 section
 open NumberField Matrix
 open scoped Classical Pointwise
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 open AutomorphicRepresentationsGL hiding WBC

@@ -1,6 +1,5 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_bijective_app_of_bijective_appTop_morphismRestrict
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
@@ -35,7 +34,6 @@ theorem solution {X B : Scheme.{u}} (p : X ⟶ B) (U : B.Opens)
     (X.presheaf.map (eqToHom (image_morphismRestrict_preimage p U ⊤).symm).op)).comp h
 end S_AlgebraicGeometry_bijective_app_of_bijective_appTop_morphismRestrict
 end FermatProofs
-end
 section
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits

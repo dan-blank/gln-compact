@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Profinite.Cover
 import AnabelianGeometry.CoveringTowers.Surface.InfiniteIndex
 import AnabelianGeometry.CoveringTowers.Unique.Serre
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower
 

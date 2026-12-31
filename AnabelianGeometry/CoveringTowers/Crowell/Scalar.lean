@@ -3,7 +3,6 @@ import AnabelianGeometry.CoveringTowers.Crowell.Topology
 import AnabelianGeometry.CoveringTowers.Crowell.Transport
 import AnabelianGeometry.CoveringTowers.Iwasawa.Cotangent
 
-set_option autoImplicit false
 
 noncomputable section
 

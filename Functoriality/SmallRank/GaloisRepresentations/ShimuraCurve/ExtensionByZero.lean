@@ -5,7 +5,6 @@ open QuaternionJacquetLanglands (FiniteAdelicGL2 θ pw IsSplitPlaceEmbedding U2 
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open UnitarySimilitudeShimura (RationalFiniteAdeles SplitE Far Over GLw KOs Opp HFn hk subgroupFixedVectors rt DoubleCosetFunctions EigV HeckeIndicator₂)
 open HilbertGaloisRepresentation.A (CMQuaternionData AdelicUnitaryGroupFacts)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation.IsDiagonalGL2₂
 variable {d : CMQuaternionData}

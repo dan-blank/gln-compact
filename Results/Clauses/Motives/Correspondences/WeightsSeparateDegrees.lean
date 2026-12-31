@@ -1,6 +1,5 @@
 import Results.Clauses.Motives.Projectors.WeightSeparation
 
-set_option autoImplicit false
 
 noncomputable section
 

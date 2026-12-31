@@ -2,8 +2,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.UnitaryConstituent
 import Functoriality.Statements.HarmonicAnalysis.CompactAveraging.HaarProbability
 open Matrix MeasureTheory
 open scoped Classical ComplexConjugate
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.Form
 open SymplecticTransfer (rt)

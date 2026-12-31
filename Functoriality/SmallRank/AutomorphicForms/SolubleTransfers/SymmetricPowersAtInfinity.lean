@@ -5,8 +5,6 @@ import Functoriality.SmallRank.LFunctions.Asai.DualsAndTwists
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers
@@ -160,7 +158,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace SolubleTowers
 theorem e3 (I : AutomorphicTensorProduct.In) (T : AutomorphicTransferInputs) (M : ModelsInAlgClosure) (hp : PlaceDictionary₃) (hW : TwF) (tp : TensorProductsOverTowers) (hA : TemperedAtSphericalPlaces₂) (hx : WXt) (hi : InfCharTensorAdmissible) : E3 := by

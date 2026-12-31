@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.DiagonalEndPolytope.TightSets
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DiagonalChainTightSets
 open PadicHodge ArtinAllFieldsProofs.PotentialDiagonalisability

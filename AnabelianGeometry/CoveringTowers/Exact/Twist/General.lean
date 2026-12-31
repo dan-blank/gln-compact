@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Defs
 import AnabelianGeometry.CoveringTowers.Example.Transvections
 
-set_option autoImplicit false
 
 noncomputable section
 

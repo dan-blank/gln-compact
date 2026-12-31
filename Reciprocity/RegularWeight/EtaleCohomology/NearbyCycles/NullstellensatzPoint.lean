@@ -4,8 +4,6 @@ import Reciprocity.RegularWeight.EtaleCohomology.NearbyCycleOperators.ModelsAndP
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 namespace NearbyCycles
 namespace NullstellensatzPointLocalization
 variable {O K : Type} [CommRing O] [Field K] [Algebra O K] [Trait O K]
@@ -176,8 +174,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 namespace NearbyCycles
 namespace ValuedPointFiniteness
 open NullstellensatzPointLocalization
@@ -291,7 +287,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace NearbyCycles
 namespace UniformValuationBound
 open NullstellensatzPointLocalization ValuedPointFiniteness
@@ -375,7 +370,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry EtaleCohomologyTheory IsLocalRing
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace NearbyCycles
 namespace LocalUniformBound
 open IntegralModel₂ IntegralPointsAffineSections

@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.MainTheorem.Transport.Defs
 import GaussianModel.FormsAsCovers.QuantitativeTransport.Descent.Main
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace FormsAsCovers.Summit.Transport
 open CategoryTheory Limits Real Set Filter RamanujanBound RamanujanBound.Slicing RamanujanBound.Descent ZeroObject FormsAsCovers.Rate.Fast

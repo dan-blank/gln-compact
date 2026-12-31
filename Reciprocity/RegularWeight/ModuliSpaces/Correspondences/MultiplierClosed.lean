@@ -43,7 +43,6 @@ import Reciprocity.RegularWeight.ModuliSpaces.AutomorphyFactor.CocycleData
 import Functoriality.SmallRank.EtaleCohomology.Duality.QuasiFiniteGenericSplitting
 import Reciprocity.RegularWeight.HeckeAlgebras.OrdinaryCount.StandardFlag
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry
@@ -91,7 +90,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -121,11 +119,9 @@ end IwahoriModel.ModuliPoints.FrobeniusClosedPointReduction
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NeronModelInfra
 open scoped MonoidalCategory
 noncomputable section
@@ -207,11 +203,9 @@ end IwahoriModel.GlobalSectionsBound
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry GoodReductionJacobian NeronModelInfra
 noncomputable section
 namespace IwahoriModel.MultiplierGluing
@@ -267,11 +261,9 @@ end IwahoriModel.MultiplierGluing
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace IwahoriModel.HomomorphismTransport
@@ -335,11 +327,9 @@ end IwahoriModel.HomomorphismTransport
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace IwahoriModel.BaseProductRelation
@@ -451,11 +441,9 @@ end IwahoriModel.BaseProductRelation
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 set_option backward.isDefEq.respectTransparency.types false
-set_option linter.style.haveILetI false
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 noncomputable section
 namespace IwahoriModel.IsogenyCorrespondence
@@ -552,7 +540,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 namespace IwahoriModel.IsogenyCorrespondence.Done
@@ -564,7 +551,6 @@ theorem cjPts_of (d : IsogenyLatticeDictionary) : HeckeCorrGeometricPoints := he
 end IwahoriModel.IsogenyCorrespondence.Done
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField
@@ -658,7 +644,6 @@ end IwahoriModel.IsogenyCorrespondence
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 namespace IwahoriModel.IsogenyCorrespondence.Done
@@ -674,7 +659,6 @@ theorem ordAll' (h₁ : CMPointExistence) (h₂ : Orb) (h₃ : LocEnd) (h₄ : U
 end IwahoriModel.IsogenyCorrespondence.Done
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 namespace UnitaryVanishing

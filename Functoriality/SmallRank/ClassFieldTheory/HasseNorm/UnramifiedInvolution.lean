@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.QuasiSplitUnitaryGroups.StarRingDefs
 
 open scoped NumberField TensorProduct ComplexOrder
 open IsDedekindDomain NumberField AutomorphyLiftingStatement WithZero DefiniteUnitaryGroup Polynomial UnitaryTraceComparison.LandherrPencil
-set_option linter.unusedSectionVars false
 namespace UnitaryBaseChange.LandherrOddDegree
 
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]

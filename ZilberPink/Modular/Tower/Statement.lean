@@ -1,7 +1,5 @@
 import ZilberPink.Modular.Tower.Defs
 
-set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ZilberPinkModular.F
 

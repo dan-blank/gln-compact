@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Hecke.ThetaProducts
 import AnabelianGeometry.TeichmullerForms.Hecke.Segre
 import AnabelianGeometry.TeichmullerForms.Hecke.Ramification
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

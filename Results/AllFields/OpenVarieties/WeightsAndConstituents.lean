@@ -9,7 +9,6 @@ import Results.AllFields.Constituents.CuspForms
 import Results.AllFields.WeightFiltration.NumberFields
 import Results.AllFields.OpenVarieties.CohomologyLaws
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Mixed
 

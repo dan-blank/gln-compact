@@ -3,7 +3,6 @@ import Results.AllFields.SatoTateIndependence.PairOfSystems
 import Results.AllFields.Lifts.Families
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupIsogeny.ArtinHeckeCharacters
 
-set_option autoImplicit false
 
 noncomputable section
 

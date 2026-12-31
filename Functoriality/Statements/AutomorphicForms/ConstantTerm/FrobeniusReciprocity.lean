@@ -8,8 +8,6 @@ import Functoriality.Statements.AutomorphicForms.InducedModules.SmoothFiniteFunc
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.V.FrobeniusReciprocity
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -156,8 +154,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.V.FrobeniusReciprocity
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
@@ -268,8 +264,6 @@ end
 section
 open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepComparison.V.FrobeniusReciprocity
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk

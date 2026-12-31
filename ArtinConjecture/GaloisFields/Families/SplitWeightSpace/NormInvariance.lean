@@ -4,7 +4,6 @@ import ArtinConjecture.GaloisFields.Families.DatumTransport.LocalNormContinuity
 import ArtinConjecture.GaloisFields.HeckeAlgebras.BaseChangeMap.PlacesBelow
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

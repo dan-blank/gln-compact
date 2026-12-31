@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.HeckeAlgebras.CongruenceInterpolation.GroupRingForms
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.CongruenceEigenvectors
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.Uniformisers
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField
@@ -230,9 +228,6 @@ end
 end LR
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField
@@ -445,9 +440,6 @@ end
 end LR
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField
@@ -660,4 +652,3 @@ end
 end LR
 end
 end AutomorphyLifting
-end

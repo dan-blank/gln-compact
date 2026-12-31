@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Exact.Basic.Translation
 import AnabelianGeometry.CoveringTowers.Iwasawa.Regular
 
-set_option autoImplicit false
 
 noncomputable section
 

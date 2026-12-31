@@ -1,6 +1,5 @@
 import Results.Clauses.GaloisRepresentations.CompatibleSystems.OperationsStatement
 
-set_option autoImplicit false
 
 open NumberField
 

@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.Families.Nebentypus.WeightPart
 import ArtinConjecture.GaloisFields.HeckeAlgebras.OrdinaryPart.GeneralisedEigenvectors
 import ArtinConjecture.GaloisFields.HeckeAlgebras.OperatorExistence.RestrictToPlaces
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

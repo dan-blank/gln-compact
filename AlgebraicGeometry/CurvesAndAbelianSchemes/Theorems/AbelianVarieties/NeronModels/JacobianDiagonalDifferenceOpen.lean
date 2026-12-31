@@ -8,12 +8,10 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.K
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Depth.KrullCohenMacaulayDimensionFormula
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.KrullDepthEqDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.RationalMaps.KrullIndeterminacyCodimensionOne
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isGreatest_opens_difference_extension
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000
 
-set_option autoImplicit false
 
 universe u
 
@@ -395,10 +393,8 @@ theorem solution
   SchemeRationalMapLemmas.C1.main G t V hVη v
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_isGreatest_opens_difference_extension
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 
@@ -426,13 +422,11 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_isGreatest_opens_differenc
         (pullback t t).homOfLE (h₀.trans inf_le_left) ≫ d.1 = (pullback t t).homOfLE (h₀.trans inf_le_right) ≫ d'.1 →
         W' ≤ W ∧ ∀ (S : Scheme.{u}) (a' : S ⟶ ↑W') (a : S ⟶ ↑W), a' ≫ W'.ι = a ≫ W.ι → a' ≫ d'.1 = a ≫ d.1) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isGreatest_opens_difference_extension.solution
 end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000
 
-set_option autoImplicit false
 
 universe u
 
@@ -1245,12 +1239,10 @@ theorem solution
   SchemeRationalMapLemmas.DiagonalKrullDimension.exists_open_containing_diagonal R G t V hVη hVs v
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension
 end FermatProofs
-end
 section
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 universe u
 

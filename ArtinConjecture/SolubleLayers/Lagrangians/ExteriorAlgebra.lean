@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.Lagrangians.WickSystems
-set_option linter.unusedSectionVars false
 namespace ArtinSoluble.T
 open Finset
 variable {ι : Type} [LinearOrder ι]

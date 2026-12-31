@@ -2,8 +2,6 @@ import GaussianModel.ArthurParameters.Ramified.Tempered.Main
 import GaussianModel.ArthurParameters.Spectrum.Induction.LocalParabolic
 
 set_option backward.isDefEq.respectTransparency false
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SectionsAndComplements.Close.SplitReductiveGroups
 open ArthurParameters ArthurParameters.Ramified.Tempered NumberField IsDedekindDomain Matrix

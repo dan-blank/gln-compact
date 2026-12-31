@@ -9,7 +9,6 @@ open CharactersWithLocalConditions (Fld)
 open ArithmeticGroupCohomology (Level GLa GLq localToAdelicGL localComponentGL prodGL dbl)
 open NormFunctor (LvJ levelAwayFromPrime opS IsHyperspecialOutsideLevel HyperspecialFactorData IsSys)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace AuxiliaryPlacesGeneralLinearData

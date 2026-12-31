@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.HeightBound.Classes.PowerBounded
-set_option autoImplicit false
 noncomputable section
 namespace SiegelZilberPink.SiegelHeightBound.OneClassEstimate
 open Matrix Complex

@@ -433,7 +433,6 @@ theorem limitLie_ne : LieLimitNonzeroEntry := by
 end FramedDeformation.LimitLieNonzero
 end
 end
-section
 
 namespace FramedDeformation.LpScSt2
 
@@ -443,8 +442,6 @@ theorem lieLimitBracketMemSpan_holds (le : LieLimitEntriesMem) (ad : LieLimitCon
 
 end FramedDeformation.LpScSt2
 
-end
-section
 
 noncomputable section
 namespace FramedDeformation.LpTwP1
@@ -476,7 +473,6 @@ theorem radAut_holds : RadAut := by
   exact (LieAlgebra.LieIdeal.solvable_iff_le_radical F L _).1 hJ (LieIdeal.mem_map hx)
 
 end FramedDeformation.LpScSt2
-end
 end
 section
 
@@ -564,7 +560,6 @@ theorem avg_holds : Avg := by
 end FramedDeformation.LpScSt2
 end
 end
-section
 
 noncomputable section
 namespace FramedDeformation.LpTwP3
@@ -660,7 +655,6 @@ theorem perf_holds : Perf := by
     _ = (0 : L →ₗ[F] M) x := rfl
 
 end FramedDeformation.LpScSt2
-end
 end
 section
 
@@ -769,7 +763,6 @@ end FamilyLinkPoints
 end FramedDeformation
 end
 end
-section
 
 namespace FramedDeformation
 namespace ChainStatements
@@ -779,4 +772,3 @@ theorem famLink_holds (hM : MapPreservesLift) : FamLink := FamilyLinkPoints.famL
 end ChainStatements
 end FramedDeformation
 
-end

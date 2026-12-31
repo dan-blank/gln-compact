@@ -8,7 +8,6 @@ import AbelianVarieties.PadicPeriodBound.SiegelFamilies.ThetaEmbedding.Dimension
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.ThetaSeries.ClassicalPropertiesProofs
 import AbelianVarieties.PadicPeriodBound.SiegelFamilies.Conclusion.FrameShape
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Comparison.Endomorphisms

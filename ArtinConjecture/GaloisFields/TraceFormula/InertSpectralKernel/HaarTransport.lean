@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.InertSpectralKernel.EquivariantUniqueness
 import ArtinConjecture.GaloisFields.Statements.LocalKernels.LocalMultiplicityOne
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 800000
 open NumberField MeasureTheory Topology Filter
 open scoped Classical

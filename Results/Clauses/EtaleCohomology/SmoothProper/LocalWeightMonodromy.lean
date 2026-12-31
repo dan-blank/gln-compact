@@ -1,6 +1,5 @@
 import Results.Clauses.EtaleCohomology.SmoothProper.PuritySteps
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Proper
 

@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.Ad
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.CechSectionsOfDivisor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.RiemannStrongApproximation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.IndexOfSpecialtyCohomology
-section
 namespace FermatProofs.S_AlgebraicCurve_mem_repartitionsOf_iff_coe_mem_adeleBdd
 
-set_option autoImplicit false
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor repartitions repartitionsOf adeleBdd"
@@ -23,18 +21,13 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] {D : Divisor K 
     α ∈ repartitionsOf D ↔ (α : Place K F → F) ∈ adeleBdd D := Iff.rfl
 end S_AlgebraicCurve_mem_repartitionsOf_iff_coe_mem_adeleBdd
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem mem_repartitionsOf_iff_coe_mem_adeleBdd {K F : Type*} [Field K] [Field F] [Algebra K F] {D : Divisor K F} {α : ↥(repartitions K F)} :
     α ∈ repartitionsOf D ↔ (α : Place K F → F) ∈ adeleBdd D := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_mem_repartitionsOf_iff_coe_mem_adeleBdd.solution
 end AlgebraicCurve
-end
-section
 namespace FermatProofs.S_AlgebraicCurve_finite_H1_of_genusReached
 
-set_option autoImplicit false
 
 open AlgebraicCurve in
 theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F]
@@ -76,8 +69,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K 
   exact Module.Finite.of_surjective _ hψ
 end S_AlgebraicCurve_finite_H1_of_genusReached
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem finite_H1_of_genusReached {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F]
@@ -85,11 +76,8 @@ theorem finite_H1_of_genusReached {K F : Type*} [Field K] [Field F] [Algebra K F
     {γ : ℤ} {D₀ : Divisor K F} (h : RiemannGenusReachedAt γ D₀) (D : Divisor K F) :
     Module.Finite K (H1 D) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_finite_H1_of_genusReached.solution
 end AlgebraicCurve
-end
-section
 namespace FermatProofs.CechAdelicCohomologyComparison
 
-set_option autoImplicit false
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Divisor repartitions repartitionsOf principalRepartitions mem_principalRepartitions_iff IsCurveOver LSpace adeleBdd mem_adeleBdd adeleSpace diagonal_mem_adeleSpace mem_adeleSpace_iff RiemannGenusReachedAt lSpaceOn mem_range_cechDiff_iff extendOffChart coe_extendOffChart_apply_of_mem coe_extendOffChart_apply_of_not_mem algebraMap_mem_principalRepartitions cechH1ToH1 cechH1ToH1_mk mem_adeleSpace_iff_mem_repartitions exists_forall_adicValuation_sub_le_of_riemannGenusReachedAt"
@@ -235,8 +223,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K 
   ⟨cechH1ToH1_injective hcover D, cechH1ToH1_surjective h hcover h₀ h₁ D⟩
 end CechAdelicCohomologyComparison
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem cechH1ToH1_bijective {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F]
@@ -246,11 +232,8 @@ theorem cechH1ToH1_bijective {K F : Type*} [Field K] [Field F] [Algebra K F] [Is
     (D : Divisor K F) :
     Function.Bijective (cechH1ToH1 hcover D) := by p2m_exact_reverting @_root_.FermatProofs.CechAdelicCohomologyComparison.solution
 end AlgebraicCurve
-end
-section
 namespace FermatProofs.S_AlgebraicCurve_cechRiemannRoch_of_genusReached
 
-set_option autoImplicit false
 
 open AlgebraicCurve in
 theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F]
@@ -285,8 +268,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K 
     exact Module.finrank_zero_iff.mp hi0
 end S_AlgebraicCurve_cechRiemannRoch_of_genusReached
 end FermatProofs
-end
-section
 
 namespace AlgebraicCurve
 theorem cechRiemannRoch_of_genusReached {K F : Type*} [Field K] [Field F] [Algebra K F] [IsCurveOver K F]
@@ -301,4 +282,3 @@ theorem cechRiemannRoch_of_genusReached {K F : Type*} [Field K] [Field F] [Algeb
         = Divisor.degree D + 1 - γ ∧
       (D₀ ≤ D → Subsingleton (cechH1 S₀ S₁ D)) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_cechRiemannRoch_of_genusReached.solution
 end AlgebraicCurve
-end

@@ -1,7 +1,6 @@
 import AutomorphicForms.UnramifiedPlaces.BasedRings.PositiveSemidefiniteForms
 import AutomorphicForms.UnramifiedPlaces.BasedRings.RankInduction.DeepChamber
 import AutomorphicForms.UnramifiedPlaces.BasedRings.Holes
-set_option autoImplicit false
 open Filter Topology MonoidAlgebra
 open scoped Classical
 noncomputable section

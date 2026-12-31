@@ -170,7 +170,6 @@ def RegAd : Prop := SharedTransferHypotheses → LatticesWithEqualReductions Tru
 end DeRhamReciprocity
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity
@@ -196,7 +195,6 @@ theorem pAs_of_symP_fil_seed_liftX (t : SharedTransferHypotheses) (x : Parts) (c
     (gal : W0.GaloisRepOfForms False) (seed : InitialAutomorphicRepExists T) (lift : AutomorphyLiftingStatement₂ potCrystallineLocalTheory False T) : W0.PAs :=
   core_of t x .pcr RegularReciprocity.clsSym potCrystallineLocalTheory False T t.relT.laws gal c.2.2.2.2 (fun _ => trivial) seed lift (fc t s fil).2
 end DeRhamReciprocity
-end
 end
 section
 
@@ -894,7 +892,6 @@ theorem inducedRepComparison_holds : InducedRepComparison := fun _ _ _ K _ M I _
 end DeRhamReciprocity.F.GaloisBridgeStatements
 end
 end
-section
 
 namespace DeRhamReciprocity.F
 
@@ -904,7 +901,6 @@ theorem galoisNotionsComparison_holds : BrG :=
 
 end DeRhamReciprocity.F
 
-end
 section
 
 open scoped Matrix Pointwise Classical

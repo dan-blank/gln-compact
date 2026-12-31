@@ -6,7 +6,6 @@ import Functoriality.SmallRank.RealGroups.LanglandsClassification.GindikinKarpel
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.CyclicVectors
 section
 open NumberField Matrix Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.G LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors ShintaniLocalBaseChange
@@ -119,7 +118,6 @@ end
 end
 section
 open NumberField Matrix Finset MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr
@@ -161,7 +159,6 @@ end
 end
 section
 open Matrix MeasureTheory Finset Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -337,7 +334,6 @@ end
 end
 section
 open Matrix MeasureTheory Finset Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -438,7 +434,6 @@ end
 section
 open NumberField Matrix MeasureTheory
 open scoped Kronecker
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.WhittakerEstimates
 open LocalHarmonicAnalysis.Lr (LowerLeftBlockIndex)
@@ -497,7 +492,6 @@ end
 end
 section
 open Matrix MeasureTheory Finset Topology Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -636,7 +630,6 @@ end
 section
 open Matrix MeasureTheory Finset Topology Filter
 open scoped ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L
@@ -809,7 +802,6 @@ end
 end
 section
 open NumberField Matrix Finset MeasureTheory
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryQuotientLemmas
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L RankinSelbergTheory.UnitaryExponents
@@ -1094,7 +1086,6 @@ end
 section
 open NumberField Matrix Finset MeasureTheory
 open scoped InnerProductSpace ComplexConjugate
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryExponents
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.G LocalHarmonicAnalysis.NumberFieldFlath.ArchimedeanFlathFactors LocalHarmonicAnalysis.Lr.L ShintaniLocalBaseChange
@@ -1293,8 +1284,6 @@ end
 section
 open NumberField Matrix Finset MeasureTheory
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RankinSelbergTheory.UnitaryQuotientLemmas
 open SymplecticTransfer AutomorphicRepresentationsGL AutomorphicRepresentationsGL.BadulescuRenardClassification AutomorphicRepresentationsGL.Loc LocalHarmonicAnalysis.NumberFieldFlath LocalHarmonicAnalysis LocalHarmonicAnalysis.Lr LocalHarmonicAnalysis.Lr.L RankinSelbergTheory.UnitaryExponents ShintaniLocalBaseChange

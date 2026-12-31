@@ -2,7 +2,6 @@ import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.FramedSpaces
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.SecondLift.Defs
 import GaussianModel.FormsAsCovers.MainTheorem.NearSheaf.FieldExtension.MatrixUnits
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

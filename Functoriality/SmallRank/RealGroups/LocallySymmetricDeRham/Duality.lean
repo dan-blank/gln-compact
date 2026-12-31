@@ -9,8 +9,6 @@ import Functoriality.SmallRank.RealGroups.LocallySymmetricDeRham.BasicForms
 section
 open scoped Matrix ComplexConjugate
 open MeasureTheory LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace DeRhamDuality
@@ -137,8 +135,6 @@ section
 open Matrix Filter Topology MeasureTheory Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.EulerPoincareKernelHomotopy LocallySymmetricDeRham.StarPoincareLemma
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 theorem poincareLemmaSymmetricSpace_holds : PoincareLemmaSymmetricSpace := by
@@ -170,8 +166,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace InvariantBumpFunction
@@ -286,8 +280,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace InvariantBumpFunction
@@ -381,7 +373,6 @@ end
 end
 section
 open CategoryTheory groupCohomology
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace ResolutionComparisonInjective
@@ -456,8 +447,6 @@ end
 section
 open scoped Matrix Topology
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FormResolutionAcyclic
@@ -538,8 +527,6 @@ end
 section
 open scoped Matrix Topology
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace DualResolutionAcyclic
@@ -652,8 +639,6 @@ end
 section
 open scoped Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FormExtensionLevel
@@ -759,7 +744,6 @@ end
 end
 section
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 theorem exR_holds : DualityExactnessStatements.ExR := fun hC hP G A ι κ Gf _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ S hl hs L c k hc hd h0 =>
@@ -776,8 +760,6 @@ end
 section
 open scoped Matrix ComplexConjugate
 open MeasureTheory LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CompactSupportHomogeneous
@@ -878,8 +860,6 @@ section
 open Matrix Filter Topology MeasureTheory Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace DualDegreeZero
@@ -1003,8 +983,6 @@ section
 open Matrix Filter Topology MeasureTheory Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas SimpleTraceFormula UnitaryBaseChange UnitaryBaseChange.EulerPoincareKernelHomotopy
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace DualComplexExact
@@ -1116,8 +1094,6 @@ end
 section
 open scoped Matrix ComplexConjugate
 open MeasureTheory LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace InnerProductIntegral
@@ -1155,8 +1131,6 @@ section
 open Matrix Filter Topology MeasureTheory Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
 open scoped ContDiff
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace AdjointIntegrationByParts
@@ -1239,7 +1213,6 @@ end
 end
 section
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 open UnfoldingIntegrationByParts
@@ -1257,7 +1230,6 @@ end
 section
 open scoped ComplexConjugate
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 open CompactSupportCodifferential ConjugateExtensionCodifferential AveragingCodifferential UnfoldingIntegral UnfoldingIntegrationByParts
@@ -1290,13 +1262,9 @@ theorem dual_holds : Dual :=
 end LocallySymmetricDeRham
 end
 end
-section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 theorem deRhamIsomorphism_holds₂ : DeRhamIsomorphism₂ :=
   BasicFormResolution.deRh_of_invariantPartitionOfUnity BasicFormResolution.adC_holds BasicFormResolution.basicFormResolution_dG_holds BasicFormResolution.exG_holds BasicFormResolution.invariantPartitionOfUnity_holds
 end LocallySymmetricDeRham
-end
 end

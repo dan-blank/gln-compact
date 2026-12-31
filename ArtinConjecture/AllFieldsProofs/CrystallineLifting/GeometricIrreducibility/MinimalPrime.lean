@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.GeometricIrreducibility.PrimitiveInteger
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.GeometricIrreducibility.PowerSeriesRoots
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 set_option synthInstance.maxHeartbeats 100000
 noncomputable section
 namespace ArtinAllFieldsProofs.GeometricallyIrreduciblePrime

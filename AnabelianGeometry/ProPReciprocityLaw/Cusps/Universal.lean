@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Layers.Places
 import AnabelianGeometry.ProPReciprocityLaw.Cusps.Groups
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Cusps

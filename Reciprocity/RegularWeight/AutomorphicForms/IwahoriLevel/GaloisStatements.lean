@@ -13,7 +13,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open UnitaryLift (cP)
 open ArithmeticGroupCohomology (Level GLa GLq rationalToAdelicGL₅)
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction HIw uVar sPlus satI)
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 section defs
@@ -124,7 +123,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open LocalLiftingRing (Cf OE)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -196,7 +194,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction HIw uVar sPlus iwahoriAtConjugatePair IxI)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -258,7 +255,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction HIw uVar sPlus iwahoriAtConjugatePair IxI)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -374,7 +370,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction HIw uVar sPlus iwahoriAtConjugatePair IxI)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -427,7 +422,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction HIw uVar sPlus iwahoriAtConjugatePair IxI)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -484,7 +478,6 @@ open UnitaryLift (cP)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryCusps.Face (iwahoriPairLevel TIw IsIwahoriOperatorAction HIw uVar sPlus iwahoriAtConjugatePair IxI)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -613,7 +606,6 @@ end IwahoriGaloisAssembly
 end WeightedShifting
 end
 end
-section
 namespace WeightedShifting
 open GaloisOfStatements IwahoriEigensystemShift
 
@@ -622,13 +614,11 @@ theorem iwahoriCuspGaloisOfInputs_holds (hE : ExistsEll) (hSP : SatPar) (hSE : S
   IwahoriGaloisAssembly.iwahoriCuspGaloisOfInputs_of hE hSP hSE hG IntegralHeckePolynomial.integralityOfPowerDivisibility_holds IntegralHeckePolynomial.pDiv_holds HeckeFieldFiniteness.satakeValuesInIntermediateField_holds hLV hLev hDZ hQu hUS hBr
 
 end WeightedShifting
-end
 section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting

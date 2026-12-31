@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.RationalPoint.Statements
 import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Statements.FunctionFields
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.Config

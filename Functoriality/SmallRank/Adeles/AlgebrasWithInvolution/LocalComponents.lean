@@ -6,7 +6,6 @@ open scoped NumberField TensorProduct Matrix
 open IsDedekindDomain NumberField AutomorphyLiftingStatement Matrix
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE cO)
 
-set_option linter.unusedSectionVars false
 noncomputable section
 
 namespace UnitaryBaseChange.LandherrOddDegree
@@ -97,7 +96,6 @@ open scoped NumberField TensorProduct Topology
 open IsDedekindDomain NumberField AutomorphyLiftingStatement DefiniteUnitaryGroup Filter
 open UnitaryLift (V SemilocalCompletion Ov OddUnitaryIndex OddFormMatrix evO ixE cO cP)
 
-set_option linter.unusedSectionVars false
 
 namespace UnitaryBaseChange
 open LandherrOddDegree

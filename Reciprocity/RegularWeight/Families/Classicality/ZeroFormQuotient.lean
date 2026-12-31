@@ -11,7 +11,6 @@ import Reciprocity.RegularWeight.Families.Classicality.StrictMaps
 import Reciprocity.RegularWeight.Families.Distributions.TorsionCokernel
 import Reciprocity.RegularWeight.Families.Classicality.ShortExactSequences
 import Reciprocity.RegularWeight.Families.DistributionModules.Filtration
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -122,8 +121,6 @@ end
 end DeRhamCokernelTorsion
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -157,8 +154,6 @@ end
 end DeRhamCokernelTorsion
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -242,8 +237,6 @@ end
 end DeRhamCokernelTorsion
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -324,8 +317,6 @@ end MonomialIdentityTheorem
 end PhiModuleTheory.O
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -387,8 +378,6 @@ end
 end DeRhamCokernelTorsion
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -493,8 +482,6 @@ end MonomialIdentityTheorem
 end PhiModuleTheory.O
 
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -569,8 +556,6 @@ end
 end DeRhamCokernelTorsion
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -671,8 +656,6 @@ theorem clEndOf (h1 : PassOne) (h2 : PartGen) (hF : FormKer) (hT : TorsT0) (hC :
 
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -774,5 +757,4 @@ end
 end MonomialIdentityTheorem
 end PhiModuleTheory.O
 
-end
 end

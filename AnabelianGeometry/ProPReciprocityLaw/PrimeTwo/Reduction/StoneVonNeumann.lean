@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.Defs
 import AnabelianGeometry.ProPReciprocityLaw.PrimeTwo.Reduction.PeriodicFunctions
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Isotypic
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Two.Tropical

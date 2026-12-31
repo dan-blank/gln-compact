@@ -6,11 +6,9 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CrystallineFamily.Frob
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Components.ComponentExists
 import ArtinConjecture.AllFieldsProofs.DeformationComponents.Components.Part01
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.FiniteAlgebraDilation
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal ArtinAllFieldsProofs.CrystallinePath IsLocalRing MvPowerSeries
-set_option linter.unusedSectionVars false
 set_option synthInstance.maxHeartbeats 200000
 variable {p : ℕ} [Fact p.Prime]
 

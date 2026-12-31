@@ -12,7 +12,6 @@ public import AbcConjecture.Foundations.Statement.RingIdentity
 
 open Filter Topology Asymptotics MeasureTheory
 open scoped NNReal BigOperators
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

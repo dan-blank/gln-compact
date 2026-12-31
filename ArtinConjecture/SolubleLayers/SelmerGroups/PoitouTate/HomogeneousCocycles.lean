@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.SelmerGroups.PoitouTate.Basic
 import ArtinConjecture.SolubleLayers.SelmerGroups.Cohomology.LowDegrees
 
-set_option linter.unusedSectionVars false
 
 namespace ArtinSoluble.PoitouTate₃.Hom
 open DiscreteCohomology (Fn dF Through dF_map dF_natural)

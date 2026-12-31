@@ -187,7 +187,6 @@ theorem eq_one_of_stable_cyclic_subgroup_class (qc : AnalyticAlgebraDomainProper
   refine hom_pow_ne_zero_of_pow_ne_zero zm m2 n2 j0 (le nz.1).2 ?_
   simp [hb _ nz.1, fun i => weightZero_eq_zero_of_isProportionalOnHoms tt nz.1 H (he i).1 (R O fun u hu => (le hu).1) (hom_pow_ne_zero_of_pow_ne_zero wl.1 m1 n1 j0 (le nz.1).1)]
 end
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

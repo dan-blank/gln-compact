@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.PotentialDiagonalizability.Unbroken.CyclotomicPower
 import ArtinConjecture.AllFieldsProofs.PotentialDiagonalizability.CrystallineComparison.ComparisonMap
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open scoped TensorProduct Matrix Classical
 noncomputable section
 namespace ArtinAllFieldsProofs.InvariantBasisComparison

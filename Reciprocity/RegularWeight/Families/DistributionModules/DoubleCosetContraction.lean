@@ -1,6 +1,5 @@
 import Reciprocity.RegularWeight.Families.DistributionModules.KernelDefs
 import Reciprocity.RegularWeight.Families.DistributionModules.AdicSums
-section
 
 namespace PhiModuleTheory.D
 open ChangeOfWeight.TateRestrictedSeries
@@ -31,8 +30,6 @@ theorem cosK : DoubleCosetContraction₂ := by
   exact Ideal.pow_le_pow_right (by omega) h3
 
 end PhiModuleTheory.D
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -125,8 +122,6 @@ end
 end AdicSumDivision
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -185,8 +180,6 @@ theorem ar [IsNoetherianRing A] [Module.Finite A B] (ϖ : A) (𝔪 : Ideal A) (a
 end ArtinReesFiniteQuotient
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -257,8 +250,6 @@ theorem FilteredModuleShortExact.shortExact_inc_prj_of_stable (M : ProfiniteCoef
 end
 end PhiModuleTheory.D
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D
@@ -358,8 +349,6 @@ theorem psi_fin {t₀ : Δ} (hD : DcH 𝔇 t t₀) :
 end DoubleCosetContraction
 end PhiModuleTheory.D
 end
-end
-section
 
 namespace PhiModuleTheory.D
 open ChangeOfWeight ChangeOfWeight.TateRestrictedSeries
@@ -397,8 +386,6 @@ theorem finK : KernelFinitenessDatum := by
       exact (M.F i).zero_mem
 
 end PhiModuleTheory.D
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.NullFamilyRows
@@ -509,8 +496,6 @@ theorem rows_unique
 
 end PhiModuleTheory.D.NullFamilyRows
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.D.AdicPairingComposition
@@ -574,5 +559,4 @@ theorem pair_eq_zero_of_smul_mem_span [IsDomain B]
   exact (mul_eq_zero.mp h0).resolve_left hr
 
 end PhiModuleTheory.D.AdicPairingComposition
-end
 end

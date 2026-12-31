@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.Moduli.CoverBasic
 import AnabelianGeometry.TeichmullerForms.Moduli.Deformation
 import AnabelianGeometry.TeichmullerForms.Moduli.Hurwitz.Branch
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

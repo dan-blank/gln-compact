@@ -6,8 +6,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 abbrev Frm (G Gf ι : Type) : Type := G × Gf → Finset ι → ℂ
@@ -149,8 +147,6 @@ section
 open scoped Matrix Topology Classical
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspHeightOrbitBound
@@ -207,8 +203,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspCutoffLimit
@@ -300,8 +294,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspCutoffLimit
@@ -406,8 +398,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate
 open MeasureTheory Filter
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace CuspCutoffLimit
@@ -607,8 +597,6 @@ end
 section
 open scoped Matrix
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace FormTranslation
@@ -653,8 +641,6 @@ section
 open scoped Matrix Topology Classical ComplexConjugate ContDiff
 open MeasureTheory Filter Set
 open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace InvariantBumpFunction
@@ -829,8 +815,6 @@ section
 open Matrix Filter Topology MeasureTheory Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryBaseChange UnitaryBaseChange.EulerPoincareKernelHomotopy
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.StarPoincareLemma
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -954,8 +938,6 @@ section
 open Matrix Filter Topology MeasureTheory Set
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.IntertwinerWhittakerLemmas UnitaryBaseChange UnitaryBaseChange.EulerPoincareKernelHomotopy
 open scoped ContDiff Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.StarPoincareLemma
 variable {G A ι κ Gf : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [SimpleTraceFormula.LG G]
@@ -1068,8 +1050,6 @@ end
 end
 section
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham
 namespace LevelFixedVectors
@@ -1177,8 +1157,6 @@ end
 section
 open MeasureTheory Filter Topology
 open scoped Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocallySymmetricDeRham.DiscreteBruhatBound
 variable {𝔸 : Type} [CommGroup 𝔸] [TopologicalSpace 𝔸] [IsTopologicalGroup 𝔸] [LocallyCompactSpace 𝔸] [T2Space 𝔸]

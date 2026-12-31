@@ -1,6 +1,5 @@
 import AbelianVarieties.UniformBounds.LatticeMarkingStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace AbelianUniformBounds
 open Matrix Module

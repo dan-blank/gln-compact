@@ -1,12 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.OverTotalPresheaf
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Grassmannian.PluckerEmbedding
-section
 namespace FermatProofs.S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient
 
 open scoped TensorProduct
 open TensorProduct
 
-set_option autoImplicit false
 
 namespace GrassmannianChartSymmetricAlgebra
 
@@ -150,10 +148,8 @@ theorem solution
     exact ⟨h, homEquivPt_natural x φ (pt₁ A N) (pt₁ B ⟨_, h⟩) hφ⟩
 end S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -183,13 +179,11 @@ theorem Module.Grassmannian.exists_chart_equiv_algHom_symmetricAlgebra_quotient
               ∑ i, v i • (Module.Grassmannian.map φ N.1).toSubmodule.mkQ ((1 : B) ⊗ₜ[R] x i),
             pt B ⟨Module.Grassmannian.map φ N.1, h⟩ = φ.comp (pt A N)) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Grassmannian_exists_chart_equiv_algHom_symmetricAlgebra_quotient.solution
 end
-section
 namespace FermatProofs.S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away
 
 open scoped TensorProduct
 open TensorProduct
 
-set_option autoImplicit false
 
 namespace GrassmannianZariskiSheaf
 
@@ -493,10 +487,8 @@ theorem solution
     (Submonoid.powers r.1), h, hglued]
 end S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -513,13 +505,11 @@ theorem Module.Grassmannian.existsUnique_forall_map_toAlgHom_eq_of_isLocalizatio
     ∃! N₀ : Module.Grassmannian A (A ⊗[R] M) k,
       ∀ i, Module.Grassmannian.map (IsScalarTower.toAlgHom R A (B i)) N₀ = N i := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Grassmannian_existsUnique_forall_map_toAlgHom_eq_of_isLocalization_away.solution
 end
-section
 namespace FermatProofs.S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset
 
 open scoped TensorProduct
 open TensorProduct
 
-set_option autoImplicit false
 
 namespace GrassmannianOpenCondition
 
@@ -752,10 +742,8 @@ theorem solution
     bijective_iff R x N B φ (fun _ => rfl)]
 end S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -768,10 +756,8 @@ theorem Module.Grassmannian.exists_isOpen_forall_bijective_map_iff_range_comap_s
             ∑ i, v i • (Module.Grassmannian.map φ N).toSubmodule.mkQ ((1 : B) ⊗ₜ[R] x i)) ↔
           Set.range (PrimeSpectrum.comap φ.toRingHom) ⊆ U := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Grassmannian_exists_isOpen_forall_bijective_map_iff_range_comap_subset.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory AlgebraicGeometry Opposite CategoryTheory.Limits"
 
@@ -1372,10 +1358,8 @@ theorem solution
     fun A B _ _ _ _ φ s h => D.ev_natural hD A B φ s h⟩
 end S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry Opposite Limits
 
@@ -1408,10 +1392,8 @@ theorem AlgebraicGeometry.Scheme.exists_presheaf_over_equiv_isSheaf_overTotal_of
             Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R B))) ⟶
               Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R A)))).op (ev A s) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory AlgebraicGeometry Opposite CategoryTheory.Limits"
 
@@ -1880,10 +1862,8 @@ theorem solution
     ⟨F, Fmap, Fmap_id, Fmap_comp, G, ev, hG, hev, P, isOpen, chart, chart_natural, cover⟩
 end S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry Opposite Limits
 
@@ -1925,10 +1905,8 @@ theorem AlgebraicGeometry.Scheme.exists_isOpenImmersion_presheaf_overTotal_of_is
         ⟨Spec.map (CommRingCat.ofHom (algebraMap R (S i))),
           ev (S i) ((chart i (S i)).symm (AlgHom.id R (S i))).1⟩ := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_isOpenImmersion_presheaf_overTotal_of_isOpen_of_chart.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory AlgebraicGeometry Opposite CategoryTheory.Limits"
 
@@ -2122,11 +2100,9 @@ theorem solution
     rw [ptEquiv_natural G e F ev Fmap hev A (chart i A s) (u i).1, hju]
 end S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover
 end FermatProofs
-end
 section
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -2170,11 +2146,9 @@ theorem AlgebraicGeometry.Scheme.exists_represents_of_zariskiSheaf_of_openAffine
       (∀ (i : ι) (A : Type) [CommRing A] [Algebra R A] (s : {s : F A // P i A s}),
           (pt A s.1).1 = Spec.map (CommRingCat.ofHom (chart i A s).toRingHom) ≫ j i) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.solution
 end
-section
 namespace FermatProofs.S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 open CategoryTheory AlgebraicGeometry
@@ -2284,11 +2258,9 @@ theorem solution
       exact ⟨(Spec.map (CommRingCat.ofHom (chart x A ⟨N, hN⟩).toRingHom)) y, rfl⟩
 end S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover
 end FermatProofs
-end
 section
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 open CategoryTheory AlgebraicGeometry
@@ -2309,11 +2281,9 @@ theorem Module.Grassmannian.exists_scheme_represents_and_isAffineOpen_chart_cove
             Function.Bijective fun v : Fin k → A =>
               ∑ i, v i • N.toSubmodule.mkQ ((1 : A) ⊗ₜ[R] x i)) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.solution
 end
-section
 namespace FermatProofs.S_Module_Grassmannian_exists_scheme_represents_and_isClosedImmersion_toProjSpace
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 open CategoryTheory AlgebraicGeometry
@@ -2337,11 +2307,9 @@ theorem solution
     Module.Grassmannian.exists_isClosedImmersion_toProjSpace_of_represents R M k Gr p pt hnat V hV hVaff open_chart_condition⟩
 end S_Module_Grassmannian_exists_scheme_represents_and_isClosedImmersion_toProjSpace
 end FermatProofs
-end
 section
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 open CategoryTheory AlgebraicGeometry

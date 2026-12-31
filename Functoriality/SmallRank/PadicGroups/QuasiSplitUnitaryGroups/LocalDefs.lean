@@ -4,7 +4,6 @@ import Functoriality.SmallRank.Statements.SymplecticTransfer.ThetaEisensteinHypo
 import Functoriality.SmallRank.PadicGroups.JacquetModules.ParabolicSubgroups
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryLift
 open AdelicSymplecticBasics (Pl Fv toV)
@@ -145,8 +144,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryLift.UnitaryMatrixIdentities
 open AdelicSymplecticBasics (Pl Fv toV)

@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.EveryField.LiftObstruction.KernelGroup
 import ArtinConjecture.AllFieldsProofs.EveryField.LiftObstruction.LocallyConstant
 import ArtinConjecture.AllFieldsProofs.EveryField.LiftObstruction.GlobalHypotheses
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.GaloisApproximation
 open ArtinSoluble ArtinSoluble.L Gal ArtinAllFields.EF.EveryFieldAutomorphy

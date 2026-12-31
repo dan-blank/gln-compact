@@ -214,7 +214,6 @@ theorem ioRho_holds : CrystallineInducedRep := InducedRepMonodromyAssembly.cryst
 end DeRhamReciprocity.N
 end
 end
-section
 
 noncomputable section
 namespace DeRhamReciprocity.N
@@ -227,5 +226,4 @@ theorem oneFillerPreparation_holds : OneFillerPreparation :=
 end InducedPairPreparation
 end DeRhamReciprocity.N
 
-end
 end

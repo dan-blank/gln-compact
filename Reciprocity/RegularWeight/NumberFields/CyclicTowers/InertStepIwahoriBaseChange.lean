@@ -311,7 +311,6 @@ theorem iwahoriUnramifiedTower_of (hFl : PolarisedDeformation.K.Fl) : IwahoriUnr
 end DeRhamReciprocity.F.IwahoriBaseChangeGram
 end
 end
-section
 
 namespace DeRhamReciprocity.F.IwahoriBaseChangeGram
 
@@ -321,7 +320,6 @@ theorem iwahoriUnipotentBigImage_holds (hAt : AutomorphyLifting.E.At) (hUp : Pol
 
 end DeRhamReciprocity.F.IwahoriBaseChangeGram
 
-end
 section
 
 open scoped Matrix NNReal
@@ -797,7 +795,6 @@ theorem core (hS : AutomorphicTensorProduct.UnitaryCuspSmallCentres) (hG : BaseC
 end DeRhamReciprocity.F.IwahoriDiamondInterpolation.SplitPlaceInertiaDiamond
 end
 end
-section
 
 namespace DeRhamReciprocity.F.IwahoriDiamondInterpolation
 
@@ -806,8 +803,6 @@ theorem inertiaDiamondOfGlobalisation_holds : InertiaDiamondOfGlobalisation := f
 theorem inertiaDiamondAtConjugatePrime_holds : AutomorphicTensorProduct.UnitaryCuspSmallCentres → BaseChangeAndInduction.Glob → InertiaDiamondAtConjugatePrime := fun hS hG => InertiaDiamondElements.core (inertiaDiamondOfGlobalisation_holds hS hG)
 
 end DeRhamReciprocity.F.IwahoriDiamondInterpolation
-end
-section
 
 namespace DeRhamReciprocity.F.IwahoriLevelAssembly
 open AutomorphicTensorProduct.TensorProductFromCohomology
@@ -821,8 +816,6 @@ theorem iwahoriUnipotentBigImage_of (h : IwahoriDiamondInterpolation.RankTwoDiam
 
 end DeRhamReciprocity.F.IwahoriLevelAssembly
 
-end
-section
 
 namespace DeRhamReciprocity.F.IwahoriLevelFromLocal
 open AutomorphicTensorProduct.TensorProductFromCohomology
@@ -838,8 +831,6 @@ theorem iwahoriUnipotentBigImage_of_loc (h : IwahoriDiamondInterpolation.Inertia
 
 end DeRhamReciprocity.F.IwahoriLevelFromLocal
 
-end
-section
 
 namespace DeRhamReciprocity.F.IwahoriLevelConclusion
 open AutomorphicTensorProduct.TensorProductFromCohomology
@@ -848,4 +839,3 @@ theorem iwahoriUnipotentBigImage_holds : CurveTowerCMGalois.IwahoriUnipotentBigI
 
 end DeRhamReciprocity.F.IwahoriLevelConclusion
 
-end

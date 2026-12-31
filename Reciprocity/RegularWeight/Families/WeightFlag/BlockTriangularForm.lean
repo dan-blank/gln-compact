@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.Families.WeightFlag.PieceOrder
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.DominanceOrderJacobianMinor
@@ -162,8 +161,6 @@ end
 
 end PhiModuleTheory.O.DominanceOrderJacobianMinor
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -270,5 +267,4 @@ theorem flagDOf (hK : FormKerD) (hR : PartialFormKernelRepresents) (hV : VGauge)
         by rw [hX]; exact isPart_of_pieceData L s S A ϖ 𝔪 B β _⟩
 
 end PhiModuleTheory.O
-end
 end

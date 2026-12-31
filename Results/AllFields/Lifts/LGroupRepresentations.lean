@@ -4,7 +4,6 @@ import Results.Clauses.AutomorphicForms.Functoriality.UnitaryTrick
 import Results.Clauses.AutomorphicForms.Functoriality.CompactForm
 import Results.Clauses.AutomorphicForms.Functoriality.CentralWeights
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Matrix Topology

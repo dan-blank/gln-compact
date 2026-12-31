@@ -101,7 +101,6 @@ end mat
 end ArtinGaloisProofs.FiniteModelCoefficientChange.OperatorChainMatrices
 
 
-set_option autoImplicit false
 open CategoryTheory Matrix NumberField ArtinGalois.Fam
 open scoped Classical
 noncomputable section
@@ -184,7 +183,6 @@ end cd2
 end ArtinGaloisProofs.FiniteModelCoefficientChange.OperatorChainMatrices
 
 
-set_option autoImplicit false
 open CategoryTheory Matrix NumberField ArtinGalois.Fam
 open scoped Classical
 noncomputable section

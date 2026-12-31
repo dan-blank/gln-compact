@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Statement
 import ArtinConjecture.SolubleLayers.ZetaCocycles.AlgebraicCharacterExistence
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.DeterminantTwistingCharacter.Char1
 open PadicHodge

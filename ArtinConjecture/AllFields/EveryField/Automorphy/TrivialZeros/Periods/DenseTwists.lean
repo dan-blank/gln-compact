@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.Companions.RigidExponentials
 import ArtinConjecture.AllFields.EveryField.Companions.LocalTorus
 import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.Criterion
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical Matrix PowerSeries TensorProduct ArtinSoluble.L.Blk.Sen ArtinSoluble.L.Blk.GalAux
 namespace ArtinAllFields.EF.LocalAtP.TrivialZeros₂.FarTwistPeriods
 open ArtinSoluble ArtinSoluble.L Filter Topology An.Runge

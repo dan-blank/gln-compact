@@ -3,7 +3,6 @@ import AnabelianGeometry.ReciprocityLaw.Prym.OrbitJoin
 import AnabelianGeometry.ReciprocityLaw.Prym.OrbitTame
 import AnabelianGeometry.ReciprocityLaw.Prym.OrbitTwist
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Prym
 

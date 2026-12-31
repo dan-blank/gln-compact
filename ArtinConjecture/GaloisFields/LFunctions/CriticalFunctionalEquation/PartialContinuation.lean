@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.CriticalFunctionalEquation.Contragredient
 import ArtinConjecture.GaloisFields.LFunctions.CriticalFunctionalEquation.AbsoluteValueWeight
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 open NumberField Complex Filter Polynomial ArtinSoluble ArtinSoluble.Z ArtinGalois ArtinGalois.Z ArtinGalois.ZZ
 open scoped Classical DirectSum

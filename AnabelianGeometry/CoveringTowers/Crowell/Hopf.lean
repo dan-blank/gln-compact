@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Crowell.Fibre
 import AnabelianGeometry.CoveringTowers.Crowell.Scalar
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Crowell
 

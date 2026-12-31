@@ -1,7 +1,6 @@
 import AnabelianGeometry.CoveringTowers.Lifts.Universal
 import AnabelianGeometry.CoveringTowers.Surface.Alexander
 
-set_option autoImplicit false
 
 noncomputable section
 

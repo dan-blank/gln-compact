@@ -2,8 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.GenericTransfer.BorelFunctionals
 import Functoriality.SmallRank.PadicGroups.SymplecticLocalCoefficients.WhittakerFunctional
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCoefficients.SymplecticLocalCoefficients
 attribute [-simp] Sum.forall
@@ -46,8 +44,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCoefficients.SymplecticLocalCoefficients
 attribute [-simp] Sum.forall
@@ -72,8 +68,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCoefficients.SymplecticLocalCoefficients
 attribute [-simp] Sum.forall
@@ -89,8 +83,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalCoefficients.SymplecticLocalCoefficients
 attribute [-simp] Sum.forall

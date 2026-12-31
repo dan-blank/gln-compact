@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.LieTheory.KoszulComplexModel.CoordinateChangeDefs
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Matrix
 namespace ArtinAllFieldsLemmas.ExteriorPowerMultiplicative

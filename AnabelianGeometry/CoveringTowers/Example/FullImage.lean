@@ -2,7 +2,6 @@ import AnabelianGeometry.CoveringTowers.Example.Definitions
 import AnabelianGeometry.CoveringTowers.Example.Transvections
 import AnabelianGeometry.CoveringTowers.Example.Lifting
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Tower.Example
 

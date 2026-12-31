@@ -6,7 +6,6 @@ import Functoriality.SmallRank.LFunctions.TateThesis.HeckeCharacters
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
@@ -89,7 +88,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
@@ -138,7 +136,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Topology
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
@@ -188,7 +185,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Topology
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
@@ -313,7 +309,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Topology
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
@@ -418,7 +413,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Topology
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
@@ -485,7 +479,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Topology
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
@@ -557,7 +550,6 @@ end
 section
 open NumberField Filter Complex MeasureTheory
 open scoped Classical Topology
-set_option linter.unusedVariables false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace SolubleTowers.RankOneConverseTate
@@ -757,9 +749,7 @@ theorem tate_method_of_sums (hS : TotallyComplexSummability) (hF : FEn) (hI : Fo
 end SolubleTowers.RankOneConverseTate
 end
 end
-section
 namespace SolubleTowers.RankOneConverseTate
 theorem fEn (hE : Eul) (hI : FourierTransformRapidDecay) : FEn := feN hE hI
 theorem tM (hS : TotallyComplexSummability) (hF : FEn) (hI : FourierTransformRapidDecay) : TM := tate_method_of_sums hS hF hI
 end SolubleTowers.RankOneConverseTate
-end

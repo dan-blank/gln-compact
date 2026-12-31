@@ -2,8 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankInduction.NormalField.GenericPoint
 import ArtinConjecture.AllFieldsProofs.RankInduction.NormalField.Gauge
 import ArtinConjecture.AllFieldsProofs.RankInduction.NormalField.Descent
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 
 namespace ArtinAllFieldsProofs.DualNumberNormalField
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.RankInduction₂ ArtinSoluble ArtinSoluble.CA Gal Filter IsLocalRing

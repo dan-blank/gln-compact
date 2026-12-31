@@ -2,8 +2,6 @@ import ArtinConjecture.GaloisFields.PadicHodgeTheory.SlopesInExtensions.BlockMat
 import Functoriality.SmallRank.PadicHodgeTheory.HodgeTate.Eigenbasis
 set_option autoImplicit false
 set_option maxHeartbeats 800000
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 open scoped Matrix TensorProduct
 open PadicHodge Finset
 

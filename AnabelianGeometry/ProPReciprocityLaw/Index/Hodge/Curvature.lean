@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Index.Hodge.MeanValue
 import AnabelianGeometry.ProPReciprocityLaw.Index.Hodge.Trace
 import AnabelianGeometry.ProPReciprocityLaw.Index.Hodge.Variation
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Hodge

@@ -20,8 +20,6 @@ import ArtinConjecture.AllFieldsProofs.CrystallineLifting.LiftingRingQuotient.Qu
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.CharacterFamily.CrystallineData
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.BasePointPeriods.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedVariables false
 open scoped Matrix Classical
 noncomputable section
 namespace ArtinAllFieldsProofs.CrystallinePath

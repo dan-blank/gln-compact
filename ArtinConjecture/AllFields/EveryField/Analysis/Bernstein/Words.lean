@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Bernstein.IwahoriMatsumoto
 import ArtinConjecture.AllFields.EveryField.Analysis.Bernstein.Algebra
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.An.Bern
 open ArtinSoluble ArtinSoluble.L IwahoriModuleEnd Equiv
 variable {p N q : ℕ} [Fact p.Prime] {K : PField p} [FiniteDimensional ℚ_[p] K] {ϖ : Kˣ} {i j : Fin N}

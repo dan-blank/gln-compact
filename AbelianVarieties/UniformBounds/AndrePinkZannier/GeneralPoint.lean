@@ -1,7 +1,6 @@
 import AbelianVarieties.UniformBounds.AndrePinkZannier.SliceClosedSets
 import ZilberPink.SiegelEffective.UniformBounds.SingleFactorSupport
 
-set_option autoImplicit false
 
 open SiegelZilberPink SiegelEffective SiegelEffective.U AndrePinkZannierTheory AndrePinkZannierTheory.P.Ord in
 theorem AndrePinkZannierTheory.P.genericPointSpecialClosure_holds₂ (rs : AndrePinkZannierTheory.RealSpanCharacterisation) (lst : AndrePinkZannierTheory.LeastSpecialSubvariety) (emb : AndrePinkZannierTheory.BlockSumEmbedding) (f : SiegelEffective.SiegelBackgroundResults) : AndrePinkZannierTheory.GenericPointSpecialClosure := by

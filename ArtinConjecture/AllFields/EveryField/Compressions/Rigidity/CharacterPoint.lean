@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.RankOneLetters.
 import ArtinConjecture.AllFields.EveryField.MainConjecture.Propagation.Theta.RankOneNumber
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.BaseChange
 noncomputable section
-set_option linter.unusedSectionVars false
 open scoped Classical ArtinAllFields.EF.RankInduction₂.Fr
 namespace ArtinAllFields.EF.Rat.CompressionRigidity.ScalarExistence
 open CategoryTheory IsLocalRing Gal RankInduction₂ RankInduction₂.Purity₃ Filter ArtinSoluble.CA

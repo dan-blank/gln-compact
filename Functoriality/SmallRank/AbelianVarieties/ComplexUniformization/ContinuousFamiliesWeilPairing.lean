@@ -502,10 +502,8 @@ theorem weilPairingContinuity_holds : WeilPairingConstantInFamilies := by
 end UnitaryShimuraModels.ContinuousPointFamilies
 end
 end
-section
 namespace UnitaryShimuraModels.PeriodMap₃
 theorem continuousFamilyCalculus_holds : ContinuousFamilyCalculus := ContinuousPointFamilies.periodMap_continuousFamilyCalculus
 theorem torsion_continuity : TorsionFamilyRigidity := ContinuousPointFamilies.torsionContinuity_holds
 theorem weilPairing_continuity : WeilPairingConstantInFamilies := ContinuousPointFamilies.weilPairingContinuity_holds
 end UnitaryShimuraModels.PeriodMap₃
-end

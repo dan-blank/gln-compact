@@ -5,7 +5,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Motives.CurveMembersRosati
 import AnabelianGeometry.ProPReciprocityLaw.Motives.GlobalMembersHomology
 import AnabelianGeometry.ProPReciprocityLaw.Motives.Steps
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Motives

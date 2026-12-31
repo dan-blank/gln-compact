@@ -402,11 +402,9 @@ end GenericAtPLocalStep
 end FramedDeformation
 end
 end
-section
 
 theorem FramedDeformation.GenericAtPFamily.localIdealTangentBound_holds : FramedDeformation.GenericAtPFamily.LocalIdealTangentBound := FramedDeformation.GenericAtPLocalStep.localIdealTangentBound_of_det FramedDeformation.TangentBoundStatements₂.det_holds
 
-end
 section
 
 open scoped Matrix Classical Pointwise
@@ -1200,7 +1198,6 @@ end ConjugateLiftAssembly
 end FramedDeformation
 end
 end
-section
 
 namespace FramedDeformation
 
@@ -1208,7 +1205,6 @@ theorem BlockPropertyStatements.existsInterpolatingBlock_holds : BlockPropertySt
 
 end FramedDeformation
 
-end
 section
 
 open scoped Matrix Classical

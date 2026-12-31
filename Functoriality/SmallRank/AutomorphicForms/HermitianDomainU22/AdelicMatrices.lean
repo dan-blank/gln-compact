@@ -98,7 +98,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace UnitaryTwoTwoBorel
@@ -273,7 +272,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace UnitaryTwoTwoBorel
@@ -326,7 +324,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace UnitaryTwoTwoBorel
@@ -415,7 +412,6 @@ end
 end
 section
 open NumberField Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace UnitaryTwoTwoBorel
@@ -518,7 +514,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace UnitaryTwoTwoBorel
@@ -617,7 +612,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace UnitaryTwoTwoBorel
@@ -734,7 +728,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UniformisedCompactification
 namespace UnitaryTwoTwoBorel

@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.MiddleConvolution.Fibre
 import AnabelianGeometry.PadicSection.MiddleConvolution.LocalSystem
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.PadicSection
 open SectionsAndComplements.FunctionField₂ Convolution

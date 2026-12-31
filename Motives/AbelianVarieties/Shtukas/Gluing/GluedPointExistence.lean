@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.Shtukas.Gluing.Pairs
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ShtukaTheory.Gluing
 open Filter TensorProduct Theta MeasureTheory Finset

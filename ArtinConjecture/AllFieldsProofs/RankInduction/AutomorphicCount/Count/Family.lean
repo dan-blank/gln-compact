@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.Defs
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.CountingFamily.Main
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 namespace ArtinAllFieldsProofs.EligibleFormCount.Count
 
 theorem familyH_holds : FamilyH := by

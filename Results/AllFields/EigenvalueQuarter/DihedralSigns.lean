@@ -1,6 +1,5 @@
 import Results.AllFields.RankTwo.DihedralRepresentation
 
-set_option autoImplicit false
 
 open NumberField IsDedekindDomain Matrix
 open scoped Classical ComplexConjugate

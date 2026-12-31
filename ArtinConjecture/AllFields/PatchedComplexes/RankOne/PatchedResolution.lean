@@ -2,7 +2,6 @@ import ArtinConjecture.AllFields.PatchedComplexes.RankOne.ProjectiveResolutions
 import ArtinConjecture.AllFields.PatchedComplexes.Patching.Transfer
 import ArtinConjecture.AllFields.PatchedComplexes.Patching.FrameProduct
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Pat.RankOne₂
 open CategoryTheory ArtinAllFields.CyclicPatchedModules Module
 

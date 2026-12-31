@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.DescentComponent.NoetherianQuotient
 import ArtinConjecture.GaloisFields.Families.DescentComponent.PrimeAvoidance
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 set_option maxHeartbeats 800000
 open NumberField Filter Polynomial
 noncomputable section

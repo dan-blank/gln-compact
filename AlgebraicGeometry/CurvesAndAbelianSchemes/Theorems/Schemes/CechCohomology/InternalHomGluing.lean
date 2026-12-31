@@ -1,9 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.InternalHom
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasicoherentPresheaves.SeparatedOnBasicOpens
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_res_basicOpen_eq
 
-set_option autoImplicit false
 
 universe u v
 
@@ -129,10 +127,8 @@ theorem solution
   GlueAux.exists_forall_res_basicOpen_eq hF U h hcov x hx
 end S_AlgebraicGeometry_OModulePresheaf_exists_forall_res_basicOpen_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
@@ -146,10 +142,8 @@ theorem AlgebraicGeometry.OModulePresheaf.exists_forall_res_basicOpen_eq
       F.res ((V.basicOpen_mul (h j) (h k)).trans_le inf_le_right) (x k)) :
     ∃ y : F.obj U.1, ∀ j, F.res (V.basicOpen_le (h j)) y = x j := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_forall_res_basicOpen_eq.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique
 
-set_option autoImplicit false
 
 universe u
 
@@ -525,12 +519,10 @@ theorem solution
   HomGlueAux.main K hGq c
 end S_AlgebraicGeometry_OModulePresheaf_internalHom_d_zero_eq_zero_iff_existsUnique
 end FermatProofs
-end
 section
 attribute [-instance] AlgebraicGeometry.OModulePresheaf.instSubsingletonObjZero
 attribute [-simp] AlgebraicGeometry.OModulePresheaf.prod_obj AlgebraicGeometry.OModulePresheaf.restrOpen_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.injEq AlgebraicGeometry.OModulePresheaf.pushforward_obj AlgebraicGeometry.OModulePresheaf.im_obj AlgebraicGeometry.OModulePresheaf.pow_obj AlgebraicGeometry.OModulePresheaf.fstHom_app AlgebraicGeometry.OModulePresheaf.ker_obj AlgebraicGeometry.OModulePresheaf.coker_obj AlgebraicGeometry.OModulePresheaf.DevissageStep.mk.sizeOf_spec AlgebraicGeometry.Scheme.OrderedAffineCover.preimage_U AlgebraicGeometry.OModulePresheaf.sndHom_app
 
-set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 

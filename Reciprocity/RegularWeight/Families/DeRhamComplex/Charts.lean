@@ -3,7 +3,6 @@ import Reciprocity.RegularWeight.Families.DeRhamComplex.WeightedBounds
 import Reciprocity.RegularWeight.Families.Distributions.AdicSums
 import Reciprocity.RegularWeight.Families.Classicality.DoubleCosetTorsion
 import Reciprocity.RegularWeight.Families.DistributionModules.Filtration
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.OffsetWeightedBounds
@@ -71,8 +70,6 @@ end
 
 end PhiModuleTheory.O.OffsetWeightedBounds
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.OffsetWeightedBounds
@@ -127,8 +124,6 @@ end
 
 end PhiModuleTheory.O.OffsetWeightedBounds
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.OffsetWeightedBounds
@@ -195,8 +190,6 @@ end
 
 end PhiModuleTheory.O.OffsetWeightedBounds
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O.OffsetWeightedBounds
@@ -312,8 +305,6 @@ end
 
 end PhiModuleTheory.O.OffsetWeightedBounds
 end
-end
-section
 
 namespace PhiModuleTheory.O
 open ChangeOfWeight ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries PhiModuleTheory.D
@@ -333,8 +324,6 @@ theorem formKer : FormKer := by
     mul := fun δ δ' j l => OffsetWeightedBounds.formKernel_mul h k δ.2 δ'.2 j l }
 
 end PhiModuleTheory.O
-end
-section
 
 namespace PhiModuleTheory.O
 open ChangeOfWeight ChangeOfWeight.UnipotentCoordinates ChangeOfWeight.TateRestrictedSeries ChangeOfWeight.NullFamilyForms ChangeOfWeight.RestrictedSeriesDerivative PhiModuleTheory.D PhiModuleTheory.O.BasisFormRows
@@ -397,8 +386,6 @@ theorem torsT0 : TorsT0 := by
     exact homotopy_formula_succ _ _ _ isAffineOpen_coverInter hQ (ε (k + 1) x) hker j'
 
 end PhiModuleTheory.O
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -457,8 +444,6 @@ end
 end DeRhamCokernelTorsion
 end PhiModuleTheory.O
 end
-end
-section
 
 noncomputable section
 namespace PhiModuleTheory.O
@@ -547,5 +532,4 @@ end
 
 end DeRhamCokernelTorsion
 end PhiModuleTheory.O
-end
 end

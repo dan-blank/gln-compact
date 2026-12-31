@@ -2,8 +2,6 @@ import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.LiftedRadicals
 import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.UnipotentModulus
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise NNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace SymplecticTransfer.G4
 open AdelicSymplecticBasics G1

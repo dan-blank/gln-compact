@@ -6,8 +6,6 @@ open NumberField Filter
 open scoped Classical
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
-set_option linter.style.haveILetI false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinGaloisProofs.SphericalBaseChange
 open AutomorphicRepresentationsGL hiding WBC

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.HeckeAlgebras.PositiveMonoid.BlockDeterminantProduct
 import ArtinConjecture.GaloisFields.HeckeAlgebras.AuxiliaryOperators.LocalTerms
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain
 open scoped Classical

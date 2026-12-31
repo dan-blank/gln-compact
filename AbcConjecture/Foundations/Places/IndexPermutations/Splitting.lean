@@ -7,7 +7,6 @@ public import AbcConjecture.Foundations.Preliminaries.ProbabilityLemmas.Support
 noncomputable section
 namespace AbcFoundations.NamePerm
 open Supp
-set_option linter.unusedSectionVars false
 variable {N : Type} [Alphabet N] [DecidableEq N] {I I' : Finset N} {g : Equiv.Perm (Omega N)}
 
 abbrev OmegaOn (I : Finset N) : Type := (n : I) → Fin (Alphabet.size (n : N))

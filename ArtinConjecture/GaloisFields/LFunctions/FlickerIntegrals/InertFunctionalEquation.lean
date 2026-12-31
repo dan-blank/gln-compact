@@ -4,8 +4,6 @@ import ArtinConjecture.GaloisFields.LFunctions.FlickerIntegrals.InertObjects
 import ArtinConjecture.GaloisFields.LFunctions.FlickerIntegrals.SmallerGroupIntegrals
 open NumberField IsDedekindDomain Matrix Filter Topology Polynomial
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinGaloisProofs.a5_l5
 open SymplecticTransfer AdelicSymplecticBasics SymplecticTransfer.LB LocalHarmonicAnalysis LocalHarmonicAnalysis.WeilRepresentationPresentation LocalHarmonicAnalysis.Jac LocalHarmonicAnalysis.MirabolicRankinSelberg ArtinGalois.EllipticWhittakerLocal

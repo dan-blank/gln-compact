@@ -2,7 +2,6 @@ import AnabelianGeometry.TeichmullerForms.LGroup.Line
 import AnabelianGeometry.TeichmullerForms.LGroup.Curves.Semilinear
 import AnabelianGeometry.TeichmullerForms.LGroup.Curves.Embeddings
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup.Curves

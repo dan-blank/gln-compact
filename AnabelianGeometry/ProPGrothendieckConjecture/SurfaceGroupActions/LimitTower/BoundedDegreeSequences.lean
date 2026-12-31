@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.LimitTow
 import AnabelianGeometry.ProPGrothendieckConjecture.FunctionFieldTowers.TowerGaloisTheory
 import AnabelianGeometry.ProPGrothendieckConjecture.FunctionFieldTowers.ConstantExtension.Part01
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ProPGrothendieck.SurfaceActionLimitTower.C
 open Filter AbsoluteGrothendieck Classical

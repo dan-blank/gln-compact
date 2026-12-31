@@ -1,8 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.TwoFlagLocus.BaseChange
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1000000
 
 noncomputable section

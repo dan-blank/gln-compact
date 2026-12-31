@@ -4,7 +4,6 @@ import AnabelianGeometry.TeichmullerForms.Hecke.Interior
 import AnabelianGeometry.TeichmullerForms.Hecke.RamifiedTower
 import AnabelianGeometry.TeichmullerForms.Transfer.Charts
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke

@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.Automorphy.DomainFamilies
 import ArtinConjecture.AllFieldsProofs.EveryField.TriangularOffDiagonal.Defs
 import ArtinConjecture.AllFieldsProofs.EveryField.TriangularOffDiagonal.DiagonalInduction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TriangularFamilyFilling
 open ArtinSoluble ArtinSoluble.L ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF.EveryFieldAutomorphy

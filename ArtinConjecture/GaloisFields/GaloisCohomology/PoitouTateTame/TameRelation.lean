@@ -1,7 +1,5 @@
 import ArtinConjecture.GaloisFields.GaloisCohomology.PoitouTateTame.CoboundaryOrthogonality
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 set_option maxHeartbeats 400000
 noncomputable section
 open scoped Pointwise

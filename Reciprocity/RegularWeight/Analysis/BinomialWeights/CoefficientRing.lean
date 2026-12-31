@@ -8,7 +8,6 @@ import Reciprocity.RegularWeight.Statements.WeightChange.LocalFamily
 import Reciprocity.RegularWeight.Families.ClassicalModules.TorusKernelBound
 import Reciprocity.RegularWeight.Families.DistributionModules.IwahoriULDecomposition
 import Reciprocity.RegularWeight.Families.Classicality.ClassicalQuotient
-section
 
 noncomputable section
 namespace ChangeOfWeight.AlgebraicCharacterApproximation
@@ -37,8 +36,6 @@ theorem mem_max_pow_of_dvd {ϖ : O} (hϖ : ¬ IsUnit ϖ) (K : ℕ) (f : PowerSer
 end ChangeOfWeight.AlgebraicCharacterApproximation
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AlgebraicCharacterApproximation
@@ -134,8 +131,6 @@ theorem evF_sum_C_mul_pow {I : Ideal O} [IsAdicComplete I O] {f : MvPowerSeries 
 end ChangeOfWeight.AlgebraicCharacterApproximation
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AlgebraicCharacterApproximation
@@ -203,8 +198,6 @@ theorem ev_slice (p e c1 d : ℕ) (u : O) (hS : BinSetting p e ϖ u) (hϖ : ϖ �
 end ChangeOfWeight.AlgebraicCharacterApproximation
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AlgebraicCharacterApproximation
@@ -333,8 +326,6 @@ theorem mem_span_of_dvd (ϖ : O) (M : ℕ) (f : PowerSeries O) (h : ∀ n, ϖ ^ 
 end ChangeOfWeight.AlgebraicCharacterApproximation
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AlgebraicCharacterApproximation
@@ -416,8 +407,6 @@ theorem kSer_limSum (hw : ∀ i, 0 < w i) (p e c1 d : ℕ) (u : O) (hS : BinSett
 end ChangeOfWeight.AlgebraicCharacterApproximation
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.AlgebraicCharacterApproximation
@@ -478,8 +467,6 @@ theorem binWeight_val (p e c1 d : ℕ) (uB : O) (hS : BinSetting p e ϖ uB) (hϖ
 end ChangeOfWeight.AlgebraicCharacterApproximation
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -498,8 +485,6 @@ variable [IsLocalRing O] [IsHausdorff (IsLocalRing.maximalIdeal O) O] [IsAdicCom
 end ChangeOfWeight
 
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.BinomialWeightCongruence
@@ -596,8 +581,6 @@ theorem binWeight_isAnalytic (p e c1 d : ℕ) (uB : O) (hS : BinSetting p e ϖ u
 
 end ChangeOfWeight.BinomialWeightCongruence
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.BinomialWeightCongruence
@@ -644,8 +627,6 @@ theorem evSer_spec {ϖ : O} (hϖ : algebraMap O A ϖ ∈ maximalIdeal A) (hC : C
 
 end ChangeOfWeight.BinomialWeightCongruence
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.EmptyCoordinateFiniteness
@@ -704,8 +685,6 @@ def bU (lam : L.Emb → Fin L.m → ℤ) : Module.Basis Unit O (classicalSpace l
 
 end ChangeOfWeight.EmptyCoordinateFiniteness
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.EmptyCoordinateFiniteness
@@ -744,8 +723,6 @@ theorem clW_compl_univ_eq_twW (hL : LocalHypotheses₂ L s ϖ) (lam : L.Emb → 
 
 end ChangeOfWeight.EmptyCoordinateFiniteness
 end
-end
-section
 
 noncomputable section
 
@@ -801,8 +778,6 @@ theorem poincare_exists_succ_mul_eq_uniformizer_pow_mul {O : Type} [CommRing O] 
 
 end ChangeOfWeight.ClassicalEvaluationDivisibility
 end
-end
-section
 
 noncomputable section
 
@@ -862,8 +837,6 @@ theorem isUniformizerNormalization_of {O : Type} [CommRing O] {ϖ : O} {A : Type
 
 end ChangeOfWeight.ClassicalEvaluationDivisibility
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight
@@ -930,8 +903,6 @@ theorem stdFullHolds (h1 : PhiModuleTheory.O.ClEnd) (h2 : ChangeOfWeight.T.ClCmp
 
 end ChangeOfWeight
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.BinomialWeightCongruence
@@ -1010,8 +981,6 @@ theorem containsUnitParts_gSub (δ : Fin r → L.Emb → Fin L.m → ℤ) (hcs :
 
 end ChangeOfWeight.BinomialWeightCongruence
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.BinomialWeightCongruence
@@ -1050,8 +1019,6 @@ theorem algChar_kapPow (ν : J → ℤ) (t : J → Oˣ) :
 
 end ChangeOfWeight.BinomialWeightCongruence
 end
-end
-section
 
 noncomputable section
 namespace ChangeOfWeight.BinomialWeightCongruence
@@ -1078,5 +1045,4 @@ theorem binWeight_mod_eq_kapPow (p e c1 d : ℕ) (uB : O) (hS : BinSetting p e �
   exact hsp
 
 end ChangeOfWeight.BinomialWeightCongruence
-end
 end

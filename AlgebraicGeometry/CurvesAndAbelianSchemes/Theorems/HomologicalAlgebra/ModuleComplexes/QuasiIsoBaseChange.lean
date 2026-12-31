@@ -1,8 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.ModuleComplexes.ExactnessBaseChange
-section
 namespace FermatProofs.S_Module_quasiIso_baseChange_of_quasiIso_of_flat
 
-set_option autoImplicit false
 
 universe u
 
@@ -284,10 +282,8 @@ theorem solution
     (fun j => (d j).baseChange A) (fun j => (φ j).baseChange A) hB0 hB
 end S_Module_quasiIso_baseChange_of_quasiIso_of_flat
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 universe u
 

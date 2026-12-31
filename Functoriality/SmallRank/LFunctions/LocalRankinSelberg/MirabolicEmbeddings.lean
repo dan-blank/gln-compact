@@ -5,8 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.Definitions.LocalLanglands
 import Functoriality.SmallRank.PadicGroups.GelfandKazhdan.SphericalWhittaker
 section
 open NumberField IsDedekindDomain Matrix Filter Topology
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.MirabolicRankinSelberg
 open SymplecticTransfer AdelicSymplecticBasics
@@ -188,8 +186,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.MirabolicRankinSelberg
 open SymplecticTransfer AdelicSymplecticBasics GelfandKazhdan
@@ -259,8 +255,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.MirabolicRankinSelberg
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation
@@ -460,8 +454,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology MeasureTheory
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.MirabolicRankinSelberg
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation GelfandKazhdan
@@ -594,8 +586,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Polynomial
 open scoped TensorProduct
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.MirabolicRankinSelberg
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB Jac
@@ -773,8 +763,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.MirabolicRankinSelberg
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB Jac
@@ -992,8 +980,6 @@ end
 end
 section
 open NumberField IsDedekindDomain Matrix Filter Topology Polynomial
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.MirabolicRankinSelberg
 open SymplecticTransfer AdelicSymplecticBasics WeilRepresentationPresentation SymplecticTransfer.LB Jac

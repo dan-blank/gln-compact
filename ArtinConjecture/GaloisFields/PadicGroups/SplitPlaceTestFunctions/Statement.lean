@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.Statements.UnramifiedFamilies.SatakeExpansio
 import ArtinConjecture.GaloisFields.Statements.UnramifiedFamilies.WhittakerFamily
 import ArtinConjecture.GaloisFields.Statements.CompactMeans.Basic
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField IsDedekindDomain Filter Topology Complex MeasureTheory Matrix
 open scoped Classical
 noncomputable section

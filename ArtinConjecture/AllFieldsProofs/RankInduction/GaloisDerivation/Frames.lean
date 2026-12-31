@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.RankInduction.SolutionDefs
 import ArtinConjecture.AllFieldsProofs.RankInduction.GaloisDerivation.FrameConjugation
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 namespace ArtinAllFieldsProofs.GaloisDeformationChart
 open ArtinSoluble ArtinSoluble.CA IsLocalRing ArtinAllFields ArtinAllFields.Gal ArtinAllFields.EF.RankInduction₂ TrivSqZeroExt

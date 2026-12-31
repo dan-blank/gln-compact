@@ -2,7 +2,6 @@ import Functoriality.SmallRank.TraceFormula.UnitaryLatticeDatum.HaarSplitting
 open scoped NumberField Matrix Topology Classical Matrix.Norms.Operator
 open NumberField MeasureTheory
 open UnitaryLift (OddFormMatrix)
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryBaseChange
 open LocalHarmonicAnalysis SimpleTraceFormula

@@ -20,7 +20,6 @@ open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open AutomorphyLiftingStatement (Ad)
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.JacquetLanglandsAuxiliary
 section
@@ -165,8 +164,6 @@ open AutomorphicComparison (Rp GLv)
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ IdeleGroup₃ ev abI adelicDet RP CP)
 open DefiniteUnitaryGroup (LocalAlgebraAt reducedNorm₂)
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas.ProductFormulaDeterminant
 variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsTotallyComplex E]
@@ -207,7 +204,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ IdeleGroup₃ ev abI adelicDet RP CP)
 open DefiniteUnitaryGroup (LocalAlgebraAt reducedNorm₂)
 open scoped DefiniteUnitaryGroup
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace SimpleTraceFormula.GlobalJacquetLanglandsLemmas
 open ProductFormulaDeterminant
@@ -259,12 +255,10 @@ open AutomorphicRepresentationsGL (GA finitePlaceEmbeddingGL Cusp abI adelicDet 
 open DefiniteUnitaryGroup (LocalAlgebraAt Spl)
 open scoped DefiniteUnitaryGroup
 open WeilDeligneTheory (Mat)
-set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1600000
 noncomputable section
 namespace SimpleTraceFormula
 open LocalHarmonicAnalysis SymplecticTransfer TensorTestFunction JacquetLanglandsIdentity LocalJacquetLanglandsExistence GlobalJacquetLanglandsLemmas
-set_option linter.unusedVariables false in
 theorem globalJacquetLanglandsTransfer_of_local : AutomorphicRepresentationsGL.StrongMultiplicityOne₃ → AdelicGroupProperties → SmoothedCuspFormsBounded₂ → CuspidalModelComparison → DivisionIdeleGroupProperties → DivisionAlgebraUnitsProperties → EllipticElementsEmbed → SupercuspidalCoefficients → MatchingFunctionsIntegralEq → FiniteMultiplicityAwayFromS → JacquetLanglandsComponentIdentity → LocalJacquetLanglandsTransfer → GlobalJacquetLanglandsTransfer := by
   intro smo soft smt brg sfb _ _ _ clozel_harris_taylor finb jacquetLanglands_component_identity jl n E _ _ _ B _ _ _ A S hn cen dim dv sp h2 μ' D' hμ' hD'
   have sf := soft E n
@@ -296,9 +290,7 @@ theorem globalJacquetLanglandsTransfer_of_local : AutomorphicRepresentationsGL.S
 end SimpleTraceFormula
 end
 end
-section
 namespace SimpleTraceFormula
 theorem globalJacquetLanglandsTransfer_of (h : BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne) (gl : BaseChangeAndInduction.Glob) : GlobalJacquetLanglandsTransfer := globalJacquetLanglandsTransfer_of_local (strongMultiplicityOne_of_isobaric₄ h gl) soft smoothedCuspFormsBounded₂_holds cuspidalModelComparison_holds divisionIdeleGroupProperties_holds div emb supercuspidalCoefficients_holds
   conjugation_charts_hold finiteMultiplicityAwayFromS_holds (jacquetLanglandsComponentIdentity_of_smo (strongMultiplicityOne_of_isobaric₄ h gl)) (localJacquetLanglandsTransfer_of h gl)
 end SimpleTraceFormula
-end

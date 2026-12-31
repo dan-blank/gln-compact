@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.SiegelEisenstein.Degenerate
 import Functoriality.SmallRank.AutomorphicForms.GL2BaseChangeTori.AdelicFramePairing
 import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.FundamentalDomain
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 open NumberField Module IsDedekindDomain
 open ArtinGalois.UGrp CyclicBaseChange.E.TorusFrameConstruction

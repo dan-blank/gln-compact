@@ -7,7 +7,6 @@ import Functoriality.SmallRank.NumberFields.CharactersWithLocalConditions.Inerti
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.UnramifiedQuotient
 section
 open EllipticTateModule
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FormalGroupBadReduction
 variable {l : ℕ} [Fact l.Prime] {A : Type} [AddCommGroup A] {e : ℕ → Fin 2 → A}
@@ -367,7 +366,6 @@ section
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
 open EllipticTateModule EllipticTateModule.WeierstrassFormalGroup
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FormalGroupBadReduction
 variable {k : Fld} [NumberField k] {W : WeierstrassCurve k} [W.IsElliptic] {P : Ideal Zb} {O : ValuationSubring Qb}
@@ -536,7 +534,6 @@ section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
 open EllipticTateModule
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FormalGroupBadReduction
 variable {k : Fld} [NumberField k] {P : Ideal Zb} {O : ValuationSubring Qb}
@@ -664,7 +661,6 @@ section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain
 open EllipticTateModule
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FormalGroupBadReduction
 variable {k : Fld} [NumberField k] {P : Ideal Zb} {O : ValuationSubring Qb}
@@ -820,7 +816,6 @@ section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Polynomial
 open EllipticTateModule
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FormalGroupBadReduction
 variable {k : Fld} [NumberField k] {W : WeierstrassCurve k} [W.IsElliptic] {P : Ideal Zb} {O : ValuationSubring Qb}
@@ -951,7 +946,6 @@ section
 open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Polynomial
 open EllipticTateModule
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TotallyRealModularity.FormalGroupBadReduction
 variable {k : Fld} [NumberField k] {W : WeierstrassCurve k} [W.IsElliptic] {P : Ideal Zb} {O : ValuationSubring Qb}

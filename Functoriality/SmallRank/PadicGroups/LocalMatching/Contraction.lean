@@ -3,7 +3,6 @@ import Functoriality.SmallRank.PadicGroups.LocalMatching.Reduction
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -61,7 +60,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -193,7 +191,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -261,7 +258,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -352,7 +348,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {R : Type} [CommRing R] {ν : ι → ℤ}
@@ -444,7 +439,6 @@ end
 section
 open Matrix Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -492,7 +486,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -514,7 +507,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {R : Type} [CommRing R] {ν : ι → ℤ}
@@ -578,7 +570,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -607,7 +598,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -644,7 +634,6 @@ end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -696,7 +685,6 @@ theorem Setup.s_unit : star (twistedNorm₂ t) * twistedNorm₂ t = 1 := by
 end UnitaryBaseChange.LocalDoubleCosetMatching
 end
 end
-section
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer AdelicSymplecticBasics
@@ -706,11 +694,9 @@ def LocalMatchingReduction : Prop := ∀ (F : Type) [Field F] [NumberField F] (v
   T1 (zeroWeightInvolution s hν) (Fv F v) (unif v).val j₀ → T1 s (Fv F v) (unif v).val 0 → MainC s J t
 end UnitaryBaseChange.LocalDoubleCosetMatching
 end
-end
 section
 open Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalDoubleCosetMatching
 open SymplecticTransfer SymplecticTransfer.LB LocalHarmonicAnalysis.Jac AdelicSymplecticBasics
@@ -729,7 +715,6 @@ end
 section
 open Matrix Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 open UnitaryBaseChange.LocalDoubleCosetMatching
@@ -797,7 +782,6 @@ section
 open Matrix Polynomial NumberField
 open scoped Classical
 open UnitaryLift (OddUnitaryIndex ixE)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.LocalMatchingReduction₂
 open UnitaryBaseChange.LocalDoubleCosetMatching SymplecticTransfer AdelicSymplecticBasics

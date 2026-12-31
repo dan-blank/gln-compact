@@ -77,7 +77,6 @@ theorem diag_below : γ.map (algebraMap R K) • Lat.diag O K (fun i => c i) ≤
 namespace Completes
 variable (h : Completes O ϖ)
 include h
-set_option linter.unusedSectionVars false
 
 theorem dense_pow (j : ℕ) (x : O) : ∃ y u, x = algebraMap R O y + algebraMap R O ϖ ^ j * u := by
   induction j with

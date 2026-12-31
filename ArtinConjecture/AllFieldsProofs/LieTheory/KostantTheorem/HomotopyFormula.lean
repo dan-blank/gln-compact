@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.LieTheory.KostantTheorem.HomotopyFormulaStatement
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinAllFieldsLemmas.KostantHomotopyFormula
 open ArtinAllFieldsProofs.P3_11 ArtinAllFieldsProofs.P3_11.KosA ArtinAllFieldsProofs.P3_11.KosM

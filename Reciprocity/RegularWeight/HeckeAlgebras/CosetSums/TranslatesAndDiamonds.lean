@@ -7,8 +7,6 @@ import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Data.Matrix.ColumnRowPartitioned
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -149,8 +147,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -239,8 +235,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -312,8 +306,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -449,8 +441,6 @@ end
 end
 section
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace WeightedShifting
@@ -527,8 +517,6 @@ end ProductHeckeMembership
 end WeightedShifting
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace WeightedShifting
 namespace IdealSupPowers
@@ -614,7 +602,6 @@ theorem key {R P : Type} [CommRing R] (h : R) (Z : Ideal R) (N : ℕ) (A₁ A₂
 
 end IdealSupPowers
 end WeightedShifting
-end
 end
 section
 open Polynomial
@@ -846,8 +833,6 @@ theorem key_fact {m : ℕ} (Y Z : Matrix (Fin m) (Fin m) A)
 end NewtonFactorialCoefficients
 end WeightedShifting
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 open Matrix
 namespace WeightedShifting
@@ -910,8 +895,6 @@ lemma span_gram (u : Fin m × Fin m → Matrix (Fin m) (Fin m) A) (X : Matrix (F
 end GramAdjugateSpan
 end WeightedShifting
 end
-end
-section
 namespace WeightedShifting
 namespace GramTraceIdentity
 variable {R : Type} [CommRing R] {m : ℕ}
@@ -940,12 +923,8 @@ theorem tr_ident (Y Z : (Fin m × Fin m) ⊕ Unit → Matrix (Fin m) (Fin m) R) 
 
 end GramTraceIdentity
 end WeightedShifting
-end
 section
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
-set_option linter.deprecated false
 noncomputable section
 namespace WeightedShifting
 namespace ReproducingFormulaEvaluation

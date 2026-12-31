@@ -6,7 +6,6 @@ open NumberField Module Real Matrix IsDedekindDomain
 open Fintype (card)
 variable {F κ Λ : Type} [Field F] [NumberField F] [Fintype κ] [DecidableEq κ] [Fintype Λ] {Z Z' : Submodule F (κ → F)} {P P' : Matrix κ κ (𝓞 F)}
   (𝔭 : HeightOneSpectrum (𝓞 F)) (n : ℕ)
-set_option linter.unusedSectionVars false
 
 variable (Z) in
 def ints : Submodule (𝓞 F) (κ → 𝓞 F) := (Z.restrictScalars (𝓞 F)).comap ((Algebra.linearMap _ F).compLeft κ)

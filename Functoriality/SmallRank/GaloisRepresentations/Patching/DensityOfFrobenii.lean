@@ -359,7 +359,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems Polynomial
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 localToFiniteAdelicGL2 productLevelSubgroup FormsOfLevel₃ Const Loc IsIsotypic₂)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting
@@ -457,7 +456,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems Polynomial
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 localToFiniteAdelicGL2 productLevelSubgroup FormsOfLevel₃ Const Loc IsIsotypic₂)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting
@@ -538,7 +536,6 @@ open scoped Matrix Classical NumberField Pointwise
 open IsDedekindDomain CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing TameTaylorWilesSystems Polynomial
 open QuaternionJacquetLanglands (Quat FiniteAdelicGL2 localToFiniteAdelicGL2 productLevelSubgroup FormsOfLevel₃ Const Loc IsIsotypic₂)
 open AutomorphicRepresentationsGL (FiniteAdeles₄ Cusp)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace RankTwoModularityLifting

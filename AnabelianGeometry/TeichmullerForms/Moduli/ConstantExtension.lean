@@ -1,7 +1,6 @@
 import AnabelianGeometry.TeichmullerForms.Prym.ConstantExtension
 import AnabelianGeometry.TeichmullerForms.Rigidity.RiemannRoch
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.Moduli

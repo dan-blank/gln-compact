@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.Selmer.LiftingObstruction.Defs
 import ArtinConjecture.AllFieldsProofs.Selmer.LiftingObstruction.EndomorphismObstruction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TraceZeroAdjointModule
 open ArtinAllFields ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal IsLocalRing ArtinSoluble.DiscreteCohomology ArtinSoluble.Dual ArtinAllFieldsProofs.SquareZeroLiftDefects

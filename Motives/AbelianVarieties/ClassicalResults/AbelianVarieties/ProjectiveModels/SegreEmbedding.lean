@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.ClassicalResults.AbelianVarieties.ProjectiveModels.Defs
 import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.Cv

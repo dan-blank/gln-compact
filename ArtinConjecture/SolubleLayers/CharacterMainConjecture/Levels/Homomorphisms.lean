@@ -5,7 +5,6 @@ import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra
 noncomputable section
 namespace ArtinSoluble.C.Lev
 open Lines Module
-set_option linter.unusedSectionVars false
 
 variable {p : ℕ} [Fact p.Prime] {E : ImagQuad p} {K : LimitField p} {S T X : Set (Place p)} {v w : Place p}
   {R ι : Type} [NormedCommRing R] {q : Marked p} {Q : ι → Marked p}

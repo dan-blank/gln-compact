@@ -812,9 +812,7 @@ theorem iA : T.ParahoricIharaAvoidance := by
         (fun j => (minIn_iff D' _ _).2 (rank_J1' n hn τ ν hνr D' hJD' j)) hD.2.2.2
 end TameTaylorWilesSystems.TameRingJordanTypes
 end
-section
 
 theorem TameTaylorWilesSystems.T.tDim : TameTaylorWilesSystems.T.TameRingSpecialFibreDimension := TameTaylorWilesSystems.TameRingJordanTypes.tDim
 theorem TameTaylorWilesSystems.T.iA : TameTaylorWilesSystems.T.ParahoricIharaAvoidance := TameTaylorWilesSystems.TameRingJordanTypes.iA
 
-end

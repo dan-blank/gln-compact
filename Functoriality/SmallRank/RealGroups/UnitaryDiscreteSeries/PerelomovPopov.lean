@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.EnvelopingAlgebraCoproduct
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Hs
 variable {n : ℕ}
@@ -146,7 +145,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryWhittaker.Hs
 attribute [local instance 100] LieRing.ofAssociativeRing

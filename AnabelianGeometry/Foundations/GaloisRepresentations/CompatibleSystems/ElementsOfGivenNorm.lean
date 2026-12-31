@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.CompatibleSystems.GoodPrimes
 
-set_option linter.unusedVariables false
 
 noncomputable section
 

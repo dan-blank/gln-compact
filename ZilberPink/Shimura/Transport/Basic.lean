@@ -1,5 +1,4 @@
 import ZilberPink.Siegel.AxSchanuel.Statements.Part06
-set_option autoImplicit false
 noncomputable section
 namespace ShimuraZilberPink.As
 open Matrix Complex Filter Topology Metric SiegelZilberPink.AxSchanuelOnArc

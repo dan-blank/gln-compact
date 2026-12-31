@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Defs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Polynomial
 namespace ArtinAllFieldsProofs.CompleteSubmoduleRetraction

@@ -6,7 +6,6 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.Analysis.Complex.Polynomial.Basic
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 open Complex (I)
@@ -93,7 +92,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 open Complex (I)
@@ -125,7 +123,6 @@ end
 end
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 def IndLevV : Prop := ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K] (n : ℕ) (l : UnitaryConverseTheorem.Lev n) (ρ : ∀ i, AutomorphicRepresentationsGL.Cusp K (Fin (l.m i)))
@@ -150,7 +147,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 open Complex (I)
@@ -236,7 +232,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S.PerelomovPopovSeries
 def PerelomovPopovSequence₂ (L : Multiset ℂ) : ℕ → ℂ := Classical.choose (exists_generatingIdentity L)
@@ -306,7 +301,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S.PerelomovPopovSeries
 theorem β_gt {N j k : ℕ} (h : k < j) : β N j k = 0 := by
@@ -414,7 +408,6 @@ end
 end
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S.PerelomovPopovSeries
 theorem perm_of {N : ℕ} {x y : Fin N → ℂ} (h : univ.val.map x = univ.val.map y) :
@@ -495,7 +488,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S.PerelomovPopovSeries
 variable {N : ℕ}
@@ -585,7 +577,6 @@ end
 end
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S.PerelomovPopovSeries
 variable {N : ℕ}
@@ -662,7 +653,6 @@ end
 end
 section
 open Finset
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TwistedTraceFormula.S
 open Complex (I)
@@ -702,8 +692,6 @@ end
 end
 section
 open Finset PowerSeries
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace TwistedTraceFormula.S.TwistedGelfandTrace
 def GeometricPowerSeries₂ (σ : ℂ) : PowerSeries ℂ := rescale σ (mk 1)

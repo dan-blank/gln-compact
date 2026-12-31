@@ -9,7 +9,6 @@ section
 open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open NumberField Matrix
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace Ch
@@ -207,7 +206,6 @@ open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open NumberField IsDedekindDomain
 open HilbertGaloisRepresentation.A (CMQuaternionData)
 open AutomorphyLiftingStatement (Ad Pl conjPlace)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace Ch
@@ -340,7 +338,6 @@ open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open NumberField Matrix
 open HilbertGaloisRepresentation.A (CMQuaternionData)
 open AutomorphyLiftingStatement (Ad Pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace Ch
@@ -600,7 +597,6 @@ open scoped NumberField TensorProduct Matrix Classical ComplexOrder
 open NumberField Matrix DefiniteUnitaryGroup
 open HilbertGaloisRepresentation.A (CMQuaternionData)
 open AutomorphyLiftingStatement (Ad Pl)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace HilbertGaloisRepresentation
 namespace Ch
@@ -722,7 +718,6 @@ open QuaternionJacquetLanglands (FiniteAdelicGL2)
 open AutomorphicRepresentationsGL (FiniteAdeles₄)
 open UnitarySimilitudeShimura (RationalFiniteAdeles SplitE GLw KOs)
 open HilbertGaloisRepresentation.A (CMQuaternionData)
-set_option linter.unusedSectionVars false
 noncomputable section
 open AutomorphicRepresentationsGL (RP reE)
 open scoped Topology

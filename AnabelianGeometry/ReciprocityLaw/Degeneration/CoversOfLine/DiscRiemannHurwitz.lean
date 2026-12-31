@@ -1,7 +1,6 @@
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.DiscriminantOrder
 import AnabelianGeometry.ReciprocityLaw.Degeneration.CoversOfLine.DiscCentres
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Degeneration.Line.Disc.IsCover
 open Pointwise IntermediateField MulAction

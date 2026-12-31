@@ -4,7 +4,6 @@ import Functoriality.SmallRank.LFunctions.TateThesis.HeckeCharacters
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction
@@ -62,7 +61,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction
@@ -117,7 +115,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction
@@ -164,7 +161,6 @@ end
 section
 open NumberField Filter Complex
 open scoped Classical
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace BaseChangeAndInduction.QuadraticCharacterInduction

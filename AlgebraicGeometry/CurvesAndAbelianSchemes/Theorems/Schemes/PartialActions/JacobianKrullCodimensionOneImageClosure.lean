@@ -13,10 +13,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AlgebraicGroupStructure.JacobianReducedClosedSubgroup
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GroupSchemeQuotients.JacobianSaturatedSliceRelation
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.PartialActions.JacobianMaximalActionAssociative
-section
 namespace FermatProofs.S_AlgebraicGeometry_isIntegrallyClosed_sections_of_smooth_of_forall_isIntegrallyClosed_sections
 
-set_option autoImplicit false
 
 universe u
 
@@ -51,11 +49,8 @@ theorem _root_.AlgebraicGeometry.isIntegrallyClosed_sections_of_smooth_of_forall
 
 end S_AlgebraicGeometry_isIntegrallyClosed_sections_of_smooth_of_forall_isIntegrallyClosed_sections
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_partialAction_compatible_maximal_of_isProper
 
-set_option autoImplicit false
 
 universe u
 
@@ -440,11 +435,8 @@ p2m_reactivate "FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_par
 
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_partialAction_compatible_maximal_of_isProper
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_trdeg_residueField_le_trdeg
 
-set_option autoImplicit false
 
 open Cardinal
 
@@ -589,11 +581,8 @@ theorem _root_.ValuationSubring.trdeg_residueField_le_trdeg
   ValuationSubring.ResidueTrdeg.main K A hcompat
 end S_ValuationSubring_trdeg_residueField_le_trdeg
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_le_trdeg_residueField_comap_of_le_trdeg_residueField
 
-set_option autoImplicit false
 
 universe u
 
@@ -694,11 +683,8 @@ theorem _root_.ValuationSubring.le_trdeg_residueField_comap_of_le_trdeg_residueF
   exact cardinal_pred_le_of_add_le _ _ _ nK nL hA h5 hKL
 end S_ValuationSubring_le_trdeg_residueField_comap_of_le_trdeg_residueField
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_exists_algebraicIndependent_residue_of_le_trdeg
 
-set_option autoImplicit false
 
 universe u v
 
@@ -734,11 +720,8 @@ theorem _root_.ValuationSubring.exists_algebraicIndependent_residue_of_le_trdeg
   exact hind
 end S_ValuationSubring_exists_algebraicIndependent_residue_of_le_trdeg
 end FermatProofs
-end
-section
 namespace FermatProofs.S_ValuationSubring_eq_zero_of_valuation_eval2_lt_one
 
-set_option autoImplicit false
 
 universe u v
 
@@ -768,11 +751,8 @@ theorem _root_.ValuationSubring.eq_zero_of_valuation_eval2_lt_one
   exact hres
 end S_ValuationSubring_eq_zero_of_valuation_eval2_lt_one
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_valuationSubring_functionField_of_ringKrullDim_stalk_eq_one
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
@@ -1179,11 +1159,8 @@ theorem _root_.AlgebraicGeometry.exists_valuationSubring_functionField_of_ringKr
     simp only [e, asIso_inv, Scheme.Opens.fromSpecStalkOfMem, Category.assoc]
 end S_AlgebraicGeometry_exists_valuationSubring_functionField_of_ringKrullDim_stalk_eq_one
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_opens_comp_eq_base_eq_of_isLocalHom
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
@@ -1253,11 +1230,8 @@ theorem _root_.AlgebraicGeometry.exists_opens_comp_eq_base_eq_of_isLocalHom
     exact e2
 end S_AlgebraicGeometry_exists_opens_comp_eq_base_eq_of_isLocalHom
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_isIso_morphismRestrict_of_isOpenImmersion_of_range_eq
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
@@ -1280,13 +1254,10 @@ theorem _root_.AlgebraicGeometry.isIso_morphismRestrict_of_isOpenImmersion_of_ra
   infer_instance
 end S_AlgebraicGeometry_isIso_morphismRestrict_of_isOpenImmersion_of_range_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_exists_isProper_isIso_morphismRestrict_ringKrullDim_stalk_eq_one_of_ringKrullDim_stalk_eq_one
 attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
 attribute [-simp] AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
@@ -1327,11 +1298,8 @@ theorem _root_.AlgebraicGeometry.exists_isProper_isIso_morphismRestrict_ringKrul
   · rw [hα'z, hℓy']; exact hdim
 end S_AlgebraicGeometry_exists_isProper_isIso_morphismRestrict_ringKrullDim_stalk_eq_one_of_ringKrullDim_stalk_eq_one
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_PartialAction_hom_base_notMem_of_snd_notMem_of_isProper
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian FermatProofs.S_GoodReductionJacobian_PartialAction_hom_base_notMem_of_snd_notMem_of_isProper.GoodReductionJacobian"
 
@@ -1684,11 +1652,8 @@ theorem _root_.GoodReductionJacobian.PartialAction.hom_base_notMem_of_snd_notMem
   fun hmem => hz (snd_mem f L p D τ hτ ι hτι a hc z hmem)
 end S_GoodReductionJacobian_PartialAction_hom_base_notMem_of_snd_notMem_of_isProper
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_topologicalKrullDim_eq_of_iso_opens
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TopologicalSpace
 
@@ -1719,13 +1684,10 @@ theorem _root_.AlgebraicGeometry.topologicalKrullDim_eq_of_iso_opens
   exact ringKrullDim_eq_of_ringEquiv ε.commRingCatIsoToRingEquiv
 end S_AlgebraicGeometry_topologicalKrullDim_eq_of_iso_opens
 end FermatProofs
-end
-section
 namespace FermatProofs.S_GoodReductionJacobian_PartialAction_exists_closure_image_eq_closure_singleton_of_ringKrullDim_eq_one
 attribute [-instance] AlgebraicGeometry.ChowDatum.hι_closed AlgebraicGeometry.ChowDatumProj.hιN_closed AlgebraicGeometry.ChowDatumProj.hp_proper AlgebraicGeometry.ChowDatum.hp_isoU AlgebraicGeometry.ChowDatum.hp_proper AlgebraicGeometry.ProjSpace.algebraAway AlgebraicGeometry.ProjSpace.instIsProperProdOverπ AlgebraicGeometry.ChowDatumProj.hp_isoU AlgebraicGeometry.ProjSpace.isProper_π AlgebraicGeometry.ProjSpace.finiteType_mvPolynomial
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one GoodReductionJacobian.RelativeGroupLaw.nsmul_zero GoodReductionJacobian.RelativeGroupLaw.mem_torsionSubset GoodReductionJacobian.RelativeGroupLaw.nsmul_succ NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.ChowDatumProj.mk.sizeOf_spec AlgebraicGeometry.ChowDatum.mk.sizeOf_spec AlgebraicGeometry.ChowDatumProj.mk.injEq AlgebraicGeometry.ChowDatum.mk.injEq
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian TopologicalSpace
 
@@ -2033,4 +1995,3 @@ theorem _root_.GoodReductionJacobian.PartialAction.exists_closure_image_eq_closu
     hπw', hw'₁, hw''₁, hsweep⟩
 end S_GoodReductionJacobian_PartialAction_exists_closure_image_eq_closure_singleton_of_ringKrullDim_eq_one
 end FermatProofs
-end

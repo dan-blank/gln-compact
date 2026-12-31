@@ -1,6 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.EpsilonFactors.ProductWithConstant
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField MeasureTheory Complex
 open scoped Classical
 noncomputable section

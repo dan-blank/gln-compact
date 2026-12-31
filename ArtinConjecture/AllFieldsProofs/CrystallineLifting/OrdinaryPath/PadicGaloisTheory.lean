@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.DeformationComponents.WeightChoice.Statem
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.LocalGaloisRestriction.HodgeTateRestriction
 import ArtinConjecture.AllFieldsProofs.CrystallineLifting.LocalGaloisRestriction.FrobeniusElements
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.ResiduallyTrivialTowers
 open ArtinAllFields.EF ArtinAllFields.EF.EveryFieldAutomorphy ArtinSoluble ArtinSoluble.L ArtinAllFields.Gal

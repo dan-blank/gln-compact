@@ -1,8 +1,6 @@
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.BaseLevelHeckeMatrices
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.CongruenceReduction
 import Functoriality.SmallRank.PadicGroups.ParahoricTypes.PowerSumsTriangularMatrices
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField
@@ -243,9 +241,6 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField
@@ -487,9 +482,6 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -705,9 +697,6 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace AutomorphyLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -826,4 +815,3 @@ end
 end LR.HeckeModuleSystems
 end
 end AutomorphyLifting
-end

@@ -11,7 +11,6 @@ open UnitaryTraceFormula (A0 StandardMatrixAlgebra HermitianMatrixFrame Algebrai
 open UnitaryTraceFormula.SplitPlaceFrame (pG jG FixesSphericalVector)
 open UnitaryTraceFormula.UnitaryOrbitalIntegral (U1)
 open UnitaryBaseChange (IsIrreducibleSubrepresentation rationalUnitaryInclusion)
-set_option linter.unusedSectionVars false
 
 noncomputable section
 namespace AutomorphyLifting.E

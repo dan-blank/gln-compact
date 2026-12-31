@@ -8,7 +8,6 @@ import Functoriality.SmallRank.GaloisRepresentations.SerreFontaineMazur.TracesAn
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ResidualFunctionLifts
 variable {l : ℕ} [Fact l.Prime]
@@ -76,7 +75,6 @@ open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial IsLocalRing Filter
 open AutomorphicRepresentationsGL (Cusp)
 open ModularityOverCMFields.ComplexParameterHeckeResidue
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ResidualFunctionLifts
 variable {K : Type} [Field K] [NumberField K] [IsCMField K] {k : Fld} [NumberField k] [IsCMField k] {σ : k ≃+* K}
@@ -172,7 +170,6 @@ section
 open scoped Matrix Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Polynomial IsLocalRing Filter
 open TotallyRealModularity.Se TotallyRealModularity.FontaineLaffaille.w
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ResidualFunctionLifts
 variable {K : Type} [Field K] [NumberField K] {k : Fld} [NumberField k] {σ : k ≃+* K}
@@ -257,7 +254,6 @@ section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial Filter
 open AutomorphicRepresentationsGL (Cusp)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ModularityOverCMFields.ResidualFunctionLifts
 open TotallyRealModularity.Se

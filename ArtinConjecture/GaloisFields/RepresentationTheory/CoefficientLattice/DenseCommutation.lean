@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.RepresentationTheory.CoefficientLattice.ZariskiDensity
 import ArtinConjecture.GaloisFields.RepresentationTheory.CoefficientLattice.TensorSchur
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open NumberField Matrix MvPolynomial
 noncomputable section
 namespace ArtinGaloisProofs.LatticeSpanEmbeddingMatrix

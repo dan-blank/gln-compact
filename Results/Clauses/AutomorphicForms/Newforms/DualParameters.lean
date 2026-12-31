@@ -2,7 +2,6 @@ import Results.Clauses.AutomorphicForms.Newforms.UnitaryTrickEigenvalues
 import Results.Clauses.LFunctions.RankinSelberg.RiemannHypothesis
 import GaussianModel.RankTwo.CombinedTheorems
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex Matrix

@@ -6,7 +6,6 @@ import GaussianModel.MaassForms.Variety.Degree.Main
 namespace Maass.Varieties
 open GaussianFoundations GaussianFoundations.Galois Filter Topology Finset Real
 noncomputable section
-set_option linter.unusedSectionVars false
 
 variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] {ι : Type} [Fintype ι] {𝓕 : Varieties Ω ι}
   {X Y V C C' Q : ∀ n, Sys (Ω n)} {j : I → ℕ} {a b : ι → ℝ} {τ σ σ' : ℝ}

@@ -2,7 +2,6 @@ import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.HalvesCoor
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.PairValue
 import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.AdaptedLiftMap.Basic
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RankOneLaplace
@@ -17,7 +16,6 @@ variable {p N : ℕ} [Fact p.Prime] [Fact (7 ≤ p)] [NeZero N] {𝔈 : Curve p}
   {t : Bool} {C : CompleteFieldOverPadicComplex p} {R : Type} [CommRing R] [IsCNL R] [PComplete p R] {X S T : F.Lev} {j : CompletedUnramifiedIntegers p u.K →+* R}
 variable [Algebra (Z2 p) R] {M : Loc.Model 𝔈 u.K}
 
-section rigidAux
 def rOf (χ₁ : Chars 𝒯.G C) : u.K.fixingSubgroup →ₜ* Matrix Unit Unit C := Crys.CrystallineNaturality.tws (χ₁.comp 𝒯.π) 1
 
 def δOf (χ₁ : Chars 𝒯.G C) : u.Kˣ →ₜ* Cˣ := χ₁.comp (onUnits 𝒯.π)
@@ -154,7 +152,6 @@ theorem φ_bd [IsLocalHom (baseCoefficientHom j)] {ι : 𝕆 R →+* C} {Fr : Bl
     simpa [MonoidHom.mem_ker] using this
   simp [Crys.CrystallineNaturality.bd_apply, rOf, h1]
 
-end rigidAux
 
 theorem far_rigid {χ : F.G →* Rˣ} (h : Good X S (.ofChar χ)) {δ : 𝒯.G →* (𝕆 R)ˣ}
     (hδ : ∀ g, δ (𝒯.π g) = algebraMap R (𝕆 R) (χ (B.loc F.K u.emb g))) {k : ℤ}

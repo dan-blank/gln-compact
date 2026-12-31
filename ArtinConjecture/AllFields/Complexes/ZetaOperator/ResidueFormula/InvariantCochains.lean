@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.Coboundary
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.Zeta.ResidueFormula
 open ArtinSoluble.Z.K (cob cob_cons cob_mul cob_nil cob_zero cob_cob cob_map cob_sub cob_neg cob_sum)
 variable {G Y Y' R : Type} [CommRing R]

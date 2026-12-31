@@ -6,7 +6,6 @@ import Results.Clauses.LFunctions.Growth.SelbergClassMembership
 import Results.Clauses.AutomorphicForms.Transfer.Main
 import Results.Clauses.AutomorphicForms.Newforms.DeligneSerreComparison
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex

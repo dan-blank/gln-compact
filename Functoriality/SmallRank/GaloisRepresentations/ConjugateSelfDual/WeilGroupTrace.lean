@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.CharacterLPol
 section
 open NumberField IsDedekindDomain Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.FromSplitPrimes
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -108,7 +107,6 @@ end
 section
 open NumberField IsDedekindDomain Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.FromSplitPrimes
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -237,7 +235,6 @@ end
 section
 open NumberField IsDedekindDomain Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.FromSplitPrimes
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -343,7 +340,6 @@ end
 section
 open NumberField IsDedekindDomain Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.FromSplitPrimes
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL
@@ -466,7 +462,6 @@ end
 section
 open NumberField IsDedekindDomain Polynomial
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitarySimilitudeShimura.FromSplitPrimes
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory AutomorphicRepresentationsGL

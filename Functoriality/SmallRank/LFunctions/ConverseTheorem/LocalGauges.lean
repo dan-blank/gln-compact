@@ -9,8 +9,6 @@ import Functoriality.SmallRank.NumberFields.PlacesInExtensions.HeckeCharacterCom
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.LocalGauges
 open AutomorphicRepresentationsGL hiding WBC
@@ -143,8 +141,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.LocalGauges
 open AutomorphicRepresentationsGL hiding WBC
@@ -223,8 +219,6 @@ end
 section
 open NumberField Filter
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.LocalGauges
 open AutomorphicRepresentationsGL hiding WBC
@@ -335,8 +329,6 @@ end
 section
 open NumberField Filter Topology
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp
 namespace LocalGauges

@@ -1,7 +1,6 @@
 import Results.AllFields.LGroups.EulerAsaiFrobeniusPowers
 import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.AutomorphicInduction
 
-set_option autoImplicit false
 
 open MainClauses.ArithmeticGeometry.Dict.Induced in
 theorem MainClauses.ArithmeticGeometry.LGroupGaloisRepresentations.asaiFactors (L : LGroupGaloisRepresentationsTheorem) : AsaiFactors :=

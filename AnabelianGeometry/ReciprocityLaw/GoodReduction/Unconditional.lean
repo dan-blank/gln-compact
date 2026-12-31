@@ -1,7 +1,6 @@
 import AnabelianGeometry.SectionConjecture.Jacobians.Main
 import AnabelianGeometry.ReciprocityLaw.GoodReduction.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Reduction
 

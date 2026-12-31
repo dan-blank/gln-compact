@@ -4,7 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 section
 open Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open SymplecticTransfer (rt starGL starGLHom)
@@ -138,7 +137,6 @@ end
 section
 open NumberField Matrix Filter Topology
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open SymplecticTransfer (rt starGL starGLHom)
@@ -294,7 +292,6 @@ end
 end
 section
 open NumberField Matrix Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.Loc
 open SymplecticTransfer (rt starGL starGLHom)
@@ -381,7 +378,6 @@ end
 section
 open Matrix
 open scoped ComplexOrder
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open SymplecticTransfer (rt)
@@ -516,7 +512,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open SymplecticTransfer (rt)
@@ -641,7 +636,6 @@ end
 section
 open Matrix
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open SymplecticTransfer (rt)
@@ -816,7 +810,6 @@ end
 section
 open Matrix MeasureTheory
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open SymplecticTransfer (rt)
@@ -871,7 +864,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open AutomorphicRepresentationsGL.Loc
@@ -907,7 +899,6 @@ noncomputable section
 namespace AutomorphicRepresentationsGL.ArchimedeanBaseChange
 open BadulescuRenardClassification
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
 variable {V : Type} [AddCommGroup V] [Module ℂ V] {n : ℕ}
 def Rel (A : Matrix (Fin n) (Fin n) (Module.End ℂ V)) : Prop :=
   ∀ a b, Commute (diagonal (fun _ => A a b) - single b a 1) A
@@ -1015,8 +1006,6 @@ section
 open Matrix PowerSeries Finset
 open scoped ContDiff
 set_option backward.isDefEq.respectTransparency false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.ArchimedeanBaseChange
 open BadulescuRenardClassification Loc
@@ -1200,7 +1189,6 @@ end
 section
 open Matrix MeasureTheory Complex
 open scoped ContDiff
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open SymplecticTransfer (rt)
@@ -1295,7 +1283,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open SymplecticTransfer (rt)
@@ -1336,7 +1323,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open AutomorphicRepresentationsGL.Loc

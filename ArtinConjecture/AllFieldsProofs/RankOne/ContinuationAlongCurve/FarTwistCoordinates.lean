@@ -4,7 +4,6 @@ import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.HalvesCoor
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.RigidBlock
 import ArtinConjecture.AllFieldsProofs.RankOne.ContinuationAlongCurve.XiAtFarTwist
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical Matrix PowerSeries
 namespace ArtinAllFieldsProofs.RankOneLaplace

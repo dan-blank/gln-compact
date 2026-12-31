@@ -1,7 +1,6 @@
 import Mathlib.FieldTheory.IsAlgClosed.Classification
 import Mathlib.Algebra.MvPolynomial.Equiv
 
-set_option autoImplicit false
 
 noncomputable section
 namespace AbelianMotives.ClassicalResults₂.HalfTwist₂

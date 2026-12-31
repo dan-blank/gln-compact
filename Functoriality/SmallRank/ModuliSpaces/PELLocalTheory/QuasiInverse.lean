@@ -5,7 +5,6 @@ import Functoriality.SmallRank.ModuliSpaces.HeckeCorrespondences.FlatClosure
 import Functoriality.SmallRank.ModuliSpaces.HeckeCorrespondences.PositiveMultiplierIsogeny
 import Functoriality.SmallRank.ModuliSpaces.PELModuli.KottwitzConditionDescent
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NumberField
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace MiddleDegreeVanishing.HeckeCorrespondence
 open _root_.UnitaryShimuraModels _root_.UnitaryShimuraModels.AbS MiddleDegreeVanishing.SG

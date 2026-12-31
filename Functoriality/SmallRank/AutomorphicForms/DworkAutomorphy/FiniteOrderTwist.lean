@@ -13,7 +13,6 @@ open WeilDeligneTheory (ptV)
 noncomputable section
 namespace DworkFamily.FiniteOrderTwist
 open PolarisedDeformation
-set_option linter.unusedSectionVars false
 variable {l n : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 
 theorem localComponentClass_heckeChar (κ : Hecke K) (v : AutomorphicTensorProduct.Pl K) : AutomorphicTensorProduct.localComponentClass κ.cusp v = ch (lch κ v) := by
@@ -113,7 +112,6 @@ open WeilDeligneTheory (ptV)
 noncomputable section
 namespace DworkFamily.FiniteOrderTwist
 open PolarisedDeformation
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 variable {l n : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 
@@ -170,7 +168,6 @@ open AutomorphicRepresentationsGL (Cusp Hecke)
 noncomputable section
 namespace DworkFamily.FiniteOrderTwist
 open PolarisedDeformation
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 variable {l n : ℕ} [Fact l.Prime] {K : Fld} [NumberField K]
 

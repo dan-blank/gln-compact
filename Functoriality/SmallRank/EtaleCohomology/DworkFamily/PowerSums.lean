@@ -6,7 +6,6 @@ import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.CharacterSum
 import Functoriality.SmallRank.EtaleCohomology.DworkFamily.JacobiCount
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.ArtinReciprocity
 import Functoriality.SmallRank.AutomorphicForms.WeightCongruences.AbstractCongruence
-section
 
 namespace DworkFamily.G.PowerSumsDetermineMultiset
 
@@ -89,8 +88,6 @@ theorem card_of_power_sum_mul {K : Type} [Field K] [CharZero K] (A B : Multiset 
   exact ⟨Nat.dvd_one.1 (Dvd.intro _ hc), Nat.dvd_one.1 (Dvd.intro_left _ hc)⟩
 
 end DworkFamily.G.PowerSumsDetermineMultiset
-end
-section
 
 namespace DworkFamily.G
 
@@ -106,8 +103,6 @@ theorem exp_repaired : PowerSumsDetermineMultiset.PowerSumsDetermineNonzeroMulti
 
 end DworkFamily.G
 
-end
-section
 
 noncomputable section
 namespace DworkFamily.G.JacobiEigenspaceCharacter
@@ -210,7 +205,6 @@ lemma rank_one [CharZero K] {W : Type} [AddCommGroup W] [Module K W] [FiniteDime
 
 end Tr
 end DworkFamily.G.JacobiEigenspaceCharacter
-end
 end
 section
 
@@ -720,8 +714,6 @@ open scoped Classical TensorProduct
 
 noncomputable section
 namespace DworkFamily.G.JacobiEigenspaceCharacter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 variable {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {m M : ℕ} [NeZero m]
 
 instance finV (p : FermatCohomologyData l j m M) : Module.Finite ℚ_[l] p.V := p.fin
@@ -830,9 +822,6 @@ open scoped Classical TensorProduct
 
 noncomputable section
 namespace DworkFamily.G.JacobiEigenspaceCharacter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 variable {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {m M : ℕ} [NeZero m]
 
 lemma exists_P (l m : ℕ) (hl0 : 0 < l) (hm : 0 < m) : ∃ P : Ideal Zb, P.IsMaximal ∧ (l : Zb) ∉ P ∧ (m : Zb) ∉ P := by
@@ -1036,9 +1025,6 @@ open scoped Classical TensorProduct
 
 noncomputable section
 namespace DworkFamily.G.JacobiEigenspaceCharacter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 variable {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l} {m M : ℕ} [NeZero m]
 
 def bb (p : FermatCohomologyData l j m M) : LinearMap.BilinForm (Ql l) (BaseChangedCohomology p) := LinearMap.BilinForm.baseChange (Ql l) p.b
@@ -1192,9 +1178,6 @@ open scoped Classical TensorProduct
 
 noncomputable section
 namespace DworkFamily.G.JacobiEigenspaceCharacter
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
-set_option linter.style.haveILetI false
 variable {l : ℕ} [Fact l.Prime] {j : Qb →+* Ql l}
 
 lemma gen_c1 (θ : G → (Ol l)ˣ) (g : G) :

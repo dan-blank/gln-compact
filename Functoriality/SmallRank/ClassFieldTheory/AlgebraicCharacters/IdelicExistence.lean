@@ -5,7 +5,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.ReciprocityStatements
 section
 open scoped NumberField Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain NumberField Filter Topology WithZero WeilDeligneTheory.F WeilDeligneTheory.R
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.A
 variable {l : ℕ} [Fact l.Prime] {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L]
@@ -132,7 +131,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain NumberField Filter Topology WeilDeligneTheory.F WeilDeligneTheory.R
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.A
 variable {l : ℕ} [Fact l.Prime]
@@ -264,7 +262,6 @@ end
 section
 open scoped NumberField Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement IsDedekindDomain NumberField Filter Topology WeilDeligneTheory.F WeilDeligneTheory.R
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WeilDeligneTheory.A
 variable {l : ℕ} [Fact l.Prime] {K L : Fld} [NumberField K] [NumberField L] {le : K ≤ L} {σ : L ≃+* L}

@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.TraceFormula.SliceIntegrand.BlockDerivatives
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Matrix
 open scoped ContDiff
 noncomputable section

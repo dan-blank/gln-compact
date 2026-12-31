@@ -8,7 +8,6 @@ import AnabelianGeometry.TeichmullerForms.Prym.Monodromy
 import AnabelianGeometry.TeichmullerForms.Siegel.Continuity
 import AnabelianGeometry.TeichmullerForms.Siegel.Immersion
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.Forms.Hecke
 open Moduli

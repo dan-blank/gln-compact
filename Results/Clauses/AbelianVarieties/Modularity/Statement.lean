@@ -5,7 +5,6 @@ import Results.Clauses.LFunctions.DualFunctionalEquation.Statement
 import Reciprocity.AllWeights.GaloisRepresentations.IwahoriSemistable.Statement
 import Reciprocity.AllWeights.EtaleCohomology.WeightMonodromy.PlacesDefs
 
-set_option autoImplicit false
 
 noncomputable section
 

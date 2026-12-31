@@ -17,8 +17,6 @@ import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 section
 open scoped NumberField Classical
 open NumberField Filter
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace RegularReciprocity
 namespace TensorDualLaws

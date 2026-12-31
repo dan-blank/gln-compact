@@ -2,8 +2,6 @@ import Functoriality.Statements.Statements.LanglandsQuotients.IrreducibilityStat
 import Functoriality.Statements.AutomorphicForms.FiniteVectors.InvariantPairing
 open Matrix Finset
 open scoped Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace InducedModule.ArchimedeanSimplicity
 open SymplecticTransfer (rt)

@@ -6,8 +6,6 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.Statements
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.MirabolicAutomorphy
 open UnitaryConverseTheorem.Cp
@@ -123,8 +121,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.MirabolicAutomorphy
 open UnitaryConverseTheorem.Cp
@@ -229,8 +225,6 @@ end
 section
 open NumberField Filter MeasureTheory Complex Matrix
 open scoped Classical
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem.Cp.MirabolicAutomorphy
 open UnitaryConverseTheorem.Cp

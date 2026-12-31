@@ -1,7 +1,6 @@
 import Results.Clauses.AbelianVarieties.Statements.Statement
 import Results.Clauses.AbelianVarieties.AbstractNumberField.TateModuleTransport
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.ArithmeticGeometry.Field

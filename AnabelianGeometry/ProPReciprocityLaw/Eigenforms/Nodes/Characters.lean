@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Eigenforms.Nodes.Steps
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.Assembly.Part01
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Eigenforms.Nodes.Library

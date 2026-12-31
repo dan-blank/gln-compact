@@ -5,7 +5,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.GammaFactorGrowth
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.KernelNonvanishing
 import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.MinkowskiPairingBruhat
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace WhittakerFunctionals
 open SymplecticTransfer AdelicSymplecticBasics

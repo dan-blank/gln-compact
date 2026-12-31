@@ -2,7 +2,6 @@ import Functoriality.SmallRank.AutomorphicForms.CuspidalSpectrum.QuotientCompari
 open scoped Topology ENNReal
 open MeasureTheory Filter Set
 open AutomorphicRepresentationsGL (GA rationalToAdelicGL₄ scA aI G1 Γ1 tG pj res1 Cen Cusp adelicUnipotentRadical)
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryTraceFormula.ArchimedeanDiagonalIntegration
 open SymplecticTransfer hiding pj GA G1

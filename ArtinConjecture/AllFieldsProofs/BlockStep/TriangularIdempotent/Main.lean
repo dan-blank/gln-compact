@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.BlockStep.TriangularIdempotent.EvenIdempotent
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 open Matrix
 namespace ArtinAllFieldsProofs.IdempotentCompression
 

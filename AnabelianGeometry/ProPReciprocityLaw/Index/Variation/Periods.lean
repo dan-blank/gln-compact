@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPReciprocityLaw.Index.Variation.LevelGroup
 import AnabelianGeometry.ProPReciprocityLaw.Index.Variation.Surfaces
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Index.Continuation

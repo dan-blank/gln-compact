@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.RightTranslates.ArchimedeanPlace
 import ArtinConjecture.GaloisFields.AutomorphicForms.EigenfunctionModule.DerivativeEigenfunction
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open NumberField Filter Complex
 open scoped Classical
 noncomputable section

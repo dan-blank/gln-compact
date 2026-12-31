@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.Statements.TensorProductLifting.CongruenceSubgroupCharacter
-section
 
 namespace TensorProductLifting.W
 lemma mean {H V : Type} [Group H] [AddCommGroup V] [Module ℂ V] (ρ : Representation ℂ H V)
@@ -171,8 +170,6 @@ lemma Setup.twist_fin [ProperSpace k] (S : Setup p ψ β) {V : Type} [AddCommGro
   show (chi ψ β g.1)⁻¹ • π g.1 y = y
   rw [c, b _ fun i j => (hg i j).trans (min_le_left _ _)]; simp
 end TensorProductLifting.W
-end
-section
 
 namespace TensorProductLifting.W
 variable {k : Type} [NontriviallyNormedField k] [IsUltrametricDist k] {m : ℕ}
@@ -381,8 +378,6 @@ theorem Setup.inj [ProperSpace k] (S : Setup p ψ β) (hπ : Smooth π) (x : V)
       rw [Matrix.one_apply]; split_ifs <;> simp)
     simpa using this) xU fun h => fx _ h.2
 end TensorProductLifting.W
-end
-section
 
 namespace TensorProductLifting.W
 lemma common {A W : Type} [AddCommGroup W] [Module ℂ W] (o : A → Module.End ℂ W)
@@ -442,4 +437,3 @@ theorem w1Frob : FrobeniusReciprocityEmbedding := by
   · exact (Submodule.eq_bot_iff _).1 e y hy
   · exact (f0 (LinearMap.ext fun v => by simpa using (e.ge Submodule.mem_top : v ∈ U) 1)).elim
 end TensorProductLifting
-end

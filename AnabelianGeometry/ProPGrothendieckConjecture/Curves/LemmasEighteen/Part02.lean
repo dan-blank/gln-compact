@@ -99,7 +99,6 @@ theorem eigenprojection_apply_eigenvector (j m : ℕ) {x : Qb p} (h : τ x = ω 
       rw [div_eq_one_iff_eq (pow_ne_zero _ ω0), pow_eq_pow_mod m hω.1, pow_eq_pow_mod j hω.1] at a
       exact c (hω.pow_inj (Nat.mod_lt _ (by omega)) (Nat.mod_lt _ (by omega)) a)
 
-set_option maxSynthPendingDepth 3 in
 set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in

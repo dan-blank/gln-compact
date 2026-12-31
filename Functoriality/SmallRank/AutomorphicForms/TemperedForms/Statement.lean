@@ -2,7 +2,6 @@ import Functoriality.SmallRank.Assembly.SymplecticTransfer.IntegralSumExchange
 import Functoriality.SmallRank.Statements.SymplecticTransfer.ThetaEisensteinStatements
 import Functoriality.SmallRank.Statements.SymplecticTransfer.PrimitiveLocalStatements
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TemperedForms
 open AdelicSymplecticBasics SymplecticTransfer

@@ -4,8 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.PoincareSeries.MinkowskiPairingB
 import Functoriality.SmallRank.Heights.RationalPoints.BoundedHeightCount
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.D
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover E4 GlobalWeilRepresentation
@@ -162,7 +160,6 @@ end
 end
 section
 open MeasureTheory Filter Topology Metric
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace EisensteinContinuation.D
 section par
@@ -265,8 +262,6 @@ end
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Pointwise
 open scoped ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace EisensteinContinuation.D
 open SymplecticTransfer AdelicSymplecticBasics AdelicThetaCover E4 GlobalWeilRepresentation EisensteinContinuation.C

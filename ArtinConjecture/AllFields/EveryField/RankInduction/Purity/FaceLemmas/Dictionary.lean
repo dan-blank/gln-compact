@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EveryField.RankInduction.Purity.Versal
 import ArtinConjecture.AllFields.EveryField.RankInduction.Representability
 import ArtinConjecture.AllFields.EveryField.RankInduction.SmoothMaps
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.EF.RankInduction₂.Purity₃.FaceLemmas
 open ArtinSoluble ArtinSoluble.CA Gal IsLocalRing
 open Iwasawa (mapCoeff)

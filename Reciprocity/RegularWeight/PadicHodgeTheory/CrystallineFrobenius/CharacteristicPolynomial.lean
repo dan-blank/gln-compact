@@ -443,7 +443,6 @@ theorem semisimplificationKilling_of_subquotient (h1 : SubQ p) (h2 : Laws p) : E
 end EichlerShimuraIwahori.SemisimpleKilledReduction
 end
 end
-section
 namespace EichlerShimuraIwahori
 
 theorem ssT (p : ℕ) [Fact p.Prime] (h1 : EichlerShimuraIwahori.SubQ p) (h2 : Laws p) : EichlerShimuraIwahori.SemisimplificationKilling p := EichlerShimuraIwahori.SemisimpleKilledReduction.semisimplificationKilling_of_subquotient h1 h2
@@ -452,7 +451,6 @@ theorem cpT (p : ℕ) [Fact p.Prime] : EichlerShimuraIwahori.CharpolyOfKillingPr
 
 end EichlerShimuraIwahori
 
-end
 section
 open CategoryTheory Ideal PadicHodge PerfectRingCohomology
 noncomputable section

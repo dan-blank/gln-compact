@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.Temperedness.GlobalConverse
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory
 open scoped Classical ENNReal
 noncomputable section

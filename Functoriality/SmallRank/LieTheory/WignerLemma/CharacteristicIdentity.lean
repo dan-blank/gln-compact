@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.LieTheory.WignerLemma.Capelli
 import Functoriality.SmallRank.LieTheory.UnitaryCohomology.Statement
 open Polynomial Matrix
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.ChevalleyEilenbergAlgebra
 variable {σ : Type} [Fintype σ] [DecidableEq σ]

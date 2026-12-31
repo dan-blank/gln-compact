@@ -3,8 +3,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Patching.BaseLevelLifts
 import Functoriality.SmallRank.GaloisRepresentations.Patching.EigenvalueHypothesis
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.LocalisedEigenvalues
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.LocalisedConstituents
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -251,9 +249,6 @@ end
 end LR.BaseLevelHeckeModules
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -467,9 +462,6 @@ end
 end LR.BaseLevelHeckeModules
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Classical NumberField Pointwise
@@ -688,9 +680,6 @@ end
 end LR.BaseLevelHeckeModules
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -896,9 +885,6 @@ end
 end LR.BaseLevelHeckeModules.LocalisedConstituents
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -1124,9 +1110,6 @@ end
 end LR.BaseLevelHeckeModules.LocalisedConstituents
 end
 end RankTwoModularityLifting
-end
-section
-set_option linter.unusedSectionVars false
 namespace RankTwoModularityLifting
 section
 open scoped Matrix Classical NumberField TensorProduct
@@ -1346,4 +1329,3 @@ end
 end LR.BaseLevelHeckeModules
 end
 end RankTwoModularityLifting
-end

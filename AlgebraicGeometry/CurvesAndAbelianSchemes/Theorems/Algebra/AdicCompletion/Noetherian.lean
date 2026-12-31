@@ -1,10 +1,7 @@
 import ForMathlib.Compatibility.Declarations
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.CommutativeRings.PowerSeriesNoetherian
-section
 namespace FermatProofs.S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 
-set_option autoImplicit false
-set_option linter.unusedSectionVars false
 
 universe u
 
@@ -132,7 +129,6 @@ theorem solution {R : Type u} [CommRing R]
     (AdicCompletionNoetherian.Phi_surjective I f hf)
 end S_AdicCompletion_isNoetherianRing_of_isNoetherianRing
 end FermatProofs
-end
 section
 
 universe u

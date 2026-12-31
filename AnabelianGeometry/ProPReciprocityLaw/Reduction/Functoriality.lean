@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPReciprocityLaw.Reduction.Domination
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.ProP.Reduction
 open Matrix Family Rosati Fock

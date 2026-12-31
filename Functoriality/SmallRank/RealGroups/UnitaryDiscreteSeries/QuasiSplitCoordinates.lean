@@ -2,8 +2,6 @@ import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.InductionStep
 import Functoriality.SmallRank.RealGroups.UnitaryDiscreteSeries.Defs
 section
 open MeasureTheory Matrix Topology Filter
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryWhittaker.DualPairNonvanishing
 open SymplecticTransfer
@@ -180,8 +178,6 @@ end
 end
 section
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryWhittaker.DualPairNonvanishing
 open SymplecticTransfer
@@ -314,8 +310,6 @@ end
 section
 open Matrix
 open scoped Kronecker
-set_option linter.unusedSectionVars false
-set_option linter.unusedSimpArgs false
 noncomputable section
 namespace UnitaryWhittaker.DualPairNonvanishing
 open SymplecticTransfer

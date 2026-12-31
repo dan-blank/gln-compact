@@ -5,7 +5,6 @@ import Reciprocity.FontaineMazur.Comparison.Ramification.Examples
 import Results.Clauses.PadicHodgeTheory.PeriodRingComparison.Applications
 import Results.Clauses.GaloisRepresentations.ArtinFormalism.Main
 
-set_option autoImplicit false
 
 open NumberField Matrix Filter Topology PadicHodge IntermediateField
 

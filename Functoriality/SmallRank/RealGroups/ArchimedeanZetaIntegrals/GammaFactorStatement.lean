@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.RealComplexStatement
 open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Classical Matrix.Norms.Operator ComplexConjugate
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryWhittaker
 open AutomorphicRepresentationsGL RankinSelbergTheory ArchimedeanWhittakerTheory ArchimedeanWhittakerTheory.R

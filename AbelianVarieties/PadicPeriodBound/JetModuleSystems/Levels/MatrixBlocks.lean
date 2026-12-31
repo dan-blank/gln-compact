@@ -8,7 +8,6 @@ noncomputable section
 namespace JetModuleSystems.S.Kv
 open AbcFoundations HCone HeightLimitLattices PeriodBoundConeSystems Classical MvPolynomial Vl
 open MumfordTateTateForms.N (mx)
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 open PP ValLat HeightLimitLattices.Gr HeightLimitLattices.WF FiniteLengthSystem UltrafilterModuleSystem
 set_option backward.isDefEq.respectTransparency false

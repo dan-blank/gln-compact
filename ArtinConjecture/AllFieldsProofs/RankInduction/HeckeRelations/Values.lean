@@ -4,7 +4,6 @@ import ArtinConjecture.AllFields.EisensteinDivisor.Ladder.ProPGroup
 import ArtinConjecture.AllFieldsProofs.RankInduction.HeckeRelations.PowerSum
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 
 noncomputable section
 namespace ArtinAllFieldsProofs.PowerSumCharpoly

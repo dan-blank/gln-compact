@@ -7,7 +7,6 @@ open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section
 namespace ArtinGaloisProofs.ArtinFiniteLevels
-set_option linter.unusedSectionVars false
 open DworkFamily.St (Qb AbsGaloisRat Fld Gal Zb)
 open LocalCorrespondence (lf WD)
 

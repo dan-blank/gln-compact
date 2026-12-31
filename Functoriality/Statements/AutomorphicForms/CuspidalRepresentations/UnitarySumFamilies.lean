@@ -6,7 +6,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.GlobalInducedFamily
 import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.StrongLifting
 open NumberField IsDedekindDomain Matrix Complex Filter
 open scoped Classical
-set_option linter.unusedVariables false
 noncomputable section
 namespace AutomorphicRepComparison
 namespace IsModerateCuspFunction

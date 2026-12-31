@@ -3,10 +3,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmallExtension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.CechTrivialisation.TransitionCocycle
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModulePullback.ConjugateTrivialization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ModuleTensor.UnitAutomorphismSectionMultiplicative
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq.AlgebraicGeometry Opposite TopologicalSpace"
 
@@ -326,11 +324,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.CechTrivialisation.exists_refine
     Functor.mapIso_hom, pullbackCongr_hom_app_eq, FermatProofs.S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_isUnit_transition_and_transition_face_mul_eq.UnitAutSectionTransition.pullbackCongr_inv_app_eq]
 end S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_exists_refinement_transition_eq
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE
 
-set_option autoImplicit false
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE.AlgebraicGeometry Opposite TopologicalSpace"
 
@@ -559,11 +554,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.unitAutSection_comap_refinement_
     (τ'.comap g' w) (by rw [comap_eq_genRestrict τ' g' w, hτ'w]; rfl) (τ.comap g (lam w)) (comap_eq_genRestrict τ g (lam w))
 end S_AlgebraicGeometry_Scheme_Modules_unitAutSection_comap_refinement_eq_appLE
 end FermatProofs
-end
-section
 namespace FermatProofs.FibreReadingPullback
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
 p2m_open "AlgebraicGeometry.SmallExtension AlgebraicGeometry.Scheme.TwoAffineOpenCover"
@@ -643,12 +635,9 @@ theorem _root_.AlgebraicGeometry.SmallExtension.IsFibreReading.appLE_of_comp_eq
     rw [map_mul, hkcompat, hsq]
 end FibreReadingPullback
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_SmallExtension_exists_isPicDeformationCocycle_pullback_eq_unitPullback
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace
 p2m_open "AlgebraicGeometry.SmallExtension AlgebraicGeometry.Scheme.TwoAffineOpenCover"
@@ -946,4 +935,3 @@ theorem solution
       exact hneg
 end S_AlgebraicGeometry_SmallExtension_exists_isPicDeformationCocycle_pullback_eq_unitPullback
 end FermatProofs
-end

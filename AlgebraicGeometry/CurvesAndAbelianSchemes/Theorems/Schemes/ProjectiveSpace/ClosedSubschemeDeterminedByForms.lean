@@ -1,10 +1,8 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_forall_app_awayToSection_eq_zero_of_app_awayToSection_eq_zero
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -235,10 +233,8 @@ theorem solution
   main n ι i k F hF h m
 end S_AlgebraicGeometry_ProjSpace_exists_forall_app_awayToSection_eq_zero_of_app_awayToSection_eq_zero
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -264,10 +260,8 @@ theorem AlgebraicGeometry.ProjSpace.exists_forall_app_awayToSection_eq_zero_of_a
                 den := ⟨X j ^ (k + K), (MvPolynomial.mem_homogeneousSubmodule (k + K) _).mpr (MvPolynomial.isHomogeneous_X_pow j (k + K))⟩
                 den_mem := ⟨k + K, rfl⟩ })) = 0 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_forall_app_awayToSection_eq_zero_of_app_awayToSection_eq_zero.solution
 end
-section
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_exists_iso_comp_eq_of_isClosedImmersion_of_forall_app_awayToSection_eq_zero_iff
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -369,10 +363,8 @@ theorem solution
   exact ⟨asIso (IsClosedImmersion.lift ι' ι hker.symm.le), IsClosedImmersion.lift_fac _ _ _⟩
 end S_AlgebraicGeometry_ProjSpace_exists_iso_comp_eq_of_isClosedImmersion_of_forall_app_awayToSection_eq_zero_iff
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 attribute [local instance] MvPolynomial.gradedAlgebra
 

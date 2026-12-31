@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.TensorProductTheorem.PeterssonPositivity
 import ArtinConjecture.GaloisFields.AutomorphicForms.PeterssonPositivity.ArchimedeanWhittakerLinear
 set_option autoImplicit false
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 open NumberField MeasureTheory
 open scoped Classical ComplexConjugate ENNReal Pointwise
 noncomputable section

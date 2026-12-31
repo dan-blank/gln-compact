@@ -69,8 +69,6 @@ theorem sepNe (c Q : ℝ) (hc0 : 0 < c) (hc1 : c < 1) (hQ0 : 0 < Q) (hQ1 : Q < 1
 end NonPolarizableAndCovers.WeightGapRealEstimate
 end
 end
-section
-set_option linter.unusedVariables false
 noncomputable section
 namespace NonPolarizableAndCovers.WeightAverage
 
@@ -98,7 +96,6 @@ theorem avg {G X : Type} [Group G] [Fintype G] [DecidableEq X] (e : G → X) (T 
     _ = _ := by rw [Finset.sum_congr rfl fun g _ => h2 g, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
 
 end NonPolarizableAndCovers.WeightAverage
-end
 end
 section
 open Polynomial Filter Topology
@@ -626,8 +623,6 @@ end
 end
 section
 open scoped Matrix Classical
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.TraceCharpolyIso
 open DworkFamily.St RegularReciprocity RegularReciprocity.St

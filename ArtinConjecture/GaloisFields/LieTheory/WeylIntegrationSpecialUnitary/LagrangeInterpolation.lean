@@ -2,10 +2,6 @@ import Mathlib.LinearAlgebra.Lagrange
 import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Data.Complex.Basic
 set_option autoImplicit false
-set_option linter.unusedSimpArgs false
-set_option linter.unusedTactic false
-set_option linter.unreachableTactic false
-set_option linter.unnecessarySeqFocus false
 open Polynomial
 noncomputable section
 namespace ArtinGaloisProofs.SpecialUnitaryWeylMoments

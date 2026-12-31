@@ -7,7 +7,6 @@ public import AbcConjecture.Foundations.Tiling.NodeObjects.BoundedExtension
 open Finset Filter Topology
 noncomputable section
 namespace AbcFoundations.Tiling.NodeObjects
-set_option linter.unusedSectionVars false
 variable {B P Z W V Z' W' V' A M : Type} {X : V → Type} {X' : V' → Type}
 variable [Fintype B] [DecidableEq B] [Fintype Z] [Fintype W] [Fintype V] [DecidableEq V] [∀ v, Fintype (X v)]
   [Fintype Z'] [Fintype W'] [Fintype V'] [DecidableEq V'] [∀ v, Fintype (X' v)] {G : ℝ}

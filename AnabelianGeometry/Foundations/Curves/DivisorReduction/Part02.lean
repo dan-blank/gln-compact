@@ -32,7 +32,6 @@ theorem divisorReductionHom_single_of_good (hM : M2) (M : GaussModel b F) (Q : H
   rw [DivisorReductionHom, Finsupp.liftAddHom_apply_single, zmultiplesHom_apply, one_zsmul, PlaceReduction, dif_pos hex, he]
 end RDbK3
 
-section RDbK3b
 theorem kernelGoodDiscDegree_of (hM : M2) : KernelGoodDiscDegree := by
   intro l _ Ω κ F _ _ _ _ b M
   have hM' := hM l Ω κ F b M
@@ -118,5 +117,4 @@ theorem kernelGoodDiscDegree_of (hM : M2) : KernelGoodDiscDegree := by
     have e : E = E - ψ E := by rw [hψ0, sub_zero]
     rw [e]
     exact hi E hE
-end RDbK3b
 end PadicSections.G.LocalCurveModels

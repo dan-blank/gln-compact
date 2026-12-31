@@ -1,7 +1,6 @@
 import AnabelianGeometry.PadicSection.RationalPoint.TameDefs
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.HodgeTateDescent.EigenvectorSubgroups
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Point.Tame

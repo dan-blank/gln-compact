@@ -11,7 +11,6 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglandsRankOne.ScholzeTheorem
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence
@@ -74,7 +73,6 @@ theorem mem_gal_conjField_iff (t : G) (g : G) : g ∈ Gal (cf t K) ↔ t⁻¹ * 
 def trH (σ : K ≃+* L) (χ : Hecke K) : Hecke L :=
   ⟨χ.χ.comp (ideleConjHom σ.symm), χ.cont.comp (continuous_ideleConj σ.symm), fun a => (congrArg χ.χ (ideleConj_principal σ.symm a)).trans (χ.triv _)⟩
 theorem unitary_transportHecke {σ : K ≃+* L} {χ : Hecke K} (u : BaseChangeAndInduction.UH χ) : BaseChangeAndInduction.UH (trH σ χ) := fun a => u _
-section
 open WeilDeligneTheory.F WeilDeligneTheory.A in
 theorem conjIdele_localEmbedding {σ : K ≃+* L} {v v'} (h : Over σ v v') {F : FinitePlaceCompletion v →+* FinitePlaceCompletion v'} (hF : Ex σ.toRingHom F) (b) :
     cjI σ (localIdeleEmbedding₂ v b) = localIdeleEmbedding₂ v' (un F b) := by
@@ -85,7 +83,6 @@ theorem conjIdele_localEmbedding {σ : K ≃+* L} {v v'} (h : Over σ v v') {F :
   by_cases e : w = v'
   · subst e; rw [ev_update_self, ev_update_self]; rfl
   · rw [ev_update_ne e, ev_update_ne fun a => e ((plE σ).injective a)]; simp
-end
 theorem hq_trH_smul (σ : K ≃+* L) {t : G} (hσ : ∀ a, (σ a : Qb) = t a) (χ : Hecke K) (Q : Ideal Zb) (g : G) :
     hq (trH σ χ) (t • Q) g = hq χ Q (t⁻¹ * g * t) := by
   by_cases hQ : Q.IsMaximal
@@ -113,7 +110,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence
@@ -187,7 +183,6 @@ end
 section
 open NumberField Filter
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace LocalLanglandsCorrespondence

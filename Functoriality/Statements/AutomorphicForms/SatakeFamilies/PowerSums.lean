@@ -122,7 +122,6 @@ end
 section
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TransferCuspidality.ComplexMultisetPowerSums
 section
@@ -262,7 +261,6 @@ end
 section
 open NumberField IsDedekindDomain Filter RamanujanSelberg CyclicBaseChange Polynomial
 open scoped Classical Pointwise
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace TransferCuspidality.ComplexMultisetPowerSums
 

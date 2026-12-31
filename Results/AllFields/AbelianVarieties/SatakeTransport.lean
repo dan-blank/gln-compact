@@ -3,7 +3,6 @@ import Results.Clauses.AbelianVarieties.Modularity.CuspForms
 import Results.Clauses.NumberFields.ReciprocityModels.AdicReciprocity
 import Functoriality.SmallRank.AutomorphicForms.FieldTransport.Completions
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter

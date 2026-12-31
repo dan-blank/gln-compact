@@ -1,7 +1,6 @@
 import Results.AllFields.WeilDeligneOperations.GrothendieckFixedFrobenius
 import Reciprocity.AllWeights.PadicHodgeTheory.LocalGlobalCompatibility.UnramifiedAwayFromEll
 
-set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Matrix Kronecker FontaineMazurTheory.Automorphy.CMFields

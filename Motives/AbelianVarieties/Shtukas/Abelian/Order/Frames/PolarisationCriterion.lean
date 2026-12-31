@@ -7,7 +7,6 @@ open scoped ComplexConjugate
 
 variable {h : ℕ} {c₀ : ℝ} (w : Weil h c₀) {ι κ μ : Type} [Fintype ι] [Fintype κ] [Fintype μ]
 
-set_option linter.unusedSectionVars false
 
 theorem intMat_mul (R : Type) [Ring R] (A : Matrix ι κ ℤ) (B : Matrix κ μ ℤ) :
     intMat R (A * B) = intMat R A * intMat R B := Matrix.map_mul (f := Int.castRingHom R)

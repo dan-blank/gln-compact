@@ -1,8 +1,6 @@
 import Reciprocity.RegularWeight.PadicHodgeTheory.SemistablePeriods.Defs
 open scoped TensorProduct Classical Matrix
 open PadicHodge PadicHodge.Z PadicHodge.W PadicHodge.G Matrix
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace NonPolarizableAndCovers.InvariantEigenbasisMinors
 variable {p : ℕ} [Fact p.Prime]

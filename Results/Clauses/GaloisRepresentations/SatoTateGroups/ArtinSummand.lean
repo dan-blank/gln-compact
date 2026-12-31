@@ -4,7 +4,6 @@ import Mathlib.LinearAlgebra.Matrix.Permutation
 import Mathlib.Analysis.CStarAlgebra.Spectrum
 import Mathlib.FieldTheory.Galois.Infinite
 
-set_option autoImplicit false
 
 noncomputable section
 

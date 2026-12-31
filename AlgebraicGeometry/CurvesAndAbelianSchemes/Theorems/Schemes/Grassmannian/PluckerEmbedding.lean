@@ -2,13 +2,11 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Grassmannian.A
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartPointsAgree
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Grassmannian.ChartsCover
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.ProjectiveSpace.ChartAlgHom
-section
 namespace FermatProofs.S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit
 
 open scoped TensorProduct
 open TensorProduct
 
-set_option autoImplicit false
 
 namespace GrassmannianPluckerCoordinate
 
@@ -253,10 +251,8 @@ theorem solution
     exact plucker_mul x N y hy z
 end S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 
@@ -309,13 +305,11 @@ theorem Module.Grassmannian.exists_pluckerCoordinate_eq_det_and_bijective_iff_is
           (z : Fin k → M),
           P A x N z = P A x N y * P A y ⟨N.1, hy⟩ z) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Grassmannian_exists_pluckerCoordinate_eq_det_and_bijective_iff_isUnit.solution
 end
-section
 namespace FermatProofs.S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq
 
 open scoped TensorProduct
 open TensorProduct CategoryTheory AlgebraicGeometry
 
-set_option autoImplicit false
 
 namespace GrassmannianChartGeneration
 
@@ -495,10 +489,8 @@ theorem solution
   exact (σ.hom s).2
 end S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 open CategoryTheory AlgebraicGeometry
@@ -525,13 +517,11 @@ theorem Module.Grassmannian.adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq
         ∑ j, c j • N.toSubmodule.mkQ ((1 : S) ⊗ₜ[R] x j) = N.toSubmodule.mkQ ((1 : S) ⊗ₜ[R] g a) ∧
           s = c i} = ⊤ := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Grassmannian_adjoin_eq_top_of_isOpenImmersion_of_opensRange_eq.solution
 end
-section
 namespace FermatProofs.S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents
 
 open scoped TensorProduct
 open TensorProduct CategoryTheory CategoryTheory.Limits AlgebraicGeometry HomogeneousLocalization
 
-set_option autoImplicit false
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
@@ -1089,10 +1079,8 @@ theorem solution
     GrassmannianPluckerEmbedding.ιmap_π D g hg⟩
 end S_Module_Grassmannian_exists_isClosedImmersion_toProjSpace_of_represents
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open scoped TensorProduct
 open CategoryTheory AlgebraicGeometry

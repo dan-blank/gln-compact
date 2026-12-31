@@ -6,7 +6,6 @@ import Functoriality.SmallRank.Adeles.AdelicGroups.CompactQuotient
 import Functoriality.SmallRank.RepresentationTheory.UnitaryRepresentations.HilbertStatement
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace LocalHarmonicAnalysis
 open SymplecticTransfer AdelicSymplecticBasics
@@ -47,8 +46,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open SymplecticTransfer
@@ -224,8 +221,6 @@ end
 section
 open Set Filter Topology MeasureTheory NormedSpace
 open scoped Pointwise InnerProductSpace
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace LocalHarmonicAnalysis.IntertwinerWhittakerLemmas
 open SymplecticTransfer

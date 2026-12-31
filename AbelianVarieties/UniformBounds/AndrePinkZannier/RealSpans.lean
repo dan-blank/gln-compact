@@ -1,6 +1,5 @@
 import AbelianVarieties.UniformBounds.RelativeStatements
 
-set_option autoImplicit false
 noncomputable section
 namespace AndrePinkZannierTheory.P
 open SiegelZilberPink SiegelEffective SiegelEffective.U Matrix

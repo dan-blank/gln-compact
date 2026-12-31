@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.Classical.ReferenceFunction
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
-set_option linter.unusedSectionVars false
 noncomputable section
 open scoped Classical
 open Filter Topology IsLocalRing Function

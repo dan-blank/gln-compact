@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
@@ -747,10 +745,8 @@ theorem solution
   exact S.isPushout
 end S_AlgebraicGeometry_isPushout_specMap_of_isPullback_of_surjective_of_isNilpotent
 end FermatProofs
-end
 section
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 

@@ -132,7 +132,6 @@ end
 end
 section
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Finset Filter
 set_option backward.isDefEq.respectTransparency false

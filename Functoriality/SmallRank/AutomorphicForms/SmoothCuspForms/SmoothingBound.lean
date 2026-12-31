@@ -3,8 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.AdeleRing
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.S1
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField AutomorphicRepresentationsGL SymplecticTransfer LocalHarmonicAnalysis.CuspFormDecay
@@ -40,8 +38,6 @@ end
 section
 open NumberField Matrix Set Filter Topology MeasureTheory
 open scoped Pointwise ENNReal
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace RankinSelbergTheory.S1
 open LocalHarmonicAnalysis LocalHarmonicAnalysis.FlathNumberField AutomorphicRepresentationsGL SymplecticTransfer

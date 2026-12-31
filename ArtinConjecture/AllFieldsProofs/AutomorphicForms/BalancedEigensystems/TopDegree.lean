@@ -13,8 +13,6 @@ open AutomorphicCohomology.TwistCharacterVanishing (OperatorCoefficientsRelated 
 open ArtinGalois.ArchimedeanStandardDatum (GeneralLinearDatum₂ GiN SymmetricSpaceGL₂ loI)
 open scoped ArtinGalois.ArchimedeanStandardDatum
 open ArtinGaloisProofs.t5_a2i (wt_red coh_top)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace ArtinAllFieldsProofs.P3_11
 attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI

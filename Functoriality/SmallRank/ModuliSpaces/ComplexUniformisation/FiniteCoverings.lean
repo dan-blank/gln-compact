@@ -1215,9 +1215,7 @@ theorem thetaAlg : ThetaPeak → ThetaAlg := by
   rw [hfP v, funext ha, eval_smul_hom hP, ← hfP w, f3, mul_zero]
 end UnitarySimilitudeShimura
 end
-section
 namespace UnitarySimilitudeShimura
 theorem riemannFormAlgebraisation_neg_one : RiemannFormAlgebraisation (-1) := un2 (thetaAlg thetaPeak)
 theorem un : AbelianUniformisation := ⟨-1, Or.inr rfl, un1, riemannFormAlgebraisation_neg_one⟩
 end UnitarySimilitudeShimura
-end

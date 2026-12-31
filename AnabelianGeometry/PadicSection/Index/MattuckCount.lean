@@ -2,7 +2,6 @@ import AnabelianGeometry.PadicSection.Index.MattuckIndex
 import AnabelianGeometry.PadicSection.Index.Statements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.PicardTorsionPairing.TorsionPoints.CharZeroCountTheorem
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.PadicSection.Index.MattuckArcs

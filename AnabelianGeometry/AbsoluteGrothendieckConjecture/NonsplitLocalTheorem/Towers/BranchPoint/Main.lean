@@ -14,7 +14,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Tow
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.LargerGroup
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.BranchPoint.PlaceCase
 
-section
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W82
 variable (p : ℕ) [Fact p.Prime]
@@ -48,4 +47,3 @@ theorem picardReductionImplication_holds₆ : NonsplitBranchPointMainStatement p
   LargerGroup₂.towerHasBranchPoint_of_placeOverCuspClass h (chainOpenNormalCofinal_holds₂ p h) (placeOverCuspClass_of_visibleClass p h hc) (exhaustionAtOneLevel_holds₂ p h) (cuspidalPlaceFixedByCuspGroup_holds₂ p h)
 
 end AbsoluteGrothendieck.CrossedProductExtension.W82
-end

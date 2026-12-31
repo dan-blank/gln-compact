@@ -5,10 +5,8 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Quotients.Fini
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.ModuliSpaces.PolarisedAbelianSchemes.QuotientPointSurjective
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Morphisms.FiniteGroupQuotientSeparated
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GlobalSections.ProperFlatNoetherianLocal
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_isAffineOpen_mem_forall_preimage_eq_of_forall_finset_of_isSeparated
 
-set_option autoImplicit false
 
 universe u v
 
@@ -77,11 +75,8 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_isAffineOpen_mem_forall_preimage_
       exact this
 end S_AlgebraicGeometry_Scheme_exists_isAffineOpen_mem_forall_preimage_eq_of_forall_finset_of_isSeparated
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient
 
-set_option autoImplicit false
 
 universe u v
 
@@ -379,11 +374,8 @@ theorem _root_.AlgebraicGeometry.Scheme.isFinite_flat_etale_of_free_of_quotient
     hP @LocallyOfFinitePresentation (fun f => f.FinitePresentation) (fun U hU => (key U hU).2.2.2)⟩
 end S_AlgebraicGeometry_Scheme_isFinite_flat_etale_of_free_of_quotient
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_open_eq_comp_aut_of_comp_eq_of_free_of_quotient
 
-set_option autoImplicit false
 
 universe u v
 
@@ -571,11 +563,8 @@ theorem _root_.AlgebraicGeometry.Scheme.exists_open_eq_comp_aut_of_comp_eq_of_fr
     _ = (T.basicOpen (ε g)).ι ≫ t₁ ≫ (ρ g⁻¹).hom := by rw [Scheme.Hom.resLE_comp_ι]
 end S_AlgebraicGeometry_Scheme_exists_open_eq_comp_aut_of_comp_eq_of_free_of_quotient
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_finite_flat_and_locally_eq_comp_of_free_of_quotient
 
-set_option autoImplicit false
 
 universe u v
 
@@ -601,11 +590,8 @@ theorem _root_.AlgebraicGeometry.Scheme.finite_flat_and_locally_eq_comp_of_free_
   exact ⟨h1, h2, h3, h4, fun t₁ t₂ h p => h5 t₁ t₂ h p, fun t g hT h => h6 t g hT h⟩
 end S_AlgebraicGeometry_Scheme_finite_flat_and_locally_eq_comp_of_free_of_quotient
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_framedPt_comp_eq_of_iso_of_finite_free_transitive
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -742,11 +728,8 @@ theorem _root_.AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.framedPt_comp
   rw [← Category.assoc, ← e1, ← Category.assoc, ← e2, ← congrArg Subtype.val e3, e4, Category.assoc, hq γ]
 end S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_framedPt_comp_eq_of_iso_of_finite_free_transitive
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_comp_eq_of_finite_free_transitive
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -1055,12 +1038,9 @@ theorem _root_.AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.exists_pt_com
     rw [← g₁, g₂, CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
 end S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_pt_comp_eq_of_finite_free_transitive
 end FermatProofs
-end
-section
 
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_iso_of_pt_eq_of_finite_free_transitive
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -1286,14 +1266,11 @@ theorem _root_.AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.iso_of_pt_eq_
   exact (hEFF hn (hunit S s) S₂ X₁'.toPolarisedAbelianScheme hdesc).2 U.val U'.val _ _ hP1 hP2 hisoS₂
 end S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_iso_of_pt_eq_of_finite_free_transitive
 end FermatProofs
-end
-section
 namespace FermatProofs.S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_isFineModuli_of_isFineModuli_framed_of_finite_free_transitive_of_three_le
 attribute [-instance] PresheafOfModules.PullbackMonoidal.pullback_monoidal PresheafOfModules.PullbackMonoidal.isIso_δ PresheafOfModules.pushforward_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_η PresheafOfModules.free_monoidal PresheafOfModules.restrictScalars_laxMonoidal PresheafOfModules.PullbackMonoidal.isIso_pullback_oplax_tensorator PresheafOfModules.pullback_oplaxMonoidal PresheafOfModules.PullbackMonoidal.instPreservesColimitsOfSizeCompOppositeCommRingCatRingCatForget₂RingHomCarrierCarrierPb PresheafOfModules.pullback_monoidal' AlgebraicGeometry.Scheme.Modules.preservesBinaryProducts_opensMap AlgebraicGeometry.Scheme.Modules.pullback_monoidal AlgebraicGeometry.Scheme.Modules.sheafify_isLocalization' AlgebraicGeometry.Scheme.Modules.preservesTerminal_opensMap AlgebraicGeometry.Scheme.Modules.pullback₀_monoidal AlgebraicGeometry.Scheme.Modules.preservesFiniteProducts_opensMap AlgebraicGeometry.Scheme.Modules.instLiftingPresheafOfModulesSheafifyPresheafWOpensCarrierCarrierCommRingCatGrothendieckTopologyObjFunctorOppositeIsSheafSheafCompPullback₀Pullback
 attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add PresheafOfModules.freeεIso_hom_app PresheafOfModules.freeμIso_hom_app GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.baseChangePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_coe GoodReductionJacobian.RelativeGroupLaw.baseChange_inv GoodReductionJacobian.RelativeGroupLaw.baseChangePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.baseChange_mul GoodReductionJacobian.RelativeGroupLaw.baseChange_one NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.schemeHomOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst NeronSpecialFibreInfra.neronEndRestrictEquiv_apply NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst_assoc NeronSpecialFibreInfra.specClosedFibreInclusion_eq NeronSpecialFibreInfra.homOverId_coe NeronSpecialFibreInfra.homOverComp_coe NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd_assoc GoodReductionJacobian.RelativeGroupLaw.fibre_inv GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_coe GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_toBase GoodReductionJacobian.RelativeGroupLaw.fibre_mul GoodReductionJacobian.RelativeGroupLaw.fibrePointToBase_ofBase GoodReductionJacobian.RelativeGroupLaw.fibre_one
 attribute [-simp] GoodReductionJacobian.RelativeGroupLaw.fibrePointOfBase_coe AlgebraicGeometry.schemeFibreEndo_snd AlgebraicGeometry.schemeFibreEndo_fst RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option autoImplicit false
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 open scoped TensorProduct
@@ -1444,4 +1421,3 @@ theorem _root_.AlgebraicGeometry.PolarisedAbelianScheme.Satisfying.exists_isFine
     hqπ, hqfin, hqflat, hqsurj, hqfib, hqinj, hqrange, hqdesc⟩
 end S_AlgebraicGeometry_PolarisedAbelianScheme_Satisfying_exists_isFineModuli_of_isFineModuli_framed_of_finite_free_transitive_of_three_le
 end FermatProofs
-end

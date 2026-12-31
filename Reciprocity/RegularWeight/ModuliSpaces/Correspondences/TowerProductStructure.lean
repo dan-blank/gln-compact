@@ -2,8 +2,6 @@ import Reciprocity.RegularWeight.EtaleCohomology.UnitaryVanishing.ComplexFibre
 import Reciprocity.RegularWeight.ModuliSpaces.PELModuli.Main
 import Reciprocity.RegularWeight.ModuliSpaces.HeckeMaps.DedekindStatement
 section
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -176,7 +174,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -228,7 +225,6 @@ end IwahoriModel
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField
@@ -278,7 +274,6 @@ end IwahoriModel.GenericFibrePointLifting
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField IsLocalRing
@@ -342,7 +337,6 @@ end IwahoriModel.GenericFibrePointLifting
 end
 end
 section
-set_option linter.unusedSectionVars false
 open IwahoriModel (Rank)
 variable [Rank]
 open CategoryTheory Limits AlgebraicGeometry NumberField

@@ -6,7 +6,6 @@ import ArtinConjecture.SolubleLayers.LinearMethod.GaloisRepresentations.SelmerVa
 import ArtinConjecture.SolubleLayers.FittingIdeals.Reduction.GreenKernel
 import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.SelmerVanishing
 import ArtinConjecture.SolubleLayers.FittingIdeals.StrictSystems.Frame
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace ArtinSoluble.L.LagrangianBundles.Tr.Iso
 open Matrix Function Lines ArtinSoluble.R.Setting ArtinSoluble.R.Setting.PointWeights

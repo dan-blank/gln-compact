@@ -17,7 +17,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace UnitaryCusps.Face
@@ -68,7 +67,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace UnitaryCusps.Face
@@ -156,7 +154,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace UnitaryCusps.Face
@@ -230,7 +227,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (GLa GLq rationalToAdelicGL₅ localComponentGL prodGL IsLev)
-set_option linter.unusedVariables false
 open scoped Classical
 noncomputable section
 namespace UnitaryCusps.Face
@@ -272,8 +268,6 @@ end
 section
 open scoped Matrix Classical
 open Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace EchelonCellOrder
@@ -464,8 +458,6 @@ section
 open scoped Matrix Classical
 open Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace EchelonCellOrder
@@ -643,8 +635,6 @@ section
 open scoped Matrix Classical
 open Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace EchelonCellOrder
@@ -782,8 +772,6 @@ section
 open scoped Matrix Classical
 open Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace EchelonCellOrder
@@ -941,8 +929,6 @@ section
 open scoped Matrix Classical
 open Matrix
 open AdelicSymplecticBasics (Pl Fv)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps
 namespace EchelonCellOrder
@@ -1107,8 +1093,6 @@ section
 open scoped Matrix Classical
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace LeviBlockHecke
@@ -1262,8 +1246,6 @@ open scoped Matrix Classical
 open AdelicSymplecticBasics (Pl Fv)
 open ArithmeticGroupCohomology (Level)
 open UnitaryCusps.Face (LocGeo LocCos IwahoriCellAction iwahoriDoubleCosetOperator)
-set_option linter.unusedVariables false
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryCusps
 namespace LeviBlockHecke
@@ -1365,8 +1347,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryLift (cP)
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.Face
 namespace IwahoriLeviSubgroup
@@ -1552,8 +1532,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open UnitaryLift (cP)
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.Face
 namespace IwahoriLeviSubgroup
@@ -1713,8 +1691,6 @@ open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL dbl)
 open WeightedShifting (IxG LeviHeckeRing tv qu parabolicSatake)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.Face
 namespace IwahoriLeviSubgroup
@@ -1839,8 +1815,6 @@ open AutomorphyLiftingStatement hiding Pl
 open UnitaryLift (cP)
 open ArithmeticGroupCohomology (Level GLa prodGL localComponentGL localToAdelicGL dbl)
 open WeightedShifting (IxG LeviHeckeRing tv qu parabolicSatake)
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.Face
 namespace IwahoriLeviSubgroup
@@ -1972,7 +1946,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open CharactersWithLocalConditions WeilDeligneTheory
 open AutomorphyLiftingStatement hiding Pl
 open ArithmeticGroupCohomology (Level GLa localToAdelicGL)
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryCusps.Face
 theorem satI_of_iwahoriCellAction (h : IwahoriCellAction) : SatakeIwahoriGlobalCells := by
@@ -2009,8 +1982,6 @@ theorem satI_of_iwahoriCellAction (h : IwahoriCellAction) : SatakeIwahoriGlobalC
 end UnitaryCusps.Face
 end
 end
-section
 namespace UnitaryCusps.Face
 theorem parKillI : ParKillI := parKillI_of faceKillF parabolicCellDescent₂ (satI_of_iwahoriCellAction (iwahoriCellAction_of locGeo locCos))
 end UnitaryCusps.Face
-end

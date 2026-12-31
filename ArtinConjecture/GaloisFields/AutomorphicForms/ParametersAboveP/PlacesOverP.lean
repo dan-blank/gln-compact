@@ -5,7 +5,6 @@ import ArtinConjecture.GaloisFields.ClassFieldTheory.CharacterFromUnits.CMField
 import ArtinConjecture.GaloisFields.AutomorphicForms.DihedralDescent.PlacesAndFrobenius
 
 set_option autoImplicit false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical Pointwise
 noncomputable section

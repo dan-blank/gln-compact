@@ -12,7 +12,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
   [TotallyDisconnectedSpace F] [ClosedNormalSubgroupData F] {H0 : Subgroup (padicInertiaSubgroup p)} {ρ : H0 →* MulAut F} {V : Subgroup F}
-set_option linter.unusedSectionVars false
 
 theorem exists_norm_hom_le_mul_invPrimePow_atEveryPrime (hC : CtxAtEveryPrime p ρ) (hV : IsOpen (V : Set F)) {φ : V → ℂ_[p]} (h : φ ∈ HomsKillingCusps p V) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (k : ℕ) (v : V), (v : F) ∈ st_M p V k → ‖φ v‖ ≤ C * invPrimePow p k := by

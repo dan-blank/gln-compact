@@ -1,6 +1,5 @@
 import ArtinConjecture.AllFields.BaseChange.LefschetzCongruence.KTheory.Relative
 noncomputable section
-set_option linter.unusedSectionVars false
 namespace ArtinAllFields.ComplexKTheory.KTheoryExactness
 open Function Set unitInterval
 

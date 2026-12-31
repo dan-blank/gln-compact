@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Analysis.LinearForm.Defs
 import ArtinConjecture.AllFieldsProofs.Analysis.AnalyticSubquotient.PadicSums
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open Filter Topology
 open ArtinSoluble ArtinSoluble.L ArtinSoluble.L.Loc

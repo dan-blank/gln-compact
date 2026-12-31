@@ -3,7 +3,6 @@ import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsExact
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.ChainsInduction
 import ArtinConjecture.AllFields.EveryField.PatchedComplexes.InducedModules
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Classical ArtinAllFields.Cx.Lc ArtinAllFields.Cx.Tr Pointwise
 open CategoryTheory Limits Topology
@@ -107,7 +106,6 @@ theorem coefficientMap_inducedMapOfHom {V U : Rep.{0} R (GA K N)} (φ : V ⟶ U)
   simp [mc, cosetFinsuppEval_apply, cl_apply, inducedMapOfHom_apply]
 
 
-section ch
 
 def tr (X : Side p K) {W : Type} (γ : GeneralLinearOver K N) (F : GA K N → W) : GA K N → W := fun a => F ((X.emb γ)⁻¹ * a)
 
@@ -154,7 +152,6 @@ def eta (X : Side p K) (A : Set (Pos K)) {V U : Rep.{0} R (GA K N)} (ℓ : Induc
     (F : GA K N → V) : (sy X T A U).Ch :=
   (sy X T A U).of s (tr X (frm X s)⁻¹ (ex ℓ (tr X (frm X s) F)))
 
-end ch
 
 
 section chl

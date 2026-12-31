@@ -1,9 +1,7 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
-section
 namespace FermatProofs.S_Polynomial_exists_monic_eq_resultant_of_mul_of_forall_exists_mvPolynomial
 
-set_option autoImplicit false
 
 noncomputable section
 
@@ -398,10 +396,7 @@ theorem solution
     fun G hG hG0 => eq_resultant D n hn h1 hmul hpoly G hG hG0⟩
 end S_Polynomial_exists_monic_eq_resultant_of_mul_of_forall_exists_mvPolynomial
 end FermatProofs
-end
-section
 
-set_option autoImplicit false
 
 theorem Polynomial.exists_monic_eq_resultant_of_mul_of_forall_exists_mvPolynomial
     (K : Type*) [Field K] (D : Polynomial ℤ → ℚ) (n : ℕ) (hn : Even n) (h1 : D 1 = 1)
@@ -414,4 +409,3 @@ theorem Polynomial.exists_monic_eq_resultant_of_mul_of_forall_exists_mvPolynomia
     ∃ P : Polynomial ℚ, P.Monic ∧ P.natDegree = n ∧
       ∀ G : Polynomial ℤ, G.Monic → ((G.coeff 0 : ℤ) : K) ≠ 0 →
         D G = (G.map (Int.castRingHom ℚ)).resultant P := by p2m_exact_reverting @_root_.FermatProofs.S_Polynomial_exists_monic_eq_resultant_of_mul_of_forall_exists_mvPolynomial.solution
-end

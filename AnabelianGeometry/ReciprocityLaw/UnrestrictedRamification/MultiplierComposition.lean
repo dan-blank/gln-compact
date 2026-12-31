@@ -5,7 +5,6 @@ import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingExists
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.FillingLayers
 import AnabelianGeometry.ReciprocityLaw.HodgeTateWeights.LocalWeights
 
-set_option autoImplicit false
 
 namespace MainClauses.AnabelianReciprocity.AnabelianReciprocityLaw.Strong
 open NumberField Filter Weights

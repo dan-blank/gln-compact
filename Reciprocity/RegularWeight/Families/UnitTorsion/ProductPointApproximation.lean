@@ -102,7 +102,6 @@ section
 
 open IsDedekindDomain FractionalIdeal nonZeroDivisors
 
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace Classicality.UnitSpanElements
 variable {K : Type*} [Field K] (R : Type*) [CommRing R] [IsDedekindDomain R] [Algebra R K] [IsFractionRing R K]
@@ -249,7 +248,6 @@ theorem um_apply_unit (ε : Rˣ) : um (K := K) R (Units.map (algebraMap R K : R 
 end Classicality.UnitSpanElements
 end
 end
-section
 
 noncomputable section
 namespace Classicality.UnitLatticeFiniteIndex
@@ -355,8 +353,6 @@ theorem coords {G : Type*} [CommGroup G] {M : Type*} {_ : AddCommMonoid M} {_ : 
 
 end Classicality.UnitLatticeFiniteIndex
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -483,8 +479,6 @@ theorem norm_root_le {K R : Type} [NormedField K] [IsUltrametricDist K] [CommRin
 end LyingOverPointExistence
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -609,8 +603,6 @@ theorem core (φ : B₀ →+* B) (z : B₀ →+* K) (p : ℕ) (hp : (p : K) ≠ 
 end TorsionAnnihilatorNormBound
 end Classicality
 end
-end
-section
 
 noncomputable section
 namespace Classicality
@@ -665,5 +657,4 @@ theorem coeff_bS_pow_eq_coeff_one_add_X (m K : ℕ) (hm : 0 < m) (d : ℕ) (hd :
 
 end ScaledBinomialSeriesPower
 end Classicality
-end
 end

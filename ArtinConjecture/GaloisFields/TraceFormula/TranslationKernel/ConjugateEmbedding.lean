@@ -7,7 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.TranslationKernelConjugation
 open NumberField IsDedekindDomain DworkFamily.St ArtinGalois.PW ArtinGalois.SliceCentralCharacter ArtinGaloisProofs.ThetaSpectralExpansion
 
-set_option linter.unusedSectionVars false
 variable {k : Fld} [NumberField k] [IsCMField k]
 
 theorem iw_snd_apply_self (u : RamanujanSelberg.Pl k) (z : u.adicCompletion k) : (adeleSingleAtPlace u z).2 u = z := by

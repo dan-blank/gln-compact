@@ -3,7 +3,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Density.Iwasawa
 import AnabelianGeometry.ProPReciprocityLaw.Density.Torelli
 import AnabelianGeometry.ProPReciprocityLaw.Descent.Members
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.ProP.Density

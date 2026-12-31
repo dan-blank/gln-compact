@@ -1,7 +1,6 @@
 import Results.Clauses.Motives.Projectors.Steps
 import Results.Clauses.EtaleCohomology.Automorphy.WeilConjectures
 
-set_option autoImplicit false
 
 noncomputable section
 

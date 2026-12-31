@@ -6,7 +6,6 @@ import AnabelianGeometry.TeichmullerForms.LGroup.Curves
 import AnabelianGeometry.TeichmullerForms.LGroup.Ihara
 import AnabelianGeometry.TeichmullerForms.LGroup.Belyi
 
-set_option autoImplicit false
 
 noncomputable section
 namespace MainClauses.AnabelianReciprocity.Forms.HyperbolicCurveLGroup

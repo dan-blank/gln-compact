@@ -5,7 +5,6 @@ section
 open NumberField
 open AdelicSymplecticBasics (Pl Fv)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CompletionEndomorphism
@@ -129,7 +128,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace StandardPatchingPackage
@@ -298,7 +296,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace IwahoriEntryCriterion
@@ -384,7 +381,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CochainPackagePointSteps
@@ -488,7 +484,6 @@ open IwahoriModel (Rank)
 open NormFunctor (LvJ IsHyperspecialOutsideLevel)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace PatchedPointExistence
@@ -581,11 +576,9 @@ end PatchedPointExistence
 end Classicality
 end
 end
-section
 
 namespace Classicality
 namespace PointExistenceSteps
 theorem ptExOf_holds : PtExOf := fun h1 h2 h3 h4 h5 h6 h7 h8 h9 h10 _ => PatchedPointExistence.main h1 h2 h3 h4 h5 h6 h7 h8 h9 h10
 end PointExistenceSteps
 end Classicality
-end

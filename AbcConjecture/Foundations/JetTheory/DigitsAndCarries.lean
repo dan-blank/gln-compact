@@ -9,7 +9,6 @@ import AbcConjecture.Foundations.JetTheory.LinearForms.ParabolicRowReduction
 
 open Filter
 open scoped BigOperators
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AbcFoundations.JetTheory
 
@@ -56,7 +55,6 @@ theorem red_mul {j n : ℕ} (h : j ≤ n) (x y : ZMod (p ^ n)) : red p j (x * y)
 theorem red_eq_cast {j n : ℕ} (h : j ≤ n) (x : ZMod (p ^ n)) :
     red p j x = ZMod.castHom (pow_dvd_pow p h) (ZMod (p ^ j)) x := red_cast h x
 theorem red_self {n : ℕ} (x : ZMod (p ^ n)) : red p n x = x := ZMod.natCast_zmod_val x
-set_option linter.unusedVariables false in
 theorem red_red {i j n : ℕ} (h : i ≤ j) (h' : j ≤ n) (x : ZMod (p ^ n)) : red p i (red p j x) = red p i x :=
   red_natCast h _
 theorem red_eq_iff {j n : ℕ} (h : j ≤ n) (x y : ZMod (p ^ n)) :
@@ -72,7 +70,6 @@ theorem isUnit_red {j n : ℕ} (h : j ≤ n) {x : ZMod (p ^ n)} (hx : IsUnit x) 
 theorem isUnit_iff_digit_zero_ne_zero {n : ℕ} (x : ZMod (p ^ (n + 1))) : IsUnit x ↔ dig p 0 x ≠ 0 := by
   rw [dig, pow_zero, Nat.div_one, Ne, ZMod.natCast_eq_zero_iff, ← (Fact.out : p.Prime).coprime_iff_not_dvd,
     Nat.coprime_comm, ← Nat.coprime_pow_right_iff n.succ_pos, ← ZMod.isUnit_iff_coprime, ZMod.natCast_zmod_val]
-set_option linter.unusedVariables false in
 theorem digit_red {i j n : ℕ} (h : i < j) (h' : j ≤ n) (x : ZMod (p ^ n)) : dig p i (red p j x) = dig p i x :=
   digit_natCast₂ h _
 theorem digit_hiD (i j : ℕ) (x : ZMod (p ^ (j + 1))) : dig p i (hiD p j x) = dig p (i + 1) x := by

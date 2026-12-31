@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.SpectralDensity.AutomorphicConfigurationMeasure
 import ArtinConjecture.GaloisFields.LFunctions.SpectralDensity.Statement
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open MeasureTheory Complex Filter Set NumberField
 open scoped Classical ComplexConjugate Topology
 noncomputable section

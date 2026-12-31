@@ -3,8 +3,6 @@ import ForMathlib.Compatibility.Lemmas
 import Functoriality.SmallRank.LFunctions.UnitaryConverse.FiniteSupportCount
 import Functoriality.SmallRank.LFunctions.UnitaryConverse.Minors
 open NumberField IsDedekindDomain Matrix
-set_option linter.unusedSectionVars false
-set_option linter.unusedVariables false
 noncomputable section
 namespace UnitaryConverseTheorem
 namespace KernelLocalCharacters

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.RealGroups.SymmetricSpaces.UnitaryCartanBases
 import Functoriality.SmallRank.RealGroups.EulerPoincareKernels.Defs
 open Matrix UnitaryWhittaker Topology
 open scoped ComplexOrder Matrix.Norms.Operator
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace UnitaryBaseChange.IndefiniteUnitarySymmetricSpace
 variable {N : ℕ} (sg : Fin N → ℤˣ)

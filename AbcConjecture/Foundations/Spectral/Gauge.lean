@@ -13,7 +13,6 @@ namespace AbcFoundations
 
 open Gauge ModOne
 
-set_option linter.unusedSectionVars false
 
 variable {Λ : Type} [Fintype Λ] [DecidableEq Λ]
 

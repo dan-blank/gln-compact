@@ -33,7 +33,6 @@ import Results.Clauses.LFunctions.Varieties.Main
 import Results.Clauses.GaloisRepresentations.SatoTateLaw.Main
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.LanglandsGroupUniqueness.Main
 
-set_option autoImplicit false
 
 namespace MainClauses.ArithmeticGeometry.Name
 

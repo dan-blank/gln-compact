@@ -11,7 +11,6 @@ open PeriodBoundJetGap (Fld)
 open MumfordTateTateForms.N (mx)
 open JetTheory (NameSampleSpace Ren coord iv nm variableMap₂ Loc Indep CoordinateRestriction₂)
 open MumfordTateTateForms.AS (hd)
-set_option linter.unusedSectionVars false
 attribute [-instance] CStarMatrix.instHMulOfFintypeOfMulOfAddCommMonoid
 variable {k : ℕ} {ℛ 𝒞 : Type} [Fintype ℛ] [DecidableEq ℛ] [Fintype 𝒞] [DecidableEq 𝒞] {A : Arith} {𝕂 : Fld} {V σ : Type} [Fintype V] [Fintype σ]
   {c : Rc A 𝕂 k ℛ 𝒞} {v : Win c.F} {j : ℕ}

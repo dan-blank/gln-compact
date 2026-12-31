@@ -1,7 +1,6 @@
 import Mathlib
 import ArtinConjecture.AllFieldsProofs.RankOne.ElementaryDivisors.SmithForm
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open scoped Matrix PowerSeries
 namespace ArtinAllFieldsProofs.MinorOrders

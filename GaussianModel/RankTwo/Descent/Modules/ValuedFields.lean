@@ -8,7 +8,6 @@ namespace RankTwoForms.Descent
 open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Filter Topology ValuedField Equiv
 variable {Ω k : Lin} [Tensor Ω] [Complete Ω] [Tensor k] [Complete k] [IsRich k] (S : GenericSurface Ω) (f : SitedFieldEmbedding S.const.lin k) {I : Type}
   (𝒰 : Ultrafilter I) (K : I → Lin) [∀ i, Tensor (K i)] [∀ i, ValuedField (K i)] {P : I → Type} (w : ∀ i, Weight (P i)) {ι κ : Type} [Finite ι] [Finite κ]
-set_option linter.unusedSectionVars false
 
 def depths (d : Filter ℝ) (θ : I → ℝ) : Filter (ℝ × I) := (d.curry 𝒰).map fun j => (j.1 * θ j.2, j.2)
 

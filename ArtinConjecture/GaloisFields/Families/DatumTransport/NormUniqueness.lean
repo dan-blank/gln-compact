@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.SystemOverGroundFields.TransportStatement
 import ArtinConjecture.GaloisFields.Families.DatumTransport.LocalNormContinuity
 set_option autoImplicit false
-set_option linter.unusedSectionVars false
-set_option linter.style.haveILetI false
 open NumberField IsDedekindDomain
 open scoped Classical
 noncomputable section

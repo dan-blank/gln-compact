@@ -2,7 +2,6 @@ import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 import ForMathlib.Compatibility.MemLp
 import Mathlib.Analysis.Normed.Field.Basic
 set_option autoImplicit false
-set_option linter.unusedVariables false
 open Matrix
 noncomputable section
 namespace ArtinGaloisProofs.OrbitBoundedCoordinates

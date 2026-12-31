@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.SolutionDefs
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ArtinAllFieldsProofs.TruncatedPointLifting
 open ArtinSoluble PowerSeries ArtinAllFields.Gal

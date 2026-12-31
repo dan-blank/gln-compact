@@ -8,7 +8,6 @@ open ChangeOfWeight Filter IsLocalRing
 open LocalLiftingRing (Cf OE)
 open IwahoriModel (Rank)
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 theorem monoEx_holds (h : T.MonomialModuleProperties) : CentralScalarLimit.MonoEx := by
@@ -33,7 +32,6 @@ open ArithmeticGroupCohomology (rationalToAdelicGL₅)
 open NormFunctor (IwahoriPowerSubgroupPi)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralUnitDefs
@@ -80,7 +78,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace CentralUnitOperatorDefs
@@ -120,7 +117,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ProductCongruenceModIdeal
@@ -163,7 +159,6 @@ open PolarisedDeformation (PS)
 open IwahoriModel (Rank)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RealUnitInvariantAction
@@ -231,13 +226,11 @@ end RealUnitInvariantAction
 end Classicality
 end
 end
-section
 
 namespace Classicality
 theorem realUnitCentralScalarOfInputs_holds (h₁ : CentralUnitDefs.ExistsDeepRealUnitOfUnitEx) (h₃ : CentralUnitOperatorDefs.InvariantProdCongrScalar) : UnitTorsionStatements.RealUnitCentralScalarOfInputs :=
   fun hc hu => CentralUnitDefs.tpCen_of (h₁ hu) (CentralUnitOperatorDefs.centralOperatorCongrScalarOf_of RealUnitInvariantAction.realUnitActsAsInvariantProd_of h₃ hc)
 end Classicality
-end
 section
 
 open ChangeOfWeight Filter NumberField
@@ -248,7 +241,6 @@ open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅ prodGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace RealUnitChoiceDefs
@@ -282,13 +274,11 @@ open IwahoriModel (Rank)
 open ArithmeticGroupCohomology (rationalToAdelicGL₅ prodGL localComponentGL)
 open scoped Classical
 
-set_option linter.unusedVariables false
 noncomputable section
 namespace Classicality
 namespace ScalarUnitMatrixComponents
 open T UnitTorsionStatements CentralUnitDefs RealUnitChoiceDefs
 section
-set_option linter.unusedSectionVars false
 variable [Rank] {L : Fld} [NumberField L] [IsCMField L]
 theorem val_scE_eq_scalar (e : Lˣ) : (scE e : ArithmeticGroupCohomology.GLq L Rank.r).val = Matrix.scalar _ (e : L) := rfl
 theorem scalar_commute₂ (e : Lˣ) (g : ArithmeticGroupCohomology.GLq L Rank.r) : Commute (scE e) g :=

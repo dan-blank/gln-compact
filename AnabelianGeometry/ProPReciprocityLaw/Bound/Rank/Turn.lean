@@ -2,7 +2,6 @@ import AnabelianGeometry.ProPReciprocityLaw.Bound.Reduction
 import AnabelianGeometry.ProPReciprocityLaw.Bound.Rank.Level
 import AbelianVarieties.PadicPeriodBound.TranscendenceDegreeOne.Heights.EqualityCaseToChain.Part01
 
-set_option autoImplicit false
 
 open Filter Fintype PadicInt
 

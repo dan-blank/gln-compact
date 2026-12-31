@@ -122,7 +122,6 @@ theorem step8GL : FrobeniusFixedGroupSandwichGL := by
 
 end CharactersWithLocalConditions
 end
-section
 
 namespace CharactersWithLocalConditions
 
@@ -135,4 +134,3 @@ theorem main :
 
 end CharactersWithLocalConditions
 
-end

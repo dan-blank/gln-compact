@@ -5,14 +5,12 @@ import Functoriality.SmallRank.PadicGroups.Iwahori.SimpleSupercuspidals
 import Functoriality.SmallRank.Adeles.GeneralLinearGroup.Basic
 open NumberField IsDedekindDomain Filter Matrix MeasureTheory
 open scoped Classical
-set_option linter.unusedSectionVars false
 noncomputable section
 namespace AutomorphicTensorProduct
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction BaseChangeAndInduction.G BaseChangeAndInduction.CuspFormLocalComponents₂
 open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
-section typ
 theorem nu_one {x : Pt} {z : ℂ} (h : ((SymplecticTransfer.qv x.v : ℝ)⁻¹ : ℂ) ^ z = 1) : nu x z = 1 := by
   have hq : (0 : ℝ) < SymplecticTransfer.qv x.v := SymplecticTransfer.residueCard_pos₃ _
   have hc : (SymplecticTransfer.qv x.v : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
@@ -41,7 +39,6 @@ theorem types : ExistsCuspidalNoSelfTwist := fun k _ u N hN => by
   rw [mul_one, t.det] at this
   have h2 : ((SymplecticTransfer.qv u : ℝ)⁻¹ : ℂ) ^ z = 1 := by simpa using this
   exact nu_one (x := ptV k u) h2
-end typ
 section ps
 variable {x : Pt}
 theorem ps_chars {S : Multiset (Cl x)} (h : PS S) : (∀ χ ∈ S.map cc, Continuous χ) ∧ S = (S.map cc).map ch := by
