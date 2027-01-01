@@ -1,9 +1,13 @@
 # gln-compact
 
+<!-- state: start (the first two lines of this box are written by a script) -->
+
 > [!WARNING]
-> **Work in progress: the newest commits are not fully compiled yet.**
-> They remove code that our tools consider unused, and merge duplicates. A full compile with Lean 4.34.1 is still to come. It may show that a few declarations are still needed; these will be restored in follow-up commits. The statements of the main theorems in `Challenge.lean` are unchanged.
-> To use the state from before these commits, take [`ec580892f`](https://github.com/dan-blank/gln-compact/tree/ec580892ff9b222f2777914647dccde668fc3b7a).
+> **Work in progress: so far compiled only with a [patched Lean](tools/lean/README.md).**
+> On 1 January 2027 it compiled all 104,207 files without error, but 836 of them had one more line than here. These lines are still missing in this repo, and without them it does not compile completely. The official Lean has not compiled everything yet and has the last word, see [what has been checked](#what-has-been-checked-and-by-what). The statements of the main theorems in `Challenge.lean` are unchanged.
+> To use the state from before the newest deletions and merges, take [`ec580892f`](https://github.com/dan-blank/gln-compact/tree/ec580892ff9b222f2777914647dccde668fc3b7a).
+
+<!-- state: end -->
 
 This is a modified version of [constantterm/gln](https://github.com/constantterm/gln), starting from commit `9924a353b` (29 December 2026, tag `original`). The original is a large Lean 4 proof about Langlands reciprocity for $\mathrm{GL}_n$ over number fields and results around it; its own readme is [at the end](#original-readme).
 
@@ -21,33 +25,43 @@ Parts of this repository correspond to earlier published work, among it Anthropi
 
 ## Progress
 
-So far 3,303,014 code lines fewer (−20.2%) than in the original, and 228,247 theorems fewer (−19.0%). Worked on: 15 of 15 folders.
+So far 3,303,010 code lines fewer (−20.2%) than in the original. Worked on: 15 of 15 folders.
 
-| Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
-|:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 13,066,595 (−20.2%) | 1,199,619 | 971,372 (−19.0%) |
-| [AbcConjecture](AbcConjecture) | 615,215 | 443,190 (−28.0%) | 45,644 | 36,316 (−20.4%) |
-| [AbelianVarieties](AbelianVarieties) | 355,115 | 241,289 (−32.1%) | 25,262 | 17,854 (−29.3%) |
-| [AlgebraicGeometry](AlgebraicGeometry) | 880,912 | 731,505 (−17.0%) | 49,292 | 38,392 (−22.1%) |
-| [AnabelianGeometry](AnabelianGeometry) | 3,822,743 | 2,588,153 (−32.3%) | 207,082 | 147,933 (−28.6%) |
-| [ArtinConjecture](ArtinConjecture) | 2,528,959 | 2,343,235 (−7.3%) | 185,133 | 171,867 (−7.2%) |
-| [AutomorphicForms](AutomorphicForms) | 598,537 | 579,051 (−3.3%) | 46,149 | 44,584 (−3.4%) |
-| [ForMathlib](ForMathlib) | 88,863 | 48,235 (−45.7%) | 9,424 | 4,817 (−48.9%) |
-| [Functoriality](Functoriality) | 2,455,518 | 2,026,135 (−17.5%) | 173,567 | 145,293 (−16.3%) |
-| [GaussianModel](GaussianModel) | 2,914,985 | 2,099,298 (−28.0%) | 305,730 | 221,495 (−27.6%) |
-| [Motives](Motives) | 154,375 | 148,783 (−3.6%) | 12,631 | 11,913 (−5.7%) |
-| [PCurvature](PCurvature) | 60,797 | 59,905 (−1.5%) | 5,987 | 5,833 (−2.6%) |
-| [PadicHodgeTheory](PadicHodgeTheory) | 31,398 | 30,012 (−4.4%) | 2,499 | 2,396 (−4.1%) |
-| [Reciprocity](Reciprocity) | 1,509,894 | 1,453,448 (−3.7%) | 109,144 | 104,450 (−4.3%) |
-| [Results](Results) | 167,509 | 163,443 (−2.4%) | 12,750 | 12,597 (−1.2%) |
-| [ZilberPink](ZilberPink) | 158,620 | 84,744 (−46.6%) | 8,877 | 5,184 (−41.6%) |
-| Challenge.lean | 26,169 | same | 448 | same |
+| Folder | Files | Code lines | Tokens | Theorems | Compiled |
+|:--|--:|--:|--:|--:|:--:|
+| **All** | −19.5%<br><sub>129k&nbsp;→&nbsp;104k</sub> | −20.2%<br><sub>16.4M&nbsp;→&nbsp;13.1M</sub> | −20.7%<br><sub>310M&nbsp;→&nbsp;246M</sub> | −19.0%<br><sub>1.20M&nbsp;→&nbsp;971k</sub> | ⚠️&nbsp;97% |
+| [AbcConjecture](AbcConjecture) | −22.3%<br><sub>5,183&nbsp;→&nbsp;4,026</sub> | −28.0%<br><sub>615k&nbsp;→&nbsp;443k</sub> | −27.2%<br><sub>10.2M&nbsp;→&nbsp;7.44M</sub> | −20.4%<br><sub>45.6k&nbsp;→&nbsp;36.3k</sub> | ⚠️✓ |
+| [AbelianVarieties](AbelianVarieties) | −25.0%<br><sub>2,470&nbsp;→&nbsp;1,853</sub> | −32.1%<br><sub>355k&nbsp;→&nbsp;241k</sub> | −28.4%<br><sub>6.90M&nbsp;→&nbsp;4.94M</sub> | −29.3%<br><sub>25.3k&nbsp;→&nbsp;17.9k</sub> | ⚠️✓ |
+| [AlgebraicGeometry](AlgebraicGeometry) | −3.1%<br><sub>2,747&nbsp;→&nbsp;2,661</sub> | −17.0%<br><sub>881k&nbsp;→&nbsp;731k</sub> | −15.9%<br><sub>12.0M&nbsp;→&nbsp;10.1M</sub> | −22.1%<br><sub>49.3k&nbsp;→&nbsp;38.4k</sub> | ⚠️✓ |
+| [AnabelianGeometry](AnabelianGeometry) | −32.6%<br><sub>42.8k&nbsp;→&nbsp;28.9k</sub> | −32.3%<br><sub>3.82M&nbsp;→&nbsp;2.59M</sub> | −33.5%<br><sub>66.8M&nbsp;→&nbsp;44.4M</sub> | −28.6%<br><sub>207k&nbsp;→&nbsp;148k</sub> | ⚠️&nbsp;95% |
+| [ArtinConjecture](ArtinConjecture) | −3.9%<br><sub>24.7k&nbsp;→&nbsp;23.7k</sub> | −7.3%<br><sub>2.53M&nbsp;→&nbsp;2.34M</sub> | −7.6%<br><sub>48.9M&nbsp;→&nbsp;45.2M</sub> | −7.2%<br><sub>185k&nbsp;→&nbsp;172k</sub> | ⚠️&nbsp;99% |
+| [AutomorphicForms](AutomorphicForms) | −2.6%<br><sub>7,839&nbsp;→&nbsp;7,638</sub> | −3.3%<br><sub>599k&nbsp;→&nbsp;579k</sub> | −3.5%<br><sub>11.7M&nbsp;→&nbsp;11.2M</sub> | −3.4%<br><sub>46.1k&nbsp;→&nbsp;44.6k</sub> | ⚠️✓ |
+| [ForMathlib](ForMathlib) | −30.0%<br><sub>767&nbsp;→&nbsp;537</sub> | −45.7%<br><sub>88.9k&nbsp;→&nbsp;48.2k</sub> | −48.9%<br><sub>1.40M&nbsp;→&nbsp;713k</sub> | −48.9%<br><sub>9,424&nbsp;→&nbsp;4,817</sub> | ⚠️✓ |
+| [Functoriality](Functoriality) | −12.5%<br><sub>6,318&nbsp;→&nbsp;5,531</sub> | −17.5%<br><sub>2.46M&nbsp;→&nbsp;2.03M</sub> | −17.3%<br><sub>42.8M&nbsp;→&nbsp;35.4M</sub> | −16.3%<br><sub>174k&nbsp;→&nbsp;145k</sub> | ⚠️✓ |
+| [GaussianModel](GaussianModel) | −25.5%<br><sub>26.9k&nbsp;→&nbsp;20.0k</sub> | −28.0%<br><sub>2.91M&nbsp;→&nbsp;2.10M</sub> | −28.5%<br><sub>71.6M&nbsp;→&nbsp;51.2M</sub> | −27.6%<br><sub>306k&nbsp;→&nbsp;221k</sub> | ⚠️&nbsp;99% |
+| [Motives](Motives) | −1.2%<br><sub>1,235&nbsp;→&nbsp;1,220</sub> | −3.6%<br><sub>154k&nbsp;→&nbsp;149k</sub> | −3.5%<br><sub>2.94M&nbsp;→&nbsp;2.83M</sub> | −5.7%<br><sub>12.6k&nbsp;→&nbsp;11.9k</sub> | ⚠️&nbsp;99% |
+| [PCurvature](PCurvature) | −0.8%<br><sub>659&nbsp;→&nbsp;654</sub> | −1.5%<br><sub>60.8k&nbsp;→&nbsp;59.9k</sub> | −1.6%<br><sub>1.23M&nbsp;→&nbsp;1.21M</sub> | −2.6%<br><sub>5,987&nbsp;→&nbsp;5,833</sub> | ⚠️✓ |
+| [PadicHodgeTheory](PadicHodgeTheory) | −1.9%<br><sub>160&nbsp;→&nbsp;157</sub> | −4.4%<br><sub>31.4k&nbsp;→&nbsp;30.0k</sub> | −4.4%<br><sub>543k&nbsp;→&nbsp;519k</sub> | −4.1%<br><sub>2,499&nbsp;→&nbsp;2,396</sub> | ⚠️✓ |
+| [Reciprocity](Reciprocity) | −2.1%<br><sub>5,016&nbsp;→&nbsp;4,912</sub> | −3.7%<br><sub>1.51M&nbsp;→&nbsp;1.45M</sub> | −3.3%<br><sub>25.8M&nbsp;→&nbsp;25.0M</sub> | −4.3%<br><sub>109k&nbsp;→&nbsp;104k</sub> | ⚠️&nbsp;99% |
+| [Results](Results) | −0.7%<br><sub>1,742&nbsp;→&nbsp;1,729</sub> | −2.4%<br><sub>168k&nbsp;→&nbsp;163k</sub> | −1.4%<br><sub>3.41M&nbsp;→&nbsp;3.37M</sub> | −1.2%<br><sub>12.8k&nbsp;→&nbsp;12.6k</sub> | ⚠️&nbsp;57% |
+| [ZilberPink](ZilberPink) | −31.5%<br><sub>939&nbsp;→&nbsp;643</sub> | −46.6%<br><sub>159k&nbsp;→&nbsp;84.7k</sub> | −45.1%<br><sub>2.70M&nbsp;→&nbsp;1.48M</sub> | −41.6%<br><sub>8,877&nbsp;→&nbsp;5,184</sub> | ⚠️✓ |
+| Challenge.lean | same<br><sub>1</sub> | same<br><sub>26.2k</sub> | same<br><sub>480k</sub> | same<br><sub>448</sub> |  |
 
-Code lines: without blank lines (1,479,918, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
+Code lines: without blank lines (1,479,919, in the original 1,832,537) and comment lines (7, in the original 1). Tokens: each name, number, string, bracket and operator counts as one; comments do not count. Theorems: `theorem` and `lemma`, private ones too. Compiled: see [what has been checked](#what-has-been-checked-and-by-what).
 
 More detail: [with sub-folders](docs/folders.md), [history, folder by folder](docs/history.md).
 
 <!-- progress: end -->
+
+## What has been checked, and by what
+
+- **Statements:** the main theorems and the definitions they use are in `Challenge.lean`. Its text is the same as in the original.
+- **Edits:** everything else may change. Scripts and LLMs make the changes, so a change counts only if it compiles.
+- **Patched Lean:** in between we compile with [Lean 4.34.1 plus 22 later changes by Lean's developers](tools/lean/README.md), because it is faster. Some of these changes are in the kernel, and it counts fewer heartbeats, so the official Lean has the last word. Newest run (1 January 2027): 104,207 of 104,207 files without error, 836 of them with one line that is still missing here.
+- **Sample:** the official Lean compiled 520 files (0.5%) of our run of 1 January 2027 again, on top of the patched Lean's output for the files they import. They were drawn at random, with a larger share of kinds more likely to fail. All passed, and all 16,053 declarations compared were the same.
+- **Still to come:** the official Lean compiles everything, and [comparator](https://github.com/leanprover/comparator) compares the main theorems with `Challenge.lean` and checks their axioms. Until then you have to trust the patched Lean and [our lists of what it compiled](docs/compiled).
+
+Marks in the tables: ✓ = every file compiled by the official Lean; ⚠️✓ = every file compiled, but some or all only by the patched one; ⚠️ 96% = that share of the files; — = none. A script counts them: a file loses its mark when it or anything it imports changes. `Challenge.lean` has no mark, because its proofs are left open on purpose.
 
 ## Tools
 
@@ -61,7 +75,7 @@ These are research tools for x86-64 Linux and Lean 4.34.1. Their result counts o
 | Step | State |
 |:--|:--|
 | Delete unused code | nearly done |
-| Compile everything once | next |
+| Compile everything once | done, with the patched Lean |
 | Merge repeated code | started |
 | Move to a newer Lean | later |
 | Cite Mathlib and Tau Ceti instead of proving again | first few done |

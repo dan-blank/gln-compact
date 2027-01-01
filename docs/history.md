@@ -62,6 +62,9 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 13,079,957 → 13,067,963 (−0.1%) | 972,391 → 971,372 (−0.1%) |
 | 2026-12-31 | unused (641 lines without effect) | 13,067,963 → 13,067,322 (−0.005%) | 971,372 |
 | 2027-01-01 | unused (727 option lines without need) | 13,067,322 → 13,066,595 (−0.01%) | 971,372 |
+| 2027-01-01 | repairs, so that an instance stays out of 1,744 files (a merged lemma is taken from a lower file) | 13,066,595 → 13,066,579 (−0.0001%) | 971,372 → 971,371 (−0.0001%) |
+| 2027-01-01 | repairs, Lean uses them without a word in the text (three instances without a name are back) | 13,066,579 → 13,066,612 (+0.0003%) | 971,371 → 971,374 (+0.0003%) |
+| 2027-01-01 | repairs, its importer takes its imports (a file left without declarations goes) | 13,066,612 → 13,066,599 (−0.0001%) | 971,374 |
 
 **[AbcConjecture](https://github.com/dan-blank/gln-compact/commits/main/AbcConjecture)**
 
@@ -183,6 +186,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 42 files without a declaration removed | 732,100 → 732,044 (−0.01%) | 38,401 → 38,399 (−0.01%) |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 732,044 → 731,983 (−0.01%) | 38,399 → 38,392 (−0.02%) |
 | 2027-01-01 | unused (727 option lines without need) | 731,983 → 731,505 (−0.1%) | 38,392 |
+| 2027-01-01 | repairs, so that an instance stays out of 1,744 files (a merged lemma is taken from a lower file) | 731,505 → 731,489 (−0.002%) | 38,392 → 38,391 (−0.003%) |
 
 **[AlgebraicGeometry/CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/commits/main/AlgebraicGeometry/CurvesAndAbelianSchemes)**
 
@@ -202,6 +206,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 42 files without a declaration removed | 597,695 → 597,639 (−0.01%) | 31,442 → 31,440 (−0.01%) |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 597,639 → 597,578 (−0.01%) | 31,440 → 31,433 (−0.02%) |
 | 2027-01-01 | unused (727 option lines without need) | 597,578 → 597,100 (−0.1%) | 31,433 |
+| 2027-01-01 | repairs, so that an instance stays out of 1,744 files (a merged lemma is taken from a lower file) | 597,100 → 597,084 (−0.003%) | 31,433 → 31,432 (−0.003%) |
 
 **[AnabelianGeometry](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry)**
 
@@ -385,6 +390,27 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 72,038 lines without effect removed | 2,103,457 → 2,102,251 (−0.1%) | 221,825 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 2,102,251 → 2,099,325 (−0.1%) | 221,825 → 221,495 (−0.1%) |
 | 2027-01-01 | unused (727 option lines without need) | 2,099,325 → 2,099,298 (−0.001%) | 221,495 |
+| 2027-01-01 | repairs, Lean uses them without a word in the text (three instances without a name are back) | 2,099,298 → 2,099,331 (+0.002%) | 221,495 → 221,498 (+0.001%) |
+| 2027-01-01 | repairs, its importer takes its imports (a file left without declarations goes) | 2,099,331 → 2,099,318 (−0.001%) | 221,498 |
+
+**[GaussianModel/FormsAsCovers/MainTheorem](https://github.com/dan-blank/gln-compact/commits/main/GaussianModel/FormsAsCovers/MainTheorem)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-31 | unused, 13,645 declarations (GaussianModel) | 432,371 → 415,806 (−3.8%) | 34,315 → 32,784 (−4.5%) |
+| 2026-12-31 | unused (declarations that nothing uses) | 415,806 → 410,400 (−1.3%) | 32,784 → 32,245 (−1.6%) |
+| 2026-12-31 | imports: the old load order again | 410,400 → 410,403 (+0.001%) | 32,245 |
+| 2026-12-31 | clean: 72,038 lines without effect removed | 410,403 → 409,854 (−0.1%) | 32,245 |
+| 2026-12-31 | unused (1,448 declarations that nothing uses) | 409,854 → 409,768 (−0.02%) | 32,245 → 32,242 (−0.01%) |
+| 2027-01-01 | repairs, its importer takes its imports (a file left without declarations goes) | 409,768 → 409,755 (−0.003%) | 32,242 |
+
+**[GaussianModel/FormsAsCovers/Sheaf](https://github.com/dan-blank/gln-compact/commits/main/GaussianModel/FormsAsCovers/Sheaf)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-31 | unused, 13,645 declarations (GaussianModel) | 5,381 → 4,277 (−20.5%) | 458 → 369 (−19.4%) |
+| 2026-12-31 | unused (declarations that nothing uses) | 4,277 → 3,152 (−26.3%) | 369 → 283 (−23.3%) |
+| 2027-01-01 | repairs, Lean uses them without a word in the text (three instances without a name are back) | 3,152 → 3,185 (+1.0%) | 283 → 286 (+1.1%) |
 
 **[Motives](https://github.com/dan-blank/gln-compact/commits/main/Motives)**
 
