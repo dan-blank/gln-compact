@@ -1,4 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Statements.Characters
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Statements.SurfaceGroup
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.ReductionStatementsPart01
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.PadicSimpson.CocycleTraces.RankOne
 
 noncomputable section

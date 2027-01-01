@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.UniformWeights.SurfaceQuotientGroups
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenSubgroups.IntermediateStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SurfaceGroupDuality.Statement
 
 namespace AbsoluteGrothendieck.SurfaceGroupFreeCover

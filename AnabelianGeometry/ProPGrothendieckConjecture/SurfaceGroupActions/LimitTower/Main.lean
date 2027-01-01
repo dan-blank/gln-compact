@@ -1,7 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.LimitTower.TowerTheorems
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.LimitTower.BoundedFunctions
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.ReductionStatementsPart02
-
-namespace ProPGrothendieck.SurfaceActionLimitTower.C
-theorem nrm_holds₂ : RelationMatrixOfFrame := nrm_of tower_gridRelationsBaseChange
-end ProPGrothendieck.SurfaceActionLimitTower.C

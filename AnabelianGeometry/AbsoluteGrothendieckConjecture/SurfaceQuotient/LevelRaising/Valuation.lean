@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SurfaceQuotient.LevelRaising.Grading
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SurfaceQuotient.RankDivisibility.PowerSeriesIdeals
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SurfaceQuotient.GramMatrix.Valuation
+import Mathlib.RingTheory.MvPowerSeries.Inverse
+import Mathlib.RingTheory.MvPowerSeries.NoZeroDivisors
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.Algebra.CharP.Lemmas
 
 namespace AbsoluteGrothendieck.SurfaceGroupFreeCover
 open AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.IwasawaAlgebraModules MvPowerSeries

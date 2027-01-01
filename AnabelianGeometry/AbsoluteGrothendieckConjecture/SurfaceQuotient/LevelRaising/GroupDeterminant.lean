@@ -1,5 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SurfaceQuotient.LevelRaising.Grading
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SurfaceQuotient.LevelRaising.RegularRepresentation
+import Mathlib.RingTheory.Norm.Transitivity
+import Mathlib.RingTheory.MvPowerSeries.Basic
+import Mathlib.Algebra.CharP.Lemmas
+import Mathlib.Algebra.CharP.Algebra
 
 namespace AbsoluteGrothendieck.SurfaceGroupFreeCover
 open AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.IwasawaAlgebraModules MvPowerSeries

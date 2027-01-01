@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.CohomologyStatements
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.OpenImageStatements
 
 noncomputable section
 namespace ProPGrothendieck.IR

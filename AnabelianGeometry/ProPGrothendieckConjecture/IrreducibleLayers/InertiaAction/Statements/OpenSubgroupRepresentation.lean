@@ -1,6 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.OuterActionStatements
-import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.HyperbolicCurveStatements
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.RamifiedTowerDefs
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.ClopenClassStatements
 
 noncomputable section

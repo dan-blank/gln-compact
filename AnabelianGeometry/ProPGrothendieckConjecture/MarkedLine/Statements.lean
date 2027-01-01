@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedLine
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedLine.NoncommutativePowerSeries
 import AnabelianGeometry.ProPGrothendieckConjecture.Part07
 
 noncomputable section

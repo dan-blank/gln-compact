@@ -1,9 +1,0 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.Splitting.SurfaceGroupQuotient
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.UniformWeights.NegativeWeightReduction
-
-namespace AbsoluteGrothendieck.HodgeTateJetWeights
-variable (p : ℕ) [Fact p.Prime]
-
-theorem demushkin_allQuotientsSurfaceGroups_holds : UniformWeights.DemushkinAllQuotientsSurfaceGroups p := WeightTowerSplitting.demushkin_allQuotientsSurfaceGroups_of_freeQuotient p (UniformWeights.freeQuotientIsSurfaceGroup_holds₂ p)
-theorem allMarked_eigenbases : UniformWeights.AllP p (UniformWeights.c1 p) := UniformWeights.allMarked_eigenbases_of_surface_quotients p (demushkin_allQuotientsSurfaceGroups_holds p)
-end AbsoluteGrothendieck.HodgeTateJetWeights

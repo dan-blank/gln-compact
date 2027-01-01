@@ -1,4 +1,8 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.SurfaceQuotient.DiscriminantExponent.DeterminantBoundValuationRing
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.RingTheory.DiscreteValuationRing.Basic
+import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.RingTheory.LocalRing.ResidueField.Basic
 import Mathlib.RingTheory.Localization.AtPrime.Basic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
 import Mathlib.RingTheory.Noetherian.UniqueFactorizationDomain

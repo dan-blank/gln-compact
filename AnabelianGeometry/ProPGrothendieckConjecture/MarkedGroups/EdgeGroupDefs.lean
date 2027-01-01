@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.WeightOneDefs
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.EdgeGroups
 
 noncomputable section
 namespace ProPGrothendieck.MarkedSurfaceGroups

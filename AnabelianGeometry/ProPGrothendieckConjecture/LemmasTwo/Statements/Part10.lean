@@ -1,6 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.LemmasTwo.Statements.Part09
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.FrobeniusGroupData
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.HyperbolicFibreExtension
 
 noncomputable section
 namespace ProPGrothendieck.MotivicMarkedExtensions.X

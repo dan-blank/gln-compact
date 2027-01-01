@@ -1,5 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.ConverseDefs
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.OuterCentraliserDefs
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedGroups.DoubleDefs
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.LevelComparison.Defs
 
 noncomputable section

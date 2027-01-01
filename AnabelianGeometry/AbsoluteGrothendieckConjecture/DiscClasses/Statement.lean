@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ThickLeaves.Statements
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ThickLeaves.Defs
 
 namespace AbsoluteGrothendieck.DiscClassDeformation
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.T0 Filter Topology

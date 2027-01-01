@@ -1,7 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.DescentSteps
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedLine.TameInertia
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedLine.RootsOfUnity
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedLine.TowerAutomorphism
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.NonarchimedeanAnalysis.Places
 
 noncomputable section

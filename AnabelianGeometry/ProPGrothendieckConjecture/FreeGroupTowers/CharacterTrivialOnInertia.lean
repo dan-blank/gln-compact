@@ -1,5 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.FreeGroupTowers.Statements
-import AnabelianGeometry.ProPGrothendieckConjecture.FreeQuotientExamples.CyclicCover
+import AnabelianGeometry.ProPGrothendieckConjecture.FreeQuotientExamples.PuncturedLine
+import AnabelianGeometry.ProPGrothendieckConjecture.ProSigmaHomConjecture.NonabelianOpenSubgroups
 import AnabelianGeometry.ProPGrothendieckConjecture.Part07.Part08
 
 noncomputable section

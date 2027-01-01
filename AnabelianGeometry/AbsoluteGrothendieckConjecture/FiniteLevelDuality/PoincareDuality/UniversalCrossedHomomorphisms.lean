@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.FiniteLevelDuality.PoincareDuality.Statements
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.FiniteLevelDuality.Statement
 
 namespace AbsoluteGrothendieck.DualityKoszulLatticeNorm
 open AbsoluteGrothendieck.SecondMomentDistributions

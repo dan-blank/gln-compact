@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.SmoothFibreTowers.CanonicalFormsSeparatePoints
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Statements.PeriodMatrix
 import AnabelianGeometry.ProPGrothendieckConjecture.Monodromy.LemmasPart03.Statement
 
 

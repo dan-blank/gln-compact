@@ -1,5 +1,5 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.ArithmeticGroupStatements
-import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.LimitTower.Main
+import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.LimitTower.TowerTheorems
 
 noncomputable section
 namespace ProPGrothendieck.SurfaceActionLimitTower.GeometricIsomorphismCriterion
