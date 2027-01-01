@@ -12,6 +12,7 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.SenSplittingMarkedGroup.O AbsoluteGrothendieck.GaussPointSenTheory.SenOperator AbsoluteGrothendieck.SenSplittingMarkedGroup.OpenGroupFoxCalculus Filter Topology
 open AbsoluteGrothendieck.TransportRankOne.Res (isCompatibleRootsOfUnity_io_eps_atEveryPrime toZModPow_eq_iff_pow_dvd_sub coboundary_modPow_of_pow_mul_coboundary)
 
+open AbsoluteGrothendieck.TransportRankOne.S0 (gaussField_le_of_genOver sz_j)
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 

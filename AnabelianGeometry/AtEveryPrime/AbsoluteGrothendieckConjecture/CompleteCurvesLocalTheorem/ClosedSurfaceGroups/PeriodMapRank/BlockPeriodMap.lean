@@ -8,6 +8,7 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.SenSplittingMarkedGroup.O AbsoluteGrothendieck.GaussPointSenTheory.SenOperator AbsoluteGrothendieck.SenSplittingMarkedGroup.OpenGroupFoxCalculus Filter Topology
 open AbsoluteGrothendieck.TransportRankOne.Res (hy_eq_zero_of_Ev_eq_zero Ev_mono₂ minor_eq_zero_of_not_linearIndependent continuous_addHom_toV_eq_form)
 
+open AbsoluteGrothendieck.TransportRankOne.S0 (sz_j)
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
