@@ -4,7 +4,6 @@ import Functoriality.SmallRank.EllipticCurves.GaloisImage.Defs
 import Functoriality.SmallRank.Curves.DiagonalCurves.PlacesAndInertia
 import Functoriality.SmallRank.EllipticCurves.TateModule.WeierstrassScheme
 import Functoriality.SmallRank.GaloisRepresentations.Adequacy.DihedralCase
-import Functoriality.SmallRank.GaloisRepresentations.Automorphy.BaseChangeLifting
 import Functoriality.SmallRank.Algebra.PatchingAlgebra.IrreducibleProducts
 import Functoriality.SmallRank.Algebra.PatchingAlgebra.FullSupport
 section

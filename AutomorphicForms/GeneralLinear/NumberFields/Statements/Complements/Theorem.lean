@@ -21,7 +21,7 @@ import AutomorphicForms.GeneralLinear.NumberFields.Statements.Parameters.Theorem
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Footing
 
 namespace GeneralLinearForms.MainStatements₂
-theorem moreFree [Footing] : UnconditionalComplements := ⟨Spectrum.free, Fields2.free, Analytic.free, Newforms2.free, Pairs.free, Cusps2.free, Recip.free, Least2.free, Classical2.free, Sato2.free, Varieties.free, Elliptic.free, LanglandsGroupUniqueness.free, Weil2.free⟩
+theorem moreFree [Footing] : UnconditionalComplements := ⟨Spectrum.free, Analytic.free, Newforms2.free, Pairs.free, Cusps2.free, Recip.free, Least2.free, Classical2.free, Sato2.free, Varieties.free, Elliptic.free, LanglandsGroupUniqueness.free, Weil2.free⟩
 theorem moreOver [Footing] (F : Type) [Field F] [NumberField F] (g : Good F) : ComplementsOverField Good F := ⟨Spectrum.onGood F g, Analytic.onGood F g, Pairs.onGood F g, Cusps2.onGood F g, Recip.onGood F g, Least2.onGood F g, Classical2.onGood F g, Sato2.onGood F g, Varieties.onGood F g, Elliptic.onGood F g, Group.onGood F g, LanglandsGroupUniqueness.onGood F g, Weil2.onGood F g⟩
 theorem moreShape [Footing] (W : CommonWitness) : LanglandsGroupComplements W.L := ⟨Classical2.shape W, Shape.shape W, Group.shape W, Weil2.shape W, Params.shape W⟩
 theorem moreLaws [Footing] (W : CommonWitness) (F : Type) [Field F] [NumberField F] (g : Good F) : LanglandsGroupLawsOverField Good W.L F := ⟨Analytic.group W F g, Pairs.group W F g, Least2.group W F g, Group.group W F g, Weil2.group W F g, Params.group W F g⟩

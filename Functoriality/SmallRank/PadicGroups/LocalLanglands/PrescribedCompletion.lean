@@ -1,6 +1,8 @@
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.RegularCharacters
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.PrimeDegreePlaces
-import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.HeckeMatrices
+import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.RationalFieldTower
+import Functoriality.SmallRank.AutomorphicForms.LocalComponents.SphericalComponents
+import Functoriality.SmallRank.PadicGroups.IwahoriSegments.SegmentLFactors
 import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.GaloisGroups
 import Functoriality.SmallRank.GaloisRepresentations.AttachedRepresentations.Frobenius
 section

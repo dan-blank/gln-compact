@@ -1,4 +1,6 @@
-import Functoriality.SmallRank.RealGroups.KFiniteVectors.Admissibility
+import Functoriality.SmallRank.AutomorphicForms.ArchimedeanComponent.CoefficientMaps
+import ForMathlib.Compatibility.ShortNames
+import Functoriality.SmallRank.AutomorphicForms.FlathNumberField.Main
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.Statement
 open Set Filter Topology Function MeasureTheory Matrix
 open scoped ComplexConjugate InnerProductSpace ContDiff Classical

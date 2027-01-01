@@ -1,6 +1,10 @@
 import Functoriality.SmallRank.AutomorphicForms.GL2BaseChangeAutomorphy.VoronoiTateStatement
 import ForMathlib.Compatibility.MemLp
-import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.WhittakerCoefficient
+import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.Statements
+import Functoriality.SmallRank.Adeles.ThetaSums.MirabolicUnfolding
+import Functoriality.SmallRank.LFunctions.EulerProducts.ProductHaarMeasure
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+import Functoriality.SmallRank.Adeles.ThetaSums.FiniteFourierTransform
 import Functoriality.SmallRank.AutomorphicForms.BaseChangeGL1.StrongMultiplicityOne
 import Functoriality.SmallRank.Parts.Part04
 import Functoriality.SmallRank.LFunctions.ArchimedeanRankinSelberg.PolynomialSections

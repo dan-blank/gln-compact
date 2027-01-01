@@ -151,7 +151,7 @@ theorem own (C : Core) : TensorProductIngredients :=
   { fl := F, gb := supercuspidalGlobalisation_holds₂, tens := tens_ I segment_first_statement_holds segment_pole_count_holds segment_irreducible_product_holds (segment_global_statement_of_inputs I), g2 := g2 I F, te := exists_type_of_induced_type I F, b70 := b70 I, b7 := b7 I, b7u := b7u I,
     ct := cuspt I F, rk := conjugate_selfTwist_rank_of_hypotheses I, cs := conj_place_selfTwist I, bct := bct I F, term := term I F,
     hilbertNinetyTame₂ := hilbertNinetyTame_of_principalSeries I (bct I F) (term I F) (hilbertNinetyPrincipalSeries_holds I F), hilbertNinetyPrincipalSeries₂ := hilbertNinetyPrincipalSeries_holds I F, keep := keep I F (bct I F),
-    dw := dropW I F (bct I F) (conjugate_selfTwist_rank_of_hypotheses I), sel := fun w h p r => selk I w h p r (b7 I) (tempered_places I F) C.nv }
+    dw := dropW I F (bct I F) (conjugate_selfTwist_rank_of_hypotheses I) }
 theorem tensorPrimeRankInducedType_of_core (C : Core) (O : TensorProductIngredients) : TensorPrimeRankInducedType := tensorPrimeRankInducedType_of_hilbertNinety C.gl (w2' C O) (hilbertNinetyBaseFields_holds C O) O.tens O.ct
   (TensorLocalData.exactOf C.gl segment_irreducible_product_holds (segment_global_statement_of_inputs C.gl)) (sameType_of C.gl) (archimedean_jpss_data_exists_arch_factor_unique C.gl)
 theorem tensorCuspidalOfNoSelfTwist_of_core (C : Core) : TensorCuspidalOfNoSelfTwist := cuspQ_of_tenQ_of_quad2 C.gl fl (tensorPrimeRankInducedType_of_core C (own C)) (quadratic_step_prescribed_character places splitF)

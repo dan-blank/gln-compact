@@ -1,4 +1,4 @@
-import Functoriality.SmallRank.GaloisRepresentations.Automorphy.BaseChangeLifting
+import Functoriality.SmallRank.GaloisRepresentations.Automorphy.Recognition
 import Functoriality.SmallRank.Statements.AutomorphicRepresentations.PadicHodgeTheory
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
 import Functoriality.SmallRank.AutomorphicForms.Definitions.HypothesisBundles

@@ -1,4 +1,6 @@
-import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.LocalPointsDefs
+import Functoriality.SmallRank.GaloisRepresentations.SerreFontaineMazur.Defs
+import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.Completions
+import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.GenericCurve
 import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.Completions
 import Functoriality.SmallRank.Curves.MoretBailly.LocalFields
 import Functoriality.SmallRank.EllipticCurves.TateModule.GoodReduction

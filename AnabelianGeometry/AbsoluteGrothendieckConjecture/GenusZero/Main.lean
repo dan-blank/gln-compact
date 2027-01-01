@@ -60,8 +60,6 @@ structure Parts : Prop where
   e83 : CrossedProductTowers.ExistsFullTower p
   e91 : CrossedProductTowers.CofinalFunctionField p
   e92 : CrossedProductTowers.TowerGenusZero p
-  red : CrossedProductTowers.ReductionStatement p
-  tow : W77.In p → TowerFormsPoints.VisibleFormCombinationOfTowerForms p
   perf : TowerFormsPoints.In p → TowerFormsPoints.PerfectnessStatement p
   rank : TowerFormsPoints.In p → TowerFormsPoints.RankFormula p
   tw : TowerFormsPoints.In p → TowerFormsPoints.TwistedConjugationAction p

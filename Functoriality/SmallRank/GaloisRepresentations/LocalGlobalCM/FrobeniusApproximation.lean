@@ -3,7 +3,10 @@ import Functoriality.SmallRank.GaloisRepresentations.LocalGlobalTorsion.Frobeniu
 import Functoriality.SmallRank.GaloisRepresentations.LocalGlobalTorsion.Statements
 import Functoriality.SmallRank.GaloisRepresentations.Patching.GaloisFromLocalComponents
 import Functoriality.SmallRank.NumberFields.Towers.CMFields
-import Functoriality.SmallRank.AutomorphicForms.HilbertModularForms.FieldIsomorphismTransport
+import Functoriality.SmallRank.Statements.SolubleTransfers.SerreConjecture
+import Functoriality.SmallRank.AutomorphicForms.HilbertModularForms.FourierCoefficients
+import Functoriality.SmallRank.AutomorphicForms.FieldTransport.Completions
+import Functoriality.SmallRank.AutomorphicForms.FieldTransport.IntegralModel
 import Functoriality.SmallRank.GaloisRepresentations.HarrisTrick.WildCharacters
 section
 

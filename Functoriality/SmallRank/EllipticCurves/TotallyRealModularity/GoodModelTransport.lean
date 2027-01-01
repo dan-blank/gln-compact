@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.IntermediateStatements
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import Functoriality.SmallRank.HeckeAlgebras.Congruences.InducedPrime
-import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.ModularitySatoTateStatement
 import Functoriality.SmallRank.Statements.Ramanujan.SatoTate
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.EulerProduct
 import Functoriality.SmallRank.LFunctions.DirichletSeriesPositivity.Places

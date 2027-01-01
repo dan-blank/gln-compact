@@ -1,8 +1,0 @@
-import Functoriality.SmallRank.GaloisRepresentations.ModularityWeightTwo.SerreFlat
-import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.Main
-import Functoriality.SmallRank.PadicHodgeTheory.FontaineLaffailleRankTwo.LiftingTheorems
-import Functoriality.SmallRank.GaloisRepresentations.Patching.Main02
-namespace TotallyRealModularity
-theorem unramifiedLiftingStep_holds : UnramifiedLiftingStep := FontaineLaffaille.unramifiedLiftingStep_of_inputs RankTwoModularityLifting.inputs
-theorem fontaineMazur_ordinary_unramified : FontaineMazurRankTwo₂ := fontaineMazurRankTwo_of_lift unramifiedLiftingStep_holds
-end TotallyRealModularity

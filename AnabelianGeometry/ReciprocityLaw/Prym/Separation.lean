@@ -79,7 +79,7 @@ theorem exists_proQuotient (Y : LocalCurve X ℓ) (hS : X.IsCover S) [hN : S.Nor
       Subtype.ext (AlgEquiv.ext (γ.surjective.forall.2 fun z => by rw [hw, hj, hj, hv]))
     exact (congrArg (MulAut.conj q) (hκr e (f u) (f v) (by rwa [hf, hf]))).trans hkv.symm
   obtain ⟨O, hO, hindex⟩ := exists_characteristic Z
-  have generic := ProPGrothendieck.CurveTowers.UI_of_UG2 ProPGrothendieck.HyperbolicCurves.isomorphismGeometricOverBase_and_examples.2.2
+  have generic := ProPGrothendieck.CurveTowers.UI_of_UG2 ProPGrothendieck.HyperbolicCurves.isomorphismGeometricOverBase_and_examples.2
   obtain ⟨hirr, htransl⟩ := ProPGrothendieck.CurveTowers.e1_mono hlocal (ProPGrothendieck.CurveTowers.layerAuxiliaryLemma_of_layerIndependenceLemma generic (ProPGrothendieck.CurveTowers.group_statement_of_layer_independence ProPGrothendieck.HyperbolicCurves.nonhyperellipticGenusSixCondition_holds
     ProPGrothendieck.HyperbolicCurves.t9_holds ProPGrothendieck.HyperbolicCurves.twistedCanonical_holds ProPGrothendieck.IR.normalSubgroupsSpanEqually_holds generic) ProPGrothendieck.CurveTowers.group_auxiliary_statement_holds ℓ _ Z _ _ hcurve ⟨O, hO.1⟩
     hindex T)

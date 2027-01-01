@@ -17,7 +17,7 @@ import Functoriality.SmallRank.Analysis.IntegralTransforms.GammaVerticalStrips
 import Functoriality.SmallRank.LFunctions.RankinSelbergLocal.LocalSelfDuality
 import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.LocalMellinTransforms
 import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.CuspidalAndEisenstein
-import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.Multiplicativity
+import Functoriality.SmallRank.Statements.BaseChangeAndInduction.Part04
 import Functoriality.SmallRank.AutomorphicForms.SmoothCuspForms.RadialAverage
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Statements
 import Functoriality.SmallRank.LFunctions.EulerProducts.ChevalleyCongruenceDensity

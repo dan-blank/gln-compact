@@ -12,7 +12,6 @@ import Functoriality.Statements.AutomorphicForms.ConstantTerm.FrobeniusReciproci
 import Functoriality.Statements.AutomorphicForms.ConstantTerm.MonicPolynomialFactors
 import Functoriality.Statements.ArchimedeanParameters.ContinuousCharacters
 import Functoriality.SmallRank.Statements.MaassForms.ModerateGrowth
-import Functoriality.SmallRank.Statements.RamanujanSelbergGL2.ModerateGrowth
 import Functoriality.SmallRank.Statements.MaassForms.SatoTate
 namespace AutomorphicRepresentation
 def Parent : Prop := Functoriality ∧ ((MaassForm.Selberg ∧ MaassForm.Ramanujan) ∧ MaassForm.SelbergMod ∧ MaassForm.RamanujanMod) ∧ GT.Main ∧ GT.MainMod ∧

@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.ModerateGrowthGL2
+import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.MirabolicUnfolding
+import Functoriality.SmallRank.LFunctions.RankinSelberg.EqualRankStatements
 import Functoriality.SmallRank.LFunctions.RankinSelberg.EqualRankStatements
 import Functoriality.SmallRank.Analysis.IntegralTransforms.GammaVerticalStrips
 import Functoriality.SmallRank.LFunctions.EulerProducts.AdditiveEulerProduct

@@ -28,7 +28,6 @@ structure In : Prop where
   ent : RankinSelbergTheory.Ent
   fe : RankinSelbergTheory.GlobalFunctionalEquation₂
   gj0 : RankinSelbergTheory.GodementJacquetGammaFactor
-  mul2 : RankinSelbergTheory.ArchMultiplicativityGLnGL2
   stab : UniformPairGammaStability
   lemG : GammaComparisonOfEqualSatake
   weakProductFinitePlacesNonunitary₂ : WeakProductFinitePlacesNonunitary
@@ -51,7 +50,6 @@ structure In : Prop where
   tame : TameGL
   locBC2 : LocBC2
   h3 : RankinSelbergTheory.H3
-  pole' : RankinSelbergPoleEitherOrder
 structure Fl : Prop where
   places : Places
   a21 : GrunwaldWangPrimeDegreeSplit

@@ -1,9 +1,17 @@
 import Functoriality.SmallRank.LFunctions.RankinSelberg.DecayStatements
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.BesselFunctions.LanglandsKernelDifferentialEquation
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.BesselFunctions.LanglandsKernelNonzero
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.BesselFunctions.LanglandsKernelDerivative
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.BesselFunctions.LanglandsKernelIntegrable
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Analysis.BesselFunctions.LanglandsWhittakerEquationModerateGrowth
+import Mathlib.Analysis.MellinTransform
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
+import Mathlib.Analysis.SpecialFunctions.Gamma.Deligne
+import Mathlib.Analysis.SpecialFunctions.Gamma.Basic
+import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import Mathlib.Analysis.Calculus.Deriv.Basic
+import Mathlib.Analysis.Calculus.Deriv.MeanValue
+import Mathlib.Analysis.Calculus.Deriv.Prod
+import Mathlib.Analysis.ODE.Gronwall
+import Mathlib.Analysis.ODE.ExistUnique
+import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import Mathlib.Topology.Order.MonotoneConvergence
 import Functoriality.SmallRank.AutomorphicForms.WhittakerFunctions.Factorisation
 section
 open NumberField Matrix MeasureTheory Filter Topology Set

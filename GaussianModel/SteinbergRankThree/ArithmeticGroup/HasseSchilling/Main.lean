@@ -1,5 +1,5 @@
 import GaussianModel.SteinbergRankThree.ArithmeticGroup.HasseSchilling.Kummer
-import GaussianModel.SteinbergRankThree.ArithmeticGroup.HasseSchilling.CongruentToOne
+import GaussianModel.SteinbergRankThree.ArithmeticGroup.LocalNorms
 import GaussianModel.SteinbergRankThree.ArithmeticGroup.HasseSchilling.SymbolAlgebras
 
 namespace SteinbergRankThree.Hasse

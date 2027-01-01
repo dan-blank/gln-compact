@@ -7,7 +7,6 @@ import Functoriality.SmallRank.PadicGroups.TemperedGL2.AtkinOperatorPrincipalSer
 import Functoriality.SmallRank.PadicGroups.TemperedGL2.Main
 import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.LatticeCuspMeans
 import Functoriality.SmallRank.GaloisRepresentations.HilbertModularForms.Contragredient
-import Functoriality.SmallRank.GaloisRepresentations.HilbertBaseChange.Crystallinity
 import Functoriality.SmallRank.GaloisRepresentations.HilbertModularForms.FrobeniusApproximation
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Converse
 import Functoriality.SmallRank.LFunctions.RankinSelberg.DensityTheorem

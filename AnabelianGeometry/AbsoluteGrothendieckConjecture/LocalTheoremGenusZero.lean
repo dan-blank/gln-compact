@@ -39,8 +39,6 @@ theorem l0_parts : Parts p where
   e83 := CrossedProductTowers.existsFullTower₂ p
   e91 := CrossedProductTowers.cofinalFunctionField₂ p
   e92 := CrossedProductTowers.towerGenusZero₂ p
-  red := CrossedProductTowers.tateAlgebraReduction p
-  tow := W77.visibleFormCombinationOfTowerForms_holds
   perf := TowerFormsPoints.perfectnessStatement_holds₃ p
   rank := TowerFormsPoints.rankFormula_holds₂ p
   tw := TowerFormsPoints.twistedConjugationAction_holds₆ p

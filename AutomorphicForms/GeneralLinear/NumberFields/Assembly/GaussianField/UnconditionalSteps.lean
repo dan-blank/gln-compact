@@ -1,4 +1,6 @@
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SteinbergConverse.StatementPart03
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SteinbergConverse.StatementPart02
+import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.ParameterConductorBound.NumberFieldSteps
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.PotentialAutomorphy.Statement
 import AutomorphicForms.GeneralLinear.NumberFields.Parts.Glue
 import GaussianModel.SteinbergForms.TrueCovers.Statement.Exponents
 

@@ -1,4 +1,7 @@
-import Functoriality.SmallRank.Assembly.LiftingOverCMFields.FromDegreeShifting
+import Functoriality.SmallRank.GaloisRepresentations.LiftingOverCMFields.LevelCommutativeAlgebra
+import Functoriality.SmallRank.GaloisRepresentations.LocalGlobalUnramified.Statements
+import Functoriality.SmallRank.GaloisRepresentations.WeightZeroFormsCM.IntegralHeckePolynomial
+import Functoriality.SmallRank.GaloisRepresentations.ResidualHypotheses.SimultaneousAvoidance
 import Functoriality.SmallRank.Assembly.LiftingOverCMFields.DegreeShiftingSplit
 
 namespace DerivedPatching

@@ -65,8 +65,6 @@ structure PartsAtEveryPrime : Prop where
   e83 : CrossedProductTowers.ExistsFullTowerAtEveryPrime p
   e91 : CrossedProductTowers.CofinalFunctionFieldAtEveryPrime p
   e92 : CrossedProductTowers.TowerGenusZeroAtEveryPrime p
-  red : CrossedProductTowers.ReductionStatementAtEveryPrime p
-  tow : W77.InAtEveryPrime p → TowerFormsPoints.VisibleFormCombinationOfTowerFormsAtEveryPrime p
   perf : TowerFormsPoints.InAtEveryPrime p → TowerFormsPoints.PerfectnessStatementAtEveryPrime p
   rank : TowerFormsPoints.InAtEveryPrime p → TowerFormsPoints.RankFormulaAtEveryPrime p
   tw : TowerFormsPoints.InAtEveryPrime p → TowerFormsPoints.TwistedActionFiniteOrbitEqZeroAtEveryPrime₂ p

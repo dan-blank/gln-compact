@@ -57,7 +57,7 @@ theorem exists_cc (ι : ℂ →+* ℂ_[p]) (π : Form) :
   generalize C.Zeta.pl π.K v = w at n s ⊢
   have := ofRoots_top ((RamanujanSelberg.satR P w).map (· * ((LocalCorrespondence.lf w).q : ℂ) ^ (-π.x : ℂ)))
   have pr : (RamanujanSelberg.satR P w).prod = η.loc w (SymplecticTransfer.unif w) := by
-    have G : BaseChangeAndInduction.Glob := BaseChangeAndInduction.CuspFormLocalComponents₂.glob' RankinSelbergTheory.Main.all.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+    have G : BaseChangeAndInduction.Glob := BaseChangeAndInduction.CuspFormLocalComponents₂.glob' RankinSelbergTheory.Main.all.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
     obtain ⟨a, b⟩ := sph_cc G π.odd.pos c w s
     exact Multiset.singleton_inj.1 (b.symm.trans (sat_char G η w a))
   rw [Multiset.card_map, n] at this

@@ -1,4 +1,7 @@
-import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.BigCellComplex
+import Mathlib
+import Functoriality.SmallRank.RealGroups.LanglandsClassification.MeasureLemmas
+import Functoriality.SmallRank.RealGroups.LanglandsClassification.SmoothIwasawa
+import Functoriality.SmallRank.RealGroups.LanglandsClassification.StandardModuleCoefficients
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Defs
 import Functoriality.SmallRank.LFunctions.RankinSelberg.EqualRankStatements
 import Functoriality.SmallRank.LFunctions.RankinSelberg.Seminorms

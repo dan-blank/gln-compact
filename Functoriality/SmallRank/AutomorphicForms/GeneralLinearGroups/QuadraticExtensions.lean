@@ -19,7 +19,7 @@ import Functoriality.SmallRank.Assembly.GlobalComparison.GammaFactors
 import Functoriality.SmallRank.AutomorphicForms.FlathSymplectic.IrreducibleFactor
 import Functoriality.SmallRank.GaloisRepresentations.Automorphy.SolubleDescent
 import Functoriality.SmallRank.AutomorphicForms.ModelComparison.CasimirLaplacian
-import Functoriality.SmallRank.HarmonicAnalysis.WeilRepresentation.SchwartzSpace
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
 import Functoriality.SmallRank.HarmonicAnalysis.WeilRepresentation.PoissonSummation
 import Functoriality.SmallRank.PadicGroups.CasselmanShalika.CharacterFormula
 section

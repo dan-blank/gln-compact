@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SteinbergParameters.Steps
+import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.IwahoriSubgroup.Defs
 import AutomorphicForms.GeneralLinear.NumberFields.PadicGroups.IwahoriSubgroup.UltrametricMatrices
 import AutomorphicForms.GeneralLinear.Proofs.RecurrencesAndSeparation.LocalGroups.OpenStabilisers
 

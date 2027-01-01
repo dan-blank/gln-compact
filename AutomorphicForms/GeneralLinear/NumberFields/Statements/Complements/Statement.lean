@@ -22,7 +22,6 @@ namespace GeneralLinearForms.MainStatements₂
 
 structure UnconditionalComplements : Prop where
   spectrum : Spectrum.Free
-  fields : Fields2.Free
   analytic : Analytic.Free
   newforms : Newforms2.Free
   pairs : Pairs.Free

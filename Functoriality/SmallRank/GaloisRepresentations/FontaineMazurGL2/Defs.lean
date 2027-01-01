@@ -1,6 +1,6 @@
 import Functoriality.SmallRank.GaloisRepresentations.SerreFontaineMazur.Defs
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.HarrisTrickStatement
-import Functoriality.SmallRank.Statements.FontaineMazur.CrystallineCompatibleSystems
+import Functoriality.SmallRank.Statements.FontaineMazur.ParallelEvenWeight
 section
 open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial

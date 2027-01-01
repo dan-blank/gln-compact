@@ -1,5 +1,7 @@
 import Functoriality.SmallRank.AutomorphicForms.SmoothCuspForms.RapidDecaySiegelSets
-import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.Defs
+import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Converse
+import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Defs
+import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.ClassicalMaassForms
 import Functoriality.SmallRank.Assembly.RamanujanSelbergGL2.Main
 section
 open NumberField MeasureTheory Set Filter Topology

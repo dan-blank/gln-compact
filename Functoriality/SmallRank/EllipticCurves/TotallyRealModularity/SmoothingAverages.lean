@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.GoodModelTransport
-import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.Defs
+import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Defs
 import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.InverseTranspose
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.IntegrationByParts
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Computation
@@ -11,7 +11,6 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.StatementCom
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.CuspFormTransport
 import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.ClassicalMaassForms
 import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.Main
-import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.Defs
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Defs
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 import Functoriality.SmallRank.RealGroups.LanglandsClassification.RealExistence

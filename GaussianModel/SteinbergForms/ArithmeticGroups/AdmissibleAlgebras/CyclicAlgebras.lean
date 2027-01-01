@@ -1,4 +1,8 @@
-import GaussianModel.SteinbergForms.ArithmeticGroups.HasseNorm.Norm
+import Mathlib.RingTheory.Norm.Transitivity
+import Mathlib.RingTheory.TensorProduct.Free
+import Mathlib.FieldTheory.Galois.NormalBasis
+import Mathlib.Topology.Instances.Matrix
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
 import Mathlib.LinearAlgebra.Eigenspace.Basic
 import Mathlib.Algebra.Central.Basic
 

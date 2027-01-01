@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.UnipotentTwist.CoprimalityContradiction
+import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.Reduction
 import AnabelianGeometry.Foundations.Curves.PicardTorsion.AutomorphismMatrix
 noncomputable section
 open Classical

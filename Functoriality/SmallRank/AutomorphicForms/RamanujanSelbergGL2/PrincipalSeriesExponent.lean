@@ -13,12 +13,10 @@ import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Defs
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
 import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.BoundedAndSmooth
 import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.LatticeCuspMeans
-import Functoriality.SmallRank.Statements.RamanujanSelbergGL2.HeckeCosetProperties
 import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.LocalEmbeddings
 import Functoriality.SmallRank.PadicGroups.TemperedGL2.UnipotentFixedVectors
 import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.ClassicalMaassForms
 import Functoriality.SmallRank.PadicGroups.TemperedGL2.Main
-import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.HeckeCosets
 section
 open NumberField IsDedekindDomain Matrix
 noncomputable section

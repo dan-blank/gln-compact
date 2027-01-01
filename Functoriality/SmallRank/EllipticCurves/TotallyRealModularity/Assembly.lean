@@ -4,7 +4,6 @@ import Functoriality.SmallRank.EllipticCurves.ComplexMultiplication.Criterion
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.TwistAndSplitting
 import Functoriality.SmallRank.EllipticCurves.RealJInvariant.QuadraticTwist
 import Functoriality.SmallRank.EllipticCurves.RealJInvariant.AutomorphicInduction
-import Functoriality.SmallRank.EllipticCurves.RealJInvariant.WeierstrassTwists
 import Functoriality.SmallRank.GaloisRepresentations.Patching.DecompositionClauses
 import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.SingleMember
 namespace TotallyRealModularity

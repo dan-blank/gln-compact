@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.Levels
-import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.RestrictedAction
 import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.CommonExtension
 noncomputable section
 open Classical Matrix

@@ -1,4 +1,6 @@
-import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.LocalPointsDefs
+import Functoriality.SmallRank.GaloisRepresentations.SerreFontaineMazur.Defs
+import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.Completions
+import Functoriality.SmallRank.EllipticCurves.TwistedModularCurve.GenericCurve
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.SplitPrimes
 section
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial WeierstrassCurve IsLocalRing

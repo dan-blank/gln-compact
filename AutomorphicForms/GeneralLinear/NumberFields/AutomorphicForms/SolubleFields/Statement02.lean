@@ -1,5 +1,5 @@
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodField.Statement
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.CyclicBaseChange.Steps
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GaussianField.Steps
 
 open NumberField Filter RamanujanSelberg
 open Automorphic (IsChar)

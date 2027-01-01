@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.SpanStatement
+import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.Levels
 import AnabelianGeometry.Foundations.GaloisRepresentations.TateModuleLift.Intertwiners
 import AnabelianGeometry.Foundations.GaloisRepresentations.TateModuleLift.LevelPoints
 noncomputable section

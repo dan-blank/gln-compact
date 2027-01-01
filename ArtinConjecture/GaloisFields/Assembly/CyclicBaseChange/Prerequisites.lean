@@ -12,7 +12,7 @@ set_option autoImplicit false
 namespace ArtinGalois.EJ
 theorem jLent_holds : ArtinGalois.EJ.CombinedFunctorialityInputs := by
   unfold ArtinGalois.EJ.CombinedFunctorialityInputs
-  refine ⟨?_, ?_, SolubleTowers.all.2.2.2.2.2.2.2.1⟩
+  refine ⟨?_, ?_, SolubleTowers.all.2.2.2.2.2.2.1⟩
   · exact
       { fn := AutomorphicRepMainTheorems.functoriality
         ck := AutomorphicRepMainTheorems.checks

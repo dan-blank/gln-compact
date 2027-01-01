@@ -23,7 +23,7 @@ open PolarisedDeformation (pt Sph UnramifiedWithFrobeniusCharpoly IsUnitaryConjS
 open AutomorphicTensorProduct (cf WBC und fd cv sat)
 noncomputable section
 namespace TotallyRealModularity.ConjugateSelfDualTwist
-theorem gl : BaseChangeAndInduction.Glob := BaseChangeAndInduction.CuspFormLocalComponents₂.glob' (RankinSelbergTheory.Main.all).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+theorem gl : BaseChangeAndInduction.Glob := BaseChangeAndInduction.CuspFormLocalComponents₂.glob' (RankinSelbergTheory.Main.all).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 variable {l : ℕ} [Fact l.Prime] {ι : Ql l ≃+* ℂ} {F K : Fld} [NumberField F] [NumberField K]
 
 variable [IsCMField K]

@@ -7,7 +7,6 @@ import Functoriality.SmallRank.LFunctions.DedekindConjecture.ProductHaarIntegral
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.Comparison
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.CharacterConvolution
 import Functoriality.SmallRank.Assembly.SolubleTransfers.EulerFactorInduction
-import Functoriality.SmallRank.Assembly.SolubleTransfers.SerreConjecture
 import Functoriality.SmallRank.Assembly.Ramanujan.Main
 import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.Main
 section

@@ -50,7 +50,6 @@ import Functoriality.SmallRank.PadicGroups.DepthZeroTypes.InertialCharacters
 import Functoriality.SmallRank.PadicGroups.DepthZeroTypes.TowerScalarProduct
 import Functoriality.SmallRank.PadicGroups.DepthZeroTypes.SelfTwists
 import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.RationalFieldTower
-import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.HeckeMatrices
 import Functoriality.SmallRank.PadicGroups.DepthZeroTypes.ConjugateUnramifiedTwist
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.InfinitelyManySplitPlaces
 import Functoriality.SmallRank.LFunctions.ClassConverseTheorem.Main
@@ -70,7 +69,7 @@ import Functoriality.SmallRank.Assembly.UnitaryGroups.ConvergenceNonvanishing
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.ModifiedFunctionalEquation
 import Functoriality.SmallRank.LFunctions.ArchimedeanRankinSelberg.ThreeCircles
 namespace AutomorphicTensorProduct.CoreHypothesesAssembly
-theorem rankinSelberg_first_hypothesis : _root_.RankinSelbergTheory.Sha := (RankinSelbergTheory.Main.all).2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
+theorem rankinSelberg_first_hypothesis : _root_.RankinSelbergTheory.Sha := (RankinSelbergTheory.Main.all).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 theorem globalization_holds₂ : _root_.BaseChangeAndInduction.Glob := BaseChangeAndInduction.CuspFormLocalComponents₂.glob' rankinSelberg_first_hypothesis
 theorem SP_unitaryIsobaricStrongMultiplicityOne : _root_.BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne := BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂
 theorem exponent_finite_place_holds : _root_.BaseChangeAndInduction.LocalExponentBounds := BaseChangeAndInduction.Main.exponentBounds_holds

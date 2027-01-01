@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.FrobeniusStatement
+import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.Reduction
 import AnabelianGeometry.Foundations.LocalFields.FrobeniusLift.RootOfUnityConjugate
 noncomputable section
 open Classical Filter Polynomial

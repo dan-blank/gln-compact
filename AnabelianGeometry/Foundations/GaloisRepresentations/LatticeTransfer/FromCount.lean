@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.LatticeTransfer.Statements
+import ForMathlib.Compatibility.MemLp
+import AnabelianGeometry.Foundations.Statements.CurveModels.Part08
 noncomputable section
 open Classical Filter Matrix
 namespace PadicSections.G.LocalCurveModels

@@ -1,4 +1,14 @@
-import GaussianModel.SteinbergForms.ArithmeticGroups.HasseNorm.LocalNorms
+import Mathlib.RingTheory.Norm.Transitivity
+import Mathlib.RingTheory.TensorProduct.Free
+import Mathlib.FieldTheory.Galois.NormalBasis
+import Mathlib.Topology.Instances.Matrix
+import Mathlib.LinearAlgebra.Matrix.ToLinearEquiv
+import GaussianModel.Foundations.ArtinReciprocity.FrobeniusArtinMap
+import GaussianModel.Foundations.Ideles.FiniteCompletions
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import GaussianModel.SteinbergRankThree.ArithmeticGroup.LocalNorms
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.FieldTheory.Finite.GaloisField
 import GaussianModel.SteinbergRankThree.ArithmeticGroup.Places.PadicCompletion
 
 noncomputable section

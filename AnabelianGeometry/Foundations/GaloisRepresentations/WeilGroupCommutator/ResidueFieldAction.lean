@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.InertialCommutatorStatement
+import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.Reduction
 import AnabelianGeometry.Foundations.PadicHodgeTheory.FrobeniusLifts.ApproximateHomomorphism
 import AnabelianGeometry.Foundations.LocalFields.FrobeniusLift.Reduction
 import AnabelianGeometry.Foundations.LocalFields.FrobeniusLift.ResidueTorsion

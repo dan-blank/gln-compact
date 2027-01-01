@@ -1,4 +1,5 @@
-import GaussianModel.SteinbergRankThree.ArithmeticGroup.HasseSchilling.HasseNormTheorem
+import GaussianModel.Foundations.ArtinReciprocity.HerbrandQuotient
+import GaussianModel.Foundations.ArtinReciprocity.Main
 
 noncomputable section
 namespace SteinbergRankThree.Hasse

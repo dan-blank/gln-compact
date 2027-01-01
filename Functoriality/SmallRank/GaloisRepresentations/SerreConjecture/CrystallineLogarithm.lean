@@ -1,7 +1,7 @@
 import Functoriality.SmallRank.PadicHodgeTheory.PeriodRings.AinfCompleteness
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedCrystalline
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.DeRhamLaws
-import Functoriality.SmallRank.Statements.FontaineMazur.CrystallineCompatibleSystems
+import Functoriality.SmallRank.Statements.FontaineMazur.ParallelEvenWeight
 import Functoriality.SmallRank.Statements.FontaineMazur.ParallelEvenWeight
 section
 open Ideal PadicHodge

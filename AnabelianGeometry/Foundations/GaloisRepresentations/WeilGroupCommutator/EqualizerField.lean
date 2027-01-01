@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.RootOfUnityPowers
+import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.Reduction
+import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.ResidueFieldAction
+import AnabelianGeometry.Foundations.LocalFields.FrobeniusLift.OnRootsOfUnity
 noncomputable section
 open Classical Filter Matrix IntermediateField
 namespace PadicSections.G.LocalCurveModels

@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.SmoothCuspForms.CuspidalPairing
 import Functoriality.SmallRank.LFunctions.EulerProducts.AdditiveEulerProduct
-import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.ModerateGrowthGL2
 import Functoriality.SmallRank.LFunctions.RankinSelberg.EqualRankStatements
 section
 open NumberField Matrix MeasureTheory Filter Topology Set

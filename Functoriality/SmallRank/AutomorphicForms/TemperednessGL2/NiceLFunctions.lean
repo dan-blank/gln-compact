@@ -1,5 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.TemperednessGL2.Defs
-import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.Niceness
+import Functoriality.SmallRank.AutomorphicForms.QuadraticBaseChange.MonomialGammaFactor
+import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.SplitConstant
 open NumberField Filter Complex Polynomial
 open scoped Classical
 noncomputable section

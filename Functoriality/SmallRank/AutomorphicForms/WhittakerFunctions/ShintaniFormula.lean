@@ -1,4 +1,8 @@
-import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.WhittakerCoefficient
+import Functoriality.SmallRank.LFunctions.RankinSelbergGL2.Statements
+import Functoriality.SmallRank.Adeles.ThetaSums.MirabolicUnfolding
+import Functoriality.SmallRank.LFunctions.EulerProducts.ProductHaarMeasure
+import Mathlib.Analysis.Distribution.SchwartzSpace.Fourier
+import Functoriality.SmallRank.Adeles.ThetaSums.FiniteFourierTransform
 import Functoriality.SmallRank.LFunctions.RankinSelbergLocal.UnramifiedFactors
 import Functoriality.SmallRank.HeckeAlgebras.SphericalRepresentations.CasselmanShalika
 import Functoriality.SmallRank.PadicGroups.WhittakerFunctionals.PrincipalSeries

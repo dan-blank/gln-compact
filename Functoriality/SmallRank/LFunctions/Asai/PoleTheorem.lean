@@ -5,7 +5,8 @@ import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.PrescribedQuadr
 import Functoriality.SmallRank.LFunctions.Asai.HeckeCharacterExtension
 import Functoriality.SmallRank.LFunctions.Asai.SymmetricSquareMultisets
 import Functoriality.SmallRank.LFunctions.Asai.OrderCaseAnalysis
-import Functoriality.SmallRank.LFunctions.Asai.PoleTransport
+import Functoriality.SmallRank.AutomorphicForms.WeakLifts.SatakeParameters
+import Functoriality.SmallRank.AutomorphicForms.RamanujanExtensions.SignOfPole
 import Functoriality.SmallRank.Statements.Ramanujan.AsaiPoles
 import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.CuspFormStatement
 import Functoriality.SmallRank.AutomorphicForms.CyclicBaseChange.Statement02

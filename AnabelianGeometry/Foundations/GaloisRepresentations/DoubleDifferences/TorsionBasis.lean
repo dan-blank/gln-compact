@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.DoubleDifferences.Defs
+import ForMathlib.Compatibility.MemLp
+import AnabelianGeometry.Foundations.Statements.CurveModels.Part08
+import AnabelianGeometry.Foundations.GaloisRepresentations.TateModuleLift.LevelPoints
 noncomputable section
 open Classical Filter Matrix Topology
 namespace PadicSections.G.LocalCurveModels

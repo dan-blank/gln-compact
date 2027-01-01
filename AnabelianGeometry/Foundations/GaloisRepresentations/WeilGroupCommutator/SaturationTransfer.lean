@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantMapCount.DataStatements
+import ForMathlib.Compatibility.MemLp
+import AnabelianGeometry.Foundations.Statements.CurveModels.Part08
 import AnabelianGeometry.Foundations.GaloisRepresentations.LatticeTransfer.FromCount
 import AnabelianGeometry.Foundations.GaloisRepresentations.LatticeTransfer.MatrixMap
 import AnabelianGeometry.Foundations.PadicHodgeTheory.TiltedCover.ComparisonBijective

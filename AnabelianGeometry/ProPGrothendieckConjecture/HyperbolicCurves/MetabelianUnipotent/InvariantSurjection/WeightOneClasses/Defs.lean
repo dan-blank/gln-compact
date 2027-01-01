@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.Propositions.IsolatedRows
-import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianUnipotent.GenericForms.ClassImageUpToCocycle
 
 noncomputable section
 namespace ProPGrothendieck.HyperbolicCurves

@@ -761,7 +761,7 @@ theorem trC : F.AlgebraicCharacterPure ∧ F.AlgebraicCharactersSplitOverP ∧ E
   F.characterTransfer_holds wIn F.galoisNotionsComparison_holds F.automorphicNotionsComparison_holds AutomorphicTransferProperties.trA.2.2.2 gal0E attachedRepInput_holds kFl kUp kLo kKill (AutomorphyLifting.T.tow kFl PolarisedDeformation.H.imUp)
     (WeilDeligneTheory.cmCharacterExistence_of_cft ClassFieldsTheory.classFieldTheory_of_reciprocity) (fun p _ => ⟨PadicHodge.local_admissibility_laws p, PadicHodge.trans p⟩) AutomorphicTransferProperties.trA.1
 theorem trB : F.IndX ∧ (F.SymIn → F.SymX) := F.inductionSymmetricPowerTransfer_holds wIn F.galoisNotionsComparison_holds F.automorphicNotionsComparison_holds AutomorphicTransferProperties.trA.2.2.2
-theorem symIn : F.SymIn := fun K _ _ h => (SolubleTowers.all.2.2.2.2.2.2.1 K h).2.2.1
+theorem symIn : F.SymIn := fun K _ _ h => (SolubleTowers.all.2.2.2.2.2.1 K h).2.2.1
 end InductionSymmetricPowerTransfer
 
 theorem chPure : F.AlgebraicCharacterPure := InductionSymmetricPowerTransfer.trC.1

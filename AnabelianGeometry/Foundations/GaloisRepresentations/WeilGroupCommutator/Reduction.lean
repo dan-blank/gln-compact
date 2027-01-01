@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.ActionOnCover
-import AnabelianGeometry.Foundations.GaloisRepresentations.TateModuleLift.SpanEquivariant
+import AnabelianGeometry.Foundations.GaloisRepresentations.TateModuleLift.Intertwiners
 import AnabelianGeometry.Foundations.Curves.PicardTorsion.AutomorphismMatrix
 noncomputable section
 open Classical Filter Matrix

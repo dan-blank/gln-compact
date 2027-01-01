@@ -94,7 +94,6 @@ structure Core : Prop where
   gl : In
   tt : TT
   nv : NonVan
-  mb : BaseChangeAndInduction.MaassBC
 structure TensorProductIngredients : Prop where
   fl : Fl
   gb : SupercuspidalGlobalisation₂
@@ -113,7 +112,6 @@ structure TensorProductIngredients : Prop where
   hilbertNinetyPrincipalSeries₂ : HilbertNinetyPrincipalSeries
   keep : Keep
   dw : WildClassBreaks
-  sel : W2 → HilbertNinetyBaseFields → Pow → RamanujanOverBaseField → SelbergOverBaseField
 end AutomorphicTensorProduct
 section
 open NumberField IsDedekindDomain Filter Matrix

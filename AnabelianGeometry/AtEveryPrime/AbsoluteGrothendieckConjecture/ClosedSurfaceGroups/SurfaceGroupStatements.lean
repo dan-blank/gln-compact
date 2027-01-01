@@ -15,7 +15,6 @@ structure ClassHypothesesAtEveryPrime : Prop where
   iso : ClosedSurfaceGroupGalois.L0.KernelClassesInvariantAtEveryPrime p
   stepEx : ClosedSurfaceGroupGalois.L0.StepsExistAtEveryPrime p
   step : ClosedSurfaceGroupGalois.L0.StepPropertiesAtEveryPrime p
-  nc : ClosedSurfaceGroupGalois.L0.FamilyContainsLevelAtEveryPrime p
   tr : ClosedSurfaceGroupGalois.L0.TransportPreservesMultiplicityAtEveryPrime p
   pair : ClosedSurfaceGroupGalois.L0.TransportsAndPairsExistAtEveryPrime p
   hi : ClosedSurfaceGroupGalois.L0.OldEtaComponentsGrowthBoundAtEveryPrime p

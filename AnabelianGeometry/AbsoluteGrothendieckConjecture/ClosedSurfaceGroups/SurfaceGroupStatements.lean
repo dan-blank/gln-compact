@@ -12,7 +12,6 @@ structure ClassHypotheses : Prop where
   iso : ClosedSurfaceGroupGalois.L0.KernelClassesInvariant p
   stepEx : ClosedSurfaceGroupGalois.L0.StepsExist p
   step : ClosedSurfaceGroupGalois.L0.StepProperties p
-  nc : ClosedSurfaceGroupGalois.L0.FamilyContainsLevel p
   tr : ClosedSurfaceGroupGalois.L0.TransportPreservesMultiplicity p
   pair : ClosedSurfaceGroupGalois.L0.TransportsAndPairsExist p
   hi : ClosedSurfaceGroupGalois.L0.OldEtaComponentsGrowthBound p

@@ -19,7 +19,7 @@ import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.InfinitesimalCharac
 import Functoriality.SmallRank.GaloisRepresentations.Automorphy.QuadraticDescent
 import Functoriality.SmallRank.AutomorphicForms.TowerBaseChange.PrincipalSeriesQuadraticStep
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.PrescribedQuadraticCharacter
-import Functoriality.SmallRank.LFunctions.Asai.PoleTransport
+import Functoriality.SmallRank.LFunctions.Asai.SymmetricSquareMultisets
 import Functoriality.SmallRank.GaloisRepresentations.Patching.QuadraticFields
 import Functoriality.SmallRank.ClassFieldTheory.CMHeckeCharacters.InfinityType
 section

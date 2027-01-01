@@ -3,7 +3,7 @@ import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.CasimirEigenvalue
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Converse
 import Functoriality.SmallRank.PadicGroups.TemperedGL2.Main
-import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.Defs
+import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Defs
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.StatementComparison
 import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.BoundedAndSmooth
 import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.Main

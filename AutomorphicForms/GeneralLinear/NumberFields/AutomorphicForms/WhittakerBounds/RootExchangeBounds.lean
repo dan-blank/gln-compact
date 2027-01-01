@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.WhittakerBounds.ColumnTranslation
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.WhittakerBounds.RowEigenfunctionals
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate ContDiff ENNReal Matrix.Norms.Operator Topology

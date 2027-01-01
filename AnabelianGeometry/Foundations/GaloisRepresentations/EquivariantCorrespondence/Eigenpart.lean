@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.AutomorphismStatement
+import AnabelianGeometry.Foundations.Statements.CurveModels.Part08
 noncomputable section
 open Classical Matrix
 namespace PadicSections.G.LocalCurveModels

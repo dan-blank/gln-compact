@@ -9,8 +9,30 @@ import AnabelianGeometry.Foundations.RigidGeometry.LimitDifferential.Main
 import AnabelianGeometry.Foundations.RigidGeometry.ResidueFormula.Main
 import AnabelianGeometry.Foundations.RigidGeometry.LogarithmCancellation.Main
 import AnabelianGeometry.Foundations.Curves.CorrespondencePeriods.Main
-import AnabelianGeometry.Foundations.PadicHodgeTheory.PeriodVanishing.Main
-import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.Main
+import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.Reduction
+import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.ResidueFieldAction
+import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.EqualizerField
+import AnabelianGeometry.Foundations.GaloisRepresentations.WeilGroupCommutator.FrobeniusOnRootsOfUnity
+import AnabelianGeometry.Foundations.GaloisRepresentations.UnipotentTwist.CommutatorCentralizes
+import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantMapCount.RankBound
+import AnabelianGeometry.Foundations.LinearAlgebra.MinimalPolynomialKernel.DimensionBound
+import AnabelianGeometry.Foundations.Valuations.TransportOfStructure.Main
+import AnabelianGeometry.Foundations.GaloisRepresentations.LatticeSpan.TorsionBasis
+import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantMapCount.MatrixRingMap
+import AnabelianGeometry.Foundations.GaloisRepresentations.DoubleDifferences.LiftUniqueness
+import AnabelianGeometry.Foundations.GaloisRepresentations.LatticeSpan.VanishingAtLevelZero
+import AnabelianGeometry.Foundations.GaloisRepresentations.LatticeSpan.IndependenceTransfer
+import AnabelianGeometry.Foundations.GaloisRepresentations.LatticeTransfer.PullbackInSpan
+import AnabelianGeometry.Foundations.PadicHodgeTheory.PeriodVanishing.Eigenvector
+import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.Eigenpart
+import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.Gluing
+import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.Independence
+import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.DivisionSequences
+import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantCorrespondence.LogarithmTorsion
+import AnabelianGeometry.Foundations.GaloisRepresentations.CorrespondenceLevels.Part01
+import AnabelianGeometry.Foundations.GaloisRepresentations.CorrespondenceLevels.Part03
+import AnabelianGeometry.Foundations.GaloisRepresentations.CorrespondenceLevels.Part04
+import AnabelianGeometry.Foundations.Curves.ChartChange.Main
 namespace PadicSections.G.LocalCurveModels
 theorem LtJ_E_of
     (hN1 : PadicSections.G.LocalCurveModels.N1)
@@ -69,9 +91,7 @@ theorem LtJ_E_of
     PadicSections.G.LocalCurveModels.O3 ∧
     PadicSections.G.LocalCurveModels.O4 ∧
     PadicSections.G.LocalCurveModels.O5 ∧
-    PadicSections.G.LocalCurveModels.TorsionMapIsCorrespondence ∧
-    PadicSections.G.LocalCurveModels.EquivariantMapCountStatement₂ ∧
-    PadicSections.G.LocalCurveModels.CoverMainStatement := by
+    PadicSections.G.LocalCurveModels.TorsionMapIsCorrespondence := by
   have hPT : PadicSections.G.LocalCurveModels.Patching₃ := PadicSections.G.LocalCurveModels.Q.patching_of_localCurveModel_hypotheses hN1 hN3 hL1 hL3 hPA hW1
   have hO1 : PadicSections.G.LocalCurveModels.O1 := PadicSections.G.LocalCurveModels.O1_of hL0 hL1 hL2 hL3
   have hO2_PdL : PadicSections.G.LocalCurveModels.FormalLogarithmConverges := PadicSections.G.LocalCurveModels.formalLogarithmConverges_holds
@@ -80,7 +100,5 @@ theorem LtJ_E_of
   have hO4 : PadicSections.G.LocalCurveModels.O4 := PadicSections.G.LocalCurveModels.residue_formula hN1 hN3 hW1 hL1 hL3 hR1 hO2
   have hO5 : PadicSections.G.LocalCurveModels.O5 := PadicSections.G.LocalCurveModels.logarithm_cancellation hN3 hL0 hL1 hL2 hL3
   have hOP : PadicSections.G.LocalCurveModels.TorsionMapIsCorrespondence := PadicSections.G.LocalCurveModels.torsionMapIsCorrespondence_of hPT hBS hD2 hN1 hN2 hN3 hL3 hC3 hG3 hG4 hBd hO1 hO3 hO4 hO5 hO6 hH1
-  have hCN : PadicSections.G.LocalCurveModels.EquivariantMapCountStatement₂ := PadicSections.G.LocalCurveModels.equivariantMapCount_of_statements hSd_G0 hG4 hN1 hW2 hU4 hU5 hK1 hIL hC3 hBd hD2 hY0 hU0 hCT hAI hC2 hM9 tm_holds₂
-  have hHL : PadicSections.G.LocalCurveModels.CoverMainStatement := PadicSections.G.LocalCurveModels.HL_of_hypotheses tm_holds₂ hCJ hLA hM0 hMC hE4 hPX hG3 hP4 hY0 hU0 hE2 hU6 hM6 hM1 hM3 hN1 hG1 hCH hU4 hU7 hU8 hO6 hOP hD2 hK1 hN3 hL3 hD1 hC1 hCN
-  exact ⟨hPT, hO1, hO2_PdL, hO2, hO3, hO4, hO5, hOP, hCN, hHL⟩
+  exact ⟨hPT, hO1, hO2_PdL, hO2, hO3, hO4, hO5, hOP⟩
 end PadicSections.G.LocalCurveModels

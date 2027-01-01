@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.EquivariantMapCount.Statements
+import ForMathlib.Compatibility.MemLp
+import AnabelianGeometry.Foundations.Statements.CurveModels.Part08
 import AnabelianGeometry.Foundations.Curves.PicardTorsion.AutomorphismMatrix
 noncomputable section
 open Classical Polynomial

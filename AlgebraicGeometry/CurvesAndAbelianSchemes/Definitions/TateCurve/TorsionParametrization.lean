@@ -25,7 +25,13 @@ import Mathlib.Data.Nat.Factorization.Induction
 import Mathlib.Logic.Embedding.Set
 import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.Data.Set.Card
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.EllipticDivisibilitySequence
+import Mathlib.RepresentationTheory.Rep.Basic
+import Mathlib.Algebra.Group.End
+import Mathlib.Algebra.Ring.AddAut
+import Mathlib.Algebra.Ring.Action.Submonoid
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.RingTheory.Invariant.Galois
+import Mathlib.FieldTheory.Galois.Basic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.WeierstrassCurve.DivisionPolynomialMultiplication
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SymmetricAdditionIdentities
 

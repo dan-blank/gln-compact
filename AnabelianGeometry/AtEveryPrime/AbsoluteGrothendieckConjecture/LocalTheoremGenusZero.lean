@@ -40,8 +40,6 @@ theorem l0_parts_atEveryPrime : PartsAtEveryPrime p where
   e83 := CrossedProductTowers.existsFullTower₂AtEveryPrime p
   e91 := CrossedProductTowers.cofinalFunctionField₂AtEveryPrime p
   e92 := CrossedProductTowers.towerGenusZero₂AtEveryPrime p
-  red := CrossedProductTowers.tateAlgebraReductionAtEveryPrime p
-  tow := W77.visibleFormCombinationOfTowerForms_holds_atEveryPrime
   perf := TowerFormsPoints.perfectnessStatement_holds₃_atEveryPrime p
   rank := TowerFormsPoints.rankFormula_holds₂_atEveryPrime p
   tw := TowerFormsPoints.twistedConjugationAction_holds₆_atEveryPrime p
