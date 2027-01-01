@@ -283,7 +283,7 @@ lemma rep_act (g : H) (q : ↥H ⧸ L.subgroupOf H) :
 
 lemma rep_one : rep H L (QuotientGroup.mk 1) = 1 := rep_of_mem 1 L.one_mem
 
-instance vComm {Γ : Type} [Group Γ] (V : Subgroup Γ) [IsMulCommutative V] : CommGroup V :=
+scoped instance vComm {Γ : Type} [Group Γ] (V : Subgroup Γ) [IsMulCommutative V] : CommGroup V :=
   { (inferInstance : Group V) with mul_comm := isMulCommutative_iff.1 inferInstance }
 
 def cj {Γ : Type} [Group Γ] {V : Subgroup Γ} (hN : V.Normal) (γ : Γ) : V →* V where
