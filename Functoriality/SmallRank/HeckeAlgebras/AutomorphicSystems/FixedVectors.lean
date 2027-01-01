@@ -485,7 +485,7 @@ theorem sys1 (hUD : T.DefiniteUnitaryDatumExists) (hAO : T.AutOf) (hST : T.Taylo
   have hCg : HasSameResidualTraces K (red R') (A.𝒜.r x₀) := cg_conj X hX fun _ _ => rfl
   obtain ⟨hE₀a, hE₀b⟩ := hE₀' E hE hfE
   obtain ⟨d, M₀, hSys, hM⟩ := hST l a E (PolarisedDeformation.kp K) K T (red R') 𝒢.Γ (𝒢.D.levelAtPlaces Q J) 𝒢.Δ D' _ Unit
-    (fun _ => A.τ) (fun _ => A.𝒜) (fun _ P σ => (l : Zb) ∈ P → TameTaylorWilesSystems.Box a (a - 1) K P σ) hRes hE₀a hE₀b
+    (fun _ => A.τ) (fun _ => A.𝒜) (fun _ P σ => (l : Zb) ∈ P → TameTaylorWilesSystems.Box a (a - 1) K P σ) hRes.weak hE₀a hE₀b
     (fun _ _ u _ i j => by simp)
     (fun _ x Q' b χ hB hocc' σ hσ hi P hPT hl => by
       have hb := (spherical_and_box_of_occurs hF hG hLo ha hk.fd hu hHT hT₀ hfar hDp hAdm hQl A hB hocc' (hTm P hPT) hl).2

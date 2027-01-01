@@ -9,6 +9,25 @@ section
 open scoped Matrix Classical NumberField
 open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
 
+namespace PolarisedDeformation
+variable {l : ℕ} [Fact l.Prime] {a : ℕ} {F L : Fld} {T : Finset (Ideal Zb)} {E : Cf l} {ρb : Rep a (kl l)}
+/-- The residual condition of the Taylor-Wiles systems: `Res` with `0 < a` in place of `Odd a`. -/
+structure Res₀ (F L : Fld) (T : Finset (Ideal Zb)) (E : Cf l) (ρb : Rep a (kl l)) : Prop where
+  cm : CM F L
+  pos : 0 < a
+  fd : FiniteDimensional ℚ_[l] E
+  reps : GreenbergWilesCohomology.Reps F T
+  ne : T.Nonempty
+  ell : ∀ P : Ideal Zb, P.IsMaximal → GreenbergWilesCohomology.Out F T P → (l : Zb) ∉ P
+  split : ∀ P ∈ T, loc F P ≤ Gal L
+  ovr : Over E (Gal L) ρb
+  pol : Pol F L (fun g => rs E (integralCyclotomicChar E g)) ρb
+  unr : UnrOut F L T (Fin.elim0 : Fin 0 → Ideal Zb) ρb
+  irr : Irr (Gal L ⊓ Gal (cyc l)) ρb
+theorem Res.weak (h : Res F L T E ρb) : Res₀ F L T E ρb :=
+  ⟨h.cm, h.odd.pos, h.fd, h.reps, h.ne, h.ell, h.split, h.ovr, h.pol, h.unr, h.irr⟩
+end PolarisedDeformation
+
 namespace TameTaylorWilesSystems
 noncomputable section
 variable {l : ℕ} [Fact l.Prime] {a : ℕ}
@@ -103,7 +122,7 @@ def TaylorWilesSystemsExist : Prop := ∀ (l a : ℕ) [Fact l.Prime] (E : Cf l) 
   (T : Finset (Ideal Zb)) (ρb : Rep a (kl l)) (Γ : Type) [Group Γ] (U Δ : Subgroup Γ)
   (D : Fac F L T a Γ U) (ι : Type) [Fintype ι] [DecidableEq ι] (κ : Type) [Finite κ]
   (τ : κ → Γ → Matrix ι ι (OE E)) (𝒜 : ∀ k, Aut D Δ E (τ k)) (S : κ → Ideal Zb → Rep a (Ol l) → Prop),
-  PolarisedDeformation.Res F L T E ρb → (∀ g ∈ Gal L, ∀ α, (ρb g).val.charpoly.IsRoot α → α ∈ (rs E).range) →
+  PolarisedDeformation.Res₀ F L T E ρb → (∀ g ∈ Gal L, ∀ α, (ρb g).val.charpoly.IsRoot α → α ∈ (rs E).range) →
   2 ^ a < Nat.card (rs E).range →
   (∀ k k', ∀ u ∈ U, ∀ i j, τ k u i j - τ k' u i j ∈ maximalIdeal (OE E)) →
   (∀ k x Q b χ, Adm F T Q b χ → (𝒜 k).OccursAtLevel₂ Q b χ x → ∀ σ ∈ Lifts (Gal L) ρb,

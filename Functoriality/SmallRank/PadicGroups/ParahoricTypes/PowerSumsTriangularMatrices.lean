@@ -734,7 +734,7 @@ structure Ctx : Type 1 where
   τ : κ → Γ → Matrix ι ι (OE E)
   𝒜 : ∀ k, Aut D Δ E (τ k)
   S : κ → Ideal Zb → Rep a (Ol l) → Prop
-  res : PolarisedDeformation.Res F L T E ρb
+  res : PolarisedDeformation.Res₀ F L T E ρb
   eig : ∀ g ∈ Gal L, ∀ α, (ρb g).val.charpoly.IsRoot α → α ∈ (rs E).range
   card : 2 ^ a < Nat.card (rs E).range
   cong : ∀ k k', ∀ u ∈ U, ∀ i j, τ k u i j - τ k' u i j ∈ maximalIdeal (OE E)
@@ -1477,7 +1477,7 @@ def EigHyp : Prop := ∀ (l a : ℕ) [Fact l.Prime] (E : Cf l) (F L : Fld) [Numb
   (ρb : Rep a (kl l)) (Γ : Type) [Group Γ] (U Δ : Subgroup Γ) (D : Fac F L T a Γ U) (ι : Type) [Fintype ι]
   [DecidableEq ι] (τ : Γ → Matrix ι ι (OE E)) (𝒜 : Aut D Δ E τ) (Q : Finset (Pl L)) (b : Pl L → Fin a → ℕ)
   (w : Pl L) (P : Ideal Zb) (φ : G) (ϖ : (Fv w)ˣ) (ϖ' : ∀ w' : Pl L, (Fv w')ˣ) (N : ℕ),
-  PolarisedDeformation.Res F L T E ρb → Adm F T Q b (1 : ∀ w : Pl L, Fin a → Fv w → Ql l) → w ∉ Q → Gd F T w →
+  PolarisedDeformation.Res₀ F L T E ρb → Adm F T Q b (1 : ∀ w : Pl L, Fin a → Fv w → Ql l) → w ∉ Q → Gd F T w →
   (∀ w' ∈ Q, Apart F w w') → Ov w P → IsFrob L P φ → rc w P φ⁻¹ = ϖ → Unif ϖ → (∀ w', Unif (ϖ' w')) →
   a ≤ l ^ N → l ^ N ∣ Ideal.absNorm w.asIdeal - 1 →
   (∃ x, 𝒜.OccursAtLevel₂ ∅ 0 1 x ∧ HasSameResidualTraces L ρb (𝒜.r x)) →

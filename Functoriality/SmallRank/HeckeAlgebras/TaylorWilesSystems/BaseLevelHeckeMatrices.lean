@@ -703,7 +703,7 @@ variable (c : Ctx)
 lemma irreducible_residual_restrict : Irr (Gal c.L) c.ρb := fun V hV =>
   c.res.irr V fun h hh v hv => hV h hh.1 v hv
 
-lemma apos : 0 < c.a := c.res.odd.pos
+lemma apos : 0 < c.a := c.res.pos
 
 lemma lift_of_cg (r : Rep c.a (Ol c.l)) (hr : IsRep (Gal c.L) r) (hc : HasSameResidualTraces c.L c.ρb r) :
     ∃ X : GL (Fin c.a) (Ol c.l), cj X r ∈ Lifts (Gal c.L) c.ρb :=
@@ -978,7 +978,7 @@ namespace TameTaylorWilesSystems.TaylorWilesLevels
 noncomputable section
 
 def GalQ : Prop := ∀ (l a : ℕ) [Fact l.Prime] (E : Cf l) (F L : Fld) [NumberField L] (T : Finset (Ideal Zb))
-  (ρb : Rep a (kl l)) (q N : ℕ) (Q : PolarisedDeformation.TaylorWilesData₂ E q), PolarisedDeformation.Res F L T E ρb → Q.Ok F L T ρb N →
+  (ρb : Rep a (kl l)) (q N : ℕ) (Q : PolarisedDeformation.TaylorWilesData₂ E q), PolarisedDeformation.Res₀ F L T E ρb → Q.Ok F L T ρb N →
   (∀ i, ∃ w : Pl L, Ov w (Q.P i) ∧ Gd F T w ∧ IsFrob L (Q.P i) (Q.φ i) ∧
     l ^ (N + 2) ∣ Ideal.absNorm w.asIdeal - 1 ∧
     ∀ j, j ≠ i → ∀ w' : Pl L, Ov w' (Q.P j) → Apart F w w') ∧

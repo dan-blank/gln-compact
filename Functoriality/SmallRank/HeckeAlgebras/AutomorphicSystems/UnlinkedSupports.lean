@@ -920,7 +920,7 @@ theorem iharaAvoidanceSystems_of_iwahoriBlockCharacter (hUD : T.DefiniteUnitaryD
   obtain ⟨hE₀a, hE₀b⟩ := hE₀' E hE hfE
   have hLg' : PolarisedDeformation.Lrg C₁ l K := ⟨lt_of_le_of_lt (le_max_left _ _) hLg.1, hLg.2⟩
   obtain ⟨d, M₀, hSys, hM⟩ := hST l a E (PolarisedDeformation.kp K) K T (red R') 𝒢.Γ (𝒢.D.levelAtPlaces Q (BlockParahoricSubgroup β)) 𝒢.Δ D' _ Bool
-    (fun k => (A k).τ) (fun k => (A k).𝒜) (Y.S K) hRes hE₀a hE₀b
+    (fun k => (A k).τ) (fun k => (A k).𝒜) (Y.S K) hRes.weak hE₀a hE₀b
     (fun k k' u hu' i j => cong_k h hm A k k' hu' i j)
     (fun k x Q' b' χ' hB hocc' σ hσ hi P hPT =>
       h.localProperty_of_occurs (fun P s b τ π R r1 r2 r3 r4 r5 r6 r7 r8 r9 r10 r11 r12 r13 =>

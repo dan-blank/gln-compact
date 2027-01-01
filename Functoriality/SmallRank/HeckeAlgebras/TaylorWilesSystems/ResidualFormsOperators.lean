@@ -257,7 +257,7 @@ theorem eigHyp : EigHyp := by
     hϖ' haN hd hx
   obtain ⟨x₀, -, hx₀⟩ := hx
   obtain ⟨χw, hχ, hχ1, hreg⟩ := RootOfUnityCharacter₂.exists_chi (l := l) w a N haN hd
-  have ha : 0 < a := hRes.odd.pos
+  have ha : 0 < a := hRes.pos
   let χ : ∀ w' : Pl L, Fin a → Fv w' → Ql l := Function.update 1 w χw
   have hχw : χ w = χw := Function.update_self _ _ _
   have hχo : ∀ w', w' ≠ w → χ w' = 1 := fun w' h => Function.update_of_ne h _ _

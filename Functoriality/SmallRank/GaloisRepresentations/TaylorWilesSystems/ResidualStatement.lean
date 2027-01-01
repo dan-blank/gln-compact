@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitary.IrreducibleConstituents
 import Functoriality.SmallRank.GaloisRepresentations.Patching.ResidualData
-import Functoriality.SmallRank.GaloisRepresentations.Patching.BaseLevelLifts
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.Lattices
 import Functoriality.SmallRank.GaloisRepresentations.TaylorWilesSystems.Interpolation
 section
@@ -87,8 +86,7 @@ export _root_.TameTaylorWilesSystems (Adm Fv Iso Pl hk rc)
 end LR.Q4
 namespace LR.ResidualHeckeModules
 export _root_.TameTaylorWilesSystems (Adm HasSameResidualTraces AlgebraicForms₃ Fv Gd Iso Pl Small cap hk rc)
-export _root_.TameTaylorWilesSystems.TaylorWilesLevels (Vop b2_mono blk io mat mat_spec mem_lev changeCoeff_injective residueMap_eq_zero_iff₅ trace_generic_conj)
-export _root_.RankTwoModularityLifting.LR.BaseLevelHeckeModules (GalQ galQ)
+export _root_.TameTaylorWilesSystems.TaylorWilesLevels (Vop b2_mono blk io mat mat_spec mem_lev changeCoeff_injective residueMap_eq_zero_iff₅ trace_generic_conj GalQ galQ)
 end LR.ResidualHeckeModules
 namespace LR.ResidualHeckeModules.Ctx
 end LR.ResidualHeckeModules.Ctx
@@ -729,7 +727,7 @@ open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
 variable {c : Ctx} (d : ResidualTaylorWilesLevelData c)
 lemma w_ex (i : Fin d.q) : ∃ w : Pl c.L, Ov w (d.Q.P i) ∧ Gd c.F c.T w ∧ IsFrob c.L (d.Q.P i) (d.Q.φ i) ∧
     c.l ^ (d.N + 2) ∣ Ideal.absNorm w.asIdeal - 1 ∧ ∀ j, j ≠ i → ∀ w' : Pl c.L, Ov w' (d.Q.P j) → Apart c.F w w' :=
-  (d.galQ c.l c.a c.E c.F c.L c.T c.ρb d.q d.N d.Q c.res d.ok).1 i
+  (d.galQ c.l c.a c.E c.F c.L c.T c.ρb d.q d.N d.Q c.res.weak d.ok).1 i
 def w (i : Fin d.q) : Pl c.L := Classical.choose (d.w_ex i)
 lemma taylorWilesPlace_under_prime₂ (i : Fin d.q) : Ov (d.w i) (d.Q.P i) := (Classical.choose_spec (d.w_ex i)).1
 lemma taylorWilesPlace_good₃ (i : Fin d.q) : Gd c.F c.T (d.w i) := (Classical.choose_spec (d.w_ex i)).2.1

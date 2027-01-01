@@ -122,6 +122,8 @@ structure Res (F L : Fld) (T : Finset (Ideal Zb)) (E : Cf l) (ρb : Rep a (kl l)
   pol : Pol F L (fun g => rs E (integralCyclotomicChar E g)) ρb
   unr : UnrOut F L T (Fin.elim0 : Fin 0 → Ideal Zb) ρb
   irr : Irr (Gal L ⊓ Gal (cyc l)) ρb
+theorem Res.weak {F L : Fld} {T : Finset (Ideal Zb)} {E : Cf l} {ρb : Rep a (kl l)} (h : Res F L T E ρb) : Res₀ F L T E ρb :=
+  ⟨h.cm, h.pos, h.fd, h.reps, h.ne, h.ell, h.split, h.ovr, h.pol, h.unr, h.irr⟩
 namespace D
 def Univ : Prop := ∀ (l a : ℕ) [Fact l.Prime] (E : Cf l) (F L : Fld) (T : Finset (Ideal Zb))
   (ρb : Rep a (kl l)) (q N : ℕ) (Q : TaylorWilesData₂ E q), Res F L T E ρb → Q.Ok F L T ρb N →

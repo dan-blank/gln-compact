@@ -383,7 +383,7 @@ lemma iso_generic_conj₂ (X : GL (Fin c.a) (Ol c.l)) (r : Rep c.a (Ol c.l)) :
 theorem unramified_of_mem_localisedPiece₂ (hz : z ∈ B.ResidualCharacterEigenPiece k t x) (h0 : z ≠ 0) {P : Ideal Zb} (hP : P.IsMaximal)
     (hO : PolarisedDeformation.GreenbergWilesCohomology.Out c.F c.T P) (hS : ∀ i, ¬ Same c.F (d.Q.P i) P) : Unram c.L P ((c.𝒜 k).r x) := by
   by_cases hs : loc c.F P ≤ Gal c.L
-  · obtain ⟨w, hw, hgd, hap⟩ := (d.galQ c.l c.a c.E c.F c.L c.T c.ρb d.q d.N d.Q c.res d.ok).2 P hP hO hS hs
+  · obtain ⟨w, hw, hgd, hap⟩ := (d.galQ c.l c.a c.E c.F c.L c.T c.ρb d.q d.N d.Q c.res.weak d.ok).2 P hP hO hS hs
     have hap' : ∀ w' ∈ d.TaylorWilesPlaceSet, Apart c.F w w' := fun w' h => by
       obtain ⟨i, rfl⟩ := d.mem_taylorWilesPlaceSet_iff.1 h
       exact hap i _ (d.taylorWilesPlace_under_prime₂ i)
