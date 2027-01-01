@@ -1,5 +1,5 @@
 lean: patched 4.34.1
-commit: e69b953118f30cc85c7ac2a652ff4c954a3f6c83
+commit: 6984d48cd249fb06088fdca53754df4bdb975e06
 files: 87415, compiled 17158
 not:
 AbcConjecture/Foundations/Heights/DiagonalTruncation/Truncation.lean

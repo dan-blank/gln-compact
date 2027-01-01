@@ -89,6 +89,10 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 11,537,812 → 11,386,761 (−1.3%) | 863,733 → 850,658 (−1.5%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 11,386,761 → 11,380,984 (−0.1%) | 850,658 → 850,648 (−0.001%) |
 | 2027-01-01 | duplicates, the existence of Taylor-Wiles systems is proved once (Functoriality/SmallRank) | 11,380,984 → 11,377,572 (−0.03%) | 850,648 → 850,381 (−0.03%) |
+| 2027-01-01 | repairs (two heavy import lines nobody uses go) | 11,377,572 → 11,377,570 (−0.00002%) | 850,381 |
+| 2027-01-01 | repairs, mod, up and down of RamanujanSelberg are protected, so they clash with nothing above (tr) | 11,377,570 | 850,381 |
+| 2027-01-01 | repairs (an instance for every commutative subgroup is scoped; it made searches above run out of time) | 11,377,570 | 850,381 |
+| 2027-01-01 | repairs (cj written out at its 17 places) | 11,377,570 | 850,381 |
 
 **[AbcConjecture](https://github.com/dan-blank/gln-compact/commits/main/AbcConjecture)**
 
@@ -443,6 +447,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | clear fixes, `open` lines of namespaces that are gone (6 folders) | 530,349 → 530,348 (−0.0002%) | 41,362 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 530,348 → 524,851 (−1.0%) | 41,362 → 40,653 (−1.7%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 524,851 → 524,831 (−0.004%) | 40,653 |
+| 2027-01-01 | repairs (cj written out at its 17 places) | 524,831 | 40,653 |
 
 **[AutomorphicForms/GeneralLinear/NumberFields/Statements/Complements](https://github.com/dan-blank/gln-compact/commits/main/AutomorphicForms/GeneralLinear/NumberFields/Statements/Complements)**
 
@@ -514,6 +519,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 1,923,929 → 1,874,259 (−2.6%) | 138,674 → 135,113 (−2.6%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 1,874,259 → 1,874,062 (−0.01%) | 135,113 |
 | 2027-01-01 | duplicates, the existence of Taylor-Wiles systems is proved once (Functoriality/SmallRank) | 1,874,062 → 1,870,650 (−0.2%) | 135,113 → 134,846 (−0.2%) |
+| 2027-01-01 | repairs, mod, up and down of RamanujanSelberg are protected, so they clash with nothing above (tr) | 1,870,650 | 134,846 |
 
 **[Functoriality/SmallRank](https://github.com/dan-blank/gln-compact/commits/main/Functoriality/SmallRank)**
 
@@ -541,6 +547,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 1,789,431 → 1,739,999 (−2.8%) | 128,946 → 125,389 (−2.8%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 1,739,999 → 1,739,804 (−0.01%) | 125,389 |
 | 2027-01-01 | duplicates, the existence of Taylor-Wiles systems is proved once | 1,739,804 → 1,736,392 (−0.2%) | 125,389 → 125,122 (−0.2%) |
+| 2027-01-01 | repairs, mod, up and down of RamanujanSelberg are protected, so they clash with nothing above (tr) | 1,736,392 | 125,122 |
 
 **[GaussianModel](https://github.com/dan-blank/gln-compact/commits/main/GaussianModel)**
 
@@ -566,6 +573,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | clear fixes, `open` lines of namespaces that are gone (6 folders) | 1,771,150 → 1,771,148 (−0.0001%) | 188,372 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 1,771,148 → 1,737,394 (−1.9%) | 188,372 → 183,891 (−2.4%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 1,737,394 → 1,736,917 (−0.03%) | 183,891 |
+| 2027-01-01 | repairs (two heavy import lines nobody uses go) | 1,736,917 → 1,736,915 (−0.0001%) | 183,891 |
 
 **[GaussianModel/FormsAsCovers/MainTheorem](https://github.com/dan-blank/gln-compact/commits/main/GaussianModel/FormsAsCovers/MainTheorem)**
 
@@ -642,6 +650,15 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2027-01-01 | unused, parts of theorems that no proof reads (7 folders) | 1,453,505 | 104,454 |
 | 2027-01-01 | unused, declarations that nothing needs (13 folders) | 1,453,505 → 1,453,331 (−0.01%) | 104,454 → 104,406 (−0.05%) |
 | 2027-01-01 | clear fixes, command lines without effect (11 folders) | 1,453,331 → 1,453,330 (−0.0001%) | 104,406 |
+| 2027-01-01 | repairs (an instance for every commutative subgroup is scoped; it made searches above run out of time) | 1,453,330 | 104,406 |
+
+**[Reciprocity/RegularWeight/GaloisCohomology/GreenbergWiles](https://github.com/dan-blank/gln-compact/commits/main/Reciprocity/RegularWeight/GaloisCohomology/GreenbergWiles)**
+
+| Date | Step | Code lines | Theorems |
+|:--|:--|:--|:--|
+| 2026-12-31 | unused, 5,428 declarations (Reciprocity) | 3,128 → 3,127 (−0.03%) | 194 → 193 (−0.5%) |
+| 2026-12-31 | clean: 72,038 lines without effect removed | 3,127 → 3,116 (−0.4%) | 193 |
+| 2027-01-01 | repairs (an instance for every commutative subgroup is scoped; it made searches above run out of time) | 3,116 | 193 |
 
 **[Results](https://github.com/dan-blank/gln-compact/commits/main/Results)**
 
@@ -655,6 +672,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | imports: the old load order again | 165,178 → 165,180 (+0.001%) | 12,597 |
 | 2026-12-31 | clean: 72,038 lines without effect removed | 165,180 → 163,443 (−1.1%) | 12,597 |
 | 2027-01-01 | general, rank-two forms from the theorems for rank three and up (4 folders) | 163,443 → 163,445 (+0.001%) | 12,597 |
+| 2027-01-01 | repairs, mod, up and down of RamanujanSelberg are protected, so they clash with nothing above (tr) | 163,445 | 12,597 |
 
 **[ZilberPink](https://github.com/dan-blank/gln-compact/commits/main/ZilberPink)**
 

@@ -4,23 +4,36 @@
 
 > [!WARNING]
 > **Work in progress: so far compiled only with a [patched Lean](tools/lean/README.md), and not yet as a whole.**
-> On 1 January 2027 it compiled all 5,730 files with a new text without error. 64,948 more files are unchanged but rest on these; they are being compiled again, and until that is done some of them may fail. The official Lean has not compiled everything yet and has the last word, see [what has been checked](#what-has-been-checked-and-by-what). The statements of the main theorems in `Challenge.lean` are unchanged.
+> On 1 January 2027 it compiled all 5,753 files with a new text without error. 64,926 more files are unchanged but rest on these; they still have to be compiled again, and until then some of them may fail. The official Lean has not compiled everything yet and has the last word, see [what has been checked](#what-has-been-checked-and-by-what). The statements of the main theorems in `Challenge.lean` are unchanged.
 > To use the state from before the newest deletions and merges, take [`ec580892f`](https://github.com/dan-blank/gln-compact/tree/ec580892ff9b222f2777914647dccde668fc3b7a).
 
 <!-- red: start -->
-<details><summary><b>17 unchanged files are known to fail at the moment</b></summary>
+<details><summary><b>80 unchanged files are known to fail at the moment</b></summary>
 
-Their imports now bring in more than before, or a helper they name is gone. We found them by trying samples, so there are more: of 300 unchanged files drawn at random, 2 failed. All of them will be repaired with the compile of the remaining files.
+Their imports now bring in more than before, or a helper they name is gone. We found them by trying samples, so there are more: of 300 unchanged files drawn at random, none failed; of the 889 whose imports grew most, 79 failed. All of them will be repaired with the compile of the remaining files.
 
 - `AnabelianGeometry/ProPGrothendieckConjecture/AbsoluteGenusZero/CyclotomicCharacter/`: `Determinant.lean`
-- `AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/CompactGroupLifts/`: `SlicesOverRationals.lean`
-- `AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/LocalParameters/`: `CharacterRestriction.lean`, `EmbeddingOrbits.lean`, `ExactLifts.lean`, `InertiaCosetMeans.lean`, `LabelledFrobenius.lean`, `MapsToGaloisGroup.lean`, `PositiveDegreeCharacters.lean`
-- `AutomorphicForms/GeneralLinear/NumberFields/GaloisRepresentations/WeilDeligne/`: `InertiaInvariantTraces.lean`
-- `AutomorphicForms/GeneralLinear/NumberFields/LFunctions/Conductor/`: `RationalField.lean`
-- `AutomorphicForms/GeneralLinear/NumberFields/LFunctions/ParameterConductorBound/`: `EntireFunction.lean`, `InverseRoots.lean`, `RationalCaseFromSteps.lean`
-- `AutomorphicForms/GeneralLinear/NumberFields/LFunctions/RootNumber/`: `CohomologySign.lean`
-- `AutomorphicForms/UnramifiedPlaces/LocalGroups/`: `DescentSteps.lean`
-- `AutomorphicForms/UnramifiedPlaces/PotentialAutomorphy/CubicFields/`: `DisjointFieldsByMeans.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/Examples/`: `UEigenvector.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/AutomorphicForms/MaassNewformsLeastEigenvalue/`: `AdelicLevel.lean`, `CharacterParity.lean`, `ClassicalBijection.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/LFunctions/CompletionsAndLevels/`: `AdelicLevelFunctions.lean`, `AdelicMaassForm.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/LFunctions/DeligneLanglandsConstants/`: `RankOne.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/LFunctions/GodementJacquet/`: `LocalModel.lean`, `QuotientByLFactor.lean`, `ShellSeries.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/LFunctions/GodementJacquetLocalEquation/`: `BlockIntegration.lean`, `CellEquation.lean`, `JacquetFunctionals.lean`, `ReductionToBalls.lean`, `ZetaIntegralProducts.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/LFunctions/RankinSelbergGlobal/`: `ArchimedeanColumnIntegral.lean`, `ArchimedeanVectors.lean`, `FactorisedWhittakerFunctions.lean`, `GlobalEquation.lean`, `GlobalEquationSide.lean`, `PartialCoefficientTower.lean`, `PoissonPureTensorIntegrals.lean`, `PoissonSummation.lean`, `PrescribedLocalComponents.lean`, `RootExchange.lean`, `RootExchangeColumns.lean`, `RootExchangeCosets.lean`, `RootExchangeStep.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/LFunctions/RankinSelbergPairs/`: `CellIntegral.lean`, `Cells.lean`, `ChangeOfVariables.lean`, `GodementJacquetIntegrals.lean`, `LocalLemmas.lean`, `LocalisedDatum.lean`, `Monomials.lean`, `RightInvariance.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/LFunctions/RootNumber/`: `DeepTwistZetaIntegral.lean`, `FunctionalEquationConstants.lean`, `GaussIntegralPower.lean`, `LocalEquationUniqueness.lean`, `SignAtInfinity.lean`, `TwoSides.lean`, `UnitIdeles.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/LocalFields/Completions/`: `ArtinMap.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/PadicGroups/AdmissibleRepresentations/`: `TwistsAndTensorProducts.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/PadicGroups/BlockMatrices/`: `ParabolicSubgroups.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/PadicGroups/CuspidalSupport/`: `BlockNorms.lean`, `ConstantTerm.lean`, `LowerBlock.lean`, `MatrixIntegrals.lean`, `MiddleTerm.lean`, `RankinSelbergShells.lean`, `RootExchange.lean`, `ShellSplitting.lean`, `StandardJacquetStep.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/PadicGroups/LanglandsClassification/`: `BigCell.lean`, `ContragredientPairing.lean`, `ExponentsInStages.lean`, `FlathLemma.lean`, `GeometricLemma.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/PadicGroups/LocalLanglandsBijection/`: `InducedFamily.lean`, `InertiaTimesSU2.lean`, `SeparatedSlopes.lean`, `SlopesAndTwists.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/PadicGroups/LocalLanglandsCorollaries/`: `AdditiveCharacterGodementJacquet.lean`, `FirstBlockZetaIntegrals.lean`, `HeredityGenericInduction.lean`, `HereditySections.lean`, `MaximalCompactRestriction.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/PadicGroups/LocalLanglandsCorrespondence/`: `SteinbergGL2.lean`, `TransportOfZetaIntegrals.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/PadicGroups/ParabolicInduction/`: `EntireFamilies.lean`, `FrobeniusReciprocity.lean`, `HeckeOperatorLiftsKey.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/PadicGroups/WhittakerModels/`: `PoincareSeriesLemmas.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/RealGroups/InfinitePlaces/`: `BoundedMatrixCoefficient.lean`, `DenseTranslates.lean`, `EigenformInClass.lean`
+- `AutomorphicForms/GeneralLinear/NumberFields/Statements/Representations/`: `Forms.lean`
 
 </details>
 <!-- red: end -->
@@ -43,7 +56,7 @@ Parts of this repository correspond to earlier published work, among it Anthropi
 
 ## Progress
 
-So far 4,992,037 code lines fewer (−30.5%) than in the original. Worked on: 15 of 15 folders.
+So far 4,992,039 code lines fewer (−30.5%) than in the original. Worked on: 15 of 15 folders.
 
 | Folder | Files | Code lines | Tokens | Theorems | Compiled |
 |:--|--:|--:|--:|--:|:--:|
@@ -75,7 +88,7 @@ More detail: [with sub-folders](docs/folders.md), [history, folder by folder](do
 
 - **Statements:** the main theorems and the definitions they use are in `Challenge.lean`. Its text is the same as in the original.
 - **Edits:** everything else may change. Scripts and LLMs make the changes, so a change counts only if it compiles.
-- **Patched Lean:** in between we compile with [Lean 4.34.1 plus 22 later changes by Lean's developers](tools/lean/README.md), because it is faster. Some of these changes are in the kernel, and it counts fewer heartbeats, so the official Lean has the last word. Newest run (1 January 2027): all 5,730 files with a new text, without error; where they use an unchanged file, its older result was taken. 64,948 of the 87,414 files are still to be compiled again, and 16,736 rest on nothing that changed.
+- **Patched Lean:** in between we compile with [Lean 4.34.1 plus 22 later changes by Lean's developers](tools/lean/README.md), because it is faster. Some of these changes are in the kernel, and it counts fewer heartbeats, so the official Lean has the last word. Newest run (1 January 2027): all 5,753 files with a new text, without error; where they use an unchanged file, its older result was taken. 64,926 of the 87,414 files are still to be compiled again, and 16,735 rest on nothing that changed.
 - **Sample:** the official Lean compiled 520 files (0.5%) of our run of 1 January 2027 again, on top of the patched Lean's output for the files they import. They were drawn at random, with a larger share of kinds more likely to fail. All passed, and all 16,053 declarations compared were the same.
 - **Still to come:** the official Lean compiles everything, and [comparator](https://github.com/leanprover/comparator) compares the main theorems with `Challenge.lean` and checks their axioms. Until then you have to trust the patched Lean and [our lists of what it compiled](docs/compiled).
 

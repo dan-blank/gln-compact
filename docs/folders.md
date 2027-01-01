@@ -52,14 +52,21 @@ In each cell the original above, and below it what is there now.
 | [ForMathlib](../ForMathlib) | 767<br>536 (−30.1%) | 88,863<br>48,011 (−46.0%) | 1,396,705<br>708,833 (−49.2%) | 9,424<br>4,769 (−49.4%) | ⚠️&nbsp;30% |
 | &nbsp;&nbsp;└&nbsp;[Compatibility](../ForMathlib/Compatibility) | 7<br>6 (−14.3%) | 3,461<br>894 (−74.2%) | 117,254<br>19,365 (−83.5%) | 1,409<br>221 (−84.3%) | ⚠️&nbsp;66% |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 760<br>530 (−30.3%) | 85,402<br>47,117 (−44.8%) | 1,279,451<br>689,468 (−46.1%) | 8,015<br>4,548 (−43.3%) | ⚠️&nbsp;29% |
-| [Functoriality](../Functoriality) | 6,318<br>5,246 (−17.0%) | 2,455,518<br>1,870,650 (−23.8%) | 42,845,873<br>32,688,299 (−23.7%) | 173,567<br>134,846 (−22.3%) | ⚠️&nbsp;7% |
-| &nbsp;&nbsp;└&nbsp;[SmallRank](../Functoriality/SmallRank) | 5,389<br>4,494 (−16.6%) | 2,293,860<br>1,736,392 (−24.3%) | 40,075,849<br>30,389,937 (−24.2%) | 162,073<br>125,122 (−22.8%) | ⚠️&nbsp;7% |
+| [Functoriality](../Functoriality) | 6,318<br>5,246 (−17.0%) | 2,455,518<br>1,870,650 (−23.8%) | 42,845,873<br>32,688,303 (−23.7%) | 173,567<br>134,846 (−22.3%) | ⚠️&nbsp;7% |
+| &nbsp;&nbsp;└&nbsp;[SmallRank](../Functoriality/SmallRank) | 5,389<br>4,494 (−16.6%) | 2,293,860<br>1,736,392 (−24.3%) | 40,075,849<br>30,389,941 (−24.2%) | 162,073<br>125,122 (−22.8%) | ⚠️&nbsp;7% |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 929<br>752 (−19.1%) | 161,658<br>134,258 (−16.9%) | 2,770,024<br>2,298,362 (−17.0%) | 11,494<br>9,724 (−15.4%) | ⚠️&nbsp;5% |
-| [GaussianModel](../GaussianModel) | 26,908<br>16,498 (−38.7%) | 2,914,985<br>1,736,917 (−40.4%) | 71,594,654<br>42,338,676 (−40.9%) | 305,730<br>183,891 (−39.9%) | ⚠️&nbsp;8% |
-| &nbsp;&nbsp;└&nbsp;[FormsAsCovers](../GaussianModel/FormsAsCovers) | 5,970<br>5,678 (−4.9%) | 687,184<br>605,676 (−11.9%) | 18,547,804<br>16,303,473 (−12.1%) | 57,220<br>50,169 (−12.3%) | ⚠️&nbsp;3% |
+| [GaussianModel](../GaussianModel) | 26,908<br>16,498 (−38.7%) | 2,914,985<br>1,736,915 (−40.4%) | 71,594,654<br>42,338,672 (−40.9%) | 305,730<br>183,891 (−39.9%) | ⚠️&nbsp;8% |
+| &nbsp;&nbsp;└&nbsp;[FormsAsCovers](../GaussianModel/FormsAsCovers) | 5,970<br>5,678 (−4.9%) | 687,184<br>605,675 (−11.9%) | 18,547,804<br>16,303,471 (−12.1%) | 57,220<br>50,169 (−12.3%) | ⚠️&nbsp;3% |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[MainTheorem](../GaussianModel/FormsAsCovers/MainTheorem) | 3,827<br>3,751 (−2.0%) | 432,371<br>407,781 (−5.7%) | 12,201,413<br>11,461,336 (−6.1%) | 34,315<br>32,027 (−6.7%) | ⚠️&nbsp;1% |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[Sheaf](../GaussianModel/FormsAsCovers/Sheaf) | 48<br>40 (−16.7%) | 5,381<br>2,209 (−58.9%) | 134,122<br>45,850 (−65.8%) | 458<br>183 (−60.0%) | ⚠️&nbsp;5% |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 2,095<br>1,887 (−9.9%) | 249,432<br>195,686 (−21.5%) | 6,212,269<br>4,796,287 (−22.8%) | 22,447<br>17,959 (−20.0%) | ⚠️&nbsp;6% |
-| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 20,938<br>10,820 (−48.3%) | 2,227,801<br>1,131,241 (−49.2%) | 53,046,850<br>26,035,203 (−50.9%) | 248,510<br>133,722 (−46.2%) | ⚠️&nbsp;11% |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 2,095<br>1,887 (−9.9%) | 249,432<br>195,685 (−21.5%) | 6,212,269<br>4,796,285 (−22.8%) | 22,447<br>17,959 (−20.0%) | ⚠️&nbsp;6% |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 20,938<br>10,820 (−48.3%) | 2,227,801<br>1,131,240 (−49.2%) | 53,046,850<br>26,035,201 (−50.9%) | 248,510<br>133,722 (−46.2%) | ⚠️&nbsp;11% |
+| [Reciprocity](../Reciprocity) | 5,016<br>4,912 (−2.1%) | 1,509,894<br>1,453,330 (−3.7%) | 25,845,866<br>24,983,941 (−3.3%) | 109,144<br>104,406 (−4.3%) | ⚠️&nbsp;9% |
+| &nbsp;&nbsp;└&nbsp;[RegularWeight](../Reciprocity/RegularWeight) | 2,210<br>2,204 (−0.3%) | 1,201,222<br>1,156,367 (−3.7%) | 20,042,334<br>19,404,996 (−3.2%) | 79,153<br>75,960 (−4.0%) | ⚠️&nbsp;4% |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[GaloisCohomology](../Reciprocity/RegularWeight/GaloisCohomology) | 16<br>same | 11,221<br>11,146 (−0.7%) | 183,951<br>183,342 (−0.3%) | 656<br>649 (−1.1%) | ⚠️&nbsp;6% |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[GreenbergWiles](../Reciprocity/RegularWeight/GaloisCohomology/GreenbergWiles) | 7<br>same | 3,128<br>3,116 (−0.4%) | 48,981<br>48,932 (−0.1%) | 194<br>193 (−0.5%) | ⚠️&nbsp;14% |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 9<br>same | 8,093<br>8,030 (−0.8%) | 134,970<br>134,410 (−0.4%) | 462<br>456 (−1.3%) | — |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 2,194<br>2,188 (−0.3%) | 1,190,001<br>1,145,221 (−3.8%) | 19,858,383<br>19,221,654 (−3.2%) | 78,497<br>75,311 (−4.1%) | ⚠️&nbsp;4% |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 2,806<br>2,708 (−3.5%) | 308,672<br>296,963 (−3.8%) | 5,803,532<br>5,578,945 (−3.9%) | 29,991<br>28,446 (−5.2%) | ⚠️&nbsp;13% |
 
 Code lines: without blank lines (1,300,813, in the original 1,832,537) and comment lines (187, in the original 1). Tokens: each name, number, string, bracket and operator counts as one; comments do not count. Theorems: `theorem` and `lemma`, private ones too. Compiled: see [what has been checked](../README.md#what-has-been-checked-and-by-what).
