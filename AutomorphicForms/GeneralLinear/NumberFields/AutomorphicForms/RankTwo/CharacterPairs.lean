@@ -34,7 +34,7 @@ theorem Pair.mul (h : Pair Λ n φ γ) (h' : Pair Λ m ψ τ) : Pair Λ (n * m) 
 theorem Pair.star (h : Pair Λ n φ γ) : Pair Λ n (star φ) (cj γ) := by
   refine pair_of h.isChar.star ?_
   filter_upwards [h.unit, h.pow] with v a c
-  refine ⟨fun z => ?_, fun u hu j => by rw [cj, FunctorialLifts₂.ps_conj, ← c u hu]; rfl⟩
+  refine ⟨fun z => ?_, fun u hu j => by rw [SatakeSystemBackground.cj, FunctorialLifts₂.ps_conj, ← c u hu]; rfl⟩
   obtain ⟨y, hy, e⟩ := Multiset.mem_map.1 z
   simpa [(map_eq_zero _).1 e] using a.2 y hy
 theorem pair_param (ρ : Param Λ.group n) (h : ∀ᶠ v in cofinite, ∀ u, Λ.IsFrob v u → (ρ u).val.charpoly.roots = γ v) :

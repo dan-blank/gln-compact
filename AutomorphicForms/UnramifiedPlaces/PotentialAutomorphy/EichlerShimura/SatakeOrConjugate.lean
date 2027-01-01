@@ -109,7 +109,7 @@ theorem s_both : St_both := by
   refine ⟨ρ i, (hρ i).1, (hρ i).2, ?_⟩
   filter_upwards [hi, sub', ev_notMem S] with v a b hv o z m
   have k := b (((degs GaussianRationalField).deg v).2.2 o) (a m)
-  rw [cj, hq v hv] at k
+  rw [GeneralLinearForms.SatakeSystemBackground.cj, hq v hv] at k
   exact k
 
 end UnramifiedPlaces.PotentialAutomorphy

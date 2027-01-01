@@ -100,7 +100,7 @@ theorem s_patch : St_patch := by
     (by
       rw [key _ _ _ (T.star _ _ tr') wg fun u i => ?_, g]
       obtain ⟨m, -, -, x⟩ := I.pow u i
-      rw [cj, FunctorialLifts₂.ps_conj, x, ps_one, mul_one, map_natCast])
+      rw [SatakeSystemBackground.cj, FunctorialLifts₂.ps_conj, x, ps_one, mul_one, map_natCast])
   have z := (X (e v)).zero j (φ * r - (Module.finrank ℚ K : ℂ) • φ) fun u hu => by simp [top u hu, mul_comm]
   rw [map_sub, map_smul, key _ _ _ (T.mul _ _ _ _ tφ tr') wγ fun u i => ?_, eφ, (he v).2, api.congr _ _ ae, sub_eq_zero] at z
   · rw [show lr (inductionToRat (res K c)) v = _ from I.loc S n a c ha ea v vS, sp, ps_smul] at z

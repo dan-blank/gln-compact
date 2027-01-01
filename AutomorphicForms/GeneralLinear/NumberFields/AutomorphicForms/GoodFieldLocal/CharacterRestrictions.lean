@@ -39,7 +39,7 @@ theorem tr : M.TrRules K := by
     exact ⟨c, e1⟩
   refine ⟨⟨⟨1, by convert Automorphic.isChar_const (G := M.H K) 1; simp⟩, .of_forall fun v u _ j => by simp [FunctorialLifts₂.ps, ch], .ch _⟩,
     fun φ ψ γ δ ⟨⟨_, a⟩, b, o⟩ ⟨⟨_, c⟩, d, o'⟩ => ⟨⟨_, a.mul c⟩, (b.and d).mono fun v h u hu j => (congrArg₂ (· * ·) (h.1 u hu j) (h.2 u hu j)).trans (FunctorialLifts₂.powerSum_tensor₅ ..).symm, o.tensor₁₀ o'⟩,
-    fun φ γ ⟨⟨_, a⟩, b, o⟩ => ⟨⟨_, a.star⟩, b.mono fun v h u hu j => by rw [cj, FunctorialLifts₂.ps_conj, ← h u hu]; rfl, o.cj⟩,
+    fun φ γ ⟨⟨_, a⟩, b, o⟩ => ⟨⟨_, a.star⟩, b.mono fun v h u hu j => by rw [SatakeSystemBackground.cj, FunctorialLifts₂.ps_conj, ← h u hu]; rfl, o.cj⟩,
     fun φ γ δ h => ⟨fun h' => (((M.ex K).and h.2.1).and h'.2.1).mono fun v ⟨⟨⟨u, hu⟩, a⟩, b⟩ => ps_inj fun j => (a u hu j).symm.trans (b u hu j),
       fun e => ⟨h.1, (h.2.1.and e).mono fun v h => h.2 ▸ h.1, h.2.2.congr e⟩⟩, fun φ γ Y h y => dim φ γ _ h (y.2.mono fun v ⟨c, hc, e⟩ => ?_), fun κ h => ?_,
     fun φ γ h r => (dim φ γ 1 h r).1⟩

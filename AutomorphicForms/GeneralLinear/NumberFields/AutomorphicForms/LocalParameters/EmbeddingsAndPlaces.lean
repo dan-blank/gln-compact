@@ -61,7 +61,7 @@ theorem embeddings_match_places : PlaceMatchingStatement := by
   have tχ' : M.Tr (star χ) (ch κ⁻¹) := by
     convert tr.star _ _ tχ
     funext w
-    simp [ch, cj, inv_eq_conj (κ1 w)]
+    simp [ch, SatakeSystemBackground.cj, inv_eq_conj (κ1 w)]
   have one : ∀ (v : Pl K) j c, ((lr (ch 1) v).map (sp (q v) j c)).sum = 1 := fun v j c => by
     obtain ⟨o, ho⟩ := cr.one
     have y : ∀ w, (⟨1, fun _ => o, 0⟩ : RealIsobaricSum K).HasIsobaricSatakeParameters w (ch 1 w) := fun w => ⟨fun _ => _, fun _ => ho w (by simp), by simp [ch]⟩

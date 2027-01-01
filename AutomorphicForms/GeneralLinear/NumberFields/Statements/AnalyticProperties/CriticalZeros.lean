@@ -109,8 +109,8 @@ theorem asai_free (c : Gal(E/K)) (π : CuspidalRep E) (Q Q' : Isobaric K) (T T' 
       exact not_not.1 fun z => v.2 (Finset.mem_union_left _ ((eventually_cofinite.1 a).mem_toFinset.2 z))
     · rw [G.pol, Multiset.map_replicate, Multiset.prod_replicate]]
   refine ⟨(Nat.le_one_iff_eq_zero_or_eq_one.1 hm).imp (fun e => by simp [e]) fun e => ⟨u, by simp [e], S₁.eventually_cofinite_notMem.mono fun w hw => ?_⟩, fun e => ?_⟩
-  · simpa only [cj, Multiset.map_map, Function.comp_def, Sum.qs_neg_mul_I_eq_wave_log] using p1 e w hw
-  · obtain ⟨rfl, rfl⟩ := p2 fun w hw => (b1 w hw).2 (by simpa [DualTwist, expImaginaryMul₂, cj] using e)
+  · simpa only [SatakeSystemBackground.cj, Multiset.map_map, Function.comp_def, Sum.qs_neg_mul_I_eq_wave_log] using p1 e w hw
+  · obtain ⟨rfl, rfl⟩ := p2 fun w hw => (b1 w hw).2 (by simpa [DualTwist, expImaginaryMul₂, SatakeSystemBackground.cj] using e)
     rfl
 
 end GeneralLinearForms.MainStatements₂.Analytic

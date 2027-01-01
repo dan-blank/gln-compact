@@ -66,13 +66,13 @@ theorem infinity [Footing] : Cusps2.Infinity K := by
       have : dual (0 : Isobaric K) = 0 := (eqv G (dual_ae G 0) .rfl).2 .rfl
       exact this.symm ▸ ⟨rfl, fun _ => rfl⟩
     | cons π P ih =>
-      have : dual ({π} + P) = dual {π} + dual P := (eqv G (dual_ae G _) (roots_add (dual {π}) (dual P) ▸ (dual_ae G {π}).add (dual_ae G P) :)).2 (.of_forall fun v => by rw [roots_add]; simp [cj])
+      have : dual ({π} + P) = dual {π} + dual P := (eqv G (dual_ae G _) (roots_add (dual {π}) (dual P) ▸ (dual_ae G {π}).add (dual_ae G P) :)).2 (.of_forall fun v => by rw [roots_add]; simp [SatakeSystemBackground.cj])
       have w := wa_of_cuspidal (cc G π)
       have w' := NoTransfers.weaklyAutomorphic_conj w
       have d := single π ▸ dual_ae G {π}
       rw [← Multiset.singleton_add, this, Multiset.card_add, Multiset.card_add, ih.1]
       refine ⟨congrArg (· + _) ((cd G d).2 ((isCuspidalSystem_iff_pairing_eq_one w').2 ((pairing_eq_of_tr_mul_conj_eq w' w' (.of_forall fun v => ?_)).trans (pairing_self_of_cuspidal (cc G π))))), fun τ => ?_⟩
-      · simp [LanglandsGroupStatements.tr, cj, ← map_multiset_sum, mul_comm]
+      · simp [LanglandsGroupStatements.tr, SatakeSystemBackground.cj, ← map_multiset_sum, mul_comm]
       · rw [exp_add, exp_add, ih.2, Multiset.map_add, single_exp]
         refine congrArg (· + _) (torus_inj fun ζ => ?_)
         rw [functor G Lifts.isFunctor_conj π d]

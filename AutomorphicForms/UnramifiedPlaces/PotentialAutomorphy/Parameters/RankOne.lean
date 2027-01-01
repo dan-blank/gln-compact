@@ -45,7 +45,7 @@ theorem onZ (U : Main.Unramified ℚ) (gr : Grows) (np : IrreducibleProductNonze
       | zero => simp
       | succ k ih => rw [pow_succ, Z.pos_mul, ih, an.frob]; push_cast; ring
     rw [hτ, hp, (he v).2, (he v).2, pw, ← FunctorialLifts₂.ps_conj]
-    simp only [tw, cj, FunctorialLifts₂.ps, Multiset.map_map, Function.comp, mul_pow, Multiset.sum_map_mul_right]
+    simp only [tw, GeneralLinearForms.SatakeSystemBackground.cj, FunctorialLifts₂.ps, Multiset.map_map, Function.comp, mul_pow, Multiset.sum_map_mul_right]
     congr 1
     rw [qs, (he v).1, cpow_def_of_ne_zero (by exact_mod_cast (e v).2.ne_zero), ← exp_nat_mul]
     congr 1; push_cast; ring

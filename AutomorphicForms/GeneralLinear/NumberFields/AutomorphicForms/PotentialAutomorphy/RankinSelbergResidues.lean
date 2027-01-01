@@ -67,8 +67,8 @@ theorem pair {a b : Sys k} (ha : IsUnimodularCuspidalOff S a) (hb : IsUnimodular
   refine ⟨u, m, fun t => ?_, h⟩
   rw [← funext (Uniq.trace_tensor_conj a b)]
   refine residue (γ := fun v => ten (a v) (cj b v)) (n := n * n') (fun v hv => ⟨?_, fun z hz => ?_⟩) hd h0 he t
-  · rw [Proofs₂.ExactTransfers_c2.card_tensor₂, cj, Multiset.card_map, hn v hv, hn' v hv]
-  · simp only [ten, cj, Multiset.mem_bind, Multiset.mem_map] at hz
+  · rw [Proofs₂.ExactTransfers_c2.card_tensor₂, SatakeSystemBackground.cj, Multiset.card_map, hn v hv, hn' v hv]
+  · simp only [ten, SatakeSystemBackground.cj, Multiset.mem_bind, Multiset.mem_map] at hz
     obtain ⟨x, hx, _, ⟨y, hy, rfl⟩, rfl⟩ := hz
     rw [norm_mul, RCLike.norm_conj, ha.2 v hv x hx, hb.2 v hv y hy, one_mul]
 end Rankin

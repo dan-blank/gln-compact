@@ -153,7 +153,7 @@ theorem products : Products := by
   obtain ⟨ε', a', b', p', h'⟩ := sp γ' c'
   have w := ((m K).ring γ γ' (wa_of_cuspidal c) (wa_of_cuspidal c')).2.1
   have t (v) : LanglandsGroupStatements.tr (fun v => ten (γ v) (γ' v)) v = LanglandsGroupStatements.tr γ v * LanglandsGroupStatements.tr γ' v := by
-    simpa [hom, cj, LanglandsGroupStatements.tr, map_multiset_sum] using tr_hom γ (cj γ') v
+    simpa [hom, SatakeSystemBackground.cj, LanglandsGroupStatements.tr, map_multiset_sum] using tr_hom γ (cj γ') v
   rw [isCuspidalSystem_iff_pairing_eq_one w, pairing_eq_of_tr_mul_conj_eq (γ' := tensorDualSystem γ) (δ' := tensorDualSystem γ') w w (.of_forall fun v => by simp only [t, endo_eq, tr_hom, map_mul, Complex.conj_conj]; ring),
     ← pairing_congr₂ (o.add a) (o.add a') b.symm b'.symm, pairing_add_left₆ o a (o.add a'), pairing_add_right₅ o o a', pairing_add_right₅ a o a', pairing_self_of_cuspidal isCuspidalSystem_one, pairing_comm₄ ε, p, p',
     show 1 + 0 + (0 + pr ε ε') = 1 ↔ ¬ 0 < pr ε ε' by omega, pairing_pos_iff_exists_member a a']
