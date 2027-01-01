@@ -1,5 +1,5 @@
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.GodementJacquet.EntireQuotient
-import AutomorphicForms.GeneralLinear.ArchimedeanParameters.RealGammaFactors
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.CMComparison
 
 open Filter Complex Topology
 open scoped Classical

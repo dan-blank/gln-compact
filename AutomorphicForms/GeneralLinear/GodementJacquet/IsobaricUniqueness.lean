@@ -1,5 +1,4 @@
 import AutomorphicForms.GeneralLinear.GodementJacquet.RankinSelbergConvergence
-import AutomorphicForms.GeneralLinear.GodementJacquet.ArchimedeanParameterAxioms
 
 namespace GeneralLinearForms.Proofs₂
 end GeneralLinearForms.Proofs₂

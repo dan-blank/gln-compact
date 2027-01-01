@@ -1,5 +1,4 @@
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.Weights.UnipotentParts
-import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.Transvections.Weight
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate ENNReal Topology Matrix.Norms.Operator

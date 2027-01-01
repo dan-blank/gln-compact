@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.SphericalZetaIntegral.ZetaIntegral
 import AutomorphicForms.GeneralLinear.ArchimedeanParameters.UnitaryWeakLifts
-import AutomorphicForms.GeneralLinear.ArchimedeanParameters.QuadraticCharacter
 import AutomorphicForms.GeneralLinear.GammaMultiplicativity.ZariskiDensityLaurent
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory

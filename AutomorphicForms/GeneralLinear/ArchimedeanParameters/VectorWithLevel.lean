@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanParameters.RealGammaFactors
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.CMComparison
 import AutomorphicForms.GeneralLinear.ArchimedeanParameters.OpenCellSections
 import AutomorphicForms.GeneralLinear.ArchimedeanModels.CapelliOperator
 

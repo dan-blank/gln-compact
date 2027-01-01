@@ -1,5 +1,5 @@
 import AutomorphicForms.GeneralLinear.Background.ExponentsFromTransfers
-import AutomorphicForms.GeneralLinear.ArchimedeanConverse.GodementJacquetDenominator
+import AutomorphicForms.GeneralLinear.ArchimedeanConverse.ReducedGammaFactors
 import AutomorphicForms.GeneralLinear.SelbergClass.Statement
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory

@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanModels.HolomorphyHalfPlanes
+import AutomorphicForms.GeneralLinear.ArchimedeanModels.SymmetricBumpOperator
 
 open NumberField Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate ENNReal Topology SchwartzMap

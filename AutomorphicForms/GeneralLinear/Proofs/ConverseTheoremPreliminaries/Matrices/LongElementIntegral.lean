@@ -1,4 +1,6 @@
-import AutomorphicForms.GeneralLinear.Proofs.ConverseTheoremPreliminaries.Matrices.LongElementConjugation
+import AutomorphicForms.GeneralLinear.ConverseTheoremPreliminaries.WhittakerGauges
+import AutomorphicForms.GeneralLinear.Proofs.ConverseTheoremPreliminaries.SupercuspidalType.LocalWhittakerFunction
+import AutomorphicForms.GeneralLinear.Proofs.ConverseTheoremPreliminaries.CongruenceGroups.MaximalCompact
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix
 open scoped Classical Topology

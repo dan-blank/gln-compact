@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.BorelZetaIntegral.InducedGrowth
+import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.BorelZetaIntegral.EntryBounds
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate ENNReal Topology

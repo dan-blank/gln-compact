@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.Factorization.Part03
+import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.Factorization.SingleKernel
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory Polynomial
 open scoped Classical ComplexConjugate ENNReal Topology

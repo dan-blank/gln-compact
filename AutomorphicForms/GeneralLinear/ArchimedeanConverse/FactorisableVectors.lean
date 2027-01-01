@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanConverse.RealPlacePoles
+import AutomorphicForms.GeneralLinear.ArchimedeanConverse.ConverseData
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory Polynomial
 open scoped Classical ComplexConjugate ENNReal Topology

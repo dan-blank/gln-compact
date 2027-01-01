@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanParameters.RealGammaFactors
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.CMComparison
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate BoundedContinuousFunction ContDiff ENNReal Topology

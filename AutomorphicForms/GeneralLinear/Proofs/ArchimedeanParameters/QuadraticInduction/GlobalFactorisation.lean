@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.QuadraticInduction.GammaFactorComparison
+import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.QuadraticCharacter.GammaDuplication
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.QuadraticInduction.TwistInvariance
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.QuadraticCharacter.Main
 

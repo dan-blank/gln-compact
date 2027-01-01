@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanModels.MellinTransforms
+import AutomorphicForms.GeneralLinear.ArchimedeanModels.PrincipalSeriesMap
 
 namespace GeneralLinearForms.Proofs₂.ArchimedeanApproximationBound
 open GeneralLinearForms.ArchimedeanModels

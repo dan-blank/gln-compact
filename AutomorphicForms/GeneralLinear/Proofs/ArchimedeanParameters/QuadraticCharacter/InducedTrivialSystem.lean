@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanParameters.QuadraticCharacter
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.CMComparison
 import AutomorphicForms.GeneralLinear.GammaMultiplicativity.ZariskiDensityLaurent
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.BaseChange.IsobaricConcatenation
 

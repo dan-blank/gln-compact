@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanModels.ZetaDerivatives
+import AutomorphicForms.GeneralLinear.ArchimedeanModels.KernelAdjoints
 
 open NumberField Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate ENNReal Topology SchwartzMap

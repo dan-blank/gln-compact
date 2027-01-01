@@ -1,7 +1,6 @@
 import AutomorphicForms.GeneralLinear.GammaPoleCount.Statement
 import AutomorphicForms.GeneralLinear.Proofs.ExactTransfers.Conclusions
 import AutomorphicForms.GeneralLinear.AdditiveExponents.Statement
-import AutomorphicForms.GeneralLinear.ArchimedeanConverse.RealQuadraticExtension
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory Polynomial
 open scoped Classical ComplexConjugate ENNReal Topology

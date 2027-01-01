@@ -1,5 +1,4 @@
-import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.QuadraticCharacter.ParameterAtInfinity
-import AutomorphicForms.GeneralLinear.ArchimedeanParameters.QuadraticCharacter
+import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.QuadraticCharacter.GammaDuplication
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate BoundedContinuousFunction ContDiff ENNReal Topology

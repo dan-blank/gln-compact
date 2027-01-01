@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.PolynomialVectors.SignType
+import AutomorphicForms.GeneralLinear.GodementJacquet.RealPrincipalSeries
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate ENNReal Topology

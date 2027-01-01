@@ -2,8 +2,7 @@ import AutomorphicForms.GeneralLinear.InducedParameters.Statement
 import AutomorphicForms.GeneralLinear.Background.SphericalAtRealPlace
 import AutomorphicForms.GeneralLinear.WeakTransferTowers.Defs
 import AutomorphicForms.GeneralLinear.ComplexPlaces.InfinitesimalCharacters
-import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.Continuation
-import AutomorphicForms.GeneralLinear.ArchimedeanConverse.RealQuadraticExtension
+import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.EntireFunction
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg MeasureTheory Polynomial
 open scoped Classical ComplexConjugate NumberTheorySymbols

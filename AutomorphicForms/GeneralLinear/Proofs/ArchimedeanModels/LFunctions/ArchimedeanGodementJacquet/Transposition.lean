@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanModels.HolomorphyHalfPlanes
+import AutomorphicForms.GeneralLinear.ArchimedeanModels.SymmetricBumpOperator
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanModels.RealGroups.WhittakerFunctions.Dual
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanWhittakerIntegrals.HaarMeasure.SchwartzIntegrability
 

@@ -1,4 +1,7 @@
-import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.Summability.Weights
+import AutomorphicForms.GeneralLinear.Proofs.ConverseTheoremPreliminaries.WhittakerSums.Convergence
+import AutomorphicForms.GeneralLinear.Proofs.ConverseTheoremPreliminaries.Gauges.IdempotentCut
+import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.Factorization.AdelicDecomposition
+import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.GluingTwoPlaces.Translation
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate ENNReal Topology

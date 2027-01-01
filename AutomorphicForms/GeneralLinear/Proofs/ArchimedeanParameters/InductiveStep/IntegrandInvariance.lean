@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanParameters.InductiveIdentity
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.CutoffKernel
 import AutomorphicForms.GeneralLinear.Proofs.ReductionTheory.Matrices.Main
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.LastRowIntegration.IntegrandComparison
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.RankinSelbergBase.Fubini

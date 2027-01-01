@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.Factorization.Part03
+import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.Factorization.SingleKernel
 import AutomorphicForms.GeneralLinear.RankinSelbergExplicitLevels.Statement
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory Polynomial

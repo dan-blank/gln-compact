@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.GodementJacquet.CofinalTensorProducts
+import AutomorphicForms.GeneralLinear.GodementJacquet.Defs
 import AutomorphicForms.GeneralLinear.ConverseTheoremPreliminaries.RealComponent
 import AutomorphicForms.GeneralLinear.ConverseTheoremPreliminaries.IdeleClassCharacters
 

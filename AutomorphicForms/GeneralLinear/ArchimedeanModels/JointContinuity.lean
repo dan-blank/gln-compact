@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanModels.MellinTransforms
+import AutomorphicForms.GeneralLinear.ArchimedeanModels.PrincipalSeriesMap
 
 open NumberField Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate ENNReal Topology SchwartzMap

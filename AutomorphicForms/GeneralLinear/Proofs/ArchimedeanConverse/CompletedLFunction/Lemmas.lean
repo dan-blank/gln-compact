@@ -1,4 +1,5 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanConverse.EntireContinuation
+import AutomorphicForms.GeneralLinear.ArchimedeanConverse.FiniteFunctionalEquation
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.RamifiedTwist
 import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.EntireFunction
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory Polynomial

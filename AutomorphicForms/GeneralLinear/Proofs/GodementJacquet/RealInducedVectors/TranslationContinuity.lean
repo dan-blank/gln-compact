@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.RealInducedVectors.HahnBanach
+import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.RealInducedVectors.UnitOfMatrix
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate ENNReal Topology

@@ -1,6 +1,5 @@
 import AutomorphicForms.GeneralLinear.ArchimedeanParameters.Statement
 import AutomorphicForms.GeneralLinear.Background.ExponentsAdd
-import AutomorphicForms.GeneralLinear.GodementJacquet.ArchimedeanParameterAxioms
 import AutomorphicForms.GeneralLinear.HighlyRamifiedCharacters.Statement
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory

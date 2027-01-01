@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanParameters.QuadraticCharacter
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.CMComparison
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg
 open scoped Classical Topology

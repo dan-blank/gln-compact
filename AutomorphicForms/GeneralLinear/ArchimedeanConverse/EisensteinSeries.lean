@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanConverse.RealPlacePoles
+import AutomorphicForms.GeneralLinear.ArchimedeanConverse.ConverseData
 import AutomorphicForms.GeneralLinear.EisensteinSums.RightVerticalLineSeries
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory Polynomial

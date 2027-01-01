@@ -1,4 +1,8 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanConverse.RealQuadraticExtension
+import AutomorphicForms.GeneralLinear.Background.ExponentsAdd
+import AutomorphicForms.GeneralLinear.GodementJacquet.InducedSystems
+import AutomorphicForms.GeneralLinear.WhittakerExponentBound.DoublingInequality
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.RamifiedTwist
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.CMComparison
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate ENNReal Topology

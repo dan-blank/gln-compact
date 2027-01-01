@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanParameters.Poles
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.Defs
 import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.Statement
 import AutomorphicForms.GeneralLinear.ArchimedeanWhittakerIntegrals.MellinTransforms
 

@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanParameters.RealGammaFactors
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.CMComparison
 import AutomorphicForms.GeneralLinear.ArchimedeanModels.SchurLemma
 import AutomorphicForms.GeneralLinear.ArchimedeanModels.CapelliZetaIntegrals
 

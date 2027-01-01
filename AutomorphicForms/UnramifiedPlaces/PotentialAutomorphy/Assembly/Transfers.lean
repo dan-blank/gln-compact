@@ -1,3 +1,4 @@
+import AutomorphicForms.GeneralLinear.EveryPlace.HalfIntegralAtInfinity
 import AutomorphicForms.UnramifiedPlaces.PotentialAutomorphy.Assembly.Statements
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.ExistenceFromRamanujan
 
@@ -18,10 +19,8 @@ include H t
 theorem halfIntegral_exponents_gaussianField : HalfIntegralAtInfinity GaussianRationalField :=
   have : UnderRamanujan.RamH := ⟨H⟩
   have h := AdelicTransferComparison.ofTransfers AdelicTransferComparison.cusps t
-  have ⟨p, w⟩ := UnderRamanujan.weak h
-  have hw : WPr ℚ := fun c d hc hd => ((h ℚ).1 c d).imp fun _ hY => (hc.and hd).mono fun v ⟨⟨a, ha⟩, b, hb⟩ => ⟨a, b, ha, hb, hY v a b ha hb⟩
-  Main.Top.s_GlobalArchimedeanVectors_temperedAtInfinityOfWeakInduction ℚ GaussianRationalField (w ℚ GaussianRationalField).1 (UnderRamanujan.halfIntegral_exponents_rat
-    (fun K _ _ => ⟨fun L _ _ _ _ _ => ⟨(w K L).2, fun M _ _ _ _ _ => ⟨(w L M).2, fun N _ _ _ _ _ => (w M N).2⟩⟩, fun _ S _ => p K S⟩) hw w h)
+  have w := (UnderRamanujan.weak h).2
+  Main.Top.s_GlobalArchimedeanVectors_temperedAtInfinityOfWeakInduction ℚ GaussianRationalField (w ℚ GaussianRationalField).1 halfIntegralAtInfinity_rat
 
 theorem exFin_of : ExFin := by
   have : UnderRamanujan.RamH := ⟨H⟩

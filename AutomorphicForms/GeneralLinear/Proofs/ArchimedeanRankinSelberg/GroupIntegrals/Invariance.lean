@@ -1,4 +1,7 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.TorusBoundsConcatenation
+import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.PrincipalSeries
+import AutomorphicForms.GeneralLinear.JacquetFunctionals.FirstRowIntegral
+import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.Unfolding
+import AutomorphicForms.GeneralLinear.JacquetFunctionals.InductiveStep
 
 open Filter Complex RamanujanSelberg Matrix MeasureTheory
 open scoped Classical ComplexConjugate ENNReal Topology SchwartzMap

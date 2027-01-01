@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.LastRowIntegration.Main
+import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanParameters.LastRowIntegration.IntegrandComparison
 import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.Majorants
 import AutomorphicForms.GeneralLinear.ArchimedeanParameters.FactoredVectors
 

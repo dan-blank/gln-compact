@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.TestMeasure.LocalCompactness
+import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.TestMeasure.CompactTranslates
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanConverse.TestMeasure.Convolution
 import AutomorphicForms.GeneralLinear.Proofs.ConverseTheoremPreliminaries.SupercuspidalType.LocalEmbedding
 

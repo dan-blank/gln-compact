@@ -1,5 +1,5 @@
 import AutomorphicForms.GeneralLinear.ConverseTheoremPreliminaries.WhittakerGauges
-import AutomorphicForms.GeneralLinear.Proofs.ConverseTheoremPreliminaries.Matrices.RealComponent
+import AutomorphicForms.GeneralLinear.Proofs.ConverseTheoremPreliminaries.Matrices.SuperdiagonalMap
 import AutomorphicForms.GeneralLinear.Proofs.MirabolicExpansion.Factorization.MaximalCompact
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg

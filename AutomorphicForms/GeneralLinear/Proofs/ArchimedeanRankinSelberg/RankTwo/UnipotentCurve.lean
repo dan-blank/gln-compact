@@ -1,4 +1,5 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.GammaReflection
+import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.PrincipalSeries
+import AutomorphicForms.GeneralLinear.JacquetFunctionals.FirstRowIntegral
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanWhittakerIntegrals.HaarMeasure.UnipotentCoordinates
 
 open Filter Complex RamanujanSelberg Matrix MeasureTheory

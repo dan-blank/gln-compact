@@ -1,5 +1,5 @@
 import AutomorphicForms.GeneralLinear.ArchimedeanConverse.ReducedGammaFactors
-import AutomorphicForms.GeneralLinear.ArchimedeanModels.HolomorphyHalfPlanes
+import AutomorphicForms.GeneralLinear.ArchimedeanModels.SymmetricBumpOperator
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory Polynomial
 open scoped Classical ComplexConjugate ENNReal Topology SchwartzMap

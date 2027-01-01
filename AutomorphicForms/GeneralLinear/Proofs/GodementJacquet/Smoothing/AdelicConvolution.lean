@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.PolynomialVectors.Density
+import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.PolynomialVectors.ConvolutionIntegrands
 import AutomorphicForms.GeneralLinear.Proofs.GodementJacquet.ConstantTerms.Basic
 
 open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix MeasureTheory

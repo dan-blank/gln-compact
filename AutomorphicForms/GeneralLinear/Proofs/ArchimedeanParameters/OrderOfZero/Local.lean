@@ -1,4 +1,4 @@
-import AutomorphicForms.GeneralLinear.ArchimedeanParameters.InductiveIdentity
+import AutomorphicForms.GeneralLinear.ArchimedeanParameters.CutoffKernel
 import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.IwasawaDecomposition
 
 open NumberField Filter Complex RamanujanSelberg Matrix MeasureTheory

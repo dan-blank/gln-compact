@@ -1,4 +1,5 @@
-import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanRankinSelberg.ZetaIntegrals.PointwiseBound
+import AutomorphicForms.GeneralLinear.ArchimedeanRankinSelberg.Majorants
+import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanRankinSelberg.Majorants.LeftCoordinateBounds
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanRankinSelberg.HaarMeasures.IwasawaIntegralFormula
 import AutomorphicForms.GeneralLinear.Proofs.ArchimedeanWhittakerIntegrals.HaarMeasure.UnipotentGroup
 
