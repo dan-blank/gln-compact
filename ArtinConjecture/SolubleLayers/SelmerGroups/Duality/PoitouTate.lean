@@ -119,7 +119,6 @@ theorem mem_ker_flip_pairAll (hρ : ρ.IsRep A S) {x} :
 variable (hK : TotallyComplex K.toSubgroup) (hS : IsLevel K S) (hv : IsReps K S v) (hρ : ρ.IsRep A S)
 include hK hS hv
 
-set_option maxHeartbeats 1000000 in
 theorem poitouTate_aux :
     range (locAll S A v ρ) ⊔ ker (pairAll hρ v) = ker ((pairAll hρ v).compl₂ (locAll S A v (ρ.tate A))) ∧
     ∀ L, ker (pairAll hρ v) ≤ L →

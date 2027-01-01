@@ -3,7 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Adel
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicCurve_one_le_deg
 
-set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.coe_algebraMap Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors HasPrincipalDivisors.exists_divisor IsCurveOver IsCurveOver.finite_residueField LSpace ell mem_lSpace_iff_ord lSpace_mono ConstantsAreBase ell_zero_eq_one_of_constantsAreBase StichtenothGenusExists"

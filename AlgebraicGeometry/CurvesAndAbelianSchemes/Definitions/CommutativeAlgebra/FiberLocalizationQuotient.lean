@@ -1,6 +1,5 @@
 import Mathlib
 
-set_option maxHeartbeats 800000
 
 noncomputable section
 

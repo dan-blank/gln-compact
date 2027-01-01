@@ -118,7 +118,6 @@ theorem latticeModPowRep_inj (n j : ℕ) (κ κ' : Fin S.h → Fin (p ^ j))
   have := Int.eq_zero_of_abs_lt_dvd (by exact_mod_cast hdvd) habs
   omega
 
-set_option maxHeartbeats 400000 in
 theorem snorm_le_mul_snorm_sum_latticeModPowRep (hW : W4Norm S) (n j : ℕ) (hT : S.T ⊆ (S.lat n : Set (padicRationalSpace p S.h))) :
     ∃ C : ℝ, ∀ c : (Fin S.h → Fin (p ^ j)) → S.Ainf, (∀ κ, c κ ∈ S.A n ⊤) →
       ∀ κ, S.snorm (c κ) ≤ C * S.snorm (∑ κ', S.mono (((p : ℚ_[p]) ^ (n + j))⁻¹ • latticeModPowRep S.h j κ') 1 * c κ') := by

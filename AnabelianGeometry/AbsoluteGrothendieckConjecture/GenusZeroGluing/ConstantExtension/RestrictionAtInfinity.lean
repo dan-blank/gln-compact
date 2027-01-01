@@ -4,7 +4,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroGluing.MarkAtIn
 namespace AbsoluteGrothendieck.GenusZeroProLGluing
 open AbsoluteGrothendieck.LocalLinesDensityOne AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 theorem valuation_eq_one_of_pow {L : Type} [Field L] {O : ValuationSubring L} {w : L} {n : ℕ} (hn : 0 < n)
     (h : O.valuation (w ^ n) = 1) : O.valuation w = 1 := by

@@ -2,8 +2,6 @@ import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_isRegularLocalRing_localization_atPrime_of_etale_of_comap
 
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 800000
 
 noncomputable section
 

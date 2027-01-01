@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.ChevalleyGroup.MatrixExponential
 import GaussianModel.ArthurParameters.ChevalleyGroup.SL2
 import Mathlib.RingTheory.LocalProperties.Basic
 
-set_option backward.isDefEq.respectTransparency false
 attribute [-simp] zsmul_eq_mul nsmul_eq_mul
 noncomputable section
 namespace ArthurParameters.Chevalley

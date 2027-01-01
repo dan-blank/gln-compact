@@ -53,7 +53,6 @@ theorem sequence_lift_map_comp (hMq : TorsionBasisMatrixStatement) {l : ℕ} [Fa
     simp only [Function.comp, hu]
     rw [hMq l Ω F T φ, LinearMap.map_smul]
   rw [← e]; exact h (u v)
-set_option synthInstance.maxHeartbeats 400000 in
 theorem latticeTransfer_of_dimensionCount (hCT : DimensionCount₃) (hDa : EquivariantMapCountData) (hMq : TorsionBasisMatrixStatement) (hLi : TransferLiftExists) (hPi : TransferLiftIsEigenvector) (hId : TransferLatticeIndependent) (hEq : PullbackMemLatticeSpan) : LatticeTransferStatement := by
   have key : ∀ (l n N : ℕ) [Fact l.Prime] (Z V W U : Type) [AddCommGroup Z] [AddCommGroup V] [AddCommGroup W] [AddCommGroup U]
       [Module ℚ_[l] Z] [Module ℚ_[l] V] [Module ℚ_[l] W] [Module ℚ_[l] U]

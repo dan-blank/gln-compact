@@ -10,7 +10,6 @@ noncomputable section
 
 open AlgebraicCurve Polynomial
 
-set_option maxHeartbeats 800000
 
 namespace ModularCurve
 

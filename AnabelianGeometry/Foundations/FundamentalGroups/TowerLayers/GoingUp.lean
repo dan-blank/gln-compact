@@ -24,7 +24,6 @@ theorem finiteDimensional_fixedField_of_isOpen {k L A : Type} [Field k] [Field L
   rw [e]
   exact hH
 
-set_option synthInstance.maxHeartbeats 200000 in
 theorem proLTower_going_up : ProLTowerGoingUp := by
   intro k L A _ _ _ _ _ l S hb H hH
   letI := layerConstantAlgebra H

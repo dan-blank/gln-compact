@@ -9,7 +9,6 @@ variable {Λ : Type} [CommRing Λ] {T S X Y : SmallScheme₂}
 def liftToEtaleBaseChange (f : X ⟶ Y) (U' : X.Etale) (U : Y.Etale) (b : U'.left ⟶ U.left) (h : b ≫ eh U = eh U' ≫ f) :
     U' ⟶ (bcE f).obj U :=
   etaleHomMk (V := (bcE f).obj U) ((etaleBaseChange_isPullback f U).lift b (eh U') h) ((etaleBaseChange_isPullback f U).lift_snd _ _ _)
-set_option backward.isDefEq.respectTransparency false in
 lemma liftToEtaleBaseChange_compIso_comm (f : X ⟶ Y) (U' : X.Etale) (U : Y.Etale) (b : U'.left ⟶ U.left) (h : b ≫ eh U = eh U' ≫ f) :
     (etaleBaseChangeTopIso b).inv ≫ (bcE b).map (δ3b U) ≫ (etaleBaseChangeCompIso b (eh U) (eh U' ≫ f) h).hom.app U =
       δ3b U' ≫ (bcE (eh U')).map (liftToEtaleBaseChange f U' U b h) ≫ (etaleBaseChangeCompIso (eh U') f (eh U' ≫ f) rfl).hom.app U := by
@@ -49,7 +48,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
 namespace EtaleCohomologyTheory
 variable {Λ : Type} [CommRing Λ] {W X Y Z : SmallScheme₂}
-set_option backward.isDefEq.respectTransparency false in
 theorem etSec_arrow {f : X ⟶ Y} {F : Sh Λ X} {G : Sh Λ Y} (a : (pb Λ f).obj G ⟶ F) (U' : X.Etale) (U : Y.Etale)
     (b : U'.left ⟶ U.left) (h : b ≫ eh U = eh U' ≫ f)
     (φ : DerivedArrowOver b 0 ((derivedEtalePullback Λ (eh U')).obj ((singleTerm₂ Λ X).obj F)) ((derivedEtalePullback Λ (eh U)).obj ((singleTerm₂ Λ Y).obj G)))
@@ -78,7 +76,6 @@ theorem etSec_arrow {f : X ⟶ Y} {F : Sh Λ X} {G : Sh Λ Y} (a : (pb Λ f).obj
   obtain ⟨g, hg⟩ := (sigEquiv3b Λ G U).surjective (h0Equiv _ d)
   rw [← hg, LinearEquiv.symm_apply_apply, sigEquiv3b_apply]
   exact congrArg (fun φ => φ.hom g) (S3b f a U' U b h)
-set_option backward.isDefEq.respectTransparency false in
 theorem etSec_res (F : Sh Λ X) {U V : X.Etale} (a : V ⟶ U) (c) :
     etSec F V (PullbackHypercohomologyAlong.res c a.left (eh V) (e_w a)) = F.obj.map a.op (etSec F U c) := by
   have hφ : ∀ (w : V.left ⟶ X) (hw : eh V = w) (h1 : a.left ≫ eh U = w) (h2 : eh V ≫ 𝟙 X = w),

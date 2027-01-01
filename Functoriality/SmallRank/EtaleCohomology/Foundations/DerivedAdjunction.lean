@@ -308,7 +308,6 @@ section
 open CategoryTheory Limits DerivedCategory
 noncomputable section
 namespace EtaleCohomologyTheory
-set_option backward.isDefEq.respectTransparency false
 section
 variable {A B C : Type*} [Category* A] [Category* B] [Category* C] [Abelian A] [Abelian B] [Abelian C]
   [HasDerivedCategory A] [HasDerivedCategory B] [HasDerivedCategory C]
@@ -444,7 +443,6 @@ def etMap : U.Etale ⥤ X.Etale where
   map {V W} a := etaleHomMk a.left (by show a.left ≫ eh W ≫ u = eh V ≫ u; rw [← Category.assoc, e_w])
   map_id _ := e_ext rfl
   map_comp _ _ := e_ext rfl
-set_option backward.isDefEq.respectTransparency false in
 def etAdj : etMap u ⊣ bcE u := Adjunction.mkOfHomEquiv
   { homEquiv V W :=
       { toFun a := etaleHomMk ((etaleBaseChange_isPullback u W).lift a.left (eh V) (e_w a)) ((etaleBaseChange_isPullback u W).lift_snd _ _ _)
@@ -558,7 +556,6 @@ lemma sectionsToPullbackGlobal_naturality {H H' : Sh Λ X} (g : H ⟶ H') (U : X
   rw [sectionsToPullbackGlobal, sectionsToPullbackGlobal, Γ'_map, ← Category.assoc, h1, Category.assoc, Category.assoc]
   congr 1
   exact (((pb Λ (eh U)).map g).hom.naturality (δ3b U).op).symm
-set_option backward.isDefEq.respectTransparency false in
 lemma etalePullbackPushAdj_unit_pbComp (p : T ⟶ S) (q : S ⟶ Y) (qp : T ⟶ Y) (h : p ≫ q = qp) (G : Sh Λ Y) (V : Y.Etale) :
     ((etalePullbackPushAdj Λ q).unit.app G).hom.app (op V) ≫ ((etalePullbackPushAdj Λ p).unit.app ((pb Λ q).obj G)).hom.app (op ((bcE q).obj V)) ≫
       ((pbComp Λ p q qp h).hom.app G).hom.app (op ((bcE p).obj ((bcE q).obj V))) =
@@ -637,7 +634,6 @@ instance : PreservesLimitsOfSize.{0,0} (restr h Λ) := by
   exact preservesLimits_of_reflects_of_preserves _ (sheafToPresheaf _ _)
 instance : (restr h Λ).IsRightAdjoint := special_adjoint_functor_theorem_grothendieckAbelian _
 instance : (restr h Λ).Additive := Functor.additive_of_preserves_binary_products _
-set_option synthInstance.maxHeartbeats 400000 in
 instance (priority := high) hasLimSh (U : SmallScheme₂) : HasLimitsOfSize.{0,0} (Sh Λ U) := inferInstance
 instance (priority := high) hasProdSh (U : SmallScheme₂) (ι : Type) : HasLimitsOfShape (Discrete ι) (Sh Λ U) :=
   (hasLimSh Λ U).has_limits_of_shape _

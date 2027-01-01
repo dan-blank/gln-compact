@@ -4,8 +4,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.AlgebraicCurves.ResidueT
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Differentials.CanonicalDivisor
 namespace FermatProofs.S_AlgebraicCurve_dCoordGenerates_of_isCurveOver
 
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 6400000
 
 open IsDedekindDomain
 namespace AlgebraicCurve

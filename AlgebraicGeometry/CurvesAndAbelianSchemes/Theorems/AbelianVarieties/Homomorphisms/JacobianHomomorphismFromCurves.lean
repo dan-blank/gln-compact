@@ -214,7 +214,6 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_isProper_isIntegral_forall
 end
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Hom_exists_lift_schemeTheoreticImage_of_isReduced
 
-set_option maxHeartbeats 800000
 
 universe u
 

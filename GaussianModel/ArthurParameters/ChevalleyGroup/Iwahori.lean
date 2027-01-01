@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.ChevalleyGroup.AffineWeylGroup
 import GaussianModel.ArthurParameters.ChevalleyGroup.LocalRings
 import Mathlib.Algebra.Order.Archimedean.Real.Basic
 
-set_option backward.isDefEq.respectTransparency false
 attribute [-simp] zsmul_eq_mul nsmul_eq_mul
 noncomputable section
 namespace ArthurParameters.Cartan

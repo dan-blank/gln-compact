@@ -1,6 +1,5 @@
 import GaussianModel.ArthurParameters.ChevalleyGroup.Defs
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArthurParameters
 open Matrix

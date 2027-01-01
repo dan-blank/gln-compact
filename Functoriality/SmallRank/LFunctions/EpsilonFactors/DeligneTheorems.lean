@@ -7,7 +7,6 @@ section
 set_option autoImplicit false
 open scoped NumberField Pointwise Classical Topology
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Finset Filter
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ClassFieldsTheory.D
 lemma same_D (hc : CFT) {y z : Pt} (e : y.P = z.P) (e' : y.D = z.D) : ∃ c : ℂ, c ≠ 0 ∧

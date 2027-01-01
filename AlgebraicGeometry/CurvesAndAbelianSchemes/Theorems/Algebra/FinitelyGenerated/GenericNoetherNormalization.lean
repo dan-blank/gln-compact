@@ -80,8 +80,6 @@ section Main
 variable {R : Type u} {C : Type v} [CommRing R] [IsDomain R] [CommRing C] [IsDomain C]
   [Algebra R C] [FaithfulSMul R C] [Algebra.FiniteType R C]
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 3200000 in
 
 theorem main :
     ∃ r : R, r ≠ 0 ∧ ∃ (d : ℕ) (z : Fin d → C), AlgebraicIndependent R z ∧

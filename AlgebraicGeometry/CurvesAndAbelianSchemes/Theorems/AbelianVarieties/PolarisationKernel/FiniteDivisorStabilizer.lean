@@ -613,7 +613,6 @@ theorem AlgebraicGeometry.Scheme.IdealSheafData.map_germ_ideal_comap_eq_of_base_
 end
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_zeroSchemeIdeal_eq_of_forall_ringKrullDim_le_one_map_germ_ideal_eq
 
-set_option backward.isDefEq.respectTransparency false
 
 universe u
 

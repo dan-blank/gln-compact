@@ -77,8 +77,6 @@ theorem AlgebraicGeometry.Scheme.isIntegral_subscheme_vanishingIdeal {V : Scheme
 end
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_hasDevissageStep
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_hasDevissageStep.AlgebraicGeometry CategoryTheory TopologicalSpace Opposite"
 

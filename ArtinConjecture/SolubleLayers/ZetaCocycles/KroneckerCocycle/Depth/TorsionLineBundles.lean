@@ -120,7 +120,6 @@ theorem fn_div (hL : tors L = X.M n) (r : IsReg L c.gen G) (h : ∀ x ∈ c.tube
 theorem sec_fn (hL : tors L = X.M n) (h : G ∈ sec c.gen c.tube X.ι y a) (e : y = 1) : c.IsFn (a⁻¹ • G) :=
   let ⟨_, le, r⟩ := h.1.1; fn_div hL (descend c.isAff le r fun l hl z m => by simpa [e] using h.1.2 ⟨l, hl⟩ z m) h.2
 
-set_option maxHeartbeats 400000 in
 theorem exists_gen (hL : tors L = X.M n) (hy : IsOfFinOrder y) (hx : x ∈ c.tube) : ∃ e ∈ sec c.gen c.tube X.ι y 1, ‖X.ι (e x)‖ = 1 := by
   classical
   obtain ⟨N, N0, hN⟩ := hy.exists_pow_eq_one

@@ -35,7 +35,6 @@ theorem bc {K L ι κ : Type} [Field K] [Field L] [Algebra K L] [Fintype ι] [Fi
   rw [hc, Matrix.mulVec_zero] at h2
   exact (congrFun h2 i).symm
 
-set_option maxHeartbeats 1600000 in
 theorem up_gen {K L : Type} [Field K] [Field L] [Algebra K L] {w : ℕ} (N : Matrix (Fin w) (Fin w) K) (p : Polynomial K)
     (hp : Irreducible p) (θ : L) (hθ : Polynomial.aeval θ p = 0) :
     Module.finrank K (LinearMap.ker (Polynomial.aeval (Matrix.toLin' N) p)) ≤

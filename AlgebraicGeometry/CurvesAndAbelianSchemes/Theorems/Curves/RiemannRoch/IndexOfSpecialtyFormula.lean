@@ -7,7 +7,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.Repartitions.Ad
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.FiniteDimensional
 namespace FermatProofs.S_AlgebraicCurve_indexOfSpecialty_eq_of_genusReached
 
-set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.coe_algebraMap Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors HasPrincipalDivisors.exists_divisor IsCurveOver IsCurveOver.finite_residueField LSpace ell mem_lSpace_iff_ord lSpace_mono ConstantsAreBase ell_zero_eq_one_of_constantsAreBase adeleBdd mem_adeleBdd adeleBdd_mono diagonalHom adeleSpace adeleBdd_le_adeleSpace diagonal_mem_adeleSpace globalSub indexOfSpecialty adeleBddPrincipal indexOfSpecialty_eq WeilDifferentialRankOne RiemannGenusReachedAt RiemannGenusReached StichtenothGenusExists"
@@ -83,7 +82,6 @@ p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-set_option maxHeartbeats 1600000 in
 
 theorem ell_sub_ell_le_degree_sub_degree [IsCurveOver K F] {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂)
     [FiniteDimensional K (LSpace D₂)] :
@@ -155,7 +153,6 @@ private theorem _root_.AlgebraicCurve.RiemannGenusReachedAt.eq_of_ge [IsCurveOve
 end RiemannGenusReachedAt
 open FermatProofs.S_AlgebraicCurve_adeleSpace_eq_of_genusReached (Submodule.finrank_quotient_chain)
 open FermatProofs.S_AlgebraicCurve_adeleSpace_eq_of_genusReached.AlgebraicCurve (adeleBdd_sup_globalSub_le_adeleSpace adeleSpace_eq_of_genusReached₂ finrank_adeleBddSup_quotient)
-set_option maxHeartbeats 2400000 in
 
 theorem indexOfSpecialty_eq_of_genusReached₂ [IsCurveOver K F] [Nonempty (Place K F)]
     [FiniteDimensional K (LSpace (0 : Divisor K F))]

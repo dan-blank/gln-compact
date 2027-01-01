@@ -4,8 +4,6 @@ import Mathlib.RingTheory.TensorProduct.MvPolynomial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicGeometry_ProjSpace_isPullback_map
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 noncomputable section
 

@@ -482,14 +482,12 @@ variable {X Y : SmallScheme₂}
 open EtalePointFiberMonoidal
 abbrev stalkMap (Φ : PtEt X) (U : X.Etale) (y : Φ.fiber.obj U) (F : Sh Λ X) :
     F.obj.obj (op U) ⟶ (Φ.sheafFiber (A := ModuleCat.{0} Λ)).obj F := Φ.toPresheafFiber U y F.obj
-set_option backward.isDefEq.respectTransparency false in
 theorem stalkMap_counit (Φ : PtEt X) (U : X.Etale) (y : Φ.fiber.obj U) {F : Sh Λ X} {M : ModuleCat.{0} Λ} (g : F ⟶ Φ.skyscraperSheaf M) :
     stalkMap Λ Φ U y F ≫ Φ.sheafFiber.map g ≫ Φ.skyscraperSheafAdjunction.counit.app M = g.hom.app (op U) ≫ Pi.π _ y := by
   have e := (Φ.skyscraperSheafAdjunction.homEquiv_counit (g := g)).symm
   have e2 := Φ.skyscraperSheafAdjunction_homEquiv_symm_apply g
   have e3 := Φ.toPresheafFiber_skyscraperPresheafHomEquiv_symm g.hom U y
   exact (congrArg (fun t : Φ.presheafFiber.obj F.obj ⟶ M => Φ.toPresheafFiber U y F.obj ≫ t) (e.trans e2)).trans e3
-set_option backward.isDefEq.respectTransparency false in
 theorem unit_π (Φ : PtEt X) (N : Sh Λ X) (V : X.Etale) (y : Φ.fiber.obj V) :
     (Φ.skyscraperSheafAdjunction.unit.app N).hom.app (op V) ≫ Pi.π _ y = stalkMap Λ Φ V y N := by
   have e := Φ.skyscraperSheafAdjunction.homEquiv_id N

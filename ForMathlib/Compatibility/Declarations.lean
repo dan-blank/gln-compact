@@ -197,12 +197,10 @@ variable (M₁ M₂ M₃ M₄ : PresheafOfModules.{u} (R ⋙ forget₂ _ _))
 @[expose, reducible] noncomputable def tensorObj : PresheafOfModules (R ⋙ forget₂ _ _) :=
   PresheafOfModulesOfCommRing.Monoidal.tensorObj M₁ M₂
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp] lemma tensorObj_obj (X : Cᵒᵖ) : (tensorObj M₁ M₂).obj X = M₁.obj X ⊗ M₂.obj X := rfl
 
 variable {M₁ M₂ M₃ M₄}
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma tensorObj_map_tmul {X Y : Cᵒᵖ} (f : X ⟶ Y) (m₁ : M₁.obj X) (m₂ : M₂.obj X) :
     DFunLike.coe (α := (M₁.obj X ⊗ M₂.obj X :))
@@ -214,7 +212,6 @@ lemma tensorObj_map_tmul {X Y : Cᵒᵖ} (f : X ⟶ Y) (m₁ : M₁.obj X) (m₂
     tensorObj M₁ M₃ ⟶ tensorObj M₂ M₄ :=
   PresheafOfModulesOfCommRing.Monoidal.tensorHom f g
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma tensorHom_app (f : M₁ ⟶ M₂) (g : M₃ ⟶ M₄) (X : Cᵒᵖ) :
     (tensorHom f g).app X = f.app X ⊗ₘ g.app X := rfl
@@ -311,7 +308,6 @@ variable {D : Type u₂} [Category.{v₂} D] {S' R : Dᵒᵖ ⥤ CommRingCat.{u}
     PresheafOfModules.{u} (R ⋙ forget₂ _ _) :=
   PresheafOfModulesOfCommRing.DifferentialsConstruction.relativeDifferentials' φ'
 
-set_option backward.isDefEq.respectTransparency false in
 @[simp]
 lemma relativeDifferentials'_map_d {X Y : Dᵒᵖ} (f : X ⟶ Y) (x : R.obj X) :
     DFunLike.coe (α := CommRingCat.KaehlerDifferential (φ'.app X))

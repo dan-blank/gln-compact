@@ -193,7 +193,6 @@ theorem boundedCoord_keyT (K' Ph0 : Subfield L) (hKP : K' ≤ Ph0) (hc : IsClose
       rw [IntermediateField.coe_mul, norm_mul, mul_comm, hzfL]
 
 set_option synthInstance.maxSize 512 in
-set_option maxHeartbeats 800000 in
 set_option synthInstance.maxHeartbeats 200000 in
 theorem norm_coord_mul_le_uniform_key (K' Ph0 : Subfield L) (hKP : K' ≤ Ph0) (hc : IsClosed (Ph0 : Set L))
     (hnt : ∃ x ∈ Ph0, 1 < ‖x‖) (H'I : IntermediateField Ph0 L) [FiniteDimensional Ph0 H'I]

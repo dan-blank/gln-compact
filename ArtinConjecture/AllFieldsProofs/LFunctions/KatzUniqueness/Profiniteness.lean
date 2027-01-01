@@ -3,7 +3,6 @@ import ArtinConjecture.SolubleLayers.ClassicalTheorems.Foundations.ClassFieldThe
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.FirstInequality
 
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical

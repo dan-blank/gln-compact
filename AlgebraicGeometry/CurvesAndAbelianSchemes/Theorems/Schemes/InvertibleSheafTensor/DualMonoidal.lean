@@ -5,7 +5,6 @@ namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual_mono
 
 section SheafOfModulesMonoidalLemmas
 
-set_option backward.isDefEq.respectTransparency false
 
 universe u v' u'
 
@@ -433,7 +432,6 @@ private noncomputable def tensorDualSheafIso (L : X.Modules) [Fact (Scheme.Modul
 
 end AlgebraicGeometry.Scheme.Modules
 
-set_option maxHeartbeats 16000000
 
 namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Opens.ι_appIso Scheme.Hom.image_preimage_eq_opensRange_inf Scheme IsSeparated Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι"

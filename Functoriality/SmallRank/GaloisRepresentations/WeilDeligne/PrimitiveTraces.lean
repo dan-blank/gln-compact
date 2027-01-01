@@ -718,7 +718,6 @@ end
 section
 open scoped Matrix Classical Pointwise NumberField
 open CharactersWithLocalConditions AutomorphyLiftingStatement SymmetricPowerDeduction.Loc
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneTheory
 variable {n : ℕ} {b : Prop}

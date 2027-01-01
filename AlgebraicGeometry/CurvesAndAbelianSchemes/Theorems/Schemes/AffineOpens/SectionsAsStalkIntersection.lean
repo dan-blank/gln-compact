@@ -2,7 +2,6 @@ import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicGeometry_IsAffineOpen_range_algebraMap_functionField_eq_iInf
 
-set_option maxHeartbeats 1600000
 
 open CategoryTheory AlgebraicGeometry
 

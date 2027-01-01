@@ -322,7 +322,6 @@ theorem IsNondegenerateAdeleCharacter₂.exists_ch_ne_one (h : IsNondegenerateAd
     rwa [ch, Finset.sum_eq_single i (fun j _ hj => by simp [Pi.single_eq_of_ne hj]) (by simp), Pi.single_eq_same,
       mul_comm] at this
   exact hi ((map_eq_zero_iff _ (fun a b e => toSemilocalRing_injective (congrArg Prod.fst e))).1 this)
-set_option maxHeartbeats 800000 in
 theorem IsNondegenerateAdeleCharacter₂.complete (h : IsNondegenerateAdeleCharacter₂ χ) {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
     {p : X → κ → AA F S0} (hp : ∀ g : (κ → AA F S0) → ℂ, Continuous g → AEStronglyMeasurable (fun u => g (p u)) μ)
     {f : (κ → AA F S0) → ℂ} (fc : Continuous f) (fp : ∀ (q : κ → F) x, f ((fun i => toA F S0 (q i)) + x) = f x)

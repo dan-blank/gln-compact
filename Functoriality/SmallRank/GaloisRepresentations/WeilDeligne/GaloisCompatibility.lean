@@ -343,7 +343,6 @@ end
 section
 open scoped Matrix Classical Pointwise NumberField
 open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace WeilDeligneTheory
 

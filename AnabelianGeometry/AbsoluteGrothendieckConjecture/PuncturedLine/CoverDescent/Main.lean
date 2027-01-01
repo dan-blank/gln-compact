@@ -6,7 +6,6 @@ namespace AbsoluteGrothendieck.PuncturedLineGroup.CoverDescent₂
 open Polynomial
 open AbsoluteGrothendieck.LocalLinesDensityOne (Geo)
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 theorem dn_lift {K : Type} [Field K] (Ω : Type) [Field Ω] [Algebra (RatFunc K) Ω] [IsAlgClosure (RatFunc K) Ω]
     (σ : K ≃+* K) : ∃ (S : Ω ≃+* Ω) (τ : RatFunc K ≃+* RatFunc K),

@@ -7,7 +7,6 @@ namespace PadicSections.G.LocalCurveModels
 open PadicSections.B PadicSections.G.SectionDatumSenTheory
 open ArtinSchreierPicard (Val IsPrincipalDivisorOf Ac OnK PicardTorsionBasis Fx)
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem stableLift_of_doubleDifferenceSpan (hU4 : U4) (hK1 : K1) (hC2 : C2) (hSp : DoubleDifferenceSpanStatement) (hTz : LevelZeroKernelFromTorsionBasis) (hKl : LatticeSpanLevelZeroVanishing) : StableLiftStatement := by
   intro l f r _ k ρ R Ω κ F B _ _ _ _ _ _ _ P b a ε E _Y M τ S X k₀ T φ θ ζ ζ' g hGc hSc hRs ι hι F' _ _ M' τ' r' S' X' T' φ' N n g' ψ hGc' hN hRs' hne hdis hcom hsup hψ hLa
   obtain ⟨k', hkk', hk0k', hM9, hle⟩ := hSp l f r k ρ R Ω κ F B P b a ε E _Y M τ S X k₀ T φ θ ζ ζ' g hGc hSc hRs ι hι F' M' τ' r' S' X' T' φ' N n g' ψ hGc' hN hRs' hne hdis hcom hsup hψ hLa

@@ -79,7 +79,6 @@ include e G E F in
 theorem section_square_comm : s₀ ≫ d = m ≫ s := by
   rw [← e, ← Category.assoc, E, Category.assoc, F, ← Category.assoc, G]
 
-set_option maxHeartbeats 3200000 in
 
 theorem route (M : X.Modules) :
     (sqIso E).hom.app ((pullback b).obj M) ≫ (pullback r).map ((sqIso F).hom.app M) ≫

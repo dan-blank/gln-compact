@@ -99,8 +99,6 @@ end S_KaehlerDifferential_D_ne_zero_of_transcendental
 end FermatProofs
 namespace FermatProofs.S_AlgebraicCurve_hasCanonicalDivisor_of_isCurveOver
 
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 6400000
 
 open IsDedekindDomain
 namespace AlgebraicCurve

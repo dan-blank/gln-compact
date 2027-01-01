@@ -8,7 +8,6 @@ import Mathlib.RingTheory.Valuation.Discrete.Basic
 import Mathlib.Topology.Path
 import Mathlib.Algebra.Group.Int.TypeTags
 import Mathlib.RingTheory.Valuation.Discrete.RankOne
-set_option maxHeartbeats 1200000
 
 
 namespace IsDedekindDomain.HeightOneSpectrum

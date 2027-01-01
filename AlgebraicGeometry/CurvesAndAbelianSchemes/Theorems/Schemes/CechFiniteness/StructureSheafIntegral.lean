@@ -20,8 +20,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.Dou
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Projective.SegreEmbedding
 namespace FermatProofs.S_AlgebraicGeometry_ChowDatum_nonempty
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 noncomputable section
 
@@ -283,7 +281,6 @@ open AlgebraicGeometry.Proj
 variable {R : Type u} [CommRing R] [IsNoetherianRing R]
 variable {V : Scheme.{u}} (π : V ⟶ Spec (.of R)) [IsProper π] [IsIntegral V]
 
-set_option maxHeartbeats 32000000 in
 
 theorem chowDatum_nonempty : Nonempty (ChowDatum π) := by
   classical
@@ -784,8 +781,6 @@ end S_AlgebraicGeometry_ChowDatum_nonempty
 end FermatProofs
 namespace FermatProofs.S_AlgebraicGeometry_ChowDatumProj_nonempty_of
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 noncomputable section
 
@@ -1211,7 +1206,6 @@ theorem segre2_over :
   exact chartMap_over R n p ij
 
 open FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre (isLocElem_ratio opensRange_prodCover_f)
-set_option maxHeartbeats 16000000 in
 
 theorem segre2_preimage (i : Fin (n + 1)) (j : Fin (p + 1)) :
     segre2 R n p
@@ -1286,7 +1280,6 @@ theorem segre2_preimage (i : Fin (n + 1)) (j : Fin (p + 1)) :
   · exact (comp_eq_chart k l).ge hq
 
 open FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion.AlgebraicGeometry.ProjSpace.Segre (segreChart_surjective)
-set_option maxHeartbeats 25600000 in
 
 theorem segre2_closedImmersion :
     IsClosedImmersion (segre2 R n p) := by

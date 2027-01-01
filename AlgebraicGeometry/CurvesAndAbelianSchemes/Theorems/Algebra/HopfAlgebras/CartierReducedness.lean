@@ -9,7 +9,6 @@ import Mathlib.RingTheory.FiniteStability
 import Mathlib.RingTheory.Flat.Basic
 namespace FermatProofs.S_HopfAlgebra_mul_not_mem_ker_counitAlgHom_pow_succ_of_lift_basis_charZero
 
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -659,7 +658,6 @@ namespace FermatProofs.S_HopfAlgebra_exists_fin_lift_basis_ker_counitAlgHom_sq_o
 
 open Bialgebra Coalgebra
 
-set_option maxHeartbeats 4800000
 
 noncomputable section
 
@@ -766,7 +764,6 @@ namespace FermatProofs.S_HopfAlgebra_isDomain_localization_atPrime_ker_counitAlg
 
 open Bialgebra
 
-set_option maxHeartbeats 4800000
 
 noncomputable section
 
@@ -1118,7 +1115,6 @@ theorem HopfAlgebra.isDomain_localization_atPrime_ker_algHom_of_finiteType_of_ch
     IsDomain (Localization.AtPrime (RingHom.ker χ.toRingHom)) := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_isDomain_localization_atPrime_ker_algHom_of_finiteType_of_charZero.solution
 namespace FermatProofs.S_HopfAlgebra_isReduced_of_finiteType_of_isAlgClosed_of_charZero
 
-set_option maxHeartbeats 6400000
 noncomputable section
 
 theorem solution
@@ -1164,7 +1160,6 @@ theorem HopfAlgebra.isReduced_of_finiteType_of_isAlgClosed_of_charZero
     IsReduced A := by p2m_exact_reverting @_root_.FermatProofs.S_HopfAlgebra_isReduced_of_finiteType_of_isAlgClosed_of_charZero.solution
 namespace FermatProofs.S_HopfAlgebra_isReduced_of_finiteType_of_charZero
 
-set_option maxHeartbeats 3200000
 open scoped TensorProduct
 
 theorem solution

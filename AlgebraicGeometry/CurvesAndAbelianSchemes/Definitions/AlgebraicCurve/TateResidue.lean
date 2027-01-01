@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Loca
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.PlaceCompletion
 
 
-set_option maxHeartbeats 1600000
 
 open LinearMap Submodule
 
@@ -68,7 +67,6 @@ end ModularCurve.TateResidue
 end
 
 
-set_option synthInstance.maxHeartbeats 800000
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Pres
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_PresheafOfModules_isSheaf_ihomObj
 
-set_option backward.isDefEq.respectTransparency false
 
 universe u v' u'
 

@@ -94,7 +94,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
 namespace EtaleCohomologyTheory
 variable {Λ : Type} [CommRing Λ] {X : SmallScheme₂}
-set_option backward.isDefEq.respectTransparency false in
 lemma triangle_comp_alpha_naturality {F I Q : Sh Λ X} (π : I ⟶ Q) (T : Tri ((singleTerm₂ Λ X).obj F) ((singleTerm₂ Λ X).obj I) ((singleTerm₂ Λ X).obj Q))
     (hb : T.b = DerivedArrowOver.ofD₀ ((singleTerm₂ Λ X).map π)) (V : X.Etale)
     (T₀ : Tri ((derivedEtalePullback Λ (eh V)).obj ((singleTerm₂ Λ X).obj F)) ((derivedEtalePullback Λ (eh V)).obj ((singleTerm₂ Λ X).obj I))
@@ -137,7 +136,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
 namespace EtaleCohomologyTheory
 variable {Λ : Type} [CommRing Λ] {X : SmallScheme₂}
-set_option backward.isDefEq.respectTransparency false in
 lemma base3b {F I Q : Sh Λ X} (π : I ⟶ Q) [Epi π] (T : Tri ((singleTerm₂ Λ X).obj F) ((singleTerm₂ Λ X).obj I) ((singleTerm₂ Λ X).obj Q))
     (hb : T.b = DerivedArrowOver.ofD₀ ((singleTerm₂ Λ X).map π)) (y : EtaleHypercohomology ((singleTerm₂ Λ X).obj Q) 0) (x : X) :
     ∃ V : X.Etale, IsAffine V.left ∧ x ∈ Set.range (eh V) ∧
@@ -556,7 +554,6 @@ theorem dev [IsCofiltered I] (h : ∀ (F : Sh Λ Y) n, (G.pS ((singleTerm₂ Λ 
 end Base.To
 section sh
 variable {f : X ⟶ Y} {F F' : Sh Λ X} {G G' : Sh Λ Y}
-set_option backward.isDefEq.respectTransparency false in
 theorem ar_comp_ofSh (φ : (pb Λ f).obj G ⟶ F) (g : F ⟶ F') : (ar g).comp (DerivedArrowOver.ofSh φ) f 0 = DerivedArrowOver.ofSh (φ ≫ g) := by
   have h := congr_app (pbComp_id_left Λ f (Category.id_comp f)) G
   have h2 := (etalePullbackIdIso Λ X).hom.naturality φ
@@ -566,7 +563,6 @@ theorem ar_comp_ofSh (φ : (pb Λ f).obj G ⟶ F) (g : F ⟶ F') : (ar g).comp (
   rw [← cancel_epi ((pbComp Λ (𝟙 X) f f (Category.id_comp f)).hom.app G), Iso.hom_inv_id_app_assoc, h,
     reassoc_of% h2]
   simp
-set_option backward.isDefEq.respectTransparency false in
 theorem ofSh_comp_ar (φ : (pb Λ f).obj G ⟶ F) (g : G' ⟶ G) :
     (DerivedArrowOver.ofSh φ).comp (ar g) f 0 = DerivedArrowOver.ofSh ((pb Λ f).map g ≫ φ) := by
   have h := congr_app (pbComp_id_right Λ f (Category.comp_id f)) G'

@@ -189,8 +189,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_isPushout_appTop_pullback_fst_a
 
 open FermatProofs.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop (GlobalSectionsBaseChange.isPushout_appTop)
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct in
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 6400000 in
 theorem _root_.AlgebraicGeometry.isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
     {k : Type u} [CommRing k] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k))
     [CompactSpace X] [QuasiSeparatedSpace X]

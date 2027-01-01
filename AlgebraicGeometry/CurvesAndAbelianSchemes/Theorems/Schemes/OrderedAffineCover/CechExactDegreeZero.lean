@@ -5,8 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.Cove
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_OrderedAffineCoverOf_ker_d_zero_eq_range_aug
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_OrderedAffineCoverOf_ker_d_zero_eq_range_aug.AlgebraicGeometry CategoryTheory TopologicalSpace Opposite"
 

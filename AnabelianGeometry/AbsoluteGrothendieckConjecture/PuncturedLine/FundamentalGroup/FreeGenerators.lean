@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.Fundamenta
 namespace AbsoluteGrothendieck.PuncturedLineGroup.LineFundamentalGroup
 open AbsoluteGrothendieck.LocalLinesDensityOne AbsoluteGrothendieck.LocalLinesDensityOne.In AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia AbsoluteGrothendieck.GenusZeroProLGluing AbsoluteGrothendieck.CuspedSurfaceGroupWeights
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 variable {K : Type} [Field K] [CharZero K] {Ω : Type} [Field Ω] [Algebra K Ω] [Algebra (RatFunc K) Ω]
   [IsScalarTower K (RatFunc K) Ω] [IsAlgClosure (RatFunc K) Ω] {m : ℕ} {y : Fin m → K}
 variable {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]

@@ -172,7 +172,6 @@ lemma exists_hom_of_factor {E : Type w} [CommRing E] (φ : R →+* E) (F : MvPol
 
 end System
 
-set_option backward.isDefEq.respectTransparency false in
 
 theorem exists_C_mem_of_forall_exists_aeval_ne_zero
     {R : Type u} [CommRing R] [IsDomain R] {ι : Type v} [Finite ι]
@@ -291,7 +290,6 @@ lemma bdd_of_dvd {E : Type w} [Field E] {φ : R →+* E} {F : MvPolynomial σ R}
 end Main
 
 
-set_option backward.isDefEq.respectTransparency false in
 
 theorem bertiniNoether {R : Type u} [CommRing R] [IsDomain R] [Finite σ]
     (F : MvPolynomial σ R)
@@ -490,8 +488,6 @@ theorem exists_ringKrullDim_eq_natCast (A : Type*) [CommRing A]
   exact exists_nat_eq (ringKrullDim_nonneg_of_nontrivial) h1
 
 include k in
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 6400000 in
 
 theorem ringKrullDim_localization_add_le
     {d : ℕ} (z : Fin d → C) (hz : AlgebraicIndependent R z) (r : R) (hr : r ≠ 0)
@@ -652,7 +648,6 @@ theorem ringKrullDim_localization_add_le
     _ ≤ ringKrullDim C := h2
 
 include k in
-set_option backward.isDefEq.respectTransparency false in
 
 theorem main {d : ℕ} (z : Fin d → C) (hz : AlgebraicIndependent R z) (r : R) (hr : r ≠ 0)
     (hint : ∀ c : C, ∃ n : ℕ, IsIntegral (Algebra.adjoin R (Set.range z)) (r ^ n • c))
@@ -920,9 +915,6 @@ variable (k : Type u) [Field k] {R : Type v} {C : Type w} [CommRing R] [IsDomain
     [Algebra.FiniteType k R] [CommRing C] [IsDomain C] [Algebra k C] [Algebra R C]
     [IsScalarTower k R C] [Algebra.FiniteType R C] [FaithfulSMul R C]
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 12800000 in
-set_option synthInstance.maxHeartbeats 1600000 in
 theorem main
     (hgi : ∀ θ : FractionRing C,
       IsSeparable (IntermediateField.adjoin k (Set.range (algebraMap R (FractionRing C)))) θ →

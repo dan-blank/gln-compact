@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.Lin
 namespace AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia
 open Polynomial AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.CurveSurfaceGroup
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 theorem ge_grp {G : Type} [Group G] (N : Subgroup G) [N.Normal] {n : ℕ} (hn : ∀ g : G, g ^ n ∈ N)
     {ν₁ ν γ : G} {i i' : ℕ} (hcop : i.Coprime n) (h1 : ν⁻¹ * ν₁ ^ i ∈ N) (h2 : γ⁻¹ * ν₁ ^ i' ∈ N) :

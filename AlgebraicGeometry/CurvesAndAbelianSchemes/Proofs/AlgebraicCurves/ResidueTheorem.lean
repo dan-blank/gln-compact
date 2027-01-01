@@ -12,8 +12,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctio
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.PlaceAtInfinityOrder
 namespace FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed
 
-set_option synthInstance.maxHeartbeats 6400000
-set_option maxHeartbeats 12800000
 
 namespace IsLocalRing p2m_export "IsLocalRing" "isField_iff_maximalIdeal_eq eq_maximalIdeal ResidueField maximalIdeal residue_eq_zero_iff maximalIdeal.isMaximal mem_maximalIdeal ResidueField.mapEquiv notMem_maximalIdeal residue_surjective local_hom_TFAE residue" end IsLocalRing
 namespace AlgebraicCurve
@@ -1234,8 +1232,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option synthInstance.maxHeartbeats 3200000
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -1272,8 +1268,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option synthInstance.maxHeartbeats 3200000
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -1394,8 +1388,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option synthInstance.maxHeartbeats 3200000
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -1465,8 +1457,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option synthInstance.maxHeartbeats 3200000
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -1887,8 +1877,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 3200000
 
 noncomputable section
 
@@ -1939,8 +1927,6 @@ noncomputable section
 
 p2m_open "IntermediateField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IntermediateField AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Polynomial TensorProduct FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.TensorProduct Module FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Module"
 
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring HasCanonicalLocalResidueKStar.dataKStar Place.ord_prod"
@@ -2381,8 +2367,6 @@ section
 section
 
 
-set_option synthInstance.maxHeartbeats 3200000
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -2867,8 +2851,6 @@ section
 section
 
 
-set_option synthInstance.maxHeartbeats 3200000
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -3153,7 +3135,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -3310,8 +3291,6 @@ open ModularCurve.ElevenA1
 local notation "Qbar" => AlgebraicClosure ℚ
 
 
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 3200000
 
 section DVRSandwich
 
@@ -3379,8 +3358,6 @@ section
 section
 
 
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 3200000
 
 noncomputable section
 
@@ -3653,7 +3630,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -3908,7 +3884,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -4016,7 +3991,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -4068,7 +4042,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -4143,8 +4116,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.ModularCurve.FiberLocalizedPolarApprox AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain"
 
@@ -4202,7 +4173,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -4260,7 +4230,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -4318,8 +4287,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place FunctionField FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.FunctionField KaehlerDifferential FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.KaehlerDifferential"
 open ModularCurve.FiberLocalizedPolarApprox
@@ -4381,7 +4348,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 1600000
 
 namespace FLT
 namespace CrossPlaceTraceDecomposition
@@ -4458,8 +4424,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain TensorProduct FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.TensorProduct"
 open AlgebraicCurve.ResidueFieldTraceCompat
@@ -4720,8 +4684,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Alg
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place IsDedekindDomain FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsDedekindDomain TensorProduct FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.TensorProduct IsLocalRing FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.IsLocalRing"
 p2m_open_scoped "AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.AlgebraicCurve.Place Valued FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.Valued NNReal FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.NNReal WithZero FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.WithZero"
@@ -4930,9 +4892,7 @@ theorem ramificationIdx_completion_eq
     simp only [WithZero.coe_le_coe, Multiplicative.ofAdd_le, not_le]
     omega
 
-set_option maxHeartbeats 16000000 in
 
-set_option synthInstance.maxHeartbeats 12800000 in
 theorem integersToCompletion_commute
     (w' : Place K F) (a : (w'.restrict E).toValuationSubring) :
     algebraMap (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers
@@ -4943,8 +4903,6 @@ theorem integersToCompletion_commute
   apply Subtype.ext
   exact (placeCompletionComap_algebraMap_algebraMap E w' (a : E)).symm
 
-set_option maxHeartbeats 16000000 in
-set_option synthInstance.maxHeartbeats 8000000 in
 
 theorem inertiaDeg_completion_eq
     (w' : Place K F) :

@@ -4,7 +4,6 @@ import Mathlib.LinearAlgebra.Matrix.Cartan.Realisation
 import Mathlib.LinearAlgebra.Matrix.Dual
 import Mathlib.LinearAlgebra.RootSystem.Finite.Lemmas
 
-set_option backward.isDefEq.respectTransparency false
 attribute [-simp] zsmul_eq_mul nsmul_eq_mul
 noncomputable section
 namespace ArthurParameters.Cartan

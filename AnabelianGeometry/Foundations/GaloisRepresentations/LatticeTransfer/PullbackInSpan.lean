@@ -39,7 +39,6 @@ theorem comp_lift_equivariant (hMq : TorsionBasisMatrixStatement) {l : ℕ} [Fac
   rw [lift_map_eq_of_sequence_lift hMq X T ι h _ u hu v _ (hK _ _ (h v))]
   exact LinearMap.congr_fun hj (ι v)
 
-set_option synthInstance.maxHeartbeats 400000 in
 theorem pullbackMemLatticeSpan_holds (hCT : DimensionCount₃) (hDa : EquivariantMapCountData) (hFu : SizeBounds₂) (hC3 : C3) (hBd : Bd) (hG4 : G4) (hU4 : U4) (hK1 : K1) : PullbackMemLatticeSpan := by
   intro l f r _ k ρ R Ω κ F B _ _ _ _ _ _ _ P b a ε E Y M τ S X k₀ T φ θ ζ ζ' g hG hS hR ι hι F' _ _ M' τ' r' S' X' T' φ' N n g' ψ hG' hN hR' hne hdis hcomm hsup hψ hLa ι' hι' q j hj
   have key : ∀ (V W : Type) [AddCommGroup V] [Module ℚ_[l] V] [FiniteDimensional ℚ_[l] V] [AddCommGroup W] [Module ℚ_[l] W]

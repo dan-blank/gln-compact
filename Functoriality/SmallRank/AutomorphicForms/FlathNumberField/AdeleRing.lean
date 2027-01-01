@@ -543,7 +543,6 @@ theorem IsNondegenerateAdeleCharacter.dualCharacter_rational (h : IsNondegenerat
   simp only [ch, ← map_mul, ← map_sum, h.rat]
 theorem IsNondegenerateAdeleCharacter.continuous_dualCharacter (h : IsNondegenerateAdeleCharacter χ) (ξ : κ → F) : Continuous (ch χ ξ) := h.cont.comp (by fun_prop)
 theorem IsNondegenerateAdeleCharacter.norm_dualCharacter (h : IsNondegenerateAdeleCharacter χ) (ξ : κ → F) (x) : ‖ch χ ξ x‖ = 1 := h.nrm _
-set_option maxHeartbeats 800000 in
 theorem IsNondegenerateAdeleCharacter.complete (h : IsNondegenerateAdeleCharacter χ) {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
     {p : X → κ → AdeleRingProduct F} (hp : ∀ g : (κ → AdeleRingProduct F) → ℂ, Continuous g → AEStronglyMeasurable (fun u => g (p u)) μ)
     {f : (κ → AdeleRingProduct F) → ℂ} (fc : Continuous f) (fp : ∀ (q : κ → F) x, f ((fun i => φK F (q i)) + x) = f x)

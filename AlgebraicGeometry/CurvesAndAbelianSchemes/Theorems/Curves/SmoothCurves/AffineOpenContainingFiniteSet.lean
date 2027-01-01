@@ -11,7 +11,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.AffineOpens.Se
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.InfinitelyManyClosedPoints
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Opens_isProper_toSpecPolynomial_of_maximal
 
-set_option maxHeartbeats 1600000
 
 universe u
 
@@ -539,7 +538,6 @@ theorem AlgebraicCurve.exists_transcendental_mem_range_stalk_iff_ne
 end
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Opens_range_algebraMap_functionField_eq_iInf
 
-set_option maxHeartbeats 1600000
 
 p2m_open "CategoryTheory AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_Scheme_Opens_range_algebraMap_functionField_eq_iInf.AlgebraicGeometry TopologicalSpace Opposite"
 

@@ -11,7 +11,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {Cp : Type} [NontriviallyNormedField Cp]
     {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     [MulSemiringAction G Cp] (S : W4Base p Cp G)
 
-set_option maxHeartbeats 1000000 in
 theorem kummerAlgebraEmbedding_of (hN : W4Norm S) : kummerAlgebraEmbedding S := by
   intro F hF n _
   obtain ⟨Θ, hinj, hmono⟩ := exists_embedding_kummerQuotient (S := S) (F := F) (n := n)

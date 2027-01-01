@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.Arithmetic.UnipotentQuotient
 import GaussianModel.ArthurParameters.Arithmetic.CompactForm
 import GaussianModel.ArthurParameters.ChevalleyGroup.LatticeCount
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArthurParameters.Arithmetic
 open NumberField Matrix Chevalley Cartan

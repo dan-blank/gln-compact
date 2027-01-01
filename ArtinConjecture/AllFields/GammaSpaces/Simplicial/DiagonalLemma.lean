@@ -1,7 +1,5 @@
 import ArtinConjecture.AllFields.GammaSpaces.Foundations.Defs
 open CategoryTheory Limits Simplicial Opposite AlgebraicTopology MonoidalCategory
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 noncomputable section
 namespace ArtinAllFields.GammaSpaceModel
 

@@ -136,8 +136,6 @@ end
 
 end
 
-set_option maxHeartbeats 6400000 in
-set_option synthInstance.maxHeartbeats 1600000 in
 open _root_.AlgebraicGeometry.OModulePresheaf _root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_basicOpen_sections_free_of_isIntegral.AlgebraicGeometry.OModulePresheaf AlgebraicGeometry.OModulePresheaf.GenericFreenessAux in
 
 theorem solution

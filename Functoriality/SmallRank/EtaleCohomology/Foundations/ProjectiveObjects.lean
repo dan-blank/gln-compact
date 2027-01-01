@@ -987,7 +987,6 @@ lemma mem_smallEtaleTopology_of_isEmpty {U : X.Etale} (hU : IsEmpty U.left) (S :
     exact i.elim
   · rw [Scheme.ofArrows_mem_smallEtaleTopology_iff]
     ext y; exact (hU.false y).elim
-set_option backward.isDefEq.respectTransparency false in
 lemma isLocallyInjective_lcC (M : ModuleCat.{0} Λ) : Presheaf.IsLocallyInjective X.smallEtaleTopology (lcC X M) where
   equalizerSieve_mem {U} x y h := by
     by_cases hU : Nonempty U.unop.left
@@ -998,7 +997,6 @@ lemma isLocallyInjective_lcC (M : ModuleCat.{0} Λ) : Presheaf.IsLocallyInjectiv
       ext V f
       simp
     · exact mem_smallEtaleTopology_of_isEmpty (not_nonempty_iff.1 hU) _
-set_option backward.isDefEq.respectTransparency false in
 lemma isLocallySurjective_lcC (M : ModuleCat.{0} Λ) : Presheaf.IsLocallySurjective X.smallEtaleTopology (lcC X M) where
   imageSieve_mem {U} s := by
     let s' : LocallyConstant U.left M := s

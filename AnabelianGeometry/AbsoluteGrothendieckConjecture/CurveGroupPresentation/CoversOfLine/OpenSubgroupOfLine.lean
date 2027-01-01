@@ -17,7 +17,6 @@ theorem isOpen_map_of_range_index_ne_zero {G G' : Type} [Group G] [TopologicalSp
     exact mul_ne_zero (Subgroup.finiteIndex_of_le (le_sup_left : N ≤ N ⊔ j.ker)).index_ne_zero hi⟩
   exact Subgroup.isOpen_of_isClosed_of_finiteIndex _ (hj.isClosedMap _ (N.isClosed_of_isOpen hN))
 
-set_option synthInstance.maxHeartbeats 200000 in
 theorem openSubgroupOfLine_statement : Cov_Cut := by
   intro k _ _ _ M _ _ _ _ _ F _ _ _ _ _ _ m y D S π hl hy ⟨p1, p2, p3⟩
   have : CharZero M := charZero_of_injective_algebraMap (algebraMap k M).injective

@@ -76,7 +76,6 @@ def IsKron (X : CMTypeData k p) (G : Config k n) (Z : Set (n → Af k)) (t : Lis
     (∀ j, IsSchwartz Z (φ j) ∧ FourierSupp G.w₂ G.Y (φ j)) → ∃ β, IsCochain (X.gl.comp G.ρ) β ∧
       ∀ j e v, t (.ofFn v) (X.frac (φ j) e) = X.kron H β v (X.frac (φ j) e)
 
-set_option maxHeartbeats 800000 in
 theorem Frame.residue [Nonempty n] (S : Frame X G) : ∃ μ : List G.V → _, (∀ s, X.IsResidue S.Z (μ s)) ∧ (∀ s, G.Bdry s → μ s = 0) ∧
     ∀ X', X.Same X' → ∃ t, (∀ s, X'.HasValues S.Z (μ s) (t s)) ∧ (∀ s, G.Bdry s → t s = 0) ∧ IsKron X' G S.Z t := by
   obtain ⟨μ, μ1, μ2, μ3⟩ := S.padic_class

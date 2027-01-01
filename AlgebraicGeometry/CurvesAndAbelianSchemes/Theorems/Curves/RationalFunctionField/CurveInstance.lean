@@ -134,8 +134,6 @@ noncomputable section
 
 p2m_open "IntermediateField AlgebraicCurve FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.AlgebraicCurve Polynomial TensorProduct Module"
 
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place.FiniteResidue.finite"

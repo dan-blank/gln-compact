@@ -469,7 +469,6 @@ namespace TateCurve
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
 
 
-set_option maxHeartbeats 1000000 in
 
 lemma coeff_eq_zero_step {c : ℕ → K} {q₀ : K} (hq₀0 : q₀ ≠ 0) (hq₀1 : ‖q₀‖ < 1)
     {B : ℝ} (hBle : ∀ N, ‖c N * q₀ ^ N‖ ≤ B)
@@ -572,7 +571,6 @@ lemma coeff_eq_zero_step {c : ℕ → K} {q₀ : K} (hq₀0 : q₀ ≠ 0) (hq₀
   have hzero : Tendsto (fun _ : ℕ => c N₀) atTop (nhds 0) := squeeze_zero_norm hbound hgeo
   exact tendsto_nhds_unique tendsto_const_nhds hzero
 
-set_option maxHeartbeats 1000000 in
 
 lemma coeff_eq_of_forall_tsum_eq {a b : ℕ → K} {q₀ : K} (hq₀0 : q₀ ≠ 0)
     (hq₀1 : ‖q₀‖ < 1)
@@ -703,7 +701,6 @@ lemma summable_of_shift_bound {f : ℕ × ℕ → K} {s ρ : ℝ}
   have hcomp' : Summable (f ∘ shiftPair) := by exact hcomp
   exact (shiftPair_injective.summable_iff hsupport).mp hcomp'
 
-set_option maxHeartbeats 1000000 in
 lemma summable_alphaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     Summable (alphaTerm u q) := by
   have hq1 : ‖q‖ < 1 := norm_lt_one_of_norm_mul_norm_lt_one hu hqu
@@ -733,7 +730,6 @@ lemma summable_alphaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
-set_option maxHeartbeats 1000000 in
 lemma summable_betaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     Summable (betaTerm u q) := by
   have hq1 : ‖q‖ < 1 := norm_lt_one_of_norm_mul_norm_lt_one hu hqu
@@ -757,7 +753,6 @@ lemma summable_betaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
-set_option maxHeartbeats 1000000 in
 lemma summable_gammaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     Summable (gammaTerm q) := by
   have hq1 : ‖q‖ < 1 := norm_lt_one_of_norm_mul_norm_lt_one hu hqu
@@ -784,7 +779,6 @@ lemma summable_gammaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     · rw [ite_eq_right fun hcon => hg hcon.1, norm_zero]
       positivity
 
-set_option maxHeartbeats 1000000 in
 lemma summable_qShiftDoubleSeriesTerm (hu : 1 < ‖u‖) (hq0 : q ≠ 0) (hqu : ‖q‖ * ‖u‖ < 1) :
     Summable (qShiftDoubleSeriesTerm u q) := by
   have hu0 : u ≠ 0 := ne_zero_of_one_lt_norm hu
@@ -797,7 +791,6 @@ section Regroup
 
 variable {u q : K}
 
-set_option maxHeartbeats 1000000 in
 lemma tsum_alphaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     ∑' p : ℕ × ℕ, alphaTerm u q p = ∑' M : ℕ, qShiftAlpha u M * q ^ M := by
   rw [tsum_prod_eq_tsum_sum_antidiagonal (summable_alphaTerm hu hqu)]
@@ -811,7 +804,6 @@ lemma tsum_alphaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
   · rw [ite_eq_left hg, ite_eq_left hg, hpM]
   · rw [ite_eq_right hg, ite_eq_right hg, zero_mul]
 
-set_option maxHeartbeats 1000000 in
 lemma tsum_betaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     ∑' p : ℕ × ℕ, betaTerm u q p = ∑' M : ℕ, qShiftBeta u M * q ^ M := by
   have hsupport : Function.support (betaTerm u q) ⊆ Set.range shiftPair := by
@@ -835,7 +827,6 @@ lemma tsum_betaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     rw [h0]
   · rw [ite_eq_right fun hcon => hk hcon.1, ite_eq_right hk, zero_mul]
 
-set_option maxHeartbeats 1000000 in
 lemma tsum_gammaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     ∑' p : ℕ × ℕ, gammaTerm q p = ∑' M : ℕ, qShiftGamma M * q ^ M := by
   rw [(summable_gammaTerm hu hqu).tsum_prod]
@@ -852,7 +843,6 @@ lemma tsum_gammaTerm (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
   simp only [gammaTerm]
   rw [ite_eq_left ⟨hk'.1, hk'.2⟩]
 
-set_option maxHeartbeats 1000000 in
 lemma tsum_qShiftDoubleSeriesTerm [CharZero K] (hu : 1 < ‖u‖) (hq0 : q ≠ 0) (hqu : ‖q‖ * ‖u‖ < 1) :
     ∑' p : ℕ × ℕ, qShiftDoubleSeriesTerm u q p = ∑' N : ℕ, (4 * defectCoeff (q * u) N) * q ^ N := by
   have hu0 : u ≠ 0 := ne_zero_of_one_lt_norm hu
@@ -884,7 +874,6 @@ section SeriesSummable
 
 variable {u q : K}
 
-set_option maxHeartbeats 1000000 in
 lemma summable_defect_series (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     Summable fun N => (4 * defectCoeff u N) * q ^ N := by
   have hq1 : ‖q‖ < 1 := norm_lt_one_of_norm_mul_norm_lt_one hu hqu
@@ -911,7 +900,6 @@ lemma summable_defect_series (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     ring
   exact (hD.mul_left 4).congr fun N => by ring
 
-set_option maxHeartbeats 1000000 in
 lemma summable_qShift_series (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1) :
     Summable fun M => (qShiftAlpha u M + qShiftBeta u M + qShiftGamma M) * q ^ M := by
   have hq1 : ‖q‖ < 1 := norm_lt_one_of_norm_mul_norm_lt_one hu hqu

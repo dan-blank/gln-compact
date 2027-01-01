@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.Lin
 namespace AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia
 open Polynomial
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 theorem ge_ev_lc {F L : Type} [Field F] [Field L] [Algebra F L] [Algebra.IsIntegral F L] (z : L) :
     IsLocallyConstant (fun γ : L ≃ₐ[F] L ↦ γ z) := by

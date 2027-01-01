@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.Lin
 namespace AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia
 open Polynomial
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 variable (K : Type) [Field K] (Ω : Type) [Field Ω] [Algebra K Ω] [Algebra (RatFunc K) Ω]
   [IsScalarTower K (RatFunc K) Ω] [IsAlgClosure (RatFunc K) Ω]
 

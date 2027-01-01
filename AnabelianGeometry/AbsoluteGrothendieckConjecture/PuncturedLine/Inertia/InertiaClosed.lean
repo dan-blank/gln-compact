@@ -4,7 +4,6 @@ namespace AbsoluteGrothendieck.PuncturedLineGroup.In
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res Polynomial AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia
 open AbsoluteGrothendieck.LocalLinesDensityOne (IsPlaceOverPoint AtI Ine Geo)
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 theorem in_lim {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H] {n : ℕ}
     (T : Fin n → Set H) (hT : ∀ c : Fin n, IsClosed (T c)) (A : Subgroup H → Prop) (h0 : A ⊤)

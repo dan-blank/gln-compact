@@ -44,8 +44,6 @@ theorem ofHom_algebraMap_stalk_functionField [IrreducibleSpace X] (x : X) :
 end ValuativePartialMap
 
 open ValuativePartialMap in
-set_option maxHeartbeats 6400000 in
-set_option backward.isDefEq.respectTransparency false in
 theorem solution {X Y S : Scheme.{u}} (sX : X ⟶ S) (sY : Y ⟶ S) [IsIntegral X]
     [LocallyOfFiniteType sY] (hY : ValuativeCriterion.Existence sY) (f : X.PartialMap Y)
     (hf : f.hom ≫ sY = f.domain.ι ≫ sX) (x : X) (hx : ValuationRing (X.presheaf.stalk x)) :

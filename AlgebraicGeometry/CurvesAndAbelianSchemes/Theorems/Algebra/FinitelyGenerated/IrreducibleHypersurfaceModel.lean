@@ -190,7 +190,6 @@ namespace TensorNilradicalPrime
 
 variable {K L Ω : Type*} [Field K] [Field L] [Field Ω] [Algebra K L] [Algebra K Ω]
 
-set_option backward.isDefEq.respectTransparency false in
 
 theorem main [Algebra.IsAlgebraic K Ω]
     (hsc : ∀ y : L, IsSeparable K y → y ∈ (algebraMap K L).range) :
@@ -303,7 +302,6 @@ theorem Algebra.TensorProduct.nilradical_isPrime_of_isAlgebraic_of_forall_isSepa
 end
 namespace FermatProofs.S_Polynomial_irreducible_map_map_algebraicClosure_of_separable_of_forall_isSeparable_mem_range
 
-set_option backward.isDefEq.respectTransparency false
 
 open Polynomial
 open scoped TensorProduct
@@ -662,7 +660,6 @@ lemma separable_baseChangePolynomial (F : (MvPolynomial (Fin d) K)[X])
   rw [this]
   exact hFsep.map
 
-set_option synthInstance.maxHeartbeats 1600000 in
 lemma isReduced_baseChangeQuotient (F : (MvPolynomial (Fin d) K)[X]) (hFm : F.Monic)
     (hFsep : (F.map (algebraMap (MvPolynomial (Fin d) K)
       (FractionRing (MvPolynomial (Fin d) K)))).Separable) :
@@ -874,9 +871,6 @@ variable (k : Type u) [Field k] {R : Type v} {C : Type w} [CommRing R] [IsDomain
     [Algebra.FiniteType k R] [CommRing C] [IsDomain C] [Algebra k C] [Algebra R C]
     [IsScalarTower k R C] [Algebra.FiniteType R C] [FaithfulSMul R C]
 
-set_option backward.isDefEq.respectTransparency false in
-set_option maxHeartbeats 16000000 in
-set_option synthInstance.maxHeartbeats 1600000 in
 theorem main
     (hgi : ∀ θ : FractionRing C,
       IsSeparable (IntermediateField.adjoin k (Set.range (algebraMap R (FractionRing C)))) θ →

@@ -2,8 +2,6 @@ import ArtinConjecture.AllFields.GammaSpaces.StableChains.SimplicialModules
 import ArtinConjecture.AllFields.GammaSpaces.StableChains.BarContractions
 import ArtinConjecture.AllFields.GammaSpaces.GammaTor.Comparison
 open CategoryTheory Limits Simplicial Opposite AlgebraicTopology MonoidalCategory
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 noncomputable section
 namespace ArtinAllFields.GammaSpaceModel
 

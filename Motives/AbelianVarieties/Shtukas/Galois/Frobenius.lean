@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Shtukas.Galois.AlgebraicPrimes
 import Motives.AbelianVarieties.Weights.NumberField.GaloisGroup
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ShtukaTheory
 open NumberField MeasureTheory

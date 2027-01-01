@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.ChevalleyGroup.Torus
 import Mathlib.Algebra.Ring.Action.ConjAct
 
-set_option backward.isDefEq.respectTransparency false
 attribute [-simp] zsmul_eq_mul nsmul_eq_mul
 noncomputable section
 namespace ArthurParameters.Chevalley

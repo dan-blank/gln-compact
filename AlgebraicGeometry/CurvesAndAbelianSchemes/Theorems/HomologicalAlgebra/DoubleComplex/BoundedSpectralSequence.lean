@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CechCohomology.Doub
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_DoubleComplex_boundedSpectralSequence
 
-set_option maxHeartbeats 6400000
 
 universe u
 

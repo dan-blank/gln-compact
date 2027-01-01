@@ -240,8 +240,6 @@ theorem csLoc (W : MorphismProperty C) [L.IsLocalization W] (τ : F ⟶ G)
   rw [h, ← τ.naturality_assoc]
 end csloc
 section abstract
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 variable {A B C : Type*} [Category* A] [Category* B] [Category* C] [Abelian A] [Abelian B] [Abelian C]
   [HasDerivedCategory A] [HasDerivedCategory B] [HasDerivedCategory C]
   {F F' : A ⥤ B} [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
@@ -473,8 +471,6 @@ end
 end
 section
 open CategoryTheory Limits
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 noncomputable section
 namespace EtaleCohomologyTheory
 section abstract
@@ -598,8 +594,6 @@ end
 end
 section
 open CategoryTheory Limits
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 noncomputable section
 namespace EtaleCohomologyTheory
 section abstract
@@ -696,12 +690,10 @@ variable {X Y Z W : SmallScheme₂}
 lemma etaleBaseChange_hom_ext (f : X ⟶ Y) {V : Y.Etale} {T : SmallScheme₂} {c d : T ⟶ ((bcE f).obj V).left}
     (h1 : c ≫ etaleBaseChangeFst f V = d ≫ etaleBaseChangeFst f V) (h2 : c ≫ eh ((bcE f).obj V) = d ≫ eh ((bcE f).obj V)) :
     c = d := pullback.hom_ext h1 h2
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)] lemma etaleBaseChangeCompIso_hom_fst (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z) (h : f ≫ g = fg)
     (V : Z.Etale) : ((etaleBaseChangeCompIso f g fg h).hom.app V).left ≫ etaleBaseChangeFst fg V =
       etaleBaseChangeFst f ((bcE g).obj V) ≫ etaleBaseChangeFst g V :=
   IsPullback.isoPullback_hom_fst _
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)] lemma etaleBaseChangeCompIso_inv_fst (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z) (h : f ≫ g = fg)
     (V : Z.Etale) : ((etaleBaseChangeCompIso f g fg h).inv.app V).left ≫ etaleBaseChangeFst f ((bcE g).obj V) ≫ etaleBaseChangeFst g V =
       etaleBaseChangeFst fg V := by
@@ -710,7 +702,6 @@ set_option backward.isDefEq.respectTransparency false in
 @[reassoc (attr := simp)] lemma etaleBaseChangeIdIso_inv_fst (V : X.Etale) :
     ((etaleBaseChangeIdIso X).inv.app V).left ≫ etaleBaseChangeFst (𝟙 X) V = 𝟙 _ := by
   rw [← etaleBaseChangeIdIso_hom_left, ← e_comp_left, Iso.inv_hom_id_app]; rfl
-set_option backward.isDefEq.respectTransparency false in
 lemma etaleBaseChangeCompIso_assoc (f : X ⟶ Y) (g : Y ⟶ Z) (k : Z ⟶ W) (fg : X ⟶ Z) (gk : Y ⟶ W) (fgk : X ⟶ W)
     (h₁ : g ≫ k = gk) (h₂ : f ≫ gk = fgk) (h₃ : f ≫ g = fg) (h₄ : fg ≫ k = fgk) (V : W.Etale) :
     (bcE f).map ((etaleBaseChangeCompIso g k gk h₁).hom.app V) ≫ (etaleBaseChangeCompIso f gk fgk h₂).hom.app V =
@@ -719,13 +710,11 @@ lemma etaleBaseChangeCompIso_assoc (f : X ⟶ Y) (g : Y ⟶ Z) (k : Z ⟶ W) (fg
   · simp only [e_comp_left, Category.assoc, etaleBaseChangeCompIso_hom_fst, etaleBaseChange_map_fst_assoc, etaleBaseChangeCompIso_hom_fst_assoc]
     rfl
   · simp only [e_comp_left, Category.assoc, e_w]
-set_option backward.isDefEq.respectTransparency false in
 lemma etaleBaseChangeCompIso_id_right (f : X ⟶ Y) (h : f ≫ 𝟙 Y = f) (V : Y.Etale) :
     (etaleBaseChangeCompIso f (𝟙 Y) f h).hom.app V = (bcE f).map ((etaleBaseChangeIdIso Y).hom.app V) := by
   apply e_ext; apply etaleBaseChange_hom_ext
   · exact (etaleBaseChangeCompIso_hom_fst f (𝟙 Y) f h V).trans (etaleBaseChange_map_fst f ((etaleBaseChangeIdIso Y).hom.app V)).symm
   · simp only [e_w]
-set_option backward.isDefEq.respectTransparency false in
 lemma etaleBaseChangeCompIso_id_left (f : X ⟶ Y) (h : 𝟙 X ≫ f = f) (V : Y.Etale) :
     (etaleBaseChangeCompIso (𝟙 X) f f h).hom.app V = (etaleBaseChangeIdIso X).hom.app ((bcE f).obj V) := by
   apply e_ext; apply etaleBaseChange_hom_ext
@@ -765,7 +754,6 @@ lemma conj_constantSheafPullbackIso (f : X ⟶ Y) :
     ((push Λ f).obj F).obj.map a = F.obj.map ((bcE f).map a.unop).op := rfl
 @[simp] lemma push_map_app (f : X ⟶ Y) {F G : Sh Λ X} (φ : F ⟶ G) (V : Y.Etaleᵒᵖ) :
     ((push Λ f).map φ).hom.app V = φ.hom.app (op ((bcE f).obj V.unop)) := rfl
-set_option backward.isDefEq.respectTransparency false in
 theorem pbComp_assoc (f : X ⟶ Y) (g : Y ⟶ Z) (k : Z ⟶ W) (fg : X ⟶ Z) (gk : Y ⟶ W) (fgk : X ⟶ W)
     (h₁ : g ≫ k = gk) (h₂ : f ≫ gk = fgk) (h₃ : f ≫ g = fg) (h₄ : fg ≫ k = fgk) :
     Functor.whiskerRight (pbComp Λ g k gk h₁).hom (pb Λ f) ≫ (pbComp Λ f gk fgk h₂).hom =
@@ -780,7 +768,6 @@ theorem pbComp_assoc (f : X ⟶ Y) (g : Y ⟶ Z) (k : Z ⟶ W) (fg : X ⟶ Z) (g
   refine shNatExt (fun F V => ?_)
   simp [pushComp_inv_app]
   exact map_two _ (etaleBaseChangeCompIso_assoc f g k fg gk fgk h₁ h₂ h₃ h₄ V.unop)
-set_option backward.isDefEq.respectTransparency false in
 theorem pbComp_id_right (f : X ⟶ Y) (h : f ≫ 𝟙 Y = f) :
     (pbComp Λ f (𝟙 Y) f h).hom =
       Functor.whiskerRight (etalePullbackIdIso Λ Y).hom (pb Λ f) ≫ (Functor.leftUnitor (pb Λ f)).hom := by
@@ -790,7 +777,6 @@ theorem pbComp_id_right (f : X ⟶ Y) (h : f ≫ 𝟙 Y = f) :
   refine shNatExt (fun F V => ?_)
   simp [pushComp_inv_app, pushId_inv_app]
   exact congrArg (fun a => F.obj.map (Quiver.Hom.op a)) (etaleBaseChangeCompIso_id_right f h V.unop)
-set_option backward.isDefEq.respectTransparency false in
 theorem pbComp_id_left (f : X ⟶ Y) (h : 𝟙 X ≫ f = f) :
     (pbComp Λ (𝟙 X) f f h).hom =
       Functor.whiskerLeft (pb Λ f) (etalePullbackIdIso Λ X).hom ≫ (Functor.rightUnitor (pb Λ f)).hom := by
@@ -803,7 +789,6 @@ theorem pbComp_id_left (f : X ⟶ Y) (h : 𝟙 X ≫ f = f) :
 lemma Γ'_map {F G : Sh Λ X} (φ : F ⟶ G) : (Γ' Λ X).map φ = φ.hom.app (op (top X)) := rfl
 lemma pushΓ_inv_app (f : X ⟶ Y) (F : Sh Λ X) :
     (pushΓ Λ f).inv.app F = F.obj.map (etaleBaseChangeTopIso f).hom.op := rfl
-set_option backward.isDefEq.respectTransparency false in
 theorem constantSheafPullbackIso_comp (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z) (h : f ≫ g = fg) :
     Functor.whiskerRight (constantSheafPullbackIso Λ g).hom (pb Λ f) ≫ (constantSheafPullbackIso Λ f).hom =
       (Functor.associator _ _ _).hom ≫ Functor.whiskerLeft (cst Λ Z) (pbComp Λ f g fg h).hom ≫
@@ -817,7 +802,6 @@ theorem constantSheafPullbackIso_comp (f : X ⟶ Y) (g : Y ⟶ Z) (fg : X ⟶ Z)
   refine NatTrans.ext (funext fun F => ?_)
   simp [pushComp_inv_app, pushΓ_inv_app, Γ'_map]
   exact map_two _ ((topTerm X).hom_ext _ _)
-set_option backward.isDefEq.respectTransparency false in
 theorem constantSheafPullbackIso_id (X : SmallScheme₂) :
     (constantSheafPullbackIso Λ (𝟙 X)).hom =
       Functor.whiskerLeft (cst Λ X) (etalePullbackIdIso Λ X).hom ≫ (Functor.rightUnitor (cst Λ X)).hom := by
@@ -1468,7 +1452,6 @@ namespace EtaleCohomologyTheory
 variable {A B : Type*} [Category* A] [Category* B] [Abelian A] [Abelian B] [HasDerivedCategory A]
   [HasDerivedCategory B] {F : B ⥤ A} {G : A ⥤ B} (adj : F ⊣ G) [F.Additive] [G.Additive]
   [PreservesFiniteLimits F] [PreservesFiniteColimits F] [PreservesFiniteLimits G] [PreservesFiniteColimits G]
-set_option backward.isDefEq.respectTransparency false in
 omit [HasDerivedCategory A] [HasDerivedCategory B] [PreservesFiniteLimits F] [PreservesFiniteColimits F]
   [PreservesFiniteLimits G] [PreservesFiniteColimits G] in
 theorem single_counit_complexAdjunction (F0 : A) :

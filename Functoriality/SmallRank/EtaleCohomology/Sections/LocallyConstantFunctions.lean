@@ -54,7 +54,6 @@ def lcPre (M : ModuleCat.{0} Λ) : X.Etaleᵒᵖ ⥤ ModuleCat.{0} Λ where
   map_id _ := rfl
   map_comp _ _ := rfl
 def presheafSectionToLocallyConstant {M : ModuleCat.{0} Λ} {V : X.Etale} (s : (lcPre X M).obj (op V)) : LocallyConstant V.left M := s
-set_option backward.isDefEq.respectTransparency false in
 theorem lcPre_isSheaf (M : ModuleCat.{0} Λ) : Presheaf.IsSheaf X.smallEtaleTopology (lcPre X M) := by
   intro E U S hS x hx
   have key : ∀ e : E, ∃ t : LocallyConstant U.left M, ∀ (V : X.Etale) (g : V ⟶ U) (hg : S g) v,
@@ -91,7 +90,6 @@ open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
 namespace EtaleCohomologyTheory
 variable {Λ : Type} [CommRing Λ] {X : SmallScheme₂}
-set_option backward.isDefEq.respectTransparency false in
 lemma lift3b {I Q : Sh Λ X} (π : I ⟶ Q) [Epi π] (s : Q.obj.obj (op (top X))) (x : X) :
     ∃ V : X.Etale, IsAffine V.left ∧ x ∈ Set.range (eh V) ∧
       ∃ t : I.obj.obj (op V), π.hom.app (op V) t = Q.obj.map ((topTerm X).from V).op s := by

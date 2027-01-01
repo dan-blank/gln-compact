@@ -3,7 +3,6 @@ import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.CStarAlgebra.Matrix
 import Mathlib.RingTheory.LocalProperties.Basic
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArthurParameters
 open Matrix

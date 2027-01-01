@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroGluing.Constant
 namespace AbsoluteGrothendieck.GenusZeroProLGluing
 open AbsoluteGrothendieck.LocalLinesDensityOne AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia Polynomial
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 section
 variable {k : Type} [Field k] [CharZero k] {Ω : Type} [Field Ω] [Algebra k Ω] [Algebra (RatFunc k) Ω]

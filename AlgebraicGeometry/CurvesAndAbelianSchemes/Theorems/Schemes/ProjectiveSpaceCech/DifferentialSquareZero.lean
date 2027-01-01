@@ -2,8 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Cec
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_d_sq
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 universe u
 

@@ -14,8 +14,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctio
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceUniqueness
 namespace FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed
 
-set_option synthInstance.maxHeartbeats 6400000
-set_option maxHeartbeats 12800000
 
 namespace AdjoinRoot
 p2m_export "AdjoinRoot" "powerBasis_gen lift powerBasis algebraMap_eq liftAlgHom_root mkₐ mk_surjective minpoly_powerBasis_gen_of_monic powerBasis_dim mk_eq_mk mk_eq_zero liftAlgHom algHom_ext aeval_eq root mk map"
@@ -412,8 +410,6 @@ end
 
 section
 
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -793,8 +789,6 @@ section
 section
 
 set_option linter.unusedSectionVars false
-set_option maxHeartbeats 1600000
-set_option synthInstance.maxHeartbeats 1600000
 
 noncomputable section
 
@@ -932,8 +926,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -1972,7 +1964,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.ModularCurve.PlaceCompletion₃ Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial IntermediateField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.IntermediateField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurveBasic FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurveNotions"
 
@@ -2209,8 +2200,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -3670,7 +3659,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option maxHeartbeats 6400000
 
 p2m_open "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial IsLocalRing FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.IsLocalRing AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve"
 open ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation AlgebraicCurveBasic
@@ -3698,8 +3686,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -5574,8 +5560,6 @@ noncomputable section
 
 p2m_open "IntermediateField FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.IntermediateField AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial TensorProduct FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.TensorProduct Module FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Module"
 
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 3200000
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring Place.ord_prod"
@@ -6036,7 +6020,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option maxHeartbeats 6400000
 
 p2m_open "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial IsLocalRing FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.IsLocalRing AlgebraicCurve FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve"
 open ModularCurve.PlaceCompletion₃ ModularCurve.ResidueFieldSection ModularCurve.CanonicalLocalResidue
@@ -6355,8 +6338,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 3200000
 
 noncomputable section
 
@@ -7537,7 +7518,6 @@ theorem isFractionRing_integralClosure_adjoin (t : F) [FiniteDimensional K⟮t�
   integralClosure.isFractionRing_of_finite_extension
     (A := ↥(Algebra.adjoin K ({t} : Set F))) ↥(K⟮t⟯) F
 
-set_option synthInstance.maxHeartbeats 320000 in
 
 theorem moduleFinite_integralClosure_adjoin {t : F} (ht : Transcendental K t)
     [FiniteDimensional K⟮t⟯ F] [Algebra.IsSeparable K⟮t⟯ F] :
@@ -8637,8 +8617,6 @@ section
 
 noncomputable section
 
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 3200000
 
 p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.Polynomial"
 
@@ -9422,7 +9400,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option maxHeartbeats 1600000
 
 noncomputable section
 
@@ -9908,9 +9885,6 @@ p2m_open_scoped "Polynomial FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFun
 
 p2m_open "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgClosed.AlgebraicCurve.RationalFunctionField"
 
-set_option synthInstance.maxSize 4096
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 1600000
 
 section LemmaAPerfect
 
@@ -10347,10 +10321,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1600000
-set_option synthInstance.maxSize 4096
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -10596,10 +10566,6 @@ section
 section
 
 set_option linter.unusedSectionVars false
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1600000
-set_option synthInstance.maxSize 4096
-set_option maxRecDepth 8000
 
 noncomputable section
 

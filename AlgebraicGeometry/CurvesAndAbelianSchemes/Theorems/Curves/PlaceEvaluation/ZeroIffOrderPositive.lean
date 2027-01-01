@@ -2,8 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.Supers
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.MaximalIdeal
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.PlaceOrder.MemIffNonnegative
 namespace FermatProofs.S_AlgebraicCurve_Place_evalAt_eq_zero_iff_one_le_ord
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 3200000
 
 open AlgebraicCurve ModularCurve
 

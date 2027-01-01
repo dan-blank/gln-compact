@@ -46,9 +46,7 @@ theorem stableSubspaceRestriction_bijective (hTM : ArtinSchreierPicard.TM) (T : 
     rw [map_zero, map_torsion_basis_eq_matrix_apply hTM, map_smul, hv1, smul_zero, map_zero]
   exact ⟨hinj, LinearMap.injective_iff_surjective.1 hinj⟩
 
-set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem span_lattice_le_galoisIntertwiners {a : κ} {ε : ℤˣ} (X : ModelInDiscsAtInfinity M τ S.C) (E : El P b a ε) {V : Type} [AddCommGroup V] [Module ℚ_[l] V]
     (ι : V →ₗ[ℚ_[l]] S.Z) (gV : Au l → Module.End ℚ_[l] V) (hio : ∀ σ, IsIsometryFixingField k σ → ι ∘ₗ gV σ = S.V.g σ ∘ₗ ι)
     (hLa : ∀ j ∈ InducedHomLattice X E, ∀ σ, IsIsometryFixingField k σ → j ∘ₗ S.V.g σ = E.V.g σ ∘ₗ j) :

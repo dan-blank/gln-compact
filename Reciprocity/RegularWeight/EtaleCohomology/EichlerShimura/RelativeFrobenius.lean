@@ -245,8 +245,6 @@ end
 end
 section
 open CategoryTheory Limits
-set_option backward.isDefEq.respectTransparency false
-set_option backward.defeqAttrib.useBackward true
 noncomputable section
 namespace EichlerShimuraIwahori
 namespace DerivedCompNaturality

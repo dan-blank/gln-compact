@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.NongenericPointClosed
 namespace FermatProofs.S_AlgebraicCurve_infinite_setOf_isClosed_singleton
 
-set_option maxHeartbeats 1600000
 
 open CategoryTheory AlgebraicGeometry IsLocalRing
 

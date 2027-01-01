@@ -166,7 +166,6 @@ noncomputable section
 namespace EtaleCohomologyTheory
 section abs
 variable {A : Type*} [Category* A] [Abelian A] [IsGrothendieckAbelian.{0} A] {J : Type} [SmallCategory J] [IsFiltered J]
-set_option backward.isDefEq.respectTransparency false in
 theorem exists_shortExact_colimit {F G : J ⥤ A} (f : F ⟶ G) [∀ j, Mono (f.app j)] (c : Cocone F) (hc : IsColimit c) :
     ∃ (Q : J ⥤ A) (g : G ⟶ Q) (w : ∀ j, f.app j ≫ g.app j = 0) (c₂ : Cocone G) (_ : IsColimit c₂) (c₃ : Cocone Q)
       (_ : IsColimit c₃) (f' : c.pt ⟶ c₂.pt) (g' : c₂.pt ⟶ c₃.pt) (w' : f' ≫ g' = 0),

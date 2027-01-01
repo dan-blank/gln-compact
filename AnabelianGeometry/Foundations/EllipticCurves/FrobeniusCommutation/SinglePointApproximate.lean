@@ -44,9 +44,7 @@ theorem pt_power_compat_of_norm_sub_pow_le {l r : ℕ} [Fact l.Prime] {O K : Typ
   · rw [Pi.single_eq_of_ne hj, Pi.single_eq_of_ne hj]
     split_ifs <;> simp [zero_pow hq0, hδ]
 
-set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem frobenius_on_points_of_approxPowerPoint (hN1 : N1) (hW1 : W1) (hF3 : FrobeniusAtApproxPowerPoint) : ChordClassCoefficientPower := by
   intro l f r _ k ρ R Ω κ _ _ _ P b a ε E S x' y' e hSh δ' hδ' φ h1 h3
   obtain ⟨δ₂, hδ₂, hd', hρ, hw⟩ := hF3 l f r k ρ R Ω κ P b a ε E S x' y' e hSh δ' hδ' φ h1 h3

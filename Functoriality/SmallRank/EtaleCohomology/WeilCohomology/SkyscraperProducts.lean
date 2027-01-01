@@ -47,7 +47,6 @@ section
 variable {C : Type*} [Category* C] {J : GrothendieckTopology C} (Φ : GrothendieckTopology.Point.{0} J)
   {A B : Type*} [Category* A] [Category* B] [HasProducts.{0} A] [HasProducts.{0} B] (F : A ⥤ B)
   [J.HasSheafCompose F] [∀ α : Type, PreservesLimitsOfShape (Discrete α) F]
-set_option backward.isDefEq.respectTransparency false in
 lemma sheafCompose_skyscraper_iso (N : A) : Nonempty ((sheafCompose J F).obj (Φ.skyscraperSheafFunctor.obj N) ≅
     Φ.skyscraperSheafFunctor.obj (F.obj N)) := by
   refine ⟨(fullyFaithfulSheafToPresheaf J B).preimageIso (NatIso.ofComponents
@@ -340,7 +339,6 @@ section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
 namespace EtaleCohomologyTheory
-set_option backward.isDefEq.respectTransparency false in
 lemma conjugateEquiv_comp_baseChange_compat {X Y Z X' Y' Z' : Type*} [Category* X] [Category* Y] [Category* Z]
     [Category* X'] [Category* Y'] [Category* Z']
     {Lf : Y ⥤ X} {Rf : X ⥤ Y} (af : Lf ⊣ Rf) {Lg : Z ⥤ Y} {Rg : Y ⥤ Z} (ag : Lg ⊣ Rg)

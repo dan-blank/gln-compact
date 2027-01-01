@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.Arithmetic.AutomorphicSpace
 import GaussianModel.ArthurParameters.ChevalleyGroup.Defs
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArthurParameters.Spectrum
 open NumberField IsDedekindDomain MeasureTheory Chevalley

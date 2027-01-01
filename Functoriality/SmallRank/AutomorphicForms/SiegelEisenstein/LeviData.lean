@@ -590,7 +590,6 @@ theorem ht_le_mul_exp_of_siegelSet {ω Ω : Set (GL (Fin n) (AdeleRingProduct E)
   rw [e1]
   exact q2.trans (q4.trans_eq (by ring))
 theorem one_le_iNf {Γ : Subgroup H} (a : H) : 1 ≤ ⨅ γ : Γ, ht (m (γ.1 * a)).1 := le_ciInf fun γ => AdelicUnitaryHeight.one_le_ht _
-set_option maxHeartbeats 1000000 in
 include hmj in
 theorem rapidAbs [NeZero n] (hm : Continuous m) {χ : ArchimedeanCompletionProduct E →ₐ[ℝ] ℂ} {Γ : Subgroup H} [Countable Γ] (X : IsNormOneEmbedding (adK χ) j Γ)
     (P : KD (adK χ) (Fin n)) {h : AdelicUnitaryNN E n → ℂ} (hk : HasDifferenceKernelEstimate μ h) {Φ : AdelicUnitaryNN E n → ℂ} (hΦ : Continuous Φ) (x : AdelicUnitaryNN E n)

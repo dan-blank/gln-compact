@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.SmoothCurves.OpenComplementFinite
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Opens_finite_preimage_singleton_toSpecPolynomial
 
-set_option maxHeartbeats 3200000
 
 universe u
 

@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.RegularLocalRingRegularSequence
 
-set_option maxHeartbeats 800000
 
 noncomputable section
 

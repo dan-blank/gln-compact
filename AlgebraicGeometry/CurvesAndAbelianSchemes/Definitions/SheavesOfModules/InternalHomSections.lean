@@ -400,7 +400,6 @@ lemma ε_sheafifyFunctor :
 lemma sheafifyUnitIso_hom_eq_counit :
     (sheafifyUnitIso 𝒪 h𝒪).hom = (sheafifyAdj 𝒪 h𝒪).counit.app (𝟙_ _) := rfl
 
-set_option maxHeartbeats 400000 in
 variable (P) in
 
 lemma sheafifyTensorIso_hom_leftUnitor_hom :
@@ -417,7 +416,6 @@ lemma sheafifyTensorIso_hom_leftUnitor_hom :
     Category.id_comp]
   erw [Functor.Monoidal.δ_μ_assoc]
 
-set_option maxHeartbeats 800000 in
 
 theorem leftUnitor_hom_val_app_tmulSection (X : Cᵒᵖ) (r : 𝒪.obj X) (p : P.val.obj X) :
     (λ_ P).hom.val.app X (tmulSection 𝒪 h𝒪 (𝟙_ _) P X r p) = r • p := by
@@ -429,7 +427,6 @@ theorem leftUnitor_hom_val_app_tmulSection (X : Cᵒᵖ) (r : 𝒪.obj X) (p : P
   erw [sheafify_map_val_app_unit, counit_val_app_unit]
   exact TensorProduct.lid_tmul p r
 
-set_option maxHeartbeats 400000 in
 
 theorem leftUnitor_inv_val_app (X : Cᵒᵖ) (p : P.val.obj X) :
     (λ_ P).inv.val.app X p = tmulSection 𝒪 h𝒪 (𝟙_ _) P X (1 : 𝒪.obj X) p := by
@@ -443,7 +440,6 @@ theorem leftUnitor_inv_val_app (X : Cᵒᵖ) (p : P.val.obj X) :
   simp only [SheafOfModules.comp_val, PresheafOfModules.comp_app, ConcreteCategory.comp_apply] at h
   exact h
 
-set_option maxHeartbeats 400000 in
 
 theorem unitIsoSelf_hom_val_app (X : Cᵒᵖ) (t : ((ihom (𝟙_ _)).obj N).val.obj X) :
     (MonoidalClosed.unitIsoSelf N).hom.val.app X t = ihomEval 𝒪 h𝒪 (𝟙_ _) N X (1 : 𝒪.obj X) t := by
@@ -470,7 +466,6 @@ abbrev toPMod : X.Modules ⥤ X.PresheafOfModules :=
 
 section restrict
 
-set_option maxHeartbeats 400000
 
 variable (U : X.Opens)
 
@@ -497,7 +492,6 @@ lemma restrict_smul_eq (W : (U : Scheme.{u}).Opens) (a : Γ(↑U, W)) (y : Γ(M.
       ((U.ι.appIso W).inv.hom a • (show Γ(M, U.ι ''ᵁ W) from y) : Γ(M, U.ι ''ᵁ W)) from rfl).trans
     (by rw [restrict_ringHom_apply])
 
-set_option maxHeartbeats 800000 in
 
 def restrictHomOfFamily
     (φ : PresheafOfModules.InternalHom.naturalFamilies ((toPMod X).obj M) ((toPMod X).obj N)

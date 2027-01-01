@@ -3,7 +3,6 @@ import ArtinConjecture.AllFieldsProofs.LFunctions.TateLocalTheory.AdditiveCharac
 import ArtinConjecture.AllFieldsProofs.Adeles.IdeleCharacters.AdditiveCharacter
 import ArtinConjecture.SolubleLayers.AutomorphicForms.KatzMeasure.PartialFourierDefs
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
@@ -174,7 +173,6 @@ theorem fourier_mul (hVo : IsOpen (V : Set (w.adicCompletion K)ˣ)) (hV : ∀ u 
   funext x
   rw [characterOnSubgroup_mul c (inv_mem hv), map_inv, Units.val_inv_eq_inv_val, mul_assoc u, Units.mul_inv_cancel_left, mul_assoc]
 
-set_option maxHeartbeats 400000 in
 theorem localSchwartz_fourier {f : w.adicCompletion K → ℂ} (hs : ArtinAllFieldsProofs.Z.IsLocalSchwartz w f) (hO : ∀ x, f x ≠ 0 → x ∈ OO w) :
     ArtinAllFieldsProofs.Z.IsLocalSchwartz w (ArtinAllFieldsProofs.Z.fourier w f) := by
   obtain ⟨Λ, ho, hl, hp⟩ := exists_lat (exists_periods hs)

@@ -6,7 +6,6 @@ namespace AbsoluteGrothendieck.CurveGroupType.PlacesDoubleCosets
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.ClassGroupPTorsion Pointwise
 open AbsoluteGrothendieck.LocalLinesDensityOne (Geo)
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 theorem placesDoubleCosets_statement : Dbl_Cut := by
   intro k _ _ _ M _ _ _ _ _ F _ _ _ _ _ _ m y S π ζ ν U ρ n1 b hy hS hc hs hζ hν hU hv hb

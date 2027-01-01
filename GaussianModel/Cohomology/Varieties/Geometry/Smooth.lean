@@ -1,7 +1,6 @@
 import GaussianModel.Cohomology.Varieties.Geometry.Model
 import GaussianModel.Cohomology.Variety.Smooth
 
-set_option backward.isDefEq.respectTransparency false
 namespace GaussianCohomology.Statement.Variety
 open RamanujanBound.Variety (Map Point)
 

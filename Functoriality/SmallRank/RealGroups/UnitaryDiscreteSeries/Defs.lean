@@ -790,7 +790,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.O
 variable {κ : Type} [Fintype κ] [DecidableEq κ]
@@ -1277,7 +1276,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.O
 variable {κ : Type} [Fintype κ] [DecidableEq κ]
@@ -1489,7 +1487,6 @@ end
 section
 open MeasureTheory Matrix
 open scoped ComplexOrder ComplexConjugate
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace UnitaryWhittaker.O
 variable {κ : Type} [Fintype κ] [DecidableEq κ]

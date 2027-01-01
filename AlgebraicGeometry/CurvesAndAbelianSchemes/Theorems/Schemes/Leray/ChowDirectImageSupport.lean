@@ -162,8 +162,6 @@ theorem AlgebraicGeometry.OModulePresheaf.Leray.nonempty_relHPresheaf_obj_equiv_
 end
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_Leray_supportedIn_relHPresheaf_chow
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 noncomputable section
 

@@ -2,7 +2,6 @@ import Functoriality.SmallRank.EtaleCohomology.Foundations.EtaleSheaves
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite TensorProduct
 noncomputable section
-set_option backward.isDefEq.respectTransparency.types false
 namespace EtaleCohomologyTheory
 
 theorem etale_aff_desc4d {U W₀ : SmallScheme₂} [IsAffine U] [IsAffine W₀] (g₀ : W₀ ⟶ U) [Etale g₀] :

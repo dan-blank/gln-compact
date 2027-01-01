@@ -898,7 +898,6 @@ open Matrix PowerSeries Finset
 noncomputable section
 namespace AutomorphicRepresentationsGL.ArchimedeanBaseChange
 open BadulescuRenardClassification
-set_option backward.isDefEq.respectTransparency false
 variable {V : Type} [AddCommGroup V] [Module ℂ V] {n : ℕ}
 def Rel (A : Matrix (Fin n) (Fin n) (Module.End ℂ V)) : Prop :=
   ∀ a b, Commute (diagonal (fun _ => A a b) - single b a 1) A
@@ -1005,7 +1004,6 @@ end
 section
 open Matrix PowerSeries Finset
 open scoped ContDiff
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace AutomorphicRepresentationsGL.ArchimedeanBaseChange
 open BadulescuRenardClassification Loc

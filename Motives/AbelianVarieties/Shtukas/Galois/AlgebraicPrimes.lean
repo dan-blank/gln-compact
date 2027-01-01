@@ -1,6 +1,5 @@
 import Motives.AbelianVarieties.Shtukas.PrimesAndReadings.AlgebraicPrimes
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ShtukaTheory
 open MeasureTheory

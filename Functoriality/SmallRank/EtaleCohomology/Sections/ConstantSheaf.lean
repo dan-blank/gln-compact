@@ -9,13 +9,11 @@ def lcEquiv (X : SmallScheme₂) (M : ModuleCat.{0} Λ) : EtaleHypercohomology (
   h0Equiv ((cst Λ X).obj M) ≪≫ₗ ((Γ' Λ X).mapIso (lcIso X M)).toLinearEquiv
 lemma lcEquiv_apply3b (M : ModuleCat.{0} Λ) (c) :
     lcEquiv X M c = globalSectionToLocallyConstant (((Γ' Λ X).map (lcκ X M)).hom (h0Equiv _ c)) := rfl
-set_option backward.isDefEq.respectTransparency false in
 theorem lcEquiv_id (x : X) : lcEquiv X (ModuleCat.of Λ Λ) (DerivedArrowOver.id _) x = (1 : Λ) := by
   have e : DerivedArrowOver.id (done Λ X) = DerivedArrowOver.ofD₀ ((singleTerm₂ Λ X).map (𝟙 (one Λ X))) := by
     rw [CategoryTheory.Functor.map_id]; rfl
   rw [e, lcEquiv_apply3b, h0Equiv_ofD₀, Adjunction.homEquiv_unit, CategoryTheory.Functor.map_id]
   exact congrArg (fun φ => globalSectionToLocallyConstant (φ.hom (1 : Λ)) x) (lcκ_unit (X := X) (ModuleCat.of Λ Λ))
-set_option backward.isDefEq.respectTransparency false in
 theorem lcEquiv_map {M N : ModuleCat.{0} Λ} (a : M ⟶ N) (c) (x : X) :
     lcEquiv X N ((DerivedArrowOver.ofD₀ ((singleTerm₂ Λ X).map ((cst Λ X).map a))).act c 0) x = a (lcEquiv X M c x) := by
   rw [lcEquiv_apply3b, lcEquiv_apply3b, h0Equiv_map]
@@ -33,7 +31,6 @@ lemma etaleBaseChangeTopIso_inv_fst_3b (f : X ⟶ Y) : (etaleBaseChangeTopIso f)
     (Category.comp_id _).symm.trans (etaleBaseChange_isPullback f (top Y)).w
   rw [h1]
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ f) (e_w (etaleBaseChangeTopIso f).inv)).trans (Category.id_comp f))
-set_option backward.isDefEq.respectTransparency false in
 theorem constToLocallyConstant_pullback (f : X ⟶ Y) (M : ModuleCat.{0} Λ) :
     (etalePullbackPushAdj Λ f).homEquiv _ _ ((constantSheafPullbackIso Λ f).hom.app M) ≫ (push Λ f).map (lcκ X M) = lcκ Y M ≫ lcψ Λ f M := by
   apply ((cstAdj Λ Y).homEquiv _ _).injective

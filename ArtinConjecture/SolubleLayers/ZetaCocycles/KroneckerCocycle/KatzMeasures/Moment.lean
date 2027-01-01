@@ -115,7 +115,6 @@ theorem IsCell.witt {γ} (C : IsCell X Z γ x u) (e : ∀ i, ∀ σ ∈ X.Φ, �
   simp only [sub_add_cancel, zero_add] at this
   exact (Subring.isClosed_topologicalClosure _).mem_of_tendsto this (hw.mono fun _ h => h.1)
 
-set_option maxHeartbeats 600000 in
 theorem IsCell.estimate (C : IsCell X Z δ.1⁻¹ x u) {d s Δ : ℂ} (d0 : d ≠ 0) (s0 : s ≠ 0) (s1 : ‖X.ι s‖ ≤ 1) (f : Fits X d δ) (f' : Fits X (d / s) δ)
     (hu : ∀ j, ‖X.ι d * (X.Ω j.2 * X.ι (emb X.Φ u j))‖ ≤ 1) {b : n × X.Φ → ℂ_[p]} (hb : ∀ j, ‖b j‖ ≤ 1)
     (zeta : ∀ j, ∃ F c, HasBoundedDerivatives X Z d F ∧ ‖X.ι c - b j‖ ≤ ‖X.ι s‖ ∧ ∀ l ∈ locus X δ x, c + s * F l = d * star (l j))

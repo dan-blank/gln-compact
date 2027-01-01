@@ -134,7 +134,6 @@ open TensorProduct
 variable {K : Type u} [Field K] {X : Scheme.{u}} (f : X ⟶ Spec (.of K))
     [UniversallyClosed f] [GeometricallyReduced f] [GeometricallyConnected f]
 
-set_option maxHeartbeats 3200000 in
 theorem main : Function.Bijective f.appTop := by
   classical
 

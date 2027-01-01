@@ -41,7 +41,6 @@ theorem Net.tendsto (x : Net V U) : Tendsto (‖x.1 ·‖) U (𝓝 ‖x‖) :=
   ((RCLike.continuous_re.tendsto _).comp (x.exists_lim x).choose_spec).sqrt.congr fun _ => (norm_eq_sqrt_re_inner _).symm
 
 set_option synthInstance.maxHeartbeats 200000 in
-set_option maxHeartbeats 800000 in
 open SeparationQuotient in
 theorem exists_limit (π : Representation ℂ Γ V) (unitary : ∀ γ x, ‖π γ x‖ = ‖x‖) (l : Filter I) [l.NeBot] {x : I → V} (one : ∀ i, ‖x i‖ = 1) :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H) (ρ : Representation ℂ Γ H) (ξ : H), ‖ξ‖ = 1 ∧ (∀ γ y, ‖ρ γ y‖ = ‖y‖) ∧

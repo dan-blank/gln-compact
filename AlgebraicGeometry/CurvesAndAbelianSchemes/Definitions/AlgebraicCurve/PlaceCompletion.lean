@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorPushforwardPullback
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.DedekindDomain.CompletionResidueField
 
-set_option maxHeartbeats 1600000
 
 instance instAlgebraSubtypeMemValuationSubring {K L : Type*} [Field K] [Semiring L] (O : ValuationSubring K) [Algebra K L] :
     Algebra O L where
@@ -11,7 +10,6 @@ instance instAlgebraSubtypeMemValuationSubring {K L : Type*} [Field K] [Semiring
   smul_def' _ _ := by simp [← Algebra.smul_def]; rfl
 
 
-set_option synthInstance.maxHeartbeats 800000
 
 noncomputable section
 
@@ -60,7 +58,6 @@ theorem valued_withValMapAlgebraMap
   rw [WithVal.map_apply, WithVal.valued_toVal]
   exact adicValuation_algebraMap_eq_pow_ramificationIndex F W x.ofVal
 
-set_option backward.isDefEq.respectTransparency false in
 
 theorem uniformContinuous_withValMapAlgebraMap :
     UniformContinuous (WithVal.map ((W.restrict F).heightOneSpectrum.valuation F)

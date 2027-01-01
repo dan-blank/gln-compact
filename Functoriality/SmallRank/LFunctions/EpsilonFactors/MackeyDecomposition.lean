@@ -395,7 +395,6 @@ section
 set_option autoImplicit false
 open scoped NumberField Pointwise Classical Topology Valued
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Finset Filter MeasureTheory WithZero
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ClassFieldsTheory.D
 variable {x y z : Pt}
@@ -719,7 +718,6 @@ section
 set_option autoImplicit false
 open scoped NumberField Pointwise Classical Topology Valued
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Finset Filter MeasureTheory WithZero
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ClassFieldsTheory.D
 lemma prod_exp {E J : Type} [CommRing E] (R : Subalgebra ℤ E) {t : E} (ht : t ∈ R) (s : Finset J) {a : J → E}

@@ -1,6 +1,5 @@
 import GaussianModel.Foundations.Ideles.FiniteCompletions
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArthurParameters.Arithmetic
 open NumberField GaussianFoundations.Ideles Filter Topology

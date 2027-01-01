@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.PuncturedLine.Restrictio
 namespace AbsoluteGrothendieck.PuncturedLineGroup.IsRestrictionAlongEmbedding
 open AbsoluteGrothendieck.LocalLinesDensityOne AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia AbsoluteGrothendieck.LocalLinesDensityOne.In AbsoluteGrothendieck.GenusZeroProLGluing Polynomial
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 
 theorem generators_prod_one_canonical : Nu_Cut := by

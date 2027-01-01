@@ -131,7 +131,6 @@ theorem norm_pow_sub_one {z : ℂ_[p]} (h : ‖z - 1‖ < 1) {N : ℕ} (hN : ¬ 
     simp [Finset.sum_sub_distrib]
   rw [e, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (by rw [hN1]; exact small.ne), hN1, max_eq_right small.le, one_mul]
 
-set_option maxHeartbeats 800000 in
 theorem exists_box {U : Set (FiniteAdeles₆ K)ˣ} (hU : U ∈ 𝓝 1) : ∃ m : ℕ, m ≠ 0 ∧ ∀ u : (FiniteAdeles₆ K)ˣ,
     (∀ w, Valued.v (u.val w) = 1 ∧ Valued.v (u.val w - 1) ≤ w.valuation K (m : K)) → u ∈ U := by
   rw [Units.isInducing_embedProduct.nhds_eq_comap, mem_comap] at hU

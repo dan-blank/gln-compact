@@ -310,8 +310,6 @@ end
 
 end
 
-set_option maxHeartbeats 6400000 in
-set_option synthInstance.maxHeartbeats 1600000 in
 open _root_.AlgebraicGeometry.OModulePresheaf _root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_pushforward_of_isIntegral_of_ih.AlgebraicGeometry.OModulePresheaf in
 
 theorem solution
@@ -540,8 +538,6 @@ theorem AlgebraicGeometry.OModulePresheaf.cechFinite_pushforward_of_isIntegral_o
 end
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_forall_cechFinite_idealPowQuot
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_of_forall_cechFinite_idealPowQuot.AlgebraicGeometry CategoryTheory TopologicalSpace Opposite"
 

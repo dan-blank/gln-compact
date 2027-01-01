@@ -5,7 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProPCurveGroup.KummerThe
 namespace AbsoluteGrothendieck.LocalLinesDensityOne.In
 open AbsoluteGrothendieck.LocalLinesDensityOne AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 variable {K : Type} [Field K] {Ω : Type} [Field Ω] [Algebra K Ω] [Algebra (RatFunc K) Ω]
   [IsScalarTower K (RatFunc K) Ω] [IsAlgClosure (RatFunc K) Ω] {n : ℕ} (y : Fin n → K)
 

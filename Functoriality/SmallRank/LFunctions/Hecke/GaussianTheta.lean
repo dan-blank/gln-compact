@@ -656,7 +656,6 @@ lemma int_abs {δ : ℝ} (hδ : 0 < δ) : Integrable fun τ : ℝ => Real.exp (-
     ((exp_neg_integrableOn_Ioi 0 hδ).congr_fun (fun x hx => ?_) measurableSet_Ioi)
   · simp [abs_of_nonpos (mem_Iic.1 hx)]
   · simp [abs_of_pos (mem_Ioi.1 hx)]
-set_option maxHeartbeats 800000 in
 theorem unfold (h : Good Φ) (H : Wt V β) (p) (hV : V ≤ IntegerUnitsSubgroup K) (hi : ∀ e ∈ V, ∀ x, Φ (e * x) * sgn p (e : K) = Φ x)
     {J : ℝ} (hJ : ∀ F : (InfinitePlace K → ℝ) → ℂ, ∫ z, F (AA K z) = J * ∫ u, F u) {s : ℂ} (hs : 1 < s.re) :
     HasSum (fun q => wK K * J * c0 K * Gam p s * SignedDirichletSeriesTerm V p Φ s q) (∫ τ : ℝ, cexp (s * τ) * ThetaWeightedIntegral p Φ β τ) := by

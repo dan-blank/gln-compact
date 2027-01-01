@@ -487,8 +487,6 @@ end
 p2m_reactivate "FermatProofs.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop.GlobalSectionsBaseChange"
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct in
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 6400000 in
 theorem solution
     {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k))
     [CompactSpace X] [QuasiSeparatedSpace X]
@@ -505,7 +503,6 @@ section
 universe u
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct
-set_option maxHeartbeats 1600000 in
 
 theorem AlgebraicGeometry.bijective_appTop_pullback_snd_of_bijective_appTop
     {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k))

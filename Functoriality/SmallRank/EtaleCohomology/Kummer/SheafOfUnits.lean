@@ -141,7 +141,6 @@ theorem exists_unit_glue_of_etale_cover {U : Y.Etale} {S : Sieve U} (hS : S ∈ 
     show fn g.left (a * b) = fn g.left 1
     rw [gm_fn_mul, gm_fn_one, ha V g hg, hb V g hg]; exact Units.mul_inv _)
   refine ⟨⟨a, b, hab, by rw [mul_comm]; exact hab⟩, fun V g hg => Units.ext (ha V g hg)⟩
-set_option backward.isDefEq.respectTransparency false in
 theorem gmPre_isSheaf : Presheaf.IsSheaf Y.smallEtaleTopology (GmPre Y) := by
   intro E U S hS x hx
   have key : ∀ e : E, ∃ t : (Γ(U.left, ⊤))ˣ, ∀ (V : Y.Etale) (g : V ⟶ U) (hg : S g),
@@ -173,7 +172,6 @@ def unitsH0Equiv : EtaleHypercohomology ((singleTerm₂ ℤ Y).obj (Gm Y)) 0 ≃
   left_inv c := by simp
   right_inv a := by simp
   map_add' a b := by rw [map_add, map_add]
-set_option backward.isDefEq.respectTransparency false in
 def gmPush (f : X ⟶ Y) : Gm Y ⟶ (push ℤ f).obj (Gm X) :=
   ⟨{ app := fun V => ModuleCat.ofHom (MonoidHom.toAdditive (gmMap (etaleBaseChangeFst f V.unop))).toIntLinearMap
      naturality := fun V W a => by
@@ -412,7 +410,6 @@ lemma gm_top_fst (f : X ⟶ Y) : (etaleBaseChangeTopIso f).inv.left ≫ etaleBas
     rw [← h2]; exact (Category.comp_id _).symm
   rw [h3]
   exact (Category.assoc _ _ _).symm.trans ((congrArg (· ≫ f) h1).trans (Category.id_comp f))
-set_option backward.isDefEq.respectTransparency false in
 theorem unitsSheafPullbackMap_act (f : X ⟶ Y) (c : EtaleHypercohomology ((singleTerm₂ ℤ Y).obj (Gm Y)) 0) :
     unitsH0Equiv ((DerivedArrowOver.ofSh (unitsSheafPullbackMap f)).act c 0) = Additive.ofMul (gmMap f (Additive.toMul (unitsH0Equiv c))) := by
   show gmSec (h0Equiv (Gm X) ((DerivedArrowOver.ofSh (unitsSheafPullbackMap f)).act c 0)) = _

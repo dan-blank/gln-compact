@@ -864,7 +864,6 @@ theorem cdet_mul_mem_prin {c : 𝕜 →* ℂ} (hc : ContDiffOn ℝ ∞ c {x | x 
   · simp only [Pi.mul_apply, map_mul, h.2.2 b g hb, cdet_apply_eq_det c b, tri_det hb, map_prod, mul_assoc,
       Finset.prod_mul_distrib]
     ring
-set_option backward.isDefEq.respectTransparency false in
 theorem map_matrix_exp (L : Matrix (Fin n) (Fin n) 𝕜 →+* Matrix (Fin n) (Fin n) 𝕜) (h : Continuous L) (A) :
     L (NormedSpace.exp A) = NormedSpace.exp (L A) := by
   open scoped Matrix.Norms.Operator in exact NormedSpace.map_exp L h A

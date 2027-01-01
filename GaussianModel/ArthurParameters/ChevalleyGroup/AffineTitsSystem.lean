@@ -1,7 +1,6 @@
 import GaussianModel.ArthurParameters.ChevalleyGroup.Iwahori
 import Mathlib.RingTheory.DiscreteValuationRing.Basic
 
-set_option backward.isDefEq.respectTransparency false
 attribute [-simp] zsmul_eq_mul nsmul_eq_mul
 noncomputable section
 namespace ArthurParameters.Chevalley

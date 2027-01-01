@@ -97,7 +97,6 @@ theorem exists_built {f : HermitianFamily.pos K N → SubspaceFlagVertex K N} (h
   refine ⟨_, ?_, (Submodule.map_span γ.val.mulVecLin _).symm⟩
   rintro _ ⟨v, m, rfl⟩; exact mem ⟨m.1, m.2.trans l⟩
 
-set_option maxHeartbeats 600000 in
 omit L in
 theorem exists_htpy (n : ℕ) : ∃ (H : ℕ → List (SubspaceFlagVertex K N) → List (SubspaceFlagVertex K N) →₀ ℤ) (U : Finset (List (SubspaceFlagVertex K N))), (∀ t, Eqv Δ (H t) ∧ H t [] = 0) ∧
     (∀ s, (tits K N).bd s → ∀ᶠ t in atTop, ∀ u, H t s u ≠ 0 → (tits K N).bd u) ∧

@@ -5,7 +5,6 @@ import Mathlib.RingTheory.Polynomial.IsIntegral
 namespace AbsoluteGrothendieck.PuncturedLineGroup.IsRestrictionAlongEmbedding
 open AbsoluteGrothendieck.LocalLinesDensityOne AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia AbsoluteGrothendieck.LocalLinesDensityOne.In AbsoluteGrothendieck.GenusZeroProLGluing Polynomial
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 
 theorem exists_polynomial_of_isIntegral_of_rational {A B : Type} [Field A] [IsAlgClosed A] [Field B] [Algebra A B] {L L' : Type} [Field L] [Field L']

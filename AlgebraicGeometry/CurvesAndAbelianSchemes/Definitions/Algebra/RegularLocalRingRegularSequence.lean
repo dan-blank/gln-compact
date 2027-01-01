@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.RegularLocalRingNonZeroDivisor
 
-set_option maxHeartbeats 800000
 
 noncomputable section
 

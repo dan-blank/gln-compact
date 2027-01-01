@@ -8,7 +8,6 @@ namespace G
 
 open Polynomial
 
-set_option synthInstance.maxSize 640 in
 theorem root_separable_mem_separableClosure {AA : Type} [Field AA] [IsAlgClosed AA] (K0 : Subfield AA) (p : K0[X])
     (hp : p.Separable) {z : AA} (hz : Polynomial.aeval z p = 0) :
     ∃ w : separableClosure K0 (algebraicClosure K0 AA),

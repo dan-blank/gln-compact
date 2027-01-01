@@ -5,7 +5,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.GenusZeroGluing.Constant
 namespace AbsoluteGrothendieck.PuncturedLineGroup.IsRestrictionAlongEmbedding
 open AbsoluteGrothendieck.LocalLinesDensityOne AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia AbsoluteGrothendieck.LocalLinesDensityOne.In AbsoluteGrothendieck.GenusZeroProLGluing Polynomial
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 variable {k : Type} [Field k] [CharZero k] {Ω : Type} [Field Ω] [Algebra k Ω] [Algebra (RatFunc k) Ω]
   [IsScalarTower k (RatFunc k) Ω] [IsAlgClosure (RatFunc k) Ω]

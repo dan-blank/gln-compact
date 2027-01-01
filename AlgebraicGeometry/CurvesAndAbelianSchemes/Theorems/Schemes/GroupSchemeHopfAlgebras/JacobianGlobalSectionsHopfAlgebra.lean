@@ -373,7 +373,6 @@ open scoped CategoryTheory.MonObj
 
 attribute [-instance] CommAlgCat.monObjOpOf in
 open GlobalSectionsHopfAlgebra FlatUpgrade NeronModelInfra GoodReductionJacobian in
-set_option maxHeartbeats 3200000 in
 theorem solution
     {R : Type u} [CommRing R] {A : Scheme.{u}} {g : A ⟶ Spec (CommRingCat.of R)}
     (L : RelativeGroupLaw R g)

@@ -85,7 +85,6 @@ theorem kummer_epi_smul_id_Gm {m : ℕ} (hm : m ≠ 0) {ζ : Γ(Y, ⊤)} (h : Pr
   refine (gm_smul_app _ _ _).trans (congrArg unitsPresheafMk ?_)
   have e := gm_zsmul (V := Scheme.Etale.mk (q ≫ eh U)) m (unitsPresheafMk z)
   exact e.trans hz
-set_option backward.isDefEq.respectTransparency false in
 theorem kummerSequence_exact {m : ℕ} (hm : m ≠ 0) {ζ : Γ(Y, ⊤)} (h : Prim m ζ) : (kummerSequence hm h).Exact := by
   refine gm_exact _ fun U s hs y => ?_
   have h0 : unitOfSection s ^ m = 1 := (gm_zsmul m s).symm.trans (congrArg unitOfSection ((gm_smul_app _ _ _).symm.trans hs))

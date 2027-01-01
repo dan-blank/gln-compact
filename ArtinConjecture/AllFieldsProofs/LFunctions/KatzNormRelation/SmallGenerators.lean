@@ -1,7 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.LFunctions.KatzNormRelation.PartialIdeles
 import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
-set_option maxSynthPendingDepth 3
 noncomputable section
 open NumberField IsDedekindDomain Filter Topology ArtinAllFieldsProofs.Z
 open scoped Classical
@@ -27,7 +26,6 @@ theorem inv_le_pow (x : 𝓞 K) (hx : x ≠ 0) {B : ℝ} (h : ∀ σ : K →+* �
   refine (Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun τ _ => h τ).trans ?_
   simp [Finset.card_erase_of_mem]
 
-set_option maxHeartbeats 400000 in
 variable (K) in
 theorem exists_gen : ∃ (h : ℕ) (C : ℝ), 1 ≤ h ∧ 1 ≤ C ∧ ∀ v : FinitePlaceType K, ∃ α : 𝓞 K, α ≠ 0 ∧
     Ideal.span {α} = v.asIdeal ^ h ∧ ∀ σ : K →+* ℂ, ‖σ α‖ ≤ C * (nrm K v : ℝ) ^ h := by

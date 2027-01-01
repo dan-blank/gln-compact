@@ -223,7 +223,6 @@ theorem genPt_mem_of_mem {x y : X} [IsDomain (X.presheaf.stalk x)] (U : X.Opens)
     genPt x ∈ U :=
   (genPt_specializes hyx).mem_open U.isOpen hyU
 
-set_option maxHeartbeats 3200000 in
 
 theorem exists_opens_forall_genPt_specializes [IsLocallyNoetherian X] (x : X) [IsDomain (X.presheaf.stalk x)] :
     ∃ V : X.Opens, x ∈ V ∧ ∀ z ∈ V, genPt x ⤳ z := by
@@ -307,7 +306,6 @@ variable {κ : Type u} [Field κ] {Y : Scheme.{u}}
   (f : X ⟶ Spec (CommRingCat.of κ)) (g : Y ⟶ Spec (CommRingCat.of κ))
   (U : X.Opens) (φ : (U : Scheme.{u}) ⟶ Y)
 
-set_option maxHeartbeats 3200000 in
 
 theorem exists_local_extension [IsReduced X] [IsLocallyNoetherian X] [IsProper g]
     (hφ : φ ≫ g = U.ι ≫ f)
@@ -357,7 +355,6 @@ variable {κ : Type u} [Field κ] {Y : Scheme.{u}}
   (f : X ⟶ Spec (CommRingCat.of κ)) (g : Y ⟶ Spec (CommRingCat.of κ))
   (U : X.Opens) (φ : (U : Scheme.{u}) ⟶ Y)
 
-set_option maxHeartbeats 3200000 in
 
 theorem glue [IsReduced X] [IsSeparated g]
     (hφ : φ ≫ g = U.ι ≫ f)
@@ -483,7 +480,6 @@ end ExtendAux
 
 open ExtendAux
 
-set_option maxHeartbeats 3200000 in
 theorem solution
     {κ : Type u} [Field κ] {X Y : Scheme.{u}}
     (f : X ⟶ Spec (CommRingCat.of κ)) [IsReduced X] [IsLocallyNoetherian X]

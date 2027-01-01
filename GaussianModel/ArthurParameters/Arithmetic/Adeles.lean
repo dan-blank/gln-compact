@@ -3,7 +3,6 @@ import GaussianModel.ArthurParameters.Arithmetic.Points
 import GaussianModel.ArthurParameters.Arithmetic.Completion
 import GaussianModel.Foundations.Ideles.Volume
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArthurParameters
 open NumberField MeasureTheory Matrix GaussianFoundations.Ideles Topology

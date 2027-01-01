@@ -2,8 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.Bas
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicGeometry_exists_isClosedImmersion_projSpace_pullback_of_isClosedImmersion
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 noncomputable section
 
@@ -659,7 +657,6 @@ theorem segre2_over :
   rw [segre2, ← Category.assoc, Scheme.Cover.ι_glueMorphisms]
   exact chartMap_over R n p ij
 
-set_option maxHeartbeats 16000000 in
 
 theorem segre2_preimage (i : Fin (n + 1)) (j : Fin (p + 1)) :
     segre2 R n p
@@ -733,7 +730,6 @@ theorem segre2_preimage (i : Fin (n + 1)) (j : Fin (p + 1)) :
   · exact (comp_eq_chart k l).le hq
   · exact (comp_eq_chart k l).ge hq
 
-set_option maxHeartbeats 25600000 in
 
 theorem segre2_closedImmersion :
     IsClosedImmersion (segre2 R n p) := by

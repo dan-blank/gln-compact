@@ -39,7 +39,6 @@ def ProLTowerGoingDown : Prop :=
       ∀ E : IntermediateField (towerLayerField H) A, isUnramifiedGaloisLExtension₂ k (towerLayerField H) A l (layerPlaces₂ H) E →
         ∀ y ∈ E, y ∈ twT k L A l S
 
-set_option synthInstance.maxHeartbeats 200000 in
 theorem proLTower_layer_of_up_of_down (hU : ProLTowerGoingUp) (hD : ProLTowerGoingDown) : LayerTowerEqTower := by
   intro k L A _ _ _ _ _ l S hb H hH
   let _ := layerConstantAlgebra H

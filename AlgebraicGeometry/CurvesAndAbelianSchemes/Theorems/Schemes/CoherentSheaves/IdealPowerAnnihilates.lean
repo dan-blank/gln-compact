@@ -5,8 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModulePresheaf.Idea
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_idealPowSub_eq_bot
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 p2m_open "AlgebraicGeometry FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_idealPowSub_eq_bot.AlgebraicGeometry CategoryTheory TopologicalSpace Opposite"
 

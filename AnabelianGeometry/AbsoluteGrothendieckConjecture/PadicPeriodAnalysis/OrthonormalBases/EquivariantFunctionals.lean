@@ -6,7 +6,6 @@ noncomputable section
 
 open Filter Topology Polynomial
 
-set_option maxHeartbeats 1600000 in
 theorem equivariantCoordinateFunctionals_thm (p : ℕ) (L : Type) [NontriviallyNormedField L] [IsUltrametricDist L]
     [CompleteSpace L] [IsAlgClosed L] [CharZero L] : equivariantCoordinateFunctionals p L := by
   classical

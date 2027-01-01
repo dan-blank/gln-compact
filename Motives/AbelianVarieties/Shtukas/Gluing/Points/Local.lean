@@ -1,7 +1,6 @@
 import Motives.AbelianVarieties.Shtukas.Gluing.PointsDefs
 import Motives.AbelianVarieties.Shtukas.Galois.AlgebraicPrimes
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ShtukaTheory.Gluing.Points
 open Real Finset

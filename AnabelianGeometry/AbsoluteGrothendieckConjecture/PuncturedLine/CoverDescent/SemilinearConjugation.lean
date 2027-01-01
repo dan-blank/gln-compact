@@ -4,7 +4,6 @@ namespace AbsoluteGrothendieck.PuncturedLineGroup.CoverDescent₂
 open AbsoluteGrothendieck.LocalLinesDensityOne (IsPlaceOverPoint Ine Geo)
 open AbsoluteGrothendieck.GenusZeroProLGluing (Out)
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 variable {K : Type} [Field K] {Ω : Type} [Field Ω] [Algebra (RatFunc K) Ω]
 
 def dnC (S : Ω ≃+* Ω) (τ : RatFunc K ≃+* RatFunc K)

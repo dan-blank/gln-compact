@@ -1,6 +1,5 @@
 import GaussianModel.Foundations.Ideles.Basic
 
-set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 namespace GaussianFoundations.Ideles

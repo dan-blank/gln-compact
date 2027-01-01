@@ -514,7 +514,6 @@ theorem subsingleton_HH_of_exists_mono {X : SmallScheme₂} [IsQuasiCompactSepar
   · obtain ⟨j, y, rfl⟩ := colim_surj G c hc n x
     rw [@Subsingleton.elim _ (h j) y 0, act_zero_HH]
 
-set_option backward.isDefEq.respectTransparency false in
 theorem subsingleton_cohomology_field_of_degree_two {Λ : Type} [CommRing Λ] {l k : ℕ} [hΛ : Coef Λ l k] (K : Type) [Field K]
     (H : ∀ (K' L : Type) [Field K'] [Field L] [Algebra K K'] [Algebra K' L] [Algebra.IsAlgebraic K K'] [IsGalois K' L],
       Module.finrank K' L = l → Function.Injective fun c : EtaleHypercohomology ((singleTerm₂ ℤ (Sp K')).obj ((cst ℤ (Sp K')).obj

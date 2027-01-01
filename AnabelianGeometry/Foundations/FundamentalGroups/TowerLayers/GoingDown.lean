@@ -42,7 +42,6 @@ theorem exists_prime_pow_fixes_of_le_proLTower (k L A : Type) [Field k] [Field L
     exact sum_mem fun i _ => IntermediateField.smul_mem _ (hfix i)
   exact this
 
-set_option synthInstance.maxHeartbeats 200000 in
 theorem proLTower_going_down : ProLTowerGoingDown := by
   intro k L A _ _ _ _ _ l S hb H hH
   letI := layerConstantAlgebra H

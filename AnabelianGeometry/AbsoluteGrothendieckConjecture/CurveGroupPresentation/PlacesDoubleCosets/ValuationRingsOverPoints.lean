@@ -5,7 +5,6 @@ namespace AbsoluteGrothendieck.CurveGroupType.PlacesDoubleCosets
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.ProfiniteSurfaceGroupLocal.Malnormality Pointwise
 open AbsoluteGrothendieck.LocalLinesDensityOne (Geo)
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 variable {k : Type} [Field k] {Ω : Type} [Field Ω] [Algebra k Ω] [Algebra (RatFunc k) Ω] {m : ℕ}
 

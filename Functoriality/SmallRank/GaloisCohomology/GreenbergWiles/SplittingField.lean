@@ -521,7 +521,6 @@ noncomputable section
 namespace PolarisedDeformation.GreenbergWilesCohomology
 open SplittingFieldTranslation U
 
-set_option maxHeartbeats 800000 in
 theorem ob (h1 : T.AlgebraicObstructionBound) (h2 : T.Build) (h3 : T.FormAll) (h4 : T.ObjEx) (h5 : T.SplittingQuotientExistence) (hD : T.EquivariantHomEqDualInvariants)
     (hG : GreenbergWilesInequality) : LiftingObstructions := by
   intro l F k M M' _ _ _ _ _ a a' B T ρ r Γ₁ Γ₂ _ _ _ π ι σ τ hS hl hρ πs ιi ιa ιk ιc σh ⟨N₁, fd₁, σs⟩ σu hτ hc
@@ -814,7 +813,6 @@ theorem conj_same {c : G} (h : Conj c) : ∃ v, ∃ g ∈ Gal E.F, c = g * E.c v
   rw [hφ, AlgEquiv.mul_apply, AlgEquiv.mul_apply, hs, hψ, ← hs]
   exact congrArg _ (congrArg φ (s.apply_symm_apply x).symm)
 
-set_option maxHeartbeats 800000 in
 theorem pow_finrank_framedCocycles_le_card (hS : Setup l E.F k M M' a a' B E.T) (hQ : Reps E.F Q) (e : Ideal Zb → M) {ρ t : ℕ}
     (h4 : ∀ P ∈ Q, AutomorphyLiftingStatement.loc E.F P ≤ Gal (cyc (l ^ 2))) (hρ : ∀ c ∈ Gal E.F, Conj c → ρ ≤ rk a c)
     (ht : t = 0 ∨ t = 1 ∧ ∃ τ : M →ₗ[k] k, (∀ g ∈ Gal E.F, ∀ m, τ (a g m) = τ m) ∧

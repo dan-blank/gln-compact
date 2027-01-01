@@ -16,12 +16,10 @@ def godementFunctor : C ⥤ C where
 def godementProj (F : C) (i) : (godementFunctor L R).obj F ⟶ (R i).obj ((L i).obj F) := Pi.π _ i
 theorem godementFunctor_hom_ext {Z F : C} {a b : Z ⟶ (godementFunctor L R).obj F} (h : ∀ i, a ≫ godementProj L R F i = b ≫ godementProj L R F i) : a = b :=
   Pi.hom_ext _ _ h
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc] theorem godementFunctor_map_π {F G : C} (a : F ⟶ G) (i) :
     (godementFunctor L R).map a ≫ godementProj L R G i = godementProj L R F i ≫ (R i).map ((L i).map a) :=
   Limits.Pi.map_π (fun i => (R i).map ((L i).map a)) i
 def godementLift {Z F : C} (f : ∀ i, Z ⟶ (R i).obj ((L i).obj F)) : Z ⟶ (godementFunctor L R).obj F := Pi.lift f
-set_option backward.isDefEq.respectTransparency false in
 @[reassoc] theorem godementLift_π {Z F : C} (f : ∀ i, Z ⟶ (R i).obj ((L i).obj F)) (i) :
     godementLift L R f ≫ godementProj L R F i = f i := CompatibilityTheory.CategoryTheory.Limits.Pi.lift_π f i
 def godementIsLimit (F : C) : IsLimit (Fan.mk ((godementFunctor L R).obj F) (godementProj L R F)) :=

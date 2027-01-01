@@ -236,8 +236,6 @@ p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.Depth
 
 section
 
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1600000
 
 p2m_open "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.IsLocalRing Module.IsLocalRing FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.RingTheory Submodule Pointwise"
 
@@ -439,8 +437,6 @@ p2m_reactivate "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.Depth
 
 section
 
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1600000
 
 p2m_open "FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.IsLocalRing Module.IsLocalRing FermatProofs.S_IsLocalRing_isRegular_of_systemOfParameters.DepthRegularRingsAndInertia.RingTheory Submodule Pointwise"
 

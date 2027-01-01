@@ -3,7 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Plac
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.AdicCompletionLocalRing
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.AlgebraicCurves.ResidueTheoremRationalFunctions
 
-set_option maxHeartbeats 1600000
 
 
 noncomputable section
@@ -26,8 +25,6 @@ end AlgebraicCurve
 
 end
 
-set_option maxHeartbeats 400000
-set_option maxRecDepth 4000
 
 noncomputable section
 
@@ -352,8 +349,6 @@ end AlgebraicCurve
 
 end
 
-set_option maxHeartbeats 800000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -367,7 +362,6 @@ end ModularCurve.OrderAtPlace₂
 
 end
 
-set_option maxHeartbeats 400000
 
 noncomputable section
 
@@ -382,7 +376,6 @@ end ModularCurve.Ldgr35Cs
 end
 
 
-set_option maxHeartbeats 800000
 
 noncomputable section
 
@@ -396,7 +389,6 @@ end ModularCurve.Ldgr36Si
 
 end
 
-set_option maxHeartbeats 400000
 
 noncomputable section
 
@@ -567,7 +559,6 @@ end AlgebraicCurveNotions
 
 end
 
-set_option maxHeartbeats 800000
 
 open AlgebraicCurve ModularCurve.PlaceCompletion₃ Polynomial IntermediateField AlgebraicCurveBasic AlgebraicCurveNotions
 
@@ -612,7 +603,6 @@ end GenericSection
 
 end ModularCurve.ResidueFieldSection
 
-set_option maxHeartbeats 400000
 
 noncomputable section
 
@@ -714,7 +704,6 @@ end AlgebraicCurveConstructions
 
 end
 
-set_option maxHeartbeats 1600000
 
 open Polynomial IsLocalRing AlgebraicCurve
 open ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation AlgebraicCurveConstructions AlgebraicCurveBasic

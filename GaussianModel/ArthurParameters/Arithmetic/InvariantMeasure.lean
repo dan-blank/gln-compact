@@ -4,7 +4,6 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import Mathlib.Topology.Algebra.ProperAction.Basic
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArthurParameters.Arithmetic
 open MeasureTheory Filter Topology Maass.Adelic.AdelicHaarMeasure

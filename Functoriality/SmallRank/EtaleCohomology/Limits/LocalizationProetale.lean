@@ -116,7 +116,6 @@ end
 section
 open CategoryTheory Limits AlgebraicGeometry Opposite
 noncomputable section
-set_option backward.isDefEq.respectTransparency.types false
 namespace EtaleCohomologyTheory
 variable {R : Type} [CommRing R]
 

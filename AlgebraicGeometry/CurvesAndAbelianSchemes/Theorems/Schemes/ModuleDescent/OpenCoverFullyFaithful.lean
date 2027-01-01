@@ -54,7 +54,6 @@ theorem pullback_cocycle_right_app (W : Y.Opens) :
         ((pullbackComp h g).hom.app M).app ((h ≫ g) ⁻¹ᵁ W)) := by
   rfl
 
-set_option maxHeartbeats 3200000 in
 
 theorem D3_core :
     ((((restrictAdjunction g).unit.app M ≫ (pushforward g).map ((restrictFunctorIsoPullback g).hom.app M)) ≫
@@ -97,7 +96,6 @@ theorem D3_core :
       ((restrictFunctorIsoPullback h).hom.app ((pullback g).obj M)).app (h ⁻¹ᵁ (g ⁻¹ᵁ W)) ≫
         ((pullbackComp h g).hom.app M).app ((h ≫ g) ⁻¹ᵁ W))
 
-set_option maxHeartbeats 3200000 in
 
 theorem restrictFunctorIsoPullback_comp_hom_app :
     (restrictFunctorIsoPullback (h ≫ g)).hom.app M =
@@ -572,7 +570,6 @@ theorem image_top_lift {U Y : Scheme.{u}} (f : U ⟶ Y) [IsOpenImmersion f] (A :
     refine ⟨⟨f v, ⟨v, hv, rfl⟩⟩, f.isOpenEmbedding.injective ?_⟩
     rw [hfac, Scheme.Opens.ι_apply]
 
-set_option maxRecDepth 20000 in
 
 theorem conj_apply {X₀ X₁ : Scheme.{u}} (h : X₀ ⟶ X₁) (g' : X₁ ⟶ Y) (k : X₀ ⟶ Y)
     [IsOpenImmersion h] [IsOpenImmersion g'] [IsOpenImmersion k] (hk : h ≫ g' = k)

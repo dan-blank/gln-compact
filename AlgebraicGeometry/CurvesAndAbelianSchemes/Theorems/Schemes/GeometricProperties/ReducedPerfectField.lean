@@ -8,7 +8,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 universe u v w
 
-set_option synthInstance.maxHeartbeats 800000
 
 open TensorProduct
 
@@ -227,7 +226,6 @@ theorem isReduced_tensor_of_injective {k F K E L : Type*} [Field k] [Field F] [F
       ((Algebra.TensorProduct.cancelBaseChange k F F L K).symm.restrictScalars k)
   exact isReduced_of_injective ((φ.restrictScalars k).comp e.toAlgHom) (hφ.comp e.injective)
 
-set_option synthInstance.maxHeartbeats 400000 in
 
 theorem isReduced_tensor_of_adjoin_of_isSeparable {k : Type*} [Field k] (K : Type*) [Field K] [Algebra k K]
     {L : Type*} [Field L] [Algebra k L] {ι : Type*} (x : ι → L) (hx : AlgebraicIndependent k x)

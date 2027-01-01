@@ -10,7 +10,6 @@ namespace FermatProofs.S_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite
 
 universe u
 
-set_option maxHeartbeats 3200000
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TensorProduct
 
@@ -204,7 +203,6 @@ namespace FermatProofs.S_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quoti
 
 universe u
 
-set_option maxHeartbeats 3200000
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TensorProduct
 
@@ -497,7 +495,6 @@ abbrev ResidueQuotKerTensorInjective : Prop :=
     Function.Injective (K.subtype.rTensor S')
 
 section BaseChange
-set_option synthInstance.maxHeartbeats 240000
 variable {S S' : Type u} [CommRing S] [CommRing S'] [Algebra S S']
 variable (I : Ideal S)
 
@@ -630,7 +627,6 @@ namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul
 attribute [-instance] instTopologicallyFGOfFiniteType
 attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
-set_option maxHeartbeats 6400000
 
 universe u
 
@@ -1395,8 +1391,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 
 universe u
 
-set_option maxHeartbeats 6400000 in
-set_option synthInstance.maxHeartbeats 1600000 in
 theorem _root_.GoodReductionJacobian.RelativeGroupLaw.isFinite_and_flat_schemeNsmul_of_isUnit
     {R : Type u} [CommRing R] [IsNoetherianRing R]
     {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)

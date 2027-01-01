@@ -3,7 +3,6 @@ import Functoriality.SmallRank.LFunctions.EpsilonFactors.BrauerInduction
 
 open NumberField Filter Matrix Complex
 open scoped Classical ComplexConjugate Pointwise
-set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 namespace LocalLanglandsTheory.InertiaInvariants₂

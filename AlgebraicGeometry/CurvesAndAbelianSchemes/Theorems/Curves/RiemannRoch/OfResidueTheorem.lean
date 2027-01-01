@@ -14,8 +14,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.Ind
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRochSpace.FiniteDimensional
 namespace FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed
 
-set_option synthInstance.maxHeartbeats 6400000
-set_option maxHeartbeats 12800000
 
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.coe_algebraMap Place.deg Place.ord_zero Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Pic0 Place.ofHeightOneSpectrum HasPrincipalDivisors.exists_divisor Place.ord_restrict Place.mem_fiber Divisor.pullback Divisor.pullback_apply Divisor.degree_pullback SumRamificationInertia Place.valuationSubringAlgebra Place.integralClosureAt Place.algebraMap_integralClosureAt_injective Place.placeOfPrime Place.restrict_placeOfPrime IsCurveOver IsCurveOver.finite_residueField IsCurveOver.deg_eq_one_of_isAlgClosed Place.ordDifferential LSpace ell mem_lSpace_iff_ord lSpace_mono algebraMap_mem_lSpace_zero one_mem_lSpace_zero ConstantsAreBase ell_zero_eq_one_of_constantsAreBase adeleBdd mem_adeleBdd diagonalHom adeleSpace diagonal_mem_adeleSpace indexOfSpecialty adeleBddPrincipal indexOfSpecialty_eq omegaSpace omegaSpace_vanishBdd omegaSpace_antitone omegaSpaceEquivIndexDual finrank_omegaSpace_eq_indexOfSpecialty weilDifferentialModule omegaSpace_le_weilDifferentialModule mem_weilDifferentialModule_iff mulAdele_apply adeleSpaceMul adeleSpaceMul_coe weilSmul weilSmul_apply weilSmul_one weilSmul_mul weilSmul_injective weilSmul_mem_omegaSpace_add residuePairing residuePairing_apply_coe residuePairing_injective WeilDifferentialRankOne RiemannGenusReachedAt RiemannGenusReached StichtenothGenusExists RiemannGenusBounded HasCanonicalDivisor canonicalDivisorOf canonicalDivisorOf_apply genus HasLocalResidue HasCanonicalLocalResidueKStar single_mem_adeleBdd adeleSingle adeleSingle_coe HasSeparableResidue kaehlerResidueTermKFam kaehlerResidueTermKFam_apply weilOfKaehlerK weilOfKaehlerK_apply weilOfKaehlerK_vanish_adeleBdd_canonical ResidueTheoremK HasSeparableResidue.trace_ne_zero RiemannIndexFormula WeilDualityAdelic WeilDuality WeilOmegaEllAgrees FunctionFieldRiemannRoch functionFieldRiemannRoch_of_riemann_and_duality weilDuality_of_riemannIndex_of_adelic"
@@ -209,8 +207,6 @@ end
 
 
 section
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 8000
 noncomputable section
 p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.WithZero Module FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.Module IsLocalRing FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsLocalRing Module.IsLocalRing"
 namespace ModularCurve
@@ -845,8 +841,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residu
 section
 section
 
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -883,7 +877,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residu
 section
 section
 set_option autoImplicit false
-set_option maxHeartbeats 3200000
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.ModularCurve.PlaceCompletion₃ Polynomial FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.Polynomial IntermediateField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IntermediateField"
 namespace ModularCurve
 namespace ResidueFieldSection
@@ -1193,7 +1186,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residu
 
 section
 section
-set_option maxHeartbeats 6400000
 p2m_open "Polynomial FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.Polynomial IsLocalRing FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsLocalRing AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 open ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation
 open ModularCurve.ResidueFieldSection
@@ -1323,7 +1315,6 @@ p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-set_option maxHeartbeats 1600000 in
 
 theorem ell_sub_ell_le_degree_sub_degree [IsCurveOver K F] {D₁ D₂ : Divisor K F} (hD : D₁ ≤ D₂)
     [FiniteDimensional K (LSpace D₂)] :
@@ -1758,7 +1749,6 @@ section ParametricRankOne
 variable [IsCurveOver K F] [Nonempty (Place K F)]
   [FiniteDimensional K (LSpace (0 : Divisor K F))]
 
-set_option maxHeartbeats 2400000 in
 
 theorem exists_weilSmul_eq_of_genusReached
     {γ : ℤ} {D₀ : Divisor K F} (h : RiemannGenusReachedAt γ D₀)
@@ -1941,7 +1931,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residu
 section
 section
 
-set_option maxHeartbeats 6400000
 
 p2m_open "Polynomial FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.Polynomial IsLocalRing FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsLocalRing AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 open ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation
@@ -2265,7 +2254,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residu
 
 section
 section
-set_option maxHeartbeats 6400000
 p2m_open "Polynomial FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.Polynomial IsLocalRing FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsLocalRing AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 open ModularCurve.PlaceCompletion₃ ModularCurve.ResidueFieldSection ModularCurve.CanonicalLocalResidue
 namespace AlgebraicCurve
@@ -2362,7 +2350,6 @@ theorem pow_mul_u_mem_lSpace_of_le {j m : ℕ} (hjm : j + P.c ≤ m) (i : Fin P.
   simp only [Finsupp.smul_apply, nsmul_eq_mul]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hjm) hBv
 
-set_option maxHeartbeats 1600000 in
 
 theorem ell_nsmul_poleDivisor_ge [IsCurveOver K F]
     [FiniteDimensional K (LSpace (0 : Divisor K F))] {m : ℕ} (hm : P.c ≤ m) :
@@ -2428,7 +2415,6 @@ theorem PoleDivisorPackage.ell_nsmul_sub_pos [IsCurveOver K F]
 
 open FermatProofs.S_AlgebraicCurve_Divisor_degree_eq_sum_support.AlgebraicCurve (Divisor.degree_nonneg_of_nonneg)
 open FermatProofs.S_AlgebraicCurve_adeleSpace_eq_of_genusReached.AlgebraicCurve (lSpaceShiftEquiv)
-set_option maxHeartbeats 1600000 in
 
 theorem PoleDivisorPackage.degree_sub_ell_le [IsCurveOver K F] [Nonempty (Place K F)]
     [FiniteDimensional K (LSpace (0 : Divisor K F))]
@@ -3167,8 +3153,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residu
 
 section
 section
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 3200000
 noncomputable section
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve"
 namespace ModularCurve
@@ -3200,8 +3184,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residu
 section
 section
 
-set_option synthInstance.maxHeartbeats 1600000
-set_option maxHeartbeats 3200000
 
 
 noncomputable section

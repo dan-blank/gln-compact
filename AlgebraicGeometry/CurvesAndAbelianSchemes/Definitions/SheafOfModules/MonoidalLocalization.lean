@@ -3,7 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.Mono
 
 section SheafOfModulesMonoidalLemmas
 
-set_option backward.isDefEq.respectTransparency false
 
 universe u v' u'
 

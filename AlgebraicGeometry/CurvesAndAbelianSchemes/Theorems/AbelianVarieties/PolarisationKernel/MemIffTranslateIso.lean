@@ -9,7 +9,6 @@ namespace KerPts
 
 open GoodReductionJacobian AlgebraicGeometry.Polarisation
 
-set_option maxHeartbeats 3200000 in
 theorem main
     (k : Type) [Field k] [IsAlgClosed k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
     (L : RelativeGroupLaw k f) (𝓛 : A.Modules) (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :

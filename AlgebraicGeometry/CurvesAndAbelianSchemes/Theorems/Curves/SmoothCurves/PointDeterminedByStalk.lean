@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Curv
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 namespace FermatProofs.S_AlgebraicCurve_eq_of_range_stalk_eq
 
-set_option maxHeartbeats 1600000
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicCurve
 

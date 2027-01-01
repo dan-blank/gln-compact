@@ -2,7 +2,6 @@ import GaussianModel.ArthurParameters.BaseChange.HilbertUnitaryRepresentations
 import GaussianModel.ArthurParameters.Spectrum.HeckeDoubleCosetSum
 import GaussianModel.ArthurParameters.Spectrum.Induction.Levi
 
-set_option backward.isDefEq.respectTransparency false
 noncomputable section
 namespace ArthurParameters.Change
 open NumberField Matrix MeasureTheory Filter Topology Chevalley

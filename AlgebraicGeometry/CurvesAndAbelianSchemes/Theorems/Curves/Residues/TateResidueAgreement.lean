@@ -10,8 +10,6 @@ section
 attribute [-ext] IsDedekindDomain.HeightOneSpectrum.adicCompletion.ext
 namespace FermatProofs.S_AlgebraicCurve_tateAgreement
 
-set_option synthInstance.maxHeartbeats 6400000
-set_option maxHeartbeats 12800000
 
 namespace IsLocalRing p2m_export "IsLocalRing" "ResidueField maximalIdeal residue_eq_zero_iff maximalIdeal.isMaximal residue_surjective of_injective residue" end IsLocalRing
 namespace AlgebraicCurve
@@ -265,7 +263,6 @@ end WithZero
 
 section
 
-set_option maxHeartbeats 6400000
 
 p2m_open "LinearMap FermatProofs.S_AlgebraicCurve_tateAgreement.LinearMap Submodule FermatProofs.S_AlgebraicCurve_tateAgreement.Submodule"
 
@@ -425,8 +422,6 @@ theorem isClosed_setOf_valued_le (γ : ℤᵐ⁰) :
   simp only [Set.mem_ofPred_eq]
   rw [Valuation.restrict_le_iff, hz]
 
-set_option maxHeartbeats 6400000 in
-set_option synthInstance.maxHeartbeats 1600000 in
 
 scoped instance instIsAdicCompleteCompletionIdealAdicCompletionIntegers :
     IsAdicComplete (v.completionIdeal K) (v.adicCompletionIntegers K) where
@@ -541,8 +536,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion"
 section
 section
 
-set_option synthInstance.maxHeartbeats 3200000
-set_option maxHeartbeats 6400000
 
 noncomputable section
 
@@ -588,8 +581,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -633,8 +624,6 @@ section
 section
 
 set_option linter.unusedSectionVars false
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 8000
 
 noncomputable section
 
@@ -701,7 +690,6 @@ section
 section
 
 set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.FiberLocalizedPolarApprox AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place IsDedekindDomain FermatProofs.S_AlgebraicCurve_tateAgreement.IsDedekindDomain"
 
@@ -791,8 +779,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place LinearMap FermatProofs.S_AlgebraicCurve_tateAgreement.LinearMap Submodule FermatProofs.S_AlgebraicCurve_tateAgreement.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
@@ -825,8 +811,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place LinearMap FermatProofs.S_AlgebraicCurve_tateAgreement.LinearMap Submodule FermatProofs.S_AlgebraicCurve_tateAgreement.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
@@ -856,8 +840,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1600000
 
 p2m_open_scoped "WithZero FermatProofs.S_AlgebraicCurve_tateAgreement.WithZero Multiplicative FermatProofs.S_AlgebraicCurve_tateAgreement.Multiplicative Topology"
 p2m_open "Filter FermatProofs.S_AlgebraicCurve_tateAgreement.Filter"
@@ -897,8 +879,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 noncomputable section
 
@@ -1119,8 +1099,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place LinearMap FermatProofs.S_AlgebraicCurve_tateAgreement.LinearMap Submodule FermatProofs.S_AlgebraicCurve_tateAgreement.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletionComparison"
@@ -1150,8 +1128,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place LinearMap FermatProofs.S_AlgebraicCurve_tateAgreement.LinearMap Submodule FermatProofs.S_AlgebraicCurve_tateAgreement.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
@@ -1180,8 +1156,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place LinearMap FermatProofs.S_AlgebraicCurve_tateAgreement.LinearMap Submodule FermatProofs.S_AlgebraicCurve_tateAgreement.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
@@ -1210,8 +1184,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place LinearMap FermatProofs.S_AlgebraicCurve_tateAgreement.LinearMap Submodule FermatProofs.S_AlgebraicCurve_tateAgreement.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
@@ -1358,8 +1330,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place LinearMap FermatProofs.S_AlgebraicCurve_tateAgreement.LinearMap Submodule FermatProofs.S_AlgebraicCurve_tateAgreement.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
@@ -1390,8 +1360,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place LinearMap FermatProofs.S_AlgebraicCurve_tateAgreement.LinearMap Submodule FermatProofs.S_AlgebraicCurve_tateAgreement.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue"
@@ -1421,8 +1389,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place LinearMap FermatProofs.S_AlgebraicCurve_tateAgreement.LinearMap Submodule FermatProofs.S_AlgebraicCurve_tateAgreement.Submodule"
 p2m_open "ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.TateResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletionComparison"
@@ -2157,8 +2123,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 3200000
 
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve AlgebraicCurve.Place FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve.Place FunctionField KaehlerDifferential FermatProofs.S_AlgebraicCurve_tateAgreement.KaehlerDifferential"
 open ModularCurve.FiberLocalizedPolarApprox
@@ -2499,7 +2463,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option maxHeartbeats 6400000
 
 p2m_open "Polynomial FermatProofs.S_AlgebraicCurve_tateAgreement.Polynomial IsLocalRing FermatProofs.S_AlgebraicCurve_tateAgreement.IsLocalRing AlgebraicCurve FermatProofs.S_AlgebraicCurve_tateAgreement.AlgebraicCurve KaehlerDifferential FermatProofs.S_AlgebraicCurve_tateAgreement.KaehlerDifferential"
 p2m_open "ModularCurve.PlaceCompletion₃ FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.PlaceCompletion₃ ModularCurve.CanonicalLocalResidue FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.CanonicalLocalResidue ModularCurve.ResidueFieldSection FermatProofs.S_AlgebraicCurve_tateAgreement.ModularCurve.ResidueFieldSection"
@@ -2712,8 +2675,6 @@ p2m_open "ModularCurve"
 
 attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial
 
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1600000
 section Generic
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
@@ -2846,8 +2807,6 @@ p2m_open "ModularCurve"
 
 attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial
 
-set_option maxHeartbeats 3200000
-set_option synthInstance.maxHeartbeats 1600000
 section Generic
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]

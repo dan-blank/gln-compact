@@ -3,7 +3,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.MarkedLineExtensions.Lin
 namespace AbsoluteGrothendieck.LocalLinesDensityOne.LineInertia
 open Polynomial AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.CurveSurfaceGroup
 noncomputable section
-set_option synthInstance.maxHeartbeats 200000
 
 theorem inertia_generated_at_finite_point : Pui_Cut := by
   intro K _ _ Ω _ _ _ _ _ O a ν ζ hO hν hζ hνr γ

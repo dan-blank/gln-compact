@@ -263,9 +263,7 @@ section Ring
 
 variable {D : Type} [CommRing D] [IsDomain D]
 
-set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 800000 in
-set_option synthInstance.maxHeartbeats 200000 in
 theorem ax_lemma_domain_fraction (v : AbsoluteValue D ℝ)
     (hv : ∀ a b, v (a + b) ≤ max (v a) (v b)) {p : ℕ} (hp : p.Prime)
     (hpv : v (p : D) = (p : ℝ)⁻¹)

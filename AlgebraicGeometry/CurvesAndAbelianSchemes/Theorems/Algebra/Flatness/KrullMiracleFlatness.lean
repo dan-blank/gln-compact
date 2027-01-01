@@ -5,7 +5,6 @@ namespace FermatProofs.S_Module_flat_of_isLocalHom_of_finite_of_isZero_tor_one_r
 
 
 universe u v
-set_option maxHeartbeats 3200000
 
 open CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory TensorProduct
 
@@ -662,7 +661,6 @@ theorem Module.flat_of_isLocalHom_of_finite_of_isZero_tor_one_residueField
 end
 namespace FermatProofs.S_RingTheory_Sequence_IsWeaklyRegular_isZero_tor_one_quotient_ofList
 
-set_option maxHeartbeats 3200000
 
 universe u
 

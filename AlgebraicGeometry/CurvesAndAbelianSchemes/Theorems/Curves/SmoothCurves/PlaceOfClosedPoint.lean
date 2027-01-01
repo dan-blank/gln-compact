@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.Curv
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.SmoothRelativeDimension.ClosedPointStalkDiscreteValuation
 namespace FermatProofs.S_AlgebraicCurve_exists_place_range_stalk_eq
 
-set_option maxHeartbeats 1600000
 
 p2m_open "CategoryTheory AlgebraicGeometry AlgebraicCurve FermatProofs.S_AlgebraicCurve_exists_place_range_stalk_eq.AlgebraicCurve"
 

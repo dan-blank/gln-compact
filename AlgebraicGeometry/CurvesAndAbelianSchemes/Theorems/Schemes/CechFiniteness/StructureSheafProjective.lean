@@ -8,8 +8,6 @@ import Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion
 import Mathlib.RingTheory.Noetherian.Basic
 namespace FermatProofs.CechFiniteOfShortExact
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 universe u
 
@@ -268,8 +266,6 @@ theorem ProjSpaceCech.GradedModule.Presentation.finite_H_of_shortExact {R : Type
 end
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_finite_cohomology_FD
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 universe u
 
@@ -297,8 +293,6 @@ theorem ProjSpaceCech.GradedModule.finite_cohomology_FD (R : Type u) [CommRing R
 end
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_finite_cohomology_pi_FD
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 universe u
 
@@ -327,8 +321,6 @@ theorem ProjSpaceCech.GradedModule.finite_cohomology_pi_FD (R : Type u) [CommRin
 end
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_finite_cohomology_of_isFG
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 universe u
 
@@ -386,8 +378,6 @@ theorem ProjSpaceCech.GradedModule.finite_cohomology_of_isFG {R : Type u} [CommR
 end
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_cechFinite_unit_of_isClosedImmersion_proj
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 noncomputable section
 

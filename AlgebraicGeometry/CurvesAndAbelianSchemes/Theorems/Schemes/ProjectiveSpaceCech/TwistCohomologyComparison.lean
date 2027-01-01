@@ -3,8 +3,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ProjectiveSpace.CechGradedModule
 namespace FermatProofs.S_ProjSpaceCech_Twist_d_sq
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 universe u
 
@@ -118,8 +116,6 @@ theorem ProjSpaceCech.Twist.d_sq (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) (
 end
 namespace FermatProofs.S_ProjSpaceCech_GradedModule_nonempty_HEquiv_FD
 
-set_option maxHeartbeats 6400000
-set_option synthInstance.maxHeartbeats 1600000
 
 universe u
 

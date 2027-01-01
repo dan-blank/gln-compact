@@ -65,12 +65,7 @@ def TateLiftAddHom (X : ModelInDiscsAtInfinity M τ S.C) (T : PicardTorsionBasis
 theorem tateLiftAddHom_at_level (X : ModelInDiscsAtInfinity M τ S.C) (T : PicardTorsionBasis l Ω F) (V : Submodule ℚ_[l] (Fin T.w → ℚ_[l])) (hV : ∀ v ∈ V, T.b v ∈ M.SameDiscClasses)
     (v : V) (n : ℕ) : S.at (TateLiftAddHom X T V hV v) n = X.io ⟨T.b (((l : ℚ_[l]) ^ n)⁻¹ • v.1), hV _ (V.smul_mem _ v.2)⟩ := rfl
 
-set_option synthInstance.maxSize 512 in
 set_option maxHeartbeats 1600000 in
-set_option synthInstance.maxHeartbeats 400000 in
-set_option backward.isDefEq.respectTransparency false in
-set_option backward.isDefEq.respectTransparency.types false in
-set_option backward.defeqAttrib.useBackward true in
 theorem tateLiftAddHom_smul (X : ModelInDiscsAtInfinity M τ S.C) (T : PicardTorsionBasis l Ω F) (V : Submodule ℚ_[l] (Fin T.w → ℚ_[l])) (hV : ∀ v ∈ V, T.b v ∈ M.SameDiscClasses)
     (c : ℚ_[l]) (v : V) : TateLiftAddHom X T V hV (c • v) = c • TateLiftAddHom X T V hV v := by
   set z := TateLiftAddHom X T V hV with hzdef
