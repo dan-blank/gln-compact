@@ -284,7 +284,7 @@ impl Work<'_> {
         let new = self.all.iter().filter(|x| !gone.contains(x.0)).filter_map(|(m, f)| Some((m.as_str(), texts.get(f)?.as_str())));
         let before = self.loads(old)?;
         let found = loadorder::changed(before, &before.with(new, gone));
-        fs::write(format!("{}/order.tsv", self.tree.state), found.iter().map(|(m, why)| format!("{}\t{why}\n", self.all[m])).collect::<String>())?;
+        auto_general::store::text(format!("{}/order.tsv", self.tree.state), found.iter().map(|(m, why)| format!("{}\t{why}\n", self.all[m])).collect::<String>())?;
         say(match found.iter().next() {
             None => "every file loads the others in the order of before".into(),
             Some((m, why)) => format!("{} files load the others in another order (order.tsv), for example {}: {why}", found.len(), self.all[m]),
@@ -372,7 +372,7 @@ impl Work<'_> {
     /// Writes them to STATE/hollow.tsv. None may be there without a reason.
     fn left(&self, texts: &BTreeMap<String, String>, gone: &HashSet<String>, old: impl Fn(&str) -> Res<String>) -> Res {
         let found = self.standing(texts, gone, old)?;
-        fs::write(format!("{}/hollow.tsv", self.tree.state), found.iter().map(|(f, why)| format!("{f}\t{why}\n")).collect::<String>())?;
+        auto_general::store::text(format!("{}/hollow.tsv", self.tree.state), found.iter().map(|(f, why)| format!("{f}\t{why}\n")).collect::<String>())?;
         let bad: Vec<&String> = found.iter().filter(|x| x.1.starts_with("LEFT")).map(|x| x.0).collect();
         say(format!("{} files that declared nothing before go too; {} files declare nothing and stay for a reason (hollow.tsv)", self.plan.files.needless.len(), found.len() - bad.len()));
         if !bad.is_empty() {
@@ -454,20 +454,17 @@ impl Work<'_> {
                 return Err(format!("nothing is written: {} names left their commands though what they mean stays:\n{}", bad.len(), bad.join("\n")).into());
             }
         }
+        let mut new = vec![];
         for (m, file) in &self.all {
             if gone.contains(m) {
-                let _ = fs::remove_file(self.tree.full(file));
                 texts.remove(file);
+                if fs::exists(self.tree.full(file))? { new.push(Ok((self.tree.full(file), None))) }
             } else if !texts.contains_key(file) {
                 texts.insert(file.clone(), self.before(file)?); // it may be changed or gone from the round before
             }
         }
-        for (file, new) in texts {
-            if self.tree.read(&file).ok().as_ref() != Some(&new) {
-                fs::write(self.tree.full(&file), new)?;
-            }
-        }
-        Ok(())
+        let changed = texts.into_iter().filter(|(f, t)| self.tree.read(f).ok().as_ref() != Some(t));
+        store::all(new.into_iter().chain(changed.map(|(f, t)| Ok((self.tree.full(&f), Some(t.into_bytes()))))))
     }
 
     /// With everything they import, in a file for the builder.
@@ -479,7 +476,7 @@ impl Work<'_> {
             todo.extend(imports[m].iter().filter(|i| seen.insert(i)));
         }
         let path = format!("{}/compile.txt", self.tree.state);
-        fs::write(&path, seen.iter().map(|m| format!("{}\n", modules[*m])).collect::<String>())?;
+        auto_general::store::rough(&path, seen.iter().map(|m| format!("{}\n", modules[*m])).collect::<String>())?;
         Ok((path, seen.len()))
     }
 
@@ -495,7 +492,7 @@ impl Work<'_> {
         // the builder ends with this program, and its compiles with it: a killed run leaves nothing that still writes
         let mut c = Command::new("setpriv");
         c.args(["--pdeathsig", "KILL", "python3", "-I", &d.builder, src, to, list, &jobs.to_string()]);
-        c.env("LINT", "1").env("ILEAN", "1").env_remove("OLD");
+        c.env("LINT", "1").env("ILEAN", "1").env_remove("OLD").env_remove("EARLY").env_remove("WATCHED");
         if !old.is_empty() {
             c.env("OLD", old).env("STOP", "1"); // STOP: nothing above a file that fails
         }
@@ -522,15 +519,9 @@ impl Work<'_> {
             let out = child.wait_with_output()?;
             Ok((lines.join().map_err(|_| "the reader broke off")?.trim().to_string(), out))
         })?;
-        if !out.status.success() {
-            return Err(format!("{} broke off: {}", d.builder, tail(&String::from_utf8_lossy(&out.stderr))).into());
-        }
-        let table = fs::read_to_string(&times).unwrap_or_default();
-        let rows = table.get(done..).ok_or("times.tsv became shorter")?.lines().map(|l| {
-            let mut w = l.split('\t');
-            Ok((w.next().unwrap_or("").to_string(), Compiled::parse(w.next().unwrap_or(""))?))
-        });
-        Ok((rows.collect::<Res<_>>()?, said))
+        let rows = rows_since(&times, done)?.0;
+        ended(out.status, &said, &rows).map_err(|e| format!("{} broke off: {e}: {}", d.builder, tail(&String::from_utf8_lossy(&out.stderr))))?;
+        Ok((rows, said))
     }
 
     fn begin(&self, list: &str, old: &str, key: (u64, bool)) -> Res<Pass> {
@@ -538,7 +529,7 @@ impl Work<'_> {
         let done = fs::metadata(format!("{}/times.tsv", d.out)).map_or(0, |m| m.len() as usize);
         let mut c = Command::new("setpriv");
         c.args(["--pdeathsig", "KILL", "python3", "-I", &d.builder, &src, &d.out, list, &d.jobs.to_string()]);
-        c.env("LINT", "1").env("ILEAN", "1").env("LIVE", "1").env("ASIDE", self.aside.join("\n")).env_remove("OLD").env_remove("EARLY");
+        c.env("LINT", "1").env("ILEAN", "1").env("LIVE", "1").env("ASIDE", self.aside.join("\n")).env_remove("OLD").env_remove("EARLY").env_remove("WATCHED"); // it hears of failures itself
         if !old.is_empty() {
             c.env("OLD", old).env("STOP", "1");
         }
@@ -606,13 +597,14 @@ impl Work<'_> {
                 Err(_) => {
                     let mut p = self.pass.take().ok_or("no pass")?;
                     let said = p.reader.take().and_then(|r| r.join().ok()).ok_or("the reader broke off")?;
-                    if !p.child.wait()?.success() {
-                        return Err(format!("{} broke off: {}", self.direct.builder, tail(&fs::read_to_string(format!("{}/builder.err", self.tree.state))?)).into());
+                    let (status, rows) = (p.child.wait()?, rows_since(&format!("{}/times.tsv", self.direct.out), p.done)?.0);
+                    if let Err(e) = ended(status, &said, &rows) {
+                        return Err(format!("{} broke off: {e}: {}", self.direct.builder, tail(&fs::read_to_string(format!("{}/builder.err", self.tree.state))?)).into());
                     }
                     if !same {
                         return Ok(Heard::Again);
                     }
-                    return Ok(Heard::Ended(rows_since(&format!("{}/times.tsv", self.direct.out), p.done)?.0, said.trim().to_string()));
+                    return Ok(Heard::Ended(rows, said.trim().to_string()));
                 }
             }
         }
@@ -663,7 +655,7 @@ impl Work<'_> {
             out += &format!("{file}\t{}\t{column}\t{old}\t{}\t{outcome}\t{why}\n", above.matches('\n').count() + 1, new.split_whitespace().collect::<Vec<_>>().join(" "));
         }
         fs::create_dir_all(format!("{}/record", self.tree.state))?;
-        Ok(fs::write(format!("{}/record/{}.tsv", self.tree.state, run.kind), out)?)
+        auto_general::store::text(format!("{}/record/{}.tsv", self.tree.state, run.kind), out)
     }
 }
 
@@ -696,6 +688,18 @@ fn rows_since(times: &str, done: usize) -> Res<(BTreeMap<String, Compiled>, f64)
         cpu += w.get(3).and_then(|x| x.parse::<f64>().ok()).unwrap_or(0.);
     }
     Ok((rows, cpu))
+}
+
+/// Did the builder come to its end? Every call of it is asked here. Its code is 0 (every file is `ok`) or 1 (it looked at every file, but not every one is), any other number means it
+/// broke off. A 1 can also come from Python, from `setpriv` or from what stands in front of the builder, and a 0 from a DRY run, so its last line must be there, too.
+fn ended(status: std::process::ExitStatus, said: &str, rows: &BTreeMap<String, Compiled>) -> Res {
+    let last = said.lines().any(|l| l.contains("; compiled now ") && !l.contains("STOPPED EARLY"));
+    match status.code() {
+        Some(0 | 1) if !last => Err(format!("it ended with {status}, but without its last line").into()),
+        Some(0) if rows.values().any(|r| matches!(r, Compiled::Error | Compiled::Needs)) => Err("it says that all is well, but its table has a failed file".into()),
+        Some(0 | 1) => Ok(()),
+        _ => Err(format!("{status}").into()),
+    }
 }
 
 /// `PATH/FILE.lean:LINE:COLUMN: error(...): TEXT`, with the lines after it.
@@ -1030,7 +1034,7 @@ pub fn plan(tree: &Tree, order: &Order) -> Res {
     let other = |e: &Edit| files(e).skip(1).chain(merges.get(&e.label()).into_iter().flat_map(|m| m.users.iter().map(|u| &u.0))).map(String::as_str).collect::<BTreeSet<_>>().into_iter().collect::<Vec<_>>().join(" ");
     let mut out: String = edits.iter().map(|e| format!("{}\t{}\t{}\t{}\t{}\t{}\t\t{}\n", e.id, e.file, e.start, e.end, e.lines, e.also.len(), other(e))).collect();
     held.iter().for_each(|h| out += &format!("{}\t{}\t{}\t\t\t\t{}\t\n", h.name, h.file, h.start, h.why));
-    fs::write(format!("{}/plan.tsv", tree.state), out)?;
+    auto_general::store::text(format!("{}/plan.tsv", tree.state), out)?;
     let mut why = Left::new();
     held.iter().for_each(|h| *why.entry(h.why.split(" | ").next().unwrap_or("").into()).or_default() += 1);
     println!("{} edits, {} lines, {} other places; left alone: {why:?}", edits.len(), edits.iter().map(|e| e.lines).sum::<usize>(), edits.iter().map(|e| e.also.len()).sum::<usize>());
@@ -1045,7 +1049,7 @@ pub fn plan(tree: &Tree, order: &Order) -> Res {
         work.settle_names(&mut run, &[], order.cure, order.cure, |f| tree.read(f))?;
         let place = |e: &Edit| format!("{}\t{}\t{}\t{}\t{}\t{}\t\t{}\n", e.id, e.file, e.start, e.end, e.lines, e.also.len(), files(e).skip(1).chain(work.plan.merges.get(&e.label()).into_iter().flat_map(|m| m.users.iter().map(|u| &u.0))).map(String::as_str).collect::<BTreeSet<_>>().into_iter().collect::<Vec<_>>().join(" "));
         let held = work.plan.held.iter().map(|h| format!("{}\t{}\t{}\t\t\t\t{}\t\n", h.name, h.file, h.start, h.why));
-        if order.cure { fs::write(format!("{}/plan.tsv", tree.state), run.edits.iter().map(place).chain(held).collect::<String>())? }
+        if order.cure { auto_general::store::text(format!("{}/plan.tsv", tree.state), run.edits.iter().map(place).chain(held).collect::<String>())? }
     }
     let (texts, gone_files, far) = work.first(&mut run, |f| tree.read(f))?;
     work.reordered(&texts, &gone_files, |f| tree.read(f))?;
@@ -1066,10 +1070,10 @@ pub fn plan(tree: &Tree, order: &Order) -> Res {
         }
         let to = format!("{}/after/{file}", tree.state);
         fs::create_dir_all(to.rsplit_once('/').map_or("", |x| x.0))?;
-        fs::write(to, new)?;
+        auto_general::store::text(to, new)?;
     }
     println!("{} names leave `open` commands of other files or their own (opens.tsv); {} files outside the tree open what goes; {light} files change and are not compiled", opens.lines().count(), far.len());
-    fs::write(format!("{}/opens.tsv", tree.state), opens + &far.iter().map(|(f, n)| format!("{f}\t{n}\tnot in the tree\n")).collect::<String>())?;
+    auto_general::store::text(format!("{}/opens.tsv", tree.state), opens + &far.iter().map(|(f, n)| format!("{f}\t{n}\tnot in the tree\n")).collect::<String>())?;
     println!("net: {net} lines of code; {gone} files go whole; {} files of the tree cannot be compiled in it", work.plan.files.light.len());
     if !hollow.is_empty() {
         println!("empty, but imported by a file that is not compiled: {}", hollow.join(" "));
@@ -1124,11 +1128,7 @@ pub fn run(tree: &Tree, order: &Order) -> Res {
             let users = tree.imports()?.into_iter().filter(|(m, q)| touched.contains(&modules[m]) || edited.contains(&modules[m]) || q.iter().any(|i| edited.contains(&modules[i])));
             work.plan.only = users.map(|(m, _)| modules[&m].clone()).filter(|f| !work.plan.files.light.contains(f)).collect();
         }
-        for file in tree.modules().values() {
-            let to = format!("{}/before/{file}", tree.state);
-            fs::create_dir_all(to.rsplit_once('/').map_or("", |x| x.0))?;
-            fs::copy(tree.full(file), to)?;
-        }
+        store::all(tree.modules().values().map(|f| Ok((format!("{}/before/{f}", tree.state), Some(tree.read(f)?.into_bytes())))))?;
         work.all = tree.modules();
         work.old = work.all.iter().map(|(m, f)| Ok((m.clone(), tree.imports_of(f)?))).collect::<Res<_>>()?;
         if order.names && kind == Kind::Dedup {
@@ -1139,6 +1139,7 @@ pub fn run(tree: &Tree, order: &Order) -> Res {
             for x in ["lib", "ilean"] {
                 if !Command::new("cp").args(["-al", &format!("{}/{x}", d.out), &format!("{to}/old/{x}")]).status()?.success() { return Err("the compiled files could not be linked".into()) }
             }
+            store::settle([to.as_str()])?;
             work.plan.cure = order.cure;
             work.settle_names(&mut run, &[], order.cure, order.cure, |f| tree.read(f))?;
         }
@@ -1163,7 +1164,9 @@ pub fn run(tree: &Tree, order: &Order) -> Res {
     work.old = work.all.iter().map(|(m, f)| Ok((m.clone(), listed::imports(&work.before(f)?)))).collect::<Res<_>>()?;
     let record = Record(format!("{}/record.tsv", tree.state));
     let mut rounds = Rounds { project: work, settings: &settings, record: &record, limit: order.limit.max(20), clock: std::env::var("SEARCH_MIN").ok().and_then(|x| x.parse().ok()).unwrap_or(40.) * 60. };
-    if !run.settled {
+    if run.settled {
+        rounds.project.write(&mut run, &[])?; // stopped at the very end: the texts are what the record says, whatever happened to them
+    } else {
         rounds.settle(&mut run)?;
     }
     let (texts, gone) = rounds.project.after(&mut run, &[], |f| rounds.project.before(f))?;
@@ -1175,7 +1178,7 @@ pub fn run(tree: &Tree, order: &Order) -> Res {
     let made = run.active(&[]).len();
     say(format!("GREEN: {made} edits, {} taken back, {} left alone, {} statements say something else though nobody edited them; {} rounds, {} builds", run.edits.len() - made, rounds.project.plan.held.len(), run.noted.len(), run.rounds, run.builds));
     let time = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
-    Ok(fs::rename(&path, format!("{}/done-{time}-{}.json", tree.state, run.kind))?)
+    store::moved(&path, &format!("{}/done-{time}-{}.json", tree.state, run.kind))
 }
 
 /// The piece that goes with a word: the word and the space before it, or behind it when it is the first one between quotes.

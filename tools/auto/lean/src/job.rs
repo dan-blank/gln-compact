@@ -80,6 +80,7 @@ impl Job<'_> {
     fn write(&self, run: &mut Run, without: &[usize]) -> Res {
         let on = run.active(without);
         let mut opened: Option<BTreeSet<String>> = None;
+        let mut texts = vec![];
         for file in run.edits.iter().map(|e| e.file.clone()).collect::<BTreeSet<_>>() {
             let old = self.tree.git(&["show", &format!("{}:{file}", run.base)])?;
             let mine: Vec<usize> = on.iter().copied().filter(|&i| run.edits[i].file == file).collect();
@@ -101,10 +102,10 @@ impl Job<'_> {
                 new = new.trim_end_matches('\n').to_string() + "\n";
             }
             if new != self.tree.read(&file)? {
-                fs::write(self.tree.full(&file), new)?;
+                texts.push(Ok((self.tree.full(&file), Some(new.into_bytes()))));
             }
         }
-        Ok(())
+        store::all(texts)
     }
 
     /// Names in the source of a declaration, also the beginnings of names with dots.
@@ -320,13 +321,15 @@ pub fn run(tree: &Tree, order: &Order) -> Res {
         start(tree, order, &settings, &mut run)?;
     }
     while !run.edits.is_empty() {
-        if !run.settled {
-            let job = Job {
-                tree, kind: Kind::parse(order.kind)?, settings: &settings,
-                face: store::read(&format!("{}/face.json", tree.state))?,
-                costs: store::read(&format!("{}/costs.json", tree.state))?,
-                axioms: run.extra.get("axioms").cloned().unwrap_or_default(),
-            };
+        let job = Job {
+            tree, kind: Kind::parse(order.kind)?, settings: &settings,
+            face: store::read(&format!("{}/face.json", tree.state))?,
+            costs: store::read(&format!("{}/costs.json", tree.state))?,
+            axioms: run.extra.get("axioms").cloned().unwrap_or_default(),
+        };
+        if run.settled {
+            job.write(&mut run, &[])?; // stopped before the commit: the texts are what the record says, whatever happened to them
+        } else {
             Rounds { project: job, settings: &settings, record: &record(tree), limit: order.limit, clock: f64::INFINITY }.settle(&mut run)?;
         }
         commit(tree, &mut run)?;
@@ -349,7 +352,7 @@ pub fn run(tree: &Tree, order: &Order) -> Res {
     row.splice(0..0, [time.to_string(), tree.git(&["rev-parse", "--short", "HEAD"])?.trim().into()]);
     store::add_row(&format!("{}/runs.tsv", tree.state), &["time", "commit", "kind", "folder", "passes", "rounds", "builds", "edits", "taken_back", "kept_dearer", "kept_slower"], &row)?;
     say(format!("done: {made} edits, {} rounds, {} builds", run.rounds, run.builds));
-    Ok(fs::rename(&path, format!("{}/done-{time}-{}.json", tree.state, run.kind))?)
+    store::moved(&path, &format!("{}/done-{time}-{}.json", tree.state, run.kind))
 }
 
 /// Edits made, and "4 (compile 3, dearer 1)".

@@ -255,7 +255,7 @@ impl Tree {
     }
 
     pub fn git(&self, args: &[&str]) -> Res<String> {
-        let out = Command::new("git").arg("-C").arg(&self.config.tree).args(args).output()?;
+        let out = Command::new("git").args(["-c", "core.fsync=all", "-C"]).arg(&self.config.tree).args(args).output()?;
         if !out.status.success() {
             return Err(format!("git {args:?}: {}", String::from_utf8_lossy(&out.stderr)).into());
         }
@@ -364,7 +364,7 @@ impl Tree {
         }
         if !stale.is_empty() {
             let at = |f: &str| format!("{}/{f}", self.state);
-            fs::write(at("facts.in"), stale.iter().map(|x| x.0.as_str()).collect::<Vec<_>>().join("\n"))?;
+            auto_general::store::rough(at("facts.in"), stale.iter().map(|x| x.0.as_str()).collect::<Vec<_>>().join("\n"))?;
             self.ask(FACTS, &[("FACTS_IN", at("facts.in")), ("FACTS_OUT", at("facts.out"))])?;
             let mut new = HashMap::<String, Vec<Fact>>::new();
             for line in fs::read_to_string(at("facts.out"))?.lines() {
@@ -385,7 +385,7 @@ impl Tree {
     fn ask(&self, program: &str, env: &[(&str, String)]) -> Res {
         let file = format!("{}/Run.lean", self.state);
         let modules = self.modules();
-        fs::write(&file, "import Lean\n".repeat(self.config.direct.is_some() as usize) + &modules.keys().map(|m| format!("import {m}\n")).collect::<String>() + program)?;
+        auto_general::store::rough(&file, "import Lean\n".repeat(self.config.direct.is_some() as usize) + &modules.keys().map(|m| format!("import {m}\n")).collect::<String>() + program)?;
         let env = [env, &[("FACTS_ROOTS", self.config.libs.join(","))]].concat();
         let (ok, text) = match &self.config.direct {
             Some(d) => self.sandboxed(d, &file, &env)?,
@@ -405,7 +405,7 @@ impl Tree {
             None => {
                 self.ask(SAME, &[("SAME_OUT", out.clone())])?;
                 let text = now + &fs::read_to_string(&out)?;
-                fs::write(&path, &text)?;
+                auto_general::store::text(&path, text.as_str())?;
                 fs::remove_file(&out)?;
                 text
             }

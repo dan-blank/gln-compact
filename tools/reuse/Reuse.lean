@@ -17,7 +17,8 @@ def Work.notes {V} (e : Env V) : Work V → Notes V
   | .ask n k => (n, e n) :: (k (e n)).notes e
 def fits {V} [DecidableEq V] (e : Env V) (q : Notes V) : Bool := q.all fun x => decide (e x.1 = x.2)
 
-/-- If every noted question has the same answer now, the result is the same now, and so are the notes. -/
+/-- If every noted question has the same answer now, the result is the same now, and so are the notes.
+The notes are a certificate for the answer: S. Jukna, Boolean Function Complexity, 2012, section 14.3, as stated in CSLib (IsCertificate), https://github.com/leanprover/cslib. -/
 theorem fits_same {V} [DecidableEq V] {e0 e : Env V} (p : Work V) (h : fits e (p.notes e0) = true) : p.run e = p.run e0 ∧ p.notes e = p.notes e0 := by
   induction p with
   | done v => exact ⟨rfl, rfl⟩
@@ -76,7 +77,8 @@ def build {V} [DecidableEq V] (find : Nat → Work V → Option (Kept V)) : Env 
     | some k => build find (put e n (some k.result)) r
     | none => let x := build find (put e n (some (p.run e))) r; (x.1, x.2 + 1)
 
-/-- **Reuse gives exactly the full compile**, for every edit and after any number of them, from results of several earlier texts mixed. -/
+/-- **Reuse gives exactly the full compile**, for every edit and after any number of them, from results of several earlier texts mixed.
+A small case of consistency of change propagation: U. Acar, M. Blume, J. Donham, A Consistent Semantics of Self-Adjusting Computation, 2011, Theorems 1 and 2, https://arxiv.org/abs/1106.0478. -/
 theorem build_right {V} [DecidableEq V] (find : Nat → Work V → Option (Kept V)) (h : ∀ n p k, find n p = some k → k.of = p ∧ k.True) (t : Text V) :
     ∀ e, (build find e t).1 = make e t := by
   induction t with

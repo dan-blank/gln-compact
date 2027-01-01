@@ -16,7 +16,7 @@ namespace Memo
 
 @[extern "memo_install"] opaque hook (f : USize) : BaseIO Bool
 @[extern "memo_cpu"] opaque cpu : BaseIO UInt64   -- processor time of this thread, ns
-@[extern "memo_enter"] opaque enter (d : UInt32) : BaseIO UInt32   -- adds d to the depth of searches in this thread, gives the old one
+@[extern "memo_enter"] opaque enter (d : UInt32) : BaseIO UInt32   -- adds d to the depth of searches in this thread, gives the old one. MEMO=2 counts all searches with it; MEMO=1 only those made to compare (`aside`)
 @[extern "memo_tid"] opaque tid : BaseIO UInt32
 
 /-- the classes the running search has asked instances for; none: no search is running in this thread. Gives the old one. -/
@@ -342,16 +342,19 @@ def store (mod : Name) (k : Key) (v : Val) : BaseIO Unit := files.atomically do
 def dropM (mod : Name) : BaseIO File := files.atomically do modifyGet fun m => (m.getD mod {}, m.erase mod)
 def onFile (mod : Name) (g : File → File) : BaseIO Unit := files.atomically do modify fun m => match m[mod]? with | none => m | some f => (m.erase mod).insert mod (g f)
 
+/-- one more hit of this file; how many it had -/
+def hit (mod : Name) : BaseIO Nat := files.atomically do modifyGet fun m => match m[mod]? with | none => (0, m) | some f => (f.hits, (m.erase mod).insert mod { f with hits := f.hits + 1 })
+
 /-- the constants of this file in the question -/
 def ownOf (env : Environment) (k : Key) (near : Near) : Array Name :=
   let f (o : Array Name) (e : Expr) := e.foldConsts o fun n o => if (env.getModuleIdxFor? n).isSome || o.contains n then o else o.push n
   near.holes.foldl f (near.locals.foldl f (k.holes.foldl f (k.locals.foldl f (f #[] k.type))))
 
-/-- does `x` and puts back all it did to the counter of names, the caches and the open places. The caches must go back WITH the counter: they can speak of a name that is given a second time. -/
+/-- does `x` and puts back all it did to the state of the file: the counter of names, the environment, the caches, the open places. The caches must go back WITH the counter: they can speak of a name that is given a second time. -/
 def noTrace (x : MetaM α) : MetaM α := do
-  let g ← getNGen; let s ← get
+  let c ← getThe Core.State; let s ← get
   let r ← x
-  set s; setNGen g
+  set s; set c
   return r
 
 def roomNow : MetaM Nat := return (← readThe Core.Context).maxRecDepth - (← readThe Core.Context).currRecDepth
@@ -544,6 +547,15 @@ def valOf (room : Nat) (c : Closed) (localInsts : LocalInstances) (r : Except Ex
   let some ans := toStore c' r | return none
   return some { stuck, ans, cost, names, room, asked, near, world := wi, env, own := ownOf env c.key near, id := 0 }
 
+/-- does the remembered answer give the one who asks what the search `r` made here gives? Both in the variables of today (`c'`: those of the remembered answer).
+The stored forms must not be compared: they count the locals from the last one, and which locals are counted hangs on the classes the search asked (`nearOf`), so one instance can be written with other numbers, and two with the same. -/
+def agree (c' : Closed) (o : Val) (r : Except Exception (Option AbstractMVarsResult)) : Bool := match r with
+  | .error e => o.stuck && isStuck e
+  | .ok none => !o.stuck && o.ans.isNone
+  | .ok (some b) => !o.stuck && match o.ans.map (ofStore c') with
+    | some a => a.expr == b.expr && kinds a.expr == kinds b.expr && a.paramNames.size == b.paramNames.size && a.mvars.size == b.mvars.size
+    | none => false
+
 def ofExcept' (r : Except Exception α) : MetaM α := match r with | .ok a => pure a | .error e => throw e
 
 /-- MEMO=2: every search is made; the line says what the memory would have answered and why Lean's own did not -/
@@ -574,9 +586,8 @@ def counted (localInsts : LocalInstances) (type keyType : Expr) (search : Search
   let mut res := match r with | .ok (some _) => "+" | .ok none => "-" | .error e => if isStuck e then "s" else "x"
   if let some c := c? then
     match old?, ← valOf room c localInsts r asked (e - h0) ((← getNGen).idx - g0) wi env with
-    | some (o, _), some v =>
-      let eq := o.stuck == v.stuck && match o.ans, v.ans with | none, none => true | some a, some b => a.expr == b.expr && a.paramNames.size == b.paramNames.size && a.mvars.size == b.mvars.size | _, _ => false
-      unless eq do res := res ++ "D"; IO.eprintln s!"memo: DIFFERENT {type}\n was {o.ans.map (·.expr)}\n now {v.ans.map (·.expr)}"
+    | some (o, c'), some v =>
+      unless agree c' o r do res := res ++ "D"; IO.eprintln s!"memo: DIFFERENT {type}\n was {o.ans.map (·.expr)}\n now {v.ans.map (·.expr)}"
       unless o.asked.contains every || v.asked.contains every || o.asked.all v.asked.contains && v.asked.all o.asked.contains do res := res ++ "A"
       if v.asked.contains every then res := res ++ "e"
       if v.cost != o.cost then res := res ++ "h"
@@ -604,24 +615,32 @@ where
     h.putStr s!"{(← getEnv).mainModule}\t{pos}\t{← tid}\t{flags}\t{outer}\t{(t2 - t1) / 1000}\t{(t1 - t0) / 1000}\t{q}\t{ownh}\t{insth}\t{kh}\t{wi}\t{cfg}\t{depth}\t{mv}\t{if old?.isSome then "R" else "N"}\t{res}\t{cls}\t{(← read).zetaDeltaSet.isEmpty}\t{(← read).customCanUnfoldPredicate?.isSome}\t{cands}\t{more}\n"
 
 initialize watchN : IO.Ref Nat ← IO.mkRef 0   -- MEMO_WATCH=N: every N-th remembered answer is searched again; 0: none
-initialize hits : IO.Ref Nat ← IO.mkRef 0   -- of all files: chooses the N-th, so small files are watched too; what is reported is counted per file
+
+/-- is this hit searched again? The file alone decides, never what runs beside it: its own count of hits, begun at a number made of its name, so that of the files with few hits some are watched too -/
+def chosen (n : Nat) (mod : Name) (hits : Nat) : Bool := (mod.hash.toNat + hits) % n == 0
+
+/-- a search only to compare. It leaves nothing behind: not in the state (`noTrace`), not in what an outer search has asked, and not in the memory (`remembered` looks at the depth and neither counts nor stores):
+what it finds on its way it finds with warmer caches and fewer fresh names, and a later hit would charge those. -/
+def aside (x : MetaM α) : MetaM α := do
+  let a ← swapAsked none; discard (enter 1)
+  try noTrace x finally discard (enter (0 - 1)); discard (swapAsked a)
 
 /-- true: the answer `o` is what a search gives here, asking for no other class; a search that is stopped says nothing -/
-def watch (c : Closed) (localInsts : LocalInstances) (type : Expr) (o : Val) (wi : Nat) (env : Environment) (search : Search) : MetaM (Option (Except Exception (Option AbstractMVarsResult))) := do
+def watch (c c' : Closed) (localInsts : LocalInstances) (type : Expr) (o : Val) (wi : Nat) (env : Environment) (search : Search) : MetaM (Option (Except Exception (Option AbstractMVarsResult))) := do
   let n ← watchN.get
-  if n == 0 then return none
-  let k ← hits.modifyGet fun k => (k + 1, k + 1)
-  onFile env.mainModule fun f => { f with hits := f.hits + 1 }
-  unless k % n == 0 do return none
+  if n == 0 || (← enter 0) != 0 then return none
+  let k ← hit env.mainModule
+  unless chosen n env.mainModule k do return none
   let t0 ← cpu
-  let ((r, asked), room) ← noTrace (shallow search)
+  let ((r, asked), room) ← aside (shallow search)
   let t1 ← cpu
   let some v ← valOf room c localInsts r asked 0 0 wi env | return none
-  let same := o.stuck == v.stuck && (match o.ans, v.ans with | none, none => true | some a, some b => a.expr == b.expr && kinds a.expr == kinds b.expr && a.paramNames.size == b.paramNames.size && a.mvars.size == b.mvars.size | _, _ => false)
+  let same := agree c' o r
   let less := !(o.asked.contains every || v.asked.contains every) && !v.asked.all o.asked.contains
   onFile env.mainModule fun f => let (a, b, t) := f.watched; { f with watched := (a + 1, if same && !less then b else b + 1, t + (t1 - t0)) }
   if same && !less then return none
   IO.eprintln s!"memo: WATCH {if same then "NOTES" else "ANSWER"} DIFFERENT in {env.mainModule}: {type}\n was {o.ans.map (·.expr)} asked {o.asked}\n now {v.ans.map (·.expr)} asked {v.asked}"
+  addAsked asked
   return some r
 
 /-- MEMO=1 -/
@@ -634,7 +653,7 @@ def remembered (localInsts : LocalInstances) (keyType : Expr) (search : Search) 
   let (wi, vs) ← look mod (world env (← getOptions)) c.key
   if let some (o, c') ← find c localInsts vs wi env then
     addAsked o.asked
-    let w ← watch c localInsts keyType o wi env search
+    let w ← watch c c' localInsts keyType o wi env search
     IO.setNumHeartbeats (hb + o.cost)
     let g ← getNGen; setNGen { g with idx := g.idx + o.names }
     if let some r := w then return ← ofExcept' r
@@ -645,7 +664,7 @@ def remembered (localInsts : LocalInstances) (keyType : Expr) (search : Search) 
   let g := (← getNGen).idx
   let ((r, asked), room) ← shallow search
   let e ← IO.getNumHeartbeats
-  if let some v ← valOf room c localInsts r asked (e - hb) ((← getNGen).idx - g) wi env then store mod c.key v
+  if (← enter 0) == 0 then if let some v ← valOf room c localInsts r asked (e - hb) ((← getNGen).idx - g) wi env then store mod c.key v
   IO.setNumHeartbeats e
   ofExcept' r
 

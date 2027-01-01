@@ -64,7 +64,7 @@ pub fn read(path: &str) -> Res<Vec<Entry>> {
 fn write(path: &str, all: &mut [Entry]) -> Res {
     all.sort_by(|a, b| a.key().cmp(&b.key()));
     let rows: String = all.iter().map(|e| format!("{}\t{}\t{}\t{}\t{}\t{}\t{}\n", e.kind, e.file, e.name, e.named.join(" "), e.files, e.lines, e.run)).collect();
-    Ok(fs::write(path, format!("{HEAD}\n{rows}"))?)
+    auto_general::store::text(path, format!("{HEAD}\n{rows}"))
 }
 
 /// What the deletions among these could free: declarations of the list whose name stands in the text of one that goes, and so on. Too many
@@ -291,7 +291,7 @@ pub fn rides(tree: &mut Tree, kind: &str) -> Res {
             n += 1;
         }
     }
-    fs::write(format!("{}/{kind}.rides.tsv", tree.state), table)?;
+    auto_general::store::text(format!("{}/{kind}.rides.tsv", tree.state), table)?;
     say(format!("{n} waiting changes ride along, in {} files; {} stay ({kind}.rides.tsv says how many files each lacks)", also.len(), all.len() - n));
     if let Some(d) = tree.config.direct.as_mut() {
         d.also = also;
@@ -450,7 +450,7 @@ pub fn command(wait: bool, state: &str, path: &str, list: &str, last: &str) -> R
             for g in groups(&wants, |i| if matches!(kind, "assume" | "weaken") { 0 } else { c.all[i].edit.lines }) {
                 n += 1;
                 let of = || g.of.iter().map(|&k| &t.all[wants[k].entry]);
-                fs::write(format!("{last}/{n}.txt"), of().map(|e| format!("{}\t{}\n", e.file, e.name)).collect::<String>())?;
+                auto_general::store::text(format!("{last}/{n}.txt"), of().map(|e| format!("{}\t{}\n", e.file, e.name)).collect::<String>())?;
                 let r = rate(g.lines, g.needs.len());
                 let first = of().next().map_or("", |e| &e.name);
                 println!("{n}\t{kind}\t{}\t{}\t{}\t{r:.1}\t{}\t{first}", g.of.len(), g.lines, g.needs.len(), if r >= WORTH { "yes" } else { "no" });

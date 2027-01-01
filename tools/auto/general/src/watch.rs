@@ -12,6 +12,8 @@ pub const LINES_PER_HOUR: f64 = 1000.;
 pub const EDIT: usize = 10;
 /// So long on one file, or without anything coming of it, is trouble; then again at 2, 4, 8, ... times as long.
 pub const LONG: u64 = 15 * 60;
+/// From so many files on a run should have `auto trip` beside it.
+const MANY: usize = 1000;
 /// Less free space than this (in KB) is trouble.
 const DISK: u64 = 15_000_000;
 
@@ -74,10 +76,7 @@ pub struct Register(pub String);
 
 impl Register {
     pub fn add(&self, row: &[String]) -> Res {
-        let head = if fs::exists(&self.0)? { "" } else { "at\ttext\tfile\thow\tout\tguessed_s\ttogether\tcpu_s_together\tclock_s_together\tanswer\tfrom\tedits\n" };
-        use std::io::Write;
-        let mut f = fs::OpenOptions::new().create(true).append(true).open(&self.0)?;
-        Ok(f.write_all(format!("{head}{}\t{}\n", time(), row.join("\t")).as_bytes())?)
+        store::add(&self.0, store::lines(&self.0)?, "at\ttext\tfile\thow\tout\tguessed_s\ttogether\tcpu_s_together\tclock_s_together\tanswer\tfrom\tedits", &format!("{}\t{}", time(), row.join("\t")))
     }
 
     /// The last answer for this text.
@@ -119,7 +118,7 @@ fn time() -> u64 {
 fn change(f: impl FnOnce(&mut Now)) {
     if let Ok(mut now) = NOW.lock() && let Some((path, n)) = now.as_mut() {
         f(n);
-        let _ = store::write(path, n);
+        let _ = serde_json::to_vec(n).map(|t| store::rough(path, t)); // for people, and often
     }
 }
 
@@ -338,7 +337,13 @@ impl Looked {
         if let Some((b, x)) = self.build.as_ref().and_then(|b| Some((b, b.resting()?))) {
             say(format!("heads|{}|{}|{}", b.since, b.heads.len(), b.end.is_some()), format!("{}{x}", if b.end.is_some() { "NOT GREEN: " } else { "" }));
         }
+        // a builder somebody called by himself: a failure of its last seconds, or one it stopped for, was never seen while it ran
+        let alone = self.now.is_none();
         if self.over {
+            if let Some(b) = self.build.as_ref().filter(|b| alone && (!b.failing.is_empty() || b.end.as_deref() != Some("done"))) {
+                let first = b.failing.first().map_or(String::new(), |f| format!("; first {}:{}: {} | {} files wait for it", f.file, f.line, f.message, f.behind));
+                say(format!("end|{}", b.since), format!("NOT GREEN: the builder ended ({}) with {} failed files, {} of {} files looked at{first}", b.end.as_deref().unwrap_or(""), b.failing.len(), b.done, b.of));
+            }
             return out;
         }
         let end = self.now.as_ref().and_then(|n| n.ended.clone());
@@ -370,13 +375,25 @@ impl Looked {
         if let Ok(x) = store::read::<serde_json::Value>(&format!("{}/trip.json", self.out)) && let Some(at) = x["at"].as_f64() && at > b.since && t - at > 600. + 3. * x["seconds"].as_f64().unwrap_or(60.) {
             say(format!("trip|{at}"), format!("NOBODY CHECKS THE ASSUMPTIONS: `auto trip` gave no sign for {}", span(t - at)));
         }
+        if alone && b.since > 0. {
+            if b.of >= MANY && t - b.since > 900. && age(&format!("{}/trip.json", self.out)) < b.since as u64 {
+                say(format!("notrip|{}", b.since), "NOBODY CHECKS THE ASSUMPTIONS: `auto trip` was not started for this run, or ended before its first look".into());
+            }
+            // it writes now.json at least every 20 s while it is at work; a stopped or stuck process is still a process
+            let k = steps(t - b.at, long);
+            if k > 0 {
+                say(format!("still|{}|{k}", b.at), format!("THE BUILDER GAVE NO SIGN for {} though its process is there (stopped? disk?)", span(t - b.at)));
+            }
+        }
         let mut told = BTreeSet::new();
         for f in &b.failing {
             let quiet = self.now.as_ref().is_some_and(|n| !n.file.is_empty()); // in a search a failure is an answer, not news
             if !quiet {
                 told.insert(&f.file);
                 let near = near(state, &f.file, f.line, &f.message);
-                say(format!("fails|{}|{}", f.file, f.message.chars().take(60).collect::<String>()), format!("FAILS {}:{}: {} | {} files wait for it ({} processor h, chain {}){near}", f.file, f.line, f.message, f.behind, (f.cpu / 360.).round() / 10., span(f.chain)));
+                // the same failure in the next run is news again; `auto` has its own passes and tells once
+                let run = if alone { format!("|{}", b.since) } else { String::new() };
+                say(format!("fails|{}|{}{run}", f.file, f.message.chars().take(60).collect::<String>()), format!("FAILS {}:{}: {} | {} files wait for it ({} processor h, chain {}){near}", f.file, f.line, f.message, f.behind, (f.cpu / 360.).round() / 10., span(f.chain)));
             }
         }
         let mut last = self.last.max(b.moved as u64);
@@ -478,7 +495,7 @@ pub fn watch(folders: &[String], told: &str, long: u64, calm: Option<(u64, u64)>
     let field = |l: &str| { let mut w = l.splitn(3, '\t'); Some((w.next()?.to_string(), w.nth(1)?.to_string())) };
     let mut since: BTreeMap<(String, String), u64> = seen.iter().filter(|l| l.starts_with("since\t") || l.starts_with("sum\t")).filter_map(|l| Some((field(l)?, l.split('\t').nth(1)?.parse().ok()?))).collect();
     seen.retain(|l| !l.starts_with("since\t") && !l.starts_with("sum\t"));
-    let keep = |seen: &BTreeSet<String>, since: &BTreeMap<(String, String), u64>| fs::write(told, seen.iter().map(|k| format!("{k}\n")).chain(since.iter().map(|((a, k), t)| format!("{a}\t{t}\t{k}\n"))).collect::<String>());
+    let keep = |seen: &BTreeSet<String>, since: &BTreeMap<(String, String), u64>| store::text(told, seen.iter().map(|k| format!("{k}\n")).chain(since.iter().map(|((a, k), t)| format!("{a}\t{t}\t{k}\n"))).collect::<String>());
     // that nothing runs can be the moment before it begins: it counts once the run was seen, or after a while
     let (mut ran, mut turns) = (BTreeMap::<&String, (u64, BTreeSet<u32>)>::new(), 0);
     loop {
@@ -533,10 +550,17 @@ pub fn watch(folders: &[String], told: &str, long: u64, calm: Option<(u64, u64)>
             }
             return Ok(());
         }
+        // whoever reads this knows: these failures were told by an earlier call, and somebody has started this one since (build.py, WATCHED)
+        for x in states.iter().filter_map(|s| look(s).ok()).filter(|x| x.now.is_none()) {
+            if let Some(b) = x.build.filter(Build::runs) {
+                let failing: Vec<_> = b.failing.iter().filter(|f| seen.iter().any(|k| k.contains(&format!("|fails|{}|", f.file)) && k.ends_with(&format!("|{}", b.since)))).map(|f| &f.file).collect();
+                let _ = fs::write(format!("{}/watched.json", x.out), serde_json::json!({"at": time(), "since": b.since, "failing": failing}).to_string());
+            }
+        }
         if over == states.len() {
             // told before or not: runs with files on heads are not green
-            let k = states.iter().filter(|s| look(s).is_ok_and(|x| x.build.is_some_and(|b| b.resting().is_some()))).count();
-            println!("all {over} runs are over, {}", if k > 0 { format!("{k} of them NOT GREEN: files rest on heads (auto state)") } else { "nothing new is wrong".into() });
+            let k = states.iter().filter(|s| look(s).is_ok_and(|x| x.build.is_some_and(|b| b.resting().is_some() || x.now.is_none() && (!b.failing.is_empty() || b.end.as_deref() != Some("done"))))).count();
+            println!("all {over} runs are over, {}", if k > 0 { format!("{k} of them NOT GREEN (auto state)") } else { "nothing new is wrong".into() });
             return Ok(());
         }
         std::thread::sleep(std::time::Duration::from_secs(pause));

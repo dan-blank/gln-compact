@@ -71,7 +71,7 @@ fn main() {
 }
 
 fn command() -> Res {
-    const USAGE: &str = "auto delete|merge STATE | run|plan STATE KIND [--in FOLDER] [--finds FILE] [--rounds N] [--names | --cure]; auto close STATE; auto scopes STATE; auto stamp LIST FOLDER; auto measure STATE [NAME]; auto why STATE...; auto state PLACE...; auto watch TOLD PLACE... [--seconds N] [--calm]; auto forget STATE KIND [WORD...]; auto wait STATE WAITING LIST RUN; auto worth STATE WAITING LIST FOLDER; auto order OLD NEW [PACKAGE...]; auto loads TREE FILES [PACKAGE...]; auto hollow TREE; auto trip SRC OUT LIST";
+    const USAGE: &str = "auto delete|merge STATE | run|plan STATE KIND [--in FOLDER] [--finds FILE] [--rounds N] [--names | --cure]; auto close STATE; auto scopes STATE; auto stamp LIST FOLDER; auto measure STATE [NAME]; auto why STATE...; auto whole STATE... (after a power cut: is all as it was written); auto state PLACE...; auto watch TOLD PLACE... [--seconds N] [--calm]; auto forget STATE KIND [WORD...]; auto wait STATE WAITING LIST RUN; auto worth STATE WAITING LIST FOLDER; auto order OLD NEW [PACKAGE...]; auto loads TREE FILES [PACKAGE...]; auto hollow TREE; auto trip SRC OUT LIST";
     if std::env::args().nth(1).as_deref() == Some("trip") {
         return trip::command(&std::env::args().skip(2).collect::<Vec<_>>());
     }
@@ -125,6 +125,21 @@ fn command() -> Res {
     if let [what, state, path, list, last] = &plain[..] && matches!(what.as_str(), "wait" | "worth") {
         return waiting::command(what == "wait", state, path, list, last);
     }
+    if let [what, states @ ..] = &plain[..] && what == "whole" && !states.is_empty() {
+        let mut bad = 0;
+        for s in states {
+            let config: serde_json::Value = auto_general::store::read(&format!("{s}/config.json"))?;
+            match auto_general::store::look(s, config["tree"].as_str().ok_or("no tree")?, true)? {
+                None => println!("{s}: no written.tsv, nothing can be said"),
+                Some(l) => {
+                    println!("{s}: {} files, {} not as they were written{}{}", l.files, l.harm.len(), if l.open { "; a run is open" } else { "" }, if l.restarted { "; the computer was started again since" } else { "" });
+                    l.harm.iter().for_each(|(n, w)| println!("  {n}: {w}"));
+                    bad += l.harm.len();
+                }
+            }
+        }
+        return if bad == 0 { Ok(()) } else { Err(format!("{bad} files are not as they were written").into()) };
+    }
     if let [what, state, kind, words @ ..] = &plain[..] && what == "forget" {
         let kind = kinds::Kind::parse(kind)?.name();
         if std::fs::exists(format!("{state}/run.json"))? {
@@ -143,6 +158,13 @@ fn command() -> Res {
     };
     let lock = std::fs::File::create(format!("{}/lock", tree.state))?;
     lock.try_lock().map_err(|_| "another run works in this folder")?;
+    // what a run that is stopped goes on from; the texts in the tree are made anew from these
+    let root = |n: &str| n.starts_with("state/before/") || ["run", "run-plan", "face", "costs", "rows"].iter().any(|r| n.strip_prefix("state/") == Some(&format!("{r}.json"))) || n == "state/written.tsv";
+    if auto_general::store::begin(&tree.state, &tree.config.tree, root)? {
+        // half-done tries, whose files nobody noted
+        for d in ["tries", "names/new"] { let _ = std::fs::remove_dir_all(format!("{}/{d}", tree.state)); }
+        if tree.config.direct.is_none() { auto_general::say("the computer was started again: Lake does not look into its own compiled files. In doubt remove .lake/build of the tree") }
+    }
     let order = job::Order { kind, folder, finds, limit, names, cure };
     if matches!(what, "run" | "plan") {
         tree.profile(kind)?;
@@ -161,7 +183,7 @@ fn command() -> Res {
         "plan" => {
             let (edits, left) = job::find(&tree, &blocks::Blocks::read(&tree)?, &order, &tree.profile(kind)?)?;
             let rows: String = edits.iter().map(|e| format!("{kind}\t{}\t{}\t{}{}\n", e.file, e.names.join(" "), e.lines, if e.mark.is_empty() { String::new() } else { format!("\t{}", e.mark) })).collect();
-            std::fs::write(format!("{}/plan.tsv", tree.state), rows)?;
+            auto_general::store::text(format!("{}/plan.tsv", tree.state), rows)?;
             println!("{} edits, {} lines; left alone: {left:?}", edits.len(), edits.iter().map(|e| e.lines).sum::<usize>());
             Ok(())
         }

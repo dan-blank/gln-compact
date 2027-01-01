@@ -36,3 +36,7 @@ uint8_t memo_install(size_t unused) {
 uint64_t memo_cpu(void) { struct timespec t; clock_gettime(CLOCK_THREAD_CPUTIME_ID, &t); return t.tv_sec * 1000000000ull + t.tv_nsec; }
 uint32_t memo_enter(uint32_t d) { uint32_t o = depth; depth += d; return o; }
 uint32_t memo_tid(void) { return syscall(SYS_gettid); }
+// The end of the worker, called first in its main. `exit` in a thread (a file that calls it, lean_internal_panic when there is no memory) flushes every stream of C and waits for the lock of stdin, which the main thread holds as long as
+// it waits for the next line: then nothing ends and every thread that opens a file waits too. This handler runs before that and before all destructors, and ends the process with its code. Results are flushed when they are written.
+static void quit(int code, void *unused) { _exit(code); }
+uint8_t worker_quit(size_t unused) { return on_exit(quit, 0) == 0; }

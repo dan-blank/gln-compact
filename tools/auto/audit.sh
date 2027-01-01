@@ -11,7 +11,7 @@ case $W in
   *) exit 2;; esac | sort -u | comm -12 - <(sort "$L") | comm -23 - <(cut -f2 "$O/audit.tsv" | sort -u) |
   while read -r f; do m=${f%.lean}; [ ! -e "$O/lib/$m.olean" ] || echo "$f"; done | shuf -n "$N" --random-source=<(yes "$Z") > "$A/list"
 [ -s "$A/list" ] || { echo "nothing to draw from"; exit 2; }
-env -u ASKED -u INDEX -u OWED -u EARLY -u MISSING_MAX -u OLD STORE= ILEAN=1 MORE_LIB="$O/lib" nice -n 19 python3 -I "$BUILDER" "$S" "$A" "$A/list" "${JOBS:-1}" > "$A/out" 2>&1 || true
+env -u ASKED -u INDEX -u OWED -u EARLY -u MISSING_MAX -u OLD STORE= ILEAN=1 MORE_LIB="$O/lib" nice -n 19 python3 -I "$BUILDER" "$S" "$A" "$A/list" "${JOBS:-1}" > "$A/out" 2>&1 || { e=$?; [ $e = 1 ] && grep -q "; compiled now " "$A/out" || { echo "the builder broke off ($e), nothing was compared: $A/out"; exit 2; }; }   # 1: some of these files failed; that is a row below
 bad=0; while read -r f; do m=${f%.lean}; r=same
   if [ ! -e "$A/lib/$m.olean" ]; then r=failed; else for x in "$O/lib/$m".olean*; do ${SAME:-cmp -s} "$x" "$A/lib/$m${x#"$O/lib/$m"}" || r=different; done; fi
   [ $r = same ] || bad=1; printf '%s\t%s\t%s\n' "$W" "$f" "$r" >> "$O/audit.tsv"; done < "$A/list"

@@ -42,11 +42,11 @@ fn pairs(tree: &Tree, d: &Direct, path: &str) -> Res<String> {
 
 fn rows(tree: &Tree, d: &Direct, order: Option<&str>) -> Res<Vec<Row>> {
     let (at, modules) = (|f: &str| format!("{}/{f}", tree.state), tree.modules());
-    fs::write(at("Cover.lean"), "import Lean\n".to_string() + &modules.keys().map(|m| format!("import {m}\n")).collect::<String>() + COVER)?;
-    fs::write(at("cover.in"), modules.keys().map(|m| format!("{m}\n")).collect::<String>())?;
+    auto_general::store::rough(at("Cover.lean"), "import Lean\n".to_string() + &modules.keys().map(|m| format!("import {m}\n")).collect::<String>() + COVER)?;
+    auto_general::store::rough(at("cover.in"), modules.keys().map(|m| format!("{m}\n")).collect::<String>())?;
     let mut env = vec![("FACTS_IN", at("cover.in")), ("COVER_OUT", at("cover.out"))];
     if let Some(path) = order {
-        fs::write(at("cover.pairs"), pairs(tree, d, path)?)?;
+        auto_general::store::rough(at("cover.pairs"), pairs(tree, d, path)?)?;
         env.push(("COVER_PAIRS", at("cover.pairs")));
     }
     let (ok, text) = tree.sandboxed(d, &at("Cover.lean"), &env)?;

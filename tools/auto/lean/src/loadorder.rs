@@ -515,7 +515,7 @@ pub fn reorder(old: &str, new: &str, table: &str, below: &[String]) -> Res {
             rows += &format!("{name}\t{why}\t{start}\t{}\t{}\t{}\n", best.0, show(&now), show(&best.2));
         }
     }
-    fs::write(table, rows).map_err(|e| format!("{table}: {e}"))?;
+    auto_general::store::text(table, rows)?;
     count.iter().for_each(|(k, n)| eprintln!("{n}\t{k}"));
     eprintln!("{} files load the others in another order", changed(&before, &after).len());
     Ok(())

@@ -284,7 +284,8 @@ theorem pass_fine {s : Src} (old : Bool) (fails : Key → Bool) (ord : List Nat)
     have := ih o.2.2 (did_fine face h (step_did face old fails h o.2.1))
     simpa [pass] using this
 
-/-- **Right.** What a pass calls `ok` was compiled from its present text and from what its imports show now. Nothing is called `old`. And all notes stay true. -/
+/-- **Right.** What a pass calls `ok` was compiled from its present text and from what its imports show now. Nothing is called `old`. And all notes stay true.
+This is correctness in the sense of A. Mokhov, N. Mitchell, S. Peyton Jones, Build systems à la carte: Theory and practice, JFP 30, e11, 2020, section 3.6, https://doi.org/10.1017/S0956796820000088, for the rule of build.py. -/
 theorem right {s : Src} (old : Bool) (fails : Key → Bool) {ord n} (o : Order s [] ord) (h : n.d.True) :
     let n' := pass face (inPass old) fails s ord n
     n'.d.True ∧ ∀ f ∈ ord, (n'.st f = .ok → n'.d.made f = some (key face s f)) ∧ n'.st f ≠ .old := by
@@ -406,7 +407,8 @@ theorem runs_once (rs : List Round) : ∀ {n : Now}, (∀ r ∈ rs, Order r.s []
     simp only [List.foldl_cons, changes]; omega
 
 /-- **No needless compile.** Over any number of passes a file is compiled with success at most as often as what it rests on changed (its first time included) or a
-restart took its note. So between two changes: at most once. -/
+restart took its note. So between two changes: at most once.
+The same claim for another build system: S. Erdweg, M. Lichter, M. Weiel, A Sound and Optimal Incremental Build System with Dynamic Dependencies, OOPSLA 2015, Theorem 5.7. -/
 theorem once {rs : List Round} {n : Now} (o : ∀ r ∈ rs, Order r.s [] r.ord) (h : n.d.True) (f : Nat) :
     good f (rs.foldl (round face) n).log ≤ good f n.log + changes face n.d.note rs f := by
   have := runs_once face rs o h n.d.note f; simpa [due] using this

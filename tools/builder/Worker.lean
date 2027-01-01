@@ -231,6 +231,12 @@ partial def strip (t : Language.SnapshotTree) : Language.SnapshotTree :=
   { element := { t.element with diagnostics := { t.element.diagnostics with msgLog := { l with unreported := l.unreported.foldl (fun a m => if isCount m then a else a.push m) {} } } }
     children := t.children.map fun c => .finished c.stx? (strip c.get) }
 
+/-- A text as a whole or not at all. `IO.FS.writeFile` closes without asking, so on a full disk the end is missing and nobody hears of it; `flush` asks. -/
+def writeWhole (to text : String) : IO Unit := do
+  try IO.FS.withFile (to ++ ".new") .write fun h => do h.putStr text; h.flush
+  catch e => (try IO.FS.removeFile (to ++ ".new") catch _ => pure ()); throw e
+  IO.FS.rename (to ++ ".new") to
+
 def writeUsed (b : LBase) (env : Environment) (fm : FileMap) (all : Array Language.Snapshot) (to : String) : IO Unit := do
   let base := b.env.header.modules.size
   let mine n := match env.const2ModIdx[n]? with | some i => i.toNat ≥ base | none => env.constants.map₂.contains n
@@ -241,8 +247,7 @@ def writeUsed (b : LBase) (env : Environment) (fm : FileMap) (all : Array Langua
       let line := match t.findInfo? (·.stx.getPos?.isSome) with | some i => (fm.toPosition (i.stx.getPos?.getD 0)).line | none => 0
       let ns := ((expansions t fun s => modify fun (l, a) => (l, kinds s a)).run (line, {})).2.2
       for n in ns.toList do if mine n then u := u.alter (line, "n") fun o => some ((o.getD {}).insert (toString n) 1)
-  IO.FS.writeFile (to ++ ".new") (u.foldl (fun s (l, k) ns => s ++ s!"{l}\t{k}\t{" ".intercalate (ns.toList.map fun (n, c) => if c == 1 then n else s!"{n}*{c}")}\n") "")
-  IO.FS.rename (to ++ ".new") to
+  writeWhole to (u.foldl (fun s (l, k) ns => s ++ s!"{l}\t{k}\t{" ".intercalate (ns.toList.map fun (n, c) => if c == 1 then n else s!"{n}*{c}")}\n") "")
 
 structure Job where
   path : String
@@ -301,7 +306,7 @@ unsafe def one (b : LBase) (j : Job) : IO (Except String (Nat × String)) := do
     let trees := snaps.getAll.flatMap (match ·.infoTree? with | some t => #[t] | _ => #[])
     let (references, decls) ← (findRefs env ic.fileMap trees).toLspModuleRefs
     let il : Lean.Server.Ilean := { module := j.mod, directImports := Server.collectImports h, references, decls }
-    IO.FS.writeFile (j.ilean ++ ".new") (Json.compress (toJson il)); IO.FS.rename (j.ilean ++ ".new") j.ilean
+    writeWhole j.ilean (Json.compress (toJson il))
   writeModule env (j.olean ++ ".new"); IO.FS.rename (j.olean ++ ".new") j.olean
   if j.index && j.ilean != "" then
     try writeUsed b env ic.fileMap raw.getAll ((j.ilean.dropEnd 6).toString ++ ".used") catch e => IO.eprintln s!"{j.mod}: no index: {e}"
@@ -332,9 +337,11 @@ def share : StateRefT Clock IO Unit := do
   set { s with last := n, open_ := s.open_.map fun _ x => x + d }
 
 @[extern "lean_internal_set_thread_stack_size"] opaque setStack (sz : USize) : BaseIO Unit
+@[extern "worker_quit"] opaque quitAtOnce (u : USize) : BaseIO Bool   -- memo.c: an `exit` in any thread ends the process at once
 
 public unsafe def main (a : List String) : IO UInt32 := do
   if let "--anon" :: f :: _ := a then IO.println (← IO.ofExcept (anonMB (← IO.FS.readFile f))); return 0   -- for the trap: what `ownMB` makes of such a text
+  unless ← quitAtOnce 0 do throw (IO.userError "no handler for the end of the process")
   discard ownMB   -- a system where it cannot be read is seen at the start
   let base := a.head!.toName
   if let some k := a[1]? then setStack (USize.ofNat (k.toNat! / 4 * 4 * 1024))

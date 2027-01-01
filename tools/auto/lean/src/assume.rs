@@ -50,8 +50,8 @@ pub struct Arg {
 pub fn rows(tree: &Tree, d: &Direct) -> Res<Vec<Row>> {
     let at = |f: &str| format!("{}/{f}", tree.state);
     let modules = tree.modules();
-    fs::write(at("Unread.lean"), "import Lean\n".to_string() + &modules.keys().map(|m| format!("import {m}\n")).collect::<String>() + UNREAD)?;
-    fs::write(at("facts.in"), modules.keys().cloned().collect::<Vec<_>>().join("\n"))?;
+    auto_general::store::rough(at("Unread.lean"), "import Lean\n".to_string() + &modules.keys().map(|m| format!("import {m}\n")).collect::<String>() + UNREAD)?;
+    auto_general::store::rough(at("facts.in"), modules.keys().cloned().collect::<Vec<_>>().join("\n"))?;
     let (ok, text) = tree.sandboxed(d, &at("Unread.lean"), &[("FACTS_IN", at("facts.in")), ("UNREAD_OUT", at("unread.out"))])?;
     if !ok {
         return Err(format!("reading the compiled proofs failed: {}", tail(&text)).into());

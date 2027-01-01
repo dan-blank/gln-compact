@@ -266,12 +266,12 @@ pub fn close(tree: &Tree) -> Res {
             (files, light) = c.tree(&near, &on);
             files.extend(waits.texts(&on));
             light.retain(|f| !files.contains(f));
-            fs::write(format!("{}/{way}.rides.tsv", tree.state), rides)?;
+            auto_general::store::text(format!("{}/{way}.rides.tsv", tree.state), rides)?;
             said.push(format!("{way}: {line}"));
         }
         let row = |i: &usize| format!("{}\t{}", c.all[*i].edit.file, c.all[*i].edit.id);
         let new: Vec<usize> = on.difference(&base).copied().collect();
-        let write = |end: &str, text: String| fs::write(format!("{}/{way}.{end}", tree.state), text);
+        let write = |end: &str, text: String| auto_general::store::text(format!("{}/{way}.{end}", tree.state), text);
         write("only.tsv", on.iter().map(|i| format!("{}{}\n", row(i), if base.contains(i) { "" } else { "\tjoined" })).collect())?;
         write("held.tsv", held.iter().map(|(i, why)| format!("{}\t{why}\n", row(i))).collect())?;
         write("tree.txt", files.union(&light).map(|&f| format!("{}\n", file(f))).collect())?;

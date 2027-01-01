@@ -29,7 +29,7 @@ pub fn stamp(list: &str, folder: &str) -> Res {
     let table = fs::read_to_string(list)?;
     let files: BTreeSet<&str> = listed::rows(&table, list)?.iter().map(|r| r.file).collect();
     let out = files.iter().map(|f| Ok(format!("{f}\t{}\n", sum(&fs::read(format!("{folder}/{f}")).map_err(|e| format!("{f}: {e}"))?)))).collect::<Res<String>>()?;
-    fs::write(format!("{list}.sums"), out)?;
+    auto_general::store::text(format!("{list}.sums"), out)?;
     println!("{} files", files.len());
     Ok(())
 }
@@ -97,7 +97,7 @@ fn given(tree: &Tree, d: &Direct, kind: Kind, inside: &BTreeSet<String>) -> Res<
 pub fn begin(tree: &Tree, d: &Direct, kind: Kind, inside: &BTreeSet<String>, edits: &[Edit], held: &[Held]) -> Res {
     let asked = given(tree, d, kind, inside)?.unwrap_or_else(|| edits.iter().map(|e| (&e.file, &e.id)).chain(held.iter().map(|h| (&h.file, &h.name)))
         .collect::<BTreeSet<_>>().into_iter().map(|(f, n)| Asked { file: f.clone(), name: n.clone(), fate: None }).collect());
-    fs::write(format!("{}/rows.in", tree.state), asked.iter().map(|a| format!("{}\t{}\n", a.file, a.name)).collect::<String>())?;
+    auto_general::store::text(format!("{}/rows.in", tree.state), asked.iter().map(|a| format!("{}\t{}\n", a.file, a.name)).collect::<String>())?;
     store::write(&format!("{}/rows.json", tree.state), &asked)?;
     // `done` is said at the end only: a run that is refused or stopped has done nothing yet
     let table: Vec<String> = table(tree, d, kind, edits, held)?.into_iter().map(|l| l.strip_prefix("done\t\t").map_or(l.clone(), |r| format!("{ALONE}\t{OPEN}\t{r}"))).collect();
@@ -157,7 +157,7 @@ fn table(tree: &Tree, d: &Direct, kind: Kind, edits: &[Edit], held: &[Held]) -> 
 fn write(tree: &Tree, kind: Kind, table: &[String]) -> Res<(usize, String)> {
     let (rows, to) = (format!("{}/rows.in", tree.state), format!("{}/record/{}.rows.tsv", tree.state, kind.name()));
     fs::create_dir_all(format!("{}/record", tree.state))?;
-    fs::write(&to, table.iter().map(|l| format!("{l}\n")).collect::<String>())?;
+    auto_general::store::text(&to, table.iter().map(|l| format!("{l}\n")).collect::<String>())?;
     let program = concat!(env!("CARGO_MANIFEST_DIR"), "/../rows/check");
     let said = Command::new(program).args([&rows, &to]).output().map_err(|e| format!("{program} (rows/build.sh makes it): {e}"))?;
     let text = String::from_utf8_lossy(&said.stdout).trim().to_string();

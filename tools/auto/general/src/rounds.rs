@@ -492,7 +492,7 @@ impl<P: Project> Rounds<'_, P> {
         *run.clock.entry(name.clone()).or_default() += s.clock;
         *run.spent.entry(name).or_default() += s.spent;
         run.save()?;
-        let _ = std::fs::remove_file(&path);
+        store::all([Ok((path, None))])?;
         Ok(end)
     }
 

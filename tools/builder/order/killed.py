@@ -2,14 +2,14 @@
 store (A) or compiles a new text (B); then the first text is put back and built again. Wrong: an outcome `ok` whose .olean was not made from the present text. In the second build nothing dies."""
 import sys,os,signal,shutil,pathlib,tempfile
 src=open(pathlib.Path(__file__).with_name('runs.py')).read().split("NOTES=os")[0]+"NOTES=None"; sys.argv=[sys.argv[0],sys.argv[1],'0']; exec(compile(src,'runs.py','exec'))
-STEPS=0; count=[]; good=[]; steps=[0]; at=[0]; pid=os.getpid()
+STEPS=0; count=[]; good=[]; codes=[0,0]; wrong=[]; steps=[0]; at=[0]; pid=os.getpid()
 def step():
     if os.getpid()!=pid: steps[0]+=1; steps[0]==at[0] and os.kill(os.getpid(),signal.SIGKILL)
 def before(o,n):
     f=getattr(o,n)
     def g(*a,**k): step(); return f(*a,**k)
     setattr(o,n,g)
-for n in('write_bytes','rename','unlink','mkdir','chmod'): before(pathlib.Path,n)
+for n in('write_bytes','write_text','rename','unlink','mkdir','chmod'): before(pathlib.Path,n)
 before(shutil,'copyfile'); before(os,'replace')
 def link(a,b,**k): step(); real(a,b,**k)
 base=pathlib.Path(tempfile.mkdtemp(dir=HERE)); one,two,new=[(11,[]),(31,[0])],[(21,[]),(31,[0])],[(51,[]),(31,[0])]; bad=[]; total=0
@@ -34,4 +34,4 @@ for name,mid in(('A: from the store',two),('B: compiled',new)):
         shutil.rmtree(W)
         if not dead: break
     total+=k-1; print(f'{name}: killed at each of {k-1} steps')
-base.rmdir(); print(f'{total} kills, {len(bad)} wrong',*bad[:2],sep='\n'); sys.exit(bool(bad))
+base.rmdir(); print(f'{total} kills, {len(bad)} wrong',*bad[:2],sep='\n'); print(f'exit codes: {len(wrong)} wrong'); sys.exit(bool(bad or wrong))

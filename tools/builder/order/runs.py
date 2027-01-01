@@ -1,7 +1,8 @@
 """runs.py BUILD.PY N [seed]: the real build.py, with a fake `lean` inside this process, on N random histories (graphs, edits, put-backs, faults, searches, kills, store).
 Compared: with Lean's model (./run runs) every outcome and what was compiled; and by itself: `ok` means compiled from the present text and imports, and how often.
 Not run here: the shared process, INDEX, OWED, the memory rules, a restart of the machine."""
-import sys,os,io,re,ast,json,random,shutil,subprocess,contextlib,pathlib,tempfile,itertools
+import sys,os,io,re,ast,atexit,json,random,shutil,subprocess,contextlib,pathlib,tempfile,itertools
+atexit.register=lambda f,*a,**k:f   # the builder's own end is not the end of this process; its code is read from END
 B,N=os.path.abspath(sys.argv[1]),int(sys.argv[2]); rnd=random.Random(int((sys.argv+['7'])[3])); HERE=pathlib.Path(__file__).resolve().parent; os.chdir(HERE)
 code=open(B).read(); had='def next_(' in code
 code=code.replace('os.sync()','None'); assert code.count('COMP,PACK=sums()')==1; code=code.replace('COMP,PACK=sums()',"COMP,PACK='c','p'"); C=compile(code,B,'exec')   # who made a result has its own suite, traps-stamp.sh; reading the libraries at each start would take hours here
@@ -21,7 +22,7 @@ class Lean:   # writes what it really read
         if s.rc: stdout.write(f'{src}:1:0: error: no\n')
         else:
             if '-i' in c:
-                i=pathlib.Path(c[c.index('-i')+1]); i.write_text('i')
+                i=pathlib.Path(c[c.index('-i')+1]); i.write_text('"version":5}')
                 if any(x.startswith('ASKED=') for x in c): i.with_suffix('.asked').write_text(json.dumps([t,below]))
             n=o.with_suffix('.new'); n.write_text(json.dumps({'made':[t,below],'show':[face(t),below]})); os.replace(n,o); good.append(m); tick()
         stdout.write('USAGE 1.0 1\n'); stdout.close()
@@ -31,30 +32,35 @@ def clean(rows):   # what a build from nothing would make
     show={}; made={}
     for f,(t,imp) in enumerate(rows): b=[show[i] for i in imp]; made[f]=[t,b]; show[f]=[face(t),b]
     return made
-def build(W,rows,old,only,store):
+def build(W,rows,old,only,store):   # STILL=0: the thread of that net never ends and would keep every one of these builders in memory
     (W/'s').mkdir(exist_ok=True)
     for f,(t,imp) in enumerate(rows): (W/'s'/f'F{f}.lean').write_text(text(t,imp))
     order=list(range(len(rows))); rnd.shuffle(order); (W/'list').write_text(''.join(f'F{f}.lean\n' for f in order)); a=W/'o'/'times.tsv'; at=a.stat().st_size if a.exists() else 0
     for k in('OLD','STOP','STORE'): os.environ.pop(k,None)
-    os.environ.update(SHARED='0',STORE=str(store or ''),LOW_GB='0.001',PULSE='1e9'); NOTES and os.environ.update(ILEAN='1',ASKED=str(rnd.randint(0,1))); old and os.environ.update(OLD='try' if only else '1',STOP='1'); count.clear(); good.clear()
+    os.environ.update(SHARED='0',STORE=str(store or ''),LOW_GB='0.001',PULSE='1e9',STILL='0'); NOTES and os.environ.update(ILEAN='1',ASKED=str(rnd.randint(0,1))); old and os.environ.update(OLD='try' if only else '1',STOP='1'); count.clear(); good.clear()
     sys.argv=['build.py',str(W/'s'),str(W/'o'),str(W/'list'),'1']; g={'__name__':'__main__','__file__':B}; P=subprocess.Popen; subprocess.Popen=Lean; os.link=link; out=io.StringIO(); dead=False
     try:
         with contextlib.redirect_stdout(out),contextlib.redirect_stderr(out): STEPS and inside.__setitem__(0,1); exec(C,g)
     except Kill: dead=True
+    except SystemExit as e:   # its code is its word to every caller: 0 = every file `ok`, 1 = not every one; anything else: it broke off, so this test tests nothing
+        c=g['END'][0]; want=int(any(g['state'].get(f'F{f}')!='ok' for f in order))
+        if e.code!=c or c not in(0,1): raise RuntimeError(f'the builder broke off: {e.code}, {c}')
+        codes[c]+=1; c==want or wrong.append(('exit code',c,want))
+    else: raise RuntimeError('the builder ended without an exit code')
     finally:
         if hasattr(g.get('LOCK'),'close'): g['LOCK'].close()   # a real builder ends here and its lock with it; this process lives on
         subprocess.Popen=P; os.link=real; STEPS and inside.__setitem__(0,0)
     return g.get('state',{}),dead,out.getvalue(),g.get('needless',0)
 def keyed(rows,f): return [rows[f][1],[keyed(rows,i) for i in rows[f][1]]]   # the names of the imports, all the way down
 NOTES=os.environ.get('NOTES')   # NOTES=1: some passes write notes (ASKED=1), some do not; wherever a file has notes they must be of the compile that lies there
-count=[]; good=[]; lines=[]; mine=[]; wrong=[]; T=dict(passes=0,compiles=0,needless=0,alarms=0,killed=0,taken=0,searches=0)
+count=[]; good=[]; codes=[0,0]; lines=[]; mine=[]; wrong=[]; T=dict(passes=0,compiles=0,needless=0,alarms=0,killed=0,taken=0,searches=0)
 STEPS=int(os.environ.get('STEPS') or 0)   # STEPS=N: a kill can come at any of the first N steps in the file system, not only at a compile or a link
 if STEPS:
     def before(o,n):
         f=getattr(o,n)
         def g(*a,**k): inside[0] and tick(); return f(*a,**k)
         setattr(o,n,g)
-    inside=[0]; [before(pathlib.Path,n) for n in('write_bytes','rename','unlink','mkdir')]; before(shutil,'copyfile')
+    inside=[0]; [before(pathlib.Path,n) for n in('write_bytes','write_text','rename','unlink','mkdir')]; before(shutil,'copyfile')
 base=pathlib.Path(tempfile.mkdtemp(dir=HERE))
 for h in range(N):
     W=base/str(h); W.mkdir(); n=rnd.randint(2,7); hard=h%2; store=None
@@ -102,6 +108,6 @@ if had:   # the rule itself, on every input
         if c=='1': x=[bool(n>>i&1) for i in range(9)]; rowsn+=1; bad+=g['next_'](*x[:5],[s for i,s in enumerate(S) if b>>i&1],*[(lambda v=v:v) for v in x[5:]])!=a
     print(f'rule: {rowsn} inputs, {bad} differ'); wrong+=[('rule',)]*bool(bad)
 wrong+=[('alarms and needless compiles differ',)]*(had and T['alarms']!=T['needless'])
-print(f'{N} histories',T,f'; {len(lines)} compared with Lean, {len(d)} differ; {len(wrong)} wrong'); 
+print(f'{N} histories',T,f'exit codes 0 and 1: {codes}',f'; {len(lines)} compared with Lean, {len(d)} differ; {len(wrong)} wrong'); 
 for i in d[:1]: print(lines[i],'\nlean ',lean[i],'\nbuild',mine[i])
 import collections; print(dict(collections.Counter(w[-1] for w in wrong)),wrong[:2]); sys.exit(bool(d or wrong))

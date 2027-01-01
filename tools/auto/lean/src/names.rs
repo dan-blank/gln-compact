@@ -70,7 +70,7 @@ impl Work<'_> {
             if let Some(t) = texts.get(f) && *t != old(f)? {
                 new = format!("{dir}/new/{f}");
                 fs::create_dir_all(new.rsplit_once('/').map_or("", |x| x.0))?;
-                fs::write(&new, t)?;
+                auto_general::store::rough(&new, t)?;
             }
             job += &format!("file\t{m}\t{was}\t{new}\t{from}/ilean/{m}.ilean\n");
         }
@@ -84,7 +84,7 @@ impl Work<'_> {
             e.names.iter().skip(1).for_each(|x| job += &format!("kept\t{x}\nsame\t{}\t{x}\n", e.names[0]));
         }
         fs::create_dir_all(&dir)?;
-        fs::write(format!("{dir}/job.tsv"), job)?;
+        auto_general::store::rough(format!("{dir}/job.tsv"), job)?;
         let lean = self.direct.lean.trim_end_matches("/bin/lean");
         let path = std::iter::once(format!("{from}/lib")).chain(self.direct.packages.iter().cloned()).collect::<Vec<_>>().join(":");
         let said = Command::new("bwrap").args(["--unshare-net", "--unshare-pid", "--die-with-parent", "--ro-bind", "/", "/", "--dev", "/dev", "--proc", "/proc"]).args(auto_general::hide()).args(["--bind", &dir, &dir])
@@ -234,6 +234,6 @@ impl Work<'_> {
         }
         let count = |k: &str| state.values().filter(|v| v.starts_with(k)).count();
         say(format!("names: {} resolve, {} cured, {} not, {} left out; {} cures", count("resolves"), count("cured"), count("not"), count("left out"), self.plan.cures.len()));
-        Ok(fs::write(format!("{}/names.tsv", self.tree.state), "file\tedit\tnames\tplaces\twhy\n".to_string() + &state.iter().map(|(l, v)| format!("{l}\t{v}\n")).collect::<String>())?)
+        auto_general::store::text(format!("{}/names.tsv", self.tree.state), "file\tedit\tnames\tplaces\twhy\n".to_string() + &state.iter().map(|(l, v)| format!("{l}\t{v}\n")).collect::<String>())
     }
 }

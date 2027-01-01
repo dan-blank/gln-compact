@@ -350,7 +350,7 @@ pub fn command(top: &str, out: &str, below: &[String]) -> Res {
         table += &format!("{}\t{}\t{}\t{}\t{}\n", f.1, joined(&f.2[..i.at]).matches('\n').count() + 1, all.all[i.name as usize], i.target, if !w.is_empty() { w } else if elsewhere[i.name as usize] { "stays: runs elsewhere" } else { "stays: asked" });
     }
     fs::create_dir_all(out)?;
-    fs::write(format!("{out}/items.tsv"), table)?;
+    auto_general::store::text(format!("{out}/items.tsv"), table)?;
     let (mut list, mut sum, mut odd) = (String::new(), 0, 0);
     let mut sorted: Vec<_> = by_file.into_iter().collect();
     sorted.sort();
@@ -364,9 +364,9 @@ pub fn command(top: &str, out: &str, below: &[String]) -> Res {
         list += &format!("{}\t{}\t{}\t{}\n", files[f].1, words.len(), a - b, if hollow::empty(&new) { "declares nothing" } else { "" });
         let path = format!("{out}/new/{}", files[f].1);
         fs::create_dir_all(path.rsplit_once('/').map_or(".", |p| p.0))?;
-        fs::write(path, new)?;
+        auto_general::store::text(path, new)?;
     }
-    fs::write(format!("{out}/files.tsv"), list)?;
+    auto_general::store::text(format!("{out}/files.tsv"), list)?;
     println!("{count:?}; {sum} lines of code go; {odd} files not read");
     Ok(())
 }

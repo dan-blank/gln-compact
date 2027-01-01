@@ -9,7 +9,7 @@ const SPARE: usize = 5000;
 
 fn put(path: &str, text: &[u8]) -> Res {
     fs::create_dir_all(Path::new(path).parent().ok_or("no folder")?)?;
-    Ok(fs::write(path, text)?)
+    auto_general::store::rough(path, text)
 }
 
 /// All compiled files of a module but its log: a `module` has several (`.olean.private`, `.olean.server`, `.ir`), and who imports it needs each of them.

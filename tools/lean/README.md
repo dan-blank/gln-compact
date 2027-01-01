@@ -57,4 +57,16 @@ x86-64 Linux with `nix`. From the folder above, with a new work folder `$W` outs
     LEAN="$W/patched/bin/lean" ASYNC=0 MIMALLOC_PURGE_DELAY=-1 ...   # then builder/build.py as usual
 
 Only the C++ is compiled (under a minute on 8 cores); the parts written in Lean are the release's. The last line has not been run as written here; the others have.
+### Still faster: laid out by counts
+Two known methods put the machine code in the order real files use it. They change no step of the program. Together they saved about 10% more processor time (41 files, 18 to 20 at once), and all results had the same bytes; nearly all of it comes from BOLT.
+- [BOLT](https://github.com/llvm/llvm-project/tree/main/bolt), part of [LLVM](https://github.com/llvm/llvm-project) (Apache License 2.0 with LLVM exceptions; first made at Facebook: [paper by Maksim Panchenko, Rafael Auler, Bill Nell and Guilherme Ottoni](https://arxiv.org/abs/1807.06735)), reorders the finished library, the parts written in Lean too.
+- [Profile-guided optimization](https://clang.llvm.org/docs/UsersManual.html#profile-guided-optimization) of clang, also LLVM: the C++ is compiled again with the counts.
+
+`$TRAIN` is a command that compiles 10 to 20 typical files of your project with the Lean in `$LEAN` (it is set for you), such as `cd /my/project && for f in A.lean B.lean; do lake env "$LEAN" $f; done`. About 10 minutes in all:
+
+    for s in gen ins opt; do TRAIN="..." lean/profile.sh $s "$W/src" "$W/release" "$W/deps" "$W/profile"; done
+    LEAN="$W/profile/out/bin/lean" ...                   # instead of $W/patched
+
+After a change of the C++ or of Lean, all three again. In one test loop the interpreter ran out of stack about 12% earlier than without this.
+
 The compiler from `fetch.sh` expects the usual Linux loader in `/lib64`. The path of `$W/src` is written into the library.

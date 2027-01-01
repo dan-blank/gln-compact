@@ -385,7 +385,7 @@ fn again(src: &str, out: &str, list: &str) -> Res {
         l += &format!("{f}\n");
         for e in ["key", "own", "full"] { let _ = fs::remove_file(format!("{out}/log/{}.{e}", module(f))); }
     }
-    fs::write(format!("{out}/again.lst"), l)?;
+    auto_general::store::text(format!("{out}/again.lst"), l)?;
     println!("{n} of {} files will be compiled again: {out}/again.lst. Start the builder WITHOUT the store (STORE=).", files.len());
     Ok(())
 }
@@ -441,7 +441,7 @@ pub fn command(args: &[String]) -> Res {
         for l in new.lines() { t.row(l, notes) }
         t.others(false);
         let most = t.tell(now() - b.since, false, notes);
-        fs::write(format!("{out}/trip.json"), serde_json::json!({"at": now() as u64, "seconds": seconds, "files": t.compiled, "worst": format!("{most:?}")}).to_string())?;
+        auto_general::store::text(format!("{out}/trip.json"), serde_json::json!({"at": now() as u64, "seconds": seconds, "files": t.compiled, "worst": format!("{most:?}")}).to_string())?;
         if most == Some(Do::Stop) && flags.contains("--stop") && b.runs() {
             say(format!("stops the builder, process {}", b.pid));
             std::process::Command::new("kill").arg(b.pid.to_string()).status()?;

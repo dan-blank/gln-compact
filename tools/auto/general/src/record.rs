@@ -1,8 +1,8 @@
 //! One row for everything that was taken back, kept although it costs more, or noticed: nothing happens in silence.
 //! What was taken back is never tried again, in no later run either.
-use crate::{Res, settings::Cause};
+use crate::{Res, settings::Cause, store};
 use serde::{Deserialize, Serialize};
-use std::{collections::BTreeSet, fs, io::Write};
+use std::{collections::BTreeSet, fs};
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct Row {
@@ -21,7 +21,7 @@ pub struct Record(pub String);
 
 impl Record {
     fn lines(&self) -> Vec<Vec<String>> {
-        let text = fs::read_to_string(&self.0).unwrap_or_default();
+        let text = store::lines(&self.0).unwrap_or_default();
         text.lines().skip(1).map(|l| l.split('\t').map(String::from).collect()).collect()
     }
 
@@ -34,11 +34,7 @@ impl Record {
         if self.lines().iter().any(|l| l.len() == row.len() && l[..7] == row[..7]) {
             return Ok(());
         }
-        let new = !fs::exists(&self.0)?;
-        let mut f = fs::OpenOptions::new().create(true).append(true).open(&self.0)?;
-        let head = if new { "outcome\tcause\tkind\tfile\tnames\tbefore\tafter\tround\tmessage\n" } else { "" };
-        f.write_all(format!("{head}{}\n", row.join("\t")).as_bytes())?;
-        Ok(())
+        store::add(&self.0, store::lines(&self.0)?, "outcome\tcause\tkind\tfile\tnames\tbefore\tafter\tround\tmessage", &row.join("\t"))
     }
 
     /// Moves the taken-back rows of a kind with one of these words in the message (no words: all of them) into the file `to`, so that these
@@ -52,9 +48,8 @@ impl Record {
             let out = if hit { &mut go } else { &mut stay };
             *out += &format!("{line}\n");
         }
-        fs::OpenOptions::new().create(true).append(true).open(to)?.write_all(go.as_bytes())?;
-        fs::write(format!("{}.new", self.0), stay)?;
-        fs::rename(format!("{}.new", self.0), &self.0)?;
+        store::text(to, store::lines(to)? + &go)?;
+        store::text(&self.0, stay)?;
         Ok(go.lines().count())
     }
 

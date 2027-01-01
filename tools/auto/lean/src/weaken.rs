@@ -30,8 +30,8 @@ struct Find {
 
 fn finds(tree: &Tree, d: &Direct, keep: &[&str]) -> Res<Vec<Find>> {
     let at = |f: &str| format!("{}/{f}", tree.state);
-    fs::write(at("Weaker.lean"), "import Lean\n".to_string() + &tree.modules().keys().map(|m| format!("import {m}\n")).collect::<String>() + WEAKER)?;
-    fs::write(at("weaker.keep"), keep.join("\n"))?;
+    auto_general::store::rough(at("Weaker.lean"), "import Lean\n".to_string() + &tree.modules().keys().map(|m| format!("import {m}\n")).collect::<String>() + WEAKER)?;
+    auto_general::store::rough(at("weaker.keep"), keep.join("\n"))?;
     let (ok, text) = tree.sandboxed(d, &at("Weaker.lean"), &[("FACTS_IN", at("facts.in")), ("FACTS_KEEP", at("weaker.keep")), ("WEAKER_OUT", at("weaker.out"))])?;
     if !ok {
         return Err(format!("looking for weaker classes failed: {}", tail(&text)).into());
