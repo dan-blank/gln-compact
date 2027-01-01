@@ -5,7 +5,8 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.I
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.SenSplittingMarkedGroup.OpenGroupFoxCalculus AbsoluteGrothendieck.W72 AbsoluteGrothendieck.FreeProPHodgeTateWeights.ActionMatrices
 noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} (M : Mod X)
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx)
+variable {p : ℕ} [Fact p.Prime] {X : Ctx p} (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X)
 
 theorem isHom_ab_component (i : Fin M.h) : IsHom p M.V fun y => M.ab y i := by
   obtain ⟨-, -, act, -, -, U, hP, -⟩ := exists_pair_foxDerivationMatrix₂ M

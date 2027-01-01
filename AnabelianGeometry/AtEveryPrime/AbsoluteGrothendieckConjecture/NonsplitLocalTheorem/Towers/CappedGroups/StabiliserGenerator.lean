@@ -1,11 +1,17 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.CappedGroups.StabiliserGenerator
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.CappedGroups.TowerAction
 
+open AbsoluteGrothendieck.CrossedProductTowers (algClosureRootOfUnity)
+open AbsoluteGrothendieck.CrossedProductTowers.GA (ratFunc_map_mem_subfield_of_const_of_X)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime GaussField₂ Qb)
+
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (epsK_isPrimitiveRoot epsK_succ_pow
+  image_zpowers_eq_zpowers_map)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) (V : Subgroup X.F)
 
 theorem mem_cyc_iff_mem_closure_zpowers₄_atEveryPrime (hV : IsOpen (V : Set X.F)) (d : ↥(T.D ⊓ V)) (d' : X.F) :
@@ -64,6 +70,7 @@ namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (epsK_ne_zero)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) (V : Subgroup X.F)
 
 theorem exists_finrank_eq_prime_pow_atEveryPrime (hV : IsOpen (V : Set X.F)) (E : IntermediateField (T.M V) T.KK)
@@ -123,6 +130,7 @@ namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 Polynomial
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (mem_gaussField_of_mem_constants)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A)
 
 theorem embedding_constant_mem_baseField_atEveryPrime {n : ℕ} (G : GaussField₂ p n) (io : T.KK →+* G.CC)

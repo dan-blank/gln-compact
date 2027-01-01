@@ -9,6 +9,8 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
+open AbsoluteGrothendieck.W71 (etaBoundByIndex_holds etaEmbeddingNaturality_holds etaExistsUnique_holds₂
+  gaussFieldIsometricEmbeddings_holds₂)
 open AbsoluteGrothendieck.WeakMarkings.U.W71
 variable (p : ℕ) [Fact p.Prime]
 

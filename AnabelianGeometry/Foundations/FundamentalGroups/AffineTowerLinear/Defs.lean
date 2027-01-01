@@ -1,6 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.PsiOperator
-import AnabelianGeometry.Foundations.Assembly.KummerReduction.Reduction
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.Axioms
 
 noncomputable section
 

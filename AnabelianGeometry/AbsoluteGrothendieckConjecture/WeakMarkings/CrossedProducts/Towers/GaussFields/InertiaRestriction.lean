@@ -1,11 +1,16 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
+
+open AbsoluteGrothendieck.L0 (Ctx chi form)
+open AbsoluteGrothendieck.W71.Ex (isOpen_subgroup_iInf_fin)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
 noncomputable section
+open AbsoluteGrothendieck.W71.Ex (cyclotomicCharPow_eq_chi_zpow)
 variable (p : ℕ) [Fact p.Prime]
 
 variable {p} {X : Ctx p} (A : Arith X)
@@ -62,16 +67,17 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
 noncomputable section
+open AbsoluteGrothendieck.W71.Ex (exists_eq_form_of_weight_one)
 variable (p : ℕ) [Fact p.Prime]
 
 variable {p} {X : Ctx p} (A : Arith X)
 
-def weightOneFormSet (M : Mod X) : Set (Fin M.h → ℂ_[p]) :=
+def weightOneFormSet (M : AbsoluteGrothendieck.L0.Mod X) : Set (Fin M.h → ℂ_[p]) :=
   {c' | M.FormHasWeight 1 c' ∧ ∃ U : Subgroup (padicAbsGaloisGroup p), IsOpen (U : Set (padicAbsGaloisGroup p)) ∧
     ∀ u : A.G1, (u : padicAbsGaloisGroup p) ∈ U → ∀ v ∈ M.V, A.ρ1 u v ∈ M.V ∧
       form c' (M.ab (A.ρ1 u v)) = chi p u * (u : padicAbsGaloisGroup p) • form c' (M.ab v)}
 
-theorem exists_weightOneForm_eq_of_eigenConditionOn (M : Mod X) (hF : M.IsFull) {ψ : M.V → ℂ_[p]} (hψh : isContinuousHomToCp p M.V ψ)
+theorem exists_weightOneForm_eq_of_eigenConditionOn (M : AbsoluteGrothendieck.L0.Mod X) (hF : M.IsFull) {ψ : M.V → ℂ_[p]} (hψh : isContinuousHomToCp p M.V ψ)
     {H : Subgroup (padicAbsGaloisGroup p)} (hH : IsOpen (H : Set (padicAbsGaloisGroup p))) (hψ : eigenConditionOn A M.V ψ 1 H) :
     ∃ c' ∈ weightOneFormSet A M, ∀ v : M.V, ψ v = form c' (M.ab v) := by
   have hw := mem_weight_space_of_eigenConditionOn A hH hψh hψ
@@ -91,6 +97,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
 noncomputable section
+open AbsoluteGrothendieck.W71.Ex (coeff_eq_zero_of_weight_ne_one eq_of_form_ab_eq form_sum_smul₂)
 variable (p : ℕ) [Fact p.Prime]
 
 variable {p} {X : Ctx p} (A : Arith X)
@@ -98,7 +105,7 @@ variable {p} {X : Ctx p} (A : Arith X)
 theorem inertiaPartOfInf₂_mono {H H' : Subgroup (padicAbsGaloisGroup p)} (h : H ≤ H') : inertiaPartOfInf₂ A H ≤ inertiaPartOfInf₂ A H' :=
   Subgroup.comap_mono (inf_le_inf_right _ h)
 
-theorem mem_span_weightOneFormSet (M : Mod X) (hF : M.IsFull) (c0 : Fin M.h → ℂ_[p]) (hc0 : M.FormHasWeight 1 c0) :
+theorem mem_span_weightOneFormSet (M : AbsoluteGrothendieck.L0.Mod X) (hF : M.IsFull) (c0 : Fin M.h → ℂ_[p]) (hc0 : M.FormHasWeight 1 c0) :
     c0 ∈ Submodule.span ℂ_[p] (weightOneFormSet A M) := by
   have hp : p ≠ 2 := X.hyp.1.1
   obtain ⟨hV, -, act, -, -, -, hP, -⟩ := M.ex
@@ -198,6 +205,9 @@ end
 end AbsoluteGrothendieck.WeakMarkings.U.W71.Ex
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W71.Ex
+open AbsoluteGrothendieck.L0 (GaussField₂ eps)
+open AbsoluteGrothendieck.W71.Ex (adapted_data_of_senCommutes cleanPairModule_holds fullness_holds
+  map_of_lattices_holds rank_bound_holds weight_one_dimension_holds)
 open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
 variable (p : ℕ) [Fact p.Prime]
 

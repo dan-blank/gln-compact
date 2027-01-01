@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.ResidueFieldCardinality
+import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.FrobeniusOrbits
 import AnabelianGeometry.Foundations.WildCovers.LaurentExpansion.AlgebraicOverPolynomials
 
 noncomputable section

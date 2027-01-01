@@ -1,5 +1,5 @@
-import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.BigHeckeAlgebra
-import ArtinConjecture.SolubleLayers.BoundaryPoints.Torus
+import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Defs
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Setting
 import ArtinConjecture.SolubleLayers.BoundaryPoints.CocycleAlgebra.Values
 import ArtinConjecture.SolubleLayers.Lagrangians.Identities
 noncomputable section

@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Classes.PeriodMapHomomorphism
 
 
@@ -6,9 +7,13 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TransportRankOne.R
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights
   AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TransportRankOne AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TransportRankOne.S0 Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (ClassesOfPoint Ctx Pt)
+open AbsoluteGrothendieck.L0 (EtaExistsUnique form)
+open AbsoluteGrothendieck.TransportRankOne.Res (Ev_mono₂ hy_eq_zero_of_Ev_eq_zero
+  minor_eq_zero_of_not_linearIndependent)
 variable {p : ℕ} [Fact p.Prime]
 
-theorem exists_linearIndependent_periods₂ (hH : EtaExistsUnique p) (hC : ClassesOfPoint p) {X : Ctx p} {M : Mod X} (z : Pt M) (hl : z.Level)
+theorem exists_linearIndependent_periods₂ (hH : EtaExistsUnique p) (hC : ClassesOfPoint p) {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} (z : Pt M) (hl : z.Level)
     (x : z.G.CC) (hx : z.Cl x) (Q : z.G.De → Prop) (hQ : z.G.HoldsOnOpenGaussSubgroup Q) :
     ∃ σ τ, Q σ ∧ Q τ ∧ LinearIndependent ℤ_[p] ![z.P x σ, z.P x τ] := by
   classical
@@ -40,10 +45,10 @@ theorem exists_linearIndependent_periods₂ (hH : EtaExistsUnique p) (hC : Class
   obtain ⟨i0, hi0⟩ := Function.ne_iff.1 ha
   funext i k
   have h5 : z.β a * z.eta x i k = z.G.zp (a i) * ∑ j, z.G.θ j * z.E x j k := by
-    simp only [Pt.β, Pt.E, GF.frm, form, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
+    simp only [Pt.β, Pt.E, AbsoluteGrothendieck.L0.GaussField₂.frm, form, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
     refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun l _ => ?_
     have := key i l k
-    simp only [GF.zp, RingHom.comp_apply] at this ⊢
+    simp only [AbsoluteGrothendieck.L0.GaussField₂.zp, RingHom.comp_apply] at this ⊢
     linear_combination (-(z.G.θ j * z.G.io (z.c j l))) * this
   rw [hEu k, mul_zero] at h5
   exact (mul_eq_zero.1 h5).resolve_left hβ

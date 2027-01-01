@@ -147,6 +147,7 @@ open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsFo
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Lv Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.PointsSpecialisationsForms (IsGenericHyperplaneSection)
 variable {p : ℕ} [Fact p.Prime]
 
 def visiblePointsFiniteAtEveryPrime {X : CtxAtEveryPrime p} (M : L0.ModAtEveryPrime X) (z : PtAtEveryPrime M) : Prop :=
@@ -192,7 +193,7 @@ theorem abel_converse_data_of_isFull_atEveryPrime (h0 : AbelRelationAtEveryPrime
     fun XX hXX j k => ?_⟩
   have e1 : ∑ y ∈ XX, (z.m y : z.G.CC) * z.E y j k =
       ∑ i, z.G.io (z.c j i) * ∑ y ∈ XX, (z.m y : z.G.CC) * z.eta y i k := by
-    simp only [PtAtEveryPrime.E, GF.frm, Finset.mul_sum]
+    simp only [PtAtEveryPrime.E, AbsoluteGrothendieck.L0.GaussField₂.frm, Finset.mul_sum]
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun y _ => by ring
   rw [e1]

@@ -3,6 +3,12 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FixedCentre
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FamilyExistence
 
+open AbsoluteGrothendieck.CrossedProductTowers (ap)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime PtAtEveryPrime form)
+open AbsoluteGrothendieck.LevelTower.Bp (weight_one_lift_apply_eq_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Dc (genusZero_isHom_ab_coord_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Fi (cross_form_atEveryPrime finiteCentre_pow_hom_atEveryPrime)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Fi
@@ -10,6 +16,11 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower (IsEvAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_one_smul)
+open AbsoluteGrothendieck.LevelTower.Fi (finiteCentre_span_cj_atEveryPrime
+  isConjInvariantFunctionalAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Nl (chi_one_eq_one)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Xx AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Bp
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
@@ -79,6 +90,13 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Dc (form_single_one₇ form_sum_smul₅
+  genusZero_exists_mem_ab_eq_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Fi (exists_open_subgroup_dvd_ab_coord_atEveryPrime
+  finiteCentre_cross_atEveryPrime finiteCentre_form_le finiteCentre_le_St_atEveryPrime
+  finiteCentre_lev_atEveryPrime finiteCentre_nat_atEveryPrime finiteCentre_pow_atEveryPrime
+  functionalStabiliserAtEveryPrime isPadicOneParameterSubgroupAtEveryPrime
+  norm_le_of_integral_homs_second_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Xx AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.GaussFieldAbelConverse.GaloisRestriction AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Bp
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
@@ -170,6 +188,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Qb)
+open AbsoluteGrothendieck.LevelTower.Fi (Z_mv_atEveryPrime cuspClassNormalisedPointsAtEveryPrime
+  finiteCentre_arith finiteCentre_cos_atEveryPrime finiteCentre_del_atEveryPrime finiteCentre_ex_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.GaussFieldAbelConverse.GaloisRestriction AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Rm
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}

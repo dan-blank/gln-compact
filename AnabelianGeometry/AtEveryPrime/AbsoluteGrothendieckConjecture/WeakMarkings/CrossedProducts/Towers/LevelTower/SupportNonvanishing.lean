@@ -2,6 +2,11 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.LevelZeroClasses
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FormDetection
 
+open AbsoluteGrothendieck.CrossedProductTowers (BigradedPolynomial SplitsOnHyperplanes Supp)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Vt (transportFormMatrix₃AtEveryPrime)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
@@ -9,6 +14,11 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (SymAtEveryPrime TrAtEveryPrime form)
+open AbsoluteGrothendieck.LevelTower.Dc (genusZero_exists_mem_ab_eq_atEveryPrime padicAbsGalois_smul_mul₂
+  padicAbsGalois_smul_natCast)
+open AbsoluteGrothendieck.LevelTower.Vt (vis_transportFormMatrix_mulVec_atEveryPrime)
+open AbsoluteGrothendieck.W77 (form_smul)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : ApAtEveryPrime A)
@@ -108,13 +118,17 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (HasAlgebraicCoefficients IsSpecializationOverAlgClosure)
+open AbsoluteGrothendieck.L0 (Eqv Qb)
+open AbsoluteGrothendieck.LevelTower.Vt (etaFormMatrix_transport_map_atEveryPrime
+  levelClassesAtPoint_transport_map_iff_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
 
 theorem zt_E_rep_eq_pow_mul_Y_atEveryPrime (l : ℕ) (x : Φ.I l) (t : ℕ) (j : Φ.J l) (b : Φ.J 0) :
     (Φ.zt t l).E (Φ.rep l x t) j (Φ.ι0 l b) = (p : Φ.C l) ^ Φ.e t l j * Φ.Y l x t j b := by
-  simp only [GaussPoint₂AtEveryPrime.E, FamAtEveryPrime.Y, FamAtEveryPrime.et, GF.frm, Finset.mul_sum]
+  simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.E, FamAtEveryPrime.Y, FamAtEveryPrime.et, AbsoluteGrothendieck.L0.GaussField₂.frm, Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ => ?_
   change (Φ.z l).G.io ((p : ℂ_[p]) ^ _ * _) * _ = _
   rw [map_mul, map_pow, map_natCast]
@@ -150,7 +164,7 @@ theorem nv_mem_YY_atEveryPrime (hI : InAtEveryPrime p) (a : Φ.J 0) (l : ℕ) {e
     have e2 := congrFun (congrFun (etaFormMatrix_transport_map_atEveryPrime (T t) hI.tr (a2 x)) j) (Φ.ι0 l b)
     rw [transportFormMatrix₃AtEveryPrime, d1, d3, Matrix.mul_apply] at e2
     refine Eq.trans ?_ (e2.trans (sum_mul_levelMatrix_base_row_atEveryPrime Φ l he b _))
-    simp only [GaussPoint₂AtEveryPrime.E, Matrix.of_apply, e1]
+    simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.E, Matrix.of_apply, e1]
   have hY : ∀ᶠ t in NonprincipalUltrafilter, ∀ j b, Φ.Y l x' t j b = ∑ i, (Φ.z l).G.io (Φ.N l e j i) * γ (Φ.Y l x t i b) := by
     filter_upwards [hE] with t a1 j b
     have hp : (p : Φ.C l) ^ Φ.e t l j ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
@@ -226,6 +240,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (ap)
+open AbsoluteGrothendieck.L0 (Spec)
+open AbsoluteGrothendieck.LevelTower.Cl (cl_pow_neg)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
@@ -276,11 +293,11 @@ theorem vis_scaled_coord_norm_le_atEveryPrime (hI : InAtEveryPrime p) (hB0 : Anc
     push Not at hc
     apply hne
     funext i k
-    simp only [GaussPoint₂AtEveryPrime.etaAt, Finset.filter_false_of_mem hc, Finset.sum_empty, Pi.zero_apply]
+    simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.etaAt, Finset.filter_false_of_mem hc, Finset.sum_empty, Pi.zero_apply]
   obtain ⟨u, hu, e1⟩ := a2.2.2.2 x (hX.1 x hx)
   obtain ⟨u, -, rfl⟩ := Finset.mem_image.1 hu
   have e2 := (((hI.cl X _ (Φ.zt t l)).2.2.2.2.2.2.1 _).2.2.2.1 _ e1).2
-  refine (a1 u y (by simpa only [GaussPoint₂AtEveryPrime.HasBlockPointAt, GaussPoint₂AtEveryPrime.E, e2] using hxy) j).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
+  refine (a1 u y (by simpa only [AbsoluteGrothendieck.L0.PtAtEveryPrime.HasBlockPointAt, AbsoluteGrothendieck.L0.PtAtEveryPrime.E, e2] using hxy) j).trans (mul_le_mul_of_nonneg_right ?_ (norm_nonneg _))
   have := Finset.single_le_sum (fun x _ => (hC x).le) (Finset.mem_univ u)
   linarith
 

@@ -1,4 +1,6 @@
-import GaussianModel.MaassForms.Adelic.CuspSpace
+import GaussianModel.MaassForms.Adelic.HaarMeasure
+import GaussianModel.MaassForms.Adelic.HilbertSchmidt
+import GaussianModel.MaassForms.Adelic.Operators.Unfolding
 
 noncomputable section
 namespace Maass.Automorphic.Lift

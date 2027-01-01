@@ -1,5 +1,9 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
+
+open AbsoluteGrothendieck.L0 (Ctx)
+open AbsoluteGrothendieck.LevelTower.Cn (relIndex_mul_le_card_of_disjoint_cosets)
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cn
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -120,11 +124,13 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cn
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.L0 (Mod Pt)
+open AbsoluteGrothendieck.LevelTower.Cn (eqv_one_apply₄ point_beta_zero₆)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (Φ : Fam A)
 
 theorem period_one_eq_zero₄ (hI : In p) {M : Mod X} (z : Pt M) (x : z.G.CC) : z.P x 1 = 0 := by
   have hs : z.β (z.P x 1) = (1 : z.G.De).1 x - x := by
-    unfold GaussPoint₂.P GF.PP
+    unfold AbsoluteGrothendieck.L0.Pt.P AbsoluteGrothendieck.L0.GaussField₂.PP
     exact Classical.epsilon_spec (p := fun a => z.β a = (1 : z.G.De).1 x - x) ⟨0, by rw [point_beta_zero₆]; simp⟩
   have h0 : z.β (z.P x 1) = 0 := by rw [hs]; simp
   obtain ⟨c, hc, hb⟩ := (hI.cl X M z).2.1
@@ -355,6 +361,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cn
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cn (chainCount_closed)
 open Classical Pointwise
 variable {p : ℕ} [Fact p.Prime]
 

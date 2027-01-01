@@ -5,6 +5,7 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.SecondMomentDistributions.MM Filter Topology
 open AbsoluteGrothendieck.TransportRankOne.Cof (pow_dvd_iff_toZModPow_eq_zero₃ restrict_mem_weightHom_of_le)
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Mod Pt)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_character_eq_zero_on_weightOneKernel (hCu : ClosedSurfaceClasses.L0.CuspStatement p) (hS : NoUniversalUnramifiedNorm p) {X : Ctx p} {M : Mod X} {z : Pt M} (hF : M.IsFull)

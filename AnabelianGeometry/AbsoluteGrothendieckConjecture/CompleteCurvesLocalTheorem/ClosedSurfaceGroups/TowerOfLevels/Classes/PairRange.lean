@@ -1,17 +1,21 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72.Fox
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx)
+open AbsoluteGrothendieck.W72 (Cong)
+open AbsoluteGrothendieck.W72.Fox (isHom_map_pow_eq_nsmul)
 variable {p : ℕ} [Fact p.Prime]
 
-theorem exists_action_pair₃ {X : Ctx p} (M : Mod X) : ∃ act : OpenInertiaAction p M.h, Pair p X.ρ M.V act M.ab := by
+theorem exists_action_pair₃ {X : Ctx p} (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) : ∃ act : OpenInertiaAction p M.h, Pair p X.ρ M.V act M.ab := by
   obtain ⟨-, -, act, -, -, -, hP, -⟩ := (exists_pair_foxDerivationMatrix₂ M)
   exact ⟨act, hP⟩
 
-theorem range_beta_proj_iff_cong_zero {X : Ctx p} (M M' : Mod X) (k : ℕ) (π : M'.B →ₗ[ℤ_[p]] M.B) (hV : M.IsModPowerKernel k M'.V)
+theorem range_beta_proj_iff_cong_zero {X : Ctx p} (M M' : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) (k : ℕ) (π : M'.B →ₗ[ℤ_[p]] M.B) (hV : M.IsModPowerKernel k M'.V)
     (hπ : ∀ v ∈ M'.V, M.ab v = π (M'.ab v)) {CC : Type} (β : M.B → CC) (y : CC) :
     (∃ a', y = β (π a')) ↔ ∃ a, Cong k a 0 ∧ y = β a := by
   obtain ⟨act, hP⟩ := exists_action_pair₃ M

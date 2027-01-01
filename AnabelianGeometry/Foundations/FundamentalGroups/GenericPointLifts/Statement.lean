@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.Defs
-import AnabelianGeometry.Foundations.Statements.GenericTower.FrobeniusPush
 
 noncomputable section
 

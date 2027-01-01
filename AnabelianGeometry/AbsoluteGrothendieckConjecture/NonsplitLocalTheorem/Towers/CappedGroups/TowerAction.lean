@@ -1,5 +1,8 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.CrossedProducts
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
+
+open AbsoluteGrothendieck.L0 (Ctx Qb)
 
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
@@ -66,6 +69,7 @@ end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (normal_of_finite_orbits_of_fixed_mem_range)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre0 A) (V : Subgroup X.F)
 
 def infInclusionHom : ↥(T.D ⊓ V) →* T.E where
@@ -268,6 +272,7 @@ end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (isOpen_coe_top_subgroup)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre0 A)
 
 theorem finiteDimensional_fixedField_top₅ : FiniteDimensional (RatFunc (Qb p)) (T.M ⊤) := by
@@ -317,6 +322,7 @@ end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (ga_proPGroup)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre0 A) (V : Subgroup X.F)
 
 theorem proP_galoisGroup_fixedField₂ (hV : IsOpen (V : Set X.F)) : ProP p (T.KK ≃ₐ[T.M V] T.KK) := by
@@ -349,6 +355,7 @@ end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch Polynomial
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (comap_valuation_le_iff₅)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre0 A) (V : Subgroup X.F)
 
 instance ga_tower : IsScalarTower (Qb p) (T.M V) T.KK :=

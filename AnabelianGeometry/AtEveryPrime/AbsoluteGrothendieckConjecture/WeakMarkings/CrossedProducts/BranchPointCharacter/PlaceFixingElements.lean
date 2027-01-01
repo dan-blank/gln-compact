@@ -6,6 +6,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.BranchPointCharacter
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) (O : Place (Qb p) T.KK)
 
 theorem exists_open_keeps_place_below_and_fixes_atEveryPrime (t0 : T.KK) :

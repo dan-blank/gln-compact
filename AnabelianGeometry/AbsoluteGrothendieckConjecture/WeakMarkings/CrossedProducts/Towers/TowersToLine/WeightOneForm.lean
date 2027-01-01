@@ -1,6 +1,9 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
+
+open AbsoluteGrothendieck.L0 (Ctx GaussField₂ Mod Qb)
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter Topology
@@ -65,6 +68,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
+open AbsoluteGrothendieck.TowerFormsPoints.S8 (forall_isHom_ab form_linearCombination)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : Ctx p} {A : Arith X}
 
@@ -102,6 +107,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints (FiniteSetInFiniteExtension)
+open AbsoluteGrothendieck.TowerFormsPoints.S8 (eval2_const_mul_of_isHomogeneous)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : Ctx p} {A : Arith X}
 
@@ -157,6 +164,7 @@ end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints (CU.additiveOn_apply_inv)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : Ctx p} {A : Arith X}
 
@@ -173,6 +181,7 @@ end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.KY (valuation_lt_one_iff_eq_zero_or_inv_notMem₅)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : Ctx p} {A : Arith X}
 

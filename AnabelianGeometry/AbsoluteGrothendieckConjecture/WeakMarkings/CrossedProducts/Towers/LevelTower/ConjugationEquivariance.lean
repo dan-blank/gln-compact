@@ -1,12 +1,17 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FormDetection
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.EtaBoundRestriction
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.TowerGaloisGroup
+
+open AbsoluteGrothendieck.L0 (Ctx chi)
+open AbsoluteGrothendieck.LevelTower.Xx (hy_eq_sum_of_linear_relation isHom_eq_sum_basis₂)
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Xx
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_smul_mul₂ padicAbsGalois_smul_sum)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Tw
@@ -81,7 +86,7 @@ theorem eta_conj_equivariant (hI : In p) (hq : Φ.IsDeckElementOver T τ q) {V :
   simp only [Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun s' _ => by
-    simp only [GF.zp, RingHom.comp_apply]
+    simp only [AbsoluteGrothendieck.L0.GaussField₂.zp, RingHom.comp_apply]
     ring
 
 end
@@ -91,6 +96,11 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Xx
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower (G0)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_inv_smul_smul padicAbsGalois_mul_smul₂
+  padicAbsGalois_one_smul)
+open AbsoluteGrothendieck.LevelTower.Nl (absGalois_smul_chi₂ chi_absGalois_ne_zero chi_mul_absGalois)
+open AbsoluteGrothendieck.LevelTower.Xx (HC_apply_conj₂ exists_basis_expansion_HC)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Tw
@@ -234,7 +244,7 @@ theorem etaBound_of_towerStabiliserGroup (hI : In p) (hyy : LimitPointProperties
   simp only [e1, map_sum, map_mul, Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun s' _ => by
-    simp only [GF.zp, RingHom.comp_apply]
+    simp only [AbsoluteGrothendieck.L0.GaussField₂.zp, RingHom.comp_apply]
     ring
 
 end

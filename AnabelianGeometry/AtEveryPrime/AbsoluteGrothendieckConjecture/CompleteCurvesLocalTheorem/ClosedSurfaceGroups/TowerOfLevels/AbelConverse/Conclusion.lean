@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.AbelConverse.Conclusion
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.VisiblePoints
 
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lr (lr_S lr_S_smul lr_mv)
+
 
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Lr
@@ -74,7 +76,7 @@ def lr_Pack_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : Pt
       lr_S XX (fun x => (z.m x : z.G.CC)) z.E w v = 0) ∧
     (∀ mm, MvPolynomial.coeff mm (∏ a, ∑ j, MvPolynomial.C (U a j) * MvPolynomial.X j) ∈
       IntermediateField.adjoin ℂ_[p] (Set.range z.G.θ)) ∧
-    (∀ a, Algebra.trdeg ℂ_[p] (Rat p (U a)) ≤ 1) ∧
+    (∀ a, Algebra.trdeg ℂ_[p] (AbsoluteGrothendieck.L0.Rat p (U a)) ≤ 1) ∧
     ∀ a, ∃ H G V W : MvPolynomial (Fin (M.d + 1)) ℂ_[p], ∀ a',
       (∀ P : MvPolynomial (Fin (M.d + 1)) ℂ_[p],
         MvPolynomial.aeval (U a) P = 0 ↔ MvPolynomial.aeval (U a') P = 0) →
@@ -95,6 +97,7 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisati
 open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 MvPolynomial
 
 noncomputable section
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lr (lr_mv_back lr_ratio)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem lr_last_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (XX : Finset z.G.CC) (w : z.G.CC → Fin (M.d + 1) → z.G.CC)
@@ -180,6 +183,9 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂ AbsoluteGrothendieck.ResiduesAndForms.P.LocalResidues AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Lv Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lr (abs_unmat aeval_relations_map_to_gaussField
+  coeff_prod_linearForms_mem derivation_eq_sum_after_change_of_basis lr_T lr_abs_T lr_p11 lr_prop_map)
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lv (gaussField_theta_algebraicIndependent)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem abelConverse_conclusion_of_data_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (XX : Finset z.G.CC) (hXX : z.Reps XX)

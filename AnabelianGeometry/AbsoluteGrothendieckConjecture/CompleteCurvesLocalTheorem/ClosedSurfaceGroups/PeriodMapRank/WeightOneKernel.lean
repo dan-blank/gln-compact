@@ -6,6 +6,7 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.SecondMomentDistributions.MM Filter Topology
 open AbsoluteGrothendieck.TransportRankOne.Cof (pow_dvd_iff_toZModPow_eq_zero₃ restrict_mem_weightHom_of_le)
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Mod)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem isHom_ab_coordinate {X : Ctx p} (M : Mod X) : ∀ i, IsHom p M.V fun y => M.ab y i := by

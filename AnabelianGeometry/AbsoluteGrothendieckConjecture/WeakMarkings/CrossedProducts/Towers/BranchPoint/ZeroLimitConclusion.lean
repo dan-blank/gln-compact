@@ -1,10 +1,22 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.ZeroLimitPlace
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.NearbyExponents
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.G3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Eqv Mod Pt Step form)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (beta_add₂ conj_ne_one_of_ne_one cuspElement_ne_one
+  eqv_beta_symm₂ form_apply_add self_cyc)
+open AbsoluteGrothendieck.W82 (Cm.clu_of_eqv_of_fine_depth_zero Cm.cm_child Cm.cm_ex Cm.cm_fine Cm.cm_le
+  Cm.cm_par Cm.exists_limit_class_eventually_clu Cm.step_V_eq_of_depth_zero IsCuspGeneratorAtLevel Scl Shr fm
+  lin on)
+open AbsoluteGrothendieck.W82.G3 (eventually_iteratedHyperfilter_unpair_iff exists_eqv_of_pairwise_not_eqv
+  isClassOverSet isClassOverSet_of_eqv iteratedHyperfilter iteratedUltrafilter_shrinks_along_steps
+  scaledSecondStep scaledSecondStep_pt_c_eq_pow_smul sub_beta_eq_map sub_form_apply_eq sub_map_lin
+  sum_multiplicity_isClassOverSet_le tendsto_unpairFst_hyperfilter twoStepExponent unpairFst unpairSnd
+  unscaledFormIndices)
 variable {p : ℕ} [Fact p.Prime]
 
 open Classical in
@@ -82,7 +94,7 @@ theorem exhaustionAtOneLevel_of_cuspKillingLatticeExists (h : In p) (hef : Point
       isClassOverSet ((scaledSecondStep s s' (unpairFst n)).scale (unpairSnd n)) (isClassOverSet (s.scale (unpairFst n)) S) (x r n) := fun r => by
     obtain ⟨κ1, k1, k2⟩ := exists_class_limit_two_steps h s s' (x r) ((b7 r).mono fun n a => a.2.1)
     have k3 : S κ1 := ⟨b + M.ab (f r), s.φ.injective (s'.φ.injective (by
-      rw [b8 r _ k1, lin, GaussPoint₂.β, ← Finset.sum_add_distrib, map_sum, map_sum, map_sum]
+      rw [b8 r _ k1, lin, AbsoluteGrothendieck.L0.Pt.β, ← Finset.sum_add_distrib, map_sum, map_sum, map_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [← mul_add, ← map_add, map_mul, map_mul, map_mul, hs.2.2.2.2.1, hs.2.2.2.2.2, s.mapCompEmbedding, s.φ_θ, s'.mapCompEmbedding,
         s'.φ_θ, form_apply_add, add_assoc]
@@ -104,7 +116,7 @@ theorem exhaustionAtOneLevel_of_cuspKillingLatticeExists (h : In p) (hef : Point
     (Eventually.of_forall fun N => (hxf N).1)
   have k4 : S κ0 := ⟨0, by
     rw [s.φ.injective (tendsto_nhds_unique k2 (hxl.mono_left hU)), ← sub_map_lin hs]
-    simp [GaussPoint₂.β, form]⟩
+    simp [AbsoluteGrothendieck.L0.Pt.β, form]⟩
   let P : Q → ℕ → ℕ → ℕ → Prop := fun r N N' n => IsPt (T1 r).toPre0 M2.V z2.G (io r n) (q r n) ∧
     ((scaledSecondStep s s' N).pt N').eta (x r n) = - z2.G.hy (fun δ => M2.ab (q r n δ)) ∧ ((scaledSecondStep s s' N).pt N').Cl (x r n) ∧
     ∃ κ, ((scaledSecondStep s s' N).scale N').Par (x r n) κ ∧ (s.pt N).eta κ = 0

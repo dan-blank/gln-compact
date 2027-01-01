@@ -1,12 +1,16 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.InertiaRestriction
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime chi form)
+open AbsoluteGrothendieck.W71.Ex (isOpen_subgroup_iInf_fin)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W71.Ex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
 
 noncomputable section
+open AbsoluteGrothendieck.W71.Ex (cyclotomicCharPow_eq_chi_zpow)
 variable (p : ℕ) [Fact p.Prime]
 variable {p} {X : CtxAtEveryPrime p} (A : ArithAtEveryPrime X)
 
@@ -65,6 +69,7 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
 
 noncomputable section
+open AbsoluteGrothendieck.W71.Ex (exists_eq_form_of_weight_one_atEveryPrime)
 variable (p : ℕ) [Fact p.Prime]
 variable {p} {X : CtxAtEveryPrime p} (A : ArithAtEveryPrime X)
 
@@ -96,6 +101,8 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
 
 noncomputable section
+open AbsoluteGrothendieck.W71.Ex (coeff_eq_zero_of_weight_ne_one_atEveryPrime eq_of_form_ab_eq_atEveryPrime
+  form_sum_smul₂)
 variable (p : ℕ) [Fact p.Prime]
 variable {p} {X : CtxAtEveryPrime p} (A : ArithAtEveryPrime X)
 
@@ -208,6 +215,10 @@ end AbsoluteGrothendieck.WeakMarkings.U.W71.Ex
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W71.Ex
+open AbsoluteGrothendieck.L0 (GaussField₂ eps)
+open AbsoluteGrothendieck.W71.Ex (adapted_data_of_senCommutes_atEveryPrime cleanPairModule_holds_atEveryPrime
+  fullness_holds_atEveryPrime map_of_lattices_holds_atEveryPrime rank_bound_holds_atEveryPrime
+  weight_one_dimension_holds_atEveryPrime)
 open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
 variable (p : ℕ) [Fact p.Prime]
 

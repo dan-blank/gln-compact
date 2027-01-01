@@ -1,5 +1,11 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.EtaBoundRestriction
+
+open AbsoluteGrothendieck.L0 (Ctx)
+open AbsoluteGrothendieck.LevelTower (G0)
+open AbsoluteGrothendieck.LevelTower.Pp (ppK)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Pp
@@ -23,6 +29,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Pp
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Pp (exists_pow_small₂ gaussField_frm_add norm_frm_le_mul)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 theorem eventually_ancestorZero_ne₃ (hI : In p) (hqw : TowerStabiliserGroup p) (hb0 : AncestorLimitsBaseLevel p) (hlev : AncestorEtaCloseToNegEta₃ p) (hG : G0 X) (Φ : Fam A)
@@ -116,6 +123,9 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Pp
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.LevelTower.Pp (exists_dvd_factorial_iterate_eq₂ exists_eventually_coset_and_congr₂
+  par_iterate_and_dvd_sub_mul)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X} {Φ : Fam A}

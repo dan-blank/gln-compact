@@ -2,6 +2,9 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FormDetection
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.StableChainInduction
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime chi form)
+open AbsoluteGrothendieck.LevelTower.Dc (form_sum_smul₅ padicAbsGalois_smul_mul₂ padicAbsGalois_smul_sum)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
@@ -230,6 +233,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (SymAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Sc (sc_tw)
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {b : sc_B0 A}
@@ -289,6 +294,11 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (StepAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_mul_smul₂)
+open AbsoluteGrothendieck.LevelTower.Nl (absGalois_smul_chi₂ chi_absGalois_ne_zero chi_mul_absGalois
+  eq_of_sum_smul_form_ab_eq_atEveryPrime mod_ab_conj_of_mem_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Sc (sc_sum_emb)
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
@@ -362,6 +372,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Sc (sc_blocks)
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl
 variable {p : ℕ} [Fact p.Prime]
 

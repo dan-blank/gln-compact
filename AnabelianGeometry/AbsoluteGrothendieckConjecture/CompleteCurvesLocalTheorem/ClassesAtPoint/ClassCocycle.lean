@@ -1,12 +1,15 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.TowerDefs
 
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Pt)
+open AbsoluteGrothendieck.L0 (form)
+
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.PointClassCocycle
 open AbsoluteGrothendieck.PointsSpecialisationsForms.Pl (gaussAut_inv_apply_apply)
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
 noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M : Mod X} (z : Pt M)
+variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} (z : Pt M)
 
 theorem point_beta_add₅ (a b : M.B) : z.β (a + b) = z.β a + z.β b := by
   simp only [Pt.β, form, Pi.add_apply, map_add, add_mul, Finset.sum_add_distrib, mul_add]
@@ -88,7 +91,8 @@ open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck
 open AbsoluteGrothendieck.PointsSpecialisationsForms.Pl (gaussAut_inv_apply_apply)
 open AbsoluteGrothendieck.PointsSpecialisationsForms.Xr (norm_gaussField_theta relIndex_le_card_of_coset_injective map_mem_FF_of_isometric gaussField_ev_comap)
 noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M M' : Mod X} {z : Pt M} {z' : Pt M'}
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Step)
+variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M M' : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} {z : Pt M} {z' : Pt M'}
 
 theorem norm_beta_sub_step_le₂ (s : Step z z') {μ : ℝ} (h0 : 0 ≤ μ) (hμ : ∀ l, l ∉ Set.range s.ι → ∀ i, ‖z'.c l i‖ ≤ μ)
     (a : M'.B) : ‖z'.β a - s.φ (z.β (s.π a))‖ ≤ μ := by

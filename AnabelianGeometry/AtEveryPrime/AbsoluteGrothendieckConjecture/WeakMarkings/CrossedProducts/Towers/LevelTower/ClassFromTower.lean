@@ -9,6 +9,11 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Eqv PtAtEveryPrime Qb chi form)
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime top_at_smul_atEveryPrime top_beta_add_atEveryPrime
+  top_eqv_symm top_eqv_trans vis_smul_of_ne_zero₂_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_one_smul)
+open AbsoluteGrothendieck.LevelTower.Nl (chi_one_eq_one)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.To
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
@@ -110,7 +115,7 @@ theorem visibleClassFromTower_of_inputs₂_atEveryPrime (hI : InAtEveryPrime p) 
   obtain ⟨hA', -, -, hinj, hreps, -, h0⟩ := ancestorLimitsBaseLevel_holds₆_atEveryPrime hI X A Φ
   obtain ⟨-, -, -, -, -, -, hx1, -, hx2⟩ := hI.cl X (Φ.M 0) (Φ.z 0)
   have hat : ∀ x x' y', Eqv (Φ.z 0).β x x' → ((Φ.z 0).HasBlockPointAt x' y' ↔ (Φ.z 0).HasBlockPointAt x y') := fun x x' y' e => by
-    simp only [GaussPoint₂AtEveryPrime.HasBlockPointAt, GaussPoint₂AtEveryPrime.E, ((hx1 x).2.2.2.1 x' e).2]
+    simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.HasBlockPointAt, AbsoluteGrothendieck.L0.PtAtEveryPrime.E, ((hx1 x).2.2.2.1 x' e).2]
   obtain ⟨a, ha⟩ := Function.ne_iff.1 hy.1
   have ha : y a ≠ 0 := ha
   have hy0 : ((y a)⁻¹ • y) ≠ 0 := smul_ne_zero (inv_ne_zero ha) hy.1
@@ -125,7 +130,7 @@ theorem visibleClassFromTower_of_inputs₂_atEveryPrime (hI : InAtEveryPrime p) 
       push Not at hc
       apply hne
       funext i k
-      simp only [GaussPoint₂AtEveryPrime.etaAt, Finset.filter_false_of_mem hc, Finset.sum_empty, Pi.zero_apply]
+      simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.etaAt, Finset.filter_false_of_mem hc, Finset.sum_empty, Pi.zero_apply]
     obtain ⟨x, hx, hxy⟩ := this
     obtain ⟨x1, h, e⟩ := hreps.2.2 x (hXX.1 x hx)
     obtain ⟨u, -, rfl⟩ := Finset.mem_image.1 h
@@ -161,7 +166,7 @@ theorem visibleClassFromTower_of_inputs₂_atEveryPrime (hI : InAtEveryPrime p) 
       (top_eqv_trans hβ (hσ ⟨x, hx⟩) e))⟩⟩
   have e1 : (Φ.z 0).etaAt XX y i k = ∑ u ∈ Finset.univ.filter (fun u => Φ.PointTendsTo₅ 0 u ((y a)⁻¹ • y)),
       (Φ.m 0 u : Φ.C 0) * (Φ.z 0).eta (Φ.x0 u) i k := by
-    rw [GaussPoint₂AtEveryPrime.etaAt, Finset.sum_filter, Finset.sum_filter, ← Finset.sum_coe_sort XX]
+    rw [AbsoluteGrothendieck.L0.PtAtEveryPrime.etaAt, Finset.sum_filter, Finset.sum_filter, ← Finset.sum_coe_sort XX]
     refine Fintype.sum_bijective σ hbij _ _ fun x => ?_
     rw [((hx1 _).2.2.2.1 x (hσ x)).1, ((hx1 _).2.2.2.1 x (hσ x)).2, (h0 _).1]
     exact if_congr ((hat _ _ _ (hσ x)).trans (hiff _).symm) rfl rfl

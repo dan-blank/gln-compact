@@ -1,7 +1,9 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.AlgebraicForms
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W72
+open AbsoluteGrothendieck.L0 (EmbeddingStatement)
 open AbsoluteGrothendieck.WeakMarkings.U.L0
 variable (p : ℕ) [Fact p.Prime]
 

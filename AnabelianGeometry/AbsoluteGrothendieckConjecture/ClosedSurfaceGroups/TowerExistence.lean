@@ -11,6 +11,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Surf
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem
 open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Ctx Mod)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem tow_perf {X : Ctx p} (M : Mod X) : M.Perfect := fun _ _ h => h.choose.elim0

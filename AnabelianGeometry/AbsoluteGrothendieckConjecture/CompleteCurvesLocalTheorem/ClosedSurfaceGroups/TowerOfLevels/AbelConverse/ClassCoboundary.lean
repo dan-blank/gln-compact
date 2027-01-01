@@ -1,9 +1,12 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Dx
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Dt AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Hv Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Mod Pt)
+open AbsoluteGrothendieck.L0 (Eqv)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem beta_period_eq_coboundary {X : Ctx p} {M : Mod X} (z : Pt M) {x : z.G.CC} {σ : z.G.De} (h : Eqv z.β x (σ.1 x)) :

@@ -1,6 +1,11 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.EtaBoundOneLevel
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.EtaBoundRestriction
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Pp (ppKAtEveryPrime)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Pp
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -27,6 +32,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Pp (exists_pow_small₂ gaussField_frm_add norm_frm_le_mul)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 theorem eventually_ancestorZero_ne₃_atEveryPrime (hI : InAtEveryPrime p) (hqw : TowerStabiliserGroupAtEveryPrime p) (hb0 : AncestorLimitsBaseLevelAtEveryPrime p) (hlev : AncestorEtaCloseToNegEta₃AtEveryPrime p) (hG : G0AtEveryPrime X) (Φ : FamAtEveryPrime A)
@@ -125,6 +131,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.LevelTower.Pp (exists_dvd_factorial_iterate_eq₂
+  exists_eventually_coset_and_congr₂_atEveryPrime par_iterate_and_dvd_sub_mul)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {Φ : FamAtEveryPrime A}
 

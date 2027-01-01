@@ -7,6 +7,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (BigradedPolynomial)
+open AbsoluteGrothendieck.L0 (linProd polynomialInSecondVariables)
+open AbsoluteGrothendieck.LevelTower.Yy (chAt_map_semilinear map_galoisExtendCompletion_map_inv)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem isChow_map_galoisExtendCompletion₂_atEveryPrime {X : CtxAtEveryPrime p} {M : L0.ModAtEveryPrime X} (z : PtAtEveryPrime M) (δ : ℕ) (Ch : BigradedPolynomial p (M.d + 1)) (hC : IsChowAtEveryPrime p z δ Ch)

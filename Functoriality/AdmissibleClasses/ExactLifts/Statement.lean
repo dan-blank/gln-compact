@@ -16,7 +16,6 @@ import Functoriality.Statements.LFunctions.CompletedLFunctions.Gluing
 import Functoriality.Statements.LFunctions.CompletedLFunctions.RealGammaFactors
 import Functoriality.Statements.LFunctions.EpsilonFactors.HeckeProductFormula
 import Functoriality.Statements.LFunctions.EpsilonFactors.LocalShape
-import Functoriality.TensorProducts.Statements.Joint
 import Functoriality.TensorProducts.JacquetIntegral.Defs
 import Functoriality.Statements.PadicGroups.ParabolicInduction.SphericalLine
 import Functoriality.Statements.Assembly.AutomorphicRepresentations.Main

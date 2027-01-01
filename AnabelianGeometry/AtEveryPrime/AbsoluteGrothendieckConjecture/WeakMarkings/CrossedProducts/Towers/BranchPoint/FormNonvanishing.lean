@@ -8,6 +8,13 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.CommonTower
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime StepAtEveryPrime form)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (eqv_beta_symm₂_atEveryPrime)
+open AbsoluteGrothendieck.W82 (Cm.clu_of_eqv_of_depth_zero_atEveryPrime Cm.cm_E_lim_atEveryPrime
+  Cm.cm_beta_inj_atEveryPrime Cm.cm_child_atEveryPrime Cm.cm_eta_lim_atEveryPrime Cm.cm_ex
+  Cm.cm_fine_atEveryPrime Cm.cm_le_atEveryPrime Cm.cm_par_atEveryPrime Cm.cm_scale_c_atEveryPrime
+  Cm.ept_eq_neg_E_atEveryPrime Cm.exists_limit_class_eventually_clu_atEveryPrime
+  Cm.step_V_eq_of_depth_zero_atEveryPrime EptAtEveryPrime fmAtEveryPrime linAtEveryPrime onAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {M M' : ModAtEveryPrime X}
 
@@ -25,9 +32,9 @@ theorem exists_form_step_ne_zero_atEveryPrime (h : InAtEveryPrime p) (hef : Poin
   push Not at h0
   let Y : (Fin M'.h → z'.G.CC) →ₗ[z'.G.CC] z'.G.CC :=
     { toFun := fun y => ∑ l, z'.G.θ l * z'.G.frm (z'.c l) y
-      map_add' := fun y y' => by simp only [GF.frm, Pi.add_apply, mul_add, Finset.sum_add_distrib]
+      map_add' := fun y y' => by simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, Pi.add_apply, mul_add, Finset.sum_add_distrib]
       map_smul' := fun c y => by
-        simp only [GF.frm, Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
+        simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, Pi.smul_apply, smul_eq_mul, RingHom.id_apply, Finset.mul_sum]
         exact Finset.sum_congr rfl fun l _ => Finset.sum_congr rfl fun i _ => by ring }
   let Z : (Fin M'.R → z'.G.CC) →ₗ[z'.G.CC] (Fin M'.h → z'.G.CC) :=
     { toFun := fun v i => ∑ r, v r * z'.G.zp (M'.ab (M'.b r) i)
@@ -74,7 +81,7 @@ theorem exists_form_step_ne_zero_atEveryPrime (h : InAtEveryPrime p) (hef : Poin
   rw [hcl.closure_eq] at h1
   refine ha (Cm.cm_beta_inj_atEveryPrime h.h.cl z' (Eq.trans ?_ h1))
   change _ = ∑ l, z'.G.θ l * z'.G.frm (z'.c l) _
-  simp only [GaussPoint₂AtEveryPrime.β, form, GF.frm, map_sum, map_mul, GF.zp, RingHom.comp_apply, mul_comm]
+  simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.β, form, AbsoluteGrothendieck.L0.GaussField₂.frm, map_sum, map_mul, AbsoluteGrothendieck.L0.GaussField₂.zp, RingHom.comp_apply, mul_comm]
 
 theorem gt_g2_atEveryPrime (h : InAtEveryPrime p) (h23 : ClassHasFormOfTowerZeroAtEveryPrime p) (hef : PointFormValueAtZeroAtEveryPrime p) (hd : UltrafilterTowerDatumConstantAtEveryPrime p) (hr : ThirdPartStatementAtEveryPrime p)
     (h3 : PointClassEigensectionValuesAtEveryPrime p) (hls : LimitClassHasPlaceCocycleAtEveryPrime p) (hcv : DepthZeroStepCuspValuesAtEveryPrime p) (hlev : LevelStatementAtEveryPrime p) (hei : VanishingCuspClassAtEveryPrime p) : PlaceOverCuspClassAtEveryPrime p := by
@@ -95,7 +102,7 @@ theorem gt_g2_atEveryPrime (h : InAtEveryPrime p) (h23 : ClassHasFormOfTowerZero
       ∃ (io : T.KK →+* z'.G.CC) (q : z'.G.De → X.F), IsPtAtEveryPrime T.toPre0AtEveryPrime M'.V z'.G io q ∧
         ∀ j k, EptAtEveryPrime (s.pt N) q j k = - (s.pt N).E y j k := by
     filter_upwards [hL, hF μ0 h0 le_rfl] with N a b
-    obtain ⟨x', a1, a2⟩ := Cm.cm_child_atEveryPrime h.h.cl (s.scale N) b (κ := linAtEveryPrime z α0) (by unfold GaussPoint₂AtEveryPrime.Cl; omega)
+    obtain ⟨x', a1, a2⟩ := Cm.cm_child_atEveryPrime h.h.cl (s.scale N) b (κ := linAtEveryPrime z α0) (by unfold AbsoluteGrothendieck.L0.PtAtEveryPrime.Cl; omega)
     exact ⟨x', a2, a1, a x' a1, hch M' (s.pt N) ((Cm.cm_le_atEveryPrime s).trans (hB.1.2.1.trans hle)) hf a
       (algebraic_point_scale_atEveryPrime z' _ N ha) x' a1⟩
   obtain ⟨y1, hy1⟩ := h1.choice
@@ -137,13 +144,13 @@ theorem gt_g2_atEveryPrime (h : InAtEveryPrime p) (h23 : ClassHasFormOfTowerZero
   · have c3 := (Cm.cm_E_lim_atEveryPrime s h0 _ id hF x _ h7 j k).neg
     rw [k4] at c3
     have c4 := tendsto_nhds_unique (c2 j k) (c3.congr' (hz.mono fun N a => (Cm.ept_eq_neg_E_atEveryPrime _ a.2.2.2.1 _ _).symm))
-    exact absurd (by simpa [GF.frm] using c4) c1
+    exact absurd (by simpa [AbsoluteGrothendieck.L0.GaussField₂.frm] using c4) c1
   refine ⟨T, O, f, hfU, α, H, b, hT, hM, b1, b2, ?_, ?_, fmAtEveryPrime z' l, hV ▸ hw l, g l, hV ▸ hg l, fun j γ hγ => ?_⟩
   · obtain ⟨H1, d1, d2⟩ := (hls X A T M' z' s.pt _ (Finset.univ.map s.ι) _ g B U1 io x q1 (s.φ κ) O
       (Function.extend s.ι (fun j => α j + form (z.c j) b) 0) hD (Cm.cm_scale_c_atEveryPrime z' _ · ·)
       (fun j => ⟨fun e N => if_pos (by simpa using e), fun e => by
         simp only [Cm.cm_ex, if_neg (show j ∉ Set.range s.ι by simpa using e)]; exact hU⟩) c1 k2 hz).1 (by
-      rw [Finset.sum_map, hb, linAtEveryPrime, GaussPoint₂AtEveryPrime.β, ← Finset.sum_add_distrib, map_sum]
+      rw [Finset.sum_map, hb, linAtEveryPrime, AbsoluteGrothendieck.L0.PtAtEveryPrime.β, ← Finset.sum_add_distrib, map_sum]
       refine Finset.sum_congr rfl fun j _ => ?_
       rw [s.ι.injective.extend_apply, ← mul_add, ← map_add, map_mul, s.φ_θ, s.mapCompEmbedding])
     refine ⟨H1, d1, fun u hu => ?_⟩

@@ -1,5 +1,9 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower
+
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Pt)
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lr (lr_S lr_S_smul lr_mv)
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Lr
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.GaussPointSenTheory.SenOperator AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.SenSplittingMarkedGroup.O AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
@@ -56,7 +60,7 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-def lr_Pack {X : Ctx p} {M : Mod X} (z : Pt M) (XX : Finset z.G.CC) : Prop :=
+def lr_Pack {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} (z : Pt M) (XX : Finset z.G.CC) : Prop :=
   ∃ (δ : ℕ) (U : Fin δ → Fin (M.d + 1) → z.G.CC) (MU : Fin δ → z.G.CC)
     (A B : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]) (w : z.G.CC → Fin (M.d + 1) → z.G.CC),
     A * B = 1 ∧ B * A = 1 ∧ (∀ a, U a 0 = 1) ∧ Function.Injective U ∧ (∀ a, MU a ≠ 0) ∧
@@ -68,7 +72,7 @@ def lr_Pack {X : Ctx p} {M : Mod X} (z : Pt M) (XX : Finset z.G.CC) : Prop :=
       lr_S XX (fun x => (z.m x : z.G.CC)) z.E w v = 0) ∧
     (∀ mm, MvPolynomial.coeff mm (∏ a, ∑ j, MvPolynomial.C (U a j) * MvPolynomial.X j) ∈
       IntermediateField.adjoin ℂ_[p] (Set.range z.G.θ)) ∧
-    (∀ a, Algebra.trdeg ℂ_[p] (Rat p (U a)) ≤ 1) ∧
+    (∀ a, Algebra.trdeg ℂ_[p] (AbsoluteGrothendieck.L0.Rat p (U a)) ≤ 1) ∧
     ∀ a, ∃ H G V W : MvPolynomial (Fin (M.d + 1)) ℂ_[p], ∀ a',
       (∀ P : MvPolynomial (Fin (M.d + 1)) ℂ_[p],
         MvPolynomial.aeval (U a) P = 0 ↔ MvPolynomial.aeval (U a') P = 0) →
@@ -86,9 +90,10 @@ end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsFor
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Lr
 open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 MvPolynomial
 noncomputable section
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lr (lr_mv_back lr_ratio)
 variable {p : ℕ} [Fact p.Prime]
 
-theorem lr_last {X : Ctx p} {M : Mod X} (z : Pt M) (XX : Finset z.G.CC) (w : z.G.CC → Fin (M.d + 1) → z.G.CC)
+theorem lr_last {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} (z : Pt M) (XX : Finset z.G.CC) (w : z.G.CC → Fin (M.d + 1) → z.G.CC)
     {δ : ℕ} (U : Fin δ → Fin (M.d + 1) → z.G.CC) (MU : Fin δ → z.G.CC)
     (A B : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]) (hAB : A * B = 1) (hBA : B * A = 1)
     (hU0 : ∀ a, U a 0 = 1)
@@ -168,9 +173,12 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisati
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂ AbsoluteGrothendieck.ResiduesAndForms.P.LocalResidues AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Lv Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lr (abs_unmat aeval_relations_map_to_gaussField
+  coeff_prod_linearForms_mem derivation_eq_sum_after_change_of_basis lr_T lr_abs_T lr_p11 lr_prop_map)
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lv (gaussField_theta_algebraicIndependent)
 variable {p : ℕ} [Fact p.Prime]
 
-theorem abelConverse_conclusion_of_data {X : Ctx p} {M : Mod X} (z : Pt M) (XX : Finset z.G.CC) (hXX : z.Reps XX)
+theorem abelConverse_conclusion_of_data {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} (z : Pt M) (XX : Finset z.G.CC) (hXX : z.Reps XX)
     (hab : hasAbelConverseData z XX) : lr_Pack z XX := by
   classical
   obtain ⟨K, _, _, _, _, iK, hdisc, hnorm, HH, _, _, _, _, D', jH, E, yv, ρ, N, x, hEmb, hjE, hdat⟩ := hab

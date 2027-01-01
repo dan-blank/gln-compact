@@ -1,7 +1,9 @@
 import GaussianModel.MaassForms.Automorphic.AdelicLift.SelbergKernel
-import GaussianModel.MaassForms.Automorphic.SpectralGap.Main
-import GaussianModel.MaassForms.Automorphic.NewformExistence.PrimeLevel
-import GaussianModel.MaassForms.Automorphic.AdelicLift.Main
+import GaussianModel.MaassForms.Automorphic.SpectralGap.PoincareSeries
+import GaussianModel.MaassForms.Automorphic.NewformExistence.HeckeCommutativity
+import GaussianModel.MaassForms.Automorphic.AdelicLift.Newform
+import GaussianModel.MaassForms.Automorphic.LSeries.Whittaker
+import GaussianModel.MaassForms.Automorphic.LSeries.Eigenvalues
 
 noncomputable section
 namespace Maass.Automorphic.Exists

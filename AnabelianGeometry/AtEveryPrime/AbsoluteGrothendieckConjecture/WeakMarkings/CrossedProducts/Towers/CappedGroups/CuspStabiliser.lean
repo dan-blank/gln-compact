@@ -1,11 +1,18 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.CuspStabiliser
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.CrossedProductTowers.CP (cusp_eq_and_mem_cyc_of_mem_conj_cusp_groups_atEveryPrime
+  mem_cyc_conj_iff_conj_mem_cyc subgroupCuspConjugator subgroupCuspGenerator subgroupCuspGenerator_mem
+  subgroupCusps)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.CP
 open AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.WeakMarkings.U.L0 Topology Filter Pointwise
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.CP (continuous_hom_padicInt_linear_on_line
+  exists_openSubgroup_forall_of_eventually_nhds_one)
 variable (p : ℕ) [Fact p.Prime]
 
 theorem galois_eventually_hom_act_cusp_pow_eq_mul_atEveryPrime (X : CtxAtEveryPrime p) (A : ArithAtEveryPrime X) (V : Subgroup X.F) (hV : IsOpen (V : Set X.F)) (c : Fin X.n) (t : X.F)
@@ -72,6 +79,9 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.CP
 open AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.CP (cyc_pow_relIndex_eq_cyc_inf
+  exists_cyc_eq_cyc_conj_subgroupCuspGenerator exists_isHom_apply_eq_of_distinct_cusps_atEveryPrime
+  subgroupCuspGenerator_ne_one_atEveryPrime)
 variable (p : ℕ) [Fact p.Prime]
 variable {p} {X Y : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {A' : ArithAtEveryPrime Y} {U : Subgroup X.F} {y0 : X.F} {π : X.F → Y.F}
 
@@ -155,6 +165,10 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.CP
 open AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FreeProPHodgeTateWeights
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.CP (absGalois_smul_inv chi_apply_ne_zero
+  openStabilizerSubfieldPadicComplex padicComplex_galois_smul_add padicComplex_galois_smul_mul
+  padicComplex_galois_smul_zero)
+open AbsoluteGrothendieck.L0 (chi)
 variable (p : ℕ) [Fact p.Prime]
 variable {p}
 variable (p)
@@ -282,6 +296,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.CP
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.CP
+open AbsoluteGrothendieck.CrossedProductTowers.CP (exists_coset_representatives_with_one
+  isFreeProPBasis_of_exists_character_apply_eq isHomToMultiplicative)
 open AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 
 theorem bas_main_atEveryPrime (p : ℕ) [Fact p.Prime] : BasicStatementAtEveryPrime p := by
@@ -365,6 +381,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.CP
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.CP
+open AbsoluteGrothendieck.CrossedProductTowers.CP (cyc_y existsUnique_subgroupCusp_doubleCoset
+  exists_isHom_subgroupCuspGenerator_eq_of_sum_zero_atEveryPrime sum_isHom_subgroupCuspGenerator_eq_zero)
 open AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 
 theorem open_subgroup_fixes_cusps_atEveryPrime (p : ℕ) [Fact p.Prime] : Cus_Cut_atEveryPrime p := by

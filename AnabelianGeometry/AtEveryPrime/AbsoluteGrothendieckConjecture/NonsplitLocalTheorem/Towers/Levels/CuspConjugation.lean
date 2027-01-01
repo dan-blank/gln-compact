@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.Levels.CuspConjugation
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+
 
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W77.Tw
@@ -94,6 +96,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.W77 Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Qb)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 

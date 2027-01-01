@@ -1,12 +1,17 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FormDetection
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.StableChainInduction
+
+open AbsoluteGrothendieck.L0 (Ctx Mod Pt chi form)
+open AbsoluteGrothendieck.LevelTower.Dc (form_sum_smul₅ padicAbsGalois_smul_mul₂ padicAbsGalois_smul_sum)
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Sc (sc_form_hom)
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl
 variable {p : ℕ} [Fact p.Prime]
 
@@ -218,6 +223,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Sc (sc_tw sc_twist)
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl
 variable {p : ℕ} [Fact p.Prime]
 
@@ -234,7 +240,7 @@ theorem mem_iff_conjAction_mem (L : sc_St b) {e : CrossedProductGroup A} (he : e
     rwa [conjAction_inv_apply] at this⟩
 
 theorem sc_sym (hI : In p) {M : Mod X} (hM : M.IsFull) {e : CrossedProductGroup A} (hk : ∀ w, w ∈ M.V ↔ cj e w ∈ M.V) :
-    ∃ y : Sym M M, y.σ = gl e ∧ ∀ w ∈ M.V, y.φ w = cj e w :=
+    ∃ y : AbsoluteGrothendieck.L0.Sym M M, y.σ = gl e ∧ ∀ w ∈ M.V, y.φ w = cj e w :=
   (hI.pair.2 X M).2.1 A e.left e.right hM hk
 
 theorem conjAction_mem_modPowerKernel (hI : In p) (L : sc_St b) {M' : Mod X} {k : ℕ} (hV : L.M.IsModPowerKernel k M'.V) {e : CrossedProductGroup A}
@@ -255,7 +261,7 @@ theorem sc_keep' (hI : In p) (L : sc_St b) {M' : Mod X} {k : ℕ} (hV : L.M.IsMo
     have := conjAction_mem_modPowerKernel hI L hV (inv_mem he) hw
     rwa [conjAction_inv_apply] at this⟩
 
-theorem exists_semilinear_matrix_on_forms₅ (hI : In p) {M : Mod X} (z : Pt M) (y : Sym M M) :
+theorem exists_semilinear_matrix_on_forms₅ (hI : In p) {M : Mod X} (z : Pt M) (y : AbsoluteGrothendieck.L0.Sym M M) :
     ∃ N1 : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p], ∀ v ∈ M.V, ∀ i,
       form (z.c i) (M.ab (y.φ v)) = chi p y.σ * ∑ j, N1 i j * y.σ • form (z.c j) (M.ab v) := by
   have h : ∀ i, ∃ μ : Fin (M.d + 1) → ℂ_[p], ∑ j, μ j • z.c j = sc_tw y.σ y.q.toLinearMap (z.c i) := fun i =>
@@ -273,6 +279,11 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.L0 (Step)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_mul_smul₂)
+open AbsoluteGrothendieck.LevelTower.Nl (absGalois_smul_chi₂ chi_absGalois_ne_zero chi_mul_absGalois
+  eq_of_sum_smul_form_ab_eq mod_ab_conj_of_mem)
+open AbsoluteGrothendieck.LevelTower.Sc (sc_sum_emb)
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl
 variable {p : ℕ} [Fact p.Prime]
 
@@ -342,6 +353,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Sc
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Sc (sc_blocks)
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl
 variable {p : ℕ} [Fact p.Prime]
 

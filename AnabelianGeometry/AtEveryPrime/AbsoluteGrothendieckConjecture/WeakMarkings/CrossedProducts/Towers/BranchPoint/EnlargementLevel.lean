@@ -2,6 +2,8 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.WeightOneForm
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.EnlargementRamification
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime GaussField₂ Qb chi)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.En
@@ -9,6 +11,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.W82.En (conjComapSubgroupAtEveryPrime isOpen_conjugateSubgroup_atEveryPrime
+  mem_conjugateSubgroup_iff_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 theorem exists_isConjugateTower_tower_atEveryPrime (h : InAtEveryPrime p) (T : PreAtEveryPrime A) (hT : T.Tower) (g : X.F) :
@@ -130,6 +134,11 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_cyc_comm_atEveryPrime)
+open AbsoluteGrothendieck.L0 (ModAtEveryPrime)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (conj_ne_one_of_ne_one_atEveryPrime
+  cuspElement_ne_one_atEveryPrime mem_iff_eq_zero_or_not_valuation_inv_lt_one self_cyc)
+open AbsoluteGrothendieck.W82 (TendsToPlace)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 theorem exists_forms_proportional_at_level_atEveryPrime (h : InAtEveryPrime p) (hnc : CuspidalPlaceLimitOfZerosAtEveryPrime p) {c0 c : Fin X.n} {t : X.F} (hn : 2 ≤ X.n)
@@ -171,7 +180,7 @@ theorem cuspidalPlaceFixedByCuspGroup_of_limitOfZeros_atEveryPrime (h : InAtEver
   have hab : ∀ a ∈ Cyc (t * X.x c * t⁻¹), ∀ b ∈ Cyc (t * X.x c * t⁻¹), a * b = b * a :=
     fun a ha b hb => e3_cyc_comm_atEveryPrime ha hb
   obtain ⟨T', φ, hc, hT'⟩ := exists_isConjugateTower_tower_atEveryPrime h T hT i⁻¹
-  obtain ⟨O', -, o2, o3⟩ := AbsoluteGrothendieck.WeakMarkings.U.W82.G3.exists_place_valuation_map_lt_iff φ hc.1 O
+  obtain ⟨O', -, o2, o3⟩ := AbsoluteGrothendieck.W82.G3.exists_place_valuation_map_lt_iff φ hc.1 O
   have hcp' := isCuspidalPlace_conjugateTower_atEveryPrime hc o3 hab (inv_mem hi) hcp
   have hlev := fun W hW => exists_forms_proportional_at_level_atEveryPrime h hnc hn hat hI T T' hT hT' O O' hcp hcp' W hW
   have hs : ∀ N : Subgroup X.F, IsOpen (N : Set X.F) →

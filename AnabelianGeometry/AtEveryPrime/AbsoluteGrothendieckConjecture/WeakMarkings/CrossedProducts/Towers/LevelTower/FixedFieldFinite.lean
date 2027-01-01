@@ -1,6 +1,9 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FixedFieldFinite
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FormDetection
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.To
@@ -378,6 +381,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.To (to_fd)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A) {K : Type} [Field K] [Algebra (Qb p) K] (f : ∀ l, Φ.J l → K)

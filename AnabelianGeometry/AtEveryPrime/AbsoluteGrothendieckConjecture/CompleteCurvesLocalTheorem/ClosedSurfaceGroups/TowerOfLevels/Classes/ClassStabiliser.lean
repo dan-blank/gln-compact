@@ -11,6 +11,8 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 section
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.W72.Eta (et_form_add et_form_sub et_θ_mem gaussField_constant_mem_subfield)
 variable {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M)
 
 theorem et_add_atEveryPrime (a b : M.B) : z.β (a + b) = z.β a + z.β b := by
@@ -83,6 +85,8 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
+open AbsoluteGrothendieck.W72.Eta (et_fix et_form_le et_θ_norm)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {M M' : ModAtEveryPrime X} {z : PtAtEveryPrime M} {z' : PtAtEveryPrime M'}
 

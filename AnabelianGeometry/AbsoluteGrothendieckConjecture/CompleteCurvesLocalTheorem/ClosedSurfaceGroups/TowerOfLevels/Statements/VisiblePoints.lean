@@ -1,24 +1,27 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.GaussPointClasses
 
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Pt)
+
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Lv
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.ResiduesAndForms.C.VisiblePoints₂ AbsoluteGrothendieck.ResiduesAndForms.P.LocalResidues Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.PointsSpecialisationsForms (IsGenericHyperplaneSection)
 variable {p : ℕ} [Fact p.Prime]
 
-def visiblePointsOnCurve {X : Ctx p} (M : Mod X) (z : Pt M) : Prop :=
+def visiblePointsOnCurve {X : Ctx p} (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) (z : Pt M) : Prop :=
   ∃ (δ : ℕ) (Y : Fin δ → Fin (M.d + 1) → z.G.CC), 0 < δ ∧ δ < M.R ∧ IsGenericHyperplaneSection p z.G.θ Y ∧
       (∀ y, z.IsVisiblePoint₂ y ↔ y ≠ 0 ∧ ∃ (i : Fin δ) (la : z.G.CC), y = la • Y i) ∧
-      ∀ y, z.IsVisiblePoint₂ y → ∀ XX, z.Reps XX → ∃ (g : Fin (M.d + 1) → Rat p y) (v : Rat p y),
-        ∀ (φ : Rat p y →ₐ[ℂ_[p]] z.G.CC) (y' : Fin (M.d + 1) → z.G.CC), z.IsVisiblePoint₂ y' →
-        (∀ (j k : Fin (M.d + 1)) (r : Rat p y), (r : z.G.CC) = y j / y k → φ r = y' j / y' k) →
+      ∀ y, z.IsVisiblePoint₂ y → ∀ XX, z.Reps XX → ∃ (g : Fin (M.d + 1) → AbsoluteGrothendieck.L0.Rat p y) (v : AbsoluteGrothendieck.L0.Rat p y),
+        ∀ (φ : AbsoluteGrothendieck.L0.Rat p y →ₐ[ℂ_[p]] z.G.CC) (y' : Fin (M.d + 1) → z.G.CC), z.IsVisiblePoint₂ y' →
+        (∀ (j k : Fin (M.d + 1)) (r : AbsoluteGrothendieck.L0.Rat p y), (r : z.G.CC) = y j / y k → φ r = y' j / y' k) →
         ∀ (L : Subfield z.G.CC) (x0 : z.G.CC) (F : Polynomial z.G.CC)
           (hL : GaussFieldAbelConverse.GenOver z.G.FF L x0 F) (D : Fin (M.d + 1) → z.G.CC → z.G.CC), isLogDerivations (z.G.ext hL) D →
           (∀ r, φ r ∈ L) → ∀ j k,
             z.G.frm (z.c j) (fun i => z.etaAt XX y' i k) * z.G.θ k = φ (g j) * D k (φ v)
 
-def isGaussFieldEmbedding {X : Ctx p} {M : Mod X} (z : Pt M) (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
+def isGaussFieldEmbedding {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} (z : Pt M) (K : Type) [NontriviallyNormedField K] [IsUltrametricDist K]
     (iK : K →+* ℂ_[p]) (HH : Type) [Field HH] [Algebra (GaussCompletion K M.d) HH]
     (D' : Fin (M.d + 1) → Derivation ℤ HH HH) (j : HH →+* z.G.CC) : Prop :=
   (∀ c, j (extensionConstHom K M.d HH c) = z.G.io (iK c)) ∧ (∀ l, j (extensionVar K M.d HH l) = z.G.θ l) ∧
@@ -27,7 +30,7 @@ def isGaussFieldEmbedding {X : Ctx p} {M : Mod X} (z : Pt M) (K : Type) [Nontriv
     (D : Fin (M.d + 1) → z.G.CC → z.G.CC), isLogDerivations (z.G.ext hL) D →
     ∀ k a, j a ∈ L → j (D' k a) * z.G.θ k = D k (j a)
 
-def hasAbelConverseData {X : Ctx p} {M : Mod X} (z : Pt M) (XX : Finset z.G.CC) : Prop :=
+def hasAbelConverseData {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} (z : Pt M) (XX : Finset z.G.CC) : Prop :=
   ∃ (K : Type) (_ : NontriviallyNormedField K) (_ : IsUltrametricDist K) (_ : CompleteSpace K) (_ : CharZero K)
     (iK : K →+* ℂ_[p]), isDiscretelyValuedNorm K ∧ (∀ a, ‖iK a‖ = ‖a‖) ∧
   ∃ (HH : Type) (_ : Field HH) (_ : Algebra (GaussCompletion K M.d) HH)
@@ -45,6 +48,7 @@ end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsFor
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (IsPadicPower₃)
 variable (p : ℕ) [Fact p.Prime]
 
 variable {p}
@@ -61,12 +65,13 @@ end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.AnyGenusAbelChow
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Spec form linProd polynomialInSecondVariables)
 variable {p : ℕ} [Fact p.Prime]
 
-def N3 (X : Ctx p) (V : Subgroup X.F) : Prop := ∀ M : Mod X, M.V = V → M.IsFull → 3 ≤ M.h
+def N3 (X : Ctx p) (V : Subgroup X.F) : Prop := ∀ M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X, M.V = V → M.IsFull → 3 ≤ M.h
 variable (p)
 
-def AbelRelationAnyGenus : Prop := ∀ X : Ctx p, NoStableNoncuspidalClass p X.ρ X.x → ∀ (M : Mod X) (z : Pt M), M.IsFull → N3 X M.V →
+def AbelRelationAnyGenus : Prop := ∀ X : Ctx p, NoStableNoncuspidalClass p X.ρ X.x → ∀ (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) (z : Pt M), M.IsFull → N3 X M.V →
     (∀ XX, z.Reps XX →
       ∃ (n : ℕ) (la : Fin n → ℂ_[p]) (μ : Fin n → M.B), ∀ j k, ∑ x ∈ XX, (z.m x : z.G.CC) * z.E x j k =
         ∑ c, z.G.io (la c * form (z.c j) (μ c) * form (z.c k) (μ c)) / z.β (μ c)) ∧
@@ -80,7 +85,7 @@ def AbelRelationAnyGenus : Prop := ∀ X : Ctx p, NoStableNoncuspidalClass p X.�
           (∀ r, φ r ∈ L) → ∀ j k,
             z.G.frm (z.c j) (fun i => z.etaAt XX y' i k) * z.G.θ k = φ (f j) * D k (φ u))
 
-def ChowFormAnyGenus : Prop := ∀ X : Ctx p, NoStableNoncuspidalClass p X.ρ X.x → ∀ (M : Mod X) (z : Pt M), M.IsFull → N3 X M.V →
+def ChowFormAnyGenus : Prop := ∀ X : Ctx p, NoStableNoncuspidalClass p X.ρ X.x → ∀ (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) (z : Pt M), M.IsFull → N3 X M.V →
     z.Level → ∃ δ Ch, δ < M.R ∧ IsChow p z δ Ch ∧
       (∃ c0 : ℂ_[p], c0 ≠ 0 ∧ MvPolynomial.rename Sum.swap Ch = MvPolynomial.C c0 * Ch) ∧
       (∀ δ' Ch', IsChow p z δ' Ch' → δ' = δ ∧ ∃ c : ℂ_[p], Ch' = MvPolynomial.C c * Ch) ∧

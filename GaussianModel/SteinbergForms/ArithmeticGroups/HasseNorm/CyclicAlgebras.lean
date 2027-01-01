@@ -13,7 +13,7 @@ import GaussianModel.SteinbergForms.ArithmeticGroups.AdelesAwayFromPrimes
 import GaussianModel.Foundations.ArtinReciprocity.HerbrandQuotient
 import GaussianModel.Foundations.ArtinReciprocity.Main
 import GaussianModel.SteinbergForms.ArithmeticGroups.AdmissibleAlgebras.InertPrimes
-import GaussianModel.SteinbergForms.ArithmeticGroups.AdmissibleAlgebras.CyclicAlgebras
+import Mathlib.LinearAlgebra.Eigenspace.Basic
 import GaussianModel.SteinbergForms.ArithmeticGroups.ReducedNorm
 
 noncomputable section

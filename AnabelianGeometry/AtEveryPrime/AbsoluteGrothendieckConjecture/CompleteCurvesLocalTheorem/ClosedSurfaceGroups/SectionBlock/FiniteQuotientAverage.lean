@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.SectionBlock.FiniteQuotientAverage
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.SectionBlock.EtaOfSolution
 
+open AbsoluteGrothendieck.L0 (form)
+
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.SectionBlock
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
@@ -8,6 +10,7 @@ open AbsoluteGrothendieck.W71.Pn (restriction_to_sigma_equivariant isAlgebraicOv
   isOpen_setOf_pow_dvd₃ exists_open_nhds_subset_image_fixer theta_apply_mem_gaussField_FF)
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (EtaExistsUnique)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem sectionBlock_beta_add₂_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (a b : M.B) : z.β (a + b) = z.β a + z.β b := by
@@ -86,6 +89,7 @@ open AbsoluteGrothendieck.W71.Pn (restriction_to_sigma_equivariant isAlgebraicOv
   isOpen_setOf_pow_dvd₃ exists_open_nhds_subset_image_fixer theta_apply_mem_gaussField_FF)
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (chi)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_pow_dvd_imp_norm_beta_lt_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) {ε : ℝ} (hε : 0 < ε) :

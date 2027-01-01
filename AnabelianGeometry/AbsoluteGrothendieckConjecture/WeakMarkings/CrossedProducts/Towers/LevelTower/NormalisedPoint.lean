@@ -1,11 +1,16 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.LevelZeroClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.SupportNonvanishing
+
+open AbsoluteGrothendieck.L0 (Ctx)
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Tt
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cl (cl_frm_smul)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
@@ -26,7 +31,7 @@ theorem tt_rank (hI : In p) (l : ℕ) (x : Φ.I l) : ∀ᶠ t in NonprincipalUlt
     fun j b => ?_, fun j k => ?_, Φ.lev t l _ (ht x)⟩
   · simp only [Fam.Y, Fam.et, he]
     exact cl_frm_smul _ _ _ _ _
-  · simp only [GaussPoint₂.E, he]
+  · simp only [AbsoluteGrothendieck.L0.Pt.E, he]
     exact cl_frm_smul _ _ _ _ _
 
 theorem tt_Y (hI : In p) {a : Φ.J 0} {l : ℕ} {x : Φ.I l} (h : tt_g Φ a l x) :
@@ -156,10 +161,10 @@ theorem tt_inv (hI : In p) (a : Φ.J 0) (l : ℕ) (P : Φ.I l → Prop) (h1 : �
     have e1 : ∀ i, ∑ x' ∈ (Finset.univ.filter P).filter (fun x' => tt_n Φ a l x' t = tt_n Φ a l x t),
         (Φ.m l x' : Φ.C l) * Φ.et l x' t i b = 0 := fun i => by
       refine Eq.trans ?_ (congrFun (congrFun e0 i) (Φ.ι0 l b))
-      rw [GaussPoint₂.etaAt, Finset.filter_filter, Finset.sum_filter, Finset.sum_filter]
+      rw [AbsoluteGrothendieck.L0.Pt.etaAt, Finset.filter_filter, Finset.sum_filter, Finset.sum_filter]
       refine Eq.trans ?_ (Finset.sum_image fun _ _ _ _ h => a3.1 h).symm
       exact Finset.sum_congr rfl fun x' _ => if_congr (a1 x x' hx).symm (by rw [← a4]; rfl) rfl
-    simp only [Fam.Y, GF.frm, Finset.mul_sum]
+    simp only [Fam.Y, AbsoluteGrothendieck.L0.GaussField₂.frm, Finset.mul_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_eq_zero fun i _ => ?_
     simp only [mul_left_comm _ ((Φ.z l).G.io _), ← Finset.mul_sum, e1, mul_zero]
@@ -175,6 +180,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Tt
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower (G0)
+open AbsoluteGrothendieck.LevelTower.Tt (tt_konig)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt

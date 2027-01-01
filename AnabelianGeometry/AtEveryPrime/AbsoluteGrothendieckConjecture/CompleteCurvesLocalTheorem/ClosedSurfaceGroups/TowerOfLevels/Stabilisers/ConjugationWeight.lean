@@ -9,6 +9,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
+open AbsoluteGrothendieck.LevelTower.Dc (form_single_one₇)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.DeterminantFactorization AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Dc
 variable {X : CtxAtEveryPrime p}

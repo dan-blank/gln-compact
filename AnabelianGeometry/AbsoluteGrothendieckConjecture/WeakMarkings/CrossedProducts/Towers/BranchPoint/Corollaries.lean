@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.Theorems
 
@@ -6,6 +7,9 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.BranchPointCorollaries.Corollaries
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.L1 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter
   Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Qb)
+open AbsoluteGrothendieck.TowerFormsPoints.PT (fixedConstantsThetaField
+  isAlgebraicOverSubfield_fixedConstantsThetaField pt_H0_le pt_alg_trans pt_fix_closure pt_res_eq pt_θ_H0)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT in
@@ -23,7 +27,7 @@ theorem hyperplaneClassEigensectionValues_of_valuesAtZero (h : TowerFormsPoints.
     rw [← SetLike.mem_coe, z.G.FF_eq]
     exact subset_closure (Subfield.subset_closure (Set.mem_union_left _ hc))
   have hx0 : isAlgebraicOverSubfield (fixedConstantsThetaField z.G U) (io T.x) := by
-    have h1 := pt_cntAlg h.gal h.om T z (FF.orbitCountBound_of_functionField _ _) hw hOm hg0 io hOvK hθ
+    have h1 := pt_cntAlg h.gal h.om T z (AbsoluteGrothendieck.TowerFormsPoints.FunctionFieldLemmas.orbitCountBound_of_functionField _ _) hw hOm hg0 io hOvK hθ
       (Subfield.closure ((fixedConstantsThetaField z.G U : Set z.G.CC) ∪
         Set.range fun c : Qb p => z.G.io (algebraMap (Qb p) ℂ_[p] c)))
       (fun c => Subfield.subset_closure (Set.mem_union_right _ ⟨c, rfl⟩))
@@ -33,7 +37,7 @@ theorem hyperplaneClassEigensectionValues_of_valuesAtZero (h : TowerFormsPoints.
   have hMH0 : ∀ V' : Subgroup X.F, IsOpen (V' : Set X.F) → ∀ b ∈ T.M V', isAlgebraicOverSubfield (fixedConstantsThetaField z.G U) (io b) :=
     fun V' hV' => isAlgebraicOverSubfield_of_mem_fixedField h.gal T.toPre0 hV' z.G io hOvK _ hx0 (isAlgebraicOverSubfield_fixedConstantsThetaField z.G U)
   have hnotC := hyperplane_point_coordinate_not_constant h.gal h.om T z hw hOm hg0 io hOvK hθ
-  obtain ⟨x0, F, hL, hx0a, hSin, hyp515⟩ := RS.exists_primitive_element_gaussField z.G (fixedConstantsThetaField z.G U) hyp169 (B.image io) (by
+  obtain ⟨x0, F, hL, hx0a, hSin, hyp515⟩ := AbsoluteGrothendieck.TowerFormsPoints.DerivationsRegularForms.exists_primitive_element_gaussField z.G (fixedConstantsThetaField z.G U) hyp169 (B.image io) (by
     intro s hs
     obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hs
     exact hMH0 M.V hV b (hThetaQuotientGenerators.2.1 b hb))
@@ -148,6 +152,11 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.BranchPointCorollaries.Corollaries
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.L1 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter
   Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Bare Eqv Pt beta form)
+open AbsoluteGrothendieck.TowerFormsPoints (CU.ab_mul₃ CU.ab_one_eq_zero CU.foxDerivative_conj_padicPow
+  CU.isHom_ab_apply₅)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (algebraicIndependent_theta_over_constants continuous_form₂
+  cyc_conj_iff form_apply_add self_cyc)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.IwasawaAlgebraModules Multiplicative in
@@ -173,7 +182,7 @@ theorem cuspClassesMultiplicityOne_of_in (h : TowerFormsPoints.In p) : CuspClass
     _ act _ hP hP.2.1
   obtain ⟨H1, T, n1, c', hS⟩ := h.o1 p hp _ _ act cc up hB'.1 _ _ U1 hGal
   have hB : Bare p M'.d M'.e (M'.R + (q + 1)) act cc up U1 T := ⟨hB'.1, act.G, H1, n1, c', hGal, hS⟩
-  let M : Mod X := ⟨CU.cappingPreimage hc M'.V, M'.d, M'.e, M'.R + (q + 1), b, fun v => M'.ab (π v), D, T,
+  let M : AbsoluteGrothendieck.L0.Mod X := ⟨CU.cappingPreimage hc M'.V, M'.d, M'.e, M'.R + (q + 1), b, fun v => M'.ab (π v), D, T,
     hV, hb, act, cc, up, U1, hP, hF, hB⟩
   obtain ⟨U0, hU0, halg⟩ := forms_cappingPreimage_cyclotomic_equivariant hc z' hz'
   have hwc : ∀ j, ContinuousOn (fun v => form (z'.c j) (M.ab v)) M.V := fun j =>
@@ -216,7 +225,7 @@ theorem cuspClassesMultiplicityOne_of_in (h : TowerFormsPoints.In p) : CuspClass
   have hΦ : ∀ v, Φ.mulVec v = fun i => v (Fin.castAdd _ i) := fun v => funext fun i => by
     simp [Φ, Matrix.mulVec, dotProduct]
   have hβ : z'.β = beta p z'.G.io (fun j => z'.G.θ (Function.Embedding.refl _ j)) cc := funext fun a => by
-    simp only [GaussPoint₂.β, beta, hcz]
+    simp only [AbsoluteGrothendieck.L0.Pt.β, beta, hcz]
     rfl
   have hadd := h.add hp M'.d M'.e (M'.R + (q + 1)) M'.R (q + 1) act cc up U1 T U' M'.T hB hB' _ Φ
     (fun k => Pi.single (Fin.natAdd M'.R k) 1) (fun k σ => M.ab (g k σ)) a hHo
@@ -267,7 +276,7 @@ theorem cuspClassesMultiplicityOne_of_in (h : TowerFormsPoints.In p) : CuspClass
     have h1 : ∀ j, a i j = a k j + form (z'.c j) b0 := fun j => by
       have h2 := Fintype.linearIndependent_iff.1 (algebraicIndependent_theta_over_constants (k := ℂ_[p]) z'.G fun s =>
         (z'.G.memIffMemRangeEmbedding _).mpr ⟨s, rfl⟩).linearIndependent (fun j => a i j - (a k j + form (z'.c j) b0)) (by
-          rw [← sub_eq_zero, GaussPoint₂.β, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib] at hb0
+          rw [← sub_eq_zero, AbsoluteGrothendieck.L0.Pt.β, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib] at hb0
           refine Eq.trans (Finset.sum_congr rfl fun j _ => ?_) hb0
           change z'.G.io _ * _ = _
           rw [map_sub, map_add]
@@ -332,7 +341,7 @@ theorem cuspClassesMultiplicityOne_of_in (h : TowerFormsPoints.In p) : CuspClass
   · refine (hm (∑ j, z'.G.θ j * z'.G.io (a i j))).trans ?_
     rw [multiplicity_eq_zero_of_gaussField h z' hl', zero_add, Finset.card_eq_one]
     exact ⟨i, Finset.eq_singleton_iff_unique_mem.mpr ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, 0, by
-      simp [GaussPoint₂.β, form]⟩, fun k hk => hdis k i (Finset.mem_filter.mp hk).2⟩⟩
+      simp [AbsoluteGrothendieck.L0.Pt.β, form]⟩, fun k hk => hdis k i (Finset.mem_filter.mp hk).2⟩⟩
   · obtain ⟨s, b1, b2⟩ := hex i σ (hHk i hσ)
     have b3 := huq i σ s v (hHk i hσ) b1 hv b2 h1
     have b4 : M.ab (v * s) = 0 := by

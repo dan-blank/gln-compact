@@ -1,12 +1,19 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.LevelZeroClasses
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (ClassesOfPointAtEveryPrime CtxAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower (WeightZeroOneDecompositionAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Cl (cl_ev_const)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cl (cl_eqOfTendstoConst cl_sc_E_atEveryPrime cl_sc_Reps_atEveryPrime
+  cl_sc_Vis_atEveryPrime cl_sc_eq_atEveryPrime cl_sc_eta_atEveryPrime cl_sc_m_atEveryPrime)
 open Classical
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
 
@@ -57,7 +64,7 @@ theorem cl_m0_atEveryPrime (x : Φ.I 0) : Φ.m 0 x = (Φ.z 0).m (Φ.x0 x) := by
 
 theorem approximant_eta_level_zero_atEveryPrime (x : Φ.I 0) (t : ℕ) (j b : Φ.J 0) : Φ.Y 0 x t j b = Φ.EtaCoordinateLevelZero x j b := by
   have h2 : (Φ.zt t 0).eta = (Φ.z 0).eta := cl_sc_eta_atEveryPrime _ _ (Φ.e0 t)
-  simp only [FamAtEveryPrime.Y, FamAtEveryPrime.et, FamAtEveryPrime.EtaCoordinateLevelZero, GaussPoint₂AtEveryPrime.E]
+  simp only [FamAtEveryPrime.Y, FamAtEveryPrime.et, FamAtEveryPrime.EtaCoordinateLevelZero, AbsoluteGrothendieck.L0.PtAtEveryPrime.E]
   rw [congrFun h2 (Φ.rep 0 x t), Φ.rep0 x t]
   rfl
 
@@ -112,6 +119,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cl (cl_cnt_atEveryPrime)
 open Classical
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
@@ -140,6 +148,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cl (cl_beta_sub_atEveryPrime cl_frm_norm cl_frm_ι_atEveryPrime
+  cl_frm_φ_atEveryPrime cl_pow_neg cl_tφ)
 open Classical
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
@@ -219,6 +229,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cl (cl_frm_smul)
 open Classical
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
 
@@ -318,6 +329,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower (IsEvAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Cl (cl_co_atEveryPrime cl_ev_co_atEveryPrime)
 open Classical
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)

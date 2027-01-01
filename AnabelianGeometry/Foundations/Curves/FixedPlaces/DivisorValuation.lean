@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Families.CurveModels.AbstractModel
-import AnabelianGeometry.Foundations.Families.CurveModels.PrincipalDivisorFamilies
 import AnabelianGeometry.Foundations.Curves.FunctionFields.SinglePoleFunction
 import AnabelianGeometry.Foundations.LFunctions.CharacterSumVanishing.ConstantFunctions
 import AnabelianGeometry.Foundations.Curves.LinearEquivalence.Statements

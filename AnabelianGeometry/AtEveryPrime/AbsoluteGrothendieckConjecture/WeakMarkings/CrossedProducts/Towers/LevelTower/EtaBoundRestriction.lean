@@ -1,12 +1,17 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.EtaBoundRestriction
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime GaussField₂ form)
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Pp (isHom_mod_ab_apply₂_atEveryPrime ppKAtEveryPrime)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Pp
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (chi)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem eta_restrict_comp_atEveryPrime (hI : InAtEveryPrime p) {g g' : ℕ} (G : GaussField₂ p g) (G' : GaussField₂ p g') (ι : Fin g → Fin g') (hι : Function.Injective ι)
@@ -47,7 +52,7 @@ theorem norm_eta_le_of_pow_dvd₃_atEveryPrime (hI : InAtEveryPrime p) {g h : �
     simp [π]
   have h3 : (p : ℝ) ^ (-(N : ℝ)) ≤ ‖G.zp (N : ℤ_[p])‖ := by
     have e : ‖G.zp (N : ℤ_[p])‖ = ‖((N : ℤ) : ℤ_[p])‖ := by
-      rw [GF.zp, RingHom.comp_apply, G.io_norm, GaussFieldAbelConverse.GaloisRestriction.norm_zc₂, Int.cast_natCast]
+      rw [AbsoluteGrothendieck.L0.GaussField₂.zp, RingHom.comp_apply, G.io_norm, GaussFieldAbelConverse.GaloisRestriction.norm_zc₂, Int.cast_natCast]
     rw [e, Real.rpow_neg hp0.le, Real.rpow_natCast, ← zpow_natCast, ← _root_.zpow_neg]
     by_contra hc
     have h4 := PadicInt.norm_int_le_pow_iff_dvd.1 (not_le.1 hc).le
@@ -148,6 +153,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
 
 def ppιAtEveryPrime (i : ℕ) : ∀ n, Φ.J i → Φ.J (i + n)
@@ -257,6 +263,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower (WeightZeroOneDecompositionAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Pp (eq_zero_on_span_weightZero_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 open Classical in
@@ -278,7 +286,7 @@ theorem etaBoundProperty_of_etaFormsAtAllLevels_atEveryPrime (hI : InAtEveryPrim
         simp only [form]
         exact Finset.sum_congr rfl fun r _ => mul_comm _ _)) b
     rw [← h]
-    simp only [GF.frm]
+    simp only [AbsoluteGrothendieck.L0.GaussField₂.frm]
     exact Finset.sum_congr rfl fun r _ =>
       congrArg ((Φ.z 0).G.io (c r) * ·) (eta_coordinate_proj_atEveryPrime hI (Φ.z 0).G (fun σ => (Φ.M i).ab (q σ)) hg r b).symm
   refine ⟨⟨m1, fun m hm x hx => ?_⟩, ?_⟩
@@ -298,7 +306,7 @@ theorem etaBoundProperty_of_etaFormsAtAllLevels_atEveryPrime (hI : InAtEveryPrim
     have hneg : ∀ (c : Fin (Φ.M 0).h → ℂ_[p]), (Φ.z 0).G.frm c
         (fun i => - (Φ.z 0).G.hy (fun δ => (Φ.M 0).ab (q δ)) i b) =
         - (Φ.z 0).G.frm c (fun i => (Φ.z 0).G.hy (fun δ => (Φ.M 0).ab (q δ)) i b) := fun c => by
-      simp only [GF.frm, mul_neg, Finset.sum_neg_distrib]
+      simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, mul_neg, Finset.sum_neg_distrib]
     have h2 := hL _ (Φ.z 0).G (fun i => - (Φ.z 0).G.hy (fun δ => (Φ.M 0).ab (q δ)) i b)
       (fun c hc => by rw [hneg, hw 0 c hc b, neg_zero]) i
     show _ = - (Φ.z 0).G.hy (fun δ => (Φ.M 0).ab (q δ)) i b
@@ -342,7 +350,7 @@ theorem etaBoundProperty_of_etaFormsAtAllLevels_atEveryPrime (hI : InAtEveryPrim
     have e1 : (Φ.z 0).G.hy (fun δ => ![l (q δ)]) 0 b = ∑ j, (Φ.z 0).G.io (la j) *
         (Φ.z 0).G.frm ((Φ.z i).c j) (fun r => (Φ.z 0).G.hy (fun δ => (Φ.M i).ab (q δ)) r b) := by
       rw [eq_neg_of_add_eq_zero_left hx]
-      simp only [GF.frm, map_neg, map_mul, neg_mul, Finset.sum_neg_distrib, neg_neg, Finset.mul_sum]
+      simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, map_neg, map_mul, neg_mul, Finset.sum_neg_distrib, neg_neg, Finset.mul_sum]
       refine Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun r _ => ?_
       rw [eta_coordinate_proj_atEveryPrime hI (Φ.z 0).G (fun σ => (Φ.M i).ab (q σ)) hg r b]
       ring
@@ -363,6 +371,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Pp (form_pi_single_one₃)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {Φ : FamAtEveryPrime A}
 
 theorem coeff_iterated_inclusion_eq_sum₂_atEveryPrime (i n : ℕ) (j : Φ.J i) (r : Fin (Φ.M (i + n)).h) :
@@ -390,7 +399,7 @@ theorem form_eta_iterated_eq_baseFieldMap_atEveryPrime (hI : InAtEveryPrime p) (
   have hgerm := ((hI.hy _ _ (Φ.z 0).G).2.1 _ hlin.1).2.1 (fun δ => (Φ.M i).ab (q δ))
     ⟨S, hS, fun σ hσ => abelianisation_eq_iterated_proj_atEveryPrime i k _ ((hW1 σ).1 (hS' σ hσ)).2⟩
   rw [hgerm.2]
-  simp only [GF.frm, map_sum, map_mul, baseFieldMap_apply_constant_atEveryPrime, hlin.2, Finset.mul_sum, GF.zp, RingHom.comp_apply]
+  simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, map_sum, map_mul, baseFieldMap_apply_constant_atEveryPrime, hlin.2, Finset.mul_sum, AbsoluteGrothendieck.L0.GaussField₂.zp, RingHom.comp_apply]
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun r _ => ?_
   rw [coeff_iterated_inclusion_eq_sum₂_atEveryPrime, map_sum, Finset.sum_mul]

@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.CappedGroups.TowerAction
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
+
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -70,6 +72,7 @@ namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (normal_of_finite_orbits_of_fixed_mem_range)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) (V : Subgroup X.F)
 
 def infInclusionHomAtEveryPrime : ↥(T.D ⊓ V) →* T.E where
@@ -281,6 +284,7 @@ namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (isOpen_coe_top_subgroup_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A)
 
 theorem finiteDimensional_fixedField_top₅_atEveryPrime : FiniteDimensional (RatFunc (Qb p)) (T.M ⊤) := by
@@ -333,6 +337,7 @@ namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (ga_proPGroup_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) (V : Subgroup X.F)
 
 theorem proP_galoisGroup_fixedField₂_atEveryPrime (hV : IsOpen (V : Set X.F)) : ProP p (T.KK ≃ₐ[T.M V] T.KK) := by
@@ -368,6 +373,7 @@ namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch Polynomial
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (comap_valuation_le_iff₅)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) (V : Subgroup X.F)
 
 instance ga_tower_atEveryPrime : IsScalarTower (Qb p) (T.M V) T.KK :=

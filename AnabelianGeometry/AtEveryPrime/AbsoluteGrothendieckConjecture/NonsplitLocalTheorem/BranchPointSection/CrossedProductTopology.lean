@@ -5,6 +5,7 @@ namespace AbsoluteGrothendieck.CrossedProductExtension.BranchPointSection
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 theorem continuous_crossedProduct_of_left_right_atEveryPrime {Y : Type} [TopologicalSpace Y] {f : Y → GroupCrossedProductAtEveryPrime A} (h1 : Continuous fun y => (f y).left)

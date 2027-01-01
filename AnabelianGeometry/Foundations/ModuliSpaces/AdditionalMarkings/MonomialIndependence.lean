@@ -6,9 +6,7 @@ import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.AlgebraicallyClos
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.PlaceExtension
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.LinearDisjointness
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.RiemannRochDimension
-import AnabelianGeometry.Foundations.ModuliSpaces.TowerGroups.Unipotence
-import AnabelianGeometry.Foundations.ModuliSpaces.DefinableFamilies.LevelKernel
-import AnabelianGeometry.Foundations.Families.CurveModels.PrincipalDivisorFamilies
+import AnabelianGeometry.Foundations.ModuliSpaces.LabelledCurves.CanonicalBasis
 import ForMathlib.Compatibility.MemLp
 
 namespace PadicSections

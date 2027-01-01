@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.HyperplanePoint
@@ -6,6 +7,11 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Qb)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (norm_theta_eq_one₂)
+open AbsoluteGrothendieck.TowerFormsPoints.PT (fixedConstantsThetaField
+  isAlgebraicOverSubfield_fixedConstantsThetaField pt_H0_le pt_alg_trans pt_fix_H0 pt_fix_closure pt_res_eq
+  pt_θ_H0)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT in
@@ -20,7 +26,7 @@ theorem hyperplanePointGivesClass_of_span₄ (h : In p) (hsp : AlgebraicFormsSpa
     rw [← SetLike.mem_coe, z.G.FF_eq]
     exact subset_closure (Subfield.subset_closure (Set.mem_union_left _ hc))
   have hx0 : isAlgebraicOverSubfield (fixedConstantsThetaField z.G U) (io T.x) := by
-    have h1 := pt_cntAlg h.gal h.om T z (FF.orbitCountBound_of_functionField _ _) hw hOm hg0 io hOvK hθ
+    have h1 := pt_cntAlg h.gal h.om T z (AbsoluteGrothendieck.TowerFormsPoints.FunctionFieldLemmas.orbitCountBound_of_functionField _ _) hw hOm hg0 io hOvK hθ
       (Subfield.closure ((fixedConstantsThetaField z.G U : Set z.G.CC) ∪
         Set.range fun c : Qb p => z.G.io (algebraMap (Qb p) ℂ_[p] c)))
       (fun c => Subfield.subset_closure (Set.mem_union_right _ ⟨c, rfl⟩))
@@ -30,7 +36,7 @@ theorem hyperplanePointGivesClass_of_span₄ (h : In p) (hsp : AlgebraicFormsSpa
   have hMH0 : ∀ V' : Subgroup X.F, IsOpen (V' : Set X.F) → ∀ b ∈ T.M V', isAlgebraicOverSubfield (fixedConstantsThetaField z.G U) (io b) :=
     fun V' hV' => isAlgebraicOverSubfield_of_mem_fixedField h.gal T.toPre0 hV' z.G io hOvK _ hx0 (isAlgebraicOverSubfield_fixedConstantsThetaField z.G U)
   have hnotC := hyperplane_point_coordinate_not_constant h.gal h.om T z hw hOm hg0 io hOvK hθ
-  obtain ⟨x0, F, hL, hx0a, hSin, hyp515⟩ := RS.exists_primitive_element_gaussField z.G (fixedConstantsThetaField z.G U) hyp169 (B.image io) (by
+  obtain ⟨x0, F, hL, hx0a, hSin, hyp515⟩ := AbsoluteGrothendieck.TowerFormsPoints.DerivationsRegularForms.exists_primitive_element_gaussField z.G (fixedConstantsThetaField z.G U) hyp169 (B.image io) (by
     intro s hs
     obtain ⟨b, hb, rfl⟩ := Finset.mem_image.mp hs
     exact hMH0 M.V hV b (hThetaQuotientGenerators.2.1 b hb))
@@ -119,7 +125,7 @@ theorem hyperplanePointGivesClass_of_span₄ (h : In p) (hsp : AlgebraicFormsSpa
       obtain ⟨j, hj⟩ := Function.ne_iff.mp hg0
       have h1 := hpull j k
       rw [h0] at h1
-      exact mul_ne_zero ((map_ne_zero io).mpr hj) hk (by simpa [GF.frm] using h1.symm))
+      exact mul_ne_zero ((map_ne_zero io).mpr hj) hk (by simpa [AbsoluteGrothendieck.L0.GaussField₂.frm] using h1.symm))
     fun k => by
       refine mul_right_cancel₀ (hθ0 k) ?_
       rw [Finset.sum_mul, zero_mul]

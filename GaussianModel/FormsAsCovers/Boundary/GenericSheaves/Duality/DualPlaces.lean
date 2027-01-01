@@ -1,6 +1,6 @@
 import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.Duality.Defs
-import GaussianModel.FormsAsCovers.Boundary.LowerBound.FramePlaces
-import GaussianModel.FormsAsCovers.Boundary.LowerBound.InfinitePlaces
+import GaussianModel.FormsAsCovers.Boundary.LowerBound.PrimeTwo
+import GaussianModel.FormsAsCovers.Boundary.LowerBound.GapForms
 import GaussianModel.FormsAsCovers.SheafTests.Tubes.MirrorCoordinates
 
 noncomputable section

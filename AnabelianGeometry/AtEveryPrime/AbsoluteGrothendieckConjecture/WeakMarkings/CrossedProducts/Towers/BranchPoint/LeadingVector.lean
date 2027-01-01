@@ -8,6 +8,11 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.LeadingVector
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_chi_mul e3_chi_one)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (conj_mem_cyc_conj_of_mem₄ conj_ne_one_of_ne_one_atEveryPrime
+  cuspElement_ne_one_atEveryPrime map_mem_cyc_map₂ self_cyc valuation_lt_one_iff_eq_zero_or_inv_notMem₅)
+open AbsoluteGrothendieck.W82 (G3.valuation_lt_iff_valuation_div_lt_one)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}

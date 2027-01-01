@@ -1,10 +1,16 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower
+
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Mod Pt)
 
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Lv
 open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (ClassesOfPoint)
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lv (form_add_padicInt)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {M : Mod X}
@@ -54,6 +60,9 @@ end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsFor
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms.Lv
 open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
 noncomputable section
+open AbsoluteGrothendieck.PointsSpecialisationsForms (GaussFieldCocycleHypotheses)
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lv (fieldRange_eq_closure_fixSet_theta
+  genOver_self_zero_X)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : Ctx p} {M : Mod X}
 

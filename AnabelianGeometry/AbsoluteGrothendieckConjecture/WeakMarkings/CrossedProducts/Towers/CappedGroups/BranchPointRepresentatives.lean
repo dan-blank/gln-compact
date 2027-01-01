@@ -1,10 +1,17 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.TowerAction
+
+open AbsoluteGrothendieck.L0 (Ctx Qb)
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (algClosureRootOfUnity)
+open AbsoluteGrothendieck.CrossedProductTowers.GA (comap_valuation_le_iff₅ epsK_isPrimitiveRoot epsK_succ_pow
+  ga_proPGroup)
+open AbsoluteGrothendieck.CrossedProductTowers.LA (exists_procyclic_pow_eq_inf_open padicHom_natCast)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} {T : Pre0 A}
 
 theorem lb_inv {d : X.F} (hd : d ∈ T.D) (z : T.KK) : T.a d⁻¹ (T.a d z) = z := by
@@ -161,6 +168,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.LA (Reps continuous_padicHom_ext lc_ex
+  range_padicHom_eq_procyclic)
 
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 

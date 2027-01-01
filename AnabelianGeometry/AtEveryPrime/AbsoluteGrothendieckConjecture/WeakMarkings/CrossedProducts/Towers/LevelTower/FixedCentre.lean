@@ -9,6 +9,12 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (IsSpecializationOverAlgClosure)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb Spec)
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Fi (finiteCentre_res_act finiteCentre_res_aeval finiteCentre_res_const
+  finiteCentre_res_le finiteCentre_res_mul finiteCentre_res_sum finiteCentre_res_uniq isResidueAtPlace)
+open AbsoluteGrothendieck.LevelTower.Tw (tw_hom_smul)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Rm AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Tw AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {Φ : FamAtEveryPrime A} {a : Φ.J 0} {T : Pre0AtEveryPrime A} {f : ∀ l, Φ.J l → T.KK}

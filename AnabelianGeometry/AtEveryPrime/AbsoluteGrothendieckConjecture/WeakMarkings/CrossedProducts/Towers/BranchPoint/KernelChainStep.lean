@@ -1,11 +1,16 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.KernelChainStep
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.QuotientLatticePoint
 
+open AbsoluteGrothendieck.W82.Mu (mu_cnt_atEveryPrime)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Mu
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.W72 AbsoluteGrothendieck.WeakMarkings.U.W72.Th
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime chi form)
+open AbsoluteGrothendieck.W72.Th (th_form_smul)
+open AbsoluteGrothendieck.W82 (IsKernelChainAtEveryPrime SubAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p}
 
 open Classical in
@@ -15,11 +20,11 @@ theorem mu_one_atEveryPrime (h : InAtEveryPrime p) {A : ArithAtEveryPrime X} {M 
       (φ : z.G.CC ≃+* z1.G.CC), M1.V = W ∧ (L0.GaussPoint₂AtEveryPrime.AlgAtEveryPrime z1) A ∧ SubAtEveryPrime z z1 j ι φ ∧ ∀ κ XX, z1.Reps XX →
         ∑ x ∈ XX.filter (fun x => ∃ a, x = φ (κ + z.β a)), z1.m x = W.relIndex M.V * z.m κ := by
   have hEx := h.h.ex
-  have hchn : IsKernelChainAtEveryPrime M.V W := ChnAtEveryPrime.step MA k W (by rw [hV]; exact ChnAtEveryPrime.refl) hF hk
-  have hWo : IsOpen (W : Set X.F) := (AbsoluteGrothendieck.WeakMarkings.U.W82.Md.isOpen_le_normal_of_kernelChain_atEveryPrime M.ex.1 hchn).1
+  have hchn : IsKernelChainAtEveryPrime M.V W := AbsoluteGrothendieck.W82.IsKernelChainAtEveryPrime.step MA k W (by rw [hV]; exact AbsoluteGrothendieck.W82.IsKernelChainAtEveryPrime.refl) hF hk
+  have hWo : IsOpen (W : Set X.F) := (AbsoluteGrothendieck.W82.Md.isOpen_le_normal_of_kernelChain_atEveryPrime M.ex.1 hchn).1
   obtain ⟨M', e, -⟩ := (hEx.2.2.2 X).1 W hWo
   obtain ⟨π, hπ⟩ := ((hEx.2.2.2 X).2.2 M).2.2.2.1 MA hV.le hF
-  have hon := AbsoluteGrothendieck.WeakMarkings.U.W80.Mult.lattice_map_surjective_of_level_eq_atEveryPrime hV hπ
+  have hon := AbsoluteGrothendieck.W80.Mult.lattice_map_surjective_of_level_eq_atEveryPrime hV hπ
   have hk' : MA.IsModPowerKernel k M'.V := by rw [e]; exact hk
   have hleA : M'.V ≤ MA.V := fun v hv => ((hk' v).mp hv).1
   have hle : M'.V ≤ M.V := fun v hv => hV ▸ hleA hv
@@ -33,22 +38,22 @@ theorem mu_one_atEveryPrime (h : InAtEveryPrime p) {A : ArithAtEveryPrime X} {M 
       rw [ht i]
       rfl) (fun a => by
       obtain ⟨aA, rfl⟩ := hon a
-      obtain ⟨v, hv, e2⟩ := AbsoluteGrothendieck.WeakMarkings.U.W80.Mult.mpr_onto_atEveryPrime hk' aA
+      obtain ⟨v, hv, e2⟩ := AbsoluteGrothendieck.W80.Mult.mpr_onto_atEveryPrime hk' aA
       exact ⟨v, hv, by rw [hπ v (hleA hv), e2, map_smul]⟩)
-  have hβ : ∀ a, (AbsoluteGrothendieck.WeakMarkings.U.W80.Mu.scaledLatticeModulePointAtEveryPrime hM z hle hab).β a = z.β ((p : ℤ_[p]) ^ k • a) :=
-    AbsoluteGrothendieck.WeakMarkings.U.W80.Mu.scaledLatticePoint_beta_atEveryPrime hM z hle hab
+  have hβ : ∀ a, (AbsoluteGrothendieck.W80.Mu.scaledLatticeModulePointAtEveryPrime hM z hle hab).β a = z.β ((p : ℤ_[p]) ^ k • a) :=
+    AbsoluteGrothendieck.W80.Mu.scaledLatticePoint_beta_atEveryPrime hM z hle hab
   let j : M.B →ₗ[ℤ_[p]] M.B := (p : ℤ_[p]) ^ k • LinearMap.id
   have hj : ∀ v ∈ M'.V, M.ab v = j (ab0 v) := fun v hv => (hab v hv).symm
-  have hm : ∀ y, (AbsoluteGrothendieck.WeakMarkings.U.W80.Mu.scaledLatticeModulePointAtEveryPrime hM z hle hab).m y = p ^ (k * (MA.h - M.h)) * z.m y := fun y => by
-    rw [← h.mult X MA M (AbsoluteGrothendieck.WeakMarkings.U.W80.Mu.scaledLatticeModuleAtEveryPrime hM) z k j hF hV hk' hj y]
-    unfold GaussPoint₂AtEveryPrime.m GaussPoint₂AtEveryPrime.K GaussPoint₂AtEveryPrime.T
+  have hm : ∀ y, (AbsoluteGrothendieck.W80.Mu.scaledLatticeModulePointAtEveryPrime hM z hle hab).m y = p ^ (k * (MA.h - M.h)) * z.m y := fun y => by
+    rw [← h.mult X MA M (AbsoluteGrothendieck.W80.Mu.scaledLatticeModuleAtEveryPrime hM) z k j hF hV hk' hj y]
+    unfold AbsoluteGrothendieck.L0.PtAtEveryPrime.m AbsoluteGrothendieck.L0.PtAtEveryPrime.K AbsoluteGrothendieck.L0.PtAtEveryPrime.T
     rw [funext hβ]
     rfl
   have hh : M.h ≤ MA.h := by
     simpa [Module.finrank_fin_fun] using LinearMap.finrank_le_finrank_of_surjective (R := ℤ_[p]) hon
   obtain ⟨U, hU, hUz⟩ := hz
   obtain ⟨U2, hU2⟩ := AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.CP.exists_open_subgroup_family_preserves p A.G1_open A.ρ1 A.ρ_one A.cont W hWo
-  refine ⟨AbsoluteGrothendieck.WeakMarkings.U.W80.Mu.scaledLatticeModuleAtEveryPrime hM, AbsoluteGrothendieck.WeakMarkings.U.W80.Mu.scaledLatticeModulePointAtEveryPrime hM z hle hab, j, Equiv.refl _, RingEquiv.refl _, e,
+  refine ⟨AbsoluteGrothendieck.W80.Mu.scaledLatticeModuleAtEveryPrime hM, AbsoluteGrothendieck.W80.Mu.scaledLatticeModulePointAtEveryPrime hM z hle hab, j, Equiv.refl _, RingEquiv.refl _, e,
     ⟨U ⊓ (U2 : Subgroup _), hU.inter U2.isOpen, fun u hu v hv => ?_⟩,
     ⟨hle, hj, fun i a => th_form_smul _ _ _, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩, fun κ XX hX => ?_⟩
   · have hw : A.ρ1 u v ∈ M'.V := by
@@ -64,7 +69,7 @@ theorem mu_one_atEveryPrime (h : InAtEveryPrime p) {A : ArithAtEveryPrime X} {M 
       (fun x hx => by
         obtain ⟨x0, hx0, a, ha⟩ := hX.2.2 x hx
         exact ⟨x0, hx0, a, ha.trans (by rw [hβ])⟩) κ
-    rw [← hV, AbsoluteGrothendieck.WeakMarkings.U.W82.Mu.mu_idx_atEveryPrime MA hk, ← Nat.add_sub_cancel' hh, mul_add, pow_add, ← hc]
+    rw [← hV, AbsoluteGrothendieck.W82.Mu.mu_idx_atEveryPrime MA hk, ← Nat.add_sub_cancel' hh, mul_add, pow_add, ← hc]
     rfl
 
 end
@@ -77,6 +82,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Mu
 open AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.W72
 
 noncomputable section
+open AbsoluteGrothendieck.W82.Mu (mu_comp_atEveryPrime mu_sub_trans_atEveryPrime)
 
 theorem mu_main_atEveryPrime (p : ℕ) [Fact p.Prime] (h : InAtEveryPrime p) : TotalMultiplicityOverClassAtEveryPrime p := by
   classical
@@ -97,7 +103,7 @@ theorem mu_main_atEveryPrime (p : ℕ) [Fact p.Prime] (h : InAtEveryPrime p) : T
     obtain ⟨M2, z2, j2, ι2, φ2, e2, hz2, hs2, F2⟩ := mu_one_atEveryPrime h z1 hz1 hF e1.symm hk
     refine ⟨M2, z2, j1 ∘ₗ j2, ι1.trans ι2, φ1.trans φ2, e2, hz2, mu_sub_trans_atEveryPrime hs1 hs2, fun κ XX hX => ?_⟩
     have hWle : W ≤ M'.V := fun v hv => ((hk v).mp hv).1
-    have hle : M'.V ≤ M.V := (AbsoluteGrothendieck.WeakMarkings.U.W82.Md.isOpen_le_normal_of_kernelChain_atEveryPrime M.ex.1 hc).2.1
+    have hle : M'.V ≤ M.V := (AbsoluteGrothendieck.W82.Md.isOpen_le_normal_of_kernelChain_atEveryPrime M.ex.1 hc).2.1
     rw [mu_comp_atEveryPrime h.h.cl hs1 _ _ F1 F2 κ XX hX, e1, Subgroup.relIndex_mul_relIndex W M'.V M.V hWle hle]
 
 end

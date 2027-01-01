@@ -1,10 +1,16 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.ZeroCoordinates
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.SequenceTransport
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.R2
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Eqv Mod Pt chi form)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (ab_inv₂ ab_mul_and_continuousOn beta_add₂ beta_neg₂)
+open AbsoluteGrothendieck.W82 (Cm.cm_beta_inj IsKernelChain Ls.automorphismPairs
+  Ls.eq_zero_of_twisted_fixed_finite_index Ls.relIndex_comap_snd_ne_zero Ls.three_le_prime)
+open AbsoluteGrothendieck.W82.R2 (r2_chain)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p}
@@ -36,7 +42,7 @@ theorem r2_main (h : In p) {V : Subgroup X.F} {M : Mod X} (hc : IsKernelChain V 
     have b5 : X.ρ u v ∈ M.V := (hU.2.2.1 u g2.1 v).mpr hv
     have b6 : X.ρ u m ∈ M0.V := (hU0.2.2.1 u g1.2 m).mpr a3
     have b7 : z.G.io (chi p (γ.2 : padicAbsGaloisGroup p)) * γ.1 (z.β (M.ab v)) = z.β (M.ab (X.ρ u v)) := by
-      simp only [GaussPoint₂.β, map_sum, map_mul, Finset.mul_sum, g2.2.2.1, g2.2.2.2, hU.2.2.2 u g2.1 v hv]
+      simp only [AbsoluteGrothendieck.L0.Pt.β, map_sum, map_mul, Finset.mul_sum, g2.2.2.1, g2.2.2.2, hU.2.2.2 u g2.1 v hv]
       exact Finset.sum_congr rfl fun j _ => by ring
     have b8 : M.ab (X.ρ u v) + -M.ab v + -M.ab c + M.ab (m * c * (X.ρ u m)⁻¹) = 0 :=
       Cm.cm_beta_inj h.h.cl z (by

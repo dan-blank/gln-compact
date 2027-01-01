@@ -7,6 +7,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.DE
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (EtaBoundByIndex EtaExistsUnique)
 variable (p : ℕ) [Fact p.Prime]
 
 theorem homomorphismFormsExist_of_eta_of_galois_atEveryPrime (hHy : EtaExistsUnique p) (hFld : EtaBoundByIndex p) (hGal : GaloisTheoryStatementAtEveryPrime p)

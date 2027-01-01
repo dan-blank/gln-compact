@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.WeightOneForm
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.NonconstantZero
@@ -9,6 +10,11 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.LargerGroup
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
   AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY AbsoluteGrothendieck.WeakMarkings.U.W82.Ff AbsoluteGrothendieck.WeakMarkings.U.W82.En Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Mod Pt Qb Step)
+open AbsoluteGrothendieck.W82 (Ept TendsToPlace on)
+open AbsoluteGrothendieck.W82.En (derivativeWrtParameter exists_ord_lt_leading_order
+  tendsto_mul_div_derivative_sum_zero)
+open AbsoluteGrothendieck.W82.Ff (scalingFactorImage)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X}
@@ -100,7 +106,7 @@ theorem tendsto_ept_zero_and_exists_valuation_lt (h : In p) (T : Pre A) {M M' : 
     refine ⟨l, fun j => ?_⟩
     by_cases hj : g (s.ι j) = 0
     · rw [hj, map_zero]; exact zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hgl)
-    · rw [AbsoluteGrothendieck.WeakMarkings.U.W82.G3.valuation_lt_iff_valuation_div_lt_one]
+    · rw [AbsoluteGrothendieck.W82.G3.valuation_lt_iff_valuation_div_lt_one]
       refine ⟨hgl, ?_⟩
       have e : g (s.ι j) / g l = ((Gf (s.ι j) / Gf l : T.M M'.V) : T.KK) := by
         rw [div_div_div_cancel_right₀ hdt]; rfl

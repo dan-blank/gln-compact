@@ -8,6 +8,7 @@ open AbsoluteGrothendieck.W71.Pn (restriction_to_sigma_equivariant isAlgebraicOv
   isOpen_setOf_pow_dvd₃ exists_open_nhds_subset_image_fixer theta_apply_mem_gaussField_FF)
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (EtaExistsUnique chi)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem eta_solution_eq_neg_hy_ab_atEveryPrime (hR : GaussFieldAbelConverse.RestrictionStatement) (hHy : EtaExistsUnique p) (hCL1 : ClassesOfPointAtEveryPrime p) (X : CtxAtEveryPrime p) (M : ModAtEveryPrime X) (z : PtAtEveryPrime M)
@@ -77,6 +78,7 @@ open AbsoluteGrothendieck.W71.Pn (restriction_to_sigma_equivariant isAlgebraicOv
   isOpen_setOf_pow_dvd₃ exists_open_nhds_subset_image_fixer theta_apply_mem_gaussField_FF)
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem beta_mem_FF₂_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (a : M.B) : z.β a ∈ z.G.FF :=
@@ -88,7 +90,7 @@ theorem beta_ab_eq_coboundary_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEve
     (h0 : ∀ k, ∑ j, z.G.θ j * z.G.frm (z.c j) (fun i => z.G.hy κ i k) = 0) :
     z.β (κ σ) = σ.1 (∑ j, z.G.θ j * z.G.frm (z.c j) u) - ∑ j, z.G.θ j * z.G.frm (z.c j) u := by
   have hfix : ∀ a ∈ z.G.FF, σ.1 a = a := σ.2.2
-  simp only [map_sum, map_mul, GF.frm, hfix _ (theta_apply_mem_gaussField_FF z.G _), hfix _ (solution_io_mem_FF z.G _)]
+  simp only [map_sum, map_mul, AbsoluteGrothendieck.L0.GaussField₂.frm, hfix _ (theta_apply_mem_gaussField_FF z.G _), hfix _ (solution_io_mem_FF z.G _)]
   have e1 : ∀ i, σ.1 (u i) = z.G.zp (κ σ i) - ∑ k, z.G.hy κ i k * z.G.θ k * z.G.zp (z.G.κ k σ) + u i :=
     fun i => by rw [hE i]; ring
   simp only [e1]
@@ -105,7 +107,7 @@ theorem beta_ab_eq_coboundary_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEve
     refine Finset.sum_eq_zero fun k _ => ?_
     rw [← Finset.mul_sum]
     have := h0 k
-    simp only [GF.frm] at this
+    simp only [AbsoluteGrothendieck.L0.GaussField₂.frm] at this
     rw [this, mul_zero]
   have hβ : z.β (κ σ) = ∑ j, z.G.θ j * ∑ i, z.G.io (z.c j i) * z.G.zp (κ σ i) := by
     unfold PtAtEveryPrime.β form

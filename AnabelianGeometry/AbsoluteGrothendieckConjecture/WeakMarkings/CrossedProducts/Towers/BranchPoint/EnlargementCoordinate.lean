@@ -1,6 +1,9 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.EnlargementRamification
+
+open AbsoluteGrothendieck.L0 (Ctx GaussField₂ Qb)
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
@@ -221,7 +224,7 @@ theorem isPt_enlargedPreTower {n : ℕ} (G : GaussField₂ p n) (io : T.KK →+*
         rw [h1 s]
         exact (algebraicClosure G.FF G.CC).algebraMap_mem ⟨_, hCF _ ((G.memIffMemRangeEmbedding _).2 ⟨_, rfl⟩)⟩)
       (mem_algebraicClosure_iff.2 (AbsoluteGrothendieck.GaussFieldAbelConverse.Mx.isAlgebraic_of_isAlgebraicOverSubfield _ _ h3)) (enlargedCoordinate H T hT hV hMx RatFunc.X)
-    exact AbsoluteGrothendieck.WeakMarkings.U.W71.Gh.gh_alg_of _ _ (mem_algebraicClosure_iff.1 key)
+    exact AbsoluteGrothendieck.W71.GaussFamilies.gh_alg_of _ _ (mem_algebraicClosure_iff.1 key)
   · obtain ⟨a1, a2⟩ := h4 σ hσ
     refine ⟨⟨le_curveActingSubgroup H T hT a1.1, a1.2⟩, fun z => ?_⟩
     rw [enlargedPreTower_a_of_mem_D H T hT hV hMx a1.1]; exact a2 z

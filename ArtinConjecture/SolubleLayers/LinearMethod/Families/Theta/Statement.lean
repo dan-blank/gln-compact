@@ -14,7 +14,11 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Families.RankOne.LocalConditio
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.RankOne.CoefficientExtension
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Values.Main
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.InducedAxis.AbstractAxis
-import ArtinConjecture.SolubleLayers.Main.LayerFamilies.ExtensionOfScalars
+import ArtinConjecture.SolubleLayers.FittingIdeals.GroundFields.ConstructionFromData
+import ArtinConjecture.SolubleLayers.Algebra.Determinants.NewtonIdentities
+import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.UniversalTwist
+import ArtinConjecture.SolubleLayers.FittingIdeals.Slice.MatrixLemmas
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.ScalarExtension
 import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Weights
 import ArtinConjecture.SolubleLayers.Main.BoundaryData.InitialFormSlopes
 import ArtinConjecture.SolubleLayers.Main.BoundaryPoints.Crystalline
@@ -24,7 +28,8 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsExistence.Un
 import ArtinConjecture.GaloisFields.Families.LevelSubgroups.ClosedSubmonoid
 import ArtinConjecture.GaloisFields.Assembly.BaseChange.DegreeOneTowers
 import ArtinConjecture.SolubleLayers.LinearMethod.LinearConditions
-import ArtinConjecture.SolubleLayers.FittingIdeals.HeckeFamily.MainConjecture
+import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.NoetherianDescent
+import ArtinConjecture.SolubleLayers.FittingIdeals.Points
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Interpolation
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.FunctionalEquation.TameInertiaGenerator
 namespace ArtinSoluble.L.Fam

@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.CuspClass
 
 
@@ -6,6 +7,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Eg
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology
 open AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx GaussField₂ Mod Qb)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 theorem exists_derivation_ne_zero_of_nonconstant (h : In p) (T : Pre A) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F)) :
@@ -72,6 +74,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Eg
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology
 open AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 noncomputable section
+open AbsoluteGrothendieck.W82 (Ff.gaussField_theta_ne_zero)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem ultrafilterTowerDatumConstant_of_in (h : In p) : UltrafilterTowerDatumConstant p := by

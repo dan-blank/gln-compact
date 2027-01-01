@@ -1,10 +1,16 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
+
+open AbsoluteGrothendieck.L0 (Ctx)
+open AbsoluteGrothendieck.TowerFormsPoints.CU (mem_cyc_of_conj_mem_cyc_conj)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.CU
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints (CentraliserProperties)
+open AbsoluteGrothendieck.TowerFormsPoints.CU (maxCyc_conj₃ sg_F_holds)
 variable {p : ℕ} [Fact p.Prime]
 
 section
@@ -110,6 +116,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.CU
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.CU
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.CU (additiveOn_apply_inv additiveOn_apply_padicPower
+  mul_comm_of_mem_cyc₄ padicPowers_proof)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem mem_weight_one_homs_restrict_subtype {X : Ctx p} (A : Arith X) {V : Subgroup X.F} {w : X.F → ℂ_[p]} (hw : w ∈ WeightOneHoms₃ A V) :
@@ -195,6 +203,10 @@ end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.CU
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.CU
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
 noncomputable section
+open AbsoluteGrothendieck.L0 (Mod Pt chi form)
+open AbsoluteGrothendieck.TowerFormsPoints.CU (ab_mul₃ additive_factor_through_form chi_ne_zero₃
+  continuous_zc_cuspGroups eq_zero_of_sum_mul_form_eq_zero₂ exists_algebraMap_eq_of_fixed_by_open₂
+  form_add_right₂ form_sum_smul₃ isHom_ab_apply₅)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem algebraic_point_form_weight_one {X : Ctx p} (A : Arith X) (M : Mod X) (z : Pt M) (hz : (L0.GaussPoint₂.Alg z) A) (j : Fin (M.d + 1)) :

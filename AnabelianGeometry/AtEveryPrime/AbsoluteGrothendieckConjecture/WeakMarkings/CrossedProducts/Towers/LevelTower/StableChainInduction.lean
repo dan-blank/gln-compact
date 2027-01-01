@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.StableChainInduction
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime StepAtEveryPrime)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ScAtEveryPrime
@@ -9,6 +11,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (chi form)
 variable {p : ℕ} [Fact p.Prime]
 
 structure sc_B0 {X : CtxAtEveryPrime p} (A : ArithAtEveryPrime X) where
@@ -119,6 +122,7 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 section
+open AbsoluteGrothendieck.LevelTower (KapAtEveryPrime)
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {b : sc_B0 A} (hc : StableStepExists b) (κ : KapAtEveryPrime X)
 
 def sc_kf (L : sc_St b) : ℕ := max 1 (κ b.M b.z L.M)

@@ -8,6 +8,7 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.SecondMomentDistributions.MM Filter Topology
 open AbsoluteGrothendieck.TransportRankOne.Cof (pow_dvd_iff_toZModPow_eq_zero₃ restrict_mem_weightHom_of_le)
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem symplectic_form_eq_sum_form_mul_sub {F : Type} [Group F] {V : Subgroup F} {g h : ℕ} (a b : Fin g → V) (f : F → Fin h → ℤ_[p])

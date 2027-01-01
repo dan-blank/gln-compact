@@ -1,6 +1,12 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.LimitFormDefs
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.CrossedProductTowers (BigradedPolynomial HasAlgebraicCoefficients
+  SplitsOnHyperplanes Supp)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Spec polynomialInSecondVariables)
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Yy
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -34,6 +40,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (ap)
+open AbsoluteGrothendieck.LevelTower.Yy (gaussField_algebraicIndependent_theta)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -93,6 +101,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (PtAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Yy (isChow_map_galoisExtendCompletion₄_atEveryPrime linProd_ne_zero₂)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem chow_exists_curve_form_splits_on_hyperplanes_atEveryPrime (hI : InAtEveryPrime p) {X : CtxAtEveryPrime p} (hG : G0AtEveryPrime X) (M : L0.ModAtEveryPrime X) (z : PtAtEveryPrime M) (hM : M.IsFull) (h3 : L1.N3AtEveryPrime X M.V)
@@ -132,6 +142,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Yy (chAt_mem_range_map_gaussField₂ gaussField_theta_mem₂
+  io_mem_gaussField linearFactor_ratio_isAlgebraicOverSubfield)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -172,6 +184,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (IsBihomogeneous₂)
+open AbsoluteGrothendieck.LevelTower.Yy (exists_eventually_eq_of_eventually_mem_finite
+  finite_bidegree_monomials norm_algebraMap_padicAlgCl₃)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_ultrafilter_limit_form₃_atEveryPrime (hI : InAtEveryPrime p) (K : IntermediateField ℚ_[p] (PadicAlgCl p)) (hK : FiniteDimensional ℚ_[p] K)
@@ -227,6 +242,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower (Dc.padicAbsGalois_smul_inv Dc.padicAbsGalois_smul_mul₂)
+open AbsoluteGrothendieck.LevelTower.Yy (chF_C_mul chF_diagonalRescale diagonalRescale supp_C_mul_iff₂
+  supp_diagonalRescale_iff yy_sub_coeff)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_unscaled_curve_form₂_atEveryPrime (hI : InAtEveryPrime p) {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (hG : G0AtEveryPrime X) (Φ : FamAtEveryPrime A) (l t : ℕ) :

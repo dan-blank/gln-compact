@@ -1,5 +1,4 @@
 import GaussianModel.SteinbergForms.ArithmeticGroups.HasseNorm.CyclicAlgebras
-import GaussianModel.SteinbergForms.ArithmeticGroups.AdmissibleAlgebras.Frobenius
 import GaussianModel.SteinbergForms.Adic.Prime
 import GaussianModel.SteinbergForms.Statement.Forms
 

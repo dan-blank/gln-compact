@@ -1,4 +1,6 @@
-import ArtinConjecture.SolubleLayers.BoundaryPoints.TameDefs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.Continuity
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 import ArtinConjecture.SolubleLayers.PadicPeriods.Criterion
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs

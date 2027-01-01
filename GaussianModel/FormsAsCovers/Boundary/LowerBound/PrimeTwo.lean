@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.Boundary.LowerBound.TriangularDivisor
+import GaussianModel.FormsAsCovers.Boundary.LowerBound.FlagConfinement
 import GaussianModel.FormsAsCovers.SheafTests.Tubes.Main
 import GaussianModel.AllRanks.TestFunctions.LocalComponents
 

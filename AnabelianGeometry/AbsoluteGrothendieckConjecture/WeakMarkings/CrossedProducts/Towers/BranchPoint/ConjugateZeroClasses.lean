@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.SequenceTransport
@@ -9,6 +10,11 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Ls
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Eqv)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (grp_of_le_of_isOpen)
+open AbsoluteGrothendieck.W82 (Cm.cm_m on)
+open AbsoluteGrothendieck.W82.Ls (automorphismPairs eventualStabilizer grp_on
+  relIndex_automorphismPairs_ne_zero_of_le)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3 AbsoluteGrothendieck.WeakMarkings.U.W82.En AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8

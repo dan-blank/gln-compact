@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.LatticesAndSeries
-import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.LevelGamma1
 
 
 noncomputable section

@@ -1,11 +1,16 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
+
+open AbsoluteGrothendieck.CrossedProductTowers (algClosureRootOfUnity)
+open AbsoluteGrothendieck.L0 (Ctx Qb)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.DE
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.DE (exists_valuationSubring_comap_eq₁₆)
 
 variable {p : ℕ} [Fact p.Prime]
 
@@ -85,6 +90,7 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.DE
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.DE
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.DE (coe_cyc_one_eq_singleton)
 
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
@@ -146,6 +152,9 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.DE
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.DE
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.DE (algebraMap_epsK_eq_eps compatible_roots_pow_prime_pow_eq
+  derivation_map_eq_map_dx_mul isCompatibleRootsOfUnity_eps₄ zmod_eq_of_eps_pow_val_mul_eq)
+open AbsoluteGrothendieck.L0 (EtaBoundByIndex EtaExistsUnique GaussField₂ eps)
 
 open Filter Topology
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}

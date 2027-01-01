@@ -1,6 +1,10 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.QuotientLatticePoint
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.AlgebraicForms
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime form)
+open AbsoluteGrothendieck.W72.Sex (formPullback_form)
+open AbsoluteGrothendieck.W80.Mult (formPullback_weight_one_atEveryPrime)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W80.Mult
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -8,6 +12,11 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.WeakMarkings.U.W72.Fox
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (chi)
+open AbsoluteGrothendieck.W72.Sex (formPullbackLin form_smul_left₂ form_sum_left₂
+  isHom_and_surjective_abelianisation_atEveryPrime)
+open AbsoluteGrothendieck.W80.Mult (commutingProductMultilinear_fix exists_formPullback_eq_of_ker
+  formPullbackLin_injective_of_surjective galois_smul_sum_mul₂ lattice_map_surjective_of_level_eq_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {M M' : ModAtEveryPrime X}
 
@@ -101,6 +110,9 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.WeakMarkings.U.W72.Fox
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (IsModAtEveryPrime)
+open AbsoluteGrothendieck.W80.Mult (mpr_HT mpr_div_atEveryPrime mpr_keeps_atEveryPrime mpr_pres_atEveryPrime
+  mpr_res)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p}
 
@@ -127,6 +139,10 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.WeakMarkings.U.W72.Fox
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (EmbeddingStatement StepAtEveryPrime)
+open AbsoluteGrothendieck.W72.Sex (exists_gaussField_isometric_embedding formPullback
+  linearIndependent_formPullback₄_atEveryPrime)
+open AbsoluteGrothendieck.W80.Mult (commutingProductMultilinear_ext)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_step_depth_zero_atEveryPrime (hEx : GaussFieldDataExistenceAtEveryPrime p) (hE : EmbeddingStatement p) {X : CtxAtEveryPrime p} {M M' : ModAtEveryPrime X} (z : PtAtEveryPrime M) (z1 : PtAtEveryPrime M')

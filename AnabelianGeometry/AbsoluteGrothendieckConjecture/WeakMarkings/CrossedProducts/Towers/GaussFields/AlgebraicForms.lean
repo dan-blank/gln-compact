@@ -1,12 +1,18 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
+
+open AbsoluteGrothendieck.L0 (Ctx Pt chi form)
+open AbsoluteGrothendieck.W72.Sex (conjQuotientFormAction_mk formPullback formPullback_form form_smul_left₂
+  isHom_and_surjective_abelianisation)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology
 noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} (A : Arith X) (M' : Mod X) (U1 : Subgroup (padicAbsGaloisGroup p))
+open AbsoluteGrothendieck.W72.Sex (form_add_left₂ form_zero_left₂ isHom_form_abelianisation)
+variable {p : ℕ} [Fact p.Prime] {X : Ctx p} (A : Arith X) (M' : AbsoluteGrothendieck.L0.Mod X) (U1 : Subgroup (padicAbsGaloisGroup p))
 
 def isAlgebraicFormOnOpen (c : Fin M'.h → ℂ_[p]) : Prop :=
   ∃ U : Subgroup (padicAbsGaloisGroup p), IsOpen (U : Set (padicAbsGaloisGroup p)) ∧ U ≤ U1 ∧ ∀ u : A.G1, (u : padicAbsGaloisGroup p) ∈ U →
@@ -58,7 +64,9 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology
 noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} {M' : Mod X} {U1 : Subgroup (padicAbsGaloisGroup p)}
+open AbsoluteGrothendieck.W72.Sex (actionClosedPredicate conjLatticeMap conjLatticeMap_abelianisation
+  conjQuotientFormAction isHom_apply_conj₂)
+variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} {M' : AbsoluteGrothendieck.L0.Mod X} {U1 : Subgroup (padicAbsGaloisGroup p)}
 
 theorem exists_open_subgroup_inv_mul_act_mem₂ (hU1 : IsOpen (U1 : Set (padicAbsGaloisGroup p)))
     (hU1m : ∀ u : A.G1, (u : padicAbsGaloisGroup p) ∈ U1 → ∀ v ∈ M'.V, A.ρ1 u v ∈ M'.V) (w : X.F) :
@@ -79,7 +87,7 @@ theorem exists_open_subgroup_inv_mul_act_mem₂ (hU1 : IsOpen (U1 : Set (padicAb
   obtain rfl : s = u := Subtype.ext e
   exact hs
 
-variable {V : Subgroup X.F} {hsym : ∀ v ∈ V, ∃ y : Sym M' M', y.Conj v}
+variable {V : Subgroup X.F} {hsym : ∀ v ∈ V, ∃ y : AbsoluteGrothendieck.L0.Sym M' M', y.Conj v}
 
 theorem isAlgebraicFormOnOpen_formPullback_conj₄ (hU1 : IsOpen (U1 : Set (padicAbsGaloisGroup p)))
     (hU1m : ∀ u : A.G1, (u : padicAbsGaloisGroup p) ∈ U1 → ∀ v ∈ M'.V, A.ρ1 u v ∈ M'.V)
@@ -123,7 +131,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology
 noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M M' : Mod X} {π : M'.B →ₗ[ℤ_[p]] M.B}
+variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M M' : AbsoluteGrothendieck.L0.Mod X} {π : M'.B →ₗ[ℤ_[p]] M.B}
 
 theorem isAlgebraicFormOnOpen_formPullback_proj {k : ℕ} (A : Arith X) (hVk : M.IsModPowerKernel k M'.V) (hπ : ∀ v ∈ M'.V, M.ab v = π (M'.ab v))
     (z : Pt M) (hz : (L0.GaussPoint₂.Alg z) A) {U1 : Subgroup (padicAbsGaloisGroup p)} (hU1 : IsOpen (U1 : Set (padicAbsGaloisGroup p)))
@@ -146,7 +154,7 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-theorem exists_common_open_subgroup_form_eq_chi_smul {X : Ctx p} {A : Arith X} {M' : Mod X} {U1 : Subgroup (padicAbsGaloisGroup p)}
+theorem exists_common_open_subgroup_form_eq_chi_smul {X : Ctx p} {A : Arith X} {M' : AbsoluteGrothendieck.L0.Mod X} {U1 : Subgroup (padicAbsGaloisGroup p)}
     (hU1 : IsOpen (U1 : Set (padicAbsGaloisGroup p))) {N : ℕ} (c : Fin N → Fin M'.h → ℂ_[p])
     (hc : ∀ l, isAlgebraicFormOnOpen A M' U1 (c l)) :
     ∃ U : Subgroup (padicAbsGaloisGroup p), IsOpen (U : Set (padicAbsGaloisGroup p)) ∧ U ≤ U1 ∧ ∀ u : A.G1, (u : padicAbsGaloisGroup p) ∈ U →
@@ -176,6 +184,12 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Step)
+open AbsoluteGrothendieck.W72.Sex (chi_padicAbsGaloisGroup_one conjQuotientFormAction_formPullback₃
+  exists_gaussField_isometric_embedding exists_stable_basis_block_matrices form_sum_left₂
+  isOpen_pPowDivisibleSubgroup linearIndependent_formPullback₄ mem_pPowDivisibleSubgroup
+  mem_pPowDivisibleSubgroup_iff_conj_mem modPPowKernelSubgroup pPowDivisibleSubgroup_le
+  symmetry_eq_conjLatticeMap)
 
 theorem stepsExist_of_hypotheses_holds (p : ℕ) [Fact p.Prime] : StepEx_Top p := by
   classical
@@ -194,7 +208,7 @@ theorem stepsExist_of_hypotheses_holds (p : ℕ) [Fact p.Prime] : StepEx_Top p :
     fun u hu v hv => (hU1e u hu v hv).1
   have hnorm : ∀ v ∈ M.V, ∀ w, w ∈ M'.V ↔ v * w * v⁻¹ ∈ M'.V := by
     intro v hv w; rw [hM'V]; exact mem_pPowDivisibleSubgroup_iff_conj_mem homM k hv w
-  have hsym : ∀ v ∈ M.V, ∃ y : Sym M' M', y.Conj v := fun v hv => (hPairStatement.2 X M').1 v hM'full (hnorm v hv)
+  have hsym : ∀ v ∈ M.V, ∃ y : AbsoluteGrothendieck.L0.Sym M' M', y.Conj v := fun v hv => (hPairStatement.2 X M').1 v hM'full (hnorm v hv)
   haveI hN : (M'.V.subgroupOf M.V).Normal :=
     ⟨fun n hn g => by
       rw [Subgroup.mem_subgroupOf] at hn ⊢

@@ -1,5 +1,43 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
-import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ConstantClasses.PlaneDuality.MarkedSystem
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ConstantClasses.LeafRestriction.Defs
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TransportRankOne.PartStatements
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAndLogarithmicForms.Main
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.Defs
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.Statement
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.FormDecomposition.Main
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.TowerPoints.CocycleSubgroup
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowersToLine.Main
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.VisiblePoints.DepthZeroSteps.DividedLattices
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.VisiblePoints.Pairs.ActionOnEigenvalues
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.VisiblePoints.StepsAndIndependence
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.ArbitraryGenus
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.CuspClasses.CuspClassLemmas
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.TowerEnlargement.ConjugateCuspidalPlace
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ZerosNearCusps.IteratedUltrafilter
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ZerosNearCusps.CuspClassesAtPoints
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.LimitClassesOfZeros.ConjugateCocycles
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ModulesAndCusps.KernelChains
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ModulesAndCusps.LatticeMapFromKernels
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ModulesAndCusps.CuspSeparationLemmas
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.Multiplicities.Composition
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.Multiplicities.ClassCount
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.Multiplicities.KernelIndex
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ConjugateSectionClasses
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.GenusBound.Statement
+
+open AbsoluteGrothendieck.CrossedProductTowers (BoundedFamilyUltralimitExists ChowFormHyperplanePoints
+  ChowFormSupportDimLeOne ChowFormSupportEq LimitProperties LogFormPullbackAt PencilGaussBound)
+open AbsoluteGrothendieck.L0 (AbelRelationGenusZeroAtEveryPrime ClassesOfPointAtEveryPrime
+  CofinalityStatementAtEveryPrime CtxAtEveryPrime EmbeddingStatement Eqv EtaBoundByIndex
+  EtaEmbeddingNaturality EtaExistsUnique FamilyContainsLevelAtEveryPrime GaussField₂
+  LevelEtaRankOneAtEveryPrime ModAtEveryPrime OldEtaComponentsExtensionBound
+  OldEtaComponentsGrowthBoundAtEveryPrime PtAtEveryPrime Qb StepAtEveryPrime StepPropertiesAtEveryPrime
+  TrAtEveryPrime TransportPreservesMultiplicityAtEveryPrime chi eps form)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
+open AbsoluteGrothendieck.W82 (CuspCocycleIsCoboundaryAtEveryPrime IsCuspGeneratorAtLevelAtEveryPrime
+  TendsToPlace linAtEveryPrime)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.L0
@@ -33,6 +71,7 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Bare Good IsModAtEveryPrime SymAtEveryPrime toV)
 variable (p : ℕ) [Fact p.Prime]
 
 def GaussFieldDataExistenceAtEveryPrime : Prop :=
@@ -86,6 +125,8 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
 
 noncomputable section
+open AbsoluteGrothendieck.W71.Ex (Ad_Cut_atEveryPrime CleanPairModule₂AtEveryPrime Dim_Cut_atEveryPrime
+  Full_Cut_atEveryPrime Pi_Cut_atEveryPrime Rk_Cut_atEveryPrime)
 variable (p : ℕ) [Fact p.Prime]
 
 def Alg_Cut_atEveryPrime : Prop := Dim_Cut_atEveryPrime p → (∀ g : ℕ, Nonempty (GaussField₂ p g)) → ∀ (X : CtxAtEveryPrime p) (M : ModAtEveryPrime X) (A : ArithAtEveryPrime X),
@@ -199,6 +240,7 @@ def WeightOneHoms₃AtEveryPrime {X : CtxAtEveryPrime p} (A : ArithAtEveryPrime 
       A.ρ1 u v ∈ V ∧ w (A.ρ1 u v) = chi p u * (u : padicAbsGaloisGroup p) • w v}
 
 namespace Pre0AtEveryPrime
+open AbsoluteGrothendieck.CrossedProductTowers (IsPadicPower₃ algClosureRootOfUnity)
 open AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.Pre0
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A)
 
@@ -460,6 +502,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (ChowFormGenusZeroAtEveryPrime)
+open AbsoluteGrothendieck.W77 (TwistedActionFiniteOrbitEqZeroAtEveryPrime)
 variable (p : ℕ) [Fact p.Prime]
 
 structure InAtEveryPrime : Prop where
@@ -497,7 +541,7 @@ structure InAtEveryPrime : Prop where
   perf : TowerFormsPoints.PerfectnessStatementAtEveryPrime p
   rank : TowerFormsPoints.RankFormulaAtEveryPrime p
   tw : TwistedActionFiniteOrbitEqZeroAtEveryPrime p
-  finL : FiniteSetInFiniteExtension p
+  finL : AbsoluteGrothendieck.W77.FiniteSetInFiniteExtension p
 variable {p}
 
 def StabilisersInCuspGroupsAtEveryPrime {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) : Prop :=
@@ -517,6 +561,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (FunAuxiliaryStatement GenusZeroSectionGivesBlockAtEveryPrime
+  RankAdditivityAtEveryPrime)
 variable (p : ℕ) [Fact p.Prime]
 
 structure InAtEveryPrime : Prop where
@@ -617,6 +663,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.L1
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L1 (yBAtEveryPrime)
 variable (p : ℕ) [Fact p.Prime]
 
 def CuspClassesMultiplicityOneAtEveryPrime : Prop := ∀ (X : CtxAtEveryPrime p) (A : ArithAtEveryPrime X) (c0 c : Fin X.n) (t : X.F),
@@ -819,6 +866,10 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (IsSpecializationOverAlgClosure RatioFieldOverAlgClosure)
+open AbsoluteGrothendieck.L0 (Spec)
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime IsEvAtEveryPrime KapAtEveryPrime
+  SmallSubgroupCleanQuotientRankGeThreeAtEveryPrime TwistedActionFiniteOrbitEqZeroAtEveryPrime₃)
 variable (p : ℕ) [Fact p.Prime]
 
 structure InAtEveryPrime : Prop where
@@ -857,7 +908,7 @@ structure InAtEveryPrime : Prop where
   perf : TowerFormsPoints.PerfectnessStatementAtEveryPrime p
   rank : TowerFormsPoints.RankFormulaAtEveryPrime p
   tw : TwistedActionFiniteOrbitEqZeroAtEveryPrime₃ p
-  finL : FiniteSetInFiniteExtension p
+  finL : AbsoluteGrothendieck.LevelTower.FiniteSetInFiniteExtension p
 variable {p}
 
 def StabilisersInCuspGroups₂AtEveryPrime {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) : Prop :=
@@ -1009,9 +1060,12 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (BaseChangeStatement ClassDualityAtEveryPrime EigenvectorStatementAtEveryPrime)
+open AbsoluteGrothendieck.TowerFormsPoints (CentraliserPropertiesAtEveryPrime PadicPowersAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 section
+open AbsoluteGrothendieck.W82 (fmAtEveryPrime)
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 abbrev glAtEveryPrime (e : CrossedProductGroupAtEveryPrime A) : padicAbsGaloisGroup p := ((e.right : A.G1) : padicAbsGaloisGroup p)
@@ -1129,6 +1183,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.W82 (EptAtEveryPrime IsKernelChainAtEveryPrime SclAtEveryPrime Shr SubAtEveryPrime
+  onAtEveryPrime)
 variable (p : ℕ) [Fact p.Prime]
 
 def PointClassEigensectionValuesAtEveryPrime : Prop := ∀ (X : CtxAtEveryPrime p) (A : ArithAtEveryPrime X) (T : PreAtEveryPrime A) (M : ModAtEveryPrime X) (z : PtAtEveryPrime M)

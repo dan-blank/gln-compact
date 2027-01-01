@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.CountGenericTwist
-import ArtinConjecture.GaloisFields.Statements.CohomologyModel.Basic
-import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.GeneralLinearGeometry
-set_option autoImplicit false
-namespace ArtinGaloisProofs.ChainEndomorphismSymmetrisation
-export ArtinGalois.Fam.FiniteModelHeckeGalois (operator_isChainMap opX HasHeckeGaloisOperators OpUnifS OpenIS)
-end ArtinGaloisProofs.ChainEndomorphismSymmetrisation

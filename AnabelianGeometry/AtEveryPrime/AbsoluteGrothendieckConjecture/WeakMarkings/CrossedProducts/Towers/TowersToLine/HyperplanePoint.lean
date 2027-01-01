@@ -1,11 +1,19 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.HyperplanePoint
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime GaussField₂ Qb)
+open AbsoluteGrothendieck.TowerFormsPoints.PT (pt_rat)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (ModAtEveryPrime PtAtEveryPrime form)
+open AbsoluteGrothendieck.TowerFormsPoints (HyperplanePointSet OrbitCountBound)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (algebraicIndependent_theta_over_algClosure
+  algebraicIndependent_theta_over_constants gaussFieldAlgebraOverPadicAlgCl)
+open AbsoluteGrothendieck.TowerFormsPoints.PT (pt_mem_of_alg)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {M : ModAtEveryPrime X}
 
 set_option synthInstance.maxSize 512 in
@@ -162,6 +170,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.PT (pt_alg_trans)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 

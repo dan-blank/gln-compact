@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.LevelZeroClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FormDetection
@@ -9,6 +10,12 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Bp
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (ap)
+open AbsoluteGrothendieck.L0 (Ctx Pt)
+open AbsoluteGrothendieck.LevelTower (Xx.zc_comp_isHom_mem_HC)
+open AbsoluteGrothendieck.LevelTower.Bp (weight_one_lift_apply_eq)
+open AbsoluteGrothendieck.LevelTower.Dc (genusZero_isHom_ab_coord)
+open AbsoluteGrothendieck.LevelTower.Nl (mod_ab_mul_of_mem)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl
@@ -28,7 +35,7 @@ theorem norm_eta_diagonal_lower_bound (hI : In p) {M : L0.Mod X} (z : Pt M) :
   refine ⟨s, fun x hx a => ?_⟩
   obtain ⟨u, hu, e⟩ := hX.2.2 x hx
   have := hs (⟨u, hu⟩, a)
-  simpa only [GaussPoint₂.E, (((hI.cl X M z).2.2.2.2.2.2.1 u).2.2.2.1 x e).2] using this
+  simpa only [AbsoluteGrothendieck.L0.Pt.E, (((hI.cl X M z).2.2.2.2.2.2.1 u).2.2.2.1 x e).2] using this
 
 theorem diagonal_coordinate_bound₂ (hI : In p) (hyy : LimitPointProperties p) (hqw : TowerStabiliserGroup p) : Rm.formCoordinateBound p := by
   classical

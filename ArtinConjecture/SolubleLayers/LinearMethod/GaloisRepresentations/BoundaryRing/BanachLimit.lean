@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.Symbol
+import Mathlib
+import ArtinConjecture.SolubleLayers.Algebra.Presentations.FittingIdeal
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.UniversalTwist
 import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.NoetherianDescent
 import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes

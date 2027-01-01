@@ -9,6 +9,12 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (chi form)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_inv_smul_smul padicAbsGalois_mul_smul₂
+  padicAbsGalois_smul_mul₂)
+open AbsoluteGrothendieck.LevelTower.Nl (absGalois_smul_chi₂ chi_absGalois_ne_zero)
+open AbsoluteGrothendieck.LevelTower.Sc (absGalois_smul_zc₂ inertiaCyclotomicChar_conj₄ sc_form_add sc_tw
+  sc_tw_form)
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Dc AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Nl
 variable {p : ℕ} [Fact p.Prime]
 

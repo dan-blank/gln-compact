@@ -4,6 +4,8 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.UniversalNorms
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Mod)
+open AbsoluteGrothendieck.L0 (form)
 variable (p : ℕ) [Fact p.Prime]
 
 theorem cofinality_of_levels : CompleteCurveLocalTheorem₂.Q.Cof_Of p := fun h hS => TransportRankOne.Cof.cofinalLevels_of_cuspStatement p h.cu h.ex hS

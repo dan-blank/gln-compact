@@ -7,7 +7,9 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.IwasawaAlgebraModules
   AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.W71.Sn AbsoluteGrothendieck.W71.Ch AbsoluteGrothendieck.W71.Js Filter Topology PowerSeries Matrix
 noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M : Mod X}
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Ctx Pt)
+open AbsoluteGrothendieck.L0 (Hol beta chi es onZ)
+variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Mod X}
 
 def liftToMarked (X : Ctx p) (y : X.F) : X.P.F := Function.surjInv X.pr_surjective₅ y
 

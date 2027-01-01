@@ -8,6 +8,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cn (fix_io fix_θ)
 open Classical
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {M : L0.ModAtEveryPrime X} (z : PtAtEveryPrime M)

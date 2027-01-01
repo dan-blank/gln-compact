@@ -5,6 +5,7 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W80
+open AbsoluteGrothendieck.W71 (gaussFieldIsometricEmbeddings_holds₂)
 open AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.W71
 variable (p : ℕ) [Fact p.Prime]
 

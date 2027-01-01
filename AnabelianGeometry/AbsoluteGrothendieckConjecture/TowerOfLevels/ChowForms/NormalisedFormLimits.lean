@@ -5,6 +5,7 @@ namespace AbsoluteGrothendieck.LevelTower.Yy
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.L0
   AbsoluteGrothendieck.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_eventually_eq_of_eventually_mem_finite {α : Type} (s : Set α) (hs : s.Finite) (f : ℕ → α) (h : ∀ᶠ t in NonprincipalUltrafilter, f t ∈ s) :

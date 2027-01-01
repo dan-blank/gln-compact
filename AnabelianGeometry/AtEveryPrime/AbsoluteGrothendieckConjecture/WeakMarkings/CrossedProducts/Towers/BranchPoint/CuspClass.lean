@@ -2,12 +2,17 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.ImageDerivation
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.WeightOneForm
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime GaussField₂ ModAtEveryPrime PtAtEveryPrime Qb chi form)
+open AbsoluteGrothendieck.TowerFormsPoints (CU.isHom_ab_apply₅_atEveryPrime)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (self_cyc)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Eg
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology
 open AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.FreeProPHodgeTateWeights.ActionMatrices AbsoluteGrothendieck.SenSplittingMarkedGroup.OpenGroupFoxCalculus AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Multiplicative
 
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.KY (exists_pow_mem_of_isOpen₄_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem ne_one_of_cyc_eq_cusp_inf_open_atEveryPrime (h : InAtEveryPrime p) {X : CtxAtEveryPrime p} {c : Fin X.n} {t y : X.F} {U : Subgroup X.F} (hU : IsOpen (U : Set X.F))
@@ -40,6 +45,13 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 open AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.FreeProPHodgeTateWeights.ActionMatrices AbsoluteGrothendieck.SenSplittingMarkedGroup.OpenGroupFoxCalculus AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Multiplicative
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (beta expSeries_zero₅ onZ)
+open AbsoluteGrothendieck.TowerFormsPoints (CU.ab_mul₃_atEveryPrime CU.foxDerivative_conj_padicPow)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (ab_inv₂_atEveryPrime ab_mul_and_continuousOn_atEveryPrime
+  continuous_form₂ form_apply_add form_apply_neg)
+open AbsoluteGrothendieck.W82 (CuspCocycleIsCoboundaryAtEveryPrime linAtEveryPrime)
+open AbsoluteGrothendieck.W82.Eg (ab_cyc_atEveryPrime absGalois_smul_sub ctx_two_le_prime_atEveryPrime
+  sum_constantCoeff_foxDerivative_mul_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem vanishingCuspClass_of_in_atEveryPrime (h : InAtEveryPrime p) : VanishingCuspClassAtEveryPrime p := by
@@ -82,7 +94,7 @@ theorem vanishingCuspClass_of_in_atEveryPrime (h : InAtEveryPrime p) : Vanishing
   · refine sub_eq_zero.mp (eq_zero_of_twisted_fixed_by_open_via_tate_atEveryPrime h hp z.G (H ⊓ H' ⊓ H'') ((hH.inter hc.1).inter hc'.1) _ fun u hu => ?_)
     rw [absGalois_smul_sub]
     linear_combination hkey α H' hc u hu.1 j - hkey α' H'' hc' u ⟨hu.1.1, hu.2⟩ j
-  have hβ : beta p z.G.io z.G.θ cc = z.β := funext fun a => by simp only [GaussPoint₂AtEveryPrime.β, beta, hcz]
+  have hβ : beta p z.G.io z.G.θ cc = z.β := funext fun a => by simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.β, beta, hcz]
   have hE := h.eig hp _ _ _ act cc up U1 M.T hB (H ⊓ H') (M.D y) 1 (fun σ => M.ab (g σ)) α (hH.inter hc.1)
     (fun σ hσ => by
       have h1 := hF.2.2.2.2 ⟨σ, hP.1 (hHle hσ.1)⟩ (hHle hσ.1) _ hyV
@@ -95,7 +107,7 @@ theorem vanishingCuspClass_of_in_atEveryPrime (h : InAtEveryPrime p) : Vanishing
   obtain ⟨-, -, hlin, -, -, hdd, hK, -⟩ := h.h.cl X M z
   have hw : (fun r => onZ z.G.io z.β (M.D y r)) ∈ z.K (linAtEveryPrime z α) := ((hK _).2.1 _).mpr
     ⟨⟨fun r => W72.Fox.hol_restriction_integral_series_atEveryPrime p h.h.fn z hlin _, hE⟩, by
-      rw [hdd y hyV, hy0, show z.β 0 = 0 by simp [GaussPoint₂AtEveryPrime.β, form], expSeries_zero₅, sub_self]⟩
+      rw [hdd y hyV, hy0, show z.β 0 = 0 by simp [AbsoluteGrothendieck.L0.PtAtEveryPrime.β, form], expSeries_zero₅, sub_self]⟩
   have hval : ∀ l : X.F → ℤ_[p], IsHom p M.V l →
       ∑ r, W72.ev0 (fun r => onZ z.G.io z.β (M.D y r)) r * z.G.zp (l (M.b r)) = z.G.zp (l y) := fun l hl => by
     rw [← sum_constantCoeff_foxDerivative_mul_atEveryPrime M hyV l hl, map_sum]
@@ -125,6 +137,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 open AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (StepAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem not_multiplicity_one_of_eta_eq_zero_atEveryPrime (h : InAtEveryPrime p) {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (hf : M.IsFull) (hP : M.Perfect) (x : z.G.CC)
@@ -140,7 +153,7 @@ theorem not_multiplicity_one_of_eta_eq_zero_atEveryPrime (h : InAtEveryPrime p) 
     omega)
   have hb : z.K x = ⊥ := (Submodule.eq_bot_iff _).mpr fun w hw =>
     h1 w hw fun w' hw' => h2 w (heq ▸ hw) w' (heq ▸ hw')
-  rw [GaussPoint₂AtEveryPrime.m, hb, finrank_bot] at hx
+  rw [AbsoluteGrothendieck.L0.PtAtEveryPrime.m, hb, finrank_bot] at hx
   exact zero_ne_one hx
 
 theorem levelGenusAndPoints_of_in_atEveryPrime (h : InAtEveryPrime p) : LevelStatementAtEveryPrime p := by
@@ -163,7 +176,7 @@ theorem levelGenusAndPoints_of_in_atEveryPrime (h : InAtEveryPrime p) : LevelSta
   rw [(((h.h.cl X M' (s.pt N)).2.2.2.2.2.2.1 x0).2.2.2.1 x' he).2] at h0
   obtain ⟨-, -, -, hnear, hsum, hpar⟩ := hF
   obtain ⟨κ, hκ, -⟩ := hnear x0 hc0
-  have hb0 : z.β 0 = 0 := by simp [GaussPoint₂AtEveryPrime.β, form]
+  have hb0 : z.β 0 = 0 := by simp [AbsoluteGrothendieck.L0.PtAtEveryPrime.β, form]
   by_cases hη : z.eta κ = 0
   · obtain ⟨f, -, α, H, -, h5, h6⟩ := hB.2.2.2.2.2 κ hκ.1 hη
     have h7 := (hsum XX' hXX' κ hκ.1).1
@@ -193,6 +206,8 @@ open AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY AbsoluteGrothendiec
 open scoped IntermediateField
 
 noncomputable section
+open AbsoluteGrothendieck.W82.Eg (algebraicClosure_closed_and_mem_iff
+  map_mem_of_isIntegral_of_integrallyClosed)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 theorem map_mem_of_nonconstant_map_mem_atEveryPrime (h : InAtEveryPrime p) (T : Pre0AtEveryPrime A) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F)) {Ω : Type} [Field Ω]
@@ -262,6 +277,10 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 open AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (ThetaConnection es)
+open AbsoluteGrothendieck.TowerFormsPoints (CU.exists_mem_ab_eq₅_atEveryPrime)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (norm_zc_le_one₂)
+open AbsoluteGrothendieck.W82.Eg (hol_comp_surjective)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem depthZeroStepCuspValues_of_in_atEveryPrime (h : InAtEveryPrime p) : DepthZeroStepCuspValuesAtEveryPrime p := by
@@ -314,6 +333,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 open AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints (HyperplanePointSet)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (algebraicIndependent_theta_over_algClosure
+  gaussFieldAlgebraOverPadicAlgCl grp_of_le_of_isOpen_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {M : ModAtEveryPrime X}
 
 set_option synthInstance.maxHeartbeats 100000 in

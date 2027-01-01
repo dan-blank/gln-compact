@@ -1,7 +1,7 @@
 import Mathlib
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.GaloisActionOnJacobian
-import AnabelianGeometry.Foundations.Statements.NonIsotrivialCurves.Defs
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
 
 noncomputable section
 

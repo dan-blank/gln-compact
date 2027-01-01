@@ -3,6 +3,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 namespace AbsoluteGrothendieck.WeakMarkings.U.BranchPointCharacter
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Qb)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre0 A) (O : Place (Qb p) T.KK)
 variable {s : ℕ → T.KK} {t : T.M ⊤}
 

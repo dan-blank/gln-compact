@@ -3,6 +3,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 namespace AbsoluteGrothendieck.WeakMarkings.U.BranchPointCharacter
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 theorem continuous_of_left_right {Y : Type} [TopologicalSpace Y] {f : Y → CrossedProductGroup A} (h1 : Continuous fun y => (f y).left)

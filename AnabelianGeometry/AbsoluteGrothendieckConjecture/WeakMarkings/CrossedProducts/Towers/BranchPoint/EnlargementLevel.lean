@@ -1,13 +1,17 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.WeightOneForm
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.EnlargementCoordinate
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.ZeroLimitPlace
 
+open AbsoluteGrothendieck.L0 (Ctx GaussField₂ Qb chi)
+
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3 AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
   AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.W82.En (conjComapSubgroup isOpen_conjugateSubgroup mem_conjugateSubgroup_iff)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 theorem exists_isConjugateTower_tower (h : In p) (T : Pre A) (hT : T.Tower) (g : X.F) :
@@ -121,6 +125,11 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3 AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
   AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_cyc_comm)
+open AbsoluteGrothendieck.L0 (Mod)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (conj_ne_one_of_ne_one cuspElement_ne_one
+  mem_iff_eq_zero_or_not_valuation_inv_lt_one self_cyc)
+open AbsoluteGrothendieck.W82 (TendsToPlace)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 theorem exists_forms_proportional_at_level (h : In p) (hnc : CuspidalPlaceLimitOfZeros p) {c0 c : Fin X.n} {t : X.F} (hn : 2 ≤ X.n)
@@ -162,7 +171,7 @@ theorem cuspidalPlaceFixedByCuspGroup_of_limitOfZeros (h : In p) (hnc : Cuspidal
   have hab : ∀ a ∈ Cyc (t * X.x c * t⁻¹), ∀ b ∈ Cyc (t * X.x c * t⁻¹), a * b = b * a :=
     fun a ha b hb => e3_cyc_comm ha hb
   obtain ⟨T', φ, hc, hT'⟩ := exists_isConjugateTower_tower h T hT i⁻¹
-  obtain ⟨O', -, o2, o3⟩ := AbsoluteGrothendieck.WeakMarkings.U.W82.G3.exists_place_valuation_map_lt_iff φ hc.1 O
+  obtain ⟨O', -, o2, o3⟩ := AbsoluteGrothendieck.W82.G3.exists_place_valuation_map_lt_iff φ hc.1 O
   have hcp' := isCuspidalPlace_conjugateTower hc o3 hab (inv_mem hi) hcp
   have hlev := fun W hW => exists_forms_proportional_at_level h hnc hn hat hI T T' hT hT' O O' hcp hcp' W hW
   have hs : ∀ N : Subgroup X.F, IsOpen (N : Set X.F) →

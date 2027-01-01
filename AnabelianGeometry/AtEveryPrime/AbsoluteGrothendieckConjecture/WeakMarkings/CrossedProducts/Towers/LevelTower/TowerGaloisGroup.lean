@@ -1,6 +1,9 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.TowerGaloisGroup
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Tw
@@ -196,6 +199,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Tw (gaussGalois_apply_io tw_fix_θ)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -348,6 +352,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Tw (tw_cyc_le tw_cyc_map tw_cyc_one tw_cyc_self)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem tw_Cusp_atEveryPrime (hI : InAtEveryPrime p) : CuspConditionAtEveryPrime p := by
@@ -420,6 +425,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Tw (tw_congruenceKernelSubgroup_open_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 

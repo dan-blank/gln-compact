@@ -6,7 +6,11 @@ import ArtinConjecture.GaloisFields.Statements.GaloisDeformations.CrystallineLif
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Defs
-import ArtinConjecture.SolubleLayers.FittingIdeals.HeckeFamily.Hypotheses
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.UniversalTwists
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompletedLocalRing
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Defs
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.Defs
 import ArtinConjecture.SolubleLayers.ZetaCocycles.StatementFlipped
 import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
 import ArtinConjecture.SolubleLayers.Lagrangians.Statement

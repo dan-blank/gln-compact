@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FreeAction
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.ClusterShift
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cn
@@ -8,6 +10,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Cn (fix_io fix_θ)
 open Classical
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
 
@@ -101,6 +105,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
+open AbsoluteGrothendieck.LevelTower.Cn (aut_pow_apply_eq_add_beta_nsmul_atEveryPrime chainCount_line
+  chainCount_minor chainCount_norm hasNonzeroMinorPairAtEveryPrime)
 open Classical
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
 

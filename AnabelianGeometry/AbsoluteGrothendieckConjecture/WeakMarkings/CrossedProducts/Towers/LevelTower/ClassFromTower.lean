@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.Theorems
@@ -7,6 +8,11 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.ClassFromTower₅
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Eqv Pt Qb chi form)
+open AbsoluteGrothendieck.LevelTower (G0 top_at_smul top_beta_add top_eqv_symm top_eqv_trans
+  vis_smul_of_ne_zero₂)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_one_smul)
+open AbsoluteGrothendieck.LevelTower.Nl (chi_one_eq_one)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.To
 variable {X : Ctx p} {A : Arith X}
@@ -108,7 +114,7 @@ theorem visibleClassFromTower_of_inputs₂ (hI : In p) : W82.VisibleClassFromTow
   obtain ⟨hA', -, -, hinj, hreps, -, h0⟩ := ancestorLimitsBaseLevel_holds₆ hI X A Φ
   obtain ⟨-, -, -, -, -, -, hx1, -, hx2⟩ := hI.cl X (Φ.M 0) (Φ.z 0)
   have hat : ∀ x x' y', Eqv (Φ.z 0).β x x' → ((Φ.z 0).HasBlockPointAt x' y' ↔ (Φ.z 0).HasBlockPointAt x y') := fun x x' y' e => by
-    simp only [GaussPoint₂.HasBlockPointAt, GaussPoint₂.E, ((hx1 x).2.2.2.1 x' e).2]
+    simp only [AbsoluteGrothendieck.L0.Pt.HasBlockPointAt, AbsoluteGrothendieck.L0.Pt.E, ((hx1 x).2.2.2.1 x' e).2]
   obtain ⟨a, ha⟩ := Function.ne_iff.1 hy.1
   have ha : y a ≠ 0 := ha
   have hy0 : ((y a)⁻¹ • y) ≠ 0 := smul_ne_zero (inv_ne_zero ha) hy.1
@@ -123,7 +129,7 @@ theorem visibleClassFromTower_of_inputs₂ (hI : In p) : W82.VisibleClassFromTow
       push Not at hc
       apply hne
       funext i k
-      simp only [GaussPoint₂.etaAt, Finset.filter_false_of_mem hc, Finset.sum_empty, Pi.zero_apply]
+      simp only [AbsoluteGrothendieck.L0.Pt.etaAt, Finset.filter_false_of_mem hc, Finset.sum_empty, Pi.zero_apply]
     obtain ⟨x, hx, hxy⟩ := this
     obtain ⟨x1, h, e⟩ := hreps.2.2 x (hXX.1 x hx)
     obtain ⟨u, -, rfl⟩ := Finset.mem_image.1 h
@@ -159,7 +165,7 @@ theorem visibleClassFromTower_of_inputs₂ (hI : In p) : W82.VisibleClassFromTow
       (top_eqv_trans hβ (hσ ⟨x, hx⟩) e))⟩⟩
   have e1 : (Φ.z 0).etaAt XX y i k = ∑ u ∈ Finset.univ.filter (fun u => Φ.PointTendsTo₅ 0 u ((y a)⁻¹ • y)),
       (Φ.m 0 u : Φ.C 0) * (Φ.z 0).eta (Φ.x0 u) i k := by
-    rw [GaussPoint₂.etaAt, Finset.sum_filter, Finset.sum_filter, ← Finset.sum_coe_sort XX]
+    rw [AbsoluteGrothendieck.L0.Pt.etaAt, Finset.sum_filter, Finset.sum_filter, ← Finset.sum_coe_sort XX]
     refine Fintype.sum_bijective σ hbij _ _ fun x => ?_
     rw [((hx1 _).2.2.2.1 x (hσ x)).1, ((hx1 _).2.2.2.1 x (hσ x)).2, (h0 _).1]
     exact if_congr ((hat _ _ _ (hσ x)).trans (hiff _).symm) rfl rfl

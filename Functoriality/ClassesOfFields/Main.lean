@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.Main.Layers.Statement
-import Functoriality.AdmissibleClasses.Statements.FieldClass
+import Functoriality.AdmissibleClasses.Statements.AlternatingA5
 import Functoriality.Statements.Statements.CompletedLFunctions.AdjointLift
 import Functoriality.ClassesOfFields.ExactTransferClass
 import Functoriality.ClassesOfFields.TransfersToModels

@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.Theorems
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.CuspStabiliser
@@ -16,6 +17,8 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
+open AbsoluteGrothendieck.W71 (etaBoundByIndex_holds etaEmbeddingNaturality_holds etaExistsUnique_holds₂
+  gaussFieldIsometricEmbeddings_holds₂)
 open AbsoluteGrothendieck.WeakMarkings.U.W71
 variable (p : ℕ) [Fact p.Prime]
 

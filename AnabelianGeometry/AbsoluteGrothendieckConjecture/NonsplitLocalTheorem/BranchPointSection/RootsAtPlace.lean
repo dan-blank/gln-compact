@@ -6,6 +6,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.FunctionFields.PlaceStab
 namespace AbsoluteGrothendieck.CrossedProductExtension.BranchPointSection
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Qb)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre0 A) (O : Place (Qb p) T.KK)
 
 theorem exists_congruentToConstant_of_valuation_eq_one₂ (u : T.KK) (hu : O.1.valuation u = 1) : ∃ c : Qb p, c ≠ 0 ∧ congruentToConstant O.1 u c := by

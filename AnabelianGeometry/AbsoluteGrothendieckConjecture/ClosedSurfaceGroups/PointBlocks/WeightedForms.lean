@@ -4,7 +4,9 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.IwasawaAlgebraModules
   AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.W71.Sn AbsoluteGrothendieck.W71.Ch AbsoluteGrothendieck.W71.Js Filter Topology PowerSeries Matrix
 noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M : Mod X}
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Ctx Pt)
+open AbsoluteGrothendieck.L0 (Bare GaussField₂ beta chi es form onS toV)
+variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Mod X}
 
 theorem exists_form_coboundary_expansion {g h : ℕ} {G : GaussField₂ p g} {P : G.De → Fin h → ℤ_[p]} {ζ : Fin h → Fin g → G.CC} (hP : G.IsEtaFormOf P ζ)
     (cv : Fin h → ℂ_[p]) : ∃ u : G.CC, G.HoldsOnOpenGaussSubgroup fun σ =>
@@ -13,8 +15,8 @@ theorem exists_form_coboundary_expansion {g h : ℕ} {G : GaussField₂ p g} {P 
   obtain ⟨u, hu⟩ := hP
   refine ⟨G.frm cv u, gaussField_eventually_mono hu fun σ hσ => ?_⟩
   have h1 : ∀ a, σ.1 (G.io a) = G.io a := fun a => σ.2.2 _ (pointMap_io_mem_FF G a)
-  refine ⟨fun k => by simp only [GF.frm, map_mul, map_sum, h1, hσ.1, σ.2.2 _ (theta_mem_baseField G k)], ?_⟩
-  simp only [GF.frm, form, map_mul, map_sum, h1, Finset.sum_mul]
+  refine ⟨fun k => by simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, map_mul, map_sum, h1, hσ.1, σ.2.2 _ (theta_mem_baseField G k)], ?_⟩
+  simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, form, map_mul, map_sum, h1, Finset.sum_mul]
   rw [Finset.sum_comm, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [← mul_sub, ← hσ.2 i, mul_sub, Finset.mul_sum, mul_comm]

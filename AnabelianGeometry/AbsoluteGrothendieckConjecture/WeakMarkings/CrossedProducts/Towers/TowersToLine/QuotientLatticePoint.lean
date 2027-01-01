@@ -1,6 +1,11 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.AlgebraicForms
+
+open AbsoluteGrothendieck.L0 (Ctx Pt form)
+open AbsoluteGrothendieck.W72.Sex (formPullback_form)
+open AbsoluteGrothendieck.W80.Mult (formPullback_weight_one)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W80.Mult
@@ -8,11 +13,16 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology AbsoluteGrothendieck.WeakMarkings.U.W72 AbsoluteGrothendieck.WeakMarkings.U.W72.Sex AbsoluteGrothendieck.WeakMarkings.U.W72.Th AbsoluteGrothendieck.WeakMarkings.U.W72.Eta AbsoluteGrothendieck.WeakMarkings.U.W72.Step
   AbsoluteGrothendieck.WeakMarkings.U.W72.Fox
 noncomputable section
+open AbsoluteGrothendieck.L0 (chi)
+open AbsoluteGrothendieck.W72.Sex (formPullbackLin form_smul_left₂ form_sum_left₂
+  isHom_and_surjective_abelianisation)
+open AbsoluteGrothendieck.W80.Mult (commutingProductMultilinear_fix exists_formPullback_eq_of_ker
+  formPullbackLin_injective_of_surjective galois_smul_sum_mul₂ lattice_map_surjective_of_level_eq)
 variable {p : ℕ} [Fact p.Prime]
 
-variable {X : Ctx p} {M M' : Mod X}
+variable {X : Ctx p} {M M' : AbsoluteGrothendieck.L0.Mod X}
 
-theorem exists_point_isAlgebraicFormOnOpen (hEx : GaussFieldDataExistence p) (A : Arith X) (M : Mod X) {U : Subgroup (padicAbsGaloisGroup p)}
+theorem exists_point_isAlgebraicFormOnOpen (hEx : GaussFieldDataExistence p) (A : Arith X) (M : AbsoluteGrothendieck.L0.Mod X) {U : Subgroup (padicAbsGaloisGroup p)}
     (hU : IsOpen (U : Set (padicAbsGaloisGroup p)))
     (hK : ∀ u : A.G1, (u : padicAbsGaloisGroup p) ∈ U → ∀ v ∈ M.V, M.ab v = 0 → M.ab (A.ρ1 u v) = 0) :
     ∃ z1 : Pt M, ∀ l, isAlgebraicFormOnOpen A M ⊤ (z1.c l) := by
@@ -99,11 +109,13 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology AbsoluteGrothendieck.WeakMarkings.U.W72 AbsoluteGrothendieck.WeakMarkings.U.W72.Sex AbsoluteGrothendieck.WeakMarkings.U.W72.Th AbsoluteGrothendieck.WeakMarkings.U.W72.Eta AbsoluteGrothendieck.WeakMarkings.U.W72.Step
   AbsoluteGrothendieck.WeakMarkings.U.W72.Fox
 noncomputable section
+open AbsoluteGrothendieck.L0 (IsMod)
+open AbsoluteGrothendieck.W80.Mult (mpr_HT mpr_div mpr_keeps mpr_pres mpr_res)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p}
 
-theorem mpr_mod (hEx : GaussFieldDataExistence p) (M MA M1 : Mod X) {k : ℕ} (hV : MA.IsModPowerKernel k M1.V) (hle : M1.V ≤ M.V)
+theorem mpr_mod (hEx : GaussFieldDataExistence p) (M MA M1 : AbsoluteGrothendieck.L0.Mod X) {k : ℕ} (hV : MA.IsModPowerKernel k M1.V) (hle : M1.V ≤ M.V)
     (h2 : ∀ v ∈ M1.V, ∃ a, (p : ℤ_[p]) ^ k • a = M.ab v) (h1 : ∀ a, ∃ v ∈ M1.V, M.ab v = (p : ℤ_[p]) ^ k • a) :
     ∃ ab0 D T, (∀ v ∈ M1.V, (p : ℤ_[p]) ^ k • ab0 v = M.ab v) ∧ IsMod X M1.V M.d M.e M1.R M1.b ab0 D T := by
   choose! ab0 h0 using h2
@@ -123,9 +135,13 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology AbsoluteGrothendieck.WeakMarkings.U.W72 AbsoluteGrothendieck.WeakMarkings.U.W72.Sex AbsoluteGrothendieck.WeakMarkings.U.W72.Th AbsoluteGrothendieck.WeakMarkings.U.W72.Eta AbsoluteGrothendieck.WeakMarkings.U.W72.Step
   AbsoluteGrothendieck.WeakMarkings.U.W72.Fox
 noncomputable section
+open AbsoluteGrothendieck.L0 (EmbeddingStatement Step)
+open AbsoluteGrothendieck.W72.Sex (exists_gaussField_isometric_embedding formPullback
+  linearIndependent_formPullback₄)
+open AbsoluteGrothendieck.W80.Mult (commutingProductMultilinear_ext)
 variable {p : ℕ} [Fact p.Prime]
 
-theorem exists_step_depth_zero (hEx : GaussFieldDataExistence p) (hE : EmbeddingStatement p) {X : Ctx p} {M M' : Mod X} (z : Pt M) (z1 : Pt M')
+theorem exists_step_depth_zero (hEx : GaussFieldDataExistence p) (hE : EmbeddingStatement p) {X : Ctx p} {M M' : AbsoluteGrothendieck.L0.Mod X} (z : Pt M) (z1 : Pt M')
     (π : M'.B →ₗ[ℤ_[p]] M.B) (hV : M'.V = M.V) (hπ : ∀ v ∈ M'.V, M.ab v = π (M'.ab v)) :
     ∃ (z' : Pt M') (s : Step z z'), s.k = 0 ∧ s.π = π ∧
       ∀ l, (∃ j, z'.c l = formPullback π (z.c j)) ∨ ∃ i, z'.c l = z1.c i := by

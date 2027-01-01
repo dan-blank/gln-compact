@@ -9,6 +9,11 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY AbsoluteGrothendieck.WeakMarkings.U.W82.Ff AbsoluteGrothendieck.WeakMarkings.U.W82.En Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime Qb StepAtEveryPrime)
+open AbsoluteGrothendieck.W82 (EptAtEveryPrime TendsToPlace onAtEveryPrime)
+open AbsoluteGrothendieck.W82.En (derivativeWrtParameter exists_ord_lt_leading_order
+  tendsto_mul_div_derivative_sum_zero)
+open AbsoluteGrothendieck.W82.Ff (scalingFactorImage)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -99,7 +104,7 @@ theorem tendsto_ept_zero_and_exists_valuation_lt_atEveryPrime (h : InAtEveryPrim
     refine ⟨l, fun j => ?_⟩
     by_cases hj : g (s.ι j) = 0
     · rw [hj, map_zero]; exact zero_lt_iff.2 ((Valuation.ne_zero_iff _).2 hgl)
-    · rw [AbsoluteGrothendieck.WeakMarkings.U.W82.G3.valuation_lt_iff_valuation_div_lt_one]
+    · rw [AbsoluteGrothendieck.W82.G3.valuation_lt_iff_valuation_div_lt_one]
       refine ⟨hgl, ?_⟩
       have e : g (s.ι j) / g l = ((Gf (s.ι j) / Gf l : T.M M'.V) : T.KK) := by
         rw [div_div_div_cancel_right₀ hdt]; rfl

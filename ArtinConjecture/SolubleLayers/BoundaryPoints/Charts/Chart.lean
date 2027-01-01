@@ -1,7 +1,7 @@
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Statement
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.GaloisForms
-import ArtinConjecture.SolubleLayers.BoundaryPoints.Tame
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.EulerFactors
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.GaloisForms.Plucker
 
 noncomputable section

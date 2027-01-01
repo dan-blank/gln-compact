@@ -10,6 +10,12 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (ap)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime PtAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower (Xx.zc_comp_isHom_mem_HC_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Bp (weight_one_lift_apply_eq_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Dc (genusZero_isHom_ab_coord_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Nl (mod_ab_mul_of_mem_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
@@ -28,7 +34,7 @@ theorem norm_eta_diagonal_lower_bound_atEveryPrime (hI : InAtEveryPrime p) {M : 
   refine ⟨s, fun x hx a => ?_⟩
   obtain ⟨u, hu, e⟩ := hX.2.2 x hx
   have := hs (⟨u, hu⟩, a)
-  simpa only [GaussPoint₂AtEveryPrime.E, (((hI.cl X M z).2.2.2.2.2.2.1 u).2.2.2.1 x e).2] using this
+  simpa only [AbsoluteGrothendieck.L0.PtAtEveryPrime.E, (((hI.cl X M z).2.2.2.2.2.2.1 u).2.2.2.1 x e).2] using this
 
 theorem diagonal_coordinate_bound₂_atEveryPrime (hI : InAtEveryPrime p) (hyy : LimitPointPropertiesAtEveryPrime p) (hqw : TowerStabiliserGroupAtEveryPrime p) : Rm.formCoordinateBoundAtEveryPrime p := by
   classical

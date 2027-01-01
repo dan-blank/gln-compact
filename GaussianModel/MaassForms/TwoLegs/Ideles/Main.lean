@@ -1,7 +1,10 @@
 import GaussianModel.MaassForms.TwoLegs.Ideles.TransferCyclotomicCharacter
 import GaussianModel.MaassForms.TwoLegs.Ideles.SplittingFields
 import GaussianModel.MaassForms.TwoLegs.Frobenius.Main
-import GaussianModel.MaassForms.Defs.Model
+import GaussianModel.MaassForms.Adelic.HaarMeasure
+import GaussianModel.MaassForms.Adelic.HilbertSchmidt
+import GaussianModel.MaassForms.Adelic.Operators.Unfolding
+import GaussianModel.MaassForms.Factor.Spectrum
 import GaussianModel.MaassForms.RichFields.Point
 
 noncomputable section

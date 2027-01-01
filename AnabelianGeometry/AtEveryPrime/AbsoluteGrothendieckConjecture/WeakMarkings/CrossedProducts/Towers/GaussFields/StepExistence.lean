@@ -4,6 +4,7 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W72
+open AbsoluteGrothendieck.L0 (EmbeddingStatement)
 open AbsoluteGrothendieck.WeakMarkings.U.L0
 variable (p : ℕ) [Fact p.Prime]
 

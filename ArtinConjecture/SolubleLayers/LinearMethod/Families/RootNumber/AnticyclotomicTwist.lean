@@ -1,8 +1,8 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.AlgebraicTwists
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.Reciprocity
-import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.UniversalTwists
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompletedLocalRing
 import ArtinConjecture.SolubleLayers.Lagrangians.Identities
-import ArtinConjecture.SolubleLayers.TwistPolynomials.FieldOfValues
 import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
 import ArtinConjecture.SolubleLayers.Algebra.Normality.LocalCompletion
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic

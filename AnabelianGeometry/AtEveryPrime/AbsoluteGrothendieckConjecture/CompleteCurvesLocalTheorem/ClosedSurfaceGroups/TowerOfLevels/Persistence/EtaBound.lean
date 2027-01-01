@@ -7,6 +7,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.LevelTower (Yy.gaussField_theta_mem₂ Yy.io_mem_gaussField top_eqv_symm top_eqv_trans)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem sectionBlock_deck_fixes_beta_atEveryPrime {X : CtxAtEveryPrime p} {M : L0.ModAtEveryPrime X} (z : PtAtEveryPrime M) (σ : z.G.De) (a : M.B) : σ.1 (z.β a) = z.β a := by

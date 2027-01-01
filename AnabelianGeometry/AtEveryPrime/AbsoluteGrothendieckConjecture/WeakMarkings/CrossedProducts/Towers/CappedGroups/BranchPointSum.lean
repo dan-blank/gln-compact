@@ -1,16 +1,22 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.BranchPointSum
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.BranchPointRepresentatives
 
+open AbsoluteGrothendieck.CrossedProductTowers.LA (Reps continuous_scaledPadicHom laS padicHom_natCast
+  scaledPadicHom_apply sum_relIndex_doubleCoset_eq_index)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.LA (exists_procyclic_pow_eq_inf_open isHom_apply_padicHom
+  zc_injective_branchPointSum)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {T : PreAtEveryPrime A} {V : Subgroup X.F}
 
 theorem placeBelowInFixedField_surjective_atEveryPrime (b : Place (Qb p) (T.M V)) : ∃ O : Place (Qb p) T.KK, placeBelowInFixedFieldAtEveryPrime T.toPre0AtEveryPrime V O = b := by
-  obtain ⟨O, hO⟩ := AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LN.exists_valuationSubring_comap_eq₁₇ (algebraMap (T.M V) T.KK) b.1
+  obtain ⟨O, hO⟩ := AbsoluteGrothendieck.CrossedProductTowers.LN.exists_valuationSubring_comap_eq₁₇ (algebraMap (T.M V) T.KK) b.1
   refine ⟨⟨O, fun c => ?_, fun h => b.2.2 ?_⟩, Subtype.ext hO⟩
   · rw [IsScalarTower.algebraMap_apply (Qb p) (T.M V) T.KK, ← ValuationSubring.mem_comap, hO]
     exact b.2.1 c
@@ -148,6 +154,7 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
+open AbsoluteGrothendieck.CrossedProductTowers.LA (le_rel_atEveryPrime)
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 
 noncomputable section
@@ -218,6 +225,8 @@ theorem le_sum_atEveryPrime [V'.Normal] {B B' : Finset (Place (Qb p) T.KK)} (hB 
 end
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (ga_proPGroup_atEveryPrime)
+open AbsoluteGrothendieck.CrossedProductTowers.LA (lc_filter lc_sum)
 variable (p : ℕ) [Fact p.Prime]
 
 theorem lam_main_atEveryPrime (hG : GaloisTheoryStatementAtEveryPrime p) (hD : HomomorphismFormsExistAtEveryPrime p) (hC : Cus_Cut_atEveryPrime p) : GaussPointLambdaExistsAtEveryPrime p := by

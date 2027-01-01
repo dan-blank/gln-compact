@@ -1,7 +1,11 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.WeightFunctionTransport
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.ActionCompatibility
+
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (eq_one_of_pow_eq_one_surface)
+open AbsoluteGrothendieck.L0 (Ctx Qb)
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.En
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
@@ -167,6 +171,8 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_pow_mem)
+open AbsoluteGrothendieck.W82.En (isClosed_subgroup_of_isClosed_inter_open)
 variable (H : enlargementHypotheses X A) (T : Pre A) (hT : T.Tower)
 include H hT
 
@@ -246,6 +252,7 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_coord e3_fixed_tr ratFunc_ringHom_ext_const_X)
 variable (H : enlargementHypotheses X A) (T : Pre A) (hT : T.Tower)
 include H hT
 
@@ -359,6 +366,7 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_cyc_conj)
 variable (H : enlargementHypotheses X A) (T : Pre A) (hT : T.Tower) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F))
   (hMx : Mx T.toPre0 V)
 include H hT hV hMx

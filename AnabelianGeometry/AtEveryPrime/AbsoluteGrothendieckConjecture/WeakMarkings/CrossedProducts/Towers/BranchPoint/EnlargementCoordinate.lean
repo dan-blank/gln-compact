@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.EnlargementCoordinate
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.EnlargementRamification
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime GaussField₂ Qb)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.En
@@ -233,7 +235,7 @@ theorem isPt_enlargedPreTower_atEveryPrime {n : ℕ} (G : GaussField₂ p n) (io
         rw [h1 s]
         exact (algebraicClosure G.FF G.CC).algebraMap_mem ⟨_, hCF _ ((G.memIffMemRangeEmbedding _).2 ⟨_, rfl⟩)⟩)
       (mem_algebraicClosure_iff.2 (AbsoluteGrothendieck.GaussFieldAbelConverse.Mx.isAlgebraic_of_isAlgebraicOverSubfield _ _ h3)) (enlargedCoordinateAtEveryPrime H T hT hV hMx RatFunc.X)
-    exact AbsoluteGrothendieck.WeakMarkings.U.W71.Gh.gh_alg_of _ _ (mem_algebraicClosure_iff.1 key)
+    exact AbsoluteGrothendieck.W71.GaussFamilies.gh_alg_of _ _ (mem_algebraicClosure_iff.1 key)
   · obtain ⟨a1, a2⟩ := h4 σ hσ
     refine ⟨⟨le_curveActingSubgroup_atEveryPrime H T hT a1.1, a1.2⟩, fun z => ?_⟩
     rw [enlargedPreTower_a_of_mem_D_atEveryPrime H T hT hV hMx a1.1]; exact a2 z

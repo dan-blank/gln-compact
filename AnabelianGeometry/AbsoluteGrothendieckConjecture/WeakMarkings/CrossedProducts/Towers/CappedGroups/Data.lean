@@ -1,5 +1,9 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
+
+open AbsoluteGrothendieck.CrossedProductTowers.GM (padicHom_eq_of_apply_one_eq)
+open AbsoluteGrothendieck.L0 (Ctx)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
@@ -91,6 +95,7 @@ theorem quotientInducedAut_cont [TopologicalSpace G] [TopologicalSpace T] [IsTop
 end
 
 namespace GmDat
+open AbsoluteGrothendieck.CrossedProductTowers.GM (marked_hypotheses_restrict_open_subgroup)
 variable {p}
 variable (D : GmDat p)
 
@@ -196,6 +201,9 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GM (absGalois_smul_finset_sum absGalois_smul_mul₂
+  relation_mem_span_invariant_relations)
+open AbsoluteGrothendieck.L0 (chi)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem hodgeTate_of_surjective_equivariant {G1 : Subgroup (padicAbsGaloisGroup p)} (hG : IsOpen (G1 : Set (padicAbsGaloisGroup p))) {F : Type} [Group F]
@@ -395,6 +403,9 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 namespace GmDat
+open AbsoluteGrothendieck.CrossedProductTowers.GM (exists_padicHom_eq_of_mem_procyclic
+  padicHom_apply_mem_procyclic procyclic_le_of_isClosed₂ weights_zero_one_restrict_action)
+open AbsoluteGrothendieck.CrossedProductTowers.GM.GmDat (continuous_padicMulLeftHom padicMulLeftHom)
 variable (D : GmDat p)
 
 def cappedQuotientHom : D.U →* D.gm_Q := QuotientGroup.mk' D.gm_K

@@ -7,7 +7,8 @@ import Functoriality.SmallRank.LFunctions.DedekindConjecture.ProductHaarIntegral
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.Comparison
 import Functoriality.SmallRank.LFunctions.DedekindConjecture.CharacterConvolution
 import Functoriality.SmallRank.Assembly.SolubleTransfers.EulerFactorInduction
-import Functoriality.SmallRank.Assembly.Ramanujan.Main
+import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.Main
+import Functoriality.SmallRank.AutomorphicForms.RamanujanExtensions.CentralCharacter
 import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.Main
 section
 open Filter NumberField

@@ -8,6 +8,10 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime PtAtEveryPrime Qb form)
+open AbsoluteGrothendieck.LevelTower (Dc.genusZero_isHom_ab_coord_atEveryPrime G0AtEveryPrime
+  Nl.mod_ab_mul_of_mem_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.T2 (t2_theta)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 

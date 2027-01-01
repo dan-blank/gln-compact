@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.Definitions.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.ClosedGroupPair
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.Definitions.TowerStatements
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.Chains.FormDetection
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.TowerOfLevels.Chains.StableChainInduction
@@ -7,6 +8,13 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Sc
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
   AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Ctx Mod)
+open AbsoluteGrothendieck.L0 (chi form)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_inv_smul_smul padicAbsGalois_mul_smul₂
+  padicAbsGalois_smul_mul₂)
+open AbsoluteGrothendieck.LevelTower.Nl (absGalois_smul_chi₂ chi_absGalois_ne_zero)
+open AbsoluteGrothendieck.LevelTower.Sc (absGalois_smul_zc₂ inertiaCyclotomicChar_conj₄ sc_form_add sc_tw
+  sc_tw_form)
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Dc AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Nl
 variable {p : ℕ} [Fact p.Prime]
 
@@ -19,18 +27,18 @@ theorem sc_form_hom {X : Ctx p} (M : Mod X) (c : Fin M.h → ℂ_[p]) :
   · change form c (M.ab ((u : X.F) * v)) = _
     rw [ab_mul_eq_add M u.2 v.2, sc_form_add]
 
-theorem sc_sym_one {X X1 : Ctx p} {M : Mod X} {M1 : Mod X1} (y : Sym M M1) : y.φ 1 = 1 := by
+theorem sc_sym_one {X X1 : Ctx p} {M : Mod X} {M1 : Mod X1} (y : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Sym M M1) : y.φ 1 = 1 := by
   have h := y.mul 1 (one_mem _) 1 (one_mem _)
   rw [mul_one] at h
   exact left_eq_mul.1 h
 
-theorem sc_sym_inv {X X1 : Ctx p} {M : Mod X} {M1 : Mod X1} (y : Sym M M1) {v : X.F} (hv : v ∈ M.V) :
+theorem sc_sym_inv {X X1 : Ctx p} {M : Mod X} {M1 : Mod X1} (y : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Sym M M1) {v : X.F} (hv : v ∈ M.V) :
     y.φ v⁻¹ = (y.φ v)⁻¹ := by
   have h := y.mul v hv v⁻¹ (inv_mem hv)
   rw [mul_inv_cancel, sc_sym_one] at h
   exact (eq_inv_of_mul_eq_one_right h.symm)
 
-theorem sc_twist {X : Ctx p} {M : Mod X} (y : Sym M M) (c : Fin M.h → ℂ_[p]) (hc : M.FormHasWeight₂ 1 c) :
+theorem sc_twist {X : Ctx p} {M : Mod X} (y : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Sym M M) (c : Fin M.h → ℂ_[p]) (hc : M.FormHasWeight₂ 1 c) :
     M.FormHasWeight₂ 1 (sc_tw y.σ y.q.toLinearMap c) ∧
     ∀ v ∈ M.V, form c (M.ab (y.φ v)) = chi p y.σ * y.σ • form (sc_tw y.σ y.q.toLinearMap c) (M.ab v) := by
   set σ := y.σ

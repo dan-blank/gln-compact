@@ -1,5 +1,8 @@
 import Functoriality.AdmissibleClasses.SolubleCase.Part07
-import Functoriality.AdmissibleClasses.CuspidalityCriteria.Basic
+import Functoriality.AdmissibleClasses.MainClauses.Statement
+import Functoriality.AdmissibleClasses.Statements.AlternatingA5
+import Functoriality.Statements.AutomorphicForms.ConstantTerm.Admissibility
+import Functoriality.Statements.Assembly.AutomorphicRepresentations.Main
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.GroupRingCancellation
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.MixedArtin
 import Functoriality.SmallRank.AutomorphicForms.SolubleTransfers.SymmetricPowersAtInfinity

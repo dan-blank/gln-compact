@@ -8,6 +8,19 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.G3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Eqv ModAtEveryPrime PtAtEveryPrime StepAtEveryPrime form)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (beta_add₂_atEveryPrime conj_ne_one_of_ne_one_atEveryPrime
+  cuspElement_ne_one_atEveryPrime eqv_beta_symm₂_atEveryPrime form_apply_add self_cyc)
+open AbsoluteGrothendieck.W82 (Cm.clu_of_eqv_of_fine_depth_zero_atEveryPrime Cm.cm_child_atEveryPrime Cm.cm_ex
+  Cm.cm_fine_atEveryPrime Cm.cm_le_atEveryPrime Cm.cm_par_atEveryPrime
+  Cm.exists_limit_class_eventually_clu_atEveryPrime Cm.step_V_eq_of_depth_zero_atEveryPrime
+  IsCuspGeneratorAtLevelAtEveryPrime SclAtEveryPrime Shr fmAtEveryPrime linAtEveryPrime onAtEveryPrime)
+open AbsoluteGrothendieck.W82.G3 (eventually_iteratedHyperfilter_unpair_iff
+  exists_eqv_of_pairwise_not_eqv_atEveryPrime isClassOverSetAtEveryPrime isClassOverSet_of_eqv_atEveryPrime
+  iteratedHyperfilter iteratedUltrafilter_shrinks_along_steps_atEveryPrime scaledSecondStepAtEveryPrime
+  scaledSecondStep_pt_c_eq_pow_smul_atEveryPrime sub_beta_eq_map_atEveryPrime sub_form_apply_eq_atEveryPrime
+  sub_map_lin_atEveryPrime sum_multiplicity_isClassOverSet_le_atEveryPrime tendsto_unpairFst_hyperfilter
+  twoStepExponentAtEveryPrime unpairFst unpairSnd unscaledFormIndicesAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 open Classical in
@@ -85,7 +98,7 @@ theorem exhaustionAtOneLevel_of_cuspKillingLatticeExists_atEveryPrime (h : InAtE
       isClassOverSetAtEveryPrime ((scaledSecondStepAtEveryPrime s s' (unpairFst n)).scale (unpairSnd n)) (isClassOverSetAtEveryPrime (s.scale (unpairFst n)) S) (x r n) := fun r => by
     obtain ⟨κ1, k1, k2⟩ := exists_class_limit_two_steps_atEveryPrime h s s' (x r) ((b7 r).mono fun n a => a.2.1)
     have k3 : S κ1 := ⟨b + M.ab (f r), s.φ.injective (s'.φ.injective (by
-      rw [b8 r _ k1, linAtEveryPrime, GaussPoint₂AtEveryPrime.β, ← Finset.sum_add_distrib, map_sum, map_sum, map_sum]
+      rw [b8 r _ k1, linAtEveryPrime, AbsoluteGrothendieck.L0.PtAtEveryPrime.β, ← Finset.sum_add_distrib, map_sum, map_sum, map_sum]
       refine Finset.sum_congr rfl fun i _ => ?_
       rw [← mul_add, ← map_add, map_mul, map_mul, map_mul, hs.2.2.2.2.1, hs.2.2.2.2.2, s.mapCompEmbedding, s.φ_θ, s'.mapCompEmbedding,
         s'.φ_θ, form_apply_add, add_assoc]
@@ -107,7 +120,7 @@ theorem exhaustionAtOneLevel_of_cuspKillingLatticeExists_atEveryPrime (h : InAtE
     (Eventually.of_forall fun N => (hxf N).1)
   have k4 : S κ0 := ⟨0, by
     rw [s.φ.injective (tendsto_nhds_unique k2 (hxl.mono_left hU)), ← sub_map_lin_atEveryPrime hs]
-    simp [GaussPoint₂AtEveryPrime.β, form]⟩
+    simp [AbsoluteGrothendieck.L0.PtAtEveryPrime.β, form]⟩
   let P : Q → ℕ → ℕ → ℕ → Prop := fun r N N' n => IsPtAtEveryPrime (T1 r).toPre0AtEveryPrime M2.V z2.G (io r n) (q r n) ∧
     ((scaledSecondStepAtEveryPrime s s' N).pt N').eta (x r n) = - z2.G.hy (fun δ => M2.ab (q r n δ)) ∧ ((scaledSecondStepAtEveryPrime s s' N).pt N').Cl (x r n) ∧
     ∃ κ, ((scaledSecondStepAtEveryPrime s s' N).scale N').Par (x r n) κ ∧ (s.pt N).eta κ = 0

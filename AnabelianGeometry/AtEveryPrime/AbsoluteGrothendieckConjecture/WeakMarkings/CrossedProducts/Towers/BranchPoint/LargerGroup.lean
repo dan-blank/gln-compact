@@ -8,6 +8,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.LargerGroup
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
+open AbsoluteGrothendieck.W82 (CuspCocycleIsCoboundaryAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem classesOverCappedCusp_of_in_atEveryPrime (h : InAtEveryPrime p) : ClassesOverCappedCuspAtEveryPrime p := by
@@ -69,6 +71,9 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.LargerGroup
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.KY (conj_mem_cyc_conj_of_mem₄ conj_ne_one_of_ne_one_atEveryPrime
+  cuspElement_ne_one_atEveryPrime cyc_conj_iff exists_pow_mem_of_isOpen₄_atEveryPrime self_cyc)
+open AbsoluteGrothendieck.W82 (IsCuspGeneratorAtLevelAtEveryPrime IsKernelChainAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem towerHasBranchPoint_of_exhaustionAtOneLevel_atEveryPrime (h : InAtEveryPrime p) (hch : ChainOpenNormalCofinalAtEveryPrime p) (h2 : PlaceOverCuspClassAtEveryPrime p) (h3 : ExhaustionAtOneLevelAtEveryPrime p) (h4 : CuspidalPlaceFixedByCuspGroupAtEveryPrime p) :

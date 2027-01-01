@@ -8,6 +8,7 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.UniversalNorms
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
 variable (p : ℕ) [Fact p.Prime]
 
 theorem cofinality_of_levels_atEveryPrime : CompleteCurveLocalTheorem₂.Q.Cof_Of_atEveryPrime p := fun h hS => TransportRankOne.Cof.cofinalLevels_of_cuspStatement_atEveryPrime p h.cu h.ex hS

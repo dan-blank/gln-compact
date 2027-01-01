@@ -3,6 +3,9 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.EtaBoundRestriction
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.TowerGaloisGroup
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime chi)
+open AbsoluteGrothendieck.LevelTower.Xx (hy_eq_sum_of_linear_relation isHom_eq_sum_basis₂_atEveryPrime)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Xx
@@ -10,6 +13,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_smul_mul₂ padicAbsGalois_smul_sum)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Tw
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
@@ -82,7 +86,7 @@ theorem eta_conj_equivariant_atEveryPrime (hI : InAtEveryPrime p) (hq : Φ.IsDec
   simp only [Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun s' _ => by
-    simp only [GF.zp, RingHom.comp_apply]
+    simp only [AbsoluteGrothendieck.L0.GaussField₂.zp, RingHom.comp_apply]
     ring
 
 end
@@ -96,6 +100,11 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_inv_smul_smul padicAbsGalois_mul_smul₂
+  padicAbsGalois_one_smul)
+open AbsoluteGrothendieck.LevelTower.Nl (absGalois_smul_chi₂ chi_absGalois_ne_zero chi_mul_absGalois)
+open AbsoluteGrothendieck.LevelTower.Xx (HC_apply_conj₂_atEveryPrime exists_basis_expansion_HC_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Tw
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {Φ : FamAtEveryPrime A} {a : Φ.J 0} {T : Pre0AtEveryPrime A} {f : ∀ l, Φ.J l → T.KK}
@@ -238,7 +247,7 @@ theorem etaBound_of_towerStabiliserGroup_atEveryPrime (hI : InAtEveryPrime p) (h
   simp only [e1, map_sum, map_mul, Finset.mul_sum, Finset.sum_mul]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun s _ => Finset.sum_congr rfl fun s' _ => by
-    simp only [GF.zp, RingHom.comp_apply]
+    simp only [AbsoluteGrothendieck.L0.GaussField₂.zp, RingHom.comp_apply]
     ring
 
 end

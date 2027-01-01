@@ -1,5 +1,7 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.AwayFromInfinity
-import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.BaseDivisors
+import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.Duality.Main
+import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.Algebra.FinitePlaces
+import GaussianModel.FormsAsCovers.Boundary.GenericSheaves.ModelAlgebras
 import GaussianModel.FormsAsCovers.SheafTests.GlobalAtlas.BandTests
 
 noncomputable section

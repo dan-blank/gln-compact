@@ -4,7 +4,9 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.IwasawaAlgebraModules
   AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.W71.Sn AbsoluteGrothendieck.W71.Ch AbsoluteGrothendieck.W71.Js Filter Topology PowerSeries Matrix
 noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M : Mod X}
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Ctx Pt)
+open AbsoluteGrothendieck.L0 (Bare IsEig beta chi dd es expSeries_zero₅ form onZ toV)
+variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Mod X}
 variable {act : OpenInertiaAction p M.h} {U : padicInertiaSubgroup p → Matrix (Fin M.FreeModuleRank) (Fin M.FreeModuleRank) (padicIntMvPowerSeries p M.h)}
   {c : Fin (M.d + 1) → (padicRationalSpace p M.h →+ ℂ_[p])} {up : Fin M.e → (padicRationalSpace p M.h →+ ℂ_[p])}
   (hP : Pair p X.P.ρ M.up.V act M.up.ab)
@@ -61,7 +63,7 @@ theorem hy_ab_eq_zero_of_higgs_solution_zero (hcz : ∀ j a, c j (toV p a) = for
     funext l
     refine Fin.addCases (fun j => ?_) (fun l => ?_) l
     · refine Eq.trans ?_ (h1 j k)
-      rw [Matrix.vecMul, dotProduct, GF.frm]
+      rw [Matrix.vecMul, dotProduct, AbsoluteGrothendieck.L0.GaussField₂.frm]
       refine Finset.sum_congr rfl fun i _ => ?_
       have e : (Pi.single i 1 : padicRationalSpace p M.h) = toV p (Pi.single i 1) := funext fun k => by
         by_cases hk : k = i
@@ -71,7 +73,7 @@ theorem hy_ab_eq_zero_of_higgs_solution_zero (hcz : ∀ j a, c j (toV p a) = for
       simp only [Matrix.map_apply, AbsoluteGrothendieck.GaussPointSenTheory.SenOperator.linearFormMatrix, AbsoluteGrothendieck.GaussPointSenTheory.SenOperator.appendedLinearForms, Fin.append_left, e, hcz]
       simp [form, Pi.single_apply, apply_ite, mul_comm]
     · refine Eq.trans ?_ (weight_zero_form_eta_eq_zero hP hB z hL A hio hres hV hco hfac l k)
-      rw [Matrix.vecMul, dotProduct, GF.frm]
+      rw [Matrix.vecMul, dotProduct, AbsoluteGrothendieck.L0.GaussField₂.frm]
       refine Finset.sum_congr rfl fun i _ => ?_
       simp only [Matrix.map_apply, AbsoluteGrothendieck.GaussPointSenTheory.SenOperator.linearFormMatrix, AbsoluteGrothendieck.GaussPointSenTheory.SenOperator.appendedLinearForms, Fin.append_right, mul_comm]
   have h3 := congrArg (· ᵥ* (AbsoluteGrothendieck.GaussPointSenTheory.SenOperator.linearFormMatrixInv c up).map z.G.io) h2

@@ -9,6 +9,8 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.W72 (Cong)
+open AbsoluteGrothendieck.W72.Fox (isHom_map_pow_eq_nsmul)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_action_pair₃_atEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) : ∃ act : OpenInertiaAction p M.h, Pair p X.ρ M.V act M.ab := by

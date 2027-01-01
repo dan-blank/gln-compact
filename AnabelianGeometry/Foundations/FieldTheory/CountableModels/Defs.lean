@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.Descent.FiniteData
 import AnabelianGeometry.Foundations.Assembly.FiniteClasses.AbstractFrame
 import AnabelianGeometry.Foundations.FieldTheory.ConstantExtension.Models
-import AnabelianGeometry.Foundations.FundamentalGroups.Descent.Statements
 
 noncomputable section
 

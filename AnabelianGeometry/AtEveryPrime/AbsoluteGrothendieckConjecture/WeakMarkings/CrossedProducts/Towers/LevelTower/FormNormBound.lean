@@ -8,6 +8,10 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime GaussField₂ form)
+open AbsoluteGrothendieck.LevelTower.Dc (genusZero_isHom_ab_coord_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Ee (abH_ab_coord₂_atEveryPrime exists_eq_sum_ab_coord_of_abH_atEveryPrime
+  extension_by_zero_relation_atEveryPrime norm_functional_form_le_mul_atEveryPrime norm_zc_eq₂)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.DeterminantFactorization AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc
 variable {X : CtxAtEveryPrime p}

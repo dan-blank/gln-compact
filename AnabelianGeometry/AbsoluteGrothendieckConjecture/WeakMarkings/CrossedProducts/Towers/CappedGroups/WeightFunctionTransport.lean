@@ -1,5 +1,8 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
+
+open AbsoluteGrothendieck.L0 (Ctx Qb chi)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
@@ -132,6 +135,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_chi_mul e3_chi_one e3_smul_chi e3_smul_mul e3_smul_one
+  galois_smul_mul_padicComplex)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 theorem galoisComponent_mul (f g : CrossedProductGroup A) : galoisComponent (f * g) = galoisComponent f * galoisComponent g := by
@@ -171,6 +176,7 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 MvPolynomial
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (homogenizeRatios homogenizeRatios_eval homogenizeRatios_hom)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 def e3_I (T : Pre0 A) : Type := {i : Subgroup X.F × (X.F → ℂ_[p]) × (X.F → ℂ_[p]) //
@@ -255,6 +261,7 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_gl)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 def e3_Good (T : Pre0 A) (f : CrossedProductGroup A) (ψ : T.KK →+* T.KK) : Prop :=

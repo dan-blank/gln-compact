@@ -1,6 +1,9 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.ChainCount
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Cn (relIndex_mul_le_card_of_disjoint_cosets)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cn
@@ -130,11 +133,13 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (ModAtEveryPrime PtAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Cn (eqv_one_apply₄_atEveryPrime point_beta_zero₆_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
 
 theorem period_one_eq_zero₄_atEveryPrime (hI : InAtEveryPrime p) {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (x : z.G.CC) : z.P x 1 = 0 := by
   have hs : z.β (z.P x 1) = (1 : z.G.De).1 x - x := by
-    unfold GaussPoint₂AtEveryPrime.P GF.PP
+    unfold AbsoluteGrothendieck.L0.PtAtEveryPrime.P AbsoluteGrothendieck.L0.GaussField₂.PP
     exact Classical.epsilon_spec (p := fun a => z.β a = (1 : z.G.De).1 x - x) ⟨0, by rw [point_beta_zero₆_atEveryPrime]; simp⟩
   have h0 : z.β (z.P x 1) = 0 := by rw [hs]; simp
   obtain ⟨c, hc, hb⟩ := (hI.cl X M z).2.1
@@ -381,6 +386,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cn (chainCount_closed)
 open Classical Pointwise
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)

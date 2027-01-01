@@ -1,10 +1,16 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
+
+open AbsoluteGrothendieck.CrossedProductTowers.OM (ratFuncCoeffAutomorphism)
+open AbsoluteGrothendieck.L0 (Ctx Qb)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (LogFormPullbackAt)
+open AbsoluteGrothendieck.CrossedProductTowers.OM (logFormPullbackAt_coordinate_change)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem om_logFormPullbackAt_cxT (hP : Pnt_Cut p) {X : Ctx p} {A : Arith X} (T : Pre0 A) (x' : T.KK)
@@ -38,6 +44,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (IsDualCoordinates continuous_zc_weightOneForms)
+open AbsoluteGrothendieck.L0 (form)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_isDualCoordinates₃ (hX : GaussFieldDataExistence p) (X : Ctx p) (V : Subgroup X.F) (hV : IsOpen (V : Set X.F)) :
@@ -78,6 +86,7 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (ratFuncCoeffAutomorphism_C)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X}

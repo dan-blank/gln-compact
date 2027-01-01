@@ -1,11 +1,19 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.TowerAction
+
+open AbsoluteGrothendieck.CrossedProductTowers (algClosureRootOfUnity)
+open AbsoluteGrothendieck.CrossedProductTowers.GA (gaussField_le_of_genOver₂ mem_gaussField_of_mem_constants
+  ratFunc_map_mem_subfield_of_const_of_X)
+open AbsoluteGrothendieck.L0 (Ctx GaussField₂ Qb)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (epsK_isPrimitiveRoot epsK_succ_pow
+  image_zpowers_eq_zpowers_map)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre0 A) (V : Subgroup X.F)
 
 theorem mem_cyc_iff_mem_closure_zpowers₂ (hV : IsOpen (V : Set X.F)) (d : ↥(T.D ⊓ V)) (d' : X.F) :
@@ -61,6 +69,7 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (epsK_ne_zero)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre0 A) (V : Subgroup X.F)
 
 theorem exists_finrank_galois_subextension_eq_pow (hV : IsOpen (V : Set X.F)) (E : IntermediateField (T.M V) T.KK)
@@ -262,6 +271,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Polynomial
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (IsDerivationAlong₂ derivationAlongKernel
+  derivationAlong_eq_zero_of_isIntegral)
 variable {p : ℕ} [Fact p.Prime] {n : ℕ} (G : GaussField₂ p n)
 
 variable {X : Ctx p} {A : Arith X} (T : Pre0 A)
@@ -301,6 +312,10 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Polynomial
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GA (coeff_eq_zero_of_linearIndependent_constExt₂
+  constExt_padicComplex_X exists_genOver_forall_mem_of_isAlgebraic
+  exists_ratFunc_ringHom_X_eq_of_not_mem_constants genOver_gaussField_self isAlgebraicOverSubfield_of_genOver₃
+  isLogDerivations_apply_eq_of_mem theta_mem_gaussField₄ theta_not_mem_constants)
 variable {p : ℕ} [Fact p.Prime] {n : ℕ} (G : GaussField₂ p n) {X : Ctx p} {A : Arith X} (T : Pre0 A)
 
 theorem exists_open_forall_mem_fixedField₂ {m : ℕ} (g : Fin m → T.KK) : ∃ V : Subgroup X.F, IsOpen (V : Set X.F) ∧ ∀ i, g i ∈ T.M V := by

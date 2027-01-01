@@ -1,12 +1,16 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.ImageDerivation
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.CuspGroupCentraliser
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime chi)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (self_cyc)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.KY (cyc_conj_iff exists_pow_mem_of_isOpen₄_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 open Multiplicative AbsoluteGrothendieck.SenDataFromTilt.Stmt in
@@ -101,6 +105,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.KY (cuspElement_ne_one_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -120,6 +125,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints (CU.additiveOn_apply_inv CU.additiveOn_apply_one₂
+  CU.additiveOn_apply_padicPower CU.padicPowers_proof_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 open Multiplicative AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights in
@@ -270,12 +277,17 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (ModAtEveryPrime PtAtEveryPrime form)
+open AbsoluteGrothendieck.TowerFormsPoints (CU.ab_mul₃_atEveryPrime CU.action_inv_apply_action₂_atEveryPrime
+  CU.cyc_le_of_isOpen_of_mem CU.exists_mem_ab_eq₅_atEveryPrime CU.foxDerivative_one₂
+  TwistedActionFiniteOrbitEqZeroAtEveryPrime₂)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (form_apply_add form_apply_neg galois_smul_add)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem eq_zero_of_point_forms_eq_zero_atEveryPrime (h : InAtEveryPrime p) {Y : CtxAtEveryPrime p} {M : ModAtEveryPrime Y} (z : PtAtEveryPrime M) (a : M.B) (ha : ∀ j, form (z.c j) a = 0) : a = 0 := by
   obtain ⟨e, he, h4⟩ := (h.cl Y M z).2.1
   have h5 := h4 a
-  simp only [GaussPoint₂AtEveryPrime.β, ha, map_zero, mul_zero, Finset.sum_const_zero, norm_zero] at h5
+  simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.β, ha, map_zero, mul_zero, Finset.sum_const_zero, norm_zero] at h5
   by_contra h7
   exact absurd h5 (not_le.mpr (mul_pos he (norm_pos_iff.mpr h7)))
 

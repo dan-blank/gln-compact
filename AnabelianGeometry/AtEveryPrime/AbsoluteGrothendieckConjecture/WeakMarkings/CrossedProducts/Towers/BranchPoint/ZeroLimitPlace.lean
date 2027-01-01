@@ -3,12 +3,18 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.ZeroCoordinates
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.LargerGroup
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime Qb StepAtEveryPrime chi form)
+open AbsoluteGrothendieck.W82 (Cm.cm_scale_c_atEveryPrime Cm.step_V_eq_of_depth_zero_atEveryPrime TendsToPlace
+  onAtEveryPrime)
+open AbsoluteGrothendieck.W82.G3 (place_valuation_const_mul_le)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.G3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.W82.G3 (place_valuation_const_mul)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {M M' : ModAtEveryPrime X}
 
@@ -84,6 +90,10 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.G3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.KY (ab_inv₂_atEveryPrime ab_mul_and_continuousOn_atEveryPrime
+  form_apply_add form_apply_neg)
+open AbsoluteGrothendieck.W82 (SclAtEveryPrime Shr fmAtEveryPrime)
+open AbsoluteGrothendieck.W82.G3 (exists_place_valuation_map_lt_iff)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {M M' : ModAtEveryPrime X}
 
@@ -195,6 +205,11 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.G3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.KY (conj_mem_cyc_conj_of_mem₄ conj_ne_one_of_ne_one_atEveryPrime
+  continuous_gaussField_io map_mem_cyc_map₂ self_cyc)
+open AbsoluteGrothendieck.W82 (Cm.cm_beta_inj_atEveryPrime Cm.cm_ex CuspCocycleIsCoboundaryAtEveryPrime
+  IsCuspGeneratorAtLevelAtEveryPrime SubAtEveryPrime linAtEveryPrime)
+open AbsoluteGrothendieck.W82.G3 (sub_beta_eq_map_atEveryPrime sub_form_apply_eq_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {M M1 M' : ModAtEveryPrime X} {z : PtAtEveryPrime M} {z1 : PtAtEveryPrime M1} {z' : PtAtEveryPrime M'}
   {j : M1.B →ₗ[ℤ_[p]] M.B} {ι : Fin (M.d + 1) ≃ Fin (M1.d + 1)} {φ : z.G.CC ≃+* z1.G.CC}
@@ -278,6 +293,12 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.G3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.W82 (Cm.clu_of_norm_sub_le_atEveryPrime Cm.cm_E_lim_atEveryPrime
+  Cm.cm_fine_atEveryPrime Cm.ept_eq_neg_E_atEveryPrime Cm.exists_limit_class_eventually_clu_atEveryPrime)
+open AbsoluteGrothendieck.W82.G3 (eventually_iteratedHyperfilter_unpair_iff isClassOverSetAtEveryPrime
+  iteratedHyperfilter place_valuation_prime_pow_mul scaledSecondStepAtEveryPrime
+  tendsto_iteratedHyperfilter_of_eventually tendsto_unpairFst_hyperfilter unpairFst unpairSnd
+  unscaledFormIndicesAtEveryPrime valuation_lt_iff_valuation_div_lt_one)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {M M' M'' : ModAtEveryPrime X} {z : PtAtEveryPrime M} {z' : PtAtEveryPrime M'} {z'' : PtAtEveryPrime M''}
 
@@ -341,7 +362,7 @@ theorem exists_valuation_lt_of_constant_classes_atEveryPrime (h : InAtEveryPrime
       with ⟨io0, q0, -, ⟨j, k, c1⟩, c2⟩ | ⟨-, O', c1, l, c2⟩
     · have c4 := tendsto_nhds_unique (c2 j k) ((b3 j k).neg.congr' (a.mono fun N' b =>
         (Cm.ept_eq_neg_E_atEveryPrime (onAtEveryPrime (onAtEveryPrime z'' (z''.scale (unscaledFormIndicesAtEveryPrime s s') N)) ((scaledSecondStepAtEveryPrime s s' N).pt N')) b.2.1 _ _).symm))
-      exact absurd (by simpa [GF.frm] using c4) c1
+      exact absurd (by simpa [AbsoluteGrothendieck.L0.GaussField₂.frm] using c4) c1
     · simp only [place_valuation_prime_pow_mul] at c2
       exact ⟨l, trivial, ((valuation_lt_iff_valuation_div_lt_one _ _ _).mp (c2 0)).1, fun j => (c1 _).mp ((valuation_lt_iff_valuation_div_lt_one _ _ _).mp (c2 j)).2⟩
   obtain ⟨l, -, hl⟩ := (Ultrafilter.eventually_exists_mem_iff Set.finite_univ).mp h1

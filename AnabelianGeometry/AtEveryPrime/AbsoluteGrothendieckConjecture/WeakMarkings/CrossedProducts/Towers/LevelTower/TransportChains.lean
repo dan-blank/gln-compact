@@ -1,12 +1,18 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.TransportChains
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.SupportNonvanishing
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Eqv TrAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Vt (levelClassesAtPoint_transport_map_iff_atEveryPrime)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (SymAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Cl (cl_rec)
 open Classical AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
@@ -59,6 +65,10 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (PtAtEveryPrime StepAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Cl (cluster_eq_add_beta_prime_pow_smul_atEveryPrime
+  cluster_of_eqv₄_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Vt (transport_map_add_beta₇_atEveryPrime)
 open Classical AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {M M' : L0.ModAtEveryPrime X} {z : PtAtEveryPrime M} {z' : PtAtEveryPrime M'} (s : StepAtEveryPrime z z')
@@ -82,6 +92,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Vt (etaFormMatrix_transport_map_atEveryPrime
+  transportFormMatrix₃AtEveryPrime)
 open Classical AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
@@ -99,7 +111,7 @@ theorem at_transport_matrix_action_atEveryPrime (hI : InAtEveryPrime p) (l : ℕ
     have e2 := congrFun (congrFun (etaFormMatrix_transport_map_atEveryPrime (T t) hI.tr (a2 x)) j) (Φ.ι0 l b)
     rw [transportFormMatrix₃AtEveryPrime, d1, d3, Matrix.mul_apply] at e2
     refine Eq.trans ?_ (e2.trans (sum_mul_levelMatrix_base_row_atEveryPrime Φ l he b _))
-    simp only [GaussPoint₂AtEveryPrime.E, Matrix.of_apply, e1]
+    simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.E, Matrix.of_apply, e1]
   have hY : ∀ᶠ t in NonprincipalUltrafilter, ∀ j b, Φ.Y l x' t j b = ∑ i, (Φ.z l).G.io (Φ.N l e j i) * γ t (Φ.Y l x t i b) := by
     filter_upwards [hE] with t a1 j b
     have hp : (p : Φ.C l) ^ Φ.e t l j ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
@@ -142,6 +154,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cl (cl_cg_atEveryPrime cl_eq_eqv_atEveryPrime cl_eqv_symm_atEveryPrime
+  cl_eqv_trans_atEveryPrime cl_ev_const cl_fix_atEveryPrime cl_q_conj_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Vt (eqv_transport_map_iff₄_atEveryPrime)
 open Classical AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
 variable {p : ℕ} [Fact p.Prime]
 

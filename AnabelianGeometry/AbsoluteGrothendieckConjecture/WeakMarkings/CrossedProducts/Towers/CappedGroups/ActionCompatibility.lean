@@ -1,5 +1,8 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.WeightFunctionTransport
+
+open AbsoluteGrothendieck.L0 (Ctx Qb)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
@@ -58,6 +61,7 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 noncomputable section
+open AbsoluteGrothendieck.L0 (GaussField₂)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 theorem e3_int (hGal : GaloisTheoryStatement p) (T : Pre0 A) (z : T.KK) : IsIntegral (RatFunc (Qb p)) z := by

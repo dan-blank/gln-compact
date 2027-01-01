@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.CrossedProducts
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -629,7 +630,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-export AbsoluteGrothendieck.CrossedProductExtension.W77 (NonprincipalUltrafilter form_smul sc scS cH cj gl)
+export _root_.AbsoluteGrothendieck.W77 (NonprincipalUltrafilter form_smul sc scS cH)
+export AbsoluteGrothendieck.CrossedProductExtension.W77 (cj gl)
 
 structure Sc {X : Ctx p} (A : Arith X) where
   M : ℕ → Mod X

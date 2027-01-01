@@ -26,7 +26,6 @@ import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
 import Mathlib.Analysis.Normed.Operator.Extend
 import GaussianModel.RankTwo.Lattices.RayClasses
 import GaussianModel.MaassForms.RemoteFields.Defs
-import GaussianModel.MaassForms.RemoteFields.Point.SingleElement
 import GaussianModel.Foundations.Nullstellensatz.DeFinetti.SubmoduleInequality
 
 namespace SteinbergRankThree

@@ -9,6 +9,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime)
+open AbsoluteGrothendieck.W77 (form_smul)
+open AbsoluteGrothendieck.W77.Sc (sc_fix_pow)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem sc_alg_smul_atEveryPrime {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {M : ModAtEveryPrime X} (z z' : PtAtEveryPrime M) (t : Fin (M.d + 1) → ℂ_[p])

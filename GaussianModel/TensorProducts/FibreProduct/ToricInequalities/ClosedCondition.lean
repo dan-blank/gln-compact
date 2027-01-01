@@ -4,6 +4,7 @@ import GaussianModel.FormsAsCovers.SheafTests.FlatCoordinates.AdelicFrames
 
 noncomputable section
 namespace GaussianTensorProducts.Product.Equation
+open FormsAsCovers.Graph (IsDivisor)
 open Grand Grand.Limit Filter Topology FormsAsCovers.Tests.Flat
 open FormsAsCovers.Tube (age)
 

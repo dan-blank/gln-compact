@@ -7,6 +7,13 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.R2
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Eqv ModAtEveryPrime PtAtEveryPrime chi form)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (ab_inv₂_atEveryPrime ab_mul_and_continuousOn_atEveryPrime
+  beta_add₂_atEveryPrime beta_neg₂_atEveryPrime)
+open AbsoluteGrothendieck.W82 (Cm.cm_beta_inj_atEveryPrime IsKernelChainAtEveryPrime Ls.automorphismPairs
+  Ls.eq_zero_of_twisted_fixed_finite_index_atEveryPrime Ls.relIndex_comap_snd_ne_zero
+  Ls.two_le_prime_atEveryPrime)
+open AbsoluteGrothendieck.W82.R2 (r2_chain_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p}
 
@@ -37,7 +44,7 @@ theorem r2_main_atEveryPrime (h : InAtEveryPrime p) {V : Subgroup X.F} {M : ModA
     have b5 : X.ρ u v ∈ M.V := (hU.2.2.1 u g2.1 v).mpr hv
     have b6 : X.ρ u m ∈ M0.V := (hU0.2.2.1 u g1.2 m).mpr a3
     have b7 : z.G.io (chi p (γ.2 : padicAbsGaloisGroup p)) * γ.1 (z.β (M.ab v)) = z.β (M.ab (X.ρ u v)) := by
-      simp only [GaussPoint₂AtEveryPrime.β, map_sum, map_mul, Finset.mul_sum, g2.2.2.1, g2.2.2.2, hU.2.2.2 u g2.1 v hv]
+      simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.β, map_sum, map_mul, Finset.mul_sum, g2.2.2.1, g2.2.2.2, hU.2.2.2 u g2.1 v hv]
       exact Finset.sum_congr rfl fun j _ => by ring
     have b8 : M.ab (X.ρ u v) + -M.ab v + -M.ab c + M.ab (m * c * (X.ρ u m)⁻¹) = 0 :=
       Cm.cm_beta_inj_atEveryPrime h.h.cl z (by

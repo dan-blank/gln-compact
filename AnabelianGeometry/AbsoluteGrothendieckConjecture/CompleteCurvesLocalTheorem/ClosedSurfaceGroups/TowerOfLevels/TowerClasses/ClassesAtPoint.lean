@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.TowerClasses.UltrafilterLimits
 
 
@@ -6,6 +7,9 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Mod Pt)
+open AbsoluteGrothendieck.L0 (GaussField₂ form)
+open AbsoluteGrothendieck.LevelTower.Cl (zc_continuous)
 open Classical
 variable {p : ℕ} [Fact p.Prime]
 
@@ -33,7 +37,7 @@ theorem cl_ev_co {X : Ctx p} {M : Mod X} (z : Pt M) {g : ℕ} (G : GaussField₂
     𝒴 (cl_co M i) = ∑ j, G.io (L i j) * y j := by
   have hs : ∀ c : Fin M.h → ℂ_[p], G.frm c (fun i => 𝒴 (cl_co M i)) = 𝒴 (∑ i, c i • cl_co M i) := by
     intro c
-    simp only [GF.frm, map_sum, map_smul, Algebra.smul_def]
+    simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, map_sum, map_smul, Algebra.smul_def]
     rfl
   have h1 := hL (fun i => 𝒴 (cl_co M i)) (fun c hc => by
     rw [hs]

@@ -1,7 +1,10 @@
-import ArtinConjecture.SolubleLayers.BoundaryPoints.LocalPairing.Defs
+import ArtinConjecture.SolubleLayers.BoundaryPoints.FlatBasic
+import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Generic
+import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Dense
+import ArtinConjecture.SolubleLayers.PadicPeriods.PolydiscHolomorphic
+import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.TatePairingDefs
 import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.AutomaticContinuity
 import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Twisting
-import ArtinConjecture.SolubleLayers.BoundaryPoints.ArtinFormalism.Layer
 noncomputable section
 namespace ArtinSoluble.D.Tests.MomentBoundaryValues
 open Filter Topology P P.Disc IsUltrametricDist

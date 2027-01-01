@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.ClassFieldTheory.PrimeExponent.RealCyclicChains
+import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.QuasimodularAlgebraicity
+import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.LatticeNeighbours
 import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.PoissonSummation
 import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.OrbitSums
 noncomputable section

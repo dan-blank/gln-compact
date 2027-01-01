@@ -3,13 +3,14 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.FreeCover.DualityAndTransport.TwistGroup
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.UniversalNorms
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx)
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights
   AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.TransportRankOne.Cof AbsoluteGrothendieck.SenSplittingMarkedGroup.OpenGroupFoxCalculus
   Filter Topology MvPowerSeries
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem weight_zero_mod_cusps_of_weight_one_vanish (hp3 : 3 ≤ p) {X : Ctx p} (M : Mod X) {q : ℕ} (x : Fin q → M.up.V) {act c up U}
+theorem weight_zero_mod_cusps_of_weight_one_vanish (hp3 : 3 ≤ p) {X : Ctx p} (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) {q : ℕ} (x : Fin q → M.up.V) {act c up U}
     (hD : CompleteCurveLocalTheorem₂.Up.TransportRankOne.Data p M.up act c up U) (hd : ∀ f, L0.dZ p M.δ (M.D (x f)) = 0)
     (hTW : ∀ ζ, TransportRankOne.IsPrimePowerTorsionPoint p ζ → ∀ f, (M.T.map (TransportRankOne.evZ p ζ)).mulVec (TorsionPointFibre.vz p ζ (M.D (x f))) = TorsionPointFibre.vz p ζ (M.D (x f)))
     (hC : M.C = Submodule.span (padicIntMvPowerSeries p M.h) (Set.range fun f => M.D (x f)))

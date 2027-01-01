@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.ImageDerivation
@@ -6,6 +7,8 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.LargerGroup
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Qb)
+open AbsoluteGrothendieck.W82 (CuspCocycleIsCoboundary)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem classesOverCappedCusp_of_in (h : In p) : ClassesOverCappedCusp p := by
@@ -64,6 +67,9 @@ end AbsoluteGrothendieck.WeakMarkings.U.W82.LargerGroup
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.LargerGroup
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.KY (conj_mem_cyc_conj_of_mem₄ conj_ne_one_of_ne_one
+  cuspElement_ne_one cyc_conj_iff exists_pow_mem_of_isOpen₄ self_cyc)
+open AbsoluteGrothendieck.W82 (IsCuspGeneratorAtLevel IsKernelChain)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem towerHasBranchPoint_of_exhaustionAtOneLevel (h : In p) (hch : ChainOpenNormalCofinal p) (h2 : PlaceOverCuspClass p) (h3 : ExhaustionAtOneLevel p) (h4 : CuspidalPlaceFixedByCuspGroup p) :

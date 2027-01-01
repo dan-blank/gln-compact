@@ -1,6 +1,7 @@
 import ArtinConjecture.SolubleLayers.Lagrangians.SecondIdentityFromFirst
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Measure
-import ArtinConjecture.SolubleLayers.BoundaryPoints.TripleSequences
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.Continuity
 noncomputable section
 namespace ArtinSoluble.T.KatzSeriesTwists
 open Filter Iwasawa Topology Z

@@ -1,6 +1,9 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.Data
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.CuspClassInvariance
+
+open AbsoluteGrothendieck.L0 (Ctx)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
@@ -173,6 +176,9 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GM (cyc_conj_mem exists_markSys_last_cusp_eq_inf
+  exists_padicHom_eq_of_mem_procyclic mem_procyclic_self₃ padicHom_apply_mem_procyclic
+  procyclic_le_of_isClosed₂)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_open_act_cusp_eq_conj_power (hCus : Cus_Cut p) {X : Ctx p} (A : Arith X) (U : Subgroup X.F) (hU : IsOpen (U : Set X.F))
@@ -187,9 +193,9 @@ theorem exists_open_act_cusp_eq_conj_power (hCus : Cus_Cut p) {X : Ctx p} (A : A
   obtain ⟨μ, hμ⟩ := exists_padicHom_eq_of_mem_procyclic _ (continuous_cuspPadicPower A c) _ (cuspPadicPower_one A c) h2
   have hyμ : s * gmE A c (Multiplicative.ofAdd μ) * s⁻¹ = y := by rw [hμ]; group
   obtain ⟨O, hO, hO1, hOk⟩ := act_conj_cuspPadicPower_eq_conj_near_one A hCus U hU c s μ (hyμ ▸ y.2) (hyμ ▸ hy)
-  let e0 : Multiplicative ℤ_[p] →* X.F := (MulAut.conj s).toMonoidHom.comp ((gmE A c).comp (GmDat.padicMulLeftHom μ))
+  let e0 : Multiplicative ℤ_[p] →* X.F := (MulAut.conj s).toMonoidHom.comp ((gmE A c).comp (AbsoluteGrothendieck.CrossedProductTowers.GM.GmDat.padicMulLeftHom μ))
   have he0 : Continuous e0 :=
-    (continuous_const.mul ((continuous_cuspPadicPower A c).comp (GmDat.continuous_padicMulLeftHom μ))).mul continuous_const
+    (continuous_const.mul ((continuous_cuspPadicPower A c).comp (AbsoluteGrothendieck.CrossedProductTowers.GM.GmDat.continuous_padicMulLeftHom μ))).mul continuous_const
   have he1 : e0 (Multiplicative.ofAdd 1) = y := by
     show s * gmE A c (Multiplicative.ofAdd (μ * 1)) * s⁻¹ = y
     rw [mul_one, hyμ]

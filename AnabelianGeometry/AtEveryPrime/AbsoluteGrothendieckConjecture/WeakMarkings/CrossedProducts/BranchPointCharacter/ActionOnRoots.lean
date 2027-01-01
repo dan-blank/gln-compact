@@ -7,6 +7,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.Multiplica
 open AbsoluteGrothendieck.WeakMarkings.U.W77.Tw (semidirectConjHomAtEveryPrime inl_semidirectConjHom₅_atEveryPrime)
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) (O : Place (Qb p) T.KK)
 
 theorem act_pow_root_div_congruent_pow_atEveryPrime {ν : X.F} (hν : T.Gen ⊤ O ν) (f : Multiplicative ℤ_[p] →* X.F) (hf : Continuous f)

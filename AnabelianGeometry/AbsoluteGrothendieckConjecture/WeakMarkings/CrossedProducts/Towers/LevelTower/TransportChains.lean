@@ -1,18 +1,24 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.LevelZeroClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.SupportNonvanishing
+
+open AbsoluteGrothendieck.L0 (Ctx Eqv Tr)
+open AbsoluteGrothendieck.LevelTower.Vt (levelClassesAtPoint_transport_map_iff)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cl (cl_rec)
 open Classical AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X} (Φ : Fam A)
 
-theorem cl_sym (hI : In p) (l : ℕ) {v : X.F} (hv : v ∈ Φ.V 0) (t : ℕ) : ∃ y : Sym (Φ.M l) (Φ.M l), y.Conj v ∧
+theorem cl_sym (hI : In p) (l : ℕ) {v : X.F} (hv : v ∈ Φ.V 0) (t : ℕ) : ∃ y : AbsoluteGrothendieck.L0.Sym (Φ.M l) (Φ.M l), y.Conj v ∧
     y.Lat (Φ.zt t l) (Φ.zt t l) (Φ.N l (CrossedProductTowers.CrossedProductGroup.inl v)) := by
   have he := (inl_mem_baseGroup_iff₂ Φ.toSc v).2 hv
   have he' := (inl_mem_baseGroup_iff₂ Φ.toSc v⁻¹).2 (inv_mem hv)
@@ -57,6 +63,9 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.L0 (Pt Step)
+open AbsoluteGrothendieck.LevelTower.Cl (cluster_eq_add_beta_prime_pow_smul cluster_of_eqv₄)
+open AbsoluteGrothendieck.LevelTower.Vt (transport_map_add_beta₇)
 open Classical AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
 variable {p : ℕ} [Fact p.Prime]
 
@@ -78,6 +87,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Vt (etaFormMatrix_transport_map transportFormMatrix₃)
 open Classical AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
 variable {p : ℕ} [Fact p.Prime]
 variable {X : Ctx p} {A : Arith X} (Φ : Fam A)
@@ -95,7 +105,7 @@ theorem at_transport_matrix_action (hI : In p) (l : ℕ) {e : CrossedProductGrou
     have e2 := congrFun (congrFun (etaFormMatrix_transport_map (T t) hI.tr (a2 x)) j) (Φ.ι0 l b)
     rw [transportFormMatrix₃, d1, d3, Matrix.mul_apply] at e2
     refine Eq.trans ?_ (e2.trans (sum_mul_levelMatrix_base_row Φ l he b _))
-    simp only [GaussPoint₂.E, Matrix.of_apply, e1]
+    simp only [AbsoluteGrothendieck.L0.Pt.E, Matrix.of_apply, e1]
   have hY : ∀ᶠ t in NonprincipalUltrafilter, ∀ j b, Φ.Y l x' t j b = ∑ i, (Φ.z l).G.io (Φ.N l e j i) * γ t (Φ.Y l x t i b) := by
     filter_upwards [hE] with t a1 j b
     have hp : (p : Φ.C l) ^ Φ.e t l j ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero)
@@ -135,6 +145,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cl (cl_cg cl_eq_eqv cl_eqv_symm cl_eqv_trans cl_ev_const cl_fix cl_q_conj)
+open AbsoluteGrothendieck.LevelTower.Vt (eqv_transport_map_iff₄)
 open Classical AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
 variable {p : ℕ} [Fact p.Prime]
 

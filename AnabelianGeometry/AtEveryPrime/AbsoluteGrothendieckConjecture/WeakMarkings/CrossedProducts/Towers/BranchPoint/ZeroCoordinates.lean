@@ -7,6 +7,11 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Cm
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime StepAtEveryPrime es)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (conj_ne_one_of_ne_one_atEveryPrime
+  cuspElement_ne_one_atEveryPrime cyc_conj_iff exists_pow_mem_of_isOpen₄_atEveryPrime self_cyc)
+open AbsoluteGrothendieck.W82 (EptAtEveryPrime IsCuspGeneratorAtLevelAtEveryPrime)
+open AbsoluteGrothendieck.W82.Cm (cm_one_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {M M' : ModAtEveryPrime X}
 

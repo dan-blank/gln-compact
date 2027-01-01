@@ -1,6 +1,9 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.ConjugateTower
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.CoordinateChange
 
+open AbsoluteGrothendieck.CrossedProductTowers.OM (chi_inv_mul_inv_smul_chi_mul_smul)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime EmbeddingStatement EtaEmbeddingNaturality Qb chi)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
@@ -72,6 +75,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (continuous_hom_map_mem_procyclic_atEveryPrime
+  mem_procyclic_trans₃_atEveryPrime padicHom_mem_procyclic_apply_one_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : PreAtEveryPrime A) (f : CrossedProductGroupAtEveryPrime A)
 
 theorem conjSubgroup_eq_inl_conj_left_atEveryPrime (e : omEAtEveryPrime T.toPre0AtEveryPrime f) (he : (e : CrossedProductGroupAtEveryPrime A).right = 1) :
@@ -121,6 +126,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (absGalois_smul_add absGalois_smul_chi absGalois_smul_mul
+  absGalois_smul_smul additive_conj_eq₃_atEveryPrime chi_inv_mul_mul_conj)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} (A : ArithAtEveryPrime X)
 
 def ConjugateCharacterRelAtEveryPrime (f : CrossedProductGroupAtEveryPrime A) (V V' : Subgroup X.F) (w w' : X.F → ℂ_[p]) : Prop :=
@@ -219,6 +226,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (form_chi_mul_smul logFormPullbackAt_single_transport
+  ratFuncCoeffAutomorphism ratFuncCoeffAutomorphism_X)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : PreAtEveryPrime A) (f : CrossedProductGroupAtEveryPrime A)
 
 theorem conjugatePretower_coordinate₂_atEveryPrime : ((conjugatePretower₂AtEveryPrime T f).x : T.KK) = T.x := by
@@ -340,6 +349,9 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (LogFormPullbackAt)
+open AbsoluteGrothendieck.CrossedProductTowers.OM (logFormPullbackAt_semilinear_transport)
+open AbsoluteGrothendieck.L0 (GaussField₂)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 

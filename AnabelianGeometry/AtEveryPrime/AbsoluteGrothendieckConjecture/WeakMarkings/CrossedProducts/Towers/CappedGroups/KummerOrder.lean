@@ -8,6 +8,10 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.KU
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.DE
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (algClosureRootOfUnity)
+open AbsoluteGrothendieck.CrossedProductTowers.GA (epsK_isPrimitiveRoot epsK_ne_zero epsK_succ_pow)
+open AbsoluteGrothendieck.CrossedProductTowers.KU (algClosureRootOfUnity_pow_val_add congruentToConstant_zpow)
+open AbsoluteGrothendieck.L0 (Qb)
 variable (p : ℕ) [Fact p.Prime]
 
 theorem kummerFunctionsExist_holds₆_atEveryPrime : kummerFunctionsExistAtEveryPrime p := by

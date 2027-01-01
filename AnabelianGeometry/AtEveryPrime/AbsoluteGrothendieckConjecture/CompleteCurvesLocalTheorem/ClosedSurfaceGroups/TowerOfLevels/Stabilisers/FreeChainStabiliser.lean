@@ -9,6 +9,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Eqv)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X.toBaseAtEveryPrime} (Φ : FamAtEveryPrime A)
 
 theorem sectionBlock_beta_zero_atEveryPrime {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) : z.β 0 = 0 := by

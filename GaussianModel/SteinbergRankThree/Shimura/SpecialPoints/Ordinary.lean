@@ -1,4 +1,9 @@
-import GaussianModel.SteinbergRankThree.Shimura.SpecialPoints.MatchingPairs
+import GaussianModel.SteinbergRankThree.Shimura.Defs
+import GaussianModel.SteinbergRankThree.ArithmeticGroup.LocalNorms
+import GaussianModel.Foundations.ArtinReciprocity.HerbrandQuotient
+import GaussianModel.Foundations.ArtinReciprocity.Main
+import GaussianModel.SteinbergRankThree.ArithmeticGroup.HasseSchilling.SymbolAlgebras
+import Mathlib.FieldTheory.Galois.Infinite
 import GaussianModel.SteinbergRankThree.ArithmeticGroup.Places.CubicForm
 
 noncomputable section

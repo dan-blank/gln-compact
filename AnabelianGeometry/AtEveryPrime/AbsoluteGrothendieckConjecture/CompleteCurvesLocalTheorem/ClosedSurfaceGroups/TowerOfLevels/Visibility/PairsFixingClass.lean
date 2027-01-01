@@ -10,6 +10,8 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.W80.Ps (ps_chi_one)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {M M' : ModAtEveryPrime X} {z : PtAtEveryPrime M} {z' : PtAtEveryPrime M'} (s : StepAtEveryPrime z z')
 
@@ -22,7 +24,7 @@ theorem ps_row_atEveryPrime (D : ps_D_atEveryPrime z' M.V) {v : X.F} (hv : v ∈
   obtain ⟨h1, h2⟩ := ps_D_N_atEveryPrime D hv w hw
   rw [← h2, Matrix.one_mulVec]
   simp only [ps_f_atEveryPrime, s.hc]
-  rw [← s.hπ _ h1, ← s.hπ _ hw, TowerLatticeConjugation.isHom_apply_conj₂ (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂_atEveryPrime M).1 hv (ps_le_atEveryPrime s hw)]
+  rw [← s.hπ _ h1, ← s.hπ _ hw, AbsoluteGrothendieck.W72.Sex.isHom_apply_conj₂ (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂_atEveryPrime M).1 hv (ps_le_atEveryPrime s hw)]
 
 theorem ps_eta_atEveryPrime (hT : TransportPreservesMultiplicityAtEveryPrime p) (D : ps_D_atEveryPrime z' M.V) (g : ps_G_atEveryPrime D) (x : z'.G.CC) (hx : z'.Cl x) (i : Fin M'.h)
     (j : Fin (M.d + 1)) : z'.eta (ps_mp_atEveryPrime D g x) i (s.ι j) =

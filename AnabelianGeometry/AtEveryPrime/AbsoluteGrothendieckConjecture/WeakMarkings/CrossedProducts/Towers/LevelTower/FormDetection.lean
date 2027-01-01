@@ -1,6 +1,10 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FormDetection
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_one_smul)
+open AbsoluteGrothendieck.LevelTower.Nl (mod_ab_conj_of_mem_atEveryPrime mod_ab_mul_of_mem_atEveryPrime)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl
@@ -9,6 +13,11 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (chi form)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_mul_smul₂ padicAbsGalois_smul_mul₂
+  padicAbsGalois_smul_natCast padicAbsGalois_smul_sum)
+open AbsoluteGrothendieck.LevelTower.Nl (absGalois_smul_chi₂ chi_absGalois_ne_zero chi_mul_absGalois
+  chi_one_eq_one eq_of_sum_smul_form_ab_eq_atEveryPrime mod_ab_one_eq_zero_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -108,6 +117,10 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (ModAtEveryPrime Qb)
+open AbsoluteGrothendieck.LevelTower (Dc.axSenTate_open_subgroup_invariants
+  Dc.genusZero_exists_mem_ab_eq_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_smul_one padicAbsGalois_smul_zero₂)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (S : ScAtEveryPrime A)
 

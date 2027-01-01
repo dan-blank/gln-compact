@@ -1,12 +1,17 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.AlgebraicForms
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime SymAtEveryPrime chi form)
+open AbsoluteGrothendieck.W72.Sex (conjQuotientFormAction_mk_atEveryPrime formPullback formPullback_form
+  form_smul_left₂ isHom_and_surjective_abelianisation_atEveryPrime)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W72.Sex
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.W72.Sex (form_add_left₂ form_zero_left₂ isHom_form_abelianisation_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} (A : ArithAtEveryPrime X) (M' : ModAtEveryPrime X) (U1 : Subgroup (padicAbsGaloisGroup p))
 
 def isAlgebraicFormOnOpenAtEveryPrime (c : Fin M'.h → ℂ_[p]) : Prop :=
@@ -61,6 +66,8 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.W72.Sex (actionClosedPredicate conjLatticeMapAtEveryPrime
+  conjLatticeMap_abelianisation_atEveryPrime conjQuotientFormActionAtEveryPrime isHom_apply_conj₂)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {M' : ModAtEveryPrime X} {U1 : Subgroup (padicAbsGaloisGroup p)}
 
 theorem exists_open_subgroup_inv_mul_act_mem₂_atEveryPrime (hU1 : IsOpen (U1 : Set (padicAbsGaloisGroup p)))
@@ -187,6 +194,13 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (StepAtEveryPrime)
+open AbsoluteGrothendieck.W72.Sex (chi_padicAbsGaloisGroup_one
+  conjQuotientFormAction_formPullback₃_atEveryPrime exists_gaussField_isometric_embedding
+  exists_stable_basis_block_matrices form_sum_left₂ isOpen_pPowDivisibleSubgroup
+  linearIndependent_formPullback₄_atEveryPrime mem_pPowDivisibleSubgroup
+  mem_pPowDivisibleSubgroup_iff_conj_mem modPPowKernelSubgroup pPowDivisibleSubgroup_le
+  symmetry_eq_conjLatticeMap_atEveryPrime)
 
 theorem stepsExist_of_hypotheses_holds_atEveryPrime (p : ℕ) [Fact p.Prime] : StepEx_Top_atEveryPrime p := by
   classical

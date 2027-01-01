@@ -1,8 +1,12 @@
 import GaussianModel.FormsAsCovers.Boundary.Whittaker.AdelicMeasure
-import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.Main
-import GaussianModel.FormsAsCovers.Boundary.UnitHalves.FrameMeasures
-import GaussianModel.FormsAsCovers.Boundary.LowerBound.FramePlaces
-import GaussianModel.FormsAsCovers.Boundary.LowerBound.InfinitePlaces
+import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.MassComparison
+import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.AdelicInvariance
+import GaussianModel.FormsAsCovers.Boundary.UnitHalves.WeightTransfer
+import GaussianModel.FormsAsCovers.Boundary.FormalSheaves.Germs
+import GaussianModel.FormsAsCovers.Boundary.LowerBound.PrimeTwo
+import GaussianModel.FormsAsCovers.ShtukaGraph.Chamber
+import GaussianModel.FormsAsCovers.ShtukaGraph.FarCycleOverGraph
+import GaussianModel.FormsAsCovers.Boundary.LowerBound.GapForms
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section

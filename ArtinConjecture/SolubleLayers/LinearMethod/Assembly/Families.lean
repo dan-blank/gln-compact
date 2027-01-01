@@ -76,7 +76,6 @@ import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.WeakTransfers
 import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 import ArtinConjecture.GaloisFields.Assembly.MainTheorems.AlgebraicClosurePlaces
 import ArtinConjecture.GaloisFields.HeckeAlgebras.ParahoricEigenline.UnramifiedCharacters
-import ArtinConjecture.GaloisFields.Families.FiniteModel.Hypotheses
 import ArtinConjecture.GaloisFields.Families.GaloisAction.AdelicRingHomUniqueness
 import Mathlib.RingTheory.Polynomial.Basic
 import Mathlib.RingTheory.Congruence.Defs
@@ -85,11 +84,10 @@ import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.TowerO
 import ArtinConjecture.SolubleLayers.AutomorphicForms.Chebotarev.ClassicalStatements
 import ArtinConjecture.GaloisFields.ClassFieldTheory.ArtinReciprocityRankOne.HeckeCharacterStatements
 import ArtinConjecture.GaloisFields.Adeles.HeckeCharacterExtension.IdeleSplitting
-import ArtinConjecture.GaloisFields.Families.DatumExistence.ConclusionStatement
+import ArtinConjecture.GaloisFields.Statements.GlobalData.DataProperties
 import Mathlib.RingTheory.Invariant.Profinite
 import Mathlib.FieldTheory.Galois.Profinite
 import ArtinConjecture.GaloisFields.NumberFields.TotallyRealTower.AllLayers
-import ArtinConjecture.GaloisFields.Families.DatumExistence.Conclusion
 import ArtinConjecture.GaloisFields.Statements.GlobalData.BrauerHassePrinciple
 import ArtinConjecture.GaloisFields.GaloisRepresentations.DeformationData.CyclotomicFixed
 import ArtinConjecture.GaloisFields.Families.SolubleDescent.FormPredicates
@@ -145,7 +143,6 @@ import ArtinConjecture.GaloisFields.GaloisRepresentations.ArtinOperations.LocalS
 import ArtinConjecture.GaloisFields.AutomorphicForms.RankOne.LocalNorm
 import ArtinConjecture.GaloisFields.GaloisRepresentations.LayerMultiplicities.PlaceOfEmbedding
 import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalComponents.CentralCharacterUnits
-import ArtinConjecture.GaloisFields.Assembly.HidaFamilies.FrobeniusConclusion
 import ArtinConjecture.GaloisFields.AutomorphicForms.IsobaricEigensystems.DoubleCosetSum
 import ArtinConjecture.GaloisFields.AutomorphicForms.IsobaricEigensystems.SatakeCardinality
 import ArtinConjecture.GaloisFields.Assembly.BaseChange.ParametersAllPlaces

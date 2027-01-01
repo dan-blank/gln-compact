@@ -5,9 +5,14 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
   AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Arith Ctx Mod Pt Step Tr)
+open AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers (ArithSemidirectProduct)
+open AbsoluteGrothendieck.L0 (chi form)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter form_smul)
 variable {p : ℕ} [Fact p.Prime]
 
-export AbsoluteGrothendieck.CompleteCurveLocalTheorem.W77 (NonprincipalUltrafilter form_smul sc scS cH cj gl)
+export _root_.AbsoluteGrothendieck.W77 (NonprincipalUltrafilter form_smul)
+export AbsoluteGrothendieck.CompleteCurveLocalTheorem.W77 (sc scS cH cj gl)
 
 structure Sc {X : Ctx p} (A : Arith X.toBase) where
   M : ℕ → Mod X

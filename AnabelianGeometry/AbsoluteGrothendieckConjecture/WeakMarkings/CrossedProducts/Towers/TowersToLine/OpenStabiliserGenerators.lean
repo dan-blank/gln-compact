@@ -1,10 +1,13 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
 noncomputable section
+open AbsoluteGrothendieck.L0 (Qb)
+open AbsoluteGrothendieck.TowerFormsPoints.PT (pt_finOpen pt_rat)
 
 theorem pt_Gens (p : ℕ) [Fact p.Prime] (h : In p) : GeneratorsOpenStabiliser p := by
   classical
@@ -61,6 +64,9 @@ end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
 noncomputable section
+open AbsoluteGrothendieck.L0 (chi)
+open AbsoluteGrothendieck.TowerFormsPoints (TwistedConjugationAction)
+open AbsoluteGrothendieck.TowerFormsPoints.PT (genOver_self_zero_X₂ pt_chi_mul pt_chi_ne pt_smul_chi)
 
 theorem pt_Tw (p : ℕ) [Fact p.Prime] (h : In p) : TwistedConjugationAction p := by
   classical

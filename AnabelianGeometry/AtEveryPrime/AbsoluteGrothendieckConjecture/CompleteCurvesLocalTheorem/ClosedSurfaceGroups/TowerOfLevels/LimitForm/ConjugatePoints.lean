@@ -8,6 +8,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Eqv chi form)
+open AbsoluteGrothendieck.LevelTower.Dc (form_single_one₇)
+open AbsoluteGrothendieck.LevelTower.Nl (chi_absGalois_ne_zero)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Dc AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Nl
 variable {X X1 : CtxAtEveryPrime p} {M : L0.ModAtEveryPrime X} {M1 : L0.ModAtEveryPrime X1} {z : PtAtEveryPrime M} {z1 : PtAtEveryPrime M1} (t : TrAtEveryPrime z z1)
@@ -59,7 +62,7 @@ theorem form_transportLatticeMatrix_mulVec_atEveryPrime (η : Fin M.h → z.G.CC
     simp only [form_single_one₇, map_mul, map_sum, ← t.mapEmbeddingEqSmul] at this
     rw [← this, form, map_sum]
     exact Finset.sum_congr rfl fun i _ => by rw [map_mul, mul_comm]; rfl
-  simp only [GF.frm, Matrix.mulVec, dotProduct, transportLatticeMatrix₂AtEveryPrime, transportFormMatrixAtEveryPrime, Matrix.of_apply, Matrix.map_apply, Finset.mul_sum,
+  simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, Matrix.mulVec, dotProduct, transportLatticeMatrix₂AtEveryPrime, transportFormMatrixAtEveryPrime, Matrix.of_apply, Matrix.map_apply, Finset.mul_sum,
     map_sum, map_mul]
   rw [Finset.sum_comm]
   conv_rhs => rw [Finset.sum_comm]

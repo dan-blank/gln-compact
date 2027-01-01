@@ -11,6 +11,13 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (ap)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime PtAtEveryPrime form)
+open AbsoluteGrothendieck.LevelTower (Bp.weight_one_lift_apply_eq_atEveryPrime IsEvAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Dc (form_single_one₇ genusZero_exists_mem_ab_eq_atEveryPrime
+  padicAbsGalois_one_smul)
+open AbsoluteGrothendieck.LevelTower.Ee (conj_mem_weight_space_atEveryPrime norm_form_le_norm_coeff)
+open AbsoluteGrothendieck.LevelTower.Nl (chi_one_eq_one)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cn
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)

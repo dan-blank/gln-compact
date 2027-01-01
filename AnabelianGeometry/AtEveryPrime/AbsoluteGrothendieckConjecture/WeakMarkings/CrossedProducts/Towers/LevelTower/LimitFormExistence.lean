@@ -8,6 +8,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower (Dc.padicAbsGalois_smul_inv_smul G0AtEveryPrime
+  WeightZeroOneDecompositionAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 

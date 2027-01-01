@@ -12,6 +12,7 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower
+open AbsoluteGrothendieck.LevelTower (WeightZeroOneDecompositionAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem weightZeroOneDecomposition_holds₁₀_atEveryPrime (hI : InAtEveryPrime p) : WeightZeroOneDecompositionAtEveryPrime p :=

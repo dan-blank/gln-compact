@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.ZeroLimitPlace
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.NearbyExponents
@@ -7,6 +8,10 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.NearbyClasses
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Qb form)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (self_cyc)
+open AbsoluteGrothendieck.W82 (Cm.cm_beta_inj Cm.cm_child Cm.cm_ex Cm.cm_fine Cm.cm_le Cm.cm_m Cm.cm_one
+  Cm.cm_scale_c Cm.exists_limit_class_eventually_clu Cm.step_V_eq_of_depth_zero Shr fm lin)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_form_ne_zero_vanishing_at_cusp {X : Ctx p} {A : Arith X} (h : In p) (hwa : WeightOneFormsAlgebraicAtCusps p) (T : Pre A) {N : Subgroup X.F}
@@ -37,7 +42,7 @@ theorem cuspidalPlaceLimitOfZeros_of_normalizes (h : In p) (hwa : WeightOneForms
   obtain ⟨μ0, C, h0, hF0⟩ := Cm.cm_fine h.h.step s
   have hF := fun μ a b => (hF0 μ a b).filter_mono hU
   obtain ⟨y1, hy1⟩ := Eventually.choice (β := z'.G.CC) ((hF μ0 h0 le_rfl).mono fun N b =>
-    Cm.cm_child h.h.cl (s.scale N) b (κ := lin z α) (by unfold GaussPoint₂.Cl; omega))
+    Cm.cm_child h.h.cl (s.scale N) b (κ := lin z α) (by unfold AbsoluteGrothendieck.L0.Pt.Cl; omega))
   have hMN : M.V ≤ N := hY.2.1.trans inf_le_left
   refine ⟨M', _, z'.G, fun i => - (s.pt i).eta (y1 i), hf, (Cm.cm_le s).trans hMN, fun T h2 O hP => ?_⟩
   obtain ⟨g, hg⟩ := Cm.exists_omZ_of_alg h T z' hz'
@@ -62,7 +67,7 @@ theorem cuspidalPlaceLimitOfZeros_of_normalizes (h : In p) (hwa : WeightOneForms
   obtain ⟨l, hl⟩ : ∃ l, form (z'.c l) (M'.ab y) ≠ 0 := by
     by_contra hcon
     push Not at hcon
-    exact hy (h.perf X A M' hn hf y hyV hyc (Cm.cm_beta_inj h.h.cl z' (by simp [GaussPoint₂.β, hcon])))
+    exact hy (h.perf X A M' hn hf y hyV hyc (Cm.cm_beta_inj h.h.cl z' (by simp [AbsoluteGrothendieck.L0.Pt.β, hcon])))
   have hsh : Shr (hyperfilter ℕ) (Finset.univ.map s.ι : Finset _) (Cm.cm_ex (Set.range s.ι)) :=
     fun j => ⟨fun e N => if_pos (by simpa using e), fun e => by
       simp only [Cm.cm_ex, if_neg (show j ∉ Set.range s.ι by simpa using e)]; exact hU⟩

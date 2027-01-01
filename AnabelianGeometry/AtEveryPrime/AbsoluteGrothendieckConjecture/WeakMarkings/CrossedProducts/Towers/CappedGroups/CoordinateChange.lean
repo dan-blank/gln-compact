@@ -1,11 +1,16 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.CoordinateChange
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.CrossedProductTowers.OM (ratFuncCoeffAutomorphism)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (LogFormPullbackAt)
+open AbsoluteGrothendieck.CrossedProductTowers.OM (logFormPullbackAt_coordinate_change)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem om_logFormPullbackAt_cxT_atEveryPrime (hP : Pnt_Cut_atEveryPrime p) {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) (x' : T.KK)
@@ -42,6 +47,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (IsDualCoordinatesAtEveryPrime continuous_zc_weightOneForms)
+open AbsoluteGrothendieck.L0 (form)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_isDualCoordinates₃_atEveryPrime (hX : GaussFieldDataExistenceAtEveryPrime p) (X : CtxAtEveryPrime p) (V : Subgroup X.F) (hV : IsOpen (V : Set X.F)) :
@@ -85,6 +92,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (ratFuncCoeffAutomorphism_C)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 

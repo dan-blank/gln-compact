@@ -9,6 +9,10 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Ee (card_le_relIndex_of_distinct_cosets
+  exists_points_detecting_independent_functions hom_pow_eq_natCast_mul_atEveryPrime
+  prime_zpow_neg_lt_norm_intCast weight_one_form_divisible_prime_pow_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Dc AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cn
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}

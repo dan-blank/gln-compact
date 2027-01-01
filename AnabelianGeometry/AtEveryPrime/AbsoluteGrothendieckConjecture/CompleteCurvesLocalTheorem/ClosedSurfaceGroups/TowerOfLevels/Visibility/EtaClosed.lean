@@ -10,6 +10,9 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W71.Ch AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72.Eta
 
 noncomputable section
+open AbsoluteGrothendieck.W71.Ch (baseField_le_of_genOver)
+open AbsoluteGrothendieck.W72.Eta (gaussField_constant_mem_subfield)
+open AbsoluteGrothendieck.W80.Clo (deriv_div_eq_mul_of_closed_forms subfield_derivation_sum_const_mul)
 
 section
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X}
@@ -278,6 +281,8 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
 noncomputable section
 
 section
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.W71.Ch (continuous_and_exists_norm_lower_bound exists_pos_eqv_of_norm_sub_lt₂)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X}
 
 theorem exists_eqv_of_norm_sub_lt_atEveryPrime (hC : ClassesOfPointAtEveryPrime p) (z : PtAtEveryPrime M) :

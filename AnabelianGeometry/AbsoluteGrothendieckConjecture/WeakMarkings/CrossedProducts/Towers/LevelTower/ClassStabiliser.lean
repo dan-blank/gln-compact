@@ -1,14 +1,20 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.EtaBoundRestriction
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.EtaBoundOneLevel
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.LimitFormDefs
+
+open AbsoluteGrothendieck.LevelTower.Pp (ppS)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Pp
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Eqv Pt)
+open AbsoluteGrothendieck.LevelTower (top_beta_add top_eqv_symm top_eqv_trans)
+open AbsoluteGrothendieck.LevelTower.Pp (eqv_beta_galois_map galois_apply_beta)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem class_stabiliser_index_le_period_add (hI : In p) {X : Ctx p} {M : L0.Mod X} (z : Pt M) (x : z.G.CC) (hx : z.Cl x) :
@@ -22,7 +28,7 @@ theorem class_stabiliser_index_le_period_add (hI : In p) {X : Ctx p} {M : L0.Mod
   · obtain ⟨S, h1, h2⟩ := PointsSpecialisationsForms.Dx.gaussField_ev_fixes_of_genOver z.G hL
     exact ⟨S, h1, fun σ hσ => (hfix σ).1 (h2 σ hσ)⟩
   · have hex : ∀ σ : z.G.De, ∃ u : XX, Eqv z.β u.1 (σ.1 x) := fun σ => by
-      obtain ⟨u, hu, e⟩ := hXX.2.2 (σ.1 x) (by unfold GaussPoint₂.Cl; rw [(hx1 x).2.2.2.2 σ]; exact hx)
+      obtain ⟨u, hu, e⟩ := hXX.2.2 (σ.1 x) (by unfold AbsoluteGrothendieck.L0.Pt.Cl; rw [(hx1 x).2.2.2.2 σ]; exact hx)
       exact ⟨⟨u, hu⟩, e⟩
     choose r hr using hex
     have hinj : Function.Injective fun c : z.G.De ⧸ ppS z x => r c.out := fun c c' e => by
@@ -64,6 +70,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Pp
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Pp (isHom_mod_ab_apply₂)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem ancestorEtaCloseToNegEta_of_orbitCountBound₂ (hI : In p) (hnl : LevelMatricesCocycle p) (hpr : PairsPermuteClasses p) (hb0 : AncestorLimitsBaseLevel p) (hcnt : OrbitCountBound p)

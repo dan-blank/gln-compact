@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.TowerClasses.ClassesAtPoint
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Steps.DetectingSubgroup
@@ -9,12 +10,16 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.EtaLowe
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Pt)
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Arith)
+open AbsoluteGrothendieck.CrossedProductTowers (ap)
+open AbsoluteGrothendieck.L0 (form)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Dc AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Nl AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Cl
 variable {X : Ctx p} {A : Arith X.toBase}
 
-theorem eval_eq_ap_of_sub_mem_span_weight_zero {M : L0.Mod X} {z : Pt M} {Ω : Type} [Field Ω] [Algebra ℂ_[p] Ω] {y : Fin (M.d + 1) → Ω}
+theorem eval_eq_ap_of_sub_mem_span_weight_zero {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} {z : Pt M} {Ω : Type} [Field Ω] [Algebra ℂ_[p] Ω] {y : Fin (M.d + 1) → Ω}
     {𝒴 : ContinuousPadicComplexHoms p M.V →ₗ[ℂ_[p]] Ω} (h : IsEv z y 𝒴) (φ : ContinuousPadicComplexHoms p M.V) (la : Fin (M.d + 1) → ℂ_[p])
     (hφ : (fun v : M.V => (φ : M.V → ℂ_[p]) v - ∑ j, la j * form (z.c j) (M.ab v)) ∈
       Submodule.span ℂ_[p] (HomsOfWeight₂ p X.ρ M.V 0)) : 𝒴 φ = ap p la y := by

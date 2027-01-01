@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.TowerClasses.ClassesAtPoint
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Steps.DetectingSubgroup
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Tower.ScalingLemmas
@@ -7,10 +8,14 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Vt
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Pt Tr TransportPreservesMultiplicity)
+open AbsoluteGrothendieck.L0 (Eqv chi form)
+open AbsoluteGrothendieck.LevelTower.Dc (form_single_one₇)
+open AbsoluteGrothendieck.LevelTower.Nl (chi_absGalois_ne_zero)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Dc AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Nl
-variable {X X1 : Ctx p} {M : L0.Mod X} {M1 : L0.Mod X1} {z : Pt M} {z1 : Pt M1} (t : Tr z z1)
+variable {X X1 : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} {M1 : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X1} {z : Pt M} {z1 : Pt M1} (t : Tr z z1)
 
 def transportFormMatrix : Matrix (Fin (M1.d + 1)) (Fin (M.d + 1)) z1.G.CC := t.N.map z1.G.io
 def transportLatticeMatrix₂ : Matrix (Fin M1.h) (Fin M.h) z1.G.CC := Matrix.of fun i i0 => z1.G.zp (t.y.q (Pi.single i0 1) i)
@@ -58,7 +63,7 @@ theorem form_transportLatticeMatrix_mulVec (η : Fin M.h → z.G.CC) (j : Fin (M
     simp only [form_single_one₇, map_mul, map_sum, ← t.mapEmbeddingEqSmul] at this
     rw [← this, form, map_sum]
     exact Finset.sum_congr rfl fun i _ => by rw [map_mul, mul_comm]; rfl
-  simp only [GF.frm, Matrix.mulVec, dotProduct, transportLatticeMatrix₂, transportFormMatrix, Matrix.of_apply, Matrix.map_apply, Finset.mul_sum,
+  simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, Matrix.mulVec, dotProduct, transportLatticeMatrix₂, transportFormMatrix, Matrix.of_apply, Matrix.map_apply, Finset.mul_sum,
     map_sum, map_mul]
   rw [Finset.sum_comm]
   conv_rhs => rw [Finset.sum_comm]

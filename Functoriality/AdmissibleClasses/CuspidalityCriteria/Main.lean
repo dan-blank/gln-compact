@@ -1,5 +1,4 @@
 import Functoriality.AdmissibleClasses.SolubleCase.Part08
-import Functoriality.AdmissibleClasses.CuspidalityCriteria.Assembly
 import Functoriality.AdmissibleClasses.IteratedClass.CyclicLifts
 open NumberField Filter
 open scoped Classical

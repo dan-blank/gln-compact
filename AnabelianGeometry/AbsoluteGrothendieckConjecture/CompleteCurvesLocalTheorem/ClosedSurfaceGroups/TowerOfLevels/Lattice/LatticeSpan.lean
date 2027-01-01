@@ -1,5 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower
 
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Mod)
+open AbsoluteGrothendieck.L0 (form)
+
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints.CU
 export _root_.AbsoluteGrothendieck.TowerFormsPoints.CU (cyc_le_of_isOpen_of_mem form_add_right₂ additiveOn_apply_padicPower)
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints.CU
@@ -83,6 +86,7 @@ end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints.CU
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints.CU
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Pt)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem eq_zero_of_sum_form_ab_eq_zero {X : Ctx p} (M : Mod X) (z : Pt M) (d : Fin (M.d + 1) → ℂ_[p])

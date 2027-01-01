@@ -9,6 +9,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Dc
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_inv_smul_smul padicAbsGalois_smul_inv_smul
+  padicAbsGalois_smul_mul₂ padicAbsGalois_smul_sum padicAbsGalois_smul_zero₂)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X.toBaseAtEveryPrime}
 

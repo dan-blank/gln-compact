@@ -1,11 +1,15 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.PointBlocks.AbelianisedHomomorphism
 
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Ctx Mod Pt)
+
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.Pt
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenSplittingMarkedGroup
 open AbsoluteGrothendieck.W71.Pn (restriction_to_sigma_equivariant isAlgebraicOverSubfield_trans_of_genOver coboundary_of_vanishes_on_finite_index_normal norm_io_chi_le_one io_chi_one exists_normal_finite_index_fixing_finset ringAut_fixes_of_genOver isAlgebraicOverSubfield_generator_of_genOver weight_one_cocycle_is_coboundary solution_io_mem_FF
   isOpen_setOf_pow_dvd₃ exists_open_nhds_subset_image_fixer theta_apply_mem_gaussField_FF)
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (ClassesOfPoint)
+open AbsoluteGrothendieck.L0 (EtaExistsUnique chi)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem eta_solution_eq_neg_hy_ab (hR : GaussFieldAbelConverse.RestrictionStatement) (hHy : EtaExistsUnique p) (hCL1 : ClassesOfPoint p) (X : Ctx p) (M : Mod X) (z : Pt M)
@@ -73,6 +77,7 @@ open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.Gaus
 open AbsoluteGrothendieck.W71.Pn (restriction_to_sigma_equivariant isAlgebraicOverSubfield_trans_of_genOver coboundary_of_vanishes_on_finite_index_normal norm_io_chi_le_one io_chi_one exists_normal_finite_index_fixing_finset ringAut_fixes_of_genOver isAlgebraicOverSubfield_generator_of_genOver weight_one_cocycle_is_coboundary solution_io_mem_FF
   isOpen_setOf_pow_dvd₃ exists_open_nhds_subset_image_fixer theta_apply_mem_gaussField_FF)
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem beta_mem_FF₂ {X : Ctx p} {M : Mod X} (z : Pt M) (a : M.B) : z.β a ∈ z.G.FF :=
@@ -84,7 +89,7 @@ theorem beta_ab_eq_coboundary {X : Ctx p} {M : Mod X} (z : Pt M) (κ : z.G.De �
     (h0 : ∀ k, ∑ j, z.G.θ j * z.G.frm (z.c j) (fun i => z.G.hy κ i k) = 0) :
     z.β (κ σ) = σ.1 (∑ j, z.G.θ j * z.G.frm (z.c j) u) - ∑ j, z.G.θ j * z.G.frm (z.c j) u := by
   have hfix : ∀ a ∈ z.G.FF, σ.1 a = a := σ.2.2
-  simp only [map_sum, map_mul, GF.frm, hfix _ (theta_apply_mem_gaussField_FF z.G _), hfix _ (solution_io_mem_FF z.G _)]
+  simp only [map_sum, map_mul, AbsoluteGrothendieck.L0.GaussField₂.frm, hfix _ (theta_apply_mem_gaussField_FF z.G _), hfix _ (solution_io_mem_FF z.G _)]
   have e1 : ∀ i, σ.1 (u i) = z.G.zp (κ σ i) - ∑ k, z.G.hy κ i k * z.G.θ k * z.G.zp (z.G.κ k σ) + u i :=
     fun i => by rw [hE i]; ring
   simp only [e1]
@@ -101,7 +106,7 @@ theorem beta_ab_eq_coboundary {X : Ctx p} {M : Mod X} (z : Pt M) (κ : z.G.De �
     refine Finset.sum_eq_zero fun k _ => ?_
     rw [← Finset.mul_sum]
     have := h0 k
-    simp only [GF.frm] at this
+    simp only [AbsoluteGrothendieck.L0.GaussField₂.frm] at this
     rw [this, mul_zero]
   have hβ : z.β (κ σ) = ∑ j, z.G.θ j * ∑ i, z.G.io (z.c j i) * z.G.zp (κ σ i) := by
     unfold Pt.β form

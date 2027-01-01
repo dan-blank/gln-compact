@@ -1,5 +1,9 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
+
+open AbsoluteGrothendieck.L0 (Ctx)
+open AbsoluteGrothendieck.TransportRankOne.Pair (continuous_kH inertiaConjHom)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.TransportRankOne.Pair
@@ -91,7 +95,7 @@ theorem action_conj_eq_conj_arithmeticTwist {X : Ctx p} (A : Arith X) (σ : A.G1
   rw [e1, e2, L1, L2]
   group
 
-theorem exists_open_subgroup_arithmeticTwist_mem (X : Ctx p) (M : Mod X) (A : Arith X) (σ : A.G1) (v : X.F) :
+theorem exists_open_subgroup_arithmeticTwist_mem (X : Ctx p) (M : AbsoluteGrothendieck.L0.Mod X) (A : Arith X) (σ : A.G1) (v : X.F) :
     ∃ H : Subgroup (padicInertiaSubgroup p), IsOpen (H : Set (padicInertiaSubgroup p)) ∧ H ≤ X.H0 ∧
       ∀ τ : X.H0, (τ : padicInertiaSubgroup p) ∈ H → arithmeticTwist A σ v τ ∈ M.V := by
   have hU : IsOpen (arithmeticTwist A σ v ⁻¹' (M.V : Set X.F)) := M.ex.1.preimage (continuous_arithmeticTwist A σ v)
@@ -106,16 +110,16 @@ theorem exists_open_subgroup_arithmeticTwist_mem (X : Ctx p) (M : Mod X) (A : Ar
   · obtain ⟨τ', hτ', h⟩ := hH hτ
     rwa [← Subtype.ext h]
 
-def twistOpenSubgroup₂ (X : Ctx p) (M : Mod X) (A : Arith X) (σ : A.G1) (v : X.F) : Subgroup (padicInertiaSubgroup p) :=
+def twistOpenSubgroup₂ (X : Ctx p) (M : AbsoluteGrothendieck.L0.Mod X) (A : Arith X) (σ : A.G1) (v : X.F) : Subgroup (padicInertiaSubgroup p) :=
   Classical.choose (exists_open_subgroup_arithmeticTwist_mem X M A σ v)
 
-theorem isOpen_twistOpenSubgroup₂ (X : Ctx p) (M : Mod X) (A : Arith X) (σ : A.G1) (v : X.F) :
+theorem isOpen_twistOpenSubgroup₂ (X : Ctx p) (M : AbsoluteGrothendieck.L0.Mod X) (A : Arith X) (σ : A.G1) (v : X.F) :
     IsOpen (twistOpenSubgroup₂ X M A σ v : Set (padicInertiaSubgroup p)) := (Classical.choose_spec (exists_open_subgroup_arithmeticTwist_mem X M A σ v)).1
 
-theorem twistOpenSubgroup_le₂ (X : Ctx p) (M : Mod X) (A : Arith X) (σ : A.G1) (v : X.F) :
+theorem twistOpenSubgroup_le₂ (X : Ctx p) (M : AbsoluteGrothendieck.L0.Mod X) (A : Arith X) (σ : A.G1) (v : X.F) :
     twistOpenSubgroup₂ X M A σ v ≤ X.H0 := (Classical.choose_spec (exists_open_subgroup_arithmeticTwist_mem X M A σ v)).2.1
 
-theorem arithmeticTwist_mem_of_mem_twistOpenSubgroup (X : Ctx p) (M : Mod X) (A : Arith X) (σ : A.G1) (v : X.F) (τ : X.H0)
+theorem arithmeticTwist_mem_of_mem_twistOpenSubgroup (X : Ctx p) (M : AbsoluteGrothendieck.L0.Mod X) (A : Arith X) (σ : A.G1) (v : X.F) (τ : X.H0)
     (h : (τ : padicInertiaSubgroup p) ∈ twistOpenSubgroup₂ X M A σ v) : arithmeticTwist A σ v τ ∈ M.V :=
   (Classical.choose_spec (exists_open_subgroup_arithmeticTwist_mem X M A σ v)).2.2 τ h
 
@@ -154,6 +158,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.TransportRankOne.Pair
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights
   AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.FreeProPHodgeTateWeights.B AbsoluteGrothendieck.SenOperatorDepthTwo.E AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.TransportRankOne.Pair (additive_apply_inv_mul_mul
+  inertiaCyclotomicChar_inertiaConjHom smul_key)
 variable {p : ℕ} [Fact p.Prime]
 
 def twistedConjugation₂ {X : Ctx p} (A : Arith X) (σ : A.G1) (v : X.F) (w : X.F) : X.F := v * A.ρ1 σ w * v⁻¹
@@ -171,7 +177,7 @@ theorem twistedConjugation_inv {X : Ctx p} (A : Arith X) (σ : A.G1) (v a : X.F)
 theorem continuous_twistedConjugation {X : Ctx p} (A : Arith X) (σ : A.G1) (v : X.F) : Continuous (twistedConjugation₂ A σ v) :=
   (continuous_const.mul (A.cont.comp (continuous_const.prodMk continuous_id))).mul continuous_const
 
-theorem weight_one_comp_twistedConjugation (X : Ctx p) (M : Mod X) (act : OpenInertiaAction p M.h) (hP : SenSplittingMarkedGroup.Pair p X.ρ M.V act M.ab)
+theorem weight_one_comp_twistedConjugation (X : Ctx p) (M : AbsoluteGrothendieck.L0.Mod X) (act : OpenInertiaAction p M.h) (hP : SenSplittingMarkedGroup.Pair p X.ρ M.V act M.ab)
     (A : Arith X) (σ : A.G1) (v : X.F) (hN : ∀ w, w ∈ M.V ↔ twistedConjugation₂ A σ v w ∈ M.V) (φ : M.V → ℂ_[p])
     (hφ : φ ∈ HomsOfWeight₂ p X.ρ M.V 1) :
     (fun w : M.V => (σ : padicAbsGaloisGroup p)⁻¹ • φ ⟨twistedConjugation₂ A σ v w, (hN w).1 w.2⟩) ∈ HomsOfWeight₂ p X.ρ M.V 1 := by
@@ -224,15 +230,16 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.TransportRankOne.Pair
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights
   AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.FreeProPHodgeTateWeights.B AbsoluteGrothendieck.SenOperatorDepthTwo.E AbsoluteGrothendieck.WeakMarkings.U.L0 Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.TransportRankOne.Pair (markedPair_ab_inv markedPair_ab_mul)
 variable {p : ℕ} [Fact p.Prime]
 
-theorem ab_twistedConjugation_eq_zero (X : Ctx p) (M : Mod X) (act : OpenInertiaAction p M.h) (hP : SenSplittingMarkedGroup.Pair p X.ρ M.V act M.ab)
+theorem ab_twistedConjugation_eq_zero (X : Ctx p) (M : AbsoluteGrothendieck.L0.Mod X) (act : OpenInertiaAction p M.h) (hP : SenSplittingMarkedGroup.Pair p X.ρ M.V act M.ab)
     (hF : M.IsFull) (A : Arith X) (σ : A.G1) (v : X.F) (hN : ∀ w, w ∈ M.V ↔ twistedConjugation₂ A σ v w ∈ M.V)
     {w : X.F} (hw : w ∈ M.V) (h0 : M.ab w = 0) : M.ab (twistedConjugation₂ A σ v w) = 0 :=
   (hF ⟨_, (hN w).1 hw⟩).2 fun φ hφ => (smul_eq_zero_iff_eq ((σ : padicAbsGaloisGroup p)⁻¹)).1
     ((hF ⟨w, hw⟩).1 h0 _ (weight_one_comp_twistedConjugation X M act hP A σ v hN φ hφ))
 
-theorem ab_twistedConjugation_congr (X : Ctx p) (M : Mod X) (act : OpenInertiaAction p M.h) (hP : SenSplittingMarkedGroup.Pair p X.ρ M.V act M.ab)
+theorem ab_twistedConjugation_congr (X : Ctx p) (M : AbsoluteGrothendieck.L0.Mod X) (act : OpenInertiaAction p M.h) (hP : SenSplittingMarkedGroup.Pair p X.ρ M.V act M.ab)
     (hF : M.IsFull) (A : Arith X) (σ : A.G1) (v : X.F) (hN : ∀ w, w ∈ M.V ↔ twistedConjugation₂ A σ v w ∈ M.V)
     {w w' : X.F} (hw : w ∈ M.V) (hw' : w' ∈ M.V) (he : M.ab w = M.ab w') :
     M.ab (twistedConjugation₂ A σ v w) = M.ab (twistedConjugation₂ A σ v w') := by
@@ -244,7 +251,7 @@ theorem ab_twistedConjugation_congr (X : Ctx p) (M : Mod X) (act : OpenInertiaAc
       rw [twistedConjugation_mul, markedPair_ab_mul p M act hP ((hN _).1 hw') ((hN _).1 hm)]
     _ = M.ab (twistedConjugation₂ A σ v w') := by rw [ab_twistedConjugation_eq_zero X M act hP hF A σ v hN hm h0, add_zero]
 
-theorem exists_linearMap_ab_twistedConjugation (X : Ctx p) (M : Mod X) (act : OpenInertiaAction p M.h) (hP : SenSplittingMarkedGroup.Pair p X.ρ M.V act M.ab)
+theorem exists_linearMap_ab_twistedConjugation (X : Ctx p) (M : AbsoluteGrothendieck.L0.Mod X) (act : OpenInertiaAction p M.h) (hP : SenSplittingMarkedGroup.Pair p X.ρ M.V act M.ab)
     (hF : M.IsFull) (A : Arith X) (σ : A.G1) (v : X.F) (hN : ∀ w, w ∈ M.V ↔ twistedConjugation₂ A σ v w ∈ M.V) :
     ∃ f : M.B →ₗ[ℤ_[p]] M.B, ∀ w ∈ M.V, f (M.ab w) = M.ab (twistedConjugation₂ A σ v w) := by
   have hs : ∀ a : M.B, ∃ w ∈ M.V, M.ab w = a := hP.2.2.2.1
@@ -286,9 +293,9 @@ theorem exists_linearMap_ab_twistedConjugation (X : Ctx p) (M : Mod X) (act : Op
     exact congrFun (PadicInt.denseRange_intCast.equalizer h1 h2 (funext hz)) c
   exact ⟨{ toFun := f, map_add' := hadd, map_smul' := hsmul }, hf⟩
 
-theorem exists_symmetry_of_twistedConjugation (X : Ctx p) (M : Mod X) (A : Arith X) (v : X.F) (σ : A.G1) (hF : M.IsFull)
+theorem exists_symmetry_of_twistedConjugation (X : Ctx p) (M : AbsoluteGrothendieck.L0.Mod X) (A : Arith X) (v : X.F) (σ : A.G1) (hF : M.IsFull)
     (hN : ∀ w, w ∈ M.V ↔ v * A.ρ1 σ w * v⁻¹ ∈ M.V) :
-    ∃ y : Sym M M, y.σ = σ ∧ ∀ w ∈ M.V, y.φ w = v * A.ρ1 σ w * v⁻¹ := by
+    ∃ y : AbsoluteGrothendieck.L0.Sym M M, y.σ = σ ∧ ∀ w ∈ M.V, y.φ w = v * A.ρ1 σ w * v⁻¹ := by
   obtain ⟨-, -, act, c, up, U, hP, -, -⟩ := M.ex
   have hN1 : ∀ w, w ∈ M.V ↔ twistedConjugation₂ A σ v w ∈ M.V := hN
   have hb1 : ∀ w, twistedConjugation₂ A σ⁻¹ ((A.co σ⁻¹ σ)⁻¹ * A.ρ1 σ⁻¹ v⁻¹) (twistedConjugation₂ A σ v w) = w := twistedConjugation_left_inverse A σ v

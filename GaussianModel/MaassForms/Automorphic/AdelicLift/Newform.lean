@@ -1,4 +1,5 @@
-import GaussianModel.MaassForms.Automorphic.AdelicLift.Harmonic
+import GaussianModel.MaassForms.Automorphic.AdelicLift.Petersson
+import GaussianModel.MaassForms.Automorphic.AdelicLift.Cuspidal
 import GaussianModel.MaassForms.Automorphic.AdelicLift.SelbergKernel
 import GaussianModel.MaassForms.Adelic.Operators.Unfolding
 

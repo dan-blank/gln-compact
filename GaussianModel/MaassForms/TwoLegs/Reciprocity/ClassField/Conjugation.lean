@@ -1,4 +1,8 @@
-import GaussianModel.MaassForms.TwoLegs.Reciprocity.ClassField.FixedField
+import GaussianModel.MaassForms.TwoLegs.Reciprocity.ClassField.ChebotarevCovers
+import GaussianModel.MaassForms.TwoLegs.Reciprocity.ClassField.KummerField
+import GaussianModel.MaassForms.RichFields.RichSubfields
+import GaussianModel.MaassForms.TwoLegs.Square.ArtinThetaCodes
+import GaussianModel.Foundations.Motives.NumberFields.Cover.Tower
 import GaussianModel.Foundations.Theta.Rational
 import GaussianModel.Foundations.Hecke.CompactDual
 

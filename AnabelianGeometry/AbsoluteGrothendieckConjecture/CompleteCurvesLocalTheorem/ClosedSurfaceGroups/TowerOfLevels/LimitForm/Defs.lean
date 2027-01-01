@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower
 
@@ -7,9 +8,13 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Yy
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Pt)
+open AbsoluteGrothendieck.CrossedProductTowers (BigradedPolynomial)
+open AbsoluteGrothendieck.L0 (linProd polynomialInSecondVariables)
+open AbsoluteGrothendieck.LevelTower.Yy (chAt_map_semilinear map_galoisExtendCompletion_map_inv)
 variable {p : ℕ} [Fact p.Prime]
 
-theorem isChow_map_galoisExtendCompletion₂ {X : Ctx p} {M : L0.Mod X} (z : Pt M) (δ : ℕ) (Ch : BigradedPolynomial p (M.d + 1)) (hC : IsChow p z δ Ch)
+theorem isChow_map_galoisExtendCompletion₂ {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} (z : Pt M) (δ : ℕ) (Ch : BigradedPolynomial p (M.d + 1)) (hC : IsChow p z δ Ch)
     (σ : padicAbsGaloisGroup p) (γ : z.G.CC ≃+* z.G.CC) (h1 : ∀ a, γ (z.G.io a) = z.G.io (σ • a)) (h2 : ∀ j, γ (z.G.θ j) = z.G.θ j)
     (h3 : ∀ y, z.IsVisiblePoint₂ y → z.IsVisiblePoint₂ fun j => γ (y j)) (h4 : ∀ y, z.IsVisiblePoint₂ y → z.IsVisiblePoint₂ fun j => γ.symm (y j)) :
     IsChow p z δ (MvPolynomial.map (galoisExtendCompletion σ) Ch) := by

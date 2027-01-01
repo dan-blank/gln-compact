@@ -6,6 +6,14 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.DE
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (LogFormPullbackAt)
+open AbsoluteGrothendieck.CrossedProductTowers.DE (exists_norm_logDeriv_sub_le_mul_of_norm_ord_le
+  gaussFieldNormedSpace isSemilinearOverExtension isSemilinearOverExtension_padicComplexResidue
+  logDerivModFiniteDimAtPlaces_invertedCoord_zero logDerivModFiniteDimAtPlaces_liesOverInfty
+  norm_algebraMap_padicComplex_eq norm_cast_sub_le_inv_pow_of_toZModPow_eq
+  not_liesOverInfty_of_placeInInvertedCoord padicComplexResidue tendsto_inv_prime_pow_zero₂
+  tendsto_semilinearOverExtension_sum_smul_both)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime EtaBoundByIndex EtaExistsUnique GaussField₂ Qb)
 open Filter Topology
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -77,7 +85,7 @@ theorem exists_logFormPullbackAt_of_hom_atEveryPrime (hHy : EtaExistsUnique p) (
       (@ha G.CC _ (gaussFieldNormedSpace G) _ (hsl n G io hs)).1
     have u2 := tendsto_nhds_unique (h2 k) ((u1.congr fun j => sub_add_cancel _ _).mul_const (D k (io T.x)))
     rw [zero_add] at u2
-    unfold GF.frm
+    unfold AbsoluteGrothendieck.L0.GaussField₂.frm
     rw [Fin.sum_univ_one, Matrix.cons_val_zero, map_one, one_mul]
     exact u2
   · by_cases hb : b ∈ S

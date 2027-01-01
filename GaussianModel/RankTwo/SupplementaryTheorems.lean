@@ -10,12 +10,7 @@ import GaussianModel.SteinbergForms.TrueCovers.Patching.Main
 import GaussianModel.SteinbergForms.TrueCovers.StandardLFunction.Main
 import GaussianModel.Foundations.CompactLieGroups.NearestOrbitPoint
 import GaussianModel.SteinbergForms.Leaf.Periods
-import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.Defs
-import GaussianModel.SteinbergForms.FilledFibre.Forms.GaussVertex
-import GaussianModel.SteinbergForms.FilledFibre.Forms.Matrices
-import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.OreCondition
-import GaussianModel.SteinbergForms.FilledFibre.FractionOperators.OperatorProducts
-import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.AlmostIdentityOperators
+import GaussianModel.SteinbergForms.Sheets.Reduction
 import GaussianModel.SteinbergForms.FilledFibre.Restriction.ActionLimit
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.ConductorGrowth.ConductorData
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.WhittakerBounds.RootExchangePatterns

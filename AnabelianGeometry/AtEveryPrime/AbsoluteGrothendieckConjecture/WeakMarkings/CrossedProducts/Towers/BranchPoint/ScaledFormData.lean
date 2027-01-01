@@ -7,6 +7,10 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Cm
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime Qb form)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (grp_of_le_of_isOpen_atEveryPrime)
+open AbsoluteGrothendieck.W82 (linAtEveryPrime onAtEveryPrime)
+open AbsoluteGrothendieck.W82.Cm (cm_beta_inj_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {M M' : ModAtEveryPrime X}
 
@@ -17,14 +21,14 @@ theorem cm_eta_lin_atEveryPrime (h : InAtEveryPrime p) (z : PtAtEveryPrime M) (a
     exact subset_closure (Subfield.subset_closure hc)
   have hFF : linAtEveryPrime z a ∈ z.G.FF := sum_mem fun j _ =>
     mul_mem (hsub _ (Or.inr ⟨j, rfl⟩)) (hsub _ (Or.inl ((z.G.memIffMemRangeEmbedding _).mpr ⟨_, rfl⟩)))
-  have hb0 : z.β 0 = 0 := by simp [GaussPoint₂AtEveryPrime.β, form]
+  have hb0 : z.β 0 = 0 := by simp [AbsoluteGrothendieck.L0.PtAtEveryPrime.β, form]
   have hP : z.P (linAtEveryPrime z a) = fun _ => 0 := funext fun σ => by
     have h1 := Classical.epsilon_spec (p := fun b => z.β b = σ.1 (linAtEveryPrime z a) - linAtEveryPrime z a)
       ⟨0, by rw [σ.2.2 _ hFF, sub_self, hb0]⟩
     exact cm_beta_inj_atEveryPrime h.h.cl z (h1.trans (by rw [σ.2.2 _ hFF, sub_self]))
   have hev : ∀ Q : z.G.De → Prop, (∀ σ, Q σ) → z.G.HoldsOnOpenGaussSubgroup Q := fun Q hQ => ⟨∅, fun s hs => by simp at hs, fun σ _ => hQ σ⟩
   have h0 : z.G.IsEtaFormOf (fun _ => (0 : M.B)) 0 := ⟨0, hev _ fun σ => by simp⟩
-  rw [GaussPoint₂AtEveryPrime.eta, hP]
+  rw [AbsoluteGrothendieck.L0.PtAtEveryPrime.eta, hP]
   exact (h.h.hy _ _ z.G).1 _ _ _ (Classical.epsilon_spec ⟨_, h0⟩) h0
 
 theorem cm_eta_of_E_atEveryPrime (h : InAtEveryPrime p) (z : PtAtEveryPrime M) (hf : M.IsFull) {x x' : z.G.CC} (hx : z.Cl x) (hx' : z.Cl x')

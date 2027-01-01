@@ -67,6 +67,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenSplittingMarkedGroup.CleanQuotientHodgeTate AbsoluteGrothendieck.SenSplittingMarkedGroup.HodgeTateAction Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
+open AbsoluteGrothendieck.LevelTower.Dc (form_single_one₇ form_sum_smul₅)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_mem_ab_eq₃_atEveryPrime {X : CtxAtEveryPrime p} (M : L0.ModAtEveryPrime X) (a : M.B) : ∃ v ∈ M.V, M.ab v = a := by

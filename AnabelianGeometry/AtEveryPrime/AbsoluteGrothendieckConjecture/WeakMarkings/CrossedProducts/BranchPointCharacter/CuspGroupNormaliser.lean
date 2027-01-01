@@ -7,6 +7,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.Multiplica
 open AbsoluteGrothendieck.WeakMarkings.U.W77.Tw (semidirectConjHomAtEveryPrime inl_semidirectConjHom₅_atEveryPrime continuous_semidirectConjHom₆_atEveryPrime)
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 theorem exists_semidirectConjHom_eq_pow_unit_atEveryPrime {ν : X.F} (hν1 : ν ≠ 1) (hνc : ν ∈ Cusp X.x) :

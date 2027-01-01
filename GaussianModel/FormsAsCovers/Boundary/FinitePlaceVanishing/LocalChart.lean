@@ -1,5 +1,7 @@
 import GaussianModel.FormsAsCovers.Boundary.FinitePlaceVanishing.DualBasis
-import GaussianModel.FormsAsCovers.Boundary.UnitHalves.ThetaDegree
+import GaussianModel.FormsAsCovers.Boundary.Basic
+import GaussianModel.FormsAsCovers.Boundary.WhittakerInduction.Defs
+import GaussianModel.FormsAsCovers.Boundary.UnitHalves.WeightTransfer
 import GaussianModel.FormsAsCovers.Boundary.FormalSheaves.Main
 
 noncomputable section

@@ -30,6 +30,7 @@ theorem cl_beta_inj_atEveryPrime (hI : ClassesOfPointAtEveryPrime p) {X : CtxAtE
   exact sub_eq_zero.mp (norm_eq_zero.mp h2)
 
 section Sc0
+open AbsoluteGrothendieck.W77 (scAtEveryPrime)
 variable {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M) (e : Fin (M.d + 1) → ℕ) (he : ∀ j, e j = 0)
 include he
 

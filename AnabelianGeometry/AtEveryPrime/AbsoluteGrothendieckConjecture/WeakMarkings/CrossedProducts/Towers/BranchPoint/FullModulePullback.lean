@@ -2,11 +2,14 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.ImageDerivation
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Md
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Bare ModAtEveryPrime PtAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights in
@@ -46,6 +49,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Md
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
+open AbsoluteGrothendieck.W82.Md (exists_linearMap_of_ker_le_atEveryPrime module_ab_one_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem cuspKillingLatticeExists_of_in_atEveryPrime (h : InAtEveryPrime p) : CuspKillingLatticeExistsAtEveryPrime p := by
@@ -57,7 +62,7 @@ theorem cuspKillingLatticeExists_of_in_atEveryPrime (h : InAtEveryPrime p) : Cus
   obtain ⟨Mf, M', z', hVf, hM'V, hf', hz', hab⟩ := exists_full_module_pullback_atEveryPrime h hy hc
   have hyU : y ∈ M.V := hc.2.1
   have hπy : π y = 1 := by
-    have h1 := (AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.capping_map_eq_one_of_mem_conj_cusp_group_atEveryPrime hc M.V.one_mem (AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.self_cyc (1 * y * 1⁻¹))).2
+    have h1 := (AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.capping_map_eq_one_of_mem_conj_cusp_group_atEveryPrime hc M.V.one_mem (AbsoluteGrothendieck.TowerFormsPoints.KY.self_cyc (1 * y * 1⁻¹))).2
     simpa using h1
   have hyab : Mf.ab y = 0 := (hab y).2 (by rw [hπy]; exact module_ab_one_atEveryPrime M')
   have hK : ∀ w ∈ WeightOneHoms₃AtEveryPrime A Mf.V, w y = 0 → ∀ v ∈ Mf.V, Mf.ab v = 0 → w v = 0 := by
@@ -78,7 +83,7 @@ theorem cuspKillingLatticeExists_of_in_atEveryPrime (h : InAtEveryPrime p) : Cus
       rw [hVf]; exact AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.CU.algebraic_point_form_weight_one_atEveryPrime A M z hz j
     refine hK _ hw ?_ v hv hv0
     show form (z.c j) (M.ab y) = 0
-    rw [hdie y (hy ▸ AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.self_cyc y)]
+    rw [hdie y (hy ▸ AbsoluteGrothendieck.TowerFormsPoints.KY.self_cyc y)]
     simp [form]
   obtain ⟨πs, hπs⟩ := exists_linearMap_of_ker_le_atEveryPrime Mf M hVf hker
   have hU : ∃ U : Subgroup (padicAbsGaloisGroup p), IsOpen (U : Set (padicAbsGaloisGroup p)) ∧
@@ -92,7 +97,7 @@ theorem cuspKillingLatticeExists_of_in_atEveryPrime (h : InAtEveryPrime p) : Cus
     rw [hab] at hv0
     refine AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.eq_zero_of_point_forms_eq_zero_atEveryPrime h.h z' _ fun j => ?_
     have h0 : form (z'.c j) (0 : Fin M'.h → ℤ_[p]) = 0 := by simp [form]
-    have h1 := AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.galois_smul_add (u : padicAbsGaloisGroup p) 0 0
+    have h1 := AbsoluteGrothendieck.TowerFormsPoints.KY.galois_smul_add (u : padicAbsGaloisGroup p) 0 0
     rw [add_zero] at h1
     have h2 : (u : padicAbsGaloisGroup p) • (0 : ℂ_[p]) = 0 := left_eq_add.mp h1
     rw [(halg u hu v hv').2 j, hv0, h0, h2, mul_zero]
@@ -110,6 +115,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Md
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.W82.Md (additive_on_subgroup_map_conj)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_cyc_conj_cusp_ne_ne_atEveryPrime (h : InAtEveryPrime p) {X : CtxAtEveryPrime p} (A : ArithAtEveryPrime X) (hn : 2 ≤ X.n) (c : Fin X.n) (t : X.F)
@@ -118,31 +124,31 @@ theorem exists_cyc_conj_cusp_ne_ne_atEveryPrime (h : InAtEveryPrime p) {X : CtxA
   obtain ⟨c1, hc1⟩ : ∃ c1 : Fin X.n, c1 ≠ c := by
     haveI : Nontrivial (Fin X.n) := Fin.nontrivial_iff_two_le.mpr hn
     exact exists_ne c
-  have hd : ∀ s : X.F, s * X.x c * s⁻¹ ≠ 1 := fun s => AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.conj_ne_one_of_ne_one_atEveryPrime (AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.cuspElement_ne_one_atEveryPrime X c)
-  have descentField1 := h.cen X c t _ (AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.self_cyc _) (hd t)
+  have hd : ∀ s : X.F, s * X.x c * s⁻¹ ≠ 1 := fun s => AbsoluteGrothendieck.TowerFormsPoints.KY.conj_ne_one_of_ne_one_atEveryPrime (AbsoluteGrothendieck.TowerFormsPoints.KY.cuspElement_ne_one_atEveryPrime X c)
+  have descentField1 := h.cen X c t _ (AbsoluteGrothendieck.TowerFormsPoints.KY.self_cyc _) (hd t)
   have hu : ∀ k : ℕ, 0 < k → (t * X.x c1 * t⁻¹) ^ k ∉ Cyc (t * X.x c * t⁻¹) := fun k hk hm => by
     refine AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.pow_cusp_not_mem_other_cusp_group_atEveryPrime h.h A hc1 hk ?_
-    have h1 := (AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.cyc_conj_iff t).1 hm
+    have h1 := (AbsoluteGrothendieck.TowerFormsPoints.KY.cyc_conj_iff t).1 hm
     rwa [conj_pow, show t⁻¹ * (t * X.x c1 ^ k * t⁻¹) * t = X.x c1 ^ k by group] at h1
   have hkf : ∀ f : X.F, f ∉ Cyc (t * X.x c * t⁻¹) → Cyc ((f * t) * X.x c * (f * t)⁻¹) ≠ Cyc (t * X.x c * t⁻¹) := by
     intro f hf he
     apply hf
     apply descentField1.2.2 f
     rw [← he, show f * (t * X.x c * t⁻¹) * f⁻¹ = (f * t) * X.x c * (f * t)⁻¹ by group]
-    exact AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.self_cyc _
+    exact AbsoluteGrothendieck.TowerFormsPoints.KY.self_cyc _
   set u := t * X.x c1 * t⁻¹ with hu_def
   have hu1 : u ∉ Cyc (t * X.x c * t⁻¹) := by simpa using hu 1 one_pos
   have hu2 : u * u ∉ Cyc (t * X.x c * t⁻¹) := by simpa [pow_two] using hu 2 two_pos
   by_cases h1 : Cyc ((u * t) * X.x c * (u * t)⁻¹) = C'
   · refine ⟨u * u * t, hkf _ hu2, fun h2 => hu1 ?_⟩
     have h12 : Cyc ((u * u * t) * X.x c * (u * u * t)⁻¹) = Cyc ((u * t) * X.x c * (u * t)⁻¹) := h2.trans h1.symm
-    have hcen1 := h.cen X c (u * t) _ (AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.self_cyc _) (hd (u * t))
+    have hcen1 := h.cen X c (u * t) _ (AbsoluteGrothendieck.TowerFormsPoints.KY.self_cyc _) (hd (u * t))
     have hm : u ∈ Cyc ((u * t) * X.x c * (u * t)⁻¹) := by
       apply hcen1.2.2 u
       rw [← h12, show u * ((u * t) * X.x c * (u * t)⁻¹) * u⁻¹ = (u * u * t) * X.x c * (u * u * t)⁻¹ by group]
-      exact AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.self_cyc _
+      exact AbsoluteGrothendieck.TowerFormsPoints.KY.self_cyc _
     rw [show (u * t) * X.x c * (u * t)⁻¹ = u * (t * X.x c * t⁻¹) * u⁻¹ by group,
-      AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.cyc_conj_iff, show u⁻¹ * u * u = u by group] at hm
+      AbsoluteGrothendieck.TowerFormsPoints.KY.cyc_conj_iff, show u⁻¹ * u * u = u by group] at hm
     exact hm
   · exact ⟨u * t, hkf _ hu1, h1⟩
 
@@ -152,13 +158,13 @@ theorem exists_mem_cyc_cusp_form_eq_atEveryPrime {X : CtxAtEveryPrime p} {A : Ar
     (hyi : Cyc yi = Cyc (ti i * X.x (ci i) * (ti i)⁻¹) ⊓ W) :
     ∃ y ∈ Cyc (t0 * X.x c0 * t0⁻¹) ⊓ W, ∀ w ∈ WeightOneHoms₃AtEveryPrime A W, w y = w yi := by
   obtain ⟨rfl, v, hv, s, hs, rfl⟩ := ha
-  have hyiW : yi ∈ Cyc (ti i * X.x (ci i) * (ti i)⁻¹) ⊓ W := hyi ▸ AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.self_cyc yi
-  have es : s * X.x (ci i) * s⁻¹ = X.x (ci i) := by rw [AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8.commute_of_mem_cyc₃ hs, mul_inv_cancel_right]
+  have hyiW : yi ∈ Cyc (ti i * X.x (ci i) * (ti i)⁻¹) ⊓ W := hyi ▸ AbsoluteGrothendieck.TowerFormsPoints.KY.self_cyc yi
+  have es : s * X.x (ci i) * s⁻¹ = X.x (ci i) := by rw [AbsoluteGrothendieck.TowerFormsPoints.S8.commute_of_mem_cyc₃ hs, mul_inv_cancel_right]
   refine ⟨v * yi * v⁻¹, ⟨?_, W.mul_mem (W.mul_mem hv hyiW.2) (W.inv_mem hv)⟩,
     fun w hw => additive_on_subgroup_map_conj hw.2.1 hv hyiW.2⟩
   rw [show v * ti i * s * X.x (ci i) * (v * ti i * s)⁻¹ =
       v * (ti i * (s * X.x (ci i) * s⁻¹) * (ti i)⁻¹) * v⁻¹ by group, es]
-  exact AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY.conj_mem_cyc_conj_of_mem₄ v hyiW.1
+  exact AbsoluteGrothendieck.TowerFormsPoints.KY.conj_mem_cyc_conj_of_mem₄ v hyiW.1
 
 end
 
@@ -170,6 +176,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Md
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.W82.Md (sep_idx_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_forms_separating_cusps_atEveryPrime (h : InAtEveryPrime p) (X : CtxAtEveryPrime p) (A : ArithAtEveryPrime X) (hn : 2 ≤ X.n) (c c' : Fin X.n) (t t' : X.F)

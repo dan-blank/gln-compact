@@ -1,11 +1,18 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.ConjugateTower
+
+open AbsoluteGrothendieck.CrossedProductTowers (LogFormPullbackAt)
+open AbsoluteGrothendieck.CrossedProductTowers.OM (IsDualCoordinates form_chi_mul_smul)
+open AbsoluteGrothendieck.L0 (Ctx EmbeddingStatement EtaEmbeddingNaturality EtaExistsUnique Qb form)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (additive_conj_eq₃ exists_algebraMap_eq_of_fixed_by_open
+  isHom_eq_sum_dualCoordinates logFormPullbackAt_matrix_iff)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X}
@@ -65,6 +72,9 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (coe_sum_smul_intermediate
+  linearIndependent_coe_intermediate logFormPullbackAt_single_sum_smul logFormPullbackAt_sum
+  neg_one_le_ordw_sum_smul resF_sum_smul)
 variable {p : ℕ} [Fact p.Prime]
 
 section
@@ -107,6 +117,9 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (absGalois_smul_add absGalois_smul_mul
+  absGalois_smul_vec_one algebraMap_galois_apply_eq_smul exists_derivation_extension_of_isSeparable
+  isScalarTower_intermediate logFormPullbackAt_add_mul logFormPullbackAt_mono ordw_nonneg_of_resF_eq_zero)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X}

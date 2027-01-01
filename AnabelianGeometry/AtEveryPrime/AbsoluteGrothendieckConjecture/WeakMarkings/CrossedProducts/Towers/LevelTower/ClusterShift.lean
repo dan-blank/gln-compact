@@ -1,6 +1,9 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.ClusterShift
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.ChainCount
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Cn (relIndex_mul_le_card_of_disjoint_cosets)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cn
@@ -8,6 +11,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cn (chainCount_closed)
 open Classical
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
 
@@ -169,6 +173,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime KapAtEveryPrime)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
 
 def chainStabiliser₄AtEveryPrime (hNL : LevelMatricesCocycleAtEveryPrime p) (y : ∀ l, Φ.J l → Φ.C 0) : Subgroup X.F := ⨅ l, levelPointStabiliser₃AtEveryPrime Φ hNL l (y l) 0
@@ -216,6 +221,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.LevelTower Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Eqv PtAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower (top_beta_add_atEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Cn (aut_fixes_beta₂_atEveryPrime hasNonzeroMinorPairAtEveryPrime)
 open Classical
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {M : L0.ModAtEveryPrime X} (z : PtAtEveryPrime M)
@@ -234,7 +242,7 @@ theorem point_beta_injective₃_atEveryPrime (hI : InAtEveryPrime p) (a b : M.B)
 theorem period_eq_of_apply_eq_add_atEveryPrime (hI : InAtEveryPrime p) (x : z.G.CC) (σ : z.G.De) (a : M.B) (h : σ.1 x = x + z.β a) : z.P x σ = a := by
   have ha : z.β a = σ.1 x - x := by rw [h]; ring
   have hs : z.β (z.P x σ) = σ.1 x - x := by
-    unfold GaussPoint₂AtEveryPrime.P GF.PP
+    unfold AbsoluteGrothendieck.L0.PtAtEveryPrime.P AbsoluteGrothendieck.L0.GaussField₂.PP
     exact Classical.epsilon_spec (p := fun a => z.β a = σ.1 x - x) ⟨a, ha⟩
   exact point_beta_injective₃_atEveryPrime z hI _ _ (hs.trans ha.symm)
 

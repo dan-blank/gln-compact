@@ -1,12 +1,18 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.BranchPointRepresentatives
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.TowerAction
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (algClosureRootOfUnity)
+open AbsoluteGrothendieck.CrossedProductTowers.GA (comap_valuation_le_iff₅ epsK_isPrimitiveRoot epsK_succ_pow
+  ga_proPGroup_atEveryPrime)
+open AbsoluteGrothendieck.CrossedProductTowers.LA (exists_procyclic_pow_eq_inf_open padicHom_natCast)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} {T : Pre0AtEveryPrime A}
 
 theorem lb_inv_atEveryPrime {d : X.F} (hd : d ∈ T.D) (z : T.KK) : T.a d⁻¹ (T.a d z) = z := by
@@ -166,6 +172,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.LA
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GA
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.LA (Reps continuous_padicHom_ext lc_ex
+  range_padicHom_eq_procyclic)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 def ConjugateCuspPowerHomAtEveryPrime (A : ArithAtEveryPrime X) (c : Fin X.n) (t : X.F) : Multiplicative ℤ_[p] →* X.F :=

@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FormDetection
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.Ramification
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.CurvePointsInTower
@@ -7,6 +8,12 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Fi
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (IsSpecializationOverAlgClosure)
+open AbsoluteGrothendieck.L0 (Ctx Qb Spec)
+open AbsoluteGrothendieck.LevelTower (G0)
+open AbsoluteGrothendieck.LevelTower.Fi (finiteCentre_res_act finiteCentre_res_aeval finiteCentre_res_const
+  finiteCentre_res_le finiteCentre_res_mul finiteCentre_res_sum finiteCentre_res_uniq isResidueAtPlace)
+open AbsoluteGrothendieck.LevelTower.Tw (tw_hom_smul)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Rm AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Tw AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Nl

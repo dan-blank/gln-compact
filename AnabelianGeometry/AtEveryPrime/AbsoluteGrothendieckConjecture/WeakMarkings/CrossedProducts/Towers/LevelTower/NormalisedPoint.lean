@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.NormalisedPoint
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.SupportNonvanishing
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Tt
@@ -8,6 +10,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Cl (cl_frm_smul)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
@@ -28,7 +32,7 @@ theorem tt_rank_atEveryPrime (hI : InAtEveryPrime p) (l : ℕ) (x : Φ.I l) : �
     fun j b => ?_, fun j k => ?_, Φ.lev t l _ (ht x)⟩
   · simp only [FamAtEveryPrime.Y, FamAtEveryPrime.et, he]
     exact cl_frm_smul _ _ _ _ _
-  · simp only [GaussPoint₂AtEveryPrime.E, he]
+  · simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.E, he]
     exact cl_frm_smul _ _ _ _ _
 
 theorem tt_Y_atEveryPrime (hI : InAtEveryPrime p) {a : Φ.J 0} {l : ℕ} {x : Φ.I l} (h : tt_g_atEveryPrime Φ a l x) :
@@ -158,10 +162,10 @@ theorem tt_inv_atEveryPrime (hI : InAtEveryPrime p) (a : Φ.J 0) (l : ℕ) (P : 
     have e1 : ∀ i, ∑ x' ∈ (Finset.univ.filter P).filter (fun x' => tt_n_atEveryPrime Φ a l x' t = tt_n_atEveryPrime Φ a l x t),
         (Φ.m l x' : Φ.C l) * Φ.et l x' t i b = 0 := fun i => by
       refine Eq.trans ?_ (congrFun (congrFun e0 i) (Φ.ι0 l b))
-      rw [GaussPoint₂AtEveryPrime.etaAt, Finset.filter_filter, Finset.sum_filter, Finset.sum_filter]
+      rw [AbsoluteGrothendieck.L0.PtAtEveryPrime.etaAt, Finset.filter_filter, Finset.sum_filter, Finset.sum_filter]
       refine Eq.trans ?_ (Finset.sum_image fun _ _ _ _ h => a3.1 h).symm
       exact Finset.sum_congr rfl fun x' _ => if_congr (a1 x x' hx).symm (by rw [← a4]; rfl) rfl
-    simp only [FamAtEveryPrime.Y, GF.frm, Finset.mul_sum]
+    simp only [FamAtEveryPrime.Y, AbsoluteGrothendieck.L0.GaussField₂.frm, Finset.mul_sum]
     rw [Finset.sum_comm]
     refine Finset.sum_eq_zero fun i _ => ?_
     simp only [mul_left_comm _ ((Φ.z l).G.io _), ← Finset.mul_sum, e1, mul_zero]
@@ -181,6 +185,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Tt (tt_konig)
 variable {p : ℕ} [Fact p.Prime]
 open AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Cl AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Vt
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)

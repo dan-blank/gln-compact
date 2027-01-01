@@ -8,6 +8,12 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenSplittingMarkedGroup.CleanQuotientHodgeTate AbsoluteGrothendieck.SenSplittingMarkedGroup.HodgeTateAction Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime GaussField₂ ModAtEveryPrime PtAtEveryPrime form toV)
+open AbsoluteGrothendieck.LevelTower (IsEvAtEveryPrime WeightZeroOneDecompositionAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Dc (axSenTate_open_subgroup_invariants
+  coeff_eq_zero_of_form_relation₂_atEveryPrime form_single_one₇ form_sum_smul₅
+  genusZero_exists_mem_ab_eq_atEveryPrime genusZero_isHom_ab_coord_atEveryPrime
+  weight_one_zero_split_and_disjoint_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem eq_sum_forms_of_mem_span_weight_one_atEveryPrime (hI : InAtEveryPrime p) (X : CtxAtEveryPrime p) (M : L0.ModAtEveryPrime X) (z : PtAtEveryPrime M) (hM : M.IsFull) (φ : M.V → ℂ_[p])
@@ -94,12 +100,12 @@ theorem eq_sum_forms_of_weight_zero_vanish_atEveryPrime (hI : InAtEveryPrime p) 
   choose g hg using hex
   refine ⟨fun i j => g i (.inl j), fun n G η hη i => ?_⟩
   have e1 : η i = G.frm (Pi.single i 1) η := by
-    simp only [GF.frm]
+    simp only [AbsoluteGrothendieck.L0.GaussField₂.frm]
     rw [Finset.sum_eq_single i (fun j _ hj => by simp [Pi.single_eq_of_ne hj]) (by simp)]
     simp
   have e2 : ∀ {ι : Type} [Fintype ι] (la : ι → ℂ_[p]) (w : ι → Fin M.h → ℂ_[p]),
       G.frm (∑ s, la s • w s) η = ∑ s, G.io (la s) * G.frm (w s) η := fun la w => by
-    simp only [GF.frm, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
+    simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, map_sum, map_mul, Finset.sum_mul, Finset.mul_sum]
     rw [Finset.sum_comm]
     exact Finset.sum_congr rfl fun j _ => Finset.sum_congr rfl fun i _ => by ring
   rw [e1, ← hg i, e2, Fintype.sum_sum_type]

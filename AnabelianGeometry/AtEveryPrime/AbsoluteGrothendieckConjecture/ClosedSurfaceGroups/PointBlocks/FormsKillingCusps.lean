@@ -7,6 +7,7 @@ open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.Padi
   AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.W71.Sn AbsoluteGrothendieck.W71.Ch AbsoluteGrothendieck.W71.Js Filter Topology PowerSeries Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Hol beta chi es onZ)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X}
 
 def liftToMarkedAtEveryPrime (X : CtxAtEveryPrime p) (y : X.F) : X.P.F := Function.surjInv X.pr_surjective₅ y

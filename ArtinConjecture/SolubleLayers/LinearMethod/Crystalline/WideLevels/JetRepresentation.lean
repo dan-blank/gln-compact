@@ -10,7 +10,7 @@ import ArtinConjecture.SolubleLayers.PadicPeriods.Hodge
 import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
 import ArtinConjecture.SolubleLayers.LinearMethod.WeightLemmas
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
-import ArtinConjecture.SolubleLayers.BoundaryPoints.Torus
+import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Defs
 import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
 import ArtinConjecture.SolubleLayers.PadicPeriods.SenTheorem
 import ArtinConjecture.SolubleLayers.Algebra.Determinants.NewtonIdentities

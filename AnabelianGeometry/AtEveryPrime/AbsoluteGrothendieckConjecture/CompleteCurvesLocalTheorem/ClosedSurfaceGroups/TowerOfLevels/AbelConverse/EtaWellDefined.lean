@@ -6,6 +6,8 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisati
 open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lv (form_add_padicInt)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X}
 
@@ -57,6 +59,8 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisati
 open AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
 
 noncomputable section
+open AbsoluteGrothendieck.PointsSpecialisationsForms.Lv (fieldRange_eq_closure_fixSet_theta
+  genOver_self_zero_X)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X}
 

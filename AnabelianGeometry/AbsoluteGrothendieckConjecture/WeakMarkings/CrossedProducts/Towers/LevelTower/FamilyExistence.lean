@@ -1,10 +1,18 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
+
+open AbsoluteGrothendieck.L0 (Ctx)
+open AbsoluteGrothendieck.W77 (sc)
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Fm
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.L0 (Pt Step)
+open AbsoluteGrothendieck.LevelTower.Fm (isFineLevelStep pt_scale_zero_exponent
+  step_property_transfer_of_forms)
+open AbsoluteGrothendieck.W77 (scS)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X}
@@ -32,7 +40,7 @@ theorem exists_scaled_step_family_condition (hI : In p) (t : ℕ) {M M' : L0.Mod
   refine ⟨_, h3, fun j hj => (h2 j hj).symm ▸ hN, fun j j' a b => (h2 j a).trans (h2 j' b).symm, ?_⟩
   refine step_property_transfer_of_forms (isFineLevelStep t) _ ((scS s e _ h1).scale N) (sc z' (Function.extend s.ι e fun _ => N)).c
     (funext fun j => ?_) _ _ (scS s e _ h3).hc hQ
-  simp only [GaussPoint₂.scale, sc]
+  simp only [AbsoluteGrothendieck.L0.Pt.scale, sc]
   by_cases hj : j ∈ Set.range s.ι
   · rw [if_pos (show j ∈ Set.range (scS s e _ h1).ι from hj)]
     obtain ⟨i, rfl⟩ := hj
@@ -55,6 +63,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Fm
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Fm (exists_eventually_eq_of_eventually_lt exists_rep_clu_add_beta_residue)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X}

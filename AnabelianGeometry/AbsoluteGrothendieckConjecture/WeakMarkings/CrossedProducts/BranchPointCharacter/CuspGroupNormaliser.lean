@@ -7,6 +7,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.BranchPointCharacter
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.CrossedProductTowers.GM Topology
 open AbsoluteGrothendieck.WeakMarkings.U.W77.Tw (semidirectConjHom inl_semidirectConjHom₅ continuous_semidirectConjHom₆)
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 def padicIntMulRightHom (a : ℤ_[p]) : Multiplicative ℤ_[p] →* Multiplicative ℤ_[p] :=

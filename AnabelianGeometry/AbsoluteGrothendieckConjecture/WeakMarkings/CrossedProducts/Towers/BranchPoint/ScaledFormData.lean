@@ -1,10 +1,15 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Cm
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Mod Pt Qb form)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (grp_of_le_of_isOpen)
+open AbsoluteGrothendieck.W82 (lin on)
+open AbsoluteGrothendieck.W82.Cm (cm_beta_inj)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X} {M M' : Mod X}
@@ -16,14 +21,14 @@ theorem cm_eta_lin (h : In p) (z : Pt M) (a : Fin (M.d + 1) → ℂ_[p]) : z.eta
     exact subset_closure (Subfield.subset_closure hc)
   have hFF : lin z a ∈ z.G.FF := sum_mem fun j _ =>
     mul_mem (hsub _ (Or.inr ⟨j, rfl⟩)) (hsub _ (Or.inl ((z.G.memIffMemRangeEmbedding _).mpr ⟨_, rfl⟩)))
-  have hb0 : z.β 0 = 0 := by simp [GaussPoint₂.β, form]
+  have hb0 : z.β 0 = 0 := by simp [AbsoluteGrothendieck.L0.Pt.β, form]
   have hP : z.P (lin z a) = fun _ => 0 := funext fun σ => by
     have h1 := Classical.epsilon_spec (p := fun b => z.β b = σ.1 (lin z a) - lin z a)
       ⟨0, by rw [σ.2.2 _ hFF, sub_self, hb0]⟩
     exact cm_beta_inj h.h.cl z (h1.trans (by rw [σ.2.2 _ hFF, sub_self]))
   have hev : ∀ Q : z.G.De → Prop, (∀ σ, Q σ) → z.G.HoldsOnOpenGaussSubgroup Q := fun Q hQ => ⟨∅, fun s hs => by simp at hs, fun σ _ => hQ σ⟩
   have h0 : z.G.IsEtaFormOf (fun _ => (0 : M.B)) 0 := ⟨0, hev _ fun σ => by simp⟩
-  rw [GaussPoint₂.eta, hP]
+  rw [AbsoluteGrothendieck.L0.Pt.eta, hP]
   exact (h.h.hy _ _ z.G).1 _ _ _ (Classical.epsilon_spec ⟨_, h0⟩) h0
 
 theorem cm_eta_of_E (h : In p) (z : Pt M) (hf : M.IsFull) {x x' : z.G.CC} (hx : z.Cl x) (hx' : z.Cl x')

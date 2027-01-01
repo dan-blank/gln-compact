@@ -1,13 +1,14 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.UniversalNorms.TransferCocycle
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.UniversalNorms
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx)
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights
   AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.TransportRankOne.Cof AbsoluteGrothendieck.SenSplittingMarkedGroup.OpenGroupFoxCalculus
   Filter Topology MvPowerSeries
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem crossedHom_eq_zero_of_mem_cuspSpan {X : Ctx p} (M : Mod X) {n : ℕ} (ξ : Fin M.h → ℂ_[p]) (hξ : ∀ i, ξ i ^ p ^ n = 1)
+theorem crossedHom_eq_zero_of_mem_cuspSpan {X : Ctx p} (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) {n : ℕ} (ξ : Fin M.h → ℂ_[p]) (hξ : ∀ i, ξ i ^ p ^ n = 1)
     (c : X.F → ℂ_[p]) (hc : Continuous fun v : M.V => c v)
     (hx : ∀ v ∈ M.V, ∀ w ∈ M.V, c (v * w) = c v + AbsoluteGrothendieck.DeterminantFactorization.ev p ξ (th p (M.ab v)) * c w)
     (y : X.P.F) (hy : y ∈ M.up.V) (hD : M.D y ∈ M.C) : c (X.pr y) = 0 := by
@@ -80,7 +81,7 @@ theorem crossedHom_eq_zero_of_mem_cuspSpan {X : Ctx p} (M : Mod X) {n : ℕ} (ξ
     rw [Finset.mul_sum]
     exact Finset.sum_congr rfl fun r _ => by rw [Pi.smul_apply, smul_eq_mul, map_mul, mul_assoc]
 
-theorem hom_eq_zero_of_mem_cuspSpan {X : Ctx p} (M : Mod X) (y0 : X.P.F) (hy0 : y0 ∈ M.up.V) (hD : M.D y0 ∈ M.C)
+theorem hom_eq_zero_of_mem_cuspSpan {X : Ctx p} (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) (y0 : X.P.F) (hy0 : y0 ∈ M.up.V) (hD : M.D y0 ∈ M.C)
     (y : X.F) (e0 : X.pr y0 = y) (hab : M.ab y = 0)
     (k : ℕ) (l : X.F → ℤ_[p]) (hl : IsHom p (abModPowKernel M k) l) : l y = 0 := by
   classical

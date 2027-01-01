@@ -5,6 +5,7 @@ namespace AbsoluteGrothendieck.CrossedProductExtension.BranchPointSection
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FunctionFieldAdelesRiemannRoch AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) (O : Place (Qb p) T.KK)
 
 theorem congruentToConstant_unique₃_atEveryPrime {x : T.KK} {c d : Qb p} (hc : congruentToConstant O.1 x c) (hd : congruentToConstant O.1 x d) : c = d := by

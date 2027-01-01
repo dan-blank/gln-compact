@@ -2,6 +2,9 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Classes.ClassStabiliser
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Classes.LatticeConjugation
 
+open AbsoluteGrothendieck.L0 (chi form)
+open AbsoluteGrothendieck.W80.Ps (galois_one_smul_complexPadic ps_Th ps_chi_one)
+
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.Ps
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -11,17 +14,18 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 section
+open AbsoluteGrothendieck.W72 (Eta.et_form_add)
 variable {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z : PtAtEveryPrime M)
 
 def ps_f_atEveryPrime (w : X.F) : Fin (M.d + 1) → ℂ_[p] := fun j => form (z.c j) (M.ab w)
 
 theorem ps_f_mul_atEveryPrime {v w : X.F} (hv : v ∈ M.V) (hw : w ∈ M.V) : ps_f_atEveryPrime z (v * w) = ps_f_atEveryPrime z v + ps_f_atEveryPrime z w := by
   funext j
-  simp only [ps_f_atEveryPrime, TowerLatticeConjugation.isHom_apply_mul (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂_atEveryPrime M).1 hv hw, Eta.et_form_add, Pi.add_apply]
+  simp only [ps_f_atEveryPrime, AbsoluteGrothendieck.W72.Sex.isHom_apply_mul (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂_atEveryPrime M).1 hv hw, Eta.et_form_add, Pi.add_apply]
 
 theorem ps_f_conj_atEveryPrime {v w : X.F} (hv : v ∈ M.V) (hw : w ∈ M.V) : ps_f_atEveryPrime z (v * w * v⁻¹) = ps_f_atEveryPrime z w := by
   funext j
-  simp only [ps_f_atEveryPrime, TowerLatticeConjugation.isHom_apply_conj₂ (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂_atEveryPrime M).1 hv hw]
+  simp only [ps_f_atEveryPrime, AbsoluteGrothendieck.W72.Sex.isHom_apply_conj₂ (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂_atEveryPrime M).1 hv hw]
 
 theorem ps_beta_atEveryPrime (w : X.F) : z.β (M.ab w) = ps_Th z.G (ps_f_atEveryPrime z w) := rfl
 
@@ -62,6 +66,8 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72
 
 noncomputable section
+open AbsoluteGrothendieck.W80.Ps (galois_inv_smul_smul_complexPadic galois_smul_add_complexPadic
+  galois_smul_mul_complexPadic galois_smul_sub_complexPadic galois_smul_sum_complexPadic ps_chi_ne)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X}
 
@@ -243,6 +249,8 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.W80.Ps (ps_Th_add ps_Th_map ps_Th_one ps_fix)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X}
 

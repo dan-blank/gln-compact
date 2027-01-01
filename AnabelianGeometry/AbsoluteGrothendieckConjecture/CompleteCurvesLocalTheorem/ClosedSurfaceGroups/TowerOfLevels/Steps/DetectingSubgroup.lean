@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.TowerClasses.FormRelations
 
@@ -7,24 +8,29 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Dc
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Pt)
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Arith)
+open AbsoluteGrothendieck.L0 (form)
+open AbsoluteGrothendieck.LevelTower.Dc (padicAbsGalois_inv_smul_smul padicAbsGalois_smul_inv_smul
+  padicAbsGalois_smul_mul₂ padicAbsGalois_smul_sum padicAbsGalois_smul_zero₂)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X.toBase}
 
-theorem ab_mul_of_mem₄ (M : L0.Mod X) {v w : X.F} (hv : v ∈ M.V) (hw : w ∈ M.V) : M.ab (v * w) = M.ab v + M.ab w :=
+theorem ab_mul_of_mem₄ (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) {v w : X.F} (hv : v ∈ M.V) (hw : w ∈ M.V) : M.ab (v * w) = M.ab v + M.ab w :=
   funext fun i => (Dc.isHom_ab_coord₇ M i).2 v hv w hw
 
-theorem ab_one_eq_zero₄ (M : L0.Mod X) : M.ab 1 = 0 := by
+theorem ab_one_eq_zero₄ (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) : M.ab 1 = 0 := by
   have := ab_mul_of_mem₄ M (one_mem _) (one_mem _)
   rw [mul_one] at this
   exact left_eq_add.1 this
 
-theorem ab_conj_of_mem₂ (M : L0.Mod X) {v w : X.F} (hv : v ∈ M.V) (hw : w ∈ M.V) : M.ab (v * w * v⁻¹) = M.ab w := by
+theorem ab_conj_of_mem₂ (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) {v w : X.F} (hv : v ∈ M.V) (hw : w ∈ M.V) : M.ab (v * w * v⁻¹) = M.ab w := by
   have h1 := ab_mul_of_mem₄ M hv (inv_mem hv)
   rw [mul_inv_cancel, ab_one_eq_zero₄] at h1
   rw [ab_mul_of_mem₄ M (mul_mem hv hw) (inv_mem hv), ab_mul_of_mem₄ M hv hw, add_right_comm (M.ab v), ← h1, zero_add]
 
-theorem coeff_eq_of_sum_smul_form_eq₂ {M : L0.Mod X} (z : Pt M) (σ : padicAbsGaloisGroup p) (r r' : Fin (M.d + 1) → ℂ_[p])
+theorem coeff_eq_of_sum_smul_form_eq₂ {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} (z : Pt M) (σ : padicAbsGaloisGroup p) (r r' : Fin (M.d + 1) → ℂ_[p])
     (h : ∀ v ∈ M.V, ∑ j, r j * σ • form (z.c j) (M.ab v) = ∑ j, r' j * σ • form (z.c j) (M.ab v)) : r = r' := by
   have := Dc.eq_zero_of_sum_mul_form_ab_eq_zero z (fun j => σ⁻¹ • (r j - r' j)) fun v hv => by
     have h1 := congrArg (σ⁻¹ • ·) (sub_eq_zero.2 (h v hv))

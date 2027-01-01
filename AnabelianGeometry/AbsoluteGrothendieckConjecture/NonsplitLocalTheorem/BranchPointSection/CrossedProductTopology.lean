@@ -3,6 +3,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitLocalTheorem.Bra
 namespace AbsoluteGrothendieck.CrossedProductExtension.BranchPointSection
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X}
 
 theorem continuous_crossedProduct_of_left_right {Y : Type} [TopologicalSpace Y] {f : Y → GroupCrossedProduct A} (h1 : Continuous fun y => (f y).left)

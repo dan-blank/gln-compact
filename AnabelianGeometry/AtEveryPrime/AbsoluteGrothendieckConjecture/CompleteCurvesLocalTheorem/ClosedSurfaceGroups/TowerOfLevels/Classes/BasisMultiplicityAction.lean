@@ -7,6 +7,7 @@ open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck
   AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup Filter Topology PowerSeries Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (chi)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X}
 
 theorem two_le_prime_of_context_atEveryPrime (X : CtxAtEveryPrime p) : 2 ≤ p := by

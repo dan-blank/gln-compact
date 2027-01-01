@@ -1,4 +1,16 @@
-import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Limits
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Hypotheses
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.EulerFactors
+import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.PadicPeriods.Continuity
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
+import ArtinConjecture.SolubleLayers.PadicPeriods.SenTheorem
+import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Twisting
+import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.AutomaticContinuity
+import ArtinConjecture.SolubleLayers.Algebra.Determinants.Amitsur
+import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.BanachRingSums
 noncomputable section
 namespace ArtinSoluble.D
 open Lines Matrix Filter

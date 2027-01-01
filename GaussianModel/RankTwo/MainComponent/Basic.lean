@@ -2,7 +2,8 @@ import GaussianModel.RankTwo.Foundations.ValuedFields.Defs
 import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Basic
 import GaussianModel.RankTwo.Foundations.SampledSystems.Defs
 import GaussianModel.RankTwo.Foundations.ValuedFields.Commensurability
-import GaussianModel.RankTwo.Foundations.SampledSystems.Values
+import GaussianModel.RankTwo.Foundations.SampledSystems.Hull
+import GaussianModel.MaassForms.Variety.Hull.Product
 import GaussianModel.RankTwo.Foundations.Weights.Cells
 import GaussianModel.MaassForms.Adelic.Matrix
 import GaussianModel.RankTwo.Lattices.RayClasses

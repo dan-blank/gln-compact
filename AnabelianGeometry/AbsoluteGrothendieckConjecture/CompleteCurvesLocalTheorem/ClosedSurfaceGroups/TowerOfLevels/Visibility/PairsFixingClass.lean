@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Classes.PairRange
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Classes.StepClusters
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Visibility.PairsTwistedInvariants
@@ -8,8 +9,11 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.Ps
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (ClassesOfPoint Ctx Pt TransportPreservesMultiplicity)
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.W80.Ps (ps_chi_one)
 variable {p : ℕ} [Fact p.Prime]
-variable {X : Ctx p} {M M' : Mod X} {z : Pt M} {z' : Pt M'} (s : Step z z')
+variable {X : Ctx p} {M M' : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} {z : Pt M} {z' : Pt M'} (s : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Step z z')
 
 include s in
 theorem ps_le {v : X.F} (hv : v ∈ M'.V) : v ∈ M.V := ((s.hV v).mp hv).1
@@ -20,7 +24,7 @@ theorem ps_row (D : ps_D z' M.V) {v : X.F} (hv : v ∈ M.V) (j : Fin (M.d + 1)) 
   obtain ⟨h1, h2⟩ := ps_D_N D hv w hw
   rw [← h2, Matrix.one_mulVec]
   simp only [ps_f, s.hc]
-  rw [← s.hπ _ h1, ← s.hπ _ hw, TowerLatticeConjugation.isHom_apply_conj₂ (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂ M).1 hv (ps_le s hw)]
+  rw [← s.hπ _ h1, ← s.hπ _ hw, AbsoluteGrothendieck.W72.Sex.isHom_apply_conj₂ (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂ M).1 hv (ps_le s hw)]
 
 theorem ps_eta (hT : TransportPreservesMultiplicity p) (D : ps_D z' M.V) (g : ps_G D) (x : z'.G.CC) (hx : z'.Cl x) (i : Fin M'.h)
     (j : Fin (M.d + 1)) : z'.eta (ps_mp D g x) i (s.ι j) =

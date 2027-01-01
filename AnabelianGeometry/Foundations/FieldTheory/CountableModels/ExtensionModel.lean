@@ -1,6 +1,9 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FieldTheory.ConstantExtension.Models
-import AnabelianGeometry.Foundations.FundamentalGroups.LimitLayers.GeneralDefs
+import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
+import AnabelianGeometry.Foundations.FundamentalGroups.Descent.FiniteData
+import AnabelianGeometry.Foundations.Assembly.FiniteClasses.AbstractFrame
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
 import AnabelianGeometry.Foundations.Curves.FunctionDegree.DivisorDegree
 import AnabelianGeometry.Foundations.Curves.FunctionDegree.PoleDivisorDegree

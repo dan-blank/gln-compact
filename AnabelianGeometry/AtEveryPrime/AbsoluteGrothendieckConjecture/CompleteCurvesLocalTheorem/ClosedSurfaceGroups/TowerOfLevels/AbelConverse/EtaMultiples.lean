@@ -13,7 +13,7 @@ theorem lr_frm_etaAt_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X
     (j k : Fin (M.d + 1)) : open Classical in
     z.G.frm (z.c j) (fun i => z.etaAt XX y i k) =
       ∑ x ∈ XX.filter (fun x => z.BlockHasPointAt x y), (z.m x : z.G.CC) * z.E x j k := by
-  simp only [GF.frm, PtAtEveryPrime.etaAt, PtAtEveryPrime.E, Finset.mul_sum]
+  simp only [AbsoluteGrothendieck.L0.GaussField₂.frm, PtAtEveryPrime.etaAt, PtAtEveryPrime.E, Finset.mul_sum]
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 

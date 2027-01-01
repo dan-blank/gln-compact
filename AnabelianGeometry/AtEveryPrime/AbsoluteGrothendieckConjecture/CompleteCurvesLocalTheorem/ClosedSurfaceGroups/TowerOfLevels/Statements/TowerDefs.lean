@@ -7,6 +7,8 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (chi form)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
 variable {p : ℕ} [Fact p.Prime]
 export _root_.AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W77 (scAtEveryPrime scSAtEveryPrime cHAtEveryPrime cjAtEveryPrime glAtEveryPrime)
 

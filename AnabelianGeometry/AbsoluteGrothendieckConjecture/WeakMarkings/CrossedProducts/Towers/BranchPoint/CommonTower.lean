@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.ScaledFormData
@@ -6,6 +7,8 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.CommonTower
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 noncomputable section
+open AbsoluteGrothendieck.L0 (Ctx Mod Pt Step form)
+open AbsoluteGrothendieck.W82 (Cm.cm_E_lim Cm.cm_child Cm.cm_fine Cm.cm_le Cm.cm_par Cm.ept_eq_neg_E Ept on)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X} {M M' : Mod X}
@@ -75,12 +78,12 @@ theorem classHasFormOfTowerZero_of_enlargement (h : In p) (hc : VisibleClassFrom
     obtain ⟨⟨r, y, -, a3⟩, -⟩ := h.h.r1 X M' (s.pt N) hf' b x' a1
     have a4 : (s.pt N).HasBlockPointAt x' fun j => (s.pt N).G.frm ((s.pt N).c j) y :=
       ⟨b x' a1, fun k => ⟨r * (s.pt N).G.frm ((s.pt N).c k) y, fun j => by
-        simp only [GaussPoint₂.E, a3, GF.frm, Finset.mul_sum]
+        simp only [AbsoluteGrothendieck.L0.Pt.E, a3, AbsoluteGrothendieck.L0.GaussField₂.frm, Finset.mul_sum]
         exact Finset.sum_congr rfl fun i _ => by simp only [← Finset.mul_sum]; ring⟩⟩
     obtain ⟨x2, b1, b2, T, b3, b4, io, q, b5, b6⟩ := hch M' (s.pt N) ((Cm.cm_le s).trans hle) hf' b
       (algebraic_point_scale z' _ N ha') _ (c.2 _ x' a1 a4)
     obtain ⟨κ, b7, -⟩ := a.2.2.2.1 x2 b1
-    have b8 : (s.scale N).Par x2 κ := ⟨κ, b7, 0, by simp [GaussPoint₂.β, form]⟩
+    have b8 : (s.scale N).Par x2 κ := ⟨κ, b7, 0, by simp [AbsoluteGrothendieck.L0.Pt.β, form]⟩
     obtain ⟨T', φ, c1, c2, c3⟩ := hen X A T M'.V hns M'.ex.1 b3 b4
     exact ⟨x2, ⟨b1, κ, b8, c.1 _ x2 x' κ x b1 a1 b2 a4 b8 (Cm.cm_par _ a2)⟩, b1, b x2 b1, T', c1, c2, _, q,
       c3 _ _ io q b5, Cm.ept_eq_neg_E (s.pt N) b6⟩
@@ -102,7 +105,7 @@ theorem classHasFormOfTowerZero_of_enlargement (h : In p) (hc : VisibleClassFrom
     have := hd _ _ ((h.span X A M' z' ha').1 (s.ι j0)) (hg _) (s.ι l0)
     rw [e, map_zero, zero_mul] at this
     refine this.symm.trans ?_
-    exact congrArg (z'.G.frm · _) (show z'.c (s.ι j0) = (s.pt N).c (s.ι j0) by simp [GaussPoint₂.scale])))
+    exact congrArg (z'.G.frm · _) (show z'.c (s.ι j0) = (s.pt N).c (s.ι j0) by simp [AbsoluteGrothendieck.L0.Pt.scale])))
   rcases hr X A T M M' z z' s g _ io q ha ha' hg ⟨j0, hg0⟩ hU (by
     filter_upwards [hq, hy] with N a b
     refine ⟨a.1, fun k => ?_⟩

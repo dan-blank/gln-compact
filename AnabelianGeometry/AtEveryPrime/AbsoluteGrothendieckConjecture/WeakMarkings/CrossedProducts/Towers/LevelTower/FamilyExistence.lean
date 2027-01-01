@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.FamilyExistence
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Fm
@@ -8,6 +10,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (PtAtEveryPrime StepAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower.Fm (isFineLevelStepAtEveryPrime pt_scale_zero_exponent_atEveryPrime
+  step_property_transfer_of_forms_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -34,7 +39,7 @@ theorem exists_scaled_step_family_condition_atEveryPrime (hI : InAtEveryPrime p)
   refine ⟨_, h3, fun j hj => (h2 j hj).symm ▸ hN, fun j j' a b => (h2 j a).trans (h2 j' b).symm, ?_⟩
   refine step_property_transfer_of_forms_atEveryPrime (isFineLevelStepAtEveryPrime t) _ ((scSAtEveryPrime s e _ h1).scale N) (scAtEveryPrime z' (Function.extend s.ι e fun _ => N)).c
     (funext fun j => ?_) _ _ (scSAtEveryPrime s e _ h3).hc hQ
-  simp only [GaussPoint₂AtEveryPrime.scale, scAtEveryPrime]
+  simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.scale, scAtEveryPrime]
   by_cases hj : j ∈ Set.range s.ι
   · rw [if_pos (show j ∈ Set.range (scSAtEveryPrime s e _ h1).ι from hj)]
     obtain ⟨i, rfl⟩ := hj
@@ -61,6 +66,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Fm (exists_eventually_eq_of_eventually_lt
+  exists_rep_clu_add_beta_residue_atEveryPrime)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 

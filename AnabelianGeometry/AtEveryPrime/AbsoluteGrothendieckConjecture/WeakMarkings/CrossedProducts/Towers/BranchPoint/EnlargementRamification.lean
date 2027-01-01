@@ -1,6 +1,9 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.BranchPoint.EnlargementRamification
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.ActionCompatibility
 
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (eq_one_of_pow_eq_one_surface_atEveryPrime)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.En
@@ -177,6 +180,8 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_pow_mem)
+open AbsoluteGrothendieck.W82.En (isClosed_subgroup_of_isClosed_inter_open)
 variable (H : enlargementHypothesesAtEveryPrime X A) (T : PreAtEveryPrime A) (hT : T.Tower)
 include H hT
 
@@ -260,6 +265,7 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_coord e3_fixed_tr ratFunc_ringHom_ext_const_X)
 variable (H : enlargementHypothesesAtEveryPrime X A) (T : PreAtEveryPrime A) (hT : T.Tower)
 include H hT
 
@@ -377,6 +383,7 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 section
+open AbsoluteGrothendieck.CrossedProductTowers.E3 (e3_cyc_conj_atEveryPrime)
 variable (H : enlargementHypothesesAtEveryPrime X A) (T : PreAtEveryPrime A) (hT : T.Tower) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F))
   (hMx : MxAtEveryPrime T.toPre0AtEveryPrime V)
 include H hT hV hMx

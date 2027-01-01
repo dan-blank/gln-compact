@@ -1,20 +1,25 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Persistence.WeightZeroForms
+
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx)
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Ee
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower Filter Topology Matrix
 noncomputable section
+open AbsoluteGrothendieck.L0 (form)
+open AbsoluteGrothendieck.LevelTower.Dc (form_single_one₇)
 variable {p : ℕ} [Fact p.Prime]
 
 open AbsoluteGrothendieck.DeterminantFactorization AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Dc
 variable {X : Ctx p}
 
-theorem abelianHom_ab_coord_of_isFull (M : L0.Mod X) (hM : M.IsFull) (i : Fin M.h) : AbH p X.ρ M.V fun v => M.ab v i :=
+theorem abelianHom_ab_coord_of_isFull (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) (hM : M.IsFull) (i : Fin M.h) : AbH p X.ρ M.V fun v => M.ab v i :=
   ⟨isHom_ab_coord₇ M i, fun v hv => congrFun ((hM v).2 hv) i⟩
 
-theorem exists_eq_sum_ab_mul_of_isFull (M : L0.Mod X) (hM : M.IsFull) {l : X.F → ℤ_[p]} (hl : AbH p X.ρ M.V l) :
+theorem exists_eq_sum_ab_mul_of_isFull (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) (hM : M.IsFull) {l : X.F → ℤ_[p]} (hl : AbH p X.ρ M.V l) :
     ∃ a : Fin M.h → ℤ_[p], ∀ v ∈ M.V, l v = ∑ i, M.ab v i * a i := by
   classical
   obtain ⟨c, hc⟩ := HodgeTateAction.ht_factor (exists_pair_foxDerivationMatrix₂ M).1 (isHom_ab_coord₇ M) (exists_mem_ab_eq₃ M) (Xx.zc_comp_mem_homSpace hl.1) fun v hv => by

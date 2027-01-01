@@ -8,6 +8,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 open AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime GaussField₂ ModAtEveryPrime Qb)
 variable {p : ℕ} [Fact p.Prime] {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 theorem exists_derivation_ne_zero_of_nonconstant_atEveryPrime (h : InAtEveryPrime p) (T : PreAtEveryPrime A) {V : Subgroup X.F} (hV : IsOpen (V : Set X.F)) :
@@ -77,6 +78,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 open AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.S8
 
 noncomputable section
+open AbsoluteGrothendieck.W82 (Ff.gaussField_theta_ne_zero)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem ultrafilterTowerDatumConstant_of_in_atEveryPrime (h : InAtEveryPrime p) : UltrafilterTowerDatumConstantAtEveryPrime p := by

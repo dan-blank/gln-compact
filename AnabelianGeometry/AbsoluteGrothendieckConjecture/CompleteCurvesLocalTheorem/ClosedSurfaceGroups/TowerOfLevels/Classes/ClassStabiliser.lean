@@ -1,5 +1,8 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.PairOfClosedGroup
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Statements.Tower
+
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Pt)
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72.Eta
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -8,11 +11,14 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 section
+open AbsoluteGrothendieck.L0 (GaussField₂)
 variable {g : ℕ} (G : GaussField₂ p g)
 end
 
 section
-variable {X : Ctx p} {M : Mod X} (z : Pt M)
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.W72.Eta (et_form_add et_form_sub et_θ_mem gaussField_constant_mem_subfield)
+variable {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} (z : Pt M)
 theorem et_add (a b : M.B) : z.β (a + b) = z.β a + z.β b := by
   simp [Pt.β, et_form_add, mul_add, Finset.sum_add_distrib]
 theorem et_sub (a b : M.B) : z.β (a - b) = z.β a - z.β b := by
@@ -65,9 +71,12 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72.Eta
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (ClassesOfPoint Step)
+open AbsoluteGrothendieck.L0 (form)
+open AbsoluteGrothendieck.W72.Eta (et_fix et_form_le et_θ_norm)
 variable {p : ℕ} [Fact p.Prime]
 
-variable {X : Ctx p} {M M' : Mod X} {z : Pt M} {z' : Pt M'}
+variable {X : Ctx p} {M M' : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} {z : Pt M} {z' : Pt M'}
 
 theorem et_diff (s : Step z z') {μ : ℝ} (hμ : 0 ≤ μ) (hc : ∀ l, l ∉ Set.range s.ι → ∀ i, ‖z'.c l i‖ ≤ μ)
     (a : M'.B) : ‖z'.β a - s.φ (z.β (s.π a))‖ ≤ μ := by

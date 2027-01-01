@@ -2,12 +2,19 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProd
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.NormalisedPoint
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.LevelTower.LimitFormExistence
 
+open AbsoluteGrothendieck.CrossedProductTowers (BigradedPolynomial Supp)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime polynomialInSecondVariables)
+open AbsoluteGrothendieck.LevelTower (G0AtEveryPrime WeightZeroOneDecompositionAtEveryPrime)
+open AbsoluteGrothendieck.W77 (NonprincipalUltrafilter)
+
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.LevelTower.Yy
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.WeakMarkings.U.L0
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Spec)
+open AbsoluteGrothendieck.LevelTower.Yy (chAt_map_semilinear)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -61,6 +68,9 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (PtAtEveryPrime)
+open AbsoluteGrothendieck.LevelTower (Cl.cl_frm_smul)
+open AbsoluteGrothendieck.LevelTower.Yy (vis_const_mul₂_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -78,12 +88,12 @@ theorem exists_class_of_vis_atEveryPrime (hI : InAtEveryPrime p) {M : L0.ModAtEv
   have e1 := (((hI.cl X _ z).2.2.2.2.2.2.1 _).2.2.2.1 _ he).2
   have e2 : z.E x = z.E x' := by
     funext j k
-    simp only [GaussPoint₂AtEveryPrime.E, e1]
+    simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.E, e1]
   refine ⟨x, hx, ?_, by rw [e2]; exact hat.2⟩
   rw [e2]
   obtain ⟨r, y, hr, hy⟩ := (hI.r1 X M z hM hz x' (hX'.1 x' hx')).1
   have hE : ∀ j k, z.E x' j k = r * z.G.frm (z.c j) y * z.G.frm (z.c k) y := fun j k => by
-    simp only [GaussPoint₂AtEveryPrime.E, hy]
+    simp only [AbsoluteGrothendieck.L0.PtAtEveryPrime.E, hy]
     exact Cl.cl_frm_smul _ _ _ _ _
   obtain ⟨k, hk⟩ : ∃ k, z.G.frm (z.c k) y ≠ 0 := by
     by_contra hc
@@ -159,6 +169,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Yy (supp_const_mul₂)
 variable {p : ℕ} [Fact p.Prime]
 variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
@@ -227,6 +238,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (HasAlgebraicCoefficients SplitsOnHyperplanes)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem exists_limit_form_supp_and_limit_points_atEveryPrime (hI : InAtEveryPrime p) (hDec : WeightZeroOneDecompositionAtEveryPrime p) (hNL : LevelMatricesCocycleAtEveryPrime p) (hB0 : AncestorLimitsBaseLevelAtEveryPrime p)
@@ -266,6 +278,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.LevelTower.Yy (theta_linearIndependent_io)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem limitPointProperties_of_ancestorLimitsBaseLevel₅_atEveryPrime (hI : InAtEveryPrime p) (hDec : WeightZeroOneDecompositionAtEveryPrime p) (hNL : LevelMatricesCocycleAtEveryPrime p) (hB0 : AncestorLimitsBaseLevelAtEveryPrime p) : LimitPointPropertiesAtEveryPrime p := by

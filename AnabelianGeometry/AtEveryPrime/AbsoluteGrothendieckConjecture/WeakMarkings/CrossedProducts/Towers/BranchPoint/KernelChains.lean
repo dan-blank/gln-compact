@@ -7,6 +7,9 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Md
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (ModAtEveryPrime PtAtEveryPrime)
+open AbsoluteGrothendieck.W82 (IsKernelChainAtEveryPrime)
+open AbsoluteGrothendieck.W82.Md (isOpen_le_normal_of_kernelChain_atEveryPrime)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem chainOpenNormalCofinal_of_in_atEveryPrime (h : InAtEveryPrime p) : ChainOpenNormalCofinalAtEveryPrime p := by
@@ -36,8 +39,8 @@ theorem chainOpenNormalCofinal_of_in_atEveryPrime (h : InAtEveryPrime p) : Chain
       rw [hq0]
       show IsKernelChainAtEveryPrime V M.V
       rw [hMV]
-      exact ChnAtEveryPrime.refl
-    | succ j ih => exact ChnAtEveryPrime.step (q j).1.1 1 _ ih (q j).2.1 (hstep j)
+      exact AbsoluteGrothendieck.W82.IsKernelChainAtEveryPrime.refl
+    | succ j ih => exact AbsoluteGrothendieck.W82.IsKernelChainAtEveryPrime.step (q j).1.1 1 _ ih (q j).2.1 (hstep j)
   exact ⟨_, hchn j, hj⟩
 
 end
@@ -50,6 +53,9 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.Md
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (CP.exists_openSubgroup_forall_of_eventually_nhds_one)
+open AbsoluteGrothendieck.L0 (Qb)
+open AbsoluteGrothendieck.W82.Md (additive_on_subgroup_map_pow₂ exists_eq_conj_of_mem_cyc)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem weightOneFormsAlgebraicAtCusps_of_in_atEveryPrime (_h : InAtEveryPrime p) : WeightOneFormsAlgebraicAtCuspsAtEveryPrime p := by
@@ -81,7 +87,7 @@ theorem weightOneFormsAlgebraicAtCusps_of_in_atEveryPrime (_h : InAtEveryPrime p
         s * e (Multiplicative.ofAdd ((V.normalCore.index : ℤ_[p]) * a)) * s⁻¹ :=
       (continuous_const.mul (he.comp (continuous_ofAdd.comp (continuous_const.mul continuous_id)))).mul
         continuous_const
-    exact AbsoluteGrothendieck.WeakMarkings.U.W80.Ind.ind_lin (AddMonoidHom.mk' (fun a : ℤ_[p] =>
+    exact AbsoluteGrothendieck.W80.Ind.ind_lin (AddMonoidHom.mk' (fun a : ℤ_[p] =>
         w (s * e (Multiplicative.ofAdd ((V.normalCore.index : ℤ_[p]) * a)) * s⁻¹)) fun a a' => by
           rw [← hwa _ (hNV (hmem s a)) _ (hNV (hmem s a')), mul_add, ofAdd_add, map_mul]
           congr 1

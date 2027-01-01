@@ -4,6 +4,8 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Towe
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.L1
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem.TowerFormsPoints Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Ctx Mod Pt)
+open AbsoluteGrothendieck.L0 (Spec form linProd polynomialInSecondVariables)
 variable {p : ℕ} [Fact p.Prime]
 
 def N3 (X : Ctx p) (V : Subgroup X.F) : Prop := ∀ M : Mod X, M.V = V → M.IsFull → 3 ≤ M.h

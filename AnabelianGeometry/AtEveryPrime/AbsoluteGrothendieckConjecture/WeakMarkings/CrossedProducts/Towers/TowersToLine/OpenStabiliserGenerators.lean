@@ -6,6 +6,8 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (Qb)
+open AbsoluteGrothendieck.TowerFormsPoints.PT (pt_finOpen pt_rat)
 
 theorem pt_Gens_atEveryPrime (p : ℕ) [Fact p.Prime] (h : InAtEveryPrime p) : GeneratorsOpenStabiliserAtEveryPrime p := by
   classical
@@ -65,6 +67,9 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.PT
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
 
 noncomputable section
+open AbsoluteGrothendieck.L0 (chi)
+open AbsoluteGrothendieck.TowerFormsPoints (TwistedActionFiniteOrbitEqZeroAtEveryPrime₂)
+open AbsoluteGrothendieck.TowerFormsPoints.PT (genOver_self_zero_X₂ pt_chi_mul pt_chi_ne pt_smul_chi)
 
 theorem pt_Tw_atEveryPrime (p : ℕ) [Fact p.Prime] (h : InAtEveryPrime p) : TwistedActionFiniteOrbitEqZeroAtEveryPrime₂ p := by
   classical

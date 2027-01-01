@@ -1,11 +1,16 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.CuspGroupCentraliser
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.FormPullback
 
+open AbsoluteGrothendieck.L0 (Ctx chi)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (self_cyc)
+
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.KY (cyc_conj_iff exists_pow_mem_of_isOpen₄)
 variable {p : ℕ} [Fact p.Prime]
 
 open Multiplicative AbsoluteGrothendieck.SenDataFromTilt.Stmt in
@@ -96,6 +101,7 @@ end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints.KY (cuspElement_ne_one)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X}
@@ -112,6 +118,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.TowerFormsPoints (CU.additiveOn_apply_inv CU.additiveOn_apply_one₂
+  CU.additiveOn_apply_padicPower CU.padicPowers_proof)
 variable {p : ℕ} [Fact p.Prime]
 
 open Multiplicative AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights in
@@ -258,12 +266,16 @@ end AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 namespace AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers Filter Topology
 noncomputable section
+open AbsoluteGrothendieck.L0 (Mod Pt form)
+open AbsoluteGrothendieck.TowerFormsPoints (CU.ab_mul₃ CU.action_inv_apply_action₂ CU.cyc_le_of_isOpen_of_mem
+  CU.exists_mem_ab_eq₅ CU.foxDerivative_one₂ TwistedConjugationAction)
+open AbsoluteGrothendieck.TowerFormsPoints.KY (form_apply_add form_apply_neg galois_smul_add)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem eq_zero_of_point_forms_eq_zero (h : In p) {Y : Ctx p} {M : Mod Y} (z : Pt M) (a : M.B) (ha : ∀ j, form (z.c j) a = 0) : a = 0 := by
   obtain ⟨e, he, h4⟩ := (h.cl Y M z).2.1
   have h5 := h4 a
-  simp only [GaussPoint₂.β, ha, map_zero, mul_zero, Finset.sum_const_zero, norm_zero] at h5
+  simp only [AbsoluteGrothendieck.L0.Pt.β, ha, map_zero, mul_zero, Finset.sum_const_zero, norm_zero] at h5
   by_contra h7
   exact absurd h5 (not_le.mpr (mul_pos he (norm_pos_iff.mpr h7)))
 

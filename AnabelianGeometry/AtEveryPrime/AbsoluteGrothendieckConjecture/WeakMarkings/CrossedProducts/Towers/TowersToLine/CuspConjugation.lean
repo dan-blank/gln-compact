@@ -1,6 +1,8 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.TowersToLine.CuspConjugation
 import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime Qb)
+
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W77.Tw
@@ -134,6 +136,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
   AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.W77 Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.W77.Tw (tw_cyc_le tw_cyc_map tw_cyc_one tw_cyc_self)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem tw_Cusp_atEveryPrime (hI : InAtEveryPrime p) : CuspConditionAtEveryPrime p := by

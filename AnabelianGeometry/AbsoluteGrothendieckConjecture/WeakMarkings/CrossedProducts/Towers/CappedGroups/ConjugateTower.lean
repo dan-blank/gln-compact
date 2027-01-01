@@ -1,6 +1,10 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.BranchPointExistence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.GaussFields.GaussPointClasses
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.CoordinateChange
+
+open AbsoluteGrothendieck.CrossedProductTowers.OM (chi_inv_mul_inv_smul_chi_mul_smul)
+open AbsoluteGrothendieck.L0 (Ctx EmbeddingStatement EtaEmbeddingNaturality Qb chi)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
@@ -70,6 +74,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (continuous_hom_map_mem_procyclic mem_procyclic_trans₃
+  padicHom_mem_procyclic_apply_one)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre A) (f : CrossedProductGroup A)
 
 theorem conjSubgroup_eq_inl_conj_left (e : omE T.toPre0 f) (he : (e : CrossedProductGroup A).right = 1) :
@@ -116,6 +122,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (absGalois_smul_add absGalois_smul_chi absGalois_smul_mul
+  absGalois_smul_smul additive_conj_eq₃ chi_inv_mul_mul_conj)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} (A : Arith X)
 
 def ConjugateCharacterRel (f : CrossedProductGroup A) (V V' : Subgroup X.F) (w w' : X.F → ℂ_[p]) : Prop :=
@@ -208,6 +216,8 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.OM (form_chi_mul_smul logFormPullbackAt_single_transport
+  ratFuncCoeffAutomorphism ratFuncCoeffAutomorphism_X)
 variable {p : ℕ} [Fact p.Prime] {X : Ctx p} {A : Arith X} (T : Pre A) (f : CrossedProductGroup A)
 
 theorem conjugatePretower_coordinate₂ : ((conjugatePretower₂ T f).x : T.KK) = T.x := by
@@ -323,6 +333,9 @@ end AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.OM
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0 Topology
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers (LogFormPullbackAt)
+open AbsoluteGrothendieck.CrossedProductTowers.OM (logFormPullbackAt_semilinear_transport)
+open AbsoluteGrothendieck.L0 (GaussField₂)
 variable {p : ℕ} [Fact p.Prime]
 
 variable {X : Ctx p} {A : Arith X}

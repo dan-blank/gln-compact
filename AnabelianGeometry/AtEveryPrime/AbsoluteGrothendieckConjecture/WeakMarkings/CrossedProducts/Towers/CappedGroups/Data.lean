@@ -1,5 +1,34 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Towers.CappedGroups.Data
-import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Notation
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarkings.CrossedProducts.Basic
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ConstantClasses.PlaneDuality.MarkedSystem
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ConstantClasses.LeafRestriction.Defs
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TransportRankOne.PartStatements
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowersAndLogarithmicForms.Main
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.Defs
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.Statement
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.FormDecomposition.Main
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.TowerPoints.CocycleSubgroup
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowersToLine.Main
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.VisiblePoints.DepthZeroSteps.DividedLattices
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.VisiblePoints.Pairs.ActionOnEigenvalues
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.VisiblePoints.StepsAndIndependence
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.ArbitraryGenus
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.CuspClasses.CuspClassLemmas
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.TowerEnlargement.ConjugateCuspidalPlace
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ZerosNearCusps.IteratedUltrafilter
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ZerosNearCusps.CuspClassesAtPoints
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.LimitClassesOfZeros.ConjugateCocycles
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ModulesAndCusps.KernelChains
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ModulesAndCusps.LatticeMapFromKernels
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ModulesAndCusps.CuspSeparationLemmas
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.Multiplicities.Composition
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.Multiplicities.ClassCount
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.Multiplicities.KernelIndex
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerBranchPoint.ConjugateSectionClasses
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.GenusBound.Statement
+
+open AbsoluteGrothendieck.CrossedProductTowers.GM (padicHom_eq_of_apply_one_eq)
+open AbsoluteGrothendieck.L0 (CtxAtEveryPrime)
 
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
@@ -49,6 +78,7 @@ structure GmDatAtEveryPrime where
     A.ρ1 σ (y e) = w * (ye e (Multiplicative.ofAdd ((A.u σ : ℤ_[p]ˣ) : ℤ_[p])) : X.F) * w⁻¹
 
 namespace GmDatAtEveryPrime
+open AbsoluteGrothendieck.CrossedProductTowers.GM (marked_hypotheses_restrict_open_subgroup_atEveryPrime)
 open AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM.GmDat
 variable {p}
 variable (D : GmDatAtEveryPrime p)
@@ -160,6 +190,9 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM
 open AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.WeakMarkings.U.L0
 
 noncomputable section
+open AbsoluteGrothendieck.CrossedProductTowers.GM (absGalois_smul_finset_sum absGalois_smul_mul₂
+  relation_mem_span_invariant_relations_atEveryPrime)
+open AbsoluteGrothendieck.L0 (chi)
 variable {p : ℕ} [Fact p.Prime]
 
 theorem hodgeTate_of_surjective_equivariant_atEveryPrime {G1 : Subgroup (padicAbsGaloisGroup p)} (hG : IsOpen (G1 : Set (padicAbsGaloisGroup p))) {F : Type} [Group F]
@@ -335,6 +368,9 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 namespace GmDatAtEveryPrime
+open AbsoluteGrothendieck.CrossedProductTowers.GM (exists_padicHom_eq_of_mem_procyclic
+  padicHom_apply_mem_procyclic procyclic_le_of_isClosed₂ weights_zero_one_restrict_action)
+open AbsoluteGrothendieck.CrossedProductTowers.GM.GmDat (continuous_padicMulLeftHom padicMulLeftHom)
 open AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers.GM.GmDat
 variable (D : GmDatAtEveryPrime p)
 
