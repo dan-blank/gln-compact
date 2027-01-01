@@ -15,7 +15,6 @@ import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.AuxiliaryPlace
 import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.FiniteComponents
 import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.AuxiliaryLevel
 import Functoriality.SmallRank.HeckeAlgebras.DegreeShiftingUnramified.SubquotientExistence
-import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.FinitenessAnyLevel
 noncomputable section
 namespace MiddleDegreeVanishing
 section

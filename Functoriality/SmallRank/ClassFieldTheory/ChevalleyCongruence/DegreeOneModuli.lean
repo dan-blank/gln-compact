@@ -8,7 +8,7 @@ import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.SmallLevelSystem
 import Functoriality.SmallRank.Heights.UnitaryU22.ProductFormula
 import Functoriality.SmallRank.HomologicalAlgebra.ArithmeticGroupCohomology.LevelDescent
 import Functoriality.SmallRank.HeckeAlgebras.UnitaryU22.IwahoriSystem
-import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.FinitenessAnyLevel
+import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.FiniteComponents
 import Functoriality.SmallRank.HeckeAlgebras.DegreeShifting.CoefficientRing
 import Functoriality.SmallRank.NumberFields.CMFields.LargeDecompositionPlaces
 import Functoriality.SmallRank.PadicGroups.FintzenShin.ParahoricBruhatDecomposition
@@ -1766,11 +1766,7 @@ end
 end
 namespace ArithmeticGroupCohomology
 theorem siegelStratumEmbedding : SiegelStratumEmbedding₂ := siegelStratumEmbedding_of_embedding emb_holds locStr siegEx
-theorem runEx2_holds : RunEx2 :=
-  runEx2_top (opsEx'_of locComm (locSat locComm) locStr siegEx actMk locGlob (beta semiMap compTest resInj)) siegelStratumEmbedding
 theorem siegelMiddleDegreeResidue_of_vanishing (hV : MiddleDegreeVanishing.Van) : SiegelMiddleDegreeResidue := siegelMiddleDegreeResidue_of_vanishing_of_finite hV topBd topFin Top.topFinH
-theorem degreeShiftingUniform_of_vanishing₂ (hV : MiddleDegreeVanishing.Van) : LocalGlobalTorsion.DegreeShiftingUniform :=
-  degreeShifting_of_chebotarev_topFin (WeilDeligneTheory.chebotarev ClassFieldsTheory.chebotarev_holds₂) topFin (LocallySymmetricDeRham.pieceEx_of runEx2_holds (siegelMiddleDegreeResidue_of_vanishing hV) localHeckeRingExists_holds lrgSplit residueMap_holds) psiEx2
 end ArithmeticGroupCohomology
 namespace MiddleDegreeVanishing
 open _root_.ArithmeticGroupCohomology in

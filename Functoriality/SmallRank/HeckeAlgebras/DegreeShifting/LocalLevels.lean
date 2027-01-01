@@ -2,7 +2,6 @@ import Functoriality.SmallRank.HeckeAlgebras.DegreeShifting.Statements
 import Functoriality.SmallRank.AutomorphicForms.PGL2Cohomology.IwahoriCharacter
 import Functoriality.SmallRank.NumberFields.CMFields.CMChainDegree
 import Functoriality.SmallRank.GaloisRepresentations.ConjugateSelfDual.NonSplitPlaces
-import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.CyclotomicCharacterStatement
 section
 open NumberField
 open scoped Classical

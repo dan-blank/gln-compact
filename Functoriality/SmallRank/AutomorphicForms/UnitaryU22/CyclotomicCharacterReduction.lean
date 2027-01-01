@@ -3,7 +3,6 @@ import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.Completions
 import Functoriality.SmallRank.AutomorphicForms.DefiniteQuaternionAlgebras.HeckeCharacterExtension
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.StandardAdditiveCharacter
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.FirstInequality
-import Functoriality.SmallRank.AutomorphicForms.UnitaryU22.CyclotomicCharacterStatement
 section
 open NumberField IsDedekindDomain WithZero
 open AdelicSymplecticBasics (Pl)

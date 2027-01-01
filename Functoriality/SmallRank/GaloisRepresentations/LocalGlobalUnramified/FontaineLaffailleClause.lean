@@ -316,7 +316,7 @@ theorem ellU_galois (hcft : RayClassGaloisCharacters) (hD : D.Ok) {c : Pc D E'} 
     ∀ w ∈ UnitaryTraceFormula.ovP F l, w ≠ w₀ → w ≠ cP (E := F) w₀ → ∃ k ≤ 2, ∀ P, TameTaylorWilesSystems.Ov w P →
       ∀ g ∈ Ine P ⊓ Gal F, (c.ψ.loc w (TameTaylorWilesSystems.rc w P g) : c.T.R) * algebraMap _ c.T.R (PolarisedDeformation.integralCyclotomicChar E' g) ^ k = 1 := by
   intro w hw h0 h1
-  obtain ⟨cyc, -, hun, hk⟩ := h.ellU
+  obtain ⟨cyc, -, hun, -, hk⟩ := h.ellU
   obtain ⟨Θ, hΘ⟩ := hcft F c.T.R cyc h.fin
   obtain ⟨k, hk2, H⟩ := hk w hw h0 h1
   refine ⟨k, hk2, fun P hO g hg => ?_⟩

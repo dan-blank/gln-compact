@@ -1,4 +1,5 @@
 import Functoriality.SmallRank.AbelianVarieties.PotentialRealMultiplication.HomomorphismOrigin
+import Functoriality.SmallRank.Assembly.LiftingOverCMFields.DegreeShiftingSplit
 namespace ModularityOverCMFields
 structure Ends : Prop where
   main : Main
@@ -21,7 +22,7 @@ structure Ends : Prop where
   surfL : PotentialRMSurfaceLFunction
   blindModularityMainTheorems : EllipticModularityCMField.Main ∧ OrdinaryModularityCMField.Main ∧ CrystallineAutomorphyCMField.Main ∧ AbelianSurfaceModularityStatement.Main
 theorem endsOfVan (v : MiddleDegreeVanishing.Van) : Ends := by
-  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8⟩ := main_results_of_degreeShifting (ArithmeticGroupCohomology.degreeShiftingUniform_of_vanishing₂ v)
+  obtain ⟨a1, a2, a3, a4, a5, a6, a7, a8⟩ := main_results_of_degreeShifting (LocalGlobalTorsion.degreeShiftingUniform_of_unramified (MiddleDegreeVanishing.VH.degreeShifting_unramified_of_vanishing v))
   obtain ⟨b1, b2, b3, b4, b5, b6⟩ := fontaineMazur_of_vanishing v
   obtain ⟨c1, c2, c3, c4⟩ := freeOfVan v
   obtain ⟨d1, d2, d3⟩ := surfOfVan v

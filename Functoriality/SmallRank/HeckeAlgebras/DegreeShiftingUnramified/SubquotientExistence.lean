@@ -778,10 +778,22 @@ theorem exists_loc_eq_cyc_pow_on_units (hP : P.Ok) (hRm : ResMap) {w : Pl F} (hw
     have key := sq_of_nrm (hP.cl w hw y n hy hn) (hP.pl w hw hJ y n hy hn)
     rw [rcMap_loc, rcMap_loc, ← map_pow]
     exact congrArg _ (Units.ext (by simpa using key))
+theorem cyc_natCast_mul_pow (hP : P.Ok) (hRm : ResMap) {w : Pl F} (hw : w ∈ UnitaryTraceFormula.ovP F l) {f : ℕ}
+    (hf : Nat.card (𝓞 F ⧸ w.asIdeal) = l ^ f) {n : ℕ} (hn : ¬ l ∣ n) : (P.cyc.loc w (n : Fv w) : P.C.L) * (n : P.C.L) ^ f = 1 := by
+  have hl : Nat.Prime l := Fact.out
+  have hv : Valued.v (n : Fv w) = 1 :=
+    LocalGlobalTorsion.T.GaloisCharacterChoice.v_nat w (LocalGlobalTorsion.T.GaloisCharacterChoice.natCast_notMem_asIdeal_of_not_dvd hw hn)
+  obtain ⟨n', hn'⟩ := (hRm F w l P.m hl (hP.spl w hw).1).2.2.2.1 (n : Fv w) (le_of_eq hv)
+  obtain ⟨κ, τ, b, -, -, -, hτ⟩ := hP.frm w hw
+  have hd : commonResidueDegree F l = f := Nat.pow_right_injective hl.two_le ((hP.spl w hw).1.2.1.symm.trans hf)
+  have e := hτ (n : LocalIntegers w) n' (by simpa using hn')
+  simp only [map_natCast, Finset.prod_const, Finset.card_univ, Fintype.card_fin, hd] at e
+  rw [e]
+  exact hP.cl w hw _ n' hv hn'
 theorem piece_ok_of_resMap (hP : P.Ok) (hQ : Q.Ok) (hRm : ResMap) : Q.pc.IsUnramifiedTwistPiece P.ρb P.w₀ P.X := by
   have hdk := hP.dok
   refine ⟨hQ.fin, piece_eval_algebraMap hP, ?_, ?_, ?_, ?_, rcMap Q.φ P.cyc, fun a => ?_, fun w hw => ⟨fun y hy => ?_, ?_⟩,
-    fun w hw _ _ => exists_loc_eq_cyc_pow_on_units hP hRm hw⟩
+    fun w hw f hf n hn => ?_, fun w hw _ _ => exists_loc_eq_cyc_pow_on_units hP hRm hw⟩
   · intro w hw hc
     have hB : w ∉ P.B := hw
     rw [piece_heckeOperator_eq w ⟨hB, hc⟩]
@@ -819,6 +831,11 @@ theorem piece_ok_of_resMap (hP : P.Ok) (hQ : Q.Ok) (hRm : ResMap) : Q.pc.IsUnram
     refine e.trans ?_
     rw [(hP.cu w hw).2 (P.ϖ w) (hdk.unif w), map_natCast]
     rfl
+  · have e : (((rcMap Q.φ P.cyc).loc w (n : Fv w) : Q.A.Rˣ) : Q.A.R) = Q.φ (P.cyc.loc w (n : Fv w) : P.C.L) :=
+      congrArg Units.val (rcMap_loc Q.φ P.cyc w _)
+    have key := congrArg Q.φ (cyc_natCast_mul_pow hP hRm hw hf hn)
+    rw [map_mul, map_pow, map_natCast, map_one, ← e] at key
+    exact key
 theorem smul_eq_zero_of_piece_eval_eq_zero (hQ : Q.Ok) (f : MvPolynomial P.G₀ (PolarisedDeformation.DiamondGroupRing P.E P.q P.N)) (hf : Q.pc.ev f = 0) (x : P.H) (hx : x ∈ P.ResidualPrimaryPartUnramified) :
     (MvPolynomial.map ((groupRingToCoefficients P.E' P.q P.N P.m P.C.L).comp P.C.g) (rename P.inc f) : P.TT) • x = 0 := by
   have h1 : Q.ev (MvPolynomial.map P.C.g f) = 0 := hf

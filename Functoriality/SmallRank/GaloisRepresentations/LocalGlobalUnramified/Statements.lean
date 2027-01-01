@@ -24,6 +24,7 @@ structure Pc.IsUnramifiedTwistPiece {D : PGL2HeckeData F E} {E' : Cf l} (c : Pc 
   unr : ∀ w ∉ X, w ∉ UnitaryTraceFormula.ovP F l → c.ψ.Unr w
   ellU : ∃ cyc : RC F c.T.R, (∀ a, ∃ o : OE E', (cyc.η a : c.T.R) = algebraMap _ _ o) ∧
     (∀ w ∉ UnitaryTraceFormula.ovP F l, cyc.Unr w ∧ (cyc.loc w (D.ϖ w) : c.T.R) = qw w) ∧
+    (∀ w ∈ UnitaryTraceFormula.ovP F l, ∀ f, Nat.card (𝓞 F ⧸ w.asIdeal) = l ^ f → ∀ n : ℕ, ¬ l ∣ n → (cyc.loc w (n : Fv w) : c.T.R) * (n : c.T.R) ^ f = 1) ∧
     ∀ w ∈ UnitaryTraceFormula.ovP F l, w ≠ w₀ → w ≠ cP (E := F) w₀ → ∃ k ≤ 2, ∀ y, Valued.v y = 1 → c.ψ.loc w y = cyc.loc w y ^ k
 def DegreeShiftingUnramified₂ (ι : Ql l ≃+* ℂ) (D : PGL2HeckeData F E) (ab : Pl F → kl l) (𝔞 : Ideal D.T₀) (δ : ℕ) : Prop :=
   ∀ w₀ ∈ UnitaryTraceFormula.ovP F l, ∀ (Av : Finset (Pl F)) (E₁ : Cf l), E ≤ E₁ → FiniteDimensional ℚ_[l] E₁ →
