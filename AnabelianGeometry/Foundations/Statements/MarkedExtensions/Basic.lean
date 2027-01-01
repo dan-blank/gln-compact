@@ -98,7 +98,7 @@ namespace PadicSections
 namespace G
 namespace PuncturedLineSections
 
-open B HR AffineCurveCorrespondences MultiplicityOne₂
+open B HR MultiplicityOne₂
 
 structure MarkedExtension (K : Type) [Field K] (n : ℕ) where
   E : Type

@@ -10,7 +10,7 @@ namespace PadicSections
 namespace G
 namespace CountableModels
 
-open B FrattiniFrame LabelledGroupData UltralimitFunctionField LevelPointProjections
+open B LabelledGroupData UltralimitFunctionField
 
 structure Mod (K L A : Type) [Field K] [Field L] [Algebra K L] [Field A] [Algebra L A] where
   k1 : Type

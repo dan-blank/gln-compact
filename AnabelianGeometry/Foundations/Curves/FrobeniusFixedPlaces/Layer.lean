@@ -16,7 +16,7 @@ namespace PadicSections
 namespace G
 namespace LayerFrobenius
 
-open B FiniteLevelTraceDefs
+open B
 
 theorem exists_pow_prime_pow_eq_self₂ {k : Type} [Field k] (p : ℕ) [hp : Fact p.Prime] [CharP k p]
     (h : PadicSections.V.IsAlgebraicOverFiniteField k) (x : k) : ∃ n : ℕ, 1 ≤ n ∧ x ^ (p ^ n) = x := by

@@ -131,7 +131,6 @@ theorem exists_isRegular_ofList_eq_maximalIdeal (R : Type u) [CommRing R]
   rw [← hof]
   exact Ideal.subset_span hr
 
-open RegularLocalRingQuotientAscent in
 
 theorem isRegularLocalRing_of_flat_of_isRegularLocalRing_quotient
     (R : Type u) (S : Type v) [CommRing R] [IsRegularLocalRing R] [CommRing S] [Algebra R S]

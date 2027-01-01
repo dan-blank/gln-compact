@@ -39,7 +39,6 @@ namespace SteinbergForms.Filling.Stokes
 open GaussianFoundations hiding deg
 open Maass RankTwoForms ValuedField Filter Topology MeasureTheory MulOpposite Set
 open SteinbergRankThree (Bop AdicField)
-open SteinbergRankThree.Bop (Deep IsProj power)
 open SteinbergRankThree.Datum (ℓ)
 open scoped Pointwise NNReal MatrixGroups
 variable {m : ℕ} [m.AtLeastTwo]

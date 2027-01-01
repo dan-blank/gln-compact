@@ -11,7 +11,7 @@ open NumberField
 open scoped Classical
 open UnitaryBaseChange
 open UnitaryTraceFormula (PrincipalCongruenceSubgroup₆)
-open ArtinGalois.UnitaryFormCount ArtinGalois.DC
+open ArtinGalois.UnitaryFormCount
 
 section
 variable {E : Type} [Field E] [NumberField E] [NumberField.IsCMField E] {n : ℕ} {𝔅 : Type} [Ring 𝔅] [Algebra E 𝔅]

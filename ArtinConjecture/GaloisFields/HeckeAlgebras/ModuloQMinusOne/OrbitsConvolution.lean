@@ -4,7 +4,6 @@ open NumberField IsDedekindDomain Matrix
 open scoped Classical Pointwise
 noncomputable section
 namespace ArtinGaloisProofs.f44
-open ArtinGalois.CyclicBaseChangeInputs ArtinGalois.ParahoricJacquetModule
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 theorem isCompact_integralGL₅ : IsCompact (RamanujanSelberg.KO x.v n : Set (G x n)) := by

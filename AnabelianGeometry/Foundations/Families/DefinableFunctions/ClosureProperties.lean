@@ -53,7 +53,7 @@ namespace PadicSections
 namespace G
 namespace HR
 
-open B FrattiniFrame FamilyLimitIsomorphism UltralimitFunctionField
+open B UltralimitFunctionField
 
 def ValAt {k L : Type} [Field k] [Field L] [Algebra k L] (V : HPlace k L) (Y : L) (a : k) : Prop :=
   (Y ∈ V.1 → V.1.valuation (Y - algebraMap k L a) < 1) ∧ (Y ∉ V.1 → a = 0)

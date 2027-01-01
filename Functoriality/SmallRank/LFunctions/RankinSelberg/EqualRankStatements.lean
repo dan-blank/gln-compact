@@ -444,7 +444,6 @@ end
 end
 section
 open MeasureTheory Set Filter Topology
-open LanglandsTunnell.ArchBessel
 noncomputable section
 namespace RankinSelbergTheory.RankinSelbergArchimedeanGL2
 theorem scaledBesselK_eq_besselKernel (μ : ℂ) (y : ℝ) : ScaledBesselK μ y = besselKernel μ (4 * Real.pi * y) := by
@@ -852,7 +851,6 @@ end
 end
 section
 open MeasureTheory Set Filter Topology
-open LanglandsTunnell.ArchBessel
 noncomputable section
 namespace RankinSelbergTheory.SignTwist₂
 open RankinSelbergTheory.RankinSelbergArchimedeanGL2 (scaledBesselK_eq_besselKernel exists_KB_ne_zero norm_KB_le_mul_rpow_neg)

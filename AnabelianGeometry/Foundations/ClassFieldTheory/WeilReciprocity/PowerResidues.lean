@@ -17,7 +17,7 @@ namespace PadicSections
 namespace G
 namespace FunctionFieldLFunctionRoots₂
 
-open FunctionFieldLFunctionRoots B HR OrderBoundAtPoint RamifiedWittVectors AffineCurveCorrespondences
+open FunctionFieldLFunctionRoots B HR OrderBoundAtPoint
 
 section
 variable {ka L : Type} [Field ka] [Field L] [Algebra ka L]

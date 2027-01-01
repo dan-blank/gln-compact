@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace KummerConstantField
 
-open HE KummerReductionSourceData
+open HE
 open Classical
 
 variable {K : Type} [Field K] {l p : ℕ} [NeZero l]

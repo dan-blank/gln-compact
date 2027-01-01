@@ -14,7 +14,7 @@ namespace PadicSections
 namespace G
 namespace PuncturedLineSections
 
-open B HR AffineCurveCorrespondences
+open B
 
 section
 variable {K : Type} [Field K] (p l : ℕ) {n : ℕ} (a : Fin n → Option (HE.Cl K))

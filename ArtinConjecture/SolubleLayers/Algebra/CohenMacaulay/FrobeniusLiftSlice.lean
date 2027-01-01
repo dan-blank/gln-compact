@@ -19,7 +19,6 @@ theorem perfectField_of_finite {R S : Type} [CommRing R] [CommRing S] [IsLocalRi
   exact perfectField_of_equiv (.ofBijective _ h)
 
 section
-open Seq
 variable (p : ℕ) [Fact p.Prime] {D : Type} [CommRing D] [IsDomain D] [IsCNL D] [CharP D p] [PerfectField (ResidueField D)]
 
 include p in

@@ -9,8 +9,6 @@ noncomputable section
 namespace PadicSections
 namespace G
 
-open GeometricTowerFields
-
 theorem galois_apply_mem_constants₃ {p : ℕ} {K : Type} [Field K] (σ : HE.GK K) {x : HE.Cl K}
     (hx : x ∈ HE.kSet (K := K) p) : σ x ∈ HE.kSet (K := K) p := by
   obtain ⟨n, hn, h⟩ := hx

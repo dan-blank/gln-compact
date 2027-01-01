@@ -14,7 +14,7 @@ open DefiniteUnitaryGroup (FiniteAdelicUnitaryGroup₄ LocalUnitarySubgroup₂ p
 open UnitaryTraceFormula (PrincipalCongruenceSubgroup₆)
 open AutomorphyLiftingStatement (Ql conjPlace)
 open LocalLiftingRing (Cf OE)
-open ArtinGalois.UnitaryFormCount ArtinGalois.DC
+open ArtinGalois.UnitaryFormCount
 noncomputable section
 namespace ArtinGaloisProofs.UnitaryCountDimensionReduction
 

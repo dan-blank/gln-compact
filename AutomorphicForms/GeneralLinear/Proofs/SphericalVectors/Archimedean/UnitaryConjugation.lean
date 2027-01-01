@@ -6,7 +6,7 @@ open scoped Classical ComplexConjugate
 
 noncomputable section
 namespace GeneralLinearForms.Proofs₂.ArchimedeanUnitaryConjugation
-open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ArchimedeanWhittaker GeneralLinearForms.ArchimedeanParameters GeneralLinearForms.ArchimedeanConverse GeneralLinearForms.ComplexPlaces GeneralLinearForms.SphericalVectors GeneralLinearForms.Proofs₂.ComplexPlaceConjugation
+open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ArchimedeanWhittaker GeneralLinearForms.ArchimedeanParameters GeneralLinearForms.ComplexPlaces GeneralLinearForms.SphericalVectors GeneralLinearForms.Proofs₂.ComplexPlaceConjugation
 
 lemma conj_mul_conjTranspose_eq_one {n : ℕ} (o : GL (Fin n) ℂ) (ho : o.val * o.val.conjTranspose = 1) :
     (cjG n o).val * (cjG n o).val.conjTranspose = 1 := by

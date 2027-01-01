@@ -7,6 +7,7 @@ namespace AbsoluteGrothendieck.WeakMarkings.U.W82.N2
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints Filter Topology AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY
 
 noncomputable section
+open AbsoluteGrothendieck.W82 (G3.iteratedHyperfilter)
 open AbsoluteGrothendieck.L0 (GaussField₂ Qb)
 open AbsoluteGrothendieck.TowerFormsPoints (HyperplanePointSet)
 open AbsoluteGrothendieck.TowerFormsPoints.KY (algebraicIndependent_theta_over_algClosure

@@ -70,7 +70,6 @@ theorem max_of_red {g : F} (h : g ∈ M.V i) (h0 : M.red i g = 0) : (⟨g, h⟩ 
 end R
 
 section C
-open WeierstrassCurve.Affine
 
 theorem chord {L : Type} [Field L] {a x1 y1 x2 y2 x3 y3 : L} (h1 : (LegendreAffineCurve a).Nonsingular x1 y1) (h2 : (LegendreAffineCurve a).Nonsingular x2 y2)
     (hx : x1 ≠ x2) (h3 : HasAffineCoordinates₂ ((.some x1 y1 h1 : Pt a) + .some x2 y2 h2) x3 y3) :

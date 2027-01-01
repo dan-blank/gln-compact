@@ -40,7 +40,7 @@ import GaussianModel.RankTwo.Foundations.LatticeBases.ReducedTests
 import GaussianModel.MaassForms.RichFields.UltralimitMaps
 
 namespace RankTwoForms.Descent.Sides
-open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Hulls Points ValuedField Image
+open GaussianFoundations GaussianFoundations.Galois Maass Lin.Sub Hulls Points ValuedField
 
 theorem avoids_point {L L' : Lin} [Sited L] [Sited L'] {ι : Type} [Finite ι] {u} {X : L.Sub ι} (x : Galois.Point L L') :
     Sites.Avoids u X → Sites.Avoids u (x X) := fun ⟨_, n, o⟩ => ⟨_, n, x.on o⟩

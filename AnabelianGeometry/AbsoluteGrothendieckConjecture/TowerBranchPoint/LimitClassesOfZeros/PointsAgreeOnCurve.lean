@@ -6,7 +6,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-open AbsoluteGrothendieck.CrossedProductTowers.E3 AbsoluteGrothendieck.W82.En
+open AbsoluteGrothendieck.CrossedProductTowers.E3
 variable {X : Ctx p} {A : Arith X}
 
 theorem galois_exists_algEquiv_of_embeddings_agree₂ {F K C : Type} [Field F] [Field K] [Field C] [Algebra F K] [Normal F K] (io io' : K →+* C)

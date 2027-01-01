@@ -3,7 +3,7 @@ import AnabelianGeometry.ProPGrothendieckConjecture.Part07
 
 noncomputable section
 namespace ProPGrothendieck.MarkedLine
-open IntermediateField NoncommPowerSeries
+open IntermediateField
 def ForallProPGroups (p : ℕ) (T : ∀ (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q], Prop) : Prop :=
   ∀ (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], (∀ U : OpenSubgroup Q, ∃ e, U.toSubgroup.index = p ^ e) → T Q
 def PW : Prop := ∀ (p : ℕ) [Fact p.Prime], ForallProPGroups p fun Q _ _ _ => ∃ pw : Q → ℤ_[p] → Q, Continuous (Function.uncurry pw) ∧ (∀ y u w, IsPadicPower₅ p y u w ↔ w = pw y u) ∧

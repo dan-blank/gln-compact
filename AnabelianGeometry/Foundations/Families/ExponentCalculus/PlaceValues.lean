@@ -57,7 +57,7 @@ namespace PadicSections
 namespace G
 namespace HR
 
-open B FrattiniFrame
+open B
 
 variable {p l n : ℕ} {K : Type} [Field K] {E : Type} [Group E] [TopologicalSpace E]
   [IsTopologicalGroup E] {π : E →* HE.GK K}

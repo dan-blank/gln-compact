@@ -4,7 +4,7 @@ import ArtinConjecture.GaloisFields.PadicGroups.EllipticRepresentations.Statemen
 import Reciprocity.RegularWeight.Statements.EndStatements.ReciprocityFullCompatibility
 set_option autoImplicit false
 open scoped NumberField Matrix Classical Pointwise
-open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.BMid ArtinGalois.DeformationLinkStatements
+open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.Loc ArtinGalois.BMid
 noncomputable section
 namespace ArtinGalois.AutomorphyLiftingGlobalData
 def OneLayerAnnihilation : Prop := AllSq fun p δ s F A _ J => ∀ (T : Finset ℕ) (F₀ : Fld) (V : Finset (Ideal Zb)) (D : Type) [CommRing D]

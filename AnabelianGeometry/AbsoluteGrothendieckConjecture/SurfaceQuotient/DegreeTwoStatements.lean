@@ -2,7 +2,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.OpenSubgroups.Intermedia
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.SurfaceGroupDuality.Statement
 
 namespace AbsoluteGrothendieck.SurfaceGroupFreeCover
-open AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SecondMomentModules AbsoluteGrothendieck.UniformWeights
+open AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SecondMomentModules
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 

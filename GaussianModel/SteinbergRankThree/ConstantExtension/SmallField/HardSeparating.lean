@@ -30,7 +30,6 @@ import GaussianModel.Foundations.Nullstellensatz.DeFinetti.SubmoduleInequality
 
 namespace SteinbergRankThree
 open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Integers Maass Maass.HardSubspace₂ Filter
-open RankTwoForms.Hybrid (Strong)
 
 namespace Constants.Small
 variable {L K : Lin} {ι κ : Type} [Finite ι] [Finite κ]

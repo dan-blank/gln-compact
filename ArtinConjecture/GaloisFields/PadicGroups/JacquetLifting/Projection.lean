@@ -9,7 +9,6 @@ open Matrix SymplecticTransfer Filter
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.f41
-open ArtinGalois.CyclicBaseChangeInputs ArtinGalois.ParahoricJacquetModule
 variable {x : LocalCorrespondence.LF} {n i c : ℕ} {σ : LocalCorrespondence.Irr x n} {ϖ : x.Kˣ} {χ : x.K →*₀ ℂ}
 
 abbrev pq (σ : LocalCorrespondence.Irr x n) (i : ℕ) : σ.V →ₗ[ℂ] Jac σ i := (JacquetKernel σ i).mkQ

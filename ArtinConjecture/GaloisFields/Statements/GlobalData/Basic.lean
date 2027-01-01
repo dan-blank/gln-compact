@@ -4,7 +4,7 @@ import ArtinConjecture.GaloisFields.Statements.Automorphy.RamificationBreaks
 set_option autoImplicit false
 
 open scoped Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton ArtinGalois.Data ArtinGalois.B8 ArtinGalois.BImp
+open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing ArtinGalois.Loc ArtinGalois.Data
 open DworkFamily.St (Ind localGaloisSubgroup pullbackToLocalGalois)
 noncomputable section
 namespace ArtinGalois.BNodes

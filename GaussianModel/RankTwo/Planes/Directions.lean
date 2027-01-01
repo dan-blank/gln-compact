@@ -3,7 +3,7 @@ import GaussianModel.Foundations.Theta.Bubble.BlockMatrixSize
 
 noncomputable section
 namespace RankTwoForms.Planes
-open GaussianFoundations Maass Lattices Real Finset Filter NumberField IsDedekindDomain
+open GaussianFoundations Maass Real Finset Filter NumberField IsDedekindDomain
 open GaussianFoundations.Motives (Qbar)
 open GaussianFoundations.Theta (ratPrimes)
 open NumberField.HeightOneSpectrum (adicAbv adicAbv_add_le_max adicAbv_natCast_le_one adicAbv_intCast_le_one)

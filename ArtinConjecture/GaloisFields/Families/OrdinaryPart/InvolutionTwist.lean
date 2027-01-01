@@ -13,8 +13,6 @@ open NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.OrdinaryPartLine
-open ArtinGalois.ParahoricJacquetModule ArtinGalois.CyclicBaseChangeInputs
-open ArtinGalois.CyclicBaseChangeInputs (lp)
 open ArtinGalois.CohomologicalHeckeSystems renaming Fix → FixU
 
 theorem mem_Fix {x : LocalCorrespondence.LF} {n : ℕ} (σ : LocalCorrespondence.Irr x n) (U : Subgroup (GL (Fin n) x.K)) {v : σ.V} :

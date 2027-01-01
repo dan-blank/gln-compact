@@ -6,7 +6,6 @@ open NumberField IsDedekindDomain
 open scoped Classical Matrix
 noncomputable section
 namespace ArtinGaloisProofs.f43
-open ArtinGalois.CyclicBaseChangeInputs ArtinGalois.ParahoricJacquetModule
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 def valuationOrder (z : x.K) : ℤ := -WithZero.log (Valued.v z)

@@ -2,7 +2,7 @@ import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Maps
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 noncomputable section
 namespace ArtinSoluble.L.Rep.Shear
-open Iwasawa IsLocalRing R.Divides
+open Iwasawa IsLocalRing
 variable {p : ℕ} [Fact p.Prime] {G H Γ Λ Λ' : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G]
   [CommGroup H] [TopologicalSpace H] [IsFiniteZpModule p H] [CommGroup Γ] [TopologicalSpace Γ] [IsFiniteZpModule p Γ]
   [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [PComplete p Λ] [IsAdicComplete (maximalIdeal Λ) Λ]

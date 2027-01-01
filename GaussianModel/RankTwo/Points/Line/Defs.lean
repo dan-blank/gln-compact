@@ -7,7 +7,7 @@ import GaussianModel.RankTwo.Planes.Polynomials.Defs
 
 noncomputable section
 namespace RankTwoForms.Points.Line
-open GaussianFoundations Maass Lattices Planes Filter Topology Real Finset
+open GaussianFoundations Maass Planes Filter Topology Real Finset
 open GaussianFoundations.Motives (Qbar)
 variable {τ : Scale} {ι α : Type} [Finite ι]
 

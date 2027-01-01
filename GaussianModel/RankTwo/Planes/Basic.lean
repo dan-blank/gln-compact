@@ -10,7 +10,7 @@ import GaussianModel.Foundations.CodesAndCurves.Length
 
 noncomputable section
 namespace RankTwoForms.Planes
-open GaussianFoundations Maass Lattices Real Finset
+open GaussianFoundations Maass Real Finset
 open GaussianFoundations.Motives (Qbar)
 variable {τ : Scale} {L : Lin} [World L] {W : AllFields τ L} {V V' : L.Div} {P Q : Problem} {B g v : G} {s w : Leg} {a b h l θ θ' : ℝ} {p q : RayPrime}
 

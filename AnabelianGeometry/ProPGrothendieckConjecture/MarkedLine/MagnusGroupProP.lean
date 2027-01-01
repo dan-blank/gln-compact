@@ -2,7 +2,7 @@ import AnabelianGeometry.ProPGrothendieckConjecture.MarkedLine.Statements
 
 noncomputable section
 namespace ProPGrothendieck.MarkedLine
-open NoncommPowerSeries Filter Topology
+open Filter Topology
 theorem exists_prod_single_sub_one_eq_zero_of_isPGroup (p : ℕ) [hp : Fact p.Prime] (P : Type) [Group P] [Finite P] (hP : IsPGroup p P) :
     ∃ N, ∀ w : List P, w.length = N → (w.map fun g => (MonoidAlgebra.single g 1 - 1 : MonoidAlgebra (ZMod p) P)).prod = 0 := by
   set B := MonoidAlgebra (ZMod p) P

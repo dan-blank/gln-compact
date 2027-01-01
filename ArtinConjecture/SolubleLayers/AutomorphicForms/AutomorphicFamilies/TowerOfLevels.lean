@@ -66,7 +66,6 @@ open Filter NumberField Matrix
 namespace ArtinSoluble.X.Fr.TowLev
 open ArtinGalois.Fam (Datum Arith IsForm LevelWeightDiamondAlgebra aFree)
 open ArtinGalois.Z (Geo Lev Under)
-open L.PatchedFamilies
 
 theorem exists_of_levels {p} [Fact p.Prime] {B : Z.Base p} {star Mx} {G : Geo B star Mx} {A : Type} [CommRing A] (I : ℕ → Ideal A) (hI : ∀ j, I (j + 1) ≤ I j)
     (rel : A → G.O → Prop) (ex : ∀ o, ∃ a, rel a o) (d : ∀ i, Matrix (Fin (G.rk (i + 1))) (Fin (G.rk i)) A) (T : RamanujanSelberg.Pl G.K → ℕ → ArtinGalois.Z.GradedMatrixEnd G.rk A)

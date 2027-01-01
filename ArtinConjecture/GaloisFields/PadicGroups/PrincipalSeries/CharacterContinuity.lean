@@ -8,7 +8,6 @@ import ArtinConjecture.GaloisFields.PadicGroups.PrincipalSeries.Reordering
 
 open NumberField Matrix
 open AutomorphicComparison (Rp GLv ParabolicInducedSpace Quo)
-open ArtinGalois.PrincipalSeriesJacquet
 open scoped TensorProduct
 set_option autoImplicit false
 set_option maxHeartbeats 800000

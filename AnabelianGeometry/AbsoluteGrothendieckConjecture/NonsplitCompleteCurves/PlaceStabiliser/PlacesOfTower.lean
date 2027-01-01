@@ -61,7 +61,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.DiscClasses.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.BlocksAndHolonomy.HolonomyArgument.Basic
 
 namespace AbsoluteGrothendieck.SurfaceGroupCrossedProduct.PlaceStabiliser
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SurfaceGroupCrossedProduct.ClosedSurfaceTowers.CrossedProductTowers Topology
+open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal Topology
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Base)
 open AbsoluteGrothendieck.L0 (Qb)
 noncomputable section

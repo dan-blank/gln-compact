@@ -9,7 +9,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 open GeneralLinearForms.Proofs₂.TranslateSumWhittakerCoefficient (cS_spec)
 open GeneralLinearForms.Proofs₂.FiniteWhittakerFunction (cS_mul cS_on)
 open GeneralLinearForms.Proofs₂.ConverseMirabolicTranslates (near_of fb lastRow_mul₃)
-open GeneralLinearForms.Proofs₂.TransvectionSumFactor (ideleCondition_mul)
 open GeneralLinearForms.Proofs₂.MirabolicCongruenceInvariance (exists_adelicGL_truncation)
 open GeneralLinearForms.Proofs₂.LocalHeckeEigenvalue₂ (uni_jFin sup_jFin dif_iff)
 variable {k : Type} [Field k] [NumberField k] {m n : ℕ}

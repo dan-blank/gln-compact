@@ -5,7 +5,7 @@ import GaussianModel.MaassForms.Variety.Axiomatic.Counting.ExtremeSlopes
 import GaussianModel.MaassForms.Variety.Hull.Product
 
 namespace Maass.Gauss
-open GaussianFoundations GaussianFoundations.Galois Lin.Sub MeasureTheory Set Varieties.Printed.Sheaves Varieties.Printed.Counting
+open GaussianFoundations GaussianFoundations.Galois Lin.Sub MeasureTheory Set Varieties.Printed.Counting
 
 variable {L : Lin} [World L] {x y z : GaussianFoundations.Flag (L.Sub Unit)} {A A' B B' Y Z : L.Sub Unit} {S S' : Set Site} {a b s T T' η η' Λ : ℝ}
   {Φ Ψ : (ℝ → L.Sub Unit → ℝ) → ℝ}

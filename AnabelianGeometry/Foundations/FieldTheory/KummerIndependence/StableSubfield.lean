@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace SUnitExceptionalSet
 
-open KummerReductionSourceData HE Polynomial
+open HE Polynomial
 
 variable {F : Type} [Field F]
 

@@ -56,7 +56,6 @@ import ArtinConjecture.GaloisFields.Assembly.ZetaTower.Step
 set_option autoImplicit false
 open NumberField
 namespace ArtinGaloisProofs.CohomologyOccurrenceReduction
-open ArtinGalois.ZCoh ArtinGalois.GLnCohomologyOccurrence
 
 theorem inGt : ArtinGalois.ArchimedeanStandardDatum.InGt := ⟨ArtinGalois.RCt.hWD_holds, ArtinGalois.ArchimedeanStandardDatum.gNEx_holds, ArtinGalois.ArchimedeanStandardDatum.cuspN_holds, ArtinGalois.ArchimedeanStandardDatum.cohN_holds,
   ArtinGalois.ArchimedeanStandardDatum.wtN_holds, ArtinGalois.ArchimedeanStandardDatum.archN_holds, ArtinGalois.ArchimedeanStandardDatum.vecN_holds, ArtinGalois.ArchimedeanStandardDatum.zStep_holds⟩

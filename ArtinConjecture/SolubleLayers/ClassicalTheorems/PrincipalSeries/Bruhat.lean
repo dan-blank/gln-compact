@@ -2,7 +2,6 @@ import Mathlib
 noncomputable section
 open Filter Topology
 namespace ArtinSoluble.ClassicalResults.PS
-open Jacquet
 variable (N : ℕ) (K : Type) [NormedField K]
 
 def BorelSubgroup : Subgroup (GL (Fin N) K) where

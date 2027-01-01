@@ -7,7 +7,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-open AbsoluteGrothendieck.CrossedProductTowers.E3 AbsoluteGrothendieck.W82.En
+open AbsoluteGrothendieck.CrossedProductTowers.E3
 variable {X : Ctx p} {A : Arith X}
 
 def preservesFormRelations₂ (T : Pre0 A) (W : Subgroup X.F) (s : X.F) : Prop :=

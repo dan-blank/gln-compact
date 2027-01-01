@@ -7,7 +7,6 @@ noncomputable section
 open Classical Matrix Filter NumberField
 namespace PadicSections.G.HilbertFormsHodgeTate
 open PadicSections.G.SectionDatumSenTheory
-open RealQuadraticModularity (Fx pu IsFrobeniusAtValuationSubring)
 abbrev Qc := RealQuadraticModularity.Qb
 section F
 variable {F : Type} [Field F] [NumberField F]

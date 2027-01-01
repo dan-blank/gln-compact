@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace ConstantBaseChange
 
-open KummerReductionSourceData HE
+open HE
 
 variable {kb F : Type} [Field kb] [Field F] [Algebra kb F]
 

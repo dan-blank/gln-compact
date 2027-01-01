@@ -10,7 +10,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.DeterminantFactorization
 namespace AbsoluteGrothendieck.WeightTowerSplitting.GenericRank₂
 open AbsoluteGrothendieck.MultivariableSenOperator.Stmt Matrix Module
 open AbsoluteGrothendieck.DeterminantFactorization (ev Tor)
-open AbsoluteGrothendieck.WeightTowerSplitting.ChainComplexLemmas
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 

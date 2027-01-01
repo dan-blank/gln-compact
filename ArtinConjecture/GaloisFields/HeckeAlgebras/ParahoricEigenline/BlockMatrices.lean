@@ -6,7 +6,6 @@ open NumberField IsDedekindDomain
 open scoped Classical Pointwise Matrix
 noncomputable section
 namespace ArtinGaloisProofs.f43
-open ArtinGalois.CyclicBaseChangeInputs ArtinGalois.ParahoricJacquetModule
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
 def HasIntegralEntries₃ (M : Matrix (Fin n) (Fin n) x.K) : Prop := ∀ a b, Valued.v (M a b) ≤ 1

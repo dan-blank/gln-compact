@@ -5,7 +5,7 @@ import GaussianModel.RankTwo.Planes.Matrices.SiegelLemma
 
 noncomputable section
 namespace RankTwoForms.Points.Line
-open GaussianFoundations Maass Lattices Planes Filter Topology Real Finset NumberField IsDedekindDomain Module Logs
+open GaussianFoundations Maass Planes Filter Topology Real Finset NumberField IsDedekindDomain Module Logs
 open GaussianFoundations.Motives (Qbar)
 open GaussianFoundations.Motives.Fields (layer layer_mono exists_mem_layer)
 variable {τ : Scale} {L : Lin} [World L] (W : AllFields τ L) {K : Type} [Field K] [NumberField K] (e : K →+* Qbar) {U : L.Div} {z z' : Qbar} {ζ : ℕ}

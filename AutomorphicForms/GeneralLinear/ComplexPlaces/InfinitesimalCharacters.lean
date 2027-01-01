@@ -9,7 +9,7 @@ open scoped Classical ComplexConjugate BoundedContinuousFunction ContDiff ENNRea
 
 noncomputable section
 namespace GeneralLinearForms.ComplexPlaces
-open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.GodementJacquet GeneralLinearForms.WhittakerRays GeneralLinearForms.ArchimedeanWhittaker GeneralLinearForms.WhittakerExponentBound GeneralLinearForms.ArchimedeanParameters GeneralLinearForms.ArchimedeanConverse
+open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.GodementJacquet GeneralLinearForms.WhittakerRays GeneralLinearForms.ArchimedeanWhittaker GeneralLinearForms.WhittakerExponentBound GeneralLinearForms.ArchimedeanParameters
 
 def ArU {K : Type} [Field K] [NumberField K] (A' : UniformInfinitePlaces K ℂ (InfinitePlace K)) : Prop := ∀ (n : ℕ) (w : InfinitePlace K) (e : w.Completion ≃+* ℂ),
   Continuous e → (∀ x : K, e (algebraMap K _ x) = w.embedding x) → (jA A' w : GL (Fin n) ℂ →* G K n) = infinitePlaceEmbedding w e

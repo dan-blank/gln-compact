@@ -47,7 +47,6 @@ open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.LocalFrobeniusRoots
 open LocalCorrespondence (WD)
-open ArtinGaloisProofs.F8_blocks (weilCharacterValue)
 
 theorem genIn : ArtinGalois.CuspidalCohomologyInputs.GenIn :=
   ArtinGalois.F3G.genOf_holds

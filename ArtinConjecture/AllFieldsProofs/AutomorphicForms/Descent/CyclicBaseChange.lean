@@ -17,7 +17,7 @@ set_option maxSynthPendingDepth 3
 noncomputable section
 namespace ThetaMeasures.Desc.BCStep
 open DworkFamily.St ArtinGalois.Aut ArtinGalois.Data NumberField Filter
-open ArtinSoluble.Z.Form.FC ArtinGaloisProofs.F8T_tower
+open ArtinSoluble.Z.Form.FC
 
 variable {F K : Fld} [NumberField F] [NumberField K]
 

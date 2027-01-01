@@ -4,7 +4,7 @@ import AnabelianGeometry.ProPGrothendieckConjecture.FreeGroupTowers
 noncomputable section
 
 namespace ProPGrothendieck.FreeGroupTowers
-open AbsoluteGrothendieck AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ClassGroupPTorsion IntermediateField ProPGrothendieck.MetabelianQuotients
+open AbsoluteGrothendieck AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ClassGroupPTorsion IntermediateField
 open AbsoluteGrothendieck.L0 (Qb chi form)
 variable (p : ℕ) [Fact p.Prime]
 

@@ -6,7 +6,7 @@ import AutomorphicForms.GeneralLinear.ArchimedeanParameters.RamifiedTwist
 open NumberField RamanujanSelberg MeasureTheory Complex
 
 namespace GeneralLinearForms.Proofs₂.SelfDualMeasureReal
-open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.GodementJacquet GeneralLinearForms.ArchimedeanConverse GeneralLinearForms.ArchimedeanParameters GeneralLinearForms.ArchimedeanWhittaker
+open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.GodementJacquet GeneralLinearForms.ArchimedeanParameters GeneralLinearForms.ArchimedeanWhittaker
 
 theorem sdR : IsSelfDualMeasure (volume : Measure ℝ) := by
   refine ⟨inferInstance, ?_⟩

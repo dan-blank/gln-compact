@@ -8,7 +8,7 @@ import ArtinConjecture.GaloisFields.NumberFields.LargeField.Monotone
 set_option autoImplicit false
 
 open scoped Matrix Classical Pointwise
-open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton IntermediateField
+open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.Loc IntermediateField
 
 namespace ArtinGaloisProofs.B3setup
 open ArtinGaloisProofs.EvenDegree (gmem mem_gal_sup_iff_and mem_gal_of_le_of_mem_gal fd_of_le)

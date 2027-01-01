@@ -8,7 +8,7 @@ namespace PadicSections
 namespace G
 namespace FermatCoverSystems
 
-open B HR AffineCurveCorrespondences
+open B
 
 noncomputable section
 

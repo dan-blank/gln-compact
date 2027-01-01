@@ -6,7 +6,7 @@ import GaussianModel.Foundations.Sheaves.Reduction.Defs
 
 noncomputable section
 namespace RankTwoForms.Planes
-open GaussianFoundations Maass Lattices Filter NumberField IsDedekindDomain
+open GaussianFoundations Maass Filter NumberField IsDedekindDomain
 open GaussianFoundations.Motives (Qbar)
 variable {τ : Scale} {L : Lin} [World L] (W : AllFields τ L)
 

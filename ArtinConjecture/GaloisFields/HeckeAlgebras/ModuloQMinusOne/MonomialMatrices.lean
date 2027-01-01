@@ -9,7 +9,6 @@ open NumberField IsDedekindDomain Matrix
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.f44
-open ArtinGalois.CyclicBaseChangeInputs ArtinGalois.ParahoricJacquetModule
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 abbrev O (x : LocalCorrespondence.LF) := x.v.adicCompletionIntegers x.F
 abbrev G (x : LocalCorrespondence.LF) (n : ℕ) := GL (Fin n) x.K

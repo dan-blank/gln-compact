@@ -3,7 +3,7 @@ import ArtinConjecture.GaloisFields.AutomorphicForms.Towers.Defs
 import ArtinConjecture.GaloisFields.Statements.Automorphy.MainTheoremsDescent
 set_option autoImplicit false
 open scoped NumberField Matrix Classical Polynomial
-open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton
+open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.Loc
 open ArtinGalois.BEnd (StepAt SameBreaks)
 noncomputable section
 namespace ArtinGalois.BMid

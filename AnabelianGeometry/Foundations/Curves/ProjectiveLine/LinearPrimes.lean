@@ -30,8 +30,6 @@ theorem isFunField : B.IsFunField k (RatFunc k) := by
     rintro ⟨c, rfl⟩
     exact hn ⟨c, (RatFunc.algebraMap_eq_C (K := k)) ▸ rfl⟩
 
-open KummerReductionSourceData
-
 end RatFuncLinearPrimes
 end G
 end PadicSections

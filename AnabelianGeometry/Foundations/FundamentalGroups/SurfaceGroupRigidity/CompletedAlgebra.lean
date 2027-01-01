@@ -99,7 +99,7 @@ noncomputable section
 namespace PadicSections
 namespace G
 namespace OuterAction₂
-open Kal FrattiniFrame Matrix
+open Kal Matrix
 
 variable {l g : ℕ} [Fact l.Prime] {A : Type} [Ring A] [Algebra (Kb l) A]
 def PadicIntAdjoin₂ (z : Kb l) : Subring (Kb l) := (Algebra.adjoin ℤ_[l] {z}).toSubring

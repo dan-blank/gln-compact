@@ -12,7 +12,7 @@ import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 import ArtinConjecture.GaloisFields.Assembly.MainTheorems.AlgebraicClosurePlaces
 noncomputable section
 namespace ArtinSoluble.X.ZV.Fm
-open NumberField IsDedekindDomain Filter ArtinGalois.Fam ArtinGaloisProofs.F8T_tower
+open NumberField IsDedekindDomain Filter ArtinGalois.Fam
 open DworkFamily.St (Fld)
 open LocalCorrespondence (lf WD)
 open ArtinGalois.AutomorphicAnalyticInputs (weilDeligneArtinConductor)

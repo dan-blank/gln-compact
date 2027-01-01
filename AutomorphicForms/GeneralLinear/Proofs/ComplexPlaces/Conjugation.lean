@@ -5,7 +5,7 @@ open scoped Classical ComplexConjugate
 
 noncomputable section
 namespace GeneralLinearForms.Proofs₂.ComplexPlaceConjugation
-open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ArchimedeanParameters GeneralLinearForms.ArchimedeanConverse GeneralLinearForms.ComplexPlaces
+open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ArchimedeanParameters GeneralLinearForms.ComplexPlaces
 
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 
