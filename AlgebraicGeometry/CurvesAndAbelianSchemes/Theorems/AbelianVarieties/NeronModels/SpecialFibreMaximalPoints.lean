@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NeronModel.WeakNero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.SmoothPreconnected
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IrreducibleComponentOpen
 namespace FermatProofs.SpecialFibreMaximalPoints
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra
@@ -266,7 +265,6 @@ theorem solution
 end SpecialFibreMaximalPoints
 end FermatProofs
 section
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra

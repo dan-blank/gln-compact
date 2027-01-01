@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawProduct
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianGeometricallyIntegralOverField
 namespace FermatProofs.S_GoodReductionJacobian_abelianSchemePropertyBundle_prodStr
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -32,7 +31,6 @@ theorem solution
 end S_GoodReductionJacobian_abelianSchemePropertyBundle_prodStr
 end FermatProofs
 section
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian

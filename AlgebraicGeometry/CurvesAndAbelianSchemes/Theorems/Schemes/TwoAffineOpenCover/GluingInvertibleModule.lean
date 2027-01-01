@@ -872,7 +872,6 @@ end
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_exists_isInvertible_sectionsOf_equiv_of_projective
 end FermatProofs
 section
-attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
 
 universe u

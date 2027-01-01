@@ -314,7 +314,6 @@ theorem AlgebraicGeometry.IsAffineOpen.isLocalization_primeCompl_of_isPreimmersi
     IsLocalization (hV.primeIdealOf ⟨x, hxV⟩).asIdeal.primeCompl F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_IsAffineOpen_isLocalization_primeCompl_of_isPreimmersion_of_forall_specializes.solution
 end
 namespace FermatProofs.ComponentReadingDataExistence
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -685,7 +684,6 @@ end
 end ComponentReadingDataExistence
 end FermatProofs
 section
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits Opposite open AlgebraicGeometry hiding smoothOfRelativeDimension_of_smooth_of_genericFibre open NeronModelInfra hiding isIndexOneExtension_stalk_of_smooth_of_forall_specializes open GoodReductionJacobian

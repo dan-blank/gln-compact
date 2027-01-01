@@ -5,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.Discret
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativeGroupLawBaseChange
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.SectionsTensor
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_snd_apply_eq_and_exists_isOpenImmersion_homOfLE_comp_of_formallySmooth_stalk
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -110,8 +109,6 @@ theorem solution
 end S_AlgebraicGeometry_Smooth_snd_apply_eq_and_exists_isOpenImmersion_homOfLE_comp_of_formallySmooth_stalk
 end FermatProofs
 section
-attribute [-instance] NeronModelInfra.ComponentReading.isDomain NeronModelInfra.MinimalComponentData.finite NeronModelInfra.ComponentReading.isDiscreteValuationRing NeronModelInfra.ComponentReading.locallyOfFiniteType NeronModelInfra.ComponentReading.smooth NeronModelInfra.MinimalComponentData.nonempty NeronModelInfra.ComponentReading.isOpenImmersion NeronModelInfra.ModelFamily.isOpenImmersion_chart PresheafOfModules.ExteriorPower.instModulePresheafAb
-attribute [-simp] NeronModelInfra.MinimalComponentData.mk.injEq NeronModelInfra.ComponentReading.mk.injEq NeronModelInfra.ComponentReading.mk.sizeOf_spec NeronModelInfra.MinimalComponentData.mk.sizeOf_spec NeronModelInfra.pointGenericFibre_coe_comp_fst NeronModelInfra.pointGenericFibre_coe_comp_snd NeronModelInfra.ModelFamily.mk.injEq NeronModelInfra.ModelFamily.mk.sizeOf_spec NeronModelInfra.schemeHomOverComp_id_left NeronModelInfra.schemeHomOverComp_id_right NeronModelInfra.schemeHomOverId_coe NeronModelInfra.NeronModelPropertyBundle.endExtensionEquiv_apply NeronModelInfra.schemeHomOverComp_coe NeronModelInfra.specGenericFibreInclusion_eq NeronModelInfra.genericFibreRestrict_coe_comp_snd NeronModelInfra.genericFibreRestrict_coe_comp_fst AlgebraicGeometry.Scheme.Hom.kaehlerPresheaf_obj PresheafOfModules.exteriorPower_map_ιMulti PresheafOfModules.ExteriorPower.appₗ_apply AlgebraicGeometry.Scheme.Modules.exteriorPower_obj RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
@@ -415,7 +412,6 @@ theorem NeronModelInfra.exists_nhds_translation_extension_isOpenImmersion_of_isO
                 ⟨pullback.snd z f, pullback.condition.symm⟩) e)).1 := by p2m_exact_reverting @_root_.FermatProofs.TranslationExtensionMinimalRep.solution
 end
 namespace FermatProofs.TranslationExtensionFormallySmooth
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -496,7 +492,6 @@ theorem solution
 end TranslationExtensionFormallySmooth
 end FermatProofs
 section
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian

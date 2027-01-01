@@ -130,7 +130,6 @@ theorem solution
 end S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_isReframe
 end FermatProofs
 section
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.tensorPow_zero AlgebraicGeometry.Scheme.Modules.tensorPow_succ AlgebraicGeometry.Scheme.Modules.tensorSections_zero_right AlgebraicGeometry.Scheme.Modules.map_unitSection AlgebraicGeometry.Scheme.Modules.tensorSectionsBilin_apply AlgebraicGeometry.Scheme.Modules.tensorPowSection_zero AlgebraicGeometry.Scheme.Modules.tensorSections_zero_left
 
 
 attribute [local instance] MvPolynomial.gradedAlgebra

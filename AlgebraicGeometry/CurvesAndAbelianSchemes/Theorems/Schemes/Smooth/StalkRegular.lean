@@ -27,7 +27,6 @@ theorem solution (k : Type*) [Field k] (n : ℕ) (q : Ideal (MvPolynomial (Fin n
 end S_isRegularLocalRing_localization_atPrime_mvPolynomial
 end FermatProofs
 section
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 theorem isRegularLocalRing_localization_atPrime_mvPolynomial
@@ -35,7 +34,6 @@ theorem isRegularLocalRing_localization_atPrime_mvPolynomial
     IsRegularLocalRing (Localization.AtPrime q) := by p2m_exact_reverting @_root_.FermatProofs.S_isRegularLocalRing_localization_atPrime_mvPolynomial.solution
 end
 namespace FermatProofs.S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 theorem solution
@@ -58,7 +56,6 @@ theorem solution
 end S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
 end FermatProofs
 section
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 theorem isRegularLocalRing_localization_atPrime_of_isStandardSmooth
@@ -67,7 +64,6 @@ theorem isRegularLocalRing_localization_atPrime_of_isStandardSmooth
     IsRegularLocalRing (Localization.AtPrime q) := by p2m_exact_reverting @_root_.FermatProofs.S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth.solution
 end
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 universe u
 open CategoryTheory AlgebraicGeometry IsLocalRing
@@ -101,7 +97,6 @@ theorem solution
 end S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
 end FermatProofs
 section
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 universe u

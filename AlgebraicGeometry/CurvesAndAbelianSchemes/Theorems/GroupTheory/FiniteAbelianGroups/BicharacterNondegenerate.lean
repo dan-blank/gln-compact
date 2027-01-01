@@ -207,7 +207,6 @@ theorem solution
 end S_ZMod_card_addMonoidHom_pi_eq_and_bichar_pow_val_of_isUnit_one_sub_pow
 end FermatProofs
 section
-attribute [-simp] Rep.coe_invariantsMap_apply Rep.tateH0Map_mk Rep.coe_tateHNegOneMap_apply Representation.coe_normToInvariants_apply Representation.normBar_mk
 
 
 open scoped BigOperators

@@ -728,8 +728,6 @@ theorem solution {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} [IsSeparated f] [SmoothO
 end S_AlgebraicGeometry_RelEffCartierDiv_isInvertible_I
 end FermatProofs
 section
-attribute [-instance] AlgebraicGeometry.RelEffCartierDiv.isIso_subschemeIota_snd_of_degree_one AlgebraicGeometry.isIso_ker_graphOver_subschemeIota_snd AlgebraicGeometry.isClosedImmersion_graphOver
-attribute [-simp] AlgebraicGeometry.graphOver_fst_assoc AlgebraicGeometry.graphOver_fst AlgebraicGeometry.RelEffCartierDiv.ofPoint_I AlgebraicGeometry.graphOver_snd AlgebraicGeometry.graphOver_snd_assoc
 
 
 universe u

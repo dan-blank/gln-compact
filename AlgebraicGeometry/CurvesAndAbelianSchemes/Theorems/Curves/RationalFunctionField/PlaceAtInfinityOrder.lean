@@ -6,8 +6,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.RatF
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctionField.NonfinitePlaceOrder
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 namespace FermatProofs.S_AlgebraicCurve_RationalFunctionField_ord_placeInfty
-attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
-attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
 
 open IsDedekindDomain AlgebraicCurve AlgebraicCurve.RationalFunctionField
 
@@ -17,8 +15,6 @@ theorem solution {K : Type*} [Field K] [DecidableEq (RatFunc K)] {f : RatFunc K}
 end S_AlgebraicCurve_RationalFunctionField_ord_placeInfty
 end FermatProofs
 section
-attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
-attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
 
 open AlgebraicCurve AlgebraicCurve.RationalFunctionField
 theorem AlgebraicCurve.RationalFunctionField.ord_placeInfty {K : Type*} [Field K] [DecidableEq (RatFunc K)] {f : RatFunc K} (hf : f ≠ 0) : (placeInfty K).ord f = -f.intDegree := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_RationalFunctionField_ord_placeInfty.solution

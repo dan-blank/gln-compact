@@ -934,8 +934,6 @@ theorem solution
 end S_AlgebraicGeometry_Smooth_exists_fg_subalgebra_of_smooth_pullback_snd
 end FermatProofs
 section
-attribute [-instance] IsDirectLimit.Module.instDirectLimitCoeLinearMapIdOfOfNonempty
-attribute [-simp] IsDirectLimit.Module.linearEquiv_symm_apply IsDirectLimit.linearEquiv_symm_apply IsDirectLimit.lift_of IsDirectLimit.Module.linearEquiv_apply IsDirectLimit.Module.lift_of IsDirectLimit.Equiv_apply
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

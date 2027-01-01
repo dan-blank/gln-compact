@@ -141,7 +141,6 @@ theorem solution
 end S_AlgebraicGeometry_FramedPolarisedAbelianScheme_exists_ideal_fg_forall_isPullback_exists_comp_toProj_eq_one_comp_iff_map_eq_bot
 end FermatProofs
 section
-attribute [-simp] AlgebraicGeometry.ProjSpace.linSubst_X AlgebraicGeometry.ProjSpace.linSubst_C
 
 
 attribute [local instance] MvPolynomial.gradedAlgebra

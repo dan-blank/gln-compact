@@ -332,7 +332,6 @@ theorem solution
 end S_AlgebraicGeometry_Scheme_Modules_CechTrivialisation_comap_transition
 end FermatProofs
 section
-attribute [-simp] AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_zero AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_sub AlgebraicGeometry.Scheme.Modules.pullbackLocalSection_add
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace

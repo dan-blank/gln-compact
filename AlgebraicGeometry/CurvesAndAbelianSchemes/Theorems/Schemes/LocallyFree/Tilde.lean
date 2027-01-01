@@ -116,7 +116,6 @@ end AlgebraicGeometry
 end S_AlgebraicGeometry_Scheme_Modules_isLocallyFreeOfRank_tilde
 end FermatProofs
 section
-attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
 
 universe u

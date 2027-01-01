@@ -424,7 +424,6 @@ theorem solution
 end StalkFractionFieldTranslation
 end FermatProofs
 section
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian

@@ -524,7 +524,6 @@ end
 end S_AlgebraicGeometry_SmallExtension_IsTangentOfPair_exists_comp_map_fst_eq_and_isTangentOfPair_comp_map_add
 end FermatProofs
 section
-attribute [-simp] AlgebraicGeometry.SmallExtension.tensorToDualHom_tmul
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry TensorProduct IsLocalRing AlgebraicGeometry.SmallExtension

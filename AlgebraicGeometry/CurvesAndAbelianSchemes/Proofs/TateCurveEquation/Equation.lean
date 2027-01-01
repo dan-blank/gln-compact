@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.DefectCoefficientsVanish
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurve.EquationOfDefectVanishing
 namespace FermatProofs.S_TateCurve_equation_pointX_pointY
-attribute [-simp] TateCurve.tent_one TateCurve.zpowSubInv_zero TateCurve.tent_zero TateCurve.Fz_zero
 
 open TateCurve
 open scoped NNReal

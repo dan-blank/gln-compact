@@ -8,8 +8,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RationalFunctio
 import Mathlib.FieldTheory.RatFunc.Degree
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 namespace FermatProofs.S_AlgebraicCurve_RationalFunctionField_deg_placeInfty
-attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
-attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
 
 open IsDedekindDomain AlgebraicCurve AlgebraicCurve.RationalFunctionField
 
@@ -19,8 +17,6 @@ theorem solution (K : Type*) [Field K] [DecidableEq (RatFunc K)] : (placeInfty K
 end S_AlgebraicCurve_RationalFunctionField_deg_placeInfty
 end FermatProofs
 section
-attribute [-instance] AlgebraicCurve.RationalFunctionField.instNontrivialSubtypeUnitsWithZeroMultiplicativeIntMemSubgroupValueGroupRatFuncValuationInftyValuation_definitions
-attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_some AlgebraicCurve.RationalFunctionField.placeEquivOption_symm_none
 
 open AlgebraicCurve AlgebraicCurve.RationalFunctionField
 theorem AlgebraicCurve.RationalFunctionField.deg_placeInfty (K : Type*) [Field K] [DecidableEq (RatFunc K)] : (placeInfty K).deg = 1 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_RationalFunctionField_deg_placeInfty.solution

@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Smooth.StalkRegular
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.IntegralReduced.IntegralOfDomainStalks
 namespace FermatProofs.S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 universe u
@@ -22,7 +21,6 @@ theorem solution
 end S_AlgebraicGeometry_isIntegral_of_smooth_of_preconnectedSpace
 end FermatProofs
 section
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 universe u

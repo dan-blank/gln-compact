@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.TwoAffineOpenCover.SectionsBaseChangeLocallyTrivial
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.HomologicalAlgebra.TwoChartCech.KernelRankFieldExtension
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_H0_sectionsOf_baseChange_eq_and_subsingleton_H1_iff
-attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
 
 universe u
@@ -112,7 +111,6 @@ theorem solution
 end S_AlgebraicGeometry_Scheme_TwoAffineOpenCover_finrank_H0_sectionsOf_baseChange_eq_and_subsingleton_H1_iff
 end FermatProofs
 section
-attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
 universe u
 

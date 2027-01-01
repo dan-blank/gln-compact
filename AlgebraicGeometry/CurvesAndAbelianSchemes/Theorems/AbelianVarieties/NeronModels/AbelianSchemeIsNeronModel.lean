@@ -519,8 +519,6 @@ theorem NeronModelInfra.exists_opens_extension_of_isProper_of_smooth
           (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) ≫ uK.1 := by p2m_exact_reverting @_root_.FermatProofs.NeronOpenExtension.solution
 end
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_extension_of_subset_opens
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 universe u
@@ -544,8 +542,6 @@ theorem solution
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_extension_of_subset_opens
 end FermatProofs
 section
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 universe u
@@ -562,8 +558,6 @@ theorem GoodReductionJacobian.AbelianSchemePropertyBundle.exists_extension_of_su
     ∃ φ : SchemeHomOver t f, V.ι ≫ φ.1 = v.1 := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_extension_of_subset_opens.solution
 end
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_genericFibreRestrict_surjective_of_quasiCompact
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 universe u
@@ -646,8 +640,6 @@ theorem solution
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_genericFibreRestrict_surjective_of_quasiCompact
 end FermatProofs
 section
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 universe u
@@ -662,8 +654,6 @@ theorem GoodReductionJacobian.AbelianSchemePropertyBundle.genericFibreRestrict_s
     Function.Surjective (genericFibreRestrict R K f t) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_genericFibreRestrict_surjective_of_quasiCompact.solution
 end
 namespace FermatProofs.AbelianSchemeNeronProperty
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 universe u
@@ -688,8 +678,6 @@ theorem solution
 end AbelianSchemeNeronProperty
 end FermatProofs
 section
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
 

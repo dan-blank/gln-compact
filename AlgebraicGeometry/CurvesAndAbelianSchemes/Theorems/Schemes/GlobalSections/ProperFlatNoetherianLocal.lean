@@ -1077,7 +1077,6 @@ theorem solution
 end S_AlgebraicGeometry_bijective_appTop_of_isProper_of_flat_of_isNoetherianRing_of_isLocalRing
 end FermatProofs
 section
-attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits
 

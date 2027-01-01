@@ -2,7 +2,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCur
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart06
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.SeriesIdentitiesPart07
 namespace FermatProofs.S_TateCurve_symAdd_sum_regional
-attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.ellipticNetTwoZero_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.ellipticNetTwoZero_zero
 
 open scoped NNReal
 p2m_open "TateCurve~SymAddHyps FermatProofs.S_TateCurve_symAdd_sum_regional.TateCurve FLT.DivisorConvolution FLT.DivisorConvolution.BesgeCertificateIdentityProof Finset"

@@ -805,8 +805,6 @@ end MinimalComponentStalkHom
 end FermatProofs
 
 namespace FermatProofs.MinimalStalkFormallySmooth
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -1414,8 +1412,6 @@ end MinimalStalkFormallySmooth
 end FermatProofs
 
 namespace FermatProofs.TranslationExtensionMinimalModel
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian

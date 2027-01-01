@@ -1040,7 +1040,6 @@ theorem AlgebraicGeometry.Scheme.exists_isClosedImmersion_represents_of_forall_e
   intros; apply _root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_isClosedImmersion_represents_of_forall_exists_ideal.ClosedRep.main <;> assumption
 end
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_of_maximal_growth
-attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 
 open MvPolynomial CategoryTheory AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
@@ -1533,7 +1532,6 @@ theorem solution
 end S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_of_maximal_growth
 end FermatProofs
 section
-attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 
 open MvPolynomial CategoryTheory AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
@@ -1560,7 +1558,6 @@ theorem AlgebraicGeometry.HilbertFunctor.exists_scheme_represents_and_isClosedIm
         IsClosedImmersion ι := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_of_maximal_growth.solution
 end
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_hilbertFunctionOf
-attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 
 open MvPolynomial CategoryTheory AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
@@ -1627,7 +1624,6 @@ theorem solution
 end S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_hilbertFunctionOf
 end FermatProofs
 section
-attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 
 open MvPolynomial CategoryTheory AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
@@ -1655,7 +1651,6 @@ theorem AlgebraicGeometry.HilbertFunctor.exists_scheme_represents_and_isClosedIm
           IsClosedImmersion ι := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_hilbertFunctionOf.solution
 end
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_isProper_locallyOfFinitePresentation_hilbertFunctionOf
-attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 
 open MvPolynomial CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicGeometry.HilbertFunctor
@@ -1716,7 +1711,6 @@ theorem solution
 end S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_isProper_locallyOfFinitePresentation_hilbertFunctionOf
 end FermatProofs
 section
-attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 
 open MvPolynomial CategoryTheory AlgebraicGeometry open AlgebraicGeometry.HilbertFunctor hiding exists_scheme_represents_and_isClosedImmersion_toProjSpace_hilbertFunctionOf

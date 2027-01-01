@@ -57,7 +57,6 @@ theorem solution
 end S_AdicCompletion_isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal
 end FermatProofs
 section
-attribute [-instance] AdicCompletion.instIsLocalRingMaximalIdeal
 
 
 theorem AdicCompletion.isNoetherianRing_and_exists_isLocalRing_maximalIdeal_eq_map_of_isMaximal

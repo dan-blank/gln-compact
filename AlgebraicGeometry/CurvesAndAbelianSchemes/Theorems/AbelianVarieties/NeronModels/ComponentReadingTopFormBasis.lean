@@ -437,7 +437,6 @@ theorem _root_.AlgebraicGeometry.Scheme.Hom.topFormMap_eq_topFormMap_of_specMap_
 end S_AlgebraicGeometry_Scheme_Hom_topFormMap_eq_topFormMap_of_specMap_comp_fromSpec_eq
 end FermatProofs
 namespace FermatProofs.S_NeronModelInfra_ComponentReading_exists_basis_units_int_forall_topFormMap_eq_mul_zpow_smul_of_specializes
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -716,8 +715,6 @@ end
 end S_NeronModelInfra_ComponentReading_exists_basis_units_int_forall_topFormMap_eq_mul_zpow_smul_of_specializes
 end FermatProofs
 section
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -837,7 +834,6 @@ theorem _root_.AlgebraicGeometry.Scheme.isLocalization_atPrime_stalk_of_speciali
 end S_AlgebraicGeometry_Scheme_isLocalization_atPrime_stalk_of_specializes
 end FermatProofs
 namespace FermatProofs.S_NeronModelInfra_ComponentReading_eq_n_of_forall_topFormMap_eq_mul_zpow_smul
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 set_option backward.isDefEq.respectTransparency false
 
@@ -1007,7 +1003,6 @@ theorem solution
 end S_NeronModelInfra_ComponentReading_eq_n_of_forall_topFormMap_eq_mul_zpow_smul
 end FermatProofs
 section
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry open NeronModelInfra hiding isIndexOneExtension_stalk_of_smooth_of_forall_specializes open GoodReductionJacobian
@@ -1048,8 +1043,6 @@ theorem NeronModelInfra.ComponentReading.eq_n_of_forall_topFormMap_eq_mul_zpow_s
     m = T.n := by p2m_exact_reverting @_root_.FermatProofs.S_NeronModelInfra_ComponentReading_eq_n_of_forall_topFormMap_eq_mul_zpow_smul.solution
 end
 namespace FermatProofs.S_NeronModelInfra_ComponentReading_exists_basis_units_topFormMap_eq_mul_zpow_smul_of_specializes
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits Opposite AlgebraicGeometry NeronModelInfra GoodReductionJacobian

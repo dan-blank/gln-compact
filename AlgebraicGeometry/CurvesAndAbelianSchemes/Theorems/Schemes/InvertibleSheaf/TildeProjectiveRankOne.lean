@@ -1,7 +1,6 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.RankOneIffInvertible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.LocallyFree.Tilde
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isInvertible_tilde_of_projective_rankOne
-attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
 
 universe u
@@ -16,7 +15,6 @@ theorem solution {R : CommRingCat.{u}} (P : ModuleCat.{u} R) [Module.Finite R P]
 end S_AlgebraicGeometry_Scheme_Modules_isInvertible_tilde_of_projective_rankOne
 end FermatProofs
 section
-attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
 universe u
 

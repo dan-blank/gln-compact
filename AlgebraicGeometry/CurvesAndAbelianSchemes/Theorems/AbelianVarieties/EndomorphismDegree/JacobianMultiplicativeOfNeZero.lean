@@ -293,8 +293,6 @@ theorem AlgebraicGeometry.exists_component_isIntegral_and_stabilizer_of_smoothOf
       (∀ g : G, (ρ g).hom.base x ∈ C₀ → g ∈ G₀) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_exists_component_isIntegral_and_stabilizer_of_smoothOfRelativeDimension.solution
 end
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_endDegree_schemeHomOverComp_eq_mul_of_ne_zero
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
@@ -365,8 +363,6 @@ theorem solution
 end S_GoodReductionJacobian_RelativeGroupLaw_endDegree_schemeHomOverComp_eq_mul_of_ne_zero
 end FermatProofs
 section
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian

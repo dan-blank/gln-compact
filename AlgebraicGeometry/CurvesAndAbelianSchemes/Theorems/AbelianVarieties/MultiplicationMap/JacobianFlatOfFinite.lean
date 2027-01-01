@@ -4,7 +4,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.Kr
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Dimension.KrullStalkDimensionFiniteEndomorphism
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.AbelianSchemes.JacobianIntegralOverField
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul_of_isFinite_of_field
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian IsLocalRing
 universe u
@@ -46,8 +45,6 @@ theorem solution
 end S_GoodReductionJacobian_RelativeGroupLaw_flat_schemeNsmul_of_isFinite_of_field
 end FermatProofs
 section
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian

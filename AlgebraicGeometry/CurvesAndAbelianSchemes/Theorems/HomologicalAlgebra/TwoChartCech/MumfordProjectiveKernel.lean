@@ -235,7 +235,6 @@ theorem solution
 end S_TwoChartCech_Mumford_projective_ker_of_fibre_surjective
 end FermatProofs
 section
-attribute [-simp] TwoChartCech.Mumford.dK_apply TwoChartCech.Mumford.ι0_apply TwoChartCech.Mumford.ι1_apply TwoChartCech.KerCoprod.dK_apply TwoChartCech.KerCoprod.ι1_apply TwoChartCech.KerCoprod.ι0_apply
 
 universe u
 

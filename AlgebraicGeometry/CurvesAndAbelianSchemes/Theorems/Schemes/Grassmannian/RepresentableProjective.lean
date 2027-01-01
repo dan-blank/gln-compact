@@ -2101,7 +2101,6 @@ theorem solution
 end S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover
 end FermatProofs
 section
-attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 
 open CategoryTheory AlgebraicGeometry
@@ -2147,7 +2146,6 @@ theorem AlgebraicGeometry.Scheme.exists_represents_of_zariskiSheaf_of_openAffine
           (pt A s.1).1 = Spec.map (CommRingCat.ofHom (chart i A s).toRingHom) ≫ j i) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_represents_of_zariskiSheaf_of_openAffineCover.solution
 end
 namespace FermatProofs.S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover
-attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 
 open scoped TensorProduct
@@ -2259,7 +2257,6 @@ theorem solution
 end S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover
 end FermatProofs
 section
-attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 
 open scoped TensorProduct
@@ -2282,7 +2279,6 @@ theorem Module.Grassmannian.exists_scheme_represents_and_isAffineOpen_chart_cove
               ∑ i, v i • N.toSubmodule.mkQ ((1 : A) ⊗ₜ[R] x i)) := by p2m_exact_reverting @_root_.FermatProofs.S_Module_Grassmannian_exists_scheme_represents_and_isAffineOpen_chart_cover.solution
 end
 namespace FermatProofs.S_Module_Grassmannian_exists_scheme_represents_and_isClosedImmersion_toProjSpace
-attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 
 open scoped TensorProduct
@@ -2308,7 +2304,6 @@ theorem solution
 end S_Module_Grassmannian_exists_scheme_represents_and_isClosedImmersion_toProjSpace
 end FermatProofs
 section
-attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst
 
 
 open scoped TensorProduct

@@ -5,7 +5,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricPrope
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedOfIrreducible
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.GeometricProperties.ConnectedDescendsSurjective
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 universe u
@@ -161,7 +160,6 @@ theorem solution
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_geometricallyIntegral
 end FermatProofs
 section
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 universe u
 

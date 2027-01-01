@@ -1907,7 +1907,6 @@ theorem solution
 end SmoothnessDefectDecrease
 end FermatProofs
 section
-attribute [-simp] AffineDilatation.coe_divElem
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra

@@ -423,7 +423,6 @@ theorem GoodReductionJacobian.RelativeGroupLaw.exists_isGreatest_opens_differenc
         W' ≤ W ∧ ∀ (S : Scheme.{u}) (a' : S ⟶ ↑W') (a : S ⟶ ↑W), a' ≫ W'.ι = a ≫ W.ι → a' ≫ d'.1 = a ≫ d.1) := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_isGreatest_opens_difference_extension.solution
 end
 namespace FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 1600000
 
@@ -1240,8 +1239,6 @@ theorem solution
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension
 end FermatProofs
 section
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 universe u

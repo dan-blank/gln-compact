@@ -4,7 +4,6 @@ import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.Dimension.Krul
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.QuasiFinite.KrullFiniteFibreStalkDimension
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.Flatness.KrullMiracleFlatness
 namespace FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_flat_of_isFinite
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 noncomputable section
@@ -68,8 +67,6 @@ end
 end S_GoodReductionJacobian_AbelianSchemePropertyBundle_flat_of_isFinite
 end FermatProofs
 section
-attribute [-instance] instTopologicallyFGOfFiniteType
-attribute [-simp] RegularLocalRingQuotientAscent.dualNumberFst_apply
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian

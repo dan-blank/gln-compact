@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.EllipticCurves.TateCurveAddition.DifferenceIdentity
 namespace FermatProofs.S_TateCurve_symAdd_sum_allParams_unconditional
-attribute [-simp] WeierstrassCurve.Affine.Point.netCol_one WeierstrassCurve.Affine.Point.xOrZero_zero WeierstrassCurve.Affine.Point.ellipticNetTwoZero_some WeierstrassCurve.Affine.Point.netCol_zero WeierstrassCurve.Affine.Point.xOrZero_some WeierstrassCurve.Affine.Point.ellipticNetTwoZero_zero
 
 open scoped NNReal
 p2m_open "TateCurve FermatProofs.S_TateCurve_symAdd_sum_allParams_unconditional.TateCurve"

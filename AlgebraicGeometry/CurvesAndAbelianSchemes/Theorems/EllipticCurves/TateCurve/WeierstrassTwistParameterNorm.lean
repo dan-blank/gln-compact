@@ -2,7 +2,6 @@ import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
 import Mathlib.Analysis.Normed.Ring.Ultra
 import Mathlib.Tactic
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateCurve.WeierstrassTwistParameterNormOne
-attribute [-simp] TateCurve.curve_a₂ TateCurve.b_one TateCurve.curve_a₁ TateCurve.term_zero TateCurve.curve_a₆ TateCurve.curve_a₄ TateCurve.curve_a₃
 
 open scoped NNReal
 namespace WeierstrassCurve

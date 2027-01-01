@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.TateCurveEquation.Equation
-attribute [-simp] TateCurve.tent_one TateCurve.zpowSubInv_zero TateCurve.tent_zero TateCurve.Fz_zero
 
 open TateCurve
 open scoped NNReal

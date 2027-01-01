@@ -937,7 +937,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_linearEqu
 end S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_baseChange_of_locallyTrivial
 end FermatProofs
 section
-attribute [-simp] AlgebraicGeometry.tilde.functorCompPullbackSpecIso_app
 
 universe u
 

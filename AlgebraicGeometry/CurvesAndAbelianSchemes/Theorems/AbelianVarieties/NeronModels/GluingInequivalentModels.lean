@@ -603,7 +603,6 @@ theorem _root_.NeronModelInfra.exists_nhds_extension_of_isIso_stalkMap_imageInc_
 end ExtensionOfStalkIso
 end FermatProofs
 namespace FermatProofs.ClosureAvoidanceOfIntegral
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Topology
@@ -673,7 +672,6 @@ theorem _root_.NeronModelInfra.not_mem_closure_image_fst_closure_range_of_forall
 end ClosureAvoidanceOfIntegral
 end FermatProofs
 namespace FermatProofs.ClosureAvoidanceOfNoExtension
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Topology
@@ -945,7 +943,6 @@ theorem _root_.NeronModelInfra.not_mem_closure_image_fst_closure_range_of_forall
 end ClosureAvoidanceOfNoExtension
 end FermatProofs
 namespace FermatProofs.ClosedImmersionOfInequivalent
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra
@@ -1487,7 +1484,6 @@ theorem _root_.NeronModelInfra.exists_model_openCover_of_forall_isClosedImmersio
 end ModelGluingOfClosedImmersion
 end FermatProofs
 namespace FermatProofs.InequivalentModelGluing
-attribute [-instance] NeronModelInfra.isOpenImmersion_specGenericFibreInclusion NeronModelInfra.isLocalizationAway_uniformizer_padicInt
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra

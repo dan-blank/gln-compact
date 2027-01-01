@@ -837,7 +837,6 @@ theorem solution
 end S_AlgebraicGeometry_Scheme_Modules_closedImmersionBySections_of_forall_isPullback_away
 end FermatProofs
 section
-attribute [-simp] AlgebraicGeometry.FramedPolarisedAbelianScheme.mk.sizeOf_spec AlgebraicGeometry.FramedPolarisedAbelianScheme.mk.injEq
 
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra GoodReductionJacobian
