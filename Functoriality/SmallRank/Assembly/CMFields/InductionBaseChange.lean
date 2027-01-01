@@ -11,7 +11,7 @@ import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.TwistLifting
 import Functoriality.SmallRank.NumberFields.BiquadraticExtensions.Existence
 import Functoriality.SmallRank.AutomorphicForms.TotallyRealFunctoriality.BiquadraticBaseChange
 import Functoriality.SmallRank.AutomorphicForms.InfinitesimalBaseChange.CMExtension
-import Functoriality.SmallRank.TraceFormula.CMBaseChange.Main
+import Functoriality.SmallRank.TraceFormula.QuadraticBaseChange.Main
 import Functoriality.SmallRank.LFunctions.ConverseTheorem.Main
 import Functoriality.SmallRank.AutomorphicForms.QuadraticInduction.Main
 import Functoriality.SmallRank.Assembly.BaseChangeAndInduction.ConverseTheorem
@@ -33,7 +33,9 @@ namespace Op1
 variable (O : Op1)
 include O
 omit O in
-theorem upQ : UPq := twist_lifting_quadratic_cm BaseChangeAndInduction.Main.i1c (UnitaryWhittaker.R.cm_baseChange_totallyReal BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂ BaseChangeAndInduction.Main.poleX BaseChangeAndInduction.Main.glob BaseChangeAndInduction.Main.exponentBounds_holds)
+theorem upQ : UPq := twist_lifting_quadratic_cm BaseChangeAndInduction.Main.i1c
+  fun k k' _ _ d s σ η C p e _ => UnitaryWhittaker.M.quadratic_baseChange_totallyComplex BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂
+    BaseChangeAndInduction.Main.poleX BaseChangeAndInduction.Main.glob BaseChangeAndInduction.Main.exponentBounds_holds k k' d s σ η C p e
 theorem temperedOfSimpleSupercuspidal_holds : TemperedAtInfinityOfSimpleSupercuspidal := tempered_at_infinity_of_simple_supercuspidal O.core.gl v4 upQ 5 (CMBaseChange.ramanujan_almost_all_rank_le_five O.core) O.t4i (UnitaryWhittaker.infinitesimalCharacter_baseChange_totallyReal O.mb) RankinSelbergTheory.Main.ms
 theorem aiQ : AIq := automorphic_induction_quadratic_step (UnitaryConverseTheorem.converse_theorem_cogdell_piatetskiShapiro SimpleTraceFormula.simpleSupercuspidal_types O.core.gl) quadraticAutomorphicInduction_holds upQ O.temperedOfSimpleSupercuspidal_holds localIdentity_goodPlace (local_factors_monomial_simple_supercuspidal SimpleTraceFormula.simpleSupercuspidal_types)
   (archimedean_quadratic_automorphic_induction O.mb O.ac O.ar (UnitaryWhittaker.infinitesimalCharacter_baseChange_totallyReal O.mb) RankinSelbergTheory.Main.ms RankinSelbergTheory.Main.gj0) induction_datum_irreducible
