@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.GaloisRepresentations.Patching.DecompositionClauses
-import Functoriality.SmallRank.LFunctions.Asai.DichotomyMeans
+import Functoriality.SmallRank.LFunctions.Asai.FieldModels
 import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.SingleMember
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.GoodModelTransport
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.SmoothingAverages

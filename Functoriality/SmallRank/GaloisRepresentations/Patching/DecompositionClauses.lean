@@ -39,7 +39,6 @@ import Functoriality.SmallRank.LFunctions.SatoTate.RankTwoProducts
 import Functoriality.SmallRank.Assembly.CuspForms.Main
 import Functoriality.SmallRank.AutomorphicForms.SatoTate.GL3Pieri
 import Functoriality.SmallRank.Statements.Ramanujan.SymmetricExteriorSquareAsai
-import Functoriality.SmallRank.AutomorphicForms.SatoTate.ExactLifts
 import Functoriality.SmallRank.LFunctions.Asai.TensorProductMain
 import Functoriality.SmallRank.LFunctions.Asai.DualsAndTwists
 import Functoriality.SmallRank.AutomorphicForms.RamanujanExtensions.SignOfPole

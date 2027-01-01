@@ -181,7 +181,7 @@ theorem key_v (hSurj : SplitComponentSurjective) (hLoc : ArtinGalois.Automorphic
       (fun x hx y => by simp [hSa.2.1 x hx y])
     exact ⟨a', ha', fun x hx => by simpa using hfix x hx⟩
   obtain ⟨φ₀, σ₀, hM₀, hL₀⟩ := hLoc k Tw n i τ (g.Qs v h).w hN
-  obtain ⟨⟨σ₂₀, hd₀⟩, hall₀⟩ := hmain c _ hc0 hshell φ₀ σ₀ (hUnr φ₀ σ₀ hM₀ hL₀) hL₀
+  obtain ⟨⟨σ₂₀, hd₀⟩, hall₀⟩ := hmain c _ hc0 hshell φ₀ σ₀ hM₀.choose ⟨Tw.l, hM₀.choose_spec.2.1⟩ (hUnr φ₀ σ₀ hM₀ hL₀) hL₀
   obtain ⟨ρ₀, -, -, hB₀, -⟩ := hall₀ σ₂₀ hd₀
   have hex : ∃ b : ℂ, ∃ (φ : RamanujanSelberg.G k (2 * n + 1) → ℂ) (σ₁ σ₂ : LocalCorrespondence.Irr (g.Qs v h).x (2 * n + 1)), IsFormOfMember τ φ ∧
       ArtinGalois.Aut.Loc (g.Qs v h).w φ σ₁ ∧ σ₁.IsDual σ₂ ∧ (g.Qs v h).Bv ((ArtinGalois.AutomorphicHeckeAnalysis.L12.DsW S i 0).Φs v h) σ₁ σ₂ b :=
@@ -191,7 +191,7 @@ theorem key_v (hSurj : SplitComponentSurjective) (hLoc : ArtinGalois.Automorphic
   unfold wtS
   rw [dif_pos hex]
   obtain ⟨φ', σ₁', σ₂', hM', hL', hd', hB'⟩ := hex.choose_spec
-  obtain ⟨-, hall⟩ := hmain c _ hc0 hshell φ' σ₁' (hUnr φ' σ₁' hM' hL') hL'
+  obtain ⟨-, hall⟩ := hmain c _ hc0 hshell φ' σ₁' hM'.choose ⟨Tw.l, hM'.choose_spec.2.1⟩ (hUnr φ' σ₁' hM' hL') hL'
   obtain ⟨ρ, h1, h2, -, huniq⟩ := hall σ₂' hd'
   refine ⟨ρ, h1, h2, ?_⟩
   rw [huniq _ hB', hc]

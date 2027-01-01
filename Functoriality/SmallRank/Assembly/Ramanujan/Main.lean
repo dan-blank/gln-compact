@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Main
 import Functoriality.SmallRank.AutomorphicForms.SatoTate.Main
 import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.Main
-import Functoriality.SmallRank.LFunctions.Asai.DichotomyMeans
 import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.SingleMember
 import Functoriality.SmallRank.GaloisRepresentations.Patching.DecompositionClauses
 import Functoriality.SmallRank.LFunctions.Asai.FieldModels

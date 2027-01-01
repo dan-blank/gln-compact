@@ -5,12 +5,12 @@ import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.PhragmenLindelof
 import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.TwoLevelExponent
 import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.CuspFormStatement
 import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.RankinSelberg
-import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.Ramanujan
+import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.TemperednessLemmas
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Main
 import Functoriality.SmallRank.LFunctions.Asai.TensorProductMain
 import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.TemperednessLemmas
 import Functoriality.SmallRank.Statements.Ramanujan.SolubleAndSelfTwist
-import Functoriality.SmallRank.LFunctions.Asai.DichotomyMeans
+import Functoriality.SmallRank.LFunctions.Asai.FieldModels
 import Functoriality.SmallRank.AutomorphicForms.RamanujanExtensions.ArchimedeanEmbedding
 import Functoriality.SmallRank.Assembly.SolubleTransfers.ArtinAndTensorProducts
 import Functoriality.SmallRank.Assembly.CuspForms.Main
@@ -20,7 +20,6 @@ import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.DualFunctionSupport
 import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.GammaFactorShape
 import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.CongruenceSubgroups
 import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.GlobalStatement
-import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.ArchimedeanShift
 import Functoriality.SmallRank.LFunctions.Asai.DualsAndTwists
 import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.NineEulerProducts
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.SquareIntegrableCoefficients

@@ -30,7 +30,6 @@ import Functoriality.SmallRank.AutomorphicForms.Ramanujan.PrincipalSeriesReducti
 import Functoriality.SmallRank.Assembly.SolubleTransfers.ArtinAndTensorProducts
 import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.SplitAndUnramifiedPlaces
 import Functoriality.SmallRank.NumberFields.Towers.CMFields
-import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.SatakeForm
 import Functoriality.SmallRank.Assembly.SolubleTransfers.StatementComparison
 import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Temperedness
 import Functoriality.SmallRank.Assembly.CuspForms.Main

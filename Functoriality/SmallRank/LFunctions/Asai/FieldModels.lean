@@ -12,7 +12,6 @@ import Functoriality.SmallRank.PadicGroups.JacquetExponents.Bound
 import Functoriality.SmallRank.LFunctions.Asai.DualsAndTwists
 import Functoriality.SmallRank.LFunctions.ExteriorSquare.Statement
 import Functoriality.SmallRank.LFunctions.Asai.GlobalIdentity
-import Functoriality.SmallRank.LFunctions.ExteriorSquare.GlobalIntegral
 import Functoriality.SmallRank.LFunctions.Asai.FlickerIntegral
 import Functoriality.SmallRank.LFunctions.ExteriorSquare.LittlewoodIdentity
 import Functoriality.SmallRank.LFunctions.Asai.FamilyIntegral

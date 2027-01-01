@@ -10,7 +10,11 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergUnfolding.EqualRankDualit
 import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.GlobalStatement
 import Functoriality.SmallRank.AutomorphicForms.MaassRamanujan.SatakeParameters
 import Functoriality.SmallRank.LFunctions.GammaStability.UnramifiedPrincipalSeries
-import Functoriality.SmallRank.LFunctions.ExteriorSquare.GlobalIntegral
+import Mathlib.MeasureTheory.Integral.Prod
+import Mathlib.Dynamics.Ergodic.MeasurePreserving
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import Functoriality.SmallRank.LFunctions.Asai.FlickerIntegral
+import Functoriality.SmallRank.LFunctions.MirabolicIntegrals.AdelicCharacters
 import Functoriality.SmallRank.GaloisRepresentations.SolubleArtin.StrongArtin
 import Functoriality.SmallRank.AutomorphicForms.AutomorphicInduction.SplitPlaceIdentity
 import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.Statement

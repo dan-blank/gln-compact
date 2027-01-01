@@ -2,7 +2,9 @@ import Functoriality.SmallRank.AutomorphicForms.SatoTate.TemperedSystemExistence
 import Functoriality.SmallRank.AutomorphicForms.FieldTransport.NumberFieldModels
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.Converse
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.FiniteVectors
-import Functoriality.SmallRank.AutomorphicForms.SatoTate.ExactLifts
+import Functoriality.SmallRank.AutomorphicForms.SatoTate.GL3Pieri
+import Functoriality.SmallRank.LFunctions.Asai.Statement02
+import Functoriality.SmallRank.AutomorphicForms.SatoTate.SymmetricPowers
 import Functoriality.SmallRank.AutomorphicForms.SatoTate.TemperedSystem
 import Functoriality.SmallRank.Statements.SatoTate.SatakeClasses
 import Functoriality.SmallRank.AutomorphicForms.Temperedness.CommutingEndomorphismGrowth

@@ -3,7 +3,6 @@ import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.AutomorphicForms.Temperedness.WeightZero
 import Functoriality.SmallRank.LFunctions.SatoTate.ParameterWeights
 import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.Analysis
-import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.SizeInequalities
 section
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain Filter Topology

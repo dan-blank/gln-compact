@@ -13,7 +13,7 @@ import Functoriality.SmallRank.LFunctions.LandauSiegelZeros.PhragmenLindelof
 import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.TwoLevelExponent
 import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.CuspFormStatement
 import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.RankinSelberg
-import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.Ramanujan
+import Functoriality.SmallRank.AutomorphicForms.RamanujanGL6GL7.TemperednessLemmas
 import Functoriality.SmallRank.LFunctions.Asai.FamilyIntegral
 import Functoriality.SmallRank.LFunctions.Asai.GlobalIdentity
 import Functoriality.SmallRank.LFunctions.Asai.SphericalHeckeEigenfunctions

@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.AutomorphicForms.CyclicBaseChange.Defs
-import Functoriality.SmallRank.Assembly.EndTheorems.ImplicationsPart01
+import Functoriality.SmallRank.Assembly.ClosedImplications.Part01
 import Functoriality.SmallRank.Assembly.SolubleTransfers.Main
 import Functoriality.SmallRank.EllipticCurves.RealJInvariant.HasseWeil
 import Functoriality.SmallRank.EllipticCurves.HasseWeil.Main

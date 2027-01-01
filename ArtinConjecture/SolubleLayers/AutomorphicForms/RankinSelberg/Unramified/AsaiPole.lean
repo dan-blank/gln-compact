@@ -1,5 +1,8 @@
 import ArtinConjecture.SolubleLayers.AutomorphicForms.RankinSelberg.Periods.PeriodAsResidue
-import Functoriality.SmallRank.LFunctions.Asai.DichotomyMeans
+import Functoriality.SmallRank.LFunctions.Asai.SymmetricSquareMultisets
+import Functoriality.SmallRank.AutomorphicForms.RamanujanExtensions.SignOfPole
+import Functoriality.SmallRank.LFunctions.Asai.TensorProductMain
+import Functoriality.SmallRank.LFunctions.Asai.FieldModels
 open NumberField Filter Topology
 open scoped Classical
 namespace ArtinSoluble.X.A12.Unr

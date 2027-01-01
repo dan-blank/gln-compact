@@ -6,7 +6,6 @@ import Functoriality.SmallRank.AutomorphicForms.Ramanujan.LiftExponents
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.SquareIntegrableCoefficients
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.CasselmanCriterion
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
-import Functoriality.SmallRank.AutomorphicForms.RamanujanExtensions.SolubleExtensions
 import Functoriality.SmallRank.Statements.Ramanujan.AlgebraicFormsSoluble
 import Functoriality.SmallRank.Assembly.CuspForms.Main
 import Functoriality.SmallRank.Statements.Ramanujan.MatrixCoefficients

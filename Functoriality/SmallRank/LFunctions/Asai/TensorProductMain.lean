@@ -1,4 +1,10 @@
-import Functoriality.SmallRank.LFunctions.Asai.TemperedProducts
+import Functoriality.SmallRank.LFunctions.Asai.Statement02
+import Functoriality.SmallRank.Assembly.CMFields.Main
+import Functoriality.SmallRank.AutomorphicForms.SatakeForm.TemperedParameters
+import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
+import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.FiniteVectors
+import Functoriality.SmallRank.AutomorphicForms.SatoTate.TemperedSystemExistence
+import Functoriality.SmallRank.RealGroups.ArchimedeanWhittaker.Main
 import Functoriality.SmallRank.LFunctions.Asai.RankinSelbergPoleOrder
 import Functoriality.SmallRank.LFunctions.Asai.Statement02
 import Functoriality.SmallRank.LFunctions.Asai.SymmetricSquareMultisets
