@@ -17,7 +17,7 @@ import Functoriality.SmallRank.EllipticCurves.HasseWeil.ReductionType
 import Functoriality.SmallRank.HeckeAlgebras.TaylorWilesSystems.GaloisConjugacy
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.Descent
 import Functoriality.SmallRank.GaloisRepresentations.Patching.DecompositionClauses
-import Functoriality.SmallRank.AutomorphicForms.JacquetLanglands.Main
+import Functoriality.SmallRank.GaloisRepresentations.HilbertModularForms.CrystallineOverCM
 import Functoriality.SmallRank.AutomorphicForms.PrimeRankBaseChange.SingleMember
 section
 
@@ -945,7 +945,6 @@ end
 namespace RankTwoModularityLifting
 theorem stU (h : In) : TotallyRealModularity.SteinbergIwahoriEigenvector :=
   stU_of qDec (uGal h) d1 d1u (u1 loci) (u1u loci) (u2' QuaternionJacquetLanglands.U.quadraticCharacterUnramified_holds QuaternionJacquetLanglands.U.hil) pick uEig dict BaseChangeAndInduction.Main.glob h.ji
-theorem inOf (h₁ : HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace) (h₂ : HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : In :=
-  ⟨QuaternionJacquetLanglands.gj, QuaternionJacquetLanglands.ji, HilbertGaloisRepresentation.A.M.auxiliaryStatements_hold, HilbertGaloisRepresentation.A.M.notDet, HilbertGaloisRepresentation.A.M.galU QuaternionJacquetLanglands.gj QuaternionJacquetLanglands.ji h₁, HilbertGaloisRepresentation.A.M.crisU h₂⟩
-theorem stUMain (h₁ : HilbertGaloisRepresentation.A.GaloisRepSupercuspidalPlace) (h₂ : HilbertGaloisRepresentation.A.GaloisRepSteinbergPlace) : TotallyRealModularity.SteinbergIwahoriEigenvector := stU (inOf h₁ h₂)
+theorem inputs : In :=
+  ⟨QuaternionJacquetLanglands.gj, QuaternionJacquetLanglands.ji, HilbertGaloisRepresentation.A.M.auxiliaryStatements_hold, HilbertGaloisRepresentation.A.M.notDet, HilbertGaloisRepresentation.A.galU_holds, HilbertGaloisRepresentation.A.crisU_holds⟩
 end RankTwoModularityLifting

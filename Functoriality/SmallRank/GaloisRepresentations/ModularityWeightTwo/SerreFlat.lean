@@ -1,4 +1,5 @@
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.Assembly
+import Functoriality.SmallRank.GaloisRepresentations.HilbertModularForms.FrobeniusApproximation
 import Functoriality.SmallRank.GaloisRepresentations.ModularityWeightTwo.IwahoriLevel
 import Functoriality.SmallRank.GaloisRepresentations.GlobalLifts.BigImage
 import Functoriality.SmallRank.GaloisRepresentations.SerreFontaineMazur.SolubleTower
@@ -36,6 +37,6 @@ theorem fm2 (M : ModularityTotallyRealSubfields) (g : HilbertGaloisRepresentatio
 end TotallyRealModularity
 namespace TotallyRealModularity
 theorem galGL : HilbertGaloisRepresentation.WeightTwoHilbertGaloisRepExists := HilbertGaloisRepresentation.galGL_of HilbertGaloisRepresentation.patchG (HilbertGaloisRepresentation.splitCMFieldFamilyExists_holds QuaternionJacquetLanglands.U.exQ)
-  (HilbertGaloisRepresentation.locK HilbertGaloisRepresentation.galU QuaternionJacquetLanglands.U.totallyRealBaseChangeCuspidal_holds QuaternionJacquetLanglands.ji QuaternionJacquetLanglands.U.uExt QuaternionJacquetLanglands.U.uRes BaseChangeAndInduction.Main.glob BaseChangeAndInduction.Main.exponentBounds_holds)
+  (HilbertGaloisRepresentation.locK HilbertGaloisRepresentation.A.galU_holds QuaternionJacquetLanglands.U.totallyRealBaseChangeCuspidal_holds QuaternionJacquetLanglands.ji QuaternionJacquetLanglands.U.uExt QuaternionJacquetLanglands.U.uRes BaseChangeAndInduction.Main.glob BaseChangeAndInduction.Main.exponentBounds_holds)
 theorem fontaineMazurRankTwo_of_lift (L : UnramifiedLiftingStep) : FontaineMazurRankTwo₂ := fm2 modFld galGL curveA L
 end TotallyRealModularity

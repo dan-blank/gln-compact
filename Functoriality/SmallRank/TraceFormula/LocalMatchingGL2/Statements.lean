@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.TraceFormula.QuaternionComparison.WeightedOrbitSums
+import Functoriality.SmallRank.Statements.UnitaryShimura.ShimuraVariety
+import Functoriality.SmallRank.TraceFormula.OrdinaryFixedPoints.DefiniteGroupStatements
 import Functoriality.SmallRank.Statements.SimpleTraceFormula.SmoothRepresentations
 import Functoriality.SmallRank.ClassFieldTheory.HasseNorm.UnramifiedInvolution
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.UnitaryGroupDefs

@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.TraceFormula.LocalMatchingGL2.Statements
-import Functoriality.SmallRank.TraceFormula.QuaternionComparison.WeightedOrbitSums
 section
 open scoped Classical
 open MulAction
