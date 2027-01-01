@@ -31,7 +31,7 @@ python3 tidy.py diff /tmp/work > /tmp/demo.patch
 - `export/proof/order`: if the checker says yes to a finished order, what falls with a declaration is the stretch behind it. Assumed: the table of who needs whom is right.
 - `auto/rows`: if the checker says yes, every row of a list has exactly one fate. Assumed: nothing about how the edits were made.
 - `auto/LoadOrder.lean`: in which order Lean loads files, and how `auto` keeps it. Assumed: the model of the import; `public`, `meta` and `all` are not in it.
-- `builder/proof`: a run that is stopped at any moment and started again takes no old compile for a new one. Assumed: no two hashes collide, and Lean answers the same for the same input.
+- `builder/proof`: a run that is stopped at any moment and started again takes no old compile for a new one. Assumed: no two hashes collide, and Lean answers the same for the same input. Known gap: when only a proof changes, the files above it are kept, but the old proof may have made a helper (such as `g.eq_1`) that one of them names. Lean does not notice this, `leanchecker` does. `OLD` and `OWED` keep older results on purpose and are not covered. A repair is being tested.
 
 ## What we learnt
 A full compile of gln is long, so most of this is about not compiling.
