@@ -1,7 +1,9 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.UnramifiedKummer.ValuationLemmas
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerGaloisGroup.StabilizerIsInertia
-import AnabelianGeometry.Foundations.Curves.UnramifiedExtensions.Subfields
+import AnabelianGeometry.Foundations.Curves.UnramifiedExtensions.FiniteExtensionFunctionField
+import AnabelianGeometry.Foundations.Curves.DivisorNorm.PlacesAsPrimes
+import AnabelianGeometry.Foundations.Curves.DivisorNorm.OrdersAsMultiplicities
+import AnabelianGeometry.Foundations.FunctionFields.DivisorNorm.DiscreteValuationRing
 
 noncomputable section
 

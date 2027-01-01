@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.MainTheorem.FunctionFieldStatement
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.DegreeZeroClasses
 import AnabelianGeometry.Foundations.Statements.ProLReconstruction.CharTwo
-import AnabelianGeometry.Foundations.Statements.ProLReconstruction.HyperbolicCurves
 
 noncomputable section
 

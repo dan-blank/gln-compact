@@ -1,6 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FieldTheory.ConstantExtension.Models
-import AnabelianGeometry.Foundations.Curves.UltraproductPicard.DivisorLift
+import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
+import AnabelianGeometry.Foundations.Curves.UltraproductPicard.DivisorLemmas
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
 
 noncomputable section

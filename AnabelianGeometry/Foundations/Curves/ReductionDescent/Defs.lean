@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.GoodReduction.TowerStatement
+import AnabelianGeometry.Foundations.Curves.GoodReduction.Defs
 import AnabelianGeometry.Foundations.Curves.GoodReduction.EqualCharacteristicStatements
 
 noncomputable section

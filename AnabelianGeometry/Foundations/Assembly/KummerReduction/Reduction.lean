@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Assembly.KummerReduction.Statements
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 import AnabelianGeometry.Foundations.Assembly.KummerReduction.Algebraicity
 
 noncomputable section

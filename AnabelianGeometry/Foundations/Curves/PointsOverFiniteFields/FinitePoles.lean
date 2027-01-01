@@ -1,7 +1,10 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.DegreeZeroClasses
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
-import AnabelianGeometry.Foundations.Curves.Poles.Part01
+import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
+import AnabelianGeometry.Foundations.Curves.FunctionDegree.PoleDivisorDegree
+import AnabelianGeometry.Foundations.Curves.FunctionDegree.DivisorDegree
+import AnabelianGeometry.Foundations.Curves.FunctionFibres.Divisors
 
 noncomputable section
 

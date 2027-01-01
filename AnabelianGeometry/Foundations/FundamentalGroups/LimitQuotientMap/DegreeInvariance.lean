@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Basic
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
 import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
 
 noncomputable section

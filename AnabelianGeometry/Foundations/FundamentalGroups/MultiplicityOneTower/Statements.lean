@@ -1,11 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.Representations
-import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Basic
-import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.VirtualCurves.GroupInduction
-import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.GroupDatum
-import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.Pushforward
 import AnabelianGeometry.Foundations.Statements.GenericTower.FrobeniusPush
 
 noncomputable section

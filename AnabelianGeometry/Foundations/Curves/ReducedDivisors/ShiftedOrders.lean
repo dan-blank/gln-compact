@@ -1,6 +1,12 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.ReducedDivisors.LaurentOrder
-import AnabelianGeometry.Foundations.Curves.ReducedDivisors.SimplePoles
+import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.PrincipalDegreeZero
+import AnabelianGeometry.Foundations.CurvesGoodReduction.TowerKummer.PointInjectivity
+import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.Main02
+import AnabelianGeometry.Foundations.CurvesGoodReduction.FunctionFields.UniformizerExistence
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.GaloisModule.ContinuousDeckTransformation
+import AnabelianGeometry.Foundations.WildCovers.BasePoints.Uniformizer
+import AnabelianGeometry.Foundations.WildCovers.NonTorsion.LocalData
 
 namespace PadicSections
 namespace G

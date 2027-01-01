@@ -1,4 +1,5 @@
-import AnabelianGeometry.Foundations.FreeProPGroup.BurnsideBasisGeneration
+import Mathlib
+import ForMathlib.Compatibility.MemLp
 
 namespace PadicSections
 namespace G

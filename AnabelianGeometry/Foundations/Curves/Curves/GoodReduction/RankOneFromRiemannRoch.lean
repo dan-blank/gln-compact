@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.Curves.Curves.ReductionOfPlaces.Main
 import AnabelianGeometry.Foundations.Curves.Curves.ReductionOfUnitDivisors.Main
 import AnabelianGeometry.Foundations.Curves.Curves.GoodReduction.LiftingRiemannRochSpaces
 import AnabelianGeometry.Foundations.Curves.Curves.ReductionOfPlaces.ReductionIntoRiemannRochSpace
-import AnabelianGeometry.Foundations.Curves.Curves.ResidueDisc.ValueAtPoint
 import AnabelianGeometry.Foundations.Curves.Curves.ResidueDisc.UniformizerOrderOne
 import AnabelianGeometry.Foundations.Curves.Curves.ReductionDimension.Main
 import AnabelianGeometry.Foundations.Curves.Curves.GoodReduction.DegreeDrop

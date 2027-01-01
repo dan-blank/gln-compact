@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.ClassFieldTheory.PrimeExponent.RealCyclicChains
-import AnabelianGeometry.Foundations.NumberFields.UnramifiedCharacters.PrimesAndOrbits
 
 
 noncomputable section

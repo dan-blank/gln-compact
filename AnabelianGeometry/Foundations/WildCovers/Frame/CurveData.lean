@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.WildCovers.Frame.Defs
-import AnabelianGeometry.Foundations.Ordinarity.OrdinaryCover.Statements
 
 open Filter
 

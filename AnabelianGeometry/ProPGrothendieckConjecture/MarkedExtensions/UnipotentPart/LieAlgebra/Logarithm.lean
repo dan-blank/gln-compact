@@ -1,4 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.UnipotentPartStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.ClopenClassStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.FrobeniusGroupData
 
 noncomputable section
 namespace ProPGrothendieck.MarkedExtensions₂.B

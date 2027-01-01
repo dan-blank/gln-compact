@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Valuations.FrobeniusExistence.Main
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
 
 noncomputable section

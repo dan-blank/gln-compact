@@ -1,7 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.GoodReductionSpreading.SeparableData
 import AnabelianGeometry.Foundations.Curves.Shafarevich.Part01
-import AnabelianGeometry.Foundations.Curves.Shafarevich.IndependenceAlmostEverywhere
+import AnabelianGeometry.Foundations.Curves.Shafarevich.IsomorphicReductions
 import AnabelianGeometry.Foundations.Curves.Shafarevich.RankOneClosure
 import AnabelianGeometry.Foundations.Curves.FunctionFields.SinglePoleFunction
 import AnabelianGeometry.Foundations.Curves.Shafarevich.PlaceExists

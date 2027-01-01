@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.LFunctions.CharacterSums.HeckeCharacter
-import AnabelianGeometry.Foundations.Adeles.FunctionFieldIdeles.DivisorsAndWeilDifferentials
+import AnabelianGeometry.Foundations.Curves.Curves.WeilDifferentials.Defs
 
 noncomputable section
 

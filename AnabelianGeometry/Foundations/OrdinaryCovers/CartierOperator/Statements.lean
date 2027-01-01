@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Ordinarity.OrdinaryCover.Statements
+import AnabelianGeometry.Foundations.Ordinarity.OrdinaryCover.FormsCartierOperator
 
 universe u
 

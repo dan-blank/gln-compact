@@ -1,7 +1,0 @@
-import AnabelianGeometry.Foundations.FieldTheory.Derivations.DifferentReduction
-import AnabelianGeometry.Foundations.Valuations.FundamentalIdentity.Main02
-import AnabelianGeometry.Foundations.FieldTheory.Derivations.Integrality
-import AnabelianGeometry.Foundations.FieldTheory.Derivations.OneDimensional
-namespace PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory
-theorem derivation_different_holds : DifferentInCovers := df_of_e1_of_di_of_dd fundamentalIdentity_holds fieldOfCoverExists_holds derivations_oneDimensional_holds
-end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory

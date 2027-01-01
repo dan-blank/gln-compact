@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.Pushforward
 
 noncomputable section
 

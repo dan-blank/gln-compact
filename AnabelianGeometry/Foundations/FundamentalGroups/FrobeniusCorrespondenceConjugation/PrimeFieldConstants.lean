@@ -1,6 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FieldTheory.RationalFunctionField.ClosureGaloisGroup
-import AnabelianGeometry.Foundations.ProfiniteGroups.ClosedRelations.Defs
+import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 
 noncomputable section
 

@@ -1,6 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.VirtualCurves.TowerGenusZero
-import AnabelianGeometry.Foundations.ProfiniteGroups.FrattiniSeries.Basic
+import AnabelianGeometry.Foundations.FundamentalGroups.Descent.FiniteData
+import AnabelianGeometry.Foundations.Assembly.FiniteClasses.AbstractFrame
 
 noncomputable section
 

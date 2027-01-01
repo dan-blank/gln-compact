@@ -2,7 +2,7 @@ import Mathlib
 import AnabelianGeometry.Foundations.FunctionFields.Places.Discrete
 import AnabelianGeometry.Foundations.FunctionFields.Genus.DivisorExistence
 import AnabelianGeometry.Foundations.Curves.SClassGroup.PrincipalDivisorDegree
-import AnabelianGeometry.Foundations.Curves.SClassGroup.EffectiveDivisorsFinite
+import AnabelianGeometry.Foundations.Curves.SClassGroup.PlacesBoundedDegree
 
 noncomputable section
 

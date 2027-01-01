@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Curves.KummerPicardTorsion.Decomposition
+import AnabelianGeometry.Foundations.Curves.KummerPicardTorsion.Statement
 
 noncomputable section
 

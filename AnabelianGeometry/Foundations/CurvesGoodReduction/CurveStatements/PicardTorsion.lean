@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.DivisorClasses
+import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.Defs
 import AnabelianGeometry.Foundations.CurvesGoodReduction.WeilPairing.Statements
 
 universe u

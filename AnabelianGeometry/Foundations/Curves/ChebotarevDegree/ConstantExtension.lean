@@ -3,7 +3,6 @@ import AnabelianGeometry.Foundations.Curves.Chebotarev.Defs
 import AnabelianGeometry.Foundations.Curves.ChebotarevDegree.FibreBound
 import AnabelianGeometry.Foundations.Curves.ChebotarevDegree.FixedResidues
 import AnabelianGeometry.Foundations.Curves.ChebotarevDegree.SmallDegreePoints
-import AnabelianGeometry.Foundations.Curves.ChebotarevDegree.ResidueFieldCard
 
 noncomputable section
 namespace PadicSections

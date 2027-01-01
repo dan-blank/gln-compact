@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.TameAffineLine.GaloisStatements
+import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 
 namespace PadicSections
 namespace G

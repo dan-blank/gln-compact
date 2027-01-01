@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FieldTheory.FiniteConstants.LinearIndependence
-import AnabelianGeometry.Foundations.FrobeniusConjugacy
+import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 
 namespace PadicSections
 namespace G

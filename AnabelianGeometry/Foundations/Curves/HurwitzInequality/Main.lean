@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FunctionDegree.EffectiveDivisors
+import AnabelianGeometry.Foundations.Curves.FunctionDegree.PoleDivisor
+import AnabelianGeometry.Foundations.Curves.GenusConstantExtension.NoPolesConstant
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PoleDegree
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.Main02
 import AnabelianGeometry.Foundations.Ordinarity.NonHyperelliptic.RiemannRochBound

@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.MovingLemma
 import AnabelianGeometry.Foundations.CurvesGoodReduction.KernelOfReduction.RiemannRochSpaces
 import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticRiemannRoch.CodimensionOne
-import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticRiemannRoch.DimensionDrop
 
 noncomputable section
 

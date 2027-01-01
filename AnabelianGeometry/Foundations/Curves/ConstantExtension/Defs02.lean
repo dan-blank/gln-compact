@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.GaloisAction
-import AnabelianGeometry.Foundations.Assembly.KummerReduction.Statements
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 
 noncomputable section
 

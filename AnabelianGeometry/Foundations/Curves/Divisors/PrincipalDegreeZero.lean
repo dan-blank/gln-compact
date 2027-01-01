@@ -1,5 +1,6 @@
 import AnabelianGeometry.Foundations.Curves.LocalExpansions.FrobeniusDivisor
-import AnabelianGeometry.Foundations.Curves.LinearEquivalence.VanishingRiemannRochSpace
+import AnabelianGeometry.Foundations.Curves.LinearEquivalence.Statements
+import AnabelianGeometry.Foundations.Curves.LinearEquivalence.Degree
 
 noncomputable section
 open scoped Classical

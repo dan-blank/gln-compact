@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.GaloisCohomology.InverseLimit.Defs
-import AnabelianGeometry.Foundations.GaloisCohomology.InducedModules.PlaceRepresentatives
+import AnabelianGeometry.Foundations.GaloisCohomology.InducedModules.Defs
 
 noncomputable section
 

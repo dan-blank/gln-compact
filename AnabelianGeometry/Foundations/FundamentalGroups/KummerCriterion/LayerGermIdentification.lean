@@ -1,9 +1,7 @@
 import Mathlib
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.Foundations.FundamentalGroups.LimitLayers.GeneralDefs
-import AnabelianGeometry.Foundations.FundamentalGroups.LimitLayers.Induction
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerGaloisGroup.GaloisOverBase
-import AnabelianGeometry.Foundations.Curves.UltraproductRiemannRoch.Uniformizers
+import AnabelianGeometry.Foundations.Curves.UltraproductRiemannRoch.ValuationLemmas
 
 noncomputable section
 

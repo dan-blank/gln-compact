@@ -1,5 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.ConstantExtension.MaximalProLExtension
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
+import AnabelianGeometry.Foundations.Curves.ConstantField.Main
 
 noncomputable section
 

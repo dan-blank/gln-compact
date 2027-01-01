@@ -1,9 +1,0 @@
-import AnabelianGeometry.Foundations.Algebra.GroupRingUnits.Reduction
-import AnabelianGeometry.Foundations.Combinatorics.Necklaces.Main
-import AnabelianGeometry.Foundations.Algebra.MagnusExpansion.Main
-import AnabelianGeometry.Foundations.Algebra.GroupRingLogarithm.Existence
-import AnabelianGeometry.Foundations.Algebra.GroupRingLogarithm.UnitFactorization
-import AnabelianGeometry.Foundations.Algebra.GroupRingLogarithm.Part04
-namespace PadicSections.G
-theorem groupRingUnits_holds : PadicSections.G.FunctionFieldLanglands.GroupRingUnramifiedFrobenius.GroupRingUnitsOnProduct := groupRingUnits_implication_holds necklaceCongruence_holds mg_holds₃ groupRingLogarithm_exists g3_holds₂ groupRingLogarithm_lemma_holds
-end PadicSections.G

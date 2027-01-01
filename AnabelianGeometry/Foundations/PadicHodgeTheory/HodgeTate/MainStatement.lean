@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.ClassFieldTheory.PrimeExponent.RealCyclicChains
 import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.PoissonSummation
 import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.OrbitSums
-import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.Tripod
 noncomputable section
 open Classical Matrix Filter NumberField
 namespace PadicSections.G.HilbertFormsHodgeTate

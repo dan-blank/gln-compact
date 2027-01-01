@@ -1,6 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.MarkedCurves.GenusZero
-import AnabelianGeometry.Foundations.Statements.MarkedCurves.GroupRingFunctions
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.VirtualCurves.GroupInduction
 
 noncomputable section

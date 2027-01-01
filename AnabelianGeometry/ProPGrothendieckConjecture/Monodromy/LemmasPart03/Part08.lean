@@ -22,7 +22,7 @@ theorem p2_l {k : Type} [Field k] [CharZero k] (hk : ∀ c : k, IsAlgebraic ℤ 
   have d : (a.den : ResidueField A) ≠ 0 := fun o => hl.one_lt.ne' (Nat.eq_one_of_dvd_coprimes a.reduced (Int.natCast_dvd.1 ((CharP.intCast_eq_zero_iff (ResidueField A) l _).1 (by rw [← e, o, mul_zero]))) ((CharP.cast_eq_zero_iff _ l _).1 o))
   rw [map_sub, map_natCast, ← map_natCast (ZMod.castHom (dvd_refl l) (ResidueField A)), ZMod.natCast_zmod_val, map_div₀, map_intCast, map_natCast, ← e, mul_div_cancel_right₀ _ d, sub_self]
 set_option maxHeartbeats 800000 in
-theorem p2_1 (wk : MarkedExtensions₂.WK) : ForallPadicRepresentations fun p _ _ κ Γ _ _ _ _ _ _ _ _ π ρ => ∀ T : Finset (RingAut κ), ∀ U ∈ 𝓝 (1 : Γ), ∃ c : Finset κ, ∀ A ≠ (⊤ : ValuationSubring κ), ↑c ⊆ (A : Set κ) → ∃ g : RingAut κ, ∃ q > (1 : ℕ), (∀ y ∈ A, A.valuation (g y - y ^ q) < 1) ∧
+theorem p2_1 : ForallPadicRepresentations fun p _ _ κ Γ _ _ _ _ _ _ _ _ π ρ => ∀ T : Finset (RingAut κ), ∀ U ∈ 𝓝 (1 : Γ), ∃ c : Finset κ, ∀ A ≠ (⊤ : ValuationSubring κ), ↑c ⊆ (A : Set κ) → ∃ g : RingAut κ, ∃ q > (1 : ℕ), (∀ y ∈ A, A.valuation (g y - y ^ q) < 1) ∧
     (cyclotomicCharacter κ p g : ℤ_[p]) = q ∧ ∀ τ ∈ T, ∃ e ∈ U, (π e).toRingEquiv = τ * g * τ⁻¹ ∧ ∀ α : PadicAlgCl p, (ρ e).HasEigenvalue α → ∀ ι : PadicAlgCl p →+* ℂ, ‖ι α‖ ^ 2 * q ≤ 1 := by
   classical
   intro p hp K Ω Ω' Γ _ _ _ _ _ _ _ _ _ _ _ r C π σ a ρ cπ oπ h sy T U u
@@ -55,7 +55,7 @@ theorem p2_1 (wk : MarkedExtensions₂.WK) : ForallPadicRepresentations fun p _ 
   let R : (Ω' ≃ₐ[adjoin Ω (S : Set Ω')] Ω') →ₜ* I → Multiplicative ℤ_[p] := ⟨.mk' (fun s i => f _ i.2.2 (c i.1 _ s)) fun _ _ => funext fun _ => by simp, continuous_pi fun i => (f ..).continuous.comp (c ..).continuous⟩
   have : IsAlgClosure (adjoin Ω (S : Set Ω')) Ω' := ⟨inferInstance, inferInstance⟩
   have : Algebra.IsAlgebraic ℚ Ω := ⟨fun c => (hk c).extendScalars (RingHom.injective_int _)⟩
-  obtain ⟨c₀, H⟩ := p2_rc wk Ω Ω' _ _ S R ((Algebra.IsAlgebraic.cardinalMk_le_max ℚ Ω).trans (by simpa using Cardinal.aleph0_le_continuum)) rfl (fun m o s k => funext fun ⟨τ, i, l⟩ => by
+  obtain ⟨c₀, H⟩ := p2_rc Ω Ω' _ _ S R ((Algebra.IsAlgebraic.cardinalMk_le_max ℚ Ω).trans (by simpa using Cardinal.aleph0_le_continuum)) rfl (fun m o s k => funext fun ⟨τ, i, l⟩ => by
     obtain ⟨W, b, v1, v2, v3⟩ := IR.SingleIrreducibleLayer.exists_place_inertia_of_point_inertia S tS ht m o s k
     have lt : ∀ y, W.valuation y < 1 → θ τ y = 0 ∨ (θ τ y)⁻¹ ∉ W.comap (θ τ).symm.toRingHom := fun y o => ((FinitelyGeneratedFields.valuation_lt_one_iff_eq_zero_or_inv_not_mem₁₂ ..).1 o).imp (by simp [·]) (by simpa using ·)
     exact f1 i l (W.comap (θ τ).symm.toRingHom) _ ⟨fun e => ht (sub_eq_zero.1 ((map_eq_zero _).1 ((lt _ v2).resolve_right fun n => n (e.ge trivial))) ▸ isAlgebraic_algebraMap b), fun y o => (exists_algebraMap_eq_of_isAlgebraic₅ o).elim fun z e => e ▸ show (θ τ).symm _ ∈ W from ti τ z ▸ v1 _⟩
@@ -102,9 +102,9 @@ theorem p2_n {p q : ℕ} [Fact p.Prime] (R : ℂ_[p] → Prop) (q1 : 1 < q) {ι 
   have q0 : (0 : ℝ) < q := by positivity
   rw [map_inv₀, map_mul, map_natCast, norm_inv, norm_mul, Complex.norm_natCast, inv_pow, inv_mul_le_one₀ (by positivity)] at this
   exact le_of_mul_le_mul_left (by linarith) q0
-theorem p2_of (wk : MarkedExtensions₂.WK) (wp : PairingAndCurveWeights) : P2 := by
+theorem p2_of (wp : PairingAndCurveWeights) : P2 := by
   intro p _ K Ω Ω' Γ _ _ _ _ _ _ _ _ _ _ _ r C π σ a ρ cπ oπ h sy T U u
-  obtain ⟨c, H⟩ := p2_1 wk p K Ω Ω' Γ r C π σ a ρ cπ oπ h sy T _ (inter_mem u (wp p K Ω Ω' Γ r C π σ a ρ cπ oπ h sy))
+  obtain ⟨c, H⟩ := p2_1 p K Ω Ω' Γ r C π σ a ρ cπ oπ h sy T _ (inter_mem u (wp p K Ω Ω' Γ r C π σ a ρ cπ oπ h sy))
   refine ⟨c, fun A v m => ?_⟩
   obtain ⟨g, q, q1, f, n, H⟩ := H A v m
   refine ⟨g, q, q1, f, n, fun τ m => ?_⟩

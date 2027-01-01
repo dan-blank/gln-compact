@@ -2,7 +2,6 @@ import Mathlib
 import AnabelianGeometry.Foundations.Families.DefinableFunctions.ClosureProperties
 import AnabelianGeometry.Foundations.Curves.ExactForms.LaurentExpansion
 import AnabelianGeometry.Foundations.Curves.FunctionDegree.DivisorDegree
-import AnabelianGeometry.Foundations.Curves.FunctionDegree.ProductInverse
 import AnabelianGeometry.Foundations.Curves.FunctionDegree.PoleDivisorDegree
 import AnabelianGeometry.Foundations.Valuations.FunctionFieldRamification.DegreeOnePlace
 

@@ -1,10 +1,10 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Families.CurveModels.AbstractModel
 import AnabelianGeometry.Foundations.Families.CurveModels.PrincipalDivisorFamilies
-import AnabelianGeometry.Foundations.Curves.FrobeniusStableRank.Statements
 import AnabelianGeometry.Foundations.Curves.FunctionFields.SinglePoleFunction
 import AnabelianGeometry.Foundations.LFunctions.CharacterSumVanishing.ConstantFunctions
-import AnabelianGeometry.Foundations.Curves.LinearEquivalence.VanishingRiemannRochSpace
+import AnabelianGeometry.Foundations.Curves.LinearEquivalence.Statements
+import AnabelianGeometry.Foundations.Curves.LinearEquivalence.Degree
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PrincipalDegreeZero
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
 

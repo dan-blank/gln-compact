@@ -1,8 +1,0 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.Assembly.Lemmas
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.UnipotentPart.Assembly.Main
-import AnabelianGeometry.Foundations.GaloisRepresentations.Purity.MainTheorems
-
-namespace ProPGrothendieck.MarkedExtensions₂.L
-open PadicSections.G.PurityGeneralLinear
-theorem weightsOnCurve_holds : B.WeightsOnCurveExactConstants := weightsOnCurve_of purityMain_LC purityMain_k0 purityMain_W2 tf_holds₃ tm_holds₄ purity_fundamentalIdentity
-end ProPGrothendieck.MarkedExtensions₂.L

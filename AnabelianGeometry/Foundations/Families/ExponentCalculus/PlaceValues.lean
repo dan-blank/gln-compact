@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Families.ExponentCalculus.Statements
-import AnabelianGeometry.Foundations.LFunctions.PermutationZeta.Statements
 import AnabelianGeometry.Foundations.Families.DefinableFunctions.BasisOrders
 
 noncomputable section

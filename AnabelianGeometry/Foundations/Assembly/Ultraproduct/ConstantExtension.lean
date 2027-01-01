@@ -1,10 +1,10 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.ConstantExtension.CountableModel
+import AnabelianGeometry.Foundations.FieldTheory.ConstantExtension.Models
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.PlaceExtension
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.LinearDisjointness
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.RiemannRochDimension
-import AnabelianGeometry.Foundations.Curves.ConstantExtension.TransitivityOnPlaces
-import AnabelianGeometry.Foundations.Curves.ConstantExtension.InvariantDivisorClasses
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.ResidueEmbedding
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.RiemannRochVanishing
 
 noncomputable section
 

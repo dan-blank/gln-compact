@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldDegree.ProfiniteFrobenius
 
 noncomputable section
 

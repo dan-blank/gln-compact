@@ -1,7 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FunctionFields.ArtinSchreierCurve.Algebraic
 import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticRiemannRoch.PolynomialSpaceDimension
-import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticRiemannRoch.DimensionDrop
+import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticRiemannRoch.CodimensionOne
 import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticDivisors.Main
 import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticConstantFunctions.NoPoles
 import AnabelianGeometry.Foundations.Curves.Curves.HyperellipticOctic.FunctionFieldData

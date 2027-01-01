@@ -1,8 +1,0 @@
-import AnabelianGeometry.Foundations.GaloisRepresentations.Chebotarev.Main02
-import AnabelianGeometry.Foundations.GaloisRepresentations.Chebotarev.Average
-import AnabelianGeometry.Foundations.GaloisRepresentations.TwistClasses.Representatives
-import AnabelianGeometry.Foundations.EtaleCohomology.LocalSystems.Induction
-import AnabelianGeometry.Foundations.Curves.Chebotarev.Main
-namespace PadicSections.G.FunctionFieldLanglands
-theorem mergeForAll_and_chebotarev_holds : HCh ∧ HAv ∧ MergeForAll ∧ ConjugateInductionRestriction ∧ WeakChebotarevFunctionField := ⟨hCh_holds, hAv_holds, mergeForAll_holds, xInd_holds, FunctionFieldChebotarev.weak_chebotarev_holds⟩
-end PadicSections.G.FunctionFieldLanglands

@@ -1,8 +1,9 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 import AnabelianGeometry.Foundations.Adeles.NonabelianHondaTate.Defs
-import AnabelianGeometry.Foundations.Valuations.ConstantExtensionPlaces.ResidueFieldEmbeddings
-import AnabelianGeometry.Foundations.Curves.FunctionFieldPlaces.IdeleDivisor
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.Tower
+import AnabelianGeometry.Foundations.Curves.FunctionFieldPlaces.PrincipalDegreeZero
 import AnabelianGeometry.Foundations.FunctionFields.Genus.FiniteDimension
 
 noncomputable section

@@ -1,4 +1,6 @@
-import AnabelianGeometry.Foundations.Curves.InertiaFixedRoots.PlaceBelow
+import AnabelianGeometry.Foundations.Curves.KummerPicardTorsion.KummerStatements
+import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldExtension.ConstantsAlgebraicallyClosed
+import AnabelianGeometry.Foundations.FundamentalGroups.TowerPlaces.ValuationExtension
 import AnabelianGeometry.Foundations.Valuations.KummerInertia.FiniteLevel
 import AnabelianGeometry.Foundations.Valuations.KummerInertia.KrullClosed
 import AnabelianGeometry.Foundations.Valuations.KummerInertia.ValueComparison

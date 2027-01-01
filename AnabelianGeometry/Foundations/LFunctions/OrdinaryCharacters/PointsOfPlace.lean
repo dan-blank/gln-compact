@@ -1,9 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.WeilBound.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.AffineTower.FiniteFieldReduction
-import AnabelianGeometry.Foundations.Curves.DivisorFiniteness.PlacesOfGivenDegree
-import AnabelianGeometry.Foundations.LFunctions.EulerProducts.CompleteHomogeneousSums
-import AnabelianGeometry.Foundations.Curves.DivisorOfNorm.ResidueFieldCard
+import AnabelianGeometry.Foundations.Curves.DivisorFiniteness.EffectiveDivisorsAndClasses
 
 noncomputable section
 

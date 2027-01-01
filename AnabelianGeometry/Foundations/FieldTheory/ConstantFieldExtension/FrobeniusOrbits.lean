@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldExtension.CompositumField
+import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldExtension.Constants
 
 noncomputable section
 

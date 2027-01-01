@@ -2,7 +2,10 @@ import Mathlib
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.MovingLemma
 import AnabelianGeometry.Foundations.Curves.KummerPlaces.ConstantResidues
 import AnabelianGeometry.Foundations.Valuations.FundamentalIdentity.PlaceBelow
-import AnabelianGeometry.Foundations.ClassFieldTheory.HeckeCharacterBound.DegreeOneResidues
+import AnabelianGeometry.Foundations.Curves.Curves.WeilDifferentials.Defs
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
+import AnabelianGeometry.Foundations.FunctionFields.DivisorNorm.DiscreteValuationRing
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PoleDegree
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.AlgebraicallyClosed
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.PrincipalDegreeZero

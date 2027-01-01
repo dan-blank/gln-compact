@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericPointLifts.Statement
 import AnabelianGeometry.Foundations.FundamentalGroups.OuterActionFactoring.Conjugation
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerGaloisGroup.Profinite
 
 noncomputable section
 

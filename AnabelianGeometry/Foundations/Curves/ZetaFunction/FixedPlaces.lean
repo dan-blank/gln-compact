@@ -4,7 +4,7 @@ import AnabelianGeometry.Foundations.Curves.ZetaFunction.Counts
 import AnabelianGeometry.Foundations.Curves.ChebotarevClassCount.Main
 import AnabelianGeometry.Foundations.Curves.InvariantDivisorDegree.SchmidtMain
 import AnabelianGeometry.Foundations.Curves.ChebotarevDegree.ConstantExtension
-import AnabelianGeometry.Foundations.Curves.Chebotarev.PeriodicPlace
+import AnabelianGeometry.Foundations.WildCovers.ZeroDivisorDegree.ExistenceOfZero
 import AnabelianGeometry.Foundations.Curves.Curves.FiniteFieldCounts.CanonicalClass
 
 noncomputable section

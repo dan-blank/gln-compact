@@ -38,7 +38,7 @@ theorem weightTheorems : WeightTheorems₂ p where
   cyclotomic K Ω _ _ _ _ _ μ := MotivicMarkedExtensions.X.xa_of_atEveryPrime MeasureValuedCocycles.places_lemma_one_holds p K Ω μ prime.out.two_le
   layers K Ω Q E _ _ _ _ _ _ _ _ _ _ _ j π exact surface h := by
     have eigenvalues := MonodromyTensorLemmas.E.B.layerRootLemma1_holds_atEveryPrime
-    have pure := MonodromyTensorLemmas.E.B.layerRootLemma2_of_atEveryPrime (MonodromyTensorLemmas.E.p2_of (MarkedExtensions₂.B.wk_of MarkedExtensions₂.L.weightsOnCurve_holds) MonodromyTensorLemmas.E.wp_holds) MotivicMarkedExtensions.T1.K.uniformApprox_holds_atEveryPrime
+    have pure := MonodromyTensorLemmas.E.B.layerRootLemma2_of_atEveryPrime (MonodromyTensorLemmas.E.p2_of MonodromyTensorLemmas.E.wp_holds) MotivicMarkedExtensions.T1.K.uniformApprox_holds_atEveryPrime
     have norms := MonodromyTensorLemmas.A.characterNorm_of_normToRationals_atEveryPrime (MonodromyTensorLemmas.A.normToRationals_of_atEveryPrime MeasureValuedCocycles.places_lemma_one_holds) eigenvalues pure
     have weights := MonodromyTensorLemmas.T.t3b_of_atEveryPrime norms MonodromyTensorLemmas.A.hs_holds_atEveryPrime MonodromyTensorLemmas.weightsGiveSimpleParts_holds_atEveryPrime (MonodromyTensorLemmas.H.e8_of_atEveryPrime MonodromyTensorLemmas.T.th_holds_atEveryPrime)
     have hp := prime.out.two_le

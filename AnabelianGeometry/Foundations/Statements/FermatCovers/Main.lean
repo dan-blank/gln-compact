@@ -1,5 +1,8 @@
-import AnabelianGeometry.Foundations.Curves.AffineCurves.Defs
-import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.Statement
+import Mathlib
+import AnabelianGeometry.Foundations.Valuations.OrderBounds.AtPoint
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
+import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 
 namespace PadicSections
 namespace G

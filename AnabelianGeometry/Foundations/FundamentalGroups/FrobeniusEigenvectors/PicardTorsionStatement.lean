@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.CharacterDatum
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.GaloisAction
 
 noncomputable section

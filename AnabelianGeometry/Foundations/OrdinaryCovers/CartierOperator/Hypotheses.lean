@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.OrdinaryCovers.CartierOperator.CyclicCoverNewForms
+import AnabelianGeometry.Foundations.OrdinaryCovers.CartierOperator.Implications
 
 universe u
 

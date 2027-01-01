@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerGaloisGroup.AlgebraicResidues
-import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.GaloisStatements
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
 import AnabelianGeometry.Foundations.Curves.ReductionLifting.PlaceBelow
 import AnabelianGeometry.Foundations.Curves.PrimeDegreeFunction.PlacesAndDivisors
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PoleDegree

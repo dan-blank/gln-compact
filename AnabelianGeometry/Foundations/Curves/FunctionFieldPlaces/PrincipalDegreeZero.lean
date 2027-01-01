@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Adeles.FunctionFieldIdeles.DivisorsAndWeilDifferentials
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.DegreeZeroClasses
+import AnabelianGeometry.Foundations.Curves.Curves.WeilDifferentials.Defs
 import AnabelianGeometry.Foundations.Curves.SClassGroup.PrincipalDivisorDegree
 import AnabelianGeometry.Foundations.Curves.SClassGroup.Finite
 import AnabelianGeometry.Foundations.Curves.SClassGroup.RiemannRochZeroDivisor

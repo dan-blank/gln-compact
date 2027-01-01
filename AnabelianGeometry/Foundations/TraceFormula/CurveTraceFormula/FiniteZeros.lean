@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
-import AnabelianGeometry.Foundations.Curves.Curves.ResidueDisc.ValueAtPoint
+import AnabelianGeometry.Foundations.CurvesGoodReduction.GoodReduction.RankOneStatements
 
 noncomputable section
 

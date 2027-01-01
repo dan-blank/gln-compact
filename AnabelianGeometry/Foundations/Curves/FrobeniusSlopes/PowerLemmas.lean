@@ -1,4 +1,4 @@
-import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.Part06
+import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.GeometricCurve
 
 noncomputable section
 open scoped Classical

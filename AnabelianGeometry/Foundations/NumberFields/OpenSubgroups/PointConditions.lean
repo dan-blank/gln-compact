@@ -1,6 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FilteredGroupCocycles.ProPPresentation
-import AnabelianGeometry.Foundations.Valuations.ReesIzumi.Statement
+import AnabelianGeometry.Foundations.Statements.FunctionFieldReconstruction.FixedFieldStatements
+import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.FiniteIndex
 
 noncomputable section
 

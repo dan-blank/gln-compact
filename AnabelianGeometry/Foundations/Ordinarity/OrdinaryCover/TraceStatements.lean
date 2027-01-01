@@ -1,7 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Ordinarity.Frobenius.Model
 import AnabelianGeometry.Foundations.Ordinarity.Frobenius.ModelPowers
-import AnabelianGeometry.Foundations.Ordinarity.OrdinaryCover.Statements
+import AnabelianGeometry.Foundations.Ordinarity.OrdinaryCover.FormsCartierOperator
 
 universe u
 

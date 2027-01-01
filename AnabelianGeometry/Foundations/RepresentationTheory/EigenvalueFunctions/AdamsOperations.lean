@@ -1,6 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.RepresentationTheory.EigenvalueFunctions.Defs
-import AnabelianGeometry.Foundations.LinearAlgebra.MatrixRoots.TracePowerRoots
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 
 noncomputable section
 

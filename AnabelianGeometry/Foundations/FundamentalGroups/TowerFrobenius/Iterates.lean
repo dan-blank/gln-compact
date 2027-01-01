@@ -1,5 +1,10 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.TowerPlaces.Statement
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
+import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.Statement
+import AnabelianGeometry.Foundations.Curves.Curves.FiniteFieldCounts.CanonicalDegreeCount
+import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.EffectiveInvariantDivisors
+import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.PicardIsomorphism
+import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.GeometricInstance
 
 namespace PadicSections
 namespace G

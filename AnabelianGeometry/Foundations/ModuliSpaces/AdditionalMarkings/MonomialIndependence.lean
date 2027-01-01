@@ -1,4 +1,11 @@
-import AnabelianGeometry.Foundations.Curves.PicardTorsion.PicardMap
+import Mathlib
+import AnabelianGeometry.Foundations.Curves.UltraproductPicard.DivisorLemmas
+import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
+import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.PrincipalDegreeZero
+import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.AlgebraicallyClosed
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.PlaceExtension
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.LinearDisjointness
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.RiemannRochDimension
 import AnabelianGeometry.Foundations.ModuliSpaces.TowerGroups.Unipotence
 import AnabelianGeometry.Foundations.ModuliSpaces.DefinableFamilies.LevelKernel
 import AnabelianGeometry.Foundations.Families.CurveModels.PrincipalDivisorFamilies

@@ -1,7 +1,8 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.LiftingChoices.Defs
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
-import AnabelianGeometry.Foundations.Curves.HenselNormLifting.LiftingFromCount
+import AnabelianGeometry.Foundations.Curves.HenselNormLifting.DivisorCount
+import AnabelianGeometry.Foundations.Curves.HenselNormLifting.LiftingSeparatingCase
 
 noncomputable section
 

@@ -1,6 +1,6 @@
 import AnabelianGeometry.Foundations.Families.FrobeniusCounts.FiniteData
 import AnabelianGeometry.Foundations.Statements.CurvesAndJacobians.TowerPairs
-import AnabelianGeometry.Foundations.Statements.ProLReconstruction.HyperbolicCurves
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.CharTwo
 noncomputable section
 open Classical
 namespace PadicSections.G.FrobeniusCount

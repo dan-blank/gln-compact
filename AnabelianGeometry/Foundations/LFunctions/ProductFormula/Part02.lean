@@ -1,7 +1,0 @@
-import AnabelianGeometry.Foundations.LFunctions.ProductFormula.Part01
-import AnabelianGeometry.Foundations.FieldTheory.Derivations.OneDimensional
-import AnabelianGeometry.Foundations.Curves.Residues.ArtinSchreierCharacter
-import AnabelianGeometry.Foundations.LFunctions.CharacterSums.Main
-namespace PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory
-theorem characterFormula_of_reciprocity (h : Rec) : HFm := characterFormulaOfDerivations_holds derivations_oneDimensional_holds h artinSchreier_local_form characterSum_lemma_holds
-end PadicSections.G.FunctionFieldLanglands.ProductFormulaTraceTheory

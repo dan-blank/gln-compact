@@ -1,4 +1,8 @@
-import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.HeckeStatements
+import Mathlib
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.DegreeZeroClasses
+import AnabelianGeometry.Foundations.Curves.Curves.WeilDifferentials.Defs
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 
 noncomputable section
 

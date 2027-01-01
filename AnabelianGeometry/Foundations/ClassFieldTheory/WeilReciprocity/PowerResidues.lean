@@ -1,4 +1,12 @@
-import AnabelianGeometry.Foundations.Statements.Places.Basic
+import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs02
+import Mathlib.GroupTheory.Nilpotent
+import Mathlib.Topology.Algebra.Group.Basic
+import Mathlib.NumberTheory.Padics.PadicIntegers
+import AnabelianGeometry.Foundations.Valuations.OrderBounds.AtPoint
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
+import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.LocalizedPolynomialRing
+import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.Defs
 import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.OrderAtPlace
 import AnabelianGeometry.Foundations.Curves.ConverseTheorem.ZerosAndPoles
 

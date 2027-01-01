@@ -1,9 +1,11 @@
-import AnabelianGeometry.Foundations.FundamentalGroups.ProLTower.Clauses
+import Mathlib
+import AnabelianGeometry.Foundations.Valuations.OrderBounds.AtPoint
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
+import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 import Mathlib.GroupTheory.Nilpotent
 import Mathlib.Topology.Algebra.Group.Basic
-import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.Defs
 import Mathlib.NumberTheory.Padics.PadicIntegers
-import AnabelianGeometry.Foundations.Statements.KummerTheory.LocalCharacters
 import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.LocalizedPolynomialRing
 import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.Defs
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs02

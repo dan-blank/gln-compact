@@ -1,6 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.WildCovers.BasePoints.Uniformizer
-import AnabelianGeometry.Foundations.Curves.ChebotarevTwist.FunctionField
 
 namespace PadicSections
 namespace G

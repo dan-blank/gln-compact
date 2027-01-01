@@ -1,5 +1,12 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.FrobeniusDifferenceZeros.Divisors
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
+import AnabelianGeometry.Foundations.Statements.MarkedCurves.AllGenera
+import AnabelianGeometry.Foundations.Curves.SClassGroup.PlacesBoundedDegree
+import AnabelianGeometry.Foundations.Curves.SClassGroup.RiemannRochZeroDivisor
+import AnabelianGeometry.Foundations.Curves.SClassGroup.RiemannRochUpperBound
+import AnabelianGeometry.Foundations.Curves.SClassGroup.PrincipalDivisorDegree
+import AnabelianGeometry.Foundations.Curves.PointSplitting.ValuationRingLocalization
 import AnabelianGeometry.Foundations.Curves.SClassGroup.Finite
 
 noncomputable section

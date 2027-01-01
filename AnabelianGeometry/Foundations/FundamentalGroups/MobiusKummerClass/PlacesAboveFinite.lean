@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.Valuations.GaloisExtensions.Transitivity
-import AnabelianGeometry.Foundations.FundamentalGroups.MobiusKummerClass.Statements
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 import AnabelianGeometry.Foundations.Curves.ReductionDescent.ContractionProper
 
 noncomputable section

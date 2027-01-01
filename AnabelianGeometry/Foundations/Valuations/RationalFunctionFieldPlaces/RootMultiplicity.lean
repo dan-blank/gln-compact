@@ -1,7 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.ResidueFieldCardinality
 import AnabelianGeometry.Foundations.WildCovers.LaurentExpansion.AlgebraicOverPolynomials
-import AnabelianGeometry.Foundations.FieldTheory.FunctionFieldGaloisGroup.Defs
 
 noncomputable section
 

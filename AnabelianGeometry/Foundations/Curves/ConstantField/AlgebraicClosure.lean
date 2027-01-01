@@ -4,7 +4,6 @@ import AnabelianGeometry.Foundations.Curves.PRank.CartierFixedForms
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
 import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.KummerRelationOnLevels
 import AnabelianGeometry.Foundations.Assembly.FunctionFieldReconstruction.Part01
-import AnabelianGeometry.Foundations.Curves.PointsReconstruction.OneLevelStatements
 import AnabelianGeometry.Foundations.Curves.ConstantField.FrobeniusFixedSubfield
 
 noncomputable section

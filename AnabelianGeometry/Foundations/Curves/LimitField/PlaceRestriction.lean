@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FieldTheory.CountableModels.ZerosAndPoles
-import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.BoundedDegreeField
+import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
 
 noncomputable section
 

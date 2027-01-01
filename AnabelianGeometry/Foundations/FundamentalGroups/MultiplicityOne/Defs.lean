@@ -1,6 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.ProfiniteGroups.FrattiniSeries.Basic
-import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.Statement
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
+import AnabelianGeometry.Foundations.FundamentalGroups.Descent.FiniteData
+import AnabelianGeometry.Foundations.Assembly.FiniteClasses.AbstractFrame
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.Statement
 
 noncomputable section

@@ -1,7 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.Algebraicity
-import AnabelianGeometry.Foundations.Curves.ConstantExtension.GenusPlacesStatements
-import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.DatumAxioms
 
 noncomputable section
 

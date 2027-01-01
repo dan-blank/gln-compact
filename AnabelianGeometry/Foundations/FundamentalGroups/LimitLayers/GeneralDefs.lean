@@ -1,5 +1,9 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.LimitLayers.Defs
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.MainTheorem.FunctionFieldStatement
+import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
+import AnabelianGeometry.Foundations.FundamentalGroups.Descent.FiniteData
+import AnabelianGeometry.Foundations.Assembly.FiniteClasses.AbstractFrame
 
 noncomputable section
 

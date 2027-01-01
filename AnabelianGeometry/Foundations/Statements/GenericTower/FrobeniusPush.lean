@@ -1,6 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.DatumAxioms
-import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.Pushforward
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
 
 noncomputable section
 

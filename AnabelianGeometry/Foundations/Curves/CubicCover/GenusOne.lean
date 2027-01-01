@@ -1,7 +1,5 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.CubicCover.BranchFunction
-import AnabelianGeometry.Foundations.Curves.KummerHurwitz.Main
-import AnabelianGeometry.Foundations.Curves.ReductionDescent.KummerStepGenus
 import AnabelianGeometry.Foundations.Curves.ProjectiveLine.GenusZero
 import AnabelianGeometry.Foundations.Curves.ProjectiveLine.LinearPrimes
 import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.GeometricInstance

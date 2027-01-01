@@ -6,11 +6,11 @@ noncomputable section
 namespace ProPGrothendieck.MonodromyTensorLemmas.E
 open ProPGrothendieck.MotivicMarkedExtensions ProPGrothendieck.MotivicMarkedExtensions.X
 open IntermediateField ProPGrothendieck.MeasureValuedCocycles Polynomial ProPGrothendieck.IR ProPGrothendieck.IR.SingleIrreducibleLayer Multiplicative
-open ProPGrothendieck.MarkedExtensions₂ (FrobeniusGroupData₂ WK IsFrobeniusOffSet)
+open ProPGrothendieck.MarkedExtensions₂ (FrobeniusGroupData₂ IsFrobeniusOffSet)
 open ProPGrothendieck.MarkedExtensions₂.B (kf_gal mem_fixingSubgroup_isOfFinOrder_iff commutator_mem_fixingSubgroup_isOfFinOrder isClosed_fixingSubgroup_isOfFinOrder cy_eq_of_map_isOfFinOrder_eq_pow)
 open ProPGrothendieck.MarkedExtensions₂.M (IsInertiaMap gaussPoints_holds gaussPoint_valuation_algebraMap_lt_one_iff)
 open ProPGrothendieck.SurfaceActionWeightCriterion (LiesOverGaussPoint)
-theorem p2_core (du : DiscHasNoDegreePCover) (sd : WK) {p : ℕ} [Fact p.Prime] {k Ω B : Type} [Field k] [CharZero k] [IsAlgClosed k] [Field Ω] [Algebra k Ω] {x z : Ω} [Algebra.IsAlgebraic k⟮x⟯ Ω] [IsAlgClosed Ω]
+theorem p2_core (du : DiscHasNoDegreePCover) {p : ℕ} [Fact p.Prime] {k Ω B : Type} [Field k] [CharZero k] [IsAlgClosed k] [Field Ω] [Algebra k Ω] {x z : Ω} [Algebra.IsAlgebraic k⟮x⟯ Ω] [IsAlgClosed Ω]
     [Group B] [TopologicalSpace B] [Pf B] (ρ : MulAction.stabilizer (Ω ≃ₐ[k⟮x⟯] Ω) z →ₜ* B) (ht : Transcendental k x) (pp : ∀ U : OpenSubgroup ρ.toMonoidHom.range, ∃ e, U.toSubgroup.index = p ^ e)
     {c : Finset k} {L : IntermediateField ℚ k} [Algebra.IsAlgebraic L k] {l : ℕ} {O : ValuationSubring k} {R : ValuationSubring Ω} (hl : l.Prime) (l1 : O.valuation l < 1)
     (l2 : ∀ a ∈ L, a ∈ O → ∃ m : ℕ, O.valuation (a - m) < 1) (cO : (c : Set k) ⊆ O) (gs : LiesOverGaussPoint O x R) (p1 : O.valuation p = 1)
@@ -59,7 +59,7 @@ theorem p2_core (du : DiscHasNoDegreePCover) (sd : WK) {p : ℕ} [Fact p.Prime] 
   have := CuspidalExtension.profinite_of_isClosed_subgroup D' ((Subgroup.isClosed_of_isOpen _ (stabilizer_isOpen_of_isIntegral z)).preimage i.continuous)
   let i' : D' →ₜ* MulAction.stabilizer (Ω ≃ₐ[k⟮x⟯] Ω) z := ⟨(i.toMonoidHom.comp D'.subtype).codRestrict _ fun d => d.2, (i.continuous.comp continuous_subtype_val).subtype_mk _⟩
   have fx : ∀ g : Ω ≃ₐ[k⟮x⟯] Ω, g x = x ∧ ∀ a, g (algebraMap k Ω a) = algebraMap k Ω a := fun g => ⟨g.commutes (AdjoinSimple.gen k x), (g.restrictScalars k).commutes⟩
-  have := eigenvalueNormBound_range_of_frobenius_conj sd p (GaloisField l n) E B D' (π τ) (π ⟨z, u1⟩) (insert (π τ) (c.attach.image fun a : c => (π (τ - j ⟨a, cO a.2⟩))⁻¹)) (.mk' (fun d => (r d.1).toRingEquiv) fun a b => RingEquiv.ext fun y => by simp)
+  have := eigenvalueNormBound_range_of_frobenius_conj p (GaloisField l n) E B D' (π τ) (π ⟨z, u1⟩) (insert (π τ) (c.attach.image fun a : c => (π (τ - j ⟨a, cO a.2⟩))⁻¹)) (.mk' (fun d => (r d.1).toRingEquiv) fun a b => RingEquiv.ext fun y => by simp)
     (ρ.comp i') φ b (fun e => ((pj p).1 (by simpa using congrArg (algebraMap _ E) e)).ne p1) (fun a => ?_) ?_
     (fun y => ((stabilizer_isOpen_of_isIntegral (K := K) y).preimage (r.continuous.comp continuous_subtype_val)).mem_nhds (by simp)) (fun g => ⟨?_, fun ⟨a, b, e⟩ => ?_⟩) (fun d A m v => ?_)
     (hφ τ τ s1.symm).symm (hφ _ _ s2.symm).symm (fun y u => ?_) fun d => ?_
@@ -122,7 +122,7 @@ theorem p2_core (du : DiscHasNoDegreePCover) (sd : WK) {p : ℕ} [Fact p.Prime] 
     refine ⟨⟨e, show i e z = z by simpa only [s2] using (v z).trans (congrArg s d.2)⟩, p0.forall.2 fun y => ?_, hb _ _ v⟩
     have a := (kp d y).2 y.2
     exact (congrArg (r e) (hφ y ⟨_, (s4 _).2 y.2⟩ rfl).symm).trans ((p6 e _ ⟨_, (s4 _).2 a⟩ (v y).symm).symm.trans ((hφ ⟨_, a⟩ _ rfl).trans (congrArg φ (p6 d y _ rfl))))
-theorem p2_rc (sd : WK) : SingleIrreducibleLayer.ForallUnramifiedProfiniteMap fun k Ω _ _ _ _ _ F _ _ _ ρ => ∀ (p : ℕ) [Fact p.Prime] (T : Set k) (S : Finset Ω), Algebra.trdeg k F = 1 → IsTranscendenceBasis ℚ ((↑) : T → k) → (∀ U : OpenSubgroup ρ.toMonoidHom.range, ∃ e, U.toSubgroup.index = p ^ e) →
+theorem p2_rc : SingleIrreducibleLayer.ForallUnramifiedProfiniteMap fun k Ω _ _ _ _ _ F _ _ _ ρ => ∀ (p : ℕ) [Fact p.Prime] (T : Set k) (S : Finset Ω), Algebra.trdeg k F = 1 → IsTranscendenceBasis ℚ ((↑) : T → k) → (∀ U : OpenSubgroup ρ.toMonoidHom.range, ∃ e, U.toSubgroup.index = p ^ e) →
     ∃ c : Finset k, ∀ (l : ℕ) (O : ValuationSubring k), l.Prime → ↑c ⊆ (O : Set k) → O.valuation l < 1 → (∀ a ∈ adjoin ℚ T, a ∈ O → ∃ m : ℕ, O.valuation (a - m) < 1) → ∃ (s : Ω ≃+* Ω) (q : ℕ), (∀ z ∈ S, s z = z) ∧ (1 < q ∧ (∀ a ∈ O, ∀ b, algebraMap k Ω b = s (algebraMap k Ω a) → O.valuation (b - a ^ q) < 1) ∧ ∀ m a, a ^ p ^ m = 1 → s (algebraMap k Ω a) = algebraMap k Ω (a ^ q)) ∧ ∀ a, (∀ g g' : Ω ≃ₐ[F] Ω, (∀ z, g' (s z) = s (g z)) → pwR a (ρ g) (ρ g')) → eigenvalueNormBound₃ p q a ρ.toMonoidHom.range := by
   classical
   intro k Ω B _ _ _ _ _ _ F _ A _ _ _ ρ hk hF un p hp T S d tb pp
@@ -161,7 +161,7 @@ theorem p2_rc (sd : WK) : SingleIrreducibleLayer.ForallUnramifiedProfiniteMap fu
     (isClosed_iff_nhds.2 fun s h w => by
       obtain ⟨_, ⟨v, a, rfl⟩, b⟩ := h _ (((stabilizer_isOpen_of_isIntegral (K := F) w).leftCoset s).mem_nhds (mem_own_leftCoset _ s))
       exact (congrArg s a : s (v w) = s w) ▸ b w) (si.forall.2 fun g => (dd g).elim fun d u => ⟨i ⟨d, u.2.1.trans g.2⟩, u.1, u.2.2⟩)
-  have co := p2_core discHasNoDegreePCover_holds sd (p := p) (ρ.comp i) ht (ri ▸ pp) hl l1 l2 m.2.1 gs ((NodalCurveReduction.valuation_eq_one_iff_mem_and_inv_mem₉ _ _).2 ⟨Nat.cast_ne_zero.2 hp.out.ne_zero, natCast_mem O p, m.1⟩) (fun g => ?_) (h2 O m.2.2.1)
+  have co := p2_core discHasNoDegreePCover_holds (p := p) (ρ.comp i) ht (ri ▸ pp) hl l1 l2 m.2.1 gs ((NodalCurveReduction.valuation_eq_one_iff_mem_and_inv_mem₉ _ _).2 ⟨Nat.cast_ne_zero.2 hp.out.ne_zero, natCast_mem O p, m.1⟩) (fun g => ?_) (h2 O m.2.2.1)
     (fun W xW n => ?_) S
   · obtain ⟨s, q, s1, s2, s3⟩ := co
     exact ⟨s, q, s1, s2, fun a h => ri ▸ s3 a fun g g' o => h (i g) (i g') o⟩

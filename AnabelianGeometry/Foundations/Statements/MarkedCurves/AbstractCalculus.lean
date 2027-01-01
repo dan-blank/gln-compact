@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Statements.MarkedCurves.GroupRingFunctions
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 
 noncomputable section
 

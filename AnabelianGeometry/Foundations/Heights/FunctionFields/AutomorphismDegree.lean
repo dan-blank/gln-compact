@@ -1,7 +1,10 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Curves.GenericPoint.FiniteExtension
 import AnabelianGeometry.Foundations.Curves.FunctionFieldTransport.FunctionField
-import AnabelianGeometry.Foundations.Heights.FunctionFields.HeightAsDegree
+import AnabelianGeometry.Foundations.Heights.FunctionFields.Defs
+import AnabelianGeometry.Foundations.Curves.Curves.RiemannHurwitz.Orders
+import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.PoleDegree
+import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
 
 namespace PadicSections
 namespace G

@@ -1,5 +1,5 @@
 import AnabelianGeometry.Foundations.Curves.GeometricFunctionField.Frobenius
-import AnabelianGeometry.Foundations.Curves.DivisorFiniteness.PlacesOfGivenDegree
+import AnabelianGeometry.Foundations.Curves.DivisorFiniteness.EffectiveDivisorsAndClasses
 import AnabelianGeometry.Foundations.Curves.UltraproductRiemannRoch.ValuationLemmas
 
 noncomputable section

@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FieldTheory.Ultralimit.BoundedDegreeField
+import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.MainTheorem.FunctionFieldStatement
+import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
 import AnabelianGeometry.Foundations.Curves.UltraproductGenus.DivisorSums
 
 noncomputable section

@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerReduction.ValuationSubringLemmas
-import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Basic
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
 
 noncomputable section
 namespace PadicSections

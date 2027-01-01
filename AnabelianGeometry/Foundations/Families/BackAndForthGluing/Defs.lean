@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.FundamentalGroups.Descent.Statements
-import AnabelianGeometry.Foundations.FundamentalGroups.LimitLayers.Defs
+import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
 
 noncomputable section
 

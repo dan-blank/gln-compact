@@ -1,7 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.PoissonSummation
 import AnabelianGeometry.Foundations.AutomorphicForms.HilbertModularity.NarrowClassRepresentatives
-import AnabelianGeometry.Foundations.NumberFields.UnramifiedCharacters.PrimesAndOrbits
+import AnabelianGeometry.Foundations.NumberFields.UnramifiedCharacters.CharacteristicTwoClosure
 import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.GroupAction
 
 

@@ -1,5 +1,5 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FrobeniusConjugacy
+import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 
 noncomputable section
 

@@ -1,6 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Curves.GoodReduction.TowerStatement
-import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Basic
+import AnabelianGeometry.Foundations.Curves.GoodReduction.Defs
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
 
 noncomputable section
 

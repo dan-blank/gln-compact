@@ -1,12 +1,11 @@
 import Mathlib
-import AnabelianGeometry.Foundations.GaloisRepresentations.ArtinSystems.FrobeniusPowers
-import AnabelianGeometry.Foundations.Statements.MarkedCurves.GenusZero
-import AnabelianGeometry.Foundations.GaloisRepresentations.OrdinaryPlaces.Statements
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
+import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
 import AnabelianGeometry.Foundations.Statements.ProLReconstruction.ProSigmaTower
 import AnabelianGeometry.Foundations.Families.UltraproductLimits.GeneralIsomorphism
 import AnabelianGeometry.Foundations.FundamentalGroups.FrobeniusUniqueness.LimitAlongPlaces
-import AnabelianGeometry.Foundations.FundamentalGroups.OpenSubgroupField.Statements
 
 noncomputable section
 

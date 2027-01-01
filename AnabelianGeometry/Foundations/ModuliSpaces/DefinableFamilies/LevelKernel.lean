@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.OrbitEulerProducts.Statement
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.Foundations.ModuliSpaces.LabelledCurves.CanonicalBasis
 
 noncomputable section

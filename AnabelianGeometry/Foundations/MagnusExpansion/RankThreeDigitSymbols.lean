@@ -1,5 +1,4 @@
 import AnabelianGeometry.Foundations.FilteredGroupCocycles.Defs
-import AnabelianGeometry.Foundations.FilteredGroupCocycles.ProPPresentation
 
 namespace PadicSections
 namespace MagnusFiltration

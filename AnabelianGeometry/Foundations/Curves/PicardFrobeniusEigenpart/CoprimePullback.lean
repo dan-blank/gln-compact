@@ -1,4 +1,5 @@
 import Mathlib
+import AnabelianGeometry.Foundations.Curves.FrobeniusEigenvalueBound.Statement
 import AnabelianGeometry.Foundations.Statements.CurveModels.GenericPoint
 import AnabelianGeometry.Foundations.Curves.PicardTorsion.FiniteOrbit
 import AnabelianGeometry.Foundations.Curves.PicardTorsion.AutomorphismMatrix
@@ -90,22 +91,20 @@ private theorem aeval_eq_zero_of_charpoly_map_eq {l : ℕ} [Fact l.Prime] {w : �
   rw [e, ← algebraMap_int_eq, Polynomial.aeval_map_algebraMap] at hCH
   exact hCH
 
-theorem picardFrobeniusEigenpart_of_weilSchmidt (hW1 : PadicSections.G.HR.WeilSchmidtFrobenius) (hTB : ArtinSchreierPicard.PicardTorsionBasisExists) : PadicSections.G.LocalCurveModels.H.FrobeniusPolynomialAllPrimes := by
-  intro l f κ F _ _ _ s hXt hf hFo
-  obtain ⟨hl, hch, hac, hFb, -, hF, -, -, -⟩ := hXt
+/-- Weil's polynomial, with its absolute values, kills the torsion prime to the characteristic. -/
+theorem weilKillsTorsion_of (hW1 : PadicSections.G.HR.WeilSchmidtFrobenius) (hTB : ArtinSchreierPicard.PicardTorsionBasisExists) :
+    PadicSections.G.FrobeniusEigenvalueBound.WeilKillsTorsion := by
+  intro l f hl κ F _ _ _ _ _ hfb' hF hf s hs horb'
   have : Fact l.Prime := ⟨hl⟩
-  have := hch
-  have := hac
+  have hFb : PadicSections.V.IsAlgebraicOverFiniteField κ := fun x => by
+    obtain ⟨n, hn, hx⟩ := hfb' x
+    exact ⟨Polynomial.X ^ l ^ n - Polynomial.X, Polynomial.monic_X_pow_sub (by rw [Polynomial.degree_X]; exact_mod_cast Nat.one_lt_pow (by omega) hl.one_lt), by simp [hx]⟩
   obtain ⟨⟨gen, hgen⟩, -⟩ := PadicSections.V.CBaseT_base κ F hF
   have hDeg : PadicSections.V.PrincipalDivisorDegreeZero₄.{0} := PadicSections.V.principalDegreeZeroOfBaseFacts_holds PadicSections.V.CBaseT_base PadicSections.K.riemannRoch_algClosed
   have hCount : PadicSections.V.PicTorsionCardCharZeroOrAlgOverFinite := PadicSections.K.picTorsionCard_of_card_finiteFieldClosure PadicSections.K.picZero_torsion_card_finiteField_closure
   have hSc : PadicSections.V.IsCharZeroOrAlgOverFinite κ := Or.inr hFb
-  have hfb' : ∀ x : κ, ∃ n : ℕ, 1 ≤ n ∧ x ^ (l ^ n) = x := fun x => exists_pow_prime_pow_eq_self_of_isIntegral l x (hFb x)
-  have horb' : ∀ x : F, {y | ∃ m : ℕ, (⇑s.σ)^[m] x = y}.Finite := fun x => by
-    obtain ⟨-, N, hN, hNx⟩ := hFo.2 x
-    exact finite_orbit_of_ringEquiv_pow_fixes s.σ x N hN (by simpa using hNx)
-  obtain ⟨P, hmon, -, -, -, htl⟩ := hW1 l hl κ F hfb' hF gen hgen f hf s hFo.1 horb'
-  refine ⟨P, hmon, ?_⟩
+  obtain ⟨P, hmon, -, hroots, -, htl⟩ := hW1 l hl κ F hfb' hF gen hgen f hf s hs horb'
+  refine ⟨P, hmon, hroots, ?_⟩
   let A : Pic κ F →+ Pic κ F :=
     (Polynomial.aeval ((Pic.push s).toIntLinearMap : Module.End ℤ (Pic κ F)) P).toAddMonoidHom
   have hpp : ∀ p : ℕ, p.Prime → p ≠ l → ∀ (r : ℕ) (x : Pic κ F), p ^ r • x = 0 → A x = 0 := by
@@ -134,6 +133,19 @@ theorem picardFrobeniusEigenpart_of_weilSchmidt (hW1 : PadicSections.G.HR.WeilSc
     obtain ⟨v, rfl⟩ := T.rng x r hx
     show Polynomial.aeval ((Pic.push s).toIntLinearMap : Module.End ℤ (Pic κ F)) P (T.b v) = 0
     rw [aeval_pic_basis_eq_aeval_mulVec T _ _ hM P v, hM0, Matrix.zero_mulVec, map_zero]
-  exact fun x N hN hx => map_eq_zero_of_torsion_not_dvd A l hpp N hN x hx
+  exact fun N hN x hx => map_eq_zero_of_torsion_not_dvd A l hpp N hN x hx
+
+theorem picardFrobeniusEigenpart_of_weilSchmidt (hW1 : PadicSections.G.HR.WeilSchmidtFrobenius) (hTB : ArtinSchreierPicard.PicardTorsionBasisExists) : PadicSections.G.LocalCurveModels.H.FrobeniusPolynomialAllPrimes := by
+  intro l f κ F _ _ _ s hXt hf hFo
+  obtain ⟨hl, hch, hac, hFb, -, hF, -, -, -⟩ := hXt
+  have : Fact l.Prime := ⟨hl⟩
+  have := hch
+  have := hac
+  have hfb' : ∀ x : κ, ∃ n : ℕ, 1 ≤ n ∧ x ^ (l ^ n) = x := fun x => exists_pow_prime_pow_eq_self_of_isIntegral l x (hFb x)
+  have horb' : ∀ x : F, {y | ∃ m : ℕ, (⇑s.σ)^[m] x = y}.Finite := fun x => by
+    obtain ⟨-, N, hN, hNx⟩ := hFo.2 x
+    exact finite_orbit_of_ringEquiv_pow_fixes s.σ x N hN (by simpa using hNx)
+  obtain ⟨P, hmon, -, h⟩ := weilKillsTorsion_of hW1 hTB l f hl κ F hfb' hF hf s hFo.1 horb'
+  exact ⟨P, hmon, fun x N hN hx => h N hN x hx⟩
 
 end PadicSections.G.LocalCurveModels

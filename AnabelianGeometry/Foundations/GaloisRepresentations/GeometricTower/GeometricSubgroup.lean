@@ -1,6 +1,8 @@
 import Mathlib
-import AnabelianGeometry.Foundations.LFunctions.GeometricTower.Defs
-import AnabelianGeometry.Foundations.LFunctions.FunctionalEquation.HeckeStatements
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
+import AnabelianGeometry.Foundations.Curves.Curves.WeilDifferentials.Defs
+import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 
 noncomputable section
 

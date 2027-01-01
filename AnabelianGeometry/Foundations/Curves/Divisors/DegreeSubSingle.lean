@@ -2,7 +2,10 @@ import AnabelianGeometry.Foundations.Statements.UnitRootCharacters.ValuationRedu
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
 import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.RiemannInequality
 import AnabelianGeometry.Foundations.Curves.Curves.Residues.LaurentExpansion
-import AnabelianGeometry.Foundations.Curves.DualCohomology.RiemannRochSpaces
+import AnabelianGeometry.Foundations.Curves.Curves.WeilDifferentials.RiemannRoch
+import AnabelianGeometry.Foundations.Curves.LinearEquivalence.Degree
+import AnabelianGeometry.Foundations.CurvesGoodReduction.KernelOfReduction.RiemannRochSpaces
+import AnabelianGeometry.Foundations.Curves.LinearEquivalence.RiemannRochSpaces
 import AnabelianGeometry.Foundations.LFunctions.CharacterSumVanishing.ConstantFunctions
 import AnabelianGeometry.Foundations.Curves.FunctionFields.SinglePoleFunction
 
