@@ -7,7 +7,6 @@ import GaussianModel.AllRanks.Zeta.EulerProduct.LeadingForms
 import GaussianModel.Ramanujan.Automorphic.Spectrum.GL2
 import GaussianModel.LanglandsGroup.Main
 import GaussianModel.LanglandsGroup.TransferCountabilityGerms
-import GaussianModel.Ramanujan.Main
 
 namespace FormsAsCovers.Close
 open Filter LanglandsGroupTheory FormsAsCovers.Statement

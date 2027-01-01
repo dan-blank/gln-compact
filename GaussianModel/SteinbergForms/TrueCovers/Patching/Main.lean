@@ -18,7 +18,6 @@ import GaussianModel.LanglandsGroup.Models.MatrixModel
 import GaussianModel.LanglandsGroup.TransferCountabilityGerms
 import GaussianModel.FiniteCovers.MainTheoremPart01
 import GaussianModel.FiniteCovers.MainTheoremPart03
-import GaussianModel.Ramanujan.Main
 
 noncomputable section
 namespace SteinbergForms.Actual
