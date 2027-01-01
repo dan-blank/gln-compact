@@ -249,6 +249,57 @@ theorem needs_blind : ∃ (p : Tm → Prog Nat (List Tm) Tm) (r : Nat → Nat) (
   ⟨fun q => .done (if q = .loc 5 then .con 1 else .con 2), (· + 1), [5], .loc 5, .con 1, by simp [In], by simp [In], by decide, by decide, by decide⟩
 /-- nothing else read: a search that reads the counter of names (or a cache) gives another answer at another moment -/
 theorem needs_nothing_else : ∃ (search : Nat → Prog Nat (List Tm) Tm) (c c' : Nat), run (fun _ => []) 0 (search c) ≠ run (fun _ => []) 0 (search c') := ⟨fun c => .done (.con c), 0, 1, by decide⟩
+
+/-! ## Names of binders (memo9)
+Lean's own cache takes two questions for one if they are `==`, and `==` does not see names of binders. So what it says hangs on who asked first, and `cells` holds only up to names.
+Then the remembered answer is the fresh one up to names, which is what `agree` compares. -/
+inductive Nt where
+  | con (c : Nat) | app (f a : Nt) | lam (name : Nat) (inst : Bool) (b : Nt)
+  deriving DecidableEq
+/-- without the names of binders; their kinds stay -/
+def Nt.er : Nt → Nt
+  | .con c => .con c
+  | .app f a => .app f.er a.er
+  | .lam _ i b => .lam 0 i b.er
+/-- **A remembered answer is the fresh one but for names.** As `remembered_is_fresh` (locals left out: they are opened there), with a weaker `cells`: what the search asked, Lean's cache included, says the same today up to names.
+`calm`: the search does not decide by names: from a world without names it comes to the same answer up to names, and asks the same. -/
+theorem remembered_but_names {T V A : Type} (er : V → V) (era : A → A) (p : Prog T V A) (w w' : T → V) (l n : Nat) (a : A) (ts : List T)
+    (found : run w l p = some (a, ts)) (cells : ∀ t ∈ ts, er (w t) = er (w' t)) (room : l ≤ n)
+    (calm : ∀ (w : T → V) (l : Nat), (run w l p).map (fun x => (era x.1, x.2)) = (run (fun t => er (w t)) l p).map fun x => (era x.1, x.2)) :
+    ∃ b, run w' n p = some (b, ts) ∧ era b = era a := by
+  have h := calm w l
+  rw [found] at h
+  cases e : run (fun t => er (w t)) l p with
+  | none => rw [e] at h; cases h
+  | some x =>
+    obtain ⟨a0, ts0⟩ := x
+    rw [e] at h
+    simp only [Option.map_some, Option.some.injEq, Prod.mk.injEq] at h
+    obtain ⟨h1, rfl⟩ := h
+    have g := calm w' n
+    rw [keep _ (fun t => er (w' t)) l n room p (a0, ts) e cells] at g
+    cases e' : run w' n p with
+    | none => rw [e'] at g; cases g
+    | some y =>
+      rw [e'] at g
+      simp only [Option.map_some, Option.some.injEq, Prod.mk.injEq] at g
+      exact ⟨y.1, by rw [← g.2], g.1.trans h1.symm⟩
+/-- a cache as Lean's: a question is found if it is the same up to names; else it is answered and kept -/
+def cached (ans : Nt → Nt) (kept : List (Nt × Nt)) (q : Nt) : Nt := match kept.find? fun x => x.1.er == q.er with
+  | some x => x.2
+  | none => ans q
+/-- whatever was asked before: the answers of such a cache are right up to names, if `ans` does not decide by them -/
+theorem cached_right (ans : Nt → Nt) (calm : ∀ q q' : Nt, q.er = q'.er → (ans q).er = (ans q').er) (kept : List (Nt × Nt)) (ok : ∀ x ∈ kept, x.2 = ans x.1) (q : Nt) : (cached ans kept q).er = (ans q).er := by
+  unfold cached
+  split
+  · next x h => rw [ok x (List.mem_of_find?_eq_some h)]; exact calm _ _ (by simpa using List.find?_some h)
+  · rfl
+/-- **and only up to names, also without any memory of ours** (the case of 1 Jan 2027, `fun j => Complex` against `fun a => Complex`): one question, asked with an empty cache and after another one -/
+theorem names_hang_on_the_cache : ∃ (ans : Nt → Nt) (kept : List (Nt × Nt)) (q : Nt), (∀ q q' : Nt, q.er = q'.er → (ans q).er = (ans q').er) ∧ (∀ x ∈ kept, x.2 = ans x.1) ∧ cached ans kept q ≠ cached ans [] q :=
+  ⟨id, [(.lam 1 false (.con 0), .lam 1 false (.con 0))], .lam 2 false (.con 0), fun _ _ h => h, by simp, by decide⟩
+/-- the comparison without names is blind to nothing else: same constant, same shape, same kinds of binders -/
+theorem er_sees : (∀ c d, (Nt.con c).er = (Nt.con d).er ↔ c = d) ∧ (∀ f a g b, (Nt.app f a).er = (Nt.app g b).er ↔ f.er = g.er ∧ a.er = b.er) ∧
+    (∀ n m i j b c, (Nt.lam n i b).er = (Nt.lam m j c).er ↔ i = j ∧ b.er = c.er) := by simp [Nt.er]
 end Memo3
 #print axioms Memo3.charged_keeps_notes
 #print axioms Memo3.uncharged_loses
@@ -271,3 +322,7 @@ end Memo3
 #print axioms Memo3.needs_ina
 #print axioms Memo3.needs_blind
 #print axioms Memo3.needs_nothing_else
+#print axioms Memo3.remembered_but_names
+#print axioms Memo3.cached_right
+#print axioms Memo3.names_hang_on_the_cache
+#print axioms Memo3.er_sees

@@ -91,6 +91,7 @@ structure File where
   n : Nat := 0
   hits : Nat := 0
   watched : Nat × Nat × UInt64 := (0, 0, 0)   -- of these hits searched again, of these different, ns
+  named : Nat := 0   -- of these the same but for names of binders
 
 initialize files : Std.Mutex (Std.HashMap Name File) ← Std.Mutex.new {}
 initialize openQ : IO.Ref Bool ← IO.mkRef true   -- MEMO_OPEN=0: questions with open places are not remembered
@@ -238,17 +239,21 @@ partial def reach (have_ : FVarIdSet) (ms0 : Array MVarId) (us0 : Array LMVarId)
       let t ← instantiateMVars d.type
       s := s.add t
       ms := ms.push (m, mkApp (mkRawNatLit (match d.kind with | .natural => 0 | .synthetic => 1 | .syntheticOpaque => 2)) t)
-  let us ← (s.lv.result.filter (!us0.contains ·)).mapM fun u => return (u, mkRawNatLit (if ← isLevelMVarAssignable u then 4 else 3))
+  -- universes in the order of their names, and after how many of those known before: Lean sorts `max u v` by these names (`Level.normLt`), so with another order the answer is written otherwise
+  let us ← ((s.lv.result.filter (!us0.contains ·)).qsort fun u v => u.name.lt v.name).mapM fun u => do
+    return (u, mkRawNatLit ((if ← isLevelMVarAssignable u then 4 else 3) + 2 * us0.countP (·.name.lt u.name)))
   if !(ms.isEmpty && us.isEmpty) && !(← openQ.get) then return none
   return some { ab := (r.qsort (·.1 < ·.1)).map (·.2), ms, us }
 
-/-- kinds and names of the binders of a type; 7: none. `==` of terms sees neither; an answer brings the names of its question into the file -/
-def kinds (e : Expr) : UInt64 := match e with
-  | .forallE n d b i => mixHash (mixHash n.hash (mixHash (kinds d) (if i.isInstImplicit then 11 else 13))) (kinds b)
-  | .mdata _ e => kinds e
-  | .letE n t v b _ => mixHash (mixHash n.hash (mixHash (kinds t) (kinds v))) (kinds b)
-  | .lam n d b i => mixHash (mixHash n.hash (mixHash (kinds d) (if i.isInstImplicit then 17 else 19))) (kinds b)
-  | .app f a => let x := kinds f; let y := kinds a; if x == 7 && y == 7 then 7 else mixHash x y
+/-- kinds and names of the binders of a type; 7: none. `==` of terms sees neither; an answer brings the names of its question into the file. `names := false`: the kinds only -/
+def kinds (e : Expr) (names := true) : UInt64 :=
+  let name (n : Name) : UInt64 := if names then n.hash else 0
+  match e with
+  | .forallE n d b i => mixHash (mixHash (name n) (mixHash (kinds d names) (if i.isInstImplicit then 11 else 13))) (kinds b names)
+  | .mdata _ e => kinds e names
+  | .letE n t v b _ => mixHash (mixHash (name n) (mixHash (kinds t names) (kinds v names))) (kinds b names)
+  | .lam n d b i => mixHash (mixHash (name n) (mixHash (kinds d names) (if i.isInstImplicit then 17 else 19))) (kinds b names)
+  | .app f a => let x := kinds f names; let y := kinds a names; if x == 7 && y == 7 then 7 else mixHash x y
   | _ => 7
 def kindsOf (es : Array Expr) : UInt64 := es.foldl (fun h e => mixHash h (kinds e)) 7
 
@@ -393,6 +398,10 @@ def recorded (search : MetaM α) : MetaM (Except Exception α × Array Name) := 
   return (r, a)
 
 initialize low : IO.Ref Nat ← IO.mkRef 128   -- MEMO_LOW: the little room; 0: the rule of p2
+/-- an answer of Lean's own cache inside a search cost that search nothing; the next declaration, whose cache is empty, pays for it. So the search notes the cost of such an answer as well, once per answer, among the classes it asked. -/
+def costName (id cost : Nat) : Name := .num (.num `_cost id) cost
+def split (asked : Array Name) : Nat × Array Name := asked.foldl (init := (0, #[])) fun (n, a) x => match x with | .num (.num `_cost _) c => (n + c, a) | _ => (n, a.push x)
+
 def isStuck : Exception → Bool | .internal id _ => id == isDefEqStuckExceptionId | _ => false
 
 /-- counting only (MEMO_SUB=1): the sub-goals of the running outermost search with the time they began; what earlier searches of the file have shown of a sub-goal (1 seen, 2 has no answer, 4 answered); of each instance: tries, successes, ns -/
@@ -542,18 +551,21 @@ def shallow (search : MetaM α) : MetaM ((Except Exception α × Array Name) × 
 
 def valOf (room : Nat) (c : Closed) (localInsts : LocalInstances) (r : Except Exception (Option AbstractMVarsResult)) (asked : Array Name) (cost names wi : Nat) (env : Environment) : MetaM (Option Val) := do
   let (stuck, r) ← match r with | .ok r => pure (false, r) | .error e => if isStuck e then pure (true, none) else return none
+  let (more, asked) := split asked
+  let cost := cost + more
   if asked.contains stopped then return none
   let some (near, c') ← nearOf c localInsts asked | return none
   let some ans := toStore c' r | return none
   return some { stuck, ans, cost, names, room, asked, near, world := wi, env, own := ownOf env c.key near, id := 0 }
 
 /-- does the remembered answer give the one who asks what the search `r` made here gives? Both in the variables of today (`c'`: those of the remembered answer).
-The stored forms must not be compared: they count the locals from the last one, and which locals are counted hangs on the classes the search asked (`nearOf`), so one instance can be written with other numbers, and two with the same. -/
-def agree (c' : Closed) (o : Val) (r : Except Exception (Option AbstractMVarsResult)) : Bool := match r with
+The stored forms must not be compared: they count the locals from the last one, and which locals are counted hangs on the classes the search asked (`nearOf`), so one instance can be written with other numbers, and two with the same.
+Names of binders may differ: Lean's own cache of instances takes `(j : G) → C` and `G → C` for one question and answers the second with the names of the first, so they hang on what was asked before, also without this memory (`names := true` asks for them, too). -/
+def agree (c' : Closed) (o : Val) (r : Except Exception (Option AbstractMVarsResult)) (names := false) : Bool := match r with
   | .error e => o.stuck && isStuck e
   | .ok none => !o.stuck && o.ans.isNone
   | .ok (some b) => !o.stuck && match o.ans.map (ofStore c') with
-    | some a => a.expr == b.expr && kinds a.expr == kinds b.expr && a.paramNames.size == b.paramNames.size && a.mvars.size == b.mvars.size
+    | some a => a.expr == b.expr && kinds a.expr names == kinds b.expr names && a.paramNames.size == b.paramNames.size && a.mvars.size == b.mvars.size
     | none => false
 
 def ofExcept' (r : Except Exception α) : MetaM α := match r with | .ok a => pure a | .error e => throw e
@@ -625,7 +637,7 @@ def aside (x : MetaM α) : MetaM α := do
   let a ← swapAsked none; discard (enter 1)
   try noTrace x finally discard (enter (0 - 1)); discard (swapAsked a)
 
-/-- true: the answer `o` is what a search gives here, asking for no other class; a search that is stopped says nothing -/
+/-- none: the answer `o` is what a search gives here, asking for no other class; a search that is stopped says nothing -/
 def watch (c c' : Closed) (localInsts : LocalInstances) (type : Expr) (o : Val) (wi : Nat) (env : Environment) (search : Search) : MetaM (Option (Except Exception (Option AbstractMVarsResult))) := do
   let n ← watchN.get
   if n == 0 || (← enter 0) != 0 then return none
@@ -637,7 +649,7 @@ def watch (c c' : Closed) (localInsts : LocalInstances) (type : Expr) (o : Val) 
   let some v ← valOf room c localInsts r asked 0 0 wi env | return none
   let same := agree c' o r
   let less := !(o.asked.contains every || v.asked.contains every) && !v.asked.all o.asked.contains
-  onFile env.mainModule fun f => let (a, b, t) := f.watched; { f with watched := (a + 1, if same && !less then b else b + 1, t + (t1 - t0)) }
+  onFile env.mainModule fun f => let (a, b, t) := f.watched; { f with watched := (a + 1, if same && !less then b else b + 1, t + (t1 - t0)), named := if same && !agree c' o r (names := true) then f.named + 1 else f.named }
   if same && !less then return none
   IO.eprintln s!"memo: WATCH {if same then "NOTES" else "ANSWER"} DIFFERENT in {env.mainModule}: {type}\n was {o.ans.map (·.expr)} asked {o.asked}\n now {v.ans.map (·.expr)} asked {v.asked}"
   addAsked asked
@@ -678,7 +690,7 @@ def fromLean (localInsts : LocalInstances) (keyType : Expr) : MetaM Unit := do
   let o? ← match c? with
     | some c => do let (wi, vs) ← look env.mainModule (world env (← getOptions)) c.key; find c localInsts vs wi env (strict := false)
     | none => pure none
-  addAsked (match o? with | some (o, _) => o.asked | none => #[every])
+  addAsked (match o? with | some (o, _) => o.asked.push (costName o.id o.cost) | none => #[every])
   IO.setNumHeartbeats hb
 
 /-- `Lean.Meta.synthInstanceCore?` of Lean 4.34.1 word for word (Apache 2.0, Leonardo de Moura and others), only the search itself goes through the memory -/
@@ -731,4 +743,5 @@ public def dropFile (mod : Name) : BaseIO Unit := do
   if (← watchN.get) != 0 then
     let (a, b, t) := f.watched
     discard (IO.eprintln s!"memo: watch {mod}: {f.hits} hits so far, {a} searched again, {b} different, {t / 1000} us").toBaseIO
+    if f.named != 0 then discard (IO.eprintln s!"memo: names {mod}: {f.named} of these with other names of binders (Lean's own cache gives them, no alarm)").toBaseIO
 end Memo

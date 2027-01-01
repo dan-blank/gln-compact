@@ -283,6 +283,11 @@ def findRefs (env : Environment) (text : FileMap) (trees : Array InfoTree) : Ser
   let refs := Server.dedupReferences (Server.combineIdents trees found)
   (refs.filter fun | { ident := .fvar .., .. } => false | _ => true).foldl (init := Std.TreeMap.empty) fun m r => m.addRef r
 
+/-- `error`, a tab and the first three errors in one line: `lean` alone compiles the file again and may be content with it, then nobody else has the reason -/
+def firstErrors (snaps : Language.SnapshotTree) : IO String := do
+  let es ← ((snaps.getAll.flatMap (·.diagnostics.msgLog.toArray)).filter (·.severity matches .error)).toSubarray 0 3 |>.toArray.mapM (·.toString)
+  return "error\t" ++ ((" | ".intercalate es.toList).map fun c => if c == '\n' || c == '\t' || c == '\r' then ' ' else c).take 1500
+
 /-- the steps of `lean` after the imports (`Lean.Elab.runFrontend`), messages as a text; none: an error -/
 unsafe def one (b : LBase) (j : Job) : IO (Except String (Nat × String)) := do
   let ic := Parser.mkInputContext (← IO.FS.readFile j.path) j.path
@@ -296,11 +301,11 @@ unsafe def one (b : LBase) (j : Job) : IO (Except String (Nat × String)) := do
   let cs := Command.mkState (env.setMainModule j.mod) ms opts
   let r ← IO.processCommandsIncrementally ic ps { cs with infoState.enabled := true } none
   let snaps := Language.toSnapshotTree r.initialSnap
-  if r.commandState.messages.hasErrors then return .error "error"
+  if r.commandState.messages.hasErrors then return .error (← firstErrors snaps)
   let raw := snaps
   let snaps := if j.index then strip snaps else snaps
   let buf ← IO.mkRef ({} : IO.FS.Stream.Buffer)
-  if ← IO.withStdout (.ofBuffer buf) (snaps.runAndReport opts) then return .error "error"
+  if ← IO.withStdout (.ofBuffer buf) (snaps.runAndReport opts) then return .error (← firstErrors snaps)
   let env ← Linter.recordLints ic.fileMap r.commandState.env (collectCommandLints snaps none #[])
   if j.ilean != "" then
     let trees := snaps.getAll.flatMap (match ·.infoTree? with | some t => #[t] | _ => #[])
