@@ -1,11 +1,11 @@
 import Mathlib
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.Statement
 import ForMathlib.Compatibility.Lemmas
 import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.TraceNormFormulas
 import Functoriality.SmallRank.Curves.MoretBailly.TotallyRealField
 import Functoriality.SmallRank.EtaleCohomology.StrictHenselization.PointsOfSites
 import Functoriality.SmallRank.GaloisRepresentations.Adequacy.CocyclesModuloScalars
-import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.Statement
 import Functoriality.SmallRank.PadicGroups.FintzenShin.DegreeOneReduction
 namespace ComplementsTheory
 section
