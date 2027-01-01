@@ -1,4 +1,5 @@
-import GaussianModel.TensorProducts.Zeros.Defs
+import Mathlib
+import GaussianModel.AllRanks.Statement
 
 noncomputable section
 namespace GaussianTensorProducts.Zeros

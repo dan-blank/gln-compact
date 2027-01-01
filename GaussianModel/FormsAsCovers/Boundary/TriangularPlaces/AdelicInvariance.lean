@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.BallPoints
+import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.MassComparison
 
 noncomputable section
 namespace FormsAsCovers.Boundary.Bars

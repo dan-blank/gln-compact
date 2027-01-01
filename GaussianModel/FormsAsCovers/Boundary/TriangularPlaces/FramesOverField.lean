@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.FlagReduction
+import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.IntegralLattice
 import GaussianModel.FormsAsCovers.Boundary.InductionStages
 
 noncomputable section

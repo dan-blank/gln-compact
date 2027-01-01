@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.Boundary.LowerBound.GapForms
-import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.PeriodBound
+import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.MassComparison
 
 noncomputable section
 namespace FormsAsCovers.Boundary.Lower

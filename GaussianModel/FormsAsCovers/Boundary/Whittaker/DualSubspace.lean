@@ -1,6 +1,9 @@
 import GaussianModel.FormsAsCovers.Boundary.WhittakerInduction.SmallBump
-import GaussianModel.FormsAsCovers.Boundary.UnitHalves.Weights
-import GaussianModel.FormsAsCovers.Boundary.UnitHalves.Main
+import GaussianModel.FormsAsCovers.Boundary.UnitHalves.Basic
+import GaussianModel.AllRanks.Chain.Structure
+import GaussianModel.FormsAsCovers.FormsAtInfinity.Patch.StoppingTimeDivisor
+import GaussianModel.AllRanks.EntryTimes.Divisors
+import Mathlib.Analysis.Normed.Group.FunctionSeries
 
 namespace FormsAsCovers.Boundary.Whittaker
 open Grand Grand.Limit Grand.𝔸 Filter Topology Set

@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.Boundary.Whittaker.ShortVectorCount
-import GaussianModel.FormsAsCovers.Boundary.Whittaker.PluckerCoordinates
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section

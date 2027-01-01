@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.Boundary.LowerBound.TriangularFlag
-import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.PeriodBound
 
 noncomputable section
 namespace FormsAsCovers.Boundary.Lower

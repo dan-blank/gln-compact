@@ -1,5 +1,4 @@
 import GaussianModel.MaassForms.Adelic.HaarMeasure
-import GaussianModel.MaassForms.Adelic.Operators.SmoothFamily
 
 noncomputable section
 namespace Maass.Adelic

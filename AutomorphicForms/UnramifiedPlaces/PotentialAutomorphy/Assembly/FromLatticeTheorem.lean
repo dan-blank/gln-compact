@@ -20,7 +20,7 @@ import AutomorphicForms.UnramifiedPlaces.PotentialAutomorphy.Parameters.TwistBou
 import AutomorphicForms.UnramifiedPlaces.PotentialAutomorphy.DirichletMeans.WeilExplicitFormula
 import AutomorphicForms.UnramifiedPlaces.PotentialAutomorphy.Parameters.ConverseTheorem
 import AutomorphicForms.UnramifiedPlaces.PotentialAutomorphy.Assembly.Automorphy
-import AutomorphicForms.UnramifiedPlaces.GaloisRepresentations.TensorPowerTrick
+import GaussianModel.Ramanujan.Main
 import AutomorphicForms.UnramifiedPlaces.LocalGroups.LocalMapsConclusions
 
 namespace UnramifiedPlaces.PotentialAutomorphy
@@ -30,7 +30,7 @@ theorem leaves : Leaves := ⟨s_width, s_moment, s_limit, s_generic, s_good, few
   s_both, s_count s_law, eichlerShimura_satake, s_fam, s_dim, s_down, s_high, s_fields, s_two, s_twists⟩
 
 theorem automorphy (lat : Lattice) (rig : Rigid) (t : AdelicTransferComparison.Transfers) : NoTransfers.AutomorphyOverRat :=
-  automorphy_of leaves lat rig conv s_one UnramifiedPlaces.pre (ramanujan' t) t
+  automorphy_of leaves lat rig conv s_one UnramifiedPlaces.pre RamanujanBound.Main.ramanujan t
 
 theorem potential (lat : Lattice) (rig : Rigid) (t : AdelicTransferComparison.Transfers) : Descent.Potential := potential_of_automorphy potentialAutomorphy_of_weaklyAutomorphic (automorphy lat rig t)
 

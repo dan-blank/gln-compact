@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.Boundary.Whittaker.Main
+import GaussianModel.FormsAsCovers.Boundary.Whittaker.PiatetskiShapiroShalika
 import GaussianModel.FormsAsCovers.Boundary.WhittakerInduction.Defs
 import GaussianModel.AllRanks.RestrictionOfScalars.Measure
 import Mathlib.Analysis.Complex.Tietze

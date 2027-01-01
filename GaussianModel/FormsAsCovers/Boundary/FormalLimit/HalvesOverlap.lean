@@ -1,4 +1,6 @@
-import GaussianModel.FormsAsCovers.Boundary.UnitHalves.Main
+import GaussianModel.FormsAsCovers.Boundary.UnitHalves.Basic
+import GaussianModel.AllRanks.Chain.Structure
+import GaussianModel.FormsAsCovers.FormsAtInfinity.Patch.StoppingTimeDivisor
 import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.MassComparison
 import GaussianModel.FormsAsCovers.SheafTests.Tubes.LatticeParameters
 import GaussianModel.AllRanks.TestFunctions.Cutoff

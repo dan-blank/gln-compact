@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.FlagCoordinates
+import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.Defs
 import GaussianModel.AllRanks.Chain.Blocks.RationalSubspaces
 
 noncomputable section

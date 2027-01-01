@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.DualLimits
-import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.PeriodBound
 import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.FlagDetermination
 
 noncomputable section

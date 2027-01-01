@@ -1,6 +1,4 @@
 import GaussianModel.FormsAsCovers.Boundary.LowerBound.FlagConfinement
-import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.FinitePlaces
-import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.BallPoints
 
 noncomputable section
 namespace FormsAsCovers.Boundary.Lower

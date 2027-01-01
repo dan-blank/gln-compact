@@ -1,4 +1,6 @@
-import GaussianModel.FormsAsCovers.Boundary.UnitHalves.Main
+import GaussianModel.FormsAsCovers.Boundary.UnitHalves.Basic
+import GaussianModel.AllRanks.Chain.Structure
+import GaussianModel.FormsAsCovers.FormsAtInfinity.Patch.StoppingTimeDivisor
 import GaussianModel.FormsAsCovers.Boundary.GoodPrimes.FiniteTubes
 import GaussianModel.FormsAsCovers.SheafTests.Tubes.MirrorCoordinates
 

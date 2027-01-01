@@ -1,4 +1,7 @@
-import GaussianModel.TensorProducts.HodgeSign.Defs
+import GaussianModel.FormsAsCovers.ShtukaGraph.Basic
+import Mathlib.Algebra.MvPolynomial.CommRing
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.Algebra.Polynomial.AlgebraMap
 import GaussianModel.FormsAsCovers.ShtukaGraph.Bands.DensityTimes
 import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.Defs
 import GaussianModel.AllRanks.Limit.StandingHypotheses
