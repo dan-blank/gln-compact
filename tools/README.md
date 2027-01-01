@@ -1,5 +1,5 @@
 # Tools: unused and repeated declarations out of a Lean project
-A research tool, made with LLM help. x86-64 Linux, Lean 4.34.1. Licence: Apache 2.0; what comes from others is in [`NOTICE`](NOTICE).
+For large Lean projects: finds declarations that nothing uses or that stand there twice, takes them out, compiles, and produces a patch. A research tool, made with LLM help. x86-64 Linux, Lean 4.34.1. Licence: Apache 2.0; what comes from others is in [`NOTICE`](NOTICE).
 
 ## Try it
 Needs `lean` and `lake` (from `elan`), `cargo`, `python3`, `git`, `bwrap`, `setpriv`; `nix develop` brings all of them, Lean 4.34.1 pinned by its SHA-256. Here, in `tools/`:
@@ -34,7 +34,7 @@ python3 tidy.py diff /tmp/work > /tmp/demo.patch
 - `builder/proof`: a run that is stopped at any moment and started again takes no old compile for a new one. Assumed: no two hashes collide, and Lean answers the same for the same input.
 
 ## What we learnt
-gln has about 112,600 files and 2.4 million constants. A full compile is long, so most of this is about not compiling. The deletions and merges published so far take 13.5% of the code lines; their full compile is still to come.
+A full compile of gln is long, so most of this is about not compiling.
 - **Ask the finished proofs, not the text.** The published proof terms say what each proof uses. Packed as flat tables (13.5 GB), all of gln can be asked in 9 minutes on one thread.
 - **The terms do not say everything.** A name in a `simp` list, an `open` or a tactic may leave no trace in the finished proof. So a deletion is a guess until Lean has compiled the files that could notice.
 - **Lean can note what it asked for.** In 15 files it asked for 990 of our names; 399 of them stood neither in its index (`.ilean`) nor in its own counters. With such notes, a round of deletions has to compile only the files that asked for a deleted name. That is strong evidence, not a proof.
