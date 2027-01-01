@@ -3,7 +3,10 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Comparison.Cells.Th
 import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Base.EffectiveThetas
 import GaussianModel.FormsAsCovers.MainTheorem.Model.CoverTower.EquationOrders
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.TestFunctionals.TotalSpaceUnits
-import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Base.LieCoverBands
+import GaussianModel.FormsAsCovers.MainTheorem.Fibres.Base.PlaceExistence
+import GaussianModel.FormsAsCovers.MainTheorem.Model.TotalSpace.CoverSquare
+import GaussianModel.FormsAsCovers.MainTheorem.Model.TotalSpace.Existence
+import GaussianModel.FormsAsCovers.Cover.Main
 
 noncomputable section
 namespace FormsAsCovers.Summit.Cover
