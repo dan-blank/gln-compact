@@ -254,21 +254,21 @@ namespace RamanujanSelberg
 section
 variable (F : Type) [Field F] [NumberField F] [IsTotallyReal F]
 theorem representation_clauses_hold : R2 F ∧ R3' F ∧ R4 F ∧ R3u F := by
-  obtain ⟨f, _, _, _, _, _, s, -⟩ := mod.1 F F
-  have t := transportAlongFieldIso_holds tr f F s
+  obtain ⟨f, _, _, _, _, _, s, -⟩ := RamanujanSelberg.mod.1 F F
+  have t := transportAlongFieldIso_holds RamanujanSelberg.tr f F s
   exact ⟨t.1 (b2 parU parS satakeLocalComponentProperties_holds f LocalLanglandsCorrespondence.Top.theoremC.c2 LocalLanglandsCorrespondence.Top.tensor.1), t.2.2.1 ((b3 parU jacB).2 f LocalLanglandsCorrespondence.Top.theoremC.c3c),
     t.2.2.2 (b4 parU parS f LocalLanglandsCorrespondence.Top.theoremC.c4), t3u f F s fun π ⟨v, h⟩ =>
       (b3 parU jacB).1 f π (LocalLanglandsCorrespondence.Top.theoremC.c3c f π (.inl ⟨v, unitary_jacquet_exponents f π v h⟩))⟩
-theorem r5 : R5 F := g5 tr (fun f _ _ => b5 parU f LocalLanglandsCorrespondence.Top.theoremC.c5) F
+theorem r5 : R5 F := g5 RamanujanSelberg.tr (fun f _ _ => b5 parU f LocalLanglandsCorrespondence.Top.theoremC.c5) F
 variable (K : Type) [Field K] [NumberField K] [Algebra F K]
 theorem r16 (h : IsTotallyReal K ∨ IsCMField K) : R1 F K ∧ R6 F K := by
-  obtain ⟨f, k, _, _, _, _, s, σ, i, c, a, b⟩ := mod.1 F K
-  have t := t16 tr f k F K s σ c
+  obtain ⟨f, k, _, _, _, _, s, σ, i, c, a, b⟩ := RamanujanSelberg.mod.1 F K
+  have t := t16 RamanujanSelberg.tr f k F K s σ c
   exact ⟨t.1 (b1 parU parS unramifiedParameterInduction_holds f k i (h.imp a b) LocalLanglandsCorrespondence.Top.theoremC), t.2 (b6 parU parS unramifiedParameterRestriction_holds f k i (h.imp a b) LocalLanglandsCorrespondence.Top.theoremC)⟩
 theorem r3 (L : Type) [Field L] [NumberField L] [Algebra F L] [Algebra K L] [IsScalarTower F K L] [IsGalois F L]
     (h : Group.IsSolvable (L ≃ₐ[F] L)) : R3 K := by
-  obtain ⟨f, k, l, _, _, _, ⟨σ⟩, a, b, c⟩ := mod.2 F K L h
-  exact (transportAlongFieldIso_holds tr k K σ).2.1 fun π hn => (b3 parU jacB).1 k π (LocalLanglandsCorrespondence.Top.theoremC.c3b f k l a b c π hn)
+  obtain ⟨f, k, l, _, _, _, ⟨σ⟩, a, b, c⟩ := RamanujanSelberg.mod.2 F K L h
+  exact (transportAlongFieldIso_holds RamanujanSelberg.tr k K σ).2.1 fun π hn => (b3 parU jacB).1 k π (LocalLanglandsCorrespondence.Top.theoremC.c3b f k l a b c π hn)
 end
 end RamanujanSelberg
 end
@@ -277,7 +277,7 @@ open NumberField
 namespace RamanujanSelberg
 theorem dnF : DnF := dnF_of quotientMeasurePeterssonProduct_holds l2I
 theorem main : TotallyRealFunctorialityTheorem := fun F _ _ _ =>
-  have e := representationToFormClauses_holds dnF up upS' rkL rks
+  have e := representationToFormClauses_holds dnF RamanujanSelberg.up upS' rkL rks
   ⟨(e F).1 (representation_clauses_hold F).1, (e F).2.1 (representation_clauses_hold F).2.1 (representation_clauses_hold F).2.2.2, (e F).2.2.1 (representation_clauses_hold F).2.2.1, (e F).2.2.2.1 (r5 F), fun K _ _ _ =>
     ⟨fun L _ _ _ _ _ _ h => (e K).2.2.2.2.1 (r3 F K L h), fun h =>
       ⟨((e F).2.2.2.2.2 K).1 (r16 F K h).1, ((e F).2.2.2.2.2 K).2 (r16 F K h).2⟩⟩⟩

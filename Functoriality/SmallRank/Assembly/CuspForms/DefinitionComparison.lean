@@ -37,7 +37,7 @@ end CuspFormWellDefinedness
 open CuspFormWellDefinedness in
 theorem cuspFormExistsEveryRank_holds : CuspFormExistsEveryRank := fun F _ _ n hn => by
   obtain ⟨π, v, hU, hs⟩ := exists_pi F n hn
-  obtain ⟨f, hf, h1, h2⟩ := up F ⟨⟨n, π⟩, hn, hU⟩
+  obtain ⟨f, hf, h1, h2⟩ := RamanujanSelberg.up F ⟨⟨n, π⟩, hn, hU⟩
   refine ⟨f, hf, ?_, fun τ => ⟨_, h2 τ⟩⟩
   filter_upwards [eventually_cofinite_ne v] with w hw
   exact ⟨_, h1 w (hs w hw)⟩

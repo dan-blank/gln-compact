@@ -36,7 +36,7 @@ theorem finiteLevel {n : ℕ} (σ : AutomorphicRepresentationsGL.Cusp K (Fin n))
   exact fix _ hy _
 
 theorem exists_finiteLevel (f : Form K) : ∃ ψ : G K f.n → ℂ, IsCuspForm ψ ∧ FiniteLevel ψ ∧ (∀ v a, Sat v f.φ a → Sat v ψ a) ∧ ∀ τ l, RamanujanSelberg.HasInfinitesimalCharacter τ f.φ l → RamanujanSelberg.HasInfinitesimalCharacter τ ψ l := by
-  obtain ⟨σ, u, link⟩ := down K f
+  obtain ⟨σ, u, link⟩ := RamanujanSelberg.down K f
   obtain ⟨e, he⟩ := exists_adelicModelComparison K f.n
   obtain ⟨ψ, m, ne, fix⟩ := upV K f.n σ
   have hF := (isoB K f.n e he).2.1

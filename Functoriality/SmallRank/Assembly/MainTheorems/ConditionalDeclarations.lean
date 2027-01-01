@@ -102,28 +102,28 @@ open NumberField
 namespace RamanujanSelberg
 variable (F : Type) [Field F] [NumberField F] [IsTotallyReal F]
 theorem _root_.ModusPonensForm.ConditionalMainTheorem.conditional_inputs_conjunction (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : R2 F ∧ R3' F ∧ R4 F ∧ R3u F := by
-  obtain ⟨f, _, _, _, _, _, s, -⟩ := mod.1 F F
-  have t := transportAlongFieldIso_holds tr f F s
+  obtain ⟨f, _, _, _, _, _, s, -⟩ := RamanujanSelberg.mod.1 F F
+  have t := transportAlongFieldIso_holds RamanujanSelberg.tr f F s
   exact ⟨t.1 ((ModusPonensForm.ConditionalMainTheorem.b2 hG) (ModusPonensForm.ConditionalMainTheorem.parU hG) parS satakeLocalComponentProperties_holds f (ModusPonensForm.main_theorem_of_hypothesis hG).c2 (ModusPonensForm.LL.LocalLanglandsConsequences.tensor hG).1), t.2.2.1 (((ModusPonensForm.ConditionalMainTheorem.b3 hG) (ModusPonensForm.ConditionalMainTheorem.parU hG) (ModusPonensForm.ConditionalMainTheorem.jacB hG)).2 f (ModusPonensForm.main_theorem_of_hypothesis hG).c3c),
     t.2.2.2 (b4 (ModusPonensForm.ConditionalMainTheorem.parU hG) parS f (ModusPonensForm.main_theorem_of_hypothesis hG).c4), t3u f F s fun π ⟨v, h⟩ =>
       ((ModusPonensForm.ConditionalMainTheorem.b3 hG) (ModusPonensForm.ConditionalMainTheorem.parU hG) (ModusPonensForm.ConditionalMainTheorem.jacB hG)).1 f π ((ModusPonensForm.main_theorem_of_hypothesis hG).c3c f π (.inl ⟨v, (ModusPonensForm.ConditionalMainTheorem.jacU hG) f π v h⟩))⟩
-theorem _root_.ModusPonensForm.ConditionalMainTheorem.r5 (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : R5 F := g5 tr (fun f _ _ => b5 (ModusPonensForm.ConditionalMainTheorem.parU hG) f (ModusPonensForm.main_theorem_of_hypothesis hG).c5) F
+theorem _root_.ModusPonensForm.ConditionalMainTheorem.r5 (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : R5 F := g5 RamanujanSelberg.tr (fun f _ _ => b5 (ModusPonensForm.ConditionalMainTheorem.parU hG) f (ModusPonensForm.main_theorem_of_hypothesis hG).c5) F
 variable (K : Type) [Field K] [NumberField K] [Algebra F K]
 theorem _root_.ModusPonensForm.ConditionalMainTheorem.r16 (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (h : IsTotallyReal K ∨ IsCMField K) : R1 F K ∧ R6 F K := by
-  obtain ⟨f, k, _, _, _, _, s, σ, i, c, a, b⟩ := mod.1 F K
-  have t := t16 tr f k F K s σ c
+  obtain ⟨f, k, _, _, _, _, s, σ, i, c, a, b⟩ := RamanujanSelberg.mod.1 F K
+  have t := t16 RamanujanSelberg.tr f k F K s σ c
   exact ⟨t.1 (b1 (ModusPonensForm.ConditionalMainTheorem.parU hG) parS unramifiedParameterInduction_holds f k i (h.imp a b) (ModusPonensForm.main_theorem_of_hypothesis hG)), t.2 (b6 (ModusPonensForm.ConditionalMainTheorem.parU hG) parS unramifiedParameterRestriction_holds f k i (h.imp a b) (ModusPonensForm.main_theorem_of_hypothesis hG))⟩
 theorem _root_.ModusPonensForm.ConditionalMainTheorem.r3 (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) (L : Type) [Field L] [NumberField L] [Algebra F L] [Algebra K L] [IsScalarTower F K L] [IsGalois F L]
     (h : Group.IsSolvable (L ≃ₐ[F] L)) : R3 K := by
-  obtain ⟨f, k, l, _, _, _, ⟨σ⟩, a, b, c⟩ := mod.2 F K L h
-  exact (transportAlongFieldIso_holds tr k K σ).2.1 fun π hn => ((ModusPonensForm.ConditionalMainTheorem.b3 hG) (ModusPonensForm.ConditionalMainTheorem.parU hG) (ModusPonensForm.ConditionalMainTheorem.jacB hG)).1 k π ((ModusPonensForm.main_theorem_of_hypothesis hG).c3b f k l a b c π hn)
+  obtain ⟨f, k, l, _, _, _, ⟨σ⟩, a, b, c⟩ := RamanujanSelberg.mod.2 F K L h
+  exact (transportAlongFieldIso_holds RamanujanSelberg.tr k K σ).2.1 fun π hn => ((ModusPonensForm.ConditionalMainTheorem.b3 hG) (ModusPonensForm.ConditionalMainTheorem.parU hG) (ModusPonensForm.ConditionalMainTheorem.jacB hG)).1 k π ((ModusPonensForm.main_theorem_of_hypothesis hG).c3b f k l a b c π hn)
 end RamanujanSelberg
 end
 section
 open NumberField
 namespace RamanujanSelberg
 theorem _root_.ModusPonensForm.ConditionalMainTheorem.main (hG : UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : TotallyRealFunctorialityTheorem := fun F _ _ _ =>
-  have e := representationToFormClauses_holds dnF up upS' rkL rks
+  have e := representationToFormClauses_holds dnF RamanujanSelberg.up upS' rkL rks
   ⟨(e F).1 (ModusPonensForm.ConditionalMainTheorem.conditional_inputs_conjunction F hG).1, (e F).2.1 (ModusPonensForm.ConditionalMainTheorem.conditional_inputs_conjunction F hG).2.1 (ModusPonensForm.ConditionalMainTheorem.conditional_inputs_conjunction F hG).2.2.2, (e F).2.2.1 (ModusPonensForm.ConditionalMainTheorem.conditional_inputs_conjunction F hG).2.2.1, (e F).2.2.2.1 (ModusPonensForm.ConditionalMainTheorem.r5 F hG), fun K _ _ _ =>
     ⟨fun L _ _ _ _ _ _ h => (e K).2.2.2.2.1 (ModusPonensForm.ConditionalMainTheorem.r3 F K hG L h), fun h =>
       ⟨((e F).2.2.2.2.2 K).1 (ModusPonensForm.ConditionalMainTheorem.r16 F K hG h).1, ((e F).2.2.2.2.2 K).2 (ModusPonensForm.ConditionalMainTheorem.r16 F K hG h).2⟩⟩⟩

@@ -105,7 +105,7 @@ theorem dnG {K : Type} [Field K] [NumberField K] (f : Form K) : ∃ π : UC K, �
   have l2g := l2G
   have l2i := l2I
   have eZ := halfIntegralExponentsVanish_holds
-  obtain ⟨π, hU, hl⟩ := down K f
+  obtain ⟨π, hU, hl⟩ := RamanujanSelberg.down K f
   have hd := fun v => lD hL sU K f.n f.φ π v hl
   have hI := hl.2
   have hs : ∀ v a, Sat v f.φ a → (π.loc v).Sph ∧ satR π v = a := fun v a h => (hd v).1 a h

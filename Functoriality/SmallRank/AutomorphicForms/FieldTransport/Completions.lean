@@ -200,7 +200,7 @@ theorem both {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {v
   ⟨fun h => iQ _ _ (pp ρ) (b _ (iP _ _ (AutomorphicRepresentationsGL.Lc.RIso.symm I) h)), fun h => iP _ _ I (a _ h)⟩
 end CompletionIsometryTransport
 open CompletionIsometryTransport in
-theorem tr : Tr := fun k K _ _ _ _ σ => ⟨plE σ, fun v x => over_placeTransport σ v x, by
+protected theorem tr : Tr := fun k K _ _ _ _ σ => ⟨plE σ, fun v x => over_placeTransport σ v x, by
   rintro ⟨⟨n, π⟩, hn, hu⟩
   let π' : Cusp k (Fin n) := ⟨_, isCusp_map_adelicTransport σ π.2⟩
   have e : π'.1 = π.1.map (LinearMap.funLeft ℂ ℂ (cjG σ)) := rfl

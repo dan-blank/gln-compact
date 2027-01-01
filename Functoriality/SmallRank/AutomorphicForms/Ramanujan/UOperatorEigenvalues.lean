@@ -131,7 +131,7 @@ theorem boundU (I : AutomorphicTensorProduct.In) (tg : TGx) (b : BoundTowardsRam
       exact Or.inl (.ofRingEquiv s)
     · have := c
       exact Or.inr (GT.Tr.cm_of s.symm)
-  obtain ⟨π, hU, hl⟩ := down F f
+  obtain ⟨π, hU, hl⟩ := RamanujanSelberg.down F f
   have ue := (linkedFormLocalComparison_holds hkL satakeLocalComponentProperties_holds F f.n f.φ π v hl).2.2 i c hE
   obtain ⟨π', hu', hJ⟩ := exists_transport_jacquetExponentBound s.symm π hU
   exact norm_uEigenvalue_le_of_jacquetExponentBound F f.n v _ (satakeLocalComponentProperties_holds F f.n π v).1.1 (hJ v _ (jacquetExponentBound_local_of_unitary I tg b x tc hT π' hu' _)) i c hi hin ue

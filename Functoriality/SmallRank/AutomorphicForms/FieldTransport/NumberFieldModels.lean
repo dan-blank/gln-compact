@@ -78,7 +78,7 @@ theorem transportAlongFieldIso_holds : TransportAlongFieldIso := fun T k K _ _ _
   choose d hd using hd
   choose u hu using hu
   exact ⟨ClauseTransportFieldIso.r2 hq hd hu, ClauseTransportFieldIso.r3 hd, ClauseTransportFieldIso.r3' hd, ClauseTransportFieldIso.r4 hq hd hu⟩
-theorem mod : Mod := ⟨ClauseTransportFieldIso.mod1, fun F K L _ _ _ _ _ _ _ _ _ _ _ _ hs => by
+protected theorem mod : Mod := ⟨ClauseTransportFieldIso.mod1, fun F K L _ _ _ _ _ _ _ _ _ _ _ _ hs => by
   let h : L →ₐ[ℚ] CharactersWithLocalConditions.Qb := IsAlgClosed.lift
   let g : F →ₐ[ℚ] CharactersWithLocalConditions.Qb := h.comp (algebraMap F L).toRatAlgHom
   let i : K →ₐ[ℚ] CharactersWithLocalConditions.Qb := h.comp (algebraMap K L).toRatAlgHom

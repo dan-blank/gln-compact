@@ -177,9 +177,9 @@ open NumberField
 namespace RamanujanSelberg
 theorem fin_inf (K : Type) [Field K] [NumberField K] (n : ℕ) (π : AutomorphicRepresentationsGL.Cusp K (Fin n)) : ∀ ψ ∈ π.fin, ∀ τ, HasInfCharProductModel τ ψ (π.inf τ) :=
   kFiniteVectorInfChar capAlg capCalc capelliOnPrincipalSeries_holds stdS smT K n π
-theorem down : Down := asD exists_adelicModelComparison isoB isoC infE cuspFormPairsWithCuspidal_holds spec2 finV jAll fin_inf capCalc weak smFam smT pairedInfCharTransfer_holds
-theorem up : Up := asU exists_adelicModelComparison isoB sanDom isoD infE bdd hkL satakeLocalComponentProperties_holds upV upH fin_inf
+protected theorem down : Down := asD exists_adelicModelComparison isoB isoC infE cuspFormPairsWithCuspidal_holds spec2 finV jAll fin_inf capCalc weak smFam smT pairedInfCharTransfer_holds
+protected theorem up : Up := asU exists_adelicModelComparison isoB sanDom isoD infE bdd hkL satakeLocalComponentProperties_holds upV upH fin_inf
 theorem dnF_of (c : QuotientMeasurePeterssonProduct) (l : L2I) : DnF :=
-  asF down hkL satakeLocalComponentProperties_holds linkedFormLocalComparison_holds jacquetContractingOperatorEigenvalueBound_holds locU exists_adelicModelComparison isoB sanDom isoD bdd spec2 upH c temperedAtOfKFiniteVector_holds l2F l2G l halfIntegralExponentsVanish_holds
+  asF RamanujanSelberg.down hkL satakeLocalComponentProperties_holds linkedFormLocalComparison_holds jacquetContractingOperatorEigenvalueBound_holds locU exists_adelicModelComparison isoB sanDom isoD bdd spec2 upH c temperedAtOfKFiniteVector_holds l2F l2G l halfIntegralExponentsVanish_holds
 end RamanujanSelberg
 end
