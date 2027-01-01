@@ -21,24 +21,24 @@ Parts of this repository correspond to earlier published work, among it Anthropi
 
 ## Progress
 
-So far 3,302,287 code lines fewer (−20.2%) than in the original, and 228,247 theorems fewer (−19.0%). Worked on: 15 of 15 folders.
+So far 3,303,014 code lines fewer (−20.2%) than in the original, and 228,247 theorems fewer (−19.0%). Worked on: 15 of 15 folders.
 
 | Folder | Code lines<br>before | <br>now (%) | Theorems<br>before | <br>now (%) |
 |:--|--:|--:|--:|--:|
-| **All** | 16,369,609 | 13,067,322 (−20.2%) | 1,199,619 | 971,372 (−19.0%) |
+| **All** | 16,369,609 | 13,066,595 (−20.2%) | 1,199,619 | 971,372 (−19.0%) |
 | [AbcConjecture](AbcConjecture) | 615,215 | 443,190 (−28.0%) | 45,644 | 36,316 (−20.4%) |
 | [AbelianVarieties](AbelianVarieties) | 355,115 | 241,289 (−32.1%) | 25,262 | 17,854 (−29.3%) |
-| [AlgebraicGeometry](AlgebraicGeometry) | 880,912 | 731,983 (−16.9%) | 49,292 | 38,392 (−22.1%) |
-| [AnabelianGeometry](AnabelianGeometry) | 3,822,743 | 2,588,240 (−32.3%) | 207,082 | 147,933 (−28.6%) |
-| [ArtinConjecture](ArtinConjecture) | 2,528,959 | 2,343,293 (−7.3%) | 185,133 | 171,867 (−7.2%) |
+| [AlgebraicGeometry](AlgebraicGeometry) | 880,912 | 731,505 (−17.0%) | 49,292 | 38,392 (−22.1%) |
+| [AnabelianGeometry](AnabelianGeometry) | 3,822,743 | 2,588,153 (−32.3%) | 207,082 | 147,933 (−28.6%) |
+| [ArtinConjecture](ArtinConjecture) | 2,528,959 | 2,343,235 (−7.3%) | 185,133 | 171,867 (−7.2%) |
 | [AutomorphicForms](AutomorphicForms) | 598,537 | 579,051 (−3.3%) | 46,149 | 44,584 (−3.4%) |
-| [ForMathlib](ForMathlib) | 88,863 | 48,239 (−45.7%) | 9,424 | 4,817 (−48.9%) |
-| [Functoriality](Functoriality) | 2,455,518 | 2,026,202 (−17.5%) | 173,567 | 145,293 (−16.3%) |
-| [GaussianModel](GaussianModel) | 2,914,985 | 2,099,325 (−28.0%) | 305,730 | 221,495 (−27.6%) |
-| [Motives](Motives) | 154,375 | 148,786 (−3.6%) | 12,631 | 11,913 (−5.7%) |
+| [ForMathlib](ForMathlib) | 88,863 | 48,235 (−45.7%) | 9,424 | 4,817 (−48.9%) |
+| [Functoriality](Functoriality) | 2,455,518 | 2,026,135 (−17.5%) | 173,567 | 145,293 (−16.3%) |
+| [GaussianModel](GaussianModel) | 2,914,985 | 2,099,298 (−28.0%) | 305,730 | 221,495 (−27.6%) |
+| [Motives](Motives) | 154,375 | 148,783 (−3.6%) | 12,631 | 11,913 (−5.7%) |
 | [PCurvature](PCurvature) | 60,797 | 59,905 (−1.5%) | 5,987 | 5,833 (−2.6%) |
 | [PadicHodgeTheory](PadicHodgeTheory) | 31,398 | 30,012 (−4.4%) | 2,499 | 2,396 (−4.1%) |
-| [Reciprocity](Reciprocity) | 1,509,894 | 1,453,451 (−3.7%) | 109,144 | 104,450 (−4.3%) |
+| [Reciprocity](Reciprocity) | 1,509,894 | 1,453,448 (−3.7%) | 109,144 | 104,450 (−4.3%) |
 | [Results](Results) | 167,509 | 163,443 (−2.4%) | 12,750 | 12,597 (−1.2%) |
 | [ZilberPink](ZilberPink) | 158,620 | 84,744 (−46.6%) | 8,877 | 5,184 (−41.6%) |
 | Challenge.lean | 26,169 | same | 448 | same |

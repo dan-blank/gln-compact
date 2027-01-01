@@ -61,6 +61,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 42 files without a declaration removed | 13,080,206 → 13,079,957 (−0.002%) | 972,393 → 972,391 (−0.0002%) |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 13,079,957 → 13,067,963 (−0.1%) | 972,391 → 971,372 (−0.1%) |
 | 2026-12-31 | unused (641 lines without effect) | 13,067,963 → 13,067,322 (−0.005%) | 971,372 |
+| 2027-01-01 | unused (727 option lines without need) | 13,067,322 → 13,066,595 (−0.01%) | 971,372 |
 
 **[AbcConjecture](https://github.com/dan-blank/gln-compact/commits/main/AbcConjecture)**
 
@@ -181,6 +182,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | library: 13 declarations that Mathlib already has or that only served them | 732,319 → 732,100 (−0.03%) | 38,408 → 38,401 (−0.02%) |
 | 2026-12-31 | clean: 42 files without a declaration removed | 732,100 → 732,044 (−0.01%) | 38,401 → 38,399 (−0.01%) |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 732,044 → 731,983 (−0.01%) | 38,399 → 38,392 (−0.02%) |
+| 2027-01-01 | unused (727 option lines without need) | 731,983 → 731,505 (−0.1%) | 38,392 |
 
 **[AlgebraicGeometry/CurvesAndAbelianSchemes](https://github.com/dan-blank/gln-compact/commits/main/AlgebraicGeometry/CurvesAndAbelianSchemes)**
 
@@ -199,6 +201,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | library: 13 declarations that Mathlib already has or that only served them | 597,914 → 597,695 (−0.04%) | 31,449 → 31,442 (−0.02%) |
 | 2026-12-31 | clean: 42 files without a declaration removed | 597,695 → 597,639 (−0.01%) | 31,442 → 31,440 (−0.01%) |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 597,639 → 597,578 (−0.01%) | 31,440 → 31,433 (−0.02%) |
+| 2027-01-01 | unused (727 option lines without need) | 597,578 → 597,100 (−0.1%) | 31,433 |
 
 **[AnabelianGeometry](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry)**
 
@@ -221,6 +224,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 42 files without a declaration removed | 2,592,920 → 2,592,907 (−0.001%) | 148,150 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 2,592,907 → 2,588,273 (−0.2%) | 148,150 → 147,933 (−0.1%) |
 | 2026-12-31 | unused (641 lines without effect) | 2,588,273 → 2,588,240 (−0.001%) | 147,933 |
+| 2027-01-01 | unused (727 option lines without need) | 2,588,240 → 2,588,153 (−0.003%) | 147,933 |
 
 **[AnabelianGeometry/AbsoluteGrothendieckConjecture/Splitting](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry/AbsoluteGrothendieckConjecture/Splitting)**
 
@@ -244,6 +248,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 72,038 lines without effect removed | 536,489 → 536,291 (−0.04%) | 27,203 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 536,291 → 536,289 (−0.0004%) | 27,203 |
 | 2026-12-31 | unused (641 lines without effect) | 536,289 → 536,277 (−0.002%) | 27,203 |
+| 2027-01-01 | unused (727 option lines without need) | 536,277 → 536,240 (−0.01%) | 27,203 |
 
 **[AnabelianGeometry/HilbertianFields](https://github.com/dan-blank/gln-compact/commits/main/AnabelianGeometry/HilbertianFields)**
 
@@ -274,6 +279,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 42 files without a declaration removed | 2,344,850 → 2,344,711 (−0.01%) | 171,933 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 2,344,711 → 2,343,901 (−0.03%) | 171,933 → 171,867 (−0.04%) |
 | 2026-12-31 | unused (641 lines without effect) | 2,343,901 → 2,343,293 (−0.03%) | 171,867 |
+| 2027-01-01 | unused (727 option lines without need) | 2,343,293 → 2,343,235 (−0.002%) | 171,867 |
 
 **[ArtinConjecture/AllFieldsProofs](https://github.com/dan-blank/gln-compact/commits/main/ArtinConjecture/AllFieldsProofs)**
 
@@ -288,6 +294,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 72,038 lines without effect removed | 428,617 → 424,876 (−0.9%) | 24,633 |
 | 2026-12-31 | repairs (278 options back that an earlier clean-up took away) | 424,876 → 425,153 (+0.1%) | 24,633 |
 | 2026-12-31 | clean: 42 files without a declaration removed | 425,153 → 425,140 (−0.003%) | 24,633 |
+| 2027-01-01 | unused (727 option lines without need) | 425,140 → 425,091 (−0.01%) | 24,633 |
 
 **[ArtinConjecture/SolubleLayers](https://github.com/dan-blank/gln-compact/commits/main/ArtinConjecture/SolubleLayers)**
 
@@ -301,6 +308,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 72,038 lines without effect removed | 417,259 → 416,753 (−0.1%) | 38,273 |
 | 2026-12-31 | clean: 42 files without a declaration removed | 416,753 → 416,629 (−0.03%) | 38,273 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 416,629 → 415,962 (−0.2%) | 38,273 → 38,211 (−0.2%) |
+| 2027-01-01 | unused (727 option lines without need) | 415,962 → 415,958 (−0.001%) | 38,211 |
 
 **[AutomorphicForms](https://github.com/dan-blank/gln-compact/commits/main/AutomorphicForms)**
 
@@ -332,6 +340,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | repairs (278 options back that an earlier clean-up took away) | 48,280 → 48,281 (+0.002%) | 4,819 |
 | 2026-12-31 | clean: 42 files without a declaration removed | 48,281 → 48,276 (−0.01%) | 4,819 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 48,276 → 48,239 (−0.1%) | 4,819 → 4,817 (−0.04%) |
+| 2027-01-01 | unused (727 option lines without need) | 48,239 → 48,235 (−0.01%) | 4,817 |
 
 **[ForMathlib/Compatibility](https://github.com/dan-blank/gln-compact/commits/main/ForMathlib/Compatibility)**
 
@@ -342,6 +351,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | unused (declarations that nothing uses) | 1,039 → 1,014 (−2.4%) | 257 → 253 (−1.6%) |
 | 2026-12-31 | unused, cut at the import lines (what only the part without users needs) | 1,014 → 1,004 (−1.0%) | 253 → 248 (−2.0%) |
 | 2026-12-31 | clean: 72,038 lines without effect removed | 1,004 → 967 (−3.7%) | 248 |
+| 2027-01-01 | unused (727 option lines without need) | 967 → 963 (−0.4%) | 248 |
 
 **[Functoriality](https://github.com/dan-blank/gln-compact/commits/main/Functoriality)**
 
@@ -358,6 +368,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 72,038 lines without effect removed | 2,050,332 → 2,029,232 (−1.0%) | 145,640 |
 | 2026-12-31 | clean: 42 files without a declaration removed | 2,029,232 | 145,640 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 2,029,232 → 2,026,202 (−0.1%) | 145,640 → 145,293 (−0.2%) |
+| 2027-01-01 | unused (727 option lines without need) | 2,026,202 → 2,026,135 (−0.003%) | 145,293 |
 
 **[GaussianModel](https://github.com/dan-blank/gln-compact/commits/main/GaussianModel)**
 
@@ -373,6 +384,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | repairs (two files that earlier deletions broke) | 2,103,461 → 2,103,457 (−0.0002%) | 221,825 |
 | 2026-12-31 | clean: 72,038 lines without effect removed | 2,103,457 → 2,102,251 (−0.1%) | 221,825 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 2,102,251 → 2,099,325 (−0.1%) | 221,825 → 221,495 (−0.1%) |
+| 2027-01-01 | unused (727 option lines without need) | 2,099,325 → 2,099,298 (−0.001%) | 221,495 |
 
 **[Motives](https://github.com/dan-blank/gln-compact/commits/main/Motives)**
 
@@ -386,6 +398,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | clean: 72,038 lines without effect removed | 149,222 → 148,790 (−0.3%) | 11,914 |
 | 2026-12-31 | clean: 42 files without a declaration removed | 148,790 | 11,914 |
 | 2026-12-31 | unused (1,448 declarations that nothing uses) | 148,790 → 148,786 (−0.003%) | 11,914 → 11,913 (−0.01%) |
+| 2027-01-01 | unused (727 option lines without need) | 148,786 → 148,783 (−0.002%) | 11,913 |
 
 **[PCurvature](https://github.com/dan-blank/gln-compact/commits/main/PCurvature)**
 
@@ -414,6 +427,7 @@ Steps: clear fixes (deprecated names, unused `simp` arguments, tactics without e
 | 2026-12-31 | imports: the old load order again | 1,467,392 → 1,467,409 (+0.001%) | 104,450 |
 | 2026-12-31 | clean: 72,038 lines without effect removed | 1,467,409 → 1,453,464 (−1.0%) | 104,450 |
 | 2026-12-31 | clean: 42 files without a declaration removed | 1,453,464 → 1,453,451 (−0.001%) | 104,450 |
+| 2027-01-01 | unused (727 option lines without need) | 1,453,451 → 1,453,448 (−0.0002%) | 104,450 |
 
 **[Results](https://github.com/dan-blank/gln-compact/commits/main/Results)**
 

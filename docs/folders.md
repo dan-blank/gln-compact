@@ -18,22 +18,22 @@
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[ThetaModels](../AbelianVarieties/MumfordTate/ThetaModels) | 26,038 | 18,194 (−30.1%) | 1,232 | 821 (−33.4%) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 88,570 | 78,968 (−10.8%) | 4,673 | 4,092 (−12.4%) |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 197,157 | 144,028 (−26.9%) | 16,888 | 12,941 (−23.4%) |
-| [AlgebraicGeometry](../AlgebraicGeometry) | 880,912 | 731,983 (−16.9%) | 49,292 | 38,392 (−22.1%) |
-| &nbsp;&nbsp;└&nbsp;[CurvesAndAbelianSchemes](../AlgebraicGeometry/CurvesAndAbelianSchemes) | 736,644 | 597,578 (−18.9%) | 41,493 | 31,433 (−24.2%) |
+| [AlgebraicGeometry](../AlgebraicGeometry) | 880,912 | 731,505 (−17.0%) | 49,292 | 38,392 (−22.1%) |
+| &nbsp;&nbsp;└&nbsp;[CurvesAndAbelianSchemes](../AlgebraicGeometry/CurvesAndAbelianSchemes) | 736,644 | 597,100 (−18.9%) | 41,493 | 31,433 (−24.2%) |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 144,268 | 134,405 (−6.8%) | 7,799 | 6,959 (−10.8%) |
-| [AnabelianGeometry](../AnabelianGeometry) | 3,822,743 | 2,588,240 (−32.3%) | 207,082 | 147,933 (−28.6%) |
-| &nbsp;&nbsp;└&nbsp;[AbsoluteGrothendieckConjecture](../AnabelianGeometry/AbsoluteGrothendieckConjecture) | 1,086,803 | 876,643 (−19.3%) | 58,437 | 47,238 (−19.2%) |
+| [AnabelianGeometry](../AnabelianGeometry) | 3,822,743 | 2,588,153 (−32.3%) | 207,082 | 147,933 (−28.6%) |
+| &nbsp;&nbsp;└&nbsp;[AbsoluteGrothendieckConjecture](../AnabelianGeometry/AbsoluteGrothendieckConjecture) | 1,086,803 | 876,593 (−19.3%) | 58,437 | 47,238 (−19.2%) |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;[Splitting](../AnabelianGeometry/AbsoluteGrothendieckConjecture/Splitting) | 14,462 | 14,324 (−1.0%) | 886 | 861 (−2.8%) |
-| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 1,072,341 | 862,319 (−19.6%) | 57,551 | 46,377 (−19.4%) |
-| &nbsp;&nbsp;└&nbsp;[Foundations](../AnabelianGeometry/Foundations) | 1,196,703 | 536,277 (−55.2%) | 55,659 | 27,203 (−51.1%) |
+| &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└&nbsp;the&nbsp;rest | 1,072,341 | 862,269 (−19.6%) | 57,551 | 46,377 (−19.4%) |
+| &nbsp;&nbsp;└&nbsp;[Foundations](../AnabelianGeometry/Foundations) | 1,196,703 | 536,240 (−55.2%) | 55,659 | 27,203 (−51.1%) |
 | &nbsp;&nbsp;└&nbsp;[HilbertianFields](../AnabelianGeometry/HilbertianFields) | 6,364 | 2,551 (−59.9%) | 430 | 164 (−61.9%) |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 1,532,873 | 1,172,769 (−23.5%) | 92,556 | 73,328 (−20.8%) |
-| [ArtinConjecture](../ArtinConjecture) | 2,528,959 | 2,343,293 (−7.3%) | 185,133 | 171,867 (−7.2%) |
-| &nbsp;&nbsp;└&nbsp;[AllFieldsProofs](../ArtinConjecture/AllFieldsProofs) | 449,907 | 425,140 (−5.5%) | 26,062 | 24,633 (−5.5%) |
-| &nbsp;&nbsp;└&nbsp;[SolubleLayers](../ArtinConjecture/SolubleLayers) | 496,581 | 415,962 (−16.2%) | 44,994 | 38,211 (−15.1%) |
-| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 1,582,471 | 1,502,191 (−5.1%) | 114,077 | 109,023 (−4.4%) |
-| [ForMathlib](../ForMathlib) | 88,863 | 48,239 (−45.7%) | 9,424 | 4,817 (−48.9%) |
-| &nbsp;&nbsp;└&nbsp;[Compatibility](../ForMathlib/Compatibility) | 3,461 | 967 (−72.1%) | 1,409 | 248 (−82.4%) |
+| [ArtinConjecture](../ArtinConjecture) | 2,528,959 | 2,343,235 (−7.3%) | 185,133 | 171,867 (−7.2%) |
+| &nbsp;&nbsp;└&nbsp;[AllFieldsProofs](../ArtinConjecture/AllFieldsProofs) | 449,907 | 425,091 (−5.5%) | 26,062 | 24,633 (−5.5%) |
+| &nbsp;&nbsp;└&nbsp;[SolubleLayers](../ArtinConjecture/SolubleLayers) | 496,581 | 415,958 (−16.2%) | 44,994 | 38,211 (−15.1%) |
+| &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 1,582,471 | 1,502,186 (−5.1%) | 114,077 | 109,023 (−4.4%) |
+| [ForMathlib](../ForMathlib) | 88,863 | 48,235 (−45.7%) | 9,424 | 4,817 (−48.9%) |
+| &nbsp;&nbsp;└&nbsp;[Compatibility](../ForMathlib/Compatibility) | 3,461 | 963 (−72.2%) | 1,409 | 248 (−82.4%) |
 | &nbsp;&nbsp;└&nbsp;the&nbsp;rest | 85,402 | 47,272 (−44.6%) | 8,015 | 4,569 (−43.0%) |
 
 Code lines: without blank lines (1,479,918, in the original 1,832,537) and comment lines (7, in the original 1). Theorems: `theorem` and `lemma`, private ones too.
