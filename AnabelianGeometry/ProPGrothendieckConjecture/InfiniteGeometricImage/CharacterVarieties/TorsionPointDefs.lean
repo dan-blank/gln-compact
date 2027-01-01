@@ -24,7 +24,6 @@ def IsInvariantDerivation : Prop := ∀ x, Continuous (D x) ∧ ∀ a, D x (th p
 def jt (l : List (Dual ℤ_[p] (Fin h → ℤ_[p]))) (F : padicIntMvPowerSeries p h →₀ ℂ_[p]) : ℂ_[p] := F.sum fun f c => c * ev (l.foldr (D ·) f)
 variable (e : (padicIntMvPowerSeries p h →+* ℂ_[p]) → ℂ_[p])
 def IsScaledInterpolable : Prop := ∃ c : ℕ, ∀ n : ℕ, ∃ f, ∀ ev, IsPointOfLevel ev n → ev f = p ^ (n + c) * e ev
-variable (g : (Fin h → ℤ_[p]) ≃ₗ[ℤ_[p]] (Fin h → ℤ_[p])) (σ : padicIntMvPowerSeries p h ≃+* padicIntMvPowerSeries p h) (Q : ℚ)
 end
 def ForallPrimesAndRanks (T : ∀ (p : ℕ) [Fact p.Prime], ℕ → Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] h, T p h
 def IwasawaAlgebraBasics : Prop := ForallPrimesAndRanks fun p _ h => Continuous (th p (h := h)) ∧ (∀ P : Submodule ℤ_[p] (padicIntMvPowerSeries p h), IsClosed (P : Set (padicIntMvPowerSeries p h)) → (∀ a, th p a ∈ P) → P = ⊤) ∧ (∀ f : padicIntMvPowerSeries p h, (∀ ev, Tq ev → ev f = 0) → f = 0) ∧

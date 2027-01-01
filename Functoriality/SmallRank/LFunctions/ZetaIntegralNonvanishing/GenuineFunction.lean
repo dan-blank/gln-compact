@@ -21,9 +21,6 @@ variable (m : Pf F S0 → ℕ) (κ : Matrix (Fin n) (Fin n) (RR F S0) → ℂ)
 open Classical in
 def F0 (V : AdelicGL F S0 (Fin n) → ℂ) (x : GA F S0 n) : ℂ := if ∃ a, Dec m x.2 a then
   (Cell n (RR F S0)).indicator (fun g => κ (piC g) * V (openCellLeviPart g, Classical.epsilon (Dec m x.2))) (toR.symm x.1) else 0
-variable {m κ} {V : AdelicGL F S0 (Fin n) → ℂ}
-variable (hV : ∀ k ∈ KfL S0 (Fin n) m, ∀ a, V (a * (1, k)) = V a)
-include hV
 end
 end SymplecticTransfer.E5
 end

@@ -33,13 +33,4 @@ theorem factors {D : PrimeDivisors L Nat.Primes} (e : ∀ p, D.div p = W.splitti
 
 attribute [local instance] Adic.Completion.tensor Adic.Completion.complete Adic.Completion.rich
 
-variable [ExactLines] (𝒞 : Adic.Completion W.rat (FieldUltraproduct.ultra 𝒱 fun _ => L) E) {Q : Quadratic ℓ E} {C : Curve 𝒞.k (Shift ℓ) (Plane ℓ)}
-
-variable [Unstable] (le : (𝒱 : Filter ℕ) ≤ atTop) (pat : HasPatterns L)
-include le pat
-
-variable [Boxes] [HasFlows] [Squares] [Frozen] [TwoLines] [Reciprocity] [Sheaves L] [Places L] [Integers.Large L] {Θ : Integers.Theta L}
-  (primes : ∀ p, Θ.primes.div p = W.splitting.div p)
-include primes
-
 end Maass.Legs

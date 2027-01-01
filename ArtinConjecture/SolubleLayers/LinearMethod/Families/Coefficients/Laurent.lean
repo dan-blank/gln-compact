@@ -123,6 +123,4 @@ theorem cf_sub_riemannSum_mem (y : E.𝔸 A) (k : ℕ) : ∀ᶠ U : OpenSubgroup
   simpa [← Algebra.smul_def, sub_smul, Finset.sum_smul] using key (a - ∑ g, (proj U a).coeff g • of A g.out)
     (by ext g; simp [Finsupp.single_apply])
 
-variable {A} (l : (ℕ → A) →+* R) [IsLocalHom (l.comp (Pi.constRingHom ℕ A))] [IsPrincipalIdealRing A]
-
 end ArtinSoluble.L.Fam.LaurentCoefficients

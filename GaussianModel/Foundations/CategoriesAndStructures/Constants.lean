@@ -23,6 +23,4 @@ theorem IsQuot.along (h : IsQuot X Y Q) (i : Injective (ev f)) : IsQuot (along f
   refine ⟨fun _ => .imp fun _ => .imp_left (@l _), B, _, q, fun a b e => hg (funext fun _ => i (by simpa using e)), (along_im (g ())).symm, s, fun a => ?_⟩
   rw [hq, ev_comp]; exact ⟨fun m => ⟨_, m, rfl⟩, fun ⟨y, m, e⟩ => (show y = ev g a from funext fun _ => i e) ▸ m⟩
 
-variable {τ} [World L] {δ : PrimeDivisors L P} {U : C}
-
 end GaussianFoundations.Bridge

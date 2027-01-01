@@ -22,7 +22,5 @@ def torus (z : Fin r → ℂ) (γ : Gamma0 N) : ℂ := ∏ i, z i ^ B.coord γ i
 
 @[simp] theorem torus_loop (i) : B.torus z (B.loop i) = z i := by simp [torus, B.coord_loop, Pi.single_apply]
 
-variable [NeZero N]
-
 end Frame
 end QuaternionForms.Modular

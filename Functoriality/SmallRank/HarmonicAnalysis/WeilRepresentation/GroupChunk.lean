@@ -24,7 +24,6 @@ theorem symplectic_weyl_unipotent_weyl_relation (b β : Sym n K) (c : GL (Fin n)
   refine Subtype.ext ?_
   simp only [Submonoid.coe_mul, siegelLevi_val, siegelUnipotent_val, wSp_val, fromBlocks_multiply, h1, hc]
   simp [h, h2, h3]
-variable {H : Type} [Group H]
 end ring
 end LocalHarmonicAnalysis.WeilRepresentationPresentation
 end

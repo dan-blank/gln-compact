@@ -42,6 +42,4 @@ include nb r0 in
 theorem nef_round {N : ℝ} (p : 0 ≤ N) : r • (polar H + N • b) ∈ (Y.all.rich H).nef :=
   (Y.all.rich H).nef.smul_mem r0.le (add_mem (by exact H.2) ((Y.all.rich H).nef.smul_mem (x := b) p nb))
 
-include norm a0 nb r0 lim η0 ε0
-
 end FormsAsCovers.Summit.Strong

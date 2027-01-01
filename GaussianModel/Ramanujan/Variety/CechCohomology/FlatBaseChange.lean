@@ -107,9 +107,6 @@ theorem good [Module.Flat k K] (h : M.Good g) : N.Good (f.deg g) :=
   Mod.good_iff_part.2 ⟨E.bijective_toH_part_iff_lTensor.2 ((LinearEquiv.ofBijective _ (Mod.good_iff_part.1 h).1).lTensor K).bijective,
     fun i => (E.H _).eq_bot (h.higher i)⟩
 
-omit E
-variable {k K : Type} [Field k] [Field K] [Algebra k K] {X : Variety k} {Y : Variety K} {f : Map Y X} [f.Linear] {M : X.Mod} {N : Y.Mod}
-
 end Extends
 end Map
 
@@ -150,8 +147,6 @@ def extendH : K ⊗[k] (M.H i).deg g ≃ₗ[K] (((X.extendMap K).pull M).H i).de
 
 theorem extendH_tmul (a : K) (c : (M.H i).deg g) :
     (M.extendH K i g (a ⊗ₜ c)).1 = a • (X.extendMap K).mapH i ((X.extendMap K).toPull M) c := rfl
-
-variable {k : Type} [Field k] {X : Variety k} (K : Type) [Field K] [Algebra k K] (M : X.Mod)
 
 end Mod
 end RamanujanBound.Variety

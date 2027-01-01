@@ -20,7 +20,6 @@ theorem cl_eqv_trans_atEveryPrime {X : CtxAtEveryPrime p} {M : L0.ModAtEveryPrim
   obtain ⟨a, rfl⟩ := h
   obtain ⟨b, rfl⟩ := h'
   exact ⟨a + b, by rw [cl_beta_add_atEveryPrime]; ring⟩
-variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} 
 
 end
 

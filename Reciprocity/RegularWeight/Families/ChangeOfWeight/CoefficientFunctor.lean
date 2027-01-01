@@ -1433,8 +1433,6 @@ def FunctorExact : Prop := ∀ (N' N N'' : ModuleCat.{0} S) (f : N' ⟶ N) (g : 
 def FunctorNonZeroDivisor : Prop := ∀ (N : ModuleCat.{0} S) (s : S), (∀ n : N, s • n = 0 → n = 0) →
     𝒦.SesX (ι s) (Φ N) (Φ (ModuleCat.of S (N ⧸ (Ideal.span {s} • ⊤ : Submodule S N))))
 
-variable {𝒦 Φ}
-
 end
 
 end ChangeOfWeight.FiniteLengthDegreeBounds

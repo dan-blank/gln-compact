@@ -61,9 +61,6 @@ theorem action_one (l : a.1 ≤ b.1) : (A.action big).act a b 1 = A.seqMat a b 1
   have := A.action_unit big (a := a) (b := b) (n := 0) (φ := 0) fun p => by simpa using l p
   exact (congrArg _ (unit_zero _).symm).trans (this.trans (congrArg (fun s => A.seqMat a b fun _ => s) (unit_zero Y)))
 
-variable (A : Ready (H := H) ⊤ 𝕋) (big : X.IsBig H) [NeZero d] {m : Deg H → ℕ} {W : ∀ a, Matrix (Fin (A.n a)) (Fin (m a)) 𝕋.base.C} (piece : IsPiece A.R.matrices (Mx.img <| W ·))
-include piece
-
 end Ready
 
 end FormsAsCovers.Summit.Weak

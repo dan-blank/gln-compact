@@ -12,15 +12,6 @@ theorem length_map_add_length_inf_ker [BigLength R] {V' : Type} [AddCommGroup V'
   rw [moduleLength_eq_ker_add_range (f.domRestrict A), LinearMap.range_domRestrict, add_comm, LinearMap.ker_domRestrict,
     moduleLength_congr (Submodule.equivSubtypeMap A _), Submodule.map_comap_subtype]
 
-variable [Algebra ℚ R]
-
-variable [BigLength R]
-
 end
-
-variable {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜]
-  {r : ℕ} (𝔸 : Axes 𝒜 r) {R : Type} [Ring R] {M : GradedModule₂ 𝒜 R} {a b g : G}
-
-variable {𝔸} [Algebra ℚ R] [BigLength R]
 
 end FormsAsCovers.Blur.Letters

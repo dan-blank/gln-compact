@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace SUnitExceptionalSet
 
-open KummerReductionSourceData HE
+open HE
 
 theorem fix_index_ne_zero {K L : Type*} [Field K] [Field L] [Algebra K L]
     (E : IntermediateField K L) [FiniteDimensional K E] : E.fixingSubgroup.index ≠ 0 := by

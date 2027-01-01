@@ -229,8 +229,6 @@ theorem mem_powerSubgroupFinset {a : ZMod N} : a ∈ PowerSubgroupFinset N n u �
   simp only [PowerSubgroupFinset, Finset.mem_image, Finset.mem_range, MemPowersMod]
   exact ⟨fun ⟨i, h, e⟩ => ⟨i, h, e.symm⟩, fun ⟨i, h, e⟩ => ⟨i, h, e.symm⟩⟩
 
-variable [hN : Fact N.Prime]
-
 end DworkFamily.CyclotomicEmbeddingExponent
 end
 end

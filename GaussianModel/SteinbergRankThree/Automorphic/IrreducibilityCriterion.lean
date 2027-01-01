@@ -22,7 +22,4 @@ theorem isChar_projection {P : Matrix (Fin d) (Fin d) ℂ} (p : IsStarProjection
   refine ⟨n, ⟨fun z => ne (trace_conjTranspose_mul_self_eq_zero_iff.1 ?_)⟩, c⟩
   simpa [s.eq, p.isIdempotentElem.eq, z] using c.map_one
 
-variable [MeasurableSpace G] [OpensMeasurableSpace G] (W : Weil F G) (one : HasMean (fun v => ‖(σ (W.Fr v)).1.trace‖ ^ 2) 1)
-include one
-
 end SteinbergRankThree.Analysis.More

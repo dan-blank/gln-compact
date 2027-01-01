@@ -56,13 +56,6 @@ theorem tendsto_r (a : ℕ → L.Map ι κ) : Tendsto (fun n => (D.ϖ n).r (η *
     simp only [← ultralimit_graph, ← Hom.map_graph, ultralimit_perm])]
   exact tendsto_nhds_unique (D.tendsto_r ..) (by simpa using D.tendsto_r 𝒰 η a)
 
-variable (e : IsEnd l)
-include e
-
-omit e
-
-variable {D} {k : Lin} [Tensor k] {x : Galois.Point (FieldUltrapower 𝒰 L) k}
-
 end Depths
 
 end

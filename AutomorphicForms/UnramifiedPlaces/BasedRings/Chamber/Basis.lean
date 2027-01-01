@@ -46,5 +46,4 @@ theorem ε_s (v) : d.ε (d.s v) = d.ε v :=
     rw [e', if_pos rfl] at a; rw [e, if_neg q, mul_comm, a] at b; exact one_ne_zero b
   rw [← trace_mul_star_basis, ← map_mul, ε_s, ← this, ← e', ← map_mul, ε_s, ← e, trace_mul_star_basis, this])
 end Dat
-variable (d : Dat y) {G : d.A →+ WeightLaurentPolynomials n} {B : Finset d.E}
 end UnramifiedPlaces.ChamberAlternants

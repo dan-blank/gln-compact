@@ -21,6 +21,4 @@ end Tr
 
 
 
-variable [NormedAlgebra (PadicAlgCl p) C] [IsUltrametricDist C] [CompleteSpace C]
-
 end ArtinSoluble.L.Purity₂.Mod

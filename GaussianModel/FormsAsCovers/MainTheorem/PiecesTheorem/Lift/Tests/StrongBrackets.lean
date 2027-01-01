@@ -71,9 +71,4 @@ theorem koszul_between (l : ∀ k : ℕ, X.row (a + k • 𝔸.h) ≤ Y.row _) :
 
 end
 
-variable [Fintype ν] [DecidableEq ν] {𝔸 : ν → Window 𝕐 H d} {R Q : Inner 𝕐 H A} {h : B.SplitsAt tripleUltrafilter} {g : ν → Deg H} {F : Q.Folding fun l : Finset (Fin (d + 1)) × ν => g l.2 + #l.1 • (𝔸 l.2).h}
-  {p : Q.Poles h} {f : 𝕐.C →ₒ B.E} {Θ : Ray 𝕐 H N} {Θ' : Ray 𝕐 H N'} [Algebra ℚ (Op A.L)] [∀ (c : B.Cell tripleUltrafilter) m, Algebra ℚ (Op (c.Λ m).L)] {c : B.Cell tripleUltrafilter} (S : F.Term p R f Θ W)
-
-variable {S} {Z : Bool → c.Sub} {U : ∀ m, Bool → Generic.Part (Q.module h c m)} {η : ℝ}
-
 end FormsAsCovers.Summit.Prime.Rays

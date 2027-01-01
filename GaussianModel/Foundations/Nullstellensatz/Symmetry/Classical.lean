@@ -21,11 +21,4 @@ def order : RankOneConstantFlag L := boltzmannNormalizedExp (energy M β u ξ)
 def Coupled (C : RankOneConstantFlag L) : Prop :=
   ∃ w : Label L (G × G), w.map Prod.fst = u ∧ w.map Prod.snd = u.image (P.copy 1) ∧ C = flagOf w fun p => β * ⟪M p.1, M p.2⟫
 
-variable {M P β u} {C ρ : RankOneConstantFlag L}
-
-variable [CompactSpace G] [BorelSpace G] [Complete L]
-
-variable [TopologicalSpace.MetrizableSpace G] (c : Coupled M P β u C) (o : u.In (On (P.sites {0})))
-include c o
-
 end GaussianFoundations.Nullstellensatz.Symmetry

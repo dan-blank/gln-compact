@@ -40,10 +40,6 @@ def C2 : Prop :=
 def GG : Set (F ≃ₐ[F1] F) :=
   {σ | Set.range (fun c : KK => σ (algebraMap KK F c)) = Set.range (algebraMap KK F)}
 
-variable {k1 KK F1 F}
-
-variable (k1 KK F1 F)
-
 end UltralimitFunctionField
 end G
 end PadicSections

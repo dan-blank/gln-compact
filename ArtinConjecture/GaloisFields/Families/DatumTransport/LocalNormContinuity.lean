@@ -11,8 +11,6 @@ theorem valued_le_one_iff_norm_le_one (v : HeightOneSpectrum (𝓞 F)) (x : v.ad
   rw [FinitePlace.norm_def, ← NNReal.coe_one, NNReal.coe_le_coe,
     ← (WithZeroMulInt.toNNReal_strictMono (HeightOneSpectrum.one_lt_absNorm_nnreal v)).le_iff_le, map_one]
 
-variable {v : RamanujanSelberg.Pl F} {w : RamanujanSelberg.Pl K}
-
 end core
 
 section bound

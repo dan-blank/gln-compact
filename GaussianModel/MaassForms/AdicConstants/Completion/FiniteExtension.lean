@@ -43,7 +43,5 @@ variable [NormedAlgebra K E]
 theorem Bounded.smul_map {a : ∀ i, Matrix (ι i) (κ i) K} (h : Bounded a) (c : E) : Bounded fun i => c • (a i).map (algebraMap K E) :=
   (h.linear (.toSpanSingleton K c)).congr (.of_forall fun i => by ext; simp [Algebra.smul_def, mul_comm])
 
-variable [CompleteSpace K] [FiniteDimensional K E] [IsUltrametricDist K] [IsUltrametricDist E]
-
 end Adic
 end Maass

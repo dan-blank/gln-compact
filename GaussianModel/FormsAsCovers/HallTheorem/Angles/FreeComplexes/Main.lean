@@ -15,6 +15,4 @@ variable {V G : Type} [Fintype V] [DecidableEq V] [AddCommGroup G] [DecidableEq 
 abbrev compHom {A B C : Pencil ι (Val R)} (u : A.Hom B) (v : B.Hom C) : A.Hom C :=
   ⟨u.src ≫ v.src, u.tgt ≫ v.tgt, fun i => by simp [reassoc_of% u.comm i, v.comm]⟩
 
-variable (𝔸 d x κ) [LocallyFiniteOrder G] [Spans 𝔸 x]
-
 end FormsAsCovers.Hall.Angles.Free

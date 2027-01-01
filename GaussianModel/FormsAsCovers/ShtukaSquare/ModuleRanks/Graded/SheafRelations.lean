@@ -138,7 +138,4 @@ theorem rel_narrow [Fintype ι] (h : IsModel X ν τ 𝓡 π) (full : HasConsts 
   refine mem_iSup_of_mem r ⟨w, x, .trans (congrArg (lin const · w) (funext fun i => ?_)) (lin_right ..)⟩
   rw [← h.isRep.mul (j i) (by simpa only [sub_sub_cancel] using full.move _ (mN r)), moveHom_odd, map_mul, sub_sub]; rfl
 
-variable (rank : IsRank 𝓡₀ ρ) (le : 𝓡₀ ≤ 𝓡) (full : HasConsts 𝓡) (shut : ∀ r, IsConstantStable const (U r)) (mem : ∀ r i, q r i ∈ 𝓡.sec (D r))
-include rank le full shut mem
-
 end FormsAsCovers.Blur.ModuleRanks.Layer

@@ -504,11 +504,9 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (v : AlgebraicC
 end
 end S_AlgebraicCurve_Place_transcendental_of_ord_ne_zero
 end FermatProofs
-section
 
 theorem AlgebraicCurve.Place.transcendental_of_ord_ne_zero {K F : Type*} [Field K] [Field F] [Algebra K F] (v : AlgebraicCurve.Place K F) {t : F} (ht : v.ord t ≠ 0) :
     Transcendental K t := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_transcendental_of_ord_ne_zero.solution
-end
 namespace FermatProofs.S_AlgebraicCurve_Place_exists_localParam_meromorphicOrderAt_evalAt_eq_ord_complex
 
 

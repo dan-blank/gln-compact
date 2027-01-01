@@ -69,8 +69,5 @@ structure _root_.FormsAsCovers.Summit.Total.IsTarget (T : Total 𝓖 𝓗 S) : P
   square : T.HasSquare
   finiteDim : ∃ (Y : _) (N : Integers.Cover (thetaCode L) Y), FiniteDim Y ∧ S.F = .of N
 
-variable (abs : LanglandsGroupTheory.IsAbsolute W) (true : Λ.IsTrue (Fast.ordinary L n)) (frob : AreFrobenius Λ Fr)
-include abs true frob
-
 end LieCover
 end FormsAsCovers.Summit

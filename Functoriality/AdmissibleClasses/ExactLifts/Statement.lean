@@ -44,5 +44,4 @@ structure Cls (𝒞 : Fld → Prop) : Prop where
   xc : Cyc fun k k' _ _ _ _ _ _ C => 𝒞 k → ∀ (A : Isob k) (A' : Isob k'), AutomorphicTensorProduct.Unit A → AutomorphicTensorProduct.Unit A' →
     (WBC C.le A A' → IsExactBaseChange₂ k' A A') ∧ (IsWeakAutomorphicInduction C.le A' A → IsExactInduction k A' A)
   tmp : ∀ (k : Fld) [NumberField k], 𝒞 k → ∀ σ : CF k, σ.f.Unitary → (∃ u, Cu (localComponentClass σ.f u)) → ∀ v, ∀ a ∈ σ.f.par (ptV k v), a.2 = 0
-variable (𝒞 : Fld → Prop)
 end AdmissibleClasses.E

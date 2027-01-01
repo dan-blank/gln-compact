@@ -14,7 +14,6 @@ namespace HilbertGaloisRepresentation
 section
 variable {F : Type} [Field F] [NumberField F] (v : Pl F) (D : Type) [Ring D] [Algebra (Fv F v) D]
 def IwahoriGL2 : Subgroup (GLv (Fin 2) v) := Subgroup.closure {g | g ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin 2) ∧ ‖g.val 1 0‖ < 1}
-variable {v D} [Module.Free (Fv F v) D] [Module.Finite (Fv F v) D] [TopologicalSpace D]
 end
 end HilbertGaloisRepresentation
 end
@@ -67,7 +66,6 @@ abbrev rt : LL t n := AdjoinRoot.root (P t n)
 instance fdL : FiniteDimensional K (LL t n) := (AdjoinRoot.powerBasis (P_monic t n).ne_zero).finite
 instance nfL : NumberField (LL t n) := NumberField.of_module_finite K (LL t n)
 
-variable {t n}
 end L
 end HilbertGaloisRepresentation.TwoByTwoMatrixLemmas
 end

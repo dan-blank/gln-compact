@@ -201,7 +201,6 @@ def th (ψ : Gal K →* ℂˣ) (g : G) : (Ol l)ˣ :=
   if h : g ∈ Gal K then Classical.epsilon fun u : (Ol l)ˣ => ((u : Ol l) : Ql l) = ι.symm ((ψ ⟨g, h⟩)⁻¹ : ℂˣ) else 1
 
 end
-variable {l : ℕ} [Fact l.Prime] (ι : Ql l ≃+* ℂ) {K : Fld} [NumberField K] {P : Ideal Zb}
 
 end HilbertGaloisRepresentation.HilbertFormLemmas
 end
@@ -224,8 +223,6 @@ theorem order_eq_of_norm_eq_zpow (x : WeilDeligneTheory.Pt) (u : x.Kˣ) (n : ℤ
 theorem nu_unit (x : WeilDeligneTheory.Pt) (s : ℂ) (u : x.Kˣ) (h : ‖(u : x.K)‖ = 1) : BaseChangeAndInduction.nu x s u = 1 := by
   have := order_eq_of_norm_eq_zpow x u 0 (by simpa using h)
   exact Units.ext (by rw [PolarisedDeformation.kb.normPowerChar_apply_eq_cpow, this]; simp)
-
-variable (d : HilbertGaloisRepresentation.A.CMQuaternionData)
 
 end
 end HilbertGaloisRepresentation.HilbertFormLemmas

@@ -39,8 +39,6 @@ structure Cx : Prop where
 variable (X : Cx)
 include X
 theorem Cx.K : GaloisRepresentationFacts := galoisRepresentationFacts_of_weilGroupTheorems X.W X.B X.G0
-variable (H : PolarizedGaloisRepExistenceWtDivFour)
-include H
 end AutomorphicRepresentationsGL.La
 end
 end
@@ -56,8 +54,6 @@ theorem norm_eps (g : G) : ‖eps l g‖ = 1 := by
   have := congrArg norm (GaloisComparison.eps_mul l g g⁻¹)
   rw [mul_inv_cancel, GaloisComparison.eps_one, norm_one, norm_mul] at this
   nlinarith [b g, b g⁻¹, norm_nonneg (eps l g), norm_nonneg (eps l g⁻¹)]
-variable (X : Cx) (H : PolarizedGaloisRepExistenceWtDivFour)
-include X H
 end AutomorphicRepresentationsGL.La
 end
 end

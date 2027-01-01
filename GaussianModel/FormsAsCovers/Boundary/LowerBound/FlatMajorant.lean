@@ -131,6 +131,4 @@ theorem Early.le {k B} {θ : ℕ → Test (Fin n) ℝ} (h : Early c s M y) (z : 
 
 theorem sobolev_nonneg (φ : Test (Fin n) ℝ) (k) : 0 ≤ φ.sobolev k := le_max_of_le_left (φ.gauge_nonneg k)
 
-variable {P : Type} [Divisors P]
-
 end FormsAsCovers.Boundary.Lower

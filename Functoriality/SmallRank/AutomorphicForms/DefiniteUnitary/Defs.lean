@@ -208,8 +208,6 @@ theorem setup0_ex {P : Ideal Zb} (hP : P.IsMaximal) (hlP : (l : Zb) ∉ P) (hsP 
     · exact hlP ((same_nat hsP' l).2 h)
     · exact hQap w hw P' (g • P) hov' hov hs
 
-variable {a : ℕ}
-
 end UnitaryLevelSystem
 end AutomorphyLifting
 end

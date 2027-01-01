@@ -24,10 +24,6 @@ structure Good : Prop where
   torsion : ∀ i ∉ I, (h i).1 = 0
   big : vol z h ∉ small 𝒰 ℂ_[ℓ]
 
-variable (b : ∀ s, (z s).Balanced) (M : Maximal (∃ h, Good 𝒰 z · h) I)
-include M
-
-include b
 end Exchange
 
 theorem IsDual.site {z : Shtuka K n} {Q} (h : z.IsDual Q) (v) : z.base.leg (∑ j, fn (z.site v j) * Q j) = 0 := by

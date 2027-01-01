@@ -46,7 +46,7 @@ end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsFor
 
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology
+open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology
 noncomputable section
 open AbsoluteGrothendieck.CrossedProductTowers (IsPadicPower₃)
 variable (p : ℕ) [Fact p.Prime]
@@ -63,7 +63,7 @@ end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints
 
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.AnyGenusAbelChow
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints Filter Topology
+open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TowerFormsPoints Filter Topology
 noncomputable section
 open AbsoluteGrothendieck.L0 (Spec form linProd polynomialInSecondVariables)
 variable {p : ℕ} [Fact p.Prime]
@@ -94,9 +94,6 @@ def ChowFormAnyGenus : Prop := ∀ X : Ctx p, NoStableNoncuspidalClass p X.ρ X.
         (polynomialInSecondVariables p Ch t ≠ 0 → ∃ (c : Ω) (y : Fin δ → Fin (M.d + 1) → Ω), polynomialInSecondVariables p Ch t = linProd c y ∧
           ∀ y' : Fin (M.d + 1) → Ω, y' ≠ 0 →
             ((∃ i, ∃ la : Ω, y' = la • y i) ↔ ∑ j, t j * y' j = 0 ∧ ∃ y0, z.IsVisiblePoint₂ y0 ∧ Spec p y0 y'))
-
-variable {p}
-variable (p)
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.AnyGenusAbelChow

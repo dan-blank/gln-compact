@@ -52,6 +52,4 @@ theorem dualityThetaCompatibility_holds₃ : ClosedSurfaceClasses.Up.L0.DualityT
 theorem completeCurveLocalTheorem₂_Form : OneCuspConstantClasses.Form_Cut p := Du.plane_form_of_dualityThetaCompatibility p (dualityThetaCompatibility_holds₃ p)
 theorem completeCurveLocalTheorem₂_Org : OneCuspConstantClasses.Org_Cut p := Og.senMatrixAtOrigin_of_senOperatorHypotheses p (senOperatorHypotheses_holds p)
 
-variable {p} (h : In p)
-include h
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂

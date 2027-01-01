@@ -42,10 +42,6 @@ instance : PreservesFiniteLimits (total 𝒜 d C) := Functor.preservesFiniteLimi
 instance : PreservesFiniteColimits (total 𝒜 d C) := Functor.preservesFiniteColimits_of_preservesHomology _
 instance : Scales (ofRows 𝒜 d C ⋙ total 𝒜 d C) 1 := ⟨fun _ => (len_biproduct _).trans (one_mul _).symm⟩
 
-variable {𝒜 C d}
-
-variable [CauchyComplete C]
-
 end
 
 end FormsAsCovers.Language.Model

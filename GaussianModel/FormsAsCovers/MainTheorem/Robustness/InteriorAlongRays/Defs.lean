@@ -32,6 +32,4 @@ theorem flat_smul {C : Inner.Cover X} {g} (h : Dom C.A 0 g) (t : ℝ) : Dom C.A 
 
 theorem flat_nef {C : Inner.Cover X} {g} (h : Dom C.A 0 g) (t : ℝ) : t • g ∈ C.A.nef := by simpa using (flat_smul h t).1
 
-variable (X)
-
 end FormsAsCovers.Summit.Robustness.InteriorAlongRays

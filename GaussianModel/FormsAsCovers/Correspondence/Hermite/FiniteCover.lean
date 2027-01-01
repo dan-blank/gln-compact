@@ -25,7 +25,4 @@ instance (π : Z.Hom Y) : (ker π).Normal := π.1.1.normal_ker
 
 theorem pos_of_ker {π : Z.Hom Y} {z} (h : z ∈ ker π) : Z.pos z = 0 := by rw [← π.pos_map, mem_ker.1 h, Y.pos_one]
 
-variable (R) (c : IsChebotarev Fr)
-include c
-
 end FormsAsCovers.Close.Hermite

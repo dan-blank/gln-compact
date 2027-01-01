@@ -16,12 +16,4 @@ variable {G B σ : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike σ B
 
 def Keeps (Up : Set G) (V : Ordinary 𝒜) : Prop := ∀ x ∈ V, ∀ a ∈ Up, (∀ i, a + (x.left.X i).g ∈ Up) ∧ ∀ i, a + (x.right.X i).g ∈ Up
 
-variable (U : C ⥤ Spaces R) [U.Additive] (N : GrMod 𝒜 C) (F : 𝔸.Mod R)
-
-variable {U N F}
-
-variable [PreservesFiniteLimits U] [PreservesFiniteColimits U]
-
-variable [SemiLength C] {τ : Stability (𝔸.Mod R)} (E : Explicit τ)
-
 end FormsAsCovers.GenericFibreTheory.Bands

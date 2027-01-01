@@ -170,13 +170,11 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F]
       omega
 end S_AlgebraicCurve_Place_exists_forall_adicValuation_sub_le
 end FermatProofs
-section
 
 theorem AlgebraicCurve.Place.exists_forall_adicValuation_sub_le {K F : Type*} [Field K] [Field F] [Algebra K F]
     (T : Finset (AlgebraicCurve.Place K F)) (β : AlgebraicCurve.Place K F → F)
     (n : AlgebraicCurve.Place K F → ℤ) :
     ∃ f : F, ∀ v ∈ T, v.adicValuation (f - β v) ≤ WithZero.exp (n v) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_exists_forall_adicValuation_sub_le.solution
-end
 namespace FermatProofs.S_AlgebraicCurve_Place_exists_forall_adicValuation_sub_eq
 
 
@@ -209,13 +207,11 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F]
     rw [v.adicValuation_eq_exp_neg_ord hne, v.ord_add_eq_of_lt hg0 h0 hlt, hgv, neg_neg]
 end S_AlgebraicCurve_Place_exists_forall_adicValuation_sub_eq
 end FermatProofs
-section
 
 theorem AlgebraicCurve.Place.exists_forall_adicValuation_sub_eq {K F : Type*} [Field K] [Field F] [Algebra K F]
     (T : Finset (AlgebraicCurve.Place K F)) (β : AlgebraicCurve.Place K F → F)
     (n : AlgebraicCurve.Place K F → ℤ) :
     ∃ f : F, ∀ v ∈ T, v.adicValuation (f - β v) = WithZero.exp (n v) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_exists_forall_adicValuation_sub_eq.solution
-end
 namespace FermatProofs.S_AlgebraicCurve_exists_mem_lSpaceOn_adicValuation_eq_of_riemannGenusReachedAt
 
 
@@ -281,7 +277,6 @@ theorem solution
   exists_mem_lSpaceOn_adicValuation_eq' h S hv₀ D v hv
 end S_AlgebraicCurve_exists_mem_lSpaceOn_adicValuation_eq_of_riemannGenusReachedAt
 end FermatProofs
-section
 
 
 theorem AlgebraicCurve.exists_mem_lSpaceOn_adicValuation_eq_of_riemannGenusReachedAt
@@ -291,7 +286,6 @@ theorem AlgebraicCurve.exists_mem_lSpaceOn_adicValuation_eq_of_riemannGenusReach
     (S : Set (AlgebraicCurve.Place K F)) {v₀ : AlgebraicCurve.Place K F} (hv₀ : v₀ ∉ S)
     (D : AlgebraicCurve.Divisor K F) (v : AlgebraicCurve.Place K F) (hv : v ∈ S) :
     ∃ f : F, f ∈ AlgebraicCurve.lSpaceOn S D ∧ v.adicValuation f = WithZero.exp (D v) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_exists_mem_lSpaceOn_adicValuation_eq_of_riemannGenusReachedAt.solution
-end
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_eq_mul_and_eq_add_ord_of_presentations
 
 

@@ -101,8 +101,6 @@ instance : UniqueFactorizationMonoid (tateAlg 𝔹) := (good G C r).ufd
 variable (r) in
 def form (c : G →₀ C) (k : C) : tateAlg 𝔹 := res ((hol_logForm p c).sub (.const k) _ (aff G C r))
 
-variable {c c' : G →₀ C} {η η' : Chars G C}
-
 end Ball
 
 end ArtinSoluble.L.Chars.Tate

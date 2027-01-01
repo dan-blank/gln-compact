@@ -78,7 +78,6 @@ theorem cl_cnt_atEveryPrime (hI : ClassesOfPointAtEveryPrime p) {μ C : ℝ} (hF
   simp only [key]
 
 end St
-variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} 
 
 end
 

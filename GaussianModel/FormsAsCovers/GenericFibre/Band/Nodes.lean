@@ -22,6 +22,4 @@ structure Over (X : GrMod 𝒜 (Family K w)) {Y : Modules 𝒜 d (Limit C (hyper
   e : value d E X ≅ Y
   comm (g : S) : (toModules 𝒜 d _).map (X.mapNat (whiskerRight (seqNat fun _ => act g) (Q _))) ≫ e.hom = e.hom ≫ b g
 
-variable {d act} {X : GrMod 𝒜 (Family K w)} {Y : Modules 𝒜 d (Limit C (hyperfilter ℕ) w)} {b : S → (Y ⟶ Y)}
-
 end FormsAsCovers.GenericFibreTheory.Bands

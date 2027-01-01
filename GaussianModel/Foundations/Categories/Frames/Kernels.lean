@@ -17,7 +17,4 @@ structure HasKernels (t : Chart L (ι.obj B)) (A : Z → Subobject (ι.obj W)) :
   algebraic {ψ : Z → ℝ} (k : ℕ) : IsProfile ψ → ∀ ε > 0, ∃ (V : S) (p : Pad ι B V) (d : Chart L (ι.obj V)) (X : _), p.chart d = t ∧ IsExpr A X ∧
     ∀ u, dist (d (X u)) (K.K k fun z => ψ (z * u⁻¹)) < ε
 
-variable {K} {A : Z → Subobject (ι.obj W)} (H : HasKernels K t A)
-include H
-
 end GaussianFoundations.Cat.Frames

@@ -4,12 +4,19 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCur
 
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.LevelTower.Vt
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup
-  AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.X.CompleteCurveLocalTheorem.CrossedProductTowers Filter Topology Matrix
+open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup Filter Topology Matrix
 
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (CtxAtEveryPrime PtAtEveryPrime TrAtEveryPrime)
+open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Vt (eq_zero_of_transport_mul_eq_zero_atEveryPrime
+  eqv_transport_map_iff₂_atEveryPrime exists_left_inverse_transportFormMatrix_atEveryPrime
+  form_transportLatticeMatrix_mulVec_atEveryPrime io_chi_ne_zero₂_atEveryPrime transportFormMatrixAtEveryPrime
+  transportLatticeMatrix₂AtEveryPrime transport_map_injective₂_atEveryPrime
+  transport_map_surjective₂_atEveryPrime)
+open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.L0 (TransportPreservesMultiplicityAtEveryPrime)
+open AbsoluteGrothendieck.L0 (chi)
 variable {p : ℕ} [Fact p.Prime]
-variable {X X1 : CtxAtEveryPrime p} {M : L0.ModAtEveryPrime X} {M1 : L0.ModAtEveryPrime X1} {z : PtAtEveryPrime M} {z1 : PtAtEveryPrime M1} (t : TrAtEveryPrime z z1)
+variable {X X1 : CtxAtEveryPrime p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.ModAtEveryPrime X} {M1 : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.ModAtEveryPrime X1} {z : PtAtEveryPrime M} {z1 : PtAtEveryPrime M1} (t : TrAtEveryPrime z z1)
 variable (hT : TransportPreservesMultiplicityAtEveryPrime p)
 include hT
 
@@ -33,7 +40,7 @@ theorem classMatrix_map_eq_conj_transpose_atEveryPrime {x : z.G.CC} (hx : z.Cl x
     congrFun (congrFun (eta_map_eq_matrix_mul_atEveryPrime t hT hx) i) l
   have h2 : z1.G.io (chi p t.y.σ) * z1.E (t.map x) j l =
       ∑ k, z1.G.frm (z1.c j) (transportLatticeMatrix₂AtEveryPrime t *ᵥ fun i => t.γ (z.eta x i k)) * transportFormMatrixAtEveryPrime t l k := by
-    simp only [PtAtEveryPrime.E, GF.frm, Finset.mul_sum, Finset.sum_mul, mul_left_comm (z1.G.io (chi p t.y.σ)), h1, mul_assoc]
+    simp only [PtAtEveryPrime.E, AbsoluteGrothendieck.L0.GaussField₂.frm, Finset.mul_sum, Finset.sum_mul, mul_left_comm (z1.G.io (chi p t.y.σ)), h1, mul_assoc]
     exact Finset.sum_comm
   rw [Matrix.of_apply, h2, Matrix.mul_apply, Finset.mul_sum]
   exact Finset.sum_congr rfl fun k _ => by rw [form_transportLatticeMatrix_mulVec_atEveryPrime, mul_assoc]; rfl

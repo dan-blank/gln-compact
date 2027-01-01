@@ -20,8 +20,4 @@ structure Induced (T : Cond M) (S : Cond V) (U : M → V) : Prop where
   above {θ X} : T.above θ X → S.above (θ - 1 / 5) (U X)
   of_below {θ X} : S.below θ (U X) → T.below (θ + 1 / 5) X
 
-variable [IsTriangulated V] [IsTriangulated M]
-
-variable [HasCoproducts.{0} V] [HasProductsOfShape ℕ V] [HasCoproducts.{0} M] [HasProductsOfShape ℕ M]
-
 end FormsAsCovers.Shear

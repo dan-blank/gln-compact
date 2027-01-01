@@ -113,8 +113,6 @@ def ph : ArithmeticGaloisGroup F Qb →* Equiv.Perm (Tp (gen Qb W) l) × (Y ≃�
 
 end act
 
-variable {W : WeierstrassCurve (⊥ : Fld)[X]}
-
 end ModularityOverCMFields.TwoTorsionCurveFamily
 end
 end

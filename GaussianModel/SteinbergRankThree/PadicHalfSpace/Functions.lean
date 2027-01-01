@@ -160,6 +160,5 @@ theorem height_le {z : P} {C} : height z ≤ C ↔ 1 ≤ C ∧ ∀ g ∈ generat
 @[simp] theorem one_le_height (z : P) : 1 ≤ height z := le_sup_left
 @[simp] theorem height_pos (z : P) : 0 < height z := one_pos.trans_le (one_le_height z)
 theorem le_height (h : g ∈ generators P) (z : P) : ‖g z‖₊ ≤ height z := (height_le.1 le_rfl).2 g h
-variable {Y Y' : Set P} {ρ ρ' : P → ℝ≥0}
 
 end SteinbergRankThree.Half

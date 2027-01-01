@@ -50,7 +50,5 @@ theorem ab_wt (hP : Pair p ρ V act ab) (w : ℤ) (c : Fin h → ℂ_[p]) :
     rw [← W71.Ex.cyclotomicCharPow_eq_chi_zpow, ← abelianisation_equivariant hP ⟨σ, hle hσ.1⟩ hσ.2 hv]
     exact h1
 
-variable [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F]
-
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.OpenSubgroupAbelianisation

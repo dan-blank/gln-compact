@@ -51,6 +51,4 @@ theorem bd_inv (hM : Bd w T M) (hT : 0 < T) (hd : ‖M.det‖ = T ^ Fintype.card
   exact h.trans_eq (by field_simp)
 end
 
-variable {K : Type} [Field K] {n : ℕ}
-
 end GeneralLinearForms.JacquetLanglandsSteinberg.IwahoriMatrixBounds

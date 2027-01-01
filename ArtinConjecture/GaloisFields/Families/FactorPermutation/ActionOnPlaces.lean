@@ -98,6 +98,4 @@ lemma gHat_alg (g : K ≃+* K) (w : HeightOneSpectrum (𝓞 K)) (x : K) :
 
 end nf
 
-variable {B : Base} {D : Datum B}
-
 end ArtinGaloisProofs.LatticePermutationAction

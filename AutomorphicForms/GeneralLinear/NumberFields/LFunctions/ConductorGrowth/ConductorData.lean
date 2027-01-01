@@ -30,5 +30,4 @@ theorem logDet_jFin_eq_log_norm (v : Pl k) (x : GL (Fin n) (v.adicCompletion k))
   rw [lnd, (adelic_analysis_logarithm_statement k).fin _ {v} ((RingHom.map_det ..).trans ((congrArg (·.val.det) a).trans det_one)) fun w hw => by rw [e, c w (by simpa using hw)]; simp,
     Finset.sum_singleton, e, b]
 
-variable (k)
 end GeneralLinearForms.Growth

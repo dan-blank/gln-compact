@@ -40,10 +40,6 @@ variable [Serves K F] [Algebra ℚ F] {E : Free 𝔹.toGrid} [Algebra ℚ E.R] [
 
 def val (P : Pair E.N E.values) (σ : E.N → F) (x : P.space.M) : X.Z → W.M := X.ev (σ (P.cls_surjective x).choose)
 
-include h
-
-include eq pos
-
 end Target
 
 section
@@ -86,8 +82,6 @@ variable (f) in
 abbrev ops : Ops G B.values := .pi fun i => (h.pair eq t i).ops (B.φ <| f ·)
 
 end Tiled
-
-variable [Serves K F] [Algebra ℚ F]
 
 end Box
 

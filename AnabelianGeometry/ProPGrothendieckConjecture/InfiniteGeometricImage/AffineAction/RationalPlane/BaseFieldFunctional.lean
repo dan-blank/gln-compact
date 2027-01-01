@@ -10,7 +10,6 @@ namespace ProPGrothendieck.SO.A
 open Filter Topology
 open ProPGrothendieck.SurfaceGroupOuterActions.C (IsZeroExtendedHom)
 open ProPGrothendieck.HyperbolicCurves (lg lw)
-open ProPGrothendieck.SO.F (continuous_log_and_tendsto_difference_quotient log_form_isForm lg_add_smul_of_form log_zero_form formSubmodule)
 open ProPGrothendieck.SO.C (exists_surface_generators_dual_basis)
 variable {p : ℕ} [Fact p.Prime] {Y : SurfaceActionWeightCriterion.ClosedProPSurfaceGroup p} {U : Subgroup Y.Q} {k : MulAut Y.Q} {v w : Y.Q → ℂ_[p]}
 theorem exists_finiteDimensional_values (o : IsOpen (U : Set Y.Q)) (a : IsZeroExtendedHom U v) : ∃ S : Submodule ℚ_[p] ℂ_[p], FiniteDimensional ℚ_[p] S ∧ ∀ y, v y ∈ S := by

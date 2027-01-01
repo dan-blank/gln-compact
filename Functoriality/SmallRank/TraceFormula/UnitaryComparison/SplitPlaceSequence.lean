@@ -70,5 +70,4 @@ theorem half_ex : Nonempty (Half k) := by
   · simp only [Set.mem_ofPred_eq, cPl_cPl]
     rw [← ne_iff_lt_or_gt, hf.ne_iff, ne_comm]
   · simp only [Set.mem_ofPred_eq, cPl_cPl] at h h'; omega
-variable (Z : Setup n B C S)
 end UnitaryTraceComparison.Gl

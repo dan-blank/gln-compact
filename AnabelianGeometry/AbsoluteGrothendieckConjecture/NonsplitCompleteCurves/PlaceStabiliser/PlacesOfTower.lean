@@ -87,7 +87,5 @@ theorem sk_place (k K : Type) [Field k] [Field K] [Algebra (RatFunc k) K] [Algeb
     · exact hx0 (inv_eq_zero.1 h3)
     · exact h3 (h ▸ trivial)
 
-variable {p : ℕ} [Fact p.Prime] {X : Base p} 
-
 end
 end AbsoluteGrothendieck.SurfaceGroupCrossedProduct.PlaceStabiliser

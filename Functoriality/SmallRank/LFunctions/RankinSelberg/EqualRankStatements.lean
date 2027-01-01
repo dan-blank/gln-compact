@@ -218,7 +218,6 @@ open Real
 def gam (μ ρ : ℝ) : ℝ := exp (-(2 * π * ρ)) * ρ ^ (μ - 1)
 def GammaWeightedTransform (μ : ℝ) (h : ℝ → ℝ) (ε : ℝ) : ℝ := ∫ ρ in Ioi (0 : ℝ), gam μ ρ * h (2 * π * ε / ρ)
 def HS : Submodule ℝ (ℝ → ℝ) := Submodule.span ℝ {h | ∃ l > (0 : ℝ), h = fun τ => exp (-(l * τ))}
-variable {μ a : ℝ} {h g : ℝ → ℝ} {L : ℕ}
 end RankinSelbergTheory.ArchimedeanUnfolding₂
 end
 end

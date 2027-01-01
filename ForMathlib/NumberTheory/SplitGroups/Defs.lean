@@ -174,14 +174,6 @@ instance : MulAction G D.Building where
   one_smul p := Quotient.inductionOn' p fun p => congrArg Quotient.mk'' (by simp)
   mul_smul g h p := Quotient.inductionOn' p fun p => congrArg Quotient.mk'' (by simp [mul_assoc])
 
-open SphericalFunctions (heckeOperator)
-
-variable {C : Type*} [Field C]
-
-variable {A : Type*} [CommRing A] [Algebra C A]
-
-variable [Fintype ι] (rt : ℕ → C)
-
 end ValuedRootDatum
 
 end Science.SplitGroups

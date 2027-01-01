@@ -54,7 +54,6 @@ lemma exIota (j : Qb →+* Ql l) (φ : Qb →+* ℂ) : ∃ ι : Ql l ≃+* ℂ, 
   exact mul_left_cancel₀ (by exact_mod_cast y0) e'
 
 end GaloisCharacterHeckeWeights
-open GaloisCharacterHeckeWeights
 
 end AbelianSurfaceModularity
 end

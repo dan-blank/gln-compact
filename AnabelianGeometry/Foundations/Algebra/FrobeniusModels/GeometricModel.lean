@@ -24,8 +24,6 @@ structure Geo (W : Type) [CommRing W] (p : W) (ι : Type) [Fintype ι] (q : ℕ)
 
 attribute [instance] Geo.cr Geo.alg
 
-variable {W : Type} [CommRing W] {p : W} {ι : Type} [Fintype ι] {q : ℕ} [NeZero q]
-
 end HzMdG
 end G
 end PadicSections

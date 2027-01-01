@@ -38,12 +38,4 @@ def scalar : Ω →+* Scalar E := (V.emb.ops.comp ω).codRestrict (lying _ ∅) 
 
 @[simp] theorem algebraMap_scalar (c) : algebraMap _ E (V.scalar s c) = V.emb.ops (ω c) := rfl
 
-variable [Rich F]
-
-variable (Λ : Ultra (hyperfilter ℕ) (fun _ => F) L) [Λ.Termwise]
-
-variable (F)
-
-variable {F}
-
 end GaussianFoundations.Laurent.Envelope

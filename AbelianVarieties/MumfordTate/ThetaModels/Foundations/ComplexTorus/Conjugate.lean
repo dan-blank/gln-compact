@@ -131,8 +131,6 @@ theorem mem_integralLattice_iff : a ∈ realLattice g ↔ ∃ l, latticeVector l
   (SetLike.ext_iff.1 (AddMonoidHom.mk' latticeVector fun _ _ =>
     latticeVector_add _ _).range.closure_eq a :)
 
-variable {A A' : LinearMap.BilinForm ℝ (RealVector (Fin g))}
-
 end
 
 end Abc.ComplexTorus

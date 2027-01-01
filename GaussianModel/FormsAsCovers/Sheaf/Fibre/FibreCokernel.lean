@@ -61,10 +61,6 @@ theorem of {V : P} (e : Epi ((L.y₁ ≫ L.p).app V)) (q : (Formula.of P).obj V 
 
 end IsChart
 
-variable [SemiLength C] (L)
-
-variable {L}
-
 end Point
 
 end FormsAsCovers.Sheaf

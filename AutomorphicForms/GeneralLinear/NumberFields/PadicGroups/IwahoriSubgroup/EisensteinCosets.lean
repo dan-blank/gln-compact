@@ -25,8 +25,6 @@ theorem nrm_lt {x : v.adicCompletion k} (h : ‖x‖ < 1) : ‖x‖ ≤ (q v)⁻
 
 variable (v n) in
 def T (j : ℤ) : ℝ := q v ^ (-(j : ℝ) / n)
-variable (hn : 1 ≤ n)
-include hn
 end IwahoriMatrixBounds
 
 end GeneralLinearForms.JacquetLanglandsSteinberg

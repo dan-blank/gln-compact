@@ -19,6 +19,5 @@ def leftAdditiveFunctions : Submodule K (X.Q → K) where
   zero_mem' := ⟨continuous_const, by simp⟩
   add_mem' a b := ⟨a.1.add b.1, fun n m y => by simp only [Pi.add_apply, a.2 n m, b.2 n m]; ring⟩
   smul_mem' r _ a := ⟨a.1.const_smul r, fun n m y => by simp only [Pi.smul_apply, a.2 n m, smul_add]⟩
-variable {N K} [N.Normal] {f : X.Q → K}
 end
 end ProPGrothendieck.SurfaceGroupOuterActions.C

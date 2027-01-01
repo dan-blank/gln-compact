@@ -30,8 +30,6 @@ theorem has_tw {p} {E : (Y.all.axes H).Mod R} (am : IsAmple (Y.all.rich H) p) (k
   have l := loose_tw am k.loose g
   ⟨l.thick, fun _ m => Generic.kills_iff.1 (Tests.Mods.kills_twist_obj.2 (Generic.kills_iff.2 (k.kill _ m))), l.unit⟩
 
-variable {Y' : X'.Over} {H' : (convex P').Convex} (e : Proper Y Y' ρ) (m : H.1 ∘ ρ ∈ Deg H') (κ : Ranks.Kind (Y'.all.deg H')) (h : Deg H) (p a : Deg H')
-
 end
 
 section
@@ -43,9 +41,6 @@ abbrev kindAbove (i) := Generic.kind (Y' i) ((e i).deg (m i) z) ((e i).deg (m i)
 
 variable (z B p Q) in
 def DeepAbove : Prop := ∀ ε > 0, ∀ᶠ θ in 𝓝[>] 0, ∀ᶠ i in D.𝒰, (kindAbove z e m B i).Has (p i) (Q i) ∧ (kindAbove z e m B i).gauge (p i) θ (Q i) ≤ ε
-
-variable {D e m} (q : DeepAbove z D e m B p Q) (kind : ∀ i, D.κ i = Generic.kind Y z (B i)) (pz : 0 ≤ z.1) (pB : ∀ i, 0 ≤ (B i).1)
-include q kind pz pB
 
 end
 

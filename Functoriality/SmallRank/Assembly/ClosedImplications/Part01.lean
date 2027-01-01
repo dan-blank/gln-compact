@@ -28,7 +28,6 @@ theorem _root_.ClosedImplications.AutomorphicImplications.T.reRes (hG : _root_.U
 theorem _root_.ClosedImplications.AutomorphicImplications.T.inf (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : InfinitesimalCharacterBaseChange₂ := infinitesimalCharacterBaseChange_holds (ClosedImplications.AutomorphicImplications.T.op hG).core.gl (ClosedImplications.AutomorphicImplications.T.reRes hG)
 theorem _root_.ClosedImplications.AutomorphicImplications.T.one (hG : _root_.UnitarySimilitudeShimura.GaloisRepWeightZeroUnitary) : One := oneOf BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂ (ClosedImplications.AutomorphicImplications.T.op hG).aiW (ClosedImplications.AutomorphicImplications.T.op hG).bcW (adj (ClosedImplications.AutomorphicImplications.T.op hG).core.gl BaseChangeAndInduction.Main.poleX) (resInd (ClosedImplications.AutomorphicImplications.T.op hG).core.gl) totallyRealGaloisClosure_holds (bcF (ClosedImplications.AutomorphicImplications.T.op hG).core.gl) (ClosedImplications.AutomorphicImplications.T.inf hG)
 end T
-open T
 end CyclicBaseChange
 namespace SolubleTowers.M
 open UnitaryConverseTheorem.SolubleBaseChangeInduction

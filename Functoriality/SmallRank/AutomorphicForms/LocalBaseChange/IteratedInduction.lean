@@ -17,7 +17,6 @@ theorem det_P (h : ∀ a b, β.blk b < β.blk a → p.val a b = 0) :
 theorem ex_P' (h : ∀ a b, β.blk b < β.blk a → p.val a b = 0) : ∃ l : LeviProductGL 𝕜 m, InP β o l p :=
   ⟨fun i => GeneralLinearGroup.mkOfDetNeZero _
     (Finset.prod_ne_zero_iff.1 (det_P o h ▸ p.det_ne_zero) i (Finset.mem_univ i)), h, fun _ _ _ => rfl⟩
-variable {o}
 end
 theorem span_ex {X Y : Type} {A : Set (X → ℂ)} {S : Submodule ℂ (Y → ℂ)} (R : X → Y → Prop) (c : Y → ℂ)
     (h : ∀ f ∈ A, ∃ F ∈ S, ∀ x y, R x y → f x = c y * F y) :

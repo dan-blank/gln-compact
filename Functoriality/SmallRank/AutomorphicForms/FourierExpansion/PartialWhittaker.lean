@@ -203,9 +203,6 @@ instance (T : Finset (Pf F S0)) : (productVectorMeasure n T).IsAddHaarMeasure :=
   exact Measure.prod.instIsAddHaarMeasure _ _
 abbrev SR (F : Type) [Field F] [NumberField F] (S0 : Finset (Pl F)) (n : ℕ) :=
   (InfinitePlace F → SchwartzMap (Fin n → ℝ) ℂ) × ∀ v : S0, SchwartzBruhatSpace n v.1
-variable (ΦR : SR F S0 n) (Φ : ∀ v : Pf F S0, SchwartzBruhatSpace n v.1)
-variable {Φ} {T : Finset (Pf F S0)} (hT : ∀ v ∉ T, (Φ v).1 = integralVectorIndicator n v.1)
-include hT
 end LocalHarmonicAnalysis.PoissonWeilSplitting
 end
 end

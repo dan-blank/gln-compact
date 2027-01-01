@@ -297,7 +297,6 @@ end AlgebraicCurve
 end
 
 
-section
 
 
 noncomputable section
@@ -312,10 +311,8 @@ p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 end AlgebraicCurve.Place
 
 end
-end
 
 
-section
 
 
 noncomputable section
@@ -329,7 +326,6 @@ p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
 end AlgebraicCurve.Place
 
-end
 end
 
 

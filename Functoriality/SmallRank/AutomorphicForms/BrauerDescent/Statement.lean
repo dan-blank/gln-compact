@@ -129,7 +129,6 @@ noncomputable section
 namespace DworkFamily.BrauerDescentLocalParameters
 open AutomorphicRepresentationsGL CharactersWithLocalConditions
 def SameRefl : Prop := ∀ (K : Fld) [NumberField K] (n : ℕ) (π : Cusp K (Fin n)), RankinSelbergTheory.SameInf π π
-variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 end DworkFamily.BrauerDescentLocalParameters
 section
 open Complex

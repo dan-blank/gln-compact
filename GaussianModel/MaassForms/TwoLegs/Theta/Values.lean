@@ -46,9 +46,5 @@ def ball : Set (Plane ℓ) := (exists_compact_mem_nhds (0 : Plane ℓ)).choose
 
 def B : Set (Plane ℓ) := {v | ∀ w, w - v ∈ ball ℓ → S.μ w = ⊤}
 
-variable [ExactLines]
-
-variable [Boxes]
-
 end Setting
 end Maass.Legs.Theta

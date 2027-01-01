@@ -59,12 +59,6 @@ local notation "ι" y:max => σ.proj (φ - π / 2) (P.tw (y : ℕ) (Z y))
 local notation "ρ'" y:max => P.slope (σ.proj φ) (Z y)
 local notation "ι'" y:max => P.slope (σ.proj (φ - π / 2)) (Z y)
 
-include h s G st
-
-variable (add : TriAdditive τ) (fib : OnFibres σ P τ B) (a0 : 0 ≤ a) (B0 : 0 ≤ B)
-  (next : ∀ {X Y C}, IsExt X Y C → Good σ φ (Made σ P φ M (2 * n + 7)) g (10 ^ 6 * (c ^ 3 * ω)) X → Good σ φ (Made σ P φ M (2 * n + 7)) g (10 ^ 6 * (c ^ 3 * ω)) Y → |τ C| ≤ a * σ.mass C + b)
-include add fib a0 B0 next
-
 end Chain
 
 end FormsAsCovers.Rate.Fast

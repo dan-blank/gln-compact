@@ -31,7 +31,5 @@ theorem relIndex_mul_le_card_of_disjoint_cosets {G α : Type} [Group G] [Fintype
     _ = (Finset.univ.biUnion f).card := (Finset.card_biUnion hdisj).symm
     _ ≤ T.card := Finset.card_le_card (Finset.biUnion_subset.mpr fun c _ => hT _ (Quotient.out c).2)
 
-variable {X : Ctx p} {A : Arith X} 
-
 end
 end AbsoluteGrothendieck.LevelTower.Cn

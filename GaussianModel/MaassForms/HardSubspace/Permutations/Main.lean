@@ -39,9 +39,6 @@ theorem exists_constants {c d : ℝ} (c0 : 0 < c) (d0 : 0 < d) : ∃ g a : ℕ, 
   obtain ⟨a, k⟩ := pow_unbounded_of_one_lt (g / (d / 2)) one_lt_two
   exact ⟨g, a, p, by linarith [(div_lt_comm₀ (by positivity) (by positivity)).1 k]⟩
 
-variable [Complete K] (sep : Separating (⊤ : Class K)) (two : Halves K) (packs : (⊤ : SubField K).HasPackings)
-include sep two packs
-
 end Permutations
 
 end Maass.HardSubspace₂

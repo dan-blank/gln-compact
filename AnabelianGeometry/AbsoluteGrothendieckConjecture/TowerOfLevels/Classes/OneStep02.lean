@@ -39,7 +39,5 @@ theorem cl_tφ {K L : Type} [NormedField K] [NormedField L] (φ : K →+* L) (h�
   rw [tendsto_iff_norm_sub_tendsto_zero] at *
   simpa only [← map_sub, hφ] using h
 
-variable {X : Ctx p} {A : Arith X} 
-
 end
 end AbsoluteGrothendieck.LevelTower.Cl

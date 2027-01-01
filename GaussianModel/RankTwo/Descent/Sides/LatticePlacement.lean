@@ -54,7 +54,4 @@ theorem excess_relImage_le (R : K.Sub (Unit ⊕ Unit)) (A B) : exc (R.relImage A
 
 end
 
-variable {Ω K : Lin} [Tensor Ω] [Complete Ω] [Tensor K] [ValuedField K] 
-  {N : K.Sub Unit} {T F : Set Site}
-
 end RankTwoForms.Descent.Sides

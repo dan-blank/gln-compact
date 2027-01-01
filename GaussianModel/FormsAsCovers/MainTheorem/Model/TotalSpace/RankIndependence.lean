@@ -38,14 +38,6 @@ variable [OpField F] [Consts K F] [HasPoints K F] {A : Chart K F E d} {B : Chart
 variable (A B f C) in
 abbrev Paired := IsPair (UltraPower F late) A.variety.Γ fun D => B.variety.Γ fun G => (D + C) (G.comp f)
 
-variable (h : A.Maps B id f) (same : ∀ {Q}, IsPolytope Q → (B.variety.vol fun G => Q (G.comp f)) = A.variety.vol Q)
-include h
-
-include same
-
-variable [Fintype ι] [Finite β] {D : ι → Val E → ℝ} (poly : ∀ j, IsPolytope (D j))
-include poly
-
 end Lengths
 
 end FormsAsCovers.Summit

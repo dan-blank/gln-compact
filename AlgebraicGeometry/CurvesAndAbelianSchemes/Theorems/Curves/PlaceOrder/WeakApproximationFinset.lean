@@ -285,8 +285,6 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (S : Finset (Al
 end
 end S_AlgebraicCurve_Place_exists_forall_ord_eq_finset
 end FermatProofs
-section
 
 theorem AlgebraicCurve.Place.exists_forall_ord_eq_finset {K F : Type*} [Field K] [Field F] [Algebra K F] (S : Finset (AlgebraicCurve.Place K F)) (n : AlgebraicCurve.Place K F → ℤ) :
     ∃ g : F, g ≠ 0 ∧ ∀ v ∈ S, v.ord g = n v := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_exists_forall_ord_eq_finset.solution
-end

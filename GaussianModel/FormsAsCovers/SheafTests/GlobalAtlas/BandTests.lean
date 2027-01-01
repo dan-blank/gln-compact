@@ -61,6 +61,4 @@ theorem Charts.band_eq_graph_mul₂ {i p} (q : 0 < (K.patch i).e p) (short : ∀
   exact ⟨pos, ((K.isChart i).main q).ge.trans' (sub_nonneg.2 le), tsum_eq_single _ fun σ ne => by_contra fun z =>
     ne (graph_apart (V.fixed p) (left_ne_zero_of_mul z) pos.ne' (short σ (right_ne_zero_of_mul z)))⟩
 
-include fin
-
 end FormsAsCovers.Tests.Global

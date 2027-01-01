@@ -75,7 +75,6 @@ structure TestDatum (l n : ℕ) where
   ch : H →* Multiplicative (ZMod (l ^ b))
   chI : ∀ γ, ch ⟨_, inn γ⟩ = 1
 attribute [instance] TestDatum.gp TestDatum.fin
-variable (τ : TestDatum l n)
 end
 end LabelledCurveModuli
 end G

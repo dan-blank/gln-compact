@@ -14,6 +14,5 @@ abbrev Sys (b : J → R) : Prop := D.IsSys fun j => (φ (b j)).1
 
 variable (φ r) in
 def Ker (b : J → R) : Ideal R := (ann D (D.inv fun j => (φ (b j)).1) (norm_nonneg r)).comap φ
-variable {ι : ℂ →+* ℂ_[p]} [Algebra (complexPadicIntegers ι) R] {c : complexPadicIntegers ι}
 
 end ArtinSoluble.Z.K.ResidueDiscCover.Pair

@@ -39,5 +39,4 @@ theorem mod_eq {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] 
   have := (ENNReal.mul_left_inj n0 n1).1 a
   rw [mul_comm, ← ENNReal.coe_mul, ← ENNReal.coe_mul, ENNReal.coe_inj] at this
   exact (mul_right_cancel₀ d0 this).symm
-variable [TopologicalSpace M.G] [IsTopologicalGroup M.G] [T2Space M.G]
 end SymplecticTransfer.GenericIrreducibility

@@ -43,7 +43,5 @@ def Polar (B : Base) (g : AbsGaloisRat) (φ : RamanujanSelberg.G K n → ℂ) : 
     RamanujanSelberg.Sat w' φ (a.map (·⁻¹))) ∧
   ∀ ρ, IsCentralCharacterAvatar B φ ρ → ∀ h ∈ Gal K, ρ ((g * h) ^ 2) = 1
 end vocab
-variable {D : Datum B} {c : Coef B}
-
 
 end ArtinGalois.Fam

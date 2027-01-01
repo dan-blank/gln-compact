@@ -358,8 +358,6 @@ theorem Ideal.IsIntegral.comap_lt_comap {I J : Ideal A} [I.IsPrime] (I_lt_J : I 
     I.comap (algebraMap R A) < J.comap (algebraMap R A) :=
   _root_.Ideal.IsIntegral.under_lt_under I_lt_J
 
-variable [IsDomain A]
-
 end
 
 theorem Ideal.exists_ideal_over_prime_of_isIntegral_of_isDomain [IsDomain S]

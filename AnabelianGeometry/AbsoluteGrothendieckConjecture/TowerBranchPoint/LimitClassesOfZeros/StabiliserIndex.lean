@@ -17,7 +17,5 @@ theorem smul_algebraMap_latticeScalingPower (Ïƒ : padicAbsGaloisGroup p) {n : â„
   unfold latticeScalingPower
   rw [map_pow, map_natCast, map_pow, map_natCast]
 
-variable {X : Ctx p} {A : Arith X}
-
 end
 end AbsoluteGrothendieck.W82.Ls

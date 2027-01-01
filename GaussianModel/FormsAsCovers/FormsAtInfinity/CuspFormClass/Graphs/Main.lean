@@ -25,8 +25,4 @@ variable [Divisors P] [Divisors Q] {n : ℕ} [HasField n] [IsPrincipalIdealRing 
 def Single.HasDet (y₀ : ℝ) (p : P) (d : ℂ) (t : ℝ) : Prop :=
   d ≠ 0 ∧ t < y₀ ∧ ∃ x, (∃ κ, Polar.HasLabel K (Tube.view (pr p).chain 1) κ x) ∧ d = detAt x ∧ t = ‖yAt x‖
 
-variable {pr K}
-
-variable [IsGauss (Fld n)] [NeZero n] {S : Set P} {φ : P → Q} {c : Q → _}
-
 end FormsAsCovers.Infinity.True

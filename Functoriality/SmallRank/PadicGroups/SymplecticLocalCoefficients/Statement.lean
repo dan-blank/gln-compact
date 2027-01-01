@@ -49,10 +49,6 @@ theorem IsQuasiCharacter₃.tw (h : IsQuasiCharacter₃ κ) (z : ℂ) : IsQuasiC
     rw [h.mul, norm_mul, Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg (norm_nonneg _) (norm_nonneg _)]; ring,
    by simp [h.one], by simp [h.zero], h.loc.imp fun δ ⟨a, b, c⟩ => ⟨a, b, fun u hu => by
     simp [c u hu, norm_one_of (hu.trans_lt b)]⟩⟩
-variable (ψ : AddChar (Fv F v) Circle)
-variable {ψ} (hc : Continuous ψ) (h1 : ψ ≠ 1)
-include hc
-include h1
 end LocalCoefficients.SymplecticLocalCoefficients₂
 end
 end
@@ -151,8 +147,6 @@ variable {F : Type} [Field F] [NumberField F] {v : Pl F}
 variable {κ : Fv F v → ℂ} {f : G2 v → ℂ} {ψ : AddChar (Fv F v) Circle}
 @[simp] theorem lowerLeft_weyl_mul_upperUnipotent (x : Fv F v) : gc (ww v * nn x) = gc (ww v) := by simp [nn, ww_antidiagonal]
 @[simp] theorem lowerRight_weyl_mul_upperUnipotent (x : Fv F v) : gd (ww v * nn x) = gc (ww v) * x := by simp [nn, ww_antidiagonal]
-variable (hc : Continuous ψ) (h1 : ψ ≠ 1)
-include hc h1
 end LocalCoefficients.SymplecticLocalCoefficients₂
 end
 end
@@ -170,8 +164,6 @@ theorem IsQuasiCharacter₃.up (q : IsQuasiCharacter₃ κ) : IsQuasiCharacter�
   have := q.tw 2
   simp only [Complex.cpow_two] at this
   exact this
-variable (hc : Continuous ψ) (h1 : ψ ≠ 1)
-include hc h1
 end LocalCoefficients.SymplecticLocalCoefficients₂
 end
 end

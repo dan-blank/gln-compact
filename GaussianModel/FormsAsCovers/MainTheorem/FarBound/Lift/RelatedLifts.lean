@@ -20,10 +20,6 @@ variable (E : b.End e X)
 
 instance (n) : IsIso (β.cross b.D.h n E.F.1) := isIso_cross E.F.2.inv b.eq n
 
-variable (h : IsHeart T w Θ) {O : (β.far.cls R).prop.FullSubcategory} (f : O ⟶ b.toFar.obj E.F) {v : U ⟶ (β.far.rule R).A.obj O.1}
-  (fac : v ≫ (β.far.rule R).A.map f.hom = p ≫ E.fst)
-include h fac
-
 end ApproximatingLocalClass.End
 
 end FormsAsCovers.Summit.Far.Lift.Bridge

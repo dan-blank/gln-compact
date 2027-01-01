@@ -20,8 +20,4 @@ theorem map_ideleOfLocalUnits (z v) : (ideleOfLocalUnits X z).map (X.π v).toMon
   · exact (X.iso v).apply_symm_apply _
   · intro w h; rw [X.inc_eq, ev_idele_ne (X.pl.injective.ne h.symm)]
 
-variable (𝒱) (c : I → ℂ_[p]) (y : I → (FiniteAdeles₈ K)ˣ)
-
-variable {𝒱} {hU : IsNeat U}
-
 end ArtinSoluble.L.Op.BoundaryVectorOperator

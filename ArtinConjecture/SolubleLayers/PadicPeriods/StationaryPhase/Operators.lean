@@ -45,8 +45,5 @@ theorem IsMul.one : L.IsMul (1 : (d → L.X) → T) := ⟨fun _ _ => .const 1, b
 theorem IsMul.E (a : d → WittVector p κ) (z : L.X) : L.IsMul fun x => L.E (∑ j, a j • x j + z) :=
   ⟨fun _ h => (Hol.lin h a z).E h, by simp⟩
 
-variable [CompleteSpace R] (h : L.Adm ρ g b) (hm : L.IsMul m)
-include h hm
-
 end
 end ArtinSoluble.P.Phase.LT

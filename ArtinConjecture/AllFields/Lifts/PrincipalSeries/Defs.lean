@@ -20,8 +20,4 @@ def Chart : Prop := ∃ (U : Subgroup Fˣ) (ϖ : Fˣ) (e : Loc.units F →* Poly
   Top.disc (fun i => (χ i ϖ : Λ)) ∣ D
 end
 
-open ArtinAllFields.Cx Ch
-variable {p : ℕ} [Fact p.Prime] {K W : Type} [Field K] [NumberField K] [Algebra ℤ_[p] Λ] [AddCommGroup W] [Module Λ W] (X : Side p K) (S Q : Set (Pl K))
-  (U : Subgroup (GA K N)) (δ : Fin N → (Af K)ˣ →* Λˣ) (π : Submodule Λ (GA K N → W))
-
 end ArtinAllFields.GaloisLifts.Fn

@@ -19,7 +19,5 @@ theorem move_eq (l : 0 ≤ t) (A : L.Sub κ) : ht (move t A) + t * dist (move t 
 
 end World
 
-variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] {ι : Type} [Fintype ι] {𝓕 : Varieties Ω ι} {N A N' A' : ∀ n, (Ω n).Sub Unit} {i : ι} {t ε : ℝ}
-
 end
 end Maass.Varieties.Printed.Counting

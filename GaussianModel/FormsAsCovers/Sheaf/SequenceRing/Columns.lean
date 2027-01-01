@@ -21,10 +21,6 @@ structure Base where
   nonneg (i) : 0 ≤ T.deg i H
   le (i) : T.deg i H ≤ T.deg i T.H
 
-variable {T} (𝔹 : T.Base) (s : β → T.Seq)
-
-variable {𝔹 s}
-
 end Tower
 
 end FormsAsCovers.Sheaf

@@ -95,6 +95,4 @@ theorem exists_product {R} {S : Fin R → Set Site} {P : Fin R → Partition K �
     rw [r]; unfold F; erw [Partition.rk_prod, (h _).1, Fin.prod_univ_succ]
     exact ⟨rfl, Fin.cases inf_le_left fun i => inf_le_right.trans ((h _).2 i)⟩
 
-variable {R T : ℕ} {μ : Type} [Fintype μ] {π : α → Perm (Fin R)} {B : (Fin R → μ) → K.Sub Unit}
-
 end Maass.HardSubspace₂.Permutations

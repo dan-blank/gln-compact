@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace SeparableGeneratorBezout
 
-open Polynomial HE ConstantResidueUnique
+open Polynomial HE
 
 variable (p : ℕ) [Fact p.Prime]
 

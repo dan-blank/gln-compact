@@ -51,6 +51,5 @@ theorem ne_zero (k : ∀ v, v 0 = 0 → φ v = 0 ∨ φ v = 1) (e : φ ![0, 1] =
   simp only [g]; split <;> positivity
 
 end Eisenstein
-open Eisenstein
 
 end QuaternionForms.Modular

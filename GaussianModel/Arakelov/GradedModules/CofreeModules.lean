@@ -27,8 +27,6 @@ def toCofree : T.Hom (T.cofree H) :=
     fun _ _ => funext fun _ => AddMonoidHom.ext fun _ => (T.act ..).map_smul ..⟩) fun _ _ _ h z => by
     rw [cofree_act _ _ h]; exact funext fun _ => AddMonoidHom.ext fun g => T.act_act h g.2 z
 
-variable {T}
-
 end
 
 variable {H : Set G}

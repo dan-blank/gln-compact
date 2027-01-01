@@ -387,9 +387,6 @@ theorem exists_smooth_vector_mem_ne_zero (hσ : ClosedInv Γ 𝒩 μ D σ) (hD :
 
 variable (π : UnitaryContinuousRep H) {φ : H → ℂ}
 def lt (g : H) : (H → ℂ) →ₗ[ℂ] H → ℂ := LinearMap.funLeft ℂ ℂ fun y => g⁻¹ * y
-variable (μ) {X Δ : Type} [MeasurableSpace X] (ν : Measure X) (κ : X → Δ → H) (R I : π.E →L[ℂ] π.E)
-  (τ : (π.E →L[ℂ] π.E) →ₗ[ℂ] ℂ)
-variable {π μ ν κ R I τ}
 end UnitaryTraceComparison.Spec
 end
 end
@@ -436,7 +433,6 @@ theorem step (hu : Uni L) (hi : Irr L) (l : Loc H) {J : Subgroup l.G} {U U' : Su
 
 variable {ι : Type} (l : ι → Loc H) (H₀ : Subgroup H)
 def fam (J : ∀ u, Subgroup (l u).G) : Subgroup H := H₀ ⊓ ⨅ u, (J u).comap (l u).p
-variable {l H₀}
 end UnitaryTraceComparison.Vec
 end
 end
@@ -465,9 +461,6 @@ theorem co_smul {A : URep G} {a : A.E} {E : URep H} {j : G →* H} (a0 : a ≠ 0
 theorem In.co {A : URep G} {a : A.E} {E : URep H} {j : G →* H} (a0 : a ≠ 0) (h : In A a E j) :
     ∃ x : E.E, ∀ g, E.co x x (j g) = A.co a a g :=
   let ⟨_, x0, h⟩ := h; let ⟨_, h⟩ := co_smul a0 x0 h; ⟨_, h⟩
-variable {ι : Type} (l : ι → Loc H) (l0 : Loc H) (T : Finset ι) (K : ∀ u, Subgroup (l u).G)
-variable {l l0 T K} (ort : ∀ u w g, u ≠ w → (l u).p ((l w).i g) = 1) (o0 : ∀ w g, l0.p ((l w).i g) = 1)
-include ort o0
 end UnitaryTraceComparison.CommonComponents
 end
 end

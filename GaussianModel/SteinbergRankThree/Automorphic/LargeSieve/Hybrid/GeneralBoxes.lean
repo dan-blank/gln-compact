@@ -19,6 +19,4 @@ def label (ψ : Hecke F) : Label F := ⟨ψ.𝔪, ψ.fin⟩
 variable (F) in
 def labels (Q : ℝ) : Finset (Label F) := (ideals F Q).sigma Automorphic.Fourth.chars
 
-variable [IsTotallyReal F]
-
 end SteinbergRankThree.Analysis.Sieve.Hybrid

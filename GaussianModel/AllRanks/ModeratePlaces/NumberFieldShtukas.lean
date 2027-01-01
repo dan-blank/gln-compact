@@ -39,8 +39,6 @@ protected theorem flow (ξ : ℝ) : IsUnitOf l (fun i => InvertibleMatrixClass.e
 protected theorem act {g} (m : g ∈ linearGL n) : IsUnitOf l (fun i => InvertibleMatrixClass.emb (act _ g) (u i)) (g • φ) := fun _ f =>
   (Sight.agrees_comp.1 (h (f.act ⟨g, m⟩)) :)
 
-variable [NeZero n]
-
 end IsUnitOf
 
 variable (L n) in

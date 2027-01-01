@@ -468,8 +468,6 @@ theorem ov_iff_mem_asIdeal (hl : l.Prime) {w : Pl F} : PlaceLiesOverAlong₂ (al
     · rintro ⟨k, hk⟩
       rw [hk]; push_cast; exact w.asIdeal.mul_mem_right _ h
 
-variable (hl : l.Prime) (hS : ∀ w : Pl F, (l : 𝓞 F) ∈ w.asIdeal → Dg l w)
-include hS
 end ArithmeticGroupCohomology.DegreeOneReductionModPower
 end
 end
@@ -484,9 +482,6 @@ variable {F : Type} [Field F] [NumberField F] {l : ℕ}
 
 def PrimeToLNorm (l : ℕ) (b : 𝓞 F) : ℕ :=
   ∏ᶠ w : Pl F, if (l : 𝓞 F) ∈ w.asIdeal then 1 else Ideal.absNorm w.asIdeal ^ cnt w b
-
-variable (hl : l.Prime) (hS : ∀ w : Pl F, (l : 𝓞 F) ∈ w.asIdeal → Dg l w)
-include hS
 
 end ArithmeticGroupCohomology.DegreeOneReductionModPower
 end

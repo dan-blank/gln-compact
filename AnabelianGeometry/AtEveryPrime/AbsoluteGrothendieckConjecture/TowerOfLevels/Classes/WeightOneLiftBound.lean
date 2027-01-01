@@ -44,7 +44,6 @@ theorem cl_ev_co_atEveryPrime {X : CtxAtEveryPrime p} {M : ModAtEveryPrime X} (z
   rw [h1]
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [hs, hE.2 j _ (cl_co_sum_atEveryPrime M (z.c j))]
-variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} 
 
 end
 

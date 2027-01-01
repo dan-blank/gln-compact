@@ -20,9 +20,4 @@ def rel : Subgroup (Z × Q.ideles) := A.rel.comap ((MonoidHom.id Z).prodMap (inv
 
 end AutomorphicFormDictionary
 
-variable [Integers.Large L]
-open AutomorphicFormDictionary
-
-variable [ConstantOrbits]
-
 end Maass.Legs

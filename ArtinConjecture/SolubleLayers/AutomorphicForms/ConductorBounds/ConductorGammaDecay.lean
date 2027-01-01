@@ -49,7 +49,4 @@ end About
 
 theorem aw : ArtinGalois.BaseChangeLemmaOfInputs.IsArtinConductorExponent := A12.artinConductor_identification (WeilDeligneDictionary.conductorsS LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal) (local_langlands_of_supercuspidal_correspondence LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal)
 
-variable {ar ε r} (L : IsLocalLanglandsData ar ε r) {x : LF} (M : LocalFieldModel x)
-include L
-
 end ArtinSoluble.X.ConductorStepBounds.Cond

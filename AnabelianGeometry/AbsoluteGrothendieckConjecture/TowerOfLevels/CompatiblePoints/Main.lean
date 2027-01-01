@@ -40,7 +40,5 @@ theorem tt_konig (α : ℕ → Type) [∀ n, Finite (α n)] [∀ n, Nonempty (α
     (hcl 0).isCompact hcl
   exact ⟨f, fun n => Set.mem_iInter.1 hf (n + 1) n (by omega)⟩
 
-variable {X : Ctx p} {A : Arith X} 
-
 end
 end AbsoluteGrothendieck.LevelTower.Tt

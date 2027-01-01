@@ -28,6 +28,4 @@ theorem charpolyRev_roots {L : Type} [Field L] [IsAlgClosed L] {n : ℕ} (M : Ma
   rw [← Matrix.reverse_charpoly, ← reverse_prod]
   exact congrArg reverse ((IsAlgClosed.splits M.charpoly).eq_prod_roots_of_monic M.charpoly_monic)
 
-variable {x : LocalCorrespondence.LF} {n : ℕ}
-
 end ArtinGaloisProofs.UnramifiedParameterAlgebra

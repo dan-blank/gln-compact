@@ -65,7 +65,5 @@ lemma ex_lev (hm : 2 ≤ m) (o : ∀ v : Pl k, iwahoriSet₅ v m ∈ 𝓝 1) {μ
   · have := b v (Finset.mem_erase.2 ⟨e, hv⟩)
     exact (h v hv _ this.1 this.2 e τ φ r g).trans (one_mul _)
 
-variable {J : ∀ v : Pl k, Set (AdicGeneralLinear v (m + 1))} {f : D.u.adicCompletion k → ∀ v : Pl k, AdicGeneralLinear v (m + 1) → ℂ}
 end Loc
-open Loc
 end GeneralLinearForms.Steinberg

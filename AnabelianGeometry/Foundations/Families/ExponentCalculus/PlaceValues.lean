@@ -68,9 +68,6 @@ theorem place_deg_eq_one_of_isAlgClosed {k F : Type} [Field k] [hk : IsAlgClosed
     (V : HPlace k F) : V.deg = 1 :=
   (PadicSections.V.CBaseT_base k F hF).2.2.2.2.2.1 V
 
-variable {ι : Type}
-  
-
 end PointExtensionValues
 end HR
 end G

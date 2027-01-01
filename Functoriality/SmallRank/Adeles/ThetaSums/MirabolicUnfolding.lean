@@ -487,7 +487,6 @@ theorem νA_eq : νA K = ((ν1 K).prod volume).map spI := by
 instance : (νA K).IsHaarMeasure := νA_eq (K := K) ▸ haar_split (ν1 K) spI fun p q => by
   show aI (p.2 + q.2) * (p.1.1 * q.1.1) = aI _ * _ * (aI _ * _)
   rw [archimedeanScalarIdele_add, mul_mul_mul_comm]
-variable [Nonempty ι] {Φ : AdelicRowVector K ι → ℂ} {ω : Hecke K} {s : ℂ}
 end RankinSelbergTheory.D
 end
 end

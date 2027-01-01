@@ -26,7 +26,5 @@ theorem isOpen_localPowerSubgroup (l : HeightOneSpectrum (𝓞 k)) {m : ℕ} (hm
   filter_upwards [pow_nhds l hm] with x ⟨y, hy⟩
   exact ⟨y, hy.symm⟩
 
-variable {S : Set (HeightOneSpectrum (𝓞 k))} {l : HeightOneSpectrum (𝓞 k)} {m : ℕ}
-
 end Ideles
 end ArtinGaloisProofs.RayClassCharacter

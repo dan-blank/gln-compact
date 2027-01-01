@@ -15,5 +15,4 @@ theorem padic_exp_mul_intCast (hp : p ≠ 2) (k : ℤ) {z : ℂ_[p]} (hz : ‖z�
   | zero => simp
   | succ j ih => rw [a, ih, zpow_add_one₀ z0]
   | pred j ih => rw [zpow_sub_one₀ z0, ← ih, eq_mul_inv_iff_mul_eq₀ z0, ← a, sub_add_cancel]
-variable {X : Fr p} {n : Type} [Fintype n]
 end ProPGrothendieck.SurfaceGroupOuterActions.C

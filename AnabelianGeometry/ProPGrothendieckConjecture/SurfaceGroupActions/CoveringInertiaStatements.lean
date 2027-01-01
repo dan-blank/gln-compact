@@ -27,7 +27,6 @@ def Ba.CurveActionAgreesNearIdentity {Ω : Type} [Field Ω] [CharZero Ω] [IsAlg
 def Ba.HoldsForAllEmbeddings : Prop := ∀ (Ω : Type) [Field Ω] [CharZero Ω] [IsAlgClosed Ω] (i : W.N →+* Ω), W.CurveActionAgreesNearIdentity i fun _ => True
 def Ba.IsPadicBaseChange (ι : W.k →+* Qb p) {Z : Ac Y} (V : HigherBaseExtension Z) (i : W.N →+* V.Ω) (y : RationalPoints₂ (Qb p) V.t) : Prop := (∀ c, i (algebraMap W.K _ c) = algebraMap (Qb p) _ (ι (algebraMap W.K _ c))) ∧
   Set.range V.t = i '' Set.range W.t ∧ (∀ (a : CoordinateIntegralClosure W.K W.t) (b : CoordinateIntegralClosure (Qb p) V.t), b.1 = i a → y b = ι (W.x a)) ∧ ∀ e, ∃ a, (∀ z, V.π e (i z) = i (W.Φ a z)) ∧ Z.κ e = κ a
-variable {Z : Ac Y} (V : HigherBaseExtension Z) [CharZero V.Ω]
 end
 def ForAllSurfaceExtensionData (T : ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p) (E : Type) [Group E] [TopologicalSpace E] (j : Y.Q →* E) (κ : E →* MulAut Y.Q), Ba Y E j κ → Prop) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E] [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E] (j : Y.Q →* E) κ W,

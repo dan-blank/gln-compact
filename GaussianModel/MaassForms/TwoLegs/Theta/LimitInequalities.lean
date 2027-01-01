@@ -13,9 +13,4 @@ variable {τ : Scale} {F : Type} [Field F] [NumberField F] {L k : Lin} [World L]
 
 def red (A : ℕ → L.Sub Unit) : k.Sub Unit := hat (ulim 𝒱 A)
 
-variable {hat}
-
-variable (hat) (E : ExactLine 𝓜) {P : ℕ → Polys 𝓜} {X : ℕ → Marked F L} {s w M c : ℝ} (sub : ∀ m, (P m).sites ⊆ W)
-include E sub
-
 end Maass.Legs.Theta

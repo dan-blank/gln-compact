@@ -36,8 +36,4 @@ abbrev Slot : Type := Σ v, Fin N × Fin (half (K v))
 
 abbrev Multi (δ : Blocks N A K) : Type := MultilinearMap A (fun a : Slot N K => H (δ a.1 a.2.1)) A
 
-variable (β : Blocks N A K) (loc : ∀ v, (K v)ˣ →ₜ* G)
-
-variable (z : Chars G C → ∀ δ : Blocks N A K, Multi δ)
-
 end ArtinSoluble.L.Multivectors

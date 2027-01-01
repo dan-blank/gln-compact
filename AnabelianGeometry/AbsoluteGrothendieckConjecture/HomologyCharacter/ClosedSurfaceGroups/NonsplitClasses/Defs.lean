@@ -199,7 +199,6 @@ variable (p : ℕ) [Fact p.Prime]
 variable {p}
 
 namespace Mod
-variable {X : Ctx p} (M : Mod X)
 end Mod
 
 namespace Pt
@@ -211,15 +210,12 @@ def Alg (A : Arith X.toBase) : Prop :=
 end Pt
 
 namespace Step
-variable {X : Ctx p} {M M' : Mod X} {z : Pt M} {z' : Pt M'} (s : Step z z')
 end Step
 
 namespace Sym
-variable {X X1 : Ctx p} {M : Mod X} {M1 : Mod X1} (y : Sym M M1)
 end Sym
 
 namespace Step
-variable {X : Ctx p} {M M' : Mod X} {z : Pt M} {z' : Pt M'} (s : Step z z')
 end Step
 
 end

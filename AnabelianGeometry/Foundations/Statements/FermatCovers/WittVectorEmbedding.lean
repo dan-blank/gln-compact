@@ -28,7 +28,7 @@ namespace PadicSections
 namespace G
 namespace FermatCoverSystems
 
-open B HR RamifiedWittVectors AffineCurveCorrespondences Loc FunctionFieldLFunctionRoots
+open B Loc
 
 noncomputable section
 

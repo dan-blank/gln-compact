@@ -108,8 +108,4 @@ theorem count_equiv (φ : ∀ i, W i ≃ V i) (hK : IsBundle n K) (hL : IsBundle
   · rw [lin_index, ← iff]; simpa [Function.comp_def]
   · exact (φ i).surjective.injective_comp_right ((lin_index ..).symm.trans z)
 
-variable {Λ : Type} [Fintype Λ] [DecidableEq Λ]
-
-variable {K : Λ → ∀ i, S.𝒜.Sub (V i)}
-
 end Arakelov.Digit.Setup

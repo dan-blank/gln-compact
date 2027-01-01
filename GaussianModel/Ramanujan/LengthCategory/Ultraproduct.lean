@@ -134,8 +134,6 @@ theorem rank_lim (f : X ⟶ Y) : Tendsto (fun i => rank ((G i).map f)) 𝒰 (�
   app X := (Q _).map (BddFamily.homMk fun i => τ i X)
   naturality _ _ f := by rw [Functor.comp_map, Functor.comp_map, ← Functor.map_comp, ← Functor.map_comp, map_eq_iff]; exact n f
 
-variable [Preadditive A] [∀ i, (G i).Additive]
-
 end
 end Ultra
 

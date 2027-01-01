@@ -32,9 +32,4 @@ theorem Generic.limit (h : Generic act) {A : Family K w} {X Y : ℕ → Limit C 
   exact le_of_tendsto_of_tendsto' (tendsto_scaled _) ((tendsto_scaled _).const_mul 2) fun i =>
     (mul_le_mul_of_nonneg_left (k (l, i)) (w i).2).trans_eq (mul_left_comm ..)
 
-variable (T : C ⥤ C') [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T] [Scales T 1] (p : E ⋙ T ⟶ E ⋙ T)
-
-variable {T p} (closed : Closed act) (hp : ∀ A, rank (p.app A) ≤ μ * len A) (hμ : μ ∈ Set.Icc 0 1)
-include closed hp hμ
-
 end FormsAsCovers.GenericFibreTheory.Bands

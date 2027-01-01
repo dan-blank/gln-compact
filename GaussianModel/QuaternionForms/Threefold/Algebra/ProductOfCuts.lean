@@ -39,6 +39,4 @@ theorem Part.single (j) : ∃ p, Part F {j} (F.V j) p (F.φ j) (F.c j) ∧ p j =
   · rw [sum_singleton, e]
     exact (Multiset.map_id' _).symm.trans (Multiset.map_congr rfl (by rintro (_ | _) _ <;> rfl))
 
-variable [Fintype J]
-
 end QuaternionForms.Walls.Circles

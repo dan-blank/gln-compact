@@ -13,9 +13,5 @@ structure IsBranch (u v R : P → ℝ) (j : ℕ) : Prop where
   ge : ∃ k : ℕ, R ≤ u + j • v⁺ + k • R⁺
 
 namespace IsBranch
-variable {Y} {x ξ : (Fn Y)ˣ} (h : IsBranch u v R j) (slow : IsMonomial Y u x) (fast : IsMonomial Y v ξ)
-include h fast
-
-include slow
 
 end FormsAsCovers.Summit.Far.Long.IsBranch

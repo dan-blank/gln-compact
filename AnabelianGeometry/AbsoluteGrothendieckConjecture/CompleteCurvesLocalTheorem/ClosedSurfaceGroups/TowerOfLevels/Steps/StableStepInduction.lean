@@ -6,7 +6,7 @@ open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Mod)
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Sc
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
-  AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
+  Filter Topology Matrix
 noncomputable section
 open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Pt)
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Arith)
@@ -34,7 +34,7 @@ end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Sc
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.LevelTower.Sc
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
-  AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
+  Filter Topology Matrix
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 

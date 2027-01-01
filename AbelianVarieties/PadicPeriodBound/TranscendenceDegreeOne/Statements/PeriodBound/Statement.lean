@@ -44,6 +44,5 @@ theorem Seeded.odd {z} {e : TensorCoordinates₂ g k ℤ} (h : Φ.Seeded l K z e
   let ⟨a, p', i, j, y₀, s, y, c, γ, b⟩ := h
   ⟨a, p', i, j, y₀, s, y, c, γ, b.2.2.1.ne_two two, b⟩
 end Raw
-open Raw
 
 end MumfordTateTateForms.LG

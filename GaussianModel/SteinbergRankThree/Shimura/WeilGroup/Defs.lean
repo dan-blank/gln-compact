@@ -54,7 +54,5 @@ structure Local (p : ℕ) [Fact p.Prime] (H : Subgroup Z) where
   artin {F : Type} [Field F] [NumberField F] {i : F →+* Qbar} {j : F →+* ℚ_[p]} : (∀ a, emb (i a) = algebraMap ℚ_[p] _ (j a)) →
     ∀ z : H, (z.1, (padicIdele j (val z) : Ideles.Class F)) ∈ (W.artin i).rel
 
-variable {L : Lin} [World L] {Θ : Integers.Theta L}
-
 end Weil
 end SteinbergRankThree

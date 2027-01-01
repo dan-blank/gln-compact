@@ -149,8 +149,6 @@ variable {E : URep (SAdicSymplecticGroup F S0 n)}
 theorem translate_mem_range_cuspEmbedding (hσ : IsCusp m σ) (g) : ∀ x ∈ LinearMap.range (iS hσ), (piS hσ).ρ g x ∈ LinearMap.range (iS hσ) := by
   rintro _ ⟨φ, rfl⟩; exact ⟨_, (cuspEmbedding_rightTranslate hσ g φ).symm⟩
 end GlobalFlathSymplectic
-open GlobalFlathSymplectic
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
 end LocalHarmonicAnalysis
 end
 end

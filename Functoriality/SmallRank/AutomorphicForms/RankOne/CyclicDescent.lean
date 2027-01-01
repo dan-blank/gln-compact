@@ -60,5 +60,4 @@ theorem nN_range (G : GalOver k k') (a) : a ∈ NmI k k' ↔ a ∈ (nN G.1).rang
     simpa using div_mem (⟨x, rfl⟩ : nN G.1 x ∈ (nN G.1).range) (C0_le G.1 (nN_div G.1 x))
   · rintro ⟨x, rfl⟩
     simpa using mul_mem (Subgroup.mem_sup_right (nN_div G.1 x)) (Subgroup.mem_sup_left (S := (ClassFieldsTheory.B.nI G.1).range) (x := ClassFieldsTheory.B.nI G.1 x) ⟨x, rfl⟩)
-variable {d : ℕ} {σ : k' ≃+* k'} {η : Hecke k}
 end LocalCoefficients.Lift

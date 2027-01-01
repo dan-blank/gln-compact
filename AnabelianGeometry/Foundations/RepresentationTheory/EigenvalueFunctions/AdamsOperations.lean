@@ -7,7 +7,7 @@ namespace PadicSections
 namespace G
 namespace VirtualEigenvalueFunctions₂
 
-open HR Polynomial
+open Polynomial
 
 variable {l : ℕ} [Fact l.Prime]
 

@@ -99,7 +99,6 @@ theorem self_dual (I : AutomorphicTensorProduct.In) (C : CycExt k k' 2 s σ η) 
   simp only [satI, dualI, Multiset.map_singleton, Multiset.singleton_bind]
   exact (BaseChangeAndInduction.UnitarityOfLifts.sat_dual I.glob I.exp ρ'.f ρ'.2 u w sp).2
 end TensorSquareSelfDual
-open TensorSquareSelfDual
 end CyclicBaseChange.RamanujanGL6
 end
 end

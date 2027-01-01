@@ -33,6 +33,4 @@ theorem HasLeg.eval_eq (h : V.HasLeg t) (p : 0 < t) (o : V.In (On R)) (l : k ≤
 
 end Rough
 
-variable [Complete Ω] [Tripod.Theory] (A : Flags Ω) [a : A.IsLine]
-
 end GaussianFoundations.Moduli

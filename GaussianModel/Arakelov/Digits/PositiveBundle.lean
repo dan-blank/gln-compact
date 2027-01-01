@@ -17,6 +17,4 @@ attribute [irreducible] both
 
 end
 
-variable {V : ℕ+ → Type} {E : ∀ n, S.𝒜.Sub (V n)}
-
 end Arakelov.Digit.Setup

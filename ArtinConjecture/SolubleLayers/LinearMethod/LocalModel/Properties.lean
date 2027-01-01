@@ -246,8 +246,6 @@ theorem tendsto_vectorEntries (hΦ : IsCc Φ) (h1 : ∀ g, Φ g ≠ 0 → ‖(g.
   linear_combination e
 
 
-variable {R R' : Type} [CommRing R] [Algebra ℂ_[p] R] [CommRing R'] [Algebra ℂ_[p] R']
-
 end PosOn
 end Model
 end ArtinSoluble.L.Loc

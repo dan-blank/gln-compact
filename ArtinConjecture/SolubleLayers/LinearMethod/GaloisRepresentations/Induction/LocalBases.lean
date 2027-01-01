@@ -29,6 +29,4 @@ structure Free (χ : Γ → R) (c : ι → Γ →₀ R) : Prop where
   cl : ∀ i, KillsCoboundaries χ (c i)
   dual : ∀ j, ∃ z, Coc A χ z ∧ ∀ i, val (c i) z = if i = j then 1 else 0
 
-variable [CA.IsCNL A] {d : (Option ι → Γ) → R} {c e : ι → Γ →₀ R} {g : Γ}
-
 end ArtinSoluble.L.Rep.Ind

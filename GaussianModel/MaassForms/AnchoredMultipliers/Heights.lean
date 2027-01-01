@@ -32,8 +32,6 @@ variable (h : Gauge Ω) {X Y : Ω.Sub ι}
 
 @[simp] theorem map_bot : h (⊥ : Ω.Sub ι) = 0 := h.const (Class.bot _)
 
-variable {f : Ω.Map ι κ}
-
 end Gauge
 
 namespace Geometry

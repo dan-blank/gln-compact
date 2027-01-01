@@ -111,6 +111,5 @@ theorem isFormalCocycle_zero_const (z : NodalCurveWithGroup.IsCharacterCocyclePa
   ⟨fun n => by simp only [coeff_C]; split_ifs; exacts [continuousOn_univ.1 z.2.1, continuous_const], fun x y => by simp [(z.2.2.2 x trivial y trivial).2, ex]⟩
 theorem hom_mem_constantExtensionSpan (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l) : l ∈ constantExtensionSpan₂ ℂ_[p] (MetabelianPolynomialFunctions (PadicAlgCl p) Q) := by
   simpa using coeff_formal_cocycle_mem_polynomial_span fX dX (d1_zero ⊤) (isFormalCocycle_zero_const z) 0
-variable {a b d : MetabelianPolynomialFunctions (PadicAlgCl p) Q →ₐ[PadicAlgCl p] PadicAlgCl p}
 end
 end ProPGrothendieck.HyperbolicCurves

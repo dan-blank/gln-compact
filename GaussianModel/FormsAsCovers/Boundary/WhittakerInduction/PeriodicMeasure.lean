@@ -12,17 +12,4 @@ def cols (Λ : Frame n j) := resMat n (square Λ)ᵀ
 
 @[fun_prop] theorem continuous_cols : Continuous (cols (n := n) (j := j)) := (continuous_resMat n).comp continuous_square.matrix_transpose
 
-variable [Divisors P]
-
-variable (f : Fits S late l K) (cg : HasCompactSupport g) (ind : ∀ x, adelicCoordinates n x ∈ tsupport g → ∀ Λ ∈ K, Indep (Fin.cons x Λ : Frame n (j + 2)))
-include f cg ind
-
-variable (M : Measures S late E) (h : Halves S early late) (hw : IsWeight K w) {F : E →ₗ[ℝ] ℝ}
-  (rad : IsRadon {Λ : Frame n (j + 2) | Indep Λ ∧ Near late S.Vertical l Λ} (F ∘ₗ M.ν l))
-include hw
-
-include rad
-
-include h
-
 end FormsAsCovers.Boundary

@@ -32,10 +32,6 @@ theorem kernel_le (f : V →ₗ[Λ] V') {X A L : Submodule Λ V} {X' A' L' B' : 
 
 end
 
-variable (U : SubquotientModule₂ ℚ R Λ) (𝓡 : Graded ℚ R) (L Rel : ℚ → Submodule Λ U.V)
-
-variable {U 𝓡 L Rel} {a b T : ℚ} {s s' : R}
-
 end Fixed
 
 end FormsAsCovers.Blur.ModuleRanks

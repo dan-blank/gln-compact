@@ -145,5 +145,4 @@ theorem gr_V (g : FinitaryGLZModPow p j) {a b : ℕ} (hab : a ≠ b) : O.G' (fr 
   exact (gr_frameConeClosure h hG O.T (mem_frameConeClosure_of_inU ((O.lift_G h hG).inU h hG g a))
     (mem_frameConeClosure_of_inU ((O.lift_G h hG).inU h hG g b))).2.1.symm
 
-variable {O}
 end AbcFoundations.JetTheory.CutLift

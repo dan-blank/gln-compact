@@ -19,8 +19,5 @@ theorem bf_eq_zero_of_cusp_chain_left (hC : ProPSurfaceGroupDuality.CompactSuppo
 
 end Ring
 
-variable {CC : Type} [NontriviallyNormedField CC] [CharZero CC] {g n R : ℕ}
-  {A : ProPSurfaceGroupDuality.Gen g n → Fin R → PowerSeries CC}
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Du

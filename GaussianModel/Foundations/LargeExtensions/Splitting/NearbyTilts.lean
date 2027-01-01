@@ -29,8 +29,6 @@ theorem exists_step_near (Z : L.Sub ι) (e : 0 < ε) : ∃ a s, dist ((cons a Z 
   generalize (cons (2 * n) Z nil).step 0 n = Y at k p
   simp [Tilt.deg] at k; rw [dist_eq_two_mul_excess, excess_eq_rank_sub_rank_inf₂] at h ⊢; linarith
 
-variable {t} {c : Cut L}
-
 end
 
 variable [Sited L] [Degrees L] [Invariant L] [Complete L] (t : Tilt (L.Sub ι)) (D : ι → L.Div)

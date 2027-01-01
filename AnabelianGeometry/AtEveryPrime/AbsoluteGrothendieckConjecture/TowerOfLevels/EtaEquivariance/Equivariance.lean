@@ -44,9 +44,6 @@ theorem isHom_eq_sum_basis₂_atEveryPrime {V : Subgroup X.F} {h : ℕ} {a : Fin
   rw [hb _ (zc_comp_isHom_mem_HC_atEveryPrime hl) ⟨v, hv⟩, map_sum]
   exact Finset.sum_congr rfl fun i _ => by rw [map_mul, mul_comm]
 
-variable {T : Pre0AtEveryPrime A} 
-  
-
 end
 
 end AbsoluteGrothendieck.LevelTower.Xx

@@ -21,7 +21,5 @@ theorem one_add_le {K : Type} [NormedField K] [IsUltrametricDist K] {Z : Matrix 
   refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ (h a b))
   rw [one_apply]; split_ifs <;> simp [h1, zero_le_one.trans h1]
 
-variable {L : AdelicBoundedContinuous k (m + 1) →L[ℂ] ℂ} {q : ℕ} {w : Fin n → Ad k}
-
 end RootExchange₄
 end GeneralLinearForms.Growth

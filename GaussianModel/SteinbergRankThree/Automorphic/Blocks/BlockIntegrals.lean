@@ -20,11 +20,6 @@ theorem compact : HasCompactSupport (hat f) := .intro (isCompact_closedBall 0 (4
 
 end Window
 
-variable {F : Type} [Field F] [NumberField F] {S : Finset (Place F)} {Q : ℝ} {𝔫 : Ideal (𝓞 F)}
-
 namespace Window
-
-variable (W : Window w f) (o : 1 < Q)
-include W o
 
 end SteinbergRankThree.Analysis.Blocks.Window

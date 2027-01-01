@@ -117,6 +117,4 @@ theorem mean_trace (u : IsUnitaryRep π) (μ : Measure K) [IsProbabilityMeasure 
   congr 1; ext x
   exact (integral_congr_ae (.of_forall fun τ => (π.toInvariants N g x).2 ⟨_, e.le ⟨τ, rfl⟩⟩)).trans (by simp)
 
-variable (H : Subgroup S3) [IsClosed (H : Set S3)]
-
 end QuaternionForms.Text.Spins

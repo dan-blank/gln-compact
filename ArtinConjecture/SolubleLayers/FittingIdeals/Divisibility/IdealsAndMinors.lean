@@ -13,7 +13,4 @@ theorem exists_form {g : G} (hg : ¬ IsOfFinOrder g) : ∃ a : G →ₜ* Multipl
   exact ⟨⟨⟨⟨fun x => .ofAdd ((e x).2.toAdd i), by simp⟩, by simp⟩,
     continuous_ofAdd.comp ((continuous_apply i).comp (continuous_toAdd.comp e.continuous.snd))⟩, hi⟩
 
-open Matrix Charts
-variable {ι : Type} [Fintype ι] [DecidableEq ι]
-
 end ArtinSoluble.R.Divides

@@ -42,6 +42,4 @@ variable {K : Pairing X ι} {Φ : X → Test ι ℝ} {N : ℕ}
 
 def value (S : Set X) (K : Pairing X ι) (Φ : X → Test ι ℝ) : ℝ := limUnder (parts S) (riemann K Φ)
 
-variable [T2Space X] [LocallyCompactSpace X] [FirstCountableTopology X]
-
 end FormsAsCovers.Boundary

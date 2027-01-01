@@ -41,6 +41,4 @@ structure Sheaf where
 
 attribute [instance] Sheaf.group Sheaf.base Sheaf.module Sheaf.tower Sheaf.finite
 
-variable {S}
-
 end GaussianCohomology.Weil

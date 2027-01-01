@@ -24,6 +24,4 @@ structure Chart (K Z : ℝ) (e : InfinitePlace F → ℤ) (t : Finset (Ideal (�
   cell : ∀ Q ≥ 1, ∀ T : InfinitePlace F → ℝ, (∀ w, 1 ≤ T w) → ∀ u ⊆ t, ∀ 𝔪 ∈ u, (∀ 𝔫 ∈ u, ∀ w, T w * |x 𝔫 w - x 𝔪 w| ≤ 1) →
     Bessel (labels F Q) u M (K * (Z / ∏ w, T w + Q ^ 2))
 
-variable [IsTotallyReal F]
-
 end SteinbergRankThree.Analysis.Sieve.Hybrid

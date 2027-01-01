@@ -64,7 +64,5 @@ theorem hasDerivAt_line (a b c : A) (m : ℕ) (t : ℝ) :
 
 end Ring
 
-variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] {ι : Type} [Fintype ι] {𝓕 : Varieties Ω ι}
-
 end
 end Maass.Cycles

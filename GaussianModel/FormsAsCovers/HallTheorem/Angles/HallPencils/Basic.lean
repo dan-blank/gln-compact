@@ -134,8 +134,6 @@ theorem exists_quot (z : Model F (ι ⊕ Unit)) : ∃ y : Model F ι, ∀ j (A :
   have := this (a.mat (z ∘ .inl) A.map)
   simp [a, Action.mat, Preadditive.sum_comp, sub_mul, l] at this ⊢; linarith
 
-variable [Algebra ℚ F] [∀ j, Linear ℚ (V j)]
-
 end Model
 
 end FormsAsCovers.Hall.Angles

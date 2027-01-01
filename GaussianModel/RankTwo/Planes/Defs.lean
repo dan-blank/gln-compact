@@ -18,6 +18,4 @@ theorem power_eq (p : RayPrime) (θ : ℝ) : power W p θ = (θ * Real.log p / f
 structure Modulus (V : L.Div) : Prop extends PosDiv V where
   finite : ∃ (S : Finset Nat.Primes) (c : ℝ), V ≤ c • ∑ p ∈ S, W.splitting.div p
 
-variable {W} 
-
 end RankTwoForms.Planes

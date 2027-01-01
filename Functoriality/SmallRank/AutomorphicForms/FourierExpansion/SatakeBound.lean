@@ -14,7 +14,6 @@ variable {n : ℕ} {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : 
   {Φ : GG F S0 n → ℂ} {χ : AddChar (AA F S0) ℂ}
 variable [NeZero n]
 def sq {A : Type} [CommRing A] (x : Fin n → A) : Sym n A := ⟨of fun i j => x i * x j, by ext i j; simp [mul_comm]⟩
-variable (v : Pf F S0)
 end LocalHarmonicAnalysis.Four
 end
 end

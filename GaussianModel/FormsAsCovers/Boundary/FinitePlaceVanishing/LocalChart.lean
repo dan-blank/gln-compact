@@ -16,6 +16,4 @@ variable [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] {U : Set (GL (Fin n)
 @[fun_prop] theorem continuous_dual : Continuous fun y : Global.Frame n => dual y i :=
   (Units.continuous_coe_inv.comp continuous_turn).matrix_mulVec continuous_const
 
-variable [Divisors P] {π : Patch (allPlaces P) (frank n) (Flat.Label n)} {τ : P → ℝ → ℝ} {δ ε w : ℝ}
-
 end FormsAsCovers.Boundary.FinitePlaceVanishing

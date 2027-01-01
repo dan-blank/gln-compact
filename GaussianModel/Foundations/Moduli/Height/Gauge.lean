@@ -40,6 +40,4 @@ theorem split {K K' : L.Sub ι} (e : K ⊔ K' = ⊤) (l : K ≤ X) (l' : K' ≤ 
 end Gauge
 end
 
-variable [Tensor L]
-
 end GaussianFoundations.Moduli.Height

@@ -25,7 +25,5 @@ instance faithfulSMul : FaithfulSMul Λ (E.𝔸 Λ) :=
     rw [eq_maximalIdeal h, Ideal.smul_top_eq_map, Ne, Submodule.restrictScalars_eq_top_iff]; exact (E.isPrime_map Λ _).ne_top⟩
   inferInstance
 
-variable [IsDomain Λ] [IsIntegrallyClosed Λ] [CharZero Λ]
-
 end Edge
 end ArtinSoluble.L

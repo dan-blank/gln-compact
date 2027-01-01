@@ -76,7 +76,5 @@ theorem cl_cnt (hI : ClassesOfPoint p) {μ C : ℝ} (hF : s.Fine μ C) {n n' : �
   simp only [key]
 end St
 
-variable {X : Ctx p} {A : Arith X} 
-
 end
 end AbsoluteGrothendieck.LevelTower.Cl

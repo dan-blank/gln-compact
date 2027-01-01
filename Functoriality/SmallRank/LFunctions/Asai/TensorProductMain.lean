@@ -316,10 +316,6 @@ theorem centralCharacter_eq_det_three (S : SupercuspidalCorrespondenceExists) (x
   rw [TotallyRealFunctoriality.CentralCharacterParameters.char_par' S x ω, Z_parQ LocalCoefficients.wlf x ((LocalCoefficients.habs _).2 ω |>.2 x.v).1]
   exact (((LocalCoefficients.recs S).1 x).cc _ _ _ _ σ L.1.1 (L.2.2.2.2.2.1 ω h) s e w).symm
 end SymmSquareLocalExactness
-open SymmSquareLocalExactness
-open AutomorphicRepresentationsGL hiding WBC
-open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct SymmetricPowerDeduction.Loc
-open ArtinSatoTate (sa saI)
 end CyclicBaseChange.A
 end
 end
@@ -398,6 +394,4 @@ namespace CyclicBaseChange.A
 theorem flickerIntegralPole_holds : FlickerIntegralPole := asP (globP dominatedFamilyContinuation_holds) (dist hkE)
 theorem plK' : PlK := plK logEulerProductOrderEqMean_holds
 theorem ip' : TemperedTraceOrthogonality := ip logEulerProductOrderEqMean_holds meanB plK'
-variable (O : TotallyRealFunctoriality.Open)
-include O
 end CyclicBaseChange.A

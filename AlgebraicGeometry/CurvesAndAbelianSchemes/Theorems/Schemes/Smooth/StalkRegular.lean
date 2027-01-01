@@ -26,13 +26,11 @@ theorem solution (k : Type*) [Field k] (n : ℕ) (q : Ideal (MvPolynomial (Fin n
   exact IsRegularRing.isRegularLocalRing_localization q
 end S_isRegularLocalRing_localization_atPrime_mvPolynomial
 end FermatProofs
-section
 
 
 theorem isRegularLocalRing_localization_atPrime_mvPolynomial
     (k : Type*) [Field k] (n : ℕ) (q : Ideal (MvPolynomial (Fin n) k)) [q.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime q) := by p2m_exact_reverting @_root_.FermatProofs.S_isRegularLocalRing_localization_atPrime_mvPolynomial.solution
-end
 namespace FermatProofs.S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
 
 
@@ -55,14 +53,12 @@ theorem solution
     (MvPolynomial (Fin m) k) B q hbase
 end S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth
 end FermatProofs
-section
 
 
 theorem isRegularLocalRing_localization_atPrime_of_isStandardSmooth
     (k B : Type*) [Field k] [CommRing B] [Algebra k B]
     [Algebra.IsStandardSmooth k B] (q : Ideal B) [q.IsPrime] :
     IsRegularLocalRing (Localization.AtPrime q) := by p2m_exact_reverting @_root_.FermatProofs.S_isRegularLocalRing_localization_atPrime_of_isStandardSmooth.solution
-end
 namespace FermatProofs.S_AlgebraicGeometry_Smooth_isRegularLocalRing_stalk
 
 universe u

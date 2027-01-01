@@ -26,6 +26,4 @@ theorem measure_difference_le {X : Type*} [MeasurableSpace X] {μ : Measure X} {
     grw [Finset.sum_le_card_nsmul _ _ _ fun j _ => h j]
     apply le_of_eq; simp; ring
 
-variable {F : Type} [Field F] [NumberField F]
-
 end Maass.Legs.Square

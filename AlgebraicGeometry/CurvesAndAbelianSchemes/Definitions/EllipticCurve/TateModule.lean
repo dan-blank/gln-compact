@@ -183,8 +183,6 @@ noncomputable def padicIntToRingLevel (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) (n
     ℤ_[p] →+* 𝒪 ⧸ maximalIdeal 𝒪 ^ n :=
   (ZMod.castHom (ringChar_quotient_dvd 𝒪 p hp n) (𝒪 ⧸ maximalIdeal 𝒪 ^ n)).comp (PadicInt.toZModPow n)
 
-variable [IsAdicComplete (maximalIdeal 𝒪) 𝒪]
-
 end GaloisRep
 
 namespace TateModule
@@ -508,8 +506,6 @@ variable (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪] (p : ℕ) [Fact p.Prim
 
 @[simp] theorem padicIntToRingLevel_apply (hp : (p : 𝒪) ∈ maximalIdeal 𝒪) (n : ℕ) (a : ℤ_[p]) :
     padicIntToRingLevel 𝒪 p hp n a = ZMod.cast (PadicInt.toZModPow n a) := rfl
-
-variable [IsAdicComplete (maximalIdeal 𝒪) 𝒪]
 
 end GaloisRep
 

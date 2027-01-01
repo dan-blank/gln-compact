@@ -47,11 +47,5 @@ theorem unramified (n : M ≠ 0) : ∀ᶠ p : ℕ in atTop, p.Prime → ∃ H, D
 
 theorem finite (hp : p.Prime) (pos : 0 < j) : IsFiniteMeasure (slice κ p j) := ⟨by simp [slice_univ s.full hp pos]⟩
 
-variable (two : Module.finrank ℚ F = 2)
-include two
-
-variable [Zeros.Riemann] (hp : p.Prime) (ne : 𝔭 ≠ 𝔮) (a : pnorm 𝔭 = p) (b : pnorm 𝔮 = p)
-include hp ne a b
-
 end Setting
 end Maass.Legs.Frobenius

@@ -141,8 +141,6 @@ theorem kernels {B ω} (g : G a) (k : IsConvex u.1) (ample : ∃ δ > (0 : ℝ),
   have y : A.R.dim a * ((A.n a + 1) ^ 2 * A.R.dim a / (B / θ)) ≤ θ * B := by grw [size, la]; exact le_of_eq (by field_simp)
   linarith
 
-variable (A : Action (H := H) ⊤ (emb Y.C F)) [C.Fits A] (big : X.IsBig H)
-
 end Conversion
 
 end FormsAsCovers.Summit.Weak

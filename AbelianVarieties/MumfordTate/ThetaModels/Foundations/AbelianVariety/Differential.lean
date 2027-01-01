@@ -368,8 +368,6 @@ theorem DifferentialCombination.mul (h : DifferentialCombination o i t a x d)
     Finset.sum_add_distrib, smul_add, Finset.smul_sum, RingHom.comp_apply]
   abel
 
-variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
-
 end
 
 end Abc.AbelianVariety

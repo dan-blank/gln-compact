@@ -24,8 +24,4 @@ theorem isCont_univChar [IsFiniteZpModule p G] [PComplete p A] :
   rw [Iwasawa.maximalIdeal_eq]
   exact Filter.mem_of_superset U.mem_nhds_one hU
 
-variable [IsAdicComplete (maximalIdeal A) A]
-
-variable [IsNoetherianRing A]
-
 end ArtinSoluble.R.Main

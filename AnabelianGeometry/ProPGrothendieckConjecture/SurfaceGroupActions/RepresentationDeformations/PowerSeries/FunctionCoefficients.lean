@@ -121,5 +121,4 @@ theorem EvOp.co {T : X.F → X.F} (h : EvOp T) {κ : Type} [Fintype κ] {u v : �
   h.cop κ (· * ·) (fun _ _ => True) (fun _ _ _ _ => ⟨map_mul _ _ _, trivial⟩) u v f a b (fun x y _ => c x y) x y trivial
 theorem EvOp.mul {T : X.F → X.F} (h : EvOp T) {u v : X.F} (a : u ∈ evS X) (b : v ∈ evS X) (c : u * v ∈ evS X) : T (u * v) = T u * v + u * T v := funext fun x => by
   simpa using h.cop Unit (fun x _ => x) Eq (fun _ _ _ e => ⟨rfl, e ▸ rfl⟩) (fun _ => u) (fun _ => v) _ (fun _ => ⟨a, b⟩) c (fun x y e => by simp [e]) x x rfl
-variable {σ n : Type} [Fintype n] [DecidableEq n]
 end ProPGrothendieck.SurfaceGroupOuterActions

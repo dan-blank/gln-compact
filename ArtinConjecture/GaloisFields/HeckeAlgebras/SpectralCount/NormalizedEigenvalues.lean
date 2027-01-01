@@ -48,5 +48,4 @@ theorem esymm_big (s : Multiset ℂ) (N i : ℕ) (hs : Multiset.card s = N) (hi 
   rw [Multiset.powersetCard_eq_empty _ (by omega)]
   simp
 
-open AutomorphyLiftingStatement (Ql)
 end ArtinGaloisProofs.B3spec

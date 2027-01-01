@@ -18,7 +18,6 @@ variable (c : Cx A T x)
 variable {c}
 variable (c)
 def φ (p : ℕ) : PolynomialFractionsAmbient m n := if h : c.Cr < p ∧ p.Prime then (c.crys p h.1 h.2).φ c.C else 1
-variable {c} (v : Win c.F)
 end Cx
 
 end JetModuleSystems.S

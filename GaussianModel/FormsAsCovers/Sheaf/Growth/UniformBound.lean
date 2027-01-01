@@ -41,10 +41,4 @@ theorem vol_nsmul_seg_le (p : IsPolytope h) (φ : E) {n : ℕ} (z : 0 < n) : X.v
 
 def Legs (φ ψ : E) : Prop := ∃ c > 0, ∀ᶠ N : ℕ in atTop, c * N ^ 2 ≤ X.vol (X.H + N • (seg φ + seg ψ))
 
-variable {X}
-
-variable (l : Legs X φ ψ) {𝒰 : Ultrafilter I} {c N : I → ℕ+} (S : I → ℕ+) (fast : Tendsto (fun i => (c i ^ d / N i : ℝ)) 𝒰 (𝓝 0))
-
-variable [Algebra ℚ K]
-
 end FormsAsCovers.Sheaf.Growth

@@ -51,7 +51,4 @@ def translate (x : c.Valued Ω) (u : Z) : c.Valued Ω :=
 
 @[simp] theorem translate_apply (x : c.Valued Ω) (u) : translate x u X = x (c.tr u X) := rfl
 
-variable {x : c.Valued Ω} (free : ∀ u ∈ c.periods x, Z.pos u = 0)
-include free
-
 end Maass.Legs.Frozen

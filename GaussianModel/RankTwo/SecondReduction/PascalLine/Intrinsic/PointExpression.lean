@@ -53,7 +53,4 @@ theorem le_order (e : r * φ q + m = φ p) : (blocks d r m (φ q) fun i j => w �
   le_trans (b := blocks d (0 : K) (φ p) (φ q) fun i j => w ≤ i + j ∧ i + j < n) change_blocks <| blocks_cover fun i j _ => le_sup_of_le (b := min i w) (by grind) <|
     le_inf (le_inf (le_trans change_blocks box) change_blocks) (le_inf (le_trans change_blocks box) change_blocks)
 
-variable {x : E} (slope : r * φ q = φ p) (point : r * φ s + φ x = φ a)
-include slope point
-
 end RankTwoForms.Integers.Pascal.Intrinsic

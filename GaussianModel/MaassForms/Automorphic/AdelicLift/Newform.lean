@@ -13,7 +13,4 @@ theorem lap_comp {E E' : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [Norme
   ⟨fun z => l.contDiff.comp_contDiffAt _ (h z), funext fun z => by
     rw [lap, Function.comp_assoc, ((h z).of_le (by norm_cast)).laplacian_CLM_comp_left]; simp [lap]⟩
 
-variable (n : ¬ℓ ∣ M) 
-
-
 end Maass.Automorphic.Lift

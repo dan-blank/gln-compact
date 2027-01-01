@@ -30,9 +30,4 @@ theorem derivation_eq_differential_div_of_apply_eq_one (D : Derivation k L L) {t
 
 end
 
-variable {k Q : Type} [Field k] [CharZero k] [IsAlgClosed k]
-  [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] (T : BranchedGaloisCover k Q) (N : Subgroup Q)
-
-variable {G : Type} [Group G] (r : Q →* G) {h : ℕ} (ω : Fin h → T.KK)
-
 end ProPGrothendieck.SurfaceActionLimitTower.C

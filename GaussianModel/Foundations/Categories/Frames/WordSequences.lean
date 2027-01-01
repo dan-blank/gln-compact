@@ -43,6 +43,4 @@ variable (K : Completion C L) (t : Words C)
 
 abbrev Words.obj := seq fun n => spectator_word (U := factor C) (·.2.2) (t n)
 
-variable {Ω K} {Y : L'.Sub κ}
-
 end GaussianFoundations.Cat.Frames

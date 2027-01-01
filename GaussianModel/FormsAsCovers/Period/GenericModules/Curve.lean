@@ -47,7 +47,5 @@ variable (b : Band c)
 
 abbrev Fun : Subring (Op L) := opsOf (c.Alg ⊓ On (.range b.spare))
 
-variable [PurePlaces c] [GraphHeights c] [GraphBoxes c]
-
 end Band
 end FormsAsCovers.Period.Pieces

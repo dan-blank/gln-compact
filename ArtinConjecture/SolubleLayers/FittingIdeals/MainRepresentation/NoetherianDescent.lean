@@ -44,11 +44,4 @@ theorem exists_eval {σ : Type} [Finite σ] (I : Ideal B) [IsAdicComplete I B] (
     exact I.smul_of_tower_mem _ (Ideal.prod_mem _ hi
       (I.pow_mem_of_mem (ha i) _ (Nat.pos_of_ne_zero (Finsupp.mem_support_iff.1 hi))))
 
-variable [IsLocalRing Λ] [IsNoetherianRing Λ] [IsAdicComplete (maximalIdeal Λ) Λ]
-
-variable (I : Ideal B) [IsAdicComplete I B] (hinj : Function.Injective (algebraMap Λ B))
-  (hI : maximalIdeal Λ ≤ (I.comap (algebraMap Λ B)).radical)
-
-include hinj hI
-
 end ArtinSoluble.R.Main

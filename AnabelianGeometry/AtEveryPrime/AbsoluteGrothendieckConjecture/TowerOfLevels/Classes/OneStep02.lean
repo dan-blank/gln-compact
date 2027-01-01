@@ -20,7 +20,6 @@ theorem cl_frm_ι_atEveryPrime {X : CtxAtEveryPrime p} {M M' : ModAtEveryPrime X
 theorem cl_frm_φ_atEveryPrime {X : CtxAtEveryPrime p} {M M' : ModAtEveryPrime X} {z : PtAtEveryPrime M} {z' : PtAtEveryPrime M'} (s : StepAtEveryPrime z z') (c : Fin M.h → ℂ_[p])
     (y : Fin M.h → z.G.CC) : s.φ (z.G.frm c y) = ∑ i, z'.G.io (c i) * s.φ (y i) := by
   simp only [GaussField₂.frm, map_sum, map_mul, s.mapCompEmbedding]
-variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} 
 
 end
 

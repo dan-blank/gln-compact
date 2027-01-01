@@ -66,8 +66,6 @@ namespace End
 variable (E : b.End e X)
 
 abbrev fst := E.near.fst ≫ β.cross b.D.h (r + 1) E.F.1
-variable (h : IsHeart T w Θ)
-include h
 
 end End
 end ApproximatingLocalClass

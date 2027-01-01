@@ -355,7 +355,6 @@ theorem mk2 (v : Pl K) (m : Mx a b) : Measurable fun k : IntegralGLSubgroup v (F
     ((tμ a v m.1 * k.1.1, tμ b v m.2 * k.2.1) : GLv (Fin a) v × GLv (Fin b) v) :=
   ((continuous_const.mul (continuous_subtype_val.comp continuous_fst)).prodMk
     (continuous_const.mul (continuous_subtype_val.comp continuous_snd))).measurable
-variable {F : LocalPairFunctionFamily K a b ℂ}
 end CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEulerProduct
 end
 end
@@ -368,7 +367,6 @@ open LocalHarmonicAnalysis.MirabolicRankinSelberg (emb upperLeftEmbedMatrix emb_
 variable {a b k : ℕ} {A B : Type} [CommRing A] [CommRing B] (σ : Fin a ⊕ Fin b ≃ Fin k)
 
 def ex {α : Type} (x : Fin a → α) (y : Fin b → α) : Fin k → α := fun r => Sum.elim x y (σ.symm r)
-variable {σ}
 end CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEmbedding
 namespace CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEmbedding
 open LocalHarmonicAnalysis.MirabolicRankinSelberg (emb upperLeftEmbedMatrix emb_val upperLeftEmbedMatrix_apply xk xk_val_eq_xM xM_apply_eq_dite)
@@ -392,7 +390,6 @@ open LocalHarmonicAnalysis.FlathNumberField (ArchimedeanCompletionProduct AdeleR
 open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (IsArchimedeanUnitriangular)
 variable {K : Type} [Field K] [NumberField K] {a b k : ℕ} (σ : Fin a ⊕ Fin b ≃ Fin k)
 theorem mF (g : G K a) : GeneralLinearGroup.map (RingHom.snd (ArchimedeanCompletionProduct K) (FiniteAdeles₄ K)) (jG g) = g.2 := Units.ext (Matrix.ext fun _ _ => rfl)
-variable {σ}
 end CyclicBaseChange.BumpFriedbergIntegral.BumpFriedbergEmbedding
 end
 end

@@ -29,10 +29,4 @@ theorem hol_measure {V : Type} [NormedAddCommGroup V] [NormedSpace C V] (μ : C(
   have he (q) : e q g = if (g : G ⧸ N.toSubgroup) = q then 1 else 0 := Pi.single_apply q (1 : C) g
   simpa [he, hn, ← mul_sub_one, norm_eq_one] using hN n.2 χ hχ
 
-variable [IsUltrametricDist C]
-
-variable [NormedAlgebra ℚ_[p] C] [IsAlgClosed C]
-
-variable [CompleteSpace C]
-
 end ArtinSoluble.L.Chars

@@ -12,8 +12,4 @@ variable {ℓ : ℕ} [Fact ℓ.Prime] {L k : Lin} [World L] [Tensor k] {δ ε M 
 
 def Thin (O : ℝ → Set (Plane ℓ)) (s ε : ℝ) : Set (Profile (Shift ℓ)) := {α | ∀ x, α (shift x) ≠ 0 → x ∈ O ε ∧ α (shift x) ≤ ε * s}
 
-variable {I : Type} [Countable I] (𝒲 : Ultrafilter I) {A A' : I → Plane ℓ → k.Sub Unit}
-
-variable [Complete k] [IsRich k]
-
 end Maass.Legs.Theta

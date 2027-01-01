@@ -25,7 +25,6 @@ def FourVectorIntegrand (C : UnitaryIdeleCharacterPair K) (κ : ℝ → ℂ) (φ
 def Lam (C : UnitaryIdeleCharacterPair K) (μ : Measure (G K n)) (D : Set (G K n)) (κ : ℝ → ℂ) (φ₁ φ₁' φ₂ φ₂' : G K n → ℂ) (Φ₁ Φ₂ : AdelicRowVector K (Fin n) → ℂ) : ℂ :=
   ∫ z in D, ∫ y in D, FourVectorIntegrand C κ φ₁ φ₁' φ₂ φ₂' Φ₁ Φ₂ z y ∂μ ∂μ
 def st (ψ : G K n → ℂ) : G K n → ℂ := ti (star ψ)
-variable {T : Top K n}
 end defs
 end CyclicBaseChange.E.S
 end

@@ -55,6 +55,4 @@ instance : MulSemiringAction Laurent.Sym (ℕ → T.Ring) where
   smul_one γ := funext fun _ => smul_one γ
   smul_mul γ a b := funext fun i => smul_mul' γ (a i) (b i)
 
-variable (H : (T.space.family ℕ).Convex)
-
 end FormsAsCovers.Language.Thick

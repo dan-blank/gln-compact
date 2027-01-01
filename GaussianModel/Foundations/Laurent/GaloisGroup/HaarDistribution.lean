@@ -26,8 +26,6 @@ theorem prod_push (Z : Cover R H) {π : G × H →ₜ* K} (s : Surjective fun g 
   rw [← map_mul_right_eq_self (haarLaw K) (π (1, y)), ← map_haarLaw (π.comp (.inl G H)) s, Measure.map_map (by fun_prop) (map_continuous _).measurable]
   congr; ext; simp [← map_mul]
 
-variable [MulAction G T] [MeasurableSMul₂ G T] [StandardBorelSpace T] [MulAction.IsPretransitive G T] {s : Frame →[Sym] Label R T}
-
 end IsHaar
 end Cover
 end GaussianFoundations.Laurent

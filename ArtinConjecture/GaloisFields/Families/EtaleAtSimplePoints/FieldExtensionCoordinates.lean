@@ -19,6 +19,4 @@ variable {ι} (C : FieldExtensionCoordinates ι)
 theorem FieldExtensionCoordinates.map (j : C.J) (c : L) : C.φ j (ι c) = c * C.φ j 1 := by
   rw [← C.smul, mul_one]
 
-variable {m n : ℕ} (M : Matrix (Fin m) (Fin n) L)
-
 end ArtinGaloisProofs.f6_63v

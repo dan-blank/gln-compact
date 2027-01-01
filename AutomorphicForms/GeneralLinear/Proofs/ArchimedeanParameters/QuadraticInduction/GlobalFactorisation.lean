@@ -43,6 +43,4 @@ theorem comb (H H' : Fin r → ℂ → ℂ) (c b : Fin r → ℂ) (hc : ∀ i, c
   ring
 end
 
-variable {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
-
 end GeneralLinearForms.Proofs₂.QuadraticInductionParameterSum

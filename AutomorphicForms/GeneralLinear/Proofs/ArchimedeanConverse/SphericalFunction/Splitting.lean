@@ -19,6 +19,4 @@ theorem cj (A : AdeleComponentProperties k) (v : Pl k) : Continuous (finitePlace
 
 def red (u u' : Pl k) (g : G k n) : G k n := g * finitePlaceEmbedding u (gv u g)⁻¹ * finitePlaceEmbedding u' (gv u' g)⁻¹
 
-variable {u u' : Pl k}
-
 end GeneralLinearForms.Proofs₂.SphericalFunctionSplitting

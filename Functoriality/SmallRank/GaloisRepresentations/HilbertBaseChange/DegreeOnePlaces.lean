@@ -130,8 +130,6 @@ theorem apply_mul_zs_eq_of_hecke_T_two_eigen {t : ℂ} (hf : ∀ k ∈ KOs w 2, 
 theorem one_lt_q : 1 < qw w := by
   rw [← UnitarySimilitudeShimura.CC.card_residueField_eq]; exact Fintype.one_lt_card
 
-open HilbertGaloisRepresentation.A
-
 end HilbertGaloisRepresentation.HeckeMaximumPrinciple
 end
 end

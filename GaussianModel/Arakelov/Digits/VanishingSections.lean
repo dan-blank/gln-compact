@@ -32,15 +32,7 @@ def tay : (V × S.F.V a → S.R α) →ₗ[S.R α] V × Mono d t → S.R α := .
 
 def near (K : S.𝒜.Sub V) : S.𝒜.Sub (V × S.F.V a) := fun α => ((S.T α).jets t (K α)).comap (S.tay α t a)
 
-variable {S α t a b} {K : S.𝒜.Sub V} {f : Matrix V W X.A}
-
-variable [Fintype V]
-
 end
-
-variable {S} {n : I → ℕ+} {V W : I → Type} [∀ i, Fintype (V i)] [CardHasFewDigits (n ·) V] {K : ∀ i, S.𝒜.Sub (V i)} {t : I → ℕ} {a b : I → X.G} {f : ∀ i, Matrix (V i) (W i) X.A}
-
-variable {V : ℕ+ → Type} [∀ n, Fintype (V n)] [slim : CardHasFewDigits (fun n : ℕ+ => n) V] {E : ∀ n, S.𝒜.Sub (V n)} {a b : X.G} {t : ℕ}
 
 end Setup
 end Arakelov.Digit

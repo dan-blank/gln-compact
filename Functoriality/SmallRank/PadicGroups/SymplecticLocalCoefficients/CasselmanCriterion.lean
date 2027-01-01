@@ -22,7 +22,6 @@ variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι
   {π : Representation ℂ G V} {z : ℂ} (w : ι → ι → ℝ)
 abbrev SmallNoncentralCocharacter : Type := {e : ι → ℤ // e ∈ D.Λ ∧ ¬ D.Cen e ∧ e ∈ Set.Icc (fun _ => -1) fun _ => 1}
 instance : Fintype (SmallNoncentralCocharacter D) := @Fintype.ofFinite _ ((Set.finite_Icc _ _).subset fun _ h => h.2.2).to_subtype
-variable [MeasurableSpace G] [BorelSpace G]
 end LocalHarmonicAnalysis.WeakCasselmanCriterion
 end
 end

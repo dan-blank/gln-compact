@@ -42,7 +42,6 @@ theorem alg {ν α e β B c : K} (h0 : ν ≠ 0) (h1 : α ≠ 0) (h : e * β + B
     rw [eq_mul_inv_iff_mul_eq₀ h0]; linear_combination h
   rw [eB]; field_simp; ring
 end H
-open H
 
 end TotallyRealModularity.P
 end

@@ -45,8 +45,4 @@ theorem limit (h : ∀ ε > 0, ∃ v Q, Tends S v Q ∧ ∀ x, |u x - v x| ≤ �
 
 end Tends
 
-variable [Algebra ℚ K]
-
-variable (S) (big : ∃ D Q, Stage.Near S D Q ∧ 0 < volume (D ⊔ 0))
-
 end FormsAsCovers.Near.Line

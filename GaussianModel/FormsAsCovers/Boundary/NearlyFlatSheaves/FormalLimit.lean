@@ -21,9 +21,4 @@ omit [NeZero r] in
 variable {K} in
 theorem Level.mul (h : Level K y) (k : Level K z) : Level K (y * z) := ⟨add_mem h.1 k.1, by simpa using add_mem k.2 h.2⟩
 
-variable (t : ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R], 𝔸.Mod R → ℝ)
-
-variable {K t}
-include reg
-
 end FormsAsCovers.Boundary.Flat

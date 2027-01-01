@@ -62,8 +62,5 @@ theorem finiteCentre_res_act (γ : RingAut K) (hγ : ∀ c, γ (algebraMap (Qb p
   rwa [← hγ, ← map_sub, ← map_inv₀, ← hO, map_eq_zero]
 end Res
 
-variable {X : Ctx p} {A : Arith X} {T : Pre0 A} 
-  {O : Place (Qb p) T.KK}
-
 end
 end AbsoluteGrothendieck.LevelTower.Fi

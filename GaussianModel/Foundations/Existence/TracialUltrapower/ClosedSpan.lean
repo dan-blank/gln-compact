@@ -37,6 +37,4 @@ theorem mul (h : Spans s x) (k : Spans t y) (m : ∀ x ∈ s, ∀ y ∈ t, x * y
 
 end Spans
 
-variable {A : Type} [Ring A] [StarRing A] [Algebra ℂ A]
-
 end GaussianFoundations.Existence.Model

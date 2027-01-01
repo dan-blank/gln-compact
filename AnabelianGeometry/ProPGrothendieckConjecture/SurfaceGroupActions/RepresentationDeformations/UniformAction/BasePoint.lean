@@ -55,8 +55,6 @@ theorem exists_openNormal_integral_commuting (h : IsOuterRepresentation ρ) : �
   refine ⟨U, fun x m => ⟨fun i j => by simpa using Set.mem_iInter₂.1 (k m).2 i j, a x m, fun q => ?_⟩⟩
   have := a (x * (X.j q * x⁻¹ * (X.j q)⁻¹)) (mul_mem m (U.isNormal'.conj_mem _ (inv_mem m) _)) (X.κ x q * q⁻¹) (by rw [map_mul X.j, (X.inn x q).1, map_inv]; simp [mul_assoc])
   simpa [← map_mul, mul_assoc, Commute, SemiconjBy] using (congrArg (· * ρ (X.j q * x)) this).symm
-variable {r B In pr π rb} [IsTopologicalGroup E] [CompactSpace E] (D : isFrameBelow r B In pr π rb)
-include D
 end
 section
 variable {p : ℕ} [Fact p.Prime] {Q E : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [TotallyDisconnectedSpace Q] [Group E] [TopologicalSpace E] [IsTopologicalGroup E]

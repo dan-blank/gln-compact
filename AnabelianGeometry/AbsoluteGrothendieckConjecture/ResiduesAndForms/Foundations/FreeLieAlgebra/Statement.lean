@@ -8,6 +8,4 @@ inductive Gen (m g : ℕ) : Type
   | u : Fin g → Gen m g
   deriving DecidableEq
 
-variable {K : Type*} [Field K] {m g : ℕ}
-
 end AbsoluteGrothendieck.ResiduesAndForms.C.Lie

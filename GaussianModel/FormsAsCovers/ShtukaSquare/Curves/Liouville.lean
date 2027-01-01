@@ -117,6 +117,4 @@ theorem comes_const (c : R'.Countable) (o : On R'ᶜ N) : ∃ R, R.Countable ∧
   exact exists_comes (A := ⊥) cR c (subset_compl_iff_disjoint_right.1 s) (Class.bot _) (on_iff_lies.2 o) (fun _ => Class.bot _) (Class.bot _) bot_le (by simp) (by simp) le_rfl
     (by simpa using (F.ht_emb (ι := Unit) ⊥).le) (by simp [z]) (by simpa [z] using TranslateVolumeLe.empty)
 
-variable [HasPure L] [F.Closed]
-
 end FormsAsCovers.Blur.Curves

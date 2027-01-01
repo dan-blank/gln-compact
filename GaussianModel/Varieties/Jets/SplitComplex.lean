@@ -111,9 +111,5 @@ def incl (V : P) (a : ℤ) : M.obj V a →ₗ[Λ] M.Total V := lof Λ ℤ (M.obj
 theorem map_zero : M.map V W a b (fun _ => 0) = 0 := by
   simpa using M.map_add (V := V) (W := W) (a := a) (b := b) (fun _ => Scale.maps_zero) fun _ => Scale.maps_zero
 
-variable [Fintype σ] [LinearOrder σ]
-
-variable {tw : ℕ → ℤ} {L : ∀ i, Cx (s i) tw} (hP : ∀ p, (fun i => (L i).V p) ∈ P) {c p : ℕ} {g : ℤ} {ε : ℝ}
-
 end AdditiveFunctorModule
 end GaussianVarieties.Jets

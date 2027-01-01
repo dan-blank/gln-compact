@@ -41,7 +41,6 @@ variable (x y : Spot E)
   induction S using Finset.cons_induction <;> simp [*]
 
 @[simp] theorem radius_pos : 0 < x.radius := Real.exp_pos _
-variable {x y}
 
 end Spot
 

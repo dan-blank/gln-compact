@@ -52,11 +52,4 @@ theorem seen_std {n} (c : Chain n) : Flat.seen c Flat.std = c := by
   have : Flat.frame Flat.std = (1 : GL (Fin n) ℝ) := by rw [← columns_one]; exact frame_columns 1
   rw [seen_eq, this, Prod.mk_one_one, look, adelic.map_one, inv_one, one_smul]
 
-variable {P : Type} [PairPlaces n P]
-
-variable {S : Set P} {τ : P → ℝ → ℝ} (K : Charts S (fun p => (pair p).chain) τ N) {f g : Lattices n N → ℝ}
-
-variable (all : ∀ p, pole p = 0 → p ∈ S)
-include all
-
 end FormsAsCovers.Near.Cross

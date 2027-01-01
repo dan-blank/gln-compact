@@ -45,7 +45,4 @@ theorem unmixed_iwasawa {n : ℕ} (e : G ≃ₜ* CommGroup.torsion G × Multipli
   rwa [ringKrullDim_eq_of_ringEquiv (coords A (.refl (Multiplicative (Fin n → ℤ_[p])))).toRingEquiv,
     CA.ringKrullDim_mvPowerSeries, Fintype.card_fin] at h
 
-variable [IsAdicComplete (maximalIdeal A) A]
-include p
-
 end ArtinSoluble.R.Divides

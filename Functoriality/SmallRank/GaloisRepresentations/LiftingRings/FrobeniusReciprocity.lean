@@ -48,8 +48,6 @@ theorem pm {σ : Ω ≃ₐ[F] Ω} (h : σ ∈ D.K.fixingSubgroup) : σ D.α = D.
   rw [← sq_eq_sq_iff_eq_or_eq_neg, ← map_pow, D.sq, map_add, map_one, map_mul, AlgEquiv.commutes,
     (IntermediateField.mem_fixingSubgroup_iff _ _).1 h _ D.xK]
 
-variable [CharZero F] [IsGalois F Ω]
-
 end Dyadic
 
 end LiftingRingComputation

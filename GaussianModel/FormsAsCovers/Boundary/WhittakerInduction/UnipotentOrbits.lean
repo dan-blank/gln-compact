@@ -39,6 +39,4 @@ def unslide : ∀ {j}, (Fin j → Fin n → 𝔸) → Frame n (j + 1) → Frame 
   | zero => exact b
   | succ j h => exact .finCons (((continuous_apply 0).comp b).sub (continuous_comb (by fun_prop) (h a.finTail b.finTail))) (h a.finTail b.finTail)
 
-variable {μ : Test (Fin n) ℂ} {K : Set (Frame n (j + 1))} {w w' : Frame n (j + 1) → ℂ}
-
 end FormsAsCovers.Boundary

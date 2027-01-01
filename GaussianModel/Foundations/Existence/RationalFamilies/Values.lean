@@ -105,7 +105,5 @@ theorem rk_of_frequently (h : K.HasVal A a) {p : ℝ → Prop} (f : ∃ᶠ x in 
 
 end HasVal
 
-variable {A B : K.Sub ι}
-
 end FunctionField
 end GaussianFoundations.Existence

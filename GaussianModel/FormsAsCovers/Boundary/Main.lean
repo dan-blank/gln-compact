@@ -29,6 +29,5 @@ theorem graph_le_thetaProfileOrder (p : Pair n) (σ) : graph p.det σ * profile 
 variable (P : Type) [PairPlaces n P]
 
 variable (two : 2 ≤ frank n) (whole : ∀ᶠ p in almost P, Whole (pair p).chain) (nz : t ≠ 0)
-include two whole nz
 
 end FormsAsCovers.Boundary

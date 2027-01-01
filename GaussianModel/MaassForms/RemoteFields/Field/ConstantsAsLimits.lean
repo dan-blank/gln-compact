@@ -20,7 +20,4 @@ theorem mem : low 𝒱 x (ulim 𝒱 fun i => B (win (x i))) := SubField.sInf_app
 
 end IsLow
 
-variable (w : Tendsto (fun i => win (x i)) 𝒱 atTop)
-include w
-
 end Maass.Remote

@@ -25,6 +25,4 @@ variable [Countable I] (j : InPower K F L 𝒰)
 def Polar.Sec (𝓦 : Polar 𝓒 d) (q : ℝ) (s : L) : Prop := ∃ (c : I → F) (k a a' : ℕ), UltraPower.mk 𝒰 c = j.hom s ∧ 𝓒.Sub (single c) (𝓦.W a') ∧ 0 < k ∧ a ≤ k * q ∧
   ∀ c', IsPower c k c' → 𝓒.Sub (single c') (𝓦.W a)
 
-variable [GaussianFoundations.Unbounded (𝒰 : Filter I)]
-
 end FormsAsCovers.Blur.Skoda

@@ -87,6 +87,4 @@ include dets
 theorem linked_div (σ) : G.linked Ω x σ ∈ (space Ω).Div :=
   (band_mem_div dets (fun p m => .inl ((Graph.z_eq_of_fieldAnomaly (x p).first).trans (h.sharp ⟨p, m⟩))) contDiff_link (hasCompactSupport_link G.le_step)).1
 
-variable [NeZero N] (K : Charts Ω (fun p => (x p).chain) (fun p => graph (x p).det) N) {σ : ℝ}
-
 end FormsAsCovers.Tests.Hecke.Good

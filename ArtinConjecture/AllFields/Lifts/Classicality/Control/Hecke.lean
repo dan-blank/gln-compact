@@ -49,8 +49,4 @@ theorem loc_mem {J : ∀ w : Pl K, Subgroup (GL (Fin N) (Fv K w))} {k} (h : k �
   obtain rfl | ne := eq_or_ne w v
   exacts [by simpa [cmp_loc] using h, by simp [cmp_loc_ne ne]]
 
-variable (sph : ∀ x : {v // v ∉ c.S} × Fin N,
-  a.op (.X x) - ArithmeticGroupCohomology.dbl ℂ (localToAdelicGL x.1.1) (SymplecticTransfer.IntegralGLSubgroup x.1.1 (Fin N)) (UnitaryTraceFormula.tk x.1.1 N (x.2 + 1)) ∈ (ArithmeticGroupCohomology.Level.triv ℂ (Lev N b c.S)).ideal)
-include sph
-
 end ArtinAllFields.GaloisLifts.Classicality₂.ClassicalControl

@@ -55,6 +55,4 @@ theorem genIn : ArtinGalois.CuspidalCohomologyInputs.GenIn :=
       ArtinGalois.GlobalWhittakerIntegral.eqOf_holds ArtinGalois.GlobalWhittakerIntegral.whittakerNeZeroOfFourierUniqueness_holds)
     ArtinGalois.F3G.psiW_holds ArtinGalois.F3G.selfDual_holds ArtinGalois.F3G.genTwist_holds ArtinGalois.F3G.genLoc_holds
 
-variable {x : LocalCorrespondence.LF} {n : ℕ}
-
 end ArtinGaloisProofs.LocalFrobeniusRoots

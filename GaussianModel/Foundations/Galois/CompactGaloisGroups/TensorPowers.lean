@@ -119,6 +119,4 @@ theorem Within.fixed (π : Perm B) (c : ∀ i η, t i (π.symm ∘ η) = π.symm
   Lin.Sub.ext fun v => forall_congr' fun i => Equiv.forall_congr ((1 : Perm Site).arrowCongr π.symm) fun η =>
     (congrArg (v (.inr ())) (c i η).symm).congr_right
 
-variable (s : Site) (V V' : Set B)
-
 end GaussianFoundations.Galois.Example

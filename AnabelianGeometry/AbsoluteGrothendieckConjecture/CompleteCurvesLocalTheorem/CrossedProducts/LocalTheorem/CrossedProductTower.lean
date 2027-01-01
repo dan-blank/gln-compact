@@ -84,10 +84,4 @@ structure Out : Prop where
   pt : Q.L0.SectionGivesBlock₂ p
   hii : Q.SurfaceWeightOneVector p
 
-variable {p} (I : Q.ClassHypotheses₂ p)
-include I
-
-variable (O : Out p)
-include O
-
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.X

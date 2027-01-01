@@ -27,8 +27,6 @@ theorem exists_end_eq_nabla_and_aeval_eq (L : LeafModule₂ p CC m h R f) : ∃ 
       Module.End.pow_apply]
     rfl
 
-variable [IsUltrametricDist CC] [CharZero CC]
-
 end
 
 end

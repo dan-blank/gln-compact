@@ -66,8 +66,6 @@ theorem dom_lower {m : ℕ} {μ : Fin (m + 1) → ℤ} {c : ℤ} {L : ℕ}
   have := key i
   have h3 : (0 : ℤ) ≤ ((i : ℕ) + 1) * |c| := by positivity
   nlinarith
-variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {χ : AddChar (Fv F v) Circle}
-  {M : Mp n v χ} {P : Submodule ℂ (GL (Fin n) (Fv F v) → ℂ)}
 end SymplecticTransfer
 end
 end

@@ -49,6 +49,4 @@ def Normal {r' : ℕ} (x : σ ⊕ Fin r → ℚ) (A : Matrix (Fin 𝓛.s) (σ �
 
 end Locus
 
-variable (a : ℕ) (G : ℕ → ℕ)
-
 end AbcNumberFields.V.Four

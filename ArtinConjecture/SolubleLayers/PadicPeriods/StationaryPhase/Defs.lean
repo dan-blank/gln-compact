@@ -109,7 +109,5 @@ structure Adm (ρ : d → T) (g : Matrix d d (WittVector p κ)) (b : d → WittV
 
 end LT
 
-variable {p} {d : Type} [Fintype d] {R : Type} [NormedCommRing R]
-
 end
 end ArtinSoluble.P.Phase

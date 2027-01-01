@@ -40,6 +40,4 @@ variable {R N : Type} [Field R] {S T : Set Site}
 variable (R) in
 abbrev Big := Aut R × Aut ℝ × ℤˣ
 
-variable {a b : Big R} {P : Subgroup (Big R)} {φ : Big R → ℂ} {g : Perm Site}
-
 end GaussianFoundations.Nullstellensatz.Gates

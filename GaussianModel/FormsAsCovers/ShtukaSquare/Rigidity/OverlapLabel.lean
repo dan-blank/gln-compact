@@ -36,6 +36,4 @@ def part (A : Set X) : R := Φ (A.indicator 1)
 
 end Glue
 
-variable [Group 𝔾] [TopologicalSpace 𝔾] [IsTopologicalGroup 𝔾] [MulSemiringAction 𝔾 K] {β : Set 𝔾}
-
 end FormsAsCovers.Blur.Rigid

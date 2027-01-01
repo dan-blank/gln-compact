@@ -78,7 +78,4 @@ theorem ofSubobject_cylinder (X : Subobject (ι.obj U)) (Q) : auxiliaryTransform
 
 @[simp] theorem tensorSubobject_bot (Q) : tensorSubobject ι (⊥ : Subobject (ι.obj U)) Q = ⊥ := auxiliaryTransform.injective (by rw [ofSubobject_cylinder]; simp [times])
 
-variable {ι} {X Y : Subobject (ι.obj U)} (b : IsBundle (ι.obj Q))
-include b
-
 end GaussianFoundations.Cat

@@ -25,6 +25,4 @@ structure Shows (S : RamanujanBound.GrMod (Y.all.deg H) (Spaces 𝕋.base.Cᵐ�
   scalars {α β : Type} [Fintype α] [Fintype β] {a b : Deg H} {x : α → β → Subring.center Y.Ring} : (∀ i j, (x i j).1 ∈ Y.all.sec ↑(b - a)) →
     blockMatrixRank (fun i j => mx (R.act a b (x i j))) = blockMatrixRank fun i j => S.act a b (Y.all.of (b - a) (x i j))
 
-variable {R} {S : RamanujanBound.GrMod (Y.all.deg H) (Spaces 𝕋.base.Cᵐᵒᵖ)}
-
 end FormsAsCovers.Summit.Far.Tame

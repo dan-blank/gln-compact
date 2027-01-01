@@ -37,8 +37,6 @@ attribute [instance] MarkedGroupWithDouble.q1 MarkedGroupWithDouble.q2 MarkedGro
 section
 variable {p : ℕ} [Fact p.Prime] (M : MarkedGroupWithDouble p)
 def MarkedGroupWithDouble.RaisesMarksToPower (k : MulAut M.Q) (v : ℤ_[p]ˣ) (τ : Fin (M.n + 1) → M.Q) : Prop := Continuous k ∧ ∀ c, k (M.x c) = τ c * M.u c (.ofAdd v) * (τ c)⁻¹
-variable {E E' : Type} [Group E] [TopologicalSpace E] [Group E'] [TopologicalSpace E'] (j : M.Q →* E) (κ : E →* MulAut M.Q) (χ : E → ℤ_[p]ˣ) (j' : M.Y.Q →* E') (κ' : E' →* MulAut M.Y.Q) (m : E →* E')
-variable (r : E → padicAbsGaloisGroup p) {ι : Type} [Fintype ι] (ρ : E → Matrix ι ι ℚ_[p])
 end
 def DoubleExists : Prop := ∀ (p : ℕ) [Fact p.Prime] (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] g n (a b : Fin g → Q) (x : Fin (n + 1) → Q),
   p ≠ 2 → ProP p Q → MarkSys p a b x → ∃ (Y : ClosedProPSurfaceGroup p) (i i' : Q →* Y.Q) (r : _) (t : _) (o : _), Dbl p x (tp Y.a) (tp Y.b) i i' r t o ∧ (n = 0 → ∀ l l', SecondMomentDistributions.IsHom p ⊤ l → SecondMomentDistributions.IsHom p ⊤ l' → (∀ z, l (i' z) = 0) →

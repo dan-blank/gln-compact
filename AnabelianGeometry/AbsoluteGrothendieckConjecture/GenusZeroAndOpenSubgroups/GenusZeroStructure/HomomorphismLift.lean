@@ -23,10 +23,6 @@ theorem z0_cont {l : F → ℤ_[p]} (hl : IsHom p ⊤ l) : Continuous l := by
 theorem z0_conj {l : F → ℤ_[p]} (hl : IsHom p ⊤ l) (t y : F) : l (t * y * t⁻¹) = l y := by
   rw [hl.2 _ trivial _ trivial, hl.2 _ trivial _ trivial, isHom_map_inv₃ p hl trivial]; ring
 
-variable [IsTopologicalGroup F]
-
-variable [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F]
-
 end
 
 end

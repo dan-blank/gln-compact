@@ -196,8 +196,6 @@ def B (b : Module.Basis (Fin n) (𝓞 F) (𝓞 K)) : Module.Basis (Fin n) F K :=
 
 def coords (b : Module.Basis (Fin n) (𝓞 F) (𝓞 K)) (α : K) : Fin n → F := fun j => (B b).repr α j
 
-variable (b : Module.Basis (Fin n) (𝓞 F) (𝓞 K))
-
 end DedekindConjecture.goods
 end
 end
@@ -217,9 +215,6 @@ def Lam (x : SimpleTraceFormula.GF F n) : Set K := {α | ∀ v, ‖xv v (coords 
 
 def Cond (γ : GL (Fin n) F) (S : Finset (Pl F)) (x : SimpleTraceFormula.GF F n) : Prop := (∀ v ∈ S, SimpleTraceFormula.cp v x = 1) ∧
   ∀ w ∉ S, (SimpleTraceFormula.cp w x)⁻¹ * gv w γ * SimpleTraceFormula.cp w x ∈ IntegralGLSubgroup w (Fin n) ∧ ‖xv w (vec b) ᵥ* (SimpleTraceFormula.cp w x).val‖ ≤ 1
-
-variable {b}
-variable {θ : 𝓞 K} {γ : GL (Fin n) F} {S : Finset (Pl F)} {x : SimpleTraceFormula.GF F n}
 
 end DedekindConjecture.goods
 end

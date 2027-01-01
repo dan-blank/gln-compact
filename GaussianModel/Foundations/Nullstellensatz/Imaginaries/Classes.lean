@@ -27,10 +27,4 @@ theorem separablyClosed : SeparablyClosed C.Ω := fun E g ι _ X => by
   obtain ⟨Y, e⟩ := h _ (E.j.comp σ) (by convert g using 1; ext κ _ Y; simpa using (Function.Surjective.exists (p := (E.j · = Y)) (@s κ _)).symm) X
   exact ⟨_, e⟩
 
-variable {C} (fl : FlatType τ)
-include fl
-
-variable [Spectral] (sep : UltraproductSeparablyClosed) (h : IsCompactInvariant τ D)
-include sep h
-
 end GaussianFoundations.Nullstellensatz.Imaginaries

@@ -146,6 +146,4 @@ theorem class_eq_iff : (∃ m : ℤ, ∃ u ∈ unitsAt F ℓ, (D.idele t : Cl F)
 
 def integral : AddSubgroup (Plane ℓ) := (Ideles.integral F).toAddSubgroup.comap D.lift
 
-variable (t u m a)
-
 end Maass.Legs.AutomorphicFormDictionary

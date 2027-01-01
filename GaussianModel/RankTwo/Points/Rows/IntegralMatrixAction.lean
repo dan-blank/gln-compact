@@ -109,7 +109,5 @@ def ball (t : ℝ) : D.lin.Sub Unit := twistAt _ _ (t * ord (power W D.p 1) D.v)
 
 @[simp] theorem on_ball (S) : On S (D.ball t) := on_twistAt
 
-variable [Q.Linear]
-
 end Depth
 end RankTwoForms.Points.Rows

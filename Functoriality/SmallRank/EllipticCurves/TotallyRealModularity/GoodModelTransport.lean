@@ -712,7 +712,6 @@ variable {H : Type} [Group H] {j : G2 ℝ →* H} {φ : H → ℂ}
 def av (j : G2 ℝ →* H) (m : ℤ) (h : G2 ℝ) (φ : H → ℂ) (g : H) : ℂ :=
   ∫ θ in (0 : ℝ)..2 * Real.pi, exp (-(m * θ * I)) * φ (g * j (rot θ) * j h)
 theorem rot_two : rot (2 * Real.pi) = 1 := Units.ext (by rw [sanRot]; simp [one_fin_two])
-variable [TopologicalSpace H] [IsTopologicalGroup H] {ι : Type} {J : ι → G2 ℝ →* H} {V : Set (H → ℂ)}
 end
 section
 variable {H : Type} [Group H] {j : G2 ℝ →* H} {φ : H → ℂ}

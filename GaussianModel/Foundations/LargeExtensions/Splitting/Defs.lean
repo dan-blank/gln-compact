@@ -79,6 +79,4 @@ protected abbrev h0 : ℝ → ℝ := (t.hn D).h0 ⊥ ⊤
 protected abbrev step : ℝ → L.Sub ι := (t.hn D).step ⊥ ⊤
 end Tilt
 
-variable (L : Lin) [Sited L] [Degrees L]
-
 end GaussianFoundations.Splitting

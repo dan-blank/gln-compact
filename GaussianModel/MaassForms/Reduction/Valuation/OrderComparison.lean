@@ -21,12 +21,5 @@ theorem exists_continuous_between (F : L.Sheaf ι) (p : 0 ≤ a) (l : a < b) :
     integral_mono i ((integrable_const 1).indicator measurableSet_Ioi) fun e => ?_⟩ <;> simp only [Set.indicator] <;> split_ifs with h
   exacts [(o (Set.Ioi_subset_Ici_self h)).ge, (m e).1, (m e).2, (z (x := e) (by simpa using h)).le]
 
-variable (f : Mat ι Unit) (g : Mat κ Unit) {Y : L.Sub ι} {B : L.Sub κ} (y : Bdl Y) (hB : Bdl B) (i : Indep B Y)
-include y hB i
-
-omit y hB i
-
-variable {Z : Flow} {N : SubField L} (σ : Acts Z N) {v : L.Place} {z : Z}
-
 end
 end Maass.Reduction.Valuation

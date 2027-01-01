@@ -74,10 +74,6 @@ theorem moved (f : ∀ s ∈ M.sites ∪ M.spare, g s = s) : M.IsWild j X → M.
 theorem rational (c : T.Countable) (d : Disjoint (M.sites ∪ M.spare) T) (o : On (M.sites ∪ T) Y) (k : ∀ a ∈ off M.ring T, Keeps a Y) :
     M.IsWild j (j Y) := ⟨T, c, d, j.on o, fun a m => (k a m).map _⟩
 
-variable {j : SitedFieldEmbedding k L} {X Z : L.Sub Unit} {d : Op k} {C γ : ℝ} (m : d ∈ M.ring) (l : Lies (M.sites ∪ M.spare) d)
-  (pure : ∀ Y, M.Rational Y → irregularity d ⊥ Y ≤ C * (M.tilt j (j Y) + γ))
-include m l pure
-
 end IsWild
 end Kron
 end FormsAsCovers.Labels

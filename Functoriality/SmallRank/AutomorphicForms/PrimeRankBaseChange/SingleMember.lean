@@ -573,8 +573,6 @@ def sub : Pl K × ℕ → MvPolynomial {p : Pl K × Fin 2 // p.1 ∉ R ∧ Split
 def ex (a : Pl K × Fin 2 → Ol l) : Pl K × ℕ → Ol l := fun p =>
   MvPolynomial.eval (fun q : {p : Pl K × Fin 2 // p.1 ∉ R ∧ SplitE E₀ p.1} => a q.1) (sub (E₀ := E₀) R p)
 
-variable {R} {a : Pl K × Fin 2 → Ol l} {w : Pl K}
-
 end
 
 end HilbertGaloisRepresentation.A

@@ -86,6 +86,4 @@ theorem resDeg_spec {φ} (hφ : v.IsFrob φ) : Ideal.absNorm (pl k v).asIdeal = 
     rw [← Nat.mod_add_div j f, pow_add] at hw
     simpa [mul_assoc] using N.mul_mem ((key _).2 ⟨j / f, rfl⟩) (N.mul_mem (Subgroup.mem_sup_right hi) hw)
 
-variable {D D' : Datum B}
-
 end ArtinSoluble.Main.LayerFamilies

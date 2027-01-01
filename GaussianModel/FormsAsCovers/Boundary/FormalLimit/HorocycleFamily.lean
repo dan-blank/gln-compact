@@ -44,6 +44,4 @@ theorem IsCell.inf : IsCell c F X a → IsCell c F X b → IsCell c F X (a ⊓ b
 abbrev support (pos : 0 ≤ τ) (on : ∃ a, IsCell c F X a) : Support P n :=
   ⟨c, τ, pos, {a | IsCell c F X a}, on, fun _ h _ k => ⟨_, IsCell.inf rich h k, inf_le_left, inf_le_right⟩⟩
 
-variable (pos : 0 ≤ τ) (on : ∃ a, IsCell c F X a) (generic : ∀ {N}, N ≠ 0 → Cancels F X fun p => legs (c p) N)
-
 end FormsAsCovers.Boundary.Tower

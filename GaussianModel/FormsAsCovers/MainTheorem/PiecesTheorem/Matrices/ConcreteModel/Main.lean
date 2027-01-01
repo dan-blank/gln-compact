@@ -47,6 +47,4 @@ def placing {C : Ground} (inf : C.rows.Infinite) : Placing C (h.baseComparison�
 abbrev sites : Sites (h.baseComparison₂ U Λ dom) (M.tame z count apart) :=
   Host.sites (S := Λ.exchange) (E.host z count apart Λ (M.group F z) fun _ => id) (h.placing U Λ dom inf)
 
-variable {V : Y.Sheaf K} (tidy : V.IsTidy (𝟙 V.M)) (big : X.IsBig K) (flat : Flat fun _ => V.M)
-
 end FormsAsCovers.Summit.Prime.Yoneda.IsBase

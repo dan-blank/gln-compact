@@ -35,8 +35,4 @@ structure IsFreeOn (L : (space k J).Rep R) (n : ℤ) (g : V →ₗ[R] L) : Prop 
   coef (m : J →₀ ℕ) : ∃ c : L →+ V, ∀ v, c (xm k m • g v) = v ∧ ∀ l ≠ m, c (xm k l • g v) = 0
   desc {E : (space k J).Rep R} (f : V →ₗ[R] E.Part n) : ∃ u : L ⟶ E, ∀ v, u (g v) = (f v).1
 
-variable {V} {L : (space k J).Rep R} {g : V →ₗ[R] L} (h : IsFreeOn k J V L n g)
-include h
-omit [Module k V] [IsScalarTower k R V]
-
 end GaussianCohomology.Family.Smooth

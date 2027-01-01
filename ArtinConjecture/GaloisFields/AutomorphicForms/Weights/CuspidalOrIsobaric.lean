@@ -83,6 +83,4 @@ theorem loc_sat {E : CharactersWithLocalConditions.Fld} [NumberField E] [IsTotal
   rw [e3]
   exact smul_left_injective ℂ y0 (e1.symm.trans e2)
 
-variable {B : Base} (D : Datum B)
-
 end ArtinGaloisProofs.WeightConventionPairing

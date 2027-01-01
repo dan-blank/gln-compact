@@ -43,8 +43,5 @@ include h
 
 theorem exact {S : ShortComplex C} (s : S.ShortExact) (f : Floor δ 0 S.X₃) : (S.map K).ShortExact := .mk' (h.right s).1 (h.mono s f) (h.right s).2
 
-variable (t : Floor δ 0 T) (u : End E) (f : E ⟶ T)
-include t
-
 end IsRows
 end FormsAsCovers.GenericFibreTheory

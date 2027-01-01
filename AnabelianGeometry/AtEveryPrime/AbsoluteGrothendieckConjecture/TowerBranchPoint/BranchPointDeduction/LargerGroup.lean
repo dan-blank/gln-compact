@@ -18,7 +18,6 @@ theorem pointClassEigensectionValues_of_hypotheses_atEveryPrime (h : InAtEveryPr
   have := hw2 i
   rw [a3] at this
   simpa [L1.yBAtEveryPrime] using this
-variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X}
 
 end
 

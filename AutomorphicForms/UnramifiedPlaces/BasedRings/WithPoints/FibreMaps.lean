@@ -25,7 +25,5 @@ theorem Iso.mul {f g W V} (a : P.Iso α f W) (b : P.Iso α g V) : P.Iso α (f * 
 theorem Iso.bar {f W} (a : P.Iso α f W) : P.Iso α (ChamberAlternants.bar f) (W.map fun u => (P.dual u).choose) := fun i => by
   simp only [pushforward_bar, a i, map_multiset_sum, Multiset.map_map, Function.comp_def, p, (P.dual _).choose_spec i]
 theorem Iso.one : P.Iso α 1 {P.o} := fun i => by simp [p, P.one]
-variable {b s σ} (h : P.Bas b s σ)
-include h
 end Pre
 end UnramifiedPlaces.N.BasedRingsWithPoints.PointedBasedRing

@@ -46,7 +46,5 @@ private theorem mul_spec (x : V.Fixed X) (y : V.Fixed Y) :
 theorem Fixed.mul (x : V.Fixed X) (y : V.Fixed Y) : V.Fixed (X * Y) := (mul_spec x y).1
 theorem degree_mul (x : V.Fixed X) (y : V.Fixed Y) (i) : (V.var i).degree (X * Y) = (V.var i).degree X + (V.var i).degree Y := (mul_spec x y).2 i
 
-variable [Fintype α] {p : α → ℝ} {Z : α → Sys Ω}
-
 end Product
 end Maass

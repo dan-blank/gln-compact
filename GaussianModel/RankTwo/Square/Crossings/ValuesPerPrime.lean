@@ -24,7 +24,5 @@ theorem dist_val_pack {Φ : L.Sub (ι ⊕ Unit)} {X Y : L.Sub ι} (p : IsPacking
   (congrArg₂ dist (x.map_pack n p trivial i) (x.map_pack n p trivial j)).trans ((x.isPacking n p).dist_pack (indep_val v i) (indep_val v j))
 
 namespace OnOrbit
-variable [HasCopies L] 
-
 
 end RankTwoForms.Square.OnOrbit

@@ -24,8 +24,4 @@ open Module (finrank End)
 instance finite_pi {R α : Type} [CommRing R] [Finite α] {T : α → Type} [∀ k, CommRing (T k)] [∀ k, Algebra R (T k)] [∀ k, Module.Finite R (T k)] :
     @Module.Finite R (∀ k, T k) _ (Pi.commRing (f := T)).toCommSemiring.toSemiring.toAddCommMonoid (Pi.algebra α T).toModule := Module.Finite.pi
 
-variable {n e Q Q' : ℕ} {p : RayPrime}
-
-variable {K : Lin} [Tensor K] [ValuedField K] {S S' : Set Site} {M : ℕ} 
-
 end RankTwoForms.Points.Grid

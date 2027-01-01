@@ -12,6 +12,4 @@ variable (N : Cover Θ Z)
 theorem HasSections.mono {X : L.Sub ι} {δ : ℝ} (k : rk K < 1) (l : ε ≤ δ) : HasSections K ε X → HasSections K δ X :=
   fun ⟨S, c, p, q⟩ => ⟨S, c, by linarith, by nlinarith⟩
 
-variable [HasCopies L]
-
 end Maass.Legs.Square

@@ -168,7 +168,6 @@ noncomputable section
 namespace UnitaryTraceComparison.G1
 variable {n : ℕ} (b : Bump n) (N : ℕ)
 abbrev G (n : ℕ) := GL (Fin n) ℂ
-variable {I : Type} [Fintype I] [DecidableEq I]
 end UnitaryTraceComparison.G1
 end
 end
@@ -261,12 +260,7 @@ theorem A_eq {G : Type} [Group G] (s : Seq G) (U : Subgroup G) (m : ℕ) (f : G 
   funext y
   simp only [Seq.A, Pi.sub_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
   rfl
-variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
-  {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
-  {C : AdConj E} {S : Finset (Pl E)} {Z : Setup n B C S} {A : Arch n (E := E) B} {L : Lev E} {hf : Half E}
 
-variable (sf : Soft Z A)
-include sf
 end Spec
 end UnitaryTraceComparison
 end

@@ -58,8 +58,6 @@ lemma dec {H : Subgroup G} {f : G → kl l} (hf : ∀ g ∈ H, ∀ h ∈ H, f (g
   · have e : zk l (eb l g) * f h = eb l g • f h := rfl
     show φ i (f (g * h)) = φ i (f g) + eb l g * φ i (f h)
     rw [hf g hg h hh, e, map_add, map_smul, smul_eq_mul]
-variable {P : Ideal Zb} {ψ : G → (Ol l)ˣ}
-variable {f : G → kl l}
 end TotallyRealModularity.H.w
 end
 end

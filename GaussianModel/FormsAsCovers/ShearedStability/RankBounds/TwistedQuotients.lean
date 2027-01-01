@@ -39,6 +39,4 @@ theorem Steps.map (h : Steps σ β Q F T) {σ' : Stability D'} (Φ : D ⥤ D') [
   | nil z => exact .nil (Φ.map_isZero z)
   | cons _ u v b e k => exact k.cons (u.map Φ) (v.map Φ) (t.between b).mono (Φ.mapIso e ≪≫ Φ.mapBiprod ..)
 
-variable [IsTriangulated D]
-
 end FormsAsCovers.Shear

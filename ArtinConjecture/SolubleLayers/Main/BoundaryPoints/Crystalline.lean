@@ -31,6 +31,4 @@ theorem crys_basis (h : IsCrys H ρ) (f : V →ₗ[Qp p] U) (hf : Function.Injec
 
 end
 
-variable {E A : Type} [Field E] [CommRing A] [Algebra E A] [Module.Finite E A] [IsLocalRing A]
-
 end ArtinSoluble.Main.CrystallineBoundaryPoints

@@ -19,6 +19,4 @@ theorem mem_farAt_iff {s : Set G} : s ∈ farAt G x ↔ ∃ K : Set G, IsCompact
     obtain ⟨k, m, e⟩ := h g z
     exact ⟨k, m, x, rfl, e.symm⟩
 
-variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {C : Curve Ω G P} {v : C.Var} {ℬ ℬ' : Set (Ω.Sub Unit)}
-
 end Maass.Descent

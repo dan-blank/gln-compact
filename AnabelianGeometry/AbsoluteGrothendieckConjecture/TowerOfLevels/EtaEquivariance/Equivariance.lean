@@ -55,8 +55,5 @@ theorem hy_eq_sum_of_linear_relation (hy : EtaExistsUnique p) {g h h' : ℕ} (G 
   rw [(((hy g h' G).2.1 _ h1).2.1 P' ⟨T, h3, fun σ hσ => funext (h4 σ hσ)⟩).2, h2]
   simp
 
-variable {T : Pre0 A} 
-  
-
 end
 end AbsoluteGrothendieck.LevelTower.Xx

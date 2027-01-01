@@ -22,6 +22,5 @@ attribute [instance] Frame0.grp Frame0.top
 theorem auxiliary_parameter_step_holds : Mns := dirichletMeanRulesImplication_holds s_chr
 theorem degs : Degs := s_deg auxiliary_parameter_step_holds
 theorem was : Was := cuspidalSumRulesImplication_holds auxiliary_parameter_step_holds s_chr
-variable [RamH]
 
 end GeneralLinearForms.UnderRamanujan

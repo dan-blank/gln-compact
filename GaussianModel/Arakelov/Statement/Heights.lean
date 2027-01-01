@@ -16,12 +16,6 @@ abbrev forms (A : Type) [CommRing A] (a : ι → ℤ) := weightedHomogeneousSubm
 def zeros (k : Type) [Field k] [Algebra A k] (S : Set (MvPolynomial σ A)) : Set (σ → k) :=
   {v | (∀ i, ∃ s, b s = i ∧ v s ≠ 0) ∧ ∀ f ∈ S, aeval v f = 0}
 
-variable [Algebra A k]
-
-variable (A)
-
-variable [Fintype ι]
-
 end
 
 structure Model (X : Factor) where

@@ -32,10 +32,6 @@ def dilation (t : ℝ) : GL (Fin n) 𝔸 := Chain.join (stretch n t) 1
 variable (n) in
 abbrev ratField [NeZero n] : HasField n := ⟨ℚ, n, NeZero.pos n, by simp⟩
 
-variable [Limit.Places n Q]
-
 end
-
-variable {I P : Type} {n : I → ℕ}
 
 end GaussianTensorProducts

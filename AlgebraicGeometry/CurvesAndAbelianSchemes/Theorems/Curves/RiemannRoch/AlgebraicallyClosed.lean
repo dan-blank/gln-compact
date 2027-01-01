@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.AlgebraicCurves.ResidueTheorem
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Curves.RiemannRoch.OfResidueTheorem
-section
 
 theorem AlgebraicCurve.residueTheoremK_of_isAlgClosed
     {K F : Type*} [Field K] [IsAlgClosed K] [DecidableEq (RatFunc K)]
@@ -18,7 +17,6 @@ theorem AlgebraicCurve.residueTheoremK_of_isAlgClosed
     [AlgebraicCurve.HasPrincipalDivisors K F] [Algebra.IsSeparable (RatFunc K) F]
     [Nontrivial Ω[(RatFunc K)⁄K]] [∀ v : AlgebraicCurve.Place K (RatFunc K), v.DCoordGenerates] :
     AlgebraicCurve.ResidueTheoremK K F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_residueTheoremK_of_isAlgClosed.solution
-end
 namespace FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_isAlgClosed
 
 
@@ -43,7 +41,6 @@ theorem solution
     (hRTK := AlgebraicCurve.residueTheoremK_of_isAlgClosed)
 end S_AlgebraicCurve_functionFieldRiemannRoch_of_isAlgClosed
 end FermatProofs
-section
 
 theorem AlgebraicCurve.functionFieldRiemannRoch_of_isAlgClosed
     {K F : Type*} [Field K] [IsAlgClosed K] [DecidableEq (RatFunc K)]
@@ -62,7 +59,6 @@ theorem AlgebraicCurve.functionFieldRiemannRoch_of_isAlgClosed
     [Nontrivial Ω[(RatFunc K)⁄K]] [∀ v : AlgebraicCurve.Place K (RatFunc K), v.DCoordGenerates]
     [FiniteDimensional (RatFunc K) F] [AlgebraicCurve.HasSeparableResidue K F] :
     AlgebraicCurve.FunctionFieldRiemannRoch K F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_isAlgClosed.solution
-end
 namespace FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_isAlgClosed_of_isCurveOver
 
 
@@ -89,7 +85,6 @@ theorem solution
   exact functionFieldRiemannRoch_of_isAlgClosed (K := K) (F := F) hω D
 end S_AlgebraicCurve_functionFieldRiemannRoch_of_isAlgClosed_of_isCurveOver
 end FermatProofs
-section
 
 theorem AlgebraicCurve.functionFieldRiemannRoch_of_isAlgClosed_of_isCurveOver
     {K F : Type*} [Field K] [IsAlgClosed K] [DecidableEq (RatFunc K)]
@@ -106,4 +101,3 @@ theorem AlgebraicCurve.functionFieldRiemannRoch_of_isAlgClosed_of_isCurveOver
     [Nontrivial Ω[(RatFunc K)⁄K]] [∀ v : AlgebraicCurve.Place K (RatFunc K), v.DCoordGenerates]
     [FiniteDimensional (RatFunc K) F] :
     AlgebraicCurve.FunctionFieldRiemannRoch K F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_isAlgClosed_of_isCurveOver.solution
-end

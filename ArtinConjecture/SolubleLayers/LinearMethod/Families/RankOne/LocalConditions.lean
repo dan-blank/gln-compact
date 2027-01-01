@@ -69,7 +69,5 @@ variable {B 𝒞} (Y : RankOneConditions B K 𝒞)
 def cond (t : Bool) (i : Fin (K.toSubgroup.index / 2)) : 𝔾 p →₀ (B.edge π).𝔸 𝒞.WW :=
   ((Y.H (Y.e (!t) i).1 G π).c (Y.e (!t) i).2.1).mapDomain fun s => B.dec (Y.e (!t) i).1.emb s.1
 
-variable {π}
-
 end RankOneConditions
 end ArtinSoluble.L.Fam

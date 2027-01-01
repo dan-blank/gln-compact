@@ -189,8 +189,6 @@ lemma gl_smul (c : Kˣ) (M : GL (Fin n) K) : ∃ M' : GL (Fin n) K, M'.val = (c 
   ⟨⟨(c : K) • M.val, ((c⁻¹ : Kˣ) : K) • (M⁻¹).val, by simp [Matrix.smul_mul, Matrix.mul_smul, smul_smul],
     by simp [Matrix.smul_mul, Matrix.mul_smul, smul_smul]⟩, rfl⟩
 
-variable (p : ℕ) [Fact p.Prime] [CharP K p]
-
 end lin
 
 end DworkFamily.R.D

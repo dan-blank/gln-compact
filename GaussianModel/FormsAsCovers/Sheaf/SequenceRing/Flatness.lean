@@ -46,6 +46,4 @@ theorem Under.mono (h : Under X D Z 𝒵) (l : D ≤ W) : Under X W Z 𝒵 := �
 theorem Under.map (h : Under X D Z 𝒵) {s} (m : s ∈ X.𝒜 W) : Under X (W + D) (Z.map (X.act s)) (𝒵.map (act _ _ s)) :=
   ⟨h.1.map s, (Submodule.map_mono h.2).trans (map_act_le X m D), Submodule.map_le_iff_le_comap.2 fun _ k => X.mul_mem m (h.3 k)⟩
 
-variable {s s' : Set (ι → X.Lim)}
-
 end FormsAsCovers.Sheaf.Ring

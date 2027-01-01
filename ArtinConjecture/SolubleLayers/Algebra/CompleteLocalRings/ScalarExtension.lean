@@ -19,6 +19,4 @@ theorem exists_tensor_lift [Algebra O T] [Algebra O W] (f : T →+* U) (g : W �
   obtain ⟨g', hg⟩ : ∃ g' : W →ₐ[O] U, ∀ x, g' x = g x := ⟨⟨g, fun _ => rfl⟩, fun _ => rfl⟩
   exact ⟨(Algebra.TensorProduct.productMap f' g').toRingHom, by simp [hf, hg]⟩
 
-variable [IsLocalRing T] [IsLocalRing U]
-
 end ArtinSoluble.CA

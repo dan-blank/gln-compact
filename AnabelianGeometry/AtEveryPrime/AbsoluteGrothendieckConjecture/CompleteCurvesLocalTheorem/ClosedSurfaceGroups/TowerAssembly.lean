@@ -12,6 +12,5 @@ open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 AbsoluteGrothendieck
 variable (p : ℕ) [Fact p.Prime]
 
 theorem surfaceWeightOneVector_holds_atEveryPrime : SurfaceWeightOneVectorAtEveryPrime p := Hi.hc_main_atEveryPrime
-variable {p}
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q

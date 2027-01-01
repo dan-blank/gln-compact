@@ -53,10 +53,6 @@ instance : HasReadings S.L := Motives.ChargedBitReadingsExist.limit S.Λ.toEquiv
 
 end Origin.Stretch
 
-variable [Datum]
-
-
-
 
 
 

@@ -45,6 +45,4 @@ variable [Fintype V] (deg : V → P → ℝ)
 
 abbrev Rows := (degrees B).Frame fun v w => secs X (deg w - deg v)
 
-variable {B deg} (F : Rows B deg)
-
 end FormsAsCovers.Summit.Far

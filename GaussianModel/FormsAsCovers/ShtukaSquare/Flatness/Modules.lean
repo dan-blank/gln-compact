@@ -83,6 +83,4 @@ def Generated (T t : ℝ) : Prop := M.G (M.deg t) (M.row T (sec R T) t) = 0
 
 end Mod
 
-variable {𝔾 : Type} [Group 𝔾] [MulSemiringAction 𝔾 R] {Y : Geometry R} {𝓜 𝔤 : AddSubgroup R} {T C r : ℝ}
-
 end FormsAsCovers.Blur

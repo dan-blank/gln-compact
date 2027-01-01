@@ -41,8 +41,6 @@ theorem univ_eq (W : Type) [CommRing W] [Algebra ℤ_[p] W] {ω : K.toSubgroup �
     CharacterCase.univ W S ω = .ofChar ((Units.map (Int.castRingHom _).toMonoidHom).comp e * C.universalChar W K.toSubgroup S) :=
   MonoidHom.ext fun g => Matrix.ext fun _ _ => by simp [CharacterCase.univ, h]
 
-variable [Algebra ℤ_[p] 𝒞.WW] [C.Mix.Coef p 𝒞.WW]
-
 end FamilyRankOne
 
 end ArtinSoluble.L.Fam

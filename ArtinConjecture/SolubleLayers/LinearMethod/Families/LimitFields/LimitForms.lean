@@ -79,8 +79,4 @@ def Generic (f : ℕ) : Prop := ∀ v, Place.ofSeq p v ∈ pPlaces p → ∃ (d 
   (Pairwise fun i j => ∀ k : ℤ, (α i : ℂ_[p]) ^ f ≠ (α j : ℂ_[p]) ^ f * (p : ℂ_[p]) ^ k) ∧
   (d = W.N ∨ d + 1 = W.N ∧ ∃ g : L.toSubgroup, g.1 ∈ (Place.ofSeq p v).I ∧ cen B L π g ^ f ≠ 1)
 
-variable {A A₁ : Type} [CommRing A] [IsLocalRing A] [CommRing A₁] [IsLocalRing A₁] {L₁ : LimitField p}
-
-variable {B W π}
-
 end ArtinSoluble.L.Fam

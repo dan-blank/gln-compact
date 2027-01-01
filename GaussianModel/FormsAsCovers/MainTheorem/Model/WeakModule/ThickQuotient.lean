@@ -96,9 +96,6 @@ structure IsSub : Prop where
   saturated (a : Deg H) : Saturated (Z a)
   invariant (a : Deg H) : Invariant (Z a)
 
-variable (k : A.IsSub Z) (cv : ∀ {a}, G a → IsConvex a.1) (big : X.IsBig Q) (p : 0 < t)
-include k cv big p
-
 end Action
 
 end FormsAsCovers.Summit.Weak

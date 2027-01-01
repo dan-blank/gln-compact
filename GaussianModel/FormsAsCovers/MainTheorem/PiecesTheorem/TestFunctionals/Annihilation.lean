@@ -14,6 +14,4 @@ def unity (a b : G) := V.act a b (K.form (b - a)).x
 
 def Opens (g : G) : Prop := ∀ a ∈ K.nef, Function.Bijective (unity K V a (a + g))
 
-variable {K V} {a b c g g' : G}
-
 end FormsAsCovers.Summit.Generic

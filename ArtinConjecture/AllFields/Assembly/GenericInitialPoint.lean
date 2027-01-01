@@ -53,12 +53,4 @@ theorem on_of_fills (h1 : Th.ComplexesTheorems) (hS : S.Large) (h : Th.Fills S n
     simp only [← Matrix.reverse_charpoly, Polynomial.coeff_reverse, Matrix.charpoly_natDegree_eq_dim]
     rw [Matrix.charpoly_map, Polynomial.coeff_map]
 
-variable [IsCNL R] {φ : Y n b S →+* A} {ι : O →+* A} {f : A →+* R} (hz : (Point.mk (((residue R).comp f).comp φ)).IsSeed)
-include hz
-
-variable (ok : Ok n b S)
-include ok
-variable [IsLocalHom φ] (hx : ((upt n b S).map φ).ToTorus b S ι f x) (ho : (((upt n b S).map φ).map f).InOrder S x.chr (maximalIdeal R))
-include hx ho
-
 end ArtinAllFields.Top.Gen

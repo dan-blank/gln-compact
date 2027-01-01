@@ -49,7 +49,6 @@ structure LocalFactorType where
   E_log : ∀ x, P.padicLogarithm (E x) = ∑ i, l.G.q (I i) x / l.G.per z v (I i)
   dense : Dense {α | ∃ Ψ, C.Rec.IsSchwartz Ψ ∧ α = l.G.D.frac (fun i => l.G.q (I i)) (fun a : l.K => a • v) Ψ 1 1}
 
-variable {l z} (t : l.LocalFactorType z)
 end Leg
 
 end ArtinSoluble.Z.K.ResidueDiscCover.StandardCover

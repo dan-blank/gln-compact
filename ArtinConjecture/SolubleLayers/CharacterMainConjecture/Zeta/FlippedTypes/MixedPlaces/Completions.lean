@@ -41,13 +41,4 @@ structure EmbeddingPlaces₂ extends Places B.ι (fun i => (C i).j) (fun i => (C
   memP : ∀ v, Zeta.pl F v ∈ Zeta.pl F '' B.P star ↔ v ∈ B.P star
   memM : ∀ v, Zeta.pl F v ∈ Zeta.pl F '' t.mixed ↔ v ∈ t.mixed
 
-variable {X : CMTypeData k p} {D : P.Boundary p ℂ_[p]} {f : ℕ} {T : FlipDat X D f} (d : Dat t star T)
-
-variable [Algebra k F] [IsScalarTower k F Qb]
-
-variable (cs : K.FlipCst k p ℂ_[p] f)
-include d cs
-
-variable {C} (S : EmbeddingPlaces₂ t star C)
-
 end ArtinSoluble.C.Zeta.Flip.MixedPlaces

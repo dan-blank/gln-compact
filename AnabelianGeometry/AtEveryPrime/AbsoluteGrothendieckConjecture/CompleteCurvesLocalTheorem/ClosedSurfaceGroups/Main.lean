@@ -28,7 +28,5 @@ variable (p : ℕ) [Fact p.Prime]
 theorem surface_smallSubgroupCleanQuotientRankThree_atEveryPrime : LevelTower.SmallSubgroupCleanQuotientRankGeThreeAtEveryPrime p := UniversalNorms.smallSubgroupCleanQuotientRankThree_holds₂_atEveryPrime p
 
 theorem surface_rankFormula_atEveryPrime : TowerFormsPoints.RankFormulaAtEveryPrime p := UniversalNorms.rankFormula_holds₄_atEveryPrime p
-variable {p} (h : ClassHypotheses₂AtEveryPrime p)
-include h
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q

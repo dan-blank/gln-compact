@@ -22,7 +22,6 @@ theorem transpose_EE : (SymmetricElementaryMatrix α β : Matrix _ _ A)ᵀ = Sym
 def bE (t : A) : Sym n A := ⟨t • SymmetricElementaryMatrix α β, by
   change (t • SymmetricElementaryMatrix α β)ᵀ = _; rw [transpose_smul, transpose_EE]⟩
 end mat
-variable (α β : Fin n)
 end SymplecticTransfer.PolynomialSectionFamilies.K
 end
 end
@@ -60,8 +59,6 @@ theorem cancel_line {D I R : ℂ → ℂ} (hD : Differentiable ℂ D) (h0 : ∃ 
   · refine tendsto_nhds_unique_of_eventuallyEq (l := 𝓝[≠] 0) (hI.tendsto.mono_left nhdsWithin_le_nhds)
       (hR.tendsto.mono_left nhdsWithin_le_nhds) ?_
     filter_upwards [h, e.filter_mono nhdsWithin_le_nhds] with s a b using mul_left_cancel₀ a b
-variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {ψ : AddChar (Fv F v) Circle}
-  {M : Mp n v ψ} {𝔣 : Fam n v} {l l' l'' : 𝔣.Ch}
 end SymplecticTransfer.PolynomialSectionFamilies
 end
 end

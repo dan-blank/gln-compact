@@ -25,8 +25,6 @@ structure CommutativeCoefficients (R : ℕ → Type) [∀ j, CommRing (R j)] whe
   [ring : ∀ j, CommRing (𝔞 j)]
   r : ∀ j, 𝔞 j →+* Matrix (ν.ι j) (ν.ι j) (R j)
 attribute [instance] CommutativeCoefficients.ring
-variable {c}
-variable (c)
 end Cx
 
 end JetModuleSystems.S

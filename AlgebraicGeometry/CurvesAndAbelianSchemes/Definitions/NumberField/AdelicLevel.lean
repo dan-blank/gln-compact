@@ -36,10 +36,6 @@ end Coe
 theorem zero_mem_idealBall (N : Ideal R) : (0 : FiniteAdeleRing R K) ∈ idealBall R K N :=
   fun v => by rw [coe_zero_apply, map_zero]; exact zero_le
 
-variable (R K)
-
-variable [Module.Free ℤ R] [Module.Finite ℤ R]
-
 end FiniteAdelic
 
 section FiniteLevel
@@ -139,12 +135,6 @@ protected theorem mul (hm : IsLevelOneMatrix R K N m) (hm' : IsLevelOneMatrix R 
       (add_mem_idealBall (mul_mem_idealBall_right hm.lowerRight (hm'.integral 1 1)) hm'.lowerRight)
 
 end IsLevelOneMatrix
-
-variable (R K) (N)
-
-variable {R K N}
-
-variable (R K N)
 
 end FiniteLevel
 

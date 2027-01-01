@@ -49,6 +49,4 @@ theorem mono (l : Γ' ≤ Γ) : Represents Γ' Θ := ⟨fun a => h.iso (l a), fu
 
 end Represents
 
-variable [Sited K] {Θ : Aut R → K.Sub (Unit ⊕ Unit)} {X : Site → L.Sub Unit}
-
 end GaussianFoundations.Nullstellensatz.Gates

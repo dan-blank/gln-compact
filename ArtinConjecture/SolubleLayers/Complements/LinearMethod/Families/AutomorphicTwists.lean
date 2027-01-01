@@ -34,10 +34,4 @@ theorem twist_H {v : QPlace} (hv : v.char ≠ p) (u : ∀ i ∈ π.G, i ∈ v.I 
   simp [Form.H, (c χ _ φ z (Aut.isTwist h) u hφ hz).1, Polynomial.map_comp, hz]
 end
 
-variable (hπ : IsBasic B W π)
-include hπ
-
-variable (h : HasWt B π.G χ k) (hk : Crit B W t k) (hS : IsLev p π.G S)
-include h hk hS
-
 end ArtinSoluble.L.Fam

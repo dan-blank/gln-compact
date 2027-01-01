@@ -41,9 +41,4 @@ def Fixed (f : V →ₗ[R] W) : Prop := ∀ (a : Far R S) v, f (spect V a.1 v) =
 variable (R V S) in
 def Acts : Prop := ∀ (a b : Far R S) v, spect V b.1 (spect V a.1 v) = spect V (a.1 * b.1) v
 
-variable [IsHard (lin R)] [Saturated R]
-
-variable [Module.Finite R U] [Module.Projective R U] [Module.Finite R V] [Module.Projective R V] [Module.Finite R N] [Module.Projective R N]
-  [Module.Finite R N'] [Module.Projective R N'] [Fintype J] (a : J → U →ₗ[R] V) (b : J → N →ₗ[R] N') (c : U →ₗ[R] N')
-
 end GaussianCohomology.Family.Smooth

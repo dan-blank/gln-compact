@@ -94,8 +94,6 @@ theorem whittakerFunctional_unipotent_translate (hn : 1 ≤ n) {x} (hx : x ∈ C
   rw [mul_one, ← whittakerFunctional_translate_cuspEmbedding hσ, ← whittakerFunctional_translate_cuspEmbedding hσ, map_one] at this
   exact this
 end GlobalFlathSymplectic
-open GlobalFlathSymplectic
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
 end LocalHarmonicAnalysis
 end
 end

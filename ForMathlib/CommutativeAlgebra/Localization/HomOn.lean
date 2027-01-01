@@ -61,10 +61,6 @@ def toAlgHom {B : Subalgebra R K} (le : (B : Set K) ⊆ A) : B →ₐ[R] F where
 @[simp] theorem toAlgHom_apply {B : Subalgebra R K} (le : (B : Set K) ⊆ A) (f : B) :
     h.toAlgHom le f = z f := rfl
 
-include h
-
-open MvPolynomial
-
 end Ring
 
 end IsAlgHomOn

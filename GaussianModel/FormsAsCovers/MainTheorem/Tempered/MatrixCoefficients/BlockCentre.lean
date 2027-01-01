@@ -21,6 +21,4 @@ def Quadratic (z y : R) : Prop := ∃ α β : ℂ, ∀ w, z * (z * (y * w)) + y 
 
 end
 
-variable {A : Type*} [CommRing A] [Algebra ℂ A] {ρ : A →ₐ[ℂ] Module.End ℂ (Weights (k + 2))} {t d : Bool → A} {z : A}
-
 end FormsAsCovers.Summit.Tempered.Coef

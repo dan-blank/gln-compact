@@ -85,8 +85,6 @@ end descent
 section CoefficientModules
 variable {B : Base} (D : Datum B)
 def pPart (u : FiniteAdelicGL₁₁ D) : PadicGeneralLinearProduct D := fun w => atW D w.1 u
-variable {D}
-variable (D)
 end CoefficientModules
 end ArtinGalois.Fam
 

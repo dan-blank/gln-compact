@@ -29,6 +29,5 @@ variable (w) in
 def Iwahori (v : V) : Prop := ∀ t : ∀ j, Fin N → (Fv K (w j))ˣ, (∀ j i, t j i ∈ Loc.units (Fv K (w j))) →
   ∀ g, X.ι v (g * (fac N w).loc fun j => Loc.diag (t j)) = X.ι v g
 
-include H
 end SchwartzModule₂
 end ArtinAllFields.Top.StageAnnihilator

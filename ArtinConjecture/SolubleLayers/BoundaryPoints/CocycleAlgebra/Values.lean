@@ -57,8 +57,6 @@ theorem map (f : R →+* R') : Φ.Scalar (ρ.map f) (f ζ) (f ζ') where
   unit := by simpa using s.unit.map f
   span := span_map_eq_top s.span f
 
-variable {a : G → ν → R}
-
 end Scalar
 end Frame
 end ArtinSoluble.D

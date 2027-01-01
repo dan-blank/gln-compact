@@ -49,18 +49,7 @@ variable [Ranked L] [Ranked L'] (u : Label L T) {X Y : L.Sub Unit}
 theorem cut_apply (V X) : cut u V X = (X ⊔ u Vᶜ) ⊓ u V := rfl
 @[simp] theorem cut_top (V) : cut u V ⊤ = u V := by simp [cut_apply]
 @[simp] theorem cut_univ : cut u univ = 1 := Op.ext (funext fun X => by simp [cut_apply])
-variable (h : MeasurableSet V) (h' : MeasurableSet V')
-include h
-
-include h'
 
 end
-
-variable [Tensor L] {u : Label L T} {X Y : L.Sub Unit} {y z w : RankOneConstantFlag L}
-
-variable (h : MeasurableSet V) (h' : MeasurableSet V') (o : u.In (On S))
-include h o
-
-include h'
 
 end GaussianFoundations.Existence.Flags

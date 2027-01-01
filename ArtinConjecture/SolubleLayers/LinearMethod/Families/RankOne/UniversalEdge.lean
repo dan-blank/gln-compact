@@ -47,6 +47,4 @@ theorem HalfMap.exists_equiv : ∃ e : (B.fld K g).fixingSubgroup ≃ₜ* ↥((B
   have c : Continuous e.toEquiv := ((B.dec _).continuous.comp continuous_subtype_val).subtype_mk _
   exact ⟨⟨e, c, c.continuous_symm_of_equiv_compact_to_t2⟩, fun _ => rfl⟩
 
-variable {κ : Type} [CommRing κ] {π : (B.fld K g).fixingSubgroup →ₜ* G} (H : Halves D E π j) (f : E.𝔸 A →+* κ) (ρ : MatRep K.toSubgroup Unit κ)
-
 end ArtinSoluble.L.CharacterCase

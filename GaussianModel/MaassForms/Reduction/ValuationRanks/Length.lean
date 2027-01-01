@@ -75,8 +75,6 @@ def bounded : Subgroup (Aut L) where
   mul_mem' := fun ⟨_, _, h⟩ ⟨_, _, h'⟩ => ⟨_, _, h.mul h'⟩
   inv_mem' := fun ⟨_, _, h⟩ => ⟨_, _, h.inv⟩
 
-variable [HasCopies L]
-
 end Powers
 end
 end Maass.Reduction.ValuationRanks.Valuations

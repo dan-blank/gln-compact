@@ -51,8 +51,6 @@ structure Good (θ : Weight) (κ γ m : ℝ) : Prop where
   size : len (V.Z R) - len (V.A R) ≤ m
   mean : V.val θ 0 ≤ V.val θ R + γ * m
 
-variable {V V' R} {θ : Weight} {κ γ m C : ℝ} {S : ∀ n, L n → L' n}
-
 end Ladder
 
 end FormsAsCovers.Summit.Products

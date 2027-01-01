@@ -18,6 +18,4 @@ theorem mem_closure_on [Invariant K] [Complete K] {S} {Y : K.Sub ι} (o : On S Y
 
 end
 
-variable (L) [Invariant L] [PreModel₂ L]
-
 end GaussianFoundations.Splitting

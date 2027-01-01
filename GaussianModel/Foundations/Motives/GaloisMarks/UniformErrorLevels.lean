@@ -34,10 +34,6 @@ theorem pos : 0 < e := inv_pos.1 c.data.pos
 theorem le : A.BoundsData w := c.width ▸ c.data.pow 7
 theorem inv : (w : ℝ)⁻¹ = e ^ 7 := by simp [c.width]
 
-variable [Averages L] [Fintype G]
-
-variable [Stepanov L]
-
 end Scale
 
 variable (L) in
@@ -64,9 +60,5 @@ variable [Locals L]
   | (.upper, k) => redAt _ _ (A.Y (ξ + log ω.1) (g * A.F ω) (B.τ k))
   | (.test, k) => redAt _ _ (B.z k)
   | (.twist, k) => twistAt _ _ (D.thick (B.r k * h) (ξ - A.t) ω)
-
-variable [Fintype G]
-
-variable {A} [Averages L] [Stepanov L]
 
 end GaussianFoundations.Motives.Marks.Setup

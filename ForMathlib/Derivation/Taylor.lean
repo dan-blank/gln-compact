@@ -29,8 +29,6 @@ theorem IsCommuting.iterateWord_eq_of_perm {δ : ι → Derivation R A A} (h : I
   (perm.map _).prod_eq' <|
     List.pairwise_map.2 (L.pairwise_of_forall fun l l' ↦ LinearMap.ext (h l l'))
 
-variable {δ : ι → Derivation R A A} {S : Set A}
-
 end Word
 
 variable {K R ι : Type*} [CommRing K] [CommRing R] [Algebra K R]

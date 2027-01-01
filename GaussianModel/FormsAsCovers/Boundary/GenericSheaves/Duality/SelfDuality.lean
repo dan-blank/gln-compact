@@ -20,6 +20,4 @@ def Dual : Prop := ∀ p : S, (c p).IsFixed ∧ c' p = (c p).fieldMirror
 
 theorem Dual.symm (h : Dual S c c') : Dual S c' c := fun p => by rw [(h p).2]; exact ⟨(h p).1.isFixed_fieldMirror, (Chain.fmirror_fmirror _).symm⟩
 
-variable {f f' : Lattices n N → ℝ}
-
 end FormsAsCovers.Boundary.Long.Mirror

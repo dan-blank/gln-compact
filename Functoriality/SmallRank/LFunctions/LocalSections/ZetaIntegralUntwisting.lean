@@ -55,6 +55,4 @@ theorem mul_ne {f g : ℂ → ℂ} (hf : Differentiable ℂ f) (hg : Differentia
     (hg.differentiableOn.analyticOnNhd isOpen_univ) (fun x _ => congrFun h x) isPreconnected_univ with a | a
   · exact hs (a s trivial)
   · exact ht (a t trivial)
-variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {ψ : AddChar (Fv F v) Circle}
-variable {M : Mp n v ψ}
 end SymplecticTransfer.LF

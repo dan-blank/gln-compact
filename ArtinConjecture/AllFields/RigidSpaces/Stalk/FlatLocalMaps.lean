@@ -43,8 +43,4 @@ theorem Cover.isCohenMacaulay_iff_of_cover (h : Cover g) : IsCM S ↔ IsCM B := 
 
 end
 
-variable (p : ℕ) [CharP K p] [IsLocalRing S] [Algebra S K] (su : Function.Surjective (algebraMap S K)) {ι : Type} {y : ι → S}
-  (hy : ∀ i, algebraMap S K (y i) = 0)
-include su hy
-
 end ArtinAllFields.Stalk

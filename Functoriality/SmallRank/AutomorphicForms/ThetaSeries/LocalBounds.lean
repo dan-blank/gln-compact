@@ -27,7 +27,6 @@ def ScaledRealEmbedding (D : ℕ) (r : Fin n → F) : InfinitePlace F × Fin n �
 def uD (k D : ℕ) : (Fin n → F) → ℝ := (IntD D).indicator fun r => ((1 + ‖ScaledRealEmbedding D r‖) ^ k)⁻¹
 variable (ΦR : C.S) {Φ : ∀ v : Pf F S0, SchwartzBruhatSpace n v.1}
 def hR (g : GA F S0 n) : ℝ := ∏ w, matrixEntrySupNorm (g.1.1 w).val
-variable [NeZero n]
 end SymplecticTransfer.AdelicThetaCover
 end
 end

@@ -33,7 +33,4 @@ theorem isPoint_of_finite {A : Type} [NormedCommRing A] [IsLocalRing T] [IsLocal
   rw [div_mul_eq_mul_div, le_div_iff₀ (by positivity), mul_assoc, ← pow_succ, ← pow_mul]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one r0.le r1.le (Nat.lt_mul_div_succ k e.succ_pos).le) M0
 
-variable {O W G H U : Type} [CommRing O] [PComplete p O] [CommRing W] [PComplete p W] [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G]
-  [CommGroup H] [TopologicalSpace H] [IsFiniteZpModule p H] [Field U]
-
 end ArtinSoluble.L.Multivectors.Germ

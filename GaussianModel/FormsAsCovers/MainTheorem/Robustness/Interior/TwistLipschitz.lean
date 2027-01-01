@@ -72,6 +72,4 @@ theorem of (a : Stout (C i).p E → Stout (C i).p F) (b : ∀ y, Kills y (𝟙 E
 end Member
 end
 
-variable {h α : ∀ i, Deg (C i).H} {t : ∀ i, (C i).Cx → ℝ} {Q : ∀ i, (C i).Cx} {k m ξ : ℝ}
-
 end FormsAsCovers.Summit.Robustness.Inner

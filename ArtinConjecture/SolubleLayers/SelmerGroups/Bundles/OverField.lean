@@ -30,7 +30,4 @@ theorem finrank_lineSpace (hL : ρ.Lined A E S Z Q ℓ)
   rw [b, ← finrank_selmer_add_finrank_coboundaries hL] at a
   exact Nat.add_right_cancel a
 
-variable (hL : ρ.Lined A E S Z Q ℓ) (hk : ρ.IsBundlePoint A S Q ℓ)
-include hL hk
-
 end ArtinSoluble.Bundle

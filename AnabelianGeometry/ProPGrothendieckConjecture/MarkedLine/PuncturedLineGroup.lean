@@ -11,5 +11,4 @@ theorem openSubgroup_index_eq_prime_pow_of_proP {p : ℕ} [Fact p.Prime] {F : Ty
   obtain ⟨m, hm⟩ := h U.toSubgroup.normalCore (Subgroup.isOpen_of_isClosed_of_finiteIndex _ (U.toSubgroup.normalCore_isClosed U.isClosed)) inferInstance
   obtain ⟨e, -, he⟩ := (Nat.dvd_prime_pow Fact.out).1 (hm ▸ Subgroup.index_dvd_of_le U.toSubgroup.normalCore_le)
   exact ⟨e, he⟩
-open IntermediateField
 end ProPGrothendieck.MarkedLine

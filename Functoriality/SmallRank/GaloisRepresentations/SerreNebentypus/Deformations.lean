@@ -113,8 +113,6 @@ lemma sc_map (f : A →+* B) (a : Aˣ) : map f (sc a) = sc (Units.map f.toMonoid
   ext i j; fin_cases i <;> fin_cases j <;> simp [sc]
 end
 
-variable {H : Subgroup G} {c : G → ℤ_[l]ˣ} {ρb ρb' : Rep 2 (kl l)}
-
 end TotallyRealModularity.NebentypusAwayFromL
 end
 end

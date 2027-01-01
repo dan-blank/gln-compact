@@ -35,8 +35,6 @@ variable (B : Bases Λ Y)
 
 def push (a b : Y.G) : (X.prod Y).A →+ Matrix (B.frame.V a) (B.frame.V b) X.A := (B.frame.push a b).comp (flip X Y).ring.toAddMonoidHom
 
-variable (L : Layout Λ) (T : (adm τ X).graded.Mod K) {a a' : X.G} {b b' : Y.G}
-
 end Bases
 
 end Digit

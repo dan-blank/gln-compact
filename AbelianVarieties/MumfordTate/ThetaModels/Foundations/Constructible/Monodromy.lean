@@ -24,10 +24,6 @@ theorem HasPolynomialGrowth.mul (h : HasPolynomialGrowth f) (h' : HasPolynomialG
 
 end
 
-variable [Fintype ι]
-
-variable {Q : Polynomial (MvPolynomial ι ℂ)} {D : MvPolynomial ι ℂ}
-
 end
 
 theorem isPreconnected_zeros_of_irreducible_monic {κ : Type} [Fintype κ]

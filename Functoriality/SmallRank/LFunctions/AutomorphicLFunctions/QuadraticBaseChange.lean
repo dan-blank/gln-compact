@@ -78,8 +78,5 @@ theorem ac (hA : T.ArtinFiniteOrderGaloisToHeckeCharacter) (hC : T.CycOf) {F F' 
     · rintro (w | w)
       · exact A.parameter_strong_base_change h b w
       · exact (b.2.2 _ _ rfl).trans (restrictParameter_real h _ _ _).symm
-variable (lf : LocalFacts (world X)) (sh : AutomorphicComparison.LocalFactorShape (world X))
-include lf
-include sh
 end AutomorphicLFunctionHypotheses
 end AutomorphicRepresentationsGL

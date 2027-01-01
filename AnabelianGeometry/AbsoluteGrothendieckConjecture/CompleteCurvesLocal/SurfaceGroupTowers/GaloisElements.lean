@@ -358,6 +358,5 @@ theorem point_mem_constants_of_coordinate_mem (hGal : GaloisTheoryStatement p) (
     (IsAlgClosed.degree_eq_one_of_irreducible G.C' (minpoly.irreducible hi))
   rw [← ha]; exact a.2
 
-variable {T : Pre A} {ac : ArithSemidirectProduct A →* RingAut T.KK} {φ : RatFunc (Qb p) →ₐ[Qb p] T.KK}
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3

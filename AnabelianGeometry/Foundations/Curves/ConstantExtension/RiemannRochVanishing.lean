@@ -16,9 +16,5 @@ theorem inL_of_ge {D Df : HDiv K F} {f : F} (hD : IsDivOf K F f Df)
   rw [hD V t ht]
   exact (zpow_le_zpow_iff_right_of_lt_one₀ (valuation_pos_of_isUnif₂ V ht) ht.1).2 (h V)
 
-variable (hu : ∀ V : HPlace K F, ∃ t : F, IsUnif V t)
-  (hdiv : ∀ f : F, f ≠ 0 → ∃ D : HDiv K F, IsDivOf K F f D)
-include hu hdiv
-
 end G
 end PadicSections

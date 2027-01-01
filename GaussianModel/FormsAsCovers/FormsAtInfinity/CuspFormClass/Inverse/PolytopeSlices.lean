@@ -128,9 +128,6 @@ theorem smul (z : ∀ p, 0 ≤ γ p) (h : IsLimit Y γ u) (p : 0 ≤ c) {m : ℝ
     (abs_nonneg _) (by positivity)).trans_eq ?_
   rw [abs_mul, abs_of_pos (one_pos.trans_le one)]; field_simp
 
-variable (C : Closed Y γ) (h : IsLimit Y γ u)
-include C h
-
 end IsLimit
 
 end FormsAsCovers.Infinity.True.Inverse

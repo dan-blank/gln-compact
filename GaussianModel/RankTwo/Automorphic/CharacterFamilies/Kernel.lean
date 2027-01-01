@@ -20,6 +20,4 @@ theorem exists_small_partner : ∃ D : ℕ, ∀ 𝔫 ≠ ⊥, ∃ 𝔞 : Ideal (
   have := ClassGroup.mk0_eq_mk0_inv_iff.1 (h (ClassGroup.mk0 ⟨𝔫, mem_nonZeroDivisors_of_ne_zero n⟩)⁻¹)
   exact ⟨𝔞 _, d _, this⟩
 
-omit k
-
 end Automorphic.Family

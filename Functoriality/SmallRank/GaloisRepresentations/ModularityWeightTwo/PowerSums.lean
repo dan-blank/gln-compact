@@ -36,7 +36,6 @@ theorem ez_eq_qP_of_isFrob {k : Fld} (_hk : FiniteDimensional ℚ k) {P : Ideal 
     (hφ : IsFrob k P φ) : ((ez l φ : ℤ_[l]ˣ) : ℤ_[l]) = normOfPlaceUnder k P :=
   Subtype.ext ((algebraMap ℚ_[l] (Ql l)).injective ((LocalLiftingRing.B.eps_frob hP lP hφ).trans (by simp; rfl)))
 
-variable {k M : Fld} {a : Ideal Zb → M} {B : Finset ℕ} {lam : M →+* ℚ_[l]} {ρ : Rep 2 ℤ_[l]}
 end TotallyRealModularity.ResidualImagePowerSums
 end
 end

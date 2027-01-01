@@ -18,8 +18,6 @@ theorem fin0_hom (hM : MarkSys p α β x) (t : Fin n → ℤ_[p]) (ht : ∑ b, t
       simp)
   exact ⟨T, hT, hx⟩
 
-variable (b0 : Fin n) {N : ℕ} (y : Fin N → F) (J : Fin N → Finset (Fin n)) (u : Fin N → ℤ_[p]ˣ)
-
 end
 end
 end AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.LaminarFamilyFunctions

@@ -106,7 +106,6 @@ variable {k : Type} [Field k]
 def sl (a b c d : k) (h : a * d - b * c = 1) : GL (Fin 2) k :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![a, b; c, d] (by rw [Matrix.det_fin_two_of, h]; exact one_ne_zero)
 def up (b : k) : GL (Fin 2) k := sl 1 b 0 1 (by simp)
-variable {p f : ℕ} [Fact p.Prime] [CharP k p]
 end TotallyRealModularity.D.o
 end
 end

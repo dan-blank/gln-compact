@@ -70,6 +70,5 @@ end arch
 
 section hv
 instance instMeasurableSpaceSubtypeMatrixFinComplexMemSubmonoidSpecialUnitaryGroup (N : ℕ) : MeasurableSpace (Matrix.specialUnitaryGroup (Fin N) ℂ) := borel _
-variable {N r : ℕ}
 end hv
 end ArtinGalois.KA

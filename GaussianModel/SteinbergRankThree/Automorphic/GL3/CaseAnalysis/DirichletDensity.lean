@@ -12,6 +12,4 @@ def large : Filter ℕ := map (α := Nat.Primes) (fun p => p.1) cofinite
 
 instance : large.NeBot := (@cofinite_neBot _ Nat.infinite_setOfPred_prime.to_subtype).map _
 
-variable {t u w : ℝ → Nat.Primes → ℝ} {m n : ℝ} {f g e : ℕ → ℝ}
-
 end SteinbergRankThree.Full.Cases

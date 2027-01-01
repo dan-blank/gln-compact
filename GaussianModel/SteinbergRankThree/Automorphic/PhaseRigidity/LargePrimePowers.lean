@@ -14,6 +14,4 @@ def powers (Z : ℝ) : Finset (Σ _ : Place F, ℕ) := (primes F Z).sigma fun v 
 
 def full (c : Place F → ℕ → ℂ) (Z : ℝ) (ψ : Hecke F) : ℂ := ∑ x ∈ powers F Z, c x.1 x.2 * ψ.χ x.1.asIdeal ^ x.2
 
-variable [HasSieve F] (S : Finset (Place F)) (B : ℝ)
-
 end SteinbergRankThree.Analysis.Phase

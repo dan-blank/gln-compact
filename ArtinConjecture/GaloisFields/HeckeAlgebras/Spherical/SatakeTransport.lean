@@ -28,8 +28,6 @@ theorem localGLMap_mem_KO {e : w.adicCompletion F ≃+* w'.adicCompletion F} (he
       (w'.adicCompletionIntegers F) fun x => (he _).le.trans x.2
   exact ⟨GeneralLinearGroup.map f k, rfl⟩
 
-variable {e : w.adicCompletion F ≃+* w'.adicCompletion F}
-
 end ArtinGaloisProofs.SatakeAutomorphismTransport
 
 end

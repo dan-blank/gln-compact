@@ -21,6 +21,4 @@ omit [TopologicalSpace G] in
 theorem trace_withSpin (u n g) : (withSpin π u n g).trace ℂ _ = (π g).trace ℂ V * spinChar n (u g) :=
   (LinearMap.trace_tensorProduct' ..).trans (congrArg _ (trace_spin n _))
 
-variable [MeasurableSpace G] [Scaled G]
-
 end QuaternionForms.Text.Spins

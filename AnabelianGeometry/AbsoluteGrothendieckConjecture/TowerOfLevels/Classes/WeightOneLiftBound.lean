@@ -46,7 +46,5 @@ theorem cl_ev_co {X : Ctx p} {M : Mod X} (z : Pt M) {g : ℕ} (G : GaussField₂
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [hs, hE.2 j _ (cl_co_sum M (z.c j))]
 
-variable {X : Ctx p} {A : Arith X} 
-
 end
 end AbsoluteGrothendieck.LevelTower.Cl

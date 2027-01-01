@@ -51,9 +51,4 @@ theorem Fills.map [Complete Ω] [Complete Ω'] {F : SubField Ω} {S : Ω.Sub ι}
   obtain ⟨S, rfl⟩ := F.exists_incl m
   exact (fills_iff σ.toSitedFieldEmbedding).2 ((fills_iff _).1 h)
 
-variable [World L] [Sheaves L] [Places L] {c : Curve L Z} {y : c.Point} {S X X' : L.Sub ι}
-
-variable (fine : y.Fine) (g : Mat ι Unit)
-include fine
-
 end Maass.Legs.Frozen

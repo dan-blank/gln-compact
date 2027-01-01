@@ -91,9 +91,6 @@ theorem value_eq_of_valuation_sub_lt_one {a : k} (ha : P.1 (f - algebraMap k K a
 @[simp] theorem value_algebraMap (a : k) : P.value (algebraMap k K a) = a :=
   P.value_eq_of_valuation_sub_lt_one (by simp)
 
-variable (hP : P.deg = 1)
-include hP
-
 end Place
 
 theorem mem_regularOn {S : Set (Place k K)} {f : K} : f ∈ regularOn k S ↔ ∀ P ∈ S, P.1 f ≤ 1 :=

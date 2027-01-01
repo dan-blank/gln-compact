@@ -70,7 +70,5 @@ theorem conjugates (z : Roots p C) (x : ℚ_[p]) (h : (z.e (.ofAdd x) : C) ≠ 1
   refine ⟨⟨z.e ^ i, fun y => ?_⟩, by simp⟩
   rw [ContinuousMonoidHom.pow_apply, pw, z.ker, norm_mul, Padic.norm_natCast_eq_one_iff.2 co.coprime_mul_left_right.symm, one_mul]
 
-variable [IsAlgClosed C]
-
 end BoundedVanishing
 end ArtinSoluble.L

@@ -23,10 +23,4 @@ theorem compF : ArtinGalois.AutomorphicAnalyticInputs.LocalComponentsExistUnique
   obtain ⟨l, l₂, -⟩ := ArtinGalois.EJ.jLent_holds
   exact A12.CompF.main A12.InAll_holds.loc.llc l (ArtinGalois.ComparisonReductions.finitePlaceComparisonOfLocalGlobal_holds l₂ l)
 
-variable (L : LocalCorrespondence.IsLocalLanglandsData a ε r) (hn : 0 < n)
-include L hn
-
-variable (cp : ArtinGalois.LocalGlobalCompatibilityInputs.Comp)
-include cp
-
 end ArtinSoluble.X.ZV.Fm

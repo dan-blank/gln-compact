@@ -90,13 +90,7 @@ include h const
 theorem free : (N.pull (fun _ => T) fun a b s => (π a b (ev s)).1).Over 𝓡₀ :=
   h.pull ⟨(f.rep.comp (Graded.maps_hom (p := id) ev f.mem_ev)).map (consts R).subtype, fun _ => const.mem (π ..).2 T⟩
 
-include sub
-
 end Fits
-
-variable (P) (h : N.Over 𝓡) (const : 𝓡.HasConsts)
-
-variable {P}
 
 end Stencil
 end FormsAsCovers.Blur.ModuleRanks

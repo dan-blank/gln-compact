@@ -5,7 +5,7 @@ open NumberField IsDedekindDomain Filter
 open scoped Classical
 noncomputable section
 namespace ArtinGaloisProofs.GlobalHeckeOperator
-open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems ArtinGalois.CuspidalCohomologyInputs ArtinGalois.CuspidalOccurrence
+open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems ArtinGalois.CuspidalCohomologyInputs
 
 variable {B : Base} (D : Datum B)
 
@@ -18,7 +18,5 @@ theorem orbit_finite_loc {G : Type} [Group G] [TopologicalSpace G] [ContinuousMu
   refine h.finite_of_discrete.subset ?_
   rintro _ ⟨k, rfl⟩
   exact ⟨k, k.2, rfl⟩
-
-variable {V : Type} [AddCommGroup V] [Module ℂ V] {U : Subgroup (FiniteAdelicGL₁₁ D)} (s : Finset (FiniteAdelicGL₁₁ D ⧸ U))
 
 end ArtinGaloisProofs.GlobalHeckeOperator

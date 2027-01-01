@@ -73,7 +73,5 @@ theorem nonempty [w.IsMean] : Nonempty P := nonempty_of_neBot w.ae
 
 @[simp] theorem ae_map (e : P → Q) : (w.map e).ae = w.ae.map e := rfl
 
-variable [w.IsMean]
-
 end Weight
 end RankTwoForms

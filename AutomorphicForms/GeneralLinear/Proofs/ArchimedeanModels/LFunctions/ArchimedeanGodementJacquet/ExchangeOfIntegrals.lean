@@ -33,6 +33,4 @@ theorem pe (L : Multiset CharacterEntry) : Differentiable ℂ (fun s => (L.map f
     simp only [Multiset.map_cons, Multiset.prod_cons]
     exact ⟨(((differentiable_id.add_const _).pow 2).cexp).mul ih.1, fun s => mul_ne_zero (exp_ne_zero _) (ih.2 s)⟩
 
-variable [MeasurableSpace 𝕜] [BorelSpace 𝕜] {μ : Measure 𝕜}
-
 end GeneralLinearForms.Proofs₂.GodementJacquetKernelLeibniz

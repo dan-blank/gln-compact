@@ -21,7 +21,6 @@ structure Family (Z : Flow) where
 
 namespace Family
 attribute [instance] category abelian monoidal symmetric numbers rules
-variable (F : Family Z)
 
 end Family
 

@@ -17,7 +17,6 @@ variable (𝔏 : Legs k ι J) (t : ∀ j, (𝔏.l j).LocalFactorType z) (n)
 def v : 𝔏.G := fun j => (t j).v
 @[simp] theorem pr_v_eq_component_v (j) : 𝔏.pr j (𝔏.v t) = (t j).v := rfl
 end
-variable (𝔏 : Legs k X.ι J) (t : ∀ j, (𝔏.l j).LocalFactorType z)
 
 end Legs
 

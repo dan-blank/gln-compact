@@ -121,7 +121,5 @@ theorem nn_lat_of [IsUltrametricDist CC] {β : Fin 1 → (Fin h → ℤ_[p]) →
       exact L.W0.smul_mem _ (dK_mem_W0 L)
 end
 
-variable (p : ℕ) [Fact p.Prime]
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent.LineLattice

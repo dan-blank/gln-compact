@@ -91,7 +91,6 @@ instance : Kind (UpperLevelIndex K dep) := ⟨fun _ => false⟩
 instance : Kind (ScaleVariable K dep) := ⟨Sum.elim (fun _ => false) Prod.snd⟩
 def frV (z : ι → K.C → ℤ) : (BlockVariableName dep × K.C → ℤ) → BlockVariableName dep × K.C → ℤ :=
   shV (fun β : Blk dep => ((β, false) : BlockVariableName dep)) (fun β => (β, true)) fun β => z (G.Blk.l β)
-variable {K dep τ}
 end Rungs
 
 section Laws

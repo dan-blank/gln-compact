@@ -104,6 +104,4 @@ open Classical in
 variable (E) in
 def above (v : Place F) : Finset (Place E) := {w ∈ primes E (pnorm v) | below F w = v ∧ pnorm w = pnorm v}
 
-variable {M : Type} [AddCommGroup M] [Module ℝ M]
-
 end Automorphic

@@ -24,9 +24,4 @@ theorem exists_cap_eq (f : Chain K N) (s : List (GL (Fin N) K)) :
   rw [cap, integ, Finsupp.sum, ← Finset.sum_coe_sort, Fintype.sum_sigma]
   simp only [h, Finset.sum_apply, Pi.smul_apply, vecMul_sum, vecMul_smul, Finset.smul_sum, mul_smul]
 
-variable (hρ : ∀ u x, ρ u⁻¹ x = x ᵥ* L.σ u) (hρ' : ∀ u x, ρ' u⁻¹ x = x ᵥ* L'.σ u)
-include hρ
-
-include hρ'
-
 end ArtinSoluble.L.Op.Slant

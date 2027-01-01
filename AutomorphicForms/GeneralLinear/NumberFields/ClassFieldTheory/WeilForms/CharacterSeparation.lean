@@ -23,6 +23,4 @@ theorem ext (h2 : St_hecke) {c c' : IC E} (h : ∀ χ : IC E →ₜ* Circle, χ 
 
 theorem ext' (h2 : St_hecke) {c c' : IC E} (h : ∀ χ : IC E →ₜ* Circle, (χ c : ℂ) = χ c') : c = c' := ext h2 fun χ => Circle.ext (h χ)
 
-variable (T : Tied M F θ) {i : E →+* Qbar} {y : M.Z} (hy : ∀ a, M.gal y (M.ε E a) = i a)
-include T hy
 end GeneralLinearForms.WeilForms.CharacterSeparation₂

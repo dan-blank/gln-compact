@@ -35,6 +35,4 @@ theorem under_majorant (a : IsDivisor U) : U ∈ under majorant := ⟨a, a.exist
 theorem deg_congr (a : IsDivisor U) (b : IsDivisor V) (h : ∀ᶠ p in almost P, U p = V p) (x) : deg (cl U * x) = deg (cl V * x) :=
   congr($((global P).congr (under_majorant a) (under_majorant b) h) x)
 
-variable (π : Patch (space S) k Λ) {C : Set S}
-
 end FormsAsCovers.Near.Cross

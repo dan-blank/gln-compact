@@ -57,9 +57,6 @@ theorem Matrices.germ (h : Matrices X PNat.val a f) : Entries ((adm τ X).deg a)
 end
 
 theorem Arrow.Fits.rows {f : Arrow X} {T n} (h : f.Fits x T c n) : Arakelov.Fits (f.V <| τ.unit ·) n := h.card_le.imp fun _ h => .of_forall fun _ => le_self_add.trans (h _)
-variable (T : (adm τ X).graded.Mod K) (μ : Gauge K)
-
-variable {T μ}
 
 end Digit
 end Arakelov

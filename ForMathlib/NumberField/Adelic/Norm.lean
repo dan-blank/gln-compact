@@ -148,8 +148,6 @@ theorem log_mem_valueGroup (hx : x ≠ 0) : log (N w x) ∈ w.valueGroup := by
     · exact .inl zero
   exact (N.hasFiniteSupport_side.union (N.finite_range.biUnion fun φ _ ↦ finite φ)).subset subset
 
-omit [Finite ι]
-
 end AdelicNorm
 
 end NumberField

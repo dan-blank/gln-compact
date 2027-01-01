@@ -45,8 +45,5 @@ variable [Sited N] (V : Space N e K M)
 theorem mono {X Y : ∀ k, F.Sub (Fin k × ι)} (l : ∀ k, X k ⊓ (M k).left ι ≤ Y k) : V.lim X ≤ V.lim Y :=
   V.le (.of_le (.of_forall fun k => le_sup_of_le_left (l k)))
 
-variable (hK : ∀ k, On R (K k)) (hM : ∀ k, On R (M k))
-include hK hM
-
 end Space
 end GaussianFoundations.Moduli.Once

@@ -22,7 +22,4 @@ theorem IsAnalytic.comp (hΦ : L.IsAnalytic n Φ) (g : Matrix d d (WittVector p 
   obtain ⟨Ψ, H, rfl⟩ := LubinTateResidues.exists_ana_comp_zz_of_isAnalytic hΦ
   simpa only [map_add, LubinTateResidues.zz_mulVec_eq_blockEmbeddingMatrix_mulVec] using (H.comp g b).isAnalytic
 
-variable (hp : 7 ≤ p)
-include hp
-
 end ArtinSoluble.P.Cover

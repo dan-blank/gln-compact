@@ -10,6 +10,4 @@ variable {N : Cover Θ Z}
 
 instance instNeBotCarrierComapRealPosAtTop_gaussianModel : (comap Z.pos atTop).NeBot := NeBot.comap_of_surj inferInstance fun t => ⟨_, Z.pos_real t⟩
 
-variable [HasCopies L]
-
 end Maass.Legs.Square

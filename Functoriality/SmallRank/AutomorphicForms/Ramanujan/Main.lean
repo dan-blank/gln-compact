@@ -87,7 +87,6 @@ end
 section
 open NumberField
 namespace CyclicBaseChange
-open SolvableCase
 namespace SolvableCase
 theorem O : TotallyRealFunctoriality.Open := LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh
 theorem I : AutomorphicTensorProduct.In := O.core.gl

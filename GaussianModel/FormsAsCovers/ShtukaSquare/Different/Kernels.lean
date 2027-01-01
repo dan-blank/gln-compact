@@ -20,6 +20,4 @@ theorem exists_choices {α β : Type} [Countable α] [Nonempty α] [Nonempty β]
   have := Nat.le_findGreatest (P := (∃ x, Q n · x)) b a
   exact mono _ _ _ _ _ (le_trans (by gcongr) l) (Classical.epsilon_spec (Nat.findGreatest_spec (P := (∃ x, Q n · x)) b a) _ ⟨j, le.trans this, rfl⟩)
 
-variable {K F ι σ : Type} [OpField K] [OpField F] [Consts K F] [Serves K F] [Fintype σ] [Nonempty σ] [Fintype ι] {r ε : ℝ} {d : ℕ} [NeZero d] {t e : σ → ℚ}
-
 end FormsAsCovers.Blur.True

@@ -474,10 +474,6 @@ def DifferentialOfCharacter : Prop := ∀ (X : Base p) (A : Arith X) (T : Pre A)
         w' ∈ CrossedWeightOneHoms A V' ∧ T.IsCrossedFormOfHom V' w' (T.act e g * Dx (T.act e T.x))) ∧
     ∃ Dx : Derivation (Qb p) T.KK T.KK, Dx T.x = 1 ∧ ∀ z : T.M V, Dx z = (dx (Qb p) (T.M V) z : T.M V)
 
-variable {p}
-
-variable (p)
-
 end
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.SurfaceGroupCrossedProduct.ClosedSurfaceTowers.CrossedProductTowers
 

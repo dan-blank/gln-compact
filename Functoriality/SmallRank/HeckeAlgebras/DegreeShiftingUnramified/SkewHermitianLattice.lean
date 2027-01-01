@@ -8,7 +8,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 open _root_.ArithmeticGroupCohomology.SiegelIntegralityBlocks
 open UnramifiedIntegralLevel
 open UniformisedCompactification.AdelicMatrixBounds

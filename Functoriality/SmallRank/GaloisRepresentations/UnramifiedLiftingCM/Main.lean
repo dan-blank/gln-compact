@@ -15,7 +15,6 @@ theorem lifting_input_trivial {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F]
   ⟨fun D ϖ Y u j und hϖ a b c hr _ e => ho l F ι B U D ϖ Y (red R) u j bs lv und hϖ a b c
     (fun g hg => ModularityOverCMFields.ResidualHypothesesTransfer.residualCyclotomic_mul_det_eq_one₂ (tg.det g hg)) hr e, fun _ _ _ _ => trivial, fun _ _ _ _ => trivial⟩
 end UnramifiedLiftingTheorem
-open UnramifiedLiftingTheorem
 
 end DerivedPatching.U
 

@@ -29,6 +29,4 @@ variable (G) in
 abbrev haar : Measure (Bohr G) := .haarMeasure ⊤
 instance : IsProbabilityMeasure (haar G) := ⟨Measure.haarMeasure_self⟩
 
-variable [MeasurableSpace G] [OpensMeasurableSpace G] (W : Weil F G)
-
 end SteinbergRankThree.Analysis.Image

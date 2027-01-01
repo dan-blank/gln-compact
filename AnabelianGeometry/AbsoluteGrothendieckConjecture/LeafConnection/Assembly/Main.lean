@@ -13,7 +13,5 @@ theorem exists_fractionEquiv_galois {g m : ℕ} {G : GaussField₂ p g} {H0 : Su
   refine exists_fractionEquiv_twist _ (fun x => ⟨σ⁻¹ • x, smul_inv_smul σ x⟩) _ fun i => zpow_ne_zero _ ?_
   exact (((Units.isUnit _).map (GaussFieldAbelConverse.zc p)).map G.io).ne_zero
 
-variable (p)
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent.LeafConnectionAssembly

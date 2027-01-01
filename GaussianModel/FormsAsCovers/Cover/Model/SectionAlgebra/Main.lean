@@ -33,8 +33,5 @@ structure Sections (K : Type) [OpField K] {F : Type} [OpField F] (val : P → Va
 
 attribute [instance] Sections.ring Sections.action
 
-variable {Ω : Lin} [Tensor Ω] [Complete Ω] [Products Ω] {k : SubField Ω} [Exact k] {J : Type} [Fintype J] [DecidableEq J] {𝓕 : J → Powers.Factor} {φ : Powers.Flow k}
-  {𝓚 : Compositum 𝓕 φ} {R : ∀ j, (𝓕 j).Ruler} {𝓢 : 𝓚.smallness.Stable late (𝓚.ruler R)} [Module ℚ E] {f : E →+ ∀ j, (𝓕 j).E}
-
 end
 end FormsAsCovers.Cover.Model

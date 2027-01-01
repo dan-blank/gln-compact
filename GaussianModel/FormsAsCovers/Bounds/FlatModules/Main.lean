@@ -21,13 +21,4 @@ structure IsBoxes (D θ : ℝ) (l : Filter I) (b : I → ℕ) (B : ∀ i, Mod Λ
   generic : ∀ g ∈ 𝔹.G, Tendsto (fun i => b i * (B i).top 𝔹.y g) l (𝓝 0)
   thick : ∀ᶠ i in l, 𝔹.Below (b i) θ ((b i : ℝ) • w i) (D • fun c => m (min c (b i)))
 
-variable {𝔹 m} {l : Filter I} {b : I → ℕ} {B : ∀ i, Mod Λ (V i)} {w : I → ℕ → Λ → ℝ} {l' : Filter J} {b' : J → ℕ} {P : ∀ j, Mod Λ (U j)}
-  {w' : J → ℕ → Λ → ℝ}
-
-variable (S : ∀ θ > 0, ∃ D, 𝔹.IsBoxes m D θ l b B w) (r : 𝔹.IsFirm) (ref : 𝔹.IsWeight m) (h : IsGauge 𝔹.Z C μ) (C0 : 0 ≤ C)
-  (s : ∀ η > 0, 𝔹.Steady η μ) (pos : 0 < ε)
-include S pos
-
-include r ref h C0 s
-
 end FormsAsCovers.Bound.Flat.Band

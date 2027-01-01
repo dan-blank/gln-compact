@@ -45,8 +45,6 @@ theorem cmCriterionAlgClosureOfInputs_holds₂ : CMCriterionAlgClosureOfInputs :
   by_contra! h
   exact hsq (hc ▸ sq_of_ker W hO.ne C n fun P => by rw [hk, h])
 
-variable {K L : Type} [Field K] [Field L]
-
 end TotallyRealModularity.X.F
 end
 end

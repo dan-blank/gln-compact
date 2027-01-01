@@ -123,8 +123,5 @@ protected theorem on {S : Set Site} {g} : On S (A g) → On S (A' g) := fun ⟨T
 
 end
 
-variable {A : G → Ω.Sub ι} {A' : G → Ω'.Sub ι} (h : Specialises j A A')
-include h
-
 end Specialises
 end Maass

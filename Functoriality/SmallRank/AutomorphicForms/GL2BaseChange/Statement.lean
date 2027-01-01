@@ -44,7 +44,6 @@ def Top.f (T : Top K k) (x : Y (G K k) (AdelicRowVector K (Fin k))) : ℂ :=
     (∏ v ∈ T.S', T.F v (cp v x.1.2, cp v x.2.1.2, cv v x.2.2.1, cv v x.2.2.2)) *
     if ∀ v ∉ T.S', cp v x.1.2 ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin k) ∧ cp v x.2.1.2 ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin k) ∧ ‖cv v x.2.2.1‖ ≤ 1 ∧ ‖cv v x.2.2.2‖ ≤ 1
     then 1 else 0
-variable {v : Pl K}
 end top
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
 open LocalHarmonicAnalysis.LinkedSegments (Cl supp)

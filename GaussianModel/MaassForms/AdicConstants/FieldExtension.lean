@@ -9,6 +9,4 @@ variable {σ : Scale} {E : Type} [NontriviallyNormedField E] {ι : σ → Type} 
 
 def map : Adic σ E k' := ⟨𝒜.toMatrices.map j, fun R _ h => by simp [𝒜.act_null R h]⟩
 
-variable [∀ i, Fintype (ι i)] [Complete k] [Complete k']
-
 end Maass.Adic

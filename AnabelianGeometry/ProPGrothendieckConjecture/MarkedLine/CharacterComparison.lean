@@ -21,7 +21,4 @@ theorem maxProPUnramifiedKernel_le_ker_of_inertia_trivial {C} (l : Ge M →* Mul
     exact this.imp fun _ o => o.2
 theorem isAlgebraic_eq_zero_of_valuation_lt_one (h : IsPlaceTrivialOnConstants k V) {c : Ω} (a : IsAlgebraic k c) (l : V.valuation c < 1) : c = 0 := ((FinitelyGeneratedFields.valuation_lt_one_iff_eq_zero_or_inv_not_mem₁₂ ..).1 l).resolve_right fun o => o (h.2 _ a.inv)
 end
-variable {p : ℕ} [Fact p.Prime] {Q : Type} [Group Q] [TopologicalSpace Q] [T2Space Q] {n : ℕ} {x : Fin n → Q} {k κ : Type} [Field k] [CharZero k] [Field κ] [Algebra k κ]
-  {ζ : ℕ → κ} {a : Fin n → k} (T : MarkedPuncturedLine p x ζ a)
-variable [IsTopologicalGroup Q] [CompactSpace Q] [TotallyDisconnectedSpace Q] [IsAlgClosure k κ]
 end ProPGrothendieck.MarkedLine

@@ -211,12 +211,6 @@ lemma big_iso {l m : ℕ} [Fact l.Prime] {K : Fld} {r r₂ : Rep m (kl l)} (i : 
   rw [e]
   exact TameTaylorWilesSystems.Ad.adequate_conj _ X b.2.1
 
-variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
-  {ιp : Ql p ≃+* ℂ} {ιl : Ql l ≃+* ℂ} {Jp : Jac p jp} {Jl : Jac l jl}
-  {Fp : Fam N n u p jp Jp} {Fl : Fam N n u l jl Jl} {C : ℕ} {L : Fld} [NumberField L] {c : Qb}
-  {r : Rep n (Ol p)} {ψp : G → (Ol p)ˣ} {ψl : G → (Ol l)ˣ} {Lp : Fld} {τ : Qb}
-  {η : G → (kl p)ˣ} {η' : G → (kl l)ˣ} {D₀ : Set (Ideal Zb)} {e m : ℕ} {c₁ τ₁ : Zb} {B : Finset ℕ}
-
 end DworkFamily.F.CyclotomicInductionSwitch
 end
 end

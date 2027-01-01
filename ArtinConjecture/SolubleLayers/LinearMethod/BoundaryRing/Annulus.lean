@@ -17,6 +17,4 @@ variable [IsFiniteZpModule p G] [NormedAlgebra ℚ_[p] C] [IsUltrametricDist C]
 variable (E) in
 theorem top_along (δ : Chars G C) : E.top.along δ = E.along δ := along_congr (E := E) (E' := E.top) (fun _ => Iff.rfl) le_top δ
 
-variable [CompleteSpace C] [IsAlgClosed C]
-
 end ArtinSoluble.L.Edge

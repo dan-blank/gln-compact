@@ -19,9 +19,6 @@ variable (Γ : Grid K F) {t s t' s' : ℕ}
 
 theorem of_le (m : a ∈ Γ.sec t s) (p : t ≤ t' := by omega) (q : s ≤ s' := by omega) : a ∈ Γ.sec t' s' := by simpa [p, q] using Γ.mul m (Γ.one (t' - t) (s' - s))
 
-variable {Γ} (inv : η * (Γ.ξ - 1) = 1)
-include inv
-
 end Grid
 
 end FormsAsCovers.Summit.Far.Tiles

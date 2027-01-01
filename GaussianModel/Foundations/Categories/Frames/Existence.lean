@@ -25,6 +25,4 @@ variable (Λ K t) [Sheaves L'] {A : I → L'.Sub Unit} (σ : Sections Ω.constan
 def Thin : Prop := ∀ ⦃κ : Type⦄ [Finite κ] (k) ⦃G : L'.Sheaf κ⦄, σ.Dom G →
   ∃ X, Ω.To X (σ.Γ k G) ∧ ∀ n, Neutral (X n) ∧ ∃ l, K.Has l (X n) ∧ ∀ a ∈ l, a.1 ∈ σ.sites → a ∈ (t n).1
 
-variable {K t σ}
-
 end GaussianFoundations.Cat.Frames

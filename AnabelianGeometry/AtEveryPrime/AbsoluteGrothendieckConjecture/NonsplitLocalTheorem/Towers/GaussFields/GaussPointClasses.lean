@@ -250,7 +250,6 @@ variable {p}
 def StabilisersInCuspGroups₄AtEveryPrime {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (T : Pre0AtEveryPrime A) : Prop :=
   ∀ O : Place (Qb p) T.KK, ∃ (c : Fin X.n) (t : X.F), ∀ e : T.E, (e : GroupCrossedProductAtEveryPrime A).right = 1 →
     (∀ z, z ∈ O.1 ↔ T.act e z ∈ O.1) → (e : GroupCrossedProductAtEveryPrime A).left ∈ Cyc (t * X.x c * t⁻¹)
-variable (p)
 
 end
 

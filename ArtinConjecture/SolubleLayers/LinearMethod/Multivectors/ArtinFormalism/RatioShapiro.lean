@@ -23,12 +23,4 @@ variable (K) in
 theorem two_half [HasQuad K] : 2 * half K = Module.finrank ℚ_[p] K := by simpa using Fintype.card_of_bijective (enum_bijective K).1
 end
 
-variable [IsFiniteZpModule p G] (hp : p ≠ 2)
-include hp
-
-variable {V₁ : Type} [Fintype V₁] {K₁ : V₁ → PField p} [∀ v, FiniteDimensional ℚ_[p] (K₁ v)] [∀ v, HasQuad (K₁ v)] {b : V₁ → V} {s : V₁ → Weil p}
-  (hj : ∀ w, ∃ j : K (b w) →ₐ[ℚ_[p]] K₁ w, (∀ x : K (b w), Blk.gal (s w) x = j x) ∧ ∀ σ : Emb p (K₁ w), side (σ.comp j) = side σ) 
-  {δ₁ : Chars G C → Blocks N A K₁} (Fr : ∀ v, Frame (K v)) (Fr₁ : ∀ v, Frame (K₁ v)) {n : ℕ}
-include hj
-
 end ArtinSoluble.L.Multivectors.ArtinFormalismRatio

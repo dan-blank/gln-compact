@@ -9,6 +9,4 @@ variable {x : LocalCorrespondence.LF} {n : ℕ}
 theorem isCompact_integralGL₅ : IsCompact (RamanujanSelberg.KO x.v n : Set (G x n)) := by
   rw [RamanujanSelberg.HeckeCosetSatake.integralGeneralLinearAt_eq_integralGL]; exact SymplecticTransfer.integralGLSubgroup_compact
 
-variable {B : Type} [CommRing B]
-
 end ArtinGaloisProofs.f44

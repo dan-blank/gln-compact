@@ -279,12 +279,6 @@ lemma conj_mem_gal_cyclotomic {N : ℕ} (g h : G) (hh : h ∈ Gal (cyc N)) : g *
   show (g * g⁻¹) z = z
   simp
 
-variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}
-  {ιp : Ql p ≃+* ℂ} {ιl : Ql l ≃+* ℂ} {Jp : Jac p jp} {Jl : Jac l jl}
-  {Fp : Fam N n u p jp Jp} {Fl : Fam N n u l jl Jl} {C : ℕ} {L : Fld} [NumberField L] {c : Qb}
-  {D : Set (Ideal Zb)} {r : Rep n (Ol p)} {ψp : G → (Ol p)ˣ} {ψl : G → (Ol l)ˣ} {Lp : Fld} {τ : Qb}
-  {η : G → (kl p)ˣ} {η' : G → (kl l)ˣ} {m : ℕ} {c₁ τ₁ : Zb} {B : Finset ℕ}
-
 end ClearedFamilyPolarisation
 end DworkFamily
 end

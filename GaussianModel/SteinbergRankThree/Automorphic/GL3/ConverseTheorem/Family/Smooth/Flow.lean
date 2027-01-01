@@ -15,8 +15,6 @@ theorem mul_atInfinity (b : GL (Fin n) ℂ) (a : G k n) : atInfinity b * a = a *
   rw [← mul_assoc, mul_inv_eq_iff_eq_mul] at this
   simp only [this, map_mul, map_inv, mul_assoc]
 
-open scoped Matrix.Norms.Operator
-
 end Calculus
 open Calculus
 

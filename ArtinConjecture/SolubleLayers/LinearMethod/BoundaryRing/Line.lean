@@ -25,8 +25,6 @@ theorem padicInt_continuousMonoidHom_ext {H : Type} [Monoid H] [TopologicalSpace
   PadicInt.denseRange_natCast.induction_on a (isClosed_eq (f.continuous.comp continuous_ofAdd) (g.continuous.comp continuous_ofAdd))
     fun n => by rw [← nsmul_one, ofAdd_nsmul, map_pow, map_pow, h]
 
-variable [IsUltrametricDist C] [IsAlgClosed C]
-
 end Laurent
 
 namespace Edge

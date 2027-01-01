@@ -37,6 +37,4 @@ theorem pid {x y z : K[X]} (h : x * y = z) (i j : ℕ) : z ^ j * (i.descFactoria
   rw [← h, Nat.add_sub_cancel_left, nsmul_eq_mul, nsmul_eq_mul]
   ring
 end
-variable {A : Arith} {k : ℕ} {D : Data A.M k} (hg : ∀ v, D.g v = intCastMatrix₂ ℚ (gz v))
-include hg
 end PeriodBoundJetGap.Gap.Crv

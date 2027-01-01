@@ -74,9 +74,6 @@ theorem prod (h : X.Perfect M) (h' : X.Perfect N) : X.Perfect (M × N) :=
 theorem tensor (h : X.Perfect M) (h' : X.Bundle N) : X.Perfect (M ⊗[X.A] N) :=
   have := h.finite; have := h'.finite; ⟨inferInstance, h.bounded.imp fun _ p => p.tensor h'.flat⟩
 
-variable (i : X.InjOn .univ f) (e : X.ExactOn .univ f g) (s : X.SurjOn .univ g)
-include i e s
-
 end Perfect
 
 variable [IsNoetherianRing X.A]

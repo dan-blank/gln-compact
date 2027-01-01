@@ -195,7 +195,6 @@ theorem sat_conj {n : ℕ} {φ : G F n → ℂ} {v : Pl F} {a : Multiset ℂ} (h
   simp only [map_mul, map_pow, Complex.conj_ofReal] at this
   exact (conj_fs _ _).symm.trans this
 end ConjugateCuspForm
-open ConjugateCuspForm
 end CyclicBaseChange
 end
 end

@@ -41,7 +41,4 @@ theorem eventually_splits : ∀ᶠ p : ℕ in atTop, p.Prime → Splits F p ∨ 
   rw [absNorm_differentIdeal F, pow_one, n] at this
   exact (Nat.le_of_dvd (Int.natAbs_pos.2 (discr_ne_zero F)) this).not_gt l
 
-variable (hp : p.Prime)
-include hp
-
 end Maass.Legs.Frobenius

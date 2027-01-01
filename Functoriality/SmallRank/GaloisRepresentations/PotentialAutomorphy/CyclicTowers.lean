@@ -59,8 +59,6 @@ theorem isArtinCharacter_zpow {k N : Fld} [NumberField k] {χ : Gal k →* ℂˣ
   obtain ⟨g, e⟩ := F.toAb_surj (globalArtinMap₂ k x)
   show η.χ x ^ i = _
   rw [a, F.hecke_spec (cont_fin fN h) x g e, F.hecke_spec (cont_fin fN fun g hg => by simp [h g hg]) x g e]; simp
-variable (X : SolubleAutomorphy)
-include X
 end AutomorphicRepresentationsGL.PotentialAutomorphyCyclicTowers
 end
 end

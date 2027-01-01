@@ -23,8 +23,6 @@ theorem Splits.mul (s : Splits n 𝒜 f) (h : ∀ α, ∃ s : ∀ i, _ →ₗ[�
 theorem Splits.embed (s : Splits n 𝒜 f) (t : Splits n 𝒜 g) (inj : ∀ i, 𝒜.ker (g i) = ⊥) : Splits n 𝒜 fun i => f i * g i :=
   s.mul fun α => (t.left inj α).imp fun _ p => ⟨p.1, fun i v m => by rw [p.2]; exact ⟨m, rfl⟩⟩
 
-variable {U V W : Type} [Fintype U] [Fintype V] (f : Matrix U V X.A) (g : Matrix V W X.A)
-
 end
 
 namespace Setup

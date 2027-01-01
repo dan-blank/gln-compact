@@ -62,7 +62,6 @@ open AdelicSymplecticBasics (Pl Fv)
 variable {K : Type} [Field K] [NumberField K] {v : Pl K} {ι : Type} [Fintype ι]
 def al (ϖ : (Fv K v)ˣ) (b : ι → Fv K v) : Option ι → G2 (Fv K v) :=
   fun o => o.elim (diag 1 ϖ) fun i => n (b i) * diag ϖ 1
-variable {ϖ : (Fv K v)ˣ} {b : ι → Fv K v}
 end GT.HeckeCosetMatrices
 end
 end

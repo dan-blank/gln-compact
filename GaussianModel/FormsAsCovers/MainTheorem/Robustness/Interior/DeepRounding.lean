@@ -27,8 +27,6 @@ abbrev Mod := GrMod (C.Y.all.deg C.H) (GenericFibreTheory.Rational.Spaces C.Fᵐ
 def Spans (M : C.Mod) (Q : C.Cx) (S : Set (Deg C.H)) (ε : ℝ) : Prop :=
   ∃ (T : C.Mod) (u : T ⟶ M) (v : T ⟶ coh 0 Q), ∀ c ∈ S, isoError (u.app c) + isoError (v.app c) + irreg Q c ≤ ε
 
-variable {C}
-
 end Cover
 
 variable {C : ι → Cover X} {Z : ∀ i, Set (Form ((C i).Y.all.deg (C i).H))} {h : ∀ i, Deg (C i).H} {am : ∀ i, IsAmple (C i).A (h i)} {M M' : ∀ i, (C i).Mod}

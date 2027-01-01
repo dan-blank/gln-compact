@@ -30,5 +30,4 @@ theorem ev_foldr_mul_of_shorter_eq_zero (u : padicIntMvPowerSeries p h) {f} {l :
   rw [← map_mul, ← sub_eq_zero, ← map_sub]
   exact (Ideal.span_le (I := RingHom.ker ev)).2 (by rintro _ ⟨l', a, b, rfl⟩; exact z l' a b) (foldr_derivation_mul_sub_mem_ideal_span (D := D) u f l)
 end
-variable {G : Type} [Group G] [TopologicalSpace G] {U : Subgroup G} 
 end ProPGrothendieck.CharacterVariety

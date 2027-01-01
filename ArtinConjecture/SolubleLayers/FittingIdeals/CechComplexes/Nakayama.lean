@@ -84,6 +84,4 @@ structure Obj where
 
 attribute [instance] Obj.add Obj.add' Obj.mod Obj.mod'
 
-variable {X Y Z : Obj Υ v}
-
 end ArtinSoluble.R.Glue

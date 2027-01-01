@@ -112,7 +112,4 @@ end
 theorem AreDeep.into {Q} (q : AreDeep (R := R) 𝒰 h 𝒵 𝒱 (Y · |>.wide) Q) {Y₀ : ι → X.Over} (e : ∀ i, Into (Y i).wide (H i) (Y₀ i)) : AreDeep 𝒰 h 𝒵 𝒱 (Y₀ · |>.all) fun i => (e i).cx (Q i) :=
   fun ε p => (q ε p).mono fun θ k => k.mono fun i k => ⟨(e i).has_wideDirectImage k.1, ((e i).gauge_wideDirectImage_le _ θ).trans k.2⟩
 
-variable {P₀ : Type} [Divisors P₀] {d₀ : ℕ} [NeZero d₀] {X₀ : Summit.Model P₀ d₀} {Y₀ : X₀.Over} {H₀ : (convex P₀).Convex} {ρ : P → P₀} {D : Generic.Scale ι (Y₀.all.rich H₀)} {z : Deg H₀}
-  {B : ι → Deg H₀} (e : ∀ i, Proper Y₀ (Y i) ρ) (m : ∀ i, H₀.1 ∘ ρ ∈ Deg (H i)) [∀ i, Algebra ℚ (R i)] {Q : ∀ i, ((Y i).all.axes (H i)).Mod (R i)}
-
 end FormsAsCovers.Summit.Robustness.Link.Wide

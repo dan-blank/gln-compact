@@ -18,7 +18,4 @@ theorem mem_FS {f} : f ∈ CuspFiniteVectorSpan π ↔ f ∈ π.fin := by
   exact (D.fin_iff _).2 a
 theorem FS_le : CuspFiniteVectorSpan π ≤ π.1 := fun _ h => (mem_FS.1 h).1
 def I : CuspFiniteVectorSpan π →ₗ[ℂ] D.E.E := D.i ∘ₗ Submodule.inclusion FS_le
-variable {D} {w : AutomorphicRepresentationsGL.RP K} {A : URep (GL (Fin n) ℝ)} {ι : A.E →L[ℂ] D.E.E}
-variable (w)
-variable (D)
 end KFiniteVectors.HarishChandraIrreducibility

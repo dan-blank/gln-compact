@@ -53,14 +53,6 @@ theorem all_small {P : C → Prop} (h : ∀ᶠ y in 𝓝 0, P y) : ∀ᶠ t in �
 theorem Exp.tendsto : Tendsto (e.path l) (𝓝 0) (tiny G C) :=
   tiny_basis.tendsto_right_iff.2 fun _ h => (all_small l (e.near h)).mono fun _ h g _ => (h g).le
 
-include hp
-variable {s : Chars G C → Chars G C} {θ : Chars G C}
-
-variable [IsMulTorsionFree G]
-
 end IrrationalWeightDivisor
-
-include hp
-variable [IsMulTorsionFree G]
 
 end ArtinSoluble.L.Chars

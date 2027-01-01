@@ -40,8 +40,6 @@ theorem iwasawa_decomposition_sp_real (g : Sp n ℝ) : ∃ x : unipotentRadicalS
   obtain ⟨T, ε, hε, e', -⟩ := exists_iwasawa_of_isDiag h2
   refine ⟨⟨y, hy⟩, T, ε * ⟨k, h3.1⟩, mul_mem hε (inRealMaxCompactSp_iff.1 h3), ?_⟩
   rw [← mul_assoc (dgR T), ← e', ← mul_assoc]; exact Subtype.ext e
-variable {σ : URep (Sp n ℝ)} {κ κ' : ℝ} {ν : Measure (unipotentRadicalSp (wtB n) ℝ)} [ν.IsHaarMeasure]
-  [ν.IsMulRightInvariant] {χ : unipotentRadicalSp (wtB n) ℝ → ℂ} {u u' : σ.E}
 end SymplecticTransfer.HeightCountXiIntegral
 end
 end

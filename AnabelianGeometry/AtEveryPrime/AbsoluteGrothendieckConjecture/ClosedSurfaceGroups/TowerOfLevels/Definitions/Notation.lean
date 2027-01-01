@@ -20,53 +20,41 @@ export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (ArithAtEveryPrim
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.ArithAtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.Arith
 export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.ArithAtEveryPrime (G1 G1_open cont ht marked mem mk rec res ρ1)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.ArithAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.CtxAtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.Ctx
 export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.CtxAtEveryPrime (mk rec)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.CtxAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.ModAtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.Mod
 export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.ModAtEveryPrime (B D IsFull IsModPowerKernel R T V ab d e h mk rec)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.ModAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.PtAtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.Pt
 export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.PtAtEveryPrime (Alg Cl E G Grp K Level P Reps T c c_ind c_wt eta m mk rec scale β)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.PtAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.StepAtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.Step
 export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.StepAtEveryPrime (Blk Clu Compat Fine Near Par hV hc hπ k mk pt rec scale ι π φ mapCompEmbedding φ_norm φ_θ)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.StepAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.SymAtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.Sym
 export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.SymAtEveryPrime (Conj Lat bij cont hq mk mul q rec tw u σ φ)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.SymAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.TrAtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.Tr
 export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.TrAtEveryPrime (N a ha lat map mk rec y γ mapEmbeddingEqSmul γ_norm γ_θ)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0.TrAtEveryPrime
 
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.W71
-
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem.W71
-
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.ConstantClassPlane.LevelTowerPlaneBaseAtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.ConstantClassPlane.LevelTowerPlaneBase
 export _root_.AbsoluteGrothendieck.ConstantClassPlane.PBAtEveryPrime (A De F K a2 act ax gen)
 export _root_.AbsoluteGrothendieck.ConstantClassPlane.PBAtEveryPrime (io io_norm mk norm_p r rec Γ β γ)
 export _root_.AbsoluteGrothendieck.ConstantClassPlane.PBAtEveryPrime (ρ χ)
@@ -74,7 +62,6 @@ export _root_.AbsoluteGrothendieck.ConstantClassPlane.PBAtEveryPrime (ρ χ)
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.ConstantClassPlane.LevelTowerPlaneBaseAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.ConstantClassPlane.LevelTowerAux3AtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.ConstantClassPlane.LevelTowerAux3
 export _root_.AbsoluteGrothendieck.ConstantClassPlane.PlaneClassDataAtEveryPrime (T U d jets m mk rec w0 x)
 export _root_.AbsoluteGrothendieck.ConstantClassPlane.PlaneClassDataAtEveryPrime (δ κ)
 
@@ -86,7 +73,6 @@ export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms (GaussFieldCocycle
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.PointsSpecialisationsForms
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.PointsSpecialisationsForms.InGAtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.PointsSpecialisationsForms.InG
 export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms.GaussFieldCocycleHypothesesAtEveryPrime (d det eta ev ext gr int)
 export _root_.AbsoluteGrothendieck.PointsSpecialisationsForms.GaussFieldCocycleHypothesesAtEveryPrime (mk nat rec res supp sw)
 
@@ -98,13 +84,11 @@ export _root_.AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers (Gal
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers.PreAtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers.Pre
 export _root_.AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.PreAtEveryPrime (mk rec toPre0AtEveryPrime)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers.PreAtEveryPrime
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers.Pre0AtEveryPrime
-open AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers.Pre0
 export _root_.AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.Pre0AtEveryPrime (D E Frm Full Gen KK KY M Par Tower a act cont faith fin img mk rec semi x)
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers.Pre0AtEveryPrime
@@ -125,6 +109,3 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Dc
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Dc
 
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Ee
-
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Ee

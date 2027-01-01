@@ -196,7 +196,6 @@ theorem nmP_invariant_and_eq_prod_of_cyclic (C : Cyc x y f τ) (b : y.Kˣ) : nmP
   have := fin_ext C.1.1 C.2.1
   have e := fun b => (nmP_coe_eq_norm C.1 b).trans (localNorm_eq₂ C.1.1 ((isExt_iff C.1.1).1 C.2.1) b)
   exact ⟨Units.ext ((e _).trans ((algebraNorm_invariant_and_eq_prod_pow τ C.2.2 b).1.trans (e b).symm)), (congrArg f (e b)).trans (algebraNorm_invariant_and_eq_prod_pow τ C.2.2 b).2⟩
-variable {ρ : Rp (GLv (Fin 1) x.v)} {R : Rp (GLv (Fin 1) y.v)} {c : x.Kˣ →* ℂˣ} {c' : y.Kˣ →* ℂˣ}
 end LocalCoefficients.BaseChangeRankOne
 end
 end

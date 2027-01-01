@@ -39,10 +39,8 @@ theorem solution {K : Type*} {F : Type*} [Field K] [Field F] [Algebra K F] [Perf
   AlgebraicCurve.GenusExistence.solution hC
 end S_AlgebraicCurve_stichtenothGenusExists_of_isCurveOver
 end FermatProofs
-section
 
 namespace AlgebraicCurve
 theorem stichtenothGenusExists_of_isCurveOver {K : Type*} {F : Type*} [Field K] [Field F] [Algebra K F] [PerfectField K] [Algebra.EssFiniteType K F] [IsCurveOver K F] (hC : ConstantsAreBase K F) :
     StichtenothGenusExists K F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_stichtenothGenusExists_of_isCurveOver.solution
 end AlgebraicCurve
-end

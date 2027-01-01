@@ -12,6 +12,4 @@ import ArtinConjecture.SolubleLayers.ZetaCocycles.Weil
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Values.Choices
 noncomputable section
 namespace ArtinSoluble.L.CharacterCase
-open C C.Mix Filter
-open PadicHodge (Qp)
 end ArtinSoluble.L.CharacterCase

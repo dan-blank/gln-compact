@@ -15,6 +15,4 @@ variable {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] 
 
 theorem additive_chi (a : G) : TriAdditive fun X : 𝔸.Mod R => X.obj.chi a := by apply chi_additive
 
-variable [Module ℝ G] [Algebra ℚ R] {A : Tests.Ample 𝔸} (H : Heart R d A)
-
 end FormsAsCovers.GenericFibreTheory.Test

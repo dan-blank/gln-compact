@@ -182,8 +182,6 @@ theorem a_inf {K : Type} [Field K] [NumberField K] {n : ℕ} (t : ℝ) (k : ℤ)
       GeneralLinearGroup.scalar (Fin n) ((Units.mk0 (Real.exp t) (Real.exp_ne_zero t)) ^ k) := by
   let ψ : GA K (Fin n) →* GL (Fin n) ℝ := (Pi.evalMonoidHom _ w).comp ((MonoidHom.fst _ _).comp (MonoidHom.fst _ _))
   exact (map_zpow ψ _ k).trans (map_zpow (GeneralLinearGroup.scalar (Fin n)) _ k).symm
-variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
-  {σ : L ≃ₐ[F] L} {m n : ℕ} {T N : Finset (Pl F)} {wI : RP F ≃ CP L} (b : CMBaseChangeDatum σ m n T N wI)
 end UnitaryWhittaker.R.CMAdelicEmbedding
 end
 end
@@ -257,9 +255,6 @@ theorem hasse' (hp : (Module.finrank F L).Prime) (h2 : Module.finrank F L = 2) (
       have e : Module.finrank ℝ (ℝ ⊗[K] (K ⊗[F] L)) = 2 := by rw [Module.finrank_baseChange, hd, h2]
       rw [Algebra.norm_algebraMap, e, Real.sq_sqrt (hr φ).le]
 end hasse
-variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
-  {σ : L ≃ₐ[F] L} {m n : ℕ} {T N : Finset (Pl F)} {wI : RP F ≃ CP L}
-variable [FiniteDimensional F L] [IsGalois F L]
 end UnitaryWhittaker.R.CMAdelicEmbedding
 end
 end
@@ -285,8 +280,6 @@ theorem scal_val {K : Type} [Field K] {n : ℕ} (g : GL (Fin n) K) (u : Kˣ) :
     (g * GeneralLinearGroup.scalar (Fin n) u).val = (u : K) • g.val := by
   ext i j
   simp [GeneralLinearGroup.scalar, Matrix.scalar_apply, mul_comm]
-variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]
-  {σ : L ≃ₐ[F] L} {m n : ℕ} {T N : Finset (Pl F)} {wI : RP F ≃ CP L}
 end UnitaryWhittaker.R.CMAdelicEmbedding
 end
 end

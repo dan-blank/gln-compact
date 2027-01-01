@@ -30,6 +30,4 @@ scoped instance towerAlg : IsScalarTower F R (Alg B R) := inferInstanceAs (IsSca
 
 end Hasse
 
-variable [NumberField K] (B)
-
 end SteinbergForms

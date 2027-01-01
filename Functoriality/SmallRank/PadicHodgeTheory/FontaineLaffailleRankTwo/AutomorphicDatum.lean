@@ -27,8 +27,6 @@ theorem exists_inertia_map_primitiveRoot_eq {P : Ideal Zb} (hP : P.IsMaximal) (h
   rw [eh'] at e2
   exact (e2.trans e1.symm).trans e
 
-variable [NumberField K] (ι : Ql l ≃+* ℂ)
-
 end aut
 
 end TotallyRealModularity.FontaineLaffaille.c

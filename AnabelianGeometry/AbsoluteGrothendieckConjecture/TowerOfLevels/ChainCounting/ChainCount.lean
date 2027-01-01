@@ -18,7 +18,5 @@ theorem chainCount_closed {G : Type} [Group G] [TopologicalSpace G] [IsTopologic
     exact hu ((h u huV w hw).mp (by simpa [smul_eq_mul] using hS'))
   · exact ⟨(V : Set G)ᶜ, fun x hx hxS => hx (hS hxS), hV.isOpen_compl, huV⟩
 
-variable {X : Ctx p} {A : Arith X} 
-
 end
 end AbsoluteGrothendieck.LevelTower.Cn

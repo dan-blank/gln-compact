@@ -23,9 +23,6 @@ theorem rad_nn {g : GL (Fin 2) A} (h : Rad wt0 g.val) : g = nn (g.val 0 1) := Un
   · exact h 1 0 (by simp [wt0])
   · exact h 1 1 le_rfl)
 end nn
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)}
-  {w : InfinitePlace F} {T : Set (Fin 2)} {N : ℕ}
-variable {Γ : Subgroup SL(2, ℤ)} {lam : ℂ} {f : ℍ → ℂ}
 end MaassForm
 end
 end

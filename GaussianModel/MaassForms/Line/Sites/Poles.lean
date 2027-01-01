@@ -94,7 +94,5 @@ def equivSlots (i) : ι i ≃ Slots (P.order i) := .ofBijective (fun u => ⟨P.c
 include P
 theorem finite (i) : Finite (ι i) := .of_equiv _ (P.equivSlots i).symm
 
-variable [∀ i, Fintype (ι i)]
-
 end Poles
 end Maass.Line

@@ -25,6 +25,5 @@ section
 variable (k K L : Fld) [NumberField k] [NumberField K] [NumberField L]
 def Two (n : ℕ) (Z : Finset (AutomorphicTensorProduct.Pl Q0)) (u v : AutomorphicTensorProduct.Pl k) : Prop := und (rationals_le k) u ≠ und (rationals_le k) v ∧
   ∀ x, x = u ∨ x = v → SplitIn (rationals_le L) (und (rationals_le k) x) ∧ und (rationals_le k) x ∉ Z ∧ (n + 2 : ℝ) < SymplecticTransfer.qv x
-variable {k K L}
 end
 end AdmissibleClasses.E

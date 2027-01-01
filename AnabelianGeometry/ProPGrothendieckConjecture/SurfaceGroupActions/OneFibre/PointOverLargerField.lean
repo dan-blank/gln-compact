@@ -75,8 +75,4 @@ theorem exists_ringHom_extend_of_isIntegral₂ {A B L : Type} [CommRing A] [Comm
   have : Algebra.IsAlgebraic (A ⧸ RingHom.ker x) (B ⧸ Q) := Algebra.IsIntegral.isAlgebraic
   obtain ⟨y, hy⟩ := exists_ringHom_extend_of_isAlgebraic₃ (A := A ⧸ RingHom.ker x) (B := B ⧸ Q) (FaithfulSMul.algebraMap_injective _ _) x.kerLift x.kerLift_injective
   exact ⟨y.comp (Ideal.Quotient.mk Q), fun a => hy (Ideal.Quotient.mk _ a)⟩
-open ProPGrothendieck.SurfaceActionLimitTower.M MvPolynomial
-open scoped IntermediateField.algebraAdjoinAdjoin
-variable {K N L Ω : Type} [Field K] [Field N] [Algebra K N] [Field L] [Field Ω] [Algebra L Ω] {d : ℕ} {t : Fin d → N} {T : Fin d → Ω}
-variable [IsAlgClosed L] [CharZero L] [IsAlgClosed Ω]
 end ProPGrothendieck.OpenSubgroupCriterionThirdCase

@@ -29,8 +29,5 @@ theorem ext (t : IsExt A B C) : L.Descends σ A a b → L.Descends σ C a' b' �
 
 end Descends
 
-variable (t : σ.Turns σ.toSlicing L.up.obj (π / 6))
-include t
-
 end Point
 end FormsAsCovers.Shear

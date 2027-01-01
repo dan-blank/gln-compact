@@ -95,9 +95,6 @@ theorem sum (P : Presentation ρ M) (Q : Presentation ρ N) : Nonempty (Presenta
       Matrix.fromCols_mul_fromRows]
     simp
 
-variable (const : ∀ c : K, ∃ s ∈ 𝒜 0, ρ s = ev c)
-include const
-
 end Presentation
 
 end FormsAsCovers.Rate

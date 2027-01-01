@@ -13,9 +13,5 @@ variable (A : Setup D G)
 
 def value (w : ℕ) (ξ ℓ H : ℝ) (X : L.Sub Unit) : ℝ := (𝔼 g, exc X (A.K w ξ ℓ H g)) / co G w ℓ H
 
-variable {A}
-
-variable [Averages L]
-
 end Setup
 end GaussianFoundations.Motives.Marks

@@ -16,6 +16,4 @@ theorem isChar_prod {ι : Type} {d : ι → ℕ} {χ : ι → G → ℂ} (h : �
   | empty => exact isChar_one
   | cons i S _ k => simpa only [prod_cons] using (h i).mul k
 
-variable [HasUnitarity] [HasStandard] [HasSaving] [HasFourth] [Known.RankinSelberg]
-
 end Automorphic

@@ -14,6 +14,4 @@ structure IsCentral (up : D ⥤ D) (x : ∀ E, E ⟶ up.obj E) : Prop where
   map (E : D) : up.map (x E) = x (up.obj E)
   shift (E : D) : ∃ e, (x E)⟦(1 : ℤ)⟧' ≫ e = x (E⟦(1 : ℤ)⟧)
 
-variable [IsTriangulated D]
-
 end FormsAsCovers.Shear

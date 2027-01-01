@@ -525,7 +525,6 @@ def ST (P : Matrix (Fin n) (Fin n) (BmaxPlusWithCoefficients p A)) (P' : Matrix 
   smul_mem' := fun a U b => by
     change _ = _ at b ⊢
     rw [Prod.smul_fst, Prod.smul_snd, matrix_map_smul, matrix_map_smul, Matrix.smul_mul, b, ← Matrix.mul_smul]
-variable [Module.Finite ℤ_[p] A]
 end
 end TotallyRealModularity.FontaineLaffaille.f
 end

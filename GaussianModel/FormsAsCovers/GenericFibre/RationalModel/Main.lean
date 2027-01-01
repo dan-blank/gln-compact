@@ -17,8 +17,4 @@ variable [Length C]
 
 instance instRankedLinOfFactLtRealOfNatLen [p : Fact (0 < len Y)] : Ranked (lin Y) := ranked p.out
 
-variable [Fact (0 < len Y)]
-
-variable {D : Type*} [Category D] [Preadditive D] (H : D ⥤ C) [H.Additive] {N : D}
-
 end FormsAsCovers.GenericFibreTheory

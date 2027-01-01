@@ -66,6 +66,4 @@ omit [NeZero n] in
 theorem near_moved (h : f.support ⊆ {z | |spot z - σ| ≤ 1 / 4}) (x : frames n) : (moved x f).support ⊆ {z | |spot z - (σ - spot (span N x.1))| ≤ 1 / 4} :=
   fun z ne => by simpa [spot_smul, sub_sub_eq_add_sub, add_comm] using h ne
 
-variable {Z : P → ℝ} {pr pr' : P → Pair n} [NeZero d]
-
 end FormsAsCovers.Summit.Fibres

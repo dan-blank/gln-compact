@@ -29,6 +29,4 @@ theorem hilbert90_isLocallyConstant_cocycle {F Ω : Type} [Field F] [Field Ω] [
   have := k0 g
   rw [e, hn, cc, h1, map_one, mul_one, cc, AlgEquiv.mul_apply, AlgEquiv.mul_apply, h2, map_mul, map_inv₀, mul_inv]
   field_simp
-variable {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-variable [IsAdicComplete (IsLocalRing.maximalIdeal A) A]
 end ProPGrothendieck.MarkedLine

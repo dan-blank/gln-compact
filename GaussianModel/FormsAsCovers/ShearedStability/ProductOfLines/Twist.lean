@@ -22,6 +22,4 @@ abbrev permute (s : Equiv.Perm (Fin r)) : Whole r S ⥤ Whole r S := (along S un
 instance (s : Equiv.Perm (Fin r)) : (permute S s).IsEquivalence where
   essSurj := ⟨fun E => ⟨(permute S s.symm).obj E, ⟨ObjectProperty.isoMk _ ((permCancel R s.symm).app E.obj)⟩⟩⟩
 
-variable {S} {z : ℍ} {X : (lines r).Large R} {θ : ℝ}
-
 end FormsAsCovers.Shear.Lines

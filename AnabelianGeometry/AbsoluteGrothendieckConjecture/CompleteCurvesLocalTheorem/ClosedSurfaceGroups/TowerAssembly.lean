@@ -13,5 +13,4 @@ variable (p : ℕ) [Fact p.Prime]
 
 theorem surfaceWeightOneVector_holds : SurfaceWeightOneVector p := Hi.hc_main
 
-variable {p}
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q

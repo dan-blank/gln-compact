@@ -21,7 +21,6 @@ def νK : Measure (AdelicMaximalCompactSubgroup (F := F) S0 n) := Measure.haar
 instance : (νK (F := F) S0 n).IsHaarMeasure := inferInstanceAs (Measure.haar).IsHaarMeasure
 variable (C M) in
 def lk (k : AdelicMaximalCompactSubgroup (F := F) S0 n) : AdelicMetaplecticGroup C M := liftH C M k.1
-variable [NeZero n]
 end EisensteinContinuation.D
 end
 end
@@ -35,7 +34,6 @@ variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl
   {ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)} {f : AdelicMetaplecticGroup C M → ℂ}
 variable [NeZero n]
 def eH (e h0 : AdelicMetaplecticGroup C M → ℂ) (y : AdelicMetaplecticGroup C M) : ℂ := ∫ k, e (lk C M k) * h0 ((lk C M k)⁻¹ * y) ∂νK S0 n
-variable {e h0 : AdelicMetaplecticGroup C M → ℂ} {K : Set (GA F S0 n)}
 end EisensteinContinuation.D
 end
 end

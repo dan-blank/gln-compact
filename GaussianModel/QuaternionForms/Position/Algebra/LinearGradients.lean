@@ -38,11 +38,6 @@ theorem Has.mem [SecondCountableTopology C] (h : Has G π f u) (c : Covers G π)
   obtain ⟨i, e⟩ := c.form p.1 k t (c.rad contDiff_id) h
   simpa using (Λ.integral_comp_comm i).trans (e ▸ z _ (m ..))
 
-variable [Calculus C] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] [Cylinder D C] [Solves D C] {o o' : C} {ray : C → S3}
-
 end
-
-variable {F D B : Type} [VField F] [VComplete F] [Group D] [TopologicalSpace D] [MeasurableSpace D] [Scaled D] [NRing B] [HasConst B]
-  {c : Const F →ᵣ B} {S : Scaling F D} {Δ : Disc S} {Z : Shape D} {y : Pt B}
 
 end QuaternionForms.Position

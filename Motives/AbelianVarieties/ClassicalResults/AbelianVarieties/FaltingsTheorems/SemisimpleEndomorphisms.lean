@@ -24,11 +24,6 @@ theorem semisimple [FiniteDimensional k V] (R : Subalgebra k (Module.End k V))
   exact (LinearMap.isNilpotent_trace_of_isNilpotent z).eq_zero
 end
 
-open MainClauses.AbelianCuspForms Rosati.TraceForm
-variable {K : Type} [Field K] [NumberField K] {ℓ : ℕ} [Fact ℓ.Prime] {V W : Type} [AddCommGroup V] [Module ℚ_[ℓ] V]
-  [AddCommGroup W] [Module ℚ_[ℓ] W] {ρ : Representation ℚ_[ℓ] (GaloisGroup K) V} {τ : Representation ℚ_[ℓ] (GaloisGroup K) W}
-  {A : AbelianVariety K}
-
 end Ring
 
 end AbelianMotives.ClassicalResults₂.FaltingsTheorems

@@ -27,6 +27,4 @@ variable (p : ℕ) [Fact p.Prime]
 theorem surface_smallSubgroupCleanQuotientRankThree : LevelTower.SmallSubgroupCleanQuotientRankGeThree p := UniversalNorms.smallSubgroupCleanQuotientRankThree_holds₂ p
 theorem surface_rankFormula : TowerFormsPoints.RankFormula p := UniversalNorms.rankFormula_holds₄ p
 
-variable {p} (h : ClassHypotheses₂ p)
-include h
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q

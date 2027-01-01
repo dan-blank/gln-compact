@@ -75,6 +75,4 @@ theorem core [DecidableEq ι] {z : α} (h : Over z X) {g : ι → Ω} {ε : ℝ}
   rw [split, add_comm (Rk X _), ← add_assoc]
   exact add_le_add (low.trans (key.trans (add_le_add up le_rfl))) le_rfl
 
-variable {p : ι → F →ₒ Ω} {T Φ : Set F}
-
 end FormsAsCovers.Sheaf.Zero

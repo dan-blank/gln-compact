@@ -182,8 +182,6 @@ def SplitImaginaryQuadraticTowerExists : Prop := ∀ R : Finset (AutomorphicTens
   (∀ v ∈ R, SplitIn C₀.le v ∧ ∀ w₀, und C₀.le w₀ = v → SplitIn C.le w₀ ∧ ∀ w, und C.le w = w₀ → Split w) ∧
   (∃ v ∉ R, ∀ z, lch η v ≠ nu (ptV _ v) z) ∧ (∃ w₀ : AutomorphicTensorProduct.Pl E₀, und C₀.le w₀ ∉ R ∧ ∀ z, lch η' w₀ ≠ nu (ptV _ w₀) z)
 
-variable {k k' : Fld} [NumberField k] [NumberField k']
-
 end BaseChangeAndInduction.QuadraticBaseChangeDatum
 end
 end

@@ -87,7 +87,4 @@ theorem Respects.next (L : Flat fun _ => N) (big : X.IsBig H) (thick : AreUnifor
   change ‖ground Y.flat (ev f) * _ - _‖ ≤ _
   rw [map_ev, ← map_mul, ← map_sub, norm_hom]; exact r.near
 
-variable (X) (lim : Tendsto ω (𝓝[>] 0) (𝓝 0))
-include lim
-
 end FormsAsCovers.Summit.Robustness.Covers

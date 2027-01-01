@@ -180,8 +180,6 @@ theorem IsIntegralVector₈.Q {x : J → F} (h : IsIntegralVector₈ x) : IsInte
 theorem IsIntegralVector₈.B {x y : J → F} (h : IsIntegralVector₈ x) (h' : IsIntegralVector₈ y) : IsIntegral ℤ (BB S x y) := ((h.add h').Q.sub h.Q).sub h'.Q
 theorem IsIntegralVector₈.ex {x : J → F} (h : IsIntegralVector₈ x) : ∃ u : J → 𝓞 F, x = fun j => (u j : F) := ⟨fun j => ⟨x j, h j⟩, rfl⟩
 def Per (N : ℕ) (φ : (J → F) → ℂ) : Prop := ∀ x u, IsIntegralVector₈ u → φ (x + (N : F) • u) = φ x
-variable (S)
-variable [IsTotallyReal F]
 end SolubleTowers.H.QuadraticGaussSums
 end
 end
@@ -200,7 +198,6 @@ def io (N : ℕ) : (J → 𝓞 F) →+ (J → F) where
   map_zero' := by funext j; simp
   map_add' x y := by funext j; simp [add_div]
 def ch (R : AddSubgroup (J → F)) (x : J → F) : ℂ := if x ∈ R then 1 else 0
-variable [IsTotallyReal F]
 end SolubleTowers.H.QuadraticGaussSums
 end
 end

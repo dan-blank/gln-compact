@@ -62,8 +62,6 @@ theorem sub_power (h : 𝓒.Sub (single b) (𝓦.W a)) (q : IsPower b l c) : �
 
 end
 
-variable {𝓦}
-
 end Graded
 
 namespace Filtration

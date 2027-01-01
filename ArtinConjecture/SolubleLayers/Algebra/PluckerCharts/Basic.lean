@@ -125,6 +125,4 @@ lemma IsPluckerVector.map (h : IsPluckerVector w) (f : R →+* S) : IsPluckerVec
   alt a i j hij := by simp [h.alt a i j hij]
   rel a b := by simpa [cols_comp, pluckerVector₂_map] using congrArg f (h.rel a b)
 
-variable {w : (ι → ι ⊕ ι) → R} {J : Finset ι}
-
 end ArtinSoluble.Charts

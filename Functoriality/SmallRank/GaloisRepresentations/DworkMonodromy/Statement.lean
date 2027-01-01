@@ -438,8 +438,6 @@ lemma mm_eq_rd_V0_at_zero {p0 : MoretBaillyTheory.PlaceOverPoint₂ (0 : Qb)} (h
   rw [hA g σ z hg hd ht]
   group
 
-variable (F X0)
-variable {F X0}
 end
 
 end DworkFamily.M.DworkMonodromyPermutation

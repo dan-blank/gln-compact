@@ -80,7 +80,4 @@ theorem spanOf_map {R Λ V 𝔻 Ω : Type} [Ring R] [Ring Λ] [AddCommGroup V] [
 
 @[simp] theorem mapColumns_one {𝔻 Ω : Type} (𝓢 : Set (𝔻 × (Ω → R))) : mapColumns (fun s => s) 𝓢 = 𝓢 := Set.image_id' _
 
-variable {Y : Geometry R} {C t T r ε : ℝ} (sym : Y.Symmetric 𝔾) (strong : Y.Strong 𝔾) (hom : Y.Uniform 𝔾 C) (M : Y.Quotient)
-include sym strong hom
-
 end FormsAsCovers.Blur

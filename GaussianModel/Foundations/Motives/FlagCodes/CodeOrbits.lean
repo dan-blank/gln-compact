@@ -101,6 +101,4 @@ theorem abs_rampDist_sub (v a) (y z y' z' : L.SubspaceFlag) : |rampDist v a y z 
 theorem abs_rampDist_sub_le (v a) (y z y' z' : L.SubspaceFlag) : |rampDist v a y z - rampDist v a y' z'| ≤ d2 y y' + d2 z z' :=
   (abs_rampDist_sub ..).trans (add_le_add (rampDist_le_l2Dist ..) (rampDist_le_l2Dist ..))
 
-variable [Stepanov L]
-
 end GaussianFoundations.Motives.Arms

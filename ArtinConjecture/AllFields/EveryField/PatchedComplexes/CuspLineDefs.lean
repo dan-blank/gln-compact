@@ -29,8 +29,6 @@ def Spaced (k : F.Prime → Fin N → ℤ) : Prop := ∃ (a : ArtinSoluble.Algeb
   (∀ q : Prop, ∃ P : ArtinSoluble.QPlace, Gal.Wild (F.prime (.ofQ p P)) ∧ (a ∈ P.ideal ↔ q)) ∧
   ∀ P v, v = F.prime (.ofQ p P) → Gal.Wild v → ∀ i, if a ∈ P.ideal then |k v i| ≤ c else (m : ℤ) ∣ k v i
 
-variable (x : StageRingProduct R →+* L) (y : Datum N (StageRingProduct R) S) (t : F.Prime → L[X]) (k : ℤ)
-
 end Num
 
 end ArtinAllFields.EF.Sh

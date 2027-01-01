@@ -37,8 +37,6 @@ def ofInvolution {f : Map α α} (e : f.IsEmb) (h : ∀ X, f (f X) = X) : Action
 @[simp] theorem fixes_ofInvolution {f : Map α α} {e : f.IsEmb} {h X} : (ofInvolution e h).Fixes X ↔ f X = X :=
   ⟨fun k => by simpa [ofInvolution] using k (-1), fun k u => by simp only [ofInvolution]; split_ifs; exacts [rfl, k]⟩
 
-variable [Fintype G] [CompleteSpace α]
-
 end
 
 variable {L : Lin} [Ranked L] {ι κ : Type} [Finite ι] [Finite κ]
@@ -82,7 +80,5 @@ theorem mem_of_double {X : L.Sub α} {x} (h : x + x ∈ X) : x ∈ X := by
   rw [← eq_of_le_of_rk_le (a := X.map (1 + 1)) (b := X) (map_le_iff.2 fun x m => by simpa using add_mem m m) (rk_map_eq fun x _ e => i x (by simpa using e)).ge] at h
   obtain ⟨y, m, e⟩ := mem_map.1 h
   rwa [sub_eq_zero.1 (i (x - y) (by simp at e; rw [sub_add_sub_comm, e, sub_self]))]
-
-variable [Complete L] (y : GaussianFoundations.Flag (L.Sub ((B → Bool) × α)))
 
 end Maass.HardSubspace₂.SeparatingFlags₂.Flags

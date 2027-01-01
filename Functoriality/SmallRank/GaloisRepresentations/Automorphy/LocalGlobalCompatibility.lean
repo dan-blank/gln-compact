@@ -25,8 +25,6 @@ theorem twistedParam_eq_shift (π : FC m) (R hR) : π.normalizedTwistParameter R
 include K in
 theorem sph_iff (π : FC m) (R hR) : (π.loc R hR).Sph ↔ Unr (π.par R hR) :=
   (K.parOps m (π.pt R hR) π.π).2.2.2.2.2.1
-include K P D
-include Q
 end AutomorphicRepresentationsGL
 end
 end
@@ -86,9 +84,6 @@ theorem proj_formula {A : Type} [CommRing A] {L M : Fld} {σ : Fin m → G} (hσ
   rw [this, hw g hg, tw_val, hR _ (mul_mem (inv_mem (hσ i)) hg) _ (hσ j), hR _ (inv_mem (hσ i)) _ hg,
     hR.inv (hσ i)]
   split_ifs <;> simp [s, mul_comm]
-variable (K : GaloisRepresentationFacts) (P : GalP) (D : T.WeilDeligneFacts) (Q : PadicHodgeFacts)
-include K P Q
-include D
 end AutomorphicRepresentationsGL
 end
 end
@@ -111,12 +106,6 @@ theorem weight_of_embeddingParam_eq (K : GaloisRepresentationFacts) {F' : Type} 
 end
 theorem max_smul (g : G) {R : Ideal Zb} (h : R.IsMaximal) : (g • R).IsMaximal :=
   Ideal.map_isMaximal_of_equiv (MulSemiringAction.toRingEquiv G Zb g)
-variable (K : GaloisRepresentationFacts) (B : Bas)
-include K B
-variable (D : T.WeilDeligneFacts)
-include D
-variable (P : GalP)
-include P
 end AutomorphicRepresentationsGL
 end
 end

@@ -32,8 +32,6 @@ theorem unitary_cj_of_unitary {π : Cusp K (Fin n)} (h : π.Unitary) (σ : K ≃
     rw [cusp_conj_val] at hφ
     obtain ⟨ψ, hψ, rfl⟩ := hφ
     simp [LinearMap.funLeft_apply, adelicTransport_mul, adelicTransport_adelicScalar, ideleTransport_archIdele, h.2 ψ hψ]⟩
-variable (B : Bas)
-include B
 end
 theorem restrictParameter_shift (x y : Pt) (s : G) (c : ℝ) (φ : Par x) : resP x y s (shift c φ) = shift c (resP x y s φ) := by
   unfold resP SymmetricPowerDeduction.Loc.shift
@@ -42,6 +40,4 @@ theorem restrictParameter_shift (x y : Pt) (s : G) (c : ℝ) (φ : Par x) : resP
     (fun c : (locOf y).Irr => (c, a.2)) (restrictIndecomposable x y s a.1)).symm
 theorem multiset_map_finset_sum₂₁ {I α β : Type} (s : Finset I) (T : I → Multiset α) (f : α → β) :
     (∑ i ∈ s, T i).map f = ∑ i ∈ s, (T i).map f := map_sum (Multiset.mapAddMonoidHom f) T s
-variable (K : GaloisRepresentationFacts) (B : Bas) {k k' : Fld} [NumberField k] [NumberField k'] {n m d : ℕ}
-include K B
 end AutomorphicRepresentationsGL.ArthurClozelStrongLifting

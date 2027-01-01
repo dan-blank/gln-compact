@@ -15,6 +15,4 @@ protected structure Axes where
   val : Fin (r + 1) → τ → A
   mem (j) : C.deg unit (val j)
 
-variable {C} {y : σ → τ → A} {d : Finset σ → G}
-
 end Arakelov.Forms

@@ -29,5 +29,4 @@ theorem mem_frattini_iff_forall_zmod_character {P : Type} [Group P] [Finite P] (
     · exact e.ge (h _)
     · exact (hy ((hM.2 _ e).ge (Subgroup.mem_top y))).elim
 
-variable (Y : ClosedProPSurfaceGroup p)
 end ProPGrothendieck.CurveFamilyReduction

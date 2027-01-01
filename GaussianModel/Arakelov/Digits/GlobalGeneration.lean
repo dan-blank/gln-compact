@@ -32,9 +32,6 @@ variable (F : Frame X d) (g : X.G)
 
 def form : (V × F.V g → k) →ₗ[k] V → X.A := .pi fun p => Fintype.linearCombination k (F.vec g) ∘ₗ .funLeft k k (p, ·)
 
-variable {V : I → Type} {u : I → ℕ} {g : I → X.G} (s : ShortDeg u g)
-include s
-
 end Frame
 end
 
@@ -53,9 +50,6 @@ variable (S) in
 structure Positive {V : ℕ+ → Type} (E : ∀ n, S.𝒜.Sub (V n)) (a : X.G) : Prop where
   bundle : IsBundle (fun n => n) E
   exact (m p : ℕ) : S.ExactFamilyAt (fun n => n) E (a + m • S.x.deg) p
-
-variable {V : ℕ+ → Type} [∀ n, Fintype (V n)] [CardHasFewDigits (fun n : ℕ+ => n) V] {E : ∀ n, S.𝒜.Sub (V n)} (h : S.Positive E a)
-include h
 
 end Setup
 end Arakelov.Digit

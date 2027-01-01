@@ -24,7 +24,4 @@ def of (M : IsomorphismClass 𝔸 R) : Big 𝔸 R := mk M.out.obj
 
 end Big
 
-open Big
-variable [NeZero r] {P : Type} (K : Cox 𝔸 P) {n₀ : ℕ} (reg : RegularFrom 𝔸 n₀) [Algebra ℚ R] {E : Big 𝔸 R} {M : IsomorphismClass 𝔸 R} {z Ω D : P → ℝ}
-
 end FormsAsCovers.Tests.Cox

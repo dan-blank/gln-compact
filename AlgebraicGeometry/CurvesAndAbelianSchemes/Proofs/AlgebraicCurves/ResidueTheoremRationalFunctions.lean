@@ -407,7 +407,6 @@ end WeierstrassCurve.Affine
 end
 
 
-section
 
 
 noncomputable section
@@ -450,7 +449,6 @@ end ModularCurve.PlaceCompletion₃
 
 end
 
-end
 
 
 
@@ -787,7 +785,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 
@@ -10564,7 +10561,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_residueTheoremK_ratFunc_of_isAlgCl
 section
 section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

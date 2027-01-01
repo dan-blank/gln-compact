@@ -13,12 +13,4 @@ abbrev on (y : Form 𝒜) (E : 𝔸.Large R) : 𝔸.Large R := cone (E.times y.c
 variable (𝔸 R) in
 def Obj : Type 1 := Quotient (isIsomorphicSetoid (𝔸.Large R))
 
-variable [Module ℝ G] {P : Type} (K : Cox 𝔸 P) {l : Multiset (P → ℝ)} {g g' : G}
-
-variable (M : 𝔸.Large R)
-
-variable [NeZero r] [Algebra ℚ R] {n₀ : ℕ} (reg : RegularFrom 𝔸 n₀) {t : G} (pos : 0 ≤ K.ord t) (one : isFin _ (on (K.form t) M))
-
-variable {K M reg}
-
 end FormsAsCovers.Boundary.Big

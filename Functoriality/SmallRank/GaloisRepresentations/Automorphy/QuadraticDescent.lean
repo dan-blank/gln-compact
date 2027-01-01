@@ -41,10 +41,6 @@ theorem residueCard_eq_pow_residueDegree₂ (W : WeilDeligneTheory.T.Weil) {k k'
   obtain ⟨-, f, -, e, -⟩ := W.sub (ptP k fd P hP) (ptP k' fd' P hP) ⟨h, rfl⟩
   have e' : GaloisComparison.qq k' P = GaloisComparison.qq k P ^ f := e
   rw [relativeResidueDegree₂, e', Nat.log_pow (show 1 < GaloisComparison.qq k P from (W.phi (ptP k fd P hP)).2.2.1)]
-variable (A : T.ArtinFiniteOrderGaloisToHeckeCharacter) (C : T.CycOf)
-include A C
-variable (G' : ArthurClozelCyclicBaseChange)
-include G'
 end AutomorphicRepresentationsGL
 end
 end
@@ -71,8 +67,6 @@ theorem aut_ext_aux (A M N : Type) [Field A] [CharZero A] [Algebra.IsAlgebraic �
 theorem aut_ext {A : Type} [Field A] [CharZero A] [Algebra.IsAlgebraic ℚ A] (i j : A →+* ℂ) :
     ∃ σ : ℂ ≃+* ℂ, ∀ a, σ (i a) = j a :=
   @aut_ext_aux A ℂ ℂ _ _ _ _ _ _ _ _ _ i.toAlgebra j.toAlgebra (RingEquiv.refl ℂ)
-variable {m : ℕ} (K : GaloisRepresentationFacts) (P : GalP) (D : T.WeilDeligneFacts) (B : Bas)
-include K P D B
 end AutomorphicRepresentationsGL
 end
 end
@@ -140,8 +134,6 @@ theorem dual_tw (π : Cusp F (Fin m)) (η : Hecke F) : (π.tw η).dual = π.dual
   rw [Cusp.dual_val, Cusp.tw_val, Cusp.tw_val, Cusp.dual_val, ← Submodule.map_comp, ← Submodule.map_comp]
   congr 1; ext f g; simp [mulFn, LinearMap.funLeft_apply, adelicDet_adelicOuterInvolution, Hecke.pow])
 end
-variable (K : GaloisRepresentationFacts)
-include K
 end AutomorphicRepresentationsGL
 end
 end
@@ -170,9 +162,6 @@ theorem sum_neg_weight_add_rho_eq_zero {a : Fin m → ℤ} (h : ∑ i, a i = 0) 
   · simp
   · have : ((∑ i ∈ Finset.range (m + 1), i : ℕ) : ℂ) * 2 = (m + 1) * m := by exact_mod_cast this
     simp only [nsmul_eq_mul]; push_cast at *; linear_combination this / 2
-variable (K : GaloisRepresentationFacts) (P : GalP) (B : Bas)
-include K B
-include P
 end AutomorphicRepresentationsGL
 end
 end
@@ -243,8 +232,6 @@ theorem characterTwist_spec {k N : Fld} (fN : FiniteDimensional ℚ N) (ι : Ql 
       refine Eq.trans (congrArg _ ?_) this
       ext i j; simp
       exact .inl (by rw [← Units.val_inv_eq_inv_val, ← map_inv]; rfl)
-variable (X : Ctx)
-include X
 end AutomorphicRepresentationsGL
 end
 end

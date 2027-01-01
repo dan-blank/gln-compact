@@ -95,8 +95,6 @@ lemma cc_mem {K : Fld} (hK : TR K) {c : G} (h : IsComplexConjugation₄ c) : c �
   rw [hφ]
   exact RingHom.congr_fun (NumberField.IsTotallyReal.complexEmbedding_isReal (φ.comp K.val.toRingHom)) ⟨x, hx⟩
 
-variable {l : ℕ} [Fact l.Prime]
-
 end TotallyRealModularity.SLTwoPerfect
 end
 end

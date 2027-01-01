@@ -206,7 +206,6 @@ end AlgebraicCurve
 end
 
 
-section
 noncomputable section
 p2m_open "IsDedekindDomain FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsDedekindDomain WithZero FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.WithZero Module FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.Module IsLocalRing FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IsLocalRing Module.IsLocalRing"
 namespace ModularCurve
@@ -251,7 +250,6 @@ open ModularCurve.Ldgr35Cs
 end ModularCurve.PlaceCompletion₃
 end
 
-end
 
 
 
@@ -290,8 +288,6 @@ end AlgebraicCurve
 end
 
 
-section
-set_option autoImplicit false
 noncomputable section
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "HasPrincipalDivisors.exists_divisor HasSeparableResidue.trace_ne_zero"
@@ -312,7 +308,6 @@ end Divisor
 end AlgebraicCurve
 end
 
-end
 
 
 section
@@ -876,7 +871,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residu
 
 section
 section
-set_option autoImplicit false
 p2m_open "AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.AlgebraicCurve FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.ModularCurve.PlaceCompletion₃ Polynomial FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.Polynomial IntermediateField FermatProofs.S_AlgebraicCurve_functionFieldRiemannRoch_of_residueTheoremK_of_isAlgClosed.IntermediateField"
 namespace ModularCurve
 namespace ResidueFieldSection

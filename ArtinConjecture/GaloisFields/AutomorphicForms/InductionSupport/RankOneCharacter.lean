@@ -16,6 +16,4 @@ namespace ArtinGaloisProofs.l3b
 
 theorem llc : LocalCorrespondence.LLC := LocalCorrespondence.local_langlands_of_supercuspidal_correspondence LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal
 
-variable {k : Fld} [NumberField k] {v : RamanujanSelberg.Pl k}
-
 end ArtinGaloisProofs.l3b

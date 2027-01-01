@@ -6,7 +6,7 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.WeakMarking
 
 namespace AbsoluteGrothendieck.WeakMarkings.U.W82.LargerGroup
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.WeakMarkings.U.L0 AbsoluteGrothendieck.WeakMarkings.U.CrossedProductTowers AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints
-  AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY AbsoluteGrothendieck.WeakMarkings.U.W82.Ff AbsoluteGrothendieck.WeakMarkings.U.W82.En Filter Topology
+  AbsoluteGrothendieck.WeakMarkings.U.TowerFormsPoints.KY AbsoluteGrothendieck.WeakMarkings.U.W82.Ff Filter Topology
 
 noncomputable section
 open AbsoluteGrothendieck.L0 (CtxAtEveryPrime ModAtEveryPrime PtAtEveryPrime Qb StepAtEveryPrime)

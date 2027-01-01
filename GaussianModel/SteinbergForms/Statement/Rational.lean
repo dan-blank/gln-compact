@@ -42,6 +42,4 @@ def Transfer : Prop := ∀ (n : ℕ) (f : CuspForm n) (ℓ : HeightOneSpectrum (
       ∀ i, g.α w i = (charAt v χ * f.α v i) ^ k) ∧
     ((∀ᶠ w in cofinite, ∏ i, g.α w i = 1) → g.IsSteinberg)
 
-variable (Q : RationalCuspForms)
-
 end SteinbergForms.Statement

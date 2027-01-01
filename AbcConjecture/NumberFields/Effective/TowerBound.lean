@@ -52,12 +52,7 @@ theorem Below.add (ha : Below h y c a) (hb : Below h y c' b) : Below h y (max c 
   rw [sq, ← two_mul]
   exact Nat.mul_le_mul_right _ (Nat.le_self_pow (Nat.two_pow_pos _).ne' 2)
 theorem Below.rebase (ha : Below h y c a) : Below h (y + c) 0 a := ha
-variable (hy : 20 ≤ y) {k : ℕ} (hk : Below h y 0 k)
-include hy hk
-
-omit hy hk
 
 end TowerBound
-open TowerBound
 
 end AbcNumberFields.E

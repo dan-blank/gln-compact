@@ -464,7 +464,6 @@ end
 theorem norm_phi (x : Pt) : ‖(weilReciprocityMap x ⟨_, (weil.phi x).1⟩).val‖ = ‖(SymplecticTransfer.unif x.v).val‖ := by
   rw [SymplecticTransfer.norm_of_val _ (LocalCoefficients.wlf.rc.val x _), SymplecticTransfer.norm_unif]
   simp [(weil.phi x).2.1]
-variable {M : Type} [Field M] [NumberField M] {E : Emb M} {R : Sys k M 1}
 end LocalCoefficients.Lift
 end
 end

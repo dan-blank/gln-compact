@@ -37,7 +37,4 @@ theorem Der.complete {J : Ideal A} [c : IsAdicComplete J A] (h : J.FG) : IsAdicC
   exact ArtinSoluble.Iwasawa.Adic.isAdicComplete_of_le_radical (sup_le Ideal.le_radical ((Ideal.span_singleton_le_iff_mem _).2 ⟨2, by simp⟩))
     (Submodule.FG.sup (h.map _) (Submodule.fg_span_singleton _))
 
-variable {p : ℕ} [Fact p.Prime] {G Λ : Type} [CommGroup G] [TopologicalSpace G] [IsFiniteZpModule p G] [CommRing Λ] [PComplete p Λ] [IsNoetherianRing Λ]
-open Iwasawa
-
 end ArtinSoluble.L

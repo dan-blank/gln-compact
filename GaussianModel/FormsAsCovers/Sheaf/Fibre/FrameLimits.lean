@@ -24,7 +24,4 @@ end
 
 abbrev Frame.gen {O : Pole L W} {G : C} {b : L.S → (G ⟶ G)} (F : Frame O b) : Gen (lift O.O) G := ⟨_, F.A, F.u, O.ρ F.A⟩
 
-variable (thick : L.Thick W)
-include thick
-
 end FormsAsCovers.Sheaf.Fibre

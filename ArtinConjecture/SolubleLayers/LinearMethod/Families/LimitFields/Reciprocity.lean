@@ -31,6 +31,4 @@ theorem _root_.ArtinSoluble.L.Fam.IsLift.wt_comp {χ : Ch L} {χ' k} (h : IsLift
   · rw [← toAbsoluteGalois_dec]; exact e (B.loc L g s)
   · simp [← toAbsoluteGalois_dec, B.dec_apply, mul_assoc]
 
-variable [B.Over L.toSubgroup]
-
 end ArtinSoluble.L.Fam.Hecke

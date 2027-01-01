@@ -59,10 +59,5 @@ theorem len_Γ {c 𝓓 𝓢 Φ} (i : IsImage B Y.toSpace x t c 𝓓 𝓢 Φ) (on
   rw [Space₂.odd, relations, iSup_of_empty] at this
   exact this.trans (congrArg (fun Z => ENNReal.ofReal (_ * (Y.G (Y.Γ T) Z).toReal)) (iSup_of_empty _))
 
-variable (k : Translates B Y.toSpace x γ) (hom : Y.Uniform 𝔾 C) (pt : 0 < t) (pu : 0 < u) (pT : 0 < T) (le : C * u ≤ T) (pos : B.G (B.Γ (t, u)) ⊥ ≠ 0)
-include k hom pt pu le pos
-
-include pT
-
 end HasImage
 end FormsAsCovers.Blur.Image

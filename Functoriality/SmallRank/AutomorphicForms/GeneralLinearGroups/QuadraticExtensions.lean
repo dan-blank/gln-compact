@@ -31,10 +31,6 @@ namespace AutomorphicRepresentationsGL.CM
 variable {k k' : Fld} [NumberField k] [NumberField k'] {s : G} {σ : k' ≃+* k'} {η : Hecke k} {n m : ℕ}
 lemma weilInductionComplexReal_map_neg (φ : Multiset (ℤ × ℂ)) : weilInductionComplexReal (φ.map fun a => (-a.1, a.2)) = weilInductionComplexReal φ := by
   simp [weilInductionComplexReal, Multiset.bind_map]
-variable [IsTotallyReal k] [IsTotallyComplex k'] (C : CycExt k k' 2 s σ η)
-include C
-variable (B : T.LocInf) (hA : T.ArtinFiniteOrderGaloisToHeckeCharacter)
-include B hA
 end AutomorphicRepresentationsGL.CM
 end
 end

@@ -38,8 +38,4 @@ variable {K}
 
 @[simp] theorem eqn_ord (g) : eqn K (K.ord g) = K.form g := by simp [eqn]
 
-variable [NeZero r] {n₀ : ℕ} (reg : RegularFrom 𝔸 n₀)
-
-variable {R : Type} [Ring R] [Algebra ℚ R] [BigLength R] {M : 𝔸.Large R} {g b : G} (pos : 0 ≤ K.ord g) (fin : isFin _ (on (K.form g) M))
-
 end FormsAsCovers.Boundary.Flat

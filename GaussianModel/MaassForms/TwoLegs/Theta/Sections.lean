@@ -58,8 +58,5 @@ structure IsTheta (C : Curve k (Shift ℓ) (Plane ℓ)) (emb : SitedFieldEmbeddi
 variable {emb : SitedFieldEmbedding L k} (le : (𝒱 : Filter ℕ) ≤ atTop) (br : Bridge (FieldUltraproduct.ultra 𝒱 _) hat 𝓜 z C) (const : ∀ Y, (red hat fun _ => Y) = emb Y)
   (h : Marking μ M δ) (b : AreBoxes e μ j X) (s0 : 0 < s) (o : ∀ v, On R (μ v)) (cR : R.Countable)
   (big : ∀ᶠ m in atTop, c * (s * #(X m).support) ≤ count 𝓜 (X m) s (s * #(X m).support / 2))
-include const b o
-
-include le br h s0 cR big
 
 end Maass.Legs.Theta

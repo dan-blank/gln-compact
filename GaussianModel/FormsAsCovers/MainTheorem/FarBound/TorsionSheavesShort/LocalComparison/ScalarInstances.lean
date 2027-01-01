@@ -60,10 +60,6 @@ def line : R.line.Stands A small := ⟨S.σ, S.upon, S.projects, S.hard, (S.chai
 
 theorem isHard : RamanujanBound.IsHard (lin (Wild.Base.ConstantUltraPower S.upon.base)) := have := S.hard; isHard_ultraPower _
 
-variable (π : Pencils S.upon.base)
-
-variable [NeZero d] [DecidableEq ι]
-
 end Stands
 
 end Seeded

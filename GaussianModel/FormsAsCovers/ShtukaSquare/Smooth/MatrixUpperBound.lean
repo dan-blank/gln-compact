@@ -48,7 +48,4 @@ theorem Space.Uniform.generate {Y : Space R} (hom : Y.Uniform 𝔾 C) (sym : Y.S
     refine nonpos_iff_eq_zero.1 ((Y.G.anti_right ?_).trans ((Y.G.map_le ..).trans i.le))
     exact (Y.times_iSup ..).trans_le (iSup_le fun σ' => le_iSup_of_le ⟨_, mul_mem_sec (const_mul_mem (c j).2 (sym.sec (g j) s)) σ'.2⟩ (Y.times_mul ..).ge)
 
-variable (sym : Y.Symmetric 𝔾) (strong : Y.Strong 𝔾) (hom : Y.Uniform 𝔾 C) (M : Y.Quotient)
-include sym strong hom
-
 end FormsAsCovers.Blur

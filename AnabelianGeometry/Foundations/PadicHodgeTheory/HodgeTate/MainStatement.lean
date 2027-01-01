@@ -12,7 +12,6 @@ variable {F : Type} [Field F] [NumberField F]
 def G1 (F : Type) [Field F] [NumberField F] (M : ℕ) : Subgroup (SpecialLinearGroup (Fin 2) F) :=
   Subgroup.closure {γ | (∃ a d : 𝓞 F, γ 0 0 = 1 + M * (a : F) ∧ γ 1 1 = 1 + M * (d : F)) ∧ γ 0 1 ∈ HilbertQuasimodularForms.dual (⊤ : Ideal (𝓞 F)) ∧
     ∀ ξ ∈ HilbertQuasimodularForms.dual (⊤ : Ideal (𝓞 F)), ∃ c : 𝓞 F, γ 1 0 * ξ = M * (c : F)}
-variable {l : ℕ} [Fact l.Prime] 
 end F
 section B
 variable {l : ℕ} [Fact l.Prime] {B : Type} [Field B]
@@ -34,6 +33,5 @@ structure BmaxPeriodRing (O : ValuationSubring B) (sh : B →*₀ ℂ_[l]) (k : 
   act : ∀ σ, IsIsometryFixingField k σ → Continuous (ac σ) ∧ (∀ c, ac σ (al c) = al c) ∧ ∃ g : B ≃+* B, (∀ b, sh (g b) = σ (sh b)) ∧
     ∀ a : A, ∃ h : ac σ a ∈ A, (pr ⟨_, h⟩ : B) = g (pr a)
   frb : Continuous Φ ∧ (∀ c, Φ (al c) = al c) ∧ ∀ a : A, ∃ h : Φ a ∈ A, pr ⟨_, h⟩ = pr a ^ q
-variable {O : ValuationSubring B} {sh : B →*₀ ℂ_[l]} {k : FinitePadicSubfield l} {ϖ : k.1} {q : ℕ} {R : Type} [NormedCommRing R]
 end B
 end PadicSections.G.HilbertFormsHodgeTate

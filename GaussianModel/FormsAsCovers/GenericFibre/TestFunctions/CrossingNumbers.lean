@@ -25,10 +25,4 @@ inductive Copies : ℕ → GrMod 𝒜 C → Prop
   | sum {m n : ℕ} {X Y : GrMod 𝒜 C} : Copies m X → Copies n Y → Copies (m + n) (X ⊞ Y)
   | iso {n : ℕ} {X Y : GrMod 𝒜 C} : Copies n X → (Y ≅ X) → Copies n Y
 
-variable [SemiLength C] {R : Type} [Ring R] [BigLength R] {U : C ⥤ ModuleCat.{0} R} [U.Additive] [PreservesFiniteLimits U] [PreservesFiniteColimits U]
-  (hU : ∀ X, elen (U.obj X) = .ofReal (len X))
-include hU
-
-omit hU
-
 end FormsAsCovers.GenericFibreTheory.Test

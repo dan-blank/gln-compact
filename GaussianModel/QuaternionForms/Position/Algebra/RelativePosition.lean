@@ -11,9 +11,4 @@ variable {F D B R ι : Type} [VField F] [VComplete F] [Group D] [TopologicalSpac
 
 def rel (p : Pt R) (x z : Point d) : ℍ := Classical.epsilon fun q => ∃ a, Δ.PlacesAt Z (ConfigurationRing.var F) (conf p ![x, z]) a ∧ q = (a 1)⁻¹ * a 0
 
-variable {Δ Z} {p : Pt R} {x z : Point d} {P : Profile D}
-
-variable (o : Δ.Obeys Z) (r : Z.Rigid)
-include o r
-
 end QuaternionForms.Position

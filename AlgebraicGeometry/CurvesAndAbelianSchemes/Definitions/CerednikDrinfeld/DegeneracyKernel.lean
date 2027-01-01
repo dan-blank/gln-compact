@@ -76,6 +76,4 @@ def heckeKernelMap [Fintype E] [Fintype V] [DecidableEq V]
     ribbonKernel D →ₗ[ℤ] ribbonKernel D :=
   ((H.T ℓ).mulVecLin).restrict (ribbonKernel_stable H ℓ)
 
-variable {E₁ V₁ E₂ V₂ : Type*}
-
 end CerednikDrinfeld

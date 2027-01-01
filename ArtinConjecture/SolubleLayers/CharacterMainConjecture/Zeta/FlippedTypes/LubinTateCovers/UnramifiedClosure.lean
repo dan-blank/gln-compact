@@ -19,6 +19,4 @@ structure Cyc where
   succ : ∀ n x, T.c (e (n + 1) x) = B.ς (T.c (e n x))
   eq_iff : ∀ n m, e n = e m ↔ n ≡ m [MOD g]
 
-variable {T} (U : Cyc K g T)
-
 end ArtinSoluble.C.Zeta.Flip.LubinTateCoverComparison.Fld

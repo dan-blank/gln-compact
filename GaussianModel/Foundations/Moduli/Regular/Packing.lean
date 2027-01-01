@@ -22,9 +22,6 @@ include h
 
 theorem symm : TwoPackings S Ψ Φ := ⟨h.2, h.1, h.4, h.3, h.5.symm⟩
 
-variable {C P : Class L} (x : PPoint C P Ω) (m : C Φ) (m' : C Ψ)
-include m m'
-
 end TwoPackings
 end
 

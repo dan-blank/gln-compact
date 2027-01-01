@@ -40,6 +40,4 @@ def ker : RIdeal (𝒪 F)⟦X⟧ := .mk' {f | J.j (B.vec f) = 0} (by simp) (by s
 
 end Space.Basis
 
-variable [VComplete F] {S : Scaling F D}
-
 end QuaternionForms.DiscComparison

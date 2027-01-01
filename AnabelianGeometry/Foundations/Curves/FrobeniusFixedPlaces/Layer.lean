@@ -33,9 +33,6 @@ theorem exists_pow_prime_pow_eq_self₂ {k : Type} [Field k] (p : ℕ) [hp : Fac
   rw [hcard] at h1
   exact congrArg Subtype.val h1
 
-variable {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] {l : ℕ}
-  {S : Set (HPlace k L)}
-
 end LayerFrobenius
 end G
 end PadicSections

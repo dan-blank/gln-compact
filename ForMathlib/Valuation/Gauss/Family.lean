@@ -46,8 +46,6 @@ theorem exists_valuation_eq_valuation_algebraMap {x : L} (hx : x ∈ adjoin K (S
   choose d hd using h.exists_valuation_aeval_eq_valuation_coeff
   exact ⟨P.coeff (d P) / Q.coeff (d Q), by simp [hd]⟩
 
-variable {R : Type*} [CommRing R] [Algebra R L] {δ : Derivation R L L} {x : L}
-
 end IsGaussFamily
 
 theorem exists_comap_eq_of_isFractionRing {R Γ : Type*} [CommRing R] [IsDomain R]

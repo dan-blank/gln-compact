@@ -38,6 +38,4 @@ end
 def Generated (g : ℕ) {σ : Type} (I : Ideal (MvPolynomial σ ℤ)) : Prop := ∃ f : Fin g → MvPolynomial σ ℤ,
   (∀ j, f j ∈ I ∧ Bounded g (f j)) ∧ ∀ F ∈ I, ∃ a : ℕ, g ! ^ a • F ∈ Ideal.span (Set.range f)
 
-variable (G : ℕ → ℕ)
-
 end AbcNumberFields.Syzygy

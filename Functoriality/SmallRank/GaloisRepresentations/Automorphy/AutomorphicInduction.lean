@@ -45,9 +45,6 @@ theorem frob_conj (S : T.SatRes) {k : Fld} (fd : FiniteDimensional ℚ k) {s : G
   refine ⟨(hs φ).1 h.1, fun x => ?_⟩
   rw [show Nat.card _ = _ from q, Ideal.mem_pointwise_smul_iff_inv_smul_mem]
   simpa [smul_sub, smul_smul, mul_assoc, smul_pow', GaloisComparison.qq] using h.2 (s⁻¹ • x)
-variable (X : Ctx) (S : T.SatRes)
-include X
-include S
 end AutomorphicRepresentationsGL
 end
 end
@@ -175,8 +172,6 @@ theorem exists_g {k : Fld} {j j' : Qb →+* ℂ} (h : j'.comp (algebraMap k Qb) 
   let c : ℂ ≃ₐ[ℚ] ℂ := AlgEquiv.ofRingEquiv (f := s) (by simp)
   have e : ∀ x, j (c.restrictNormal Qb x) = j' x := fun x => (AlgEquiv.restrictNormal_commutes c Qb x).trans (hs x)
   exact ⟨_, fun x => j.injective ((e x).trans (RingHom.congr_fun h x)), e⟩
-variable (X : Ctx) (S : T.SatRes)
-include X S
 end AutomorphicRepresentationsGL
 end
 end
@@ -198,8 +193,6 @@ theorem cyc_up (c : TensorProductLifting.Cyc m F F' E₀ σ) {F₁ : Fld} (h : T
     have := (x2 _ (mul_mem (inv_mem a) (c.coset_rep_mem_gal_base j))).2 (Gal_sup_le_left (hσ j).2)
     rw [x1 _ (inv_mem a) _ (c.coset_rep_mem_gal_base j), x1.inv a, inv_mul_eq_one] at this
     rw [this, x3]
-variable (X : Ctx) (S : T.SatRes)
-include X S
 end AutomorphicRepresentationsGL
 end
 end

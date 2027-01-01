@@ -8,8 +8,6 @@ namespace PadicSections
 namespace G
 namespace ProfiniteFrobeniusExtension
 
-open ProfiniteFrobeniusOnConstants
-
 variable (p : ℕ) [Fact p.Prime]
 
 abbrev PrimeRatFuncField : Type := RatFunc (ZMod p)

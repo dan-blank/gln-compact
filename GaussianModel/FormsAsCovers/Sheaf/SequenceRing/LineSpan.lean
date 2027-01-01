@@ -33,8 +33,6 @@ variable (S : Line κ J Z Y h ε)
 
 abbrev mul (b) := times (Values K)ᵐᵒᵖ Y.Amb (S.σ b)
 
-variable [Algebra ℚ K]
-
 end Line
 
 end FormsAsCovers.Sheaf.Ring

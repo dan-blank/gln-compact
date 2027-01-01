@@ -17,8 +17,4 @@ abbrev famMap : BddFamily 𝒰 K ⥤ BddFamily 𝒰 C :=
 
 instance [∀ i, (J i).Additive] : (famMap 𝒰 J).Additive := ⟨BddFamily.hom_ext fun i => (J i).map_add⟩
 
-variable {J} {E : ∀ i, K' i ⥤ C i} [∀ i, Scales (E i) 1] {act : ∀ i, S → (E i ⟶ E i)} {y : S} (is : ∀ i A, Gen (J i) ((E i).obj A) → Prop) {ε : I → ℝ}
-
-variable {𝒰 is}
-
 end FormsAsCovers.Sheaf.Fibre

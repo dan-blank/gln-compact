@@ -129,7 +129,5 @@ theorem ae_mix_of_isClosed (k : IsKernel κ) {V : Set Y} (c : IsClosed V) (h : �
 
 end
 
-variable [MeasurableSpace X] [OpensMeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
-
 end IsKernel
 end QuaternionForms

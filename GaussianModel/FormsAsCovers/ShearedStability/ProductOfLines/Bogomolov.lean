@@ -12,6 +12,4 @@ variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D 
 structure Constants where
   (rows : Finset ℤ) (coeff : ℤ → ℂ) (upper : ℝ) (lower : ℤ → ℝ)
 
-variable [IsTriangulated D] [IsTriangulated M] {k : Constants} {C d y : ℝ} {row : ℤ → M → D} {σ σ' : Stability D} {τ τ' : Stability M} {E : M}
-
 end FormsAsCovers.Shear

@@ -28,5 +28,4 @@ theorem part19_lemma3 {G A : Type} [Group G] [TopologicalSpace G] [IsTopological
   refine continuous_finsetProd _ fun q _ => c.comp (Continuous.subtype_mk (continuous_const.mul ?_) _)
   simp only [smul_apply_eq_smul_apply_inv_smul]
   exact continuous_id.mul (continuous_subtype_val.comp ((continuous_of_discreteTopology (α := G ⧸ H)).comp (continuous_inv.smul continuous_const)))
-variable {p : ℕ} [hp : Fact p.Prime] {Y : Su p} {γ r : ℕ} (S : CuspidalExtension.ProPSurfaceGroup p γ (r + 1) Y.Q)
 end ProPGrothendieck.CurveTowers.W

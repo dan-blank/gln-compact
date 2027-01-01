@@ -117,7 +117,6 @@ structure TowerLimitStructure (X : ExactnessPredicate) (R : Regime) (τ : ι →
 
 attribute [instance] TowerLimitStructure.rk
 
-variable {dep}
 end World
 
 section Mod

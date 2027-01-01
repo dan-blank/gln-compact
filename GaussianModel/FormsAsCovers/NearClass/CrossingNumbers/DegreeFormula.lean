@@ -18,7 +18,4 @@ theorem pow_mul_geom {R : Type*} [CommRing R] [Algebra ℝ R] {a b : R} {m : ℕ
   obtain l | l := ne.lt_or_gt
   exacts [by simp [pow_eq_zero_of_le (show m + 1 ≤ 2 * m - i by omega) y], by simp [pow_eq_zero_of_le l x]]
 
-variable {A : Atlas Y k Λ ι L} (N : A.Net) {f g v φ ψ : L → ℝ} {S S' : Set L} {c c' : ℝ} {H : P → ℝ} {m : ℕ} (bounded : N.Bounded H m)
-include bounded
-
 end FormsAsCovers.Near.Cross

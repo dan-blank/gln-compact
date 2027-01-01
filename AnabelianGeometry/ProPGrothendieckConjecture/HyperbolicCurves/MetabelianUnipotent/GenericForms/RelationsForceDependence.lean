@@ -35,6 +35,4 @@ theorem exists_rational_dotProduct_of_notMem_span (K : Subfield (Qb p)) {v : Fin
     rw [show w i • φ _ = (⟨w i, k w m i⟩ : K) • φ (Pi.single i 1) from congrArg (w i * φ ·) (funext fun j => by simp [Pi.single_apply, eq_comm]), map_smul, mul_comm]
     rfl
   exact ⟨fun i => ψ (φ (Pi.single i 1)), fun i => Subtype.prop _, by simpa [e v (.inl rfl)] using c, fun w m => by rw [e w (.inr m), show φ w = 0 from b (Submodule.subset_span m)]; simp⟩
-variable {I I' M S S' : Type} [AddCommGroup M] (K : Subfield (Qb p)) (R : ℕ → AddSubgroup M) (St : (Fin n → Qb p) → S → Prop) (y : S → I → Fin n → Qb p) (k : S → I → M)
-variable {K R St y k} {J : Set I}
 end ProPGrothendieck.HyperbolicCurves

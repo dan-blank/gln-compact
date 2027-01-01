@@ -42,5 +42,4 @@ theorem exists_prod_single_sub_one_eq_zero_of_isPGroup (p : ℕ) [hp : Fact p.Pr
   rw [← map_smul, ← sub_eq_zero, ← map_sub] at h3
   have := ((Submodule.Quotient.mk_eq_zero _).1 h3 : _ ∈ A k) w (by simpa using hw)
   simpa [d, sub_mul, mul_assoc] using this
-variable {p : ℕ} [hp : Fact p.Prime] {n : ℕ}
 end ProPGrothendieck.MarkedLine

@@ -42,7 +42,5 @@ def spread (a b : ℝ) (x : B) : (P.T a).obj (⨁ fun j => (P.T (d j)).obj M) �
     O.atRow (d j) a b x ≫ (P.T b).map (biproduct.ι (fun j => (P.T (d j)).obj M) j) := by
   rw [spread, Preadditive.comp_sum, Fintype.sum_eq_single j fun _ n => by simp [← Functor.map_comp_assoc, n.symm]]; simp [← Functor.map_comp_assoc]
 
-variable (sub : ∀ a, fresh a ⊆ deg a) (narrow : IsNarrow fresh scal) (nat : ∀ a b, ∀ z ∈ scal (b - a), ∃ y : P.T a ⟶ P.T b, y.app M = O.act a b z)
-
 end Operates
 end FormsAsCovers.Labels.Koszul

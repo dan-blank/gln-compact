@@ -18,7 +18,6 @@ def IsStableUnramifiedProPQuotient : Prop := Continuous h ∧ Function.Surjectiv
 def om (l m : Q →* Multiplicative ℤ_[p]) : ℤ_[p] := ∑ i, ((l (a i)).toAdd * (m (b i)).toAdd - (l (b i)).toAdd * (m (a i)).toAdd)
 def ActsOnSecondHomologyBy₂ (s : Ω ≃ₐ[L] Ω) (u : ℤ_[p]) : Prop := ∀ c : Q → Q, (∀ x y : Ge L, y.1 = s * x.1 * s⁻¹ → h y = c (h x)) →
   ∀ l m : Q →* Multiplicative ℤ_[p], Continuous l → Continuous m → om p (c ∘ a) (c ∘ b) l m = u * om p a b l m
-variable (ι : algebraicClosure K Ω →+* PadicAlgCl p)
 end
 def IsSubPadic (p : ℕ) [Fact p.Prime] (K : Type) [Field K] : Prop :=
   ∃ (F : Type) (_ : Field F) (_ : Algebra ℚ_[p] F), (⊤ : IntermediateField ℚ_[p] F).FG ∧ Nonempty (K →+* F)

@@ -26,5 +26,4 @@ theorem signedPerm_conj_mem_unipotentRadical_iff (h : IsSignedPermutationOf w π
   by_cases c : a = b
   · subst c; simp [h.sq]
   · simp [c, h.ne]
-variable {𝔣 : Fam n v}
 end SymplecticTransfer.G4

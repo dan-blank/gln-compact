@@ -37,8 +37,5 @@ variable (T : C.graded.Mod K) (μ : Gauge K)
 
 def rank (n : ℕ) (a b : G) (f : ∀ i, Matrix (V i) (W i) A) : ℝ≥0∞ := ⨆ (P : Place (Fin n) V) (Q) (l), T.matrixRangeENNRank μ a b (P.mat l Q f)
 
-variable (p : Fits V n) (q : Fits W n) (h : Entries (C.deg (b - a)) f)
-include p q h
-
 end Graded.Mod
 end Arakelov

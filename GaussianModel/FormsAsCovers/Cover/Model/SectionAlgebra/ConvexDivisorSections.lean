@@ -115,8 +115,6 @@ variable (o 𝒜)
 def IsChart (U : P → ℝ) (y : Fin (d + 1 + 1) → Subring.center (ℕ → Λ)) : Prop := ∀ᶠ X : 𝒜.Seq o in atTop,
   ∃ (L : _) (x : ∀ n, _ → Cen (X.tower.X n)), X.tower.Near U L ∧ (∀ n, IsParams _ (L n) (x n)) ∧ ∀ i, X.iso (y i) = (Tower.scalar (x · i)).1
 
-variable [Algebra ℚ K]
-
 end Atlas
 end
 end FormsAsCovers.Cover.Model

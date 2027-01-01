@@ -92,9 +92,6 @@ theorem map (h : Follows X Z) (f : Mat ι κ) : Follows (X.map f) fun v a => (Z 
   (h.add (typical_sup X (ker f))).mono fun _ _ _ _ =>
     (dist_triangle ..).trans (add_le_add (dist_map_le ..) (by rw [dist_of_le (Lax.map_le ..), Spec.rk_eq, rk_map_sub_eq]))
 
-variable {α : Type*} {s : Finset α} {X : α → L.Sub ι} {Z : α → ∀ (v : L.Place) a, (Loc v a).Sub ι} (h : ∀ i ∈ s, Follows (X i) (Z i))
-include h
-
 end Follows
 
 end GaussianFoundations.Motives

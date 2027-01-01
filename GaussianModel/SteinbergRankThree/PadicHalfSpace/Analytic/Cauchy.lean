@@ -75,6 +75,4 @@ theorem Sums.inv (a : Sums F x v) (n : F.constantCoeff ≠ 0) (m : ∀ i, ‖x i
   rw [← map_mul, F.mul_inv_cancel n, map_one, ← map_one MvPowerSeries.C] at c
   rwa [← e, map_inv₀, inv_eq_of_mul_eq_one_right (HasSum.unique c (sums_C 1))]
 
-variable {P : Type} [Leaf P] {𝕜 : Coef} {f g : P → Cl} {y z : P}
-
 end SteinbergRankThree.Half

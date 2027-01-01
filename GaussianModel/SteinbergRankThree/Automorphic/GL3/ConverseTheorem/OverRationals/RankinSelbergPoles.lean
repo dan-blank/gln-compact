@@ -22,7 +22,4 @@ variable {Q : RationalCuspForms}
 
 @[simp] theorem params_add (l l') (p : ℕ) : Q.params (l + l') p = Q.params l p + Q.params l' p := Multiset.add_bind ..
 
-variable (H : Q.RationalCuspFormHypotheses)
-include H
-
 end AutomorphicGLn.Converse.Rational

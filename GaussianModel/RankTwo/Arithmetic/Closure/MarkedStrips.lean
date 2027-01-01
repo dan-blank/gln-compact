@@ -137,7 +137,4 @@ theorem of_square {Z : Flow} {C : Rules.Square L Z} [C.Wide] {A : L.Sub Unit} (a
   rw [div_le_iff₀ p] at wide
   rw [dist_eq_two_mul_excess, Q.rk_mix_eq off' fun i => (C.tr _).rk_eq a]; nlinarith
 
-variable [HasCopies L] {Θ : Integers.Theta L} {u : ℕ → line} (apart : Pairwise fun m n => 2 < dist (u m) (u n)) (c : R.Countable)
-include apart c
-
 end RankTwoForms.Arithmetic.Strips

@@ -78,17 +78,6 @@ theorem baseChange [Finite ι] (A' : Type*) [CommRing A'] [Algebra A A'] :
     (KaehlerDifferential.tensorKaehlerEquiv A A' S (A' ⊗[A] S))) fun i ↦ ?_
   simp [basis_apply, RingHom.algebraMap_toAlgebra]
 
-variable {M : Type*} [AddCommGroup M] [Module A M] [Module S M] [IsScalarTower A S M]
-
-variable [Fintype ι]
-
-variable {N : Type*} [AddCommGroup N] [Module A N] [Module T N]
-    [IsScalarTower A T N] (φ : S →ₐ[A] T)
-
-variable [DecidableEq ι]
-
-variable {φ}
-
 end IsEtaleCoordinates
 
 end Algebra

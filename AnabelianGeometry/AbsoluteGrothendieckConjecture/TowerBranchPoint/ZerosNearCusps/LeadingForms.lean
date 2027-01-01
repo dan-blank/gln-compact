@@ -41,7 +41,5 @@ theorem exists_place_valuation_map_lt_iff (φ : K ≃+* K') (hφ : ∀ s : Qb p,
   exact eq_top_iff.mpr fun a _ => (h1 a).mp (e ▸ trivial)
 end
 
-variable {X : Ctx p} {A : Arith X} {M M' : Mod X}
-
 end
 end AbsoluteGrothendieck.W82.G3

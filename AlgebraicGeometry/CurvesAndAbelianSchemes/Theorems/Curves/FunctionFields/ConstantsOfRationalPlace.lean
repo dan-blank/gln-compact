@@ -93,13 +93,11 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F]
   AlgebraicCurve.constantsAreBase_of_isRational v₀ hrat hdeg
 end S_AlgebraicCurve_constantsAreBase_of_exists_isRational
 end FermatProofs
-section
 
 theorem AlgebraicCurve.constantsAreBase_of_exists_isRational {K F : Type*} [Field K] [Field F] [Algebra K F]
     [AlgebraicCurve.HasPrincipalDivisors K F]
     (v₀ : AlgebraicCurve.Place K F) (hrat : v₀.IsRational) (hdeg : v₀.deg ≠ 0) :
     AlgebraicCurve.ConstantsAreBase K F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_constantsAreBase_of_exists_isRational.solution
-end
 namespace FermatProofs.S_AlgebraicCurve_constantsAreBase_of_deg_eq_one
 
 open AlgebraicCurve
@@ -112,10 +110,8 @@ theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F]
     (hdeg ▸ one_ne_zero)
 end S_AlgebraicCurve_constantsAreBase_of_deg_eq_one
 end FermatProofs
-section
 
 theorem AlgebraicCurve.constantsAreBase_of_deg_eq_one {K F : Type*} [Field K] [Field F] [Algebra K F]
     [AlgebraicCurve.HasPrincipalDivisors K F]
     (v₀ : AlgebraicCurve.Place K F) (hdeg : v₀.deg = 1) :
     AlgebraicCurve.ConstantsAreBase K F := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_constantsAreBase_of_deg_eq_one.solution
-end

@@ -623,7 +623,6 @@ p2m_reactivate "FermatProofs.S_AlgebraicCurve_tateAgreement.MazurTorsion FermatP
 section
 section
 
-set_option linter.unusedSectionVars false
 
 noncomputable section
 

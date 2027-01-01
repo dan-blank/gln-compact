@@ -50,7 +50,4 @@ theorem Aut.wt_mul (h : HasWt B G χ k) (g a) (m : a ∈ G) : k (g * a) = k g :=
   obtain ⟨α, rfl, -, w⟩ := h
   simpa [w] using Z.PartialLFunctionIdentity.wt_mul g m
 
-variable (hπ : IsBasic B W π)
-include hπ
-
 end ArtinSoluble.L.Fam

@@ -17,6 +17,4 @@ theorem exists_gal (f : Kˣ → ℤ_[p]) (h : ∀ u v, f (u * v) = f u + f v) : 
   rw [← Units.ext (u := y ^ p ^ n) hy, show f (y ^ p ^ n) = p ^ n • f y from map_pow F _ _, dist_zero_right, nsmul_eq_mul, norm_mul, Nat.cast_pow, norm_p_pow]
   exact (mul_le_of_le_one_right (by positivity) (norm_le_one _)).trans_lt hn
 
-variable {ι : Type} [Fintype ι] {r : ι → PadicAbsoluteGaloisGroup₂ p}
-
 end ArtinSoluble.L.Purity₂.WreathDefect

@@ -65,8 +65,4 @@ def map (f : (V → R) →ₗ[R] W → R) : (V × Mono d t → R) →ₗ[R] W ×
 end Shift
 end
 
-variable {t : I → ℕ} {U V W : I → Type}
-
-variable [∀ i, Fintype (U i)] [CardHasFewDigits u U] [∀ i, Fintype (V i)] [CardHasFewDigits u V] {K : ∀ i, Submodule R (V i → R)} {L : ∀ i, Submodule R (W i → R)} {n : ℕ}
-
 end Arakelov.Digit

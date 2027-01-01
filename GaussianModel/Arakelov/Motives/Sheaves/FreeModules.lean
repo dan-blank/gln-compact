@@ -85,8 +85,6 @@ variable (𝓧 : Based) {l : 𝓧.Λ ↪ Site} {a b c : 𝓧.G} {x y : Legs τ �
 def act (l : 𝓧.Λ ↪ Site) (a b : 𝓧.G) (x : Legs τ 𝓧.X.A) : Matrix (𝓧.κ a) (𝓧.κ b) Tame :=
   (Place.expand l _ _ (fun _ => 𝓧.frame.mat _ _) x).map legs.op
 
-variable {𝓧}
-
 end Based
 
 structure Port (𝓧 : Based) (I : 𝓧.G → Type) where
@@ -103,8 +101,6 @@ def mat (a b : 𝓧.G) (x : Legs τ 𝓧.X.A) : Matrix (I a) (I b) Tame := .of f
   if (P.index a i).1 = (P.index b j).1 then 𝓧.act P.legs _ _ x (P.index a i).2 (P.index b j).2 else 0
 
 @[simp] theorem mat_zero : P.mat a b 0 = 0 := by ext : 1; simp [mat, Based.act]
-
-variable {P Q} (h : P.legs ⫫ Q.legs) {a b : 𝓧.G × 𝓨.G} {x : Legs τ (𝓧.X.prod 𝓨.X).A}
 
 end Port
 

@@ -84,8 +84,6 @@ theorem exists_ray {n m : ℕ} (z : 0 < n) (pos : 0 < m) {δ : ℝ} (p : 0 < δ)
   push_cast
   rw [mul_div_left_comm, ← div_pow, mul_comm]; norm_num
 
-variable [HasPoints K F]
-
 end Variable
 
 end FormsAsCovers.Near.Line

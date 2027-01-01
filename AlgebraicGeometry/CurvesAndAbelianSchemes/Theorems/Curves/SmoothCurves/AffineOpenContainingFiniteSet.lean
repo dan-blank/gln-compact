@@ -434,7 +434,6 @@ theorem solution
     exact (w.adicValuation_le_one_iff_mem).mp h
 end S_AlgebraicCurve_Place_exists_not_mem_and_forall_ne_mem
 end FermatProofs
-section
 
 theorem AlgebraicCurve.Place.exists_not_mem_and_forall_ne_mem
     {K F : Type*} [Field K] [PerfectField K] [Field F] [Algebra K F]
@@ -442,7 +441,6 @@ theorem AlgebraicCurve.Place.exists_not_mem_and_forall_ne_mem
     (hC : AlgebraicCurve.ConstantsAreBase K F) (v : AlgebraicCurve.Place K F) :
     ∃ f : F, f ∉ v.toValuationSubring ∧
       ∀ w : AlgebraicCurve.Place K F, w ≠ v → f ∈ w.toValuationSubring := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_Place_exists_not_mem_and_forall_ne_mem.solution
-end
 namespace FermatProofs.S_AlgebraicCurve_exists_transcendental_mem_range_stalk_iff_ne
 
 open CategoryTheory AlgebraicGeometry AlgebraicCurve

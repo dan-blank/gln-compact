@@ -388,8 +388,6 @@ def G (_ : Based R B) (_ : B → ℤ) : Type := B →₀ ℤ
 
 instance : AddCommGroup (G 𝓑 h) := inferInstanceAs (AddCommGroup (B →₀ ℤ))
 
-variable {𝓑 h}
-
 end SchurFunctorLifts.LL.BasedRingExistence
 end
 end

@@ -28,8 +28,4 @@ theorem Steady.map {ν : ℝ → N} {H : Perm σ → N} (h : Steady ν H δ) (φ
     by simp [e, ask], by simpa only [inner_map, gap_map]⟩
   convert (gap_map φ ..).trans_le h.norm_le; simp [levels]
 
-variable [Nonempty α] {y : GaussianFoundations.Flag ((lin R).Sub α)} {p : ℝ → Matrix α α R} {π : α → Perm σ}
-
-variable {ν : ℝ → R} {H : Perm σ → R}
-
 end GaussianCohomology.Fields

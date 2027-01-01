@@ -39,7 +39,5 @@ theorem nonempty (k : IntermediateField ℚ Qb) [NumberField k] (v : QPlace) : N
     exact ⟨⟨_, N.fixingSubgroup_isOpen⟩, fun u a b => (congrArg U.ρ (θ.symm_apply_apply u)).symm.trans <|
       h (θ u) ((WeilDeligneTheory.isDeg_zero (k := k) (P := v.ideal)).1 (a ▸ d u)) b⟩
 
-variable {k : IntermediateField ℚ Qb} [NumberField k] {v : QPlace} {w : RamanujanSelberg.Pl k} (W : Weil k v w) {Φ : (LocalCorrespondence.lf w).W}
-
 end Weil
 end ArtinSoluble.Z

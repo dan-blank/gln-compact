@@ -102,6 +102,5 @@ theorem lfF_finrank : Module.finrank (LeafSeriesFractionField m CC) (M.lfF (shif
   have h2 := M.rk
   omega
 
-omit hζ
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.GaussPointLeaf

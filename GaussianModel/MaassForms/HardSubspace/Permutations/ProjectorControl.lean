@@ -64,7 +64,4 @@ theorem ControlsAutomorphisms.comp {H H' O O'} (h : ControlsAutomorphisms ρ T H
   cost F := by linarith [h.cost (O' F), k.cost F, total_triangle T F (O' F) (O (O' F))]
   idle F _ m := (h.idle _ fun g n => m g (.inl n)).trans (k.idle F fun g n => m g (.inr n))
 
-variable (hρ : ∀ g X, rk (ρ g X) = rk X)
-include hρ
-
 end Maass.HardSubspace₂.Permutations

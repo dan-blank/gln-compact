@@ -45,6 +45,5 @@ theorem exists_le_card : ∃ K : Set (G ℓ), IsCompact K ∧ ∀ g : G ℓ, ∃
   rw [this, map_mul, mul_assoc (real _), (commute_real_fin _ _).eq, rat_int, e, map_mul, map_inv]; group
 
 end AdelicHaarMeasure
-open AdelicHaarMeasure
 
 end Maass.Adelic

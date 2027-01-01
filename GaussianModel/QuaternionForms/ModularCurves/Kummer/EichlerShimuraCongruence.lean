@@ -43,7 +43,4 @@ theorem Red.mul (h : Red v F G) (k : Red v F' G') : Red v (F * F') (G * G') := b
   obtain ⟨a, rfl, rfl⟩ := lift h; obtain ⟨b, rfl, rfl⟩ := lift k
   rw [← map_mul, ← map_mul]; exact fun α => ⟨_, rfl, rfl⟩
 
-variable {N m p : ℕ} [NeZero N] {χ χ₁ χ₂ : Gamma0 N → ℂ} {w w₁ : Fn} {σ : ℂ →+* ℂ} (u : v (6 * (m * N) : ℕ) = 1) (e : χ ^ m = 1)
-include u e
-
 end QuaternionForms.Modular

@@ -39,7 +39,6 @@ variable (h : IsLevel ℓ σ r) (p : 0 < W) (n : 𝒜.top R ≠ ⊥)
 include h p n
 
 variable (t : Density ℓ r d w) (l : ∀ᶠ i in σ.𝒰, degreeLT E (d i) ≤ degreeLT E (P.order i).degree)
-include t l
 
 end Poles
 

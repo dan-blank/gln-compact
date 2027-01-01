@@ -34,6 +34,4 @@ theorem mat_pi (S : N → N → Set A) (ho : ∀ i j, IsOpen (S i j)) (hc : ∀ 
   exact isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun j =>
     (ho i j).preimage (continuous_id.matrix_elem i j)
 
-variable {F : Type} [Field F] {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ₀] [Valued F Γ₀]
-
 end ArtinGaloisProofs.LevelSubgroupCompactOpen

@@ -54,7 +54,5 @@ structure Shadows (W : Set Site) (P : L.Sub Unit) (Y : k.Sub Unit) : Prop where
   tilt_eq : M.tilt j (j Y) = M.tilt j P
   le {C} : Definable (off M.ring W) C → rk (P ⊓ j C) ≤ rk (Y ⊓ C)
 
-variable {Γ : Type*} [Preorder Γ]
-
 end Kron
 end FormsAsCovers.Labels

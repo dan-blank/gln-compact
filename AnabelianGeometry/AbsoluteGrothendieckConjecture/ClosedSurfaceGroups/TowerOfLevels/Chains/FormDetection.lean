@@ -5,7 +5,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ClosedSurfaceGroups.Towe
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Nl
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem.L0
-  AbsoluteGrothendieck.CompleteCurveLocalTheorem.CrossedProductTowers Filter Topology Matrix
+  Filter Topology Matrix
 open AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Dc
 noncomputable section
 open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0 (Arith Ctx)
@@ -25,8 +25,6 @@ theorem ab_conj_eq (M : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.Mod X) 
   have h1 := ab_mul_eq_add M hv (inv_mem hv)
   rw [mul_inv_cancel, ab_one_eq_zero₃] at h1
   rw [ab_mul_eq_add M (mul_mem hv hw) (inv_mem hv), ab_mul_eq_add M hv hw, add_right_comm (M.ab v), ← h1, zero_add]
-
-variable (S : Sc A)
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem.LevelTower.Nl

@@ -12,8 +12,4 @@ theorem exists_mem_ideal_nonZeroDivisors {I : Ideal A} (h : ∀ z, (∀ a ∈ I,
 
 def NormalAt (Q : Ideal B) [Q.IsPrime] : Prop := IsDomain (Localization.AtPrime Q) ∧ IsIntegrallyClosed (Localization.AtPrime Q)
 
-variable [Algebra A B] [Module.Flat A B]
-  (H : ∀ (Q : Ideal B) [Q.IsPrime], IsRegularLocalRing (Localization.AtPrime (Q.comap (algebraMap A B))) → NormalAt Q)
-include H
-
 end ArtinAllFields.Stalk

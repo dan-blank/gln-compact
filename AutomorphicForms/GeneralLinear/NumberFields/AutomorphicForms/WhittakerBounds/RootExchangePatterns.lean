@@ -19,9 +19,5 @@ theorem continuous_el_mask (e : IsSquareZeroPattern E) : Continuous fun x => (el
 variable [AdeleTopologyProperties k]
 def Lo (E : ℕ → ℕ → Prop) (Φ : G k M → ℂ) (g : G k M) : ℂ := avg fun x => Φ (el (maskedMatrix E x) * g)
 
-variable {a b : Fin M} (c : Continuous Φ) (hq : n ≤ a.val) (hb : b.val = a.val + 1) (h : IsInvariantRationalUnipotentFromRow (a.val + 1) Φ)
-include h
-include c hq
-include hb
 end RootExchange₄
 end GeneralLinearForms.Growth

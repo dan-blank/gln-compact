@@ -10,8 +10,4 @@ variable {p : ℕ} [hp : Fact p.Prime] {G H Λ R : Type} [CommGroup G] [Topologi
 instance pComplete : PComplete p (E.𝔸 Λ) :=
   .of_mem (E.𝕀 Λ) (map_natCast (algebraMap (Iwasawa Λ G) (E.𝔸 Λ)) p ▸ Ideal.mem_map_of_mem _ (E.natCast_mem_I (Λ := Λ)))
 
-variable {E}
-
-variable (Λ)
-
 end ArtinSoluble.L.Edge

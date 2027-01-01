@@ -47,7 +47,5 @@ theorem inf_off (h : Matched F G R w X X') (o : On F.sitesᶜ Y) (o' : On G.site
   have := h.le.1; have := h.le.2
   convert h.inf (off o o') using 1 <;> order
 
-variable {k : Type} [Field k] [Module k L.M] [Scalars k L]
-
 end Matched
 end GaussianFoundations.Points

@@ -15,7 +15,5 @@ structure IsColumns (w : ℝ) (𝔤 : AddSubgroup R) : Prop where
   mul {u c : R} : u ∈ 𝔤 → c ∈ consts R → u * c ∈ 𝔤
   closed {x : ℕ → R} : (∀ n, x n ∈ 𝔤) → ∀ᶠ L in Y.limits, L x ∈ 𝔤
 
-variable {Y}
-
 end Geometry
 end FormsAsCovers.Blur

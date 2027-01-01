@@ -178,8 +178,6 @@ end
 end
 end S_AlgebraicCurve_instIsCurveOverRatFunc
 end FermatProofs
-section
 
 theorem AlgebraicCurve.instIsCurveOverRatFunc (K : Type*) [Field K] :
     AlgebraicCurve.IsCurveOver K (RatFunc K) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicCurve_instIsCurveOverRatFunc.solution
-end

@@ -14,8 +14,6 @@ theorem tw_a_mem_atEveryPrime {T : Pre0AtEveryPrime A} {d : X.F} (hd : d ∈ T.D
     T.a d u = T.act ⟨_, (hd : SemidirectProduct.inl d ∈ T.E)⟩ u := by
   simp only [Pre0AtEveryPrime.a, dif_pos (show SemidirectProduct.inl d ∈ T.E from hd)]
 
-variable (Φ : FamAtEveryPrime A) (T : Pre0AtEveryPrime A) (τ : T.KK →+* Φ.C 0)
-
 end
 
 end AbsoluteGrothendieck.W77.Tw

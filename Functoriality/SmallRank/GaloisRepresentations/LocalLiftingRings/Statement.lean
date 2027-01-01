@@ -652,6 +652,5 @@ def Indep : Prop := ∀ (n l : ℕ) [Fact l.Prime] (H : Subgroup G)
     ∃ σ₀ ∈ Z, σ = cj Y σ₀}
 end T
 
-variable {m : ℕ} (D : PH) (W : World m) (X : Ext W)
 end LocalLiftingRing
 end

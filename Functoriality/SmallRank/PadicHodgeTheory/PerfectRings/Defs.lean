@@ -1168,7 +1168,6 @@ structure Hom (σ : R →+* R') (s : CoRes C R) (s' : CoRes C R') where
   sz : ∀ a, Semi σ (z a)
   hι : ∀ a, z a ≫ (ab R').map (s'.ι a) = (ab R).map (s.ι a) ≫ i a
   hπ : ∀ a, i a ≫ (ab R').map (s'.π a) = (ab R).map (s.π a) ≫ z (a + 1)
-variable {s}
 end CoRes
 end
 end PerfectRingCohomology

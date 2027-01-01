@@ -34,8 +34,4 @@ theorem represents_character {k : Type} [Field k] [NumberField k] {χ : Place k 
   obtain ⟨ξ, b⟩ := Analysis.exists_charAt ψ
   exact (characters k _ ⟨ξ, rfl⟩).congr (by filter_upwards [a, b] with v a b; rw [a, b])
 
-variable [GaussianFoundations.Integers.Large L] (forms : ∀ α : Place ℚ → Multiset ℂ, LanglandsGroupTheory.Statement.IsCuspForm α → Represents Θ α) {Q : RationalCuspForms} {F : AllForms}
-  (K : AllSatisfyClassicalTheorems Q F) (pub : ∀ π, Q.rank π = 3 → RankThreeCuspFormHypotheses Q π) {π : Q.Form}
-include forms K pub
-
 end LanglandsGroupTheory.RankThree

@@ -12,8 +12,5 @@ variable {E : IntegralType p f (WittVector p κ) K} (t : Tower E)
 
 def G (m : ℕ) : Finset E.Pt := univ.image fun b : TruncatedWittVector p m κ => b.out • t.ξ m
 
-variable (hκ : Fintype.card κ = p ^ f)
-include hκ
-
 end Tower
 end ArtinSoluble.P.Honda

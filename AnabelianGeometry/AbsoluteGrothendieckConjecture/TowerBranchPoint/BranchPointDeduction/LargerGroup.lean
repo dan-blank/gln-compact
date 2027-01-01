@@ -17,7 +17,5 @@ theorem pointClassEigensectionValues_of_hypotheses (h : In p) : PointClassEigens
   rw [a3] at this
   simpa [L1.yB] using this
 
-variable {X : Ctx p} {A : Arith X}
-
 end
 end AbsoluteGrothendieck.W82.BranchPointDeduction

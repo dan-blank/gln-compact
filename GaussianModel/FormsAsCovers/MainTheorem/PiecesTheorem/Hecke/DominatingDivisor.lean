@@ -24,6 +24,4 @@ def Term.eval (f : ι → ℝ) : Term ι → ℝ
 def lattice (f : P → ι → ℝ) : AddSubgroup (P → ℝ) := .ofSub (.range fun (t : Term ι) p => t.eval (f p)) ⟨_, .zero, rfl⟩ <| by
   rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩; exact ⟨s.sub t, rfl⟩
 
-variable [Divisors P] {X : Summit.Model P d} {B : (convex P).Convex} {c : P → Chain n} {υ f Z A : P → ℝ} {L : List (P → ℝ)}
-
 end FormsAsCovers.Summit.Hecke

@@ -5,7 +5,7 @@ open scoped Classical ComplexConjugate ENNReal Topology
 
 noncomputable section
 namespace GeneralLinearForms.Proofs₂.GammaFactorMultisetShift
-open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.GodementJacquet GeneralLinearForms.ArchimedeanWhittaker GeneralLinearForms.ArchimedeanParameters GeneralLinearForms.ArchimedeanConverse
+open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.GodementJacquet GeneralLinearForms.ArchimedeanWhittaker GeneralLinearForms.ArchimedeanParameters
 
 theorem shift (A B : Multiset ℂ) (h : A + A.map (· - 1) = B + B.map (· - 1)) : A = B := by
   have inj : Function.Injective (fun z : ℂ => z - 1) := sub_left_injective

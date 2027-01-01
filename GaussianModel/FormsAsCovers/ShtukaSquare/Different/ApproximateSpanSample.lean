@@ -51,6 +51,4 @@ theorem exists_column {N : ℕ} (f : Fin (N + 1) → Submodule Kᵐᵒᵖ F) (J)
         (le_iSup₂_of_le ⟨k, le⟩ k.lt_succ_self le_rfl))))
   exact ⟨l, le_trans (by simp) ((this _ le_rfl).trans (Rk.mono_left (iSup₂_le_iSup ..)))⟩
 
-variable [Serves K F]
-
 end FormsAsCovers.Blur.True

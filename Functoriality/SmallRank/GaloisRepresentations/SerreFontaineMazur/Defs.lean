@@ -236,9 +236,7 @@ lemma Up_mul (a d a' d' : Aˣ) (b b' : A) :
     Up a d b * Up a' d' b' = Up (a * a') (d * d') (a * b' + b * d') := Units.ext (by simp)
 lemma Up_one : Up (1 : Aˣ) 1 0 = 1 := Units.ext (by simp [Matrix.one_fin_two])
 end
-variable {l : ℕ} [Fact l.Prime]
 
-variable {F : Fld} {P : Ideal Zb} {s : Rep 2 (ZMod l)} {φ : G}
 end TotallyRealModularity.Kb
 end
 end

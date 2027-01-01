@@ -25,7 +25,5 @@ variable (B) in
 def share (c k : ℕ) (K : Submodule V.R B.M) (a : Λ) : ℝ := ∑ l ∈ range k,
   (B.dim (K ⊓ B.im ((𝔹.y ^ c) ^ l)) - B.dim (K ⊓ B.im (𝔹.y ^ c * (𝔹.y ^ c) ^ l) ⊔ (K ⊓ B.im ((𝔹.y ^ c) ^ l)).map (B.act a)))
 
-variable {𝔹}
-
 end Band
 end FormsAsCovers.Bound.Flat

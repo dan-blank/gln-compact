@@ -20,10 +20,6 @@ def towers [Divisors X] : Filter (Tower K d X) := countableGenerate ((fun u => {
 
 instance [Divisors X] : CountableInterFilter (towers K X d) := inferInstanceAs (CountableInterFilter (countableGenerate _))
 
-variable [Algebra ℚ K]
-
-variable [NeZero d] [Divisors X]
-
 end
 
 end FormsAsCovers.Infinity.True

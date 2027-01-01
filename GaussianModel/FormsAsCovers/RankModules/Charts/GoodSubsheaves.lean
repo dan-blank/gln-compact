@@ -25,8 +25,5 @@ def space (C : I → W.Good M) : L.Sub Unit := Φ.sub fun i => W.rows (C i).ι
 variable (Φ) in
 abbrev oper (s : I → (W.T a ⟶ W.T b)) : Op L := Φ.op fun i => W.act M (s i)
 
-variable [𝒱.NeBot] (Φ) (reg : W.Regular M)
-include reg
-
 end Twists
 end FormsAsCovers.Labels

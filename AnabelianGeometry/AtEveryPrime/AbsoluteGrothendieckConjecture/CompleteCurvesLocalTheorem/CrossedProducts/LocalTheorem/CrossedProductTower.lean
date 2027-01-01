@@ -41,10 +41,5 @@ structure OutAtEveryPrime : Prop where
   rank : Q.TowerFormsPoints.RankFormulaAtEveryPrime p
   pt : Q.L0.SectionGivesBlock₂AtEveryPrime p
   hii : Q.SurfaceWeightOneVectorAtEveryPrime p
-variable {p} (I : Q.ClassHypotheses₂AtEveryPrime p)
-include I
-
-variable (O : OutAtEveryPrime p)
-include O
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.X

@@ -101,6 +101,4 @@ theorem trans_F (F : Fld) [FiniteDimensional ℚ F] (P Q : Ideal Zb) [P.IsPrime]
   obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite (A := 𝓞 F) (G := Qb ≃ₐ[F] Qb) P Q h
   exact ⟨g.restrictScalars ℚ, gal_iff.2 fun x hx => g.commutes ⟨x, hx⟩, hg⟩
 
-variable {p : ℕ} [Fact p.Prime] {d1 : I1} {d2 : I2 d1}
-
 end ArtinGaloisProofs.InducedHodgeTateWeightStep

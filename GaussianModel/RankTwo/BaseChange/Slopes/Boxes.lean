@@ -56,6 +56,4 @@ theorem Pad.cost_auxiliarySystem_value_eq_corank_mul_hull (P : Pad Ω) {Y : Ω.S
   simp only [Pad.cost, pow_unit, ← this, Sys.rank_mul, Sys.rank_sys, excess_top_unit, Pad.r] at p ⊢
   field_simp
 
-variable (V : Variety Ω (Fin 2)) (i : Fin 2)
-
 end RankTwoForms.Slopes

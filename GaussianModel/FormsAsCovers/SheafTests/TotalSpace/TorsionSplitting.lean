@@ -22,9 +22,6 @@ namespace Big
 def Has (Q : 𝔸.Large R → Prop) (E : Big 𝔸 R) : Prop := ∀ X, mk X = E → Q X
 
 end Big
-open Big
-
-variable [NeZero r] {P : Type} (K : Cox 𝔸 P) {n₀ : ℕ} (reg : RegularFrom 𝔸 n₀) [Algebra ℚ R] {g a b : G}
 
 end Cox
 end FormsAsCovers.Tests

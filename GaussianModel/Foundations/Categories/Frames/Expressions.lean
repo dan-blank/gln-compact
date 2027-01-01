@@ -22,8 +22,4 @@ theorem map (f : Mat κ ν) : IsExpr A X → IsExpr A fun u => (X u).map f := fu
 end IsExpr
 end
 
-variable {C : Type} [SmallCategory C] [Abelian C] [MonoidalCategory C] [SymmetricCategory C] [Numbers C] [Statement.Rules C] {L L' : Lin} [World L]
-  [World L'] {ξ : ℕ → ℝ} {Λ : LimitCategory (fun _ => C) ξ} {Ω : ModelUltralimit (hyperfilter ℕ) (fun _ => L) (fun n => (ξ n).exp) L'}
-  {V : ConstSeq fun _ => C} (K : Completion C L)
-
 end GaussianFoundations.Cat.Frames

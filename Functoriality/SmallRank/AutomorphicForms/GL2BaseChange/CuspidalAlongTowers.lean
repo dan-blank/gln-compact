@@ -468,7 +468,6 @@ theorem card_over {k K : Fld} [NumberField k] [NumberField K] (h : k ≤ K) (τ 
       invFun := fun a => ⟨a.toRingHom, RingHom.ext fun r => a.commutes r⟩
       left_inv := fun t => Subtype.ext (RingHom.ext fun _ => rfl)
       right_inv := fun a => AlgHom.ext fun _ => rfl }
-variable {k K : Fld} [NumberField k] [NumberField K]
 end CyclicBaseChange.E.GL2BaseChangeComposition
 end
 end

@@ -44,6 +44,4 @@ theorem isContinuous_ofMatrix [TopologicalSpace G] [TopologicalSpace k] [IsTopol
   fun _ l => l.continuous_on_pi.comp (c.matrix_mulVec continuous_const)
 end
 
-variable {ℓ : ℕ} [Fact ℓ.Prime] {d w : ℕ}
-
 end Weights.Examples

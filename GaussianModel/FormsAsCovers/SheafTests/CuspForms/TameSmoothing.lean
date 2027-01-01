@@ -45,6 +45,4 @@ structure IsTame (N : ℕ) (φ : GA k E → ℂ) : Prop where
 
 theorem IsTame.mono (t : IsTame N φ) (d : N ∣ M) : IsTame M φ := ⟨t.1, fun h m => t.2 h (principal_le d m), t.3, t.4⟩
 
-variable {V : Set (GA k E)} {β : GA k E → ℝ}
-
 end FormsAsCovers.Tests.Cusp

@@ -538,7 +538,6 @@ lemma Sup.dg {N : Matrix (Fin n) (Fin n) K} (h : Sup N) {x : K} (hx : x ≠ 0) :
   · simp [h i j c]
 noncomputable def ex (N : Matrix (Fin n) (Fin n) K) : Matrix (Fin n) (Fin n) K :=
   ∑ i ∈ Finset.range (n + 2), (i.factorial : K)⁻¹ • N ^ i
-variable [CharZero K] {N : Matrix (Fin n) (Fin n) K}
 end LocalLiftingRing.B
 end
 section

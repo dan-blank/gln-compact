@@ -31,7 +31,6 @@ structure LayerMatrixData where
   mat : ∀ (k : HomologyTrivialAutomorphisms p O) (y : _ → O) (J : Matrix _ _ (SurfacePowerSeriesRing p h)), (∀ i, (y i : Q) = k.1 (x i) ∧ IsSurfaceFoxVector x χ (y i) (J i)) → (ρ k⁻¹).1 = Φ.π * J.map (ge p h) * Φ.s
 variable {p O} in
 abbrev LayerMatrixData.im (L : LayerMatrixData p O) : Subgroup (GL (Fin (2 * L.h - 2)) (LayerCoefficientField p L.h)) := (G.subgroupOf (HomologyTrivialAutomorphisms p O)).map L.ρ
-variable {E : Type} [Group E] [TopologicalSpace E]
 end
 def ForAllSurfaceGroups (T : ∀ (p : ℕ) [Fact p.Prime], ClosedProPSurfaceGroup p → Prop) : Prop := ∀ (p : ℕ) [Fact p.Prime] Y, T p Y
 def ForallClosedOuterAutomorphismGroups (T : ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p), Subgroup (MulAut Y.Q) → Prop) : Prop := ForAllSurfaceGroups fun p _ Y => ∀ G, IsClosedOuterAutomorphismGroup G → T p Y G

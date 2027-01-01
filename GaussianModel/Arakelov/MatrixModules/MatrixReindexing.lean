@@ -157,7 +157,5 @@ theorem expand_mk (φ : ∀ i, A →+ Matrix (V i) (W i) B) (x) : expand l P Q �
 @[simp] theorem expand_const (φ : ∀ i, A →+ Matrix (V i) (W i) B) (x) : expand l P Q φ (const x) = mat l P Q fun i => φ i (x i) := by
   rw [const_eq, expand_mk, mat]; exact flat_congr P Q (.of_forall fun _ => Matrix.ext fun _ _ => Rows.map_scalar ..)
 
-variable {C C' : (τ → A) → Prop} [SumClosed C] [SumClosed C'] {x y : Legs τ A} {S : Set Site}
-
 end Place
 end Arakelov

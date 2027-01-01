@@ -42,7 +42,6 @@ namespace LocalCoefficients.Lift
 variable {l : ℕ} [Fact l.Prime]
 def rU (l : ℕ) [Fact l.Prime] : (Ol l)ˣ →* (kl l)ˣ := Units.map (IsLocalRing.residue (Ol l)).toMonoidHom
 def B1 (l : ℕ) [Fact l.Prime] : Subgroup (Ql l)ˣ := (rU l).ker.map (uq l)
-variable {K L : Fld} [NumberField K] [NumberField L] {le : K ≤ L} {σ : L ≃+* L}
 end LocalCoefficients.Lift
 end
 end

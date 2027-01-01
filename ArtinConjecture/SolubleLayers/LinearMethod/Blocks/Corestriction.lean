@@ -22,8 +22,4 @@ theorem trace_cob (e : M →+ M) (eq : ∀ u m, e (a (φ u) m) = a (φ u) (e m))
   rw [map_sum, ← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun q _ => by simp [hz]
 
-variable [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace U] [TopologicalSpace M] [IsTopologicalAddGroup M] [TopologicalSpace N]
-  (o : IsOpenEmbedding φ) (ct : ∀ g, Continuous (a g))
-include o ct
-
 end ArtinSoluble.L.Blk.Corestriction₃

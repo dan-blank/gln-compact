@@ -149,8 +149,4 @@ theorem continuous_excessOver₂ {α : Type*} [TopologicalSpace α] {X Y : α �
 theorem continuous_distOver {α : Type*} [TopologicalSpace α] {X Y : α → L.Sub ι} (x : Continuous X) (y : Continuous Y) :
     Continuous fun a => distOver S (X a) (Y a) := (continuous_excessOver₂ hS x y).add (continuous_excessOver₂ hS y x)
 
-variable {α : Type*} {l : Filter α} {X : α → L.Sub ι}
-
-variable [l.NeBot] [Complete L]
-
 end Maass

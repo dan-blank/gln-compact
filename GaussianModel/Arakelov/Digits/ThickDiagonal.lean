@@ -77,9 +77,5 @@ def expand (a) : (S.F.V a → S.R α) →ₗ[S.R α] Series d (S.R α) := Fintyp
 
 def row (t : ℕ) (a) : S.𝒜.Sub (S.F.V a) := fun α => (cut t ∘ₗ S.expand α a).ker
 
-variable {t : I → ℕ} {a : I → X.G} (ht : Short u t) (ha : ShortDeg u a)
-
-include ht ha
-
 end Setup
 end Arakelov.Digit

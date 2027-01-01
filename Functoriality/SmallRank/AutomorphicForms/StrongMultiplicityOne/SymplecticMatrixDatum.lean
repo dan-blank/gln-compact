@@ -47,7 +47,6 @@ def eS : (Fin 0 → Multiplicative ℝ) × GA F S0 n ≃ₜ* ArchimedeanSymplect
   map_mul' _ _ := rfl
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
-variable {E : URep (ArchimedeanSymplecticGroup F n)}
 end LocalHarmonicAnalysis.StrongMultiplicityOne₂.X
 end
 end

@@ -66,6 +66,5 @@ variable {ω : ℕ → GQ → ℂ_[p]} {R : Set ℂ_[p]} (fin : R.Finite) (tor :
   (hS : IsPrimeSet L.toSubgroup S) (N : OpenSubgroup GQ)
   (h : ∀ᶠ m in NatHyperfilter, Z.IsChar (G m) .univ (ω m) ∧ ∀ g ∈ G m, ω m g ∈ R ∧ (g ∈ N → ‖ω m g - 1‖ < 1))
   (unr : ∀ v, Place.ofSeq p v ∉ S → ∀ᶠ m in NatHyperfilter, ∀ g ∈ G m, g ∈ (v m).I → ω m g = 1)
-include fin tor hG hS h unr
 
 end ArtinSoluble.L.Fam.LimitFieldTwists

@@ -19,8 +19,6 @@ def Chain : ∀ {l : ℕ} {g b : X.G}, (Fin (l + 1) → ℕ) → (F.V g → (Fin
 
 def Ker (T : Fin (l + 1) → ℕ) (g b : X.G) (f : (Fin l → F.V a) → (X.prod X).A) : Prop := (∀ z, f z ∈ (X.prod X).deg (g, b)) ∧ F.Chain T fun p z q => F.double g b (f z) p q
 
-variable {F}
-
 end Frame
 
 namespace Setup
@@ -33,8 +31,6 @@ abbrev leg (c : ℕ) := c • S.x.deg + c • S.x.deg
 
 variable (S) in
 def High (c : ℕ) (g : X.G) : Prop := 0 ≤ e.degree (g - S.leg c)
-
-variable {c : ℕ} {T : Fin (l + 1) → ℕ}
 
 end Setup
 end Arakelov.Digit

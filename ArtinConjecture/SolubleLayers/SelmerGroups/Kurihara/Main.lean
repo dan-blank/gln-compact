@@ -30,6 +30,4 @@ theorem IsKurihara.level (h : θ.IsKurihara S Q f D) (hS : IsLevel K S) (hS' : I
     simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, θ.lower_eul k hZ, lower_cofactor, map_mul]
     ring
 
-variable [PComplete p A]
-
 end ArtinSoluble.System

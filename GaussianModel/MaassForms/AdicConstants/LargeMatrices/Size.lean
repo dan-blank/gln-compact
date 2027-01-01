@@ -219,7 +219,5 @@ theorem Below.of_isIntegral {C : ℝ} (h : ∀ᶠ i in τ.𝒰, ∀ u u', IsInte
   · simpa [Spot.abs, mul_assoc, Real.exp_nat_mul] using pow_le_pow_left₀ (house_nonneg _) (h u u').2 (finrank ℚ K)
   · simpa [Spot.abs, FinitePlace.norm_embedding] using! FinitePlace.norm_le_one K p (⟨_, (h u u').1⟩ : 𝓞 K)
 
-variable {ι κ : ℕ → Type} {a : ∀ i, Matrix (ι i) (κ i) K}
-
 end Adic
 end Maass

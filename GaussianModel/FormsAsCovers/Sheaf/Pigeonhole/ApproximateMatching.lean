@@ -36,6 +36,4 @@ theorem Near.map (h : Near (.id A) R Z ε η T z₀ d Λ σ) (φ : A →+* A') :
 
 end
 
-variable [Algebra ℚ A] {a b : A}
-
 end FormsAsCovers.Sheaf.Pigeon

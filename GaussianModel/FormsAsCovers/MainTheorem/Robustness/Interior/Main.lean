@@ -60,6 +60,4 @@ theorem IsInner.rank_twist {K N : ℕ} {η a : ℝ} {Z : ∀ i, Set (Form ((C i)
   rw [abs_le] at two three ⊢
   constructor <;> linarith only [two, three]
 
-variable (X) [NeZero d]
-
 end FormsAsCovers.Summit.Robustness.Inner

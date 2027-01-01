@@ -474,7 +474,6 @@ theorem good_iso {G : Type} [Group G] [TopologicalSpace G] {ρ ρ' : Rp G} (h : 
       rintro x _ ⟨y, a, rfl⟩; exact ⟨_, hW x y a, h x y⟩) with a | a
     · exact Or.inl (Submodule.map_eq_bot_iff.1 a)
     · exact Or.inr (Submodule.map_eq_top_iff.1 a)
-variable {ι : Type} [Fintype ι] [DecidableEq ι] {n : ℕ} (e : Fin n ≃ ι)
 end AutomorphicRepresentationsGL.CM
 end
 end

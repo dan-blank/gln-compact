@@ -144,8 +144,6 @@ end Place
 instance instHasLocalResidue : HasLocalResidue K F where
   exists_data v := ⟨v.localResidueDataOfExtend⟩
 
-variable [HasCanonicalLocalResidueKStar K F]
-
 end AlgebraicCurve
 
 end

@@ -17,8 +17,6 @@ variable [CommRing A] [Algebra (Qp p) A]
 
 @[simp] theorem comp_tmul (φ : Module.Dual (Qp p) A) (a) (c : C) : P.comp φ (a ⊗ₜ c) = φ a • c := rfl
 
-variable [Module.Finite (Qp p) A] (S : Subsemiring (X → C))
-
 end Tensor
 
 def Lat (y : ι → Qp p) : Prop :=
@@ -103,7 +101,5 @@ theorem iwasawa_mem_boundaryValues (ℓ) {y : Chars p σ → Qp p} (h : IsIwasaw
   exact mem_boundaryValues d0 hb.1 fun τ ξ _ => ⟨_, hb.2 ξ, .of_forall fun n => by rw [ev_smul, e]⟩
 
 end BV
-
-variable {J : Finset (Marked p)} 
 
 end ArtinSoluble.D.Tests.MomentBoundaryValues

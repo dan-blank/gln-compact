@@ -24,9 +24,4 @@ theorem card_cmType (K : PField p) [FiniteDimensional ℚ_[p] K] [HasQuad K] (t)
   have a := le t; have b := le !t
   rw [Bool.not_not] at b; omega
 
-variable {K : PField p} [FiniteDimensional ℚ_[p] K] [HasQuad K] {X C A : Type}
-  [NontriviallyNormedField C] [NormedAlgebra (PadicAlgCl p) C] [IsUltrametricDist C] [CompleteSpace C] [IsAlgClosed C]
-  [NormedCommRing A] [NormedAlgebra (PadicAlgCl p) A] [NormOneClass A] [IsUltrametricDist A] [CompleteSpace A]
-  [NormedAlgebra C A] [FiniteDimensional C A] [IsLocalRing A] {M : Submonoid (X → C)} {U : Set X} {δ : X → Kˣ →ₜ* Aˣ}
-
 end ArtinSoluble.L.Multivectors.AnalyticCoordinates

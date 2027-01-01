@@ -29,6 +29,4 @@ theorem deriv_mul_le {f g : E → ℂ} (c : ContDiff ℝ ∞ f) (d : ContDiff �
         (sum_le_sum fun j m => by grw [a j (by grind), b _ (by omega)])
     _ ≤ _ := by rw [← sum_mul, ← sum_mul, ← Nat.cast_sum, Nat.sum_range_choose]; push_cast; gcongr; simp
 
-variable (E) [FiniteDimensional ℝ E]
-
 end Automorphic.Family

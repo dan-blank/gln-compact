@@ -30,7 +30,5 @@ theorem cl_eqv_trans {X : Ctx p} {M : L0.Mod X} (z : Pt M) {x y w : z.G.CC} (h :
   obtain ⟨b, rfl⟩ := h'
   exact ⟨a + b, by rw [cl_beta_add]; ring⟩
 
-variable {X : Ctx p} {A : Arith X} 
-
 end
 end AbsoluteGrothendieck.LevelTower.Cl

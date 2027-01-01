@@ -41,11 +41,5 @@ theorem Loose.lim_ideal (h : Y.Loose) (rel : ∀ p ∈ Rel, p.2 ∈ sec R p.1) {
   simp only [iSup_option, Option.elim, e] at l
   exact (Y.G.anti_right (sup_le_sup_left (iSup_comp_le (fun p : Rel => Y.im p.1.2 (D - p.1.1)) _) _)).trans l
 
-variable {𝔤 : AddSubgroup R} (N : Y.IsColumns w 𝔤) (rel : ∀ p ∈ Rel, p.2 ∈ sec R p.1)
-include N rel
-
-variable (count : Rel.Countable)
-include count
-
 end Geometry
 end FormsAsCovers.Blur

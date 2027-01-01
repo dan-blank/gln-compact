@@ -41,6 +41,4 @@ def emP (S : Finset (HeightOneSpectrum R)) :
 def em (S : Finset (HeightOneSpectrum R)) : FiniteAdeleRing R K :=
   RestrictedProduct.inclusion _ _ (le_principal_iff.mpr univ_mem) (emP S)
 
-variable {L : Type*} [NormedField L] [IsUltrametricDist L]
-
 end ArtinGaloisProofs.FactorPermutationIntertwines

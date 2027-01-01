@@ -24,6 +24,5 @@ def bit (σ : GalQ) (b : Qbar) : ZMod 2 := if σ b = b then 0 else 1
 def sign : AddChar (ZMod 2) Qbar := AddChar.zmodChar 2 neg_one_sq
 
 variable (two : Module.finrank ℚ F = 2) (splits : ∃ᶠ p : Nat.Primes in cofinite, Splits F p) (n : ℕ)
-include two splits
 
 end Maass.Legs.ReciprocityClassField.ClassField

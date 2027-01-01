@@ -28,6 +28,4 @@ theorem exists_extension_of_isIntegral_of_ker_le {A B k : Type} [CommRing A] [Co
     Ideal.algebraMap_quotient_injective φ' hi
   exact ⟨l.comp (Ideal.Quotient.mk Q), fun a => hl (Ideal.Quotient.mk _ a)⟩
 
-variable {R B : Type} [CommRing R] [IsDomain R] [CharZero R] [CommRing B] [IsDomain B] [Algebra R B] [FaithfulSMul R B] [Algebra.IsIntegral R B]
-
 end ProPGrothendieck.SurfaceActionLimitTower.M

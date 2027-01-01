@@ -25,6 +25,4 @@ def map (ι : L →+* L') : Dat L' T H rk where
 def Pres (i : ℕ) : Prop := ∀ t (x : Fin (rk i) → L), x ∈ D.B i → (D.op t i - D.ev t • (1 : Matrix _ _ L)) *ᵥ x ∈ D.B i
 end Dat
 
-variable {ι : L →+* L'} (C : FieldExtensionCoordinates ι) (D : Dat L T H rk)
-
 end ArtinGaloisProofs.f6_63v

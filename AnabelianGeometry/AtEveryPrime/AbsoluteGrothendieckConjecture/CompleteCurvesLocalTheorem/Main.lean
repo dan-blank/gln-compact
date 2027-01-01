@@ -43,7 +43,5 @@ theorem dualityThetaCompatibility_holds₃_atEveryPrime : ClosedSurfaceClasses.U
 theorem completeCurveLocalTheorem₂_Form_atEveryPrime : OneCuspConstantClasses.Form_Cut_atEveryPrime p := Du.plane_form_of_dualityThetaCompatibility_atEveryPrime p (dualityThetaCompatibility_holds₃_atEveryPrime p)
 
 theorem completeCurveLocalTheorem₂_Org_atEveryPrime : OneCuspConstantClasses.Org_Cut_atEveryPrime p := Og.senMatrixAtOrigin_of_senOperatorHypotheses_atEveryPrime p (senOperatorHypotheses_holds_atEveryPrime p)
-variable {p} (h : InAtEveryPrime p)
-include h
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂

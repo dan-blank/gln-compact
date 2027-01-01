@@ -39,8 +39,5 @@ theorem mem_ind (E : (⨂[ℂ] i, (borelBlockCharacter x χ i).Y) ≃ₗ[ℂ] �
   · exact (h.2 b (fun k => (l k).det) (fun _ _ => q.1 _ _) (fun k => (q.2 k ⟨k, rfl⟩ ⟨k, rfl⟩).trans (dt _ _).symm) g).trans (key _ _).symm
 
 end FullPrincipalSeries
-open FC Polynomial
-
-variable {π : Form} {w : RamanujanSelberg.Pl π.K} {V : LocalCorrespondence.WD (LocalCorrespondence.lf w) π.f.n} {a : LocalCorrespondence.ArtinMapFamily} {χ : Fin π.f.n → (w.adicCompletion π.K)ˣ →* ℂˣ}
 
 end ArtinSoluble.Z.Form

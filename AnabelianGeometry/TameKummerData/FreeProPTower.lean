@@ -47,8 +47,6 @@ structure S6Cusps where
 
 attribute [instance] S6Cusps.fin S6Cusps.dec
 
-variable {p : ℕ} [Fact p.Prime] {G : Type} [Group G]
-
 end
 
 end TameKummerData

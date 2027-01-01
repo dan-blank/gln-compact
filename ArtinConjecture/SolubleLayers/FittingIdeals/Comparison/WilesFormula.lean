@@ -16,8 +16,6 @@ theorem logCard_le_of_injective [Nonempty X] [Finite Y] (f : X → Y) (hf : Inje
   have := Finite.of_injective f hf
   Real.log_le_log (Nat.cast_pos.2 Nat.card_pos) (Nat.cast_le.2 (Nat.card_le_card_of_injective f hf))
 
-variable [AddCommGroup X] [AddCommGroup Y]
-
 end Card
 
 variable {p : ℕ} [Fact p.Prime] {K : LimitField p} {R X X₁ ι : Type} [Ring R] [AddCommGroup X] [Module R X]

@@ -64,10 +64,5 @@ structure NearCongruenceData (θ ε : ℝ) where
   size : 𝓩.Size 1 (insert 1 (range a))
   low (j) : 𝓩.Low θ ε (X.u j * τ - (fun _ => a j) * σ j)
 
-variable {𝓩} [Countable I]
-
-variable (𝒯 : 𝓩.NearCongruenceData θ tolerance) (θ0 : 0 < θ) (poles : 64 * 𝓩.h ≤ θ)
-include 𝒯 θ0 poles
-
 end Pairs
 end FormsAsCovers.Blur.Dense

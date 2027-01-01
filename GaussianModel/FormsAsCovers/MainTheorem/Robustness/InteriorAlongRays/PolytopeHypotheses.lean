@@ -43,8 +43,6 @@ theorem isRay {A : ℕ → ℕ → P₀ → ℝ} (c : ∀ a b, IsConvex (A a b))
   ⟨fun _ => c _ _, (s.slight f (A := fun a b => |A a b - Θ.Q χ j|) (B := fun a _ => x • Θ.div χ j a) k).le fun i p => by
     rw [s.e, show π (x • _) = x • π _ from map_smul f.isPull.linear ..]⟩
 
-include h
-
 end IsPolar
 
 variable [NeZero n] (Θ)

@@ -13,7 +13,4 @@ theorem samePl_iff {A : Fld} {w v : QPlace} : LieOverSamePlace A w.ideal v.ideal
   refine Ideal.ext fun x => ?_
   rw [Ideal.mem_under, Ideal.mem_under, QPlace.smul_ideal, Ideal.mem_pointwise_smul_iff_inv_smul_mem, FrobeniusInertiaGalois₂.smul_alg (inv_mem hg)]
 
-variable {d1 : I1} {d2 : I2 d1} {d3 : I3 p d1 d2} {d4 : I4 d3} {d5 : I5 d4} {d6 : I6 d5} {d7 : I7 d6} {d8 : I8 d7} {d9 : I9 d8}
-  {d10 : AuxiliaryFieldDatum d9}
-
 end ArtinSoluble.R.Construct

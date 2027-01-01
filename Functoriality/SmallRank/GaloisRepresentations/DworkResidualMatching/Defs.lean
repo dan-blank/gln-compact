@@ -610,7 +610,6 @@ theorem fin (K : Subgroup (FunctionFieldGaloisGroup F)) [K.Normal] [Finite (Func
     exact ⟨QuotientGroup.mk k, rfl⟩)
   exact h2.to_subtype
 end A
-open A
 
 end DworkFamily.R
 end

@@ -41,8 +41,6 @@ theorem const_mul (h : IsPoly D f) (x : R) : IsPoly D fun t => x * f t := h.map 
 
 end
 
-variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {f : ℂ → V}
-
 end IsPoly
 
 variable {N : Type} [TracialVonNeumannAlgebra N] {f g : ℂ → N}

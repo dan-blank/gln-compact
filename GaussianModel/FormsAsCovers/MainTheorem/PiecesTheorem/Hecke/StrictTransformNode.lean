@@ -14,7 +14,4 @@ variable {P : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} {H 
 variable (X) in
 def IsLeg (f : P → ℝ) : Prop := ∃ n φ, ∀ p, f p = max 0 (X.val n p φ)
 
-variable (F : IsFrame (Y.all.rich H) h (supportFrameCostConst d) σ) (N0 : 0 < N)
-include F N0
-
 end FormsAsCovers.Summit.Hecke

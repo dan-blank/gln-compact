@@ -167,7 +167,6 @@ def Lev.Katz (Z : D.Lift Unit) : Prop := D.Integral Z ∧
   ∀ χ π π' y, IsChar G.G G.S χ → π.IsTwist B.ι χ π' → π'.Critical (B.type star) → D.OccursInComplex (RingHom.id _) y π →
     D.Acts (RingHom.id _) (D.val (RingHom.id _) Z χ fun _ => 1) y π (π'.Val B.ι (B.type star) (fun _ => B.Ω) G.S G.T) ∧
     π'.IsBracket G.S G.T (π'.bracket G.S G.T)
-variable (B)
 end op
 
 section flip

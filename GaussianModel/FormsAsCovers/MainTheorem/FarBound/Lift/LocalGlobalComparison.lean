@@ -83,7 +83,5 @@ abbrev toFar : b.Both.FullSubcategory ⥤ (β.far.cls R).prop.FullSubcategory :=
 
 instance : b.toFar.Additive := ⟨rfl⟩
 
-variable {b}
-
 end ApproximatingLocalClass
 end FormsAsCovers.Summit.Far.Lift.Bridge

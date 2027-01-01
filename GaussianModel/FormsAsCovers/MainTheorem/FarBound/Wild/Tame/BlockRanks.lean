@@ -19,8 +19,6 @@ variable {C : Type*} [Category C] [Abelian C] [SemiLength C] {T U V W : C} (f : 
 
 def blockMatrixRank : ℝ := rank (biproduct.matrix f)
 
-variable {f}
-
 end
 
 section
@@ -41,8 +39,5 @@ variable {γ δ : Type} [Fintype γ] [Fintype δ]
 def mx : Matrix β α K →+ (sp (free_ne_top α K) ⟶ sp (free_ne_top β K)) := (spMap _ _).comp (.mk' Mx.lin fun _ _ => LinearMap.ext fun _ => Matrix.add_mulVec ..)
 
 end
-
-variable {G B S R : Type} [AddCommGroup G] [DecidableEq G] [Module ℝ G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] [Ring R] [BigLength R]
-  [Algebra ℚ R] {Γ : GrMod 𝒜 (Spaces R)} {W : G → Spaces R}
 
 end FormsAsCovers.Summit.Far.Tame

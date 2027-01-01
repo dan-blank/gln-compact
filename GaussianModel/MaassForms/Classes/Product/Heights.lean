@@ -163,8 +163,6 @@ def idx : Fin 2 ↪ ι := ⟨![i, j], by simp [Injective, Fin.forall_fin_two, h.
 theorem le : S.toProduct.IsSubproduct V h.idx :=
   ⟨Fin.forall_fin_two.2 ⟨h.left, h.right⟩, h.const.trans_le (V.fieldOn_mono (by rw [range_idx]; rintro _ m (rfl | rfl); exacts [h.notMem m, h.swap.notMem m]))⟩
 
-include h
-
 end In
 
 namespace In

@@ -37,8 +37,4 @@ theorem spec_twist (j : A₁ →+* A) [IsLocalHom j] {η : G →* A₁ˣ} {η' :
   simp only [RingHom.comp_apply, Edge.twist_algebraMap, Edge.map_algebraMap, push_id]
   exact congrArg _ (key _ _ (by simp [e]))
 
-variable {S Z 𝓛 : Set (Place p)} {C : Coef p}
-
-variable (β : U →+* A) (i : C.WW →+* A) 
-
 end ArtinSoluble.L.Fam.Tr

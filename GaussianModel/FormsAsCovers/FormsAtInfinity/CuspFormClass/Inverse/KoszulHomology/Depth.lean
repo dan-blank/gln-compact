@@ -113,6 +113,4 @@ theorem cohomologyLength_eq_gradedHomologyLength_of_koszul (h : ∀ b > a + r, �
   exact (cohomologyLength_congr₂ (asIso ((c.axes.Q R).map ((c.axes.toCech R).app K))) a j).trans ((cohomologyLength_eq_of_saturated c (c.axes.saturated_cech K a)).trans
     (le_antisymm (((tri_cone f).le [] a j).1.trans (by rw [z j le_rfl, add_zero]; rfl)) (((tri_cone f).le_left [] a j).trans (by rw [z _ (by omega), zero_add]; rfl))))
 
-variable {c} {n k e : ℕ}
-
 end FormsAsCovers.Infinity.True.Inverse.Down

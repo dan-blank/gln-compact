@@ -21,6 +21,5 @@ structure Up where
 attribute [instance] Up.p1 Up.p2 Up.p3 Up.e1 Up.e2 Up.e3
 abbrev Up.fo {X : HyperbolicMarkedExtension p g n} (U : Up X) : HyperbolicMarkedExtension p g (n + 1) :=
   { B := X.E, F := U.P, E := U.E, χ := _, M := U.A.N, hy := X.hy.trans (by omega), ct := X.ct.comp X.M.π.continuous }
-variable (D : Subgroup X.E)
 end
 end ProPGrothendieck.MarkedExtensions₂

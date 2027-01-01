@@ -80,8 +80,5 @@ theorem snd (one : (0, 1) ∈ 𝓢) : B.G (⨆ k, (B.Γ ((t, T) - (0, b k))).map
   change ENNReal.ofReal (Z.len (Z.im _ T)) = _
   rw [Z.len_const i.const, ENNReal.ofReal_mul (norm_nonneg _), Space.len, ENNReal.ofReal_toReal (Z.finite T)]; rfl
 
-variable (k : Translates B Y x γ) (zero : 0 ∈ 𝓓) (sub : 𝓢 ⊆ all 𝒮)
-include k zero sub
-
 end IsImage
 end FormsAsCovers.Blur.Image

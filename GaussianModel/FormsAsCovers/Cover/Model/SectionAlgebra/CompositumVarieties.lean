@@ -38,7 +38,5 @@ structure Twist (σ : SitedFieldEmbedding Ω Ω) (g : E →+ E) (γ : 𝒮.G →
   old (a) : γ (emb (Op Ω) _ a) = emb _ _ (OpHom.ofFEmb σ a)
   unit (ψ) : γ (𝒮.x ψ) = 𝒮.x (g ψ)
 
-variable {𝓢 f e 𝒮}
-
 end
 end FormsAsCovers.Cover.Model

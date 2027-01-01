@@ -94,8 +94,4 @@ theorem cover_generated : (coverOne n F).range ⊔ (coverSquare n F).range = ⊤
   obtain ⟨Y, m, e⟩ := le (SubField.incl_mem _ X)
   exact cover_ext e ▸ m
 
-variable (𝓗 : Setting L (base n)) (𝓜 : F.Moderate) (𝓣 : F.Two)
-
-variable {𝓗} (sees : 𝓗.SeesLegs)
-
 end FormsAsCovers.Powers.Points

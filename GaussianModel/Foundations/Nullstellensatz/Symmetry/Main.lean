@@ -19,11 +19,6 @@ theorem transfer (j : SitedFieldEmbedding L Ω) {ρ C : RankOneConstantFlag L} (
   ⟨⟨fun t => j.on (h.on t), IsWeight.map h.bounded _, (e.mean ρ).trans h.mean⟩, by
     simp only [Spins.Φ, ← P.img_statePower h.bounded, e.pair, entropy, e.law]⟩
 
-variable (s : P.IsSpin i γ u)
-include s
-
-variable [TopologicalSpace.MetrizableSpace G]
-
 end Symmetry
 
 end GaussianFoundations.Nullstellensatz

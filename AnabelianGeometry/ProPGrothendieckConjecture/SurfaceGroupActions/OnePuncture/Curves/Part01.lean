@@ -18,5 +18,4 @@ theorem heisenberg_relator_eq {n g : ℕ} (α β : Fin g → kap_Heis n) : rel �
     rw [List.ofFn_succ, List.prod_cons, h, Fin.sum_univ_succ]
     simp only [kap_t_heis_mul, kap_t_heis_inv]
     ext <;> dsimp only <;> ring
-variable {p : ℕ} [Fact p.Prime] {Q : Type} [Group Q] [TopologicalSpace Q] {g : ℕ} {a b : Fin g → Q}
 end ProPGrothendieck.SurfaceGroupOuterActions.K

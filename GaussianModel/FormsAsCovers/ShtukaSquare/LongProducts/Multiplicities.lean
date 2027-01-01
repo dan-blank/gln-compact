@@ -22,8 +22,6 @@ theorem pow (x : X ∈ 𝓑) (a : ℕ) (L) : 𝓥.inter (X ^ a ::ₘ L) = a * �
 
 theorem vol_nonneg (X) : 0 ≤ 𝓥.vol X := div_nonneg (𝓥.nonneg _) (by positivity)
 
-variable {𝓥}
-
 end
 
 variable [Complete Ω] [Products Ω] [Exact k] {𝓢 : Counting k 𝒰} (𝓥 : Volumes k 𝒰 𝓢.hull W 𝓑 d) (pos : 0 < d)

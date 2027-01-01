@@ -36,7 +36,4 @@ def _root_.FormsAsCovers.Tests.Filtration.family {A : ι → Type} [∀ i, Ring 
       choose a ma b mb f mf e using fun i => (F i).skoda (u i) (v i) (m i trivial)
       exact ⟨a, fun i _ => ma i, b, fun i _ => mb i, f, fun i _ => mf i, funext e⟩ }
 
-variable {A Λ M : Type} [Ring A] {F : Filtration Y d A} [Ring Λ] [Algebra ℚ Λ] [AddCommGroup M] [Module Λ M] [Module A M] [SMulCommClass A Λ M]
-  (W : F.Mod Λ M) (ℓ : QuaternionForms.Gauge Λ)
-
 end FormsAsCovers.Language

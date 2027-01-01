@@ -16,9 +16,4 @@ variable [NeZero n] {𝓖 : Setting L n}
 variable (𝓖) in
 theorem _root_.Grand.Setting.isPositive : ∀ᶠ s in atTop, Export.IsPositive (numbers 𝓖) s := Export.isPositive (seesChains (Value.hasChains 𝓖))
 
-variable (two : 2 ≤ frank n)
-include two
-
-variable (𝓖)
-
 end Grand.Place
