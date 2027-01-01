@@ -8,7 +8,10 @@ import Mathlib.Algebra.Field.ZMod
 import Mathlib.GroupTheory.Coset.Card
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.Algebra.Group.Subgroup.Finite
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GaloisRepresentation.Adic
+import Mathlib.LinearAlgebra.Charpoly.BaseChange
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.RingTheory.LocalRing.ResidueField.Basic
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GaloisRepresentation.ResidualEquivalence
 
 open IsLocalRing
 

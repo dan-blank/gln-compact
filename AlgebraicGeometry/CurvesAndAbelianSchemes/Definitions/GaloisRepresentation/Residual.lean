@@ -1,5 +1,10 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.EllipticCurve.FrobeniusTrace
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.Modularity
+import Mathlib.NumberTheory.ModularForms.QExpansion
+import Mathlib.NumberTheory.ModularForms.CongruenceSubgroups
+import Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups
+import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+import Mathlib.Data.Finite.Card
+import Mathlib.Data.ZMod.Basic
 import Mathlib.RingTheory.IntegralClosure.Algebra.Basic
 import Mathlib.LinearAlgebra.Charpoly.Basic
 import Mathlib.LinearAlgebra.Determinant
