@@ -1,7 +1,18 @@
 import GaussianModel.FiniteCovers.CuspForms.AllPrimes.FiniteExtensionFactoring
 import GaussianModel.FiniteCovers.Statement.UnramifiedPrimes
 import GaussianModel.Foundations.ArtinReciprocity.Main
-import GaussianModel.RankTwo.Automorphic.Main
+import GaussianModel.RankTwo.Automorphic.AdjointSquare.Main
+import GaussianModel.RankTwo.Automorphic.Eigenforms.Defs
+import GaussianModel.RankTwo.Automorphic.Eigenforms.NormalisedForms
+import GaussianModel.RankTwo.Automorphic.Adelic.Group
+import GaussianModel.RankTwo.Automorphic.FourthMoment.Main
+import GaussianModel.RankTwo.Automorphic.GeometricHypotheses
+import GaussianModel.RankTwo.Automorphic.Measure.Main
+import GaussianModel.RankTwo.Automorphic.RankinSelberg.Main
+import GaussianModel.RankTwo.Automorphic.Shimura.Main
+import GaussianModel.RankTwo.Automorphic.StandardLFunction.Main
+import GaussianModel.RankTwo.Automorphic.TensorProducts.Main
+import GaussianModel.RankTwo.BaseField.Existence.Datum
 
 namespace FiniteCoverTheory.Forms.AllPrimesCuspForms
 open NumberField Matrix Module ComplexConjugate Automorphic Primes

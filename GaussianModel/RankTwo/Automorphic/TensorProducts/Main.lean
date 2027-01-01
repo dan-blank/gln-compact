@@ -1,8 +1,11 @@
-import GaussianModel.RankTwo.Automorphic.Covers.Main
-import GaussianModel.RankTwo.Automorphic.Covers.Statement
-import GaussianModel.RankTwo.Automorphic.TensorProducts.CommonCover
+import GaussianModel.RankTwo.Automorphic.HeckeCharacters.Main
+import GaussianModel.RankTwo.Automorphic.Covers.CharacterExtension
+import GaussianModel.RankTwo.Automorphic.Ideals.DegreeOnePrimes
+import GaussianModel.RankTwo.BaseField.RayClass.LargerCovers
+import GaussianModel.RankTwo.Automorphic.Covers.WeilGroup.OpenSubgroup
+import GaussianModel.RankTwo.BaseField.Existence.NumberFieldCodesDefs
+import GaussianModel.RankTwo.Automorphic.Covers.Curve.SymmetricPowers
 import GaussianModel.RankTwo.Automorphic.TensorProducts.Irreducible
-import GaussianModel.RankTwo.Automorphic.TensorProducts.Statement
 
 namespace Automorphic
 open Filter Finset RankTwoForms.Statement

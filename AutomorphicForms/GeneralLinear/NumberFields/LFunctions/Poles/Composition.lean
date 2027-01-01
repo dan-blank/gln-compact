@@ -1,3 +1,4 @@
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Covers
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.Poles.Lemmas
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTate.Main
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.AllNumberFields.FromTransfers

@@ -1,5 +1,6 @@
-import GaussianModel.RankTwo.Foundations.SampledSystems.Minimiser
-import GaussianModel.RankTwo.Foundations.SampledSystems.Basic
+import GaussianModel.RankTwo.Foundations.SampledSystems.Hull
+import GaussianModel.MaassForms.RichFields.SupermodularMaximisers
+import GaussianModel.MaassForms.Variety.Hull.Product
 import GaussianModel.RankTwo.Foundations.Weights.Integral
 import GaussianModel.Foundations.Nullstellensatz.Shadow.Defs
 

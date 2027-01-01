@@ -1,3 +1,4 @@
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Covers
 import AutomorphicForms.GeneralLinear.NumberFields.GaloisRepresentations.SatoTateComponents.ComponentAverages
 import AutomorphicForms.GeneralLinear.NumberFields.Statements.AllNumberFields.FromTransfers
 import AutomorphicForms.GeneralLinear.NumberFields.Motives.SatoTateVarieties.NumberFields

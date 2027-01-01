@@ -2,7 +2,6 @@ import GaussianModel.MaassForms.Variety.Classes
 import GaussianModel.MaassForms.Variety.Order.FormalSums
 import GaussianModel.MaassForms.Variety.Hull.Mixture
 import GaussianModel.MaassForms.Variety.Hull.Main
-import GaussianModel.MaassForms.Variety.Degree.Main
 
 namespace Maass.Varieties
 open GaussianFoundations GaussianFoundations.Galois Filter Topology

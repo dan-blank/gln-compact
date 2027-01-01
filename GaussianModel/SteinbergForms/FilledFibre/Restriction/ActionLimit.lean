@@ -25,9 +25,9 @@ import GaussianModel.Ramanujan.LengthCategory.Basic
 import GaussianModel.SteinbergForms.FilledFibre.Forms.MatrixAsOperator
 import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.Points
 import GaussianModel.RankTwo.Foundations.Weights.RieszExtension
-import GaussianModel.RankTwo.Foundations.Weights.Constructions
 import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.Values
-import GaussianModel.RankTwo.Foundations.TensorProducts.LawOfLargeNumbers
+import Mathlib.MeasureTheory.Group.IntegralConvolution
+import Mathlib.Probability.Moments.SubGaussian
 import GaussianModel.SteinbergForms.FilledFibre.Restriction.MatrixCopies
 
 noncomputable section

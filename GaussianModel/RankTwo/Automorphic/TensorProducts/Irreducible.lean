@@ -1,7 +1,12 @@
 import GaussianModel.RankTwo.Automorphic.HeckeCharacters.Main
 import GaussianModel.RankTwo.Automorphic.Covers.CharacterExtension
 import GaussianModel.RankTwo.Automorphic.Ideals.MeanSquare
-import GaussianModel.RankTwo.Automorphic.Primes.Correlation
+import GaussianModel.RankTwo.Automorphic.HeckeCharacters.Nonvanishing.Twist
+import GaussianModel.RankTwo.Automorphic.HeckeCharacters.Nonvanishing.Landau
+import GaussianModel.RankTwo.Automorphic.Primes.HeckeResidues
+import GaussianModel.RankTwo.Automorphic.Primes.ConvolutionPole
+import GaussianModel.RankTwo.Automorphic.CharacterFamilies.Kernel
+import GaussianModel.Foundations.Ideles.SiteEquidistribution
 
 namespace Automorphic
 open Filter Matrix Module ComplexConjugate Primes

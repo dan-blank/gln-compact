@@ -1,4 +1,5 @@
-import GaussianModel.RankTwo.Automorphic.Twists.FunctionalEquation
+import GaussianModel.RankTwo.Automorphic.Twists.RieszMeans
+import GaussianModel.RankTwo.Automorphic.Ideals.Counting
 
 noncomputable section
 namespace Automorphic.Standard

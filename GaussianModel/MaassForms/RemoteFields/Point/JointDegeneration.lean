@@ -1,4 +1,4 @@
-import GaussianModel.MaassForms.RemoteFields.Point.BlockInequality
+import GaussianModel.MaassForms.RichFields.SubfieldConstants
 import GaussianModel.Foundations.Galois.NormalBasis.FactorExchange
 
 namespace Maass.Remote

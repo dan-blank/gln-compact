@@ -1,6 +1,5 @@
 import GaussianModel.SteinbergRankThree.Adic.OperatorCalculus
 import GaussianModel.SteinbergRankThree.Labels.Leaves.Length
-import GaussianModel.RankTwo.Foundations.LatticeBases.SmithForm
 
 noncomputable section
 namespace SteinbergRankThree.Bop

@@ -1,4 +1,4 @@
-import GaussianModel.Foundations.Statement.Nullstellensatz.Modules
+import GaussianModel.Foundations.Nullstellensatz.Flat.Types
 import GaussianModel.Foundations.Nullstellensatz.Spectral.Main
 
 noncomputable section

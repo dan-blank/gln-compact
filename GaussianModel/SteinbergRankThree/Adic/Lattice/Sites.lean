@@ -1,5 +1,4 @@
 import GaussianModel.SteinbergRankThree.Adic.OperatorNorm
-import GaussianModel.RankTwo.Foundations.TensorProducts.Length
 
 noncomputable section
 

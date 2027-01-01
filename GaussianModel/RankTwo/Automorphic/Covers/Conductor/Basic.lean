@@ -1,5 +1,5 @@
 import GaussianModel.RankTwo.Automorphic.Covers.Conductor.LogarithmicDerivative
-import GaussianModel.RankTwo.Automorphic.Covers.Conductor.PrimitiveCharacters
+import GaussianModel.RankTwo.Automorphic.Defs
 import GaussianModel.RankTwo.Automorphic.Covers.LocalFactors.HeckeCharacter
 
 noncomputable section

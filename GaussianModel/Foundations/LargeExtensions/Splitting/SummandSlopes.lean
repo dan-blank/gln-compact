@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.LargeExtensions.Splitting.NearbyTilts
-import GaussianModel.Foundations.LargeExtensions.Splitting.FreeObjectsToBundles
 
 namespace GaussianFoundations.Splitting
 open Lin.Sub Roots Topology MeasureTheory Set

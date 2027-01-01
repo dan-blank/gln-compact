@@ -1,7 +1,6 @@
 import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.ValuesDetermineAction
 import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.InvertingUnits
 import GaussianModel.RankTwo.Foundations.Weights.RieszExtension
-import GaussianModel.RankTwo.Foundations.Weights.Constructions
 
 noncomputable section
 namespace SteinbergForms.Filling

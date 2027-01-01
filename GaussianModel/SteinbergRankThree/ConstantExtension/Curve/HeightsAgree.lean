@@ -1,4 +1,9 @@
-import GaussianModel.RankTwo.BaseChange.Slopes.HeightCompatibility
+import GaussianModel.RankTwo.BaseChange.Slopes.FrameExtension
+import GaussianModel.RankTwo.BaseChange.Slopes.SlopeAdditivity
+import GaussianModel.Foundations.Slopes.TensorSlopes02
+import GaussianModel.RankTwo.BaseChange.Slopes.FramesOfHeight
+import GaussianModel.RankTwo.BaseChange.Slopes.Boxes
+import GaussianModel.RankTwo.BaseChange.ClassCalculus.TiltedHeights
 
 noncomputable section
 namespace SteinbergRankThree.Constants

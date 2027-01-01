@@ -1,5 +1,13 @@
-import GaussianModel.RankTwo.Square.NormalClosure.Graphs
-import GaussianModel.RankTwo.BaseField.Extension
+import GaussianModel.Foundations.CurveSquare.Main
+import GaussianModel.Foundations.Graphs.Heights.Main
+import GaussianModel.Foundations.Graphs.Boxes.Main
+import GaussianModel.Foundations.Graphs.Main
+import GaussianModel.Foundations.MovingDivisors.Main
+import GaussianModel.Foundations.Fibres.Main
+import GaussianModel.Foundations.Integers.Main
+import GaussianModel.RankTwo.Lattices.RayClasses
+import GaussianModel.RankTwo.BaseField.Windows
+import GaussianModel.RankTwo.BaseField.RayClass.Extension
 import GaussianModel.Foundations.Motives.GaloisCurves.ArithmeticCurve
 import GaussianModel.Foundations.Moduli.Integers.Smooth
 

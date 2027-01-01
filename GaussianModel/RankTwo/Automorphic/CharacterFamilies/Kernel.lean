@@ -1,4 +1,4 @@
-import GaussianModel.RankTwo.Automorphic.CharacterFamilies.PoissonOnUnits
+import GaussianModel.RankTwo.Automorphic.Defs
 import GaussianModel.RankTwo.Automorphic.CharacterFamilies.HeckeCharacters
 import GaussianModel.RankTwo.Automorphic.Ideals.Counting
 

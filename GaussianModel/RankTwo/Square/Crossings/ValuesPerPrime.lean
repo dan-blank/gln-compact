@@ -1,4 +1,15 @@
-import GaussianModel.RankTwo.Square.Crossings.DepthUnit
+import GaussianModel.Foundations.CurveSquare.Main
+import GaussianModel.Foundations.Graphs.Heights.Main
+import GaussianModel.Foundations.Graphs.Boxes.Main
+import GaussianModel.Foundations.Graphs.Main
+import GaussianModel.Foundations.MovingDivisors.Main
+import GaussianModel.Foundations.Fibres.Main
+import GaussianModel.Foundations.Integers.Main
+import GaussianModel.RankTwo.Lattices.RayClasses
+import GaussianModel.RankTwo.BaseField.Windows
+import GaussianModel.Foundations.Motives.Crossings.Main
+import GaussianModel.Foundations.Motives.GaloisCurves.Places
+import GaussianModel.MaassForms.Congruence.Isogenies.Covers.GaloisGroupInvariance
 
 noncomputable section
 namespace RankTwoForms.Square

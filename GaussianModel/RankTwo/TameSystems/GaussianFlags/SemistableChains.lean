@@ -1,5 +1,8 @@
-import GaussianModel.RankTwo.TameSystems.GaussianFlags.IteratedSums
-import GaussianModel.MaassForms.Variety.Axiomatic.Sheaves.Slopes
+import GaussianModel.MaassForms.RichFields.Stack
+import GaussianModel.Foundations.Flag.Main
+import GaussianModel.Foundations.Motives.FlagGeometry.TensorFactors
+import GaussianModel.MaassForms.Variety.Axiomatic.Counting.ExtremeSlopes
+import GaussianModel.MaassForms.Variety.Hull.Product
 
 namespace Maass.Gauss
 open GaussianFoundations GaussianFoundations.Galois Lin.Sub MeasureTheory Set Varieties.Printed.Sheaves Varieties.Printed.Counting

@@ -5,7 +5,6 @@ import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.ConverseHypoth
 import GaussianModel.FormsAsCovers.Correspondence.RankinSelberg
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.Haar
 import GaussianModel.FormsAsCovers.Correspondence.ConverseTheorem.WeilGroup
-import GaussianModel.RankTwo.Automorphic.Main
 
 open NumberField Filter Matrix ComplexConjugate MeasureTheory
 open ModelCorollaries.Statement (HasMean Rep Corresponds mat mat_inv mat_apply)
@@ -61,11 +60,5 @@ theorem irr (h : LanglandsGroupTheory.Equipped L) {f : RankTwoForms.Statement.Ei
 
 end Two
 
-theorem st_two (h : LanglandsGroupTheory.Equipped L) (a : LanglandsGroupTheory.IsAbsolute N) : St_two Λ := ⟨Two.exists_hecke Λ h, fun f => by
-  obtain ⟨d, ρ, e⟩ := ((FiniteCoverTheory.Join.represents_form h Θ f).absolute a).2 Λ
-  obtain rfl : d = 2 := by
-    obtain ⟨v, ⟨u, frob⟩, e⟩ := (Λ.eventually_exists.and e).exists
-    simpa [satake, IsAlgClosed.card_roots_eq_natDegree] using congrArg Multiset.card (e u frob)
-  exact ⟨ρ, Two.irr Λ h (Λ.eventually_exists.and e), Λ.eventually_exists.and e⟩⟩
 
 end GeneralLinearForms.Link.ST

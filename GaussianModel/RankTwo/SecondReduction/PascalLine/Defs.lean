@@ -1,4 +1,12 @@
-import GaussianModel.RankTwo.Square.Defs
+import GaussianModel.Foundations.CurveSquare.Main
+import GaussianModel.Foundations.Graphs.Heights.Main
+import GaussianModel.Foundations.Graphs.Boxes.Main
+import GaussianModel.Foundations.Graphs.Main
+import GaussianModel.Foundations.MovingDivisors.Main
+import GaussianModel.Foundations.Fibres.Main
+import GaussianModel.Foundations.Integers.Main
+import GaussianModel.RankTwo.Lattices.RayClasses
+import GaussianModel.RankTwo.BaseField.Windows
 import GaussianModel.RankTwo.Planes.Polynomials.Defs
 import GaussianModel.RankTwo.Planes.Defs
 import GaussianModel.RankTwo.Foundations.ValuedLimits.Defs

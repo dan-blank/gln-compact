@@ -1,6 +1,6 @@
 import GaussianModel.FiniteCovers.Algebraicity.Systems.System
 import GaussianModel.FiniteCovers.Algebraicity.Systems.Slice
-import GaussianModel.Foundations.Existence.Flags.MeasurableFamilies
+import GaussianModel.Foundations.Existence.Flags.Basic
 open scoped FiniteCoverTheory.Flags
 
 set_option backward.isDefEq.respectTransparency false

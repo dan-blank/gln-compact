@@ -1,5 +1,5 @@
-import GaussianModel.RankTwo.BaseField.Basic
-import GaussianModel.RankTwo.BaseField.OverIntegers
+import GaussianModel.RankTwo.Lattices.RayClasses
+import GaussianModel.RankTwo.BaseField.Windows
 import GaussianModel.RankTwo.BaseField.RayClass.LargerCovers
 
 noncomputable section

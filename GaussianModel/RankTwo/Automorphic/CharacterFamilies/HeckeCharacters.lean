@@ -1,4 +1,4 @@
-import GaussianModel.RankTwo.Automorphic.CharacterFamilies.Defs
+import GaussianModel.RankTwo.Automorphic.Defs
 import GaussianModel.Foundations.Hecke.Characters
 
 noncomputable section

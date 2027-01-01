@@ -1,4 +1,6 @@
-import GaussianModel.RankTwo.Planes.Problem
+import GaussianModel.Foundations.Statement.GaloisSystems
+import GaussianModel.MaassForms.Adelic.Matrix
+import GaussianModel.RankTwo.Lattices.RayClasses
 import GaussianModel.RankTwo.BaseField.Divisors
 import GaussianModel.Foundations.Sheaves.Reduction.Defs
 

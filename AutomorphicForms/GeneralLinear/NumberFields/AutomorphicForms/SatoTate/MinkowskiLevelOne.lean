@@ -1,3 +1,4 @@
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Covers
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTate.Lemmas
 import Mathlib.NumberTheory.NumberField.ExistsRamified
 import Mathlib.NumberTheory.RamificationInertia.Galois

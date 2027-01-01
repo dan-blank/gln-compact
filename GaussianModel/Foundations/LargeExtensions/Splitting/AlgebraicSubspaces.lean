@@ -1,5 +1,4 @@
 import GaussianModel.Foundations.LargeExtensions.Splitting.CommutingTilts
-import GaussianModel.Foundations.LargeExtensions.Splitting.FreeObjectsToBundles
 import GaussianModel.Foundations.LargeExtensions.Roots.AlgebraicallyClosed
 
 noncomputable section

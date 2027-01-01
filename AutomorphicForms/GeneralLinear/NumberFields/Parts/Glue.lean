@@ -15,26 +15,6 @@ def Core : Prop := FormsAsCovers.Statement.BaseChange GaussianRationalField ∧ 
   (∀ γ : Sys ℚ, LanglandsGroupTheory.Represents Θ γ → IsWeaklyAutomorphic γ) ∧ (∀ n (f : FormsOfAllRanks.Statement.Eigenform n GaussianRationalField), LanglandsGroupTheory.Represents Θ (FormsAsCovers.Statement.params f)) ∧
   ∀ S (c : Sys ℚ), IsUnimodularCuspidalOff S c → LanglandsGroupTheory.Represents Θ c ∧ Simple (LanglandsGroupTheory.Represents Θ) c
 
-theorem core (l1 : St_lim) (l2 : St_null) (l3 : St_cone) (l4 : InverseRootsImplication) (l5 : St_near) (l6 : St_patch) (l7 : St_rise) (l8 : St_part) (l9 : St_rankin)
-    (l10 : St_geo) (l12 : St_pre) (ex : RationalInductionAndBaseChange) (geo : Geo) (pot : Potential) : Core := by
-  refine ⟨Best.baseChange_of_C6 (ex GaussianRationalField).2, fun L _ _ Θ hE => ?_⟩
-  have P := l12 L Θ hE
-  have aQ := s_lr ℚ (unr ℚ)
-  have ir := l4 s_lr inverseRootsTwistInduction_holds ex
-  have cone := l3 l1 l2
-  have wQ : ∀ γ : Sys ℚ, LanglandsGroupTheory.Represents Θ γ → IsWeaklyAutomorphic γ := fun γ h => l6 s_tr (s_cmp s_refl aQ) aQ ir (l5 aQ cone ir) _ P γ h (pot L Θ hE γ h)
-  have : IsGalois ℚ GaussianRationalField := @IsCyclotomicExtension.isGalois {4} ℚ GaussianRationalField _ _ _ FormsAsCovers.Close.cyclotomic
-  have wK : ∀ α : Sys GaussianRationalField, LanglandsGroupTheory.Represents Θ α → IsWeaklyAutomorphic α := l7 cone ir _ P wQ GaussianRationalField
-  have g : ∀ n (f : FormsOfAllRanks.Statement.Eigenform n GaussianRationalField), LanglandsGroupTheory.Represents Θ (FormsAsCovers.Statement.params f) := fun n f => by
-    refine l10 l9 L Θ hE GaussianRationalField (fun α h => ?_) n f fun hn => geo n hn f
-    obtain ⟨S, r, c, hc, e⟩ := (wK α h).fam
-    refine ⟨S, r, c, fun i => ⟨hc i, ((l8 _ P).1 GaussianRationalField wK S _ (hc i)).2 α (∑ j ∈ Finset.univ.erase i, c j) h
-      ((was GaussianRationalField).sum _ _ _ fun j _ => (hc j).wa) (S.eventually_cofinite_notMem.mono fun v hv => ?_)⟩, e⟩
-    rw [Finset.add_sum_erase _ _ (Finset.mem_univ i), e v hv, Finset.sum_apply]
-  refine ⟨wQ, g, fun S c hc => ⟨(l8 _ P).2 ir wQ GaussianRationalField (fun T d ⟨⟨f, hf⟩, _⟩ => ?_) S c hc, ((l8 _ P).1 ℚ wQ S c hc).1⟩⟩
-  obtain ⟨E, h⟩ := (s_eig GaussianRationalField).1 f T d hf
-  exact (g _ (toReleaseK E)).congr (T.eventually_cofinite_notMem.mono h)
-
 theorem Core.cover (C : Core) : ∀ n ≥ 1, ∀ f : FormsOfAllRanks.Statement.Eigenform n ℚ, FormsAsCovers.Statement.IsCover f := fun n hn f =>
   FormsAsCovers.Close.isCover_of fun L _ _ Θ hE =>
     let ⟨g, hg⟩ := (s_eig ℚ).2 n hn (ofReleaseK f)
@@ -124,20 +104,21 @@ theorem Core.coverK (C : Core) {K : Type} [Field K] [NumberField K] (i : WeakInd
     have h := ((endAll X K).1 i b).2 n hn (ofReleaseK f)
     rwa [e] at h
 
-theorem endP_of (H : RationalInductionAndBaseChange → Geo → Potential → Core) : ParametersOfPotentialAutomorphy := fun ex geo pot => by
-  have C := H ex geo pot
+theorem endP_of (H : AdelicTransferComparison.Transfers → RationalInductionAndBaseChange → Geo → Potential → Core) (t : AdelicTransferComparison.Transfers) :
+    ParametersOfPotentialAutomorphy := fun ex geo pot => by
+  have C := H t ex geo pot
   refine ⟨?_, fun L _ _ Θ hE => (C.frame L Θ hE).imp fun X e K _ _ α => by rw [e], fun K _ _ => C.coverK (ex K).1 (wbc (ex K).2)⟩
   obtain ⟨L, _, _, ⟨Θ⟩, hE⟩ := LanglandsGroupTheory.Main.equipped_exists
   exact ⟨(C.frame L Θ hE).choose⟩
 
-theorem endT_of_core (H : RationalInductionAndBaseChange → Geo → Potential → Core) (hG : A.Geo) : ConclusionsOfTransfersAndPotential := by
+theorem endT_of_core (H : AdelicTransferComparison.Transfers → RationalInductionAndBaseChange → Geo → Potential → Core) (hG : A.Geo) : ConclusionsOfTransfersAndPotential := by
   intro t pot
   have w := (AdelicTransferComparison.toBoth t).2
   obtain ⟨lap, bare⟩ := seamedBare t
   have cy := FormsAsCovers.Close.cyclotomic
   have I2 : AutomorphicGLn.Statement.IsImaginaryQuadratic GaussianRationalField := FormsAsCovers.Close.isImaginaryQuadratic
   have : IsTotallyComplex GaussianRationalField := IsCyclotomicExtension.Rat.isTotallyComplex (n := 4) GaussianRationalField (by norm_num)
-  have C := H (fun K _ _ => ⟨(w ℚ K).1, ((bare ℚ).2.2.2.2 K).2⟩)
+  have C := H t (fun K _ _ => ⟨(w ℚ K).1, ((bare ℚ).2.2.2.2 K).2⟩)
     (fun n hn f => hG GaussianRationalField n f hn (allowedExponents_of_halfIntegral_exponents GaussianRationalField I2.degree (G.tI (bare GaussianRationalField).1) n (by omega) f)) pot
   refine ⟨lap, Artin.zeroCharacter C.cover, Artin.leastEigenvalue C.cover, fun K _ _ => ?_⟩
   obtain ⟨i, b⟩ := w ℚ K

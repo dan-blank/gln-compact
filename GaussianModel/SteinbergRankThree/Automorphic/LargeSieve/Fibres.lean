@@ -1,5 +1,4 @@
 import GaussianModel.SteinbergRankThree.Automorphic.LargeSieve.Basic
-import GaussianModel.RankTwo.Automorphic.CharacterFamilies.PoissonOnUnits
 
 noncomputable section
 

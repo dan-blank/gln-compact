@@ -1,3 +1,4 @@
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Covers
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTate.ScalarAtInfinity
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTate.IrreducibleCovers
 

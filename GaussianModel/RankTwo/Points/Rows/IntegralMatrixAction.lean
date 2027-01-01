@@ -1,4 +1,5 @@
-import GaussianModel.RankTwo.Points.Rows.SizesAtPlaces
+import GaussianModel.RankTwo.Planes.Directions
+import GaussianModel.RankTwo.Planes.Polynomials.Frame
 import GaussianModel.RankTwo.Planes.Matrices.Rank
 import GaussianModel.RankTwo.Foundations.ValuedLimits.TestAtPlace
 import GaussianModel.RankTwo.Points.Rows.TwistMorphisms

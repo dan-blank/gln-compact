@@ -1,6 +1,5 @@
 import GaussianModel.MaassForms.Classes.Hull.Boxes
 import GaussianModel.MaassForms.Classes.FixedSystems.Degree
-import GaussianModel.MaassForms.Variety.RiemannRoch.GrowthBound
 import GaussianModel.MaassForms.Variety.Cut.Main
 
 noncomputable section

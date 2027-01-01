@@ -1,4 +1,4 @@
-import GaussianModel.RankTwo.Foundations.Weights.Constructions
+import GaussianModel.RankTwo.Foundations.Weights.Basic
 
 namespace RankTwoForms
 open Filter Function

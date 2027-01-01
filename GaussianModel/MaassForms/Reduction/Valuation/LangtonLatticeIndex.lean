@@ -1,4 +1,5 @@
-import GaussianModel.MaassForms.Reduction.Valuation.Excess
+import GaussianModel.MaassForms.RemoteFields.Depth.Basic
+import GaussianModel.Foundations.Motives.Reductions.Basic
 
 namespace Maass.Reduction.Valuation
 open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Places GaussianFoundations.Integers Lin.Sub Sheaf Filter Topology MeasureTheory

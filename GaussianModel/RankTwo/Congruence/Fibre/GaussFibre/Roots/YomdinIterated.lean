@@ -1,5 +1,20 @@
-import GaussianModel.RankTwo.Congruence.Fibre.GaussFibre.Defs
-import GaussianModel.RankTwo.Congruence.Fibre.GaussFibre.Roots.YomdinNewton
+import GaussianModel.RankTwo.Foundations.ValuedFields.Defs
+import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Basic
+import GaussianModel.RankTwo.Foundations.SampledSystems.Defs
+import GaussianModel.RankTwo.Foundations.ValuedFields.Commensurability
+import GaussianModel.RankTwo.Foundations.SampledSystems.Values
+import GaussianModel.RankTwo.Foundations.Weights.Cells
+import GaussianModel.MaassForms.Adelic.Matrix
+import GaussianModel.RankTwo.Lattices.RayClasses
+import GaussianModel.RankTwo.Foundations.ValuedFields.Fibre
+import GaussianModel.RankTwo.Foundations.ValuedFields.Support
+import GaussianModel.MaassForms.Reduction.Valuation.ResidueField
+import GaussianModel.MaassForms.Reduction.ValuationRanks.PoleRanks
+import GaussianModel.RankTwo.Foundations.LatticeBases.ReducedTests
+import GaussianModel.RankTwo.Foundations.Weights.RieszExtension
+import GaussianModel.MaassForms.RichFields.UltralimitMaps
+import Mathlib.Tactic
+import Mathlib.Algebra.Order.Archimedean.Basic
 
 namespace RankTwoForms.Congruence.Fibre
 open GaussianFoundations GaussianFoundations.Galois Maass Samp Finset Filter Topology

@@ -3,7 +3,6 @@ import GaussianModel.Foundations.Galois.Main
 import GaussianModel.Foundations.Integers.Main
 import GaussianModel.Foundations.LargeExtensions.Splitting.Completion
 import GaussianModel.Foundations.LargeExtensions.Splitting.AlgebraicSubspaces
-import GaussianModel.Foundations.LargeExtensions.Splitting.Twist
 
 namespace GaussianFoundations.Main
 open Galois

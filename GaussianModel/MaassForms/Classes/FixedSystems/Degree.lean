@@ -1,6 +1,10 @@
 import GaussianModel.MaassForms.Classes.FixedSystems.Fixed
 import GaussianModel.MaassForms.Classes.Variety
-import GaussianModel.MaassForms.Variety.IntersectionForm.Main
+import GaussianModel.MaassForms.Variety.IntersectionForm.ClassPolynomials
+import GaussianModel.MaassForms.Variety.Volume.Main
+import GaussianModel.MaassForms.Variety.Divisor.Petridis
+import GaussianModel.MaassForms.Variety.IntersectionForm.Cycle
+import GaussianModel.MaassForms.Variety.IntersectionForm.SharpSubvarieties
 
 noncomputable section
 namespace Maass

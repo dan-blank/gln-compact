@@ -1,6 +1,5 @@
 import GaussianModel.SteinbergForms.FilledFibre.Forms.Operators
 import GaussianModel.SteinbergRankThree.Adic.Lattice.BlockMatrices
-import GaussianModel.RankTwo.Foundations.TensorProducts.Length
 import GaussianModel.MaassForms.RichFields.Hall
 
 noncomputable section

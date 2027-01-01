@@ -1,7 +1,5 @@
 import GaussianModel.SteinbergRankThree.Labels.RescaledLimit.OperatorLimits
 import GaussianModel.SteinbergRankThree.Adic.BoundedOperators
-import GaussianModel.RankTwo.Foundations.ValuedLimits.Representatives
-import GaussianModel.RankTwo.Foundations.ValuedLimits.Extension
 
 noncomputable section
 namespace SteinbergForms.Filling

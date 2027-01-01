@@ -1,6 +1,7 @@
 import GaussianModel.FiniteCovers.CuspForms.AllPrimes.HighlyRamifiedCharacter
 import GaussianModel.FiniteCovers.CuspForms.AllPrimes.Rigidity
-import GaussianModel.RankTwo.Main
+import GaussianModel.FiniteCovers.CuspForms.AllPrimes.Nonvanishing
+import GaussianModel.Ramanujan.Main
 
 noncomputable section
 namespace FiniteCoverTheory.Forms.AllPrimesCuspForms
@@ -13,28 +14,14 @@ variable {F : Type} [Field F] [NumberField F] {f : Eigenform F} {X : Twist f} {�
 
 def traces (f : Eigenform F) (x : Power F) : ℂ := f.α x.1 ^ (x.2 : ℕ) + f.β x.1 ^ (x.2 : ℕ)
 
-theorem ramanujan (n : ¬v.asIdeal ∣ f.level) : ‖f.α v‖ = 1 ∧ ‖f.β v‖ = 1 := (RankTwoForms.Main.riemann_hypothesis_gl2_cusp_forms F f).2.1 v n
+theorem ramanujan (n : ¬v.asIdeal ∣ f.level) : ‖f.α v‖ = 1 ∧ ‖f.β v‖ = 1 := RankTwoByInduction.eigen_bound (RamanujanBound.Main.ramanujan 2) f n
 
 variable (X) in
 theorem hasProd_twist {s : ℂ} (l : 1 < s.re) : HasProd (fun v => RankTwoForms.Statement.eulerFactor 1 v (f.α v * X.value v) (f.β v * X.value v) s) (X.L s) :=
   (X.sums s l).tsum_eq ▸ hasProd_sym (Complex.ne_zero_of_one_lt_re l) (X.sums s l).summable
 
-theorem twist_ne_zero (e : ∀ v : Place F, ψ.χ v.asIdeal = X.value v) {s : ℂ} (l : 1 ≤ s.re) : X.L s ≠ 0 := fun z => by
-  obtain ⟨g, k⟩ := Opposite.exists_twist f ψ
-  obtain ⟨L, d, prod, riemann⟩ := (RankTwoForms.Main.riemann_hypothesis_gl2_cusp_forms F g).1
-  let P (v : Place F) (s : ℂ) := (1 - g.α v * (pnorm v : ℂ) ^ (-s)) * (1 - g.β v * (pnorm v : ℂ) ^ (-s))
-  have dP (v) : Differentiable ℂ (P v) := by
-    have := (differentiable_neg (𝕜 := ℂ)).const_cpow (.inl (Nat.cast_ne_zero.2 (GaussianFoundations.HeckeCharacters₂.isPrimePow_absNorm v).ne_zero))
-    exact ((this.const_mul _).const_sub 1).mul ((this.const_mul _).const_sub 1)
-  have b (v) : ‖g.α v‖ ≤ 1 ∧ ‖g.β v‖ ≤ 1 := by by_cases m : v ∈ X.S; simp [k, e, Twist.value, m]; simp [k, ramanujan (X.out v m), ψ.norm_le]
-  have := eq_of_far d ((Differentiable.fun_finsetProd fun v (_ : v ∈ primeFactors g.level) => dP v).mul X.entire) 1 (fun s l => ?_) s
-  · linarith [riemann s (by linarith) (this.trans (mul_eq_zero_of_right _ z))]
-  refine ((hasProd_subtype_iff_mulIndicator (s := {v : Place F | ¬v.asIdeal ∣ g.level}) (f := fun v => RankTwoForms.Statement.eulerFactor 1 v (g.α v) (g.β v) s)).1 (prod s l)).unique
-    (((hasProd_subtype_iff_mulIndicator.1 ((primeFactors g.level).hasProd (P · s))).mul (hasProd_twist X l)).congr_fun fun v => ?_)
-  have n : P v s ≠ 0 := mul_ne_zero (Complex.slitPlane_ne_zero (hasSum_term (b v).1 l v).2) (Complex.slitPlane_ne_zero (hasSum_term (b v).2 l v).2)
-  simp only [← e, mul_comm _ (ψ.χ _), ← (k v).1, ← (k v).2, Set.mulIndicator_apply, eulerFactor_one, ← mul_inv, Finset.mem_coe, mem_primeFactors g.level_ne_bot, Set.mem_ofPred_eq]
-  split_ifs
-  exacts [(mul_inv_cancel₀ n).symm, (one_mul _).symm]
+theorem twist_ne_zero (e : ∀ v : Place F, ψ.χ v.asIdeal = X.value v) {s : ℂ} (l : 1 ≤ s.re) : X.L s ≠ 0 :=
+  RankTwoByInduction.twist_ne_zero (RamanujanBound.Main.ramanujan 2) e l
 
 theorem twist_regular (d : X.Deep) (e : ∀ v : Place F, ψ.χ v.asIdeal = X.value v) : traces f * values ψ ∈ regular F := by
   obtain ⟨a, b⟩ := forall_and.1 fun v => show ‖f.α v * X.value v‖ ≤ 1 ∧ ‖f.β v * X.value v‖ ≤ 1 by

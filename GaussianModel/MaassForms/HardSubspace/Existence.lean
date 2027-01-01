@@ -1,6 +1,8 @@
 import GaussianModel.MaassForms.HardSubspace.Charges.Defs
 import GaussianModel.MaassForms.HardSubspace.Permutations.Main
-import GaussianModel.MaassForms.TwoLegs.Patterns.Existence
+import GaussianModel.MaassForms.TwoLegs.Patterns.FiniteModel
+import GaussianModel.MaassForms.TwoLegs.Patterns.DigitReading
+import GaussianModel.MaassForms.TwoLegs.Boxes.Defs
 import GaussianModel.Foundations.Motives.Readings.Main
 import GaussianModel.Foundations.Integers.Main
 import GaussianModel.Foundations.Limit.Main

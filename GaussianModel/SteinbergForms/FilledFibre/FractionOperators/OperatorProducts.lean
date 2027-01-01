@@ -1,5 +1,5 @@
 import GaussianModel.SteinbergForms.FilledFibre.FractionOperators.SmallInMeasure
-import GaussianModel.RankTwo.Foundations.LangtonValuedLattices.HallLemma.Main
+import GaussianModel.MaassForms.RichFields.Hall.BidiagonalBlock
 
 noncomputable section
 namespace SteinbergRankThree.Bop

@@ -30,16 +30,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.LanglandsGroup
 variable (t : AdelicTransferComparison.Transfers) (pot : Potential)
 include t pot
 
-theorem core : Core := by
-  have w := (AdelicTransferComparison.toBoth t).2
-  obtain ⟨-, bare⟩ := seamedBare t
-  have cy := FormsAsCovers.Close.cyclotomic
-  have I2 : AutomorphicGLn.Statement.IsImaginaryQuadratic GaussianRationalField := FormsAsCovers.Close.isImaginaryQuadratic
-  have : IsTotallyComplex GaussianRationalField := IsCyclotomicExtension.Rat.isTotallyComplex (n := 4) GaussianRationalField (by norm_num)
-  have hG : A.Geo := fun _ _ _ _ _ f h a => by apply FormsAsCovers.Summit.Main.geometry <;> assumption
-  exact toCore (fun K _ _ => ⟨(w ℚ K).1, ((bare ℚ).2.2.2.2 K).2⟩)
-    (fun n hn f => hG GaussianRationalField n f hn (allowedExponents_of_halfIntegral_exponents GaussianRationalField I2.degree (G.tI (bare GaussianRationalField).1) n (by omega) f)) pot
-
 theorem frame : Nonempty Frame4 := by
   obtain ⟨L, _, _, ⟨Θ⟩, hE⟩ := LanglandsGroupTheory.Main.equipped_exists
   obtain ⟨Z, N, hA⟩ := (LanglandsGroupTheory.Main.theorem4 L Θ).2

@@ -1,4 +1,6 @@
-import GaussianModel.MaassForms.TwoLegs.Square.HighLegLimit
+import GaussianModel.MaassForms.TwoLegs.Square.ThetaCodes
+import GaussianModel.MaassForms.TwoLegs.Square.Kernels
+import GaussianModel.MaassForms.TwoLegs.Covers.LargeCovers
 import GaussianModel.MaassForms.TwoLegs.Square.InducedIdeleClasses
 import GaussianModel.MaassForms.RichFields.RichSubfields
 

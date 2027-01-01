@@ -3,7 +3,7 @@ import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Pole
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.ParameterConductorBound.NumberFieldBound
 import AutomorphicForms.GeneralLinear.NumberFields.LFunctions.CircleMethodConverse.Main
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GaussianField.LocalFactors
-import GaussianModel.FormsAsCovers.Correspondence.CuspidalSpectrum.RanksOneAndTwo
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Covers
 
 open NumberField Filter Complex RamanujanSelberg MeasureTheory
 open GaussianFoundations GaussianFoundations.Integers GaussianFoundations.Zeros LanglandsGroupTheory
@@ -59,7 +59,7 @@ theorem irr (aut : AutomorphyOverRat) (st : Steps K) (hE : Equipped L) (hA : IsA
     | succ k ih => rw [pow_succ, Subgroup.coe_mul, Z.pos_mul, ih, hu.pos]; push_cast; exact (add_one_mul ..).symm
   have q0 : 0 < q v := by linarith [(numberFieldPlaces_residueCard_holds K).1 v]
   rw [hp u hu, pw, ← FunctorialLifts₂.ps_conj]
-  simp only [tw, cj, FunctorialLifts₂.ps, Multiset.map_map, Function.comp, mul_pow, Multiset.sum_map_mul_right]
+  simp only [tw, GeneralLinearForms.SatakeSystemBackground.cj, FunctorialLifts₂.ps, Multiset.map_map, Function.comp, mul_pow, Multiset.sum_map_mul_right]
   congr 1
   rw [qs, cpow_def_of_ne_zero (ofReal_ne_zero.2 q0.ne'), ← exp_nat_mul, ← ofReal_log q0.le]
   congr 1; push_cast; ring
@@ -84,10 +84,8 @@ theorem low_of (aut : AutomorphyOverRat) (st : Steps K) : St_low K := by
   filter_upwards [Λ.eventually_exists, h, fr] with v ⟨u, hu⟩ h1 h2
   exact (B.roots_eq _ h2.1 fun j => by rw [← map_pow]; exact h2.2 u hu j).symm.trans (h1 u hu)
 
-theorem cover (hE : Equipped L) (S) (τ : Sys K) : ∀ m ≤ 2, IsCuspidalSystemOfRank S m τ → LanglandsGroupTheory.Represents Θ τ := by
-  rintro _ l ⟨f, rfl, hf⟩
-  obtain ⟨E, h⟩ := (s_eig K).1 f S τ hf
-  exact (FormsAsCovers.Close.represents_low hE Θ l (Link.toReleaseK E)).congr (S.eventually_cofinite_notMem.mono h)
+theorem cover (hE : Equipped L) (S) (τ : Sys K) : ∀ m ≤ 2, IsCuspidalSystemOfRank S m τ → LanglandsGroupTheory.Represents Θ τ :=
+  fun m _ => Descent.cover hE Θ S τ m
 
 theorem two_of (aut : AutomorphyOverRat) (low : St_low K) (cu : St_curve K) (ar : St_artin K) : St_two K := by
   obtain ⟨L, _, _, ⟨Θ⟩, hE⟩ := LanglandsGroupTheory.Main.equipped_exists

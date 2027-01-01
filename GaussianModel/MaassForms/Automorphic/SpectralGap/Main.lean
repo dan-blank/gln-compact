@@ -1,6 +1,5 @@
 import GaussianModel.MaassForms.Adelic.Defs
 import GaussianModel.MaassForms.Automorphic.SpectralGap.PoincareDensity
-import GaussianModel.MaassForms.Automorphic.SpectralGap.HilbertMatrixCoefficients
 
 noncomputable section
 namespace Maass.Automorphic.Gap

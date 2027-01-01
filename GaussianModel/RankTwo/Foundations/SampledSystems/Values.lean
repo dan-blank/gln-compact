@@ -1,4 +1,5 @@
-import GaussianModel.RankTwo.Foundations.SampledSystems.Basic
+import GaussianModel.RankTwo.Foundations.SampledSystems.Hull
+import GaussianModel.MaassForms.Variety.Hull.Product
 
 noncomputable section
 namespace Maass.Sys

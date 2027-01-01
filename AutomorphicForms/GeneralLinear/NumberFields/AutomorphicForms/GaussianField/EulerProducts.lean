@@ -67,7 +67,7 @@ theorem weaklyAutomorphic_conj (h : IsWeaklyAutomorphic γ) : IsWeaklyAutomorphi
     refine ⟨⟨g, fun v hv => hg v _ (hf v hv)⟩, fun v hv z hz => ?_⟩
     obtain ⟨y, hy, rfl⟩ := Multiset.mem_map.1 hz
     rw [RCLike.norm_conj, h1 v hv y hy]
-  · simp only [Finset.sum_apply, cj, e _ hv]
+  · simp only [Finset.sum_apply, SatakeSystemBackground.cj, e _ hv]
     exact (map_sum (Multiset.mapAddMonoidHom _) _ _).symm
 theorem tensorSystem_comm (α β : Sys k) : tn α β = tn β α := funext fun _ => tensor_comm₃ _ _
 theorem euler_congr (e : ∀ v ∉ S, α v = β v) : HasSamePartialLFunction S α S β := fun Λ => by

@@ -1,6 +1,5 @@
 import GaussianModel.LanglandsGroup.HardSubspaces.Subspace
 import GaussianModel.MaassForms.HardSubspace.Permutations.Tables
-import GaussianModel.MaassForms.AnchoredMultipliers.Displacement.Main
 
 namespace LanglandsGroupTheory.Hard
 open GaussianFoundations GaussianFoundations.Galois Maass Finset Equiv

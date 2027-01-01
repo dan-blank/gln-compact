@@ -1,6 +1,4 @@
 import GaussianModel.RankTwo.Planes.Basic
-import GaussianModel.RankTwo.Planes.ExactCongruences
-import GaussianModel.RankTwo.Lattices.DegreeOnePrimes
 import GaussianModel.Foundations.Theta.Bubble.BlockMatrixSize
 
 noncomputable section

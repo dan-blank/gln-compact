@@ -1,4 +1,8 @@
-import GaussianModel.RankTwo.GenericSurface.GenericValues
+import GaussianModel.MaassForms.Adelic.Matrix
+import GaussianModel.RankTwo.Lattices.RayClasses
+import GaussianModel.MaassForms.Variety.Defs
+import GaussianModel.MaassForms.RichFields.LimitsOfTypes
+import GaussianModel.RankTwo.Planes.Defs
 import GaussianModel.RankTwo.Planes.Polynomials.Defs
 
 noncomputable section

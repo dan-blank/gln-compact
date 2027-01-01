@@ -1,4 +1,5 @@
-import GaussianModel.RankTwo.Square.FarImages.ReducedExcess
+import GaussianModel.Foundations.Motives.Crossings.Excess
+import GaussianModel.Foundations.Places.Lattice.CutFunction
 
 noncomputable section
 namespace RankTwoForms.Square

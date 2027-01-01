@@ -1,7 +1,7 @@
 import GaussianModel.MaassForms.Variety.Cut.PoissonLaw
 import GaussianModel.MaassForms.Variety.Cut.Degree
 import GaussianModel.MaassForms.Variety.Hull.Main
-import GaussianModel.MaassForms.Variety.Degree.Main
+import GaussianModel.MaassForms.Variety.Degree.Boxes
 
 namespace Maass.Varieties
 open GaussianFoundations GaussianFoundations.Galois Filter Topology Finset Real

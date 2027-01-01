@@ -1,4 +1,4 @@
-import GaussianModel.Foundations.LargeExtensions.Splitting.LimitStability
+import GaussianModel.Foundations.LargeExtensions.Splitting.NearbyTilts
 import GaussianModel.Foundations.LargeExtensions.Splitting.Compositum
 import GaussianModel.Foundations.Limit.Main
 

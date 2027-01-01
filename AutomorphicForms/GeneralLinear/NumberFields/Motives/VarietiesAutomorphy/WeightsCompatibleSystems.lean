@@ -1,3 +1,4 @@
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Covers
 import AutomorphicForms.GeneralLinear.NumberFields.Motives.VarietiesAutomorphy.AlgebraicityStatement
 import AutomorphicForms.GeneralLinear.NumberFields.Motives.VarietiesAutomorphy.Integrality
 import AutomorphicForms.GeneralLinear.NumberFields.Motives.VarietiesAutomorphy.Main
@@ -49,7 +50,7 @@ theorem joinVarietiesPotential_of (hG : A.Geo) : JoinVarietiesPotential := by
   have cy := FormsAsCovers.Close.cyclotomic
   have I2 : AutomorphicGLn.Statement.IsImaginaryQuadratic GaussianRationalField := FormsAsCovers.Close.isImaginaryQuadratic
   have : IsTotallyComplex GaussianRationalField := IsCyclotomicExtension.Rat.isTotallyComplex (n := 4) GaussianRationalField (by norm_num)
-  obtain ⟨X⟩ := (Descent.endP (fun K _ _ => ⟨((AdelicTransferComparison.toBoth t).2 ℚ K).1, ((bare ℚ).2.2.2.2 K).2⟩)
+  obtain ⟨X⟩ := (Descent.endP t (fun K _ _ => ⟨((AdelicTransferComparison.toBoth t).2 ℚ K).1, ((bare ℚ).2.2.2.2 K).2⟩)
     (fun n hn f => hG GaussianRationalField n f hn (allowedExponents_of_halfIntegral_exponents GaussianRationalField I2.degree (G.tI (bare GaussianRationalField).1) n (by omega) f)) pot).1
   exact ⟨(h K d c S hS).1, fun α x j l => (VarietiesAutomorphy.au ((wa L Θ hE _).1 ((h K d c S hS).2 α x j l))).auto X.toFrame ends.1 ends.2.2.1⟩
 

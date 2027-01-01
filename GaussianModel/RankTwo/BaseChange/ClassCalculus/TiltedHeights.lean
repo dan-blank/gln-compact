@@ -1,4 +1,7 @@
-import GaussianModel.RankTwo.BaseChange.Defs
+import GaussianModel.MaassForms.Variety.Classes
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import GaussianModel.MaassForms.RichFields.UltraproductSubfields
 import GaussianModel.MaassForms.Variety.Degree.Family
 import GaussianModel.Foundations.Slopes.Packing
 

@@ -1,2 +1,14 @@
-import GaussianModel.RankTwo.TameSystems.Norm.Cuts
-import GaussianModel.RankTwo.TameSystems.Norm.PartialFractions
+import GaussianModel.MaassForms.Variety.Classes
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import GaussianModel.MaassForms.Variety.Degree.Family
+import GaussianModel.MaassForms.Variety.Cut.Subspaces
+import GaussianModel.MaassForms.Variety.Cut.Systems
+import GaussianModel.MaassForms.Variety.Degree.EvenSystems
+import GaussianModel.MaassForms.Variety.Cut.Family
+import GaussianModel.MaassForms.Variety.IntersectionForm.ClassPolynomials
+import GaussianModel.MaassForms.Variety.Volume.Main
+import GaussianModel.MaassForms.Variety.Divisor.Petridis
+import GaussianModel.MaassForms.Variety.IntersectionForm.Cycle
+import GaussianModel.MaassForms.Variety.IntersectionForm.SharpSubvarieties
+import Mathlib.Analysis.InnerProductSpace.Basic

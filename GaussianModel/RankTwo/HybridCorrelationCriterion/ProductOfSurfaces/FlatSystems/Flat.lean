@@ -1,4 +1,11 @@
-import GaussianModel.RankTwo.BaseChange.Values.FlatSystems
+import GaussianModel.MaassForms.Variety.Classes
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import GaussianModel.MaassForms.RichFields.UltraproductSubfields
+import GaussianModel.RankTwo.Foundations.SampledSystems.Embedding
+import GaussianModel.RankTwo.Foundations.Weights.RieszExtension
+import GaussianModel.MaassForms.Subsystems.Compactness.Subsystems
+import GaussianModel.MaassForms.Classes.HallLemma
 
 noncomputable section
 namespace RankTwoForms.Hybrid.MultiSurfaceFunctions

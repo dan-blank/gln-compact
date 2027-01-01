@@ -1,7 +1,6 @@
 import GaussianModel.RankTwo.BaseField.RayClass.LargerCovers
 import GaussianModel.RankTwo.BaseField.RayClass.ArtinMap
 import GaussianModel.MaassForms.Congruence.Isogenies.Covers.GaloisGroupInvariance
-import GaussianModel.MaassForms.TwoLegs.Square.HighLegLimit
 
 noncomputable section
 namespace RayClassTheory

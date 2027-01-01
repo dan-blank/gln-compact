@@ -2,7 +2,8 @@ import GaussianModel.AllRanks.AmbientModel.Defs
 import GaussianModel.RankTwo.Foundations.ValuedLimits.Main
 import GaussianModel.RankTwo.Foundations.ValuedLimits.Basic
 import GaussianModel.RankTwo.Foundations.ValuedLimits.LiouvilleInequality
-import GaussianModel.RankTwo.Foundations.ValuedLimits.PrimePowers
+import GaussianModel.RankTwo.Planes.Defs
+import GaussianModel.MaassForms.Reduction.ValuationRanks.UniformiserPowers
 import GaussianModel.MaassForms.AdicConstants.Completion.GeneralPlace
 
 noncomputable section

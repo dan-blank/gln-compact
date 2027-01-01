@@ -1,6 +1,33 @@
 import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.NeutralAutomorphism
 import GaussianModel.SteinbergRankThree.Labels.GroundFields
-import GaussianModel.RankTwo.HybridCorrelationCriterion.EigenvalueCorrelation.HardSubspaces
+import GaussianModel.RankTwo.BaseChange.ClassCalculus.TiltedHeights
+import GaussianModel.MaassForms.Variety.Cut.Subspaces
+import GaussianModel.MaassForms.Variety.Hull.Map
+import GaussianModel.MaassForms.Variety.StableHull.CorankInOneField
+import GaussianModel.MaassForms.Variety.Hull.Family
+import GaussianModel.MaassForms.Variety.Cut.Rulings
+import GaussianModel.MaassForms.Variety.IntersectionForm.ClassPolynomials
+import GaussianModel.MaassForms.Variety.Volume.Main
+import GaussianModel.MaassForms.Variety.Divisor.Petridis
+import GaussianModel.MaassForms.Variety.IntersectionForm.Cycle
+import GaussianModel.MaassForms.Variety.IntersectionForm.SharpSubvarieties
+import Mathlib.Analysis.InnerProductSpace.Basic
+import GaussianModel.RankTwo.BaseChange.Slopes.FrameExtension
+import GaussianModel.RankTwo.BaseChange.Slopes.SlopeAdditivity
+import GaussianModel.RankTwo.BaseChange.Slopes.FramesOfHeight
+import GaussianModel.RankTwo.BaseChange.Slopes.Boxes
+import GaussianModel.RankTwo.Foundations.SampledSystems.Embedding
+import GaussianModel.RankTwo.Foundations.Weights.RieszExtension
+import GaussianModel.MaassForms.Subsystems.Compactness.Subsystems
+import GaussianModel.MaassForms.Classes.HallLemma
+import GaussianModel.MaassForms.RichFields.CompositumEmbedding
+import Mathlib.Analysis.InnerProductSpace.Completion
+import Mathlib.Analysis.InnerProductSpace.Projection.Submodule
+import Mathlib.Analysis.Normed.Operator.Extend
+import GaussianModel.RankTwo.Lattices.RayClasses
+import GaussianModel.MaassForms.RemoteFields.Defs
+import GaussianModel.MaassForms.RemoteFields.Point.SingleElement
+import GaussianModel.Foundations.Nullstellensatz.DeFinetti.SubmoduleInequality
 
 namespace SteinbergRankThree
 open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Integers Maass Maass.HardSubspace₂ Filter

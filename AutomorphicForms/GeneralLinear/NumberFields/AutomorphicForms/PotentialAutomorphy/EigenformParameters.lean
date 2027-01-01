@@ -92,7 +92,7 @@ theorem orth (R : St_rankin) {S T : Finset (Pl k)} {a α : Sys k} (ha : IsUnimod
       na ((represents_map_mul_osc (hc i).2 t).congr ((ev_notMem _).mono fun v hv => (h v hv).symm))
   intro t
   refine residue_congr (residue_sum Finset.univ fun i => m i t) (((ev_notMem T).mono fun v hv => ?_).filter_mono inf_le_left) (by simp)
-  simp only [tr, e v hv, Multiset.sum_sum, map_sum, Finset.mul_sum]
+  simp only [LanglandsGroupStatements.tr, e v hv, Multiset.sum_sum, map_sum, Finset.mul_sum]
 
 end Geo
 

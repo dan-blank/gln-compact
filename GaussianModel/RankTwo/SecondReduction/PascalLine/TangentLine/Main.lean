@@ -1,6 +1,9 @@
 import GaussianModel.RankTwo.SecondReduction.PascalLine.TangentLine.StandardCoordinates
-import GaussianModel.RankTwo.SecondReduction.PascalLine.TangentLine.Defs
-import GaussianModel.RankTwo.Square.Crossings.Main
+import GaussianModel.RankTwo.SecondReduction.PascalLine.Defs
+import GaussianModel.RankTwo.BaseField.Covers.CoverOfIntegers
+import GaussianModel.Foundations.Motives.Crossings.Main
+import GaussianModel.Foundations.Motives.GaloisCurves.Places
+import GaussianModel.MaassForms.Congruence.Isogenies.Covers.GaloisGroupInvariance
 import GaussianModel.RankTwo.Square.Kernels.Existence
 import GaussianModel.Foundations.Moduli.Integers.TripodFamilies
 

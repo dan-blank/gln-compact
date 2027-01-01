@@ -1,3 +1,4 @@
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Covers
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.ClassicalNewformParameters.RationalAutomorphy
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTate.Main
 

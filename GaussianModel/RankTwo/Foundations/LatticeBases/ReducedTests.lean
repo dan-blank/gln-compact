@@ -1,5 +1,4 @@
 import GaussianModel.RankTwo.Foundations.LatticeBases.Reduction
-import GaussianModel.RankTwo.Foundations.LatticeBases.CommutationWithReduction
 import GaussianModel.RankTwo.Foundations.ValuedFields.Fibre
 
 noncomputable section

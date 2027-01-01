@@ -8,8 +8,4 @@ open Statement
 
 theorem artin : Covers.Artin := Join.artin
 
-theorem artin_representations : ArtinRepresentations := Join.artinRepresentations no_legs artin
-
-theorem artin_at_every_prime : ArtinAtEveryPrime := Forms.AllPrimesCuspForms.artinAtEveryPrime artin_representations
-
 end FiniteCoverTheory.Main

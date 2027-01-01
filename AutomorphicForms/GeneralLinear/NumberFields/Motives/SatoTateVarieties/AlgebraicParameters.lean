@@ -1,3 +1,4 @@
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Covers
 import AutomorphicForms.GeneralLinear.NumberFields.Motives.SatoTateVarieties.TrivialCentralFactor
 import AutomorphicForms.GeneralLinear.NumberFields.Motives.SatoTateVarieties.AlternatingPowerSums
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.SatoTate.CompactGroupLaw

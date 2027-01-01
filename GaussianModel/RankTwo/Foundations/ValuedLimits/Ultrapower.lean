@@ -1,4 +1,4 @@
-import GaussianModel.RankTwo.Foundations.ValuedLimits.Rescale
+import GaussianModel.RankTwo.Foundations.ValuedLimits.Basic
 import GaussianModel.RankTwo.Foundations.ValuedLimits.ReducedTests
 
 noncomputable section

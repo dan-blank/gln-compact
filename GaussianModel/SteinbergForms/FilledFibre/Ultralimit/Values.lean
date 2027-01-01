@@ -2,9 +2,8 @@ import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.Jets
 import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.AlmostIdentityOperators
 import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.StageHypotheses
 import GaussianModel.SteinbergForms.FilledFibre.Ultralimit.OreCondition
-import GaussianModel.RankTwo.Foundations.Weights.DominatedConvergence
 import GaussianModel.RankTwo.Foundations.Weights.Cells
-import GaussianModel.RankTwo.Foundations.TypicalSequences.Basic
+import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 
 noncomputable section
 namespace SteinbergForms.Filling

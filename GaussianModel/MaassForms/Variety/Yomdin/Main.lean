@@ -1,4 +1,5 @@
-import GaussianModel.MaassForms.Variety.Degree.Main
+import GaussianModel.MaassForms.Variety.Degree.Boxes
+import GaussianModel.MaassForms.Variety.Hull.Main
 import GaussianModel.MaassForms.Variety.Yomdin.Castelnuovo
 
 namespace Maass.Varieties

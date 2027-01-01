@@ -1,4 +1,4 @@
-import GaussianModel.RankTwo.Automorphic.CharacterFamilies.Defs
+import GaussianModel.RankTwo.Automorphic.Defs
 import GaussianModel.RankTwo.Automorphic.Ideals.Basic
 import GaussianModel.Foundations.Hecke.LFunctions.Unfolding
 

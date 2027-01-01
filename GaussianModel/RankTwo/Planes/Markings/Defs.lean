@@ -1,4 +1,4 @@
-import GaussianModel.RankTwo.Planes.ColouredLattices.GaussianMarkings
+import GaussianModel.RankTwo.Lattices.RayClasses
 
 namespace RankTwoForms.Planes
 export Letters (HasMarks)

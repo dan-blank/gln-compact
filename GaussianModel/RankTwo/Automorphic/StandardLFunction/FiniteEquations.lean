@@ -1,5 +1,6 @@
 import GaussianModel.RankTwo.Automorphic.StandardLFunction.DifferenceEquationFactor
-import GaussianModel.RankTwo.Automorphic.Twists.Main
+import GaussianModel.RankTwo.Automorphic.Twists.GammaFactors
+import GaussianModel.RankTwo.Automorphic.Ideals.EulerProducts
 
 noncomputable section
 namespace Automorphic.Standard

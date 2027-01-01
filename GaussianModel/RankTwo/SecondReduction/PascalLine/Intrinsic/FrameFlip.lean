@@ -1,5 +1,4 @@
 import GaussianModel.RankTwo.SecondReduction.PascalLine.Intrinsic.ExpressionOnPlane
-import GaussianModel.RankTwo.SecondReduction.PascalLine.Intrinsic.UnitPreimages
 import GaussianModel.RankTwo.Points.Grid.Action.KroneckerProduct
 
 noncomputable section

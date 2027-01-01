@@ -1,4 +1,5 @@
-import GaussianModel.RankTwo.Automorphic.WiltonBound.AdditiveCharacter
+import GaussianModel.RankTwo.Automorphic.Adelic.Ring
+import GaussianModel.Foundations.Ideles.SiteEquidistribution
 
 noncomputable section
 namespace Automorphic.Tate

@@ -42,6 +42,8 @@ def zp : ℤ_[p] →+* R := (algebraMap (Unr p) R).comp ((algebraMap ℤ_[p] (Pa
 class GoodRing : Prop extends IsTopologicalRing R where
   good : Good R
   cont : Continuous (zp p R)
+-- Every search for a topological ring would try this one first, with `p` unknown.
+attribute [instance low] GoodRing.toIsTopologicalRing
 variable {p R}
 
 lemma goodRing {R : Type} [CommRing R] [UniformSpace R] [IsUniformAddGroup R] [IsTopologicalRing R] [CompleteSpace R] [T2Space R] [NonarchimedeanAddGroup R]

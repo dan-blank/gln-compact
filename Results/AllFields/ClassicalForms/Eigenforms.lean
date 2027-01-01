@@ -1,3 +1,4 @@
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RankTwo.Covers
 import Results.AllFields.AdelicFamilies.HeckeDictionary
 import Results.AllFields.EigenvalueQuarter.DihedralSigns
 import Results.AllFields.RankTwo.FiniteLevel
