@@ -24,8 +24,6 @@ structure Leg (σ : Setting L Ω G) where
 namespace Leg
 variable {σ : Setting L Ω G} (a b : Leg σ) {X Y : L.Sub ι} {Z : Ω.Sub ι} {V V' W : Set G} {S : Set Site} {ε : ℝ}
 
-def copy (g : Equiv.Perm Site) : Leg σ := ⟨a.u.image (perm g), g '' a.T, a.countable.image g, a.on.copy g, a.normal.copy g, a.mem.perm_mem g⟩
-
 variable [Complete Ω] [IsTopologicalGroup G] [BorelSpace G] [CompactSpace G]
 
 def av : PartialRankEmbedding (On a.Tᶜ : Class Ω) L := (σ.j.toPartialRankEmbedding ⊤).symm.comp (image σ.ρ a.on) fun _ _ _ x => σ.fixed.le (a.normal.fixed_integral a.on x)
@@ -75,13 +73,6 @@ include h
 
 theorem symm : b.Summand a W⁻¹ c :=
   ⟨h.disjoint.symm, h.measurable.inv, h.eq.trans (a.av_event_inv_comm b h.disjoint h.measurable).symm, fun x y => h.splits y x⟩
-
-section
-omit [SecondCountableTopology G]
-
-theorem off : On b.Tᶜ (a.u W) := On.compl (a.on W) h.disjoint.symm
-theorem rk_eq : rk c.E = rk (a.u W) := h.eq ▸ b.av.rk_eq h.off
-end
 
 end Summand
 end Leg

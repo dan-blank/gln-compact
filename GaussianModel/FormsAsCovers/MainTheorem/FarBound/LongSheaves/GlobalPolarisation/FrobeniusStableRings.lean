@@ -68,9 +68,6 @@ theorem frequently_stable : ∃ᶠ H in polars P, IsStable f H := fun bad => by
 namespace IsStable
 variable {f} (s : IsStable f H) {p : Deg H}
 
-include s in
-theorem fits (mem : ∀ e, Line.pole f.υ e ∈ Deg H) : f.lines.Fits ⟨H.1 ∘ (f.pair · 0), f.convex H.2⟩ H := ⟨((convex P₀).polar ⟨_, f.convex H.2⟩).2, s.middle, mem⟩
-
 abbrev deg (m : ℤ) : Deg H →ₗ[ℝ] Deg H := (f.frobenius (r := 2 ^ m) (by positivity)).hom.isPull.deg (s.stretch m)
 
 theorem deg_deg {m l : ℤ} (e : l + m = 0) (p) : s.deg m (s.deg l p) = p := Subtype.ext <| funext fun _ => congrArg p.1 <| by

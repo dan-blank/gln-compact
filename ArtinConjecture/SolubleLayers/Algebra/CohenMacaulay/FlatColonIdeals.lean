@@ -18,22 +18,6 @@ theorem prime (h : I.IsPrime) {a : A} (n : a ∉ I) {y : C} : algebraMap A C a *
 
 variable [IsLocalRing A]
 
-theorem eval_one_mem {P Q : A[X]} {n : ℕ} (hP : P.map (residue A) = (1 - X) ^ n) (hn : P.natDegree ≤ n) {N : Ideal A[X]} (ne : N ≠ ⊤)
-    (a : P ∈ N) (b : Q ∈ N) : Q.eval 1 ∈ maximalIdeal A := by
-  obtain ⟨M, hM, le⟩ := N.exists_le_maximal ne
-  have : IsUnit (P.coeff n) := by
-    have := coeff_pow_of_natDegree_le (m := n) (show (1 - X : (ResidueField A)[X]).natDegree ≤ 1 by compute_degree)
-    rw [mul_one] at this
-    rw [← residue_ne_zero_iff_isUnit, ← coeff_map, hP, this]; simp [coeff_one]
-  have int := (monic_C_mul_of_mul_leadingCoeff_eq_one (p := P) (b := ↑this.unit⁻¹)
-    (by rw [leadingCoeff, natDegree_eq_of_le_of_coeff_ne_zero hn this.ne_zero]; exact this.val_inv_mul)).quotient_isIntegral (M.mul_mem_left _ (le a))
-  have := (Ideal.bot_quotient_isMaximal_iff M).2 hM
-  have e := eq_maximalIdeal (Ideal.isMaximal_comap_of_isIntegral_of_isMaximal' _ int ⊥)
-  have k : RingHom.ker (mapRingHom (residue A)) ≤ M := by
-    rw [ker_mapRingHom, ker_residue, Ideal.map_le_iff_le_comap, ← e]; exact fun x m => (Ideal.Quotient.eq_zero_iff_mem (I := M)).1 m
-  have x : 1 - X ∈ M := hM.isPrime.mem_of_pow_mem n ((M.sub_mem_iff_right (le a)).1 (k (by simp [hP])))
-  exact e.le (Ideal.Quotient.eq_zero_iff_mem.2 ((M.sub_mem_iff_right (le b)).1 (M.mem_of_dvd X_sub_C_dvd_sub_C_eval (by simpa using M.neg_mem x))))
-
 variable [IsNoetherianRing A] [IsLocalRing C] [IsNoetherianRing C] (ne : (maximalIdeal A).map (algebraMap A C) ≠ ⊤) {c : C}
   (hc : ∀ y, c * y ∈ (maximalIdeal A).map (algebraMap A C) → y ∈ (maximalIdeal A).map (algebraMap A C))
 include ne hc
@@ -58,21 +42,5 @@ theorem regular {y : C} (h : c * y ∈ I.map (algebraMap A C)) : y ∈ I.map (al
   have := key n _ le_sup_left le_sup_right
   rw [Ideal.map_sup, Ideal.map_pow, sup_comm] at this
   rw [Ideal.smul_top_eq_map]; exact Ideal.mem_quotient_iff_mem_sup.2 this
-
-theorem mem_of_fibre (I : Ideal A) [hI : I.IsPrime] {θ : C} (h : ∀ 𝔮 : Ideal C, 𝔮.IsPrime → 𝔮.comap (algebraMap A C) = I →
-    ∃ s ∉ 𝔮, s * θ ∈ I.map (algebraMap A C) ⊔ .span {c}) : ∃ z, θ - z * c ∈ I.map (algebraMap A C) := by
-  by_contra n
-  obtain ⟨q, pr, le, dis⟩ := Ideal.exists_le_prime_disjoint (Submodule.comap (LinearMap.mulRight C θ) (I.map (algebraMap A C) ⊔ Ideal.span {c}))
-    (I.primeCompl.map (algebraMap A C)) (Set.disjoint_right.2 (by
-      rintro _ ⟨a, ha, rfl⟩ (m : algebraMap A C a * θ ∈ I.map (algebraMap A C) ⊔ .span {c})
-      rw [sup_comm, Ideal.mem_span_singleton_sup] at m
-      obtain ⟨z, w, hw, e⟩ := m
-      have := regular ne hc (I := .span {a} ⊔ I) (y := z)
-      simp only [Ideal.map_sup, Ideal.map_span, Set.image_singleton, Ideal.mem_span_singleton_sup] at this
-      obtain ⟨z, v, hv, rfl⟩ := this ⟨θ, -w, neg_mem hw, by linear_combination -e⟩
-      exact n ⟨z, prime hI ha (by convert add_mem hw (Ideal.mul_mem_left _ c hv) using 1; linear_combination -e)⟩))
-  obtain ⟨s, a, b⟩ := h q pr (le_antisymm (fun a m => by_contra fun k => Set.disjoint_left.1 dis m ⟨a, k, rfl⟩)
-    fun a m => le (Ideal.mem_sup_left (Ideal.mul_mem_right θ _ (Ideal.mem_map_of_mem _ m))))
-  exact a (le b)
 
 end ArtinSoluble.FlatColon

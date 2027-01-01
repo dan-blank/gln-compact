@@ -35,18 +35,8 @@ variable {X : CtxAtEveryPrime p} (A : ArithAtEveryPrime X)
 @[simp] theorem ρ_one : A.ρ1 1 = 1 := by rw [A.res 1 1 rfl, map_one]
 attribute [simp] co_one_left co_one_right
 
-theorem ρ_mul' (s t : A.G1) (y : X.F) : A.ρ1 (s * t) y = (A.co s t)⁻¹ * A.ρ1 s (A.ρ1 t y) * A.co s t := by
-  rw [A.ρ_mul]; group
-
-theorem ρ_inv_ρ (s : A.G1) (y : X.F) : A.ρ1 s⁻¹ (A.ρ1 s y) = A.co s⁻¹ s * y * (A.co s⁻¹ s)⁻¹ := by
-  rw [A.ρ_mul, inv_mul_cancel, A.ρ_one]; rfl
-
 theorem ρ_ρ_inv (s : A.G1) (y : X.F) : A.ρ1 s (A.ρ1 s⁻¹ y) = A.co s s⁻¹ * y * (A.co s s⁻¹)⁻¹ := by
   rw [A.ρ_mul, mul_inv_cancel, A.ρ_one]; rfl
-
-theorem ρ_co_inv (s : A.G1) : A.ρ1 s (A.co s⁻¹ s) = A.co s s⁻¹ := by
-  have h := A.co_co s s⁻¹ s
-  simpa using h
 
 theorem co_small (N : Subgroup X.F) (hN : IsOpen (N : Set X.F)) : ∃ U : Subgroup (padicAbsGaloisGroup p),
     IsOpen (U : Set (padicAbsGaloisGroup p)) ∧ U ≤ A.G1 ∧
@@ -134,19 +124,11 @@ theorem inl_injective : Function.Injective (inl : X.F → GroupCrossedProductAtE
 
 theorem inl_left_mul_inr_right (a : GroupCrossedProductAtEveryPrime A) : inl a.left * inr a.right = a := GroupCrossedProductAtEveryPrime.ext (by simp) (by simp)
 
-theorem inr_one : (inr 1 : GroupCrossedProductAtEveryPrime A) = 1 := rfl
-
-theorem inr_mul_inr (s t : A.G1) : (inr s * inr t : GroupCrossedProductAtEveryPrime A) = inl (A.co s t) * inr (s * t) :=
-  GroupCrossedProductAtEveryPrime.ext (by simp) (by simp)
-
 theorem mul_inl (a : GroupCrossedProductAtEveryPrime A) (v : X.F) : a * inl v = inl (a.left * A.ρ1 a.right v * a.left⁻¹) * a :=
   GroupCrossedProductAtEveryPrime.ext (by simp) (by simp)
 
 theorem conj_inl (a : GroupCrossedProductAtEveryPrime A) (v : X.F) : a * inl v * a⁻¹ = inl (a.left * A.ρ1 a.right v * a.left⁻¹) := by
   rw [mul_inl, mul_inv_cancel_right]
-
-theorem inl_aut (s : A.G1) (v : X.F) : (inl (A.ρ1 s v) : GroupCrossedProductAtEveryPrime A) = inr s * inl v * (inr s)⁻¹ := by
-  rw [conj_inl]; simp
 
 theorem eq_inl (a : GroupCrossedProductAtEveryPrime A) (h : a.right = 1) : a = inl a.left := GroupCrossedProductAtEveryPrime.ext rfl h
 

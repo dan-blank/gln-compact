@@ -582,13 +582,9 @@ theorem t0_ex (k : c.κ) : ∃ t : G → Module.End (OE c.E) (Fin c.dd → OE c.
     (c.range_jQ_le_iSup_constituentCoordinateSubspace k) (c.t00 k) (c.FrobeniusHeckeOperator k) c.GoodPlaceGeometricFrobenius c.goodPlaceGeometricFrobenius_subset c.subset_closure_goodPlaceGeometricFrobenius (fun x => (c.rr_mem_lifts k x).1) (c.hc0 k)
     (c.frobeniusHeckeOperator_apply_eq_trace_smul k)
 def t0 (k : c.κ) : G → Module.End (OE c.E) (Fin c.dd → OE c.E) := Classical.choose (c.t0_ex k)
-lemma t0_Dn (k : c.κ) : ∀ g ∈ c.GoodPlaceGeometricFrobenius, c.t0 k g = c.t00 k g := (Classical.choose_spec (c.t0_ex k)).1
 lemma t0_act (k : c.κ) : ∀ g ∈ Gal c.L, ∀ x : c.X0 k, ∀ w ∈ (c.ConstituentCoordinateSubspace k x.1).comap (jQ (c.j0 k)),
     (c.t0 k g).baseChange (Ql c.l) w = (gen (c.rr k x) g).val.trace • w :=
   (Classical.choose_spec (c.t0_ex k)).2.1
-lemma t0_cont (k : c.κ) : ∀ g ∈ Gal c.L, ∀ n : ℕ, ∃ U ∈ nhds g, ∀ g' ∈ U, g' ∈ Gal c.L → ∀ m, ∃ m',
-    c.t0 k g' m - c.t0 k g m = ((c.l : OE c.E) ^ n) • m' :=
-  (Classical.choose_spec (c.t0_ex k)).2.2
 def M0 (k : c.κ) : PolarisedDeformation.HeckeModule c.E (Gal c.L) c.a (Fin c.dd → OE c.E) where
   X := c.X0 k
   fin := inferInstance
@@ -707,83 +703,9 @@ noncomputable section
 namespace AutomorphicTaylorWilesLevelData
 open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
 variable {c : Ctx} (d : AutomorphicTaylorWilesLevelData c)
-def groupRingReduction₂ : PolarisedDeformation.DiamondGroupRing c.E d.q d.N →+* kl c.l := (rs c.E).comp (PolarisedDeformation.aug c.E d.q d.N).toRingHom
 def TrQ (A' : Type) [CommRing A'] : Module.End A' (c.Γ → c.ι → A') :=
   ((List.finRange d.q).map fun i =>
     hkR (c.D.tr (d.w i) A' c.ι) (Kx (d.w i) c.a) (Par (d.w i) (d.bQ (d.w i))) 1 1).prod
-def LQk (k : c.κ) : Submodule (kl c.l) (c.Γ → c.ι → kl c.l) :=
-  d.AutomorphicTaylorWilesLevelForms k (kl c.l) (rs c.E) 1 ⊓ ⨅ j, (d.OpQ (kl c.l) (rs c.E) 1 j).maxGenEigenspace (rs c.E (d.aQ j))
-def L0k (k : c.κ) : Submodule (kl c.l) (c.Γ → c.ι → kl c.l) :=
-  AlgebraicForms₃ c.Δ c.U (fun g => (c.τ k g).map (rs c.E)) ⊓
-    ⨅ j : d.JT, (c.SphericalHeckeOperator (kl c.l) j.1.1.1).maxGenEigenspace (rs c.E (c.a0 j.1))
-def TraceMapBijective (c : Ctx) (d : AutomorphicTaylorWilesLevelData c) : Prop := ∀ k, Set.BijOn (d.TrQ (kl c.l)) (d.LQk k) (d.L0k k)
-def TaylorWilesLocalisedLattice (c : Ctx) (d : AutomorphicTaylorWilesLevelData c) : Prop :=
-  ∃ (DA : c.κ → ℕ) (bA : ∀ k, Fin (DA k) → c.Γ → c.ι → PolarisedDeformation.DiamondGroupRing c.E d.q d.N)
-    (eQ : ∀ k, Matrix (Fin (DA k)) (Fin (DA k)) (PolarisedDeformation.DiamondGroupRing c.E d.q d.N))
-    (CQ : ∀ k, Matrix (Fin (DA k)) (Fin c.dd) (PolarisedDeformation.DiamondGroupRing c.E d.q d.N))
-    (RQ : ∀ k, Matrix (Fin c.dd) (Fin (DA k)) (PolarisedDeformation.DiamondGroupRing c.E d.q d.N)),
-  (∀ k (A' : Type) [CommRing A'] (φ : PolarisedDeformation.DiamondGroupRing c.E d.q d.N →+* A'),
-    LinearIndependent A' (fun i => pf φ (bA k i)) ∧
-    Submodule.span A' (Set.range fun i => pf φ (bA k i)) = d.AutomorphicTaylorWilesLevelForms k A' (φ.comp d.alg) (fun v j y => φ (d.χA v j y))) ∧
-  (∀ k, RQ k * CQ k = 1 ∧ CQ k * RQ k = eQ k ∧ eQ k * eQ k = eQ k ∧
-    eQ k ∈ Algebra.adjoin (PolarisedDeformation.DiamondGroupRing c.E d.q d.N) (Set.range fun j => mat (bA k) (d.OpQ _ d.alg d.χA j))) ∧
-  (∀ k (A' : Type) [CommRing A'] [IsLocalRing A'] (φ : PolarisedDeformation.DiamondGroupRing c.E d.q d.N →+* A'), IsCompleteNoetherianLocal₇ A' → IsLocalHom φ →
-    Loc (maximalIdeal A') (d.OpQ A' (φ.comp d.alg) fun v j y => φ (d.χA v j y)) (fun j => φ (d.alg (d.aQ j)))
-      (d.AutomorphicTaylorWilesLevelForms k A' (φ.comp d.alg) fun v j y => φ (d.χA v j y)) =
-      ↑(Submodule.map (cb fun i => pf φ (bA k i)) (LinearMap.range (Matrix.toLin' ((CQ k).map φ))))) ∧
-  (∀ k (j : d.JT), (RQ k * mat (bA k) (c.SphericalHeckeOperator _ j.1.1.1) * CQ k).map (PolarisedDeformation.aug c.E d.q d.N) = c.LocalisedHeckeMatrix₃ k j.1) ∧
-  ∀ k k' (j : d.JT) r s, (RQ k * mat (bA k) (c.SphericalHeckeOperator _ j.1.1.1) * CQ k) r s -
-    (RQ k' * mat (bA k') (c.SphericalHeckeOperator _ j.1.1.1) * CQ k') r s ∈ PolarisedDeformation.maximalIdealExtension c.E (PolarisedDeformation.DiamondGroupRing c.E d.q d.N)
-def TaylorWilesSystemAtDatum (c : Ctx) (d : AutomorphicTaylorWilesLevelData c) : Prop :=
-  ∃ (M : c.κ → PolarisedDeformation.HeckeModule c.E (Gal c.L) c.a (Fin c.dd → PolarisedDeformation.DiamondGroupRing c.E d.q d.N)) (τ : Fin d.q → G),
-    (∀ i, τ i ∈ Ine (d.Q.P i) ⊓ Gal c.L) ∧
-    (∀ k x, PolarisedDeformation.GPt c.F c.L c.T c.ρb d.Q.P ((M k).r x) ∧ (∀ P ∈ c.T, c.S k P ((M k).r x)) ∧ ∀ i, ∃ cst,
-      PolarisedDeformation.IsTaylorWilesConditionIntegral c.L (d.Q.P i) (d.Q.φ i) (d.Q.α i : Ql c.l) ((M k).r x) (τ i) cst ∧
-      ∀ w ∈ (M k).W x, (PolarisedDeformation.diamondGenerator c.E d.q d.N c.dd i).baseChange (Ql c.l) w = cst • w) ∧
-    (∀ k, ∀ g ∈ Gal c.L, ∀ m, (fun j => PolarisedDeformation.aug c.E d.q d.N ((M k).t g m j)) =
-      (c.M0 k).t g fun j => PolarisedDeformation.aug c.E d.q d.N (m j)) ∧
-    ∀ k k', ∀ g ∈ Gal c.L, ∀ m j, (M k).t g m j - (M k').t g m j ∈ PolarisedDeformation.maximalIdealExtension c.E (PolarisedDeformation.DiamondGroupRing c.E d.q d.N)
-def TaylorWilesLevelHeckeModules (c : Ctx) (d : AutomorphicTaylorWilesLevelData c) : Prop := TaylorWilesLocalisedLattice c d → TaylorWilesSystemAtDatum c d
-end AutomorphicTaylorWilesLevelData
-end
-end LR.HeckeModuleSystems
-end
-section
-open scoped Matrix Classical NumberField Pointwise
-open IsDedekindDomain IsLocalRing CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing
-namespace LR.HeckeModuleSystems
-open _root_.TameTaylorWilesSystems _root_.TameTaylorWilesSystems.TaylorWilesLevels
-noncomputable section
-namespace AutomorphicTaylorWilesLevelData
-open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
-variable {c : Ctx} (d : AutomorphicTaylorWilesLevelData c)
-def groupRingFactorGenerator₃ (i : Fin d.q) : PolarisedDeformation.DiamondGroupRing c.E d.q d.N := AddMonoidAlgebra.single (Pi.single i 1) 1
-def TaylorWilesForPiece (c : Ctx) (d : AutomorphicTaylorWilesLevelData c) : Prop := ∀ (τ : Fin d.q → G),
-  (∀ i, τ i ∈ Ine (d.Q.P i) ⊓ Gal c.L ∧ d.ℓ (d.w i) (rc (d.w i) (d.Q.P i) (τ i)) = 1) →
-  ∀ k (x : (c.𝒜 k).X) (ψ : PolarisedDeformation.DiamondGroupRing c.E d.q d.N →+* Ql c.l) (f : c.Γ → c.ι → Ql c.l), ψ.comp d.alg = io c.E → f ≠ 0 →
-  f ∈ (c.𝒜 k).V x ⊓ d.AutomorphicTaylorWilesLevelForms k (Ql c.l) (ψ.comp d.alg) (fun v j y => ψ (d.χA v j y)) →
-  (∀ j : d.JT, ‖(gen ((c.𝒜 k).r x) j.1.1.2.2⁻¹).val.trace - (c.a0 j.1 : Ql c.l)‖ < 1) →
-  (∀ i, ∃ μ : Ql c.l, ‖μ - (d.xv i : Ql c.l)‖ < 1 ∧
-    ∃ n : ℕ, ((d.Vop (Ql c.l) (ψ.comp d.alg) (fun v j y => ψ (d.χA v j y)) i - μ • 1) ^ n) f = 0) →
-  ∀ σ ∈ Lifts (Gal c.L) c.ρb, AutomorphyLiftingStatement.Iso (Gal c.L) (gen σ) (gen ((c.𝒜 k).r x)) →
-  ∀ i, PolarisedDeformation.IsTaylorWilesConditionIntegral c.L (d.Q.P i) (d.Q.φ i) (d.Q.α i : Ql c.l) σ (τ i) (ψ (d.groupRingFactorGenerator₃ i))
-def TauEx (c : Ctx) (d : AutomorphicTaylorWilesLevelData c) : Prop :=
-  ∃ τ : Fin d.q → G, ∀ i, τ i ∈ Ine (d.Q.P i) ⊓ Gal c.L ∧ d.ℓ (d.w i) (rc (d.w i) (d.Q.P i) (τ i)) = 1
-def TaylorWilesForPieceCases (c : Ctx) (d : AutomorphicTaylorWilesLevelData c) (triv : Bool) : Prop := ∀ (τ : Fin d.q → G),
-  (∀ i, τ i ∈ Ine (d.Q.P i) ⊓ Gal c.L ∧ d.ℓ (d.w i) (rc (d.w i) (d.Q.P i) (τ i)) = 1) →
-  ∀ k (x : (c.𝒜 k).X) (ψ : PolarisedDeformation.DiamondGroupRing c.E d.q d.N →+* Ql c.l) (f : c.Γ → c.ι → Ql c.l), ψ.comp d.alg = io c.E → f ≠ 0 →
-  f ∈ (c.𝒜 k).V x ⊓ d.AutomorphicTaylorWilesLevelForms k (Ql c.l) (ψ.comp d.alg) (fun v j y => ψ (d.χA v j y)) →
-  (∀ j : d.JT, ‖(gen ((c.𝒜 k).r x) j.1.1.2.2⁻¹).val.trace - (c.a0 j.1 : Ql c.l)‖ < 1) →
-  (∀ i, ∃ μ : Ql c.l, ‖μ - (d.xv i : Ql c.l)‖ < 1 ∧
-    ∃ n : ℕ, ((d.Vop (Ql c.l) (ψ.comp d.alg) (fun v j y => ψ (d.χA v j y)) i - μ • 1) ^ n) f = 0) →
-  ∀ σ ∈ Lifts (Gal c.L) c.ρb, AutomorphyLiftingStatement.Iso (Gal c.L) (gen σ) (gen ((c.𝒜 k).r x)) →
-  ∀ i, (ψ (d.groupRingFactorGenerator₃ i) = 1 ↔ triv = true) →
-    PolarisedDeformation.IsTaylorWilesConditionIntegral c.L (d.Q.P i) (d.Q.φ i) (d.Q.α i : Ql c.l) σ (τ i) (ψ (d.groupRingFactorGenerator₃ i))
-def TaylorWilesResidualStep (c : Ctx) (d : AutomorphicTaylorWilesLevelData c) : Prop := ∀ k i, ∀ y ∈ d.LQk k,
-  (∀ s ∈ lastIndices c.a (d.n i), ∃ M : ℕ,
-    ((hkR (c.D.tr (d.w i) (kl c.l) c.ι) (IwahoriSubgroup₃ (d.w i) c.a) (IwahoriSubgroup₃ (d.w i) c.a) 1 (diagonalPowerOnSet (d.ϖ (d.w i)) {s}) -
-      d.αb i • 1) ^ M) y = 0) ∧
-  (hkR (c.D.tr (d.w i) (kl c.l) c.ι) (Kx (d.w i) c.a) (Par (d.w i) (d.bQ (d.w i))) 1 1 y = 0 → y = 0)
 end AutomorphicTaylorWilesLevelData
 end
 end LR.HeckeModuleSystems

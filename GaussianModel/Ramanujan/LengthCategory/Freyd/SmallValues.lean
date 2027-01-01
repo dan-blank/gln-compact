@@ -21,11 +21,6 @@ theorem comp (h : SameRanks G F) (J : Q ⥤ P) {F' : Q ⥤ C} (e : J ⋙ F ≅ F
   fun X Y f => (h _).trans (rank_congr (e.app X) (e.app Y) (e.hom.naturality f).symm)
 
 theorem mono (h : SameRanks H F) (f : X ⟶ Y) [Mono (F.map f)] : Mono (H.map f) := by rw [mono_iff_rank, h, h.len_obj, rank_of_mono]
-theorem epi (h : SameRanks H F) (f : X ⟶ Y) [Epi (F.map f)] : Epi (H.map f) := by rw [epi_iff_rank, h, h.len_obj, rank_of_epi]
-
-theorem isIso (h : SameRanks H F) (f : X ⟶ Y) [IsIso (F.map f)] : IsIso (H.map f) :=
-  (isIso_iff_mono_and_epi _).2 ⟨h.mono f, h.epi f⟩
-
 variable [HasZeroMorphisms P] [F.PreservesZeroMorphisms] [G.PreservesZeroMorphisms] [H.PreservesZeroMorphisms]
 
 theorem len_homology (h : SameRanks G F) (S : ShortComplex P) : len (S.map G).homology = len (S.map F).homology := by

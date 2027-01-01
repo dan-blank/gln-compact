@@ -106,19 +106,6 @@ def res (D : P → ℝ) : (T.Ob → ℝ) →ₗ[ℝ] ℝ := .proj (F.cone D) ∘
 
 theorem res_apply : F.res D t = T.act (T.todd D) t (F.cone D) := rfl
 
-def twist (u : T.Div) : T.Formal z where
-  cone D := T.twist u (F.cone D)
-  liesOn e b := (thick_liesOn _).twist _ (F.liesOn e b)
-  add e e' b b' := by
-    rw [← T.twist_add (neg_mem e'.1) u.2, add_comm, T.twist_add u.2 (neg_mem e'.1)]; exact T.ext_twist _ (F.add e e' b b')
-  comm e e' b b' := by rw [T.cone_twist e u.2, T.cone_twist e' u.2, F.comm e e' b b']
-
-def restrict (h : T.Eff u) : T.Formal z where
-  cone D := T.cone u (F.cone D)
-  liesOn e b := (thick_liesOn _).cone h (F.liesOn e b)
-  add e e' b b' := T.cone_twist h (neg_mem e'.1) _ ▸ T.cone_ext h (F.add e e' b b')
-  comm e e' b b' := by rw [T.cone_comm e h, T.cone_comm e' h, F.comm e e' b b']
-
 theorem res_res (e : T.Eff D) (e' : T.Eff D') (b : Below D z) (b' : Below D' z) : F.res D (T.res D' t) = F.res D' (T.res D t) := by
   rw [res_apply, res_apply, act_res_apply e, act_res_apply e', mul_comm, F.comm e e' b b']
 

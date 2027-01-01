@@ -1010,77 +1010,6 @@ theorem rel (h : Pack Ψ Ψd σ P Pd ε) (d : Differentiable ℂ Ψd) (hg : Diff
   have k2 : Q1 s * Ψ s * e s * f s = Q1 s * Ψd (1 - s) * (σ * ε s * e s) * g (1 - s) := by
     rw [← k1]; field_simp
   linear_combination (Q1 s * e s * Ψ s) * (- fe s) + b s * k2
-theorem combine {C C' A B : ℂ → ℂ} (d : Differentiable ℂ Ψd) (d0 : Ψd ≠ 0) (hC : Differentiable ℂ C) (hC' : Differentiable ℂ C')
-    (C0 : C ≠ 0) (C0' : C' ≠ 0) (ha : Differentiable ℂ a) (hb : Differentiable ℂ b) (hA : Differentiable ℂ A) (hB : Differentiable ℂ B)
-    (h : ∀ᶠ s in lR, C s * (a s * Ψ s - 1 * Ψd (1 - s) * b s) = 0)
-    (h' : ∀ᶠ s in lR, C' s * (A s * Ψ s - 1 * Ψd (1 - s) * B s) = 0) (s : ℂ) : a s * B s = b s * A s := by
-  have r := refl_d d
-  have z : (fun s => C s * C' s * Ψd (1 - s) * (a s * B s - b s * A s)) = 0 :=
-    ext_lR (((hC.mul hC').mul r).mul ((ha.mul hB).sub (hb.mul hA))) (differentiable_const 0)
-      ((h.and h').mono fun s z => by
-        simp only [Pi.zero_apply]
-        linear_combination (C' s * A s) * z.1 - (C s * a s) * z.2)
-  by_contra c
-  have : (fun s => C s * C' s * Ψd (1 - s)) ≠ 0 := mul_ne (hC.mul hC') r (mul_ne hC hC' C0 C0') (refl_ne d0)
-  refine mul_ne ((hC.mul hC').mul r) ((ha.mul hB).sub (hb.mul hA)) this (fun e => c ?_) z
-  exact sub_eq_zero.1 (congrFun e s)
-end RankinSelbergTheory.GlobalIntegralRelations
-end
-end
-section
-open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology Finset
-noncomputable section
-namespace RankinSelbergTheory.GlobalIntegralRelations
-open SymplecticTransfer LocalHarmonicAnalysis AutomorphicRepresentationsGL Polynomial RankinSelbergTheory.C4
-open LocalHarmonicAnalysis.MirabolicRankinSelberg (lR ev_lR Xs residueCardNegPow_ne_zero poly_ev qc0 La quot_iff)
-open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (psi psi_cont psi_ne psi_unram)
-open AutomorphicComparison (GLv Rp)
-variable {K : Type} [Field K] [NumberField K] {N : ℕ}
-def P2 (P : Pl K → ℂ[X]) (u₁ u₂ : ℂ) (v : Pl K) : ℂ[X] := Ld.sh v u₁ (P v) * Ld.sh v u₂ (P v)
-theorem P2_eval (P : Pl K → ℂ[X]) (u₁ u₂ : ℂ) (v) (s) :
-    (P2 P u₁ u₂ v).eval (Xs v s) = (P v).eval (Xs v (s + u₁)) * (P v).eval (Xs v (s + u₂)) := by
-  simp only [P2, eval_mul, WhittakerTypeLFactors.sh_X]
-theorem eulerProduct_mul_shift {P : Pl K → ℂ[X]} {E : ℂ → ℂ} (h : IsInverseEulerProduct P E) (u₁ u₂ : ℂ) :
-    IsInverseEulerProduct (P2 P u₁ u₂) fun s => E (s + u₁) * E (s + u₂) := by
-  obtain ⟨x, c, h⟩ := h
-  refine ⟨x + |u₁.re| + |u₂.re|, ?_, fun s hs => ?_⟩
-  · refine (c.comp (by fun_prop) fun s hs => ?_).mul (c.comp (by fun_prop) fun s hs => ?_) <;>
-      simp only [Set.mem_ofPred_eq, Complex.add_re] at hs ⊢ <;>
-      linarith [neg_abs_le u₁.re, neg_abs_le u₂.re, abs_nonneg u₁.re, abs_nonneg u₂.re]
-  have a1 : x < (s + u₁).re := by simp only [Complex.add_re]; linarith [neg_abs_le u₁.re, abs_nonneg u₂.re]
-  have a2 : x < (s + u₂).re := by simp only [Complex.add_re]; linarith [neg_abs_le u₂.re, abs_nonneg u₁.re]
-  obtain ⟨b1, b2, b3⟩ := h _ a1
-  obtain ⟨c1, c2, c3⟩ := h _ a2
-  refine ⟨mul_ne_zero b1 c1, fun v => by rw [P2_eval]; exact mul_ne_zero (b2 v) (c2 v), ?_⟩
-  have := b3.mul c3
-  simp only [P2_eval, mul_inv] at this ⊢
-  exact this
-theorem isFinitePart_mul_shift {P : Pl K → ℂ[X]} {Q f : ℂ → ℂ} (h : LfK P Q f) (u₁ u₂ : ℂ) :
-    LfK (P2 P u₁ u₂) (fun s => Q (s + u₁) * Q (s + u₂)) fun s => f (s + u₁) * f (s + u₂) := by
-  obtain ⟨x, h⟩ := h
-  refine ⟨x + |u₁.re| + |u₂.re|, fun s hs => ?_⟩
-  have a1 : x < (s + u₁).re := by simp only [Complex.add_re]; linarith [neg_abs_le u₁.re, abs_nonneg u₂.re]
-  have a2 : x < (s + u₂).re := by simp only [Complex.add_re]; linarith [neg_abs_le u₂.re, abs_nonneg u₁.re]
-  obtain ⟨a, p, e⟩ := h _ a1
-  obtain ⟨b, q, e'⟩ := h _ a2
-  refine ⟨a * b, ?_, by show f (s + u₁) * f (s + u₂) = Q (s + u₁) * Q (s + u₂) * (a * b); rw [e, e']; ring⟩
-  convert p.mul q using 1
-  funext v
-  show _ = _ * _
-  rw [← mul_inv]
-  congr 1
-  exact P2_eval P u₁ u₂ v s
-theorem mono_sh {v : Pl K} {ε : ℂ → ℂ} (h : Ja.Mono v ε) (u₁ u₂ : ℂ) : Ja.Mono v fun s => ε (s + u₁) * ε (s + u₂) := by
-  obtain ⟨c, f, c0, e⟩ := h
-  have q := qc0 (v := v)
-  refine ⟨c * (qv v : ℂ) ^ (-(f * u₁)) * (c * (qv v : ℂ) ^ (-(f * u₂))), 2 * f,
-    mul_ne_zero (mul_ne_zero c0 (by simp [q])) (mul_ne_zero c0 (by simp [q])), fun s => ?_⟩
-  show ε (s + u₁) * ε (s + u₂) = _
-  rw [e, e]
-  simp only [mul_add, neg_add, Complex.cpow_add _ _ q]
-  push_cast
-  rw [show -(2 * (f : ℂ) * s) = -(f * s) + -(f * s) by ring, Complex.cpow_add _ _ q]
-  ring
 end RankinSelbergTheory.GlobalIntegralRelations
 end
 end
@@ -1350,17 +1279,6 @@ theorem isLaurent_one {v : Pl K} : La v (fun _ => (1 : ℂ)) := ⟨1, 0, fun s =
 theorem isLaurent_polynomial_eval {v : Pl K} (P : ℂ[X]) : La v fun s => P.eval (Xs v s) := ⟨P, 0, fun s => by simp⟩
 theorem shift_ne {Q : ℂ → ℂ} (h : Q ≠ 0) (u : ℂ) : (fun s => Q (s + u)) ≠ 0 := fun e =>
   h (funext fun s => by simpa using congrFun e (s - u))
-theorem eulerFactor_pair_shift (v : Pl K) {n : ℕ} (α : Fin n → ℂ) (β : Fin 1 → ℂ) (u₁ u₂ s : ℂ) :
-    eul α (bt2 v (β 0) u₁ u₂) (Xs v s) = eul α β (Xs v (s + u₁)) * eul α β (Xs v (s + u₂)) := by
-  simp only [eul, Fin.prod_univ_two, Fin.prod_univ_one, bt2, Matrix.cons_val_zero, Matrix.cons_val_one,
-    ← Finset.prod_mul_distrib, Xs, neg_add, Complex.cpow_add _ _ qc0]
-  refine Finset.prod_congr rfl fun i _ => by ring
-theorem eulerFactor_inv_pair_shift (v : Pl K) {n : ℕ} (α : Fin n → ℂ) (β : Fin 1 → ℂ) (u₁ u₂ s : ℂ) :
-    eul α⁻¹ (bt2 v (β 0) u₁ u₂)⁻¹ (Xs v s) = eul α⁻¹ β⁻¹ (Xs v (s + -u₁)) * eul α⁻¹ β⁻¹ (Xs v (s + -u₂)) := by
-  have q := qc0 (v := v)
-  simp only [eul, Fin.prod_univ_two, Fin.prod_univ_one, bt2, Pi.inv_apply, Matrix.cons_val_zero, Matrix.cons_val_one,
-    ← Finset.prod_mul_distrib, Xs, neg_add, neg_neg, Complex.cpow_add _ _ q, mul_inv, ← Complex.cpow_neg]
-  refine Finset.prod_congr rfl fun i _ => by ring
 theorem eul_ne {n m : ℕ} {α : Fin n → ℂ} {β : Fin m → ℂ} {v : Pl K} {s : ℂ}
     (h : ∀ i j, ‖α i * β j‖ < qv v ^ s.re) : eul α β (Xs v s) ≠ 0 := by
   simp only [eul]
@@ -1373,81 +1291,6 @@ theorem eul_ne {n m : ℕ} {α : Fin n → ℂ} {β : Fin m → ℂ} {v : Pl K} 
     rw [Complex.neg_re, Real.rpow_neg q0.le]
     rwa [← div_eq_mul_inv, div_lt_one (by positivity)]
   linarith
-theorem functionalEquationData_shift_product {ρ : Cusp K (Fin N)} {χ : Cusp K (Fin 1)} (D : Dat ρ χ) (hN : 2 < N) {P₁ Pd₁ : Pl K → ℂ[X]}
-    {ε₁ : Pl K → ℂ → ℂ} (J : IsLocalFactorData ρ χ P₁ Pd₁ ε₁) (u₁ u₂ : ℂ) {Ψ Ψd : ℂ → ℂ} {W' : ∀ v : Pl K, GLv (Fin 2) v → ℂ}
-    {η : Pl K → ℂ} {Q₁ f₁ : ℂ → ℂ} (hQ : Differentiable ℂ Q₁) (Q0 : Q₁ ≠ 0) (hf : Differentiable ℂ f₁) (lf : LfK P₁ Q₁ f₁)
-    (hloc : ∀ v, ∃ W ∈ Wh (ρ.loc v) (psi v), (∀ s, PsiJ (psi v) 0 W (W' v) s = 1) ∧ ∃ e',
-      Quot v (P2 Pd₁ (-u₁) (-u₂) v) (PsiJ (psi v) (N - 2 - 1) (rt (partialLongWeylElement₂ N 2 v) (tilde W)) (tilde (W' v))) e' ∧
-        ∀ s, e' (1 - s) = η v * (ε₁ v (s + u₁) * ε₁ v (s + u₂)) * (P2 P₁ u₁ u₂ v).eval (Xs v s))
-    (hunr : ∀ v ∉ D.S, IsCasselmanShalika (psi v)⁻¹ (bt2 v (D.β v 0) u₁ u₂) (W' v) ∧ η v = 1) (h0 : ∀ v, η v ≠ 0)
-    (hd : ∀ W, Adm true ρ W → HasDualCommonContinuation 1 Ψ Ψd (fun v => PsiJ (psi v) 0 (W v) (W' v))
-      fun v => PsiJ (psi v) (N - 2 - 1) (rt (partialLongWeylElement₂ N 2 v) (tilde (W v))) (tilde (W' v))) :
-    Pack Ψ Ψd (∏ᶠ v, η v) (P2 P₁ u₁ u₂) (P2 Pd₁ (-u₁) (-u₂)) fun s => ∏ᶠ v, ε₁ v (s + u₁) * ε₁ v (s + u₂) := by
-  classical
-  have hn : 0 < N := by omega
-  have hm : 0 < 1 := one_pos
-  choose W1 a1 a2 a3 using hloc
-  obtain ⟨⟨E, e⟩, E', e'⟩ := D.ep hn hm J
-  have nq : ∀ (v : Pl K) (u : ℂ), ‖(qv v : ℂ) ^ (-u)‖ = qv v ^ (-u.re) := fun v u => by
-    rw [Complex.norm_cpow_eq_rpow_re_of_pos (residueCard_pos₃ v)]; simp
-  have c : ∀ᶠ s in lR, ∀ v ∉ D.S, PsiJ (psi v) 0 (D.W v) (W' v) s * (P2 P₁ u₁ u₂ v).eval (Xs v s) = 1 ∧
-      PsiJ (psi v) (N - 2 - 1) (rt (partialLongWeylElement₂ N 2 v) (tilde (D.W v))) (tilde (W' v)) s *
-        (P2 Pd₁ (-u₁) (-u₂) v).eval (Xs v s) = 1 := by
-    filter_upwards [ev_lR.2 ⟨D.C + |u₁.re| + |u₂.re| + 1, fun s h => h⟩] with s hs v hv
-    have i := hecke_ne (D.h v hv)
-    have i' := hecke_ne (D.h' v hv)
-    have ib : ∀ j, bt2 v (D.β v 0) u₁ u₂ j ≠ 0 := fun j => by
-      fin_cases j <;> simp [bt2, i' 0, Complex.cpow_eq_zero_iff, (residueCard_pos₃ v).ne']
-    have q1 := one_lt_residueCard₇ v
-    have key : ∀ (a : ℂ) (u : ℂ), ‖a‖ ≤ qv v ^ D.C → |u.re| ≤ |u₁.re| + |u₂.re| → ‖a * (qv v : ℂ) ^ (-u)‖ < qv v ^ s.re := by
-      intro a u ha hu
-      rw [norm_mul, nq]
-      calc _ ≤ qv v ^ D.C * qv v ^ (-u.re) := mul_le_mul_of_nonneg_right ha (by positivity)
-        _ = qv v ^ (D.C + -u.re) := (Real.rpow_add (residueCard_pos₃ v) _ _).symm
-        _ < _ := Real.rpow_lt_rpow_of_exponent_lt q1 (by linarith [neg_abs_le u.re, le_abs_self u.re])
-    have lt : ∀ i j, ‖D.α v i * bt2 v (D.β v 0) u₁ u₂ j‖ < qv v ^ s.re := fun a j => by
-      fin_cases j
-      · simpa [bt2, mul_assoc] using key _ u₁ (D.b v hv a 0) (by linarith [abs_nonneg u₂.re])
-      · simpa [bt2, mul_assoc] using key _ u₂ (D.b v hv a 0) (by linarith [abs_nonneg u₁.re])
-    have lt' : ∀ i j, ‖(D.α v)⁻¹ i * (bt2 v (D.β v 0) u₁ u₂)⁻¹ j‖ < qv v ^ s.re := fun a j => by
-      have e : ∀ u : ℂ, ((qv v : ℂ) ^ (-u))⁻¹ = (qv v : ℂ) ^ (-(-u)) := fun u => by rw [Complex.cpow_neg, inv_inv, neg_neg]
-      fin_cases j
-      · refine lt_of_eq_of_lt ?_ (key _ (-u₁) (D.b' v hv a 0) (by simp only [Complex.neg_re, abs_neg]; linarith [abs_nonneg u₂.re]))
-        congr 1
-        show (D.α v a)⁻¹ * (D.β v 0 * (qv v : ℂ) ^ (-u₁))⁻¹ = _
-        simp only [Pi.inv_apply, neg_neg]; rw [mul_inv, Complex.cpow_neg, inv_inv]; ring
-      · refine lt_of_eq_of_lt ?_ (key _ (-u₂) (D.b' v hv a 0) (by simp only [Complex.neg_re, abs_neg]; linarith [abs_nonneg u₁.re]))
-        congr 1
-        show (D.α v a)⁻¹ * (D.β v 0 * (qv v : ℂ) ^ (-u₂))⁻¹ = _
-        simp only [Pi.inv_apply, neg_neg]; rw [mul_inv, Complex.cpow_neg, inv_inv]; ring
-    have un := D.unr hn hm J v hv
-    refine ⟨?_, ?_⟩
-    · rw [psiJ_eq_inv_eulerFactor (selfDualVolume_of_unramified (D.u v hv)) (D.u v hv) (D.w v hv).2 (hunr v hv).1 (by omega) i ib lt, P2_eval, un.1,
-        rankinSelbergEulerPolynomial_eval, rankinSelbergEulerPolynomial_eval]
-      rw [← eulerFactor_pair_shift v (D.α v) (D.β v) u₁ u₂ s]
-      exact inv_mul_cancel₀ (eul_ne lt)
-    · rw [isCasselmanShalika_rightTranslate (cs_tilde (D.w v hv).2 i) (blockWeylElement_mem_integralGL (by omega)), psiJ_eq_inv_eulerFactor (selfDualVolume_of_unramified (D.u v hv)) (unram_inv (D.u v hv))
-        (cs_tilde (D.w v hv).2 i) (cs_tilde (hunr v hv).1 ib) (by omega) (fun a => inv_ne_zero (i a))
-        (fun a => inv_ne_zero (ib a)) lt', P2_eval, un.2.1, rankinSelbergEulerPolynomial_eval, rankinSelbergEulerPolynomial_eval, ← eulerFactor_inv_pair_shift v (D.α v) (D.β v) u₁ u₂ s]
-      exact inv_mul_cancel₀ (eul_ne lt')
-  refine pack_abs (X := fun v => GLv (Fin N) v → ℂ) (ok := fun v W => W = W1 v ∨ (v ∉ D.S ∧ W = D.W v))
-    (Z := fun v W => PsiJ (psi v) 0 W (W' v))
-    (Zd := fun v W => PsiJ (psi v) (N - 2 - 1) (rt (partialLongWeylElement₂ N 2 v) (tilde W)) (tilde (W' v))) (S := D.S) (x0 := D.W)
-    (Q1 := 1) (eulerProduct_mul_shift e u₁ u₂) (eulerProduct_mul_shift e' (-u₁) (-u₂)) (hQ.comp (by fun_prop) |>.mul (hQ.comp (by fun_prop)))
-    (differentiable_const 1) (mul_ne (hQ.comp (by fun_prop)) (hQ.comp (by fun_prop)) (shift_ne Q0 u₁) (shift_ne Q0 u₂))
-    one_ne_zero ((hf.comp (by fun_prop)).mul (hf.comp (by fun_prop))) (isFinitePart_mul_shift lf u₁ u₂)
-    (fun v => mono_sh (D.mono hn hm J v) u₁ u₂) h0 (fun v x o => ?_) (fun v => ⟨W1 v, .inl rfl, a2 v⟩)
-    (fun v hv => ⟨.inr ⟨hv, rfl⟩, (hunr v hv).2, by
-      have := (D.unr hn hm J v hv).2.2; funext s; simp [this]⟩) c fun W p q => hd W (D.adm (fun v => ?_) q)
-  · rcases o with rfl | ⟨hv, rfl⟩
-    · obtain ⟨e1, q1, r1⟩ := a3 v
-      refine ⟨fun s => (P2 P₁ u₁ u₂ v).eval (Xs v s), e1, quot_iff.2 ⟨isLaurent_polynomial_eval _, .of_forall fun s => by rw [a2 v s, one_mul]⟩,
-        q1, r1⟩
-    · refine ⟨fun _ => 1, fun _ => 1, quot_iff.2 ⟨isLaurent_one, c.mono fun s h => (h v hv).1.symm⟩,
-        quot_iff.2 ⟨isLaurent_one, c.mono fun s h => (h v hv).2.symm⟩, fun s => ?_⟩
-      rw [(hunr v hv).2, (D.unr hn hm J v hv).2.2]; simp
-  · rcases p v with e | ⟨hv, e⟩ <;> rw [e]
-    exacts [a1 v, (D.w v hv).1]
 end RankinSelbergTheory.GlobalIntegralRelations
 end
 end

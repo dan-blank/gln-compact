@@ -24,16 +24,4 @@ structure Legs : Prop where
   flat : Y.FlatOn {p | 0 < (Z ⊓ Z') p} Z
   flat' : Y.FlatOn {p | 0 < (Z ⊓ Z') p} Z'
 
-namespace Legs
-variable (h : Legs Y Z Z')
-include h
-
-theorem flats : ∀ᶠ T in Y.rich, T.Flat (Z ⊓ Z') Z ∧ T.Flat (Z ⊓ Z') Z' :=
-  (Flat.eventually (inf_div h.div h.div') h.div h.flat).and (Flat.eventually (inf_div h.div h.div') h.div' h.flat')
-
-theorem liesOn : ∀ᶠ T in Y.rich, ∀ M, T.LiesOn (Z ⊓ Z') (T.cone Z' (T.cone Z M)) := by
-  filter_upwards [h.flats, Space.eventually_inf h.div h.div'] with T ⟨z, z'⟩ inf M
-  exact inf _ ((thick_liesOn _).cone ⟨z'.div, h.nonneg'⟩ (liesOn_cone ⟨z.div, h.nonneg⟩ _)) (liesOn_cone ⟨z'.div, h.nonneg'⟩ _)
-
-end Legs
 end FormsAsCovers.Tests.Box

@@ -44,9 +44,6 @@ def Design.In (𝒟 : Design k) (F : SubField k) : Prop := (∀ j, F (𝒟.mark 
 def Design.value (𝒟 : Design k) (Λ : Curve k (Shift ℓ) (Plane ℓ)) (g : GL (Fin 2) (𝔸 ℓ)) : k.Sub Unit :=
   𝒟.label.integral fun p => step Λ (𝒟.problem g) p.2 (g⁻¹ • realAddr ℓ p.1)
 
-def Unstable (Λ : Curve k (Shift ℓ) (Plane ℓ)) (F : SubField k) : Prop := ∃ c > 0, ∀ δ > 0, ∀ K : Set SL(2, ℝ), IsCompact K → ∃ M : Marks k,
-  (∀ j, F (M.mark j)) ∧ (∀ Y, rk Y / 2 - ∑ j, (∫ u, M.shape j u) * exc Y (M.mark j) ≤ δ) ∧ ∀ r ∈ K, c ≤ count Λ (M.problem (realGL r)) (1 / 2)
-
 class Algebraic : Prop where
   out {ℓ : ℕ} [Fact ℓ.Prime] {k : Lin} [Tensor k] [Complete k] [IsRich k] {Z : InvariantVertexPoints ℓ} {C : Curve k (𝔾 ℓ) Z.Pt} {I : Type} {z : I → Z} {Λ c}
     (𝒟 : Design k) : HasSurface C z Λ c → 0 < c → (∀ i, Multiplies (Λ i)) → ∃ (b h : ℝ) (m : ℝ → Modulus (𝔾 ℓ)), (∀ t ≥ 0, m t = m 0) ∧

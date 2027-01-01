@@ -45,11 +45,6 @@ variable (O : Origin X)
 
 def sec (a : ℚ) : AddSubgroup (UltraPower F late) := (X.𝒜 fun _ => a).comap (.mulLeft (δ (O.Θ a)))
 
-structure Generates (u : ι → F) : Prop where
-  scalar (j) : IsScalar (u j)
-  mem (j) : O.Θ 1 * u j ∈ X.scalars fun _ => 1
-  le {m : ℕ} : 0 < m → X.im (δ (O.Θ (-(8 * m : ℕ)))) (fun _ => (8 * m : ℕ)) ≤ ⨆ j, X.im (δ (u j ^ (8 * m) * O.Θ (-m))) fun _ => m
-
 variable {O} {a b : ℚ} {s t : UltraPower F late} {u : ι → F}
 
 omit [NeZero d] in

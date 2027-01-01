@@ -131,10 +131,5 @@ theorem isSum_actual {b : A} (s : v.Rational b) (e : ∀ (ι : Type) [Finite ι]
   isSum_of_values (v.val b) (v.val ((1 : ℚ) • v.pt + b)) (v.fixes b) fun ι _ Y y => ⟨⟨v.const_val s y, (e ι Y y).1⟩, ⟨v.field_affine o one_ne_zero s y, by simpa using (e ι Y y).2⟩,
     fun g => by rw [v.val_affine o one_ne_zero s _ y, v.val_tr _ _ y, one_smul, z, ← Translates.smul_eq]⟩
 
-theorem IsSum.neg (h : v.IsSum p q r) (e : ∀ (ι : Type) [Finite ι] (Y : k.Sub ι), v.field Y → p' Y = p (v.val (-v.pt) Y)) : v.IsSum p' r q :=
-  have o := z ▸ v.rational_base
-  h.reflect (v.val ((-1 : ℚ) • v.pt + 0)) fun ι _ Y y => ⟨v.field_affine o (by simp) o y, by simpa using e ι Y y,
-    fun g => by rw [v.val_affine o (by simp) o _ y, z, Translates.inv_zero]; simp⟩
-
 end Var
 end Maass.Curve

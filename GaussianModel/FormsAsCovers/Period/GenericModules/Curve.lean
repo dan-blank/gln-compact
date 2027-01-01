@@ -47,12 +47,6 @@ variable (b : Band c)
 
 abbrev Fun : Subring (Op L) := opsOf (c.Alg ⊓ On (.range b.spare))
 
-theorem le_off : c.Alg ⊓ On (.range b.spare) ≤ Off b.toFrame := fun _ _ _ h => ⟨h.1, On.mono h.2 (Set.range_subset_iff.2 b.spare_notMem_sites)⟩
-
-def slow : b.Fun →+* Op L := opMap (b.jets.toPHom.restrict fun _ _ _ h => b.closure_good (b.le_off h))
-
-def fast (σ : Z) : b.Fun →+* Op L := opMap ((c.tr σ).toPHom.restrict fun _ _ _ h => h.1)
-
 variable [PurePlaces c] [GraphHeights c] [GraphBoxes c]
 
 end Band

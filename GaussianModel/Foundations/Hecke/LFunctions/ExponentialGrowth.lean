@@ -74,20 +74,6 @@ theorem dslope (h : Mild f) (z : ℂ) : Mild (dslope f z) := of_far (entire_dslo
   rw [← sub_smul_dslope, norm_smul]
   exact le_mul_of_one_le_left (norm_nonneg _) (by linarith [abs_im_le_norm s, norm_sub_norm_le s z])
 
-theorem factor (h : Mild f) {w : ℂ} (ne : f w ≠ 0) (z : ℂ) : ∃ (n : ℕ) (g : _), Mild g ∧ g z ≠ 0 ∧ f = fun s => (s - z) ^ n * g s := by
-  by_contra! H
-  have key (n : ℕ) : ∃ g, Mild g ∧ f = fun s => (s - z) ^ n * g s := by
-    induction n with
-    | zero => exact ⟨f, h, by simp⟩
-    | succ n ih =>
-      obtain ⟨g, k, e⟩ := ih
-      refine ⟨_, k.dslope z, e.trans (funext fun s => ?_)⟩
-      rw [pow_succ, mul_assoc, ← smul_eq_mul (s - z), sub_smul_dslope, not_not.1 (H n g k · e), sub_zero]
-  have : analyticOrderAt f z = ⊤ := ENat.eq_top_iff_forall_ge.2 fun n => (natCast_le_analyticOrderAt (h.1.analyticAt z)).2 <|
-    (key n).imp fun g k => ⟨k.1.1.analyticAt z, .of_forall (congrFun k.2)⟩
-  exact ne (congrFun (AnalyticOnNhd.eq_of_eventuallyEq (fun z _ => h.1.analyticAt z) analyticOnNhd_const
-    (analyticOrderAt_eq_top.1 this)) w)
-
 end Mild
 
 theorem norm_gamma_le {s : ℂ} (h : 0 < s.re) : ‖Gamma s‖ ≤ Real.Gamma s.re := by

@@ -39,6 +39,4 @@ def _root_.FormsAsCovers.Tests.Filtration.family {A : ι → Type} [∀ i, Ring 
 variable {A Λ M : Type} [Ring A] {F : Filtration Y d A} [Ring Λ] [Algebra ℚ Λ] [AddCommGroup M] [Module Λ M] [Module A M] [SMulCommClass A Λ M]
   (W : F.Mod Λ M) (ℓ : QuaternionForms.Gauge Λ)
 
-def length (D : P → ℝ) : ℝ≥0∞ := ℓ (W.N D) ((W.N D).map (DistribSMul.toLinearMap Λ M F.X.1))
-
 end FormsAsCovers.Language

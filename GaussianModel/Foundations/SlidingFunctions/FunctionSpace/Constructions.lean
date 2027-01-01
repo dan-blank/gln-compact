@@ -26,8 +26,6 @@ theorem zero : RealShift (0 : Z → Controls ℓ → ℝ) := ⟨fun _ => measura
 theorem add (h : RealShift δ) (k : RealShift δ') : RealShift (δ + δ') :=
   of_finitary (fun x => (h.1 x).add (k.1 x)) ((h.finitary'.pair k.finitary').map fun a => a.1 + a.2)
 
-theorem smul (h : RealShift δ) (a : ℝ) : RealShift (a • δ) := of_finitary (fun x => (h.1 x).const_mul a) (h.finitary'.map (a • ·))
-
 theorem comp (h : RealShift δ) {f : Z → Z} (m : Measurable f) : RealShift fun ζ => δ (f ζ) :=
   ⟨fun x => (h.1 x).comp m, h.2.imp fun _ h _ => h _⟩
 
@@ -161,13 +159,7 @@ theorem congr (h : A.Shifted A' δ) (e : ∀ ζ x, δ (A.type ζ) ζ x = δ' (A.
 theorem translate (h : A.Shifted A' δ) (z) : (A.translate z).Shifted (A'.translate z) fun i ζ => δ i (ζ * z) :=
   ⟨funext fun _ => congrFun h.1 _, funext fun _ => congrFun h.2 _, fun _ => h.3 _⟩
 
-theorem join {A₁ A₁' : Style M Z} (h : A.Shifted A' δ) (k : A₁.Shifted A₁' δ) : (A.join A₁).Shifted (A'.join A₁') δ := by
-  refine ⟨funext fun ζ => ?_, funext fun ζ => ?_, fun ζ x => ?_⟩ <;>
-    by_cases e : A.strength ζ = 0 <;> simp [join_apply, h.1, h.2, h.3, k.1, k.2, k.3, e]
-
 theorem scale (h : A.Shifted A' δ) (g m b) : (A.scale g m b).Shifted (A'.scale g m b) δ := ⟨funext fun _ => by simp [h.1], h.2, h.3⟩
-
-theorem restrict (h : A.Shifted A' δ) (S m) : (A.restrict S m).Shifted (A'.restrict S m) δ := h.scale ..
 
 end Shifted
 

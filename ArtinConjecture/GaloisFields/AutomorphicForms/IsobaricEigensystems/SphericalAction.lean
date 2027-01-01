@@ -28,8 +28,6 @@ theorem comm_of {w : Pl E} {y : GLa E N} (hy : localComponentGL w y = 1) (h : GL
   by_cases e : u = w
   · subst e; rw [hy, one_mul, mul_one]
   · rw [cmp_loc_ne e, one_mul, mul_one]
-theorem loc_comm {w u : Pl E} (h : u ≠ w) (a : GL (Fin N) (Fv E w)) (b : GL (Fin N) (Fv E u)) :
-    Commute (localToAdelicGL w a) (localToAdelicGL u b) := comm_of (cmp_loc_ne h a) b
 theorem mem_prod {J : ∀ w : Pl E, Subgroup (GL (Fin N) (Fv E w))} {g : GLa E N} : g ∈ prodGL J ↔ ∀ w, localComponentGL w g ∈ J w := by
   simp [prodGL, Subgroup.mem_iInf]
 theorem loc_mem {J : ∀ w : Pl E, Subgroup (GL (Fin N) (Fv E w))} {w : Pl E} {x : GL (Fin N) (Fv E w)} (h : x ∈ J w) :
@@ -101,18 +99,6 @@ theorem place (L : Level ℂ (GLa E N)) (v : Pl E)
   have : MonoidAlgebra.mapDomainRingHom ℂ (localToAdelicGL v) _ ∈ L.ideal := g1 _ c
   rw [map_sub, map_mul, map_mul] at this
   exact this
-theorem mapDomain_mul_mapDomain_comm₄ {S 𝒢 H H' : Type} [CommRing S] [Group 𝒢] [Group H] [Group H'] (j : H →* 𝒢) (j' : H' →* 𝒢)
-    (hc : ∀ h h', Commute (j h) (j' h')) (t : MonoidAlgebra S H) (t' : MonoidAlgebra S H') :
-    MonoidAlgebra.mapDomain j t * MonoidAlgebra.mapDomain j' t' = MonoidAlgebra.mapDomain j' t' * MonoidAlgebra.mapDomain j t := by
-  induction t using MonoidAlgebra.induction_linear with
-  | zero => simp
-  | add a b ha hb => simp only [MonoidAlgebra.mapDomain_add, add_mul, mul_add, ha, hb]
-  | single h c =>
-    induction t' using MonoidAlgebra.induction_linear with
-    | zero => simp
-    | add a b ha hb => simp only [MonoidAlgebra.mapDomain_add, add_mul, mul_add, ha, hb]
-    | single h' c' =>
-      simp only [MonoidAlgebra.mapDomain_single, MonoidAlgebra.single_mul_single, (hc h h').eq, mul_comm c]
 theorem res_triv (L : Level ℂ (GLa E N)) {v : Pl E} {J J' : ∀ w : Pl E, Subgroup (GL (Fin N) (Fv E w))} (hK : L.K = prodGL J)
     (hJ : J v = SymplecticTransfer.IntegralGLSubgroup v (Fin N)) (hJ' : J' v = SymplecticTransfer.IntegralGLSubgroup v (Fin N)) (hχ : ∀ x : L.K, x.1 ∈ prodGL J' → L.χ x = 1) :
     L.res (localToAdelicGL v) = Level.triv ℂ (SymplecticTransfer.IntegralGLSubgroup v (Fin N)) := by
@@ -132,28 +118,4 @@ theorem res_triv (L : Level ℂ (GLa E N)) {v : Pl E} {J J' : ∀ w : Pl E, Subg
 theorem heckeElement_apply_ne_eq_zero (v : Pl E) (k : ℕ) : ∀ i j, i ≠ j → (UnitaryTraceFormula.tk v N k).val i j = 0 := fun i j h => by
   show Matrix.diagonal _ i j = 0
   exact Matrix.diagonal_apply_ne _ h
-theorem sph_act (L : Level ℂ (GLa E N)) (S : Finset (Pl E)) (h : IsLevelOutsideGL L S) : ∃ a : L.Act (TS S N), IsSph a := by
-  obtain ⟨J, hJ, hK, hJS⟩ := h.prod
-  obtain ⟨J', hJ', hS', hχ⟩ := h.ker
-  have pl : ∀ v ∉ S, ∀ k k', _ := fun v hv k k' => place (N := N) L v (fun x hx => by
-    rw [hK] at hx ⊢
-    exact fac v x hx) (res_triv L hK (hJS v hv) (hS' v hv) hχ) (UnitaryTraceFormula.tk v N k) (UnitaryTraceFormula.tk v N k') (heckeElement_apply_ne_eq_zero v k) (heckeElement_apply_ne_eq_zero v k')
-  let o : {v : Pl E // v ∉ S} × Fin N → MonoidAlgebra ℂ (GLa E N) := fun p =>
-    dbl ℂ (localToAdelicGL p.1.1) (SymplecticTransfer.IntegralGLSubgroup p.1.1 (Fin N)) (UnitaryTraceFormula.tk p.1.1 N (p.2.val + 1))
-  have mem : ∀ p, o p ∈ L.hecke := fun p => (pl p.1.1 p.1.2 _ (p.2.val + 1)).1
-  have comm : ∀ p p', o p * o p' - o p' * o p ∈ L.ideal := fun p p' => by
-    obtain ⟨⟨v, hv⟩, i⟩ := p
-    obtain ⟨⟨v', hv'⟩, i'⟩ := p'
-    by_cases e : v = v'
-    · subst e
-      exact (pl v hv (i.val + 1) (i'.val + 1)).2
-    · show dbl ℂ (localToAdelicGL v) _ _ * dbl ℂ (localToAdelicGL v') _ _ - dbl ℂ (localToAdelicGL v') _ _ * dbl ℂ (localToAdelicGL v) _ _ ∈ L.ideal
-      rw [dbl_map _ _ _ (orb_fin v _ (heckeElement_apply_ne_eq_zero v _)), dbl_map _ _ _ (orb_fin v' _ (heckeElement_apply_ne_eq_zero v' _)),
-        mapDomain_mul_mapDomain_comm₄ _ _ (fun a b => loc_comm (Ne.symm e) a b), sub_self]
-      exact zero_mem _
-  obtain ⟨a, -, ha⟩ := (ArithmeticGroupCohomology.actMk ℂ (GLa E N) _ L).1 o mem comm
-  refine ⟨a, fun p => ?_⟩
-  show a.op (MvPolynomial.X p) - o p ∈ L.ideal
-  rw [ha p, sub_self]
-  exact zero_mem _
 end ArtinGaloisProofs.l1c

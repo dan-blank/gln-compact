@@ -21,20 +21,4 @@ theorem isPow_tame {w : Place p} (hw : w.IsMoving) {τ τ' : 𝔾 p} (h : τ ∈
   refine ⟨_, k, hk, ⟨b, hb⟩, hw.tame_injOn h' (mul_mem (pow_mem h _) (pow_mem hk _)) ?_⟩
   rw [mul _ (pow_mem h _), pow τ h, pow k hk, one, e]; push_cast; linear_combination hb
 
-theorem sq_dvd {R : Type} [CommRing R] [IsLocalRing R] [IsNoetherianRing R] (hp : (p : R) ∈ maximalIdeal R) {x y a : R}
-    (h : ∀ n : ℕ, ∃ (m : ℕ) (k : R), k - 1 ∈ maximalIdeal R ∧ (p : R) ^ n ∣ a - m ∧ y = x ^ m * k ^ p ^ n) :
-    ∃ c, y - 1 = (x - 1) * (a + (x - 1) * c) := by
-  suffices (x - 1) ^ 2 ∣ y - 1 - a * (x - 1) from this.imp fun c e => by linear_combination e
-  rw [← Ideal.Quotient.eq_zero_iff_dvd, ← Submodule.mem_bot R,
-    ← Ideal.iInf_pow_smul_eq_bot_of_isLocalRing (maximalIdeal R) (maximalIdeal.isMaximal R).ne_top, Submodule.mem_iInf]
-  intro n
-  obtain ⟨m, k, hk, hm, rfl⟩ := h n
-  have mem : x ^ m * (k ^ p ^ n - 1) - (x - 1) * (a - m) ∈ maximalIdeal R ^ n :=
-    sub_mem (Ideal.mul_mem_left _ _ (pow_pow_sub_one_mem hp hk n))
-      (Ideal.mul_mem_left _ _ (Ideal.mem_of_dvd _ hm (Ideal.pow_mem_pow hp n)))
-  convert Submodule.smul_mem_smul mem (Submodule.mem_top (x := (1 : R ⧸ Ideal.span {(x - 1) ^ 2}))) using 1
-  rw [← Algebra.algebraMap_eq_smul_one, Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq, Ideal.mem_span_singleton]
-  convert sq_dvd_add_pow_sub_sub (x - 1) 1 m using 1
-  simp only [add_sub_cancel, one_pow]; ring
-
 end ArtinSoluble.G.Can.KuriharaRescaling

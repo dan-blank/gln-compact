@@ -21,9 +21,6 @@ theorem altSum_add (ha : a.support.Finite) (hb : b.support.Finite) : altSum (fun
   simp only [altSum, mul_add]
   exact finsum_add_distrib (ha.subset (Function.support_mul_subset_right ..)) (hb.subset (Function.support_mul_subset_right ..))
 
-theorem altSum_const_mul (r : ℝ) (a : ℤ → ℝ) : altSum (fun j => r * a j) = r * altSum a := by
-  simp only [altSum, mul_finsum, mul_left_comm]
-
 theorem altSum_shift (a : ℤ → ℝ) (n : ℤ) : altSum (fun j => a (j + n)) = (-1) ^ n * altSum a := by
   rw [altSum, altSum, ← finsum_comp_equiv (Equiv.addRight n) (f := fun j => (-1) ^ j * a j), mul_finsum]
   refine finsum_congr fun j => ?_
@@ -74,14 +71,6 @@ theorem rank_le_of_mono {f : W ⟶ X} {g : Y ⟶ Z} (a : W ⟶ Y) (b : X ⟶ Z) 
 
 theorem rank_τ₁_add_τ₃_le {S T : ShortComplex C} (φ : S ⟶ T) [Epi S.g] [Mono T.f] : rank φ.τ₁ + rank φ.τ₃ ≤ rank φ.τ₂ := by
   simpa [← φ.comm₁₂, φ.comm₂₃] using rank_frobenius S.f φ.τ₂ T.g
-
-section
-variable (F : C ⥤ D) [F.Additive] [PreservesFiniteLimits F] [PreservesFiniteColimits F] {c : ℝ} [Scales F c]
-
-theorem len_homology_map (S : ShortComplex C) : len (S.map F).homology = c * len S.homology := by
-  rw [len_congr (S.mapHomologyIso F), len_obj F]
-
-end
 
 def isoError (f : X ⟶ Y) : ℝ := len (kernel f) + len (cokernel f)
 

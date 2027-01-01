@@ -37,12 +37,4 @@ def St_bI : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [Bore
     ∂((ν.prod (Measure.pi fun _ => μ)).prod (muM μ r (N + 1 - r - 1))) ≠ 0
 def St_nz : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜), IsSelfDualMeasure μ → ∀ (n : ℕ) (c : 𝕜) (L : List CharacterEntry), c ≠ 0 → L.length = n →
   ∃ f ∈ NormalisedPrincipalSeries (𝕜 := 𝕜) (n := n) L, Wf μ c L f 1 ≠ 0
-def St_bas : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜), IsSelfDualMeasure μ → (∃ (k : Type) (_ : Field k) (_ : NumberField k), Nonempty (UniformInfinitePlaces k 𝕜 Unit)) →
-  ∀ (n r : ℕ) (hr : r < n) (ν : Measure (GL (Fin r) 𝕜)), NuK ν → ∀ (β X : List CharacterEntry) (W : GL (Fin n) 𝕜 → ℂ) (s₁ : ℂ) (p : ℕ), β.length = n → X.length = r → IsWhittakerTypeWithGauges 1 W → GG μ (MonoidHom.id _) β W → (∃ g, W g ≠ 0) →
-  GaussianGammaProductRight 𝕜 (ArchimedeanWhittaker.entrySums β X) s₁ ≠ 0 → (p : ℕ∞) ≤ analyticOrderAt (GaussianGammaProductLeft 𝕜 (ArchimedeanWhittaker.entrySums β X)) s₁ → ∃ f ∈ NormalisedPrincipalSeries (𝕜 := 𝕜) (n := r) X, ∃ y, Pol (ze μ ν hr.le (fun g => W (g * y)) (Wf μ (-1) X f)) s₁ p
-def LocalIntegralPole : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜), IsSelfDualMeasure μ → (∃ (k : Type) (_ : Field k) (_ : NumberField k), Nonempty (UniformInfinitePlaces k 𝕜 Unit)) →
-  ∀ (n m : ℕ) (h : m ≤ n) (ν : Measure (GL (Fin m) 𝕜)), NuK ν → ∀ (β L₁ X : List CharacterEntry) (W : GL (Fin n) 𝕜 → ℂ) (s₁ : ℂ) (p : ℕ), β.length = n → (L₁ ++ X).length = m → X.length < n → IsWhittakerTypeWithGauges 1 W → GG μ (MonoidHom.id _) β W →
-  (∃ g, W g ≠ 0) → GaussianGammaProductRight 𝕜 (ArchimedeanWhittaker.entrySums β X) s₁ ≠ 0 → (p : ℕ∞) ≤ analyticOrderAt (GaussianGammaProductLeft 𝕜 (ArchimedeanWhittaker.entrySums β X)) s₁ → ∃ f ∈ NormalisedPrincipalSeries (𝕜 := 𝕜) (n := m) (L₁ ++ X), ∃ y, ∃ Φ : (Fin m → 𝕜) → ℂ,
-    ((m < n ∧ Φ = fun _ => 1) ∨ (m = n ∧ ContDiff ℝ ∞ Φ ∧ HasCompactSupport Φ ∧ Φ 0 = 0)) ∧ Pol (zetaWithLastRowTest μ ν h (fun g => W (g * y)) (Wf μ (-1) (L₁ ++ X) f) Φ) s₁ p
-
 end GeneralLinearForms.ArchimedeanParameters

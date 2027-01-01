@@ -22,8 +22,6 @@ theorem exists_j (ℓ : ℕ) [Fact ℓ.Prime] : Nonempty (PadicAlgCl ℓ →+* �
     (h2 ▸ aleph0_lt_continuum) (Cardinal.eq.1 (h2.trans mk_complex.symm))
   exact ⟨e⟩
 
-def prime : Place ℚ ≃ Nat.Primes := Rat.HeightOneSpectrum.primesEquiv
-
 theorem eq_of_mem {R : Type} [CommRing R] {P : Ideal R} (hP : P.IsPrime) {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
     (h : ↑p ∈ P) (h' : ↑q ∈ P) : p = q := by
   by_contra ne

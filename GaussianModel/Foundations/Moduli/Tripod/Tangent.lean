@@ -111,16 +111,6 @@ theorem Moved.period (m : Moved c x) (h : c.SameTangent c q x x) (l : 1 < q) : �
   obtain ⟨p, n, k, f⟩ := (Lines.Theory.out Ω').period l ((e (by linarith)).1 h)
   exact ⟨p, n, k.1, f, (e (mod_cast k.1.pos)).2 k.2⟩
 
-theorem Moved.exists_shift (m : Moved c x) (m' : Moved c' x') (k : p.Prime) (h : c.SameTangent c p x x) (h' : c'.SameTangent c' p x' x') :
-    ∃ ξ, c.SameTangent c' 1 x (c'.shift ξ x') := by
-  obtain ⟨Ω₁, _, _, j, A, a, -⟩ := m.exists_tangent; obtain ⟨Ω₂, _, _, j', A', b, -⟩ := (m'.extend j).exists_tangent
-  replace a := a.map j'; have := a.1; have := b.1; have u := (m.extend j).extend j'; have v := (m'.extend j).extend j'
-  rw [← sameTangent_extend j, ← sameTangent_extend j'] at h h'
-  obtain ⟨q, p, g⟩ := (Lines.Theory.out Ω₂).same ⟨k, (sameTangent_iff u u a a (mod_cast k.pos)).1 h⟩
-    ⟨k, (sameTangent_iff v v b b (mod_cast k.pos)).1 h'⟩
-  rw [← sameTangent_iff u v a b p, sameTangent_extend, sameTangent_extend] at g
-  exact ⟨-q.log, by simpa [Real.exp_neg, Real.exp_log p, p.ne'] using g.trans (m'.sameTangent_shift (-q.log)) m m' (m'.shift _) p (Real.exp_pos _)⟩
-
 theorem Moved.of_period (m : Moved c x) (h : line.real t ∈ c.periods x) : c.SameTangent c (Real.exp t) x x := by
   have k (n φ) : c.Alg (c.kernel n φ) := c.alg_K _ _
   have g (s a) : c.Alg (c.germ s a) := k _ _
@@ -131,17 +121,6 @@ theorem Moved.of_period (m : Moved c x) (h : line.real t ∈ c.periods x) : c.Sa
   have e (s) : c.tripod s (c.shift t x) = c.tripod s x := by
     simp only [tripod, shift_apply, flow, h _ (o _ _), h _ (d _ _), h _ (Class.bot _), h _ (Class.left _ (g _ _)), h _ (Class.right _ (g' _ _))]
   simpa only [SameTangent, e] using m.sameTangent_shift t
-
-theorem Moved.of_pow (m : Moved c x) (k : p.Prime) (l : 0 < Real.log (p ^ n)) (h : line.real (Real.log (p ^ n)) ∈ c.periods x) :
-    c.SameTangent c p x x := by
-  have l := (Real.log_pos_iff (by positivity)).1 l
-  obtain ⟨p', n', k', e, s⟩ := m.period (Real.exp_log (one_pos.trans l) ▸ m.of_period h) l
-  rwa [prime_eq k k' l e]
-
-theorem Moved.exists_shift_of_period (m : Moved c x) (m' : Moved c' x') (l : 0 < t) (h : line.real t ∈ c.periods x)
-    (h' : line.real t ∈ c'.periods x') : ∃ ξ, c.SameTangent c' 1 x (c'.shift ξ x') := by
-  obtain ⟨p, n, k, e, s⟩ := m.period (m.of_period h) (by simpa)
-  rw [← Real.log_exp t, e] at l h'; exact m.exists_shift m' k s (m'.of_pow k l h')
 
 end
 

@@ -82,22 +82,9 @@ theorem fieldOn_val {y} (r : (V.ground i).Rational y) (a : V.fieldOn R A) : V.fi
   exact (V.varOn n).const_val (Curve.Ground.Le.rational (F := V.ground i) (F' := (V.varOn n).toGround)
     ⟨V.const_le_fieldOn _, Axis.frames_mono _ (V.const_le_fieldOn _)⟩ r) (V.varOn_field n ▸ a)
 
-theorem fieldOn_of_const [Finite ι] (a : V.field A) (h : ∀ i ∉ R, (V.var i).const A) : V.fieldOn R A := by
-  rw [← compl_compl R]
-  refine Rᶜ.toFinite.induction_on_subset (motive := fun S _ => V.fieldOn Sᶜ A) _ (by simpa) fun {i S} m _ _ b => ?_
-  have := (V.curve i).rich
-  have := V.fieldOn_val (V.ground i).rational_base b
-  rw [(V.var i).val_const _ (h i m)] at this
-  exact V.fieldOn_mono (by intro; simp; tauto) this
-
 theorem var_bdl_of_notMem (a : V.fieldOn R A) (h : i ∉ R) : (V.var i).Subbundle₃ A := ((V.var i).const_iff.1 (V.fieldOn_le_const h a)).1
 
 theorem ht_eq_zero (a : V.fieldOn R A) (h : i ∉ R) : V.ht i A = 0 := ((V.var i).const_iff.1 (V.fieldOn_le_const h a)).2
-
-theorem fieldOn_iff [Finite ι] : V.fieldOn R A ↔ V.field A ∧ ∀ i ∉ R, (V.var i).Subbundle₃ A ∧ V.ht i A = 0 :=
-  ⟨fun a => ⟨V.fieldOn_le _ a, fun i n => (V.var i).const_iff.1 (V.fieldOn_le_const n a)⟩, fun h => V.fieldOn_of_const h.1 fun i n => (V.var i).const_iff.2 (h.2 i n)⟩
-
-theorem const_iff [Finite ι] : V.const A ↔ V.FiniteHeight₂ A ∧ ∀ i, V.ht i A = 0 := by rw [← fieldOn_empty, fieldOn_iff, finiteHeight_iff₂]; simp [forall_and, and_assoc]
 
 theorem bdl_iff_forall_var_of_fieldOn (a : V.fieldOn R A) : V.FiniteHeight₂ A ↔ ∀ i ∈ R, (V.var i).Subbundle₃ A :=
   V.finiteHeight_iff₂.trans ⟨fun h i _ => h.2 i, fun h => ⟨V.fieldOn_le _ a, fun i => (em _).elim (h i) (V.var_bdl_of_notMem a)⟩⟩
@@ -154,9 +141,6 @@ theorem bdl_restrict_iff (e : κ ↪ ι) : (V.restrict e).FiniteHeight₂ A ↔ 
 theorem restrict_fixed (e : κ ↪ ι) : (V.restrict e).Fixed X ↔ X.Over V.const (V.fieldOn (Set.range e)) ∧ V.Fixed X := by
   rw [← restrict_field]; exact ⟨fun x => ⟨x.1, x.1.mono le_rfl (V.restrict_le e).field_le, ((V.bdl_restrict_iff e).1 x.2).2⟩, fun x => (V.restrict_le e).fixed x.1 x.2⟩
 
-theorem Fixed.fibre {V : Product Ω ι} (x : V.Fixed X) (e : κ ↪ ι) : (V.fibre e).Fixed X :=
-  ⟨x.1.mono (V.const_le_fieldOn _) (V.fibre_field e).ge, (finiteHeight_iff₂ _).2 ⟨(V.fibre_field e).ge x.2.1, fun a => V.fibre_var e a ▸ (V.finiteHeight_iff₂.1 x.2).2 (e a)⟩⟩
-
 end Product
 
 namespace Surface
@@ -181,7 +165,6 @@ theorem le : S.toProduct.IsSubproduct V h.idx :=
 
 include h
 
-theorem field_le : S.field ≤ V.field := h.field.trans_le (V.fieldOn_le _)
 end In
 
 namespace In
@@ -191,7 +174,6 @@ theorem toProduct_eq : S.toProduct = V.restrict h.idx := Product.ext (h.const.tr
 
 include h
 
-theorem const_eq : S.const = V.const := h.const.trans V.fieldOn_empty
 theorem fixed_iff : S.Fixed X ↔ X.Over V.const (V.fieldOn {i, j}) ∧ V.Fixed X := by rw [Surface.Fixed, h.toProduct_eq, V.restrict_fixed, range_idx]
 theorem fixed (x : S.Fixed X) : V.Fixed X := (h.fixed_iff.1 x).2
 

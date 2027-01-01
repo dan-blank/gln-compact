@@ -8,8 +8,6 @@ variable {L L' : Lin} {ι κ : Type} [Finite ι] [Finite κ] {P Q C : Class L} {
 @[ext] theorem ext (h : ∀ (ι : Type) [Finite ι] (X : L.Sub ι), P X ↔ Q X) : P = Q := by
   cases P; cases Q; congr; ext; exact h ..
 
-theorem le_def : P ≤ Q ↔ ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : L.Sub ι⦄, P X → Q X := .rfl
-
 instance : PartialOrder (Class L) where
   le_antisymm _ _ h h' := ext fun _ _ _ => ⟨fun x => h x, fun x => h' x⟩
 
@@ -93,11 +91,6 @@ theorem gen_induction (h : gen A X) (top : ∀ {ι : Type} [Finite ι], p (⊤ :
 
 end induction
 
-theorem exists_finset {P : G → Class L} (h : (⨆ g, P g) X) : ∃ s : Finset G, (⨆ g ∈ s, P g) X := by
-  classical
-  have m : Monotone fun s : Finset G => ⨆ g ∈ s, P g := fun s t h => biSup_mono fun _ m => h m
-  rwa [iSup_eq_iSup_finset, iSup_apply m.directed_le] at h
-
 theorem adjoin_finset (h : C.adjoin A X) : ∃ s : Finset G, C.adjoin (fun g : s => A g) X := by
   classical
   let P (s : Finset G) := C.adjoin fun g : s => A g
@@ -114,7 +107,6 @@ def closure (P : Class L) : Class L where
   map h := map_mem_closure (continuous_map _) h fun _ => P.map
   comap h := map_mem_closure (continuous_comap _) h fun _ => P.comap
 
-theorem closure_apply : P.closure X ↔ X ∈ _root_.closure {Y | P Y} := .rfl
 theorem closure_iff : P.closure X ↔ ∀ ε > 0, ∃ Y, P Y ∧ dist X Y < ε := Metric.mem_closure_iff
 theorem closure_iff_seq : P.closure X ↔ ∃ Y : ℕ → L.Sub ι, (∀ n, P (Y n)) ∧ Tendsto Y atTop (𝓝 X) := mem_closure_iff_seq_limit
 theorem le_closure (P : Class L) : P ≤ P.closure := fun _ _ _ h => subset_closure h
@@ -154,12 +146,6 @@ theorem span_le_span {H : Type*} {τ : H → Type} [∀ h, Finite (τ h)] {B : �
 theorem span_comp_le {H : Type*} (e : H → G) : (C.span fun h => A (e h)) ≤ C.span A := span_le_span fun _ => C.span_self A _
 theorem span_comp {H : Type*} {e : H → G} (s : e.Surjective) : (C.span fun h => A (e h)) = C.span A :=
   (span_comp_le e).antisymm (span_le_span (s.forall.2 (C.span_self fun h => A (e h))))
-
-theorem exists_countable {P : G → Class L} (h : (⨆ g, P g).closure X) : ∃ S : Set G, S.Countable ∧ (⨆ g ∈ S, P g).closure X := by
-  obtain ⟨Y, h, t⟩ := closure_iff_seq.1 h
-  choose s h using fun n => exists_finset (h n)
-  refine ⟨⋃ n, s n, Set.countable_iUnion fun n => (s n).countable_toSet, closure_iff_seq.2 ⟨Y, fun n => ?_, t⟩⟩
-  exact biSup_mono (f := P) (fun g m => Set.mem_iUnion_of_mem n m) (h n)
 
 theorem span_countable (h : C.span A X) : ∃ S : Set G, S.Countable ∧ C.span (fun g : S => A g) X := by
   obtain ⟨Y, h, t⟩ := closure_iff_seq.1 h

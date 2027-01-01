@@ -86,7 +86,6 @@ variable {x} {σ : PartialFieldEmb k Ω'} (e : x.Extends σ) {f : Ω.Map ι κ} 
 include e
 
 theorem graph (m : k.HasMap f) : x f.graph = (σ.onMap f).graph := (e.eq m).trans (σ.graph_onMap m).symm
-theorem image_le (m : k.HasMap f) (h : F X) : (σ.onMap f).image (x X) ≤ x (f.image X) := x.image_le (e.le m) (e.graph m) h
 theorem preimage_le (m : k.HasMap f) (h : F Y) : x (f.preimage Y) ≤ (σ.onMap f).preimage (x Y) := x.preimage_le (e.le m) (e.graph m) h
 
 theorem relImage_le (r : k R) (h : F X) (l : X ≤ R.map .fst) : (σ R).relImage (x X) ≤ x (R.relImage X) :=
@@ -100,7 +99,6 @@ include e
 
 theorem «extends» : x.Extends ((SitedFieldEmbedding.id Ω).toPartialFieldEmb k) := ⟨e.le, e.eq⟩
 theorem mono (l : k' ≤ k) : x.Fixes k' := ⟨l.trans e.le, fun h => e.eq (l h)⟩
-theorem image_le (m : k.HasMap f) (h : F X) : f.image (x X) ≤ x (f.image X) := x.image_le (e.le m) (e.eq m) h
 theorem preimage_le (m : k.HasMap f) (h : F Y) : x (f.preimage Y) ≤ f.preimage (x Y) := x.preimage_le (e.le m) (e.eq m) h
 theorem map_image (m : k.HasMap f) (h : F X) (i : Function.Injective f) : x (f.image X) = f.image (x X) := x.map_image (e.le m) (e.eq m) h i
 end Fixes
@@ -109,13 +107,8 @@ namespace Over
 variable {x} {i : SitedFieldEmbedding K Ω} {j : SitedFieldEmbedding K Ω'} (e : x.Over i j) (f : K.Map ι κ)
 include e
 
-theorem exists_extends [Complete K] : ∃ σ : PartialFieldEmb i.range Ω', x.Extends σ :=
-  have l := i.range_le.2 fun _ _ => e.mem
-  ⟨(x.restrict l).toPartialFieldEmb (by rintro _ _ _ _ ⟨X, -, rfl⟩ ⟨Y, -, rfl⟩; simp [-Hom.map_sup, e.eq, ← Hom.map_sup]), l, fun _ => rfl⟩
-
 theorem hasMap : F.HasMap (i.onMap f) := by simpa [Class.HasMap] using e.mem f.graph
 theorem graph : x (i.onMap f).graph = (j.onMap f).graph := by simpa using e.eq f.graph
-theorem image_le (h : F X) : (j.onMap f).image (x X) ≤ x ((i.onMap f).image X) := x.image_le (e.hasMap f) (e.graph f) h
 theorem preimage_le (h : F Y) : x ((i.onMap f).preimage Y) ≤ (j.onMap f).preimage (x Y) := x.preimage_le (e.hasMap f) (e.graph f) h
 theorem push (τ : SitedFieldEmbedding Ω' Ω'') : (x.push τ).Over i (τ.comp j) := ⟨e.mem, by simp [e.eq]⟩
 
@@ -174,14 +167,6 @@ theorem map_finsetInf {β : Type} {B : β → Ω.Sub Unit} (h : ∀ i, F (B i)) 
     rw [Finset.inf_cons, x.map_inf_of_indep (h i) (by in_class) (Indep.finsetInf fun j m => I (ne_of_mem_of_not_mem m n)).symm, ih,
       Finset.inf_cons]
 
-theorem map_finsetSup {β : Type} {B : β → Ω.Sub Unit} (h : ∀ i, F (B i)) (I : Pairwise fun i j => Indep (B i) (B j)) (s : Finset β) :
-    x (s.sup B) = s.sup fun i => x (B i) := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons i s n ih =>
-    have a : Indep (s.sup B) (B i) := (Apart (B i)).finsetSup fun j m => I (ne_of_mem_of_not_mem m n)
-    rw [Finset.sup_cons, x.map_sup_of_indep (h i) (by in_class) a.symm, ih, Finset.sup_cons]
-
 theorem map_layer_pow (h : F X) (q : F Q) (q' : F Q') (i : Indep X Q) (i' : Indep X Q') (l : Q' ≤ Q) :
     x (Q'.pow ι ⊔ X ⊓ Q.pow ι) = (x Q').pow ι ⊔ x X ⊓ (x Q).pow ι := by
   refine x.eq_of_ge (by in_class) (by rw [← x.map_inf_pow h q i, ← x.map_pow q']; apply x.sup_le <;> in_class) ?_
@@ -205,9 +190,6 @@ def Extends.toFound (e : x.Extends σ) : GaussianFoundations.PPoint k.toClass F.
 
 @[simp] theorem Extends.toFound_apply (e : x.Extends σ) : e.toFound X = x X := rfl
 
-theorem Extends.map_pack (e : x.Extends σ) {Φ : Ω.Sub (ι ⊕ Unit)} (m : k Φ) (p : IsPacking Φ) (h : F X) (i : Indep X Φ) :
-    x (pack Φ X) = pack (σ Φ) (x X) := e.eq m ▸ e.toFound.map_pack m p h i
-
 end PPoint
 end Maass
 
@@ -220,20 +202,12 @@ protected theorem indep [Sited Ω] [Sited Ω'] (x : Point Ω Ω') : Indep X Y �
 variable [Tensor Ω] [Tensor Ω'] (x : Point Ω Ω')
 
 theorem map_tens : Indep X Y → x (X.tens Y) = (x X).tens (x Y) := (x.toPPoint ⊤).map_tens trivial trivial
-theorem map_inf_pow : Indep X Q → x (X ⊓ Q.pow ι) = x X ⊓ (x Q).pow ι := (x.toPPoint ⊤).map_inf_pow trivial trivial
-theorem map_sup_pow : Indep X Q → x (X ⊔ Q.pow ι) = x X ⊔ (x Q).pow ι := (x.toPPoint ⊤).map_sup_pow trivial trivial
 theorem map_inf_of_indep : Indep Q Q' → x (Q ⊓ Q') = x Q ⊓ x Q' := (x.toPPoint ⊤).map_inf_of_indep trivial trivial
 theorem map_sup_of_indep : Indep Q Q' → x (Q ⊔ Q') = x Q ⊔ x Q' := (x.toPPoint ⊤).map_sup_of_indep trivial trivial
 theorem map_left_sup_right : Indep X Y → x (X.left κ ⊔ Y.right ι) = (x X).left κ ⊔ (x Y).right ι :=
   (x.toPPoint ⊤).map_left_sup_right trivial trivial
-theorem map_finsetInf {β : Type} {B : β → Ω.Sub Unit} (I : Pairwise fun i j => Indep (B i) (B j)) (s : Finset β) :
-    x (s.inf B) = s.inf fun i => x (B i) := (x.toPPoint ⊤).map_finsetInf (fun _ => trivial) I s
-theorem map_finsetSup {β : Type} {B : β → Ω.Sub Unit} (I : Pairwise fun i j => Indep (B i) (B j)) (s : Finset β) :
-    x (s.sup B) = s.sup fun i => x (B i) := (x.toPPoint ⊤).map_finsetSup (fun _ => trivial) I s
 theorem map_layer_pow : Indep X Q → Indep X Q' → Q' ≤ Q → x (Q'.pow ι ⊔ X ⊓ Q.pow ι) = (x Q').pow ι ⊔ x X ⊓ (x Q).pow ι :=
   (x.toPPoint ⊤).map_layer_pow trivial trivial trivial
-theorem map_sup_inf_pow : Indep X Q → Indep X' Q → X' ≤ X → x (X' ⊔ X ⊓ Q.pow ι) = x X' ⊔ x X ⊓ (x Q).pow ι :=
-  (x.toPPoint ⊤).map_sup_inf_pow trivial trivial trivial
 theorem map_tens_sup_tens : Indep X Y' → Indep X' Y → Indep X' Y' → X' ≤ X → Y' ≤ Y →
     x (X'.tens Y ⊔ X.tens Y') = (x X').tens (x Y) ⊔ (x X).tens (x Y') := (x.toPPoint ⊤).map_tens_sup_tens trivial trivial trivial trivial
 

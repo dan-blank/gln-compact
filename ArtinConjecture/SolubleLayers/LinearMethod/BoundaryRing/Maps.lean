@@ -35,8 +35,6 @@ theorem map_map {K Λ'' : Type} [CommGroup K] [TopologicalSpace K] [IsFiniteZpMo
 theorem spec_map (x : E.𝔸 Λ) : E'.spec f (map h (.id Λ) x) = map h (.id Λ') (E.spec f x) :=
   (map_map _ h E'.isHom_id f h x).trans (map_map f E.isHom_id h (.id Λ') h x).symm
 
-theorem primitive_of_map (k : (map h f x).Primitive) : x.Primitive := (extends_map f h).primitive k
-theorem orderZero_map (k : x.OrderZero) : (map h f x).OrderZero := (extends_map f h).orderZero k
 theorem over_map : ∃ n : ℕ, ∀ c m (x : E.𝔸 Λ), x.Over c m → (map h f x).Over (n * (c + 1)) (n * m) :=
   (extends_map f h).exists_over
 theorem isOver_map (k : x.IsOver) : (map h f x).IsOver := by
@@ -95,54 +93,11 @@ theorem spec_mem_iff {x : E.𝔸 Λ} : E.spec f x ∈ E.𝕀 Λ' ↔ x ∈ E.�
   rw [Bdry.mem_iff_of_approx ha, Bdry.mem_iff_of_approx this, ← red_eq_zero, ← red_eq_zero, red_mapCoeff,
     map_eq_zero_iff _ (mapCoeff_injective (RingHom.injective _))]
 
-theorem primitive_spec {x : E.𝔸 Λ} : (E.spec f x).Primitive ↔ x.Primitive :=
-  not_congr (exists_congr fun n => by rw [← map_pow]; exact E.spec_mem_iff f)
-
-theorem orderZero_spec {x : E.𝔸 Λ} : (E.spec f x).OrderZero ↔ x.OrderZero := by
-  refine ⟨fun h => ?_, orderZero_map f _⟩
-  suffices ∃ b : Iwasawa Λ G, x - algebraMap _ _ b ∈ E.𝕀 Λ by
-    obtain ⟨b, hb⟩ := this
-    have : IsUnit (mapCoeff G f b) := E.isUnit_of_orderZero (h.of_sub_mem (by simpa using neg_mem ((E.extends_spec f).mem hb)))
-    exact ⟨(this.of_map _ _).unit, hb⟩
-  obtain ⟨u, hu⟩ := h
-  obtain ⟨a, i, ha⟩ := Bdry.approx_one x
-  have key {Λ : Type} [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [PComplete p Λ] {x : E.𝔸 Λ} {a : Iwasawa Λ G}
-      (h : x - algebraMap _ _ a * Bdry.inv _ _ ^ i ∈ E.𝕀 Λ) (b : Iwasawa Λ G) :
-      x - algebraMap _ _ b ∈ E.𝕀 Λ ↔ E.red Λ a = E.red Λ (E.T Λ ^ i) * E.red Λ b := by
-    rw [← map_mul, ← sub_eq_zero, ← map_sub, red_eq_zero]
-    refine Bdry.mem_iff_of_approx (i := i) ?_
-    rwa [map_sub, sub_mul, map_mul, mul_right_comm, map_pow, Bdry.pow_mul_inv_pow, one_mul, sub_sub_sub_cancel_right]
-  have := (E.extends_spec f).mem ha
-  rw [map_sub, spec_term] at this
-  have e := (key this _).1 hu
-  rw [← E.mapCoeff_T f, ← map_pow, red_mapCoeff, red_mapCoeff] at e
-  let _ := (ResidueField.map f).toAlgebra
-  obtain ⟨l, hl⟩ := Module.Projective.exists_dual_eq_one (ResidueField Λ) (one_ne_zero (α := ResidueField Λ'))
-  have hm := mapAdd_mapCoeff_mul (G := G ⧸ E.D₀) (ResidueField.map f) l.toAddMonoidHom l.map_smul
-  obtain ⟨b, hb⟩ := E.red_surjective Λ (mapAdd _ l.toAddMonoidHom (E.red Λ' u))
-  refine ⟨b, (key ha b).2 ?_⟩
-  have := hm (E.red Λ a) (algebraMap (ResidueField Λ') _ 1)
-  rw [mapAdd_algebraMap] at this
-  rw [hb, ← hm, ← e]
-  simpa [hl] using this.symm
-
 theorem map_I (h : Function.Surjective f) : (E.I Λ).map (mapCoeff G f) = E.I Λ' := by
   refine le_antisymm (Ideal.map_le_iff_le_comap.2 (E.extends_spec f).le) (E.I_le (fun a ha => ?_) fun d hd e => ?_)
   · obtain ⟨a, rfl⟩ := h a
     simpa using Ideal.mem_map_of_mem (mapCoeff G f) (E.algebraMap_mem_I (a := a) fun k => ha (k.map f))
   · simpa using Ideal.mem_map_of_mem (mapCoeff G f) (E.of_sub_one_mem_I Λ hd e)
-
-theorem map_𝕀 (h : Function.Surjective f) : (E.𝕀 Λ).map (E.spec f) = E.𝕀 Λ' := by
-  refine Eq.trans ?_ (congrArg (Ideal.map (algebraMap _ (E.𝔸 Λ'))) (E.map_I f h))
-  rw [𝕀, Bdry.ideal, Ideal.map_map, Ideal.map_map]; congr 1; exact RingHom.ext (E.extends_spec f).eq
-
-theorem spec_surjective (h : Function.Surjective f) : Function.Surjective (E.spec f) := by
-  have : IsHausdorff ((E.𝕀 Λ).map (E.spec f)) (E.𝔸 Λ') := by rw [E.map_𝕀 f h]; infer_instance
-  refine surjective_of_mk_map_comp_surjective (I := E.𝕀 Λ) _ fun x => ?_
-  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
-  obtain ⟨a, i, ha⟩ := Bdry.approx_one x
-  obtain ⟨a, rfl⟩ := mapCoeff_surjective (p := p) h a
-  exact ⟨algebraMap _ _ a * Bdry.inv _ _ ^ i, (Ideal.Quotient.eq.2 (by rwa [E.map_𝕀 f h, spec_term])).symm⟩
 
 theorem spec_algebraMap (a : Λ) : E.spec f (algebraMap Λ _ a) = algebraMap Λ' _ (f a) := by
   rw [IsScalarTower.algebraMap_apply Λ (Iwasawa Λ G), (E.extends_spec f).eq, mapCoeff_algebraMap, ← IsScalarTower.algebraMap_apply]

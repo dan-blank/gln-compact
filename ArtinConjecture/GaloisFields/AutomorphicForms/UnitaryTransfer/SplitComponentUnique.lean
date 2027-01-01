@@ -105,33 +105,4 @@ theorem exists_int_add_half_of_mem_stepWeights {b κ : ℕ} {z : ℂ} (hz : z �
   push_cast
   ring
 
-section comp
-open DefiniteUnitaryGroup (FiniteAdelicUnitaryGroup₄ LocalUnitarySubgroup₂ splitPlaceProjection)
-variable {k : CharactersWithLocalConditions.Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
-  [StarModule k B] [FiniteDimensional k B] {N : ℕ} {C : AutomorphyLiftingStatement.AdConj k} {S : Finset (Pl k)} {A : UnitaryTraceComparison.Arch N (E := k) B}
-
-theorem comp_uniq (hD : DefiniteUnitaryGroup.Datum B N C S) (hN : 1 < N) (F : DefiniteUnitaryGroup.Frame N B C S) (l : UnitaryBaseChange.HighestWeightDatum A)
-    {π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ)} (hπ : UnitaryBaseChange.ConstA l π) {w : Pl k} (hw : w ∉ S) (hc : conjPlace k w ≠ w)
-    {σ₁ σ₂ : Rp (GLv (Fin N) w)} (h₁ : DefiniteUnitaryGroup.Comp UnitaryBaseChange.t1 π (F.ψ w hw) σ₁) (h₂ : DefiniteUnitaryGroup.Comp UnitaryBaseChange.t1 π (F.ψ w hw) σ₂) :
-    AutomorphicRepresentationsGL.IsIsomorphicRep σ₁ σ₂ := by
-  have FF := DefiniteUnitaryGroup.tFacts N k B C S F
-  haveI := FF.top
-  haveI := FF.t2
-  have occ := UnitaryBaseChange.LocA.occ (ArtinGaloisProofs.SplitPlaceHeckeEigenvalues.AlgebraicFormsRep FF.top l) _ (ArtinGaloisProofs.SplitPlaceHeckeEigenvalues.irrS_Mr_comap_of_constA FF.top l hπ)
-    (ArtinGaloisProofs.SplitPlaceHeckeEigenvalues.spl_w F hw hc) (ArtinGaloisProofs.SplitPlaceHeckeEigenvalues.hm_Mr_of_frame (by omega) hD F FF.top l)
-  have toOcc : ∀ σ, DefiniteUnitaryGroup.Comp UnitaryBaseChange.t1 π (F.ψ w hw) σ → UnitaryBaseChange.LocA.OccursAlong (ArtinGalois.DC.jw F w hw) (ArtinGaloisProofs.SplitPlaceHeckeEigenvalues.AlgebraicFormsRep FF.top l)
-      (π.comap (UnitaryBaseChange.AlgebraicAutomorphicForms C l).subtype) σ := by
-    rintro σ ⟨⟨hs, hi⟩, φ, φ0, h1, h2⟩
-    refine ⟨hs, hi, LinearMap.codRestrict _ φ (fun y => hπ.1 (h1 y)), ?_, fun y => h1 y, fun a y => ?_⟩
-    · intro h
-      apply φ0
-      ext y : 1
-      exact congrArg Subtype.val (LinearMap.congr_fun h y)
-    · apply Subtype.ext
-      show φ (σ.π a y) = DefiniteUnitaryGroup.act UnitaryBaseChange.t1 (ArtinGalois.DC.jw F w hw a) (φ y)
-      have := h2 _ (ArtinGaloisProofs.SplitPlaceHeckeEigenvalues.splitPlaceEmbedding_mem F hw hc a) y
-      rw [ArtinGaloisProofs.SplitPlaceHeckeEigenvalues.splitPlaceEmbedding_leftInverse F hw hc] at this
-      exact this
-  exact occ.2 σ₁ σ₂ (toOcc σ₁ h₁) (toOcc σ₂ h₂)
-end comp
 end ArtinGaloisProofs.CuspidalIsomorphismTransfer

@@ -374,9 +374,6 @@ def res (j : Qb →+* Ql l) : Γ l →* AbsGaloisRat :=
 def Ind (j : Qb →+* Ql l) (P : Ideal Zb) : Prop := ∀ x : Zb, x ∈ P ↔ ‖j x‖ < 1
 def localGaloisSubgroup (j : Qb →+* Ql l) (k : Fld) (P : Ideal Zb) : Subgroup (Γ l) := (DecompositionGroupAt P ⊓ Gal k).comap (res j)
 def pullbackToLocalGalois (j : Qb →+* Ql l) (ρ : Rep l n) : LocalGaloisMatrixFunction l n := fun γ => ρ (res j γ)
-def CrisEta (k : Fld) (P : Ideal Zb) (ρ : Rep l n) : Prop := ∀ j : Qb →+* Ql l, Ind j P →
-  IsCrystallineRep (localGaloisSubgroup j k P) (pullbackToLocalGalois j ρ) ∧ IsDeRhamLocalRep (localGaloisSubgroup j k P) (pullbackToLocalGalois j ρ) ∧
-    HasHodgeTateWeightMultiset (localGaloisSubgroup j k P) (pullbackToLocalGalois j ρ) 1 (Finset.univ.val.map fun i : Fin n => (i.val : ℤ))
 def IsSplitInCMField (k : Fld) [NumberField k] [IsCMField k] (P : Ideal Zb) : Prop :=
   ∀ s ∈ DecompositionGroupAt P, (∀ x : k, s (x : Qb) = ((IsCMField.complexConj k x : k) : Qb)) → False
 

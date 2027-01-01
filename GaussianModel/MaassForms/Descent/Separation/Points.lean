@@ -54,9 +54,6 @@ theorem of_apply {p : PPoint v.field F} {e : p.Extends σ} (a : v.field A) : (of
 
 def K (p : Pt v σ) (T : Frame Ω G P) (ψ : Profile G) : F.Sub Unit := p.val (T.K (ψ.about v.pt))
 
-theorem K_le (p : Pt v σ) (m : T ∈ v.frames) (ψ) : p.K T ψ ≤ σ (T.K 0) :=
-  (p.val.mono (v.field_K m ψ) (v.const_le (v.const_K_zero m)) (T.K_le _)).trans (p.const.eq (v.const_K_zero m)).le
-
 variable [Complete Ω] [IsRich Ω]
 
 instance instSMulCarrier : SMul G (Pt v σ) := ⟨fun g p => of (p.val.comp (v.tr g).toPPoint fun _ _ _ => v.field_tr g)
@@ -67,37 +64,6 @@ theorem smul_apply (a : v.field A) : (g • p).val A = p.val (v.tr g A) := of_ap
 instance instMulActionCarrier : MulAction G (Pt v σ) where
   one_smul p := eq_iff.2 fun _ _ A a => by rw [smul_apply a, v.tr_one a]
   mul_smul g h p := eq_iff.2 fun _ _ A a => by rw [smul_apply a, smul_apply a, smul_apply (v.field_tr g a), v.tr_tr g h a]
-
-theorem moves_iff : v.Moves g p.val q.val ↔ g • p = q := by rw [eq_comm, eq_iff]; simp +contextual only [Curve.Var.Moves, smul_apply]
-
-theorem stabilises_iff {p : PPoint v.field F} (e : p.Extends σ) : Stabilises v g p ↔ g • of p e = of p e := by
-  simp +contextual only [eq_iff, Stabilises, smul_apply, of_apply, v.field_tr]
-
-theorem eventually_dist (a : v.field A) {ε : ℝ} (h : 0 < ε) : ∀ᶠ g : G in 𝓝 1, ∀ p : Pt v σ, dist ((g • p).val A) (p.val A) ≤ ε :=
-  (v.dist_val_smul a h).mono fun g l p => by
-    rw [smul_apply a]; exact (p.val.dist_le (v.field_tr g a) a).trans (by simpa only [v.val_pt a, v.tr_apply] using l v.pt)
-
-variable (σ) in
-def actual (r : v.Rational x) : Pt v σ := of (σ.toPPoint.comp (v.val x) fun _ _ _ => v.const_val r)
-  ⟨v.const_le, fun a => congrArg (σ ·) (v.val_const x a)⟩
-
-theorem actual_apply {r : v.Rational x} (a : v.field A) : (actual σ r).val A = σ (v.val x A) := of_apply a
-
-theorem smul_actual (r : v.Rational x) : g • actual σ r = actual σ (r.smul g) :=
-  eq_iff.2 fun _ _ A a => by rw [smul_apply a, actual_apply a, actual_apply (v.field_tr g a), v.val_tr g x a]
-
-theorem K_actual (r : v.Rational x) (m : T ∈ v.frames) (ψ : Profile G) : (actual σ r).K T ψ = σ (T.K (ψ.about x)) := by
-  rw [K, actual_apply (v.field_K m ψ), v.val_K _ m]
-
-theorem actual_inj {r : v.Rational x} {s : v.Rational y} : actual σ r = actual σ s ↔ x = y := by
-  refine ⟨fun h => ?_, by rintro rfl; rfl⟩
-  obtain ⟨T, m, w, -⟩ := v.exists_frame 1 Set.countable_empty
-  refine eq_of_kernels (T := T) (by simp [w]) fun ψ => dist_eq_zero.1 ?_
-  rw [← σ.dist_eq (r T m ψ) (s T m ψ), dist_eq_zero]
-  exact (K_actual r m ψ).symm.trans (h ▸ K_actual s m ψ)
-
-theorem isAt_iff {p : PPoint v.field F} (e : p.Extends σ) (r : v.Rational x) : IsAt v p x ↔ of p e = actual σ r := by
-  rw [eq_iff]; exact forall₄_congr fun _ _ A a => by rw [of_apply a, actual_apply a, e.eq (v.const_val r a)]
 
 end Pt
 end Maass.Descent.Separation

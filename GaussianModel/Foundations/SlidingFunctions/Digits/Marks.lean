@@ -42,9 +42,6 @@ theorem mono (h : Ample N j b) (l : j ≤ n) : Ample N n b := by
   obtain ⟨v, e⟩ := h.2
   exact ⟨h.1, (ℓ : ℤ_[ℓ]) ^ m • v, by simpa [fracPow_pow_mul]⟩
 
-theorem vecMul (h : Ample N n b) (g : GL (Fin s) ℤ_[ℓ]) : Ample N n (b ᵥ* g.1) :=
-  let ⟨v, e⟩ := h.2; ⟨h.1, g⁻¹.1 *ᵥ v, by rwa [← dotProduct_mulVec, mulVec_mulVec, g.mul_inv, one_mulVec]⟩
-
 theorem variesOn_add (h : Ample N j b) (l : j ≤ n) {k : State ℓ → α} {f} (d : DependsOn k (↑(block r s 0 j))ᶜ) (F : Finitary f)
     (d' : DependsOn f (↑(block r s 0 j))ᶜ) : VariesOn N k fun x => coefficient r n b x + f x := by
   obtain ⟨v, e⟩ := h.2

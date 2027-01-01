@@ -58,16 +58,6 @@ theorem agree_part_one {w} (h : w ∉ S) (g : G k n) : Agree (part S g) 1 w := b
   classical
   cases w <;> intro i j <;> simp [Grp.part_apply, h]
 
-theorem Grp.infPart_part [Decidable (none ∈ S)] : infPart (part S g) = if none ∈ S then infPart g else 1 := by
-  split_ifs with h
-  · exact agree_none_iff.1 (agree_part h g)
-  · exact (agree_none_iff.1 (agree_part_one h g)).trans (map_one _)
-
-theorem Grp.locPart_part [Decidable (some v ∈ S)] : locPart v (part S g) = if some v ∈ S then locPart v g else 1 := by
-  split_ifs with h
-  · exact agree_some_iff.1 (agree_part h g)
-  · exact (agree_some_iff.1 (agree_part_one h g)).trans (map_one _)
-
 variable (k n) in
 def SubgroupAtPlaces (S : Set (Option (Place k))) : Subgroup (G k n) where
   carrier := atPlaces n S
@@ -88,15 +78,6 @@ theorem mem_At_iff_part : g ∈ SubgroupAtPlaces k n S ↔ part S g = g := ⟨Gr
 @[simp] theorem part_univ (g : G k n) : part .univ g = g := mem_At_iff_part.1 fun _ h => (h trivial).elim
 @[simp] theorem part_empty (g : G k n) : part ∅ g = 1 := Grp.part_eq (fun _ h => h.elim) (one_mem _)
 
-theorem part_union (h : Disjoint S S') (g : G k n) : part (S ∪ S') g = part S g * part S' g := by
-  classical
-  have := Set.disjoint_left.1 h
-  refine Grp.ext ?_ fun v => ?_ <;> simp only [map_mul, Grp.infPart_part, Grp.locPart_part, Set.mem_union] <;>
-    split_ifs <;> first | tauto | simp
-
-theorem part_mul_part_compl (S) (g : G k n) : part S g * part Sᶜ g = g := by
-  rw [← part_union disjoint_compl_right, Set.union_compl_self, part_univ]
-
 theorem commute_of_At (h : Disjoint S S') (ha : a ∈ SubgroupAtPlaces k n S) (hb : b ∈ SubgroupAtPlaces k n S') : Commute a b := ext_agree fun w => by
   have key {a : G k n} (b : G k n) (h : Agree a 1 w) : Agree (a * b) (b * a) w :=
     (h.mul .rfl).trans (by simpa using (Agree.rfl (g := b)).mul h.symm)
@@ -114,9 +95,6 @@ theorem atInfinity_mem_At (a : GL (Fin n) ℂ) : atInfinity a ∈ SubgroupAtPlac
   rintro (_ | v) h
   · exact (h rfl).elim
   · simp [agree_some_iff]
-
-theorem part_none (g : G k n) : part {none} g = atInfinity (infPart g) :=
-  Grp.part_eq (by simp [agree_none_iff]) (atInfinity_mem_At _)
 
 theorem mem_At_finite_iff : g ∈ SubgroupAtPlaces k n {none}ᶜ ↔ infPart g = 1 := by
   change (∀ w ∉ _, _) ↔ _

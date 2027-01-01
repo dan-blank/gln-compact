@@ -47,9 +47,6 @@ theorem HasConsts.move (h : HasConsts 𝓡) (J) {a s} (m : s ∈ 𝓡.sec a) : m
   have := 𝓡.mul_mem (𝓡.mul_mem (h _ θ.1.2) m) (h _ θ⁻¹.1.2)
   rwa [k (), mul_assoc, ← Subring.coe_mul, Units.mul_inv, Subring.coe_one, mul_one, zero_add, add_zero, ← e] at this
 
-theorem IsLow.twist {N : SubquotientModule₂ ℚ R Λ} {Z Z' : Set ℚ} (e : ℚ) (l : ∀ g ∈ Z, g + e ∈ Z') : IsLow Y 𝓡 G Z N → IsLow Y 𝓡 G Z' (N.twist e) :=
-  fun ⟨_, _, k, h⟩ => ⟨_, _, Finset.forall_mem_image.2 fun g m => l g (k g m), h.twist e⟩
-
 theorem IsLow.mono {N : SubquotientModule₂ ℚ R Λ} {Z 𝓡₀} (l : 𝓡₀ ≤ 𝓡) : IsLow Y 𝓡 G Z N → IsLow Y 𝓡₀ G Z N := fun ⟨_, _, k, h⟩ => ⟨_, _, k, h.mono l⟩
 
 end

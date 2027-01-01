@@ -35,7 +35,6 @@ theorem boundedFamilyUltralimitExists₂ : BoundedFamilyUltralimitExists p := Li
 theorem limitSetNonemptyStable : LimitProperties p := LimitsOfForms.lim_main (p := p)
 theorem pencilGaussBound_of_chowFormExists (h : ChowFormExists p) : PencilGaussBound p := GaussHyperplaneBound.pencilGaussBound_of_chowFormHyperplanePoints (p := p) h (chowFormSupportEq₂ p) (chowFormHyperplanePoints₂ p)
 theorem genusZeroCuspWeightNorm₂ : GenusZeroCuspWeightNorm p := WeightsAtCusps.genusZeroCuspWeightNorm_holds (p := p)
-theorem tateAlgebraReduction : ReductionStatement p := TowerReduction₂.red_main p (w71_Ex p)
 theorem cusp_properties_hold : Cus_Cut p := CP.openSubgroup_cusps_statement p
 theorem placeValuesAndClasses : BasicStatement p := CP.bas_main p
 theorem quotientByCuspInertia₂ : QuotientByCuspInertia p := GM.cap_main (p := p) (w71_Ex p) (cusp_properties_hold p)

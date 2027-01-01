@@ -121,17 +121,6 @@ theorem acts_act : Acts 1 (act g) := ⟨(act_spec g).1, fun P =>
     simp [sup_eq_right.2 X.2.1, sup_eq_right.2 Y.2.1, Space.Sub.ext_iff]
   ⟨Φ, by simpa using h.1, h.tens⟩⟩
 
-theorem exists_tensTakes : ∃ Φ, IsTens 1 1 (act g) (act g') Φ ∧ ∀ X Y, g.TensTakes g' X Y ↔ Φ X = Y := by
-  obtain ⟨Φ, h, j⟩ := (presents_left g).exists_tens (presents_right g) (presents_left g') (presents_right g') (act_spec g).2 (act_spec g').2
-  refine ⟨Φ, h, fun X Y => Iff.trans ?_ (j X Y)⟩
-  have e : (g.graph.tens ⊤ ⊔ tens ⊤ g'.graph).1 = g.graph.1.tens (E'.sum F').top ⊔ (E.sum F).top.tens g'.graph.1 := by
-    have a := Ind.tens_mono g.graph.2.1 (le_refl (E'.sum F').top)
-    have b := Ind.tens_mono (le_refl (E.sum F).top) g'.graph.2.1
-    have k {α} [Lattice α] {a b c : α} (l : a ≤ b ⊔ c) : a ⊔ b ⊔ (a ⊔ c) = b ⊔ c := by order
-    simp only [val_sup, val_tens, val_top]; exact k (sup_le_sup a b)
-  rw [Space.Iso.TensTakes, Space.Sub.ext_iff, val_sup_induce _ (((presents_left g).tens (presents_left g')).push_le X),
-    val_sup_induce _ (((presents_right g).tens (presents_right g')).push_le Y), e]
-
 theorem exists_iso_map (j : SitedFieldEmbedding Ω Ω') (Γ : (((E.tens S).sum (F.tens S')).map j).Sub) (l : IsCompl Γ ((inl ⊤).map j))
     (r : IsCompl Γ ((inr ⊤).map j)) : ∃ h : Space.Iso ((E.map j).tens (S.map j)) ((F.map j).tens (S'.map j)), ∀ (X : E.Sub) (Y : F.Sub),
       h.Takes ((X.map j).tens ⊤) ((Y.map j).tens ⊤) ↔ Γ ⊔ (X.tens ⊤).inl.map j = Γ ⊔ (Y.tens ⊤).inr.map j := by

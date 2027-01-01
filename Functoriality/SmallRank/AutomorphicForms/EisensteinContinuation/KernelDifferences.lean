@@ -44,36 +44,6 @@ theorem dv_conj_le (c g : GA F S0 n) : dv (c⁻¹ * g * c) ≤ 2 * n * (2 * n * 
 theorem st_mat (g x : GA F S0 n) : st (lm (mat g - mat (1 : GA F S0 n))) (mat x) = mat (g * x) := by
   show mat x + mm _ _ = _
   rw [matrixMul_sub_left, ← mat_mul, ← mat_mul, one_mul]; abel
-theorem ev_lev {h : AdelicMetaplecticGroup C M → ℂ} (hh : GenFn C M h) :
-    ∀ᶠ y in 𝓝 (1 : AdelicMetaplecticGroup C M), ∀ x, h (x * y) = h (x * ((y.1.1, 1), 1)) := by
-  obtain ⟨-, a2, J0, J, a3, a4, a5, a6⟩ := hh
-  have h0 : ∀ᶠ k : ∀ v, (C.fin v).G in 𝓝 1, ∀ v, ∃ j ∈ J0 v, k v = (C.fin v).s j :=
-    eventually_all.2 fun v => by
-      obtain ⟨m, -, hm⟩ := exists_Kvc (C.fin v) (p := (· ∈ J0 v)) ((a3 v).mem_nhds (one_mem _))
-      refine ((continuous_apply v).tendsto' 1 1 rfl).eventually
-        (p := fun y => ∃ j ∈ J0 v, y = (C.fin v).s j) ?_
-      filter_upwards [(basisL (C.fin v)).mem_of_mem (i := m) trivial] with y hy
-      obtain ⟨j, a, b⟩ := (mem_liftedCongruenceSubgroup_iff _).1 hy
-      exact ⟨j, hm j a, b⟩
-  have h1 : ∀ᶠ k : Ghf M in 𝓝 1, ∀ v, ∃ j ∈ J v, k.1.2 v = (M v).s j := by
-    obtain ⟨m, hm⟩ := choose_m (p := fun v k => ∀ j : (M v).K', j.1 ∈ Kvc n v.1 k → j ∈ J v)
-      (fun v => (exists_Kvc (M v) (p := (· ∈ J v)) ((a4 v).mem_nhds (one_mem _))).imp fun _ h => h.2)
-      (a5.mono fun v h j _ => by simp [h])
-    filter_upwards [basisF.mem_of_mem (i := m) trivial] with y hy v
-    obtain ⟨j, a, b⟩ := (mem_liftedCongruenceSubgroup_iff _).1 (hy v)
-    exact ⟨j, hm v j a, b⟩
-  filter_upwards [((continuous_snd.comp continuous_fst).tendsto' (1 : AdelicMetaplecticGroup C M) 1 rfl).eventually h0,
-    (continuous_snd.tendsto' (1 : AdelicMetaplecticGroup C M) 1 rfl).eventually h1] with y b c x
-  rw [← congrFun (a6 ((1, y.1.2), y.2) rfl b c) (x * ((y.1.1, 1), 1)), rt]
-  congr 1
-  ext : 2 <;> simp
-theorem chart {h : AdelicMetaplecticGroup C M → ℂ} (hh : IsTest f h) (x : AdelicMetaplecticGroup C M) : ∃ a : Mx F n → ℂ, ContDiff ℝ (⊤ : ℕ∞) a ∧
-    ∀ᶠ y in 𝓝 (1 : AdelicMetaplecticGroup C M), h (x * y) = a (mat (prH C M y)) := by
-  obtain ⟨a, h1, h2⟩ := hh.2.2.1 x
-  refine ⟨a, h1, ?_⟩
-  filter_upwards [ev_lev hh.1, ((continuous_fst.comp continuous_fst).tendsto' (1 : AdelicMetaplecticGroup C M) 1 rfl).eventually h2]
-    with y b c
-  rw [b x]; exact c
 theorem near {θ : AdelicMetaplecticGroup C M → ℂ} (hθ : GenFn C M θ) (θ1 : θ 1 = 1) {W : Set (AdelicMetaplecticGroup C M)} (hW : W ∈ 𝓝 1) :
     ∀ᶠ g in 𝓝 (1 : GA F S0 n), ∀ y, prH C M y = g → θ y = 1 → ∃ y' ∈ W, ∃ z, IsKernelSign C M z 1 ∧ y = z * y' := by
   have h1 : ∀ᶠ y in 𝓝 (1 : AdelicMetaplecticGroup C M), 0 < (θ y).re :=

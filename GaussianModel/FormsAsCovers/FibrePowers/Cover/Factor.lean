@@ -66,10 +66,6 @@ theorem two_of_imitates {n : ℕ} [HasField n] (le : legField L n ≤ F.field) {
 namespace Two
 variable (𝓣 : F.Two)
 
-theorem follows : Follows F.scaling F.height 𝓣.x (Real.log 2) := ⟨two L, isRay_two L, fun t p => by
-  have := (𝓣.tendsto t.log).mono_left Nat.hyperfilter_le_atTop
-  rwa [Real.exp_log p] at this⟩
-
 theorem tendsto_leg₁ (t) : Tendsto (fun i => disc (InvertibleMatrixClass.emb (F.sight.comp (F.leg₁.comp (F.flow t))) (𝓣.x i)) (InvertibleMatrixClass.emb (stay L).toFieldEmbedding (two L t.exp))) late (𝓝 0) := by
   rw [show F.sight.comp (F.leg₁.comp (F.flow t)) = (stay L).toFieldEmbedding.comp (F.incl.comp (F.flow t)) from SitedFieldEmbedding.ext fun _ _ _ => F.sight_leg₁ _]
   simpa only [InvertibleMatrixClass.emb_comp, disc_stay] using (𝓣.tendsto t).mono_left Nat.hyperfilter_le_atTop
@@ -101,20 +97,11 @@ abbrev sqUnits : (Fin 2 → ℚ) → ℕ → InvertibleMatrixClass F.Sq := units
 
 theorem isUnits_sq : IsUnits F.sqScaling F.sqSizes late 𝓣.sqUnits := (Cover.isUnits 𝓣.follows_all).1
 
-theorem follows_one : ∀ h ∈ ({F.height} : Count.Sizes _), Unit → ∃ D, Follows F.scaling h 𝓣.x D := by
-  simp only [mem_singleton, forall_eq]; exact fun _ => ⟨_, 𝓣.follows⟩
-
 end Two
 
 namespace Moderate
 variable (𝓜 : F.Moderate) (𝓣 : F.Two)
 include 𝓜
-
-theorem rough : Rough F.scaling {F.height} late 1 (cubeSys F.consts fun j => units F.scaling (fun _ : Unit => 𝓣.x) (Pi.single j 1)) :=
-  ⟨𝓜.rich, by simpa only [mem_singleton, forall_eq] using F.scales, ⟨_, 𝓜.upLow⟩, bounded_cube (Cover.isUnits 𝓣.follows_one).1 _,
-    .of_forall fun i => (size_cubeSys 𝓜.rich _ i).trans_eq (by simp),
-    ((follows_units (fun _ : Unit => 𝓣.follows) ()).gains 𝓜.rich (by positivity)).imp fun N h => (eventually_gt_atTop 0).mono fun a p => by
-      simpa only [cubeSys, Fintype.prod_unique] using h a p⟩
 
 theorem sq_rough : Rough F.sqScaling F.sqSizes late 2 (cubeSys F.sqConsts fun j => 𝓣.sqUnits (Pi.single j 1)) := by
   have r := 𝓜.square.rich
@@ -125,22 +112,6 @@ theorem sq_rough : Rough F.sqScaling F.sqSizes late 2 (cubeSys F.sqConsts fun j 
   have := both F.sqSizes {F.height₁} {F.height₂} _ _ _ r (by simp [sqSizes]) (by simp [sqSizes]) (x.mono subset_rfl (by omega)) (y.mono subset_rfl (by omega))
     (small.trans (mod_cast Nat.le_add_left ..))
   simpa only [cubeSys, Fin.prod_univ_two, Scaling.box, map_mul, prod_mul_distrib] using this
-
-abbrev factor : Factor where
-  F := F.lin
-  k := F.consts
-  φ := F.scaling
-  H := {F.height}
-  d := 1
-  𝒯 := 𝓜.IsTame
-  upLow := 𝓜.upLow
-  grows := ⟨_, fun _ x _ => x.grows⟩
-  stable := (exists_stable_vol (Cover.isUnits 𝓣.follows_one).1 _ (𝓜.rough 𝓣)).choose
-  E := Unit → ℚ
-  u := units F.scaling fun _ => 𝓣.x
-  isUnits := (Cover.isUnits 𝓣.follows_one).1
-  cauchy := (Cover.isUnits 𝓣.follows_one).2
-  big := ⟨_, by unfold cube; fun_prop, one_pos.trans_eq (exists_stable_vol (Cover.isUnits 𝓣.follows_one).1 _ (𝓜.rough 𝓣)).choose_spec.symm⟩
 
 def sqStable : Count.Stable F.sqScaling F.sqSizes late 2 := (exists_stable_vol 𝓣.isUnits_sq _ (𝓜.sq_rough 𝓣)).choose
 

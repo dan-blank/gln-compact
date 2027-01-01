@@ -55,24 +55,7 @@ theorem eq_of_val_eq (hi : Function.Injective ι) (hx : x.IsOver) (hy : y.IsOver
   sub_eq_zero.1 <| E.eq_zero_of_lc fun n => hι.eq_zero hi δ fun ξ k => E.ev_lc_eq_zero hι (hx.sub hy)
     (((h ξ k).and_eventually (E.along_le _ (E.val_sub hι hx hy))).mono fun _ e => Eq.trans e.2 (sub_eq_zero.2 e.1)) n
 
-theorem exists_lower (hi : Function.Injective ι) (hx : x.IsOver) (h0 : x ≠ 0) : ∃ a : Chars G C → A, Hol a ∧
-    SeesOnly {g | E.ℓ g = 1} a ∧ (∃ δ, a δ ≠ 0) ∧ ∃ M : ℝ, ∀ δ, ∀ᶠ χ in E.along δ, ‖a δ‖ ≤ M * ‖E.val ι x χ‖ := by
-  obtain ⟨n, hn⟩ := not_forall.1 (mt E.eq_zero_of_lc h0)
-  exact ⟨ev ι (E.lc x n), hι.hol_ev _, seesOnly_iff.2 fun _ _ h => E.ev_lc_congr hι h n,
-    not_forall.1 fun h => hn (hι.eq_zero (C := C) hi 1 fun _ _ => h _),
-    (E.exists_norm_lc_le C hι hx).imp fun _ h δ => (h δ).mono fun _ h => h n⟩
 end
-
-theorem exists_measure_of_hol {ι : Λ →+* C} (hι : IsPoint ι) (hi : Function.Injective ι) (hx : x.IsOver)
-    {f : Chars G C → C} (hf : Hol f) (h : ∀ᶠ χ in E.near C, E.val ι x χ = f χ) : ∃ a : Iwasawa Λ G, x = algebraMap _ _ a := by
-  have key n (hn : n < 0) (δ : Chars G C) : ev ι (E.lc x n) δ = 0 := by
-    refine (lcoeff_eq (E := E.top) rfl (a := fun n => ev ι (E.lc x n) δ) ?_ n).symm.trans
-      (((hf.holNear E.top).extends_iff rfl).1 ⟨f, hf, .of_forall fun _ => rfl⟩ n hn δ)
-    rw [top_along]
-    filter_upwards [E.hasSum_lc hι hx δ, E.along_le δ h] with χ a (b : _ = _)
-    simpa only [smul_eq_mul, mul_comm, b] using a
-  exact ((E.top.coord Λ rfl).exists_eq_algebraMap fun n hn => E.lc_eq_zero (hι.eq_zero (C := C) hi 1 fun _ _ => key n hn _)).imp
-    fun a ha => map_id_injective Λ E.isHom_top (by simp [ha])
 
 variable (p A) in
 structure Pointed where
@@ -169,17 +152,5 @@ theorem eventually_eq_zero {f : Chars G C → A} (hf : f ∈ E.valAlg C ι) (δ 
   obtain rfl := E.eq_zero Q.pt z hi hx δ fun ξ k =>
     ((h ξ k).and_eventually ((E.tendsto_θ_mul z (δ * ξ)).eventually H)).mono fun n e => by rw [e.2, e.1, mul_zero]
   filter_upwards [H, E.val_zero Q.pt] with χ a b using ((Pointed.isUnit_p p C A).pow _).mul_right_eq_zero.1 (a.symm.trans b)
-
-theorem zero_or_ne_zero {f : Chars G C → A} (hf : f ∈ E.valAlg C ι) (δ : Chars G C) :
-    (∀ᶠ χ in E.near C, (∀ g, E.ℓ g = 1 → χ g = δ g) → f χ = 0) ∨
-      ∀ᶠ χ in E.near C, (∀ g, E.ℓ g = 1 → χ g = δ g) → f χ ≠ 0 := by
-  obtain ⟨P, -, k, x, hx, H⟩ := Pointed.exists_rep (P := ⟨Λ, ι, hι⟩) hf _ le_rfl
-  have H := H.filter_mono (E.along_le δ)
-  suffices (∃ᶠ χ in E.along δ, f χ = 0) → ∀ᶠ χ in E.along δ, f χ = 0 from
-    (or_iff_not_imp_right.2 this).imp eventually_inf_principal.1 eventually_inf_principal.1
-  intro h
-  have := E.ev_lc_eq_zero P.pt hx ((h.and_eventually H).mono fun _ e => by rw [e.2, e.1, mul_zero])
-  filter_upwards [H, E.hasSum_lc P.pt hx δ] with χ a b
-  exact ((Pointed.isUnit_p p C A).pow _).mul_right_eq_zero.1 (a.symm.trans (by simpa [this] using b.tsum_eq.symm))
 
 end ArtinSoluble.L.Edge

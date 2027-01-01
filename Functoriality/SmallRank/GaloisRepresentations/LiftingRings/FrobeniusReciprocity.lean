@@ -44,19 +44,6 @@ namespace Dyadic
 variable {F Ω W : Type u} [Field F] [Field Ω] [Algebra F Ω] [Group W] {m : ℕ}
   (D : Dyadic F Ω W m)
 
-theorem val_lt (σ : Ω ≃ₐ[F] Ω) {a : Ω} (ha : D.𝒪.valuation a < 1) :
-    D.𝒪.valuation (σ a) < 1 := by
-  by_contra h
-  rcases eq_or_ne a 0 with rfl | h0
-  · simp at h
-  have h1 : (σ a)⁻¹ ∈ D.𝒪 := by
-    rw [← ValuationSubring.valuation_le_one_iff, map_inv₀]
-    exact inv_le_one_of_one_le₀ (not_lt.1 h)
-  have h2 := D.stable σ.symm _ h1
-  rw [map_inv₀, AlgEquiv.symm_apply_apply, ← ValuationSubring.valuation_le_one_iff, map_inv₀,
-    inv_le_one₀ (zero_lt_iff.2 (by simpa using h0))] at h2
-  exact absurd ha (not_lt.2 h2)
-
 theorem pm {σ : Ω ≃ₐ[F] Ω} (h : σ ∈ D.K.fixingSubgroup) : σ D.α = D.α ∨ σ D.α = -D.α := by
   rw [← sq_eq_sq_iff_eq_or_eq_neg, ← map_pow, D.sq, map_add, map_one, map_mul, AlgEquiv.commutes,
     (IntermediateField.mem_fixingSubgroup_iff _ _).1 h _ D.xK]

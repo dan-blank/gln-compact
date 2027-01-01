@@ -224,17 +224,3 @@ theorem epsUnr : QuadraticBaseChangeDatum.EpsUnr := HeckeEulerConvergence.epsUnr
 theorem rankinSelbergEulerProduct_of_analytic (hS : RankinSelbergTheory.Sha) (hP : RankinSelbergTheory.Part) (hE : RankinSelbergTheory.Ent) (hN : RankinSelbergTheory.LocalFactorsHaveNoPoles₂) : QuadraticBaseChangeDatum.RankinSelbergEulerProduct := HeckeEulerConvergence.rankinSelbergEulerProduct_holds hS hP hE hN
 theorem datumEulerProductConverges_proof : QuadraticBaseChangeDatum.DatumEulerProductConverges := HeckeEulerConvergence.datumEulerProductConverges_holds
 end BaseChangeAndInduction
-namespace BaseChangeAndInduction
-open AutomorphicRepresentationsGL hiding WBC
-theorem bc2 (hC : CPS2) (hPS : PSC) (hT : TateG) (hAI : AI2) (hM : Mul22) (hL : GammaComparisonOverExtensions) (hP1 : P1) (hW : WeakLiftFormalProperties)
-    (hG : Glob) (hE : LocalExponentBounds) (hS : UnitaryIsobaricStrongMultiplicityOne) (hU : WeakLiftUnitarity) (hP : AutomorphicTensorProduct.Places) (hFE : RankinSelbergTheory.GlobalFunctionalEquation₂) (hEnt : RankinSelbergTheory.Ent) (hPart : RankinSelbergTheory.Part)
-    (hSha : RankinSelbergTheory.Sha) (hNZ : RankinSelbergTheory.LocalFactorsHaveNoPoles₂) : BC2 :=
-  haveI : Fact AutomorphicRepresentationsGL.CharCusp := ⟨AutomorphicRepresentationsGL.charCusp⟩
-  QuadraticBaseChangeDatum.quadraticBaseChange_of_liftFromSplitPlace hG hS QuadraticBaseChangeDatum.splitInf (QuadraticBaseChangeDatum.core_of hC hPS hG hE hU (fun _ _ _ _ _ _ _ _ _ a b => isSplitCompletionIso_unique b a) splFd
-    ThetaCharacterExistence.thetaEx ThetaCharacterExistence.archCen ThetaCharacterExistence.archCentralComponents_holds (ThetaCharacterExistence.datOK_of_glob_of_expF hG hE)
-    (QuadraticBaseChangeDatum.baseChangeDatumNice_of_local_factors hAI hP1 hW hG hE hP hFE (g1I hL hG) (rankinSelbergEulerProduct_of_analytic hSha hPart hEnt hNZ) datumEulerProductConverges_proof epsUnr (datum_archimedean_niceness hM hT hFE)
-      (QuadraticBaseChangeDatum.nonsplit_local_factors hG hE) (qOut hG) (inducedPairNoPole_holds hG hP) gamCont))
-theorem maassBC (hB : BC2) (hA : Arch2) (hN : WeakLiftNonSplitProperties) (hP1 : P1) (hG : Glob) (hE : LocalExponentBounds) (hW : WeakLiftFormalProperties) (hP : AutomorphicTensorProduct.Places)
-    (hF : AutomorphicTensorProduct.SplitF) : MaassBC :=
-  QuadraticBaseChangeDatum.maassBC_of hB hA hN hP1 hG hE hW hP hF splitImaginaryQuadraticTowerExists_holds (heckeT hG)
-end BaseChangeAndInduction

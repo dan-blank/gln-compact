@@ -236,11 +236,6 @@ def HasLevelTwoFundamentalTrace (H : Subgroup G) (P : Ideal Zb) (r : Rep 2 (ZMod
 def IsFlatOnInertia (P : Ideal Zb) (r : Rep 2 (ZMod l)) : Prop := IsPeuRamifieeOnInertia₂ P r ∨ HasLevelTwoFundamentalTrace (Ine P) P r
 def Fl (K : Fld) (P : Ideal Zb) (r : Rep 2 (ZMod l)) : Prop :=
   Peu K P r ∨ (loc K P ≤ Gal (cyc (l ^ 2 - 1)) ∧ HasLevelTwoFundamentalTrace (loc K P) P r)
-def IsPotentiallyFlat (F : Fld) (r : Rep 2 (ZMod l)) : Prop := ∃ N : Fld, FiniteDimensional ℚ N ∧ UnramIn l N ∧
-  ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∀ K : Fld, F ≤ K → FiniteDimensional ℚ K → Ine P ≤ Gal K →
-    loc K P ≤ Gal N → Fl K P r
-def ShapeF : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (r : Rep 2 (ZMod l)), 5 ≤ l → FiniteDimensional ℚ F → UnramIn l F →
-  IsOpenKernelHom (Gal F) r → (∀ g ∈ Gal F, (r g).val.det = eb l g) → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → IsFlatOnInertia P r) → IsPotentiallyFlat F r
 def LocalCrystallineLiftSplit : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (P : Ideal Zb) (i : ZMod l →+* kl l) (r : Rep 2 (ZMod l)),
   C < l → FiniteDimensional ℚ F → P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal F → IsOpenKernelHom (loc F P) r →
   (∀ g ∈ loc F P, (r g).val.det = eb l g) → IsFlatOnInertia P r →

@@ -9,7 +9,6 @@ variable {k A B C I J α : Type} [CommRing k] [CommRing A] [CommRing B] [CommRin
 def Tidy (u : I → ℕ) (f : ∀ i, (V i → A) → W i → B) : Prop :=
   ∀ ⦃J : Type⦄ (e : J → I) ⦃v : ∀ j, V (e j) → A⦄, Digits₁ (u <| e ·) v → Digits₁ (u <| e ·) fun j => f (e j) (v j)
 
-theorem _root_.Arakelov.Digits₁.add {v w : ∀ i, V i → A} (a : Digits₁ u v) (b : Digits₁ u w) : Digits₁ u fun i => v i + w i := .of fun _ _ => (a.seq ..).add (b.seq ..)
 theorem _root_.Arakelov.Digits₁.sub {v w : ∀ i, V i → A} (a : Digits₁ u v) (b : Digits₁ u w) : Digits₁ u fun i => v i - w i := .of fun _ _ => (a.seq ..).sub (b.seq ..)
 theorem _root_.Arakelov.Digits₁.smul {v : ∀ i, V i → A} {c : I → A} (a : Digits₁ u v) (b : Digits u c) : Digits₁ u fun i => c i • v i := .of fun e _ => (b.comp e).mul (a.seq ..)
 theorem _root_.Arakelov.Digits₁.zero : Digits₁ u fun i => (0 : V i → A) := .of fun _ _ => .const 0
@@ -26,7 +25,6 @@ variable {f f' : ∀ i, (V i → A) → W i → B} {g : ∀ i, (W i → B) → U
 theorem id : Tidy u fun i (v : V i → A) => v := fun _ _ _ h => h
 theorem zero : Tidy u fun i (_ : V i → A) => (0 : W i → B) := fun _ _ _ _ => .zero
 theorem comp (k : Tidy u g) (h : Tidy u f) : Tidy u fun i v => g i (f i v) := fun _ e _ a => k e (h e a)
-theorem add (h : Tidy u f) (k : Tidy u f') : Tidy u fun i v => f i v + f' i v := fun _ e _ a => (h e a).add (k e a)
 theorem sub (h : Tidy u f) (k : Tidy u f') : Tidy u fun i v => f i v - f' i v := fun _ e _ a => (h e a).sub (k e a)
 theorem smul (h : Tidy u f) {c : I → B} (k : Digits u c) : Tidy u fun i v => c i • f i v := fun _ e _ a => (h e a).smul (k.comp e)
 theorem index (p : ∀ i, W i → V i) : Tidy u fun i (v : V i → A) w => v (p i w) := fun _ _ _ h => .of fun _ _ => h.seq ..
@@ -80,16 +78,6 @@ theorem retract (h : Framed u L) (f : ∀ i, (W i → B) →ₗ[k] V i → A) (g
     (m : ∀ i, ∀ y ∈ L i, f i y ∈ K i) (e : ∀ i, ∀ x ∈ K i, g i x ∈ L i ∧ f i (g i x) = x) : Framed u K :=
   have ⟨P, _, φ, s, hv, hφ, mem, sum⟩ := h
   ⟨P, _, fun i => φ i ∘ₗ g i, s, hf.rows hv, hφ.comp hg, fun i w => m i _ (mem i w), fun i x z => by simpa [e i x z] using! congr(f i $(sum i _ (e i x z).1))⟩
-
-theorem inf (h : Framed u K) (k' : Framed u N) {f : ∀ i, (V i → A) →ₗ[k] W i → B} {s : ∀ i, (W i → B) →ₗ[k] V i → A} (hf : Tidy u (f ·)) (hs : Tidy u (s ·))
-    (e : ∀ i, ∀ x ∈ K i, ∀ y, y - f i x ∈ N i → s i y ∈ K i ∧ f i (s i y) - y ∈ N i) : Framed u fun i => K i ⊓ (N i).comap (f i) := by
-  obtain ⟨P, t, mem, fix⟩ := k'.proj
-  refine h.retract (fun i => .id - s i ∘ₗ (.id - P i) ∘ₗ f i) (fun _ => .id) (Tidy.id.sub (hs.comp ((Tidy.id.sub t).comp hf))) .id (fun i x m => ?_)
-    fun i x m => ⟨m.1, by simp [fix i _ m.2]⟩
-  have p := e i x m (f i x - P i (f i x)) (by simp [mem])
-  refine ⟨sub_mem m p.1, Submodule.mem_comap.2 ?_⟩
-  convert sub_mem (mem i (f i x)) p.2 using 1
-  simp; abel
 
 theorem pi [Fintype α] {K : α → ∀ i, Submodule k (V i → A)} (h : ∀ a, Framed u (K a)) {L : ∀ i, Submodule k (α × V i → A)}
     (e : ∀ i x, x ∈ L i ↔ ∀ a, (x ⟨a, ·⟩) ∈ K a i) : Framed u L := by

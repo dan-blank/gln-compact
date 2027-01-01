@@ -38,9 +38,6 @@ namespace UniformlyNearlyConstantOnCells
 
 theorem mono (h : UniformlyNearlyConstantOnCells v 𝓑) (l : 𝓐 ⊆ 𝓑) : UniformlyNearlyConstantOnCells v 𝓐 := fun η p => (h η p).mono fun _ h B m => h B (l m)
 
-theorem union (h : UniformlyNearlyConstantOnCells v 𝓐) (k : UniformlyNearlyConstantOnCells v 𝓑) : UniformlyNearlyConstantOnCells v (𝓐 ∪ 𝓑) := fun η p => by
-  filter_upwards [h η p, k η p] with α h k B m using m.elim (h B) (k B)
-
 theorem copies (h : UniformlyNearlyConstantOnCells v 𝓑) : UniformlyNearlyConstantOnCells v {X | ∃ B ∈ 𝓑, v.Subbundle₃ B ∧ ∃ g, perm g B = X} := fun η p => by
   filter_upwards [h η p, thin_mass_pos] with α h q
   rintro _ ⟨B, m, b, g, rfl⟩

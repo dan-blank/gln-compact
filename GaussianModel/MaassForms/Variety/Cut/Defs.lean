@@ -43,10 +43,6 @@ structure IsCut (σ : ℝ) (C X : ∀ n, Sys (Ω n)) : Prop where
 
 def HasCut (σ : ℝ) (X : ∀ n, Sys (Ω n)) : Prop := ∃ σ' C, σ ≤ σ' ∧ 𝓕.IsCut V j σ' C X
 
-def cutConst (d : ℕ) : ℝ := 200 * d ^ 2 * Real.exp d
-
-theorem cutConst_nonneg (d) : 0 ≤ cutConst d := by unfold cutConst; positivity
-
 end Varieties
 end
 end Maass

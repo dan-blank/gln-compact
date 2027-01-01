@@ -245,8 +245,6 @@ private theorem op {f : c.Div → c.Div → c.Div} (φ : ℝ → ℝ → ℝ) (e
 
 theorem add : D.EqOff D' S → E.EqOff E' S → (D + E).EqOff (D' + E') S := op (· + ·) coe_add
 theorem sup : D.EqOff D' S → E.EqOff E' S → (D ⊔ E).EqOff (D' ⊔ E') S := op max coe_sup
-theorem inf : D.EqOff D' S → E.EqOff E' S → (D ⊓ E).EqOff (D' ⊓ E') S := op min coe_inf
-
 end EqOff
 end Div
 

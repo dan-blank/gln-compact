@@ -196,9 +196,6 @@ theorem markov (pos : ∀ x ∈ s, 0 ≤ f x) (ha : 0 < a) (h : s.mean f ≤ ε 
 
 variable {s}
 
-theorem Most.nonneg (h : s.Most ε P) : 0 ≤ ε :=
-  let ⟨t, le, _⟩ := h; (I.is_zero.le (s.tame_share t).is (.of_forall fun _ => by positivity)).trans le
-
 theorem Most.mono (h : s.Most ε P) (imp : ∀ x ∈ s, P x → Q x) : s.Most ε Q :=
   let ⟨t, le, k⟩ := h; ⟨t, le, fun j n => imp _ ⟨j, rfl⟩ (k j n)⟩
 

@@ -108,11 +108,4 @@ theorem mem_contCocycles {J : Set G} {h : G → X} : h ∈ contCocycles A π J �
 
 theorem mem_symbols {J : Set G} {Z : Set Ω} {b : Ω × Ω → X} : b ∈ symbols A π J Z ↔ IsSymbol A π J Z b := Iff.rfl
 
-omit [TopologicalSpace G] in
-theorem mem_trivialOn {Z : Set Ω} {h : G → X} :
-    h ∈ trivialOn π Z ↔ ∀ z ∈ Z, ∃ x, ∀ g : G, g • z = z → h g = π g x - x := Iff.rfl
-
-omit [TopologicalSpace G] in
-theorem mem_localInv {z : Ω} {x : X} : x ∈ localInv π z ↔ ∀ g : G, g • z = z → π g x = x := Iff.rfl
-
 end ArtinSoluble

@@ -5,16 +5,6 @@ noncomputable section
 namespace ThetaMeasures.Desc
 open DworkFamily.St ArtinGalois.Aut ArtinGalois.Data NumberField
 
-def Match : Prop :=
-  ∀ {p : ℕ} [Fact p.Prime] {n : ℕ} (ι : Ql p ≃+* ℂ) (K : Fld) [NumberField K] (S : RamanujanSelberg.RealIsobaricSum K) (ρ : Rep p n)
-    (a : LocalCorrespondence.ArtinMapFamily) (ε : LocalCorrespondence.EpsilonFactorFunction) (r : LocalCorrespondence.Rec) (Q : Ideal Zb) (u : RamanujanSelberg.Pl K),
-    LocalCorrespondence.IsLocalLanglandsData a ε r → IsOne S → IsRep K ρ → Q.IsMaximal → u.asIdeal = Q.under (𝓞 K) → (p : Zb) ∉ Q →
-    RegularReciprocity.St.UnrAt K Q ρ → FullAt ι r S ρ u → ∃ b, IsobaricHasSatakeParameter S u b ∧ FrobAt ι K ρ u b
-
-def BCStep : Prop :=
-  ∀ (F K : Fld) [NumberField F] [NumberField K] (h : F ≤ K), IsTotallyComplexField F → (∃ e, e.Prime ∧ CycExt e F K) →
-    ∀ Sd : RamanujanSelberg.RealIsobaricSum F, (∀ j, Sph (Sd.f j).φ) → ∃ S : RamanujanSelberg.RealIsobaricSum K, IsBaseChangeOfSum h Sd S
-
 def Tower : Prop :=
   ∀ (F : Fld) [NumberField F] (m : ℕ) (t : ℕ → Fld) [NumberField (t m)] (h : F ≤ t m), IsTotallyComplexField F →
     Cyc F m t → ∀ Sd : RamanujanSelberg.RealIsobaricSum F, (∀ j, Sph (Sd.f j).φ) → ∃ S : RamanujanSelberg.RealIsobaricSum (t m), IsBaseChangeOfSum h Sd S

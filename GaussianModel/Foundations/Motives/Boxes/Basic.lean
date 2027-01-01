@@ -42,13 +42,6 @@ variable [Averages L]
 @[simp] theorem mean_thin : (B.thin F ι t j ξ A).mean = 0 := by
   simp [thin, mean_average (B.avg_thin F ι t j ξ A), mean_smul _ (A.strength_mem _).1]
 
-theorem norm_thin_le : ‖B.thin F ι t j ξ A‖ ≤ 1 :=
-  have h := B.avg_thin F ι t j ξ A
-  h.norm_le.trans <| (h.integral_le (by simp) (.of_forall fun _ => A.norm_le B j ..)).trans (by simpa using degree_windowLoads_le ι ξ)
-
-theorem from_thin : R.From (B.digits j) (B.thin F ι t j ξ A) :=
-  R.from_average (B.avg_thin F ι t j ξ A) fun _ => In.smul (B.from_mark j _ _) (R.isLat_isMadeWithAuxDigits _) _
-
 theorem avg_gal_thin : Avg D (windowLoads ι ξ) (exp (ξ - t)) fun ω => A.strength ω • B.mark j (F ω * g⁻¹) (A.shift ω) := by
   simpa only [aut_smul, gal_mark] using (B.avg_thin F ι t j ξ A).map (B.gal j g • ·)
 
@@ -58,12 +51,6 @@ theorem gal_thin : B.gal j g • B.thin F ι t j ξ A =
 
 theorem from_gal_thin : R.From (B.digits j) (B.gal j g • B.thin F ι t j ξ A) :=
   B.gal_thin F ι t j ξ A g ▸ R.from_average (B.avg_gal_thin F ι t j ξ A g) fun _ => In.smul (B.from_mark j _ _) (R.isLat_isMadeWithAuxDigits _) _
-
-variable {j n} in
-theorem pair_thin_low (h : j ≠ 0) (l : j ≤ n) : 0 ≤ pair (B.gal n g • B.thin F ι t n ξ A) (B.low j n) := by
-  rw [gal_thin]
-  simpa using (B.avg_gal_thin F ι t n ξ A g).le_pair (C := 0) (B.neutral_low j n) (.of_forall fun ω => by
-    rw [pair_smul_left _ _ (A.strength_mem ω).1]; exact mul_nonneg (A.strength_mem ω).1 (B.pair_mark_low _ _ h l))
 
 end Box
 end GaussianFoundations.Motives

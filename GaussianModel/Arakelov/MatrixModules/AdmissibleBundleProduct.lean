@@ -26,10 +26,6 @@ namespace UniformIndexEmbedding
 abbrev place (P : UniformIndexEmbedding Λ V) (τ : Scale) : Place Λ (V <| τ.unit ·) :=
   ⟨P.κ, fun _ v => (P.emb _ v).1, fun i v => (P.emb (τ.unit i) v).2, .of_forall fun _ _ _ a b => (P.emb _).injective (Prod.ext a b)⟩
 
-abbrev prod (P : UniformIndexEmbedding Λ V) (Q : UniformIndexEmbedding Λ' W) : UniformIndexEmbedding (Λ ⊕ Λ') fun n => V n × W n :=
-  ⟨P.κ × Q.κ, fun n => ⟨fun v => (((P.emb n v.1).1, (Q.emb n v.2).1), Sum.elim (P.emb n v.1).2 (Q.emb n v.2).2), fun _ _ e =>
-    Prod.ext ((P.emb n).injective (Prod.ext congr($e.1.1) congr($e.2 ∘ .inl))) ((Q.emb n).injective (Prod.ext congr($e.1.2) congr($e.2 ∘ .inr)))⟩⟩
-
 @[irreducible] def of [∀ n, Fintype (V n)] (h : ∃ C, ∀ n : ℕ+, card (V n) ≤ C * n ^ r) : UniformIndexEmbedding (Fin r) V :=
   ⟨Fin h.choose, fun n => (Embedding.nonempty_of_card_le (by simpa using h.choose_spec n)).some⟩
 
@@ -54,8 +50,6 @@ variable (x : Tuple X r) (y : Tuple X s)
 
 abbrev of (x : X.System (Fin (r + 1))) : Tuple X r := ⟨x.deg, x.val, x.mem⟩
 abbrev pull (p : Variety.Map Y X) : Tuple Y r := ⟨p.deg x.deg, (p.ring <| x.val ·), fun j => p.map_mem (x.mem j)⟩
-abbrev prod : Tuple X ((r + 1) * s + r) := ⟨x.deg + y.deg, fun j => x.val (Axes.pairs j).1 * y.val (Axes.pairs j).2, fun _ => X.mul_mem (x.mem _) (y.mem _) rfl⟩
-
 end Tuple
 
 variable (X) in
@@ -101,8 +95,6 @@ variable {T} {φ : S.Hom T} {ψ : T.Hom U}
 
 def map (φ : S.Hom T) : (B.obj L S).Hom (B.obj L T) := (B.sub L T).lift ((((L.times _ (B.rows.place τ)).map φ).twist _).comp (B.sub L S).incl) fun _ m =>
   (map_arrow φ B.matrices.germ.cast m.1).symm.trans ((congrArg _ m.2).trans (map_zero _))
-
-theorem injective (h : ∀ a, Injective (φ a)) (a) : Injective (B.map L φ a) := fun _ _ e => Subtype.ext ((L.times _ _).injective (h _) congr($e.1))
 
 theorem exact (h : ∀ a, Mod.Short φ ψ a) (a) : Function.Exact (B.map L φ a) (B.map L ψ a) := fun m => by
   refine Subtype.ext_iff.trans (((L.times _ (B.rows.place τ)).exact (h _).2 m.1).trans ⟨fun ⟨s, e⟩ => ⟨⟨s, ?_⟩, Subtype.ext e⟩, fun ⟨s, e⟩ => ⟨s.1, congr($e.1)⟩⟩)

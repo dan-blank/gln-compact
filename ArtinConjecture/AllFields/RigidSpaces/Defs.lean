@@ -17,12 +17,6 @@ def PEtale (f : A →+* B) : Prop :=
 
 def IsPatch {Γ : Type} [CommGroup Γ] (δ : Γ →* B) : Prop := PEtale p (MonoidAlgebra.lift ℤ B Γ δ).toRingHom
 
-noncomputable def tanDim {K : Type} [Field K] (x : A →+* K) : ℕ :=
-  letI := x.toAlgebra
-  Module.finrank K (Derivation ℤ A K)
-
-noncomputable def primeClosureDim (P : Ideal A) [P.IsPrime] : ℕ := tanDim (RingHom.id P.ResidueField)
-
 structure IsStalk {S K : Type} [CommRing S] [Field K] (f : A →+* S) (res : S →+* K) : Prop where
   cnl : ArtinSoluble.CA.IsCNL S
   surj : Function.Surjective res

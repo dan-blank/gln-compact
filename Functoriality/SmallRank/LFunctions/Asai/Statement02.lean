@@ -47,14 +47,11 @@ def sums (a b : Multiset ℂ) : Multiset ℂ := a.bind fun z => b.map (z + ·)
 def tr (A : Multiset (UC k)) (v : AutomorphicTensorProduct.Pl k) : ℂ := (saI A v).sum
 def p2 (A : Multiset (UC k)) (v : AutomorphicTensorProduct.Pl k) : ℂ := ((saI A v).map (· ^ 2)).sum
 abbrev HasPlaceMean (g : AutomorphicTensorProduct.Pl k → ℂ) (m : ℂ) : Prop := Mean (fun v : AutomorphicTensorProduct.Pl k => (SymplecticTransfer.qv v : ℝ)) g m
-def IsTensorProductForm₂ (A B C : Multiset (UC k)) : Prop := (∀ v, AllSphericalAt A v → AllSphericalAt B v → AllSphericalAt C v ∧ saI C v = tens (saI A v) (saI B v)) ∧
-  ∀ τ, inI C τ = sums (inI A τ) (inI B τ)
 def IsTwistedSelfDual (ρ : UC k) (c : AutomorphicTensorProduct.Pl k → ℂ) : Prop := ∀ᶠ v in cofinite, (sa ρ v).map (c v * ·) = (sa ρ v).map (·⁻¹)
 end
 def PlK : Prop := ∀ (k : Fld) [NumberField k], IsSummableNormSystem (fun v : AutomorphicTensorProduct.Pl k => (SymplecticTransfer.qv v : ℝ)) ∧ HasPlaceMean (k := k) (fun _ => 1) 1 ∧
   ∀ (π : UC k), (∀ᶠ v in cofinite, RamanujanSelberg.sph π v) ∧ ∀ v, RamanujanSelberg.sph π v → sa π v = RamanujanSelberg.sat π v ∧ (sa π v).card = π.1.1 ∧ ∀ a ∈ sa π v, a ≠ 0
 def TemperedTraceOrthogonality : Prop := ∀ (k : Fld) [NumberField k] (A B : Multiset (UC k)), Tm A → Tm B → HasPlaceMean (fun v => tr A v * conj (tr B v)) (pr A B)
-def TensorProductExists₃ : Prop := ∀ (k : Fld) [NumberField k], TotallyRealFunctoriality.IsTotallyRealOrCM₂ k → ∀ A B : Multiset (UC k), Tm A → ∃ C, IsTensorProductForm₂ A B C
 def Dua : Prop := ∀ (k : Fld) [NumberField k],
   (∀ π : UC k, ∃ π' : UC k, π'.1.1 = π.1.1 ∧ (∀ v, (RamanujanSelberg.sph π' v ↔ RamanujanSelberg.sph π v) ∧ (RamanujanSelberg.sph π v → sa π' v = (sa π v).map (·⁻¹))) ∧
     ∀ τ, RamanujanSelberg.inf π' τ = (RamanujanSelberg.inf π τ).map (-·)) ∧
@@ -71,8 +68,6 @@ def FSk (k : Fld) [NumberField k] : Prop := ∀ (ρ : UC k) (χ : Hecke k), Tm {
   ∃ ε : ℤ, HasPlaceMean (fun v => p2 {ρ} v * cx χ v) ε ∧ (IsTwistedSelfDual ρ (cx χ) → ε = 1 ∨ ε = -1) ∧ (¬ IsTwistedSelfDual ρ (cx χ) → ε = 0)
 def FrobeniusSchurSign : Prop := ∀ (k : Fld) [NumberField k], TotallyRealFunctoriality.IsTotallyRealOrCM₂ k → FSk k
 def FrobeniusSchurCM : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k], FSk k
-def A1c : Prop := ∀ (k : Fld) [NumberField k], TotallyRealFunctoriality.IsTotallyRealOrCM₂ k → ∀ (π Y : UC k) (X : Multiset (UC k)), π.1.1 = 3 → Tm {π} →
-  (∀ᶠ v in cofinite, saI X v = tens (sa π v) (sa π v)) → (∀ᶠ v in cofinite, sa Y v = (sa π v).map fun a => (sa π v).prod * a⁻¹) → Y ∈ X
 def Lift {k : Fld} [NumberField k] (π : UC k) (s r s' r' : Multiset ℂ → Multiset ℂ) : Prop := ∃ S : Multiset (UC k),
   (∀ v, RamanujanSelberg.sph π v → AllSphericalAt S v ∧ saI S v + r (sa π v) = s (sa π v)) ∧ ∀ τ, inI S τ + r' (RamanujanSelberg.inf π τ) = s' (RamanujanSelberg.inf π τ)
 def A1 : Prop := ∀ (k : Fld) [NumberField k], TotallyRealFunctoriality.IsTotallyRealOrCM₂ k → ∀ π : UC k, π.1.1 = 3 → Tm {π} →

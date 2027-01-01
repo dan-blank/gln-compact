@@ -78,8 +78,6 @@ theorem add (r : Rapid H w f) (r' : Rapid H w f') : Rapid H w fun i => f i + f' 
   rw [Real.norm_of_nonneg (r := _ + _) (by positivity), Real.norm_of_nonneg (r := _ + _) (by positivity)]
   nlinarith [mul_nonneg (norm_nonneg (a i)) (norm_nonneg (c' i)), mul_nonneg (norm_nonneg (a' i)) (norm_nonneg (c i))]
 
-theorem sub (r : Rapid H w f) (r' : Rapid H w f') : Rapid H w fun i => f i - f' i := (r.add r'.neg).congr fun _ => (sub_eq_add_neg ..).symm
-
 theorem sum {s : Finset κ} {f : κ → ι → E} (h : ∀ k ∈ s, Rapid H w (f k)) : Rapid H w fun i => ∑ k ∈ s, f k i :=
   (Finset.sum_induction f (Rapid H w) (fun _ _ => add) zero h).congr (by simp)
 

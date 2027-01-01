@@ -1,4 +1,4 @@
-import GaussianModel.MaassForms.TwoLegs.Boxes.Basic
+import GaussianModel.MaassForms.TwoLegs.Boxes.Defs
 
 noncomputable section
 namespace Maass.Legs.Box

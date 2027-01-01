@@ -93,31 +93,5 @@ variable (τ) in
 theorem isClosed_lie (a : τ.Lie X) : IsClosed {X | τ.Lie X} :=
   Submodule.closed_of_finiteDimensional (𝕜 := ℝ) ⟨⟨⟨{X | τ.Lie X}, Lie.add⟩, by simpa using a.smul 0⟩, fun r _ h => Lie.smul h r⟩
 
-theorem Scalars.exists_lie (s : τ.Scalars) (h : ∃ᶠ k in 𝓝 1, ∀ c : ℂ, τ k ≠ c • 1) : ∃ X, τ.Lie X ∧ ∀ c : ℂ, X ≠ c • 1 := by
-  obtain ⟨v, o⟩ := exists_norm_eq V zero_le_one
-  choose k e using fun k => show ∃ l, τ l = exp ((-⟪v, τ k v⟫.arg : ℝ) * I) • τ k from (s (-⟪v, τ k v⟫.arg)).elim fun l e => ⟨l * k, by simp [e]⟩
-  have c := τ.continuous
-  have near : Tendsto (fun i => ‖τ (k i) - 1‖) (𝓝 1) (𝓝 0) := by
-    have : ContinuousAt (fun k => ⟪v, τ k v⟫.arg) 1 := (Complex.continuousAt_arg (by simp [o])).comp (by fun_prop)
-    simpa [e, o] using ((((this.tendsto.neg.ofReal.mul_const I).cexp).smul (c.tendsto 1)).sub_const 1).norm
-  let A i := ‖τ (k i) - 1‖⁻¹ • (τ (k i) - 1)
-  have := frequently_iff_neBot.1 (h.mono (q := fun i => 0 < ‖τ (k i) - 1‖) fun i n => norm_sub_pos_iff.2 fun z =>
-    n _ ((eq_inv_smul_iff₀ (Complex.exp_ne_zero _)).2 ((e i).symm.trans z)))
-  obtain ⟨U, le⟩ := Ultrafilter.exists_le (𝓝 1 ⊓ 𝓟 {i | 0 < ‖τ (k i) - 1‖})
-  have pos : ∀ᶠ i in U, 0 < ‖τ (k i) - 1‖ := le_principal_iff.1 (le.trans inf_le_right)
-  obtain ⟨Y, m, t⟩ := (isCompact_sphere (0 : V →L[ℂ] V) 1).ultrafilter_le_nhds' (U.map A)
-    (pos.mono fun i p => mem_sphere_zero_iff_norm.2 ((norm_smul_of_nonneg (inv_nonneg.2 p.le) (τ (k i) - 1)).trans (inv_mul_cancel₀ p.ne')))
-  obtain ⟨X, rfl⟩ : ∃ X, I • X = Y := ⟨_, smul_inv_smul₀ Complex.I_ne_zero Y⟩
-  have lie : τ.Lie X := .of_tendsto (l := U.toFilter) (tendsto_nhdsWithin_iff.2 ⟨near.mono_left (le.trans inf_le_left), pos⟩) t
-  have real : I • X ∈ {Y : V →L[ℂ] V | ⟪v, Y v⟫.im = 0} := (isClosed_eq (by fun_prop) continuous_const).mem_of_tendsto (b := U) (f := A) t
-    (.of_forall fun i => by
-      have : ⟪v, τ (k i) v⟫ = ‖⟪v, τ i v⟫‖ := by simp [e, Complex.exp_neg, inv_mul_eq_div, div_eq_iff]
-      simp [A, inner_sub_right, this, o])
-  refine ⟨X, lie, ?_⟩
-  rintro c rfl
-  have im : conj c = c := by simpa using lie.1.star_eq
-  obtain rfl : c = 0 := Complex.ext (by simpa [o] using real) (Complex.conj_eq_iff_im.1 im)
-  simp at m
-
 end Rep
 end SteinbergRankThree.Analysis.Image

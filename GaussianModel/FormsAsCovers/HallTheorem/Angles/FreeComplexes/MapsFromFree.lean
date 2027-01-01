@@ -125,30 +125,4 @@ theorem exists_cover (a) (Y : 𝔸.Mod R) : ∃ (W : Val R) (f : (O 𝔸 R a).ob
   refine le_trans ?_ ((erank_cls_le z (sat a)).trans (hrank_comp_iso ..).ge)
   rw [l, ← imageLength_add_cokernel (cls z), show elen (cokernel (cls z)) = 0 from n.2, add_zero]
 
-theorem exists_lin {ι : Type} [Fintype ι] (x : ι → MvPolynomial V ℤ) [Spans 𝔸 x] (f : (O 𝔸 R (d + 𝔸.h)).obj W ⟶ (O 𝔸 R d).obj T) :
-    ∃ (P : Val R) (e : P ⟶ W) (v : ι → (P ⟶ T)), IsIso ((O 𝔸 R (d + 𝔸.h)).map e) ∧ (O 𝔸 R _).map e ≫ f = lin 𝔸 d x ⟨P, T, v⟩ ∧ len P = len W := by
-  classical
-  obtain ⟨P, e, z, i, w, l⟩ := exists_strict (K := freeComplex ω d T.obj) f.hom (Cells.good _ (le_add_ρ 𝔸 (le_add_of_nonneg_right Cells.h_nonneg)))
-    (cohomologyLength_ne_top₂ (isFin_free T) _ _)
-  obtain ⟨z, rfl⟩ := (single _ (.up ℤ) 0).map_surjective z
-  have ex (m : Mon ω d (d + 𝔸.h)) : ∃ i, gen ω d T.obj ≫ ((Fr ω d).obj T.obj).act d (d + 𝔸.h) (x i) = Signs.ι _ _ _ m.1 := by
-    obtain ⟨n, u, v⟩ := Signs.has_poly.1 m.2
-    exact (Spans.out (𝔸 := 𝔸) (x := x) n (by rwa [weight_exponent, ← add_left_inj d, add_comm 𝔸.h])).imp fun i k => by rw [k, gen_act, u]
-  choose k hk using ex
-  let c (m) : P ⟶ T := ObjectProperty.homMk ((gen ω _ P.obj ≫ z.app (d + 𝔸.h)) ≫ coef T.obj m)
-  refine ⟨P, ObjectProperty.homMk e, fun i => ∑ m, if k m = i then c m else 0, (isIso_iff_of_reflects_iso _ (isFin _).ι).1 (isIso_free 𝔸 _ i), ?_,
-    congrArg ENNReal.toReal l⟩
-  trans ∑ m, (O 𝔸 R _).map (c m) ≫ (timesO 𝔸 R (x (k m)) d _).app T
-  · have : z = ∑ m, (Fr ω _).map (c m).hom ≫ (timesFr ω (x (k m)) d _).app T.obj := by
-      refine .trans ?_ (Finset.sum_congr rfl fun m _ => (map_lift (M := (Fr ω d).obj T.obj) (c m).hom _).symm)
-      simp only [hk]
-      rw [← lift_sum]
-      refine free_ext (.trans ?_ (gen_lift _).symm)
-      exact (Category.comp_id _).symm.trans ((_ ≫= (coef_total T.obj).symm).trans (Preadditive.comp_sum ..))
-    refine (isFin _).ι.map_injective (w.trans (((𝔸.of R).congr_map this).trans ?_))
-    simp only [Functor.map_sum, Functor.map_comp]; rfl
-  · simp only [lin, Functor.map_sum, Preadditive.sum_comp]
-    rw [Finset.sum_comm]
-    simp [apply_ite (O 𝔸 R _).map, ite_comp]
-
 end FormsAsCovers.Hall.Angles.Free

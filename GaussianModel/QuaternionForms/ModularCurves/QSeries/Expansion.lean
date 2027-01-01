@@ -22,8 +22,6 @@ theorem tendsto_cis_mul_atImInfty (l : 0 < α) : Tendsto (fun τ : ℍ => cis (�
 theorem isBoundedAtImInfty_cis_pow (n : ℕ) : IsBoundedAtImInfty fun τ => cis τ ^ n := by
   simpa [IsBoundedAtImInfty, BoundedAtFilter, Pi.one_def] using ((tendsto_cis_mul_atImInfty one_pos).pow n).isBigO_one ℝ
 
-theorem _root_.UpperHalfPlane.IsBoundedAtImInfty.moderate (h : IsBoundedAtImInfty f) : Moderate f := ⟨0, by simpa using h⟩
-
 theorem Moderate.mul (h : Moderate f) (k : Moderate g) : Moderate (f * g) := by
   obtain ⟨n, h⟩ := h; obtain ⟨m, k⟩ := k
   exact ⟨n + m, (BoundedAtFilter.mul h k).congr_left fun τ => by simp only [Pi.mul_apply]; ring⟩

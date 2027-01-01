@@ -80,8 +80,6 @@ variable {c : B.Cell 𝒰} (V : c.Cover)
 
 abbrev cell : B.Cell 𝒰 := ⟨c.Λ, V.ρ, (V.diffuse · |>.smul), (V.diffuse · |>.const), ⟨1, fun m _ => by simp [(V.diffuse m).rank]⟩, 1, (V.diffuse · |>.isCovered)⟩
 
-abbrev along (π : I → J) (h : 𝒰.map π = 𝒮) : (c.along π h).Cover := ⟨V.k, _, (V.diffuse · |>.along h), V.piece, fun m _ => V.sum m _, V.units, V.lies⟩
-
 theorem loc {x} (h : B.IsLocal x) (m) : (V.piece m).Keeps (V.cell.loc m x) ∧ (V.piece m).sum (V.cell.loc m x) = QuaternionForms.move halfOddEmbedding (c.loc m x) := by
   obtain ⟨⟨_, -, f⟩, n, p, q, t, e, s⟩ := And.intro (h.follows V.cell m) (h.takes c m).full
   have k : (V.piece m).Keeps (V.cell.loc m x) := ⟨f _ fun a _ => (V.sum m a).1.1, f _ fun a _ => (V.sum m a).1.2⟩

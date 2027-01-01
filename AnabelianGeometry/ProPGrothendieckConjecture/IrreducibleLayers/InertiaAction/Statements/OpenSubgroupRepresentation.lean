@@ -1,5 +1,6 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.IrreducibleLayers.OuterActionStatements
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.ClopenClassStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.HyperbolicMarkedExtension
+import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Assembly.MovingCuspExistence
 
 noncomputable section
 namespace ProPGrothendieck.IR.J2

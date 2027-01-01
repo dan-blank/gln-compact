@@ -23,10 +23,4 @@ theorem toGL_contAt {b : Matrix (Fin n) (Fin n) R} (h : IsUnit b) : ContinuousAt
 def Cell (n : ℕ) (R : Type) [CommRing R] : Set (Sp n R) := {g | IsUnit g.val.toBlocks₂₁}
 def piC (g : Sp n R) : Matrix (Fin n) (Fin n) R := (g.val.toBlocks₂₁)⁻¹ * g.val.toBlocks₂₂
 def openCellLeviPart (g : Sp n R) : GL (Fin n) R := invTranspose (toGL (-g.val.toBlocks₂₁))
-theorem lowerBlocks_weyl_mul_unipotent (β : Sym n R) : (wSp n R * nS β).val.toBlocks₂₁ = -1 ∧ (wSp n R * nS β).val.toBlocks₂₂ = -β.1 := by
-  have : (wSp n R * nS β).val = (wSp n R).val * (nS β).val := rfl
-  rw [this, wSp_val, siegelUnipotent_val, fromBlocks_multiply]; simp
-theorem weyl_mul_unipotent_mem_cell (β : Sym n R) : wSp n R * nS β ∈ Cell n R := by
-  simp only [Cell, Set.mem_ofPred_eq, (lowerBlocks_weyl_mul_unipotent β).1]; exact isUnit_one.neg
-theorem w_mem : wSp n R ∈ Cell n R := by simpa using weyl_mul_unipotent_mem_cell (n := n) (R := R) 0
 end SymplecticTransfer.E5

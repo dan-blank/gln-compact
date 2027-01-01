@@ -193,15 +193,6 @@ theorem supp (β : Blocks n) (π : ∀ i, Rp (GLv (β.B i) x.v)) (z ρ) (h : ∀
   obtain ⟨S, h1, h2⟩ := exists_isCuspidalSupport_sum_of_subquotient W P (fun i => good_tw (h i) (z i)) g (by rw [induced_twist_zero_eq]; exact s)
   rw [← cs_sup W P h2, sup_sum]
   exact Finset.sum_congr rfl fun i _ => cs_sup W P (h1 i)
-theorem sq_tw (δ : SqInt x.v ι) (h : Nonempty ι) (z : ℂ) : ∃ a, rec' x ι ((AutomorphicComparison.squareIntegrableRep δ).tw z) = {(a, z.re)} := by
-  obtain ⟨a, e⟩ := (P.z93 x ι _ h (AutomorphicComparison.sq_good δ)).1 ⟨δ, RIso.refl⟩
-  exact ⟨_, by rw [rec_tw W P (AutomorphicComparison.sq_good δ), e, twistParameter_singleton, tw1, zero_add]⟩
-theorem lang (𝔣 : Fam n x.v) (z : Fin 𝔣.β.r → ℂ) (ρ : Rp (GLv (Fin n) x.v)) (hz : Antitone fun i => (z i).re)
-    (g : ρ.Good) (q : Quo (𝔣.InducedFamilySpace z) ρ) : rec' x _ ρ = ∑ i, rec' x _ ((AutomorphicComparison.squareIntegrableRep (𝔣.δ i)).tw (z i)) := by
-  choose a ha using fun i => sq_tw W P (𝔣.δ i) (ne_B _ i) (z i)
-  simp only [ha]
-  exact (isRec P.ht x).lang _ _ _ _ ρ (fun i => ⟨good_tw (AutomorphicComparison.sq_good _) _, ha i⟩) (noPrec hz) g
-    (by rw [induced_twist_zero_eq]; exact q)
 theorem zelevinsky_irreducible_induced_and_rec_eq_sum {β : Blocks n} {π : ∀ i, Rp (GLv (β.B i) x.v)} (h : ∀ i, (π i).Good)
     (u : Unlinked (∑ i, rec' x _ (π i))) : IrrFn (ParabolicInducedSpace β π 0) ∧
     ∀ ρ : Rp (GLv (Fin n) x.v), ρ.Good → Quo (ParabolicInducedSpace β π 0) ρ → rec' x _ ρ = ∑ i, rec' x _ (π i) := by

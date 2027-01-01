@@ -21,9 +21,6 @@ def gamInf (π : Form) (Φ : Set GQ) (s : ℂ) : ℂ := ∏ᶠ (σ : GQ ⧸ π.G
 def ClassEx : Prop := ForallPadicBases fun p _ B => ∀ star (Mx : Set QPlace) (G : Geo B star Mx) (π : Form), G.Has π →
   (∀ v ∈ Mx, π.Unr v) → (∀ g ∈ G.G, ∀ v ∈ Mx, g • v ∈ Mx) → (G.S \ Mx).Nonempty →
   ∃ (rk : ℕ → ℕ) (D : Lev ({ G with rk := rk } : Geo B star Mx)) (y : D.R →+* ℂ_[p]), D.nb = 1 ∧ D.OccursInComplex (RingHom.id _) y π
-def Clozel : Prop := ∀ (π : Form) (a : ℂ ≃+* ℂ), IsOverTotallyComplexField π → ∃ π' : Form, π'.G = π.G ∧
-  (∀ v, π.Unr v → π'.Unr v ∧ π'.euler (π'.pl v) = (π.euler (π.pl v)).map a.toRingHom) ∧
-  ∀ g g' : GQ, (∀ x, Qb.toC (g' x) = a (Qb.toC (g x))) → π'.wt g' = π.wt g
 def CriticalFormFunctionalEquation : Prop := ∀ (π π' : Form) (Φ : Set GQ) (S : Set QPlace), IsType π.G Φ → π.Critical Φ → IsDual π π' →
   IsFinitePlaceSet π.G S → π.IsBracket S ∅ (π.bracket S ∅) ∧ π'.IsBracket S ∅ (π'.bracket S ∅) ∧
   (∀ᶠ w in cofinite, epsF π w = 1) ∧ ∃ Z : Set ℂ, Z.Countable ∧ ∀ s ∉ Z, π.bracket S ∅ s =
@@ -53,15 +50,6 @@ def LamEx : Prop := ForallPadicBases fun p _ B => ∀ (K : IntermediateField ℚ
   K.fixingSubgroup ≤ M → M ≤ B.E → (∀ g : GQ, Qb.conj⁻¹ * (g * Qb.conj * g⁻¹) ∈ M) → (∀ g, ∀ h ∈ M, a (g * h) = a g) →
   (∀ g, a g + a (Qb.conj * g) = c) → ∃ (α : Form) (χ : GQ → ℂ_[p]), α.G = K.fixingSubgroup ∧ α.IsPadicAvatar B.ι χ ∧
     IsChar α.G {v | v.char = p} χ ∧ ∀ g, α.wt g = {a g}
-def Dens : Prop := TwEx → LamEx → ForallPadicBases fun p _ B => ∀ star (π : Form) S T, π.G ≤ B.E → B.IsModulus star π.G S T →
-  ∀ (θ : (GQ → ℂ_[p]) →ₗ[ℂ_[p]] ℂ_[p]) (M : ℝ), (∀ f, IsFn π.G S f → ∀ r : ℝ, (∀ g ∈ π.G, ‖f g‖ ≤ r) → ‖θ f‖ ≤ M * r) →
-  (∀ χ π', IsChar π.G S χ → π.IsTwist B.ι χ π' → π'.Critical (B.type star) → θ χ = 0) → ∀ f, IsFn π.G S f → θ f = 0
-def LatEx : Prop := ForallPadicBases fun p _ B => ∀ (K : IntermediateField ℚ Qb) [NumberField K] (N : ℕ) (k : (K →+* ℂ) → Fin N → ℤ)
-  (O : Subring ℂ_[p]), Odd N → IsO O → (∀ σ, StrictAnti (k σ)) → (∀ s : ℂ_[p] ≃+* ℂ_[p], Continuous s → (∀ x ∈ O, s x = x) →
-    ∀ σ σ' : K →+* ℂ, (∀ x, B.ι (σ' x) = s (B.ι (σ x))) → k σ' = k σ) →
-  (∃ (nd : ℕ) (V : FiniteAdelicGeneralLinear₂ K N → Matrix (Fin nd) (Fin nd) ℂ_[p]), IsLat B.ι k O V) ∧
-  ∀ (F : Flip B) res, IsRes B.ι res → K.fixingSubgroup ≤ F.k → ∃ (l : LocDat p) (h : l.N = N) (g : Fin l.n → GQ) (nd : ℕ)
-    (V : FiniteAdelicGeneralLinear₂ K N → Matrix (Fin nd) (Fin nd) ℂ_[p]), IsLat B.ι k O V ∧ IsLoc F res K l (h ▸ k) O (h ▸ V) g
 def HeckePolynomialsCoprime : Prop := LocWell → ForallPadicBases fun p _ B => ∀ (π : Form) (v : QPlace), π.G ≤ B.E → v.char ≠ p →
   ∃ (Hd : ℂ[X]) (m : ℕ), IsCoprime (π.euler (π.pl v)) Hd ∧ IsCoprime (π.euler (π.pl v)) X ∧
     ∀ χ π' φ (z : ℂ), π.IsTwist B.ι χ π' → (∀ i ∈ π.G, i ∈ v.I → χ i = 1) → IsFrob π.G v φ → B.ι z = χ φ →

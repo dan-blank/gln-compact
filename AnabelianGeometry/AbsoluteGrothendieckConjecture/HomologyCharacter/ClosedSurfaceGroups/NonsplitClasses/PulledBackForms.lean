@@ -17,7 +17,7 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.HomologyCharacter.Closed
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Du.dc_Dat
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Du.dc_Dat (mk)
+
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Du.dc_Dat
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Du.dc_Dat.mk
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Du.dc_Dat.mk
@@ -72,7 +72,7 @@ end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Tr.mk
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.L0.Tr.mk
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Pd.PDc
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Pd.PDc (mk)
+
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Pd.PDc
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Pd.PDc.mk
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Pd.PDc.mk
@@ -143,10 +143,10 @@ namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalo
 export _root_.AbsoluteGrothendieck.ConstantClassPlane.PlaneClassData (mk)
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.LocalPropertyD
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Src
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Src (mk mapCompEmbedding φ_norm φ_θ)
+
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Src
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Src.CrossedTowerPointsAuxA
-export _root_.AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Src.BaseProperties (mk)
+
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Src.CrossedTowerPointsAuxA
 namespace AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Src.mk
 end AbsoluteGrothendieck.CharacterOnH2FromWeights.T.ClosedSurfaceGroupGalois.Up.ConstantClassPlane.Src.mk

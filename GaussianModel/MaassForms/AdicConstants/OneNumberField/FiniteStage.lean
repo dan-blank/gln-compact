@@ -26,25 +26,5 @@ variable (W : WideStage s S C D)
 
 def op (g : Equiv.Perm (s → Bool)) (a : Cube.Adm s S) := Module.toAddMonoidEnd (Op (Cube.Adm s S) s) W.F.L.M (.single g a)
 
-theorem op_mul (g h a b) : W.op g a * W.op h b = W.op (g * h) (a * b) := by simp only [op, ← map_mul, MonoidAlgebra.single_mul_single]
-
-theorem op_add (a b) : W.op 1 a + W.op 1 b = W.op 1 (a + b) := by simp only [op, map_add, MonoidAlgebra.single_add]
-
-theorem op_congr {a b : Cube.Adm s S} (h : ∀ᶠ n in hyperfilter ℕ, a.1 n = b.1 n) : W.op 1 a = W.op 1 b := by
-  suffices W.op 1 (a - b) = 0 by simpa [this] using (W.op_add (a - b) b).symm
-  obtain ⟨G, e, b, d⟩ := W.wide 1 (a - b)
-  change IsGraph (W.op ..) G at e
-  have d := d (.single none (-1)) fun v c _ => h.mono fun n e i j => by simp [e, Real.exp_nonneg]
-  have l := ((W.degree (.single none (-1)) (by simp)).trans (degree_divisor _)).trans_lt (c := 0) (by simp [-Finsupp.single_neg])
-  generalize divisor (K := K) (.single none (-1)) = E at d l
-  have := (sub_nonneg.2 d).trans (W.pre.exact (f := .snd) (E := fun _ => 0 + E) (by simp +contextual [Mat.Integral]) b)
-  have n := W.pre.ht_nonneg (X := G ⊓ ker .snd) (by in_class)
-  have k : G ⊓ ker .snd = (G.comap .inl).prod ⊥ := by ext; simp +contextual [e _, funext_iff, Unique.forall_iff]
-  rw [k] at this n
-  rw [W.pre.vol_prod _ _ (by in_class) (by in_class), W.pre.vol_add _ _ (by in_class), W.pre.vol_zero, W.pre.vol_zero, W.pre.vol_bot] at this
-  have z : G.map .snd = ⊥ := rk_eq_zero.1 (le_antisymm (by nlinarith [W.pre.ht_nonneg (X := G.map .snd) (by in_class)]) (rk_nonneg _))
-  refine DFunLike.ext _ _ fun x => ?_
-  simpa using congrFun (mem_bot.1 (z.le (mem_map.2 ⟨Sum.elim (fun _ => x) fun _ => W.op 1 _ x, (e _).2 rfl, rfl⟩))) ()
-
 end WideStage
 end Maass.First

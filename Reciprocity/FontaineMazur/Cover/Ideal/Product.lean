@@ -77,10 +77,6 @@ structure HasRoom (V : Places P law) (d : ℝ) (S : (Pt K → ℝ) → G.Sub) (c
   slopesGE : SlopesGE Sub.deg ⊥ (S (base c)) (-s)
   exists_null : ∃ N, Weil.IsNullDivisor N ∧ c ≤ N ∧ d' + Weil.deg N < d ∧ Weil.wt N ≤ s
 
-theorem HasRoom.mono {s' : ℝ} (h : HasRoom V d S c d' s) (le : s ≤ s') : HasRoom V d S c d' s' :=
-  ⟨h.1, h.pos.trans_le le, h.slopesGE.mono (neg_le_neg le),
-    h.exists_null.imp fun _ h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.trans le⟩⟩
-
 variable (X) in
 theorem HasRoom.eventually_exists_sheaf (h : HasRoom V d S c d' s) (hS' : IsWeakCurve V d' S')
     (slopes : SlopesGE Sub.deg ⊥ R (-s)) (pos : 0 < ε) : ∀ᶠ Δ in thin K, 0 < deg Δ / d' ∧ ∃ U,

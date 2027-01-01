@@ -11,9 +11,6 @@ namespace Chars
 
 def mon [Fintype σ] (g : σ → G) (m : σ → ℕ) (χ : Chars G C) : C := ∏ i, ((χ (g i) : C) - 1) ^ m i
 
-def BDense (X : Set (Chars G C)) : Prop :=
-  ∀ f : Chars G C → C, Hol f → (∃ M, ∀ χ, ‖f χ‖ ≤ M) → (∀ χ ∈ X, f χ = 0) → ∀ χ, f χ = 0
-
 def GermDense (X : Set (Chars G C)) : Prop :=
   ∀ ε : ℝ, 0 < ε → ∀ f : Chars G C → C, Approx (ball C .univ ε) f → (∀ χ ∈ X, χ ∈ ball C .univ ε → f χ = 0) →
     ∃ δ : ℝ, 0 < δ ∧ ∀ χ ∈ ball C .univ δ, f χ = 0

@@ -63,10 +63,5 @@ theorem classNormLe_smul [IsUltrametricDist CC] (hr : ∀ i, 0 ≤ r i)
   rwa [show c * (ψ i * L.dK j - ψ j * L.dK i) = (c • ψ) i * L.dK j - (c • ψ) j * L.dK i by
     simp only [Pi.smul_apply, smul_eq_mul]; ring] at this
 
-theorem Bd_add_W0 [IsUltrametricDist CC] (hr : ∀ i, 0 ≤ r i) {ψ φ : Fin R → LeafSeriesFractionField m CC} {K : ℝ}
-    (hψ : L.Bd r ψ K) (hφ : φ ∈ L.W0) : L.Bd r (ψ + φ) K := by
-  have := classNormLe_add L hr hψ (Bd_of_mem_W0 L hφ K)
-  rwa [max_self] at this
-
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm

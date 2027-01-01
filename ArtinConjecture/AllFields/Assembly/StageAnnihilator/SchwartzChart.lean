@@ -16,13 +16,10 @@ structure Over : Prop where
   new : ∀ v ∈ S, v ∉ S₀ → v ∈ Set.range w ∧ χ v = 1
   old : ∀ v ∈ S₀, v ∉ Set.range w ∧ A v = A₀ v ∧ χ v = χ₀ v
 
-theorem Over.notMem (H : Over S A S₀ A₀ χ χ₀ w) (j) : w j ∉ S₀ := fun m => (H.old _ m).1 ⟨j, rfl⟩
 variable (S A S₀ A₀ χ χ₀ w) in
 structure Deep : Prop extends Over S A S₀ A₀ χ χ₀ w where
   mem : ∀ j, w j ∈ S
   deep : ∀ j, Loc.IsDeep Λ (A (w j))
-
-theorem Deep.triv (H : Deep S A S₀ A₀ χ χ₀ w) (j) : χ (w j) = 1 := (H.new _ (H.mem j) (H.notMem j)).2
 
 namespace SchwartzModule₂
 variable {B V : Type} [CommRing B] [Algebra Λ B] [AddCommGroup V] [Module Λ V] [Module B V] [IsScalarTower Λ B V] (X : SchwartzModule₂ S A χ B V)

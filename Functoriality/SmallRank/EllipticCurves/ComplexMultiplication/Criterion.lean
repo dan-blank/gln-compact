@@ -47,93 +47,6 @@ theorem cmCriterionAlgClosureOfInputs_holds₂ : CMCriterionAlgClosureOfInputs :
 
 variable {K L : Type} [Field K] [Field L]
 
-lemma pointMap_some (τ : K →+* L) (E : WeierstrassCurve K) (E' : WeierstrassCurve L) (hE : E' = E.map τ)
-    (x y : K) (h : E.toAffine.Nonsingular x y) :
-    ∃ h', pm E E' τ (.some x y h) = .some (τ x) (τ y) h' := by
-  subst hE
-  have h' : (E.map τ).toAffine.Nonsingular (τ x) (τ y) :=
-    (Affine.map_nonsingular E.toAffine τ.injective x y).2 h
-  exact ⟨h', by simp [pm, h']⟩
-
-lemma exE (τ : K ≃+* L) (E : WeierstrassCurve K) : ∃ e : Pt E ≃+ Pt (E.map (τ : K →+* L)),
-    ∀ x y h, ∃ h', e.symm (.some x y h) = .some (τ.symm x) (τ.symm y) h' := by
-  have b1 : E.map (τ : K →+* L) = E.map (τ : K →+* L) := rfl
-  have b2 : E = (E.map (τ : K →+* L)).map (τ.symm : L →+* K) := by
-    rw [WeierstrassCurve.map_map]
-    ext <;> simp
-  have hb := (pointMap_additivity_holds K L E).1 (τ : K →+* L) _ b1
-  let a := pm E (E.map (τ : K →+* L)) (τ : K →+* L)
-  let b := pm (E.map (τ : K →+* L)) E (τ.symm : L →+* K)
-  have l : ∀ P, b (a P) = P := fun P => by
-    cases P with
-    | zero => rfl
-    | some x y h =>
-      obtain ⟨h', e1⟩ := pointMap_some (τ : K →+* L) E _ b1 x y h
-      obtain ⟨h'', e2⟩ := pointMap_some (τ.symm : L →+* K) _ E b2 _ _ h'
-      simp only [a, b, e1, e2]
-      simp
-  have r : ∀ P, a (b P) = P := fun P => by
-    cases P with
-    | zero => rfl
-    | some x y h =>
-      obtain ⟨h', e1⟩ := pointMap_some (τ.symm : L →+* K) _ E b2 x y h
-      obtain ⟨h'', e2⟩ := pointMap_some (τ : K →+* L) E _ b1 _ _ h'
-      simp only [a, b, e1, e2]
-      simp
-  refine ⟨{ toFun := a, invFun := b, left_inv := l, right_inv := r, map_add' := hb.2.1 }, fun x y h => ?_⟩
-  obtain ⟨h', e1⟩ := pointMap_some (τ.symm : L →+* K) _ E b2 x y h
-  exact ⟨h', e1⟩
-
-lemma transport (τ : K ≃+* L) (E : WeierstrassCurve K) (E' : WeierstrassCurve L)
-    (hE : E' = E.map (τ : K →+* L)) (f : Pt E' →+ Pt E') (hr : IsRational E' f)
-    (hn : ∀ n : ℤ, ∃ P, f P ≠ n • P) :
-    ∃ g : Pt E →+ Pt E, RatEnd E g ∧ ∀ n : ℤ, ∃ P, g P ≠ n • P := by
-  subst hE
-  obtain ⟨e, he'⟩ := exE τ E
-  obtain ⟨p₁, p₂, d, hfin⟩ := hr
-  let ρ : L →+* K := (τ.symm : L →+* K)
-  let g : Pt E →+ Pt E := e.symm.toAddMonoidHom.comp (f.comp e.toAddMonoidHom)
-  refine ⟨g, ⟨MvPolynomial.map ρ p₁, MvPolynomial.map ρ d, MvPolynomial.map ρ p₂, MvPolynomial.map ρ d, ?_⟩,
-    fun n => ?_⟩
-  · refine (hfin.preimage e.injective.injOn).subset fun P hP hgood => ?_
-    obtain ⟨x, y, h, h', hPe, hd, hf⟩ := hgood
-    apply hP
-    obtain ⟨h2, h3⟩ := he' x y h
-    have hP' : P = .some (τ.symm x) (τ.symm y) h2 := by rw [← h3, ← hPe]; simp
-    have ev : ∀ p : MvPolynomial (Fin 2) L,
-        (MvPolynomial.map ρ p).eval ![τ.symm x, τ.symm y] = τ.symm (p.eval ![x, y]) := fun p => by
-      have e2 : ![τ.symm x, τ.symm y] = ρ ∘ ![x, y] := by
-        ext i; fin_cases i <;> rfl
-      rw [e2, MvPolynomial.eval_map]
-      have := MvPolynomial.eval₂_comp_left ρ (RingHom.id L) ![x, y] p
-      rw [RingHom.comp_id, MvPolynomial.eval₂_id] at this
-      exact this.symm
-    obtain ⟨h4, h5⟩ := he' _ _ h'
-    have hg : g P = .some _ _ h4 := by
-      show e.symm (f (e P)) = _
-      rw [hf, h5]
-    refine ⟨_, _, h2, hP', by rw [ev]; simpa using hd, by rw [ev]; simpa using hd, ?_⟩
-    simp only [ev, ← map_div₀]
-    exact ⟨h4, hg⟩
-  · obtain ⟨Q, hQ⟩ := hn n
-    refine ⟨e.symm Q, fun h => hQ ?_⟩
-    have := congrArg e h
-    simpa [g] using this
-
-theorem cmCrit : CMCritOf := by
-  intro hT hQ F _ _ W _ hC
-  let Ω := AlgebraicClosure F
-  have : Algebra.IsAlgebraic ℚ Ω := Algebra.IsAlgebraic.trans ℚ F Ω
-  have : IsAlgClosure ℚ Ω := ⟨inferInstance, inferInstance⟩
-  let τ : Ω ≃+* Qb := (IsAlgClosure.equiv ℚ Ω Qb).toRingEquiv
-  let σ : F →+* Qb := (τ : Ω →+* Qb).comp (algebraMap F Ω)
-  let k : Fld := (σ.toRatAlgHom).fieldRange
-  obtain ⟨hO, hD⟩ := hT F σ k W (fun x => by simp [k, AlgHom.mem_fieldRange]) hC
-  obtain ⟨f, hr, hn⟩ := hQ k _ hO hD
-  obtain ⟨g, hg, hgn⟩ := transport τ (W.baseChange Ω) (W.map σ)
-    (by rw [WeierstrassCurve.baseChange, WeierstrassCurve.map_map]) f hr hn
-  exact ⟨g, hg, hgn⟩
-
 end TotallyRealModularity.X.F
 end
 end
@@ -159,71 +72,10 @@ lemma only (h2 : Module.finrank F K = 2) (c : K ≃ₐ[F] K) (hc : c ≠ 1) (g :
   · exact .inl hg
   · exact .inr ((hy g hg).trans (hy c hc).symm)
 
-lemma uniq (h2 : Module.finrank F K = 2) (Q Q' : Ideal (𝓞 K)) [Q.IsPrime] [Q'.IsPrime]
-    (hQ : Q.under (𝓞 F) = Q'.under (𝓞 F)) (c : K ≃ₐ[F] K) (hc : c ≠ 1)
-    (hs : ∀ x : 𝓞 K, x ∈ Q ↔ c • x ∈ Q) : Q' = Q := by
-  have := quad h2
-  have hf : Module.Finite F K := Module.finite_of_finrank_pos (by omega)
-  obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq (𝓞 F) (𝓞 K) (K ≃ₐ[F] K) Q Q' hQ
-  rcases only h2 c hc g with rfl | rfl
-  · simpa using hg
-  · rw [hg]
-    ext x
-    rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem, hs, smul_inv_smul]
-
-lemma inert (h2 : Module.finrank F K = 2) (v : HeightOneSpectrum (𝓞 F)) (Q : Ideal (𝓞 K)) [hP : Q.IsPrime]
-    (hQ : Q.under (𝓞 F) = v.asIdeal) (c : K ≃ₐ[F] K) (hc : c ≠ 1)
-    (hs : ∀ x : 𝓞 K, x ∈ Q ↔ c • x ∈ Q) (hd : ¬ Q ∣ differentIdeal (𝓞 F) (𝓞 K)) :
-    (v.asIdeal.map (algebraMap (𝓞 F) (𝓞 K))).IsPrime := by
-  have hf : Module.Finite F K := Module.finite_of_finrank_pos (by omega)
-  have := v.isMaximal
-  set I := v.asIdeal.map (algebraMap (𝓞 F) (𝓞 K)) with hI
-  have hle : I ≤ Q := Ideal.map_le_of_le_comap hQ.ge
-  have hM : ∀ M : Ideal (𝓞 K), M.IsMaximal → I ≤ M → M = Q := fun M hM hIM => by
-    have e : M.under (𝓞 F) = v.asIdeal := (this.eq_of_le (Ideal.IsPrime.under _ _).ne_top
-      (Ideal.map_le_iff_le_comap.1 hIM)).symm
-    exact uniq h2 Q M (hQ.trans e.symm) c hc hs
-  obtain ⟨J, hJ⟩ := Ideal.dvd_iff_le.2 hle
-  by_cases hT : J = ⊤
-  · rw [hJ, hT, Ideal.mul_top]
-    exact hP
-  · exfalso
-    obtain ⟨M, hMm, hJM⟩ := Ideal.exists_le_maximal J hT
-    have hIJ : I ≤ J := hJ ▸ Ideal.mul_le_right
-    have := hM M hMm (hIJ.trans hJM)
-    subst this
-    have h3 : M ^ 2 ∣ I := by
-      rw [hJ, pow_two]
-      exact mul_dvd_mul_left _ (Ideal.dvd_iff_le.2 hJM)
-    exact hd (by simpa using pow_sub_one_dvd_differentIdeal (𝓞 F) M 2 v.ne_bot h3)
 end
-
-lemma off_nat (P : Ideal Zb) [hP : P.IsPrime] (n : ℕ) (hn : n ≠ 0) (h : ∀ p ∈ n.primeFactors, (p : Zb) ∉ P) :
-    (n : Zb) ∉ P := by
-  induction n using Nat.recOnMul with
-  | zero => exact absurd rfl hn
-  | one => simpa using (Ideal.ne_top_iff_one P).1 hP.ne_top
-  | prime p hp => exact h p (by simp [hp.prime.nat_prime])
-  | mul a b ha hb =>
-    have ha0 : a ≠ 0 := left_ne_zero_of_mul hn
-    have hb0 : b ≠ 0 := right_ne_zero_of_mul hn
-    rw [Nat.cast_mul]
-    intro hm
-    rcases hP.mem_or_mem hm with h1 | h1
-    · exact ha ha0 (fun p hp => h p (Nat.primeFactors_mono (dvd_mul_right a b) hn hp)) h1
-    · exact hb hb0 (fun p hp => h p (Nat.primeFactors_mono (dvd_mul_left b a) hn hp)) h1
 
 section
 variable {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
-
-lemma exC [Normal F K] (σ' : K →+* Qb) (g : G)
-    (h : ∀ x : F, g (σ' (algebraMap F K x)) = σ' (algebraMap F K x)) :
-    ∃ c : K ≃ₐ[F] K, ∀ x, σ' (c x) = g (σ' x) := by
-  let _ : Algebra K Qb := σ'.toAlgebra
-  let _ : Algebra F Qb := (σ'.comp (algebraMap F K)).toAlgebra
-  have : IsScalarTower F K Qb := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  let χ : Qb ≃ₐ[F] Qb := AlgEquiv.ofRingEquiv (f := g.toRingEquiv) h
-  exact ⟨χ.restrictNormal K, fun x => AlgEquiv.restrictNormal_commutes χ K x⟩
 
 lemma exV (σ : F →+* Qb) (P : Ideal Zb) [hP : P.IsMaximal] :
     ∃ v : HeightOneSpectrum (𝓞 F), v.asIdeal = P.comap (RingOfIntegers.mapRingHom σ) := by
@@ -256,92 +108,7 @@ lemma rel (σ : F →+* Qb) (σ' : K →+* Qb) (hσ : ∀ x, σ' (algebraMap F K
       exact ⟨y, rfl⟩⟩
   exact (Algebra.finrank_eq_of_equiv_equiv i j (RingHom.ext fun x => Subtype.ext (hσ x).symm)).symm
 
-lemma inertP (σ : F →+* Qb) (σ' : K →+* Qb) (hσ : ∀ x, σ' (algebraMap F K x) = σ x)
-    (h2 : Module.finrank F K = 2) (P : Ideal Zb) [P.IsMaximal] (v : HeightOneSpectrum (𝓞 F))
-    (hv : v.asIdeal = P.comap (RingOfIntegers.mapRingHom σ))
-    (hd : ((Ideal.absNorm (differentIdeal (𝓞 F) (𝓞 K)) : ℕ) : Zb) ∉ P) (g : G) (hg : g ∈ Dec P)
-    (hgF : ∀ x, g (σ x) = σ x) (hgK : ∃ x, g (σ' x) ≠ σ' x) :
-    (v.asIdeal.map (algebraMap (𝓞 F) (𝓞 K))).IsPrime := by
-  have := quad h2
-  obtain ⟨c, hc⟩ := exC (F := F) σ' g (by simp [hσ, hgF])
-  let φ := RingOfIntegers.mapRingHom σ'
-  have hQ : (P.comap φ).IsPrime := Ideal.comap_isPrime _ _
-  refine inert h2 v (P.comap φ) ?_ c ?_ ?_ ?_
-  · rw [hv]
-    ext x
-    show φ (algebraMap (𝓞 F) (𝓞 K) x) ∈ P ↔ RingOfIntegers.mapRingHom σ x ∈ P
-    rw [show φ (algebraMap (𝓞 F) (𝓞 K) x) = RingOfIntegers.mapRingHom σ x from Subtype.ext (hσ x)]
-  · rintro rfl
-    obtain ⟨x, hx⟩ := hgK
-    exact hx (by simpa using (hc x).symm)
-  · intro x
-    have e : φ (c • x) = g • φ x := Subtype.ext (hc x)
-    show φ x ∈ P ↔ φ (c • x) ∈ P
-    rw [e]
-    have hs : g • P = P := MulAction.mem_stabilizer_iff.1 hg
-    conv_rhs => rw [← hs]
-    exact (Ideal.smul_mem_pointwise_smul_iff).symm
-  · intro h
-    have h3 := Ideal.dvd_iff_le.1 h (Ideal.absNorm_mem (differentIdeal (𝓞 F) (𝓞 K)))
-    exact hd (by simpa [Ideal.mem_comap, φ] using h3)
-
-lemma dih (σ : F →+* Qb) (σ' : K →+* Qb) (hσ : ∀ x, σ' (algebraMap F K x) = σ x) (k : Fld)
-    (hk : ∀ x, x ∈ k ↔ ∃ y, σ y = x) (W : WeierstrassCurve F) (hΔ : W.Δ ≠ 0) (hO : IsEllipticCurveOver k (W.map σ))
-    (h2 : Module.finrank F K = 2)
-    (hS : {v : HeightOneSpectrum (𝓞 F) | (v.asIdeal.map (algebraMap (𝓞 F) (𝓞 K))).IsPrime ∧ a W v ≠ 0}.Finite) :
-    EllipticTateModule.IsDihedralCurve k (W.map σ) := by
-  have hf : Module.Finite F K := Module.finite_of_finrank_pos (by omega)
-  let K' : Fld := (σ'.toRatAlgHom).fieldRange
-  have hK : ∀ x, x ∈ K' ↔ ∃ y, σ' y = x := fun x => by simp [K', AlgHom.mem_fieldRange]
-  obtain ⟨hle, hr⟩ := rel σ σ' hσ k K' hk hK h2
-  refine ⟨K', hle, hr, ?_⟩
-  obtain ⟨B₀, hB₀⟩ := (L.goodReductionBasics₂ k _ hO).1
-  let n := Ideal.absNorm (differentIdeal (𝓞 F) (𝓞 K))
-  let m := ∏ v ∈ hS.toFinset, Ideal.absNorm v.asIdeal
-  have hn : n ≠ 0 := fun e => differentIdeal_ne_bot (A := 𝓞 F) (B := 𝓞 K) (Ideal.absNorm_eq_zero_iff.1 e)
-  have hm : m ≠ 0 := Finset.prod_ne_zero_iff.2 fun v _ e => v.ne_bot (Ideal.absNorm_eq_zero_iff.1 e)
-  refine ⟨B₀ ∪ (n * m).primeFactors, fun P hP hOff hL => ?_⟩
-  have hnm : ((n * m : ℕ) : Zb) ∉ P := off_nat P _ (mul_ne_zero hn hm) fun p hp =>
-    hOff p (Finset.mem_union_right _ hp) (Nat.prime_of_mem_primeFactors hp)
-  obtain ⟨v, hv⟩ := exV σ P
-  obtain ⟨-, -, hG, hG'⟩ := br F σ k W v P hk hΔ hP (fun x z hz => by
-    rw [hv, Ideal.mem_comap, show RingOfIntegers.mapRingHom σ x = z from Subtype.ext hz.symm])
-  obtain ⟨a', ha'⟩ := hB₀ P hP fun p hp => hOff p (Finset.mem_union_left _ hp)
-  have hgood := hG' a' ha'
-  obtain ⟨g, ⟨hg, hgk⟩, hgK⟩ := SetLike.not_le_iff_exists.1 hL
-  have hgF : ∀ x, g (σ x) = σ x := fun x =>
-    (IntermediateField.mem_fixingSubgroup_iff _ _).1 hgk _ ((hk _).2 ⟨x, rfl⟩)
-  have hgK' : ∃ x, g (σ' x) ≠ σ' x := by
-    by_contra! h
-    exact hgK ((IntermediateField.mem_fixingSubgroup_iff _ _).2 fun x hx => by
-      obtain ⟨y, rfl⟩ := (hK x).1 hx
-      exact h y)
-  have hI := inertP σ σ' hσ h2 P v hv
-    (fun e => hnm (by rw [Nat.cast_mul]; exact P.mul_mem_right _ e)) g hg hgF hgK'
-  have ha : a W v = 0 := by
-    by_contra ha
-    have hm' : Ideal.absNorm v.asIdeal ∣ m := Finset.dvd_prod_of_mem _ (hS.mem_toFinset.2 ⟨hI, ha⟩)
-    have h3 : ((Ideal.absNorm v.asIdeal : ℕ) : 𝓞 F) ∈ v.asIdeal := Ideal.absNorm_mem _
-    have h4 := Ideal.mem_comap.1 (hv.le h3)
-    obtain ⟨t, ht⟩ := hm'
-    refine hnm ?_
-    rw [Nat.cast_mul, ht, Nat.cast_mul]
-    refine P.mul_mem_left _ (P.mul_mem_right _ ?_)
-    simpa using h4
-  exact ha ▸ hG hgood
 end
-
-theorem cmTypeViaPrimes_holds : CMTypeViaPrimes := by
-  intro F _ _ σ k W _ hk ⟨K, _, _, _, h2, hS⟩
-  have hΔ : W.Δ ≠ 0 := W.isUnit_Δ.ne_zero
-  obtain ⟨P, hP⟩ := Ideal.exists_maximal Zb
-  obtain ⟨v, hv⟩ := exV σ P
-  have hO : IsEllipticCurveOver k (W.map σ) := (br F σ k W v P hk hΔ hP (fun x z hz => by
-    rw [hv, Ideal.mem_comap, show RingOfIntegers.mapRingHom σ x = z from Subtype.ext hz.symm])).1
-  have hf : Module.Finite F K := Module.finite_of_finrank_pos (by omega)
-  let _ : Algebra F Qb := σ.toAlgebra
-  let σ' : K →ₐ[F] Qb := IsAlgClosed.lift
-  exact ⟨hO, dih σ (σ' : K →+* Qb) (fun x => σ'.commutes x) k hk W hΔ hO h2 hS⟩
 
 end TotallyRealModularity.X.F
 end
@@ -351,9 +118,7 @@ open WeierstrassCurve CharactersWithLocalConditions AutomorphyLiftingStatement N
 noncomputable section
 namespace TotallyRealModularity.X
 
-theorem typ : CMTypeViaPrimes := F.cmTypeViaPrimes_holds
 theorem cmCriterionAlgClosureOfInputs_holds : CMCriterionAlgClosureOfInputs := F.cmCriterionAlgClosureOfInputs_holds₂
-theorem cmCritOf : CMCritOf := F.cmCrit
 end TotallyRealModularity.X
 end
 end
@@ -490,7 +255,3 @@ theorem endOf (hK : KernelDivisorComparison) : FrobeniusQuotientEndomorphism := 
 end TotallyRealModularity.X
 end
 end
-namespace TotallyRealModularity
-theorem cmCrit : SerreCMCriterion :=
-  X.cmCritOf X.typ (X.cmCriterionAlgClosureOfInputs_holds (X.reductionEndomorphismsOfInputs_holds X.ker (X.endOf X.ker) X.gal) X.lif X.rat)
-end TotallyRealModularity

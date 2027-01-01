@@ -25,17 +25,6 @@ theorem adjoin_const (h : k X) : k.adjoin A X := k.le_adjoin A h
 @[simp] theorem adjoin_self (k : SubField Ω) (A : ∀ g, Ω.Sub (s g)) (g) : k.adjoin A (A g) := (adjoin_le.1 le_rfl).2 g
 @[simp] theorem bot_adjoin : (⊥ : SubField Ω).adjoin A = gen A := bot_sup_eq _
 @[gcongr] theorem adjoin_mono (l : k ≤ F) : k.adjoin A ≤ F.adjoin A := sup_le_sup_right l _
-section
-variable {t : H → Type} [∀ h, Finite (t h)] {B : ∀ h, Ω.Sub (t h)}
-
-theorem adjoin_le_adjoin (h : ∀ g, k.adjoin B (A g)) : k.adjoin A ≤ k.adjoin B := adjoin_le.2 ⟨k.le_adjoin B, h⟩
-end
-
-theorem adjoin_comp_le (e : H → G) : (k.adjoin fun h => A (e h)) ≤ k.adjoin A := adjoin_le_adjoin fun _ => k.adjoin_self A _
-theorem adjoin_dense [TopologicalSpace G] {e : H → G} {A : G → Ω.Sub ι} (d : DenseRange e) (c : Continuous A) :
-    (k.adjoin fun h => A (e h)) = k.adjoin A :=
-  (adjoin_comp_le (A := A) e).antisymm
-    (adjoin_le_adjoin fun g => d.induction_on g (((k.adjoin fun h => A (e h)).closed ι).preimage c) (k.adjoin_self fun h => A (e h)))
 
 theorem adjoin_toClass (k : SubField Ω) (A : ∀ g, Ω.Sub (s g)) : (k.adjoin A).toClass = k.span (allCopies A) := by
   have c := k.closed_span (allCopies A)
@@ -49,17 +38,6 @@ theorem adjoin_iff_span : k.adjoin A X ↔ k.span (allCopies A) X := by rw [adjo
 
 theorem adjoin_le_class {P : Class Ω} (c : P.Closed) (l : k.toClass ≤ P) (h : ∀ p g, P (perm p (A g))) : (k.adjoin A).toClass ≤ P :=
   k.adjoin_toClass A ▸ c.span_le.2 ⟨l, fun _ => h ..⟩
-
-theorem adjoin_induction {p : ∀ {ι : Type} [Finite ι], Ω.Sub ι → Prop} (h : k.adjoin A X)
-    (const : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → p X) (gen : ∀ q g, p (perm q (A g)))
-    (inf : ∀ {ι : Type} [Finite ι] (X Y : Ω.Sub ι), k.adjoin A X → k.adjoin A Y → p X → p Y → p (X ⊓ Y))
-    (map : ∀ {ι κ : Type} [Finite ι] [Finite κ] (f : Mat ι κ) (X : Ω.Sub ι), k.adjoin A X → p X → p (X.map f))
-    (comap : ∀ {ι κ : Type} [Finite ι] [Finite κ] (f : Mat ι κ) (X : Ω.Sub κ), k.adjoin A X → p X → p (X.comap f))
-    (limit : ∀ (Y : ℕ → Ω.Sub ι), (∀ n, k.adjoin A (Y n)) → (∀ n, p (Y n)) → Tendsto Y atTop (𝓝 X) → p X) : p X := by
-  have l : k.toClass.adjoin (allCopies A) ≤ (k.adjoin A).toClass := k.adjoin_toClass A ▸ Class.adjoin_le_span ..
-  obtain ⟨Y, m, t⟩ := Class.closure_iff_seq.1 (adjoin_iff_span.1 h)
-  exact limit Y (fun n => l (m n)) (fun n => Class.adjoin_induction (p := p) (m n) const (fun _ => gen ..)
-    (fun X Y x y => inf X Y (l x) (l y)) (fun f X x => map f X (l x)) fun f X x => comap f X (l x)) t
 
 theorem exists_expr (h : k.adjoin A X) {ε : ℝ} (pos : 0 < ε) :
     ∃ (α : Type) (_ : Finite α) (p : α → Equiv.Perm Site) (g : α → G) (R : Ω.Sub ((Σ a, s (g a)) ⊕ ι)),
@@ -137,11 +115,6 @@ theorem ext_sup (σ τ : PartialFieldEmb (k ⊔ F) Ω') (left : ∀ {ι : Type} 
     (right : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), F X → σ X = τ X) (h : (k ⊔ F) X) : σ X = τ X :=
   (equalizer_apply.1 (SubField.mono (sup_le (fun _ _ X x => by simp [sup_left x, left X x]) fun _ _ X x => by simp [sup_right x, right X x]) h)).2
 
-theorem continuous_adjoin [TopologicalSpace T] (σ : T → PartialFieldEmb (k.adjoin A) Ω')
-    (const : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → Continuous fun t => σ t X) (gen : ∀ g, Continuous fun t => σ t (A g))
-    (h : k.adjoin A X) : Continuous fun t => σ t X :=
-  (continuity_apply.1 (adjoin_le.2 ⟨fun _ _ X x => by simp [adjoin_const x, const X x], by simpa⟩ h)).2
-
 theorem mem_of_adjoin (σ : PartialFieldEmb (k.adjoin A) Ω') {M : SubField Ω'} (const : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → M (σ X))
     (gen : ∀ g, M (σ (A g))) (h : k.adjoin A X) : M (σ X) :=
   (σ.preimage_apply.1 (adjoin_le.2 ⟨fun _ _ X x => by simp [adjoin_const x, const X x], by simpa⟩ h)).2
@@ -165,13 +138,6 @@ end PartialFieldEmb
 
 namespace SitedFieldEmbedding
 variable [Sited K] [Sited Ω] [Sited Ω'] {k F : SubField Ω}
-
-theorem ext_adjoin (σ τ : SitedFieldEmbedding Ω Ω') (const : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → σ X = τ X) (gen : ∀ g, σ (A g) = τ (A g)) :
-    k.adjoin A X → σ X = τ X := (σ.toPartialFieldEmb _).ext_adjoin (τ.toPartialFieldEmb _) const gen
-
-theorem continuous_adjoin [TopologicalSpace T] (σ : T → SitedFieldEmbedding Ω Ω') (const : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → Continuous fun t => σ t X)
-    (gen : ∀ g, Continuous fun t => σ t (A g)) : k.adjoin A X → Continuous fun t => σ t X :=
-  PartialFieldEmb.continuous_adjoin (fun t => (σ t).toPartialFieldEmb _) const gen
 
 def _root_.GaussianFoundations.Galois.PartialFieldEmb.after (σ : PartialFieldEmb F Ω') (i : SitedFieldEmbedding K Ω) (m : ∀ ⦃ι : Type⦄ [Finite ι] (X : K.Sub ι), F (i X)) : SitedFieldEmbedding K Ω' :=
   ⟨σ.compEmb i.toEmb m, fun g X => by simp [σ.map_perm g (m X)]⟩

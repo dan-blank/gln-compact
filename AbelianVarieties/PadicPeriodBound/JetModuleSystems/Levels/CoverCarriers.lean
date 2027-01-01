@@ -19,11 +19,6 @@ namespace Cx
 variable (c : Cx A T x)
 abbrev pw {c : Cx A T x} (v : Win c.F) (i j : ℕ) : ℕ := (v j).p.1 ^ i
 
-section
-variable {c} (v : Win c.F) {σ : Type} [Fintype σ]
-def zq (j : ℕ) (d : σ → ℕ) (V : σ → NameSampleSpace → ℤ) := zm c.𝒮 (v j).p (c.lg j) (c.a₀ j) (c.sc 4 j) d V
-variable (c)
-end
 structure CommutativeCoefficients (R : ℕ → Type) [∀ j, CommRing (R j)] where
   ν : ExponentialSizeIndexSets c.b
   𝔞 : ℕ → Type

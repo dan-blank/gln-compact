@@ -1212,8 +1212,6 @@ namespace LocalGlobalTorsion.T.RepresentationGluing
 def ThirdPlaceExists : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] [IsCMField F], UnitaryTraceFormula.IsLargeCMField F 5 →
   (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal F) →
   ∀ w₀ ∈ UnitaryTraceFormula.ovP F l, ∃ w₁ ∈ UnitaryTraceFormula.ovP F l, w₁ ≠ w₀ ∧ w₁ ≠ cP (E := F) w₀
-def Zeta53 : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l), FiniteDimensional ℚ_[l] E →
-  ∃ E₁ : Cf l, E ≤ E₁ ∧ FiniteDimensional ℚ_[l] E₁ ∧ ∃ ζ : OE E₁, IsPrimitiveRoot ζ 53
 def CovWDescC : Prop := ∀ (l : ℕ) [Fact l.Prime] (E E' : Cf l) (C : CompleteNoetherianLocalAlgebra E) (I : Type) [Finite I] [Nonempty I]
   (T : I → CompleteNoetherianLocalAlgebra E') (p : ∀ i, C.R →+* (T i).R) (H : Subgroup G) (n : ℕ) (ρb : Rep n (kl l))
   (S : Rep n (Ol l) → Prop) (R : Rep n C.R) (ρ : ∀ i, Rep n (T i).R) (X : ∀ i, GL (Fin n) (T i).R),

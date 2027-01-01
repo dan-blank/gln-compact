@@ -56,39 +56,6 @@ theorem Lie.flat (a : τ.Lie X) {g} (h : ∀ k, ∃ᶠ s in 𝓝[≠] 0, #(eig (
   rw [mul_assoc, ← e u v (by simpa using le i) (by simpa), eq_inv_mul_iff_mul_eq₀ (by simpa)]
   simp [j, inner_inv]; ring
 
-omit [Nontrivial V] in
-theorem Face.line (f : τ.Face X W) (h : τ.Irreducible) (flat : τ.Flat X W) (s : ∀ k, τ.Keeps k W → ∃ c, W ≤ space (τ k) c) : finrank ℂ W ≤ 1 := by
-  have key {u v} (i : u ∈ W) (j : v ∈ W) (o : ⟪u, v⟫ = 0) (l) : ⟪u, τ l v⟫.re ≤ 0 := by
-    have cont := τ.continuous
-    obtain ⟨k, -, max⟩ := isCompact_univ.exists_isMaxOn ⟨1, trivial⟩ (f := fun k => ⟪u, τ k v⟫.re) (by fun_prop)
-    suffices ⟪u, τ k v⟫ = 0 by simpa [this] using max (Set.mem_univ l)
-    obtain ⟨c, e⟩ := flat k
-    have fix t : flow X t v = v := by simpa using flow_apply (A := X) (v := v) (x := 0) (by simpa [f.ker]) t
-    have := inner_eq_zero_of_im (u := τ k⁻¹ u) (v := τ k⁻¹ (X (τ k v)) - c • v) (c := -(c * ⟪u, τ k v⟫).im) f.pos
-      (fun w m => by simp [inner_inv, e w (f.ker.1 m) v j]) fun t => by
-        have := IsLocalMax.hasDerivAt_eq_zero (.of_forall fun s => by
-          obtain ⟨a, p⟩ := f.lie.2 t; obtain ⟨b, q⟩ := f.lie.2 s
-          simpa [p, q, fix] using max (Set.mem_univ (k * a * k⁻¹ * b * k)))
-          (Complex.reCLM.hasFDerivAt.comp_hasDerivAt 0 (hasDerivAt_entry ((hasDerivAt_flow X).const_mul (τ k * flow X t * τ k⁻¹)) u (τ k v)))
-        rw [← inner_inv]; simp [fix] at this ⊢; linarith
-    rw [← inner_inv, inv_inv, map_sub, apply_inv, inner_sub_right, ← f.pos.inner_left_eq_inner_right, f.ker.2 i] at this
-    obtain rfl | z : c = 0 ∨ ⟪u, τ k v⟫ = 0 := by simpa using this
-    swap; exact z
-    obtain ⟨x, le⟩ := s k fun w m => f.ker.1 (by
-      obtain ⟨B, rfl⟩ := CStarAlgebra.nonneg_iff_eq_star_mul_self.1 (X.nonneg_iff_isPositive.2 f.pos)
-      simp [show B (τ k w) = 0 by simpa [ContinuousLinearMap.star_eq_adjoint, B.adjoint_inner_right] using e w m w m])
-    simp [mem_space.1 (le j), o]
-  rcases eq_or_ne W ⊥ with rfl | n
-  · simp
-  obtain ⟨v, j, z⟩ := W.ne_bot_iff.1 n
-  suffices (ℂ ∙ v)ᗮ ⊓ W = ⊥ by
-    rw [← Submodule.finrank_add_inf_finrank_orthogonal ((Submodule.span_singleton_le_iff_mem ..).2 j), finrank_span_singleton z, this, finrank_bot]
-  refine (Submodule.eq_bot_iff _).2 fun u ⟨o, i⟩ => ?_
-  have o := Submodule.mem_orthogonal_singleton_iff_inner_left.1 o
-  refine inner_self_eq_zero.1 (h.mem (W := LinearMap.ker (innerₛₗ ℂ u)) z (fun k => ?_) u)
-  have := key (W.smul_mem ⟪u, τ k v⟫ i) j (by simp [o]) k
-  rw [inner_smul_left, Complex.conj_mul'] at this; norm_cast at this; simpa using this
-
 theorem Face.average (f : τ.Face X W) (s : τ.Keeps k W) :
     ∃ Y, τ.Lie Y ∧ (∀ v ∈ W, Y v = 0) ∧ (∀ v ∈ Wᗮ, Y v = 0 → v = 0) ∧ ∀ v, Y (τ k v) = τ k (Y v) := by
   obtain ⟨ε, p, low⟩ := ((isCompact_sphere (0 : V) 1).inter_left W.isClosed_orthogonal).exists_forall_le' (f := fun v => ⟪v, X v⟫.re) (a := 0)
@@ -147,23 +114,6 @@ theorem Face.split (f : τ.Face X W) (h : τ.Cubic) (n : Wᗮ ≠ ⊥) (s : τ.K
   exact ⟨⟨_, le⟩, _, ⟨lie, .of_isStarProjection isStarProjection_starProjection, W.starProjection_apply_eq_zero_iff⟩,
     lie.flat (g := g * k) (x := x₃ * Complex.exp (t * (I * r))) (fun _ => .of_forall fun _ => (h.card_le (lie.conjugate _) ..).trans (by simpa [e, card] using l))
       fun v m => by simp [e, mem_space.1 (le m), flow_apply (mem_space.1 (scalar m)), mul_smul]⟩
-
-theorem Face.finrank_le (f : τ.Face X W) (h : τ.Cubic) (flat : τ.Flat X W) : finrank ℂ W ≤ 1 ∨ finrank ℂ Wᗮ ≤ 1 := by
-  by_cases n : Wᗮ = ⊥
-  · exact .inr (by rw [n]; simp)
-  refine or_iff_not_imp_right.2 fun big => f.line h.irreducible flat fun k s => by_contra fun two => ?_
-  obtain ⟨⟨c, le⟩, Y, g, flat⟩ := f.split h n s two
-  refine big (g.line h.irreducible flat fun l t => by_contra fun other => ?_)
-  have t' := W.orthogonal_orthogonal ▸ t.orthogonal
-  obtain ⟨c', le'⟩ := W.orthogonal_orthogonal ▸ (g.split h (fun e => two ⟨0, by rw [← W.orthogonal_orthogonal, e]; simp⟩) t other).1
-  have cancel {U : Submodule ℂ V} {g} {x y : ℂ} (e : ∀ v ∈ U, τ (k * l) v = x • τ g v) (le : U ≤ space (τ (k * l)) y) : ∃ c, U ≤ space (τ g) c :=
-    ⟨x⁻¹ * y, fun v m => by
-      by_cases z : x = 0
-      · simp [show v = 0 by simpa [z] using e v m]
-      rw [mem_space, mul_smul, ← mem_space.1 (le m), e v m, inv_smul_smul₀ z]⟩
-  obtain ⟨_, b⟩ := (f.split (k := k * l) h n (fun v m => by simpa using s _ (t' v m))
-    fun ⟨_, b⟩ => two (cancel (x := c') (fun v m => by simp [mem_space.1 (le' m)]) b)).1
-  exact other (cancel (x := c) (fun v m => by simp [mem_space.1 (le (t v m))]) b)
 
 end Rep
 end SteinbergRankThree.Analysis.Image

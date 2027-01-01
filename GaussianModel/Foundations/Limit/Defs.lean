@@ -104,9 +104,4 @@ class HasLimits : Prop where
   out (𝒰 : Ultrafilter ℕ) (L : ℕ → Lin) [∀ n, World (L n)] (c : ℕ → ℝ) : (𝒰 : Filter ℕ) ≤ atTop → (∀ n, 0 < c n) →
     ∃ (L' : Lin) (_ : World L'), Nonempty (ModelUltralimit 𝒰 L c L')
 
-class HasFactors : Prop where
-  out {L : Lin} [World L] {E' E : L.Sub Unit} : E' < E → Bdl E' ∧ ht E' = 0 → Bdl E ∧ ht E = 0 →
-    ∃ (L' : Lin) (_ : World L') (φ : Ext L L') (S : Set Site),
-      φ.Conservative ∧ S.Countable ∧ On S (φ E') ∧ On S (φ E) ∧ Nonempty (Factor S (φ E') (φ E))
-
 end GaussianFoundations

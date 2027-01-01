@@ -35,15 +35,8 @@ namespace Arith
 variable {X : Ctx p} (A : Arith X)
 @[simp] theorem ρ_one : A.ρ1 1 = 1 := by rw [A.res 1 1 rfl, map_one]
 attribute [simp] co_one_left co_one_right
-theorem ρ_mul' (s t : A.G1) (y : X.F) : A.ρ1 (s * t) y = (A.co s t)⁻¹ * A.ρ1 s (A.ρ1 t y) * A.co s t := by
-  rw [A.ρ_mul]; group
-theorem ρ_inv_ρ (s : A.G1) (y : X.F) : A.ρ1 s⁻¹ (A.ρ1 s y) = A.co s⁻¹ s * y * (A.co s⁻¹ s)⁻¹ := by
-  rw [A.ρ_mul, inv_mul_cancel, A.ρ_one]; rfl
 theorem ρ_ρ_inv (s : A.G1) (y : X.F) : A.ρ1 s (A.ρ1 s⁻¹ y) = A.co s s⁻¹ * y * (A.co s s⁻¹)⁻¹ := by
   rw [A.ρ_mul, mul_inv_cancel, A.ρ_one]; rfl
-theorem ρ_co_inv (s : A.G1) : A.ρ1 s (A.co s⁻¹ s) = A.co s s⁻¹ := by
-  have h := A.co_co s s⁻¹ s
-  simpa using h
 theorem co_small (N : Subgroup X.F) (hN : IsOpen (N : Set X.F)) : ∃ U : Subgroup (padicAbsGaloisGroup p),
     IsOpen (U : Set (padicAbsGaloisGroup p)) ∧ U ≤ A.G1 ∧
       ∀ s t : A.G1, (s : padicAbsGaloisGroup p) ∈ U → (t : padicAbsGaloisGroup p) ∈ U → A.co s t ∈ N := by
@@ -104,15 +97,10 @@ def rightHom : GroupCrossedProduct A →* A.G1 where
 theorem inl_injective : Function.Injective (inl : X.F → GroupCrossedProduct A) := fun _ _ h => congrArg GroupCrossedProduct.left h
 @[simp] theorem inl_inj {v w : X.F} : (inl v : GroupCrossedProduct A) = inl w ↔ v = w := inl_injective.eq_iff
 theorem inl_left_mul_inr_right (a : GroupCrossedProduct A) : inl a.left * inr a.right = a := GroupCrossedProduct.ext (by simp) (by simp)
-theorem inr_one : (inr 1 : GroupCrossedProduct A) = 1 := rfl
-theorem inr_mul_inr (s t : A.G1) : (inr s * inr t : GroupCrossedProduct A) = inl (A.co s t) * inr (s * t) :=
-  GroupCrossedProduct.ext (by simp) (by simp)
 theorem mul_inl (a : GroupCrossedProduct A) (v : X.F) : a * inl v = inl (a.left * A.ρ1 a.right v * a.left⁻¹) * a :=
   GroupCrossedProduct.ext (by simp) (by simp)
 theorem conj_inl (a : GroupCrossedProduct A) (v : X.F) : a * inl v * a⁻¹ = inl (a.left * A.ρ1 a.right v * a.left⁻¹) := by
   rw [mul_inl, mul_inv_cancel_right]
-theorem inl_aut (s : A.G1) (v : X.F) : (inl (A.ρ1 s v) : GroupCrossedProduct A) = inr s * inl v * (inr s)⁻¹ := by
-  rw [conj_inl]; simp
 theorem eq_inl (a : GroupCrossedProduct A) (h : a.right = 1) : a = inl a.left := GroupCrossedProduct.ext rfl h
 instance instTopologicalSpace : TopologicalSpace (GroupCrossedProduct A) := TopologicalSpace.induced (fun a => (a.left, a.right)) inferInstance
 theorem continuous_pair : Continuous fun a : GroupCrossedProduct A => (a.left, a.right) := continuous_induced_dom

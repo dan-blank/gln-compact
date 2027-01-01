@@ -578,7 +578,6 @@ theorem F0_mk {B C : Pf p} (f : B ⟶ C) (b : B.T) : (F0 p).map f (mk b) = mk (f
 theorem smul_mk {C : Pf p} (x : Fl p) (b : C.T) : x • (mk b : (F0 p).obj C) = mk (C.s x * b) := rfl
 theorem mk_eq_zero {C : Pf p} {b : C.T} : (mk b : (F0 p).obj C) = 0 ↔ b ∈ C.tI :=
   Submodule.Quotient.mk_eq_zero _
-theorem mk_add {C : Pf p} (a b : C.T) : (mk (a + b) : (F0 p).obj C) = mk a + mk b := rfl
 theorem mk_sub {C : Pf p} (a b : C.T) : (mk (a - b) : (F0 p).obj C) = mk a - mk b := rfl
 variable (p) in
 def S0 : Set (Fl p) := {x | nF x < 1}

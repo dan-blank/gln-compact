@@ -91,14 +91,6 @@ namespace Scales
 variable {ι : Type} {c : Scales ι} {Λs : ι → DepthSpace} {D : c.DepthLimit Λs Λ'}
   {E F : ∀ i, Bundle (Λs i)} {E' F' : Bundle Λ'}
 
-theorem IsTame.dual [c.IsTame E] (d : ∀ i, Dual (E i) (F i)) : c.IsTame F := by
-  refine ⟨by simpa only [(d _).dim_eq] using IsTame.dim_le (c := c) (E := E), fun ε pos => ?_⟩
-  refine (IsTame.deg_le (c := c) (E := E) ε pos).imp fun t h => h.mono fun i h S hS => ?_
-  obtain ⟨S, rfl⟩ := (d i).sub.surjective S
-  rw [Dual.finDeg_sub] at hS
-  rw [(d i).deg_sub hS, (d i).deg_top, (d i).dim_eq, Dual.val_sub]
-  exact ⟨by linarith [(h S hS).2], by linarith [(h S hS).1]⟩
-
 structure DualLimit (d : ∀ i, Dual (E i) (F i)) (d' : Dual E' F') (L : c.BundleLimit D E E')
     (M : c.BundleLimit D F F') : Prop where
   sub : ∀ {S S'}, M.SubLim (fun i => (d i).sub (S i)) (d'.sub S') ↔ L.SubLim S S'

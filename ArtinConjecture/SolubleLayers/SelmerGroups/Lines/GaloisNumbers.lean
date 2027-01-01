@@ -120,13 +120,6 @@ theorem galVec_map [IsLocalRing R'] [Algebra A' R'] (h : ρ.Lined A E S Z Q ℓ)
   rw [show ⇑f ∘ (0 : ι → R) = 0 from funext fun _ => map_zero f] at this
   simpa only [GalMat.vec_map, e] using (h.map f j hf).galVec_eq this
 
-theorem selIdeal_eq (h : ρ.Lined A E S Z Q ℓ) : ρ.selmerDetIdeal A S Z = Ideal.span {ρ.galVec A S Z Q ℓ Sum.inl} := by
-  obtain ⟨M, hM, e, -⟩ := h.exists_galMat
-  obtain ⟨z, hz⟩ := h.nonempty
-  obtain ⟨u, P, -⟩ := (hasModel h hM hz).shrink h hz id subset_rfl Set.subset_union_left h.new.not_mem
-    fun w hw _ => Set.mem_iUnion.1 hw
-  rw [← e]; exact P.symbolIdeal_eq
-
 theorem galVec_comp [IsLocalRing R] (h : ρ.Lined A E S Z Q ℓ) (e : ι' ↪ ι) :
     ∃ u : Rˣ, ∀ a, ρ.galVec A S Z (Q ∘ e) (ℓ ∘ e) a =
       u * ρ.galVec A S Z Q ℓ (Function.extend e (Sum.map e e ∘ a) Sum.inl) := by

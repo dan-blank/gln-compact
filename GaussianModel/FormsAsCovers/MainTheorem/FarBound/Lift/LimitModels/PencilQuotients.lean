@@ -72,32 +72,4 @@ theorem act_wordPoly (i) : act (poly X.e) (wordPoly i) = wordOp X.e i := by
   | nil => exact poly_of ..
   | cons _ _ ih => exact (act_comp ..).symm.trans (congrArg₂ _ (poly_of ..) ih)
 
-variable (β) in
-def preservedPolynomials : Set (FreeRing (Sym A)) :=
-  insert (.of .row) {y | ∃ (ι : Type) (_ : Fintype ι) (i : ι → Arrows β.charts), (∀ k, (i k).1.2.length ≤ β.length) ∧ ∑ k, wordPoly (i k).1 = y}
-
-theorem passes {b b' : β.ApproximatingLocalClass T w} {δ} (test : β.far.IsTest T) (small : w ∈ Set.Icc 0 (huge r)⁻¹) (pos : 0 < γ) (x : b.Holds X.e γ) (x' : b'.Holds X'.e γ)
-    (φ : X ⟶ Y) (φ' : X' ⟶ Y') (u : isoError φ ≤ γ) (u' : isoError φ' ≤ γ) (v : b.D.length b.t X ≤ b.D.length b.t Y + γ)
-    (v' : b'.D.length b'.t X' ≤ b'.D.length b'.t Y' + γ) {𝓐} (sub : preservedPolynomials β ⊆ 𝓐) (le : δ ≤ γ) :
-    Passes δ (10 * huge r * γ) 𝓐 (b.D.length b.t) (b'.D.length b'.t) Y Y' := by
-  intro U p p' tie
-  have more {b : β.ApproximatingLocalClass T w} {X : Ops (Sym A) (Spaces R)} : b.Holds X.e γ → b.Holds X.e (7 * γ) := fun ⟨F, ⟨n⟩, k, _⟩ =>
-    ⟨F, ⟨nearOf n (𝟙 X) (by rw [isoError_of_isIso]; linarith)⟩, k, by linarith⟩
-  obtain ⟨W, k, k', a, a', pull⟩ := exists_pulled φ.f φ'.f (tie.1.trans le) (tie.2.trans le) (isoError_f φ ▸ u) (isoError_f φ' ▸ u')
-  have old (y) (m : y ∈ preservedPolynomials β) : imageInvarianceDefectLeak k k' (act (poly X.e) y) (act (poly X'.e) y) ≤ 7 * γ := keeps_iff.1 <|
-    pull (by simp [poly_comm φ.comm]) (by simp [poly_comm φ'.comm]) ((isoError_of_isIso _).trans_le pos.le) ((isoError_of_isIso _).trans_le pos.le) ((tie.3 y (sub m)).trans le)
-  obtain ⟨V, H, H', l, l', Z, q, q', c, c', keep⟩ := Bridge.exists_related_lifts test small (by positivity) (more x) (more x')
-    ⟨a, a', by simpa using old _ (.inl rfl), @fun ι f i n => by simpa only [map_sum, act_wordPoly] using old (∑ k, wordPoly (i k).1) (.inr ⟨ι, f, i, n, rfl⟩)⟩
-  have big : γ ≤ huge r * γ := le_mul_of_one_le_left pos.le (by linarith [le_huge (r := r) (n := 0)])
-  have error {b : β.ApproximatingLocalClass T w} {H : _ ⥤ V.V} (l : Lifts H (b.D.length b.t)) {X Y} (φ : X ⟶ Y) (u : isoError φ ≤ γ) :
-      isoError (H.map φ) ≤ b.D.length b.t X - b.D.length b.t Y + 2 * (huge r * γ) := by
-    have := (b.test.length_le (cokernel φ)).trans (mul_le_mul_of_nonneg_left (le_of_add_le_of_nonneg_right u (len_nonneg _)) huge_pos.le)
-    rw [isoError_eq, l.len, l.len, l.rank]; linarith
-  refine ⟨V, H, H', l, l', Z, q ≫ H.map φ, q' ≫ H'.map φ', by grw [isoError_comp_le, error l φ u]; linarith, by grw [isoError_comp_le, error l' φ' u']; linarith, fun e e' h => ?_⟩
-  obtain ⟨P, f, g, i⟩ : ∃ (P : _) (f g : P ⟶ X), IsPullback f g (φ ≫ e) φ := ⟨_, _, _, .of_hasPullback ..⟩
-  obtain ⟨P', f', g', i'⟩ : ∃ (P : _) (f g : P ⟶ X'), IsPullback f g (φ' ≫ e') φ' := ⟨_, _, _, .of_hasPullback ..⟩
-  have j := (isoError_f _).trans_le ((isoError_pullback i).trans u); have j' := (isoError_f _).trans_le ((isoError_pullback i').trans u')
-  exact (keeps_push (by simpa using H.congr_map i.w) (by simpa using H'.congr_map i'.w)
-    (keep f g f' g' (by linarith) (by linarith) (pull congr($(i.w).f) congr($(i'.w).f) j j' (h.trans le)))).trans (by linarith)
-
 end FormsAsCovers.Summit.Far.Lift.Worlds

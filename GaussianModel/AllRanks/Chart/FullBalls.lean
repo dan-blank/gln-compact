@@ -1,5 +1,6 @@
 import GaussianModel.AllRanks.Chart.Coordinates
-import GaussianModel.AllRanks.Chain.Defs
+import GaussianModel.AllRanks.Chain.Action
+import GaussianModel.AllRanks.Chain.FullBallTransform
 
 noncomputable section
 

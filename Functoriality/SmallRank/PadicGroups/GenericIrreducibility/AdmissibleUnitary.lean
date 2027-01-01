@@ -1,5 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.GenericIrreducibility.TensorProductSchurLemma
-import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.CoverTopology
+import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.LiftedRadicals
+import Functoriality.SmallRank.PadicGroups.IntertwiningOperators.UnipotentModulus
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped Pointwise NNReal TensorProduct
 noncomputable section

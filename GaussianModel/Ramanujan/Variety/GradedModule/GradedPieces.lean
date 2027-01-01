@@ -115,8 +115,6 @@ def equiv (g : X.G) : V g ≃ₗ[k] (ofParts P).deg g := .ofInjective _ (P.of_in
 @[simp] theorem equiv_apply (v : V g) : P.equiv g v = P.of g v := rfl
 @[simp] theorem equiv_symm_of (v : V g) (h) : (P.equiv g).symm ⬝ ⟨P.of g v, h⟩ = v := (P.equiv g).symm_apply_apply v
 
-theorem hom_ext {u v : ofParts P ⟶ M} (e : ∀ g x, u (P.of g x) = v (P.of g x)) : u = v := hom_ext' fun g _ ⟨x, h⟩ => h ▸ e g x
-
 def desc (M : X.Mod) (u : ∀ g, V g →+ M) (mem : ∀ g v, u g v ∈ M.deg g) (e : ∀ g h (a : X.deg g) v, u (g + h) (P.act rfl a v) = a.1 • u h v) :
     ofParts P ⟶ M :=
   homOfParts (fun g => ((u g).codRestrict _ (mem g)).comp (P.equiv g).symm.toAddMonoidHom) <| by

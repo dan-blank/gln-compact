@@ -24,22 +24,6 @@ theorem finrank_riemannRochSpace_eq (hF : IsFunField k F) {g : ℤ} (hg : IsGenu
     (hD : 2 * g - 1 ≤ HDiv.deg D) : (Module.finrank k (LSp D) : ℤ) = HDiv.deg D + 1 - g :=
   finrank_LSp_of_large_degree CBaseT_base riemannRoch_all_function_fields hF hg D hD
 
-omit [IsAlgClosed k] in
-theorem riemannRochSpace_mono₆ {D D' : HDiv k F} (h : ∀ V, D V ≤ D' V) : LSp D ≤ LSp D' := by
-  intro f hf
-  rw [mem_riemannRochSpace_iff_inL₃] at hf ⊢
-  intro V t ht
-  exact (hf V t ht).trans (zpow_le_zpow_right_of_le_one₀ (zero_lt_iff.2 (unif_ne V ht)) ht.1.le
-    (neg_le_neg (h V)))
-
-theorem divisor_apply_le_deg_of_nonneg (hF : IsFunField k F) {D : HDiv k F} (h : ∀ V, 0 ≤ D V) (P : HPlace k F) :
-    D P ≤ HDiv.deg D := by
-  unfold HDiv.deg Finsupp.sum
-  simp only [place_deg_eq_one_of_isAlgClosed₄ hF, Nat.cast_one, mul_one]
-  by_cases hP : P ∈ D.support
-  · exact Finset.single_le_sum (fun V _ => h V) hP
-  · rw [Finsupp.notMem_support_iff.1 hP]; exact Finset.sum_nonneg fun V _ => h V
-
 theorem mem_place_of_mem_riemannRochSpace₂ (hF : IsFunField k F) {D : HDiv k F} {f : F} (hf : f ∈ LSp D) {V : HPlace k F}
     (hV : D V = 0) : f ∈ V.1 := by
   obtain ⟨t, ht⟩ := (exists_isUnif_and_exists_isDivOf₂ hF).1 V
@@ -70,28 +54,6 @@ theorem exists_single_pole_function (hF : IsFunField k F) {g : ℤ} (hg : IsGenu
   split_ifs at this ⊢ with h
   · subst h; omega
   · exact this
-
-theorem exists_sub_smul_mem_riemannRochSpace (hF : IsFunField k F) {g : ℤ} (hg : IsGenus k F g) (D : HDiv k F)
-    (hD : 2 * g - 1 ≤ HDiv.deg D) (P : HPlace k F) {y f : F} (hy : y ∈ LSp (D + Finsupp.single P 1))
-    (hy' : y ∉ LSp D) (hf : f ∈ LSp (D + Finsupp.single P 1)) : ∃ c : k, f - c • y ∈ LSp D := by
-  classical
-  have e : HDiv.deg (D + Finsupp.single P 1) = HDiv.deg D + 1 := by
-    rw [CPMove_deg_add, FunctionFieldNonGapPole.deg_single hF]
-  have h1 := finrank_riemannRochSpace_eq hF hg D hD
-  have h2 := finrank_riemannRochSpace_eq hF hg (D + Finsupp.single P 1) (by omega)
-  have := (hg.1 (D + Finsupp.single P 1)).1
-  have hle : LSp D ⊔ Submodule.span k {y} ≤ LSp (D + Finsupp.single P 1) :=
-    sup_le (riemannRochSpace_mono₆ fun V => by
-      simp only [Finsupp.add_apply, Finsupp.single_apply]; split_ifs <;> omega)
-      ((Submodule.span_singleton_le_iff_mem _ _).2 hy)
-  have := Submodule.finiteDimensional_of_le hle
-  have hlt : LSp D < LSp D ⊔ Submodule.span k {y} := lt_of_le_of_ne le_sup_left fun h =>
-    hy' (h ▸ Submodule.mem_sup_right (Submodule.mem_span_singleton_self y))
-  have h3 := Submodule.finrank_lt_finrank_of_lt hlt
-  rw [← Submodule.eq_of_le_of_finrank_le hle (by omega)] at hf
-  obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 hf
-  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.1 hb
-  exact ⟨c, by simpa using ha⟩
 
 theorem nonempty_degreeOnePlaceMulTable (hF : IsFunField k F) (T : Finset F) (hT : (0 : F) ∉ T) :
     Nonempty (DegreeOnePlaceMulTable k F T) := by

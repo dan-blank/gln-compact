@@ -17,8 +17,6 @@ theorem of_mem {a b : ℝ} (h : ∀ z, f z ∈ Set.Icc a b) : Bdd f := ⟨_, fun
 
 @[fun_prop] theorem comp (h : Bdd f) (e : Q → P) : Bdd fun z => f (e z) := h.imp fun _ h _ => h _
 
-theorem of_finite [Finite P] (f : P → ℝ) : Bdd f := Finite.exists_le _
-
 theorem map₂ {φ : ℝ × ℝ → ℝ} (c : Continuous φ) (h : Bdd f) (k : Bdd g) : Bdd fun z => φ (f z, g z) := by
   obtain ⟨⟨a, h⟩, b, k⟩ := And.intro h k
   exact (((isCompact_Icc (a := -a) (b := a)).prod (isCompact_Icc (a := -b) (b := b))).exists_bound_of_continuousOn c.continuousOn).imp

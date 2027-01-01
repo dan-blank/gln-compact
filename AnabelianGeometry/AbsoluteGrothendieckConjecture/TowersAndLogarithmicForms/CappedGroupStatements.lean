@@ -44,25 +44,6 @@ def BasicStatement : Prop := ∀ (X Y : Ctx p) (A : Arith X) (A' : Arith Y) (U :
         (∀ k, (b (Fin.natAdd R k) : X.F) = f k * y0 * (f k)⁻¹) ∧ f 0 = 1 ∧ (∀ k, f k ∈ U) ∧
         ∀ u ∈ U, ∃! k, u * (f k)⁻¹ ∈ V
 
-def GenusZeroTwistNormalizesCusp : Prop := ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F]
-    [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F] [TotallyDisconnectedSpace F]
-    (ρ1 : G1 →* MulAut F) (ρ : H0 →* MulAut F) (n : ℕ) (α β : Fin 0 → F) (x : Fin n → F),
-    ProP p F → MarkSys p α β x → Ext p ρ1 ρ x → ∀ c : Fin n,
-    ∃ (u : G1 → F) (ρ2 : G1 →* MulAut F) (e : Multiplicative ℤ_[p] →* F), Continuous u ∧
-      (∀ σ τ, u (σ * τ) = u σ * ρ1 σ (u τ)) ∧ (∀ σ y, ρ2 σ y = u σ * ρ1 σ y * (u σ)⁻¹) ∧ Continuous e ∧
-      e (Multiplicative.ofAdd 1) = x c ∧
-      ∀ σ : G1, ρ2 σ (x c) = e (Multiplicative.ofAdd ((padicCyclotomicChar (σ : padicAbsGaloisGroup p) : ℤ_[p]ˣ) : ℤ_[p]))
-
-def MarkedExtensionSplits₂ : Prop := ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E]
-    [IsTopologicalGroup E] [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E] (pr : E →* G1) (n : ℕ)
-    (α β : Fin 0 → pr.ker) (x : Fin n → pr.ker), Continuous pr → Function.Surjective pr → ProP p pr.ker →
-    MarkSys p α β x →
-    (∀ c : Fin n, ∃ e : Multiplicative ℤ_[p] →* pr.ker, Continuous e ∧ e (Multiplicative.ofAdd 1) = x c ∧
-      ∀ γ : E, ∃ t : pr.ker, γ * x c * γ⁻¹ =
-        ((t * e (Multiplicative.ofAdd ((padicCyclotomicChar ((pr γ : G1) : padicAbsGaloisGroup p) : ℤ_[p]ˣ) : ℤ_[p])) * t⁻¹ : pr.ker) : E)) →
-    IsClosed (G1 : Set (padicAbsGaloisGroup p)) → ∀ c : Fin n, ∃ s : G1 →* E, Continuous s ∧ (∀ σ, pr (s σ) = σ) ∧
-      ∀ σ, ∃ z ∈ Cyc (x c), s σ * x c * (s σ)⁻¹ = (z : E)
-
 def L0c : Prop := ∀ (X : Ctx p) (A : Arith X) (c0 : Fin X.n), AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p X.ρ (X.x c0) → X.g = 0 → 3 ≤ X.n →
     NoStableNoncuspidalClass p X.ρ X.x → IsLine1 p A.ρ1 X.x
 def ReductionStatement : Prop := L0c p → GenusZeroLocalTheoremSplit p

@@ -19,10 +19,6 @@ theorem Cl.fg (hS : IsPrimeSet K S) :
     ∃ s : Finset (Cl K S), (Subgroup.closure (s : Set (Cl K S))).topologicalClosure = ⊤ :=
   Cheb.cl_fg hS
 
-theorem countable_unramOutside (hS : IsPrimeSet K S) :
-    {L : LimitField p | L ≤ K ∧ UnramOutside K L S}.Countable :=
-  (Cheb.countable_unramOutside hS).mono fun _ h => h.2
-
 theorem isFixedField_of_unramOutside (hK : IsFixedField K.toSubgroup) (hS : IsPrimeSet K S)
     (hf : ∀ w ∈ S, w.IsFixed) {L : LimitField p} (h : UnramOutside K L S) : IsFixedField L.toSubgroup :=
   Cheb.isFixedField_of_unramOutside hK hS hf h

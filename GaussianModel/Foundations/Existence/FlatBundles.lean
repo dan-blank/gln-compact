@@ -28,8 +28,6 @@ instance : CoeFun (Flat X G) fun _ => X → X → G := ⟨toFun⟩
 
 variable (ρ : Flat X G)
 
-theorem self : ∀ᶠ x in cofinite, ρ x x = 1 := ρ.flat.mono fun _ h => by simpa using h.self_of_nhds.self_of_nhds
-
 @[simps] def map (f : G →* H) : Flat X H :=
   ⟨fun x y => f (ρ x y), ρ.flat.mono fun _ h => h.mono fun _ h => h.mono fun _ h => by rw [← map_mul, h]⟩
 

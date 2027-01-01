@@ -96,11 +96,4 @@ theorem exists_nat_mul_le {ι : Type} [Finite ι] (z : ι → Adele F) (h : 𝔫
   grw [Nat.cast_mul, norm_mul, norm_nat_le_of_dvd v (Finset.dvd_prod_of_mem N (Finset.mem_univ i)), mul_assoc, a]
   simpa using norm_le_absAt (v := v) 𝔫.absNorm_mem
 
-theorem exists_sub_le_absAt (z : Adele F) (h : 𝔫 ≠ ⊥) : ∃ a : F, ∀ v, ‖ev v z - algebraMap F _ a‖ ≤ absAt v 𝔫 := by
-  obtain ⟨a, m⟩ := exists_add_integral z
-  obtain ⟨b, l⟩ := exists_int_congr m (mt Ideal.absNorm_eq_zero_iff.1 h)
-  refine ⟨b - a, fun v => le_trans ?_ (norm_le_absAt 𝔫.absNorm_mem)⟩
-  rw [map_sub, sub_sub_eq_add_sub]
-  simpa only [map_add, ev_algebraMap, map_natCast] using l v
-
 end Automorphic

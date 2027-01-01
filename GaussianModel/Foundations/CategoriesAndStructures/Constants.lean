@@ -23,18 +23,6 @@ theorem IsQuot.along (h : IsQuot X Y Q) (i : Injective (ev f)) : IsQuot (along f
   refine ⟨fun _ => .imp fun _ => .imp_left (@l _), B, _, q, fun a b e => hg (funext fun _ => i (by simpa using e)), (along_im (g ())).symm, s, fun a => ?_⟩
   rw [hq, ev_comp]; exact ⟨fun m => ⟨_, m, rfl⟩, fun ⟨y, m, e⟩ => (show y = ev g a from funext fun _ => i e) ▸ m⟩
 
-structure Embeds [World L] (δ : PrimeDivisors L P) {U : C} (φ : Subobject U → L.Sub ι) : Prop where
-  map_sup (Y Y' : Subobject U) : φ (Y ⊔ Y') = φ Y ⊔ φ Y'
-  map_inf (Y Y' : Subobject U) : φ (Y ⊓ Y') = φ Y ⊓ φ Y'
-  rk_eq (Y : Subobject U) : rk (φ Y) = rank (Y : C)
-  bdl (Y : Subobject U) : Bdl (φ Y)
-  ht_eq {Y : Subobject U} : IsSubbundle Y → ht (φ Y) = height Y
-  distAt_eq {Y Y' : Subobject U} (p : P) {Δ : ℝ} : IsSubbundle Y → IsSubbundle Y' → 0 < Δ →
-    distAt (Δ • δ.div p) (φ Y) (φ Y') = τ.distance p Δ Y Y'
-
 variable {τ} [World L] {δ : PrimeDivisors L P} {U : C}
-
-theorem Embeds.dist_eq {φ : Subobject U → L.Sub ι} (h : Embeds τ δ φ) (Y Y') : dist (φ Y) (φ Y') = distance Y Y' := by
-  rw [dist_eq_rk, ← h.map_sup, ← h.map_inf, h.rk_eq, h.rk_eq, distance]
 
 end GaussianFoundations.Bridge

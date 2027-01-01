@@ -54,23 +54,10 @@ def height (x : Roots K) : ℝ≥0 := gauss 1 (fn x)
 @[simp] theorem height_up : (up x).height = x.height := by simp [height]
 @[simp] theorem height_eq_zero : x.height = 0 ↔ x = 0 := by rw [height, gauss_eq_zero one_pos, fn_eq_zero]
 @[simp] theorem height_zero : (0 : Roots K).height = 0 := by simp
-theorem height_le_iff : x.height ≤ y.height ↔ ‖x‖ ≤ ‖y‖ := gauss_fn_le_iff one_pos
 theorem gauss_smul (p : 0 < ρ) (c : ℚ_[ℓ]) (f : Curve) : gauss ρ (c • f) = ‖c‖₊ ^ ρ * gauss ρ f := by rw [Algebra.smul_def, map_mul, gauss_algebraMap p]
 theorem height_smul (c : ℚ_[ℓ]) : (c • x).height = ‖c‖₊ * x.height := by simp [height, gauss_smul]
 theorem height_add_le {C} (a : x.height ≤ C) (b : y.height ≤ C) : (x + y).height ≤ C := by rw [height, map_add]; exact Valuation.map_add_le _ a b
 theorem unity_ne : (unity : Roots K) ≠ 0 := by rw [Ne, ← fn_eq_zero, fn_unity]; exact elementT_ne_zero
-theorem height_unity_pos : 0 < (unity : Roots K).height := pos_iff_ne_zero.2 (height_eq_zero.not.2 unity_ne)
-variable (K) in
-theorem exists_norm_le (C : ℝ≥0) : ∃ r < 1, ∀ x : Roots K, x.height ≤ C → ‖x‖ ≤ r := by
-  obtain ⟨c, h⟩ := NormedField.exists_lt_nnnorm ℚ_[ℓ] (C / (unity : Roots K).height)
-  rw [div_lt_iff₀ height_unity_pos, ← height_smul] at h
-  exact ⟨_, norm_lt_one _, fun x l => height_le_iff.1 (l.trans h.le)⟩
-
-variable (K) in
-theorem exists_le_norm {C : ℝ≥0} (p : 0 < C) : ∃ r > 0, ∀ x : Roots K, C ≤ x.height → r ≤ ‖x‖ := by
-  obtain ⟨c, q, h⟩ := NormedField.exists_nnnorm_lt ℚ_[ℓ] (div_pos p (height_unity_pos (K := K)))
-  rw [lt_div_iff₀ height_unity_pos, ← height_smul] at h
-  exact ⟨_, norm_pos_iff.2 (smul_ne_zero (nnnorm_pos.1 q) unity_ne), fun x l => height_le_iff.1 (h.le.trans l)⟩
 end Roots
 
 namespace Shtuka

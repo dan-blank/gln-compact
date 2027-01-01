@@ -582,29 +582,6 @@ end SeesawGeneralBase
 
 end
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry in
-theorem solution
-    {R : Type u} [CommRing R] {X : Scheme.{u}} (c : X ⟶ Spec (CommRingCat.of R)) [IsProper c] [Flat c]
-    (hH0 : ∀ (B : Type u) [CommRing B] [Algebra R B],
-      Function.Bijective (Limits.pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap R B)))).appTop)
-    {T : Scheme.{u}} [IsLocallyNoetherian T] (t : T ⟶ Spec (CommRingCat.of R))
-    (N InvariantUnderN : (Limits.pullback c t).Modules)
-    (hN : Scheme.Modules.IsInvertible N) (hInvariantUnderN : Scheme.Modules.IsInvertible InvariantUnderN)
-    (exists_place_above₆ : ∀ (K : Type u) [Field K] (k : Spec (CommRingCat.of K) ⟶ T),
-      (∃ s : Γ((Scheme.Modules.pullback (Limits.pullback.fst (Limits.pullback.snd c t) k)).obj N, ⊤), s ≠ 0) →
-      (∃ s' : Γ((Scheme.Modules.pullback (Limits.pullback.fst (Limits.pullback.snd c t) k)).obj InvariantUnderN, ⊤), s' ≠ 0) →
-        Nonempty ((Scheme.Modules.pullback (Limits.pullback.fst (Limits.pullback.snd c t) k)).obj N ≅
-          SheafOfModules.unit (Limits.pullback (Limits.pullback.snd c t) k).ringCatSheaf))
-    (hinv : ∀ (Y : Scheme.{u}) (g : Y ⟶ Limits.pullback c t),
-      Nonempty ((Scheme.Modules.pullback g).obj N ≅ SheafOfModules.unit Y.ringCatSheaf) →
-        Nonempty ((Scheme.Modules.pullback g).obj InvariantUnderN ≅ SheafOfModules.unit Y.ringCatSheaf)) :
-    ∃ (Z : Scheme.{u}) (ι : Z ⟶ T), IsClosedImmersion ι ∧
-      ∀ {T' : Scheme.{u}} (ψ : T' ⟶ T),
-        (∃ z : T' ⟶ Z, z ≫ ι = ψ) ↔
-          Scheme.Modules.LocallyIsoOver (Limits.pullback.snd (Limits.pullback.snd c t) ψ)
-            ((Scheme.Modules.pullback (Limits.pullback.fst (Limits.pullback.snd c t) ψ)).obj N)
-            (SheafOfModules.unit (Limits.pullback (Limits.pullback.snd c t) ψ).ringCatSheaf) :=
-  SeesawGeneralBase.main c t hH0 N InvariantUnderN hN hInvariantUnderN exists_place_above₆ hinv
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_isClosedImmersion_forall_iff_locallyIsoOver_unit_of_flat_of_isProper
 end FermatProofs
 section

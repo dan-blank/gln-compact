@@ -34,8 +34,6 @@ theorem mk_zero : mk (fun _ : κ => 0) = 0 := rfl
 
 theorem mk_add (x y : κ → PartitionProfile) : mk x + mk y = mk fun i => join (x i) (y i) := rfl
 
-theorem smul_mk (c : ℝ≥0) (x : κ → PartitionProfile) : c • mk x = mk fun i => c • x i := rfl
-
 variable [Finite κ]
 
 instance instAddCommMonoid : AddCommMonoid (ProfileClass κ) where

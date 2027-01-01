@@ -28,12 +28,6 @@ variable {c} {c' : SmoothCurve L'} {x : c.Valued Ω} {x' : c'.Valued Ω}
 theorem SameTangent.type_eq (h : c.SameTangent c' q x x') (p : 0 < q) : c.tangentType x = (c'.tangentType x').rescale p :=
   (sameTangent_iff_same.1 h).lim_eq.trans (TripodRankType.lim_rescale p)
 
-theorem SameTangent.type_eq_one (h : c.SameTangent c' 1 x x') : c.tangentType x = c'.tangentType x' := by
-  simpa [tangentType] using (sameTangent_iff_same.1 h).lim_eq
-
-theorem SameTangent.moduli_eq {c' : SmoothCurve L} (h : c'.SameTangent c q c'.self c.self) (p : 0 < q) (e : c'.consts = c.consts) :
-    c'.moduli = c.moduli := by rw [moduli, h.type_eq p, TripodRankType.field_rescale, e, moduli]
-
 end
 
 variable [Converges]
@@ -61,15 +55,5 @@ theorem moduli_flow (ξ) (h : c.moduli X) : c.moduli (c.flow ξ X) :=
   (TripodRankType.field_le (k := c.consts) (M := Integers.into (c.translation ξ) c.moduli) (fun _ _ X (m : c.C X) => by simp [c.alg_of_const m, m, c.consts_le_moduli m])
     (fun _ _ r m s => Integers.into_apply.2 ⟨c.moduli_le (TripodRankType.shadow_mem r m s), by
       rw [translation_apply, c.flow_shadow r m]; exact TripodRankType.shadow_mem (r.rescale _) m s⟩) h).2
-
-theorem isModuli_moduli : c.IsModuli c.moduli := ⟨c.moduli_le, fun {Ω _ _ σ A} h => by
-  obtain ⟨_, s⟩ := (Moved.embed σ).isTangent_iff.1 h
-  rw [invariants_eq, ← s.lim_eq]; exact c.range_moduli σ⟩
-
-theorem isModuli_iff : c.IsModuli M ↔ M = c.moduli := by
-  refine ⟨fun h => ?_, fun e => e ▸ c.isModuli_moduli⟩
-  obtain ⟨Ω, _, _, j, A, (t : c.IsTangent (c.embed (j.toPartialFieldEmb _)) A), -⟩ := Moved.exists_tangent (x := c.self) (.embed _)
-  have e : M.image j = c.moduli.image j := (h.eq t).trans (c.isModuli_moduli.eq t).symm
-  simpa using congrArg (SubField.preimage j) e
 
 end GaussianFoundations.Moduli.SmoothCurve

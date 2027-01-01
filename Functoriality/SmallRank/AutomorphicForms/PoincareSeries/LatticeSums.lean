@@ -75,45 +75,6 @@ section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal NNReal
 noncomputable section
-namespace SymplecticTransfer
-open AdelicSymplecticBasics
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ} {κ : ℝ}
-  {σ0 : Sigma0 F S0 n κ}
-theorem SmoothC.cont' {α : Sp n ℝ → ℂ} (h : SmoothC α) : Continuous α := by
-  obtain ⟨-, a, ha, e⟩ := h
-  rw [funext e]
-  exact ha.continuous.comp (continuous_pi fun i => continuous_pi fun j => continuous_symplectic_entry i j)
-theorem IsAdelicTestFunction.bd {α : GA F S0 n → ℂ} (h : IsAdelicTestFunction α) : Measurable α ∧ ∃ (Ω : Set (GA F S0 n)) (c : ℝ≥0∞),
-    IsCompact Ω ∧ c ≠ ⊤ ∧ ∀ x, ‖α x‖ₑ ≤ Ω.indicator (fun _ => c) x := by
-  obtain ⟨a, J, ha, ho, hc, e⟩ := h
-  have c1 : Continuous fun g : GA F S0 n => ∏ w, a w (g.1.1 w) := continuous_finsetProd _ fun w _ =>
-    (ha w).cont'.comp ((continuous_apply w).comp (continuous_fst.comp continuous_fst))
-  have c2 : Continuous fun g : GA F S0 n => (g.1.2, g.2) := by fun_prop
-  refine ⟨?_, ?_⟩
-  · rw [funext e]
-    exact c1.measurable.mul ((measurable_one.indicator ho.measurableSet).comp c2.measurable)
-  have c3 : Continuous fun p : (InfinitePlace F → Sp n ℝ) × (GS F S0 n × FiniteAdelicSymplecticGroup F S0 n) =>
-    (((p.1, p.2.1), p.2.2) : GA F S0 n) := by fun_prop
-  have hΩ := ((isCompact_univ_pi fun w => (ha w).1.isCompact).prod hc).image c3
-  obtain ⟨C, hC⟩ := hΩ.exists_bound_of_continuousOn c1.continuousOn
-  refine ⟨_, ENNReal.ofReal C, hΩ, ENNReal.ofReal_ne_top, fun x => ?_⟩
-  by_cases h0 : α x = 0
-  · simp [h0]
-  rw [e] at h0
-  have hJ : (x.1.2, x.2) ∈ (J : Set _) := Set.mem_of_indicator_ne_zero (right_ne_zero_of_mul h0)
-  have hx : x ∈ (fun p : (InfinitePlace F → Sp n ℝ) × (GS F S0 n × FiniteAdelicSymplecticGroup F S0 n) =>
-      (((p.1, p.2.1), p.2.2) : GA F S0 n)) '' ((Set.univ.pi fun w => tsupport (a w)) ×ˢ (J : Set _)) :=
-    ⟨(x.1.1, (x.1.2, x.2)), ⟨fun w _ => subset_tsupport _
-      (Finset.prod_ne_zero_iff.1 (left_ne_zero_of_mul h0) w (Finset.mem_univ _)), hJ⟩, rfl⟩
-  rw [Set.indicator_of_mem hx, e, Set.indicator_of_mem hJ, Pi.one_apply, mul_one, ← ofReal_norm]
-  exact ENNReal.ofReal_le_ofReal (hC x hx)
-end SymplecticTransfer
-end
-end
-section
-open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
-open scoped ENNReal NNReal
-noncomputable section
 namespace SymplecticTransfer.PoincareSeriesBound
 open AdelicSymplecticBasics AbstractUnfolding
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ} {κ : ℝ}

@@ -152,13 +152,6 @@ theorem times_sup (Y : SumSubobject S Unit) (X X' : SumSubobject W ι) : times Y
   rw [sup_im]; simp only [im_times]
   exact im_le_sup (B ◁ biprod.fst) (B ◁ biprod.snd) (by simp [tensorHom_def'])
 
-theorem sup_times (Y Y' : SumSubobject S Unit) (X : SumSubobject W ι) : times (Y ⊔ Y') X = times Y X ⊔ times Y' X := by
-  refine le_antisymm ?_ (sup_le (times_mono le_sup_left le_rfl) (times_mono le_sup_right le_rfl))
-  obtain ⟨⟨A, f, rfl⟩, A', f', rfl⟩ := And.intro (exists_im_unit Y) (exists_im_unit Y')
-  obtain ⟨B, g, -, rfl⟩ := exists_im X
-  rw [sup_im]; simp only [im_times]
-  exact im_le_sup (biprod.fst ▷ B) (biprod.snd ▷ B) (by simp [MonoidalCategory.tensorHom_def])
-
 theorem IsQuot.times {Y : SumSubobject S Unit} (b : IsBundle S) (b' : IsBundle W) (k : IsQuot ⊥ Y R) (h : IsQuot X' X Q) :
     IsQuot (times Y X') (times Y X) (R ⊗ Q) := .reindex (by simpa using k.tensor b b' h) _
 
@@ -242,10 +235,6 @@ theorem act_reindex (e : ι ≃ κ) : (act I X).reindex e = act I (X.reindex e) 
 theorem push_act (u : W ⟶ W') : push u (act I X) = act I (push u X) := by
   obtain ⟨⟨A, f, -, rfl⟩, B, g, rfl⟩ := And.intro (exists_im X) (exists_im_unit I); simp [im_act]
 
-theorem act_le : act I X ≤ X := by
-  obtain ⟨⟨A, f, -, rfl⟩, B, g, rfl⟩ := And.intro (exists_im X) (exists_im_unit I)
-  rw [im_act]; exact im_le_im _ fun _ => (Category.assoc ..).symm
-
 @[simp] theorem top_act : act ⊤ X = X := by
   obtain ⟨A, f, -, rfl⟩ := exists_im X
   rw [← im_epi (𝟙 _), im_act]; exact im_eq_im (λ_ A).hom (by simp)
@@ -258,8 +247,6 @@ theorem act_times (Y : SumSubobject S Unit) : times (act I Y) X = act I (times Y
 theorem times_act (Y : SumSubobject S Unit) : times Y (act I X) = act I (times Y X) := by rw [times, tensor_act, act_reindex, times]
 theorem act_act : act (act I J) X = act I (act J X) := by rw [act, act_times, push_act]; rfl
 theorem act_comm : act I (act J X) = act J (act I X) := by rw [act, times_act, push_act]; rfl
-theorem sup_act : act (I ⊔ J) X = act I X ⊔ act J X := by rw [act, sup_times, push_sup]; rfl
-
 instance : CommMonoid (UnitSubobject C) where
   mul := act
   one := ⊤
@@ -284,16 +271,10 @@ theorem times_lat (I : ι → UnitSubobject C) : times (act J (⊤ : SumSubobjec
   rw [show act J ⊤ = lat S fun _ : Unit => J by ext; simp [lat]; exact ⟨fun h _ => h, fun h => h ()⟩, times, lat_tensor]
   ext; simp [lat]
 
-theorem act_lat (I : ι → UnitSubobject C) : act J (lat W I) = lat W fun i => J * I i := by rw [← push_lat (λ_ W).hom fun i => J * I i, ← times_lat, act_top, act]
-
 theorem up_lat (I : ι → UnitSubobject C) : up S (lat W I) = lat (S ⊗ W) I := by
   rw [up, ← top_act ⊤, times_lat]; exact congrArg _ (funext fun _ => one_mul _)
 
 variable {I J} {X' X : SumSubobject W ι}
-
-theorem act_mono (l : I ≤ J) (h : X' ≤ X) : act I X' ≤ act J X := (pushHom _).mono (times_mono l h)
-theorem subobjectRank_act (b : IsBundle W) : rnk (act I X) = rnk I * rnk X := by simp [act, times, subobjectRank_tensor Rules.bundle_unit b]
-theorem degree_act₂ (b : IsBundle W) : dgr (act I X) = rnk I * dgr X + rnk X * dgr I := by simp [act, times, degree_tensor₂ Rules.bundle_unit b]
 
 theorem Sat.push (s : Sat X' X) (u : W ⟶ W') [IsIso u] : Sat (push u X') (push u X) :=
   (exists_quot s.le).elim fun _ h => (h.push u).bundle_iff.1 (h.bundle_iff.2 s)

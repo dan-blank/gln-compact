@@ -19,9 +19,6 @@ def GoodFrom : Prop := ∀ a ≥ n, E.Good a
 theorem Tame.of_equiv {V : ℤ → Type} [∀ a, AddCommGroup (V a)] [∀ a, Module R (V a)] [∀ a, Module.Finite R (V a)] [∀ a, Module.Projective R (V a)]
     (e : ∀ a : ℤ, V a ≃ₗ[R] E.Part a) : Tame E := ⟨fun a => .equiv (e a), fun a => .of_equiv (e a)⟩
 
-theorem Tame.left [Tame F] [Tame G] {u : E ⟶ F} {v : F ⟶ G} (i : Injective u.hom) (e : Exact u.hom v.hom) : Tame E :=
-  .of_equiv (V := fun a => (v.part a).ker) fun a => (LinearEquiv.ofInjective _ (part_injective i a) ≪≫ₗ .ofEq _ _ (part_exact e a).linearMap_ker_eq.symm).symm
-
 theorem Tame.right [Tame E] [Tame F] {u : E ⟶ F} {v : F ⟶ G} (e : Exact u.hom v.hom) (s : Surjective v.hom) : Tame G :=
   .of_equiv (V := fun a => _ ⧸ (u.part a).range) fun a => (part_exact e a).linearEquivOfSurjective (part_surjective s a)
 

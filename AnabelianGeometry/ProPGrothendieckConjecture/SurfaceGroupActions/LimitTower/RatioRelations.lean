@@ -20,19 +20,6 @@ theorem is1_frac {R M M' : Type} [CommRing R] [Field M] [Field M'] (φ : R →+*
     exact ⟨Ideal.Quotient.mk _ a, Ideal.Quotient.mk _ b, e⟩
   exact ⟨(IsLocalization.algEquiv (nonZeroDivisors S) M M').toRingEquiv, fun p =>
     (IsLocalization.algEquiv (nonZeroDivisors S) M M').commutes (Ideal.Quotient.mk _ p)⟩
-theorem comp_mem_formCurvePoints_map_iff {k K m : Type} [Field k] [Field K] [Fintype m] (σ : k ≃+* K) (F : MvPolynomial (m ⊕ m) k) (y : m → k) :
-    (σ ∘ y) ∈ FormCurvePoints (map (σ : k →+* K) F) ↔ y ∈ FormCurvePoints F := by
-  have h1 : ∀ a : m → k, (σ ∘ a) ⬝ᵥ (σ ∘ y) = 0 ↔ a ⬝ᵥ y = 0 := fun a => by
-    rw [← σ.map_eq_zero_iff (x := a ⬝ᵥ y)]
-    simp [dotProduct, map_sum]
-  have h2 : ∀ a b : m → k, eval (Sum.elim (σ ∘ a) (σ ∘ b)) (map (σ : k →+* K) F) = 0 ↔ eval (Sum.elim a b) F = 0 := fun a b => by
-    rw [← σ.map_eq_zero_iff (x := eval _ F), ← Sum.comp_elim]
-    exact Eq.congr_left (map_eval (σ : k →+* K) _ F).symm
-  have hs : Function.Surjective fun a : m → k => σ ∘ a := σ.surjective.comp_left
-  refine and_congr (not_congr ?_) ?_
-  · simp [funext_iff]
-  · rw [hs.forall₂]
-    simp only [h1, h2]
 variable {k Q : Type} [Field k] [CharZero k] [IsAlgClosed k] [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q]
   {T : BranchedGaloisCover k Q} {h : ℕ} {ω : Fin h → T.KK}
 theorem is1_rel (H : placesConstantsAndValues T) (hh : 2 ≤ h) (hω : LinearIndependent k ω) (p : MvPolynomial (Fin h × Fin h) k) :
@@ -67,61 +54,4 @@ theorem is1_gen {M : IntermediateField k T.KK} (e : rt T ω = M) : ∃ φ : MvPo
   refine ⟨(aeval (R := k) fun x : Fin h × Fin h => ω x.1 / ω x.2).toRingHom.codRestrict (rt T ω) hm, fun _ => rfl, fun z => ?_⟩
   obtain ⟨a, b, h1⟩ := (IntermediateField.mem_adjoin_range_iff k _ z.1).1 (e.le z.2)
   exact ⟨a, b, Subtype.ext h1⟩
-theorem is1_of : allTowerSecondProperty → allTowerFirstProperty₂ → limitTowerFirstIsomorphism := fun H HZ k _ _ _ Q _ _ _ _ _ _ T G _ _ r h ω ω' ρ ρ' F σ κ hh hL hL' e e' hρ => by
-  have H := placesConstantsAndValues_of_allTower T H
-  have z1 := (HZ k Q T G r h ω ρ F hh hL).1
-  have z2 := (HZ k Q T G r h ω' ρ' _ hh hL').1
-  obtain ⟨φ, h1, s1⟩ := is1_gen e
-  obtain ⟨ψ, h2, s2⟩ := is1_gen e'
-  have hs : Function.Surjective fun a : Fin h → k => σ ∘ a := σ.surjective.comp_left
-  obtain ⟨θ, hθ⟩ := is1_frac φ (ψ.comp (map (σ : k →+* k))) (fun p => by
-    rw [Subtype.ext_iff, Subtype.ext_iff, RingHom.comp_apply, h1, h2]
-    refine (is1_rel H hh hL.1 p).trans (Iff.trans ?_ (is1_rel H hh hL'.1 _).symm)
-    refine Iff.trans ?_ hs.forall.symm
-    refine forall_congr' fun y => imp_congr ?_ (imp_congr (by simp) ?_)
-    · exact (Set.ext_iff.1 z1 y).symm.trans ((comp_mem_formCurvePoints_map_iff σ F y).symm.trans (Set.ext_iff.1 z2 _))
-    · rw [← σ.map_eq_zero_iff]
-      refine Eq.congr_left ((map_eval (σ : k →+* k) _ p).trans ?_)
-      congr 2
-      ext x
-      simp) s1 (fun z => by
-    obtain ⟨a, b, h3⟩ := s2 z
-    obtain ⟨a, rfl⟩ := map_surjective (σ : k →+* k) σ.surjective a
-    obtain ⟨b, rfl⟩ := map_surjective (σ : k →+* k) σ.surjective b
-    exact ⟨a, b, h3⟩)
-  have hθ' : ∀ p, (θ (φ p)).1 = aeval (fun x => ω' x.1 / ω' x.2) (map (σ : k →+* k) p) := fun p => by rw [hθ, RingHom.comp_apply, h2]
-  let Rl : T.KK → T.KK → Prop := fun x x' => ∃ z : fx k T.af r.ker, z.1 = x ∧ (θ z).1 = x'
-  have rc : ∀ c, Rl (algebraMap k _ c) (algebraMap k _ (σ c)) := fun c => ⟨φ (C c), by simp [h1], by simp [hθ']⟩
-  have rx : ∀ i j, Rl (ω i / ω j) (ω' i / ω' j) := fun i j => ⟨φ (X (i, j)), by simp [h1], by simp [hθ']⟩
-  have ra : ∀ {a a' b b'}, Rl a a' → Rl b b' → Rl (a + b) (a' + b') := by
-    rintro _ _ _ _ ⟨a, rfl, rfl⟩ ⟨b, rfl, rfl⟩; exact ⟨a + b, rfl, by rw [map_add]; rfl⟩
-  have rm : ∀ {a a' b b'}, Rl a a' → Rl b b' → Rl (a * b) (a' * b') := by
-    rintro _ _ _ _ ⟨a, rfl, rfl⟩ ⟨b, rfl, rfl⟩; exact ⟨a * b, rfl, by rw [map_mul]; rfl⟩
-  have rd : ∀ {a a' b b'}, Rl a a' → Rl b b' → Rl (a / b) (a' / b') := by
-    rintro _ _ _ _ ⟨a, rfl, rfl⟩ ⟨b, rfl, rfl⟩; exact ⟨a / b, rfl, by rw [map_div₀]; rfl⟩
-  have ru : ∀ {a a'} (z : fx k T.af r.ker), Rl a a' → z.1 = a → (θ z).1 = a' := by
-    rintro _ _ z ⟨a, rfl, rfl⟩ h3; rw [Subtype.ext h3]
-  refine ⟨θ, ⟨fun c => Subtype.ext (ru _ (rc c) rfl), fun q y z hz => ru z ?_ hz⟩, fun i j z hz => ru z (rx i j) hz⟩
-  have r1 : ∀ i j, Rl (T.af q (ω i) / ω j) (T.af (κ q) (ω' i) / ω' j) := fun i j => by
-    rw [hL.2.1, hL'.2.1, hρ, Finset.sum_div, Finset.sum_div]
-    induction (Finset.univ : Finset (Fin h)) using Finset.induction_on with
-    | empty => simpa using rc 0
-    | insert l s hl ih =>
-      rw [Finset.sum_insert hl, Finset.sum_insert hl, Algebra.smul_def, Algebra.smul_def, mul_div_assoc, mul_div_assoc]
-      exact ra (rm (rc _) (rx l j)) ih
-  have r2 : ∀ p, Rl (T.af q (φ p)) (T.af (κ q) (θ (φ p))) := fun p => by
-    rw [h1, hθ']
-    induction p using MvPolynomial.induction_on with
-    | C c => rw [map_C, aeval_C, aeval_C, T.lin.1, T.lin.1]; exact rc c
-    | add p p' hp hp' => simp only [map_add]; exact ra hp hp'
-    | mul_X p x hp =>
-      simp only [map_mul, map_X, aeval_X, map_div₀]
-      have := rd (r1 x.1 x.1) (r1 x.2 x.1)
-      rw [div_div_div_cancel_right₀ (hL.1.ne_zero _), div_div_div_cancel_right₀ (hL'.1.ne_zero _)] at this
-      exact rm hp this
-  obtain ⟨a, b, rfl⟩ := s1 y
-  have := rd (r2 a) (r2 b)
-  rw [← map_div₀, ← map_div₀] at this
-  rw [map_div₀ θ]
-  exact this
 end ProPGrothendieck.SurfaceActionLimitTower.C

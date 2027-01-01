@@ -65,17 +65,6 @@ theorem mpr_onto_atEveryPrime {M : ModAtEveryPrime X} {k : ℕ} {W : Subgroup X.
     rw [isHom_apply_pow_atEveryPrime (isHom_and_surjective_abelianisation_atEveryPrime M).1 hv, ← Nat.cast_smul_eq_nsmul ℤ_[p], Nat.cast_pow]
   exact ⟨_, (hV _).mpr ⟨M.V.pow_mem hv _, fun i => ⟨M.ab v i, by rw [e]; rfl⟩⟩, e⟩
 
-theorem mpr_mod_atEveryPrime (hEx : GenusZeroDataExistAtEveryPrime p) (M MA M1 : ModAtEveryPrime X) {k : ℕ} (hV : MA.IsModPowerKernel k M1.V) (hle : M1.V ≤ M.V)
-    (h2 : ∀ v ∈ M1.V, ∃ a, (p : ℤ_[p]) ^ k • a = M.ab v) (h1 : ∀ a, ∃ v ∈ M1.V, M.ab v = (p : ℤ_[p]) ^ k • a) :
-    ∃ ab0 D T, (∀ v ∈ M1.V, (p : ℤ_[p]) ^ k • ab0 v = M.ab v) ∧ IsModAtEveryPrime X M1.V M.d M.e M1.R M1.b ab0 D T := by
-  choose! ab0 h0 using h2
-  obtain ⟨-, -, act, c, up, U, hP, -, hB⟩ := M.ex
-  obtain ⟨-, -, actA, cA, upA, UA, hPA, -, hBA⟩ := MA.ex
-  obtain ⟨D, T, hM⟩ := (hEx.2.2.2 X).2.1 M1.V M.d M.e M1.R M1.b (mpr_res act actA.G actA.G_open) ab0 c up M1.ex.1
-    M1.ex.2.1 (mpr_div_atEveryPrime (mpr_pres_atEveryPrime hP _ _) hle (fun σ hσ => mpr_keeps_atEveryPrime hV hPA hBA.1.1 σ hσ.2) h0 h1)
-    (mpr_HT hB.1 _ _)
-  exact ⟨ab0, D, T, h0, hM⟩
-
 end
 
 end AbsoluteGrothendieck.W80.Mult

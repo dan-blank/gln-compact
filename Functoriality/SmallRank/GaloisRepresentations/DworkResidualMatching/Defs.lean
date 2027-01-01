@@ -35,8 +35,6 @@ structure ConjugationTransport (N n u : ℕ) (L : Fld) (c : Qb) (S : Sg (kp L)) 
   geo' : ∀ k, Geo k → ∃ h, S.σ h = 1 ∧ g h = k
   opn : ∀ T : Finset Kb, ∃ T' : Finset Kb, ∀ h : FunctionFieldGaloisGroup (kp L), (∀ z ∈ T', h.1 z = z) → ∀ y ∈ T, g h y = y
   plc : ∀ (a : Qb) (pl : MoretBaillyTheory.PlaceOverPoint₂ a), ∃ p' : MoretBaillyTheory.PlaceOverPoint₂ (a / γ), ∀ h, MemPlaceDecompositionGroup pl h → MoretBaillyTheory.DecOn p' (g h) Set.univ (S.σ h)
-def ConjugationTransportExists : Prop := PlaceImageStatement → ∀ (N n u : ℕ) (L : Fld) (c : Qb) (S : Sg (kp L)), Par N n u → K0 N n u ≤ L →
-  c ∈ kp L → c ≠ 0 → Nonempty (ConjugationTransport N n u L c S)
 def IsCyclotomicCharacterPower (q N : ℕ) [Fact q.Prime] (om : G →* (kl q)ˣ) : Prop := (∀ σ, ∃ b : ZMod q, ActsOnRootsOfUnityByPow q σ b) ∧
   ∀ σ (b : ZMod q), ActsOnRootsOfUnityByPow q σ b → (om σ : kl q) * ((b.val : ℕ) : kl q) ^ (N - 2) = 1
 def CyclotomicCharacterPowerExists : Prop := ∀ (q N : ℕ) [Fact q.Prime], ∃ om, IsCyclotomicCharacterPower q N om
@@ -257,25 +255,6 @@ namespace F
 lemma constEmbedding_mul (a b : Qb) : kc (a * b) = kc a * kc b := by simp [kc]
 lemma constEmbedding_one : kc 1 = 1 := by simp [kc]
 
-lemma ex_Θ {γ : Qb} (h0 : γ ≠ 0) : ∃ Θ : GK, ∀ q : Qb[X],
-    Θ (algebraMap Qb[X] Kb q) = algebraMap Qb[X] Kb (q.comp (C γ * X)) := by
-  have comp2 : ∀ (q : Qb[X]) (a b : Qb), a * b = 1 → (q.comp (C a * X)).comp (C b * X) = q := by
-    intro q a b hab
-    rw [comp_assoc]
-    have : (C a * X : Qb[X]).comp (C b * X) = X := by
-      simp only [mul_comp, C_comp, X_comp]
-      rw [← mul_assoc, ← C_mul, hab, C_1, one_mul]
-    rw [this, comp_X]
-  let θ : Qb[X] ≃+* Qb[X] :=
-    { toFun := fun q => q.comp (C γ * X)
-      invFun := fun q => q.comp (C γ⁻¹ * X)
-      left_inv := fun q => comp2 q γ γ⁻¹ (mul_inv_cancel₀ h0)
-      right_inv := fun q => comp2 q γ⁻¹ γ (inv_mul_cancel₀ h0)
-      map_mul' := fun a b => mul_comp a b _
-      map_add' := fun a b => add_comp }
-  obtain ⟨g, hg⟩ := (MoretBaillyTheory.placeExtension_holds Qb).2.2.2 θ
-  exact ⟨g, hg⟩
-
 lemma geo_poly {k : GK} (hk : Geo k) (q : Qb[X]) : k (algebraMap Qb[X] Kb q) = algebraMap Qb[X] Kb q := by
   have : ((k : Kb →+* Kb).comp (algebraMap Qb[X] Kb)) = algebraMap Qb[X] Kb := by
     apply Polynomial.ringHom_ext
@@ -284,82 +263,12 @@ lemma geo_poly {k : GK} (hk : Geo k) (q : Qb[X]) : k (algebraMap Qb[X] Kb q) = a
     · exact hk.2
   exact congrArg (fun f : Qb[X] →+* Kb => f q) this
 
-def gT (Θ : GK) (E : Fld) : FunctionFieldGaloisGroup E →* GK where
-  toFun h := Θ * h.1 * Θ⁻¹
-  map_one' := by simp
-  map_mul' a b := by simp [mul_assoc]
-
-lemma galoisConj_apply (Θ : GK) (E : Fld) (h : FunctionFieldGaloisGroup E) (y : Kb) : gT Θ E h y = Θ (h.1 (Θ.symm y)) := rfl
-
 lemma galois_fixes_variable₂ {E : Fld} (h : FunctionFieldGaloisGroup E) : h.1 tt = tt := by
   have := h.2 (X : E[X])
   simpa [tt] using this
 
 end F
 
-open F in
-theorem gm : ConjugationTransportExists := by
-  intro img N n u L c S par hK hc hc0
-  have hN : 0 < N := by have := par.three; omega
-  obtain ⟨γ, hγ⟩ := IsAlgClosed.exists_pow_nat_eq c hN
-  have h0 : γ ≠ 0 := by
-    rintro rfl
-    exact hc0 (by rw [← hγ, zero_pow hN.ne'])
-  obtain ⟨Θ, hΘ⟩ := ex_Θ h0
-  have hΘc : ∀ x, Θ (kc x) = kc x := fun x => by
-    simp only [kc]
-    rw [hΘ, C_comp]
-  have hΘt : Θ tt = kc γ * tt := by
-    simp only [tt, kc]
-    rw [hΘ, X_comp, map_mul]
-  have hΘc' : ∀ x, Θ.symm (kc x) = kc x := fun x => by
-    rw [RingEquiv.symm_apply_eq, hΘc]
-  have hΘt' : Θ.symm tt = kc γ⁻¹ * tt := by
-    rw [RingEquiv.symm_apply_eq, map_mul, hΘc, hΘt, ← mul_assoc, ← constEmbedding_mul,
-      inv_mul_cancel₀ h0, constEmbedding_one, one_mul]
-  have ovr : ∀ h : FunctionFieldGaloisGroup (kp L), Over (gT Θ (kp L) h) (S.σ h) := fun h x => by
-    rw [galoisConj_apply, hΘc', S.act, hΘc]
-  have ht : ∀ h : FunctionFieldGaloisGroup (kp L), gT Θ (kp L) h tt = kc (γ / S.σ h γ) * tt := fun h => by
-    rw [galoisConj_apply, hΘt', map_mul, S.act, galois_fixes_variable₂, map_mul, hΘc, hΘt, ← mul_assoc, ← constEmbedding_mul, map_inv₀,
-      div_eq_mul_inv, mul_comm γ]
-  have hfix : ∀ h : FunctionFieldGaloisGroup (kp L), S.σ h c = c := fun h => (S.mem h) ⟨c, hc⟩
-  have hz : ∀ h : FunctionFieldGaloisGroup (kp L), (γ / S.σ h γ) ^ N = 1 := fun h => by
-    rw [div_pow, ← map_pow, hγ, hfix, div_self hc0]
-  refine ⟨⟨γ, gT Θ (kp L), hγ, ovr, ht, ?_, ?_, ?_, ?_, ?_⟩⟩
-  · intro h hσ
-    obtain ⟨a, ha, hO⟩ := G.k0a N n u par (S.σ h) (Gal_anti hK hσ)
-    exact ⟨S.σ h, a, γ / S.σ h γ, ovr h, ha, hO, hz h, ht h⟩
-  · intro h hσ
-    refine ⟨?_, ?_⟩
-    · have := ovr h
-      rwa [hσ] at this
-    · rw [ht, hσ]
-      simp [div_self h0, constEmbedding_one]
-  · intro k hk
-    have hg : MoretBaillyTheory.Geo (Θ⁻¹ * k * Θ : GK) := fun q => by
-      show Θ.symm (k (Θ (algebraMap Qb[X] Kb q))) = _
-      rw [hΘ, geo_poly hk, ← hΘ, RingEquiv.symm_apply_apply]
-    refine ⟨⟨Θ⁻¹ * k * Θ, fun q => hg _⟩, (S.geo _).1 hg, ?_⟩
-    show Θ * (Θ⁻¹ * k * Θ) * Θ⁻¹ = k
-    group
-  · intro T
-    refine ⟨T.image Θ.symm, fun h hT y hy => ?_⟩
-    rw [galoisConj_apply, hT _ (Finset.mem_image_of_mem _ hy), RingEquiv.apply_symm_apply]
-  · intro a pl
-    obtain ⟨p', hp'⟩ := img Θ (RingEquiv.refl _) a (a / γ) pl (fun q => by
-      refine ⟨q.comp (C γ⁻¹ * X), ?_, ?_⟩
-      · rw [hΘ, comp_assoc]
-        have : (C γ⁻¹ * X : Qb[X]).comp (C γ * X) = X := by
-          simp only [mul_comp, C_comp, X_comp]
-          rw [← mul_assoc, ← C_mul, inv_mul_cancel₀ h0, C_1, one_mul]
-        rw [this, comp_X]
-      · show eval a (q.comp (C γ⁻¹ * X)) = _
-        rw [eval_comp, eval_mul, eval_C, eval_X, div_eq_mul_inv, mul_comm])
-    refine ⟨p', fun h hs => ⟨fun z => ?_, fun x _ => ovr h x⟩⟩
-    rw [galoisConj_apply, hp', hs]
-    have := hp' (Θ.symm z)
-    rw [RingEquiv.apply_symm_apply] at this
-    exact this.symm
 end DworkFamily.R
 end
 end

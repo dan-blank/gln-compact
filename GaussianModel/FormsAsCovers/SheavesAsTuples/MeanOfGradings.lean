@@ -14,8 +14,6 @@ structure Mod.Cuts (M : Mod k) (j : SitedFieldEmbedding k L) (P Y : L.Sub Unit) 
   definable : ∃ D, Definable (M.naturalOrOffSiteOperators j) D ∧ Y = P ⊓ D
   keeps : ∃ T : Set Site, T.Countable ∧ ∀ a ∈ M.ring, Lies (M.sites ∪ Tᶜ) a → Keeps (up j a) Y
 
-theorem Mod.Cuts.bot : M.Cuts j P ⊥ := ⟨⟨⊥, .bot, by simp⟩, ∅, by simp⟩
-
 structure Mod.Splits (M : Mod k) (j : SitedFieldEmbedding k L) (P Z : L.Sub Unit) (n : ℕ) (f : ℕ → Op L) : Prop where
   orth : OrthogonalIdempotents f
   zero {i} : n ≤ i → f i = 0

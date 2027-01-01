@@ -9,7 +9,6 @@ import AnabelianGeometry.Foundations.CurvesGoodReduction.Tower.KrullTopology
 import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 import AnabelianGeometry.Foundations.GaloisCohomology.KummerReadings.FunctionModule
 import AnabelianGeometry.Foundations.FunctionFields.DivisorNorm.DiscreteValuationRing
-import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.RootResidue
 import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.FrobeniusOrbits
 import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.RootMultiplicity
 import AnabelianGeometry.Foundations.RepresentationTheory.SumsOfLinearCharacters.FourierParseval
@@ -65,7 +64,7 @@ import AnabelianGeometry.Foundations.WildCovers.FunctionFields.PlacesAndForms
 import AnabelianGeometry.Foundations.FundamentalGroups.TameAffineLine.OrderMultiplicative
 import AnabelianGeometry.Foundations.TraceFormula.PicardTorsion.Main
 import AnabelianGeometry.Foundations.GaloisRepresentations.IsotypicPart.LatticePrincipalIdealRing
-import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.Axioms
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.Defs
 import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.GeometricModel
 import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.LocalizedPolynomialRing
 import AnabelianGeometry.Foundations.LocalFields.Teichmuller.ResidueField
@@ -84,10 +83,7 @@ import AnabelianGeometry.Foundations.TraceFormula.PsiOperatorTrace.PoleFiltratio
 import AnabelianGeometry.Foundations.Curves.ArtinSchreierPlaces.InfinityExistence
 import AnabelianGeometry.Foundations.Curves.DivisorPullback.Degree02
 import AnabelianGeometry.Foundations.Valuations.ExtensionsOfValuationRings.ConjugacyAndApproximation
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
-import AnabelianGeometry.Foundations.Statements.MarkedCurves.AbstractCalculus
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
-import AnabelianGeometry.Foundations.ProfiniteGroups.AutomorphismGroups.PointwiseTopology
 import AnabelianGeometry.Foundations.Curves.KummerGroupCount.Main
 import AnabelianGeometry.Foundations.GaloisCohomology.InducedModules.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.TowerKummerTheory.PicardTorsionCount
@@ -95,11 +91,10 @@ import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.D
 import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.FiniteAutomorphismOrder
 import AnabelianGeometry.Foundations.Curves.ProjectiveLinePlaces.ThreePointRigidity
 import AnabelianGeometry.Foundations.FundamentalGroups.SectionDatum.OrbitSums
-import AnabelianGeometry.Foundations.Curves.TowerPoints.ArithmeticAtTwo
 import AnabelianGeometry.Foundations.FundamentalGroups.UnramifiedTowers.PlacesOffS
 import AnabelianGeometry.Foundations.AbelianVarieties.ThetaStatements.Constants
 import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.QuasimodularAlgebraicity
-import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.LatticeNeighbours
+import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.LatticesAndSeries
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionPerfectnessResidues
 noncomputable section
 open Classical Matrix Filter
@@ -154,10 +149,4 @@ def IsTwistedFamilyMember (τ : Au l → ConstantPreservingAut₃ Ω F) (a : Pic
 def ColumnsSpanEigenspace (T : PicardTorsionBasis l Ω F) (a : Pic Ω F →+ Pic Ω F) (θ : ℂ_[l]) {d : ℕ} (B : Fin d → PicardTorsionPairMatrix T) : Prop :=
   (∀ i, T.mt a * B i = θ • B i) ∧ (∀ v, (T.mt a - θ • 1) ^ 2 *ᵥ v = 0 → T.mt a *ᵥ v = θ • v) ∧ ∀ v, T.mt a *ᵥ v = θ • v → ∃ c : Fin d → Fin 2 → ℂ_[l], v = ∑ i, B i *ᵥ c i
 end D
-def LocalMapsFromCorrespondences : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω F X : Type) [Field Ω] [Field F] [Field X] [Algebra Ω F] [Algebra Ω X] (j : Ω →+* ℂ_[l]) (k : FinitePadicSubfield l)
-    τ τ' (T : PicardTorsionBasis l Ω F) (T' : PicardTorsionBasis l Ω X) a a' (θ : ℂ_[l]) (N d : ℕ) (A : PicardTorsionPairMatrix T) (B : Fin d → PicardTorsionPairMatrix T') (ρ : Au l → M2 l), l ≠ 2 →
-  Lo j k τ T a θ → IsTwistedFamilyMember k τ a θ → T.mt a * A = θ • A → Ac j k τ' → Cor a' → N ≠ 0 → ColumnsSpanEigenspace T' a' (N * θ) B →
-  B ≠ 0 → (∀ σ, IsIsometryFixingField k σ → (ρ σ).det = chi σ ∧ T.m (τ σ) * A = A * ρ σ ∧ T'.m (τ' σ) * T'.mt a' = T'.mt a' * T'.m (τ' σ) ∧ ∀ n, T'.m (τ' σ) * B n = B n * ρ σ) →
-  ∃ (J : Finset F) (J' : Finset X), ∀ g s s' (M : M2 l), OnK s g → OnK s' g → Fx J s → Fx J' s' →
-    (∀ n, T'.m s' * B n = B n * M) → T.m s * A = A * M
 end PadicSections.G.ArtinSchreierPicard

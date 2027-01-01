@@ -12,7 +12,6 @@ open AdelicSymplecticBasics (Fv)
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
 section
 variable {k L : Fld} [NumberField k] [NumberField L]
-def ovS (h : k ≤ L) (S : Finset (AutomorphicTensorProduct.Pl k)) : Finset (AutomorphicTensorProduct.Pl L) := S.biUnion (ov h)
 def Mat (C' : UnitaryIdeleCharacterPair L) (S : Finset (AutomorphicTensorProduct.Pl L)) (A : Isob L) : Prop := AutomorphicTensorProduct.Unit A ∧ rank A = 2 ∧ ∀ w ∉ S, SphI A w ∧
   satI A w = {(C'.χ₁ (localIdeleEmbedding₂ w (SymplecticTransfer.unif w)) : ℂ), (C'.χ₂ (localIdeleEmbedding₂ w (SymplecticTransfer.unif w)) : ℂ)}
 end

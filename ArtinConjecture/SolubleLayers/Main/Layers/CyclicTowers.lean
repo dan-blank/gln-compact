@@ -9,21 +9,6 @@ theorem ClosedUnderCyclicExtension.tower {𝒜 n k K} (U : ClosedUnderCyclicExte
   | refl => exact h
   | step _ _ _ _ _ _ _ _ C _ _ ih => exact U.step C (ih h)
 
-theorem galois_of_hom {F Ω A : Type} [Field F] [Field Ω] [Algebra F Ω] [IsGalois F Ω] [CommGroup A] {k K : IntermediateField F Ω} (le : k ≤ K)
-    (ξ : k.fixingSubgroup →* A) (h : ∀ g, ξ g = 1 ↔ g.1 ∈ K.fixingSubgroup) : ∃ _ : Algebra k K, IsGalois k K ∧ Group.IsSolvable (K ≃ₐ[k] K) := by
-  obtain ⟨χ, e⟩ : ∃ χ : (Ω ≃ₐ[k] Ω) →* A, χ.ker = (IntermediateField.extendScalars le).fixingSubgroup :=
-    ⟨ξ.comp k.fixingSubgroupEquiv.symm.toMonoidHom, Subgroup.ext fun g => h _⟩
-  suffices ∀ L : IntermediateField k Ω, χ.ker = L.fixingSubgroup → ∃ _ : Algebra k L, IsGalois k L ∧ Group.IsSolvable (L ≃ₐ[k] L) from this _ e
-  intro L e
-  have := (InfiniteGalois.normal_iff_isGalois L).1 (e ▸ χ.normal_ker)
-  refine ⟨_, this, isSolvable_of_comm ((AlgEquiv.restrictNormalHom_surjective Ω).forall₂.2 fun a b => ?_)⟩
-  rw [← map_mul, ← map_mul, MonoidHom.eq_iff, L.restrictNormalHom_ker, ← e, ← MonoidHom.eq_iff, map_mul, map_mul, mul_comm]
-
-theorem closedUnderCyclicExtension_of_solvable {𝒜 : Fld → Prop} (h : ∀ (k K : Fld) [NumberField k] [NumberField K] [Algebra k K] [IsGalois k K], Group.IsSolvable (K ≃ₐ[k] K) → 𝒜 k → 𝒜 K) :
-    ClosedUnderCyclicExtension 𝒜 := ⟨fun C => by
-  obtain ⟨ξ, e, -⟩ := C.hom
-  obtain ⟨_, _, s⟩ := galois_of_hom C.le ξ e
-  exact h _ _ s⟩
 end CyclicBaseChange.C.Wide
 open NumberField Filter
 open scoped Classical Pointwise

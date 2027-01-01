@@ -30,8 +30,6 @@ structure CuspForm where
 namespace CuspForm
 variable {n} (f : CuspForm n) (v : HeightOneSpectrum (𝓞 ℚ))
 
-def satake : Multiset ℂ := Finset.univ.val.map (f.α v)
-
 def Steinberg : Prop := ∃ χ : IdeleClassGroup (𝓞 ℚ) ℚ →ₜ* Circle, ∀ g,
   letI ψ (x : GL (Fin n) (v.adicCompletion ℚ)) : ℂ := χ (IdeleClassGroup.ofAdicCompletion (𝓞 ℚ) ℚ v x.det) * f.φ (g * matrixAt v x)
   (∀ k ∈ iwahori n v, ψ k = f.φ g) ∧ ∀ m ∈ reflections n v, hecke (iwahori n v) m ψ = -f.φ g

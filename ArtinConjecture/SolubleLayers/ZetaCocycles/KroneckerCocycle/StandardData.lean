@@ -20,7 +20,4 @@ structure Base.IsStd (B : Base p) : Prop where
   range : Set.range B.ι = Set.range (algebraMap (PadicAlgCl p) ℂ_[p])
   period : B.Ω = periodOf B.ι B.E (B.type false) 1
 
-def Flip.IsStd {B : Base p} (F : Flip B) : Prop :=
-  ∀ τ σ : GQ, σ ∈ F.type τ → F.Ω τ σ = periodOf B.ι F.k (F.type τ) σ
-
 end ArtinSoluble.Z

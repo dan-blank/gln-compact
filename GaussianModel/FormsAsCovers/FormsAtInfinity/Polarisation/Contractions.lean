@@ -26,13 +26,6 @@ theorem hook_hook (s u v) : hook s u (hook e v w) = -hook e v (hook s u w) := by
   simp only [hook_apply (w := hook _ _ _)]; simp only [hook_apply, map_sum, map_smul, smul_sum, ← sum_neg_distrib]
   rw [sum_comm]; congr! 2; rw [ExteriorFockSpace.contract_contract, smul_comm]; simp only [smul_neg]
 
-theorem hook_by₁ (s k v) : hook s v (by₁ (covec e k) w) = (if s = e then tw e (k ⬝ᵥ v) else 0) • w - by₁ (covec e k) (hook s v w) := by
-  rw [eq_sub_iff_add_eq, hook_apply, by₁_covec, by₁_covec, hook_apply]
-  simp only [map_sum, map_smul, smul_sum]
-  rw [sum_comm]
-  simp only [← sum_add_distrib, smul_comm (tw s (v _)) (tw e (k _)), ← smul_add, ExteriorFockSpace.contract_wedge]
-  cases s <;> cases e <;> simp [idx, dotProduct, sum_smul, mul_smul, -Fintype.sum_sum_type]
-
 theorem degree_hook (h : HasDegree (d + 1) w) (e v) : HasDegree d (hook e v w) := fun s ne => by
   rw [hook_apply, Finset.sum_apply]
   refine sum_eq_zero fun a _ => mul_eq_zero_of_right _ ?_
@@ -78,17 +71,6 @@ theorem mix (h : Words B d w c) (k : Words B' d w (t * c)) (t0 : 0 < t) (t1 : t 
     have : Words B d (hook q.1 q.2 w) (t * c) := by simpa [hook_smul, real, t0.ne', abs_of_pos t0, -Complex.coe_smul] using (h _ m).smul t
     exact ih (this.mono le_rfl (mul_le_of_le_one_left c0 t1)) (this.mono s le_rfl) c0
 
-theorem divide {k v} (h : Words B (d + 1) (by₁ (covec e k) w) c) (m : (e, v) ∈ B) (one : k ⬝ᵥ v = 1) : Words {q ∈ B | q.1 = e → k ⬝ᵥ q.2 = 0} d w c := by
-  rw [Words] at h
-  replace h := h (e, v) m
-  dsimp only at h
-  induction d generalizing w with
-  | zero => rw [hook_by₁] at h; simpa [Words, one, by₁_covec, ExteriorFockSpace.wedge_apply] using h
-  | succ d ih =>
-    refine fun q m => ih ?_
-    have := h q m.1
-    rwa [hook_hook, hook_by₁ q.1, show (if q.1 = e then tw e (k ⬝ᵥ q.2) else 0) = 0 by simpa using m.2, zero_smul, zero_sub, map_neg, neg_neg] at this
-
 theorem size {ι : Type} [Fintype ι] {θ V : ι → Period n → ℂ} {E φ : Period n → ℂ} {K} (h : Words B d w c) (c0 : 0 ≤ c) (K0 : 0 ≤ K) (deg : HasDegree d w)
     (hor : ∀ e, hook e E w = 0) (mem : ∀ e i, (e, V i) ∈ B) (short : ∀ e i, Size S 1 (by₁ (covec e (θ i)) exteriorUnit) K)
     (one : ∀ a, ∑ i, θ i a • V i = Pi.single a 1 - φ a • E) : Size S d w ((2 * Fintype.card ι * K) ^ d * c) := by
@@ -121,11 +103,6 @@ variable {N V : (Period n → ℂ) →ₗ[ℂ] Period n → ℂ} {η v : Period 
 
 theorem vectors_scale {q} (D0 : 0 < D) (m : q ∈ vectors N D) : (q.1, (D : ℂ)⁻¹ • q.2) ∈ vectors N 1 := by
   simpa [vectors, norm_smul, abs_of_pos D0, inv_mul_le_one₀ D0] using m
-
-theorem Words.kernel (h : Words (vectors N 1) (d + 2) (by₁ (covec false η) (by₁ (covec true η) w)) c) (D1 : 1 ≤ D) (one : η ⬝ᵥ v = 1) (le : ‖N v‖ ≤ D) :
-    Words {q ∈ vectors N 1 | η ⬝ᵥ q.2 = 0} d w (D ^ (d + 2) * c) :=
-  (((h.scale (B' := vectors N D) (by linarith) fun _ => vectors_scale (by linarith)).divide le one).divide ⟨le, by simp⟩ one).mono
-    (fun _ m => ⟨⟨le_trans m.1 D1, fun _ => m.2⟩, fun _ => m.2⟩) le_rfl
 
 theorem by₁_covec_smul (r : ℝ) (k) : by₁ (covec e ((r : ℂ) • k)) w = (r : ℂ) • by₁ (covec e k) w := by
   simp only [by₁_covec, smul_sum, Pi.smul_apply, smul_eq_mul, map_mul, mul_smul, show tw e r = r by cases e <;> simp [tw]]

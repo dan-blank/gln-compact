@@ -14,12 +14,6 @@ namespace ArtinGalois.BEnd
 
 def Sol (K0 L : Fld) : Prop := K0 ≤ L ∧ ∃ m, (derivedSeries (Gal K0) m).map (Gal K0).subtype ≤ Gal L
 
-def TheoremB0_2 : Prop := ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3 p d1 d2) (κ : ℕ), 0 < κ → p ^ 2 - 1 ∣ κ →
-  ∀ [IsCMField d2.k], ∃ Tw : ArtinGalois.FieldTowers.Tower d2.k, Tw.N = p ∧ (∀ τ, Tw.l τ = stepWeights d3.b κ) ∧
-    ∃ δ > (0 : ℝ), ∃ e0 : ℕ, ∀ e ≥ e0, δ * (Tw.Floor e).ncard ≤
-      {t ∈ Tw.Floor e | ∃ f, Tw.Member e t f ∧ ∃ r : Rep p f.n,
-        Linked d2.k d2.k' d3.ι d3.b κ d3.residualCharpoly d3.v0 d3.v1 f r}.ncard
-
 def CycTower (T T' : Finset ℕ) (F : Fld) (m : ℕ) (t : ℕ → Fld) : Prop := t 0 = F ∧ ∀ i < m, ∃ e, e.Prime ∧
   CycExt e (t i) (t (i + 1)) ∧ (∀ l ∈ T, ∀ P, Over l P → ∀ g ∈ DecompositionGroupAt P ⊓ Gal (t i), ∀ x ∈ t (i + 1), g x = x) ∧
   ∃ l, l ∉ T' ∧ l.Prime ∧ ∃ P, Over l P ∧ ∃ g ∈ Ine P ⊓ Gal (t i), ∃ x ∈ t (i + 1), g x ≠ x
@@ -46,7 +40,6 @@ def SameBreaks {n : ℕ} (k : Fld) (P : Ideal Zb) (κ : ℕ) (U U' : Rep p n) : 
 end ten
 
 
-def QuadraticCompositumIsBaseField : Prop := ∀ (d1 : I1) (d2 : I2 d1) [IsCMField d2.k], ArtinGalois.FieldTowers.BaseField' d2.k
 def TheoremB0_3' : Prop := ∀ (L0 K0 : Fld), FinGal L0 → K0 ≤ L0 → ArtinGalois.Aut.Layer K0 → ArtinGalois.FieldTowers.InducibilityHypothesisPrimeRank L0 K0
 
 def InCycBC : Prop := ∀ (F K : Fld) [NumberField F] [NumberField K] (h : F ≤ K), IsTotallyComplexField F → (∃ e, e.Prime ∧ CycExt e F K) →

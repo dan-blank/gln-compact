@@ -38,33 +38,4 @@ theorem exists_narrow' (pos : 0 < δ) : ∃ θ > 0, θ ≤ δ ∧ ∀ {K : Type}
     simp only [ev_mk, oddEmbedding_mk, ← map_mul, ← map_sub]
     exact UltraPower.mk_congr _ e
 
-theorem exists_narrow (even : IsEven X.toPads) (pos : 0 < δ) : ∃ θ > 0, θ ≤ δ ∧ ∀ Q N, IsPolytope Q → Ring.Absorbs X Q → N.Finite →
-    IsNarrow X.toPads Q θ N → Narrow X.toPads (Q + Q) δ N := (exists_narrow' pos).imp fun _ h => ⟨h.1, h.2.1, h.2.2 even⟩
-
-theorem IsUniform.small (u : IsUniform X) : ∃ e, ∀ n : ℕ, 0 < n → Grows X.toPads ((n : ℝ)⁻¹ • X.H) e := by
-  classical
-  obtain ⟨even, h⟩ := u
-  obtain ⟨s, ne, eq⟩ := X.polytope
-  have this δ (pos : 0 < δ) : ∃ e : ℕ, ∀ n : ℕ, 0 < n → ∀ᶠ i in late, ∃ μ ≥ 1, ∃ R : Ray K X.F e μ δ, Narrow X.toPads (δ • (n : ℝ)⁻¹ • X.H) δ R.prod ∧
-      excess K (2 ^ e * μ) (tens (X.pad (s.card • (n : ℝ)⁻¹ • X.H) i) R.prod) ∅ ≤ δ := by
-    obtain ⟨θ, θ0, le, narrow⟩ := exists_narrow even pos
-    obtain ⟨m, big⟩ := exists_nat_gt (2 / δ)
-    have m0 : 0 < m := mod_cast (div_pos two_pos pos).trans big
-    obtain ⟨e, C, h⟩ := h (s.card * m) θ θ0
-    obtain ⟨k, lt⟩ := pow_unbounded_of_one_lt C one_lt_two
-    refine ⟨e + k, fun n n0 => Eventually.mono (h (n * m)⁻¹ (by positivity)) fun i ⟨μ, one, R, a, b⟩ =>
-      ⟨μ, one, Pigeon.raise (R.weaken le) (by positivity) (Nat.le_add_right ..), ?_, le_trans (excess_mono ?_ (le_of_eq ?_) le_rfl) (b.trans le)⟩⟩
-    · refine (narrow _ _ (by simpa using X.isPolytope_narrow (n * m)) ⟨_, by positivity, le_rfl⟩ (finite_prod R) a).mono ?_ le_rfl
-      rw [← add_smul, smul_smul]
-      refine smul_le_smul_of_nonneg_right ?_ X.H_nonneg
-      push_cast; field_simp at big ⊢; linarith
-    · grw [lt]; gcongr <;> simp
-    · refine congrArg (fun D => tens (X.pad D i) R.prod) ?_
-      rw [← Nat.cast_smul_eq_nsmul ℝ, smul_smul, smul_smul]; congr 1; push_cast; field_simp
-  choose! e h using this
-  refine (exists_bounds s.card e).imp fun _ k n n0 => k (t := (n : ℝ)⁻¹) (ne.image ((n : ℚ)⁻¹ • ·)) X.axioms Finset.card_image_le ?_ (by positivity) le_rfl
-    fun δ p => h δ p n n0
-  ext G
-  simp [eq, Function.comp_def, map_rat_smul, Rat.smul_def, Finset.mul₀_sup' (inv_nonneg.2 (n.cast_nonneg (α := ℝ)))]
-
 end FormsAsCovers.Rate

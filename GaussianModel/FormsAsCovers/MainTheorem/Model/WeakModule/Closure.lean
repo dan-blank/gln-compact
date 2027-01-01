@@ -99,11 +99,4 @@ theorem plus_mem (g : G a) (c : IsConvex a.1) (p : 0 < η) (ample : IsConvex (b 
     exact closure_mem k up (isConvex_add (a := a + (b - a - η • 𝐡)) (Divisors.add_mem c ample) p.le (by abel)) (n i) (plus_le k big c z rfl h)
   rw [← ENNReal.ofReal_nsmul, ← ENNReal.ofReal_coe_nnreal]; exact ENNReal.ofReal_le_ofReal (by simp; linarith)
 
-theorem right_of_plus {m : Deg H → ℕ} {W : ∀ a, Matrix (Fin (A.n a)) (Fin (m a)) F} (e : ∀ a : Deg H, IsConvex a.1 → Mx.img (W a) = A.plus Z a) ⦃b : Deg H⦄ (c : IsConvex b.1) (g : G b) :
-    ∀ ε > 0, ∃ᶠ θ : ℝ in 𝓝[>] 0, Mx.rk (W (b + θ • 𝐡)) ≤ Mx.rk (W b) + ε := fun ε p => Eventually.frequently <| by
-  filter_upwards [eventually_plus k big g c (div_pos p three_pos), self_mem_nhdsWithin] with θ l z
-  rw [← ENNReal.ofReal_le_ofReal_iff (add_nonneg (Mx.rk_nonneg _) p.le), add_comm _ ε, ENNReal.ofReal_add p.le (Mx.rk_nonneg _), ← Mx.Rk_img, ← Mx.Rk_img, e _ c,
-    e _ (isConvex_add c (le_of_lt z) rfl)]
-  exact (Rk.triangle ..).trans (add_le_add (mul_div_cancel₀ ε three_ne_zero ▸ l) ((Rk.map_bot ..).trans_le (Rk.anti_right bot_le)))
-
 end FormsAsCovers.Summit.Weak.Action

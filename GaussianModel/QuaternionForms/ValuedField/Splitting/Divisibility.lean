@@ -93,8 +93,6 @@ theorem Within.mul (h : Within s s' a) (k : Within r r' b) : Within (s + r) (s' 
 theorem Within.inverse (h : Within s s' a) : Within (-s') (-s) (Ring.inverse a) :=
   within_of_mul_eq_one (Ring.inverse_mul_cancel a h.unit) h.inv (by simpa using h.le)
 
-theorem Within.neg (h : Within s s' a) : Within s s' (-a) := by simpa using (within_const (neg_mem (one_mem (consts E))) isUnit_one.neg).mul h
-
 theorem Within.smul (h : Within s s' a) (g : 𝔖) : Within s s' (g • a) := by
   obtain ⟨x, i, -, p⟩ := exists_inv h
   exact within_of_mul_eq_one (b := g • x) (by rw [← smul_mul', i, smul_one]) (by simpa using h.le) (by rwa [v_smul])
@@ -108,15 +106,6 @@ theorem Within.isPow (h : Within s s' a) (p : IsPow a n b) : Within (n * s) (n *
   induction p with
   | zero => simpa using within_one
   | succ g _ _ i => simpa [add_mul] using i.mul (h.smul g)
-
-theorem Valued.Basic.le_add_of_neg {x y : EReal} (h : (-s : ℝ) + x ≤ y) : x ≤ s + y := by
-  have := add_le_add (le_refl (s : EReal)) h
-  rwa [← add_assoc, ← EReal.coe_add, add_neg_cancel, EReal.coe_zero, zero_add] at this
-
-theorem Within.v_mul_left (h : Within s s a) (b : E) : v (a * b) = s + v b := by
-  obtain ⟨x, -, i, p⟩ := exists_inv h
-  refine le_antisymm (le_add_of_neg ((add_le_add p le_rfl).trans ?_)) ((add_le_add h.le le_rfl).trans (v_add_v_le a b))
-  simpa [← mul_assoc, i] using v_add_v_le x (a * b)
 
 @[simp] theorem rks_nonneg (s : ℝ) (a : E) : 0 ≤ rks s a := Real.iInf_nonneg fun _ => norm_nonneg _
 
@@ -201,7 +190,6 @@ theorem Divides.add (h : a ∣ᵥ b) (k : a ∣ᵥ c) : a ∣ᵥ b + c := by
   exact ⟨_, le_v_add p q, (mul_add ..).symm⟩
 
 theorem Divides.mul_right (h : a ∣ᵥ b) (k : 0 ≤ v c) : a ∣ᵥ b * c := h.trans ⟨c, k, rfl⟩
-theorem Divides.sub (h : a ∣ᵥ b) (k : a ∣ᵥ c) : a ∣ᵥ b - c := by simpa [sub_eq_add_neg] using h.add (k.mul_right (c := -1) (by simp))
 theorem Divides.mul_left (h : a ∣ᵥ b) (c : E) : c * a ∣ᵥ c * b := Exists.imp (fun _ k => ⟨k.1, by rw [k.2, mul_assoc]⟩) h
 theorem Divides.smul (h : a ∣ᵥ b) (g : 𝔖) : g • a ∣ᵥ g • b := let ⟨x, p, e⟩ := h; ⟨g • x, by simpa, by simp [e]⟩
 theorem Divides.map (h : a ∣ᵥ b) (φ : E →ᵥ E') : φ a ∣ᵥ φ b := let ⟨x, p, e⟩ := h; ⟨φ x, by simpa, by simp [e]⟩

@@ -1,6 +1,5 @@
 import AbcConjecture.NumberFields.Statement.Explicit
 import AbcConjecture.NumberFields.Plan.Part01
-import AbcConjecture.NumberFields.IntegralCoordinates.Defs
 import AbcConjecture.NumberFields.FieldSide.Statements
 import AbcConjecture.NumberFields.Effective.Correspondence.Constants
 import AbcConjecture.NumberFields.Effective.Certificate.Defs

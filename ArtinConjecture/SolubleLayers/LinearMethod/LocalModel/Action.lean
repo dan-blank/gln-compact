@@ -16,22 +16,6 @@ theorem isAdic_lin (hA : IsUnit A) : (𝔈.disc ι).IsAdic (𝔈.disc ι) (𝔈.
 theorem pull_one : 𝔈.pull (1 : Matrix ι ι (Q2 p)) = 1 := LocalModelAction.pull_one 𝔈
 theorem pull_mul (hA : IsUnit A) (hB : IsUnit B) : 𝔈.pull (A * B) = 𝔈.pull B * 𝔈.pull A := LocalModelAction.pull_mul 𝔈 hA hB
 theorem norm_pull (hA : IsUnit A) (α : M p ι) : ‖𝔈.pull A α‖ = ‖α‖ := LocalModelAction.norm_pull 𝔈 hA α
-theorem continuous_pull (α : M p ι) : Continuous fun A : GL ι (Q2 p) => 𝔈.pull A.1 α := by
-  have h1 (a : Pole p ι) : ContinuousAt (fun A : GL ι (Q2 p) => 𝔈.pull A.1 (.single a)) 1 := Metric.tendsto_nhds.2 fun ε hε =>
-    (LocalModelAction.eventually_pull 𝔈 a (half_pos hε)).mono fun A h => by
-      rw [dist_eq_norm]; simpa [pull_one] using h.trans_lt (half_lt_self hε)
-  have h2 (β : M p ι) : ContinuousAt (fun A : GL ι (Q2 p) => 𝔈.pull A.1 β) 1 := by
-    refine continuousAt_of_locally_uniform_approx_of_continuousAt fun u hu => ?_
-    obtain ⟨ε, hε, H⟩ := Metric.mem_uniformity_dist.1 hu
-    obtain ⟨s, hs⟩ := (Metric.tendsto_nhds.1 β.hasSum_single ε hε).exists
-    refine ⟨_, univ_mem, fun A => 𝔈.pull A.1 (∑ a ∈ s, β a • .single a), ?_, fun A _ => H ?_⟩
-    · simp only [map_sum, map_smul]
-      exact tendsto_finset_sum _ fun a _ => (h1 a).const_smul (β a)
-    · rwa [dist_eq_norm', ← map_sub, 𝔈.norm_pull A.isUnit, ← dist_eq_norm]
-  refine continuous_iff_continuousAt.2 fun B => ((h2 (𝔈.pull B.1 α)).comp_of_eq (f := (B⁻¹ * ·)) (by fun_prop)
-    (inv_mul_cancel B)).congr (.of_forall fun A => ?_)
-  show (𝔈.pull (B⁻¹ * A).1 * 𝔈.pull B.1) α = _
-  rw [← 𝔈.pull_mul B.isUnit (Units.isUnit _), ← Units.val_mul, mul_inv_cancel_left]
 theorem coe_mat (hA : IsUnit A) (a b : Pole p ι) : ((𝔈.mat A a b : PadicAlgCl p) : ℂ_[p]) = 𝔈.pull A (.single a) b := LocalModelAction.toC_mat 𝔈 hA a b
 theorem null_mat (hA : IsUnit A) (a : Pole p ι) : Null (𝔈.mat A a) := LocalModelAction.null_mat 𝔈 hA a
 theorem op_eq_pull (hA : IsUnit A) (α : M p ι) : 𝔈.op A α = 𝔈.pull A α := LocalModelAction.op_eq_pull 𝔈 hA α

@@ -223,9 +223,6 @@ theorem Good.smooth_point (h : g.Good) (k : ℕ) : Smooth (g.point k) := h.smoot
 theorem Good.inf_J (h : g.Good) (F : Axis c) (s : Finset ℕ) : s.inf (g.J · F) = F.value g.y (∑ k ∈ s, g.point k) :=
   inf_spots (F.value_zero h.1.1) (F.value_sup h.1.1) (fun _ => h.small) h.smooth.profile s
 
-theorem Good.ideal (h : g.Good) (F : Axis c) (s : Finset ℕ) : F.Ideal (s.inf (g.J · F)) (s.card * g.ε) := by
-  rw [h.inf_J, ε, ← mass_spots h.smooth.profile]; exact F.ideal_value h.1.1 (.sum fun k _ => (h.smooth_point k).profile)
-
 theorem val_ev (f : V.Fits x) (h : V.SubsheafClass X) : ∀ᶠ g in thin c, ∀ k, g.val k (V.ev x X) = V.tr g.y (list k x) X :=
   (tendsto_y.eventually (f.val_ev h)).mono fun _ h _ => h.2 _
 

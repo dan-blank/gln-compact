@@ -44,14 +44,6 @@ theorem band_mem_div (V : IsChains d) (fin : ∀ p ∈ S, (d p).z = 0 ∨ (d p).
   convert (by divisor : -v ⊔ 0 - -w ⊔ 0 ∈ (space S).Div) using 1
   ext p; simp [← x, ← y, band, tsum_neg]
 
-theorem strict_concave (U : Flat.IsUnits c) (V : IsChains d) (fin : ∀ p ∈ S, (d p).z = 0 ∨ (d p).mirror.z = 0) (s : ContDiff ℝ ∞ ψ)
-    (k : HasCompactSupport ψ) : strict N S c d ψ ∈ (space S).Div ∧ (space S).ConvexOn {p | 0 < strict N S c d ψ p} (-strict N S c d ψ) := by
-  obtain ⟨v, cv, ev⟩ := (band_mem_div V fin s k).2
-  have m : (fun p : S => (c p).zp N + v p) ∈ (space S).Convex := (space S).Convex.add_mem ⟨_, U.isConvex_zp₂ N, rfl⟩ cv
-  rw [show strict N S c d ψ = -(fun p : S => (c p).zp N + v p) ⊔ 0 by
-    ext p; have a := ev p; have b := (c p).fibreWeight_nonneg N; simp only [strict, Pi.sup_apply, Pi.neg_apply, Pi.zero_apply]; clear * - a b; grind]
-  exact ⟨Space.sup_div (neg_mem (Space.mem_div m)) (zero_mem _), _, m, fun p q => neg_eq_iff_eq_neg.2 (max_eq_left ((lt_max_iff.1 q).resolve_right (lt_irrefl _)).le)⟩
-
 variable [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero n] [NeZero N]
 
 variable (K : Charts S c (fun p => graph (d p)) N) (V : IsChains d) (fin : ∀ p ∈ S, (d p).z = 0 ∨ (d p).mirror.z = 0)
@@ -70,24 +62,5 @@ theorem Charts.band_eq_graph_mul₂ {i p} (q : 0 < (K.patch i).e p) (short : ∀
     ne (graph_apart (V.fixed p) (left_ne_zero_of_mul z) pos.ne' (short σ (right_ne_zero_of_mul z)))⟩
 
 include fin
-
-theorem Charts.admits (s : ContDiff ℝ ∞ ψ) (k : HasCompactSupport ψ) (le : ψ ≤ 1) (short : ∀ s ∈ I, ∀ σ, ψ σ ≠ 0 → |σ - s| < Real.log 2) :
-    K.atlas.Admits (spot ⁻¹' I) (strict N S c d ψ) 1 := by
-  refine ⟨(strict_concave K.units V fin s k).1, fun _ => le_max_right .., one_pos, fun i p q core m => ?_⟩
-  obtain ⟨pos, main, e⟩ := K.band_eq_graph_mul₂ V trop q (short _ m)
-  have a := (K.of_core q core).1
-  have b : _ = graph (d p) (spot (K.point i p)) - _ := (K.isChart i).main q
-  rw [view_zParameter] at a
-  change max _ _ ≤ 1 * ((K.patch i).e p + (K.patch i).main p)
-  exact max_le (by linarith [mul_le_of_le_one_right pos.le (le (spot (K.point i p)))]) (by linarith [show 0 < (K.patch i).e p from q])
-
-theorem Charts.isTest : ∃ H ∈ (space S).Convex, ∀ C : ℕ, ∃ (k : ℕ) (E : ℝ), ∀ (ψ : ℝ → ℝ) (f : Lattices n N → ℝ) (A : ℝ),
-    ContDiff ℝ ∞ ψ → HasCompactSupport ψ → ψ ≤ 1 → (∀ z σ, f z ≠ 0 → ψ σ ≠ 0 → |σ - spot z| < Real.log 2) → f ∈ K.atlas.smooth → K.net.Decays f k A →
-    ∀ᶠ T in (space S).rich, T.C = C → ∀ (R a : ℝ) χ, 1 ≤ R → R • T.H - H ∈ T.Nef → T.IsTest (T.LiesOn (strict N S c d ψ)) a χ →
-      T.IsTest (T.LiesOn (strict N S c d ψ)) (E * R ^ k * A * a) (K.net.test T f (strict N S c d ψ) χ) := by
-  obtain ⟨H, _, b⟩ := K.net_bounded
-  refine ⟨H, b.convex, fun C => (K.net.exists_bound b C).imp fun k => .imp fun E h ψ f A s cpt le short sm dec => ?_⟩
-  exact (h (K.admits V fin trop (I := spot '' f.support) s cpt le (Set.forall_mem_image.2 fun z ne σ => short z σ ne))
-    (strict_concave K.units V fin s cpt).2 sm (Set.subset_preimage_image ..) dec).mono fun T h e R a χ o nef t => (h e R a χ o nef t).2
 
 end FormsAsCovers.Tests.Global

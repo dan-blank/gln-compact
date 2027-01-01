@@ -23,8 +23,4 @@ def IsInertiaFamily : Prop := 𝓦.Nonempty ∧ IsNaturalTensorDerivation ch 1 �
   (HoldsNearIdentityInKernel 𝓦 (ρ · = 1) → ∀ I ∈ 𝓦, ProPGrothendieck.SurfaceGroupOuterActions.C.EventuallyMatrixRelation I Z.pr ρ (ProPGrothendieck.SurfaceGroupOuterActions.C.SenExponentialRelation (Θ _ ρ)) ∧ ∀ I' ∈ 𝓦, ∀ᶠ z : Z.E × Z.E in 𝓝 1, z.1 ∈ I → z.2 ∈ I' → Z.pr z.1 = Z.pr z.2 → ρ z.1 = ρ z.2) ∧
     (∀ M, StableWithFiniteActions 𝓦 ρ M → ∀ g y, Z.pr g = 1 → Θ _ ρ *ᵥ y = 0 → ((Θ _ ρ - 1) * Θ _ ρ * bc (ρ g)) *ᵥ y = 0) ∧ (IsNilpotent (Θ _ ρ) → HoldsNearIdentityInKernel 𝓦 (ρ · = 1))
 end
-section
-variable {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} (S : Set (MulAut Y.Q)) (s : MulAut Y.Q) (e : ℂ_[p])
-def HasGeneralizedWeight (β : ℂ_[p]) (l : Y.Q → ℂ_[p]) : Prop := ∃ m : ℕ, (fun f => lg s f - β • f)^[m] l = 0
-end
 end ProPGrothendieck.SO.F

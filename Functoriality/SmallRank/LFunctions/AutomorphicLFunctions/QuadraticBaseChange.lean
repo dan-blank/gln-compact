@@ -80,24 +80,6 @@ theorem ac (hA : T.ArtinFiniteOrderGaloisToHeckeCharacter) (hC : T.CycOf) {F F' 
       · exact (b.2.2 _ _ rfl).trans (restrictParameter_real h _ _ _).symm
 variable (lf : LocalFacts (world X)) (sh : AutomorphicComparison.LocalFactorShape (world X))
 include lf
-theorem tr_one (ρ : UC K.K) (h : ρ.1.1 = 1) (v : TotallyRealFieldFinitePlace K) (u : Unr (ρ.par (.inl v))) :
-    trSym ρ v = tr (pp X ρ ρ) v := funext fun k => by
-  have e : tr (pp X ρ ρ) v k = _ := (lf.laws K (.inl v)).trPow_satake_tensorParameter (GaloisRepresentationBasics.q_pos (pt K v)).ne' u u k
-  obtain ⟨a, ha⟩ := Multiset.card_eq_one.1 ((GaloisRepresentationBasics.sat_card u).trans ((A.par_dim ρ _).trans h))
-  rw [e, trSym]
-  erw [ha]
-  simp [DirichletSeriesPositivity.trPow]; ring
 include sh
-theorem sym (ρ : UC K.K) : ∀ᶠ S : Finset (SymmetricPowerDeduction.Pl K) in atTop, ∃ (L : ℂ → ℂ) (x₀ : ℝ),
-    MeromorphicAt L 1 ∧ meromorphicOrderAt L 1 ≤ 0 ∧ DifferentiableOn ℂ L H1 ∧
-    ∀ s : ℂ, x₀ < s.re → HasPartialEulerProduct (trSym ρ) S s (L s) := by
-  by_cases h : ρ.1.1 = 1
-  · obtain ⟨f, g, e, Q, C⟩ := A.core lf sh ρ ρ
-    filter_upwards [A.big ρ ρ] with S b
-    obtain ⟨h1, -, h3, h4, h5⟩ := A.part lf sh b C
-    exact ⟨_, 1, mero_div h1 C.dQ 1, ord_le (h5 1 (by simp)), h4, fun s hs =>
-      (h3 s hs).congr fun v hv => (A.tr_one lf ρ h v (b.2 v hv).1).symm⟩
-  · filter_upwards [A.G.sym2 K ρ (by have := ρ.2.1; omega)] with S ⟨L, x, a, b, c, d⟩
-    exact ⟨L, x, a 1 trivial, d 1 rfl, b, c⟩
 end AutomorphicLFunctionHypotheses
 end AutomorphicRepresentationsGL

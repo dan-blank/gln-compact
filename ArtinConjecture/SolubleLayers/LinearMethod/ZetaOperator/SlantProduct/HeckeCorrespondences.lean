@@ -47,15 +47,6 @@ theorem cob_hecke {h} (hh : IsCor L L' h) (η : AdelicCochain K N R δ') : cob (
   funext s a
   simp only [cob_apply, hecke, fun v : _ → δ' → R => e (fun x => v x ᵥ* h x.out) (by simp +contextual), cob_sum, cob_vec]
 
-theorem hecke_cap {h} (hh : IsCor L'' L h) (f : Chain K N) (k : Ker K N R δ δ') (η : AdelicCochain K N R δ') :
-    hecke L.U h (cap f k η) = cap f (fun t a a' => ∑ᶠ x : FiniteAdelicGeneralLinear₂ K N ⧸ L.U, k t (a * x.out) a' * h x.out) η := by
-  obtain ⟨S, e⟩ := exists_finset' L.neat hh.compact
-  funext s a
-  rw [hecke, e _ (by simp +contextual)]
-  simp only [cap, vecMul_eilenbergZilber, fun v : _ → Matrix δ' δ R => e (fun x => v x * h x.out) (by simp +contextual), integ, Finsupp.sum, smul_vecMul, sum_vecMul,
-    vecMul_sum, eilenbergZilber_sum, ez_vecMul, vecMul_vecMul, Finset.smul_sum]
-  exact Finset.sum_comm
-
 structure Adm (U U' : Subgroup (FiniteAdelicGeneralLinear₂ K N)) (C : Set (FiniteAdelicGeneralLinear₂ K N)) (c : List (GL (Fin N) K) → FiniteAdelicGeneralLinear₂ K N → FiniteAdelicGeneralLinear₂ K N → A) : Prop where
   rel : ∀ t, ¬ Spans t → ∀ a a', c t a a' = 0
   inv : ∀ γ t a a' (u : U) (u' : U'), c (t.map (γ * ·)) (iK K N γ * a * u) (iK K N γ * a' * u') = c t a a'

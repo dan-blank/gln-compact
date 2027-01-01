@@ -9,11 +9,6 @@ variable {K E ι : Type} [CField K] [VField E] {α : Translations K Flow.line} [
 namespace Largest
 variable (T : Largest C)
 
-theorem rigid : T.Y.Rigid := by
-  obtain ⟨s, h⟩ := α.arithmetic.choose_spec.exists_spot o
-  have im := (T.holds (eventually_image C h)).2 _ _ T.obeys
-  cases s; exacts [im.elim fun g e => ⟨T.bot, e ▸ span_pin⟩, ⟨T.bot, Eq.symm im ▸ span_top⟩]
-
 theorem line (h : o.IsOver none) : Scaled.Line T.M.G := Spot.line (T.holds (eventually_image C h)).1
 
 theorem ne_top (h : o.IsOver none) : T.Y.image (inertia _) ≠ ⊤ := ((T.holds (eventually_image C h)).2 _ _ T.obeys).elim fun g e => e ▸ conjBy_pin_ne g

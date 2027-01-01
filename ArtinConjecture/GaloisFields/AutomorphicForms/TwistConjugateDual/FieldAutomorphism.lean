@@ -58,22 +58,4 @@ theorem conjGL_localEmbedding (σ : F ≃+* F) (u : RamanujanSelberg.Pl F) (g : 
   rw [ee_cjT_eq_cjG_ee, h2, h2]
   exact NonSolubleDescent.LocalEmbeddingCasts.conjEquiv_localEmbedding σ u g
 
-theorem conjGL_complexEmbedding (σ : F ≃+* F) (u : AutomorphicRepresentationsGL.CP F) (y : GL (Fin n) ℂ) :
-    cjG σ (jC (cpE σ u) y) = jC u (GeneralLinearGroup.map (tau σ u) y) := by
-  refine Prod.ext (Prod.ext rfl (funext fun w => ?_)) (map_one _)
-  show GeneralLinearGroup.map (tau σ w) (Pi.mulSingle (M := fun _ => GL (Fin n) ℂ) (cpE σ u) y (cpE σ w)) =
-    Pi.mulSingle (M := fun _ => GL (Fin n) ℂ) u (GeneralLinearGroup.map (tau σ u) y) w
-  by_cases h : w = u
-  · subst h
-    simp
-  · rw [Pi.mulSingle_eq_of_ne h, Pi.mulSingle_eq_of_ne fun e => h ((cpE σ).injective e), map_one]
-
-theorem conjGL_infiniteEmbedding (σ : F ≃+* F) (u : AutomorphicRepresentationsGL.CP F) (y : GL (Fin n) ℂ) :
-    cjT σ (RamanujanSelberg.infinitePlaceEmbedding (cpE σ u).1 (InfinitePlace.Completion.ringEquivComplexOfIsComplex (cpE σ u).2) y) =
-      RamanujanSelberg.infinitePlaceEmbedding u.1 (InfinitePlace.Completion.ringEquivComplexOfIsComplex u.2) (GeneralLinearGroup.map (tau σ u) y) := by
-  apply ee.injective
-  have h4 := (RamanujanSelberg.isoB F n ee isE_ee).2.2.2.1
-  rw [ee_cjT_eq_cjG_ee, h4, h4]
-  exact conjGL_complexEmbedding σ u y
-
 end ArtinGaloisProofs.F8B_tw

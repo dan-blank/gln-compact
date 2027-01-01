@@ -92,10 +92,6 @@ def IwahoriLevelLifting₂ : Prop := ∀ a : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fa
   ∃ x, 𝒰.OccursAtLevel₃ Q (iwahoriLevelType K a) 1 x ∧ AutomorphyLiftingStatement.Iso (Gal K) (gen R) (gen (r x))
 def IwahoriLevelMonotone : Prop := ∀ (a : ℕ) (K : Fld) [NumberField K] (𝒰 : DefiniteUnitaryDatum₂ a K) (Q Q' : Finset (TameTaylorWilesSystems.Pl K)) (x : 𝒰.X),
   Q ⊆ Q' → 𝒰.OccursAtLevel₃ Q (iwahoriLevelType K a) 1 x → 𝒰.OccursAtLevel₃ Q' (iwahoriLevelType K a) 1 x
-def AutomaticUnipotence : Prop := ∀ (a l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] (P : Ideal Zb) (R : Rep a (Ol l)),
-  l ≠ 2 → P.IsMaximal → (l : Zb) ∉ P → IsRep (loc K P) R →
-  (∀ g ∈ loc K P, ∀ i j, ‖((gen R g).val - 1) i j‖ ≤ ‖(l : Ql l)‖) →
-  ∀ g ∈ Ine P ⊓ Gal K, ((gen R g).val - 1) ^ a = 0
 end RankTwoModularityLifting
 end
 end

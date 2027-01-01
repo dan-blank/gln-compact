@@ -22,11 +22,6 @@ open Calculus
 
 @[simp] theorem flow_zero (X : Lie n) : (flow X 0 : G k n) = 1 := by simp [flow]
 
-theorem flow_add (X : Lie n) (s t : ℝ) : (flow X (s + t) : G k n) = flow X s * flow X t := by
-  simp only [flow, ← map_mul]
-  refine congrArg _ (Units.ext ?_)
-  simpa [add_smul] using Matrix.exp_add_of_commute _ _ (((Commute.refl X).smul_left s).smul_right t)
-
 theorem flow_mul (X : Lie n) (t : ℝ) (a : G k n) : flow X t * a = a * flow (conjLie a X) t := by
   rw [flow, mul_atInfinity, flow]
   refine congrArg _ (congrArg _ (Units.ext ?_))
@@ -70,10 +65,5 @@ theorem _root_.AutomorphicGLn.Statement.Adelic.Fixed.derivs {H : Set (G k n)} (h
 
 theorem _root_.AutomorphicGLn.Statement.Adelic.HasLevel.derivs {e} (h : HasLevel e φ) (L) : HasLevel e (derivs L φ) :=
   Fixed.derivs h (fun _ ha => infPart_of_mem_Cong ha) L
-
-theorem _root_.AutomorphicGLn.Statement.Adelic.IsLocal.derivs {v} (h : IsLocal v φ) (L) : IsLocal v (derivs L φ) := by
-  induction L with
-  | nil => exact h
-  | cons X L ih => exact fun g g' e => congrArg (deriv · 0) (funext fun t => ih _ _ (e.mul .rfl))
 
 end AutomorphicGLn.Family

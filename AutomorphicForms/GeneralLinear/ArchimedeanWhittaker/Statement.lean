@@ -16,14 +16,6 @@ def St_wf : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [Bore
 def WhittakerFunctionalUniqueness₄ : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜) (n : ℕ) (c : 𝕜), IsSelfDualMeasure μ → c ≠ 0 →
   ∀ (L : List CharacterEntry) (l : (GL (Fin n) 𝕜 → ℂ) →ₗ[ℂ] ℂ), Ctk (NormalisedPrincipalSeries L) l →
     (∀ f ∈ NormalisedPrincipalSeries L, ∀ y, Uni y → l (fun x => f (x * y)) = ek (c * sup 0 y) * l f) → ∃ a : ℂ, ∀ f ∈ NormalisedPrincipalSeries L, l f = a * lam μ c L f
-def ExistsInducedSectionOfTestFunction : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜) (m : ℕ) (c : 𝕜), IsSelfDualMeasure μ → c ≠ 0 →
-  ∀ (x₁ : CharacterEntry) (X : List CharacterEntry), X.length = m → ∀ ρ : (Fin m → 𝕜) → ℂ, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) ρ → HasCompactSupport ρ →
-    ∃ (U : Set (GL (Fin (m + 1)) 𝕜)) (S : Set (Fin m → 𝕜)) (cf : (Fin m → 𝕜) → GL (Fin (m + 1)) 𝕜 → ℂ) (mu : (Fin m → 𝕜) → GL (Fin (m + 1)) 𝕜 → GL (Fin m) 𝕜),
-      IsOpen U ∧ 1 ∈ U ∧ IsCompact S ∧ (∀ x ∉ S, ∀ η ∈ U, cf x η = 0) ∧ ContinuousOn (fun p : (Fin m → 𝕜) × GL (Fin (m + 1)) 𝕜 => cf p.1 p.2) (Set.univ ×ˢ U) ∧
-      ContinuousOn (fun p : (Fin m → 𝕜) × GL (Fin (m + 1)) 𝕜 => mu p.1 p.2) (S ×ˢ U) ∧ (∀ x, cf x 1 = ρ x) ∧ (∀ x, mu x 1 = 1) ∧
-      ∀ f' ∈ NormalisedPrincipalSeries (n := m) X, ∃ f ∈ NormalisedPrincipalSeries (n := m + 1) (x₁ :: X), ∀ (h : GL (Fin m) 𝕜), ∀ η ∈ U,
-        Wf μ c (x₁ :: X) f (up (Nat.le_succ m) h * η) = mp h.val.det (1 / 2) *
-          ∫ x, cf x η * Wf μ c X f' (h * mu x η) * ek (-(c * ∑ i, lastRow₃ h i * x i)) ∂Measure.pi fun _ => μ
 def St_swap : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜) (c : 𝕜), IsSelfDualMeasure μ → c ≠ 0 →
   ∀ (A B : List CharacterEntry) (x x' : CharacterEntry), ¬ IsLinkedBelow 𝕜 x x' → Sub μ (A.length + B.length + 2) c (A ++ x' :: x :: B) (A ++ x :: x' :: B)
 def IsUnlinkedRearrangement (L : List CharacterEntry) (Φ : Multiset CharacterEntry) : Prop := Φ.map (rA ℂ) = (L : Multiset CharacterEntry).map (rA ℂ) ∧ Φ.map (rB ℂ) = (L : Multiset CharacterEntry).map (rB ℂ) ∧

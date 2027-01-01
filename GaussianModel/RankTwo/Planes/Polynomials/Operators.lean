@@ -69,9 +69,6 @@ theorem oper_oper (h : IsOper R T) (h' : IsOper R S) (l : ∀ i p, (S i p).degre
 
 theorem oper_mem (h : IsOper R T) (s : 𝒜.Stable Y) (m : x ∈ Y.pow κ) : 𝒜.oper κ κ' T x ∈ Y.pow κ' := 𝒜.op_mem_pow _ _ h.block s m
 
-theorem oper_mem_right (h : IsOper R T) {Y : L.Sub μ} (s : 𝒜.Stable Y) {x} (m : x ∈ Y.right κ) : (𝒜.oper κ κ' T).left μ x ∈ Y.right κ' :=
-  𝒜.op_mem_right _ _ h.block s m
-
 omit [PolyClosed R] [Q.Linear] in
 theorem cut_eq (v) : 𝒜.cut κ v = 𝒜.rem κ fun i => X ^ Q.len v i := by simp [cut, jet, rem]
 
@@ -194,14 +191,6 @@ omit [Ranked L]
 theorem mul_mul (p : IsPoly R f) (q : IsPoly R g) (x) : 𝒜.mul κ f (𝒜.mul κ g x) = 𝒜.mul κ (fun i => f i * g i) x := by
   rw [mul, mul, 𝒜.oper_oper_cut (.mul p) (.mul q)]; symm; apply DFunLike.congr_fun
   exact 𝒜.oper_congr_cut (.mul (p.mul q)) (.of_forall fun i _ _ => by rw [mul_assoc, mul_modByMonic, mul_modByMonic (f i) (_ %ₘ _), cut_cut_eq, min_self])
-
-theorem mul_add (p : IsPoly R f) (q : IsPoly R g) : (𝒜.mul κ fun i => f i + g i) = 𝒜.mul κ f + 𝒜.mul κ g := by
-  simpa only [mul, add_mul] using 𝒜.oper_add (.mul p) (.mul q)
-
-theorem mul_sub (p : IsPoly R f) (q : IsPoly R g) : (𝒜.mul κ fun i => f i - g i) = 𝒜.mul κ f - 𝒜.mul κ g := by
-  simpa only [mul, sub_mul] using 𝒜.oper_sub (.mul p) (.mul q)
-
-theorem mul_mem (p : IsPoly R f) (s : 𝒜.Stable Y) (m : x ∈ Y.pow κ) : 𝒜.mul κ f x ∈ Y.pow κ := 𝒜.oper_mem (.mul p) s m
 
 theorem oper_C_mul {d} (r : R d) (h : IsOper R T) (x k) :
     𝒜.oper κ κ' (fun i p => C (d i) * T i p) x k = 𝒜.act (fun i => d i • 1) (fun _ => 𝒜.oper κ κ' T x k) () := by

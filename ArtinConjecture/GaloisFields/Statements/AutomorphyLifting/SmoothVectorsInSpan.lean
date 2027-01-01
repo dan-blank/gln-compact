@@ -10,5 +10,4 @@ def SmoothEigenvectorAmongTranslates : Prop := ∀ (k : Fld) [NumberField k] [Is
   ∃ φ', ArtinGalois.FieldTowers.InSpan φ φ' ∧ φ' ≠ 0 ∧ ∀ h ∈ H, ∀ g, φ' (g * RamanujanSelberg.finitePlaceEmbedding v h) = χ h * φ' g
 def F_span : Prop := ArtinGalois.AutomorphyLiftingGlobalData.ToCusp → SmoothEigenvectorAmongTranslates
 def F_conj : Prop := ArtinGalois.AutomorphyLiftingGlobalData.ToCusp → SmoothEigenvectorAmongTranslates → EllConj
-def F_transfer : Prop := ArtinGalois.AutomorphyLiftingGlobalData.AutomorphicFormsCorrespondence → ArtinGalois.AutomorphyLiftingGlobalData.StepInf → ArtinGalois.AutomorphyLiftingGlobalData.RecLoc → SmoothEigenvectorAmongTranslates → EllConj → UnitaryBaseChange.UnitaryBaseChangeAscent → Transfer
 end ArtinGalois.GL

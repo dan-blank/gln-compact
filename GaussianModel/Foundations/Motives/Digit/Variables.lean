@@ -77,12 +77,6 @@ theorem reads (r : Reads k n) : Reads (fun ω => (k ω, lead ℓ (x ω))) (n + 1
   refine (c _).trans ?_
   rw [pow_succ, ← r.fibre o, ← s]; simp [c, field, NeZero.ne]
 
-theorem reads_lead : Reads (fun ω => lead ℓ (x ω)) 1 := (h.isVariable.reads (n := 0) ⟨.const _, by simp⟩).congr (by simp)
-
-theorem flag {L : Lin} [World L] (R : Charts L ℓ I) (r : Reads k n) :
-    (R.flag fun ω => (k ω, lead ℓ (x ω))) = R.flag k + (R.flag fun ω => lead ℓ (x ω)) ∧ pair (R.flag k) (R.flag fun ω => lead ℓ (x ω)) = 0 :=
-  R.flag_indep r h.reads_lead (h.reads r)
-
 end VariesOn
 
 namespace Control

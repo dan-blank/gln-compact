@@ -36,34 +36,6 @@ theorem exists_pow_prime_pow_eq_self₂ {k : Type} [Field k] (p : ℕ) [hp : Fac
 variable {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] {l : ℕ}
   {S : Set (HPlace k L)}
 
-theorem char_of_frob {Q : ℕ} {ph : twT k L A l S ≃+* twT k L A l S} (hF : twFrob Q ph) :
-    (ringChar k).Prime ∧ ∃ d : ℕ, 1 ≤ d ∧ Q = ringChar k ^ d := by
-  obtain ⟨d, hd, hQ⟩ := hF.1
-  refine ⟨?_, d, hd, hQ⟩
-  rcases CharP.char_is_prime_or_zero k (ringChar k) with h | h
-  · exact h
-  · exfalso
-    have h1 := hF.2.2.2.1 0
-    rw [hQ, h, zero_pow (by omega), map_zero, map_zero, map_zero, pow_zero] at h1
-    exact zero_ne_one h1
-
-theorem ptStab_of_stable {ph : twT k L A l S ≃+* twT k L A l S}
-    {α : towerGaloisGroup₂ k L A l S ≃* towerGaloisGroup₂ k L A l S} (hα : ∀ g, twIsConj ph g (α g))
-    {U : Subgroup (towerGaloisGroup₂ k L A l S)} (hS : Stable α U) : ptStab U ph := by
-  intro y
-  simp only [IntermediateField.mem_fixedField_iff]
-  constructor
-  · intro hy u hu
-    have hu' : α.symm u ∈ U := by rw [hS, MulEquiv.apply_symm_apply]; exact hu
-    have h1 := hα (α.symm u) (ph y)
-    rw [MulEquiv.apply_symm_apply] at h1
-    rw [h1, RingEquiv.symm_apply_apply, hy _ hu']
-  · intro hy u hu
-    have hu' : α u ∈ U := (hS u).1 hu
-    have h1 := hα u (ph y)
-    rw [RingEquiv.symm_apply_apply, hy _ hu'] at h1
-    exact ph.injective h1.symm
-
 end LayerFrobenius
 end G
 end PadicSections

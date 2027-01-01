@@ -7,11 +7,6 @@ namespace IsUnitIn
 
 variable {F S : Type*} [Field F] [SetLike S F] {A : S} {x y : F}
 
-theorem mono {S' : Type*} [SetLike S' F] {B : S'} (hx : IsUnitIn A x) (hAB : (A : Set F) ⊆ B) :
-    IsUnitIn B x := by
-  obtain ⟨ne_zero, mem, inv_mem⟩ := hx
-  exact ⟨ne_zero, hAB mem, hAB inv_mem⟩
-
 theorem ne_zero (hx : IsUnitIn A x) : x ≠ 0 := hx.1
 
 theorem mem (hx : IsUnitIn A x) : x ∈ A := hx.2.1
@@ -28,12 +23,6 @@ theorem one : IsUnitIn A (1 : F) := ⟨one_ne_zero, one_mem A, by simp⟩
 theorem mul (hx : IsUnitIn A x) (hy : IsUnitIn A y) : IsUnitIn A (x * y) :=
   ⟨mul_ne_zero hx.ne_zero hy.ne_zero, mul_mem hx.mem hy.mem,
     mul_inv x y ▸ mul_mem hx.inv_mem hy.inv_mem⟩
-
-theorem div (hx : IsUnitIn A x) (hy : IsUnitIn A y) : IsUnitIn A (x / y) :=
-  div_eq_mul_inv x y ▸ hx.mul hy.inv
-
-theorem pow (hx : IsUnitIn A x) (n : ℕ) : IsUnitIn A (x ^ n) :=
-  ⟨pow_ne_zero n hx.ne_zero, pow_mem hx.mem n, inv_pow x n ▸ pow_mem hx.inv_mem n⟩
 
 end IsUnitIn
 

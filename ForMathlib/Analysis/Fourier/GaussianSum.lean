@@ -6,7 +6,7 @@ import ForMathlib.Height.Combination
 import ForMathlib.LinearAlgebra.Integral.IntegerMatrix
 import ForMathlib.LinearAlgebra.SmallEntries.EntryBound
 import ForMathlib.LinearAlgebra.PositiveForm.Basic
-import ForMathlib.LinearAlgebra.Spectrum.Semisimple
+import ForMathlib.LinearAlgebra.Nilpotent.Basic
 import ForMathlib.LinearAlgebra.BaseChange.MatrixSpan
 import ForMathlib.Derivation.Unramified
 import ForMathlib.LinearAlgebra.SmallEntries.Product

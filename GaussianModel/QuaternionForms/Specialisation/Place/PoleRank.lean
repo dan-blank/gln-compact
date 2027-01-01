@@ -17,8 +17,6 @@ def Place.res : z.finite.Ty →ᵣ E := z.restrict le_rfl
   · rw [z.junk h, z.junk (by simpa), neg_zero]
 
 protected theorem map_sub (h : a ∈ z.finite) (k : b ∈ z.finite) : z (a - b) = z a - z b := map_sub (res z) (.mk a h) (.mk b k)
-protected theorem map_pow (h : a ∈ z.finite) (n : ℕ) : z (a ^ n) = z a ^ n := map_pow (res z) (.mk a h) n
-
 protected theorem map_sum {S : Finset ι} {f : ι → L} (h : ∀ i ∈ S, f i ∈ z.finite) : z (∑ i ∈ S, f i) = ∑ i ∈ S, z (f i) := by
   induction S using Finset.cons_induction with
   | empty => simp
@@ -93,7 +91,6 @@ variable {z}
 @[simp] theorem zero : z.Vanishes 0 := ⟨zero_mem _, z.map_zero⟩
 theorem add (h : z.Vanishes a) (k : z.Vanishes b) : z.Vanishes (a + b) := ⟨add_mem h.1 k.1, by simp [z.map_add h.1 k.1, h.2, k.2]⟩
 theorem neg (h : z.Vanishes a) : z.Vanishes (-a) := ⟨neg_mem h.1, by simp [h.2]⟩
-theorem sub (h : z.Vanishes a) (k : z.Vanishes b) : z.Vanishes (a - b) := sub_eq_add_neg a b ▸ h.add k.neg
 theorem mul_left (h : z.Vanishes a) (k : b ∈ z.finite) : z.Vanishes (b * a) := ⟨mul_mem k h.1, by simp [z.map_mul k h.1, h.2]⟩
 theorem mul_right (h : z.Vanishes a) (k : b ∈ z.finite) : z.Vanishes (a * b) := ⟨mul_mem h.1 k, by simp [z.map_mul h.1 k, h.2]⟩
 theorem smul (h : z.Vanishes a) (g : 𝔖) : z.Vanishes (g • a) := ⟨z.finite.smul_mem g h.1, by simp [h.2]⟩

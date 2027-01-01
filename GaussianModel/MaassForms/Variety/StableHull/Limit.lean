@@ -105,14 +105,6 @@ theorem hullOver_le_add (x : 𝓕.Over X) (l : 0 ≤ Λ) (l' : Λ ≤ Λ') : �
   le_of_tendsto_of_tendsto' (tendsto_hullOver s x (l.trans l')) ((tendsto_hullOver s x l).add_const _)
     fun T => hullIn_le_add (T.over.mul x) (T.unit_pos s) l l'
 
-theorem concaveOn_hullOver (x : 𝓕.Over X) : ConcaveOn ℝ (.Ici 0) (𝓕.hullOver s X) :=
-  ⟨convex_Ici _, fun _ l _ l' p q p0 q0 e => le_of_tendsto_of_tendsto' (((tendsto_hullOver s x l).const_smul p).add ((tendsto_hullOver s x l').const_smul q))
-    (tendsto_hullOver s x (convex_Ici _ l l' p0 q0 e)) fun T => (concaveOn_hullIn (T.over.mul x) (T.unit_pos s)).2 l l' p0 q0 e⟩
-
-theorem continuousOn_hullOver (x : 𝓕.Over X) : ContinuousOn (𝓕.hullOver s X) (.Ici 0) :=
-  LipschitzOnWith.continuousOn (K := 1) <| .of_le_add fun p l q l' => (le_total p q).elim
-    (fun h => le_add_of_le_of_nonneg (hullOver_mono x l h) dist_nonneg) fun h => (hullOver_le_add x l' h).trans (by gcongr; exact le_abs_self _)
-
 theorem Covers.hullOver_le (h : 𝓕.Covers X Y) (x : 𝓕.Over X) (y : 𝓕.Over Y) (l : 0 ≤ Λ) : 𝓕.hullOver s Y Λ ≤ 𝓕.hullOver s X Λ :=
   le_of_tendsto_of_tendsto' (tendsto_hullOver s y l) (tendsto_hullOver s x l)
     fun T => (h.mul_left T.over).hullIn_le (T.over.mul x) (T.over.mul y) (T.unit_pos s) l
@@ -131,11 +123,6 @@ theorem tendsto_hullOver_mul {α : Type*} {f : Filter α} {Z : α → ∀ n, Sys
 theorem hullOver_mul_eq (x : 𝓕.Over X) (z : 𝓕.Rational Z) (d : ∀ i ∈ s, 𝓕.deg Z i = 0) (l : 0 ≤ Λ) :
     𝓕.hullOver s (X * Z) Λ = 𝓕.hullOver s X Λ :=
   tendsto_const_nhds_iff.1 (tendsto_hullOver_mul (f := (⊤ : Filter Unit)) x (.of_forall fun _ => z) (by simpa) l)
-
-theorem tendsto_hullOver_pad (s) (x : 𝓕.Over X) (l : 0 ≤ Λ) :
-    Tendsto (fun T : 𝓕.Pad => 𝓕.hullOver s (T.sys * X) Λ) (𝓕.late s) (𝓝 (𝓕.hullOver s X Λ)) := by
-  simp only [mul_comm _ X]
-  exact tendsto_hullOver_mul x (.of_forall Pad.rational) (fun i m => (tendsto_width_free m).congr fun T => by rw [T.even.deg_eq]) l
 
 end
 end Maass.Varieties

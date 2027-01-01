@@ -1,5 +1,4 @@
 import Mathlib
-import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.RootResidue
 import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 
 noncomputable section

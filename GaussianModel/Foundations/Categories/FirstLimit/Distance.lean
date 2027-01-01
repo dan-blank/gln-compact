@@ -47,9 +47,6 @@ theorem excess_triangle (X Y Z : SumSubobject W ι) : excess X Z ≤ excess X Y 
   grw [excess_mono (le_sup_left (a := X) (b := Y)) (le_refl Z), ← excess_mono (le_refl X) (le_sup_left (a := Y) (b := Z))]
   simp [excess, sup_assoc]
 
-theorem excess_sup (X Y Z : SumSubobject W ι) : excess (X ⊔ Y) Z ≤ excess X Z + excess Y Z := by
-  grw [← excess_mono (le_refl X) (le_sup_right (a := Y) (b := Z))]; simp [excess, sup_assoc]
-
 theorem excess_inf (X Y Z : SumSubobject W ι) : excess X (Y ⊓ Z) ≤ excess X Y + excess X Z := by
   grw [← excess_mono (inf_le_left (a := X) (b := Y)) (le_refl Z)]; simp [excess_eq, inf_assoc]
 
@@ -62,14 +59,10 @@ instance : PseudoMetricSpace (SumSubobject W ι) where
 theorem dist_excess (X Y : SumSubobject W ι) : dist X Y = excess X Y + excess Y X := rfl
 theorem dist_eq_rank_sup_sub_rank_inf (X Y : SumSubobject W ι) : dist X Y = rnk (X ⊔ Y) - rnk (X ⊓ Y) := by rw [dist_excess, excess, excess_eq, inf_comm]; ring
 theorem dist_two (X Y : SumSubobject W ι) : dist X Y = 2 * excess X Y + rnk Y - rnk X := by rw [dist_excess, excess, excess, sup_comm]; ring
-theorem dist_eq_rank_sub_of_le (h : X ≤ Y) : dist X Y = rnk Y - rnk X := by simp [dist_eq_rank_sup_sub_rank_inf, h]
 theorem distance_dist (X Y : Subobject W) : distance X Y = dist (auxiliaryTransform X) (auxiliaryTransform Y) := by rw [distance_eq, dist_eq_rank_sup_sub_rank_inf]
 theorem excess_le_dist (X Y : SumSubobject W ι) : excess X Y ≤ dist X Y := le_add_of_nonneg_right (excess_nonneg ..)
 theorem rank_sub_le_dist (X Y : SumSubobject W ι) : rnk Y - rnk X ≤ dist X Y := by linarith [dist_two X Y, excess_nonneg X Y]
 theorem abs_rank_sub_le_dist (X Y : SumSubobject W ι) : |rnk X - rnk Y| ≤ dist X Y := abs_sub_le_iff.2 ⟨dist_comm X Y ▸ rank_sub_le_dist Y X, rank_sub_le_dist X Y⟩
-
-theorem dist_sup (X Y X' Y' : SumSubobject W ι) : dist (X ⊔ Y) (X' ⊔ Y') ≤ dist X X' + dist Y Y' := by
-  simp only [dist_excess]; grw [excess_sup, excess_sup, add_add_add_comm]; gcongr <;> simp
 
 theorem dist_excess_le (X Y X' Y' : SumSubobject W ι) : dist (excess X Y) (excess X' Y') ≤ dist X X' + dist Y Y' := by
   have k (X Y X' Y' : SumSubobject W ι) : excess X Y - excess X' Y' ≤ dist X X' + dist Y' Y := by
@@ -93,14 +86,8 @@ theorem excess_push (u : W ⟶ W') (X Y : SumSubobject W ι) : excess (push u X)
   obtain ⟨A, f, -, rfl⟩ := exists_im X
   rw [push_im]; exact excess_im_le fun a h => ⟨_, h, by ext; simp⟩
 
-theorem excess_along (g : ι → (A ⟶ W)) (X Y : SumSubobject A Unit) : excess (along g X) (along g Y) ≤ excess X Y := by
-  obtain ⟨A, f, rfl⟩ := exists_im_unit X
-  rw [along_im]; exact excess_im_le fun a h => ⟨_, h, by ext; simp⟩
-
 theorem dist_map (m : Mat ι κ) (X Y : SumSubobject W ι) : dist (X.map m) (Y.map m) ≤ dist X Y := add_le_add (excess_map ..) (excess_map ..)
 theorem dist_push (u : W ⟶ W') (X Y : SumSubobject W ι) : dist (push u X) (push u Y) ≤ dist X Y := add_le_add (excess_push ..) (excess_push ..)
-theorem dist_along (g : ι → (A ⟶ W)) (X Y) : dist (along g X) (along g Y) ≤ dist X Y := add_le_add (excess_along ..) (excess_along ..)
-
 @[simp] theorem dist_push_iso (u : W ⟶ W') [IsIso u] (X Y : SumSubobject W ι) : dist (push u X) (push u Y) = dist X Y :=
   (dist_push ..).antisymm (by simpa using dist_push (inv u) (push u X) (push u Y))
 
@@ -130,9 +117,6 @@ theorem _root_.GaussianFoundations.Bridge.Sat.back (s : Sat X ⊤) (f : ι → (
   obtain ⟨B, g, rfl⟩ := exists_im_unit Z
   simpa [im_le, mem_ofSubobject_iff] using s.le_of_excess ((excess_im_le (g := fun i => g ≫ f i) (by simp [mem_ofSubobject_iff])).trans h)
 
-theorem exists_saturation (X : SumSubobject W ι) : ∃ Y, Sat Y ⊤ ∧ X ≤ Y ∧ dist X Y = 0 ∧ dgr X ≤ dgr Y :=
-  let ⟨Y, l, r, s⟩ := exists_sat (le_top (a := X)); ⟨Y, s, l, by rw [dist_eq_rank_sub_of_le l, r, sub_self], dgr_le_of_le_of_rnk_le l r.le⟩
-
 theorem _root_.GaussianFoundations.Bridge.IsQuot.le_h₀ (h : IsQuot X' X Q) (b : IsBundle Q) (w) (l : X' ≤ Y) (l' : Y ≤ X) :
     dgr Y - dgr X' + w * (rnk Y - rnk X') ≤ h₀ Q w := by linarith [h.near_iff.1 ((h₀_le_iff (w := w) b).1 le_rfl) Y l l']
 
@@ -158,9 +142,6 @@ theorem Extends.of_quot (a : IsQuot X' Y A) (b : IsQuot X' X B) (q : IsQuot Y X 
 
 theorem IsShortExact.extends {k : A ⟶ B} {q : B ⟶ Q} (h : IsShortExact k q) : Extends A B Q :=
   have := h.mono; .of_quot (isQuot_im (ev_unit_inj _)) (isQuot_im (ev_unit_inj _)) (h.isQuot (ev_unit_inj (𝟙 B)))
-
-theorem _root_.GaussianFoundations.Bridge.IsQuot.h₀_eq (h : IsQuot X' X A) (k : IsQuot X' X B) (s : Sat X' X) (w) : h₀ A w = h₀ B w :=
-  eq_of_forall_ge_iff fun m => by rw [h₀_le_iff (h.bundle_iff.2 s), h₀_le_iff (k.bundle_iff.2 s), h.near_iff, k.near_iff]
 
 theorem h₀_mono (b : IsBundle A) : Monotone (h₀ A) := fun v w l => (h₀_le_iff b).2 fun Y => by
   nlinarith [(h₀_le_iff (w := w) b).1 le_rfl Y, Rules.rank_nonneg (Y : C)]

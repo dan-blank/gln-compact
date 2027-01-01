@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.HallTheorem.Gluing.Amalgam
+import GaussianModel.FormsAsCovers.HallTheorem.Gluing.SelfGluing
+import GaussianModel.Ramanujan.LengthCategory.Ultraproduct
 import GaussianModel.Ramanujan.LengthCategory.Freyd.AdditiveFunctions
 import GaussianModel.Ramanujan.LengthCategory.Freyd.SmallValues
 import GaussianModel.Ramanujan.LengthCategory.Homology

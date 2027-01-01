@@ -78,19 +78,4 @@ def heckeKernelMap [Fintype E] [Fintype V] [DecidableEq V]
 
 variable {E₁ V₁ E₂ V₂ : Type*}
 
-structure Matching [Fintype E₁] [Fintype V₁] [DecidableEq V₁]
-    [Fintype E₂] [Fintype V₂] [DecidableEq V₂]
-    {D₁ : DegeneracyData E₁ V₁} {D₂ : DegeneracyData E₂ V₂}
-    (H₁ : HeckeData D₁) (H₂ : HeckeData D₂) where
-  eE : E₁ ≃ E₂
-  eV : V₁ ≃ V₂
-  map_a : ∀ e, D₂.a (eE e) = eV (D₁.a e)
-  map_b : ∀ e, D₂.b (eE e) = eV (D₁.b e)
-  map_w : ∀ e, D₂.w (eE e) = D₁.w e
-  bad : Finset Nat.Primes
-  away_intertwine : ∀ ℓ : Nat.Primes, ℓ ∉ bad → ∀ x : E₁ → ℤ,
-    (H₂.T ℓ).mulVecLin (x ∘ eE.symm) = ((H₁.T ℓ).mulVecLin x) ∘ eE.symm
-  bad_kernel_intertwine : ∀ ℓ : Nat.Primes, ℓ ∈ bad → ∀ x ∈ ribbonKernel D₁,
-    (H₂.T ℓ).mulVecLin (x ∘ eE.symm) = ((H₁.T ℓ).mulVecLin x) ∘ eE.symm
-
 end CerednikDrinfeld

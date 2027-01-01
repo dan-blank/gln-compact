@@ -46,11 +46,6 @@ theorem uprod_ultralimit [HasLim X] (h : ∀ᶠ i in 𝒰, F i (X i)) : uprod �
   let ⟨Y, s, y, d⟩ := exists_near_family F X
   ⟨Y, s, y, ultralimit_congr₄ (h.mono fun i h => by simpa [eq_comm] using d i _ h)⟩
 
-theorem uprod_ultralimit_iff [HasLim X] : uprod 𝒰 F (ulim 𝒰 X) ↔ ∀ ε > 0, ∀ᶠ i in 𝒰, ∃ Y, F i Y ∧ dist (X i) Y < ε := by
-  refine ⟨fun ⟨Y, _, y, e⟩ ε p => ((ultralimit_eq_iff.1 e.symm).eventually_lt_const p).mono fun i l => ⟨_, y i, l⟩, fun h => ?_⟩
-  obtain ⟨Y, s, y, d⟩ := exists_near_family F X
-  exact ⟨Y, s, y, (eq_of_forall_dist_le fun ε p => dist_ultralimit_le ((h _ (half_pos p)).mono fun i ⟨Z, z, l⟩ => by linarith [d i Z z])).symm⟩
-
 theorem uprod_mono (h : ∀ᶠ i in 𝒰, F i ≤ F' i) : uprod 𝒰 F ≤ uprod 𝒰 F' := by
   rintro ι _ _ ⟨X, _, x, rfl⟩; exact uprod_ultralimit (h.mono fun i l => l (x i))
 

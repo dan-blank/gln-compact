@@ -17,7 +17,6 @@ def lim (a : ∀ n, Matrix ι κ (E n)) : Matrix ι κ F := .of fun i j => Λ (a
 @[simp] theorem lim_apply (i j) : lim Λ a i j = Λ (a · i j) := rfl
 theorem Tight.add (h : Mx.Tight l a) (k : Mx.Tight l a') : Mx.Tight l fun n => a n + a' n := fun i j => (h i j).add (k i j)
 theorem Tight.sub (h : Mx.Tight l a) (k : Mx.Tight l a') : Mx.Tight l fun n => a n - a' n := fun i j => (h i j).sub (k i j)
-theorem Tight.smul {c : ∀ n, E n} (h : Mx.Tight l a) (k : QuaternionForms.Tight l c) : Mx.Tight l fun n => c n • a n := fun i j => k.mul (h i j)
 theorem Tight.mul [Fintype κ] (h : Mx.Tight l a) (k : Mx.Tight l b) : Mx.Tight l fun n => a n * b n := fun i j => .sum fun m _ => (h i m).mul (k m j)
 
 theorem MatrixLaw.lies_entry (k : Lies .univ a) (i j) : Lies .univ (a · i j) := Family.lies_of k fun _ _ e => congrFun₂ e i j

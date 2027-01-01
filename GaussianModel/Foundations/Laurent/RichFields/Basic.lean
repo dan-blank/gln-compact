@@ -71,36 +71,6 @@ variable [Complete F]
 
 instance : ComplementedLattice (F.Sub ι) := ⟨exists_isCompl_of_richOperatorField Inertia.Rich.out⟩
 
-theorem exists_extension {c : F.Sub (Unit ⊕ Unit)} (d : Disjoint c (.ker .fst)) : ∃ y : Op F, c ≤ y.graph := by
-  obtain ⟨Γ, l, h⟩ := d.exists_isCompl
-  obtain ⟨y, rfl⟩ := (exists_graph (Γ := Γ)).2 ⟨top_unique fun v _ => by
-      obtain ⟨a, m, b, z, e⟩ := mem_sup.1 (h.sup_eq_top.ge (mem_top (x := Sum.elim v 0)))
-      exact ⟨a, m, by simpa [mem_bot.1 (mem_comap.1 z), -Mat.pull_app] using (congrArg Mat.fst.app e).trans (Mat.pull_app ..)⟩,
-    bot_unique fun w m => unit_fun_eq.2 (by simpa using congrFun (h.inf_eq_bot.le (mem_inf.2 ⟨mem_comap.1 m, by simp [unit_fun_eq]⟩)) (.inr ()))⟩
-  exact ⟨y, l⟩
-
-theorem regular (x : Op F) : ∃ y, x * y * x = x := by
-  obtain ⟨c, d, s⟩ := IsModularLattice.exists_disjoint_and_sup_eq (inf_le_left : x.graph.relSymm ⊓ .ker .fst ≤ _)
-  obtain ⟨y, l⟩ := exists_extension (c := c) (by rw [disjoint_iff, ← d.eq_bot, inf_right_comm, inf_eq_right.2 (le_sup_right.trans s.le)])
-  refine ⟨y, Op.ext fun a => ?_⟩
-  obtain ⟨u, ⟨-, z⟩, v, m, e⟩ := mem_sup.1 (s.ge (x := Sum.elim (fun _ => x a) fun _ => a) (rel_relSymm.2 (rel_graph.2 rfl)))
-  have p := mem_iff_rel.1 (l m); have q := mem_iff_rel.1 ((le_sup_right.trans s.le) m)
-  have z : u (.inl ()) = 0 := by simpa [unit_fun_eq] using (z : u ∈ (Lin.Sub.ker .fst : F.Sub (Unit ⊕ Unit)))
-  have e : v (.inl ()) = x a := by simpa [z] using congrFun e (.inl ())
-  simp only [rel_graph, rel_relSymm, e] at p q; simp [p, q]
-
-theorem mem_of_graphs {P : Class F} (h : ∀ x : Op F, P x.graph) (X : F.Sub ι) : P X := by
-  have := Fintype.ofFinite ι
-  obtain ⟨Y, c⟩ := exists_isCompl X
-  obtain ⟨A, a⟩ := exists_matrix (Γ := Y.comap .snd ⊓ X.comap (.fst - .snd))
-    (fun v => by simpa [Lin.Sub.Rel, Pi.sub_def] using mem_sup_iff_sub.1 (c.symm.sup_eq_top.ge (mem_top (x := v))))
-    fun w k => c.symm.inf_eq_bot.le (by simpa [Lin.Sub.Rel, Pi.sub_def] using k)
-  rw [show X = null A by ext v; simpa [Lin.Sub.Rel, Pi.sub_def] using a v 0]
-  exact null_mem fun _ _ => h _
-
-theorem fEmb_ext {σ τ : SitedFieldEmbedding F L} (h : ∀ x : Op F, σ x.graph = τ x.graph) : σ = τ :=
-  SitedFieldEmbedding.ext fun _ _ => mem_of_graphs (P := (SubField.equalizer σ τ).toClass) h
-
 end Rich
 
 def _root_.GaussianFoundations.Galois.SubField.ops (N : SubField (lin R)) : Subring R := (opsOf N.toClass).comap (toOp R).toRingHom

@@ -432,7 +432,6 @@ def PrincipalCongruenceSubgroupGL (m : ℕ) : Subgroup (GL ι (Fv F v)) where
   mul_mem' ha hb := ⟨ha.1.mul hb.1, by rw [_root_.mul_inv_rev]; exact hb.2.mul ha.2⟩
   one_mem' := ⟨Cong.one m, Cong.one m⟩
   inv_mem' h := ⟨h.2, h.1⟩
-theorem mem_Kvc {m : ℕ} {g : Sp n (Fv F v)} : g ∈ Kvc n v m ↔ Cong v m g.val := Iff.rfl
 theorem mem_principalCongruenceSubgroupGL {m : ℕ} {g : GL ι (Fv F v)} :
     g ∈ PrincipalCongruenceSubgroupGL v ι m ↔ Cong v m g.val ∧ Cong v m (g⁻¹).val := Iff.rfl
 theorem mem_principalCongruenceSubgroupGL_iff {m : ℕ} {g : GL ι (Fv F v)} :
@@ -673,27 +672,6 @@ theorem eventually_integralGL_of_isCompact {K : Set (GL ι (Af F S0))} (hK : IsC
     (eventually_integralMatrix_of_isCompact (hK.image Units.continuous_coe_inv))).mono fun _ h g hg =>
     mem_integralGLSubgroup.2 ⟨h.1 _ ⟨g, hg, rfl⟩, h.2 _ ⟨g, hg, rfl⟩⟩
 theorem ev_ne (v : Pf F S0) : ∀ᶠ v' in cofinite, v' ≠ v := (Set.finite_singleton v).compl_mem_cofinite
-open Classical in
-theorem exists_finiteAdelicSp_eq_mulSingle (v : Pf F S0) (g : Sp n (Fv F v.1)) : ∃ h : FiniteAdelicSymplecticGroup F S0 n, ∀ v',
-    spMap (finiteAdeleEval v') h = Pi.mulSingle (M := fun v : Pf F S0 => Sp n (Fv F v.1)) v g v' :=
-  exists_finiteAdelicSp_map_eq _ ((ev_ne v).mono fun v' h => by rw [Pi.mulSingle_eq_of_ne h]; exact one_mem _)
-def finitePlaceEmbeddingSp (v : Pf F S0) : Sp n (Fv F v.1) →* FiniteAdelicSymplecticGroup F S0 n where
-  toFun g := (exists_finiteAdelicSp_eq_mulSingle v g).choose
-  map_one' := finiteAdelicSp_ext fun v' => by rw [(exists_finiteAdelicSp_eq_mulSingle v 1).choose_spec]; simp
-  map_mul' g h := finiteAdelicSp_ext fun v' => by
-    classical
-    rw [spMap_mul, (exists_finiteAdelicSp_eq_mulSingle v _).choose_spec, (exists_finiteAdelicSp_eq_mulSingle v _).choose_spec,
-      (exists_finiteAdelicSp_eq_mulSingle v _).choose_spec, Pi.mulSingle_mul, Pi.mul_apply]
-theorem eval_finitePlaceEmbeddingSp_self (v : Pf F S0) (g : Sp n (Fv F v.1)) : spMap (finiteAdeleEval v) (finitePlaceEmbeddingSp v g) = g :=
-  ((exists_finiteAdelicSp_eq_mulSingle v g).choose_spec v).trans (by simp)
-theorem eval_finitePlaceEmbeddingSp_of_ne {v v' : Pf F S0} (h : v' ≠ v) (g : Sp n (Fv F v.1)) :
-    spMap (finiteAdeleEval v') (finitePlaceEmbeddingSp v g) = 1 :=
-  ((exists_finiteAdelicSp_eq_mulSingle v g).choose_spec v').trans (by simp [h])
-theorem continuous_finitePlaceEmbeddingSp (v : Pf F S0) : Continuous (finitePlaceEmbeddingSp (n := n) v) :=
-  continuous_finiteAdelicSp_of_components {v} (fun x v' h => by rw [eval_finitePlaceEmbeddingSp_of_ne (by simpa using h)]; exact one_mem _) fun v' => by
-    by_cases h : v' = v
-    · subst h; simp only [eval_finitePlaceEmbeddingSp_self]; exact continuous_id
-    · simp only [eval_finitePlaceEmbeddingSp_of_ne h]; exact continuous_const
 variable [LinearOrder ι]
 theorem finitePlaceEmbeddingGL_spec (v : Pf F S0) (g : GL ι (Fv F v.1)) : EmbAt v g (localToFiniteAdelicGL₂ v g) := by
   classical

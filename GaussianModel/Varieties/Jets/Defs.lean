@@ -67,11 +67,6 @@ def IsBundle (x : X.System σ) (c : ℕ) (N : ℝ) (B : X.Mod) : Prop :=
   ∀ j, ∃ (ι : Idx) (v : ι → B) (φ : ι → B →ₗ[X.A] X.A), Fintype.card ι ≤ N ∧ (∀ i, v i ∈ B.deg (c • x.deg)) ∧
     (∀ i, φ i ∈ B.homDeg X.O (c • x.deg)) ∧ ∀ b, ∑ i, φ i b • v i = x.val j ^ (2 * c) • b
 
-def Bundles (x : I → X.System σ) (N : I → ℝ) (B : I → X.Mod) : Prop := ∃ c C, ∀ i, IsBundle (x i) c (C * N i) (B i)
-
-theorem Bundles.comp {x : I → X.System σ} {N B} (h : Bundles x N B) {J : Type} (f : J → I) :
-    Bundles (fun i => x (f i)) (fun i => N (f i)) fun i => B (f i) := h.imp fun _ h => h.imp fun _ h _ => h _
-
 namespace Cx
 variable {x : X.System σ} {tw : ℕ → ℤ} (L : Cx x.scale tw)
 
@@ -104,9 +99,6 @@ abbrev jets (E : X.Mod) : X.Mod := (X.fst X).push ((((X.snd X).pull E).modIdeal 
 
 variable (X Y) in
 abbrev outer : Map (X.prod (X.prod Y)) (X.prod Y) := (X.fst _).pair ((X.snd Y).comp (X.snd _))
-
-variable (X Y) in
-abbrev inner : Map (X.prod (X.prod Y)) (X.prod X) := (X.fst _).pair ((X.fst Y).comp (X.snd _))
 
 variable (J : ℕ → Ideal (X.prod X).A) [∀ l, (X.prod X).Homog (J l)]
 

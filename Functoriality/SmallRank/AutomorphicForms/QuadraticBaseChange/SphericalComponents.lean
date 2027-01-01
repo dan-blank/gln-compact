@@ -162,26 +162,6 @@ def QuadraticLiftFromSplitPlace : Prop := QuadraticExtensionWithCharacter fun k 
   ∀ v₀, SplitIn C.le v₀ → (π.loc v₀).Sph → ∃ A' : Isob _, AutomorphicTensorProduct.Unit A' ∧ WBC C.le {cf π two_pos} A' ∧
     ∀ v w e, v ≠ v₀ → IsSplitCompletionIso (incl C.le) v w e → isobaricSupport A' w = (isobaricSupport {cf π two_pos} v).map (pull e.symm.toRingHom)
 
-theorem quadraticBaseChange_of_liftFromSplitPlace (hG : Glob) (hSM : UnitaryIsobaricStrongMultiplicityOne) (hSI : SplitInf) (hC : QuadraticLiftFromSplitPlace) : BC2 := by
-  intro k k' _ _ s σ η C tc π e u₁ u₂ hu hM hd hns
-  have hae : ∀ᶠ u in cofinite, (π.loc u).Sph := by
-    by_cases hne : Nonempty (AutomorphicTensorProduct.Pl k)
-    · obtain ⟨v⟩ := hne
-      exact (hG _ 2 π v two_pos).2.2.2.2.2.2.2.2.2.2.2.2
-    · exact Filter.Eventually.of_forall fun x => (hne ⟨x⟩).elim
-  have hinf : ({v | SplitIn C.le v} \ {v | ¬ (π.loc v).Sph}).Infinite :=
-    (hSI k k' s σ η C).diff (Filter.eventually_cofinite.1 hae)
-  obtain ⟨v₀, h₀, v₁, h₁, hne⟩ := hinf.nontrivial
-  have hs₀ : (π.loc v₀).Sph := by have := h₀.2; simpa using this
-  have hs₁ : (π.loc v₁).Sph := by have := h₁.2; simpa using this
-  obtain ⟨A₁, hu₁, hW₁, hX₁⟩ := hC k k' s σ η C tc π e u₁ u₂ hu hM hd hns v₀ h₀.1 hs₀
-  obtain ⟨A₂, hu₂, hW₂, hX₂⟩ := hC k k' s σ η C tc π e u₁ u₂ hu hM hd hns v₁ h₁.1 hs₁
-  have hA : A₁ = A₂ := hSM k' A₁ A₂ hu₁ hu₂ ((hW₁.and hW₂).mono fun w h => h.1.trans h.2.symm)
-  subst hA
-  refine ⟨A₁, hu₁, hW₁, fun v w e' he' => ?_⟩
-  by_cases hv : v = v₀
-  · subst hv; exact hX₂ _ w e' hne he'
-  · exact hX₁ v w e' hv he'
 end BaseChangeAndInduction.QuadraticBaseChangeDatum
 end
 end
@@ -202,72 +182,8 @@ def SplitImaginaryQuadraticTowerExists : Prop := ∀ R : Finset (AutomorphicTens
   (∀ v ∈ R, SplitIn C₀.le v ∧ ∀ w₀, und C₀.le w₀ = v → SplitIn C.le w₀ ∧ ∀ w, und C.le w = w₀ → Split w) ∧
   (∃ v ∉ R, ∀ z, lch η v ≠ nu (ptV _ v) z) ∧ (∃ w₀ : AutomorphicTensorProduct.Pl E₀, und C₀.le w₀ ∉ R ∧ ∀ z, lch η' w₀ ≠ nu (ptV _ w₀) z)
 
-def HeckeT : Prop := ∀ (k k' : Fld) [NumberField k] [NumberField k'] (h : k ≤ k') (π : Cusp k (Fin 2))
-  (π' : Cusp k' (Fin 2)) (v : AutomorphicTensorProduct.Pl k) (w : AutomorphicTensorProduct.Pl k') (e : (ptV k v).K ≃+* (ptV k' w).K), IsSplitCompletionIso (incl h) v w e →
-  SymplecticTransfer.qv w = SymplecticTransfer.qv v → supp (localComponentClass π' w) = (supp (localComponentClass π v)).map (pull e.symm.toRingHom) → (π'.loc w).Sph →
-  ∀ α, HeckeM (π.loc v) α → HeckeM (π'.loc w) α
-
 variable {k k' : Fld} [NumberField k] [NumberField k']
 
-theorem hecke_step (hG : Glob) (hE : LocalExponentBounds) (hN : WeakLiftNonSplitProperties) (hP : AutomorphicTensorProduct.Places) (hH : HeckeT) {s σ η}
-    (C : CycExt k k' 2 s σ η) {π : Cusp k (Fin 2)} {π' : Cusp k' (Fin 2)} (hu : π.Unitary) (hu' : π'.Unitary)
-    (hW : WBC C.le {cf π two_pos} {cf π' two_pos}) (hX : IsExactAtSplitPlaces C.le {cf π two_pos} {cf π' two_pos})
-    (w : AutomorphicTensorProduct.Pl k') (hsp : SplitIn C.le (und C.le w)) :
-    SymplecticTransfer.qv w = SymplecticTransfer.qv (und C.le w) ∧ ∀ α, HeckeM (π.loc (und C.le w)) α → HeckeM (π'.loc w) α := by
-  have hq : SymplecticTransfer.qv w = SymplecticTransfer.qv (und C.le w) := by
-    rw [qv_eq_qv_placeUnder_pow_residueDegree C.le w, fd_split hP C Nat.prime_two rfl hsp, pow_one]
-  refine ⟨hq, fun α hα => ?_⟩
-  obtain ⟨e, he⟩ := exists_isSplitCompletionIso_of_splitIn hP C Nat.prime_two rfl hsp
-  have h1 := hX _ _ e he
-  simp only [isobaricSupport, Multiset.singleton_bind] at h1
-  exact hH k k' C.le π π' _ w e he hq h1 (sph_lift hG hE hN hP C hu hu' hW hX w hα.1) α hα
-
-theorem maassBC_of (hB : BC2) (hA2 : Arch2) (hN : WeakLiftNonSplitProperties) (hP1 : P1) (hG : Glob) (hE : LocalExponentBounds) (hWO : WeakLiftFormalProperties)
-    (hP : AutomorphicTensorProduct.Places) (hSF : AutomorphicTensorProduct.SplitF) (hF : SplitImaginaryQuadraticTowerExists) (hH : HeckeT) : MaassBC := by
-  intro π e u₁ u₂ Q hu hM hd
-  have hae : ∀ᶠ u in cofinite, (π.loc u).Sph := by
-    by_cases hne : Nonempty (AutomorphicTensorProduct.Pl MaassForm.RatAsTotallyRealField.K)
-    · obtain ⟨v⟩ := hne
-      exact (hG _ 2 π v two_pos).2.2.2.2.2.2.2.2.2.2.2.2
-    · exact Filter.Eventually.of_forall fun x => (hne ⟨x⟩).elim
-  have hfin : {v | ¬ (π.loc v).Sph}.Finite := Filter.eventually_cofinite.1 hae
-  set R : Finset (AutomorphicTensorProduct.Pl MaassForm.RatAsTotallyRealField.K) := hfin.toFinset ∪ Q with hR
-  have hsph : ∀ v, v ∉ R → (π.loc v).Sph := fun v hv => by
-    by_contra h; exact hv (Finset.mem_union_left _ (hfin.mem_toFinset.2 h))
-  obtain ⟨E₀, E, i0, i1, i2, s, σ, η, s', σ', η', C₀, C, tc0, tc, hcQ, hc0, hBase, hspl, ⟨v1, hv1R, hv1⟩,
-    ⟨w1, hw1R, hw1⟩⟩ := hF R
-  obtain ⟨A₀, hA₀u, hA₀W, hA₀X⟩ := hB MaassForm.RatAsTotallyRealField.K E₀ s σ η C₀ tc0 π e u₁ u₂ hu hM hd fun v hv => by
-    by_contra h; exact hv (hspl v (by by_contra h'; exact h (hsph v h'))).1
-  obtain ⟨π₀, rfl⟩ := baseChange_eq_singleton_of_ramified hP1 hG hE hWO C₀ hu hA₀u hA₀W (hsph v1 hv1R) hv1
-  have hu₀ : π₀.Unitary := hA₀u _ (Multiset.mem_singleton_self _)
-  obtain ⟨-, hM₀⟩ := hA2 MaassForm.RatAsTotallyRealField.K E₀ s σ η C₀ tc0 hcQ π π₀ e u₁ u₂ hu hu₀ hM hd hA₀W
-  have hs₀ : ∀ w₀ : AutomorphicTensorProduct.Pl E₀, und C₀.le w₀ ∉ R → (π₀.loc w₀).Sph := fun w₀ h =>
-    sph_lift hG hE hN hP C₀ hu hu₀ hA₀W hA₀X w₀ (hsph _ h)
-  have hB₀ : ∀ w₀, ¬ SplitIn C.le w₀ → (π₀.loc w₀).Sph := fun w₀ h =>
-    hs₀ w₀ fun hR' => h ((hspl _ hR').2 w₀ rfl).1
-  have hd' : |(u₂ - u₁).re| < 1 := by rw [← neg_sub, Complex.neg_re, abs_neg]; exact hd
-  obtain ⟨A, hAu, hAW, hAX⟩ : HasBaseChange C.le {cf π₀ two_pos} := by
-    rcases hM₀ with h | h
-    · exact hB E₀ E s' σ' η' C tc π₀ 0 u₁ u₂ hu₀ h hd hB₀
-    · exact hB E₀ E s' σ' η' C tc π₀ 0 u₂ u₁ hu₀ h hd' hB₀
-  obtain ⟨π₁, rfl⟩ := baseChange_eq_singleton_of_ramified hP1 hG hE hWO C hu₀ hAu hAW (hs₀ w1 hw1R) hw1
-  have hu₁ : π₁.Unitary := hAu _ (Multiset.mem_singleton_self _)
-  have hM₁ : RankinSelbergTheory.MaassInf π₁ 0 u₁ u₂ ∨ RankinSelbergTheory.MaassInf π₁ 0 u₂ u₁ := by
-    rcases hM₀ with h | h
-    · exact (hA2 E₀ E s' σ' η' C tc hc0 π₀ π₁ 0 u₁ u₂ hu₀ hu₁ h hd hAW).2
-    · exact (hA2 E₀ E s' σ' η' C tc hc0 π₀ π₁ 0 u₂ u₁ hu₀ hu₁ h hd' hAW).2.symm
-  refine ⟨E, i1, i2, π₁, hBase, hu₁, hM₁, fun w => ?_, fun v hvQ => ?_⟩
-  · by_cases hR' : und C₀.le (und C.le w) ∈ R
-    · exact Or.inl (((hspl _ hR').2 _ rfl).2 w rfl)
-    · exact Or.inr (sph_lift hG hE hN hP C hu₀ hu₁ hAW hAX w (hs₀ _ hR'))
-  · have hvR : v ∈ R := Finset.mem_union_right _ hvQ
-    obtain ⟨hv0, hv1'⟩ := hspl v hvR
-    refine ⟨((hSF MaassForm.RatAsTotallyRealField.K E₀ E C₀.le C.le).2.1 v).2.2 hv0 fun w₀ hw₀ => (hv1' w₀ hw₀).1, fun w hw => ?_⟩
-    have hw' : und C₀.le (und C.le w) = v := by rw [← placeUnder_trans₂]; exact hw
-    obtain ⟨hsw, hspw⟩ := hv1' _ hw'
-    obtain ⟨hq1, hh1⟩ := hecke_step hG hE hN hP hH C hu₀ hu₁ hAW hAX w hsw
-    obtain ⟨hq0, hh0⟩ := hecke_step hG hE hN hP hH C₀ hu hu₀ hA₀W hA₀X (und C.le w) (hw' ▸ hv0)
-    refine ⟨hspw w rfl, by rw [hq1, hq0, hw'], fun α hα => hh1 α (hh0 α (hw' ▸ hα))⟩
 end BaseChangeAndInduction.QuadraticBaseChangeDatum
 end
 end
@@ -487,18 +403,8 @@ def ThetaEx : Prop := ∀ (k k' : Fld) [NumberField k] [NumberField k'] (s : G) 
     (∀ z, lch θ w₀' ≠ nu (ptV k' w₀') z) ∧ ∀ μ : Hecke k', UH μ → μ.Unr w₀ → μ.Unr w₀' →
       cf ((θ.hmul μ).cusp.cj σ) one_pos ≠ cf (θ.hmul μ).cusp one_pos
 
-def ArchCen : Prop := ∀ (k : Fld) [NumberField k] (π : Cusp k (Fin 2)) (e : ℕ) (u₁ u₂ : ℂ), π.Unitary →
-  RankinSelbergTheory.MaassInf π e u₁ u₂ → |(u₁ - u₂).re| < 1 → (u₁ + u₂).re = 0 ∧ ∃ ω : Hecke k, UH ω ∧
-    (∀ v, cc (localComponentClass π v) = lch ω v) ∧ (∀ w : RP k, ∀ x, (ω.re w x : ℂ) = chR (2 * e) (u₁ + u₂) x) ∧
-    ∀ w : CP k, ∀ z, (ω.co w z : ℂ) = chC 0 (u₁ + u₂) z
-
 def datumCentralCharacter {k k' : Fld} [NumberField k] [NumberField k'] (h : k ≤ k') (ω : Hecke k) (θ : Hecke k') : Hecke k' :=
   (LocalCoefficients.BaseChangeRankOne.heckeCharCompNorm h ω).hmul (θ.pow 2)
-
-def ArchCentralComponents : Prop := ∀ (k k' : Fld) [NumberField k] [NumberField k'] (s : G) (σ : k' ≃+* k') (η : Hecke k)
-  (C : CycExt k k' 2 s σ η), IsTotallyComplex k' → ∀ (ω : Hecke k) (θ : Hecke k') (u : ℂ) (e : ℕ), UH ω → UH θ →
-  (∀ w z, θ.co w z = 1) → (∀ w : RP k, ∀ x, (ω.re w x : ℂ) = chR (2 * e) u x) →
-  (∀ w : CP k, ∀ z, (ω.co w z : ℂ) = chC 0 u z) → UH (datumCentralCharacter C.le ω θ) ∧ ∀ w : CP k', ∀ z, ((datumCentralCharacter C.le ω θ).co w z : ℂ) = chC 0 u z
 
 def TwistedDatumWellFormed : Prop := ∀ (k k' : Fld) [NumberField k] [NumberField k'] (s : G) (σ : k' ≃+* k') (η : Hecke k)
   (C : CycExt k k' 2 s σ η) (π : Cusp k (Fin 2)) (θ : Hecke k') (ω : Hecke k) (S : Finset (AutomorphicTensorProduct.Pl k')), π.Unitary →
@@ -509,53 +415,6 @@ def TwistedDatumWellFormed : Prop := ∀ (k k' : Fld) [NumberField k] [NumberFie
 def datumArchGammaFactor (u₁ u₂ : ℂ) {k : Fld} [NumberField k] (_ : CP k) (l : ℤ) (t : ℝ) (s : ℂ) : ℂ :=
   gC (0 + l) (u₁ + t * I) s * gC (0 + l) (u₂ + t * I) s
 
-def BaseChangeDatumNice : Prop := ∀ (k k' : Fld) [NumberField k] [NumberField k'] (s : G) (σ : k' ≃+* k') (η : Hecke k)
-  (C : CycExt k k' 2 s σ η), IsTotallyComplex k' → ∀ (π : Cusp k (Fin 2)) (e : ℕ) (u₁ u₂ : ℂ), π.Unitary →
-  RankinSelbergTheory.MaassInf π e u₁ u₂ → |(u₁ - u₂).re| < 1 → (u₁ + u₂).re = 0 → (∀ v, ¬ SplitIn C.le v → (π.loc v).Sph) →
-  ∀ (v₀ : AutomorphicTensorProduct.Pl k) (w₀ w₀' : AutomorphicTensorProduct.Pl k') (θ : Hecke k'), SplitIn C.le v₀ → (π.loc v₀).Sph →
-    und C.le w₀ = v₀ → und C.le w₀' = v₀ → w₀ ≠ w₀' → UH θ → (∀ w z, θ.co w z = 1) →
-    (∀ z, lch θ w₀ ≠ nu (ptV k' w₀) z) →
-    (∀ z, lch θ w₀' ≠ nu (ptV k' w₀') z) → (∀ μ : Hecke k', UH μ → μ.Unr w₀ → μ.Unr w₀' →
-      cf ((θ.hmul μ).cusp.cj σ) one_pos ≠ cf (θ.hmul μ).cusp one_pos) →
-    ∀ φ : CD {w₀, w₀'} 2, φ.D = TwistedBaseChangeLocalDatum C.le π θ →
-      ∃ x₀, Nice2 φ (max |u₁.re| |u₂.re|) x₀ (fun _ _ _ _ => 1) (datumArchGammaFactor u₁ u₂)
-
-theorem half_of (u₁ u₂ : ℂ) (hd : |(u₁ - u₂).re| < 1) (hre : (u₁ + u₂).re = 0) : max |u₁.re| |u₂.re| < 1 / 2 := by
-  rw [Complex.sub_re] at hd; rw [Complex.add_re] at hre
-  have := abs_lt.1 hd
-  rw [max_lt_iff, abs_lt, abs_lt]; refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> linarith [this.1, this.2]
-
-theorem core_of (hCPS : CPS2) (hPSC : PSC) (hG : Glob) (hE : LocalExponentBounds) (hUW : WeakLiftUnitarity)
-    (hU : ∀ (k k' : Fld) [NumberField k] [NumberField k'] (h : k ≤ k') v w e e',
-      IsSplitCompletionIso (incl h) v w e → IsSplitCompletionIso (incl h) v w e' → e' = e)
-    (hF1 : ∀ (k k' : Fld) [NumberField k] [NumberField k'] (h : k ≤ k') v w e, IsSplitCompletionIso (incl h) v w e → fd h w = 1)
-    (hTh : ThetaEx) (hAC : ArchCen) (hNm : ArchCentralComponents) (hDat : TwistedDatumWellFormed) (hNice : BaseChangeDatumNice) : QuadraticLiftFromSplitPlace := by
-  intro k k' _ _ s σ η C tc π e u₁ u₂ hu hM hd hns v₀ hv₀ hs₀
-  obtain ⟨w₀, w₀', θ, hw₀, hw₀', hne, hθu, hθi, hθunr, hr₀, hr₀', hθσ⟩ := hTh k k' s σ η C v₀ hv₀
-  obtain ⟨hre, ωπ, hωu, hωloc, hωR, hωC⟩ := hAC k π e u₁ u₂ hu hM hd
-  obtain ⟨hωU, hωco⟩ := hNm k k' s σ η C tc ωπ θ (u₁ + u₂) e hωu hθu hθi hωR hωC
-  set S : Finset (AutomorphicTensorProduct.Pl k') := {w₀, w₀'} with hS
-  obtain ⟨φ, hφD, hφ⟩ := hDat k k' s σ η C π θ ωπ S hu hns hθu hωloc hθunr
-  obtain ⟨x₀, hN⟩ := hNice k k' s σ η C tc π e u₁ u₂ hu hM hd hre hns v₀ w₀ w₀' θ hv₀ hs₀ hw₀ hw₀' hne hθu hθi
-    hr₀ hr₀' hθσ φ hφD
-  have hα := half_of u₁ u₂ hd hre
-  set α := max |u₁.re| |u₂.re|
-  have hrp : IsEmpty (RP k') := ⟨fun w => by
-    have := tc.isComplex w.1; exact (InfinitePlace.not_isReal_iff_isComplex.2 this) w.2⟩
-  have hW : ∀ w : CP k', ∃ 𝒲, LocW ((datumCentralCharacter C.le ωπ θ).co w) α 𝒲 ∧ ∀ (l : ℤ) (t : ℝ),
-      FEk α 𝒲 (chC l (t * I)) (chC (-l) (-(t * I))) (datumArchGammaFactor u₁ u₂ w l t) := fun w =>
-    hPSC 0 0 u₁ u₂ α ((datumCentralCharacter C.le ωπ θ).co w) (le_max_left _ _) (le_max_right _ _) hα fun z => by
-      rw [hωco w z]; simp
-  choose 𝒲C h𝒲C using hW
-  obtain ⟨A, -, hA⟩ := hCPS k' S φ (datumCentralCharacter C.le ωπ θ) α x₀ (fun _ => ∅) 𝒲C (fun _ _ _ _ => 1) (datumArchGammaFactor u₁ u₂)
-    ⟨w₀, by simp [hS]⟩ (le_max_of_le_left (abs_nonneg _)) hα hωU hφ (fun w => (hrp.false w).elim) h𝒲C hN
-  obtain ⟨hA1, hA2, hA3⟩ := out_step hG hE hUW C (hU k k' C.le) (hF1 k k' C.le) hu hns (θ := θ) (S := S) (A := A)
-    fun w hw => by rw [(hA w hw).1, hφD]
-  exact ⟨_, hA1, hA2, fun v w e' hv he' => hA3 v w e' (fun w' hw' => by
-    simp only [hS, Finset.mem_insert, Finset.mem_singleton] at hw'
-    rcases hw' with rfl | rfl
-    · rw [hw₀]; exact Ne.symm hv
-    · rw [hw₀']; exact Ne.symm hv) he'⟩
 end BaseChangeAndInduction.QuadraticBaseChangeDatum
 end
 end
@@ -613,132 +472,6 @@ theorem ccn {j : GL (Fin n) 𝕜 →* H} {χ : Fin n → 𝕜 → ℂ} (c : 𝕜
     simp only [rt, hV _ (t1 f hf).1, Pi.smul_apply, smul_eq_mul] at this
     exact (mul_right_cancel₀ hg this).symm
 end loc
-end BaseChangeAndInduction.ThetaCharacterExistence
-end
-end
-section
-open NumberField Matrix Filter Topology
-open scoped Classical
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace BaseChangeAndInduction.ThetaCharacterExistence
-open AutomorphicRepresentationsGL hiding WBC
-open AutomorphicRepresentationsGL.Loc
-open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
-open BaseChangeAndInduction.QuadraticBaseChangeDatum
-open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
-
-variable {k : Fld} [NumberField k]
-
-theorem arch_re {π : Cusp k (Fin 2)} {ω : Hecke k} (hω : π.IsCC ω) {e : ℕ} {u₁ u₂ : ℂ} (hM : RankinSelbergTheory.MaassInf π e u₁ u₂)
-    (w : RP k) (y : ℝˣ) : (ω.re w y : ℂ) = chR (2 * e) (u₁ + u₂) y := by
-  obtain ⟨a, b⟩ := ccn (χ := fun i => chR e (![u₁, u₂] i)) (realCharHom (2 * e) (u₁ + u₂)) (contDiffOn_realCharHom _ _) (fun y => by
-      rw [Fin.prod_univ_two, realCharHom_apply, two_mul]
-      exact chR_mul _ _ _ _ y.ne_zero) ((Units.coeHom ℂ).comp (ω.re w)) (fun φ hφ z g => by
-      rw [jR_scalar_eq_scA_detA, ← AutomorphicRepresentationsGL.adelicScalar_comm, hω φ hφ, hecke_det_realInclusion]; rfl) (hM.1 w)
-  rw [← realCharHom_apply]
-  rcases y.ne_zero.lt_or_gt with p | p
-  · have := a (Real.log (-y)) (-y) (by rw [← Real.exp_eq_exp_ℝ, Real.exp_log (by simpa using p)]; simp)
-    rw [show y = -1 * -y by simp, map_mul, Units.val_mul, Units.val_mul, map_mul, ← show _ = realCharHom _ _ ((-y : ℝˣ) : ℝ) from this,
-      ← show _ = realCharHom _ _ ((-1 : ℝˣ) : ℝ) from b]
-    rfl
-  · exact a (Real.log y) y (by rw [← Real.exp_eq_exp_ℝ, Real.exp_log p])
-
-theorem arch_co {π : Cusp k (Fin 2)} {ω : Hecke k} (hω : π.IsCC ω) {e : ℕ} {u₁ u₂ : ℂ} (hM : RankinSelbergTheory.MaassInf π e u₁ u₂)
-    (w : CP k) (y : ℂˣ) : (ω.co w y : ℂ) = chC 0 (u₁ + u₂) y :=
-  (ccn (χ := fun i => chC 0 (![u₁, u₂] i)) (complexCharHom 0 (u₁ + u₂)) (contDiffOn_complexCharHom _ _) (fun y => by
-      rw [Fin.prod_univ_two]
-      exact (chC_mul _ _ _ _ y.ne_zero).trans (by simp; rfl)) ((Units.coeHom ℂ).comp (ω.co w)) (fun φ hφ z g => by
-      rw [jC_scalar_eq_scA_detA, ← AutomorphicRepresentationsGL.adelicScalar_comm, hω φ hφ, hecke_det_complexInclusion]; rfl) (hM.2 w)).1 (Complex.log y) y
-    (by rw [← Complex.exp_eq_exp_ℂ, Complex.exp_log y.ne_zero])
-
-theorem re_zero {v : ℂ} (h : ‖((Real.exp 1 : ℝ) : ℂ) ^ v‖ = 1) : v.re = 0 := by
-  rw [Complex.norm_cpow_eq_rpow_re_of_pos (Real.exp_pos 1), Real.exp_one_rpow] at h
-  exact Real.exp_eq_one_iff _ |>.1 h
-
-theorem archCen : ArchCen := by
-  intro k _ π e u₁ u₂ hu hM hd
-  obtain ⟨ω, hω⟩ := π.exists_cc
-  have aR := arch_re hω hM
-  have aC := arch_co hω hM
-  have hU : UH ω := by
-    obtain ⟨s, s0, hs⟩ := hu
-    obtain ⟨φ, hφ, g, h0⟩ := π.exists_ne
-    have h1 := hs φ hφ 1 g
-    rw [hω φ hφ] at h1
-    have h3 : (ω.χ (aI 1) : ℂ) = Complex.exp s := by
-      have := mul_right_cancel₀ h0 h1
-      simpa using this
-    exact (Hecke.unitary_iff ω).1 (Hecke.unitary_of ω (by rw [h3, Complex.norm_exp]; simp [s0]))
-  refine ⟨?_, ω, hU, fun v => ?_, aR, aC⟩
-  · obtain ⟨w⟩ : Nonempty (InfinitePlace k) := inferInstance
-    have p : 0 < Real.exp 1 := Real.exp_pos 1
-    rcases w.isReal_or_isComplex with hw | hw
-    · have h1 := hU (iR ⟨w, hw⟩ (Units.mk0 _ p.ne'))
-      rw [← re_eq, aR] at h1
-      refine re_zero ?_
-      simpa [chR, abs_of_pos p, sign_pos p] using h1
-    · have h1 := hU (iC ⟨w, hw⟩ (Units.mk0 ((Real.exp 1 : ℝ) : ℂ) (by exact_mod_cast p.ne')))
-      rw [← co_eq, aC] at h1
-      have hn : ‖((Real.exp 1 : ℝ) : ℂ)‖ = Real.exp 1 := by rw [Complex.norm_real, Real.norm_of_nonneg p.le]
-      have h2 : ‖((Real.exp 1 : ℝ) : ℂ) ^ (2 * (u₁ + u₂))‖ = 1 := by
-        simp only [chC, Units.val_mk0, zpow_zero, one_mul, hn] at h1
-        exact h1
-      have := re_zero h2
-      simpa using this
-  · have L := LocalHarmonicAnalysis.locAll.1 k 2 π v
-    exact cc_cl (x := ptV k v) L.1.1 (L.2.2.2.2.2.1 ω hω)
-end BaseChangeAndInduction.ThetaCharacterExistence
-end
-end
-section
-open NumberField Filter
-open scoped Classical
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace BaseChangeAndInduction.ThetaCharacterExistence
-open AutomorphicRepresentationsGL hiding WBC
-open WeilDeligneTheory CharactersWithLocalConditions AutomorphicTensorProduct
-open BaseChangeAndInduction.QuadraticBaseChangeDatum
-
-variable [Fact AutomorphicRepresentationsGL.CharCusp]
-
-theorem sq_cpow {r : ℝ} (hr : 0 < r) (v : ℂ) : (((r ^ 2 : ℝ) : ℝ) : ℂ) ^ v = (r : ℂ) ^ (2 * v) := by
-  have h1 : ((r ^ 2 : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (pow_pos hr 2).ne'
-  have h2 : (r : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
-  rw [Complex.cpow_def_of_ne_zero h1, Complex.cpow_def_of_ne_zero h2, ← Complex.ofReal_log (pow_pos hr 2).le,
-    ← Complex.ofReal_log hr.le, Real.log_pow]
-  push_cast; ring_nf
-
-theorem heckeCharacter_iE_eq_norm_cpow {K : Fld} [NumberField K] (ω : Hecke K) (u : ℂ) (e : ℕ) (hR : ∀ w : RP K, ∀ x, (ω.re w x : ℂ) = chR (2 * e) u x)
-    (hC : ∀ w : CP K, ∀ z, (ω.co w z : ℂ) = chC 0 u z) (τ : K →+* ℂ) (z : ℂˣ) :
-    (ω.χ (iE τ z) : ℂ) = ((‖(z : ℂ)‖ : ℝ) : ℂ) ^ (2 * u) := by
-  have hz : 0 < ‖(z : ℂ)‖ := norm_pos_iff.2 z.ne_zero
-  rcases emb_tri τ with ⟨w, rfl⟩ | ⟨w, rfl⟩ | ⟨w, rfl⟩
-  · rw [iE, embeddingCases_real, ← re_eq, hR]
-    have hp : 0 < Complex.normSq (z : ℂ) := Complex.normSq_pos.2 z.ne_zero
-    have e1 : ((Units.map Complex.normSq.toMonoidHom z : ℝˣ) : ℝ) = ‖(z : ℂ)‖ ^ 2 := Complex.normSq_eq_norm_sq _
-    rw [chR, e1, abs_of_pos (pow_pos hz 2), sign_pos (pow_pos hz 2), sq_cpow hz]
-    simp
-  · rw [iE, embeddingCases_complex, ← co_eq, hC]; simp [chC]
-  · rw [iE, embeddingCases_conj, ← co_eq, hC]; simp [chC, unitsConj_val]
-
-theorem archCentralComponents_holds : ArchCentralComponents := by
-  intro k k' _ _ s σ η C tc ω θ u e hω hθ hθ1 hR hC
-  let _ := (incl C.le).toAlgebra
-  refine ⟨fun a => ?_, fun w z => ?_⟩
-  · show ‖(((ω.χ (nmI k a)) * (θ.χ a) ^ (2 : ℤ) : ℂˣ) : ℂ)‖ = 1
-    have h1 := hω (nmI k a)
-    have h2 := hθ a
-    simp [h1, h2]
-  · have h1 : θ.χ (iC w z) = 1 := hθ1 w z
-    have h2 : iC w z = iE w.1.embedding z := by rw [iE, embeddingCases_complex]
-    have h3 : (datumCentralCharacter C.le ω θ).co w z = ω.χ (iE (w.1.embedding.comp (algebraMap k k')) z) := by
-      rw [← relativeIdeleNorm_embeddingInclusion, ← h2, co_eq]
-      show ω.χ (nmI k (iC w z)) * (θ.χ (iC w z)) ^ (2 : ℤ) = _
-      rw [h1]; simp
-    rw [h3, heckeCharacter_iE_eq_norm_cpow ω u e hR hC]
-    simp [chC]
 end BaseChangeAndInduction.ThetaCharacterExistence
 end
 end

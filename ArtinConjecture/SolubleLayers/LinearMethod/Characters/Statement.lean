@@ -117,9 +117,4 @@ def Small (B : Base p) (W : Type) [CommRing W] [Algebra W (𝕌 p)] : Prop :=
   ∃ (𝒞 : Z.Coeffs B.toZ) (s : Finset _), (∀ c ∈ s, 𝒞.bd.j.IsIntegralElem c) ∧
     ∀ w, ∃ c ∈ Subring.closure (Set.range 𝒞.bd.j ∪ ↑s), 𝒞.emb c = algebraMap W (𝕌 p) w
 
-def CharacterMainConjecture (B : Base p) (z : P.Roots p) : Prop :=
-  ∀ K, Ground B K → ∀ (P : Places B K) t ω, IsBranch ω → ∃ (E : PField p) (_ : FiniteDimensional ℚ_[p] E) (u : WeightSign B),
-    ∀ (W : Type) [CommRing W] [IsDomain W] [Algebra ℤ_[p] W] [Algebra W (𝕌 p)] [CA.IsCNL W] [PComplete p W] [Mix.Coef p W], Big E W →
-      Small B W → ∀ T, IsLevel K T → Z.UnrOut T ω → P.Holds W T z t u ω
-
 end ArtinSoluble.L.CharacterCase

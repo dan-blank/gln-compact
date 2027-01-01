@@ -44,13 +44,6 @@ theorem Independent.of_det [DecidableEq ι] (D : ι → Derivation k A A) (h : (
       (by rwa [← RingHom.map_det, Ne, Ideal.algebraMap_residueField_eq_zero]) <| funext fun i => by
         simpa [Matrix.mulVec, dotProduct, mul_comm] using hc ((Algebra.linearMap A _).compDer (D i))
 
-theorem Independent.of_map (f : A →ₐ[k] B) (e : ∀ a, f a ∈ q ↔ a ∈ p) (h : Independent k q fun i => f (t i)) : Independent k p t := fun c hc i => by
-  let := f.toAlgebra
-  have := IsScalarTower.of_algHom f
-  refine (e _).1 (h (f <| c ·) (fun D => ?_) i)
-  rw [← sum_eq_zero (K := q.ResidueField) (fun a : A => Ideal.algebraMap_residueField_eq_zero.trans (e a)) hc (D.compAlgebraMap A)]
-  exact Finset.sum_congr rfl fun i _ => algebraMap_smul B (c i) _
-
 theorem smul_eq_zero_of_mem {a : A} (h : a ∈ p) (z : p.ResidueField) : a • z = 0 := by
   rw [Algebra.smul_def, Ideal.algebraMap_residueField_eq_zero.2 h, zero_mul]
 

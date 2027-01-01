@@ -108,11 +108,6 @@ theorem isFibre (big) (m : u ∈ units P) {φ : ∀ n, (S n).E} (e : ∀ᶠ n in
 variable (K P) in
 def Exist : Prop := ∀ s : Set (P → ℝ), s.Finite → s ⊆ units P → ∃ S : Stage K P, ∀ u ∈ s, S.Has u
 
-theorem Exist.stages (h : Exist K P) {s : Set (P → ℝ)} (c : s.Countable) (l : s ⊆ units P) : ∃ S : ℕ → Stage K P, ∀ u ∈ s, ∀ᶠ n in late, (S n).Has u := by
-  obtain ⟨f, k⟩ := Set.countable_iff_exists_subset_range.1 c
-  choose S e using fun n => h (f '' .Iic n ∩ s) (Set.toFinite _) fun _ m => l m.2
-  exact ⟨S, fun u m => let ⟨i, q⟩ := k m; Nat.hyperfilter_le_atTop ((eventually_ge_atTop i).mono fun n l => e n u ⟨⟨i, l, q⟩, m⟩)⟩
-
 theorem exists_polar {s : Set (P → ℝ)} (c : s.Countable) (h : ∀ u ∈ s, IsConvex u) (m : U ∈ s) (pos : 0 < volume (U ⊔ 0)) :
     ∃ (H : P → ℝ) (t : Set (P → ℝ)), t.Countable ∧ t ⊆ units P ∧ ∀ S : ℕ → Stage K P, (∀ u ∈ t, ∀ᶠ n in late, (S n).Has u) →
       ∃ big, H ∈ (tower S big).space.Convex ∧ ∀ u ∈ s, u ∈ (tower S big).space.Convex ∧ ∃ c > (0 : ℝ), c • H - u ∈ (tower S big).space.Convex := by

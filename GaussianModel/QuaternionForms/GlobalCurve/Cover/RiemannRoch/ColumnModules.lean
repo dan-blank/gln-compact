@@ -2,7 +2,8 @@ import GaussianModel.QuaternionForms.GlobalCurve.Cover.Defs
 import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Cover
 import GaussianModel.Foundations.Laurent.OperatorCorrespondence.RationalFunctions
 import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Ultrapower
-import GaussianModel.Foundations.Main
+import GaussianModel.Foundations.RiemannHypothesisAndCodes
+import GaussianModel.Foundations.LargeExtensions.Splitting.Completion
 
 noncomputable section
 namespace QuaternionForms.Global.Export

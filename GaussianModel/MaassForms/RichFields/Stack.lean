@@ -29,12 +29,6 @@ theorem integral_excess_le_of_shift_right (b : Monotone B) (e0 : 0 ≤ ε) (d0 :
   simp only [intervalIntegral.integral_const, smul_eq_mul] at l
   linarith
 
-theorem integral_excess_le_of_shift_left (b : Antitone B) (e0 : 0 ≤ ε) (d0 : 0 ≤ δ) (z : ∀ t, A t ≤ Z) (z' : ∀ t, B t ≤ Z)
-    (h : ∀ t, 0 < t → t + ε < 1 → exc (A (t + ε)) (B t) ≤ δ) : ∫ t in 0..1, exc (A t) (B t) ≤ δ + ε * rk Z := by
-  have := integral_excess_le_of_shift_right (A := fun t => A (1 - t)) (B := fun t => B (1 - t)) (fun s t l => b (by linarith)) e0 d0 (fun _ => z _)
-    (fun _ => z' _) fun t l l' => by convert h (1 - (t + ε)) (by linarith) (by linarith) using 3; ring
-  simpa [intervalIntegral.integral_comp_sub_left fun t => exc (A t) (B t)] using this
-
 end Maass
 
 namespace GaussianFoundations.Galois.Label
@@ -79,22 +73,6 @@ theorem eq (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (l : ∀ t ∈ Ioo 0 
 theorem excess_le_of_shift_of_monotone (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (b : Monotone B) (e0 : 0 ≤ ε) (d0 : 0 ≤ δ)
     (l : ∀ t, 0 < t → t + ε < 1 → exc (A t) (B (t + ε)) ≤ δ) : exc X Y ≤ δ + ε * Nat.card ι := by
   rw [w.exc_eq_intervalIntegral h k, ← rk_top (L := L)]; exact integral_excess_le_of_shift_right b e0 d0 (fun _ => le_top) (fun _ => le_top) l
-
-theorem excess_le_of_shift_of_antitone (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (b : Antitone B) (e0 : 0 ≤ ε) (d0 : 0 ≤ δ)
-    (l : ∀ t, 0 < t → t + ε < 1 → exc (A (t + ε)) (B t) ≤ δ) : exc X Y ≤ δ + ε * Nat.card ι := by
-  rw [w.exc_eq_intervalIntegral h k, ← rk_top (L := L)]; exact integral_excess_le_of_shift_left b e0 d0 (fun _ => le_top) (fun _ => le_top) l
-
-theorem dist_le_of_shift' (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (a : Antitone A) (b : Antitone B) (e0 : 0 ≤ ε)
-    (l : ∀ t, 0 < t → t + ε < 1 → A (t + ε) ≤ B t ∧ B (t + ε) ≤ A t) : dist X Y ≤ 2 * ε * Nat.card ι := by
-  linarith [dist_eq_excess_add_excess X Y, w.excess_le_of_shift_of_antitone h k b e0 le_rfl fun t p q => (excess_eq_zero₂.2 (l t p q).1).le,
-    w.excess_le_of_shift_of_antitone k h a e0 le_rfl fun t p q => (excess_eq_zero₂.2 (l t p q).2).le]
-
-theorem mul_le_excess (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (s0 : 0 ≤ s) (l : s ≤ t) (t1 : t ≤ 1)
-    (e : ∀ r ∈ Icc s t, δ ≤ exc (A r) (B r)) : (t - s) * δ ≤ exc X Y := by
-  have i : IntegrableOn (fun t => exc (A t) (B t)) (Ioc 0 1) := integrable_excess₃ h.measurable k.measurable
-  rw [h.exc_eq_integral k, w]
-  refine le_trans ?_ (setIntegral_mono_set (s := Ioc s t) i (.of_forall fun _ => exc_nonneg ..) (Ioc_subset_Ioc s0 t1).eventuallyLE)
-  simpa [l] using setIntegral_mono_on (integrable_const δ) (i.mono_set (Ioc_subset_Ioc s0 t1)) measurableSet_Ioc fun r m => e r ⟨m.1.le, m.2⟩
 
 theorem rk_inf_eq_meanOn (h : u.HasIntegral y X) (b : y.LawSupportedIn (Icc 0 1)) (o : u.Off Z) : rk (X ⊓ Z) = y.meanOn Z := by
   obtain ⟨b0, b1⟩ := GaussianFoundations.Flag.lawSupportedIn_Icc_iff.1 b

@@ -433,9 +433,6 @@ lemma of_unr (V : WeilDeligneRep₂ x.k x.P ℂ n) (h : Unr (l := locOf x) V.par
     simp [← this, sat_card h, P.par_dim]
   exact (Units.mul_right_inj X).1 (by simpa using hX g hg)
 end AutomorphicRepresentationsGL.GaloisRepresentationBasics
-namespace AutomorphicRepresentationsGL
-theorem satRes : WeilGroupTheorems → T.SatRes := fun _ => GaloisRepresentationBasics.satRes'
-end AutomorphicRepresentationsGL
 end
 end
 section

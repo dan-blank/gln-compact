@@ -125,9 +125,6 @@ theorem single_fin (x) : single v h (fin v h x) = Scal.single v 1 • x := Scal.
 @[fun_prop] theorem continuous_single : Continuous (single v h) := Scal.Factor.continuous_extend _
 theorem fin_single_ne (k : w ≠ lam) (n : v ≠ w) (a) : fin v h (single w k a) = 0 := Alg.ext_coord fun i => by simp [Scal.fin_single_ne h n]
 
-theorem single_mul (a x) : single v h a * x = single v h (a * fin v h x) := by
-  rw [← fin_single h a, ← map_mul, single_fin, single_fin, smul_mul_assoc]
-
 theorem realUnit_smul_eq_iff : realUnit • x = realUnit • y ↔ ∀ i, Away.inf (Alg.coords x i) = Away.inf (Alg.coords y i) :=
   ⟨fun e i => by simpa using congrArg (fun x => Away.inf (Alg.coords x i)) e, fun e => Alg.ext_coord fun i => Scal.ext (by simp [e]) (by simp)⟩
 

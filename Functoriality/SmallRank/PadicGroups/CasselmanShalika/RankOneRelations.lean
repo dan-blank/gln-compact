@@ -77,19 +77,6 @@ theorem IsIwahoriReflectionFixed.T {h : a ≠ b} {y : V} (hy : IsIwahoriReflecti
   rw [(monomial_rootReflectionElement h).T (weight_rootReflection h), pi_mul, hy.2]
 theorem τ_a (h : a ≠ b) : τ h a = b := if_pos rfl
 theorem τ_b (h : a ≠ b) : τ h b = a := by simpa only [τ_a] using τ_τ h a
-theorem IsSimpleAffineRoot.τlt (r : IsSimpleAffineRoot a b 0) {i j} (l : pp i < pp j) :
-    pp (τ r.ne i) < pp (τ r.ne j) ∨ i = b ∧ j = a ∨ i = a.swap ∧ j = b.swap := by
-  have t : ∀ i, pp (τ r.ne i) = pp i - ε a b i := fun i => by simpa [CasselmanShalikaSymplectic.Pg] using congrFun r.alcovePoint_simpleReflection i
-  have := r.eq
-  rcases r.exc i j with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨-, -, e⟩
-  · omega
-  · simp only [indexPosition_swap] at l; omega
-  · rw [t, t]; exact e l
-theorem IsSimpleAffineRoot.PS (r : IsSimpleAffineRoot a b 0) (lam : Fin n → ℤ) : ∃ P, (∀ k : Sp n (Fv F v), Bd P k →
-    (Sw r.ne 1 * T v lam)⁻¹ * k * (Sw r.ne 1 * T v lam) ∈ IwahoriSubgroupSp v n) ∧ (∀ i, P i.swap = 1 - 2 * n - P i) ∧
-    (∀ i, P i = pp (τ r.ne i) - 2 * n * wtL lam (τ r.ne i)) ∧ P b - P a = 1 - 2 * n * (wtL lam a - wtL lam b) :=
-  have M := (monomial_rootReflectionElement (v := v) r.ne).mul (mon_t lam)
-  ⟨_, fun k => M.bd, M.sym, fun i => by simp [CasselmanShalikaSymplectic.Pg], by have := r.eq; simp only [CasselmanShalikaSymplectic.Pg, one_mul, τ_a, τ_b]; linarith⟩
 theorem IsSimpleAffineRoot.isIwahoriReflectionFixed_add_smul_average (r : IsSimpleAffineRoot a b 0) {y : V} (hy : y ∈ fx π (IwahoriSubgroupSp v n)) :
     IsIwahoriReflectionFixed π r.ne (y + qc v • ej hs I_cpt (π (Sw r.ne 1) y)) :=
   ⟨add_mem hy (Submodule.smul_mem _ _ (ej_mem_fx _ _ _)), by simpa [IsSimpleAffineRoot.R, ϖ_zero] using (r.R v).reflection_fixes_iwahori_symmetrization hs I_cpt hy⟩
@@ -155,21 +142,8 @@ def hρ (μ : Fin n → ℤ) : ℤ := ∑ i : Fin n, ((n : ℤ) - i) * μ i
 theorem hρ_add : hρ (μ + ν) = hρ μ + hρ ν := by simp [hρ, mul_add, Finset.sum_add_distrib]
 theorem hρ_ev (a : SymplecticIndex₂ n) : hρ (ev a) = wtB n a := by cases a <;> simp [hρ, ev, wtB]
 theorem wt_inj (h : ∀ i, wtL μ i = wtL ν i) : μ = ν := funext fun i => h (.inl i)
-theorem IsSimpleAffineRoot.wt (r : IsSimpleAffineRoot a b 0) : if b = a.swap then wtB n a = 1 else wtB n a = wtB n b + 1 := by
-  have e := r.eq
-  rcases a with a | a <;> rcases b with b | b <;> have := a.2 <;> have := b.2 <;>
-    simp only [pp, ρ_l, ρ_r] at e <;> simp [wtB, Fin.ext_iff] <;> (try split_ifs) <;> omega
 def ζ (h : a ≠ b) : Fin n → ℤ := lB n + rf h (lB n)
 theorem wt_ζ (h : a ≠ b) (i) : wtL (ζ h) i = wtB n i + wtB n (τ h i) := by rw [ζ, wt_add, weight_rootReflection, weight_borelCocharacter]
-theorem IsSimpleAffineRoot.dom (r : IsSimpleAffineRoot a b 0) (h : wtL μ b ≤ wtL μ a) : ∀ᶠ k : ℕ in atTop, Dom (k • ζ r.ne + μ) := by
-  refine eventually_all.2 fun i => eventually_all.2 fun j => (eventually_ge_atTop (wtL μ i - wtL μ j).toNat).mono
-    fun k hk l => ?_
-  simp only [wt_add, wt_nsmul, wt_ζ]
-  rcases r.τlt l with x | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩
-  · have := indexPosition_lt_iff_borelWeight_lt.1 l; have := indexPosition_lt_iff_borelWeight_lt.1 x; have : wtL μ i - wtL μ j ≤ k := by omega
-    nlinarith
-  · rw [τ_a, τ_b]; linarith
-  · simp only [τ_swap, τ_a, τ_b, doubledWeight_swap]; linarith
 theorem eventually_dominant_add_smul (μ : Fin n → ℤ) (m : ℤ) : ∀ᶠ k : ℕ in atTop, ∀ i j, pp i < pp j → wtL (k • lB n + μ) i + m ≤ wtL (k • lB n + μ) j := by
   refine eventually_all.2 fun i => eventually_all.2 fun j => (eventually_ge_atTop (wtL μ i + m - wtL μ j).toNat).mono
     fun k hk l => ?_

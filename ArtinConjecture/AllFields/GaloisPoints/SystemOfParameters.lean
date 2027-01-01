@@ -18,7 +18,6 @@ variable (h : IsNice p I t e) (c : Finset (Option (Fin n)))
 include h
 theorem IsNice.isPrime : (I ⊔ face p t c).IsPrime :=
   (Ideal.Quotient.isDomain_iff_prime _).1 (ArtinAllFieldsProofs.YNice.normal h c).1
-theorem IsNice.normal : IsIntegrallyClosed (R ⧸ I ⊔ face p t c) := (ArtinAllFieldsProofs.YNice.normal h c).2
 theorem IsNice.notMem {a : Option (Fin n)} (ha : a ∉ c) : a.elim (p : R) t ∉ I ⊔ face p t c := by
   have := IsNice.isPrime h c
   have := ArtinAllFieldsProofs.YNice.notMem_minimal h ha (z := Point.ofPrime (I ⊔ face p t c))

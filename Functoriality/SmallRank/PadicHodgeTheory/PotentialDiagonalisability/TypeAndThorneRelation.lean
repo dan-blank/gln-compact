@@ -263,28 +263,6 @@ theorem trans (hl : (l : Zb) ∈ P) (h : simB D n l k P ρ ρ') (h' : simB D n l
   exact Q.res fd le_rfl (iso_conjRep₂ X ρ).symm (iso_conjRep₂ Y ρ'').symm (Q.of_conn t (l₁.trans le_sup_left) f
     ((connEq Q.a Q.gl Q.lg Q.K n l k _ P a _ _ t (l₁.trans le_sup_left) f d₁.symm).1 _ d₂))
 
-theorem tens (h : simB D n l k P ρ ρ') (h' : simB D n l k P σ σ') :
-    simB D (n * n) l k P (tens ρ σ) (tens ρ' σ') := by
-  obtain ⟨fd, hP, X, h1, h2⟩ := (Q.si n l k P _ _).1 h
-  obtain ⟨-, -, Y, h3, h4⟩ := (Q.si n l k P _ _).1 h'
-  have g := Q.good (l := l) fd hP
-  refine Q.res fd le_rfl (.refl _ _) (TensorProductLifting.Iso.tens (iso_conjRep₂ X ρ') (iso_conjRep₂ Y σ')).symm ?_
-  by_cases hl : (l : Zb) ∈ P
-  · obtain ⟨a, k₁, l₁, f₁, c₁⟩ := h2 hl
-    obtain ⟨b, k₂, l₂, f₂, c₂⟩ := h4 hl
-    have t : At l k P := ⟨fd, hP, hl⟩
-    have f := fd_sup f₁ f₂
-    have le := l₁.trans (le_sup_left (b := k₂))
-    obtain ⟨c, hc⟩ := (Q.L.tens n l k P t).2 a b
-    exact Q.of_conn (h := c) t le f ((connOps Q.a l n _ _ g g _ _ _ c₁).2.2.1 _ _ _ _ c₂
-      fun u v r r' s s' => ⟨hc u v r r' s.1 s'.1, (Q.L.tens n l _ P ⟨f, t.2⟩).1 u v
-        (r.mono (loc_mono le)) (r'.mono (loc_mono le))
-        (Q.S_res (X := 1) t t le_rfl l₁ f le_sup_left le f₁ r s (by simp)).2
-        (Q.S_res (X := 1) t t le_rfl l₂ f le_sup_right le f₂ r' s' (by simp)).2⟩)
-  · refine Q.of_conn' (X := 1) fd hP hl ?_
-    rw [conjRep_one₂]
-    exact (connOps Q.a l n _ _ g g _ _ _ (h1 hl)).2.2.1 _ _ _ _ (h3 hl) fun _ _ _ _ _ _ => trivial
-
 theorem dg (a b : Fin n → G → (Ol l)ˣ) (fd : FiniteDimensional ℚ k) (hP : P.IsMaximal)
     (ra : IsRep (loc k P) (dg a)) (rb : IsRep (loc k P) (dg b))
     (e : ∀ j, ∀ g ∈ Ine P ⊓ Gal k, a j g = b j g) (e' : ∀ g ∈ loc k P, red (dg a) g = red (dg b) g)

@@ -202,9 +202,6 @@ private theorem image2 (h : Uniform s) (h' : Uniform t) {f : Divisor G P → Div
 theorem add (h : Uniform s) (h' : Uniform t) : Uniform (.image2 (· + ·) s t) :=
   image2 h h' (fun _ _ _ _ => by simp only [Divisor.add_apply]; grind) fun _ _ => le_rfl
 
-theorem sub (h : Uniform s) (h' : Uniform t) : Uniform (.image2 (· - ·) s t) :=
-  image2 h h' (fun _ _ _ _ => by simp only [Divisor.sub_apply]; grind) fun _ _ => tsub_le_self.trans le_self_add
-
 theorem smul (h : Uniform s) (M : ℝ) : Uniform (.image2 (· • ·) (.Iic M) s) := by
   obtain ⟨N, b⟩ := h.2
   refine ⟨fun δ p => ?_, max N (max M 0 * N), Set.forall_mem_image2.2 fun c (l : c ≤ M) E m => (b E m).imp fun B b => ⟨by simp [b.1], fun x p => ?_⟩⟩

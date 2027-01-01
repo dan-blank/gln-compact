@@ -61,42 +61,6 @@ theorem cyclotomicTwist_val₃ (R : Rep n (Ql l)) (a : ℤ) (g : G) : (twE R a g
 def dualRep₂ (R : Rep n (Ql l)) : Rep n (Ql l) := fun g => toGL (R g)⁻¹.valᵀ
 theorem dualRep_val (R : Rep n (Ql l)) (g : G) : (dualRep₂ R g).val = (R g)⁻¹.valᵀ :=
   toGL_val ((Matrix.isUnit_transpose _).2 (R g)⁻¹.isUnit)
-include K in
-theorem fr_pol {k : Fld} (fd : FiniteDimensional ℚ k) {ι} {R : Rep n (Ql l)} {t} (hR : IsRepQ (Gal k) R)
-    (hf : HasFr k ι R t) {s : G} (hs : ∀ g, g ∈ Gal k ↔ s * g * s⁻¹ ∈ Gal k) (a : ℤ) (X : GL (Fin n) (Ql l))
-    (hX : ∀ g ∈ Gal k, eps l g ^ a • ((R (s * g * s⁻¹)).val * X.val * (R g).valᵀ) = X.val) :
-    ForAlmostAllPrimes₂ fun Q => t (s • Q) = (t Q).map fun α => α⁻¹ * (GaloisComparison.qq k Q : ℂ) ^ a := by
-  have F := K.fr n l k ι R t fd hR hf
-  have h1 := F.2.2.2.2.2.1 s hs
-  have hd : IsRepQ (Gal k) (dualRep₂ R) := by
-    refine ⟨fun a ha b hb => Units.ext ?_, ?_⟩
-    · rw [Units.val_mul, dualRep_val, dualRep_val, dualRep_val, hR.1 a ha b hb, _root_.mul_inv_rev,
-        Units.val_mul, Matrix.transpose_mul]
-    · have e : ∀ g ∈ Gal k, (dualRep₂ R g).val = (R g⁻¹).valᵀ := fun g hg => by
-        have h1 : R 1 = 1 := by simpa using hR.1 1 (one_mem _) 1 (one_mem _)
-        have := hR.1 g hg g⁻¹ (inv_mem hg)
-        rw [mul_inv_cancel, h1] at this
-        rw [dualRep_val, eq_inv_of_mul_eq_one_right this.symm]
-      refine ContinuousOn.congr ?_ e
-      exact (continuous_id.matrix_transpose).comp_continuousOn
-        (hR.2.comp continuous_inv.continuousOn fun g hg => inv_mem hg)
-  have h2 := F.2.2.2.2.2.2.1 (dualRep₂ R) fun g _ => dualRep_val R g
-  have h3 := ((K.fr n l k ι _ _ fd hd h2).2.2.2.2.1 (-a))
-  have h4 := (K.fr n l k ι _ _ fd h3.1 h3.2.2).1 (fun g => R (s * g * s⁻¹)) ⟨X, fun g hg => Units.ext (by
-    have e := hX g hg
-    rw [Units.val_mul, Units.val_mul, cyclotomicTwist_val₃, dualRep_val]
-    have : (R (s * g * s⁻¹)).val * X.val = X.val * (eps l g ^ (-a) • (R g)⁻¹.valᵀ) := by
-      conv_rhs => rw [← e]
-      rw [Matrix.mul_smul, Matrix.smul_mul, smul_smul, ← zpow_add₀ (eps_ne g), neg_add_cancel,
-        zpow_zero, one_smul, Matrix.mul_assoc _ (R g).valᵀ, ← Matrix.transpose_mul, Units.inv_mul,
-        Matrix.transpose_one, Matrix.mul_one]
-    rw [← this, Matrix.mul_assoc, Units.mul_inv, Matrix.mul_one])⟩
-  have hc : IsRepQ (Gal k) fun g => R (s * g * s⁻¹) :=
-    ⟨fun a ha b hb => by
-      rw [← hR.1 _ ((hs a).1 ha) _ ((hs b).1 hb)]; group,
-     hR.2.comp (by fun_prop) fun g hg => (hs g).1 hg⟩
-  refine ((K.fr n l k ι _ _ fd hc h1).2.2.1 _ h4).mono fun Q _ h => ?_
-  rw [h, Multiset.map_map]; simp
 theorem C9.or_val {m : ℕ} (d : C9 m) {π : Cusp d.1.k (Fin m)} (h : π.IsRegularAlgebraic) :
     (d.or π).1 = ⟨d.1.k, d.1.fd, π⟩ := by rw [C9.or, dif_pos h]
 theorem FC.mk_inj {k : Fld} {fd} {π π' : @Cusp k _ { to_finiteDimensional := fd } (Fin n) _ _ _}
@@ -130,8 +94,6 @@ theorem sd_iff {m : ℕ} {F : Fld} {π : C9 m} : (automorphicGaloisModel m).SD F
   rw [Subtype.ext_iff, C9.or_val _ (regularAlgebraic_dual K π.2)]
   refine ⟨fun h => ⟨?_, π.2, (FC.mk_inj h).symm⟩, fun ⟨_, _, h⟩ => by rw [h]⟩
   cases hk; exact hF.2
-theorem pol_of {m : ℕ} {π : C9 m} (h : (automorphicGaloisModel m).Pol π) : π.1.Pol :=
-  h.elim (fun ⟨_, _, h⟩ => .inl ((rc_iff K).1 h).2.2.2) fun ⟨_, h⟩ => .inr ((sd_iff K).1 h).2.2
 theorem racsdc_of_pol {F E₀ : Fld} (hF : TR F) (hE : ImaginaryQuadratic E₀) {π : FC n} (hk : π.k = F ⊔ E₀) (h : π.Pol) :
     π.IsRegularAlgebraicConjSelfDualCM := by
   refine h.resolve_right fun h => ?_

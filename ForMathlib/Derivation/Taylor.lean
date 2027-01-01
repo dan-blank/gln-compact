@@ -29,12 +29,6 @@ theorem IsCommuting.iterateWord_eq_of_perm {δ : ι → Derivation R A A} (h : I
   (perm.map _).prod_eq' <|
     List.pairwise_map.2 (L.pairwise_of_forall fun l l' ↦ LinearMap.ext (h l l'))
 
-inductive IsJet (δ : ι → Derivation R A A) (S : Set A) : ℕ → A → Prop
-  | base {a} (m) : a ∈ S → IsJet δ S m a
-  | deriv {m a} (j) : IsJet δ S m a → IsJet δ S (m + 1) (δ j a)
-
-abbrev jets (δ : ι → Derivation R A A) (S : Set A) (m : ℕ) : Set A := {a | IsJet δ S m a}
-
 variable {δ : ι → Derivation R A A} {S : Set A}
 
 end Word

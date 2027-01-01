@@ -13,39 +13,6 @@ variable {n : ℕ} {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
   {C : AdConj E} {S : Finset (Pl E)} (Z : Setup n B C S) (L : Lev E) {w : Pl E} (hw : conjPlace E w = w)
 
-theorem inert (ho : Odd n) :
-    (∀ γ : (LocalAlgebraAt B w)ˣ, IsUnit (1 + γ.val) → ∃ d, LocalHermitianConditions (Ew E w) (localDagger C hw) (LocalCongruenceUnits Z L w) γ d) ∧
-    (L.M w = 1 → ∀ γ u : (LocalAlgebraAt B w)ˣ, u.val = 1 + γ → u ∈ LocalCongruenceUnits Z L w →
-      LocalHermitianConditions (Ew E w) (localDagger C hw) (LocalCongruenceUnits Z L w) γ u) ∧
-    ∀ h ∈ LocalCongruenceUnits Z L w, localDagger C hw h.val = h → ∃ j ∈ LocalCongruenceUnits Z L w, h.val = localDagger C hw j.val * j := by
-  have hO : ∀ x, x ∈ Z.F.O w ↔ x ∈ ordOf B (Z.F.ψ w (Z.nS hw)) := fun x => by rw [← Z.F.O_spl]; rfl
-  obtain ⟨ψ, hψ, hψ'⟩ := (loc_main C hw ho (Z.unr w hw)).2.1 (Z.F.ψ w (Z.nS hw)) fun x hx => by
-    have := Z.F.stab w (singleAdelicAlgebra w x) (by rwa [pr_singleAdelicAlgebra, hO])
-    rwa [hw, pr_dagger_eq_localDagger C hw, pr_singleAdelicAlgebra, hO] at this
-  rw [← hψ'] at hO
-  let _ := placeCompletionStarRing C hw
-  let _ := localAlgebraStarRing (B := B) C hw
-  have : StarModule (Ew E w) (LocalAlgebraAt B w) := ⟨localDagger_smul C hw⟩
-  obtain ⟨p, -, hp⟩ := Z.unr w hw
-  rw [← v_alg, map_natCast] at hp
-  have hv : ∀ x : Ew E w, Valued.v (star x) = Valued.v x := valuation_localConj C hw
-  have hps : star (p : Ew E w) = p := star_natCast p
-  have hf : Finite (IsLocalRing.ResidueField (Valued.v : Valuation (Ew E w) _).valuationSubring) :=
-    Nat.finite_of_card_ne_zero ((card_res w).trans_ne (Ideal.absNorm_eq_zero_iff.not.2 w.ne_bot))
-  obtain ⟨a, ha, ha'⟩ := exists_moved C hw
-  obtain ⟨b, hb, hb'⟩ := res_ne hv hps hp hf ha ha'
-  obtain ⟨β, hβ, hβ'⟩ := exists_beta hb hb'
-  have hN := norm_onto hv hf (int_cpt w)
-    (Valued.continuous_valuation_of_surjective (w.valuedAdicCompletion_surjective E)) (continuous_localConj C hw) hb hb'
-  have hδ : star b - b ≠ 0 := by rintro h; simp [h] at hb'
-  refine ⟨fun γ h1 => ?_, fun hM γ u hu h => lp_one ψ _ hO _ _ (fun _ => Iff.rfl) hM hu h, fun h hh hs => ?_⟩
-  · obtain ⟨r, hr, hM⟩ := ex_red ψ _ hO (L.M w)
-    exact loc_lp _ _ _ (fun _ => Iff.rfl) r hM (alg_mem ψ _ hO hb) (alg_mem ψ _ hO ((hv b).trans_le hb))
-      (alg_mem ψ _ hO (a := (star b - b)⁻¹) (by simp [hb'])) (inv_mul_cancel₀ hδ) (alg_mem ψ _ hO hβ') hβ γ h1
-  · have : CharZero (Ew E w) := charZero_of_injective_algebraMap (algebraMap E _).injective
-    exact loc_herm ψ _ hO _ _ (fun _ => Iff.rfl) hψ hv hβ hβ' hN (int_cpt w) (continuous_localConj C hw)
-      (Nat.cast_ne_zero.2 (L.pos w).ne') hh hs
-
 omit hw in
 theorem half_ex : Nonempty (Half E) := by
   obtain ⟨f, hf⟩ := Countable.exists_injective_nat (Pl E)
@@ -53,13 +20,6 @@ theorem half_ex : Nonempty (Half E) := by
   · simp only [Set.mem_ofPred_eq, cPl_cPl]
     rw [← ne_iff_lt_or_gt, hf.ne_iff, ne_comm]
   · simp only [Set.mem_ofPred_eq, cPl_cPl] at h h'; omega
-
-omit hw in
-theorem cases (hf : Half E) (w : Pl E) : (w ∈ hf.W ∧ conjPlace E w ∉ hf.W ∧ conjPlace E w ≠ w) ∨
-    (w ∉ hf.W ∧ conjPlace E w ∈ hf.W ∧ conjPlace E w ≠ w) ∨ (w ∉ hf.W ∧ conjPlace E w = w) := by
-  have a := hf.spec w
-  have b := hf.disj w
-  tauto
 
 end UnitaryTraceComparison.Loc
 

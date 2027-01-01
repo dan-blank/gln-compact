@@ -7,19 +7,6 @@ namespace AbcNumberFields.DegreeFree.Calc
 open AbcFoundations AbcFoundations.WittJets.WittPolynomials MvPolynomial NumberField BlockC
 open AbcFoundations.WittJets (LatticeWord relativeFinrank)
 
-def AlgStage : Prop := ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ),
-  Fintype.card ι ≤ k → Fintype.card κ ≤ k → 0 < n → n ≤ k → s ≤ k →
-  ∀ (p : ℕ) [Fact p.Prime] (z : ι → Witt p) (ρ : κ → MvPolynomial ι (Witt p)) (pl : ℕ → ι) (g : ℕ → ℕ)
-    (τ : ι → ℝ) (γ : ℕ → ℝ) (x : Idx ι Unit s k) (N : ℝ),
-    IndexFitsDatum x (fun j _ => g j) τ γ → (∀ i, (ρ i).totalDegree ≤ k) →
-    szC k < p → (szC k : ℝ) ≤ N → N ^ 3 ≤ p →
-    ∀ (i : Fin s) (P : Fin (mC k s (i + 1) N) → O (JetTheory.Kb p) (fun _ : ι => n)),
-      (∀ a, P a ∈ newS p n k (relPt p n ρ) τ γ (fun j (_ : Unit) => bar p _ _ (X (pl j)) ^ g j) i) →
-      ∀ R : O (JetTheory.Kb p) (templateDepth ι κ Unit n s), R ∈ weightedDegreeLE p _ _ (towerIndicator (StageTowers κ i)) (muC k s (i + 1) * N) →
-        R ∈ weightedDegreeLE p _ _ 1 (nuC k s (i + 1) * N) →
-        InWord p (templateDepth ι κ Unit n s) N (pointVal (s := s) (k := k) n z ρ pl) (Kw κ n x i)
-          ((∏ a, emb (κ := κ) (φ := Unit) (s := s) p n (P a)) * R)
-
 def RelStage : Prop := IndexLocal → ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ),
   Fintype.card ι ≤ k → Fintype.card κ ≤ k → 0 < n → n ≤ k → s ≤ k →
   ∀ (p : ℕ) [Fact p.Prime] (z : ι → Witt p) (ρ : κ → MvPolynomial ι (Witt p)) (pl : ℕ → ι) (N : ℝ),
@@ -29,16 +16,6 @@ def RelStage : Prop := IndexLocal → ∀ (ι κ : Type) [Fintype ι] [Fintype �
       InWord p (templateDepth ι κ Unit n s) N (pointVal (s := s) (k := k) n z ρ pl) (Gam κ n i ⊓ RelationTowerWord κ n)
         (emb (κ := κ) (φ := Unit) (s := s) p n
           (ev (JetTheory.Kb p) (fun _ : κ => n) (relPt p n ρ) (monomial B 1)) * A)
-
-def PlaceStage : Prop := IndexLocal → ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ),
-  Fintype.card ι ≤ k → Fintype.card κ ≤ k → 0 < n → n ≤ k → s ≤ k →
-  ∀ (p : ℕ) [Fact p.Prime] (z : ι → Witt p) (ρ : κ → MvPolynomial ι (Witt p)) (pl : ℕ → ι) (N : ℝ),
-    szC k < p → (szC k : ℝ) ≤ N →
-    ∀ (i : Fin s) (gg : ℝ) (E : ℕ) (A : O (JetTheory.Kb p) (templateDepth ι κ Unit n s)) (DA : ℝ),
-      0 ≤ gg → (gg + 3 * thC k s) * N < E → A ∈ weightedDegreeLE p _ _ 1 DA → k * (E : ℝ) + DA < N →
-      InWord p (templateDepth ι κ Unit n s) N (pointVal (s := s) (k := k) n z ρ pl)
-        (Gam κ n i ⊓ .atom (.t (.inl ()) {.inr (.inr (.inl (i, ())))} (gg + thC k s)))
-        (emb (κ := κ) (φ := Unit) (s := s) p n (bar p _ _ (X (pl i))) ^ E * A)
 
 def CopyStage : Prop := IndexLocal → ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ),
   Fintype.card ι ≤ k → Fintype.card κ ≤ k → 0 < n → n ≤ k → s ≤ k →
@@ -64,7 +41,5 @@ def DegStage : Prop := ∀ (ι κ : Type) [Fintype ι] [Fintype κ] (n s k : ℕ
   ∀ B : Mon (fun _ : κ => n), emb (κ := κ) (φ := Unit) (s := s) p n
       (ev (JetTheory.Kb p) (fun _ : κ => n) (relPt p n ρ) (monomial B 1)) ∈
     weightedDegreeLE p (templateDepth ι κ Unit n s) (JetTheory.Kb p) 1 (k * deg p 1 B)
-
-def AlgOfLeaves : Prop := IndexLocal → CountExceedsError → C9c → DegStage → RelStage → PlaceStage → CopyStage → AlgStage
 
 end AbcNumberFields.DegreeFree.Calc

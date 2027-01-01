@@ -192,12 +192,6 @@ theorem crossing (h : Δ.Obeys Z) : Δ.crossing.restrict {σ | pos σ ≠ 0} = (
   rw [PreDisc.crossing, Measure.restrict_restrict_of_subset (by simp), ← unequal_self one_ne_zero]
   exact h.places_id.green () ()
 
-theorem top (h : Δ.Obeys Z) (k : Δ.Obeys Z') (e : Z.H = ⊤) : Z'.H = ⊤ := by
-  contrapose! e
-  rwa [← density_self_eq_top one_ne_zero, h.places_id.density_eq k.places_id () (), density_self_eq_top one_ne_zero]
-
-theorem eq_conj (h : Δ.Obeys Z) (k : Δ.Obeys Z') (e : Z.H = ⊥) : ∃ g, Z' = Z.conj g := Supplement.eq_conj e (h.places_id.density_eq k.places_id () ())
-
 theorem image_eq_top (h : Δ.Obeys Z) {ℓ : ℝ} (k : Scaled.Cyclic D ℓ) (e : ∀ σ : D, 0 < pos σ → Δ.crossing {τ | pos τ = pos σ} = 1) :
     Z.image (inertia D) = ⊤ := by
   obtain ⟨θ, t⟩ := Scaled.exists_pos (D := D)

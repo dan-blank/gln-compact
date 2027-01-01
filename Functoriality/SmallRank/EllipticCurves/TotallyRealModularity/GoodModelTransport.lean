@@ -674,7 +674,6 @@ namespace TotallyRealModularity.Lo
 open AutomorphicRepresentationsGL AutomorphicRepresentationsGL.Loc GT
 variable {H : Type} [Group H] {j j' : G2 ℝ →* H} {φ ψ : H → ℂ}
 abbrev rot (θ : ℝ) : G2 ℝ := ex !![0, 1; -1, 0] θ
-theorem sm (h : SmoothAt j φ) (g) : SmoothG fun x => φ (g * j x) := h g
 theorem lie_mul_eq_lD (X g x) : lie j X φ (g * j x) = lD X (fun x => φ (g * j x)) x := by
   simp only [lie, lieDerivativeAlong, map_mul, mul_assoc, MonoidHom.id_apply]; rfl
 theorem lie_one (X g) : lie j X φ g = lD X (fun x => φ (g * j x)) 1 := by rw [← lie_mul_eq_lD, map_one, mul_one]

@@ -16,6 +16,4 @@ def GridSpanWith (B : ℕ → ℕ → ℕ → ℕ) : Prop := ∀ (d n M : ℕ) (
       ∀ z : Fin d → Witt p,
         Q ∈ indGt dep (JetTheory.Kb p) (Pt.frob (fun l => n - dep l) fun l => eval z (Ξ l)) (towerIndicator T) θ'
 
-abbrev GridSpan : Prop := GridSpanWith gridSizeBound
-
 end AbcNumberFields.DegreeFree.Calc

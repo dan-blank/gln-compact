@@ -15,9 +15,6 @@ def column (n : Ω → R) : V →ₗ[Λ] Ω → V := .pi fun ω => DistribSMul.t
 
 def spanOf (Γ : 𝔻 → Submodule Λ V) (𝓢 : Set (𝔻 × (Ω → R))) (D : 𝔻) : Submodule Λ (Ω → V) := ⨆ p ∈ 𝓢, (Γ (D - p.1)).map (column Λ V p.2)
 
-def tensorLen (G : Gauge Λ) (Γ Z : 𝔻 → Submodule Λ V) (Gen Rel : Set (𝔻 × (Ω → R))) (D : 𝔻) : ℝ≥0∞ :=
-  G (spanOf Γ Gen D) (spanOf Γ Rel D ⊔ spanOf Z Gen D)
-
 def mapColumns (φ : R → R) (𝓢 : Set (𝔻 × (Ω → R))) : Set (𝔻 × (Ω → R)) := (fun p => (p.1, fun ω => φ (p.2 ω))) '' 𝓢
 
 end

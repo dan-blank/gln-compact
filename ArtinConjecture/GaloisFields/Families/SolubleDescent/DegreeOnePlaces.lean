@@ -66,19 +66,4 @@ theorem deg_one {A A' : Fld} [NumberField A] [NumberField A'] (h : A ≤ A') {w 
     show Valued.v (algebraMap A' (w.adicCompletion A') (algebraMap A A' a)) = _
     exact (WeilDeligneTheory.F.val_alg w _).trans (hva.symm.trans (WeilDeligneTheory.F.val_alg _ a).symm)
 
-theorem deg_of_val {a : LocalCorrespondence.ArtinMapFamily} (ha : LocalCorrespondence.IsArt a) {K : Type} [Field K] [NumberField K] {w : RamanujanSelberg.Pl K}
-    {g : (lf w).W} {y : (lf w).K} {m : ℤ} (hg : ((a (lf w) g : (lf w).Kˣ) : (lf w).K) = y)
-    (hy : Valued.v y = WithZero.exp m) : LocalCorrespondence.LF.deg g = m := by
-  have hn := (ha (lf w)).2.1 g
-  rw [hg] at hn
-  have h1 : ‖y‖ = (Ideal.absNorm w.asIdeal : ℝ) ^ m := by
-    rw [NumberField.FinitePlace.norm_def, hy]
-    simp [WithZeroMulInt.toNNReal_neg_apply]
-    rfl
-  rw [h1] at hn
-  have hq : (1 : ℝ) < Ideal.absNorm w.asIdeal := by
-    exact_mod_cast Nat.one_lt_iff_ne_zero_and_ne_one.2
-      ⟨fun e => w.ne_bot (Ideal.absNorm_eq_zero_iff.1 e), fun e => w.isPrime.ne_top (Ideal.absNorm_eq_one_iff.1 e)⟩
-  exact (zpow_right_injective₀ (by linarith) hq.ne' hn).symm
-
 end ArtinGaloisProofs.F13_zero

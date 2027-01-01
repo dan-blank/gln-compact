@@ -56,27 +56,10 @@ def Clear : Prop := ∀ {ζ : Type} [Fintype ζ] (k : ℕ) (R : Jet K n ζ), 0 <
     ∀ (S : Type) [Field S] [Algebra K S] (x : Pt p (Option ζ) S) (y : Pt p ζ S), (x none).coeff 0 ≠ 0 →
       (∀ w, x (some w) = x none * y w) → ev K _ x R' = ((x none).coeff 0 ^ p ^ (n - 1)) ^ (n * k) * ev K _ y R
 def xBar (a : α) : Jet K n (α ⊕ β) := (uni p (fun _ : α ⊕ β => n) K (.inl a)).coeff 0 ^ p ^ (n - 1)
-structure Input {σ φ : Type} (e : σ → α) (u : φ → α) (k : ℕ) (P : Jet K n (α ⊕ β)) : Prop where
-  deg : P ∈ weightedDegreeLE p _ K 1 k
-  loc : ∀ f, ∃ R ∈ weightedDegreeLE p _ K 1 k, Vanishes p K n den num (P - xBar p K n (u f) * R)
-  top : ∃ (Q : Jet K n σ) (γ : ℝ) (A : Jet K n α) (j : ℕ), j ≤ k ∧ Q ≠ 0 ∧ Q ∈ dEq p _ K 1 γ ∧ γ ≤ k ∧ A ∈ weightedDegreeLE p _ K 1 k ∧
-    Vanishes p K n den num (denBar p K n den ^ j * pull p K n (fun s => .inl (e s)) Q - pull p K n .inl A * P)
 end
 
 abbrev up (p : ℕ) [Fact p.Prime] {α : Type} (F : MvPolynomial α ℤ) : MvPolynomial α (WittVector p (JetTheory.Kb p)) :=
   MvPolynomial.map (Int.castRingHom _) F
-def Master : Prop :=
-  ∀ (α β σ φ : Type) [Fintype α] [Fintype β] [Fintype σ] [Fintype φ] [Nonempty σ] (n k : ℕ), 0 < n → 0 < k →
-    ∃ κ, ∀ m, ∃ J₀ Q : ℕ, ∀ (J : ℝ) (z : α ⊕ β → ℤ) (den : MvPolynomial α ℤ) (num : β → MvPolynomial α ℤ) (e : σ → α)
-      (u : φ → α) (τ : α ⊕ β → ℝ) (γ : ℝ) (M : ℤ), J₀ ≤ J → Function.Injective e →
-      (∀ l, lp (z l) ≤ τ l * J ∧ 0 ≤ τ l ∧ τ l ≤ k) → Slow k Q J den → (∀ l, Slow k Q J (num l)) →
-      eval (z ∘ .inl) den ≠ 0 → (∀ l, eval (z ∘ .inl) den * z (.inr l) = eval (z ∘ .inl) (num l)) →
-      (∀ f, 0 < z (.inl (u f))) → Pairwise (fun f f' => IsCoprime (z (.inl (u f))) (z (.inl (u f')))) →
-      0 ≤ γ → γ + 1 / k ≤ ∑ f, lp (z (.inl (u f))) / J → M ≠ 0 → lp M ≤ k * J →
-      (∀ (p : ℕ) [Fact p.Prime], k < p → ¬ (p : ℤ) ∣ M → ∃ P ∈ weightedDegreeLE p _ (JetTheory.Kb p) τ γ,
-        Input p (JetTheory.Kb p) n (up p den) (fun l => up p (num l)) e u k P) →
-      ∃ H : MvPolynomial σ ℤ, H ≠ 0 ∧ H.IsHomogeneous κ ∧ Slow κ m J H ∧ eval (fun s => z (.inl (e s))) H = 0
-
 def RationalSystemLocalFacts : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] (n : ℕ),
   (∀ (α β : Type) [Fintype α] [Fintype β] (den : MvPolynomial α (WittVector p K)) (num : β → MvPolynomial α (WittVector p K)),
     Retraction p K n den num) ∧ TaylorRelationWeightBound p K n ∧ BarLeibniz p K n ∧ PullFacts p K n ∧ Clear p K n

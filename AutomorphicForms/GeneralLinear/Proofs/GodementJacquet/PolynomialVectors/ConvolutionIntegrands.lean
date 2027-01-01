@@ -71,19 +71,5 @@ theorem integ (F : GL (Fin n) ℝ → ℂ) (hF : Continuous F) (β : Mx n ℝ �
   refine (cont_mul F hF β hβ).integrable_of_hasCompactSupport ?_
   exact hβ.2.1.mul_left
 
-theorem convolution_sub (β : Mx n ℝ → ℂ) (hβ : Cpt β) (f p f' p' : GL (Fin n) ℝ → ℂ) (hf : Continuous f)
-    (hp : Continuous p) (h1 : Cnv volume (MonoidHom.id _) β f f') (h2 : Cnv volume (MonoidHom.id _) β p p') :
-    Cnv volume (MonoidHom.id _) β (p - f) (p' - f') := by
-  intro g
-  have i1 := integ (fun y => f (g * y)) (hf.comp (continuous_const.mul continuous_id)) β hβ
-  have i2 := integ (fun y => p (g * y)) (hp.comp (continuous_const.mul continuous_id)) β hβ
-  simp only [Pi.sub_apply]
-  rw [h1 g, h2 g]
-  simp only [MonoidHom.id_apply]
-  rw [← integral_sub i2 i1]
-  refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-  simp only [ex0]
-  split_ifs <;> simp [sub_mul]
-
 end
 end GeneralLinearForms.GodementJacquet.PolynomialVectorDensity

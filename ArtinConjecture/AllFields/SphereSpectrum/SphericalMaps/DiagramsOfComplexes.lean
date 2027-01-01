@@ -53,9 +53,6 @@ theorem IsMap.plus (h : IsMap u X Y e f) (k : IsMap u X Y e f') : IsMap u X Y e 
 theorem IsMap.sub (h : IsMap u X Y e f) (k : IsMap u X Y e f') : IsMap u X Y e fun i x => f i x - f' i x :=
   ⟨h.1.sub k.1, by simp [h.comm, k.comm]⟩
 
-theorem IsMap.smul (h : IsMap u X Y e f) (r : ZMod p) : IsMap u X Y e fun i x => r • f i x :=
-  ⟨h.1.smul r, fun i x => by rw [(Y.isDG _).d_smul, h.comm]⟩
-
 theorem IsMap.comp (h : IsMap u X Y e f) (k : IsMap v Y Z e' g) (s : e + e' = n := by omega) : IsMap (u ⋙ v) X Z n fun i x => g _ (f i x) :=
   ⟨h.1.comp k.1 s, fun i x => (k.comm _ _).trans (congrArg _ (h.comm i x))⟩
 

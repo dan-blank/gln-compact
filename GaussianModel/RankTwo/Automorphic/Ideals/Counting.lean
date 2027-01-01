@@ -31,12 +31,6 @@ theorem card_ideals_le : ∃ C > (0 : ℝ), ∀ X ≥ 0, #(ideals F X) ≤ C * X
   simp only [Nat.cast_le]
   exact (card_filter_le ..).trans (Nat.card_eq_card_finite_toFinset _).ge
 
-theorem card_moduli_le : ∃ C > (0 : ℝ), ∀ Q ≥ 0, #(moduli F Q) ≤ C * Q := by
-  obtain ⟨C, p, b⟩ := card_ideals_le F
-  refine ⟨C * 2, by positivity, fun Q l => le_trans ?_ ((b (2 * Q) (by positivity)).trans_eq (mul_assoc ..).symm)⟩
-  exact Nat.cast_le.2 (card_le_card_of_injOn _ (fun v m => mem_ideals.2 ⟨v.ne_bot, (mem_moduli.1 m).2.2⟩)
-    IsDedekindDomain.HeightOneSpectrum.asIdeal_injective.injOn)
-
 theorem prod_mult_le (h : 0 < ε) : ∃ C > 0, ∀ 𝔫 : Ideal (𝓞 F), 𝔫 ≠ ⊥ →
     ∏ v ∈ primeFactors 𝔫, (multiplicity v.asIdeal 𝔫 + 1 : ℝ) ≤ C * (𝔫.absNorm : ℝ) ^ ε := by
   classical
@@ -72,13 +66,6 @@ theorem card_divisors_le (h : 0 < ε) : ∃ C > 0, ∀ 𝔫 : Ideal (𝓞 F), #(
       (prod_attach _ fun v : Place F => v.asIdeal ^ multiplicity v.asIdeal 𝔪).trans
         (prod_pow_mult (ne_zero_of_dvd_ne_zero n d) fun v k => (mem_primeFactors n).2 (k.trans d))⟩
   grw [this, ← b 𝔫 n]; simp
-
-theorem card_ofNorm_le (h : 0 < ε) : ∃ C > 0, ∀ n ≠ 0, #(ofNorm F n) ≤ C * (n : ℝ) ^ ε := by
-  have d : (0 : ℝ) < Module.finrank ℤ (𝓞 F) := mod_cast Module.finrank_pos
-  refine (card_divisors_le F (div_pos h d)).imp fun C ⟨p, b⟩ => ⟨p, fun n z => ?_⟩
-  have : ofNorm F n ⊆ divisors (.span {(n : 𝓞 F)}) := fun 𝔫 m =>
-    (mem_divisors (by simpa)).2 (Ideal.dvd_span_singleton.2 (mem_ofNorm.1 m ▸ 𝔫.absNorm_mem))
-  grw [this, b, Ideal.absNorm_span_natCast, Nat.cast_pow, ← Real.rpow_natCast_mul n.cast_nonneg, mul_div_cancel₀ _ d.ne']
 
 variable {F} in
 theorem sum_le_of_summable {g : Ideal (𝓞 F) → ℝ} (p : ∀ 𝔫, 0 ≤ g 𝔫) (h : 0 < ε) (s : Summable fun 𝔫 => g 𝔫 / (𝔫.absNorm : ℝ) ^ (1 + ε)) :
@@ -133,8 +120,6 @@ theorem moment_of_le (h : ∀ ε > (0 : ℝ), ∃ C, ∀ 𝔫 ≠ ⊥, ‖b 𝔫
 theorem moment_euler (one : ∀ v, c v 0 = 1) (le : ∀ v (k : ℕ), ‖c v k‖ ≤ k + 1) (j) : Moment (euler c) j :=
   moment_of_le (fun _ h => (norm_euler_le F h).imp fun _ k => k.2 c one le) j
 
-theorem Tempered.moment (A : Tempered F) (j) : Moment (euler A.c) j := moment_euler A.one A.le j
-
 theorem Moment.exists_pos (m : Moment b j) (h : 0 < ε) : ∃ C > 0, ∀ X ≥ 1, ∑ 𝔫 ∈ ideals F X, ‖b 𝔫‖ ^ j / 𝔫.absNorm ≤ C * X ^ ε :=
   sum_le_of_summable (fun _ => by positivity) h (moment_iff.1 m _ (by simpa))
 
@@ -151,9 +136,6 @@ theorem Moment.mul (m : Moment a (2 * j)) (n : Moment b (2 * j)) : Moment (fun �
 
 theorem Moment.twist (m : Moment b j) (ψ : Hecke F) : Moment (fun 𝔫 => b 𝔫 * ψ.χ 𝔫) j :=
   m.mono fun 𝔫 _ => by grw [norm_mul, ψ.norm_le, mul_one]
-
-theorem Moment.without (m : Moment (euler c) j) (one : ∀ v, c v 0 = 1) (S) : Moment (euler (without S c)) j :=
-  m.mono fun _ => norm_euler_without one
 
 theorem Moment.summable (m : Moment b j) (h : 1 ≤ j) {s : ℂ} (l : 1 < s.re) : Summable fun 𝔫 => b 𝔫 / (𝔫.absNorm : ℂ) ^ s :=
   .of_norm ((moment_iff.1 (m.of_le h) _ l).congr fun 𝔫 => by simp [Complex.norm_natCast_cpow_of_re_ne_zero _ (one_pos.trans l).ne'])

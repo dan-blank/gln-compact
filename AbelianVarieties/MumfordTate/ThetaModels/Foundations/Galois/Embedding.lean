@@ -15,19 +15,6 @@ variable {p : Fin 6 → ℂ × ℂ} {M : AlgNumberField} {e : AlgNumbers →+* �
     {σ τ : RingAut ℂ}
 variable {w : B.X ⟶ B.X}
 
-theorem exists_absGalois_restrict (e : AlgNumbers →+* ℂ) {K : AlgNumberField} {σ : RingAut ℂ}
-    (hσ : ∀ x ∈ K, σ (e x) = e x) :
-    ∃ g : AbsGalois K, ∀ x, σ (e x) = e (g.1 x) := by
-  have : IsAlgClosure ℚ AlgNumbers := ⟨inferInstance, AlgebraicClosure.isAlgebraic ℚ⟩
-  have : IsGalois ℚ AlgNumbers := IsAlgClosure.isGalois ℚ AlgNumbers
-  let _ : Algebra AlgNumbers ℂ := e.toAlgebra
-  have : IsScalarTower ℚ AlgNumbers ℂ := IsScalarTower.of_algebraMap_eq' (Subsingleton.elim _ _)
-  let ψ : AlgNumbers →ₐ[ℚ] ℂ := (σ.toRingHom.comp e).toRatAlgHom
-  have k : ∀ x, σ (e x) = e (ψ.restrictNormal' AlgNumbers x) := fun x =>
-    (ψ.restrictNormal_commutes AlgNumbers x).symm
-  exact ⟨⟨(ψ.restrictNormal' AlgNumbers).toRingEquiv, fun x hx =>
-    e.injective ((k x).symm.trans (hσ x hx))⟩, k⟩
-
 theorem ringAut_comp_embedding_eq (hσ : ∀ z ∈ M, σ (e z) = e z) :
     (σ : ℂ →+* ℂ).comp (e.comp (algebraMap M AlgNumbers)) = e.comp (algebraMap M AlgNumbers) :=
   RingHom.ext fun z => hσ z z.2
@@ -125,4 +112,3 @@ theorem exists_open_subset_of_countable_cover {ι : Type} [Countable ι] (S₀ :
 end Abc.Galois
 
 end
-

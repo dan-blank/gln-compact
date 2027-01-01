@@ -58,8 +58,6 @@ variable (t) in
 def map (f : (V → R) →ₗ[R] W → R) : (V × Mono d t → R) →ₗ[R] W × Mono d t → R :=
   ⟨⟨fun w => T.untwist (f <| T.twist w ·), fun _ _ => T.twist_ext (by simp)⟩, fun _ _ => T.twist_ext (by simp [twist_smul])⟩
 
-theorem mem_jets {K : Submodule R (V → R)} {w} : w ∈ T.jets t K ↔ ∀ γ, T.twist w γ ∈ K := .rfl
-
 @[simp] theorem twist_map (f : (V → R) →ₗ[R] W → R) (w γ) : T.twist (T.map t f w) γ = f (T.twist w γ) := congrFun (T.twist_untwist (f <| T.twist w ·)) γ
 
 @[simp] theorem jets_bot : T.jets t (⊥ : Submodule R (V → R)) = ⊥ := eq_bot_iff.2 fun _ h => T.twist_ext fun γ => by simpa using h γ
@@ -69,32 +67,6 @@ end
 
 variable {t : I → ℕ} {U V W : I → Type}
 
-theorem Admits.cut {f : I → Series d R} (h : Admits u f) (s : Short u t) (γ : ∀ i, Mono d (t i)) : Digits u fun i => cut (t i) (f i) (γ i) := h id _ (s.mono (γ · |>.2.le))
-
-theorem admits_poly {y : ∀ i, Mono d (t i) → R} (h : Digits₁ u y) (s : Short u t) : Admits u (poly <| y ·) :=
-  have := cardHasFewDigits_monomials_of_short (d := d) s
-  (Admits.sum (f := fun i (γ : Mono d (t i)) => monomial γ.1 (y i γ)) (.monomial (digits₁_iff.1 h) _)).congr fun _ => (poly_apply _).symm
-
-namespace Shift
-variable (T : Shift R d) (s : Short u t)
-include s
-
-theorem digits_twist {w : ∀ i, V i × Mono d (t i) → R} (h : Digits₁ u w) : Digits₁ (I := Σ i, Mono d (t i)) (u ·.1) fun p => T.twist (w p.1) p.2 :=
-  .of fun _ _ => (T.σ_digits (admits_poly (.of fun _ _ => h.seq ..) (s.comp _))).cut (s.comp _) _
-
-theorem digits_untwist {y : ∀ p : Σ i, Mono d (t i), V p.1 → R} (h : Digits₁ (u ·.1) y) : Digits₁ u fun i => T.untwist (y ⟨i, ·⟩) :=
-  .of fun e p => (T.digits_twist s (w := fun i q => y ⟨i, q.2⟩ q.1) (.of fun e q => h.seq (fun j => ⟨e j, (q j).2⟩) _)).seq (fun j => ⟨e j, (p j).2⟩) _
-
-theorem tidy_map {f : ∀ i, (V i → R) →ₗ[R] W i → R} (h : Tidy u (f ·)) : Tidy u fun i => T.map (t i) (f i) :=
-  fun _ e _ k => (T.digits_untwist (V := (W <| e ·)) (s.comp e) (h _ (T.digits_twist (s.comp e) k)) :)
-
-end Shift
-
 variable [∀ i, Fintype (U i)] [CardHasFewDigits u U] [∀ i, Fintype (V i)] [CardHasFewDigits u V] {K : ∀ i, Submodule R (V i → R)} {L : ∀ i, Submodule R (W i → R)} {n : ℕ}
-
-omit [∀ i, Fintype (U i)] [CardHasFewDigits u U] in
-theorem Covers.lift {f : ∀ i, (U i → R) →ₗ[R] W i → R} (c : Covers u (f ·) (fun _ => .univ) (L ·)) (g : ∀ i, (V i → R) →ₗ[R] W i → R) (t : Tidy u (g ·))
-    (m : ∀ i x, g i x ∈ L i) : ∃ s : ∀ i, (V i → R) →ₗ[R] U i → R, Tidy u (s ·) ∧ ∀ i x, f i (s i x) = g i x := by
-  simpa using Framed.top.lift (L := fun _ => ⊤) c t fun i x _ => m i x
 
 end Arakelov.Digit

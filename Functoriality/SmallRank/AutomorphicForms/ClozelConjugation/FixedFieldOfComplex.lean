@@ -128,9 +128,6 @@ namespace UnitaryBaseChange.ClozelConjugateForm
 def DefiniteFrameExists : Prop := ∀ (E : CharactersWithLocalConditions.Fld) [NumberField E] [IsCMField E] (n : ℕ), UnitaryLift.Unr E → 1 ≤ n →
   ∃ (𝔅 : Type) (_ : Ring 𝔅) (_ : Algebra E 𝔅) (_ : StarRing 𝔅) (_ : StarModule E 𝔅) (_ : FiniteDimensional E 𝔅)
     (A : Arc (E := E) 𝔅 (2 * n + 1)) (Z : Fr E n 𝔅) (_ : MatFr A Z), ∀ i p, A.sg i p = 1
-def HighestWeightUnique : Prop := ∀ (n d d' : ℕ) (a : Fin n → ℤ) (ξ : GL (Fin n) ℂ →* Mat d ℂ) (ξ' : GL (Fin n) ℂ →* Mat d' ℂ),
-  IsHighestWeightRep a ξ → IsHighestWeightRep a ξ' → ∃ (T : Matrix (Fin d') (Fin d) ℂ) (T' : Matrix (Fin d) (Fin d') ℂ),
-    T * T' = 1 ∧ T' * T = 1 ∧ ∀ g, T * ξ g = ξ' g * T
 def ConjugateAlgebraicRep : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (n : ℕ) (𝔅 : Type) [Ring 𝔅] [Algebra E 𝔅]
   [StarRing 𝔅] [StarModule E 𝔅] [FiniteDimensional E 𝔅] (A : Arc (E := E) 𝔅 (2 * n + 1)) (Z : Fr E n 𝔅) (_ : MatFr A Z)
   (l l' : AlgebraicWeight A) (s : ℂ ≃+* ℂ), (∀ i p, A.sg i p = 1) → (∀ τ, l'.a τ = l.a (s.symm.toRingHom.comp τ)) →
@@ -871,8 +868,6 @@ end rcj
 end UnitaryBaseChange.UClH
 namespace UnitaryBaseChange.ClozelConjugateForm
 open UClH
-theorem hwu : HighestWeightUnique := fun _ _ _ _ _ _ h h' => UClH.iso_of_same_highestWeight h h'
-
 theorem rcj : ConjugateAlgebraicRep := by
   intro E _ _ _ n 𝔅 _ _ _ _ _ A Z q l l' s hsg hw
   have hsurj : ∀ i, ∃ j, InfinitePlace.mk (A.φ j) = InfinitePlace.mk (s.toRingHom.comp (A.φ i)) := fun i => A.bij.2 _

@@ -29,8 +29,6 @@ variable (O : Operates deg P M) {a b c c' : ℝ} {x y : B}
 def atRow (c a b : ℝ) (x : B) : (P.T a).obj ((P.T c).obj M) ⟶ (P.T b).obj ((P.T c).obj M) :=
   (P.add M rfl).hom ≫ O.act _ _ x ≫ (P.add M rfl).inv
 
-theorem atRow_eq {a' b'} (h : c + a = a') (k : c + b = b') : O.atRow c a b x = (P.add M h).hom ≫ O.act _ _ x ≫ (P.add M k).inv := by subst h k; rfl
-
 variable {J : Type} [Fintype J] {β : ℝ} {steps : ℝ → ℕ} (fit : P.Fits σ β steps) (d : J → ℝ) (mem : ∀ a, d a ∈ Set.Icc 0 1) {first last : J}
   (zero : d first = 0) (one : d last = 1)
 
@@ -45,24 +43,6 @@ def spread (a b : ℝ) (x : B) : (P.T a).obj (⨁ fun j => (P.T (d j)).obj M) �
   rw [spread, Preadditive.comp_sum, Fintype.sum_eq_single j fun _ n => by simp [← Functor.map_comp_assoc, n.symm]]; simp [← Functor.map_comp_assoc]
 
 variable (sub : ∀ a, fresh a ⊆ deg a) (narrow : IsNarrow fresh scal) (nat : ∀ a b, ∀ z ∈ scal (b - a), ∃ y : P.T a ⟶ P.T b, y.app M = O.act a b z)
-
-def acting : Acting P (fit.twists d mem zero one) M where
-  sec a b := O.act a b '' fresh (b - a)
-  narrow := by
-    rintro a b _ η ⟨x, m, rfl⟩ pos
-    rw [← AddSubgroup.mem_comap]
-    refine (AddSubgroup.closure_le _).2 ?_ (narrow pos m)
-    rintro _ ⟨c, u, v, z, s, n, f, rfl⟩
-    obtain ⟨y, e⟩ := nat (a + c) b z (by rwa [← sub_sub])
-    rw [← add_sub_cancel_left a c] at f
-    exact AddSubgroup.subset_closure ⟨a + c, by linarith, by linarith, _, ⟨n, f, rfl⟩, y, by rw [e, O.mul (sub _ f)]⟩
-  total s := O.spread d _ _ s.2.choose
-  head {a b} s := by
-    have {c} (h : c = 0) x : O.atRow c a b x ≫ (P.T b).map ((eqToIso (congrArg P.T h) ≪≫ P.unit).hom.app M) =
-        (P.T a).map ((eqToIso (congrArg P.T h) ≪≫ P.unit).hom.app M) ≫ O.act a b x := by
-      subst h; simp [O.atRow_eq (zero_add a) (zero_add b), O.unit]
-    rw [Twists.head, Functor.map_comp, Functor.map_comp, Category.assoc]
-    exact (O.spread_π_assoc ..).trans (_ ≫= (this zero _).trans (_ ≫= s.2.choose_spec.2))
 
 end Operates
 end FormsAsCovers.Labels.Koszul

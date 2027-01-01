@@ -31,31 +31,7 @@ theorem relIndex_mul_le_card_of_disjoint_cosets {G α : Type} [Group G] [Fintype
     _ = (Finset.univ.biUnion f).card := (Finset.card_biUnion hdisj).symm
     _ ≤ T.card := Finset.card_le_card (Finset.biUnion_subset.mpr fun c _ => hT _ (Quotient.out c).2)
 
-variable {X : Ctx p} {A : Arith X} (Φ : Fam A)
-
-def ancestorAtLevel₅ {m : ℕ} (x : Φ.I m) (j : ℕ) (hj : j ≤ m) : Φ.I j :=
-  if h : j = m then Fin.cast (by rw [h]) x else Φ.par j (ancestorAtLevel₅ x (j + 1) (by omega))
-termination_by m - j
-
-theorem ancestorAtLevel_self₄ {m : ℕ} (x : Φ.I m) (h : m ≤ m) : ancestorAtLevel₅ Φ x m h = x := by
-  rw [ancestorAtLevel₅]; simp
-
-theorem ancestorAtLevel_of_lt₃ {m : ℕ} (x : Φ.I m) (j : ℕ) (hj : j < m) :
-    ancestorAtLevel₅ Φ x j hj.le = Φ.par j (ancestorAtLevel₅ Φ x (j + 1) hj) := by
-  rw [ancestorAtLevel₅]; simp [hj.ne]
-
-theorem ancestorAtLevel_map_comm {i m : ℕ} (T : ∀ l, Φ.I l → Φ.I l) (hT : ∀ l, i ≤ l → ∀ x', Φ.par l (T (l + 1) x') = T l (Φ.par l x'))
-    (x : Φ.I m) : ∀ e j, j + e = m → i ≤ j → ∀ hj : j ≤ m, ancestorAtLevel₅ Φ (T m x) j hj = T j (ancestorAtLevel₅ Φ x j hj) := by
-  intro e
-  induction e with
-  | zero =>
-    intro j hj _ h
-    obtain rfl : j = m := by simpa using hj
-    rw [ancestorAtLevel_self₄, ancestorAtLevel_self₄]
-  | succ e ih =>
-    intro j hj hi h
-    have hlt : j < m := by omega
-    rw [ancestorAtLevel_of_lt₃ Φ _ j hlt, ancestorAtLevel_of_lt₃ Φ _ j hlt, ih (j + 1) (by omega) (by omega) hlt, hT j hi]
+variable {X : Ctx p} {A : Arith X} 
 
 end
 end AbsoluteGrothendieck.LevelTower.Cn

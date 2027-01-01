@@ -37,24 +37,13 @@ def adeles : GaussianFoundations.Ideles.Adele k ≃+* Adele k := RingEquiv.prodC
 
 theorem continuous_adeles : Continuous (adeles k) := (exists_complex k).choose_spec.1.prodMap continuous_id
 theorem continuous_adeles_symm : Continuous (adeles k).symm := (exists_complex k).choose_spec.2.1.prodMap continuous_id
-theorem adeles_fst {x} : (adeles k x).1 = 0 ↔ GaussianFoundations.Ideles.arch x = 0 :=
-  (exists_complex k).choose.map_eq_zero_iff.trans (InfiniteAdeleRing.ringEquiv_mixedSpace k).map_eq_zero_iff.symm
-
 def toG : GA n k →* G k n := Matrix.GeneralLinearGroup.map (adeles k).toRingHom
 def ofG : G k n →* GA n k := Matrix.GeneralLinearGroup.map (adeles k).symm.toRingHom
 
-theorem toG_apply (g : GA n k) (i j) : toG g i j = adeles k (g i j) := rfl
 @[simp] theorem toG_ofG (g : G k n) : toG (ofG g) = g := Units.ext (Matrix.ext fun _ _ => (adeles k).apply_symm_apply _)
 @[simp] theorem ofG_toG (g : GA n k) : ofG (toG g) = g := Units.ext (Matrix.ext fun _ _ => (adeles k).symm_apply_apply _)
 @[fun_prop] theorem continuous_toG : Continuous (toG : GA n k → _) := .units_map _ (continuous_id.matrix_map continuous_adeles)
 @[fun_prop] theorem continuous_ofG : Continuous (ofG : G k n → _) := .units_map _ (continuous_id.matrix_map continuous_adeles_symm)
 @[simp] theorem locPart_toG (v) (g : GA n k) : locPart v (toG g) = RamanujanBound.Cusp.comp v g := Units.ext rfl
-
-theorem toG_sub_one (g : GA n k) (i j) : ((toG g).1 - 1) i j = adeles k ((g.1 - 1) i j) := by
-  simp [toG_apply, Matrix.one_apply]
-
-theorem infPart_toG {g : GA n k} : infPart (toG g) = 1 ↔ RamanujanBound.Cusp.compArch g = 1 := by
-  rw [RamanujanBound.Cusp.Spectrum.compArch_eq_one, ← infPart.map_one (M := G k n), ← agree_none_iff]
-  exact forall₂_congr fun i j => by rw [← adeles_fst, ← toG_sub_one]; exact sub_eq_zero.symm
 
 end FormsAsCovers.Close.Spectrum

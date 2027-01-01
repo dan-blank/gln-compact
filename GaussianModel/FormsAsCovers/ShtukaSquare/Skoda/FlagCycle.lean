@@ -20,11 +20,6 @@ structure Cycle where
   secs {c a} : 𝓒.Sub (single c) (𝓦.W a) → ∀ m s, Takes 𝓒 c (G m s) (G m (s + a))
   gens (j a : ℕ) : ∀ c ∈ A j a, ∀ m s, Takes 𝓒 c (G m s) (G (m + j) (s + (j + a)))
 
-variable (𝓦 A) in
-def Follows (b : I → F) : Prop := ∀ δ > 0, ∃ T, ∀ t ≥ T, ∀ (N o : ℕ) (Λ : ℝ) (C : Cycle 𝓦 A t N o), 𝓦.vol * (t + o : ℕ) ^ d < Λ → ∃ l ≤ T, ∃ e : _ → ℕ → ℝ,
-  (∀ m s, 0 ≤ e m s) ∧ (∀ m s, s + l ≤ t → Loses 𝓒 Λ b l (C.G m s) (C.G (m + l) (s + l)) (e m s)) ∧
-    ∑ s ∈ range (t - l), ∑ m, e m s < l * δ * (𝓦.vol * (t + o : ℕ) ^ d * (N + 1))
-
 variable [Countable I] (j : InPower K F L 𝒰)
 
 def Polar.Sec (𝓦 : Polar 𝓒 d) (q : ℝ) (s : L) : Prop := ∃ (c : I → F) (k a a' : ℕ), UltraPower.mk 𝒰 c = j.hom s ∧ 𝓒.Sub (single c) (𝓦.W a') ∧ 0 < k ∧ a ≤ k * q ∧

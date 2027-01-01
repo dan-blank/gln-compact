@@ -106,11 +106,6 @@ structure IsCompactInduction (E : Representation ℂ P Y) (ρ : Representation �
   cs : ∀ f, ∃ C, IsCompact C ∧ ∀ g, ι f g ≠ 0 → ∃ p : P, (p : G)⁻¹ * g ∈ C
   ex : ∀ J y, IsCompactOpenSubgroup₂ J → IsFixedByInter E J y → ∃ f, IsStandardSection E J y (ι f)
 variable {E : Representation ℂ P Y} {ρ : Representation ℂ G I} {ι : I →ₗ[ℂ] G → Y}
-theorem IsStandardSection.uniq {J y} {f f' : G → Y} (a : IsStandardSection E J y f) (b : IsStandardSection E J y f') : f = f' := funext fun g => by
-  by_cases h : ∃ p : P, (p : G)⁻¹ * g ∈ J
-  · obtain ⟨p, h⟩ := h
-    simpa using (a.1 p _ h).trans (b.1 p _ h).symm
-  · rw [a.2 g h, b.2 g h]
 theorem IsStandardSection.cj {J y} {f : G → Y} (a : IsStandardSection E J y f) (q : P) : IsStandardSection E (cj q J) (E q y) fun x => f (x * q) :=
   ⟨fun p j h => by simpa [mul_assoc] using a.1 (p * q) _ (mem_cj_iff₂.1 h),
     fun g h => a.2 _ fun ⟨p, e⟩ => h ⟨p * q⁻¹, mem_cj_iff₂.2 (by simpa [mul_assoc] using e)⟩⟩

@@ -13,13 +13,6 @@ open GaussianFoundations (Lin World)
 
 local notation "I" => ℕ × ℕ × ℕ
 
-section
-variable {P : Type} {d e : ℕ} [Meets e P] {W : Counted P} {W' : Source d} (f : W.Hom W')
-
-abbrev inside (A : W.Atlas) : A.model.Over := ⟨W'.K, W'.F, f.change⟩
-
-end
-
 variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n] {𝓖 : Grand.Setting L n} {𝓗 : Grand.Setting L (Graph.base n)} {S : Total.Surface L n}
   [IsPrincipalIdealRing (𝓞 (Fld n))] [IsGauss (Fld n)] (T : Total 𝓖 𝓗 S) (full : T.IsFull)
 

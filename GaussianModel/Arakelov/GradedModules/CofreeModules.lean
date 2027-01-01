@@ -29,10 +29,6 @@ def toCofree : T.Hom (T.cofree H) :=
 
 variable {T}
 
-def Hom.cofree (φ : S.Hom T) : (S.cofree H).Hom (T.cofree H) :=
-  .of (fun a => ⟨⟨fun z e => (φ e).toAddMonoidHom.comp (z e), fun _ _ => funext fun _ => AddMonoidHom.ext fun _ => (φ _).map_add ..⟩,
-    fun _ _ => funext fun _ => AddMonoidHom.ext fun _ => (φ _).map_smul ..⟩) fun _ _ _ h z => by rw [cofree_act _ _ h, cofree_act _ _ h]; rfl
-
 end
 
 variable {H : Set G}

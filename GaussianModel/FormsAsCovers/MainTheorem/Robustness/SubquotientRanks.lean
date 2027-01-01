@@ -65,8 +65,6 @@ abbrev sp (A C : Subs φ) (i : ι) : (L i).Mod := (A i).sp (C i)
 def IsSteady (A : Subs φ) : Prop := ∀ i, ∀ y ∈ (L i).κ.unit, φ i y.x = 1 ∧ ∀ D, (A i).row (D - y.g) = (A i).row D
 
 theorem IsSteady.sup (a : IsSteady A) (c : IsSteady C) : IsSteady (A ⊔ C) := fun i y m => ⟨(a i y m).1, fun D => congrArg₂ (· ⊔ ·) ((a i y m).2 D) ((c i y m).2 D)⟩
-theorem IsSteady.inf (a : IsSteady A) (c : IsSteady C) : IsSteady (A ⊓ C) := fun i y m => ⟨(a i y m).1, fun D => congrArg₂ (· ⊓ ·) ((a i y m).2 D) ((c i y m).2 D)⟩
-
 theorem IsSteady.map (a : IsSteady A) (a' : IsSteady A') (m : ∀ i, IsMap (φ i) (φ' i) (u i)) : IsSteady fun i => (A i).map (m i) :=
   fun i y k => ⟨(a' i y k).1, fun D => congrArg (Submodule.map _) ((a i y k).2 D)⟩
 

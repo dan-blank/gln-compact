@@ -28,17 +28,12 @@ def SummableTame (u : J → P → 𝕜) : Prop := ∀ (l : 𝕜 →ₗ[ℝ] ℝ)
 
 variable {u : J → P → 𝕜}
 
-theorem SummableTame.each (h : SummableTame u) (j : J) : Tame (u j) := fun l k => let ⟨_, _, b⟩ := h l k; ⟨_, b j⟩
-
 theorem SummableTame.summable (h : SummableTame u) (p : P) : Summable fun j => u j p := by
   have key (l : 𝕜 →ₗ[ℝ] ℝ) : Summable fun j => l (u j p) := let ⟨_, a, b⟩ := h l 0; SizeLE.summable (fun j => (b j).sizeLE) (a.mul_left 2) p
   exact (((summable_ofReal 𝕜).2 (key reLm)).add (((summable_ofReal 𝕜).2 (key imLm)).mul_right I)).congr fun _ => re_add_im _
 
 theorem SummableTame.map_tsum (h : SummableTame u) (l : 𝕜 →ₗ[ℝ] ℝ) (p : P) : ∑' j, l (u j p) = l (∑' j, u j p) :=
   (l.toContinuousLinearMap.map_tsum (h.summable p)).symm
-
-theorem SummableTame.tame (h : SummableTame u) : Tame fun p => ∑' j, u j p := fun l k =>
-  let ⟨_, a, b⟩ := h l k; ⟨_, (TameLE.tsum b a).congr (h.map_tsum l)⟩
 
 theorem BoundedTame.tsum {u : ι → J → P → 𝕜} (hS : Counted S) (h : BoundedTame (fun x : ι × J => big (R x.1) * big (S x.2)) fun x => u x.1 x.2)
     (hs : ∀ K : ℕ, ∃ M : ι → ℝ, Bounded R M ∧ ∀ i j, SizeLE (u i j) (M i / big (S j) ^ K)) :

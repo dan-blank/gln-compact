@@ -113,20 +113,6 @@ open scoped NumberField Classical Matrix
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDedekindDomain Finset Filter Topology WeilDeligneTheory.F WithZero
 noncomputable section
 namespace WeilDeligneTheory.R
-lemma dense_frob (hc : Chebotarev) {k : Fld} [fd : FiniteDimensional ℚ k] {l : ℕ} (hl : l.Prime) {Z : Set (Gal k)}
-    (hZ : IsClosed Z) (e : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∉ P → ∀ φ : Gal k, IsFrob k P φ → φ⁻¹ ∈ Z) (g) :
-    g ∈ Z := by
-  by_contra ne
-  have o : Subtype.val '' Zᶜ ∈ 𝓝 (g : G) :=
-    ((isOpen_Gal k).isOpenMap_subtype_val _ hZ.isOpen_compl).mem_nhds ⟨g, ne, rfl⟩
-  have c : ContinuousAt (fun x : G => x * g) 1 := by fun_prop
-  obtain ⟨N, hN, hs⟩ := (krullTopology_mem_nhds_one_iff ℚ Qb _).1 (c.tendsto (by rwa [one_mul]))
-  obtain ⟨M, c1, c2, c3, -⟩ := exists_normal' (fd_sup fd hN)
-  obtain ⟨P, p1, p2, -, φ, p3, p4⟩ := hc k M c1 (c3.over (le_sup_left.trans c2)) g⁻¹ (inv_mem g.2)
-    {l} (by simpa)
-  obtain ⟨x, hx, ex⟩ := hs (Gal_anti (le_sup_right.trans c2) p4)
-  simp only [inv_mul_cancel_right] at ex
-  exact hx (by convert e P p1 (p2 l (by simp)) ⟨φ, p3.1⟩ p3; exact Subtype.ext ex)
 section
 variable {k : Type} [Field k] [NumberField k]
 lemma exists_gen : ∃ h : ℕ, 0 < h ∧ ∀ v : HeightOneSpectrum (𝓞 k), ∃ π : kˣ,

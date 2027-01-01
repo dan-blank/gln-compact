@@ -75,9 +75,6 @@ theorem exists_plain_point [NeZero n] : ∃ (C : Base) (_ : C.Hom B) (x : C.Poin
     ((B.tendsto.comp t).eventually_ge_atTop 0).mono fun m z =>
       ⟨⟨_, Growth.shaped_shrink (one_le_exp (div_nonneg z pos.le)) (exp_pos _) le_rfl (le_mul_of_one_le_left (by positivity) one_le_two)⟩, _, (f m).2.2, rfl⟩⟩
 
-variable (L n B) in
-theorem exists_point [NeZero n] : ∃ (C : Base) (_ : C.Hom B), Nonempty (C.Point L n) := let ⟨C, h, x, _⟩ := exists_plain_point L n B; ⟨C, h, ⟨x⟩⟩
-
 theorem Point.const (x : B.Point L n) {X : Lin.Sub _ ι} : Sht.consts _ n X → B.consts L (x.emb X) := by rintro ⟨C, -, rfl⟩; exact ⟨C, trivial, (x.emb_const C).symm⟩
 
 theorem Point.consts (x : B.Point L n) (C : Lin.Sub _ ι) : B.consts L C → ∃ C₀, Sht.consts _ n C₀ ∧ x.emb C₀ = C := by

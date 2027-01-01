@@ -27,57 +27,15 @@ theorem exists_linearMap_comp_constantExtensionPoint (h : F ∈ constantExtensio
   obtain ⟨n, c, f, rfl⟩ := exists_sum_of_mem_constantExtensionSpan h
   have e : ∀ c y, τ (c * algebraMap k C y) = τ c * y := fun c y => by rw [mul_comm, ← Algebra.smul_def, map_smul, smul_eq_mul, mul_comm]
   exact ⟨∑ i, τ (c i) • f i, funext fun x => by simp [e], fun a => by simp [constantExtensionPoint_algebraMap_comp, e]⟩
-theorem constantExtensionPoint_mul (h : F ∈ constantExtensionSpan₂ C S) (h' : G ∈ constantExtensionSpan₂ C S) : F * G ∈ constantExtensionSpan₂ C S ∧ ∀ a : S →ₐ[k] k, constantExtensionPoint C a (F * G) = constantExtensionPoint C a F * constantExtensionPoint C a G := by
-  obtain ⟨n, c, f, rfl⟩ := exists_sum_of_mem_constantExtensionSpan h
-  obtain ⟨n', c', f', rfl⟩ := exists_sum_of_mem_constantExtensionSpan h'
-  have e : ∀ i j, (c i • algebraMap k C ∘ (f i).1) * (c' j • algebraMap k C ∘ (f' j).1) = (c i * c' j) • algebraMap k C ∘ (f i * f' j).1 := fun i j => funext fun x => by simp; ring
-  simp only [Finset.sum_mul_sum, e, map_sum, map_smul, constantExtensionPoint_algebraMap_comp, map_mul, smul_eq_mul, mul_mul_mul_comm, implies_true, and_true]
-  exact sum_mem fun i _ => sum_mem fun j _ => Submodule.smul_mem _ _ (algebraMap_comp_mem_constantExtensionSpan C _)
-theorem constantExtensionPoint_pow (h : F ∈ constantExtensionSpan₂ C S) (n : ℕ) : F ^ n ∈ constantExtensionSpan₂ C S ∧ ∀ a : S →ₐ[k] k, constantExtensionPoint C a (F ^ n) = constantExtensionPoint C a F ^ n := by
-  induction n with
-  | zero =>
-    have : algebraMap k C ∘ (1 : S).1 = 1 := funext fun _ => map_one _
-    exact ⟨by rw [pow_zero, ← this]; exact algebraMap_comp_mem_constantExtensionSpan C _, fun a => by rw [pow_zero, ← this, constantExtensionPoint_algebraMap_comp, map_one, map_one, pow_zero]⟩
-  | succ n i => exact ⟨pow_succ F n ▸ (constantExtensionPoint_mul i.1 h).1, fun a => by rw [pow_succ, (constantExtensionPoint_mul i.1 h).2, i.2, pow_succ]⟩
-theorem continuous_constantExtensionPoint {P : Type} [TopologicalSpace P] [TopologicalSpace k] [TopologicalSpace C] [IsTopologicalRing C] (c : Continuous (algebraMap k C)) {φ : P → S →ₐ[k] k} (hφ : ∀ f, Continuous (φ · f))
-    (h : F ∈ constantExtensionSpan₂ C S) : Continuous fun x => constantExtensionPoint C (φ x) F := by
-  obtain ⟨n, c', f, rfl⟩ := exists_sum_of_mem_constantExtensionSpan h
-  simp only [map_sum, map_smul, constantExtensionPoint_algebraMap_comp, smul_eq_mul]
-  exact continuous_finsetSum _ fun i _ => continuous_const.mul (c.comp (hφ _))
 end
 section
 variable {k C Q : Type} [Field k] [TopologicalSpace k] [Field C] [Algebra k C] [Group Q] [TopologicalSpace Q] {a b d : MetabelianPolynomialFunctions k Q →ₐ[k] k} {F : Q → C}
-theorem constantExtensionPoint_product_eq_sum (m : IsUnipotentPointProduct a b d) (h : F ∈ constantExtensionSpan₂ C (MetabelianPolynomialFunctions k Q)) {I : Type} [Fintype I] {U V : I → Q → C} (hU : ∀ i, U i ∈ constantExtensionSpan₂ C (MetabelianPolynomialFunctions k Q)) (hV : ∀ i, V i ∈ constantExtensionSpan₂ C (MetabelianPolynomialFunctions k Q))
-    (e : ∀ x y, F (x * y) = ∑ i, U i x * V i y) : constantExtensionPoint C d F = ∑ i, constantExtensionPoint C a (U i) * constantExtensionPoint C b (V i) := by
-  refine sub_eq_zero.1 ((Module.forall_dual_apply_eq_zero_iff k _).1 fun τ => ?_)
-  obtain ⟨f, e1, e2⟩ := exists_linearMap_comp_constantExtensionPoint h τ
-  choose n c u hu using fun i => exists_sum_of_mem_constantExtensionSpan (hU i)
-  choose v v1 v2 using fun (j : Σ i, Fin (n i)) => exists_linearMap_comp_constantExtensionPoint (hV j.1) (τ ∘ₗ LinearMap.mulLeft k (c j.1 j.2))
-  let σ := (Fintype.equivFin (Σ i, Fin (n i))).symm
-  rw [map_sub, e2, m f _ (fun j => u (σ j).1 (σ j).2) (v ∘ σ) fun x y => ?_, sub_eq_zero]
-  · refine (σ.sum_comp fun j => a (u j.1 j.2) * b (v j)).trans ?_
-    simp [Fintype.sum_sigma, hu, ← v2, constantExtensionPoint_algebraMap_comp, Finset.sum_mul, mul_comm (c _ _), ← Algebra.smul_def]
-  · refine .trans ?_ (σ.sum_comp fun j => (u j.1 j.2).1 x * (v j).1 y).symm
-    simp [Fintype.sum_sigma, e1, e, hu, v1, Finset.sum_mul, mul_comm (c _ _), ← Algebra.smul_def]
 omit [TopologicalSpace Q] in
 theorem foldr_difference_comp {A B R : Type} [AddCommGroup A] [AddCommGroup B] [Group R] (τ : A →+ B) (κ : R →* Q) (f : Q → A) (l : List R) :
     l.foldr (fun x g y => g (x * y) - g y) (τ ∘ f ∘ κ) = τ ∘ (l.map κ).foldr (fun x g y => g (x * y) - g y) f ∘ κ := by
   induction l with
   | nil => rfl
   | cons x l i => exact funext fun y => by simp [i]
-theorem comp_hom_mem_Po {R : Type} [Group R] [TopologicalSpace R] {κ : R →* Q} (c : Continuous κ) (f : MetabelianPolynomialFunctions k Q) : f.1 ∘ κ ∈ MetabelianPolynomialFunctions k R := by
-  refine Algebra.adjoin_le (S := (MetabelianPolynomialFunctions k R).comap (AlgHom.pi fun x => Pi.evalAlgHom k _ (κ x))) (fun g h => ?_) f.2
-  obtain ⟨a, ⟨n, b⟩, d⟩ := h
-  refine Algebra.subset_adjoin ⟨a.comp c, ⟨n, fun l e => ?_⟩, fun u m x => ?_⟩
-  · exact (foldr_difference_comp (.id k) κ g l).trans (by rw [b _ (by simpa using e)]; rfl)
-  · refine (congrArg g (map_mul κ x u)).trans (d _ ?_ _)
-    have : (commutator R).map κ ≤ commutator Q := (map_commutator_eq R κ).trans_le (Subgroup.commutator_mono le_top le_top)
-    exact Subgroup.commutator_mono this this (Subgroup.map_commutator _ _ κ ▸ Subgroup.mem_map_of_mem κ m)
-theorem constantExtensionPoint_comp_eq {κ : Q →* Q} (c : Continuous κ) (e : ∀ f f' : MetabelianPolynomialFunctions k Q, f'.1 = f.1 ∘ κ → a f = b f') (h : F ∈ constantExtensionSpan₂ C (MetabelianPolynomialFunctions k Q)) : constantExtensionPoint C a F = constantExtensionPoint C b (F ∘ κ) := by
-  obtain ⟨n, c', f, rfl⟩ := exists_sum_of_mem_constantExtensionSpan h
-  rw [show (∑ i, c' i • algebraMap k C ∘ (f i).1) ∘ κ = ∑ i, c' i • algebraMap k C ∘ (⟨_, comp_hom_mem_Po c (f i)⟩ : MetabelianPolynomialFunctions k Q).1 from funext fun x => by simp]
-  rw [map_sum, map_sum]
-  exact Finset.sum_congr rfl fun i _ => by rw [map_smul, map_smul, constantExtensionPoint_algebraMap_comp, constantExtensionPoint_algebraMap_comp, e _ ⟨_, comp_hom_mem_Po c _⟩ rfl]
 end
 section
 variable (p : ℕ) [Fact p.Prime]
@@ -153,32 +111,6 @@ theorem isFormalCocycle_zero_const (z : NodalCurveWithGroup.IsCharacterCocyclePa
   ⟨fun n => by simp only [coeff_C]; split_ifs; exacts [continuousOn_univ.1 z.2.1, continuous_const], fun x y => by simp [(z.2.2.2 x trivial y trivial).2, ex]⟩
 theorem hom_mem_constantExtensionSpan (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l) : l ∈ constantExtensionSpan₂ ℂ_[p] (MetabelianPolynomialFunctions (PadicAlgCl p) Q) := by
   simpa using coeff_formal_cocycle_mem_polynomial_span fX dX (d1_zero ⊤) (isFormalCocycle_zero_const z) 0
-def constantExtensionSeriesPoint (a : MetabelianPolynomialFunctions (PadicAlgCl p) Q →ₐ[PadicAlgCl p] PadicAlgCl p) : (Q → ℂ_[p]⟦X⟧) →ₗ[ℂ_[p]⟦X⟧] ℂ_[p]⟦X⟧ where
-  toFun c := .mk fun n => constantExtensionPoint ℂ_[p] a fun x => coeff n (c x)
-  map_add' c d := PowerSeries.ext fun n => by simp only [coeff_mk, map_add, Pi.add_apply]; exact map_add _ _ _
-  map_smul' g c := PowerSeries.ext fun n => by
-    simp only [coeff_mk, Pi.smul_apply, smul_eq_mul, RingHom.id_apply, coeff_mul]
-    rw [show (fun x => ∑ i ∈ Finset.HasAntidiagonal.antidiagonal n, coeff i.1 g * coeff i.2 (c x)) = ∑ i ∈ Finset.HasAntidiagonal.antidiagonal n, coeff i.1 g • fun x => coeff i.2 (c x) from funext fun x => by simp]
-    simp only [map_sum, map_smul, smul_eq_mul]
 variable {a b d : MetabelianPolynomialFunctions (PadicAlgCl p) Q →ₐ[PadicAlgCl p] PadicAlgCl p}
-omit fX dX in
-theorem coeff_constantExtensionSeriesPoint (c : Q → ℂ_[p]⟦X⟧) (n : ℕ) : coeff n (constantExtensionSeriesPoint a c) = constantExtensionPoint ℂ_[p] a fun x => coeff n (c x) := coeff_mk n fun n => constantExtensionPoint ℂ_[p] a fun x => coeff n (c x)
-theorem constantExtensionPoint_coeff_exp (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l) (n : ℕ) : (fun x => coeff n (ex (l x))) ∈ constantExtensionSpan₂ ℂ_[p] (MetabelianPolynomialFunctions (PadicAlgCl p) Q) ∧ ∀ a : MetabelianPolynomialFunctions (PadicAlgCl p) Q →ₐ[PadicAlgCl p] PadicAlgCl p,
-    (constantExtensionPoint ℂ_[p] a fun x => coeff n (ex (l x))) = coeff n (ex (constantExtensionPoint ℂ_[p] a l)) := by
-  have h := constantExtensionPoint_pow (hom_mem_constantExtensionSpan fX dX z) n
-  rw [show (fun x => coeff n (ex (l x))) = algebraMap ℚ_[p] ℂ_[p] (n.factorial : ℚ_[p])⁻¹ • l ^ n from funext fun x => by rw [coeff_exp_series, Algebra.smul_def]; rfl]
-  exact ⟨Submodule.smul_mem _ _ h.1, fun a => by rw [map_smul, h.2, coeff_exp_series, algebraMap_smul]⟩
-theorem constantExtensionSeriesPoint_exp (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l) : constantExtensionSeriesPoint a (ex ∘ l) = ex (constantExtensionPoint ℂ_[p] a l) := PowerSeries.ext fun n => (coeff_constantExtensionSeriesPoint _ n).trans ((constantExtensionPoint_coeff_exp fX dX z n).2 a)
-theorem constantExtensionSeriesPoint_cocycle (m : IsUnipotentPointProduct a b d) (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l) (h : IsFormalCocycle l c) : constantExtensionSeriesPoint d c = constantExtensionSeriesPoint a c + ex (constantExtensionPoint ℂ_[p] a l) * constantExtensionSeriesPoint b c := PowerSeries.ext fun n => by
-  have o := constantExtensionPoint_pow (hom_mem_constantExtensionSpan fX dX z) 0
-  rw [coeff_constantExtensionSeriesPoint, constantExtensionPoint_product_eq_sum m (coeff_formal_cocycle_mem_polynomial_span fX dX z h n) (U := fun i : Option (Finset.HasAntidiagonal.antidiagonal n) => i.elim (fun x => coeff n (c x)) fun i x => coeff i.1.1 (ex (l x)))
-    (V := fun i => i.elim (l ^ 0) fun i x => coeff i.1.2 (c x)) (fun i => i.rec (coeff_formal_cocycle_mem_polynomial_span fX dX z h n) fun i => (constantExtensionPoint_coeff_exp fX dX z _).1) (fun i => i.rec o.1 fun i => coeff_formal_cocycle_mem_polynomial_span fX dX z h _) fun x y => by
-      rw [h.2, map_add, coeff_mul, Fintype.sum_option, ← Finset.sum_coe_sort]; simp]
-  rw [map_add, coeff_mul, Fintype.sum_option, ← Finset.sum_coe_sort (Finset.HasAntidiagonal.antidiagonal n)]
-  simp only [Option.elim, o.2, (constantExtensionPoint_coeff_exp fX dX z _).2, coeff_constantExtensionSeriesPoint, pow_zero (constantExtensionPoint ℂ_[p] b l), mul_one]
-theorem constantExtensionPoint_hom_add (m : IsUnipotentPointProduct a b d) (z : NodalCurveWithGroup.IsCharacterCocyclePair ⊤ 1 l) : constantExtensionPoint ℂ_[p] d l = constantExtensionPoint ℂ_[p] a l + constantExtensionPoint ℂ_[p] b l := by
-  have := congrArg (coeff 0) (constantExtensionSeriesPoint_cocycle fX dX m (d1_zero ⊤) (isFormalCocycle_zero_const z))
-  rw [map_zero, show ex (0 : ℂ_[p]) = 1 by simp [ex], one_mul, map_add, coeff_constantExtensionSeriesPoint, coeff_constantExtensionSeriesPoint, coeff_constantExtensionSeriesPoint] at this
-  simpa using this
 end
 end ProPGrothendieck.HyperbolicCurves

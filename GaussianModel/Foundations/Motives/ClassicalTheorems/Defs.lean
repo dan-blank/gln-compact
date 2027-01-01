@@ -1,4 +1,6 @@
-import GaussianModel.Foundations.Motives.Defs
+import GaussianModel.Foundations.Statement.Towers
+import GaussianModel.Foundations.Motives.FlagAutomorphisms
+import GaussianModel.Foundations.LargeExtensions.Defs
 
 namespace GaussianFoundations.Motives
 open Filter Topology Set Galois Integers

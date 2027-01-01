@@ -69,7 +69,6 @@ def Fx (a : MonomialBoxLevel b V) (𝒜 : ∀ j, Set (Matrix (ι.ι j) (ι.ι j)
   ∀ (a' : MonomialBoxLevel b V) (ν : ExponentialSizeIndexSets b) (φ : LaurentMatrixFamily V k (ι.mul ν) (ι.mul ν)), Fit a a' → LaurentMatrixAdmissible a' φ →
     (∀ᶠ j in (b.U : Filter ℕ), ∀ q q', (Matrix.of fun i i' => φ j (i, q) (i', q')) ∈ Submodule.span (LL V (k j)) (𝒜 j)) →
     mv S a' φ (wid S a' ν (up S a a' x)) = wid S a' ν (up S a a' x)
-def IsModularAtLevel (a : MonomialBoxLevel b V) : S.X (amb ι a) → Prop := Fx S a fun _ => {1}
 end
 
 def Slow {F : PeriodBoundJetGap.Fld} (σ : ∀ j, F.L j →+* ℂ) (n : ℕ → ℝ) (p : Sight b F → Prop) : Prop := ∃ ρ : ℕ → ℝ, Tendsto ρ b.U atTop ∧

@@ -2,13 +2,11 @@ import GaussianModel.LanglandsGroup.Models.Transfer
 import GaussianModel.LanglandsGroup.Models.MatrixModel
 import GaussianModel.RankTwo.Automorphic.LevelOneMaassForms.HeckeOperator
 import GaussianModel.RankTwo.Automorphic.LevelOneMaassForms.PlaneLattices.OddEigenform
-import GaussianModel.MaassForms.Automorphic.LSeries.RankinSelberg
-import GaussianModel.MaassForms.Automorphic.LSeries.AnalyticContinuation
-import GaussianModel.MaassForms.Automorphic.LSeries.EulerProduct
+import GaussianModel.MaassForms.Automorphic.LSeries.Horocycle
+import GaussianModel.MaassForms.Automorphic.LSeries.Mellin
 import GaussianModel.RankTwo.Automorphic.EigenformExistence.CompactOperator
 import GaussianModel.RankTwo.Automorphic.EigenformExistence.HeckeCosets
 import GaussianModel.RankTwo.Automorphic.EigenformExistence.Averaging
-import GaussianModel.RankTwo.Automorphic.EigenformExistence.CongruenceCharacter
 import GaussianModel.RankTwo.Automorphic.HeckeCharacters.Main
 import GaussianModel.RankTwo.Automorphic.Covers.CharacterExtension
 import GaussianModel.RankTwo.Automorphic.Ideals.DegreeOnePrimes
@@ -90,7 +88,6 @@ import Mathlib.NumberTheory.Primorial
 import GaussianModel.MaassForms.AnchoredMultipliers.Displacement.Basic
 import GaussianModel.MaassForms.Factor.Basic
 import GaussianModel.Foundations.Motives.Reductions.LocalVolume
-import GaussianModel.RankTwo.TameSystems.Norm.Main
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.LinearCombination
@@ -98,23 +95,19 @@ import Mathlib.Order.Filter.AtTopBot.Archimedean
 import Mathlib.Analysis.SumIntegralComparisons
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Field
-import GaussianModel.RankTwo.BaseChange.Values.Main
 import GaussianModel.RankTwo.TameSystems.GaussianFlags.SemistableChains
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import GaussianModel.RankTwo.FatPointMass.Volumes.HammingBinomialProportion
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import Mathlib.MeasureTheory.Function.Floor
-import GaussianModel.RankTwo.Descent.Classes.Specialisation
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Analysis.Normed.Module.WeakDual
 import GaussianModel.RankTwo.Descent.Sides.LatticePlacement
-import GaussianModel.RankTwo.BaseChange.ClassCalculus.Main
 import Mathlib.MeasureTheory.Group.IntegralConvolution
 import Mathlib.Order.Filter.Pointwise
 import Mathlib.Probability.Moments.SubGaussian
 import Mathlib.MeasureTheory.Integral.Bochner.Set
-import GaussianModel.RankTwo.MainComponent.Basic
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Algebra.Polynomial.Expand
@@ -146,7 +139,6 @@ import GaussianModel.RankTwo.SecondReduction.PascalLine.Matching.TripodCloseness
 import GaussianModel.RankTwo.SecondReduction.PascalLine.TangentLine.Main
 import Mathlib.RingTheory.AdjoinRoot
 import Mathlib.Algebra.Order.BigOperators.Expect
-import GaussianModel.RankTwo.Congruence.Rows.MarkedPoints
 import Mathlib.Analysis.LocallyConvex.Separation
 import Mathlib.Algebra.Order.Archimedean.Basic
 import GaussianModel.MaassForms.Variety.Axiomatic.Counting.MultiplicityDistribution
@@ -168,16 +160,17 @@ import GaussianModel.MaassForms.RemoteFields.Field.ConstantsAsLimits
 import GaussianModel.RankTwo.Arithmetic.Closure.MarkedStrips
 import GaussianModel.RankTwo.Arithmetic.Closure.ClosedFields
 import GaussianModel.Foundations.Nullstellensatz.Spectral.Chains
-import GaussianModel.RankTwo.Algebraicity.Gauss.Main
 import GaussianModel.Foundations.Existence.Flags.Images
 import Mathlib.Analysis.InnerProductSpace.Continuous
 import GaussianModel.RankTwo.HybridCorrelationCriterion.ProductOfSurfaces.FlatSystems.Flat
-import GaussianModel.RankTwo.HybridCorrelationCriterion.ProductOfSurfaces.Lemmas
+import GaussianModel.MaassForms.Classes.Invariance.Defs
+import GaussianModel.MaassForms.Classes.Invariance.SubsystemExcess
+import GaussianModel.MaassForms.Curve.Ideals
+import GaussianModel.MaassForms.Classes.Hull.StableHulls
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Basic.Real.Basic
 import Mathlib.Algebra.Module.BigOperators
-import GaussianModel.RankTwo.HybridCorrelationCriterion.Tower.Balls.Lemmas
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Analysis.Convex.Mul
 import Mathlib.RingTheory.PowerSeries.WellKnown
@@ -193,7 +186,6 @@ import GaussianModel.RankTwo.Automorphic.TensorProducts.Main
 import GaussianModel.MaassForms.AdicConstants.Completion.FiniteExtension
 import GaussianModel.SteinbergRankThree.Adic.Lattice.ColumnModules
 import GaussianModel.SteinbergRankThree.ArithmeticGroup.CocompactLattice
-import GaussianModel.SteinbergRankThree.ArithmeticGroup.LocalNorms
 import GaussianModel.SteinbergRankThree.ArithmeticGroup.HasseSchilling.SymbolAlgebras
 import GaussianModel.SteinbergRankThree.ArithmeticGroup.SteinbergFormLemmas
 import GaussianModel.SteinbergRankThree.Shimura.Points
@@ -201,7 +193,7 @@ import GaussianModel.SteinbergRankThree.Shimura.WeilGroup.Main
 import GaussianModel.SteinbergRankThree.Shimura.DecompositionGroups.LocalArtinMap
 import GaussianModel.SteinbergRankThree.Shimura.DecompositionGroups.InducedEulerFactors
 import GaussianModel.MaassForms.Descent.Defs
-import GaussianModel.MaassForms.Descent.Separation.AsymptoticPoints
+import GaussianModel.MaassForms.Descent.Separation.Points
 import GaussianModel.SteinbergRankThree.Line.BalancedPatterns.Defs
 import GaussianModel.SteinbergRankThree.Line.BalancedPatterns.Existence
 import GaussianModel.SteinbergRankThree.Adic.OperatorCalculus
@@ -220,7 +212,9 @@ import GaussianModel.SteinbergRankThree.ConstantExtension.SmallField.Covers.Grou
 import GaussianModel.MaassForms.AdicConstants.Completion.Embedding
 import GaussianModel.Foundations.Statement.Nullstellensatz.GaloisSymmetry
 import GaussianModel.Foundations.Nullstellensatz.Symmetry.Main
-import GaussianModel.Foundations.Nullstellensatz.Gates.FixedFields
+import GaussianModel.Foundations.Nullstellensatz.Gates.Traces
+import GaussianModel.Foundations.Existence.Constants.Field
+import GaussianModel.Foundations.Existence.RationalFamilies.Embeddings
 import GaussianModel.Foundations.Nullstellensatz.OrdinaryFields.Generation
 import GaussianModel.Foundations.Nullstellensatz.OrdinaryFields.Embeddings
 import GaussianModel.SteinbergRankThree.Descent.RuledSurface.Packings.GenericPoints.SpecialPoints
@@ -249,9 +243,10 @@ import GaussianModel.LanglandsGroup.AutomorphicForms.GL3.Trichotomy
 import GaussianModel.SteinbergRankThree.Automorphic.LargeSieve.Main
 import GaussianModel.SteinbergRankThree.Automorphic.RankinBound.Main
 import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.MeanSquareConcentration
-import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.SpectralTriples
+import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.ExtremeEigenspaces
 import GaussianModel.SteinbergRankThree.Automorphic.LargeValues.DetectingPolynomial
-import GaussianModel.SteinbergRankThree.Automorphic.Blocks.FunctionalEquation
+import GaussianModel.SteinbergRankThree.Automorphic.Blocks.BlockIntegrals
+import GaussianModel.SteinbergRankThree.Automorphic.Blocks.SlowGrowth
 import GaussianModel.SteinbergRankThree.Automorphic.PhaseRigidity.Main
 
 namespace LanglandsGroupTheory.Equipped
@@ -267,11 +262,5 @@ theorem of_origins (k : ∀ O : SteinbergRankThree.Origin, Represents O.codes.Θ
 
 theorem character (c : IsCharacter α) : Represents Θ α :=
   h.of_origins Θ fun O => represents_character (hasClassFields_ground O.codes (Classical.arbitrary _)) c
-
-theorem cuspForm : IsCuspForm α → Represents Θ α := by
-  rintro ⟨f, rfl⟩
-  refine Reaches.represents ((h.reaches_traces f).mono ?_) h.hard Θ
-  rintro _ _ _ _ ⟨_, _, _, _, rfl, t⟩
-  exact represents_cuspForm t
 
 end LanglandsGroupTheory.Equipped

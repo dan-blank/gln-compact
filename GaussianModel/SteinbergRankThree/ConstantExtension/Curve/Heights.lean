@@ -52,17 +52,5 @@ def ext : Slopes.Ext (padded c B.const_swaps_alg).const (padded c B.const_swaps_
     (fun z _ => B.act_const z) (fun z _ x => ⟨_, c.alg_tr z x, (B.act_emb z x).symm⟩)
     (fun _ x h => const_of_fixed c x fun z => (B.emb.eq_iff (c.alg_tr z x) x).1 ((B.act_emb z x).symm.trans (h z))) (c.alg_of_const n) a⟩
 
-abbrev frames : Frames B.const ⊤ := B.ext.frames (padded c B.const_swaps_alg).frames
-
-theorem dense (X : K.Sub ι) : B.frames.finiteHeightClass.closure X := by
-  let N : SubField K := ⟨B.frames.finiteHeightClass.closure, Class.closed_closure _, fun g _ h =>
-    map_mem_closure (perm g).continuous h fun X ⟨c, h⟩ => ⟨c, fun _ _ p q => ((Frames.gauge _ p q).perm g X).trans_le (h p q)⟩⟩
-  exact (B.generate.ge.trans (sup_le (c := N) (fun _ _ _ c => Class.le_closure _ ⟨0, Frames.le_const _ c⟩)
-    (B.emb.range_le.2 fun _ _ _ => Padded.mem_closure B.ext))) trivial
-
-@[reducible] def world : World K := B.frames.world fun _ _ => B.dense
-
-theorem computes : letI := B.world; B.frames.Computes := Frames.height_le_iff _
-
 end Larger
 end SteinbergRankThree.Constants

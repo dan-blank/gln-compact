@@ -62,7 +62,3 @@ theorem isDual_of_transposeInverse_twist (x : LocalCorrespondence.LF) (n : ℕ) 
   exact k2
 
 end ArtinGaloisProofs.GelfandKazhdanDual₂
-
-theorem ArtinGalois.Fam.gKDual_holds : ArtinGalois.Fam.GelfandKazhdanDuality := by
-  unfold ArtinGalois.Fam.GelfandKazhdanDuality
-  exact ArtinGaloisProofs.GelfandKazhdanDual₂.isDual_of_transposeInverse_twist

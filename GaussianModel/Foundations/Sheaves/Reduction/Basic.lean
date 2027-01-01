@@ -98,14 +98,8 @@ def redNeutral (V : L.Div) : PartialRankEmbedding (Neutral (L := L)) (Red V) :=
 
 @[simp] theorem redNeutral_apply : redNeutral V X = red V X := rfl
 
-theorem red_comap_of_le (l : Y ≤ map f ⊤) : red V (Y.comap f) = (red V Y).comap f := by
-  simpa using (Neutral.keeps Neutral.top V f).inf_comap l
-
 theorem red_map_of_le (h : Neutral N) (k : N ⊓ ker f ≤ X) (l : X ≤ N) : red V (X.map f) = (red V X).map f :=
   ((Neutral.keeps h V f).of_le k l).map_eq
-
-theorem red_relImage (h : Neutral R) (k : R.comap .inl ≤ X) (l : X ≤ R.map .fst) : red V (R.relImage X) = (red V R).relImage (red V X) :=
-  (Neutral.keeps h V _).relImage (Neutral.keeps h V _) k l
 
 theorem distAt_relImage (p : PosDiv V) (n : Neutral R) (h : X ∈ Set.Icc (R.comap .inl) (R.map .fst))
     (h' : X' ∈ Set.Icc (R.comap .inl) (R.map .fst)) : distAt V (R.relImage X) (R.relImage X') = distAt V X X' := by
@@ -131,9 +125,6 @@ theorem distAt_tens_left (p : PosDiv V) (h : Indep X Y) (h' : Indep X' Y) : dist
   have := rk_tens_red ((RedOn V S).inf (On.redOn ((On S).map (f := .fst) a)) (On.redOn ((On S).map (f := .snd) a))) b
   rw [map_fst_prod, map_snd_prod, ← inf_idem (red V Y), tens_inf, ← red_tens h, ← red_tens h', rk_inf_eq_dist, rk_inf_eq_dist] at this
   simp only [Spec.rk_eq, rk_tens h, rk_tens h', ← distAt_eq p] at this; linarith
-
-theorem distAt_tens_right (p : PosDiv V) (h : Indep X Y) (h' : Indep X Y') : distAt V (X.tens Y) (X.tens Y') = rk X * distAt V Y Y' := by
-  rw [← tens_comm Y, ← tens_comm Y', distAt_reindex p, distAt_tens_left p h.symm h'.symm, mul_comm]
 
 theorem distAt_inf_pow (p : PosDiv V) (h : Indep X Q) (h' : Indep X' Q) : distAt V (X ⊓ Q.pow ι) (X' ⊓ Q.pow ι) = distAt V X X' * rk Q := by
   rw [← tens_unit, ← tens_unit, distAt_reindex p, distAt_tens_left p h h']

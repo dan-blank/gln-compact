@@ -10,31 +10,9 @@ open LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLoc
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k]
   {G : Glob F k} (Q : QL G)
 
-theorem sig_e (b : Q.y.K) : Q.σ (Q.e.f b) = Q.e.f b := (Q.fix _).2 ⟨b, rfl⟩
-theorem sig_d : Q.σ Q.δv = -Q.δv := by rw [QL.δv, Q.ext, G.δσ, map_neg]
-theorem local_delta_ne_zero : Q.δv ≠ 0 := by
-  rw [QL.δv]; exact (map_ne_zero (algebraMap k Q.x.K)).2 G.δne
-
 theorem act_mul {n : ℕ} (s g g' : Matrix (Fin n) (Fin n) Q.x.K) :
     Q.act s (g * g') = Q.act (Q.act s g) g' := by
   simp only [QL.act, QL.entrywiseConjugate, Matrix.mul_inv_rev, Matrix.map_mul, Matrix.mul_assoc]
-
-theorem exists_norm_bound_of_embedding_le (M : ℝ) : ∃ B : ℝ, ∀ b : Q.y.K, ‖Q.e.f b‖ ≤ M → ‖b‖ ≤ B := by
-  have hc : ContinuousAt Q.e.f 0 := Q.e.cont.continuousAt
-  have hM : (0:ℝ) < 1 / (max M 1 + 1) := by positivity
-  obtain ⟨ε, hε, hball⟩ := Metric.continuousAt_iff.1 hc _ hM
-  refine ⟨ε⁻¹, fun b hb => ?_⟩
-  by_contra hlt0
-  have hlt := not_le.1 hlt0
-  have hbpos : 0 < ‖b‖ := lt_trans (inv_pos.2 hε) hlt
-  have hb0 : b ≠ 0 := norm_pos_iff.1 hbpos
-  have h1 : dist b⁻¹ 0 < ε := by
-    rw [dist_zero_right, norm_inv]; exact (inv_lt_comm₀ hε hbpos).1 hlt
-  have h2 := hball h1
-  rw [map_zero, dist_zero_right, map_inv₀, norm_inv] at h2
-  have hf0 : 0 < ‖Q.e.f b‖ := norm_pos_iff.2 ((map_ne_zero Q.e.f).2 hb0)
-  rw [one_div, inv_lt_inv₀ hf0 (by positivity)] at h2
-  linarith [le_max_left M 1]
 
 theorem loc_const {n : ℕ} {ω : Q.x.Kˣ →* ℂˣ} {Φ : Matrix (Fin n) (Fin n) Q.x.K → ℂ} (hΦ : Q.Test ω Φ)
     {E : Type} [TopologicalSpace E] (f : E → Matrix (Fin n) (Fin n) Q.x.K) (hf : Continuous f)
@@ -66,21 +44,6 @@ theorem supp_bdd {n : ℕ} {ω : Q.x.Kˣ →* ℂˣ} {Φ : Matrix (Fin n) (Fin n
     Finset.single_le_sum (f := fun a => ∑ b, ‖s a b‖) (fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _)
       (Finset.mem_univ a)
   linarith
-
-theorem box_cpt {a b : ℕ} {K : Type} [NormedField K] [ProperSpace K] (M : ℝ) :
-    IsCompact {S : Matrix (Fin a) (Fin b) K | ∀ i j, ‖S i j‖ ≤ M} := by
-  have e : {S : Matrix (Fin a) (Fin b) K | ∀ i j, ‖S i j‖ ≤ M} =
-      Set.pi Set.univ (fun _ => Set.pi Set.univ (fun _ => Metric.closedBall (0 : K) M)) := by
-    ext S
-    show (∀ i j, ‖S i j‖ ≤ M) ↔ ∀ i ∈ Set.univ, ∀ j ∈ Set.univ, S i j ∈ Metric.closedBall (0 : K) M
-    simp only [Set.mem_univ, true_implies, Metric.mem_closedBall, dist_zero_right]
-  rw [e]; exact isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_closedBall _ _
-
-theorem box_bound {a b : ℕ} {K : Type} [NormedField K] [ProperSpace K] {E : Type} [SeminormedAddCommGroup E]
-    (f : Matrix (Fin a) (Fin b) K → E) (hf : Continuous f) (M : ℝ) :
-    ∃ B : ℝ, ∀ S, (∀ i j, ‖S i j‖ ≤ M) → ‖f S‖ ≤ B := by
-  obtain ⟨B, hB⟩ := (box_cpt M).exists_bound_of_continuousOn hf.continuousOn
-  exact ⟨B, fun S hS => hB S hS⟩
 
 theorem integ_of {E : Type} [TopologicalSpace E] [MeasurableSpace E] [OpensMeasurableSpace E] [T2Space E]
     (μ : Measure E) [IsFiniteMeasureOnCompacts μ] {n : ℕ} {ω : Q.x.Kˣ →* ℂˣ}

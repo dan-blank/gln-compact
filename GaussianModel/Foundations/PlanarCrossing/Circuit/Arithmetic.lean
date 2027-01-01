@@ -131,9 +131,6 @@ lemma Easy.guard (f : Ω → ℕ → ℕ) (hq : Short q) (ha : Easy a) (hf : Eas
   (Easy.sum_range (f := fun ω j => if j = a ω then f ω j else 0) hq
     (.ite (.eq Short.idx.easy ha.up) hf (.const 0))).congr (by simp)
 
-lemma Easy.cases (f : Ω → ℕ → ℕ) (hq : Short q) (hf : Easy fun x : Ω × ℕ => f x.1 x.2) : Easy fun ω => f ω (q ω) :=
-  (Easy.guard f (hq.add (.const 1)) hq.easy hf).congr (by simp)
-
 structure Few (S : Ω → Finset ℕ) : Prop where
   mem : Test fun x : Ω × ℕ => x.2 ∈ S x.1
   bound : ∃ q, Short q ∧ ∀ ω, ∀ j ∈ S ω, j < q ω

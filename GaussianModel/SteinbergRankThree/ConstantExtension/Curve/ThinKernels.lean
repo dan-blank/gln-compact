@@ -80,8 +80,6 @@ include p
 
 theorem alg : C.Alg P.A := by obtain ⟨Q, c, -, -, e⟩ := p.A; rw [e]; member
 theorem on : On F.sites P.A := by obtain ⟨Q, -, o, -, e⟩ := p.A; rw [e]; member
-theorem mass_pos : 0 < mass α := inv_pos.1 (p.κ ▸ P.κ_pos)
-
 theorem inf : P.A ⊓ F.T x = F.K α ⊓ F.T x := by
   obtain ⟨Q, -, -, c, e⟩ := p.A
   rw [e, sup_inf_assoc_of_le _ inf_le_right, c.symm.inf_eq_bot, sup_bot_eq]

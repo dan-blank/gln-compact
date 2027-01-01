@@ -190,8 +190,6 @@ end
 
 theorem prod (p : S.Regular x W) (q : T.Regular x W) : (S.prod T).Regular x W := middle (fun _ _ _ => short_prod S T _) p q
 
-theorem quot {I : T.Sub} (p : I.mod.Regular x W) (q : T.Regular x W) : I.quot.Regular x W := right (fun _ _ _ => I.short _) p q
-
 theorem layer {I J : T.Sub} (p : I.mod.Regular x W) (q : J.mod.Regular x W) (l : J ≤ I) : (I.layer J).Regular x W :=
   right (fun _ _ _ => Sub.short_layer l _) q p
 

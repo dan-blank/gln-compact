@@ -26,8 +26,6 @@ def GoodΦ {K : Type} [Field K] [NumberField K] {n : ℕ} (w : CP K) (Φ : Adeli
 def HasProductWhittakerFunction {K : Type} [Field K] [NumberField K] {n : ℕ} (π : Cusp K (Fin n)) (φ : G K n → ℂ) : Prop :=
   φ ∈ π.1 ∧ IsSmoothBoundedCuspidal φ ∧ ∃ (w : ArchimedeanGL₃ K n → ℂ) (W : ∀ v : Pl K, AutomorphicComparison.GLv (Fin n) v → ℂ), Continuous w ∧ Adm true π W ∧
     PartialWhittakerCoefficient (χb K true) 1 φ = pW w W
-def hw {K : Type} [Field K] [NumberField K] {n : ℕ} (w : CP K) (τ : ℝ) (g : G K n) : ℝ :=
-  (‖(g.1.2 w).val.det‖ ^ 2) ^ τ * nw w (lr g) ^ (-(n : ℝ) * τ)
 def PsiConv : Prop := ∀ (K : Type) [Field K] [NumberField K] (n : ℕ) (π : Cusp K (Fin n)) (w : CP K), 0 < n → π.Unitary →
   ∃ Φ : AdelicRowVector K (Fin n) → ℂ, GoodΦ w Φ ∧ ∀ (μ : Measure (G K n)) DN, μ.IsHaarMeasure → IsRationalFundamentalDomain 0 μ DN →
     ∀ φ, HasProductWhittakerFunction π φ → ∃ ε C : ℝ, 0 < ε ∧ ∀ σ τ : ℝ, 1 < σ → σ ≤ 2 → |τ| ≤ ε →

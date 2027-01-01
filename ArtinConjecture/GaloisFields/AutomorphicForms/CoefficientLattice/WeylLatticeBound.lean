@@ -50,27 +50,6 @@ theorem integral_entries_of_integral_entries {N : ℕ} (fl : Prop) [Decidable fl
   · exact hh
 
 
-theorem mu_mem (ι : Ql p ≃+* ℂ) {N d : ℕ} {ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ} {a : Fin N → ℤ} {X : GL (Fin d) ℂ}
-    (hX : WeylLatticeCondition ι ξ a X) (fl : Prop) [Decidable fl] (E : Cf p) (h : GL (Fin N) (Ql p))
-    (h1 : ∀ r s, h.val r s ∈ E) (h2 : ∀ r s, (h⁻¹).val r s ∈ E) (i j : Fin d) :
-    mu ι (tw fl ξ) X h i j ∈ E := by
-  rw [mu_tw]
-  refine (hX (sg fl h) i j).1 E ?_
-  unfold sg
-  split_ifs
-  · intro r s
-    show (invTransposeHom₂ h).val r s ∈ E
-    rw [invTransposeHom_val]
-    exact h2 s r
-  · exact h1
-
-theorem mu_int (ι : Ql p ≃+* ℂ) {N d : ℕ} {ξ : GL (Fin N) ℂ →* WeilDeligneTheory.Mat d ℂ} {a : Fin N → ℤ} {X : GL (Fin d) ℂ}
-    (hX : WeylLatticeCondition ι ξ a X) (fl : Prop) [Decidable fl] (h : GL (Fin N) (Ql p))
-    (hh : ∀ r s, ‖h.val r s‖ ≤ 1 ∧ ‖(h⁻¹).val r s‖ ≤ 1) (i j : Fin d) :
-    ‖mu ι (tw fl ξ) X h i j‖ ≤ 1 := by
-  rw [mu_tw]
-  exact (hX (sg fl h) i j).2.1 (integral_entries_of_integral_entries fl h hh)
-
 def ReversalPermMatrix (N : ℕ) : GL (Fin N) (Ql p) :=
   ⟨(Fin.revPerm.toPEquiv).toMatrix, (Fin.revPerm.toPEquiv).toMatrix, by
     rw [PEquiv.toMatrix_toPEquiv_mul]; ext i j; simp [PEquiv.toMatrix_apply, Matrix.one_apply],

@@ -36,8 +36,4 @@ theorem Symmetric.map (h : C.Symmetric) (e : ∀ a, φ (emb K F a) = emb R F' (j
   sample {t _} n p := (h.sample (t := t) (fun z => n (by simp [z])) p).mono fun i ⟨c, l⟩ => ⟨j c, by simpa only [← map_mul, ← e, OpHom.rank_map] using l⟩
   swaps D _ l p := (h.swaps D l p).mono fun i ⟨m, θ, a, b⟩ => ⟨j m, j θ, by simpa using congrArg j a, fun q k => (b q k).map e⟩
 
-variable (C j) in
-def Extends : Prop := ∃ (F' : Type) (_ : OpField F') (_ : Consts R F') (_ : Serves R F') (φ : F →ₒ F'),
-  (∀ a, φ (emb K F a) = emb R F' (j a)) ∧ (C.map j φ).Symmetric ∧ (C.map j φ).ShareGeRelativeRank
-
 end FormsAsCovers.Near.Cells

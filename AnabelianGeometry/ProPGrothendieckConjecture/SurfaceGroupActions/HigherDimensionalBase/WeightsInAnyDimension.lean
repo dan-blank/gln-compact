@@ -10,20 +10,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.PadicSim
 noncomputable section
 namespace ProPGrothendieck.SurfaceActionLimitTower.M
 open Filter ProPGrothendieck.SenTheoryCharts ProPGrothendieck.SeriesGrowthTranscendence ProPGrothendieck.PadicSimpsonCocycles ProPGrothendieck.SurfaceActionWeightCriterion ProPGrothendieck.SurfaceGroupOuterActions.C AbsoluteGrothendieck AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions
-theorem nonempty_algHom_of_integral_finiteType (k R B : Type) [Field k] [IsAlgClosed k] [CommRing R] [CommRing B] [Nontrivial B] [Algebra k R] [Algebra R B] [Algebra k B] [IsScalarTower k R B]
-    [Algebra.FiniteType k R] [Algebra.IsIntegral R B] : Nonempty (B →ₐ[k] k) := by
-  obtain ⟨M, hM⟩ := Ideal.exists_maximal B
-  have hP := CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal (R := R) M
-  let := Ideal.Quotient.field (M.comap (algebraMap R B))
-  let := Ideal.Quotient.field M
-  have : Module.Finite k (R ⧸ M.comap (algebraMap R B)) := finite_of_finite_type_of_isJacobsonRing _ _
-  have : Algebra.IsIntegral (R ⧸ M.comap (algebraMap R B)) (B ⧸ M) := Algebra.IsIntegral.quotient
-  have : IsScalarTower k (R ⧸ M.comap (algebraMap R B)) (B ⧸ M) := .of_algebraMap_eq fun c => congrArg (Ideal.Quotient.mk M) (IsScalarTower.algebraMap_apply k R B c)
-  have : Algebra.IsIntegral k (B ⧸ M) := Algebra.IsIntegral.trans (R ⧸ M.comap (algebraMap R B))
-  exact ⟨(IsAlgClosed.lift : (B ⧸ M) →ₐ[k] k).comp (Ideal.Quotient.mkₐ k M)⟩
-theorem nonempty_px_of_isAlgClosed (k : Type) {Ω : Type} [Field k] [IsAlgClosed k] [Field Ω] [Algebra k Ω] {d : ℕ} (t : Fin d → Ω) : Nonempty (RationalPoints₂ k t) :=
-  have : Algebra.FiniteType k (Algebra.adjoin k (Set.range t)) := (Subalgebra.fg_iff_finiteType _).1 (Subalgebra.fg_def.2 ⟨_, Set.finite_range t, rfl⟩)
-  nonempty_algHom_of_integral_finiteType k (Algebra.adjoin k (Set.range t)) (integralClosure (Algebra.adjoin k (Set.range t)) Ω)
 variable {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} {Z : Ac Y}
 theorem we_of_cyclotomic_weights_le_one (A : Subgroup Z.E) (H : ∀ (O : OpenSubgroup Y.Q) (f : O →* Multiplicative ℂ_[p]), Continuous f → (fun u => (f u).toAdd) ∈ Submodule.span ℂ_[p] {ψ : O → ℂ_[p] | Continuous ψ ∧
     (∀ u v, ψ (u * v) = ψ u + ψ v) ∧ ∃ m : ℕ, m ≤ 1 ∧ Z.HoldsNearOne A fun e => ∀ u v : O, (v : Y.Q) = Z.κ e u → ψ v = zC p (padicCyclotomicChar (Z.pr e) : ℤ_[p]ˣ) ^ m * Z.pr e • ψ u}) : Z.HasWeightsZeroOne₂ A := by

@@ -229,30 +229,6 @@ theorem finitePlaceExponentLeOfAE_of_reduction (I : In) (r : PrincipalSeriesRedu
   obtain ⟨p, mp, rfl⟩ := ((x K σ w (uA σ hσ)).2.1 e).1 hc
   exact tb K bK σ w δ (uA σ hσ) (ps_mem hσ ps) (d_nonneg I uπ bd) (bd_up hFK W bd hσ) p mp
 theorem satake_singleton_eq_local₂ {k : Fld} [NumberField k] (π : CF k) (v : AutomorphicTensorProduct.Pl k) : satI ({π} : Isob k) v = sat (π.f.loc v) := by simp [satI]
-theorem exponent_bound_everywhere_of_ae (I : In) (x : ExponentDictionary) (tc : FinitePlaceExponentLeOfAE) : Upg := by
-  intro k _ tr π δ uπ bd v sv α mα
-  rw [satake_singleton_eq_local₂] at mα
-  have hv : (π.f.loc v).Sph := sv _ (Multiset.mem_singleton_self _)
-  have mi : α⁻¹ ∈ (sat (π.f.loc v)).map (starRingEnd ℂ) := by
-    rw [BaseChangeAndInduction.UnitarityOfLifts.sat_conj I.exp π.f π.2 uπ v hv]
-    exact Multiset.mem_map_of_mem (·⁻¹) mα
-  obtain ⟨β, hβ, e⟩ := Multiset.mem_map.1 mi
-  have nβ : ‖β‖ = ‖α‖⁻¹ := by
-    rw [← norm_inv, ← e, RCLike.norm_conj]
-  have a0 : 0 < ‖α‖ := norm_pos_iff.2 (CMBaseChange.sat_ne I hv mα)
-  have ml : Real.logb (SymplecticTransfer.qv v) ‖β‖ ∈ lg {π} v := by
-    rw [lg, satake_singleton_eq_local₂]
-    exact Multiset.mem_map_of_mem (fun α : ℂ => Real.logb (SymplecticTransfer.qv v) ‖α‖) hβ
-  have mc := ((x k π v uπ).2.2 hv _).2 ml
-  have l := tc k tr π v δ uπ bd _ mc
-  rw [nβ, Real.logb_inv, neg_neg] at l
-  exact (Real.logb_le_iff_le_rpow (BaseChangeAndInduction.UnitarityOfLifts.one_lt_residueCard₁₁ v) a0).1 l
-theorem noQuarterExponents_of_reduction (r : PrincipalSeriesReduction) (u : UpX) (n : NoTypeOneFinitePlace) : NoQuarterExponents := by
-  intro k _ tr ρ v uρ t
-  obtain ⟨K, _, _, hFK, A', w, bK, uA, A0, W, rfl, ps⟩ := r k tr ρ v uρ
-  obtain ⟨h1, -⟩ := u k K hFK tr (.inr inferInstance) ρ A' w uρ uA W
-  obtain ⟨σ, hσ⟩ := Multiset.exists_mem_of_ne_zero A0
-  exact n K bK σ w (uA σ hσ) (ps_mem hσ ps) fun e he => t e (h1 σ hσ e he)
 theorem two_mul_exF_int_of_tempered {k : Fld} [NumberField k] (π : UC k) (v : AutomorphicTensorProduct.Pl k) (h : SymmetricPowerDeduction.Loc.IsTemperedParameter₂ ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v)) :
     ∀ e ∈ exF v (ofUnitaryCusp π), ∃ m : ℤ, 2 * e = m := by
   intro e he
@@ -281,76 +257,6 @@ theorem y_cases {y : ℝ} (hy : |y| < 1 / 2) {M : ℤ} (e : 4 * y = M) : y = 0 �
   · right; right
     push_cast at e
     linarith
-theorem oneF (I : In) (tg : TGx) (hs : Sym) (h : Sh) (d : ExponentBelowHalfExists) (p : Pow) (f : FiniteExponentInvariance) (n : NoQuarterExponents) (t4 : T4S) : TemperedOfTemperedAtFinitePlace := by
-  intro k _ tr π ⟨v, hv⟩
-  obtain ⟨c, tg', -⟩ := tg k tr
-  obtain ⟨E, T⟩ := hs k
-  have iv := f k tr v
-  have uπ : (ofUnitaryCusp π).f.Unitary := π.2.2
-  have inj := tg'.1.injective
-  have gc : ∀ᶠ w in cofinite, SphericalAtConjugatePair c {ofUnitaryCusp π} w := (sph_ev I {ofUnitaryCusp π}).and (inj.tendsto_cofinite.eventually (sph_ev I {ofUnitaryCusp π}))
-  obtain ⟨δ, d0, d1, top⟩ := d k c tg' {ofUnitaryCusp π} (u1 uπ) (by simp)
-  have bd : ExponentBoundAE {ofUnitaryCusp π} δ := gc.mono fun w g => (top w g).1
-  have b : ∀ w, SphericalAtConjugatePair c {ofUnitaryCusp π} w → Bd {ofUnitaryCusp π} w 0 := by
-    refine p k c tg' (fun ρ => ρ.f.Unitary ∧ ∀ e ∈ exF v ρ, ∃ m : ℤ, 2 * e = m) 0 (ofUnitaryCusp π) le_rfl (fun ρ h => h.1)
-      ⟨uπ, two_mul_exF_int_of_tempered π v hv⟩ ?_
-    intro ρ B cρ W σ m
-    have key : ∀ σ' ∈ B, ∀ e ∈ exF v σ', ∃ M : ℤ, 2 * e = M := by
-      intro σ' m' e he
-      obtain ⟨a, ha, b, hb, j, rfl⟩ := iv.ten (ofUnitaryCusp π) ρ B uπ cρ.1 W σ' m' e he
-      obtain ⟨A, hA⟩ := two_mul_exF_int_of_tempered π v hv a ha
-      obtain ⟨C, hC⟩ := cρ.2 b hb
-      exact ⟨A + C + 2 * j, by push_cast; linarith⟩
-    have mt : th σ ∈ B := by
-      rw [← T {ofUnitaryCusp π} {ρ} B (u1 uπ) (u1 cρ.1) W]
-      exact Multiset.mem_map_of_mem _ m
-    have s1 := iv.sh σ
-    have s2 := iv.sh (th σ)
-    rw [(E σ).1, (E σ).2] at s2
-    have k1 : ∀ e ∈ exF v (U σ), ∃ M : ℤ, 2 * (e + yy σ) = M := fun e he =>
-      key σ m _ (by rw [s1]; exact Multiset.mem_map_of_mem (· + yy σ) he)
-    have k2 : ∀ e ∈ exF v (U σ), ∃ M : ℤ, 2 * (e + -yy σ) = M := fun e he =>
-      key (th σ) mt _ (by rw [s2]; exact Multiset.mem_map_of_mem (· + -yy σ) he)
-    have hy : |yy σ| ≤ δ := h k {ofUnitaryCusp π} {ρ} B δ (u1 uπ) (u1 cρ.1) W d0 bd σ m
-    obtain ⟨e₀, he₀⟩ := Multiset.exists_mem_of_ne_zero (iv.ne (U σ))
-    obtain ⟨A, hA⟩ := k1 e₀ he₀
-    obtain ⟨C, hC⟩ := k2 e₀ he₀
-    have y4 : 4 * yy σ = ((A - C : ℤ) : ℝ) := by push_cast; linarith
-    rcases y_cases (hy.trans_lt d1) y4 with y0 | y1 | y1
-    · refine ⟨⟨unitaryNormalisation_unitary σ, fun e he => ?_⟩, by simp [y0]⟩
-      obtain ⟨M, hM⟩ := k1 e he
-      exact ⟨M, by rw [← hM, y0, add_zero]⟩
-    · exfalso
-      refine n k tr (U σ) v (unitaryNormalisation_unitary σ) fun e he => ?_
-      obtain ⟨M, hM⟩ := k1 e he
-      refine ⟨M - 1, ?_⟩
-      rw [y1] at hM
-      push_cast
-      linarith
-    · exfalso
-      refine n k tr (U σ) v (unitaryNormalisation_unitary σ) fun e he => ?_
-      obtain ⟨M, hM⟩ := k1 e he
-      refine ⟨M, ?_⟩
-      rw [y1] at hM
-      linarith
-  refine t4 k tr π ?_
-  filter_upwards [gc] with w g
-  refine ⟨g.1, fun α m => ?_⟩
-  have b1 := b w g
-  rw [satake_singleton_eq_local₂] at m
-  have hw : ((ofUnitaryCusp π).f.loc w).Sph := g.1 _ (Multiset.mem_singleton_self _)
-  have le1 : ∀ β ∈ sat ((ofUnitaryCusp π).f.loc w), ‖β‖ ≤ 1 := fun β hβ => by
-    have := b1 β (by rw [satake_singleton_eq_local₂]; exact hβ)
-    simpa using this
-  have mi : α⁻¹ ∈ (sat ((ofUnitaryCusp π).f.loc w)).map (starRingEnd ℂ) := by
-    rw [BaseChangeAndInduction.UnitarityOfLifts.sat_conj I.exp (ofUnitaryCusp π).f (ofUnitaryCusp π).2 uπ w hw]
-    exact Multiset.mem_map_of_mem (·⁻¹) m
-  obtain ⟨β, hβ, e⟩ := Multiset.mem_map.1 mi
-  have n1 : ‖α‖⁻¹ ≤ 1 := by
-    rw [← norm_inv, ← e, RCLike.norm_conj]
-    exact le1 β hβ
-  have ne : α ≠ 0 := CMBaseChange.sat_ne I hw m
-  exact le_antisymm (le1 α m) ((inv_le_one₀ (norm_pos_iff.2 ne)).1 n1)
 end CyclicBaseChange.FiniteExponentBound
 end
 end
@@ -360,9 +266,5 @@ open scoped Classical
 noncomputable section
 theorem CyclicBaseChange.splitPlaceExponentBound_holds (I : AutomorphicTensorProduct.In) (t : AutomorphicTensorProduct.T1) (h : CyclicBaseChange.Sh) (td : CyclicBaseChange.NonunitaryTensorAtSplitPrincipalSeries) : CyclicBaseChange.SplitPlaceExponentBound₂ := CyclicBaseChange.FiniteExponentBound.splitPlaceExponentBound_of_dominance I t h td
 theorem CyclicBaseChange.finitePlaceExponentLeOfAE_holds (I : AutomorphicTensorProduct.In) (r : CyclicBaseChange.PrincipalSeriesReduction) (u : CyclicBaseChange.UpX) (x : CyclicBaseChange.ExponentDictionary) (tb : CyclicBaseChange.SplitPlaceExponentBound₂) : CyclicBaseChange.FinitePlaceExponentLeOfAE := CyclicBaseChange.FiniteExponentBound.finitePlaceExponentLeOfAE_of_reduction I r u x tb
-theorem CyclicBaseChange.finitePlace_exponent_bound_of_ae (I : AutomorphicTensorProduct.In) (x : CyclicBaseChange.ExponentDictionary) (tc : CyclicBaseChange.FinitePlaceExponentLeOfAE) : CyclicBaseChange.Upg := CyclicBaseChange.FiniteExponentBound.exponent_bound_everywhere_of_ae I x tc
-theorem CyclicBaseChange.noQuarterExponents_holds (r : CyclicBaseChange.PrincipalSeriesReduction) (u : CyclicBaseChange.UpX) (n : CyclicBaseChange.NoTypeOneFinitePlace) : CyclicBaseChange.NoQuarterExponents := CyclicBaseChange.FiniteExponentBound.noQuarterExponents_of_reduction r u n
-theorem CyclicBaseChange.oneF (I : AutomorphicTensorProduct.In) (tg : CyclicBaseChange.TGx) (hs : CyclicBaseChange.Sym) (h : CyclicBaseChange.Sh) (d : CyclicBaseChange.ExponentBelowHalfExists) (p : CyclicBaseChange.Pow) (f : CyclicBaseChange.FiniteExponentInvariance) (n : CyclicBaseChange.NoQuarterExponents)
-    (t4 : CyclicBaseChange.T4S) : CyclicBaseChange.TemperedOfTemperedAtFinitePlace := CyclicBaseChange.FiniteExponentBound.oneF I tg hs h d p f n t4
 end
 end

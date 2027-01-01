@@ -33,13 +33,6 @@ theorem le : E ≤ F := have ⟨_, _, _, _, _, _, e⟩ := h.out; fun x => (e x).
 theorem back (g : Morphism Y X) : Step (E <| g ·) (F <| g ·) (back g S) (back g T) := have ⟨K, _, _, v, e, o, k⟩ := h.out
   ⟨h.left.back g, h.right.back g, h.sub.imp fun _ => And.imp (·.back g) (·.back g), K, ‹_›, _, _, e ▸ (back_ent (v := v) g).symm, o.back g, fun _ => k _⟩
 
-theorem comap {G : Family X I} (b : IsSub G r) (o : Over U φ) (f : Free U) (l : ∀ x, F x ≤ (G x).map (φ x)) (rank : ∀ x, finrank Qbar (G x ⊓ (φ x).ker :) = s) :
-    Step (fun x => G x ⊓ (E x).comap (φ x)) (fun x => G x ⊓ (F x).comap (φ x)) (S * U) T := by
-  obtain ⟨n, p, q⟩ := h.sub; obtain ⟨K, _, ψ, v, e, o', k⟩ := h.out
-  refine ⟨h.left.mul f, h.right, ⟨s + n, b.comap p o f (fun x => (h.le x).trans (l x)) rank, (b.comap q o f l rank :)⟩, K, ‹_›, _, v, e, o'.comp o, fun x => ⟨?_, ?_⟩⟩
-  · rw [← (k x).1, inf_assoc]; rfl
-  rw [map_comp, ← map_inf_eq_map_inf_comap, inf_eq_right.2 (l x), (k x).2]
-
 end Step
 
 namespace Chain
@@ -67,12 +60,6 @@ theorem back (g : Morphism Y X) : Chain (E <| g ·) (F <| g ·) (m.map (.map (ba
   induction h with
   | refl => exact refl
   | step _ s ih => simpa using ih.step (s.back g)
-
-theorem comap {G : Family X I} (b : IsSub G r) (o : Over U φ) (f : Free U) (l : ∀ x, F x ≤ (G x).map (φ x)) (rank : ∀ x, finrank Qbar (G x ⊓ (φ x).ker :) = s) :
-    Chain (fun x => G x ⊓ (E x).comap (φ x)) (fun x => G x ⊓ (F x).comap (φ x)) (m.map (.map (· * U) id)) := by
-  induction h with
-  | refl => exact refl
-  | step _ s ih => simpa using (ih fun x => (s.le x).trans (l x)).step (s.comap b o f l rank)
 
 end Chain
 

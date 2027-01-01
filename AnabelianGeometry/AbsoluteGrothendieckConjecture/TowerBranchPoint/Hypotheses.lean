@@ -19,8 +19,4 @@ theorem towerBranchPoint_hypotheses : In p :=
     c3 := TowerFormsPoints.hyperplanePointGivesClass_holds₄ p h, c3y := W83.hyperplaneClassEigensectionValues_holds p, c7p := W83.cuspClassesMultiplicityOne_holds p
     ff := fun M => ⟨TowerFormsPoints.hyperplanePointsTendToPlace_holds _ M, TowerFormsPoints.orbitCountBound_holds₅ _ M, TowerFormsPoints.constantClassDimensionBound_holds₄ _ M⟩ }
 
-theorem visibleClassFromTower_holds₃ : VisibleClassFromTower p := LevelTower.visibleClassFromTower_of_genusZeroTower p (l0_parts p).towerOfLevels_hypotheses_hold fun X hn => by
-  obtain ⟨N, h1, h2⟩ := (W83.three_cusps_holds p X).1 hn
-  exact ⟨N, h1, fun V hV hle => ((W83.three_cusps_holds p X).2 V hV (((W83.three_cusps_holds p X).2 N h1 h2).2.1 V hle)).1⟩
-
 end AbsoluteGrothendieck.W82

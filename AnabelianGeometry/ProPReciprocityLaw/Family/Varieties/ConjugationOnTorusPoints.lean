@@ -147,22 +147,6 @@ theorem isThetaEmbedding (h : IsPeriodMatrix Ω) : IsThetaEmbedding Ω 16 (holom
     rw [id, congrFun ht z, Pi.smul_apply, smul_eq_mul]
     linear_combination (hd + t * H β) / 2
 
-theorem exists_carries_add (h : IsPeriodMatrix Ω) (h' : IsPeriodMatrix Ω') (k : IsConjugate σ Ω Ω')
-    (x y : Fin (g + g) → ℝ) :
-    ∃ x' y', Carries σ Ω Ω' x x' ∧ Carries σ Ω Ω' y y' ∧ Carries σ Ω Ω' (x + y) (x' + y') := by
-  simp only [← carries_position_iff h h', map_add]
-  refine (position_surjective_of_isPeriodMatrix h').exists₂.1 (ConjugateTorus.exists_carries_add (τ := Ω) (τ' := Ω') h h'
-    (isThetaEmbedding h) (isThetaEmbedding h') (fun N hN => ?_) (position Ω x) (position Ω y))
-  obtain ⟨u, hu⟩ := Profinite.exists_isMatrix h h' k
-  obtain ⟨U, hU, -⟩ := hu.level N hN.ne'
-  obtain ⟨U, rfl⟩ := Motives.Adelic.ofForms.surjective U
-  refine ⟨(torsion Ω' N).comp U.mulVecLin.toAddMonoidHom, Profinite.toForms_surjective.forall.2 fun m => ?_⟩
-  lift N to ℕ+ using hN
-  rw [AddMonoidHom.comp_apply, LinearMap.toAddMonoidHom_coe, mulVecLin_apply,
-    ← Motives.Adelic.toForms_mulVec, ← position_point, ← position_point, carries_position_iff h h',
-    hu.carries_iff N.ne_zero (Galois.residue N), Motives.Adelic.map_eq_of_congr hU]
-  exact ⟨_, rfl, Profinite.cast_mulVec ..⟩
-
 end Points
 
 end MainClauses.AnabelianReciprocity.ProP.Family.Varieties

@@ -51,30 +51,4 @@ def lastRowMatrix₃ (y : Fin (m + 1) → 𝕜) : Mx (m + 1) 𝕜 := fun a b => 
 @[simp] theorem Zx_last (x : Mx m 𝕜) (b) (i : Fin m) : AppendLastColumn₂ x b i (Fin.last m) = b i := by simp [AppendLastColumn₂]
 @[simp] theorem Zx_castSucc (x : Mx m 𝕜) (b) (i j : Fin m) : AppendLastColumn₂ x b i j.castSucc = x i j := by simp [AppendLastColumn₂]
 
-theorem Rw_mul (Z : Fin m → Fin (m + 1) → 𝕜) (M : Matrix (Fin (m + 1)) (Fin (m + 1)) 𝕜) :
-    of (AppendLastRow el Z) * M = of (AppendLastRow (M (Fin.last m)) (of.symm (of Z * M))) := by
-  ext a b
-  refine Fin.lastCases ?_ (fun i => ?_) a
-  · simp [Matrix.mul_apply, el, Pi.single_apply]
-  · simp [Matrix.mul_apply]
-
-theorem det_eta (y : Fin (m + 1) → 𝕜) : (of (lastRowMatrix₃ y)).det = y (Fin.last m) := by
-  rw [Matrix.det_of_isLowerTriangular, Fin.prod_univ_castSucc]
-  · have : ∀ i : Fin m, i.val ≠ m := fun i => i.2.ne
-    simp [lastRowMatrix₃, Fin.ext_iff, this]
-  · intro a b hab
-    have hab' : a < b := hab
-    have h1 : a ≠ Fin.last m := fun h => by rw [h] at hab'; exact absurd (Fin.le_last b) (not_le.2 hab')
-    simp [lastRowMatrix₃, h1, hab'.ne]
-
-theorem eta_val {y : Fin (m + 1) → 𝕜} (h : y (Fin.last m) ≠ 0) : (eta y).val = of (lastRowMatrix₃ y) :=
-  gm_val ((Matrix.isUnit_iff_isUnit_det _).2 (by show IsUnit (of (lastRowMatrix₃ y)).det; rw [det_eta]; exact h.isUnit))
-
-theorem det_E (x : Mx m 𝕜) (b : Fin m → 𝕜) : (of (AppendLastRow el (AppendLastColumn₂ x b))).det = (of x).det := by
-  rw [Matrix.det_succ_row _ (Fin.last m), Fin.sum_univ_castSucc]
-  have h : (of (AppendLastRow el (AppendLastColumn₂ x b))).submatrix (Fin.last m).succAbove (Fin.last m).succAbove = of x := by
-    ext i j; simp [Fin.succAbove_last]
-  rw [h]
-  have : ∀ i : Fin m, i.val ≠ m := fun i => i.2.ne
-  simp [el, Pi.single_apply, Fin.ext_iff, ← two_mul, this]
 end GeneralLinearForms.Proofs₂.LastRowIntegrationFormula

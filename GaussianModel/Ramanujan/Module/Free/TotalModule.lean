@@ -45,8 +45,6 @@ variable {p M}
 
 @[simp] theorem part_of (m) : part p M n (of p M n m) = m := DirectSum.component.lof_self ..
 
-theorem of_injective : Injective (of p M n) := LeftInverse.injective part_of
-
 @[simp] theorem desc_of {Z : Type} [AddCommGroup Z] (f : ∀ n, M.obj n →+ Z) (m) : desc p M f (of p M n m) = f n m := DirectSum.toAddMonoid_of ..
 
 @[elab_as_elim] theorem induction {C : Tot p M → Prop} (of : ∀ n m, C (of p M n m)) (add : ∀ x y, C x → C y → C (x + y)) (x) : C x :=

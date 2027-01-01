@@ -29,10 +29,5 @@ def LatticeBasisModWZero : Prop := ∀ (M : Dat p) (CC : Type) [NontriviallyNorm
       LinearIndependent (LeafSeriesFractionField 0 CC) (Fin.cons L.dK x : Fin (M.n + 1) → Fin M.R → LeafSeriesFractionField 0 CC) ∧
       ∀ ψ ∈ N, ∃ y : Fin M.n → PS 0 CC, (∀ k, y k ∈ HolomorphicFunctions β r) ∧ ψ - ∑ k, (ik (y k) : LeafSeriesFractionField 0 CC) • x k ∈ L.W0
 
-def StableLatticeExists : Prop := ∀ (M : Dat p) (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC]
-    [CompleteSpace CC] [IsAlgClosed CC] (io : ℂ_[p] →+* CC) (β : Fin 1 → (Fin M.h → ℤ_[p]) → CC) (w : Fin 1 → ℤ)
-    (L : LeafModule₂ p CC 0 M.h M.R M.f) (r : Fin 1 → ℝ), L = M.lf io β w → M.L1 → M.Tan io β w → Gen β r →
-    ∃ (a : ℕ) (N : Set (Fin M.R → LeafSeriesFractionField 0 CC)), nn_IsLat L β r a N ∧ ∀ ψ ∈ N, ∃ φ ∈ N, L.na ψ - φ ∈ L.W0
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent.LineLattice

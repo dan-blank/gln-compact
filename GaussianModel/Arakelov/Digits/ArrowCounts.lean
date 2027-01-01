@@ -22,9 +22,6 @@ def mat (f : ∀ j, Matrix (U j) (V j) X.A) (j) := (f j).submatrix A.map B.map
 
 abbrev sum : Copy G fun j => U j ⊕ V j := ⟨fun j => .of (A.T j ⊕ B.T j), Sum.rec A.good B.good, fun g => (A.equiv g).sumCongr (B.equiv g)⟩
 
-abbrev prod (W : J → Type) [∀ j, Fintype (W j)] [∀ j, DecidableEq (W j)] : Copy G fun j => U j × W j :=
-  ⟨fun j => .of (A.T j × W j), (A.good ·.1), fun g => (A.equiv g).prodCongr (.refl _)⟩
-
 abbrev shrink (G') [DecidablePred (· ∈ G')] (l : G' ⊆ G) : Copy G' U :=
   ⟨fun j => .of (A.T j × {_u : Unit // j ∈ G'}), (·.2.2), fun g => .trans ⟨Prod.fst, (·, ⟨(), g⟩), fun _ => rfl, fun _ => rfl⟩ (A.equiv (l g))⟩
 
@@ -167,30 +164,6 @@ theorem Split.exact [∀ i, DecidableEq (W i)] {g : ∀ i, Matrix (W i) (Z i) X.
   obtain ⟨G, m, u, ⟨A, sA⟩, ⟨B, sB⟩, C, sC⟩ := path.exists ((Small.copy r (V <| p ·)).and ((Small.copy r (W <| p ·)).and (Small.copy r (Z <| p ·))))
   rw [vf m u sA sB, vg m u sB sC, v m u sB sB, Copy.one]
   exact w.is.exact (ff u sA sB) (fg u sB sC) (Copy.isExact (u := id) u A B C x)
-
-theorem Split.extend [∀ i, DecidableEq (W i)] {f : ∀ i, Matrix (U i) (V i ⊕ W i) X.A} {g : ∀ i, Matrix _ (Z i) X.A} (h : S.Split n a b f) (k : S.Split n b c g)
-    (eq : ∀ i, S.𝒜.range (f i) = S.𝒜.ker (g i)) (h' : S.Split n a b (f · |>.toCols₁)) (k' : S.Split n b c (g · |>.toRows₂)) :
-    ∀ᶠ w in S.windows, ∀ r p, Path w.l n p → ∀ [Small w.l r (U <| p ·)] [Small w.l r (V <| p ·)] [Small w.l r (W <| p ·)] [Small w.l r (Z <| p ·)],
-      w.at a b r p f + w.at b c r p (g · |>.toRows₂) = w.at a b r p (f · |>.toCols₁) + w.at b b r p fun i => (1 : Matrix (W i) (W i) X.A) := by
-  have (i : I) := Classical.decEq (V i)
-  filter_upwards [h.fits, k.fits, h'.fits, k'.fits, h.value, k.value, h'.value, k'.value, (one (n := n) (V := W) (a := b)).value, wide (h.isExact k eq)]
-    with w ff fg ff' fg' vf vg vf' vg' v x r p path _ _ _ _
-  obtain ⟨G, m, u, ⟨O, sO⟩, ⟨A, sA⟩, ⟨B, sB⟩, C, sC⟩ := path.exists ((Small.copy r (U <| p ·)).and ((Small.copy r (V <| p ·)).and ((Small.copy r (W <| p ·)).and (Small.copy r (Z <| p ·)))))
-  have s : Sized r (A.sum B) := have ⟨a, l⟩ := sA; have ⟨b, l'⟩ := sB; ⟨a + b, fun m => by simpa [add_mul] using add_le_add (l m) (l' m)⟩
-  rw [vf m u sO s, vf' m u sO sA, vg' m u sB sC, v m u sB sB, Copy.one]
-  exact w.is.extend (V := (A.T ·)) (V' := (B.T ·)) (ff u sO s) (fg u s sC) (Copy.isExact (u := id) (V := fun i => V i ⊕ W i) u O (A.sum B) C x) (ff' u sO sA) (fg' u sB sC)
-
-theorem Split.times [∀ i, DecidableEq (Z i)] (h : S.Split n a b f) (k : S.Split n a b fun i => f i ⊗ₖ (1 : Matrix (Z i) (Z i) X.A)) :
-    ∀ᶠ w in S.windows, ∀ r s p t, Path w.l n p → ∀ [Small w.l r (V <| p ·)] [Small w.l r (W <| p ·)], Tendsto (fun m : ℕ+ => (card (Z (p m)) / m ^ s : ℝ)) w.l (𝓝 t) →
-      w.at a b (r + s) p (fun i => f i ⊗ₖ (1 : Matrix (Z i) (Z i) X.A)) = t * w.at a b r p f := by
-  filter_upwards [h.fits, k.fits, h.value, k.value] with w ff fg vf vg r s p t path _ _ lim
-  obtain ⟨C, le⟩ := Small.of_tendsto lim
-  obtain ⟨G, m, u, ⟨A, sA⟩, ⟨B, sB⟩, le⟩ := path.exists ((Small.copy r (V <| p ·)).and ((Small.copy r (W <| p ·)).and (eventually_smallSets_forall.2 le)))
-  have up {V : ℕ+ → Type} {A : Copy G V} : Sized r A → Sized (r + s) (A.prod (Z <| p ·)) := fun ⟨B, l⟩ => ⟨B * C, fun m => by
-    obtain _ | ⟨⟨v⟩⟩ := isEmpty_or_nonempty (A.T m)
-    exacts [by simp, (Fintype.card_prod ..).trans_le ((Nat.mul_le_mul (l m) (le m (A.good v))).trans_eq (by ring))]⟩
-  rw [vf m u sA sB, vg m u (up sA) (up sB)]
-  exact w.is.times (Z <| p ·) (ff u sA sB) (fg u (up sA) (up sB)) lim
 
 end Setup
 end Arakelov.Digit

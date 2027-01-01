@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.Boundary.Leaf.GaussianSums
+import GaussianModel.FormsAsCovers.FormsAtInfinity.Patch.UnitOrderRankOne
+import GaussianModel.FormsAsCovers.ShtukaGraph.Bands.PositiveThetaProfile
 
 noncomputable section
 

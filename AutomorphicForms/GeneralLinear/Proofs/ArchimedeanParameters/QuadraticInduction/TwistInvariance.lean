@@ -39,50 +39,6 @@ theorem prodE (T : Finset (Pl k)) {r : ℕ} (a : Fin r → Sys k) (x : Fin r →
   rw [hE i u.1 u.2, eul_map, qs_add_real]
   congr 2; ring
 
-theorem nz (hcr : RankinSelbergIntegrals.SatakeParameterPowerBound) (heul : EulerProductPoles.St_eul) (f : Form k) (T : Finset (Pl k)) (a : Sys k) (d : Pl k → ℂ) (H : ℂ → ℂ) (hP : Par f T a)
-    (hd : ∀ v, ‖d v‖ ≤ 1) (hH : IsEuler T (fun v => eulerFactorPolynomial ((a v).map (· * d v))) H) : ∃ s, H s ≠ 0 := by
-  obtain ⟨c, hc⟩ := hcr f.n
-  obtain ⟨C, hC⟩ := heul k f.n
-  set y : ℝ := max (c - 1) 0 with hy
-  have hS : Small T f.n fun v => ((a v).map (· * d v)).map (· * ((q v ^ (-y) : ℝ) : ℂ)) := by
-    intro v hv
-    refine ⟨by simp [(hP v hv).1], fun z hz => ?_⟩
-    simp only [Multiset.mem_map] at hz
-    obtain ⟨_, ⟨z₀, hz₀, rfl⟩, rfl⟩ := hz
-    have h1 : (1 : ℝ) ≤ q v := by linarith [q2 v]
-    have h0 : (0 : ℝ) < q v := by linarith
-    have hb := hc k f v (a v) rfl (hP v hv) z₀ hz₀
-    rw [norm_mul, norm_mul, norm_real, Real.norm_of_nonneg (Real.rpow_nonneg h0.le _)]
-    calc ‖z₀‖ * ‖d v‖ * q v ^ (-y) ≤ q v ^ c * 1 * q v ^ (-y) := by
-          gcongr
-          · exact hd v
-      _ = q v ^ (c - y) := by rw [mul_one, ← Real.rpow_add h0]; ring_nf
-      _ ≤ q v ^ (1 : ℝ) := Real.rpow_le_rpow_of_exponent_le h1 (by have := le_max_left (c - 1) 0; linarith)
-      _ = q v := Real.rpow_one _
-  have hE : IsEuler T (fun v => eulerFactorPolynomial (((a v).map (· * d v)).map (· * ((q v ^ (-y) : ℝ) : ℂ)))) fun s => H (s + y) := by
-    intro s hs
-    have h2 : 2 < (s + y).re := by
-      have := le_max_right (c - 1) 0
-      simp only [add_re, ofReal_re]; linarith
-    have := hH (s + y) h2
-    refine this.congr_fun ?_ |> fun h => h
-    intro u
-    simp only []
-    rw [eul_map _ ((q u.1 ^ (-y) : ℝ) : ℂ), qs_add_real, mul_comm (qs u.1 s)]
-  exact ⟨_, ((hC T _ _ hS hE).1 3 (by norm_num)).1⟩
 end
-
-theorem nth2neg (z : ℂ) : (Polynomial.nthRoots 2 z).map (· * (-1 : ℂ)) = Polynomial.nthRoots 2 z := by
-  obtain ⟨α, hα⟩ := IsAlgClosed.exists_pow_nat_eq z (n := 2) (by norm_num)
-  rw [(IsPrimitiveRoot.neg_one 0 (by norm_num)).nthRoots_eq hα]
-  simp [Multiset.range_succ]
-  exact Multiset.pair_comm _ _
-
-theorem ind_tw {k K : Type} [Field k] [NumberField k] [Field K] [NumberField K] [Algebra k K] (κ : Pl k → ℂ) (T : Finset (Pl k)) (hQ : QuadLaw K κ T)
-    (b : Sys K) (v : Pl k) (hv : v ∉ T) : (ind K b v).map (· * κ v) = ind K b v := by
-  rcases hQ v hv with ⟨h1, -⟩ | ⟨h1, w, hf, h2⟩
-  · simp [h1]
-  · rw [ind_eq _ v {w} (by intro x; simp [hf]), Finset.sum_singleton, h2, h1, Multiset.map_bind]
-    simp only [nth2neg]
 
 end GeneralLinearForms.Proofs₂.QuadraticInductionParameterSum

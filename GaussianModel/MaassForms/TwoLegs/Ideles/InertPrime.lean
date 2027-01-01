@@ -191,12 +191,4 @@ theorem norm_ell : ‖(ℓ : D.place.adicCompletion F)‖ = ((ℓ : ℝ) ^ 2)⁻
     Units.val_mk0, map_natCast (algebraMap F _), ← map_natCast (algebraMap ℚ F), Algebra.norm_algebraMap, D.finrank] at this
   exact eq_inv_of_mul_eq_one_right (by simpa using this)
 
-theorem norm_place (a) : ‖algebraMap F (D.place.adicCompletion F) (D.num a)‖ = max ‖(a 0 : ℚ_[ℓ])‖ ‖(a 1 : ℚ_[ℓ])‖ ^ 2 := by
-  obtain ⟨r, e⟩ : ∃ r : ℚ, max ‖(a 0 : ℚ_[ℓ])‖ ‖(a 1 : ℚ_[ℓ])‖ = ‖(r : ℚ_[ℓ])‖ := (max_choice ..).elim (⟨_, ·⟩) (⟨_, ·⟩)
-  obtain rfl | n := eq_or_ne r 0
-  · rw [D.norm_num_eq D.place_mem e, e]; simp
-  obtain ⟨m, k⟩ := Padic.padicNormE.image (q := (r : ℚ_[ℓ])) (mod_cast n)
-  rw [D.norm_num_eq D.place_mem (r := ℓ ^ m) (by rw [e, k]; simp), e, k, Rat.cast_zpow, Rat.cast_natCast, norm_zpow, norm_ell, _root_.inv_zpow',
-    ← zpow_natCast, zpow_comm, zpow_natCast, Rat.cast_zpow, Rat.cast_natCast]
-
 end Maass.Legs.AutomorphicFormDictionary

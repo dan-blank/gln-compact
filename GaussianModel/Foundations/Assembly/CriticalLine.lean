@@ -1,4 +1,3 @@
-import GaussianModel.Foundations.Statement.CriticalLine
 import GaussianModel.Foundations.Hecke.Main
 
 noncomputable section

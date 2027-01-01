@@ -70,9 +70,6 @@ theorem parabolicInduction_baseChange (le : B.V ⊆ T) {V V'} (h : IsSmoothRep V
     ∃ w' : Semi φ ((par X T δ B).obj V) ((par X T δ' B).obj V'), (IsBC w.f → IsBC w'.f) ∧ ∀ f a, (w'.f f).1 a = w.f (f.1 a) := Par.exists_parabolicInduction_baseChange X fin nil sm le φ e h w
 end
 
-theorem Oper.of_apply {T : ∀ C : X.Coef N R S, Module.End R (C.sys (cong p K N)).Ch} (hom : ∀ C, Ch.IsHom 0 (T C)) (nat : IsNat T) (C) :
-    (Oper.of X S T).1 C = Ch.IsDifferentialGraded.toHom _ _ (T C) := by rw [← toHom_chainMap, chainMap_of hom nat]
-
 theorem Oper.exists_null : ∃ I : TwoSidedIdeal (Oper N R X S), ∀ T, T ∈ I ↔ T.Null := ⟨nulls N R X S, fun _ => TwoSidedIdeal.mem_mk' ..⟩
 
 theorem Oper.hecke_apply (lev : IsLev p S) {v} (hv : v ∉ S) (i) (C : X.Coef N R S) :

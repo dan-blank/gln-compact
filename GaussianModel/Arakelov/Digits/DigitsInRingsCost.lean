@@ -201,12 +201,6 @@ theorem sub (h : Digits u f) (k : Digits u g) : Digits u fun i => f i - g i := (
 theorem ite {p : I → Prop} [DecidablePred p] (h : Digits u f) (k : Digits u g) : Digits u fun i => if p i then f i else g i :=
   (h.union k).seq id fun i => by split <;> simp
 
-theorem pow (h : Digits u f) (c : ℕ) : Digits u fun i => f i ^ c := have ⟨_, _, a, b, h⟩ := h.cost; cost_digits_of_hasFewDigits a (b.pow c) fun i => (h i).pow c
-
-theorem prod {u' : J → ℕ} {f : J → R} (h : Digits u' f) {s : ∀ i, Finset (V i)} (e : ∀ i, V i → J) (l : Short u fun i => ∑ v ∈ s i, (u' (e i v) + 1)) :
-    Digits u fun i => ∏ v ∈ s i, f (e i v) :=
-  have ⟨S, C, h⟩ := h; cost_digits_of_hasFewDigits S.finite_toSet (l.pow C) fun i => prod_pow_eq_pow_sum (s i) _ C ▸ HasGeneratedWeightLeCost.prod fun _ _ => h _ _ rfl
-
 theorem powers [Finite α] (c : α → R) (e : I → α) (l : Short u n) : Digits u fun i => c (e i) ^ n i :=
   cost_digits_of_hasFewDigits (Set.finite_range c) (l.pow 2) fun _ => (HasGeneratedWeightLeCost.mem (by simp)).pow _
 

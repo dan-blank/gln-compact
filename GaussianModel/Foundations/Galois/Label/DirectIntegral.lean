@@ -177,15 +177,9 @@ protected theorem inter {A : T → α → L.Sub ι} {X : α → L.Sub ι} (h : �
     u.HasIntegral (fun t => inter (A t)) (inter X) := .finsetInf fun a _ => h a
 protected theorem pi {A : T → α → L.Sub ι} {X : α → L.Sub ι} (h : ∀ a, u.HasIntegral (A · a) (X a)) :
     u.HasIntegral (fun t => .pi (A t)) (.pi X) := .inter fun a => (h a).comap _
-protected theorem sigma {ι : α → Type} [∀ a, Finite (ι a)] {A : T → ∀ a, L.Sub (ι a)} {X : ∀ a, L.Sub (ι a)}
-    (h : ∀ a, u.HasIntegral (A · a) (X a)) : u.HasIntegral (fun t => .sigma (A t)) (.sigma X) := .inter fun a => (h a).comap _
 protected theorem left (h : u.HasIntegral A X) : u.HasIntegral (fun t => (A t).left κ) (X.left κ) := .inter fun _ => h.comap _
 protected theorem right (h : u.HasIntegral A X) : u.HasIntegral (fun t => (A t).right κ) (X.right κ) := .inter fun _ => h.comap _
 protected theorem pow {A : T → L.Sub Unit} {X} (h : u.HasIntegral A X) : u.HasIntegral (fun t => (A t).pow κ) (X.pow κ) := .inter fun _ => h.comap _
-protected theorem tens (h : u.HasIntegral A X) (k : u.HasIntegral C Z) : u.HasIntegral (fun t => (A t).tens (C t)) (X.tens Z) := h.left.inf k.right
-protected theorem relImage {R : T → L.Sub (ι ⊕ κ)} {Z} (k : u.HasIntegral R Z) (h : u.HasIntegral A X) :
-    u.HasIntegral (fun t => (R t).relImage (A t)) (Z.relImage X) := ((h.comap _).inf k).map _
-
 protected theorem sorted {A : T → ℕ → L.Sub ι} {X : ℕ → L.Sub ι} (h : ∀ a, u.HasIntegral (A · a) (X a)) :
     ∀ j r, u.HasIntegral (fun t => sorted (A t) j r) (sorted X j r)
   | _, 0 => by simpa using .top

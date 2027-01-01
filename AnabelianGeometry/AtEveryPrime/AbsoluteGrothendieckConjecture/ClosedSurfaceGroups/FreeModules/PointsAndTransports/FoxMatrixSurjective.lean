@@ -223,24 +223,6 @@ theorem sum_foxDerivative_mul_basisBoundaryValue_atEveryPrime {X : CtxAtEveryPri
     simp only [Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     rfl
 
-theorem foxDerivative_boundary_equivariant_atEveryPrime {X : CtxAtEveryPrime p} (M : ModAtEveryPrime X) {act : OpenInertiaAction p M.h} {U : padicInertiaSubgroup p → Matrix (Fin M.R) (Fin M.R) (padicIntMvPowerSeries p M.h)}
-    (hP : Pair p X.ρ M.V act M.ab)
-    (hD : IsFoxDerivationMatrix (R := M.R) (m := 0) p X.ρ M.V M.V act M.ab M.b Fin.elim0 M.D U) (σ : padicInertiaSubgroup p) (hσ : σ ∈ act.G)
-    (r : Fin M.R) : ∑ l, U σ l r * basisBoundaryValueAtEveryPrime M l = openActionSubst p act σ (basisBoundaryValueAtEveryPrime M r) := by
-  let σ' : X.H0 := ⟨σ, hP.1 hσ⟩
-  have hv : X.ρ σ' (M.b r : X.F) ∈ M.V := ((hP.2.1 σ' hσ _).2 (M.b r).2)
-  have e1 := sum_foxDerivative_mul_basisBoundaryValue_atEveryPrime M ⟨_, hv⟩
-  have e2 : M.D (X.ρ σ' (M.b r : X.F)) = fun l => U σ l r := by
-    rw [hD.2.2.2.2 σ' hσ _ (M.b r).2, hD.2.1 r]
-    funext l
-    simp only [auxiliaryActionDatum, Matrix.mulVec, dotProduct, Pi.single_apply, apply_ite (openActionSubst p act _), openActionSubst_map_one,
-      openActionSubst_map_zero, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-    rfl
-  simp only at e1
-  rw [e2] at e1
-  rw [e1, basisBoundaryValueAtEveryPrime, binomialMonomial_action_eq_openActionSubst hP σ' hσ (M.b r).2, openActionSubst_eq_galoisSubstRingHom, map_sub, map_one]
-
 end
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Du
-

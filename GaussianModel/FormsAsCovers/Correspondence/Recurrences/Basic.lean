@@ -71,10 +71,6 @@ protected theorem add (h : R.Holds Fr f) (k : R.Holds Fr g) : R.Holds Fr (f + g)
 protected theorem smul (h : R.Holds Fr f) (c : ℝ) : R.Holds Fr (c • f) := by
   rw [holds_iff] at *; convert Submodule.smul_mem _ (c : ℂ) h using 1; ext; simp
 
-protected theorem neg (h : R.Holds Fr f) : R.Holds Fr (-f) := by simpa using h.smul (-1)
-
-protected theorem sub (h : R.Holds Fr f) (k : R.Holds Fr g) : R.Holds Fr (f - g) := h.add k.neg
-
 theorem left (h : R.Holds Fr f) (x : Z) : R.Holds Fr fun σ => f (x * σ) := holds_iff.2 (act_mem (holds_iff.1 h) x)
 
 theorem right (h : R.Holds Fr f) (y : Z) : R.Holds Fr fun σ => f (σ * y) := holds_iff.2 (right_mem (holds_iff.1 h) y)
@@ -125,9 +121,6 @@ theorem integrable {f : Z → ℝ} (i : LocallyIntegrable f) : Integrable fun z 
 
 theorem left (x : Z) : (fun z => φ (x * z)) ∈ lipschitzCompactSupport Z :=
   ⟨⟨_, h.1.choose_spec.comp (isometry_mul_left x).lipschitzWith⟩, h.2.comp_homeomorph (.mulLeft x)⟩
-
-theorem shift (x : Z) : Z.shift x φ ∈ lipschitzCompactSupport Z :=
-  ⟨⟨_, h.1.choose_spec.comp (isometry_mul_right x⁻¹).lipschitzWith⟩, h.2.comp_homeomorph (.mulRight x⁻¹)⟩
 
 omit h in
 theorem exists_bump {z : Z} {U} (n : U ∈ 𝓝 z) : ∃ φ ∈ lipschitzCompactSupport Z, (∀ x, 0 ≤ φ x) ∧ tsupport φ ⊆ U ∧ ∫ x, φ x = 1 := by

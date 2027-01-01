@@ -18,9 +18,4 @@ structure At (Q V : S) (w : ℝ≥0) (F : Subobject (ι.obj U)) (X : Subobject (
 variable (σ) in
 def Has (w) (F : Subobject (ι.obj U)) (X) := ∃ Q V, At σ Q V w F X
 
-theorem Good.has (h : Good σ V w F X) : Has σ w F X :=
-  have ⟨a, _⟩ := h
-  have ⟨_, _, s, ⟨q⟩, ⟨ρ⟩⟩ := Sorted.enough (ι := ι) V
-  ⟨_, _, spec_tensor a.spec s, ⟨.prod (.self a.spec) q⟩, h.good_tensorSubobject ρ⟩
-
 end GaussianFoundations.Cat.Sorts

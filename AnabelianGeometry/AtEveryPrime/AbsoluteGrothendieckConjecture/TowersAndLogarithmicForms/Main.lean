@@ -21,8 +21,6 @@ variable (p : ℕ) [Fact p.Prime]
 
 theorem genusZeroCuspWeightNorm₂AtEveryPrime : GenusZeroCuspWeightNormAtEveryPrime p := WeightsAtCusps.genusZeroCuspWeightNorm_holds_atEveryPrime (p := p)
 
-theorem tateAlgebraReductionAtEveryPrime : ReductionStatementAtEveryPrime p := TowerReduction₂.red_main_atEveryPrime p (w71_Ex_atEveryPrime p)
-
 theorem cusp_properties_hold_atEveryPrime : Cus_Cut_atEveryPrime p := CP.openSubgroup_cusps_statement_atEveryPrime p
 
 theorem placeValuesAndClassesAtEveryPrime : BasicStatementAtEveryPrime p := CP.bas_main_atEveryPrime p

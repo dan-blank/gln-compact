@@ -77,22 +77,6 @@ protected theorem mul (x : h.Size X s δ) (y : h.Size Y t ε) : h.Size (X * Y) (
   · rw [← h.emb.exc_apply_apply (F.inf f f') (F.sup a a'), h.emb.map_inf f f', h.emb.map_sup a a']
     exact Degree.dist_mul (h.on f on) (h.on a oa) ob (h.on f' on') (h.on a' oa') ob' l l' (by rwa [h.emb.exc_apply_apply f a]) (by rwa [h.emb.exc_apply_apply f' a'])
 
-theorem sub {σ : ℝ} (x : h.Size X s δ) (m : K.IsSub k X) (p : 0 < σ) (l : σ * X.rank ≤ K.rank) : h.Size K (s / σ) (δ / σ) := by
-  obtain ⟨C, N, A, c, le, rfl, rfl⟩ := m
-  have ⟨⟨n, a, q⟩, e⟩ := size_sys.1 x
-  rw [Sys.rank_sys, Sys.rank_sys] at l
-  have key {u : ℝ} (z : 0 ≤ u) : u * exc N A ≤ u / σ * exc C A := by rw [div_mul_eq_mul_div, le_div_iff₀ p]; nlinarith
-  have le := h.emb.mono (h.le c) (h.le n) le
-  refine size_sys.2 ⟨⟨c, a, (mul_pos p q).trans_le l⟩, ?_⟩
-  rw [show h.emb C ⊓ h.emb A = h.emb N ⊓ h.emb A ⊓ h.emb C by order]
-  exact (e.inf_neutral (h.neutral c)).mono (key x.size_nonneg) (key x.error_nonneg)
-
-theorem move (x : h.Size (sys N A) s δ) (a' : F A') (e : exc N A' = exc N A) (d : dist (N ⊓ A) (N ⊓ A') ≤ ε * exc N A) : h.Size (sys N A') s (δ + ε) := by
-  have ⟨⟨n, a, q⟩, z⟩ := size_sys.1 x
-  have f := h.le n
-  rw [size_sys, e, add_mul]
-  exact ⟨⟨n, a', q⟩, z.move (by rwa [← h.emb.map_inf f a, ← h.emb.map_inf f a', h.emb.dist_eq (F.inf f a) (F.inf f a')])⟩
-
 end Size
 
 def sizes (h : Height k F) : Sizes (Sys Ω) := ⟨h.Size, Size.size_nonneg, Size.error_nonneg, Size.mono, .one, Size.mul⟩

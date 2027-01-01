@@ -53,11 +53,5 @@ theorem components_eq_zero_of_sum_bracket_mul_eq_zero (hR : Rg β r) (hS : Sys �
   exact (hS i (a i)).unique ⟨Fintype.mem_piFinset.mp ha i, by simp [hom]⟩
     ⟨Fintype.mem_piFinset.mp hb i, by simp [e, hom]⟩
 
-theorem component_uniqueness_on_representatives (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.Uniq_Cut p := by
-  intro CC _ _ _ _ _ m h β r hR
-  have hr : ∀ i, 0 ≤ r i := fun i => (hR.gen i).1.le
-  exact ⟨fun y κ h0 h1 hy => normLe_exp_and_exp_sub_one hR.np hr y κ h0 h1 hy, exists_p_pow_norm_lt_expConvergenceRadius hR, sys_exists hR,
-    fun Ξ hS => ⟨fun g0 K hK hg => exists_components_normLe_of_holomorphicNormLe hR hS hK hg, fun g hg h0 => components_eq_zero_of_sum_bracket_mul_eq_zero hR hS g hg h0⟩⟩
-
 end
 end AbsoluteGrothendieck.DiscClassDeformation.ComponentNorms

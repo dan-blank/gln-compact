@@ -13,8 +13,6 @@ open Submodule (span subset_span span_le)
 open UltraPower (diag)
 open scoped ENNReal
 
-def Stencil.eqn {R R₂ : Type} [Sections R] [Ring R₂] {k} (P : Stencil R k) (y x : R → R₂) (r : Fin k) : R₂ := ∑ i, y (od (P.q r i)) * x (od (ev (P.c r i)))
-
 namespace Fixed
 variable {K F ι : Type} [OpField K] [OpField F] [Consts K F] [Fintype ι] {d : ℕ} {η : ℝ}
 

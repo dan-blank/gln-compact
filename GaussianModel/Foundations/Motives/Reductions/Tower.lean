@@ -45,8 +45,6 @@ theorem isProperMap : IsProperMap q :=
 theorem isOpenQuotientMap : IsOpenQuotientMap q :=
   ⟨q.surjective, map_continuous q.hom, MonoidHom.isOpenMap_of_sigmaCompact q.hom.toMonoidHom q.surjective (map_continuous q.hom)⟩
 
-theorem uniformContinuous : UniformContinuous q := uniformContinuous_of_continuousAt_one q.hom (map_continuous q.hom).continuousAt
-
 theorem measurePreserving : MeasurePreserving q := by
   have m := (map_continuous q.hom).measurable
   have : (volume.map q).IsMulLeftInvariant := isMulLeftInvariant_map ⟨q, map_mul q.hom⟩ m q.surjective

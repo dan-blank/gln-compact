@@ -22,12 +22,6 @@ instance [Divisors X] : CountableInterFilter (towers K X d) := inferInstanceAs (
 
 variable [Algebra ℚ K]
 
-abbrev thick [NeZero d] (T : Tower K d X) (H : T.space.Convex) (γ : Tests.Space.under H) (R : Type) [Ring R] [Algebra ℚ R] [BigLength R] : Sheaves X :=
-  thickSheaves R (T.whole.cox H) (T.whole.regular H) γ
-
-def IsExact (ζ : ℕ → Tests.Poly X) (N B : ℝ) (S : Sheaves X) : Prop := ∀ χ, S.IsTest (fun _ => True) 1 χ →
-  (∀ M, Tendsto (fun j => S.op (ζ j) χ M) (hyperfilter ℕ) (𝓝 (nearTest S ζ χ M))) ∧ S.IsTest (fun _ => True) B (N • nearTest S ζ χ)
-
 variable [NeZero d] [Divisors X]
 
 end

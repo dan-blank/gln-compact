@@ -126,6 +126,4 @@ structure Disc.IsGreen (x y : Point c) (μ : Measure D) : Prop where
 
 def Disc.green (x y : Point c) : Measure D := Classical.epsilon (Δ.IsGreen x y)
 
-def Disc.crossing : Measure D := (Δ.green (.id F) (.id F)).restrict {1}ᶜ
-
 end QuaternionForms.DiscComparison

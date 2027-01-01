@@ -41,9 +41,6 @@ theorem defect_filt (hδ : 0 ≤ δ) (x x' : RealFiltration E.Sub) :
     defect δ (e.filt x) (e.filt x') = defect δ x x' := by
   rw [defect, e.pairing_filt hδ, filt, filt, RealFiltration.norm_map, RealFiltration.norm_map, defect]
 
-theorem congruentMod_filt (hδ : 0 ≤ δ) : CongruentMod δ (e.filt x) (e.filt x') ↔ CongruentMod δ x x' := by
-  rw [congruentMod_iff_defect hδ, congruentMod_iff_defect hδ, e.defect_filt hδ]
-
 theorem height_sub_le (S : E.Sub) : (e.sub S).height ≤ S.height := by
   by_cases h : S.FinDeg <;> simp [Bundle.Sub.height, h, e.finDeg_sub, e.deg_sub]
 
@@ -58,8 +55,5 @@ end Embedding
 
 protected theorem HtLE.filt (hx : HtLE x h) (e : Embedding E F) : HtLE (e.filt x) h :=
   ⟨hx.1, (lintegral_mono fun _ => e.height_sub_le _).trans hx.2⟩
-
-protected theorem CongruentMod.filt (h : CongruentMod δ x x') (hδ : 0 ≤ δ) (e : Embedding E F) :
-    CongruentMod δ (e.filt x) (e.filt x') := (e.congruentMod_filt hδ).2 h
 
 end FontaineMazurTheory

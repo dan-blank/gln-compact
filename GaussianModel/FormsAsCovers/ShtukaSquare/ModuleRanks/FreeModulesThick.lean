@@ -46,18 +46,6 @@ theorem IsModel.thick_free (h : IsModel X ν τ 𝓐 π) {W : Type} [AddCommGrou
   refine (G.eq_zero (iSup₂_le fun p i => map_le_iff_le_comap.2 fun ξ _ => mem_sup_right fun ω _ => ?_)).trans_le bot_le
   simp [h.zero (Graded.mem_sub (p := (p.1, p.2 ω)) (k p (.inl i) ω) t) (.inr lt)]
 
-theorem IsModel.stable_relations (h : IsModel X ν τ 𝓐 π) {k} (P : Presentation X.Lim Λ k) (sub : P.needs 𝓡 ⊆ 𝓐.all) : (P.sheaf π).Stable 𝓡 (P.relations π) := fun a b s m =>
-  show P.relations π a ≤ (P.relations π b).comap _ from iSup_le fun r => iSup₂_le fun c l => map_le_iff_le_comap.2 fun w x => by
-    obtain ⟨T, -, lies⟩ := h.lies
-    have i : ev s ∈ 𝓐.sec (b - a) := sub (.inl ⟨(_, s), m, rfl⟩)
-    have i' : ev s ∈ 𝓐.sec (b - P.deg r - (a - P.deg r)) := by simpa
-    have j (l) := Graded.mem_sub (sub (.inr ⟨(r, l), rfl⟩))
-    refine mem_iSup_of_mem r (mem_iSup_of_mem (π (a - P.deg r) (b - P.deg r) (ev s) * c) (mem_iSup_of_mem (lies_mul ((lies i' (Grand.Variety.lies_ev s)).mono ?_) l) ⟨w, x, ?_⟩))
-    · rintro _ (⟨_, ⟨u, rfl⟩, rfl⟩ | ⟨u, -, rfl⟩) ⟨v, e⟩
-      exacts [even_ne_odd _ _ (TestsBoundedBy.even.injective e).symm, even_ne_odd _ _ e]
-    simp only [LinearMap.sum_apply, map_sum, LinearMap.comp_apply, ← Module.End.mul_apply, ← map_mul, ← mul_assoc]
-    exact Finset.sum_congr rfl fun l _ => by rw [← h.isRep.mul (j l b) i', ← h.isRep.mul i (j l a), (Grand.Variety.commute_evenEmbedding_oddEmbedding ..).eq]
-
 theorem IsModel.thick_row (h : IsModel X ν τ 𝓐 π) {N : SubquotientModule₂ ℚ X.Lim Λ} (o : N.Over 𝓡) (const : ∀ c ∈ consts X.Lim, c ∈ 𝓡.sec 0) {T} {Ψ : ℚ → ℚ → X.Lim → X.Lim}
     (e : ∀ a b, ∀ s ∈ 𝓐.sec (b - a), Ψ a b s = π a b s) (l : .ofReal (ν / X.tower.v) * N.len G T ≤ m) : (N.pull (fun _ => T) Ψ).Thick 𝓐 G X.geometry.toSpace {0} m := by
   have mem (c : consts X.Lim) : c.1 ∈ 𝓡.sec (T - T) := sub_self T ▸ const _ c.2

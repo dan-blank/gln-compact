@@ -85,42 +85,4 @@ variable (T) in
 theorem isWeaklyRegular_iff_seqAt (f : M →ₗ[R] N) [IsLocalizedModule T f] : IsWeaklyRegular N s ↔ SeqAt T M ⊥ s := by
   simp only [isWeaklyRegular_iff, seqAt_iff, isSMulRegular_iff_regAt T f, bot_sup_eq]
 
-theorem weaklyRegular_of_exact {f : M →ₗ[R] N} {g : N →ₗ[R] P} (i : Injective f) (e : Exact f g) (p : Surjective g) (hM : IsWeaklyRegular M s)
-    (hP : IsWeaklyRegular P s) : IsWeaklyRegular N s := by
-  induction s generalizing M N P with
-  | nil => simp
-  | cons a s ih =>
-    rw [isWeaklyRegular_cons_iff] at hM hP ⊢
-    refine ⟨isSMulRegular_of_range_eq_ker i e.linearMap_ker_eq.symm hM.1 hP.1,
-      ih ?_ (QuotSMulTop.map_exact a e p) (QuotSMulTop.map_surjective a p) hM.2 hP.2⟩
-    simpa using QuotSMulTop.map_first_exact_on_four_term_exact_of_isSMulRegular_last ((LinearMap.exact_zero_iff_injective M f).2 i) e hP.1
-
-theorem weaklyRegular_mul (ha : IsWeaklyRegular M (a :: s)) (hb : IsWeaklyRegular M (b :: s)) : IsWeaklyRegular M (a * b :: s) := by
-  rw [isWeaklyRegular_cons_iff] at ha hb ⊢
-  have mem (c : R) (m : M) : m ∈ c • (⊤ : Submodule R M) ↔ ∃ n, c • n = m := by simp [Submodule.mem_smul_pointwise_iff_exists]
-  have l : (a * b) • (⊤ : Submodule R M) ≤ a • ⊤ := fun m => by rw [mem, mem]; exact fun ⟨n, h⟩ => ⟨b • n, by rwa [← mul_smul]⟩
-  have e : b • (⊤ : Submodule R M) = ((a * b) • ⊤ : Submodule R M).comap (LinearMap.lsmul R M a) := by
-    ext m
-    simp only [mem, Submodule.mem_comap]
-    exact exists_congr fun n => by rw [mul_smul]; exact (Injective.eq_iff ha.1).symm
-  refine ⟨ha.1.mul hb.1, weaklyRegular_of_exact (f := Submodule.mapQ _ _ _ e.le) ?_ ?_ (Submodule.factor_surjective l) hb.2 ha.2⟩
-  · rw [← LinearMap.ker_eq_bot, Submodule.ker_mapQ, ← e, Submodule.mkQ_map_self]
-  · rw [LinearMap.exact_iff, Submodule.ker_mapQ, Submodule.range_mapQ]
-    congr 1
-    ext m
-    exact mem a m
-
-theorem weaklyRegular_powers (h : IsWeaklyRegular M s) (e : List.Forall₂ (fun a b => ∃ n : ℕ, b = a ^ n) s t) : IsWeaklyRegular M t := by
-  induction e generalizing M with
-  | nil => exact h
-  | cons e _ ih =>
-    obtain ⟨n, rfl⟩ := e
-    rw [isWeaklyRegular_cons_iff] at h
-    induction n with
-    | zero =>
-      have : Subsingleton (QuotSMulTop (1 : R) M) := Submodule.Quotient.subsingleton_iff.2 (one_smul ..)
-      rw [pow_zero]
-      exact .cons (.one M) ⟨fun _ _ _ _ _ => Subsingleton.elim ..⟩
-    | succ n hn => rw [pow_succ]; exact weaklyRegular_mul hn (.cons h.1 (ih h.2))
-
 end RamanujanBound.Variety

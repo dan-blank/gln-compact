@@ -65,10 +65,6 @@ variable (A : Strips D G) {w : ℕ} {ξ ξ' ℓ ℓ' h h' : ℝ} {g : G}
 
 def strip (ξ ℓ h : ℝ) (g : G) : A.Z → ℝ := constIndicatorProfile h {z | A.Z.pos z ∈ Ioo (ξ - A.t) (ξ - A.t + ℓ) ∧ A.col z = g}
 
-omit [Fintype G] in
-theorem stripOf_eq (ξ ℓ h g) : stripOf h (ξ - A.t) ℓ g = A.strip ξ ℓ h (A.equiv g) := by
-  simp only [stripOf, strip, A.col_eq, A.equiv.apply_eq_iff_eq, Subtype.ext_iff]
-
 def K (w : ℕ) (ξ ℓ h : ℝ) (g : G) : L.Sub Unit := A.C.K w (A.strip ξ ℓ h g)
 
 omit [Fintype G] in
@@ -117,25 +113,6 @@ theorem K_le (ξ g) (f : Fits w ℓ h) (p : 0 ≤ h') (l : h' ≤ h) (a : ξ ≤
 
 def Crosses (ω : PrimePlace L) : Prop := ∀ ⦃w ξ ℓ h ξ' ℓ' h' d⦄ (g), Fits w ℓ h → 0 ≤ h' → 0 < d → h' + d ≤ h → ξ + log ω.1 ≤ ξ' →
   ξ' + ℓ' ≤ ξ + log ω.1 + ℓ → ReductionLE ω.2 (D.thick d (ξ - A.t) ω) (A.K w ξ ℓ h g) (A.K w ξ' ℓ' h' (g * A.F ω))
-
-theorem crosses {p} (hp : p ∈ A.C.good) : ∀ᵐ v ∂placesOver D p, A.Crosses (p, v) := by
-  filter_upwards [A.C.crossing p hp, A.col_frob hp] with v hv e w ξ ℓ h ξ' ℓ' h' d g f n hd l a b
-  have := prime_pos p
-  rw [show D.thick d (ξ - A.t) (p, v) = d * exp (ξ - A.t + log p) * log p / p * D.ord p v by
-    rw [PrimeDivisors.thick, exp_add, exp_log this]; field_simp]
-  refine hv w _ _ (A.isOpenProfile ξ ℓ g f.thick.le) (A.isOpenProfile _ _ _ n) ⟨ξ' - A.t, fun z hz => ?_⟩ (A.mass_lt _ _ f) _ (by positivity) fun z hz => ?_
-  · exact ⟨(mem_of_constIndicatorProfile_pos hz).1.1.le, by linarith [(mem_of_constIndicatorProfile_pos hz).1.2, f.le]⟩
-  · obtain ⟨⟨x, y⟩, c⟩ := mem_of_constIndicatorProfile_pos hz
-    refine le_trans (add_le_add (constIndicatorProfile_le n z) ?_) (l.trans (slab_apply_of_mem ?_).ge)
-    · rw [div_le_iff₀ (A.Z.exp_pos z), Flow.exp]; gcongr; linarith
-    · simp [c, e, A.C.pos_frob]; constructor <;> linarith
-
-theorem apart {p} (hp : p ∈ A.C.good) (f : Fits w ℓ h) {n : ℕ} (l : n * ℓ ≤ log p) (m : h * log p < w) (ξ) : ∀ᵐ v ∂placesOver D p,
-    rk ((Finset.range n ×ˢ .univ).inf fun i => Places.val v (A.K w (ξ + i.1 * ℓ) ℓ h i.2)) ≤ 1 - n * (h * ℓ) / w := by
-  have := Finite.of_equiv _ A.equiv.symm
-  refine (A.C.apart p hp).mono fun v k => (rk_mono fun x m => Lin.Sub.mem_inter.2 fun i => ?_).trans_eq (k w n h (ξ - A.t) ℓ f.thick ⟨f.pos, f.le⟩ l m)
-  rw [sub_add_eq_add_sub, stripOf_eq]
-  exact Finset.inf_le (f := fun i : ℕ × G => Places.val v (A.K w (ξ + i.1 * ℓ) ℓ h i.2)) (b := (i.1.1, A.equiv i.2)) (by simp) m
 
 end Strips
 end GaussianFoundations.Motives.Marks

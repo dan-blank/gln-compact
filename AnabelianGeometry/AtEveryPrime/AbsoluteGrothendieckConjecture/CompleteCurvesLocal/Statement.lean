@@ -32,10 +32,6 @@ def ExistsOpenTowerAtEveryPrime : Prop := ∃ T : PreAtEveryPrime A, T.Tower ∧
 
 end Tw
 
-def TowerGroupOpenAtEveryPrime : Prop := ∀ (X : BaseAtEveryPrime p) (A : ArithAtEveryPrime X) (T : PreAtEveryPrime A), T.Tower → T.HasOpenGroup
-
-def CurveOfOpenAndPointsAtEveryPrime : Prop := ∀ (X : BaseAtEveryPrime p) (A : ArithAtEveryPrime X), ExistsOpenTowerAtEveryPrime A → PtsAtEveryPrime A → IsCurve1 p A.ρ1 (nil X.F) X.g
-
 def LocalTheoremConverseAtEveryPrime : Prop := 2 ≤ p → ∀ (G1 : Subgroup (padicAbsGaloisGroup p)) (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (ρ1 : G1 →* MulAut F) (ρ : H0 →* MulAut F) (g : ℕ),
     2 ≤ g → CurveSurfaceGroup.Act p ρ1 ρ → IsCurve1 p ρ1 (nil F) g → SurfaceGroupGaloisHypothesesAtEveryPrime p H0 F ρ ∧ OnlyWeightsZeroOne p ρ ∧ HasHodgeTateHomology ρ1 ∧ HasHodgeTateSection₂ p ρ1 ∧
@@ -87,9 +83,6 @@ def CurveUniquenessAtEveryPrime : Prop := ∀ (X : BaseAtEveryPrime p) (A : Arit
 def RiemannHurwitzFormulaAtEveryPrime : Prop := ∀ (X : BaseAtEveryPrime p) (A : ArithAtEveryPrime X) (T : PreAtEveryPrime A) (V : Subgroup X.F)
     [FiniteDimensional (RatFunc (Qb p)) (T.M ⊤)] [FiniteDimensional (RatFunc (Qb p)) (T.M V)], IsOpen (V : Set X.F) →
     (FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M V) : ℤ) - 1 = (T.D ⊓ V).relIndex T.D * ((FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M ⊤) : ℤ) - 1)
-
-def FullTowerIsCurveTowerAtEveryPrime : Prop := ∀ (X : BaseAtEveryPrime p) (A : ArithAtEveryPrime X) (T : PreAtEveryPrime A) [FiniteDimensional (RatFunc (Qb p)) (T.M ⊤)],
-    T.E = ⊤ → FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M ⊤) ≤ X.g → IsCurve1 p A.ρ1 (nil X.F) X.g
 
 end
 

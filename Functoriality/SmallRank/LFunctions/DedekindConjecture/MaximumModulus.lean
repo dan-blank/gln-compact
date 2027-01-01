@@ -19,19 +19,6 @@ variable {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algeb
 
 def Good (T : Finset (Pl K)) (𝔞 : Ideal (𝓞 K)) : Prop := 𝔞 ≠ ⊥ ∧ ∀ w ∈ T, ¬ 𝔞 ≤ w.asIdeal
 
-theorem finite_places_above₄ (S : Finset (Pl F)) :
-    {w : Pl K | ∃ v ∈ S, w.asIdeal.comap (algebraMap (𝓞 F) (𝓞 K)) = v.asIdeal}.Finite := by
-  have hP : (∏ v ∈ S, v.asIdeal) ≠ ⊥ := Finset.prod_ne_zero_iff.2 fun v _ => v.ne_bot
-  have hI : Ideal.map (algebraMap (𝓞 F) (𝓞 K)) (∏ v ∈ S, v.asIdeal) ≠ 0 := fun h =>
-    hP ((Ideal.map_eq_bot_iff_of_injective (FaithfulSMul.algebraMap_injective (𝓞 F) (𝓞 K))).1 h)
-  refine (Ideal.finite_factors hI).subset ?_
-  rintro w ⟨v, hv, e⟩
-  refine Ideal.dvd_iff_le.2 (Ideal.map_le_iff_le_comap.2 ?_)
-  rw [e]
-  exact Ideal.le_of_dvd (Finset.dvd_prod_of_mem _ hv)
-
-def TS (K : Type) [Field K] [NumberField K] [Algebra F K] (S : Finset (Pl F)) : Finset (Pl K) := (finite_places_above₄ S).toFinset
-
 end DedekindConjecture.goods
 end
 end

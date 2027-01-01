@@ -30,9 +30,6 @@ structure Part (𝓕 : Factor) where
 variable (L n) in
 theorem mark_mem [NeZero n] : legField L n ((intField L).incl (mark L)) := intField_le_legField L n ((intField L).incl_mem (mark L))
 
-def onePart {𝓗 : Setting L (base n)} (h : 𝓗.SeesLegs) : G.Part 𝓗.factor := ⟨G.one, by rintro _ _ _ ⟨C, -, rfl⟩; exact ⟨C, trivial, (G.one_const C).symm⟩,
-  G.one_flow, 𝓗.isSharp, _, h.legs (mark_mem L _) (mark_spec L).1 (mark_spec L).2, fun _ => rfl⟩
-
 variable {G} {J : Type} {𝓕 : J → Factor} (Q : ∀ j, G.Part (𝓕 j))
 
 def compositum : Compositum 𝓕 G.flow := ⟨(Q · |>.emb), (Q · |>.const), fun j _ _ t _ X => (Q j).flow X t⟩
@@ -42,33 +39,6 @@ variable [NeZero n] {𝓖 : Setting L n} (sees : 𝓖.SeesLegs)
 def Copy.part (c : G.Copy) : G.Part 𝓖.factor := ⟨c.emb, c.mem, c.flow, 𝓖.isSharp, _, sees.legs (mark_mem L n) (mark_spec L).1 (mark_spec L).2, by
   simp only [Fin.forall_fin_two, Ground.legs, sysMap_sys, Matrix.cons_val_zero, Matrix.cons_val_one, c.legs (mark_mem L n)]; simp⟩
 
-variable (𝓕 𝓖 u) in
-abbrev factors : J ⊕ Fin u → Factor := fun | .inl j => 𝓕 j | .inr _ => 𝓖.factor
-
-namespace Power
-variable (P : G.Power u)
-
-def parts : ∀ j, P.top.Part (factors u 𝓕 𝓖 j)
-  | .inr i => (P.copy i).part sees
-  | .inl j => ⟨P.emb.comp (Q j).emb, fun m => have ⟨C, _, e⟩ := (Q j).const m; ⟨C, trivial, (P.const C).symm.trans (congrArg _ e)⟩,
-      fun X t => (congrArg _ ((Q j).flow X t)).trans (P.flow _ t), (Q j).sharp, (Q j).legs.imp fun M ⟨l, e⟩ => ⟨l, fun i => by
-        refine Eq.trans ?_ ((congrArg (sysMap P.emb) (e i)).trans (by simp only [legs, sysMap_sys, P.one]))
-        rw [← (M i).sys_source]; simp only [sysMap_sys]; rfl⟩⟩
-
-def baseFlow : Powers.Flow P.emb.range := { P.top.flow with emb_mem := by rintro _ _ t _ - ⟨X, -, rfl⟩; exact ⟨_, trivial, P.flow X t⟩ }
-
-abbrev total : Compositum (factors u 𝓕 𝓖) P.top.flow := compositum (P.parts Q sees)
-
-def fibre : Compositum (factors u 𝓕 𝓖) P.baseFlow := ⟨(P.total Q sees).emb, fun j _ _ _ m => P.consts_le ((P.total Q sees).const j m), (P.total Q sees).flow⟩
-
-variable [Fintype J] [DecidableEq J] (two : ∀ j, (𝓕 j).d = 2)
-
-include two
-
-variable {P Q sees} (h : P.Independent)
-include h
-
-end Power
 end Ground
 
 variable (L n) in
@@ -126,27 +96,6 @@ theorem cover_generated : (coverOne n F).range ⊔ (coverSquare n F).range = ⊤
 
 variable (𝓗 : Setting L (base n)) (𝓜 : F.Moderate) (𝓣 : F.Two)
 
-def squarePart : (cover n F).Part (𝓜.sqFactor 𝓣) where
-  emb := coverSquare n F
-  const := by
-    rintro _ _ _ ⟨C, -, rfl⟩
-    exact ⟨C, trivial, cover_ext ((incl_coverOne _).trans ((Base.Point.emb_const _ C).trans ((incl_coverSquare _).trans (CoverField.toPow_const ..)).symm))⟩
-  flow X t := cover_ext ((incl_coverSquare _).trans (((graphs.square 𝓜 𝓣).flow t X).trans ((incl_coverFlow ..).trans (congrArg _ (incl_coverSquare X))).symm))
-  sharp := 𝓜.isSharp_sq 𝓣
-  legs := ⟨_, 𝓜.legs 𝓣 (Z := SubField.inclusion F.int_le (mark L)) (by simpa using (mark_spec L).1) (by simpa using (mark_spec L).2), by
-    have z := Ground.mark_mem L (base n)
-    have e : (intField L).incl (mark L) = (Kbar L).incl (SubField.inclusion (show F.field ≤ (Kbar L).field from F.le_closure) (SubField.inclusion F.int_le (mark L))) := by
-      simp only [SubField.incl_inclusion]
-    simp only [Fin.forall_fin_two, Ground.legs, sysMap_sys, Matrix.cons_val_zero, Matrix.cons_val_one]
-    rw [e] at z ⊢
-    constructor <;> refine (sysMap_sys (coverSquare n F) _ _).trans <| congrArg₂ sys (show coverSquare n F (⊤ : Lin.Sub _ Unit) = coverOne n F ⊤ by simp)
-      (cover_ext ((incl_coverSquare _).trans (Eq.trans ?_ (incl_coverOne _).symm)))
-    exacts [(CoverField.toPow_leg₂ ..).trans (Base.Point.emb_leg₂ _ z).symm, (CoverField.toPow_leg₁ ..).trans (Base.Point.emb_leg₁ _ z).symm]⟩
-
-abbrev surfaceFactors : Bool → Factor := fun | true => 𝓜.sqFactor 𝓣 | false => 𝓗.factor
-
 variable {𝓗} (sees : 𝓗.SeesLegs)
-
-def surface : ∀ j, (cover n F).Part (surfaceFactors 𝓗 𝓜 𝓣 j) | true => squarePart 𝓜 𝓣 | false => (cover n F).onePart sees
 
 end FormsAsCovers.Powers.Points

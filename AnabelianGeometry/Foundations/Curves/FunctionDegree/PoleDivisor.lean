@@ -23,13 +23,6 @@ def FunctionDegreeEqDegPoleDivisor (g : ℤ) : Prop :=
   ∀ (f : F) (D : B.HDiv K F), f ≠ 0 → PolesAre f D → 1 ≤ D.deg →
     (Module.finrank (IntermediateField.adjoin K {f}) F : ℤ) = D.deg
 
-def ElementDegreeSubadditivity (g : ℤ) : Prop :=
-  IsAlgClosed K → B.IsFunField K F → B.IsGenus K F g →
-    (∀ c : K, functionDegree₂ K F (algebraMap K F c) = 0) ∧
-    (∀ a b : F, functionDegree₂ K F (a + b) ≤ functionDegree₂ K F a + functionDegree₂ K F b) ∧
-    (∀ a b : F, functionDegree₂ K F (a * b) ≤ functionDegree₂ K F a + functionDegree₂ K F b) ∧
-    (∀ a : F, functionDegree₂ K F a⁻¹ = functionDegree₂ K F a)
-
 end UltralimitFunctionField
 end G
 end PadicSections

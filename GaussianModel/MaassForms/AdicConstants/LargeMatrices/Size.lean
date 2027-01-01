@@ -116,23 +116,14 @@ theorem of_entries (h : SizeLe a D) (e : ∀ᶠ i in τ.𝒰, ∀ u u', b i u u'
 
 theorem congr (h : SizeLe a D) (e : ∀ᶠ i in τ.𝒰, a i = a' i) : SizeLe a' D := h.of_entries (e.mono fun _ e u u' => .inr ⟨u, u', e ▸ rfl⟩)
 
-theorem submatrix (h : SizeLe a D) (e : ∀ i, μ i → ι i) (f : ∀ i, ν i → κ i) : SizeLe (fun i => (a i).submatrix (e i) (f i)) D :=
-  h.of_entries (.of_forall fun _ _ _ => .inr ⟨_, _, rfl⟩)
-
-theorem transpose (h : SizeLe a D) : SizeLe (fun i => (a i)ᵀ) D := h.of_entries (.of_forall fun _ _ _ => .inr ⟨_, _, rfl⟩)
-
 @[simp] theorem zero : SizeLe (fun i => (0 : Matrix (ι i) (κ i) K)) D := Below.zero.sizeLe
 
 @[simp] theorem one [∀ i, DecidableEq (ι i)] : SizeLe (fun i => (1 : Matrix (ι i) (ι i) K)) 0 := Below.one.sizeLe
-
-theorem neg (h : SizeLe a D) : SizeLe (fun i => -a i) D := by simpa [SizeLe] using h
 
 theorem fromRows {b : ∀ i, Matrix (μ i) (κ i) K} (h : SizeLe a D) (h' : SizeLe b D) : SizeLe (fun i => fromRows (a i) (b i)) D :=
   fun v c l => by simpa using ⟨h v c l, h' v c l⟩
 
 theorem add (h : SizeLe a D) (h' : SizeLe a' D) : SizeLe (fun i => a i + a' i) D := Sums.add.sizeLe (h.fromRows h')
-
-theorem sub (h : SizeLe a D) (h' : SizeLe a' D) : SizeLe (fun i => a i - a' i) D := by simpa only [sub_eq_add_neg] using h.add h'.neg
 
 theorem sum {α : Type*} {s : Finset α} {a : α → ∀ i, Matrix (ι i) (κ i) K} (h : ∀ k ∈ s, SizeLe (a k) D) : SizeLe (fun i => ∑ k ∈ s, a k i) D := by
   simpa only [Finset.sum_fn] using s.sum_induction a (SizeLe · D) (fun _ _ => add) zero h
@@ -159,8 +150,6 @@ theorem congr (h : Admissible a) (e : ∀ᶠ i in τ.𝒰, a i = a' i) : Admissi
 
 theorem submatrix (h : Admissible a) (e : ∀ i, μ i → ι i) (f : ∀ i, ν i → κ i) : Admissible fun i => (a i).submatrix (e i) (f i) :=
   h.of_entries (.of_forall fun _ _ _ => .inr ⟨_, _, rfl⟩)
-
-theorem transpose (h : Admissible a) : Admissible fun i => (a i)ᵀ := h.of_entries (.of_forall fun _ _ _ => .inr ⟨_, _, rfl⟩)
 
 theorem of_zero_one (h : ∀ i u u', a i u u' = 0 ∨ a i u u' = 1) : Admissible a := (Below.of_zero_one h).admissible
 
@@ -197,9 +186,6 @@ abbrev asMatrix (x : τ → K) (i : τ) : Matrix Unit Unit K := .of fun _ _ => x
 theorem Admissible.smul {x : τ → K} (h : Admissible (asMatrix x)) (h' : Admissible a) : Admissible fun i => x i • a i :=
   (h.kronecker h').submatrix (fun _ u => ((), u)) fun _ u => ((), u)
 
-theorem SizeLe.smul {x : τ → K} (h : SizeLe (asMatrix x) D) (h' : SizeLe a E) : SizeLe (fun i => x i • a i) (D + E) :=
-  (h.kronecker h').submatrix (fun _ u => ((), u)) fun _ u => ((), u)
-
 theorem exists_abs_le (x : K) : ∃ D : Spot K →₀ ℝ, 0 ≤ D ∧ ∀ v : Spot K, v.abs x ≤ Real.exp (D v) := by
   obtain rfl | n := eq_or_ne x 0
   · exact ⟨0, by simp⟩
@@ -226,8 +212,6 @@ theorem SizeLe.const (x : K) : SizeLe (asMatrix fun _ : τ => x) 0 := fun v _ p 
   ((Scale.Poly.const ⌈v.abs x⌉₊).le_exp p).mono fun _ l _ _ => (Nat.le_ceil _).trans l
 
 theorem Admissible.const_smul (h : Admissible a) (x : K) : Admissible fun i => x • a i := (Admissible.const x).smul h
-
-theorem SizeLe.const_smul (h : SizeLe a D) (x : K) : SizeLe (fun i => x • a i) D := by simpa using (SizeLe.const x).smul h
 
 theorem Below.of_isIntegral {C : ℝ} (h : ∀ᶠ i in τ.𝒰, ∀ u u', IsIntegral ℤ (a i u u') ∧ house (a i u u') ≤ Real.exp (C * τ.N i)) :
     Below a (.single none (finrank ℚ K * C)) := h.mono fun i h v u u' => by

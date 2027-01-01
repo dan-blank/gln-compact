@@ -24,13 +24,6 @@ theorem valuation_unif_zpow_le_zpow_iff {V : HPlace ka K} {t : K} (ht : IsUnif V
   have h0 : 0 < V.1.valuation t := zero_lt_iff.2 (Voc_unif_ne_zero V ht)
   exact zpow_le_zpow_iff_right_of_lt_one₀ h0 ht.1
 
-theorem valuation_unif_zpow_eq_zpow_iff {V : HPlace ka K} {t : K} (ht : IsUnif V t) (a b : ℤ) :
-    V.1.valuation t ^ a = V.1.valuation t ^ b ↔ a = b := by
-  constructor
-  · intro h
-    exact le_antisymm ((valuation_unif_zpow_le_zpow_iff ht b a).1 h.ge) ((valuation_unif_zpow_le_zpow_iff ht a b).1 h.le)
-  · rintro rfl; rfl
-
 theorem deg_nonneg {D : HDiv ka K} (hD : 0 ≤ D) : 0 ≤ D.deg := by
   unfold HDiv.deg
   exact Finsupp.sum_nonneg fun V _ => mul_nonneg (Finsupp.le_def.1 hD V) (Nat.cast_nonneg _)
@@ -66,16 +59,6 @@ theorem finrank_riemannRochSpace_zero₃ (hF : IsFunField ka K) : Module.finrank
   have hpos : 0 < Module.finrank ka (LSp (0 : HDiv ka K)) := by
     rw [Module.finrank_pos_iff_exists_ne_zero]
     exact ⟨⟨1, hmem⟩, fun h => one_ne_zero (congrArg Subtype.val h)⟩
-  omega
-
-theorem deg_zero (hF : IsFunField ka K) (a : K) (D : HDiv ka K) (ha : a ≠ 0)
-    (hD : IsDivOf ka K a D) : D.deg = 0 := by
-  have h1 := deg_nonpos_of_isDivOf hF ha hD
-  have hD' : IsDivOf ka K a⁻¹ (-D) := by
-    intro V t ht
-    rw [map_inv₀, hD V t ht, Finsupp.neg_apply, zpow_neg]
-  have h2 := deg_nonpos_of_isDivOf hF (inv_ne_zero ha) hD'
-  have : (-D).deg = - D.deg := (degHom ka K).map_neg D
   omega
 
 end PrincipalDivisorDegreeZero₃

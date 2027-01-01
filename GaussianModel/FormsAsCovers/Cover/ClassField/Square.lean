@@ -115,9 +115,6 @@ theorem sqMap_emb (h' : Receives n F') (le : F.field ≤ F'.field) : sqMap le (h
 
 @[simp] theorem emb_const (C : (Const L).Sub ι) : h.emb (Sht.const _ _ C) = F.sqConst C := h.emb_eq (by rw [Shtuka.Base.Point.emb_const, CoverField.toPow_const])
 
-theorem emb_flow (t : ℝ) : h.emb ((Sht.scaling _ _).emb t X) = F.sqScaling.emb t (h.emb X) :=
-  h.emb_eq (by rw [Shtuka.Base.Point.emb_flow, CoverField.toPow_flow, toPow_emb]; rfl)
-
 theorem emb_leg₁ {Z : F.lin.Sub ι} (m : legField L (base n) (F.incl Z)) : h.emb (Sht.leg₁ L _ (F.incl Z)) = F.leg₁ Z := by
   rw [← SubField.incl_inclusion (le_bar F)] at m ⊢
   exact h.emb_eq (by rw [Shtuka.Base.Point.emb_leg₁ _ m, CoverField.toPow_leg₁])

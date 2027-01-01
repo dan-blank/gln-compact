@@ -19,9 +19,6 @@ theorem add (h : w.Controlled f s) (k : w.Controlled g s) : w.Controlled (fun z 
   exact ⟨_, c.union d, fun u => Or.rec (a u) (b u), fun e r t m => by
     simpa only [map_add] using (h e (fun u m => r u (.inl m)) t m).add (k e (fun u m => r u (.inr m)) t m)⟩
 
-theorem neg (h : w.Controlled f s) : w.Controlled (fun z t => -f z t) s := by simpa using h.mul fun _ => -1
-theorem sub (h : w.Controlled f s) (k : w.Controlled g s) : w.Controlled (fun z t => f z t - g z t) s := h.add k.neg
-
 theorem integral [MeasurableSpace T] {ν : Measure T} {B : T → ℝ} (h : w.Controlled f s) (m : ∀ z, AEStronglyMeasurable (f z) ν) (int : Integrable B ν)
     (le : ∀ᵐ t ∂ν, t ∈ s ∧ ∀ z, |f z t| ≤ B t) : (w fun z => ∫ t, f z t ∂ν) = ∫ t, w (f · t) ∂ν := by
   obtain ⟨D, c, b, h⟩ := h
@@ -54,16 +51,6 @@ theorem exists_countable_cofinal [LinearOrder T] [TopologicalSpace T] [OrderTopo
   refine ⟨D, s, c, fun t m => ?_⟩
   obtain ⟨d, m, lt⟩ := mem_iUnion₂.1 (e.ge (by simpa using h t m : t ∈ ⋃ a ∈ A, Iio a))
   exact ⟨d, m, le_of_lt lt⟩
-
-theorem controlled_of_equicontinuous [TopologicalSpace T] [TopologicalSpace.SeparableSpace T] {f : P → T → ℝ} (h : Equicontinuous f)
-    (b : ∀ t, Bdd (f · t)) : w.Controlled f univ := by
-  obtain ⟨D, c, d⟩ := TopologicalSpace.exists_countable_dense T
-  refine ⟨_, c.image fun t => (f · t), forall_mem_image.2 fun t _ => b t, fun e r t _ => ?_⟩
-  have k : EquicontinuousAt (fun (e : P → P) t => w.map e (f · t)) t := Metric.equicontinuousAt_iff_right.2 fun ε p => by
-    obtain ⟨δ, d, lt⟩ := exists_pos_mul_lt p w.mass
-    refine (Metric.equicontinuousAt_iff_right.1 (h t) δ d).mono fun s h e => lt_of_le_of_lt ?_ lt
-    rw [Real.dist_eq, ← map_sub]; exact (w.map e).abs_le_mass_mul fun z => (h z).le
-  exact (k.comp e).tendsto_of_mem_closure (k.continuousAt id).continuousWithinAt (forall_mem_image.1 r) (d t)
 
 variable {f : P → ℝ → ℝ} {s : Set ℝ} {a b : ℝ}
 

@@ -148,20 +148,8 @@ theorem Akin.trans (h : Akin f f') (h' : Akin f' f'') : Akin f f'' := by
   refine ⟨c, fun x => ?_⟩
   rw [show map c (.id Λ) x = _ from (map_map (.id Λ) b a (.id Λ) c x).symm, h, map_ppow, h']
 
-theorem Akin.coeff (h : Akin f f') (a : Λ) : f (algebraMap Λ _ a) = f' (algebraMap Λ _ a) := by
-  obtain ⟨k, i, h⟩ := h; rw [← i.map_coeff, h]
-
 theorem Akin.eq (h : Akin f f'') (h' : Akin f' f'') (e : ∀ g, f (E.univ Λ g) = f' (E.univ Λ g)) : f = f' := by
   obtain ⟨k, _, h⟩ := h.trans (h'.imp fun _ h => h.imp fun _ h a => (h a).symm)
   exact RingHom.ext (E.mem_subring (f.eqLocus f') h e)
-
-theorem exists_akin (f : E.𝔸 Λ →+* R) (ν : G →* R) {k : ℕ} (h : ν ^ p ^ k = 1) : ∃ f', Akin f' f ∧ ∀ g, f' (E.univ Λ g) = f (E.univ Λ g) * ν g := by
-  have h g : ν g ^ p ^ k = 1 := DFunLike.congr_fun h g
-  have c : AdicCont ⊥ ν.toHomUnits := .of_isOpen_ker _ (Subgroup.isOpen_mono (by rintro _ ⟨g, rfl⟩; ext; simp [h]) (IsFiniteZpModule.isOpen_range_pow G k))
-  refine ⟨(eval f ⊥ _ c).comp (E.comul Λ), ⟨k, E.isHom_ppow k, fun a => ?_⟩, by simp [coe_univ, comul_algebraMap]⟩
-  have := ringHom_ext (p := p) ⊥ (F := (f.comp (map (E.isHom_ppow k) (.id Λ))).comp (aug _ G).toRingHom)
-    (F' := (eval f ⊥ _ c).comp ((mapCoeff G (map (E.isHom_ppow k) (.id Λ))).comp (push _ (.id G ^ p ^ k)).toRingHom))
-    (fun n => ⟨⊤, by simp⟩) (by simp) (by simp [h])
-  simpa [aug_comul, comul_map] using (DFunLike.congr_fun this (E.comul Λ a)).symm
 
 end ArtinSoluble.L.Edge

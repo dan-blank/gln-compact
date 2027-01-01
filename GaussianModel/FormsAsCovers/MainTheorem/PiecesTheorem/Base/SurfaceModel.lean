@@ -2,7 +2,9 @@ import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Base.Places
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Base.Compositum
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Legs.Main
 import GaussianModel.FormsAsCovers.MainTheorem.Model.TotalSpace.CoverSquare
-import GaussianModel.FormsAsCovers.Cover.ClassField.Main
+import GaussianModel.FormsAsCovers.Cover.ClassField.FiniteDimension
+import GaussianModel.FormsAsCovers.FibrePowers.Points.Fibration
+import GaussianModel.MaassForms.TwoLegs.Reciprocity.ClassField.Conjugation
 noncomputable section
 namespace FormsAsCovers.Summit.Total
 open Filter Topology Grand Grand.Limit FormsAsCovers.Graph FormsAsCovers.Period FormsAsCovers.Powers NumberField

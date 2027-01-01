@@ -101,22 +101,4 @@ def arrowHom (h : Entries (C.deg (b - a)) f) : ((T.times L P).twist a).Hom ((T.t
 
 end Graded.Mod
 
-namespace Forms.Axes
-open Graded.Mod
-variable (x : C.Axes r) (n)
-
-structure IsSplit (a b : G) (f : ∀ i, Matrix (V i) (W i) A) : Prop where
-  entries : Entries (C.deg (b - a)) f
-  out (j) : ∃ h : ∀ i, Matrix (W i) (V i) A, Entries (C.deg (n • x.unit - (b - a))) h ∧ ∀ᶠ i in τ.𝒰, f i * h i * f i = x.val j i ^ n • f i
-
-structure IsExact (a b c : G) (g : ∀ i, Matrix (U i) (V i) A) (f : ∀ i, Matrix (V i) (W i) A) : Prop where
-  left : Entries (C.deg (b - a)) g
-  right : Entries (C.deg (c - b)) f
-  zero : ∀ᶠ i in τ.𝒰, g i * f i = 0
-  out (j) : ∃ (h : ∀ i, Matrix (V i) (U i) A) (k : ∀ i, Matrix (W i) (V i) A), Entries (C.deg (n • x.unit - (b - a))) h ∧ Entries (C.deg (n • x.unit - (c - b))) k ∧
-    ∀ᶠ i in τ.𝒰, h i * g i + f i * k i = x.val j i ^ n • 1
-
-variable {x n} (T : C.graded.Mod K) (L : Layout Λ) (O : Place Λ U) (P : Place Λ V) (Q : Place Λ W)
-
-end Forms.Axes
 end Arakelov

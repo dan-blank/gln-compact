@@ -69,16 +69,8 @@ theorem exists_int (h : φ.Dense) (x : 𝒪 F) (s : ℝ) : ∃ a : 𝒪 E, s ≤
   let ⟨a, l⟩ := h x (max s 0)
   ⟨.mk a (by simpa using le_v_sub x.v_nonneg (le_v_of_le l (le_max_right ..))), le_v_of_le l (le_max_left ..)⟩
 
-theorem denseRange_int (h : φ.Dense) : DenseRange φ.int := fun x => by
-  choose a l using fun n : ℕ => h.exists_int x n
-  exact mem_closure_of_tendsto (f := fun n => φ.int (a n)) (𝒪.tendsto_iff.2 (Completing.tendstoM l)) (by simp)
-theorem surjective [VComplete E] (h : φ.Dense) : Surjective φ := fun x => (h.exists_tendstoM x).elim fun _ => φ.exists_of_tendstoM
-
 theorem ext (h : φ.Dense) {ψ χ : F →ₒ K} (p : Scales c ψ) (q : Scales d χ) (e : ∀ a, ψ (φ a) = χ (φ a)) : ψ = χ :=
   OpHom.ext fun x => let ⟨_, t⟩ := h.exists_tendstoM x; (p.tendstoM_iff.2 t).unique (by simpa only [e] using q.tendstoM_iff.2 t)
-
-theorem hom_ext (h : φ.Dense) {ψ χ : F →ᵥ K} (e : ∀ a, ψ (φ a) = χ (φ a)) : ψ = χ :=
-  ValuedFieldHom.ext fun a => congr($(h.ext ψ.scales χ.scales e) a)
 
 theorem exists_scales [VComplete K] (h : φ.Dense) {ψ : E →ₒ K} (p : Scales c ψ) : ∃ χ : F →ₒ K, Scales c χ ∧ ∀ a, χ (φ a) = ψ a := by
   obtain ⟨f, co, e⟩ := Completing.exists_extension _ (Completing.isometry_meas φ)
@@ -94,15 +86,6 @@ theorem exists_scales [VComplete K] (h : φ.Dense) {ψ : E →ₒ K} (p : Scales
 
 theorem exists_hom [VComplete K] (h : φ.Dense) (ψ : E →ᵥ K) : ∃ χ : F →ᵥ K, ∀ a, χ (φ a) = ψ a :=
   let ⟨_, p, e⟩ := h.exists_scales ψ.scales; ⟨p.toVHom, e⟩
-
-theorem exists_point [VComplete K] (h : φ.Dense) (y : 𝒪 E →ᵣ 𝒪 K) (p : y.depth ≠ 0) : ∃! x : 𝒪 F →ᵣ 𝒪 K, x.comp φ.int = y := by
-  obtain ⟨f, co, (e : ∀ a, f (φ.int a) = y a)⟩ :=
-    Completing.exists_extension φ.int.toRingHom φ.isometry_int h.denseRange_int y.toRingHom (y.continuous_depth p)
-  refine ⟨⟨f, fun g x => ?_⟩, NHom.ext e, ?_⟩
-  · exact h.denseRange_int.induction_on x (isClosed_eq (by fun_prop) (by fun_prop)) fun a => by rw [← map_smul, e, e, map_smul]
-  · rintro x rfl
-    rw [NHom.depth_comp _ _ (by simp)] at p
-    exact DFunLike.coe_injective (h.denseRange_int.equalizer (x.continuous_depth (by simpa using p)) co (funext e).symm)
 
 theorem tendstoM (h : φ.Dense) {ψ : α → F →ₒ K} {k : α → ℝ} (p : ∀ i, Scales (k i) (ψ i)) (o : 0 < d) (b : ∀ᶠ i in l, d ≤ k i) {χ : F →ₒ K}
     (q : Scales c χ) (t : ∀ a, TendstoM (fun i => ψ i (φ a)) l (χ (φ a))) (x : F) : TendstoM (fun i => ψ i x) l (χ x) := by

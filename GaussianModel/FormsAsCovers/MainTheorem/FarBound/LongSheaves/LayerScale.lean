@@ -26,8 +26,6 @@ structure FrobeniusLineData (n : ℕ) : Type 1 where
 
 abbrev tips : P → ℝ := ends (units w s (spare w s)) + ends ((units w s (spare w s)).map (-·))
 
-abbrev foot (p : P) := ((C.pr (w.σ p)).det, fun υ : {υ // υ ∈ Five.coords w} => υ.1 p)
-
 theorem units_eq : units w s (spare w s) = (Five.coords w).map (exp s • ·) := by simp only [units, spare, Five.coords, List.map_append, List.map_map, Function.comp_def]
 
 theorem tips_eq : tips w s = exp s • ((Five.coords w).map abs).sum := by

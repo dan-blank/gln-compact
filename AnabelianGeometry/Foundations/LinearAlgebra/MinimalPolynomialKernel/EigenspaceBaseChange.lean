@@ -33,25 +33,4 @@ theorem aeval_toLin_map_algebraMap_comp (A : Matrix (Fin n) (Fin n) F) (p : F[X]
       Module.algebraMap_end_apply, Module.algebraMap_end_apply]
     funext i; simp [Algebra.smul_def]
 
-theorem finrank_eigenspace_le_baseChange {K : Type} [Field K] [Algebra K L] (B : Matrix (Fin n) (Fin n) K) (μ : K) :
-    Module.finrank K (Module.End.eigenspace (Matrix.toLin' B) μ) ≤
-      Module.finrank L (Module.End.eigenspace (Matrix.toLin' (B.map (algebraMap K L)))
-        (algebraMap K L μ)) := by
-  set E := Module.End.eigenspace (Matrix.toLin' B) μ
-  set E' := Module.End.eigenspace (Matrix.toLin' (B.map (algebraMap K L))) (algebraMap K L μ)
-  let b := Module.finBasis K E
-  have hli : LinearIndependent K (fun j => ((b j : E) : Fin n → K)) :=
-    b.linearIndependent.map' E.subtype (Submodule.ker_subtype E)
-  have hli' : LinearIndependent L (fun j => algebraMap K L ∘ ((b j : E) : Fin n → K)) :=
-    linearIndependent_algebraMap_comp_iff.mpr hli
-  have hmem : ∀ j, algebraMap K L ∘ ((b j : E) : Fin n → K) ∈ E' := by
-    intro j
-    have h := (b j).2
-    rw [Module.End.mem_eigenspace_iff] at h ⊢
-    rw [toLin_map_algebraMap_comp, h]
-    funext i; simp [Algebra.smul_def]
-  let w : Fin (Module.finrank K E) → E' := fun j => ⟨_, hmem j⟩
-  have hw : LinearIndependent L w := LinearIndependent.of_comp E'.subtype hli'
-  simpa using hw.fintype_card_le_finrank
-
 end PadicSections.G.LtL_CNF

@@ -172,21 +172,6 @@ theorem IsTameGen.generates (hτ : v.IsTameGen τ) [U.Normal] (hU : IsOpen (U : 
   exact ⟨k, key g hg (τ ^ k) (pow_mem hτ.1 _) (by
     rw [pow_apply_of_mem_I hτ.1 he hz, hk]; field_simp)⟩
 
-theorem IsFrob.tame_rel (hφ : v.IsFrob φ) [U.Normal] (hU : IsOpen (U : Set GQ))
-    (hc : (U.relIndex v.I).Coprime v.char) (hg : g ∈ v.I) :
-    (φ : GQ ⧸ U)⁻¹ * g * φ = (g : GQ ⧸ U) ^ v.char := by
-  obtain ⟨e, z, he, hz, key⟩ := v.tame_key hU hc
-  have z0 := root_ne v.char_prime (cop_pos v.char_prime he) hz
-  refine key (φ⁻¹ * g * φ) (by simpa using conj_mem_I (inv_mem hφ.mem_D) hg) (g ^ v.char)
-    (pow_mem hg _) ?_
-  have e1 : φ z = φ z / z * z := by field_simp
-  have e2 : g (φ z) = g z / z * φ z := by
-    rw [e1, map_mul, apply_root_of_mem_I hg he (ratio_pow v.char_prime hz)]; field_simp
-  rw [pow_apply_of_mem_I hg he hz, AlgEquiv.mul_apply, AlgEquiv.mul_apply, e2, map_mul,
-    hφ.inv_apply_root he (ratio_pow v.char_prime hz)]
-  congr 1
-  exact φ.symm_apply_apply z
-
 end QPlace
 
 namespace GQ

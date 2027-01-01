@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.RegularWeightDefs
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.Statement
+import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.Statement
 import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.TwistFrobeniusPolynomials
 import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.UnramifiedQuotient

@@ -67,8 +67,6 @@ instance : ContinuousSMul (GL (Fin 2) (𝔸 ℓ)) (Plane ℓ) := ⟨(Units.conti
 instance : ContinuousConstSMul (GL (Fin 2) (𝔸 ℓ)) (Plane ℓ) := ContinuousSMul.continuousConstSMul
 instance : NoncompactSpace (Plane ℓ) := (Homeomorph.finTwoArrow (X := 𝔸 ℓ)).symm.isClosedEmbedding.noncompactSpace
 
-theorem matrix_smul (g : GL (Fin 2) (𝔸 ℓ)) (u : Plane ℓ) : g • u = g.1 *ᵥ u := rfl
-
 def modulus : GL (Fin 2) (𝔸 ℓ) →* ℝ := NNReal.toRealHom.toMonoidHom.comp (distribHaarChar (Plane ℓ))
 
 theorem far_plane : far (Shift ℓ) (Plane ℓ) = cocompact _ := far_self (G := Shift ℓ)
@@ -106,8 +104,6 @@ namespace Quadratic
 variable {E : Type} [NormedField E] (F : Quadratic ℓ E)
 
 def pos [CharZero E] : (Fin 2 → ℚ) →+ E := .mk' (fun a => a 0 - F.z * a 1) fun a b => by simp; ring
-theorem pos_apply [CharZero E] (a) : F.pos a = a 0 - F.z * a 1 := rfl
-
 def matrix (R : Type*) [Ring R] : Matrix (Fin 2) (Fin 2) R := !![0, F.nm; -1, F.tr]
 
 def ideles : Subgroup (GL (Fin 2) (𝔸 ℓ)) where

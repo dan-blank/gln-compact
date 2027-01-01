@@ -21,28 +21,6 @@ theorem Through.finite_range {α : Type} {U : OpenNormalSubgroup G} {f : Fn G α
 theorem IsCochain.finite_range {f : Fn G M k} (h : IsCochain ρ H N f) : (Set.range f).Finite :=
   h.smooth.choose_spec.finite_range
 
-theorem IsFam.finite_range {a : P → Fn G M k} {f : Fn G M k} (h : IsFam ρ H a) (hf : IsCochain ρ H ⊥ f)
-    (al : ∀ᶠ w in almost G P, a w = f) : ∃ s : Set M, s.Finite ∧ ∀ w x, a w x ∈ s := by
-  obtain ⟨t, ht, al⟩ := almost_iff.1 al
-  obtain ⟨U, hU⟩ := h.smooth
-  refine ⟨Set.range f ∪ ⋃ w ∈ t, ⋃ y : G ⧸ U.toSubgroup, Set.range (a (y.out • w)),
-    hf.finite_range.union (ht.biUnion fun w _ => Set.finite_iUnion fun y => (hU _).1.finite_range), fun w x => ?_⟩
-  by_cases e : a w = f
-  · exact .inl ⟨x, by rw [e]⟩
-  obtain ⟨g, hg⟩ := al w e
-  refine .inr (Set.mem_biUnion hg (Set.mem_iUnion.2 ⟨(g⁻¹ : G), x, ?_⟩))
-  rw [smul_smul, (hU w).2 _ ((QuotientGroup.eq_one_iff (N := U.toSubgroup) _).1 (by simp))]
-
-theorem IsSemi.finite_range {a : P → Fn G M k} (h : IsSemi ρ H S T a) : ∃ s : Set M, s.Finite ∧ ∀ w x, a w x ∈ s :=
-  h.fam.finite_range .zero h.almost
-
-theorem IsSel.finite_range {f : Fn G M (n + 1)} {a u} (h : IsSel ρ H S Z f a u) :
-    ∃ s : Set M, s.Finite ∧ (∀ x, f x ∈ s) ∧ (∀ w x, a w x ∈ s) ∧ ∀ w x, u w x ∈ s := by
-  obtain ⟨s, hs, e⟩ := h.fam.finite_range h.glob (h.almost.mono fun _ => And.left)
-  obtain ⟨t, ht, e'⟩ := h.hom.finite_range .zero (h.almost.mono fun _ => And.right)
-  exact ⟨_, h.glob.finite_range.union (hs.union ht), fun x => .inl ⟨x, rfl⟩, fun w x => .inr (.inl (e w x)),
-    fun w x => .inr (.inr (e' w x))⟩
-
 variable (K H) in
 theorem exists_section (U : OpenNormalSubgroup G) : ∃ s : G → K, (∀ x, (s x : G) ∈ H) ∧
     (∀ x y, y * x⁻¹ ∈ U.toSubgroup → s y = s x) ∧

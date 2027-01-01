@@ -113,9 +113,6 @@ variable [Countable E] {X : Summit.Model P d} {X' : Summit.Model P' d'} {f : Pro
 
 abbrev Classes := ∀ e, Lift.PointClass X'.self.all (r.wide e) L.h (σ.ord <| r.φ e ·) (σ.roots (r.φ e)) (r.s e) (W.N : ℝ)⁻¹
 
-theorem Fine.nonempty {κ} (h : r.Fine lineTestList κ H') (moves : Rate.Moves (X'.self.all.deg H') .univ) : Nonempty (r.Classes W L σ) :=
-  Classical.nonempty_pi.2 fun e => h.classes e moves (fun i k _ => σ.isMonomial_roots _ i k) L.ample (inv_pos.2 (Nat.cast_pos.2 (by have := W.le; omega)))
-
 variable {W L σ r} (c : r.Classes W L σ) (lineTestList)
 
 theorem Classes.le (e n) : L.pol n - (c e).D.h ∈ (X'.self.all.rich H').nef := by

@@ -758,9 +758,6 @@ instance instSecondCountableTopologyUnitsNNReal : SecondCountableTopology ℝ≥
 abbrev G2 := GL (Fin 2) ℂ
 def r2 (x : Fin 2 → ℂ) : ℝ := Complex.normSq (x 0) + Complex.normSq (x 1)
 def sM (l : ℂ) (x : Fin 2 → ℂ) : Matrix (Fin 2) (Fin 2) ℂ := !![l * conj (x 1), -(l * conj (x 0)); x 0, x 1]
-theorem r2_c (x : Fin 2 → ℂ) : (r2 x : ℂ) = x 0 * conj (x 0) + x 1 * conj (x 1) := by simp [r2, Complex.mul_conj]
-theorem det_auxMatrix (l x) : (sM l x).det = l * r2 x := by rw [sM, det_fin_two_of, r2_c]; ring
-theorem r2_cont : Continuous r2 := by unfold r2; fun_prop
 theorem r2_nn (x) : 0 ≤ r2 x := add_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)
 theorem r2_pos (h : G2) : 0 < r2 (h.val 1) := (r2_nn _).lt_of_ne' fun e => h.det_ne_zero (by
   have := (add_eq_zero_iff_of_nonneg (Complex.normSq_nonneg _) (Complex.normSq_nonneg _)).1 e
@@ -768,11 +765,6 @@ theorem r2_pos (h : G2) : 0 < r2 (h.val 1) := (r2_nn _).lt_of_ne' fun e => h.det
 theorem r2_ne (h : G2) : (r2 (h.val 1) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (r2_pos h).ne'
 def tt (h : G2) : ℂˣ := Units.mk0 (h.val.det / r2 (h.val 1)) (div_ne_zero h.det_ne_zero (r2_ne h))
 def rho (h : G2) : ℝ≥0ˣ := Units.mk0 ⟨r2 (h.val 1), r2_nn _⟩ fun e => (r2_pos h).ne' (congrArg NNReal.toReal e)
-theorem tt_rho (h : G2) : h.val.det = tt h * ((rho h).val : ℝ) := (div_mul_cancel₀ _ (r2_ne h)).symm
-theorem row_cont : Continuous fun h : G2 => h.val 1 := continuous_pi fun j => Units.continuous_val.matrix_elem 1 j
-theorem tt_cont : Continuous tt := Units.isEmbedding_val₀.continuous_iff.2
-  (Units.continuous_val.matrix_det.div (Complex.continuous_ofReal.comp (r2_cont.comp row_cont)) r2_ne)
-theorem rho_cont : Continuous rho := Units.isEmbedding_val₀.continuous_iff.2 ((r2_cont.comp row_cont).subtype_mk _)
 def uy (y : ℂ) : G2 := ⟨!![1, y; 0, 1], !![1, -y; 0, 1], by simp [one_fin_two], by simp [one_fin_two]⟩
 theorem uniT_uy (y) : UniT (uy y) := fun i j => by fin_cases i <;> fin_cases j <;> simp [uy]
 theorem uni_eq {u : G2} (h : UniT u) : u = uy (u.val 0 1) := Units.ext (Matrix.ext fun i j => by
@@ -780,37 +772,7 @@ theorem uni_eq {u : G2} (h : UniT u) : u = uy (u.val 0 1) := Units.ext (Matrix.e
 theorem uy_map_add (y z) : uy (y + z) = uy y * uy z := Units.ext (by simp [uy, add_comm])
 theorem continuous_uy : Continuous uy := gl_emb.continuous_iff.2 (continuous_matrix fun i j => by
   fin_cases i <;> fin_cases j <;> simp [uy] <;> fun_prop)
-theorem dec (h : G2) : ∃ y, h.val = (uy y).val * sM (tt h) (h.val 1) := by
-  refine ⟨(h.val 0 0 * conj (h.val 1 0) + h.val 0 1 * conj (h.val 1 1)) / r2 (h.val 1), Matrix.ext fun i j => ?_⟩
-  have := r2_ne h
-  have e := r2_c (h.val 1)
-  fin_cases i <;> fin_cases j <;> simp [uy, sM, tt, det_fin_two, mul_apply, Fin.sum_univ_two] <;> field_simp <;>
-    rw [e] <;> ring
-theorem lastRow_unipotent_mul₂ (y) (h : G2) : (uy y * h).val 1 = h.val 1 := funext fun j => by simp [uy, mul_apply, Fin.sum_univ_two]
-theorem tt_N {u : G2} (hu : UniT u) (h) : tt (u * h) = tt h ∧ rho (u * h) = rho h := by
-  rw [uni_eq hu]
-  exact ⟨Units.ext (by simp only [tt, Units.val_mk0, lastRow_unipotent_mul₂]; simp [(uniT_uy _).det]), Units.ext (by simp only [rho, lastRow_unipotent_mul₂])⟩
 abbrev Q1 := ℂˣ × ℝ≥0ˣ
-theorem sq_ne (r : ℝ≥0ˣ) : ((√(r.val : ℝ) : ℝ) : ℂ) ≠ 0 :=
-  Complex.ofReal_ne_zero.2 (Real.sqrt_pos.2 (NNReal.coe_pos.2 r.ne_zero.bot_lt)).ne'
-def tq (q : Q1) : G2 := dg ![q.1 * Units.mk0 _ (sq_ne q.2), Units.mk0 _ (sq_ne q.2)]
-theorem coordinates_torus_mul (q : Q1) (h : G2) : (tt (tq q * h), rho (tq q * h)) = q * (tt h, rho h) := by
-  have s : ((√(q.2.val : ℝ) : ℝ) : ℂ) * √(q.2.val : ℝ) = (q.2.val : ℝ) := by
-    rw [← Complex.ofReal_mul, Real.mul_self_sqrt (NNReal.coe_nonneg _)]
-  have e : r2 ((tq q * h).val 1) = q.2.val * r2 (h.val 1) := by
-    simp [tq, diagonalGL_val, r2, diagonal_mul, mul_add]
-  have z : ((q.2.val : ℝ) : ℂ) ≠ 0 := by simp
-  refine Prod.ext (Units.ext ?_) (Units.ext (NNReal.eq e))
-  have := r2_ne h
-  simp only [tt, Units.val_mk0, e, Prod.fst_mul, Units.val_mul q.1]
-  rw [Units.val_mul, det_mul]
-  simp only [tq, diagonalGL_val, det_diagonal, Fin.prod_univ_two, cons_val_zero, cons_val_one, Units.val_mul, Units.val_mk0,
-    mul_assoc _ ((√(q.2.val : ℝ) : ℝ) : ℂ), s]
-  push_cast; field_simp
-theorem torus_conj_unipotent (q : Q1) (y) : (tq q)⁻¹ * uy y * tq q = uy ((q.1⁻¹ : ℂˣ) * y) := by
-  rw [mul_assoc, inv_mul_eq_iff_eq_mul]
-  exact Units.ext (Matrix.ext fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [uy, tq, diagonalGL_val, mul_diagonal, diagonal_mul]; field_simp)
 variable {K : Type} [Field K] [NumberField K] [IsTotallyComplex K] {n : ℕ}
 instance : IsEmpty (RP K) := ⟨fun w => InfinitePlace.not_isReal_iff_isComplex.2 (IsTotallyComplex.isComplex w.1) w.2⟩
 def jA : (CP K → GL (Fin n) ℂ) →* ArchimedeanGL₃ K n := MonoidHom.inr _ _
@@ -842,62 +804,6 @@ instance : (Measure.map (eH (K := K)) volume).IsHaarMeasure where
     obtain ⟨y, rfl⟩ := eH.surjective u
     rw [Measure.map_map (by fun_prop) eH.continuous.measurable, show (fun x => eH y * x) ∘ eH = eH ∘ fun z => y + z from
       funext fun z => (eH_map_add y z).symm, ← Measure.map_map eH.continuous.measurable (by fun_prop), map_add_left_eq_self]
-theorem vol_mul (c : CP K → ℂˣ) (φ : (CP K → ℂ) → ℝ≥0∞) (hφ : Measurable φ) :
-    ∫⁻ y : CP K → ℂ, φ (fun v => ((c v)⁻¹ : ℂˣ) * y v) = (∏ v, ‖(c v).val‖₊ ^ 2 : ℝ≥0) * ∫⁻ y, φ y := by
-  let f : (CP K → ℂ) →ₗ[ℝ] CP K → ℂ := LinearMap.pi fun v => (Algebra.lmul ℝ ℂ ((c v)⁻¹ : ℂˣ)).comp (LinearMap.proj v)
-  have d : LinearMap.det f = (∏ v, ‖(c v).val‖ ^ 2)⁻¹ := by
-    rw [LinearMap.det_pi, ← Finset.prod_inv_distrib]
-    exact Finset.prod_congr rfl fun v _ => by
-      rw [← Algebra.norm_apply, Algebra.norm_complex_apply, Complex.normSq_eq_norm_sq]; simp
-  have p : 0 < ∏ v, ‖(c v).val‖ ^ 2 := Finset.prod_pos fun v _ => pow_pos (norm_pos_iff.2 (c v).ne_zero) 2
-  have := lintegral_map (μ := volume) hφ f.continuous_of_finiteDimensional.measurable
-  rw [Measure.map_linearMap_addHaar_eq_smul_addHaar _ (by rw [d]; positivity), lintegral_smul_measure, d, inv_inv,
-    abs_of_pos p] at this
-  refine this.symm.trans ?_
-  rw [smul_eq_mul, ← ENNReal.ofReal_coe_nnreal]; simp
-theorem cpt_G {M : Set (Matrix (Fin n) (Fin n) ℂ)} (h : IsCompact M) (d : ∀ x ∈ M, x.det ≠ 0) :
-    IsCompact {g : ArchimedeanGL₃ K n | ∀ v, (g.2 v).val ∈ M} := by
-  have := (isCompact_univ_pi fun _ : CP K => gl_emb.isInducing.isCompact_preimage' h fun x hx =>
-    ⟨GeneralLinearGroup.mkOfDetNeZero x (d x hx), rfl⟩).image (continuous_complexPlacesEmbedding (K := K))
-  convert this using 1
-  exact Set.ext fun g => ⟨fun e => ⟨g.2, fun v _ => e v, complexPlacesEmbedding_snd g⟩, by rintro ⟨y, e, rfl⟩; exact fun v => e v trivial⟩
-theorem ms2 (η : Measure (CP K → Q1)) [η.IsHaarMeasure] : ∃ ν, IsSec ν ∧ ∃ c : ℝ, 0 < c ∧ Push ν p2 w2 η c := by
-  let l := Measure.map (eH (K := K)) volume
-  have := L1.archimedeanUnipotent_haar_isMulRightInvariant l
-  obtain ⟨ν, s, q⟩ := L1.sec_gen_ex (N := ArchUnipotent K 2) L1.isClosed_archimedeanUnipotent Measure.haar l
-  refine ⟨ν, ⟨s, _, l, inferInstance, inferInstance, q⟩, push L1.isClosed_archimedeanUnipotent q (continuous_pi fun v =>
-    (tt_cont.prodMk rho_cont).comp ((continuous_apply v).comp continuous_snd))
-    (fun u hu g => funext fun v => Prod.ext (tt_N ((L1.mem_archimedeanUnipotent_iff.1 hu).2 v) _).1 (tt_N ((L1.mem_archimedeanUnipotent_iff.1 hu).2 v) _).2) w2
-    (continuous_finsetProd _ fun v _ => by fun_prop) (fun q => ⟨jA fun v => tq (q v), fun g => funext fun v => coordinates_torus_mul _ _,
-      fun φ hφ => ?_⟩) (fun C hC => ?_) η⟩
-  · rw [lintegral_map (by fun_prop) eH.continuous.measurable, lintegral_map (by fun_prop) eH.continuous.measurable]
-    refine Eq.trans (lintegral_congr fun y => ?_) (vol_mul (fun v => (q v).1) (fun y => φ (eH y).1)
-      (hφ.comp (continuous_subtype_val.comp eH.continuous).measurable))
-    exact congrArg φ (Prod.ext (Subsingleton.elim _ _) (funext fun v => torus_conj_unipotent _ _))
-  · have c1 : IsCompact (⋃ v, (fun q : CP K → Q1 => ((q v).1.val, ((q v).2.val : ℝ))) '' C) :=
-      isCompact_iUnion fun v => hC.image (by fun_prop)
-    generalize hS : (⋃ v, (fun q : CP K → Q1 => ((q v).1.val, ((q v).2.val : ℝ))) '' C) = S at c1
-    have s0 : ∀ z ∈ S, z.1 ≠ 0 ∧ z.2 ≠ 0 := by
-      subst hS; rintro _ ⟨_, ⟨v, rfl⟩, q, -, rfl⟩; simp
-    have c2 : IsCompact {z : ℂ × (Fin 2 → ℂ) | (z.1, r2 z.2) ∈ S} := by
-      obtain ⟨R, hR⟩ := c1.isBounded.subset_closedBall 0
-      refine Metric.isCompact_of_isClosed_isBounded (c1.isClosed.preimage (continuous_fst.prodMk (r2_cont.comp continuous_snd)))
-        ((Metric.isBounded_closedBall (x := 0) (r := |R| + 1)).subset fun z hz => ?_)
-      have := mem_closedBall_zero_iff.1 (hR hz)
-      have a := (norm_fst_le _).trans this
-      have b := (le_abs_self _).trans ((norm_snd_le _).trans this)
-      simp only [r2, Complex.normSq_eq_norm_sq] at a b
-      have := le_abs_self R
-      refine mem_closedBall_zero_iff.2 (max_le (by linarith) ((pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => ?_))
-      fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one] <;> nlinarith [sq_nonneg (‖z.2 0‖ - 1), sq_nonneg (‖z.2 1‖ - 1)]
-    refine ⟨_, cpt_G (c2.image (f := fun z => sM z.1 z.2) (continuous_matrix fun i j => by
-      fin_cases i <;> fin_cases j <;> simp [sM] <;> fun_prop)) ?_, fun g hg => ?_⟩
-    · rintro _ ⟨z, hz, rfl⟩
-      rw [det_auxMatrix]; exact mul_ne_zero (s0 _ hz).1 (Complex.ofReal_ne_zero.2 (s0 _ hz).2)
-    · choose y hy using fun v => dec (g.2 v)
-      refine ⟨(eN y).1, (eN y).2, (eN y).1⁻¹ * g, fun v => ⟨(tt (g.2 v), (g.2 v).val 1), ?_, ?_⟩, by simp⟩
-      · rw [← hS]; exact mem_iUnion.2 ⟨v, _, hg, rfl⟩
-      · exact ((Units.inv_mul_eq_iff_eq_mul (uy (y v))).2 (hy v)).symm
 def sc (t : ℂˣ) : GL (Fin 1) ℂ := GeneralLinearGroup.scalar _ t
 theorem sc_det (g : GL (Fin 1) ℂ) : sc (GeneralLinearGroup.det g) = g := Units.ext (Matrix.ext fun i j => by
   simp [sc, Subsingleton.elim i 0, Subsingleton.elim j 0])

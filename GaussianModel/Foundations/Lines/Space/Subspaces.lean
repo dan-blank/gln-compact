@@ -136,12 +136,6 @@ theorem isSpace_of_le {ι : Type} [Finite ι] {f : ι → E.I} {A} (h : X.1 ≤ 
 theorem isSpace_of_finite [Finite E.I] (X : E.Sub) : X.IsSpace := isSpace_of_le (f := id) (A := ⊤) (by simp [Ind.of_top surjective_id])
 theorem IsSpace.mono (h : X'.IsSpace) (l : X ≤ X') : X.IsSpace := (isSpace_iff.1 h).elim fun _ k => isSpace_of_le (le_trans l k)
 
-theorem IsSpace.sup (h : X.IsSpace) (h' : X'.IsSpace) : (X ⊔ X').IsSpace := by
-  obtain ⟨⟨G, l⟩, G', l'⟩ := And.intro (isSpace_iff.1 h) (isSpace_iff.1 h')
-  obtain ⟨H, a, b⟩ := (⊤ : Ind Ω E.I).monotone_of.directed_le G G'
-  simp only [Ind.part_top] at a b
-  exact isSpace_iff.2 ⟨H, by grw [val_sup, l, l', a, b, sup_idem]⟩
-
 theorem IsSpace.tens (h : X.IsSpace) (h' : Y.IsSpace) : (X.tens Y).IsSpace := by
   obtain ⟨⟨G, e⟩, G', e'⟩ := And.intro h h'
   have l := (Ind.of_part_le (Subtype.val : G → _) _).trans X.2.2
@@ -268,8 +262,5 @@ theorem map_map (E : Space Ω) (j : SitedFieldEmbedding Ω Ω') (j' : SitedField
 theorem map_sum (E F : Space Ω) (j : SitedFieldEmbedding Ω Ω') : (E.sum F).map j = (E.map j).sum (F.map j) := by simp [sum, map]
 theorem IsSpectator.nontrivial (h : E.IsSpectator) : Nontrivial E.Sub := Sub.nontrivial_iff.2 h.2
 theorem IsSpectator.map (h : E.IsSpectator) (j : SitedFieldEmbedding Ω Ω') : (E.map j).IsSpectator := ⟨h.1, (Ind.map_inj _).not.2 h.2⟩
-
-theorem IsSpectator.tens (h : E.IsSpectator) (h' : F.IsSpectator) : (E.tens F).IsSpectator :=
-  have := h.nontrivial; have := h'.nontrivial; ⟨@Finite.instProd _ _ h.1 h'.1, Sub.nontrivial_iff.1 inferInstance⟩
 
 end GaussianFoundations.Lines.Space

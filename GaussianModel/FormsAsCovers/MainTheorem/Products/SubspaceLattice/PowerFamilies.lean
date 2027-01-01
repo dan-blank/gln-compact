@@ -133,8 +133,6 @@ def Sub.pow (N : E.Sub) : (E.pow m).Sub := fun n => GradedSubmodules.pow _ (N n)
 
 theorem Sub.pow_mono : Monotone (Sub.pow (E := E) m) := fun _ _ h n a _ k j u => h n a (k j u)
 
-def Part.pow : E.Part → (E.pow m).Part := Union.image (Sub.pow_mono m)
-
 variable {m} in
 def Sub.inner (m' : Mult ι) (N : (E.pow m).Sub) : ((E.pow m').pow m).Sub := fun n =>
   ⟨fun a => ⨅ j, ((N n).1 a).comap ((LinearMap.proj (φ := fun _ => (E.M n).obj a) j).compLeft _), fun _ b z _ h =>

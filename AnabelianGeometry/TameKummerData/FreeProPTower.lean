@@ -49,14 +49,6 @@ attribute [instance] S6Cusps.fin S6Cusps.dec
 
 variable {p : ℕ} [Fact p.Prime] {G : Type} [Group G]
 
-namespace NoncommPadicPowerSeries
-
-variable {p : ℕ} [Fact p.Prime] {ι : Type} [DecidableEq ι]
-
-def br (f g : NoncommPadicPowerSeries p ι) : NoncommPadicPowerSeries p ι := add (mul f g) (neg (mul g f))
-
-end NoncommPadicPowerSeries
-
 end
 
 end TameKummerData

@@ -1,6 +1,8 @@
 import GaussianModel.FormsAsCovers.Boundary.Whittaker.AveragesDense
 import GaussianModel.FormsAsCovers.Boundary.Whittaker.DualSubspace
-import GaussianModel.FormsAsCovers.Boundary.WhittakerInduction.Main
+import GaussianModel.FormsAsCovers.Boundary.WhittakerInduction.EarlyHalf
+import GaussianModel.FormsAsCovers.Boundary.WhittakerInduction.PeriodicMeasure
+import GaussianModel.AllRanks.TestFunctions.CompactSupportDense
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -8,8 +10,6 @@ namespace FormsAsCovers.Boundary
 open Filter Topology Grand Grand.Limit Grand.Cusp Matrix GaussianFoundations.Ideles RamanujanBound.Cusp RamanujanBound.Change Automorphic.Tate Boundary.Whittaker
 variable {P : Type} {n j j' : ℕ} [HasField n] {S : Support P n} {early late : Test (Fin n) ℝ →ₗ[ℝ] P → ℝ} {E : Type*} [Values E] {t : AdelicVector n}
   {e : j + 1 = frank n} {Λ : Frame n (j + 1)} {K : Set (Frame n (j + 1))} {W V : GA (frank n) (Fld n) → ℝ} {W' V' : Frame n (j + 1) → ℝ}
-
-def Support.generic (S : Support P n) : Support P n := { S with band := 0, band_nonneg _ := le_rfl }
 
 variable [Divisors P]
 

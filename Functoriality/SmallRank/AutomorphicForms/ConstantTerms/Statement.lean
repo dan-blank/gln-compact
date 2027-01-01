@@ -56,7 +56,6 @@ section
 variable {n : ℕ} {R Af G X : Type} [CommRing R] [CommRing Af] [Group G] [AddCommGroup X]
   [Module ℂ X] (F : Type) [Field F] [Algebra F R] [Algebra F Af] (o : Obj n R Af G X)
 
-def Obj.detAbsPlaces (a : GL (Fin (n + 1)) R) : ℝ := o.aR (GeneralLinearGroup.det a)
 def Obj.detAbsAwayFromPlaces (a : GL (Fin (n + 1)) Af) : ℝ := o.af (GeneralLinearGroup.det a)
 
 noncomputable def Obj.term (a : GL (Fin (n + 1)) F) (g : G) (ξ : X) (u : ℝ) : ℂ :=
@@ -69,9 +68,6 @@ noncomputable def Obj.c (r : Fin (n + 1) → F) (g : G) (ξ : X) (u : ℝ) : ℂ
 def cR : GL (Fin (n + 1)) (R × Af) →* GL (Fin (n + 1)) R := GeneralLinearGroup.map (RingHom.fst R Af)
 def cf : GL (Fin (n + 1)) (R × Af) →* GL (Fin (n + 1)) Af := GeneralLinearGroup.map (RingHom.snd R Af)
 
-noncomputable def Obj.Psi (g₀ : G) (u₀ : ℝ) (ξ : X) (a : GL (Fin (n + 1)) (R × Af)) : ℂ :=
-  ((o.detAbsPlaces (cR a) ^ (-ex n) : ℝ) : ℂ) *
-    o.C (ee n R ᵥ* ((cR a)⁻¹ : GL _ R).1) (o.m (cR a) * g₀) (o.Pi (cf a) ξ) (u₀ * (o.detAbsPlaces (cR a))⁻¹)
 end
 
 end CellEstimates.MirabolicSeriesAndConstantTerms

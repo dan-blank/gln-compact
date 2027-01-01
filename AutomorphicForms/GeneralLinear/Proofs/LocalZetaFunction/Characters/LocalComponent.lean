@@ -25,36 +25,6 @@ theorem val_one (Bs : AdeleComponentProperties k) {u : Pl k} (x : u.adicCompleti
   have := (Bs.nrm u x).2.1 0
   simpa using this
 
-theorem character_at_of_satake (Bs : AdeleComponentProperties k) (C : AdelicGLComponentProperties k 1) {φ : G k 1 → ℂ} {χ : (Ad k)ˣ →* ℂ} (hχ : ∀ y g, φ (g * y) = χ (GeneralLinearGroup.det y) * φ g) {g₀ : G k 1} (hg₀ : φ g₀ ≠ 0)
-    {u : Pl k} {κ : ℂ} (hS : Sat u φ {κ}) : IsUnramifiedWithValueAt χ u κ := by
-  have un : ∀ t : (u.adicCompletion k)ˣ, Valued.v t.val = 1 → cu χ u t = 1 := fun t ht => by
-    have := hS.2.1 (blockScalarDiagonal 1 t) (blockScalar_mem_integralGL Bs C ht) g₀
-    rw [hχ] at this
-    exact mul_right_cancel₀ hg₀ (this.trans (one_mul _).symm)
-  obtain ⟨ϖ, hϖ⟩ := unif_ex u
-  have pi : cu χ u ϖ = κ := by
-    have h := hS.2.2 ϖ hϖ 1 le_rfl g₀
-    have orb : MulAction.orbit (KO u 1) ((blockScalarDiagonal 1 ϖ : GL (Fin 1) (u.adicCompletion k)) : GL (Fin 1) (u.adicCompletion k) ⧸ KO u 1) = {((blockScalarDiagonal 1 ϖ : GL (Fin 1) (u.adicCompletion k)) : GL (Fin 1) (u.adicCompletion k) ⧸ KO u 1)} := by
-      ext x
-      constructor
-      · rintro ⟨κ', rfl⟩
-        show (((κ'.1 * blockScalarDiagonal 1 ϖ : GL (Fin 1) (u.adicCompletion k))) : GL (Fin 1) (u.adicCompletion k) ⧸ KO u 1) = _
-        rw [comm1]; exact QuotientGroup.mk_mul_of_mem _ κ'.2
-      · rintro rfl; exact MulAction.mem_orbit_self _
-    obtain ⟨κ', hκ'⟩ := QuotientGroup.mk_out_eq_mul (KO u 1) (blockScalarDiagonal 1 ϖ : GL (Fin 1) (u.adicCompletion k))
-    unfold hecke at h
-    rw [orb, finsum_mem_singleton, hκ', map_mul, ← mul_assoc, hS.2.1 _ κ'.2, hχ] at h
-    have e : Multiset.esymm ({κ} : Multiset ℂ) 1 = κ := by simp [Multiset.esymm, Multiset.powersetCard_one]
-    rw [e] at h
-    simp only [Nat.sub_self, mul_zero, pow_zero, one_mul] at h
-    exact mul_right_cancel₀ hg₀ h
-  intro t j ht
-  have hw : Valued.v ((ϖ ^ j)⁻¹ * t).val = 1 := by
-    rw [Units.val_mul, map_mul, ht, Units.val_inv_eq_inv_val, map_inv₀, Units.val_zpow_eq_zpow_val, map_zpow₀, hϖ, ← WithZero.exp_zsmul, ← WithZero.exp_neg, ← WithZero.exp_add]
-    simp
-  show cu χ u t = κ ^ j
-  rw [show t = ϖ ^ j * ((ϖ ^ j)⁻¹ * t) by rw [mul_inv_cancel_left], localCharacter_mul₅, un _ hw, mul_one, cu_zpow_eq_zpow, pi]
-
 theorem no_small {w : ℂ} (h : ∀ m : ℕ, ‖w ^ m - 1‖ ≤ 1 / 2) : w = 1 := by
   by_contra hw
   have ε0 : 0 < ‖w - 1‖ := norm_pos_iff.2 (sub_ne_zero.2 hw)

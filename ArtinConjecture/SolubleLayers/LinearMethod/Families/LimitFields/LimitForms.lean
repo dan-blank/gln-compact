@@ -30,9 +30,6 @@ def IsCC (π : Form) (ω : GQ → ℂ_[p]) : Prop :=
 
 def decompositionEmbedding₂ (g : GQ) (s : PadicAbsoluteGaloisGroup₂ p) : GQ := g⁻¹ * toAbsoluteGalois p (B.dec₀ s) * g
 
-def NormalizedLValue (per : ℤ → ℂ_[p]) (π : Form) (S : Set QPlace) : ℂ_[p] :=
-  (∏ᶠ σ : GQ ⧸ π.G, ∏ k ∈ π.wt σ.out, per k) * B.ι (π.bracket S ∅ 0)
-
 def twist (π : Form) (χ : GQ → ℂ_[p]) : Form := @Classical.epsilon _ ⟨π⟩ (π.IsTwist B.ι χ)
 
 variable (p) in
@@ -61,9 +58,6 @@ structure IsLift (χ : Ch L) (χ' : ℕ → GQ → ℂ_[p]) (k : GQ → ℤ) : P
 
 def IsCrit (t : Bool) (χ : Ch L) : Prop := ∃ χ' k, IsLift B χ χ' k ∧ Crit B W t k
 
-def HasL (per : ℤ → ℂ_[p]) (S : Set (Place p)) (χ : Ch L) (v : Ultra ℂ_[p]) : Prop :=
-  ∀ χ' k S', IsLift B χ χ' k → IsSetSeq S S' → HasLim (fun m => NormalizedLValue B per (twist B (π m) (χ' m)) (S' m)) v
-
 def Ch.conj {L₁ : LimitField p} (χ : Ch L) (a : 𝔾 p) (h : ∀ g ∈ L₁.toSubgroup, a * g * a⁻¹ ∈ L.toSubgroup) : Ch L₁ :=
   χ.comp ⟨((MulAut.conj a).toMonoidHom.comp L₁.toSubgroup.subtype).codRestrict _ fun x => h x x.2,
     ((IsTopologicalGroup.continuous_conj a).comp continuous_subtype_val).subtype_mk _⟩
@@ -75,14 +69,8 @@ structure IsFix (ν : Ch L) : Prop where
   inertia : ∃ e : ℕ, ∀ (w : Place p) (g : L.toSubgroup), g.1 ∈ w.I → ν g ^ p ^ e = 1
   unr : ∃ S, IsLevel L.toSubgroup S ∧ Z.UnrOut S ν
 
-def tw (ν : Ch L) {S : Set (Place p)} (χ : Chars (Cl L.toSubgroup S) ℂ_[p]) : Ch L := ν * χ.comp (toCl _ S)
-
 variable (L) in
 def cen : Ch L := Classical.epsilon fun ϰ => ∃ ω, IsLift B ϰ ω 0 ∧ ∀ᶠ m in NatHyperfilter, IsCC B (π m) (ω m)
-
-def EulerLim (ν : Ch L) (w : Place p) (P : (Ultra ℂ_[p])[X]) : Prop :=
-  ∃ ν' v, IsLift B ν ν' 0 ∧ Place.ofSeq p v ∈ w.prime L ∧
-    ∀ i, HasLim (fun m => ((twist B (π m) (ν' m)).H B.ι (v m)).coeff i) (P.coeff i)
 
 variable (L) in
 def Generic (f : ℕ) : Prop := ∀ v, Place.ofSeq p v ∈ pPlaces p → ∃ (d : ℕ) (α : Fin d → ℂ_[p]ˣ),
@@ -91,30 +79,8 @@ def Generic (f : ℕ) : Prop := ∀ v, Place.ofSeq p v ∈ pPlaces p → ∃ (d 
   (Pairwise fun i j => ∀ k : ℤ, (α i : ℂ_[p]) ^ f ≠ (α j : ℂ_[p]) ^ f * (p : ℂ_[p]) ^ k) ∧
   (d = W.N ∨ d + 1 = W.N ∧ ∃ g : L.toSubgroup, g.1 ∈ (Place.ofSeq p v).I ∧ cen B L π g ^ f ≠ 1)
 
-variable (L) in
-structure Forms (A : Type) [CommRing A] [IsLocalRing A] where
-  pts : Set (A →+* Ultra ℂ_[p])
-  dense : Dense (· ∈ pts)
-  π : (A →+* Ultra ℂ_[p]) → ℕ → Form
-  S₀ : Set (Place p)
-  lim : ∀ x ∈ pts, ∃ y : Pt p A, y.x = x ∧ IsLim B W L (π x) S₀ y.C
-
 variable {A A₁ : Type} [CommRing A] [IsLocalRing A] [CommRing A₁] [IsLocalRing A₁] {L₁ : LimitField p}
 
-def HasLims (X : Z.Family B.toZ L A) : Prop := Dense fun x => x ∈ X.pts ∧ ∃ y : Pt p A, y.x = x ∧ IsLim B W L (X.π x) X.S₀ y.C
-
 variable {B W π}
-
-@[simps] def HasLims.forms {X : Z.Family B.toZ L A} (h : HasLims B W X) : Forms B W L A :=
-  ⟨{x ∈ X.pts | ∃ y : Pt p A, y.x = x ∧ IsLim B W L (X.π x) X.S₀ y.C}, h, X.π, X.S₀, fun _ k => k.2⟩
-
-@[simps] def IsLim.forms {S₀ : Set (Place p)} {C : Coef p} (h : IsLim B W L π S₀ C) : Forms B W L C.WW :=
-  ⟨{C.WW.subtype}, fun _ z => Subtype.ext (z _ rfl), fun _ => π, S₀, fun _ e => ⟨⟨C, .id _⟩, e.symm, h⟩⟩
-
-def Forms.Rel (X : Forms B W L A) (X₁ : Forms B W L₁ A₁) (j : A₁ →+* A) (r : ℕ → Form → Form → Prop) : Prop :=
-  Dense fun x => x ∈ X.pts ∧ x.comp j ∈ X₁.pts ∧ ∀ᶠ m in NatHyperfilter, r m (X.π x m) (X₁.π (x.comp j) m)
-
-def Forms.Euler (X : Forms B W L A) (ν : Ch L) (w : Place p) (P : A[X]) : Prop :=
-  ∀ x ∈ X.pts, EulerLim B (X.π x) ν w (P.map x)
 
 end ArtinSoluble.L.Fam

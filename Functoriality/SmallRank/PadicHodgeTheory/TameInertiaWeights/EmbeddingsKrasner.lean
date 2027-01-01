@@ -294,16 +294,6 @@ lemma isRepL (h : Ind j P) {k : Fld} [FiniteDimensional ℚ k] {ρ : Rep m (Ol p
     (hρ : IsRep (loc k P) ρ) : IsRepL (localGaloisComap j k P) (localPullbackRep j ρ) :=
   ⟨isOpen_localGaloisSubgroup h k, pull_mul hρ, hρ.2.comp (res_cont j).continuousOn fun _ a => a⟩
 
-lemma mem_WW_of_mem_inertia (hP : P.IsMaximal) {k : Fld} [FiniteDimensional ℚ k] {g : G} (hg : g ∈ Ine P)
-    (hk : g ∈ Gal k) : g ∈ WeilDeligneTheory.WW k P := by
-  have := nf k
-  obtain ⟨φ, hφ⟩ := exists_frob k P
-  have h2 : IsFrob k P (g * φ) := ⟨mul_mem hk hφ.1, fun x => by
-    have := P.add_mem (mem_Ine.1 hg (φ • x)) (hφ.2 x)
-    rwa [sub_add_sub_cancel, ← mul_smul] at this⟩
-  simpa [WeilDeligneTheory.WW] using mul_mem (Subgroup.subset_closure h2 : _ ∈ WeilDeligneTheory.WW k P)
-    (inv_mem (Subgroup.subset_closure hφ : _ ∈ WeilDeligneTheory.WW k P))
-
 lemma open_fix {K L : Type} [Field K] [Field L] [Algebra K L] [IsGalois K L]
     {U : Subgroup (L ≃ₐ[K] L)} (hU : IsOpen (U : Set (L ≃ₐ[K] L))) :
     (IntermediateField.fixedField U).fixingSubgroup = U ∧

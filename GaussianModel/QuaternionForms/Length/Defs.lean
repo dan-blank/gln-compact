@@ -132,8 +132,6 @@ protected def rks (s : ℝ) (a : Matrix ι κ E) : ℝ := ⨅ b : {b : Matrix ι
 
 protected def poleAt (s : ℝ) (a : Matrix ι κ E) : ℝ≥0∞ := ∫⁻ r in Iio s, .ofReal (Mx.rks r a)
 
-protected abbrev pole (a : Matrix ι κ E) : ℝ≥0∞ := Mx.poleAt 0 a
-
 variable [Fintype ι]
 
 protected def len (a : Matrix ι κ E) : ℝ≥0∞ := ∫⁻ s in Ioi 0, .ofReal (Fintype.card ι - Mx.rks s a)

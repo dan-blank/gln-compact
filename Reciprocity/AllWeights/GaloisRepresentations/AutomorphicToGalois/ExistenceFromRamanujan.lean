@@ -1,5 +1,9 @@
 import Reciprocity.AllWeights.GaloisRepresentations.AutomorphicToGalois.ExistenceStatement
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.UnderRamanujan.CompatibleSystem
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.UnderRamanujan.ParameterAndWeight
+import AutomorphicForms.GeneralLinear.NumberFields.Assembly.Frames.BaseChangeFrame
+import AutomorphicForms.GeneralLinear.NumberFields.Parts.Glue
+import GaussianModel.FiniteCovers.Assembly.Purity.WeilNumbers
+import GaussianModel.FiniteCovers.Assembly.Purity.Companions
 import GaussianModel.FiniteCovers.Assembly.Reciprocity
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.UnderRamanujan.RationalAutomorphy
 

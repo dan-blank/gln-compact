@@ -29,9 +29,6 @@ theorem Space.narrow (Y : Space R) {v : ℝ} {d : ℕ} (vol : ∀ t > 0, Y.len (
 theorem Space.len_quot (Y : Space R) {X} (h : X ≤ Y.Γ t) : (Y.G (Y.Γ t) X).toReal = Y.len (Y.Γ t) - Y.len X := by
   rw [eq_sub_iff_add_eq', ← Y.len_sup h le_rfl, sup_eq_right.2 h]
 
-theorem Space.Quotient.len_Γ {Y : Space R} (M : Y.Quotient) (t) : M.len (M.Γ t) = M.mult * Y.len (Y.Γ t) := by
-  simpa using M.len_eq (s := fun _ : Unit => 1) (w := 0) t fun _ => const_mem (one_mem _)
-
 theorem Space.Uniform.generate {Y : Space R} (hom : Y.Uniform 𝔾 C) (sym : Y.Symmetric 𝔾) (ample : Y.Ample) (pa : 0 < a) (p : 0 < t) :
     Y.G (Y.Γ (a + t)) (⨆ σ : sec R a, Y.im σ t) = 0 := by
   obtain ⟨n, pn, small⟩ := ((eventually_gt_atTop 0).and (((tendsto_const_div_atTop_nhds_zero_nat a).const_mul C).eventually_le_const (u := t) (by simpa))).exists
@@ -53,37 +50,5 @@ theorem Space.Uniform.generate {Y : Space R} (hom : Y.Uniform 𝔾 C) (sym : Y.S
 
 variable (sym : Y.Symmetric 𝔾) (strong : Y.Strong 𝔾) (hom : Y.Uniform 𝔾 C) (M : Y.Quotient)
 include sym strong hom
-
-theorem mean_upper_family {m : γ → Ω → R} {f : κ → Ω → R} {v : κ → ℝ} (gen : ∀ k ω, m k ω ∈ sec R w) (rel : ∀ k ω, f k ω ∈ sec R (v k)) (pos : 0 < t) (le : C * t ≤ T)
-    (count : Y.G (⨆ k, (Y.Γ t).map (column _ _ (m k))) (⨆ k, (Y.Γ (w + t - v k)).map (column _ _ (f k))) < .ofReal (r * Y.len (Y.Γ t))) (pε : 0 < ε) :
-    InMean (fun g : 𝔾 => M.G (⨆ k, (M.Γ T).map (column _ _ (g • m k)))
-      ((⨆ k, (M.Γ (w + T - v k)).map (column _ _ (g • f k))) ⊔ ⨆ k, (M.Z T).map (column _ _ (g • m k)))) (.ofReal (r * M.size T + ε)) := by
-  classical
-  obtain ⟨I, _, α, β, o, big⟩ : ∃ (I : Type) (_ : Fintype I) (_ : Ω ↪ I) (_ : γ ↪ I) (_ : I), r ≤ Fintype.card I :=
-    ⟨Ω ⊕ γ ⊕ Fin (⌈r⌉₊ + 1), instFintypeSum .., .inl, .trans .inl .inr, .inr (.inr 0), (Nat.le_ceil r).trans (Nat.cast_le.2 (by simp only [Fintype.card_sum, Fintype.card_fin]; omega))⟩
-  have : Nonempty I := ⟨o⟩
-  have pI : (0 : ℝ) < Fintype.card I := by positivity
-  obtain ⟨E, u, const, comm⟩ := exists_passing I (Set.toFinite (Set.range m.uncurry ∪ .range f.uncurry)).countable
-  have cm (g : 𝔾) (k ω i j) : Commute ((g • m k) ω) (E i j) := sym.const g (const i j) ▸ (comm _ (.inl ⟨(k, ω), rfl⟩) i j).map (MulSemiringAction.toRingHom _ _ g)
-  have cf (g : 𝔾) (k ω i j) : Commute ((g • f k) ω) (E i j) := sym.const g (const i j) ▸ (comm _ (.inr ⟨(k, ω), rfl⟩) i j).map (MulSemiringAction.toRingHom _ _ g)
-  let p (i : Option κ) : R := i.elim (∑ k, packed E α (β k) (m k)) fun k => packed E α o (f k)
-  have eq (Y : Space R) (g : 𝔾) (T) {Z} (z : Y.Stable E Z) : Y.G (⨆ k, (Y.Γ T).map (column _ _ (g • m k)))
-      ((⨆ k, (Y.Γ (w + T - v k)).map (column _ _ (g • f k))) ⊔ ⨆ k, Z.map (column _ Y.Amb (g • m k))) =
-        Fintype.card I * Y.G (Y.im (g • p none) T) (Y.rels (g • p) (·.elim w v) T ⊔ Y.times (g • p none) Z) := by
-    have x (t) : Y.Stable E (Y.Γ t) := fun i j _ => Y.const_smul_mem (const i j)
-    have smul (j) (n : Ω → R) : g • packed E α j n = packed E α j (g • n) := by simp [packed, Finset.smul_sum, sym.const g (const _ _)]
-    rw [Y.len_pack α o u (.iSup fun k => (x _).column (cm g k)) (.sup (.iSup fun k => (x _).column (cf g k)) (.iSup fun k => z.column (cm g k)))]
-    simp only [Space.rels, show ∀ i, (g • p) i = g • p i from fun _ => rfl]
-    simp only [p, Space.im, Option.elim_none, Option.elim_some, Finset.smul_sum, smul, Y.times_sum_packed α o u β (x _) (cm g),
-      Y.times_sum_packed α o u β z (cm g), Y.times_packed α o u (x _) (cf g _), Submodule.map_sup, Submodule.map_iSup]
-  have one := eq Y.toSpace 1 t (Z := ⊥) fun _ _ => bot_le
-  simp only [one_smul, Space.times.eq_1 _ _ ⊥, Submodule.map_bot, iSup_bot, sup_bot_eq] at one
-  have h := mean_upper_row sym strong hom M (p := p) (w := (·.elim w v)) (r := r / Fintype.card I)
-    (Option.rec (sum_mem fun k _ => sum_mem fun ω _ => const_mul_mem (const ..) (gen k ω)) fun k => sum_mem fun ω _ => const_mul_mem (const ..) (rel k ω))
-    pos le ((div_le_one pI).2 big) (by
-      rwa [div_mul_eq_mul_div, ENNReal.ofReal_div_of_pos pI, ENNReal.ofReal_natCast, ENNReal.lt_div_iff_mul_lt (by simp) (by simp), mul_comm, ← one]) (div_pos pε pI)
-  refine (h.mul _).mono (fun g => (eq M.toSpace g T fun i j _ => M.const (const i j)).le) ?_
-  rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul pI.le]
-  exact le_of_eq (congrArg _ (by field_simp))
 
 end FormsAsCovers.Blur

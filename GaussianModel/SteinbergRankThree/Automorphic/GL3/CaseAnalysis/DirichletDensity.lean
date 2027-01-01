@@ -1,5 +1,4 @@
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.OverRationals.RankinSelbergPoles
-import GaussianModel.MaassForms.Automorphic.LSeries.PrimeSums
 import GaussianModel.Foundations.Integers.PrimeIntervals
 
 noncomputable section

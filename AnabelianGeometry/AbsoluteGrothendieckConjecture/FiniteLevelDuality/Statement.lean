@@ -24,33 +24,7 @@ def HasPoincareDualityClassAtLevel (R : Subgroup Φ) (β₀ : Φ → ZMod p) (U 
     (∀ g, ∀ r ∈ R, β (g * r * g⁻¹) = bar p U g * β r) ∧ (∀ r ∈ R, aug p U (β r) = β₀ r) ∧
     ∀ g, ∃ c, Crossed p U c ∧ ∀ r ∈ R, c r = β r * (bar p U g - 1)
 
-def IsDualCharacterFamily (d : ℕ) (x : Fin d → (⊤ : Subgroup Φ)) (ε₁ : Fin d → Φ → ZMod p) : Prop :=
-  ∀ i, IsLocallyConstant (ε₁ i) ∧ (∀ g h, ε₁ i (g * h) = ε₁ i g + ε₁ i h) ∧
-    ∀ j, ε₁ i (x j) = if i = j then 1 else 0
-
-def IsUnitriangularCoordFamily (d : ℕ) (x : Fin d → (⊤ : Subgroup Φ)) (ε₁ : Fin d → Φ → ZMod p)
-    (ε₂ : Fin d → Fin d → Φ → ZMod p) : Prop :=
-  ∀ i j, IsLocallyConstant (ε₂ i j) ∧
-    (∀ g h, ε₂ i j (g * h) = ε₂ i j g + ε₁ i g * ε₁ j h + ε₂ i j h) ∧ ∀ l, ε₂ i j (x l) = 0
 end PD
-
-def FiniteLevelPoincareDuality : Prop :=
-  ∀ (Φ : Type) [Group Φ] [TopologicalSpace Φ] [IsTopologicalGroup Φ] [CompactSpace Φ] [T2Space Φ]
-    [TotallyDisconnectedSpace Φ] (d : ℕ) (x : Fin d → (⊤ : Subgroup Φ)) (R : Subgroup Φ)
-    (β₀ : Φ → ZMod p) (ε₁ : Fin d → Φ → ZMod p) (ε₂ : Fin d → Fin d → Φ → ZMod p),
-    ProP p Φ → FreeSys p ⊤ d x → R.Normal → IsClosed (R : Set Φ) →
-    IsDualCharacterFamily p d x ε₁ → (∀ i, ∀ r ∈ R, ε₁ i r = 0) → IsUnitriangularCoordFamily p d x ε₁ ε₂ →
-    (∀ (U : Subgroup Φ) [U.Normal], IsOpen (U : Set Φ) → R ≤ U → HasPoincareDualityClassAtLevel p R β₀ U) →
-    ∀ r ∈ R, β₀ r ≠ 0 →
-      (Subgroup.normalClosure {r}).topologicalClosure = R ∧
-        IsUnit (Matrix.of fun i j => ε₂ i j r).det
-
-def FreeSystemCharactersExist : Prop :=
-  ∀ (Φ : Type) [Group Φ] [TopologicalSpace Φ] [IsTopologicalGroup Φ] [CompactSpace Φ] [T2Space Φ]
-    [TotallyDisconnectedSpace Φ] (d : ℕ) (x : Fin d → (⊤ : Subgroup Φ)),
-    ProP p Φ → FreeSys p ⊤ d x →
-      ∃ (ε₁ : Fin d → Φ → ZMod p) (ε₂ : Fin d → Fin d → Φ → ZMod p),
-        IsDualCharacterFamily p d x ε₁ ∧ IsUnitriangularCoordFamily p d x ε₁ ε₂
 
 abbrev KoszulGroupRing (t k : ℕ) := AddMonoidAlgebra 𝓞_ℂ_[p] (Fin t → ZMod (p ^ k))
 
@@ -67,16 +41,6 @@ def KoszulDivisibility : Prop :=
     (∀ j, ∑ i, KoszulGenerator p t k i * C i j = γ • g * KoszulGenerator p t k j) →
     (∀ ψ : KoszulGroupRing p t k →ₐ[𝓞_ℂ_[p]] ℂ_[p], (C.map ψ).rank ≤ σ) →
       ((p : 𝓞_ℂ_[p]) ^ (k * t)) ∣ γ ^ σ * KoszulAugmentation p t k g ^ (σ + 1) * (p : 𝓞_ℂ_[p]) ^ (k * σ)
-
-def NormMapsLatticeIntoPrimeMultiple : Prop :=
-  ∀ (n k : ℕ) (x : Module.End ℤ_[p] (Fin n → ℤ_[p]))
-    (ω : LinearMap.BilinForm ℤ_[p] (Fin n → ℤ_[p])) (δ : ℤ_[p])
-    (ω' : LinearMap.BilinForm ℤ_[p] (LinearMap.ker (x - 1))),
-    x ^ p = 1 → n = 2 + p * k → Module.finrank ℤ_[p] (LinearMap.ker (x - 1)) = 2 + k →
-    Function.Bijective ω → (∀ a b, ω (x a) (x b) = ω a b) → (∀ a, ω a a = 0) →
-    Function.Bijective ω' →
-    (∀ a b : LinearMap.ker (x - 1), ω (a : Fin n → ℤ_[p]) (b : Fin n → ℤ_[p]) = δ * ω' a b) →
-    ∀ a, ∃ b, (∑ i ∈ Finset.range p, x ^ i) a = (p : ℤ_[p]) • b
 
 end
 end AbsoluteGrothendieck.DualityKoszulLatticeNorm

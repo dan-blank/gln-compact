@@ -52,17 +52,10 @@ structure Above (B : Deg H) (r : ℝ) (N : ℕ) (h : Deg H) : Prop where
 theorem Above.mono (a : Above B r N h) (n : B ∈ nefs H) (l : x ≤ r) : Above B x N h :=
   ⟨by convert add_mem a.1 ((nefs H).smul_mem (sub_nonneg.2 l) ((nefs H).add_mem (x := polar H) H.2 (nsmul_mem n N))) using 1; module⟩
 
-theorem Above.of_le {n : ℕ} (a : Above B r N h) (nef : B ∈ nefs H) (p : 0 < r) (l : n ≤ N) : Above B r n h :=
-  ⟨by convert add_mem a.1 ((nefs H).smul_mem (mul_nonneg p.le (sub_nonneg.2 (Nat.cast_le.2 l))) nef) using 1; module⟩
-
 theorem Above.polar (a : Above B r N h) (n : B ∈ nefs H) (p : 0 < r) : h - r • polar H ∈ nefs H := by
   convert add_mem a.1 ((nefs H).smul_mem p.le (nsmul_mem n N)) using 1; module
 
 theorem Above.ample (a : Above B r N h) (n : B ∈ nefs H) (p : 0 < r) : IsAmple (Y.all.rich H) h := ⟨r, p, a.polar n p⟩
-
-theorem Above.dom (a : Above B r N h) (p : 0 < r) (q : 0 ≤ x) (k : Dom (Y.all.rich H) (x • B) G) : Dom (Y.all.rich H) ((x / r) • h) (N • G) :=
-  ((k.smul N.cast_nonneg).add (.zero ((nefs H).add_mem ((nefs H).smul_mem (div_nonneg q p.le) a.1) ((nefs H).smul_mem (x := Tests.Space.polar H) q H.2)))).congr
-    (by match_scalars <;> field)
 
 variable (X B r) in
 def Always (Φ : ℕ → Deg H → ∀ ⦃Y : X.Over⦄, Stability (Y.Cx H) → Y.Cx H → ℝ → Prop) : Prop :=
@@ -71,12 +64,6 @@ def Always (Φ : ℕ → Deg H → ∀ ⦃Y : X.Over⦄, Stability (Y.Cx H) → 
 
 variable (nef : B ∈ nefs H) (pG : 0 ≤ G.1)
 include nef pG
-
-omit pG in
-theorem Above.small (a : Above B r N h) (p : 0 < x) (k : Dom (X.self.all.rich H) (x • B) G) (l : x * (20 * supportFrameCostConst d) ≤ r) : Small X h (N • G) := by
-  have := one_le_supportFrameCostConst d
-  have r0 : 0 < r := lt_of_lt_of_le (by positivity) l
-  exact (a.dom r0 p.le k).of_le (a.ample nef r0).nef (by grw [← l, div_mul_cancel_left₀ p.ne'])
 
 omit nef pG in
 theorem loss_form (p : 0 ≤ W.1) : loss h ((Y.all.cox H).form W).g ((Y.all.cox H).form W).x E = along h W E := congrArg (loss h W · E) (ite_eq_left p)

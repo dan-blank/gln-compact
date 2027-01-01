@@ -107,8 +107,6 @@ theorem IsSupportedOnFactors.finsetInf {u : Finset κ} {S : κ → G.Sub} (h : �
 
 @[simp] theorem latOn_o : G.LatOn s G.o := fun _ _ => Embedding.lat_o _
 
-theorem LatOn.mono (h : G.LatOn s Y) (le : s ⊆ s') : G.LatOn s' Y := fun f hf => h f (hf.mono le)
-
 theorem LatOn.sup (hY : G.LatOn s Y) (hZ : G.LatOn s Z) : G.LatOn s (Y ⊔ Z) := fun f hf => by
   rw [map_sup, hY f hf, hZ f hf]
 
@@ -128,18 +126,9 @@ theorem IsSupportedOnFactors.rename_congr (h : G.IsSupportedOnFactors s S) {f g 
   obtain ⟨_, k, k', hk, hk', rfl, rfl⟩ := IndexRelabelling.exists_common agree
   rw [← rename_rename_sub, ← rename_rename_sub, h k hk, h k' hk']
 
-theorem LatOn.rename_congr (h : G.LatOn s Y) {f g : ℕ ↪ ℕ} (agree : EqOn f g (IndexRelabelling.of s)) :
-    (G.rename f).lat Y = (G.rename g).lat Y := by
-  obtain ⟨_, k, k', hk, hk', rfl, rfl⟩ := IndexRelabelling.exists_common agree
-  rw [← rename_rename_lat, ← rename_rename_lat, h k hk, h k' hk']
-
 protected theorem IsSupportedOnFactors.rename (h : G.IsSupportedOnFactors s S) {f : ℕ ↪ ℕ} {u : Set ι'} (maps : MapsTo f (IndexRelabelling.of s) (IndexRelabelling.of u)) :
     G.IsSupportedOnFactors u ((G.rename f).sub S) := fun _ hg =>
   (rename_rename_sub ..).trans (h.rename_congr fun _ hn => IndexRelabelling.fixes_iff.1 hg _ (maps hn))
-
-protected theorem LatOn.rename (h : G.LatOn s Y) {f : ℕ ↪ ℕ} {u : Set ι'}
-    (maps : MapsTo f (IndexRelabelling.of s) (IndexRelabelling.of u)) : G.LatOn u ((G.rename f).lat Y) := fun _ hg =>
-  (rename_rename_lat ..).trans (h.rename_congr fun _ hn => IndexRelabelling.fixes_iff.1 hg _ (maps hn))
 
 variable (G) in
 def relabel (σ : ι ↪ ι') : Embedding G.toBundle G.toBundle := G.rename (IndexRelabelling.relabel σ)
@@ -197,9 +186,6 @@ theorem embOn_copy₂ (h : i ≠ j) (hi : i ∈ s) (hj : j ∈ s) : G.EmbOn s (G
 namespace EmbOn
 
 variable {e : Embedding A G.toBundle} {f : Embedding B G.toBundle} (he : G.EmbOn s e) (hf : G.EmbOn sᶜ f)
-
-include he in
-theorem trans (g : Embedding B A) : G.EmbOn s (g.trans e) := ⟨fun _ => he.sub _, fun _ => he.lat _⟩
 
 def tensor (_ : G.EmbOn s e) (_ : G.EmbOn sᶜ f) : Tensor A B G.toBundle := (G.split s).comap e f
 

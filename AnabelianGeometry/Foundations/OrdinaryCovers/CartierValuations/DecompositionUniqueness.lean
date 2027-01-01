@@ -21,12 +21,6 @@ theorem infiniteOrderEqZeroImplication_holds (q : ℕ) : InfiniteOrderEqZeroImpl
     zpow_lt_zpow_right_of_lt_one₀ hpos ht.1 (lt_add_one a)
   exact absurd (h1.trans h2) (not_le.2 h3)
 
-theorem formEqZeroOfCoeffsImplication_holds (q : ℕ) : FormEqZeroOfCoeffsImplication.{u} q := by
-  intro hZ k F _ _ _ _ _ hq hF V t ht ω a hω ha0
-  obtain ⟨h, hω, hs⟩ := hω
-  have h0 : h = 0 := hZ k F hq hF V t ht h (fun n => by simpa [ha0] using hs n)
-  rw [hω, h0, zero_smul]
-
 theorem frobeniusCoeffUniqueImplication_holds (q : ℕ) : FrobeniusCoeffUniqueImplication.{u} q := by
   intro hMin hZ k F _ _ _ _ _ hq hF V t ht g g' hgg
   haveI : Fact q.Prime := ⟨hq⟩

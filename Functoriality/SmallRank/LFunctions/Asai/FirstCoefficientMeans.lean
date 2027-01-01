@@ -172,77 +172,6 @@ theorem nb (t : Multiset ℂ) {r : ℕ} (ht : ∀ a ∈ t, ‖a‖ = 1) (hr : Mu
   · nlinarith
 theorem ev_notin (S : Finset (AutomorphicTensorProduct.Pl k)) : ∀ᶠ v in cofinite, v ∉ S :=
   Filter.eventually_cofinite.2 (S.finite_toSet.subset fun v hv => by simpa using hv)
-theorem mean_dichotomy_isConjugateSelfDualTwist (lg : LogEulerProductOrderEqMean) (mb : DirichletMeanRules₂) (pk : PlK) (hF : AsF) [IsCMField k] (ρ : UC k) (χ : Hecke k) (tm : Tm {ρ}) (uχ : UH χ)
-    (C' : CycExt k k' 2 s σ η) (ρ' : UC k')
-    (hsa : ∀ᶠ w in cofinite, sa ρ' w = (sa ρ (und C'.le w)).map (· ^ fd C'.le w)) :
-    ∃ m : ℤ, HasPlaceMean (fun v => p2 {ρ} v * cx χ v * (1 + -cx η v)) m ∧
-      (IsConjugateSelfDualTwist₂ (fun _ => True) C'.le σ (TotallyRealFunctoriality.ofUnitaryCusp ρ') (cx χ) 0 → m = 1 ∨ m = -1) ∧
-      (¬ IsConjugateSelfDualTwist₂ (fun _ => True) C'.le σ (TotallyRealFunctoriality.ofUnitaryCusp ρ') (cx χ) 0 → m = 0) := by
-  have hp := (pk k).1
-  obtain ⟨sphE, cardP⟩ := (pk k).2.2 ρ
-  obtain ⟨-, m2, m3, -⟩ := mb _ _ hp
-  obtain ⟨m1, -⟩ := mb _ _ hp
-  set r := ρ.1.1 with hrdef
-  let Gq : AutomorphicTensorProduct.Pl k → Prop := fun v => η.Unr v ∧ CMBaseChange.IsSplitOrInertPlace C'.le σ v ∧ (∀ a ∈ sa ρ v, ‖a‖ = 1) ∧ Multiset.card (sa ρ v) = r ∧
-    ∀ w, und C'.le w = v → sa ρ' w = (sa ρ v).map (· ^ fd C'.le w)
-  have hG : ∀ᶠ v in cofinite, Gq v := by
-    filter_upwards [LocalCoefficients.BaseChangeRankOne.unr_ae η, CMBaseChange.eventually_goodPlace_quadratic AutomorphicTensorProduct.places C', tm, sphE, (BaseChangeAndInduction.eventually_iff_forall_placesOver (h := C'.le)).1 hsa] with v a b c d e
-    refine ⟨a, b, fun x hx => c x (by rwa [unitarySatake_singleton]), (cardP v d).2.1, fun w hw => ?_⟩
-    have := e w (BaseChangeAndInduction.mem_placesOver₆.2 hw)
-    rwa [hw] at this
-  obtain ⟨S₀, hS⟩ := hF k k' s σ η C' ‹_› (TotallyRealFunctoriality.ofUnitaryCusp ρ') χ ρ'.2.2 uχ
-  let S : Finset (AutomorphicTensorProduct.Pl k) := S₀ ∪ (Filter.eventually_cofinite.1 hG).toFinset
-  have hSG : ∀ v ∉ S, Gq v := fun v hv => by
-    by_contra c
-    exact hv (Finset.mem_union_right _ ((Set.Finite.mem_toFinset _).2 c))
-  have sub : S ⊇ S₀ := Finset.subset_union_left
-  have F : ∀ v ∉ S, (cx η v = 1 ∧ ∀ c : ℂ, ‖c‖ = 1 → Gd (AsaiRankBound r) ((CMBaseChange.asE C'.le {TotallyRealFunctoriality.ofUnitaryCusp ρ'} v).comp (C c * X)) ∧
-      -((CMBaseChange.asE C'.le {TotallyRealFunctoriality.ofUnitaryCusp ρ'} v).comp (C c * X)).coeff 1 = c * (sa ρ v).sum ^ 2) ∨
-    (cx η v = -1 ∧ ∀ c : ℂ, ‖c‖ = 1 → Gd (AsaiRankBound r) ((CMBaseChange.asE C'.le {TotallyRealFunctoriality.ofUnitaryCusp ρ'} v).comp (C c * X)) ∧
-      -((CMBaseChange.asE C'.le {TotallyRealFunctoriality.ofUnitaryCusp ρ'} v).comp (C c * X)).coeff 1 = c * ((sa ρ v).map (· ^ 2)).sum) := fun v hv => by
-    obtain ⟨a, b, c, d, e⟩ := hSG v hv
-    exact fac C' (TotallyRealFunctoriality.ofUnitaryCusp ρ') (sa ρ v) v b a c d fun w hw => by rw [isobaricSatake_ofUnitaryCusp]; exact e w hw
-  have n1 : ∀ v, ‖cx χ v‖ = 1 := norm_heckeUniformizerValue_eq_one uχ
-  have n2 : ∀ v ∉ S, ‖cx χ v * cx η v‖ = 1 := fun v hv => by
-    rcases F v hv with ⟨a, -⟩ | ⟨a, -⟩ <;> simp [a, n1 v]
-  have g1 : ∀ v ∉ S, Gd (AsaiRankBound r) (TwistedAsaiFactor C'.le (TotallyRealFunctoriality.ofUnitaryCusp ρ') (cx χ) v) := fun v hv => by
-    rcases F v hv with ⟨-, a⟩ | ⟨-, a⟩ <;> exact (a _ (n1 v)).1
-  have g2 : ∀ v ∉ S, Gd (AsaiRankBound r) (TwistedAsaiFactor C'.le (TotallyRealFunctoriality.ofUnitaryCusp ρ') (fun v => cx χ v * cx η v) v) := fun v hv => by
-    rcases F v hv with ⟨-, a⟩ | ⟨-, a⟩ <;> exact (a _ (n2 v hv)).1
-  let a₁ : AutomorphicTensorProduct.Pl k → ℂ := fun v => -(TwistedAsaiFactor C'.le (TotallyRealFunctoriality.ofUnitaryCusp ρ') (cx χ) v).coeff 1
-  let a₂ : AutomorphicTensorProduct.Pl k → ℂ := fun v => -(TwistedAsaiFactor C'.le (TotallyRealFunctoriality.ofUnitaryCusp ρ') (fun v => cx χ v * cx η v) v).coeff 1
-  have D : ∀ v ∉ S, a₁ v + -1 * a₂ v = p2 {ρ} v * cx χ v * (1 + -cx η v) ∧ ‖a₁ v‖ ≤ (r : ℝ) * r + r ∧ ‖a₂ v‖ ≤ (r : ℝ) * r + r := fun v hv => by
-    obtain ⟨-, -, c, d, -⟩ := hSG v hv
-    have e2 : p2 {ρ} v = ((sa ρ v).map (· ^ 2)).sum := by rw [p2, unitarySatake_singleton]
-    have e1 : a₁ v = -((CMBaseChange.asE C'.le {TotallyRealFunctoriality.ofUnitaryCusp ρ'} v).comp (C (cx χ v) * X)).coeff 1 := rfl
-    have e3 : a₂ v = -((CMBaseChange.asE C'.le {TotallyRealFunctoriality.ofUnitaryCusp ρ'} v).comp (C (cx χ v * cx η v) * X)).coeff 1 := rfl
-    rcases F v hv with ⟨h, a⟩ | ⟨h, a⟩
-    · rw [e1, e3, (a _ (n1 v)).2, (a _ (n2 v hv)).2, e2, h]
-      refine ⟨by ring, (nb _ c d (n1 v)).1, (nb _ c d (by simpa [h] using n1 v)).1⟩
-    · rw [e1, e3, (a _ (n1 v)).2, (a _ (n2 v hv)).2, e2, h]
-      refine ⟨by ring, (nb _ c d (n1 v)).2, (nb _ c d (by simpa [h] using n1 v)).2⟩
-  have b1 : Bdd a₁ := ⟨_, (ev_notin S).mono fun v hv => (D v hv).2.1⟩
-  have b2 : Bdd fun v => -1 * a₂ v := ⟨(r : ℝ) * r + r, (ev_notin S).mono fun v hv => by
-    simpa using (D v hv).2.2⟩
-  have two : ∀ x y : ℤ, HasPlaceMean a₁ x → HasPlaceMean a₂ y → HasPlaceMean (fun v => p2 {ρ} v * cx χ v * (1 + -cx η v)) ((x - y : ℤ) : ℂ) := fun x y hx hy => by
-    have := m1 _ _ _ ((ev_notin S).mono fun v hv => (D v hv).1) (m2 _ _ _ _ b1 b2 hx (m3 _ _ (-1) hy))
-    have e : ((x - y : ℤ) : ℂ) = (x : ℂ) + -1 * (y : ℂ) := by push_cast; ring
-    rw [e]; exact this
-  by_cases h0 : IsConjugateSelfDualTwist₂ (fun _ => True) C'.le σ (TotallyRealFunctoriality.ofUnitaryCusp ρ') (cx χ) 0
-  · rcases (hS S sub).2 0 h0 with ⟨l1, l2⟩ | ⟨l1, l2⟩
-    · exact ⟨1 - 0, two 1 0 (by simpa using hasPlaceMean_asai_coeff_one_of_pole_at_one lg hp g1 l1) (by simpa using hasPlaceMean_asai_coeff_zero_of_no_pole lg hp g2 l2), fun _ => by simp, fun c => absurd h0 c⟩
-    · exact ⟨0 - 1, two 0 1 (by simpa using hasPlaceMean_asai_coeff_zero_of_no_pole lg hp g1 l1) (by simpa using hasPlaceMean_asai_coeff_one_of_pole_at_one lg hp g2 l2), fun _ => by simp, fun c => absurd h0 c⟩
-  · have M : HasPlaceMean a₁ ((0 : ℤ) : ℂ) ∧ HasPlaceMean a₂ ((0 : ℤ) : ℂ) := by
-      by_cases ht : ∀ t, ¬ IsConjugateSelfDualTwist₂ (fun _ => True) C'.le σ (TotallyRealFunctoriality.ofUnitaryCusp ρ') (cx χ) t
-      · obtain ⟨l1, l2⟩ := (hS S sub).1 ht
-        exact ⟨by simpa using hasPlaceMean_asai_coeff_zero_of_no_pole lg hp g1 l1, by simpa using hasPlaceMean_asai_coeff_zero_of_no_pole lg hp g2 l2⟩
-      · simp only [not_forall, not_not] at ht
-        obtain ⟨t, ht⟩ := ht
-        have t0 : t ≠ 0 := fun e => h0 (e ▸ ht)
-        rcases (hS S sub).2 t ht with ⟨l1, l2⟩ | ⟨l1, l2⟩
-        · exact ⟨by simpa using hasPlaceMean_asai_coeff_zero_of_shifted_pole lg hp g1 t t0 l1, by simpa using hasPlaceMean_asai_coeff_zero_of_no_pole lg hp g2 l2⟩
-        · exact ⟨by simpa using hasPlaceMean_asai_coeff_zero_of_no_pole lg hp g1 l1, by simpa using hasPlaceMean_asai_coeff_zero_of_shifted_pole lg hp g2 t t0 l2⟩
-    exact ⟨0 - 0, two 0 0 M.1 M.2, fun c => absurd c h0, fun _ => by simp⟩
 end CyclicBaseChange.A.AsaiCoefficientMeans
 end
 end
@@ -379,39 +308,5 @@ theorem down (mb : DirichletMeanRules₂) (pk : PlK) (C' : CycExt k k' 2 s σ η
     rw [hset, finsum_mem_empty, hη]
     ring
 end CyclicBaseChange.A.AsaiCoefficientMeans
-namespace CyclicBaseChange.A
-open AsaiCoefficientMeans
-open AutomorphicRepresentationsGL hiding WBC
-open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct
-open ArtinSatoTate (sa saI pr)
-theorem frobeniusSchurCM_of (hF : AsF) (hB : BCq) (lg : LogEulerProductOrderEqMean) (mb : DirichletMeanRules₂) (bs : Bes) (pk : PlK) : FrobeniusSchurCM := fun k _ _ ρ χ tm uχ => by
-  obtain ⟨Q, ρ', ho, hi⟩ := hB k (Or.inr ‹_›) ρ χ tm uχ
-  have : ∀ i, ∃ m : ℤ, HasPlaceMean (fun v => p2 {ρ} v * cx χ v * (1 + -cx (Q i).χ₁ v)) m ∧
-      (IsTwistedSelfDual ρ (cx χ) → m = 1 ∨ m = -1) ∧ (¬ IsTwistedSelfDual ρ (cx χ) → m = 0) := fun i => by
-    obtain ⟨m, a, b, c⟩ := mean_dichotomy_isConjugateSelfDualTwist lg mb pk hF ρ χ tm uχ (Q i).C₁ (ρ' i) (hi i).1
-    have e := (conjugateDual_iff (Q i).C₁ ρ (ρ' i) (cx χ) (hi i).1).trans (hi i).2
-    exact ⟨m, a, fun h => b (e.2 h), fun h => c (mt e.1 h)⟩
-  choose m hm using this
-  exact exists_mean_sign_of_twisted_means bs _ _ (fun i v => -cx (Q i).χ₁ v) (pk k).1 (bdd_g ρ pk χ tm uχ) (pk k).2.1
-    (fun i => by
-      obtain ⟨C, hC⟩ := bounded_heckeUniformizerValue (TotallyRealFunctoriality.InductionCentralCharacter.quadraticChar_unitary (Q i).C₁)
-      exact ⟨C, hC.mono fun v h => by simpa using h⟩)
-    (fun i j => by simpa using ho i j) _ m hm
-theorem fS (fc : FrobeniusSchurCM) (hB : BCq) (mb : DirichletMeanRules₂) (bs : Bes) (pk : PlK) : FrobeniusSchurSign := fun k _ hk => by
-  rcases hk with hk | hk
-  · intro ρ χ tm uχ
-    obtain ⟨Q, ρ', ho, hi⟩ := hB k (Or.inl hk) ρ χ tm uχ
-    have : ∀ i, ∃ m : ℤ, HasPlaceMean (fun v => p2 {ρ} v * cx χ v * (1 + cx (Q i).χ₁ v)) m ∧
-        (IsTwistedSelfDual ρ (cx χ) → m = 1 ∨ m = -1) ∧ (¬ IsTwistedSelfDual ρ (cx χ) → m = 0) := fun i => by
-      have uN : UH (LocalCoefficients.BaseChangeRankOne.heckeCharCompNorm (Q i).C₁.le χ) := fun a => uχ _
-      obtain ⟨ε, a, b, c⟩ := fc (Q i).E (ρ' i) (LocalCoefficients.BaseChangeRankOne.heckeCharCompNorm (Q i).C₁.le χ) (tempered_of_sa_eq_map_pow (h := (Q i).C₁.le) ρ (ρ' i) tm (hi i).1) uN
-      have e := (sd_congr (ρ' i) (eventually_cx_nmH (Q i).C₁ χ)).trans (hi i).2
-      exact ⟨ε, down mb pk (Q i).C₁ ρ (ρ' i) χ uχ tm (hi i).1 _ a, fun h => b (e.2 h), fun h => c (mt e.1 h)⟩
-    choose m hm using this
-    exact exists_mean_sign_of_twisted_means bs _ _ (fun i v => cx (Q i).χ₁ v) (pk k).1 (bdd_g ρ pk χ tm uχ) (pk k).2.1
-      (fun i => bounded_heckeUniformizerValue (TotallyRealFunctoriality.InductionCentralCharacter.quadraticChar_unitary (Q i).C₁)) ho _ m hm
-  · have := hk
-    exact fc k
-end CyclicBaseChange.A
 end
 end

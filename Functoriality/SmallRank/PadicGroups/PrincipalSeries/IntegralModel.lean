@@ -22,8 +22,6 @@ theorem Spread.iso {σ σ' : Rp (AutomorphicComparison.GLv (Fin n) w)} (h : Spre
   obtain ⟨e, he⟩ := e
   exact ⟨p, ψ, β, S, e y, by simpa using y0, fun g hg => by rw [← he, h g hg, map_smul]⟩
 
-theorem norm_le_norm_iff_valuation_le (x y : Ew E w) : ‖x‖ ≤ ‖y‖ ↔ Valued.v x ≤ Valued.v y := Valued.toNormedField.norm_le_iff
-
 end loc
 
 variable {E : Fld} [NumberField E] [IsCMField E]

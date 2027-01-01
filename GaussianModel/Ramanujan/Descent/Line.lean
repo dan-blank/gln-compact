@@ -97,9 +97,6 @@ structure Avoiding (σ : Stability D) (S : D → Prop) : Prop where
 
 theorem Line.avoiding (L : Line σ c) : Avoiding σ fun E => IsIso (L.x E) := ⟨fun θ _ => L.avoids_lo θ, L.avoids, L.avoids_biprod⟩
 
-theorem Avoiding.forall {ι : Sort*} {S : ι → D → Prop} (h : ∀ i, Avoiding σ (S i)) : Avoiding σ fun E => ∀ i, S i E :=
-  ⟨fun θ _ s i => (h i).lo θ (s i), fun t a b i => (h i).cone t (a i) (b i), fun a b i => (h i).biprod (a i) (b i)⟩
-
 theorem Avoiding.hereditary {S : D → Prop} (H : Avoiding σ S) (t : ∀ {E}, S E → (E ⟶ E))
     (n : ∀ {A B} (a : S A) (b : S B) (f : A ⟶ B), f ≫ t b = t a ≫ f) : Hereditary σ fun E => ∃ s : S E, t s = 0 where
   lo θ E := fun ⟨s, z⟩ => ⟨H.lo θ s, (σ.below_lo θ E).hom_ext (by rw [← n _ s]; simp [z])⟩

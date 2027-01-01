@@ -71,10 +71,5 @@ end arch
 section hv
 instance instMeasurableSpaceSubtypeMatrixFinComplexMemSubmonoidSpecialUnitaryGroup (N : ℕ) : MeasurableSpace (Matrix.specialUnitaryGroup (Fin N) ℂ) := borel _
 variable {N r : ℕ}
-def gam (q : ℝ) (β β' : Fin r → ℂ) (s : ℂ) (t : Matrix (Fin N) (Fin N) ℂ) : ℂ :=
-  let X : ℂ := (q : ℂ) ^ (-(1 / 2 + s))
-  let Y : ℂ := (q : ℂ) ^ (-(1 / 2 - s))
-  ∏ j, ((1 - (β j * X) • t).det * (1 - (β' j * X) • t.conjTranspose).det /
-    ((1 - ((β j)⁻¹ * Y) • t.conjTranspose).det * (1 - ((β' j)⁻¹ * Y) • t).det))
 end hv
 end ArtinGalois.KA

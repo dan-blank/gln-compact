@@ -22,10 +22,5 @@ attribute [instance] KummerCover.fE KummerCover.aFE KummerCover.akE KummerCover.
 noncomputable def FunctionFieldElementDegree (k E : Type) [Field k] [Field E] [Algebra k E] (z : E) : ℕ :=
   Module.finrank (IntermediateField.adjoin k ({z} : Set E)) E
 
-def DegreeEqPoleDegree : Prop :=
-  ∀ (k E : Type) [Field k] [IsAlgClosed k] [Field E] [Algebra k E], IsFunField k E →
-    ∀ (z : E) (Z P : HDiv k E) (m : ℕ), 0 ≤ Z → 0 ≤ P → (∀ V, Z V = 0 ∨ P V = 0) →
-      P.deg = m → 1 ≤ m → IsDivOf k E z (Z - P) → FunctionFieldElementDegree k E z = m
-
 end G
 end PadicSections

@@ -113,12 +113,6 @@ theorem Receives.add (h : Y.Receives s) (k : Y.Receives t) : Y.Receives fun i =>
   exact ((h Ω a (m.mono fun i m x => ha i x (m x))).add (k Ω b (m.mono fun i m x => hb i x (m x)))).congr
     (m.mono fun i m x => e i x (m x))
 
-theorem Receives.neg (h : Y.Receives s) : Y.Receives fun i => -s i := fun Ω f m => by
-  simpa using (h Ω (fun i x => -f i x) m).neg
-
-theorem Receives.sub (h : Y.Receives s) (k : Y.Receives t) : Y.Receives fun i => s i - t i := by
-  simpa only [sub_eq_add_neg] using h.add k.neg
-
 theorem Receives.map (h : Y.Receives s) (f : A.Hom B) : (Y.map f).Receives fun i => f i '' s i := fun Ω g m => by
   choose! a ha e using fun i x (m : g i x ∈ f i '' s i) => m
   exact ((mor_iff.2 le_rfl).comp (h Ω a (m.mono fun i m x => ha i x (m x)))).congr (m.mono fun i m x => e i x (m x))

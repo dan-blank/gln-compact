@@ -38,8 +38,6 @@ structure UnitaryHeckeSystem (D : Shape F) (S : Type) [CommRing S] (κ : ∀ w :
   hχ : ∀ k : L.K, (L.χ k : S) = ∏ w ∈ D.Y ∪ D.Z, κ w (unitaryComponent w k.1)
   a : L.Act (MvPolynomial D.I S)
   hop : ∀ x : D.I, a.op (X x) - L.hk (D.j x.1.1) (D.J x.1.1) (TameTaylorWilesSystems.diagonalPowerOnSet (D.ϖ x.1.1) (TameTaylorWilesSystems.firstS 4 x.1.2)) ∈ L.ideal
-def UnitaryHeckeSystem.Eig {D : Shape F} {S : Type} [CommRing S] {κ} (Y : UnitaryHeckeSystem D S κ) (u : D.I → S) (n : ℕ) : Prop :=
-  ∃ x : coh Y.a S (unitaryRationalToAdelic F) n, x ≠ 0 ∧ ∀ i : D.I, (X i : MvPolynomial D.I S) • x = (C (u i) : MvPolynomial D.I S) • x
 def IsTameDiagonalCharacter (D : Shape F) {S : Type} [CommRing S] (κ : ∀ w : Pl F, TameTaylorWilesSystems.Gv w 4 → S) (e : ∀ w : Pl F, Fin 2 → Fv w → S) : Prop :=
   ∀ w ∈ D.Y, (∀ i, TameTaylorWilesSystems.IsTameChar w (e w i)) ∧ ∀ g, κ w g = e w 0 (g.val 0 0) * e w 1 (g.val 1 1)
 def fsPos : Fin 4 → ℤ := ![0, 2, 1, 3]

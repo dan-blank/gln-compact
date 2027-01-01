@@ -45,30 +45,4 @@ theorem inf_conj (π : AutomorphicRepresentationsGL.Cusp k (Fin n)) (w : Infinit
   unfold AutomorphicRepresentationsGL.Cusp.inf
   rw [dif_neg (InfinitePlace.not_isReal_iff_isComplex.2 hw), if_neg h]
 
-theorem icc_neg (b : ℕ) : (Finset.Icc (-(b : ℤ)) b).val.map (fun j => -j) = (Finset.Icc (-(b : ℤ)) b).val := by
-  refine (Multiset.Nodup.ext ((Finset.Icc _ _).nodup.map neg_injective) (Finset.Icc _ _).nodup).2 fun x => ?_
-  simp only [Multiset.mem_map, Finset.mem_val, Finset.mem_Icc]
-  constructor
-  · rintro ⟨y, ⟨h1, h2⟩, rfl⟩
-    omega
-  · rintro ⟨h1, h2⟩
-    exact ⟨-x, ⟨by omega, by omega⟩, by omega⟩
-
-theorem pz_stepPar_eq_map_stepW (b κ : ℕ) :
-    AutomorphicRepresentationsGL.pz (ArtinGalois.Aut.stepPar b (κ : ℤ)) = (ArtinGalois.Data.stepWeights b κ).map fun a : ℤ => (a : ℂ) := by
-  simp only [AutomorphicRepresentationsGL.pz, ArtinGalois.Aut.stepPar, ArtinGalois.Data.stepWeights, Multiset.map_map, Function.comp_def]
-  refine Multiset.map_congr rfl fun j _ => ?_
-  push_cast
-  ring
-
-theorem qz_stepPar_eq_map_stepW (b κ : ℕ) :
-    AutomorphicRepresentationsGL.antiholomorphicExponents (ArtinGalois.Aut.stepPar b (κ : ℤ)) = (ArtinGalois.Data.stepWeights b κ).map fun a : ℤ => (a : ℂ) := by
-  rw [← pz_stepPar_eq_map_stepW]
-  simp only [AutomorphicRepresentationsGL.pz, AutomorphicRepresentationsGL.antiholomorphicExponents, ArtinGalois.Aut.stepPar, Multiset.map_map, Function.comp_def]
-  conv_rhs => rw [← icc_neg b, Multiset.map_map]
-  refine Multiset.map_congr rfl fun j _ => ?_
-  simp only [Function.comp_apply]
-  push_cast
-  ring
-
 end ArtinGaloisProofs.StepInfinitesimalCharacter

@@ -65,13 +65,4 @@ theorem nonempty_source (B : Base p) : Nonempty (Source B) := by
     𝔈, Q, 𝔭, 𝒱, basic, param, ι_eq := RingHom.ext hj, σ_eq := DFunLike.congr_fun hσ, one := eq_of_heq (one _ rfl)
     F := fun K _ _ => (nonempty_model 𝔈 K).some, vec := fun _ _ _ _ => (Vec.nonempty_vectors B.seven_le _ _).some }⟩
 
-theorem Source.isU (𝔰 : Source B) (hW : 0 < W.κ) : (𝔰.values W).IsNormalisedByLocalModel := by
-  have h := 𝔰.basic W hW
-  refine ⟨𝔰.𝔈, 𝔰.𝒱 W, fun _ => rfl, fun k => ?_, fun K _ _ => ⟨𝔰.F K, 𝔰.vec W K, fun t χ a l => ⟨a, fun i => ?_⟩, fun _ _ _ _ => rfl⟩⟩
-  · have : W.weights = Finset.univ.image (𝔰.𝒱 W).wt := by
-      rw [show (𝔰.𝒱 W).wt = W.wt ∘ Fin.rev from funext h, ← Finset.image_image, Finset.image_univ_of_surjective Fin.rev_surjective]; rfl
-    rw [this, Finset.sum_image (𝔰.𝒱 W).anti.injective.injOn]; rfl
-  · have := l _ ((𝔰.F K).side_emb t i)
-    rw [h.low]; omega
-
 end ArtinSoluble.L.Fam

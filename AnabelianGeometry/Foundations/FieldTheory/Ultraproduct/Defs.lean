@@ -41,9 +41,6 @@ theorem eventuallyZeroIdeal_isMaximal (R : ℕ → Type) [∀ i, Field (R i)] : 
 
 abbrev UP (R : ℕ → Type) [∀ i, CommRing (R i)] : Type := (∀ i, R i) ⧸ eventuallyZeroIdeal U R
 
-abbrev mk {R : ℕ → Type} [∀ i, CommRing (R i)] (f : ∀ i, R i) : UP U R :=
-  Ideal.Quotient.mk (eventuallyZeroIdeal U R) f
-
 instance instFieldUltraproduct (R : ℕ → Type) [∀ i, Field (R i)] : Field (UP U R) :=
   haveI := eventuallyZeroIdeal_isMaximal U R
   Ideal.Quotient.field _
@@ -64,9 +61,6 @@ instance instAlgebraUltraproduct : Algebra (UP U k) (UP U L) :=
 
 def functionDegree₂ (K F : Type) [Field K] [Field F] [Algebra K F] (f : F) : ℕ :=
   Module.finrank (IntermediateField.adjoin K {f}) F
-
-def BoundedDegreeClasses : Set (UP U L) :=
-  {x | ∃ f : ∀ i, L i, mk U f = x ∧ ∃ N : ℕ, ∀ᶠ i in (U : Filter ℕ), functionDegree₂ (k i) (L i) (f i) ≤ N}
 
 end UltralimitFunctionField
 end G

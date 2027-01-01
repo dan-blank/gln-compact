@@ -124,8 +124,6 @@ noncomputable def Coef.fac : ∀ j : c.J, FiniteAdelicUnitaryGroup₄ B C →* M
       (splitPlaceProjection C (c.sp τ.1)))
   | .inr w => c.ρC ι w.1
 noncomputable def Coef.τ : FiniteAdelicUnitaryGroup₄ B C →* Matrix (∀ j, Fin (c.d j)) (∀ j, Fin (c.d j)) ℂ := piHom (c.fac ι)
-def Coef.IsCh (u w : Pl E) (θ : (LocalAlgebraAt B w)ˣ → ℂ) : Prop := ∀ g, θ (prG C w g) = (c.ρC ι u g⁻¹).trace
-noncomputable def Coef.wt (τ : E →+* ℂ) : Fin n → ℤ := c.a (ι.symm.toRingHom.comp τ)
 end glob
 end DefiniteUnitaryGroup
 end

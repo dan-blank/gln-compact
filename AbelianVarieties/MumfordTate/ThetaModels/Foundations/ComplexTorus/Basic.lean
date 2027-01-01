@@ -43,10 +43,6 @@ structure IsNormalisedTheta (Λ : AddSubgroup (Fin g → ℂ)) (H : Matrix (Fin 
 def realLattice (g : ℕ) : AddSubgroup (RealVector (Fin g)) :=
   AddSubgroup.closure (Set.range latticeVector)
 
-def CarriesPoint (j : RealVector (Fin g) →+ ValuedPoint B (e.comp (algebraMap M AlgNumbers)))
-    (σ : RingAut ℂ) (a a' : RealVector (Fin g)) :
-    Prop := specMorphism (σ : ℂ →+* ℂ) ≫ (j a).toSchemeHom = (j a').toSchemeHom
-
 structure HasAdditionLaws {k T J : Type} [Field k] [AddCommGroup T] (r : ℕ) (x : T → J → k) :
     Prop where
   ne : ∀ a, x a ≠ 0

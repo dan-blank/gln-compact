@@ -31,10 +31,4 @@ theorem sized_dom (am : IsAmple (Y.all.rich H) h) {g} (k : Dom (Y.all.rich H) (r
 
 def points (N : ℕ) (L : List (P → ℝ)) : Tests.Poly P := (L.map fun υ => .X ((N : ℝ) • (υ ⊔ 0))).prod
 
-def slow (u υ : P → ℝ) (L : List (P → ℝ)) : P → ℝ := |u| + ((υ :: L).map abs).sum + u ⊔ (υ ⊔ 0)
-
-variable (X H) in
-def IsPencil (A f : P → ℝ) : Prop := ∀ ⦃a b : Deg H⦄, a.1 = A → b.1 = f → ∀ᶠ q : ℕ in atTop, ∃ g : ℕ → ℕ, Tendsto (fun N => (g N / N : ℝ)) atTop (𝓝[>] 0) ∧
-  ArePolar X (H := fun _ => H) atTop (fun N => polar H + N • a + q • g N • b) (g · • b)
-
 end FormsAsCovers.Summit.Hecke

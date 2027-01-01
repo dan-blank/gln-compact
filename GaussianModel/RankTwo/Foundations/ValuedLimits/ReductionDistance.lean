@@ -55,13 +55,6 @@ theorem testAt_excess_triangle : (testAt V v).exc θ X Z ≤ (testAt V v).exc θ
   linarith [sheafTest_sup_sub_le V v θ (le_sup_right : sheaf Y ≤ sheaf X ⊔ sheaf Y) (sheaf Z), sheafTest_sheaf V v θ y,
     sheafTest_mono V v θ (show sheaf X ⊔ sheaf Z ≤ sheaf X ⊔ sheaf Y ⊔ sheaf Z by order)]
 
-theorem testAt_le_add_testAt_excess : testAt V v θ f X ≤ testAt V v θ f Y + (testAt V v).exc θ X Y := by
-  induction X using Integers.isBundle_induction with | c => apply isClosed_le <;> fun_prop | h X x
-  induction Y using Integers.isBundle_induction with | c => apply isClosed_le <;> fun_prop | h Y y
-  simp only [testAt_excess_eq_sheafTest_sub_rk, testAt_eq_sheafTest, x, y]
-  linarith [sheafTest_map_sub_le V v θ f (le_sup_right : sheaf Y ≤ sheaf X ⊔ sheaf Y), sheafTest_sheaf V v θ y,
-    sheafTest_mono V v θ (Lin.Sub.map_mono f (le_sup_left : sheaf X ≤ sheaf X ⊔ sheaf Y))]
-
 theorem testAt_excess_le_add_excess : (testAt V v).exc θ X Y ≤ (testAt V v).exc θ X' Y' + (exc X X' + exc Y' Y) := by
   linarith [testAt_excess_triangle V v θ X X' Y, testAt_excess_triangle V v θ X' Y' Y, testAt_excess_le_excess V v θ X X', testAt_excess_le_excess V v θ Y' Y]
 
@@ -70,13 +63,6 @@ theorem monotone_testAt_excess : Monotone ((testAt V v).exc · X Y) := fun _ _ l
 variable {θ X Y X' Y'} in
 @[gcongr] theorem testAt_excess_mono {θ'} (h : θ ≤ θ') (x : X ≤ X') (y : Y' ≤ Y) : (testAt V v).exc θ X Y ≤ (testAt V v).exc θ' X' Y' :=
   (monotone_testAt_excess V v X Y h).trans (by simpa [excess_eq_zero₂.2 x, excess_eq_zero₂.2 y] using testAt_excess_le_add_excess V v θ' X Y X' Y')
-
-variable {θ} in
-theorem testAt_excess_le_add_depth {θ'} (l : θ ≤ θ') (p : 0 < θ') : (testAt V v).exc θ' X Y ≤ (testAt V v).exc θ X Y + (1 - θ / θ') * exc X Y := by
-  have := mul_loss_testAt_mono V v (.fst + .snd) (X.prod Y) l
-  have := testAt_excess_nonneg V v θ X Y
-  rw [one_sub_div p.ne', div_mul_eq_mul_div, ← sub_le_iff_le_add', le_div_iff₀ p]
-  simp only [Tests.exc, exc, ← Lin.Sub.sup_eq_map] at *; nlinarith
 
 theorem testAt_dist_eq : (testAt V v).dist θ X Y = 2 * (testAt V v).exc θ X Y + rk Y - rk X := by
   rw [Tests.dist, testAt_excess_swap V v θ X Y]; ring
@@ -105,16 +91,6 @@ theorem testAt_dist_eq_locDist : (testAt V v).dist θ X Y = Integers.locDist v (
 variable {X Y} in
 @[simp] theorem testAt_dist_neutral (x : Neutral X) (y : Neutral Y) : (testAt V v).dist θ X Y = dist X Y := by
   simp [Tests.dist, x, y, dist_eq_excess_add_excess]
-
-theorem testAt_dist_triangle : (testAt V v).dist θ X Z ≤ (testAt V v).dist θ X Y + (testAt V v).dist θ Y Z := by
-  unfold Tests.dist; linarith [testAt_excess_triangle V v θ X Y Z, testAt_excess_triangle V v θ Z Y X]
-
-theorem testAt_dist_le_add : (testAt V v).dist θ X Y ≤ (testAt V v).dist θ X' Y' + (dist X X' + dist Y Y') := by
-  simp only [testAt_dist_eq_locDist]; apply Integers.locDist_le_add
-
-theorem abs_testAt_sub_le_testAt_dist : |testAt V v θ f X - testAt V v θ f Y| ≤ (testAt V v).dist θ X Y := by
-  rw [abs_le]; constructor <;> linarith [testAt_le_add_testAt_excess V v θ f X Y, testAt_le_add_testAt_excess V v θ f Y X,
-    testAt_excess_le_dist V v θ X Y, testAt_excess_swap_le_dist V v θ X Y]
 
 theorem monotone_testAt_dist : Monotone ((testAt V v).dist · X Y) := (monotone_testAt_excess V v X Y).add (monotone_testAt_excess V v Y X)
 

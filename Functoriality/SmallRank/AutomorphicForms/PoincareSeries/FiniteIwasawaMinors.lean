@@ -147,17 +147,6 @@ noncomputable section
 namespace AdelicSymplecticBasics
 variable {K : Type} [Field K] {A : AbsoluteValue K ℝ} {n : ℕ}
 
-def wd (A : AbsoluteValue K ℝ) (a : Matrix (Fin n) (Fin n) K) (k : ℕ) : ℝ :=
-  ⨆ s : {i : Fin n // k ≤ i.1} → Fin n, A ((rowsFrom a k).submatrix id s).det
-end AdelicSymplecticBasics
-end
-end
-section
-open Matrix CellEstimates
-noncomputable section
-namespace AdelicSymplecticBasics
-variable {K : Type} [Field K] {A : AbsoluteValue K ℝ} {n : ℕ}
-
 theorem EntriesBoundedBy₂.J : EntriesBoundedBy₂ A (J (Fin n) K) 1 := by
   rintro (i | i) (j | j) <;> simp [Matrix.J, one_apply] <;> split_ifs <;> simp
 

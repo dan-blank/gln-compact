@@ -59,7 +59,6 @@ def Positive (P : Mixture D) : Prop := ∀ x, ∃ c : ℝ≥0, 0 < c ∧ IsSumma
 variable {Q P P' f} {R R' : Mixture D} {Q' : Submodule ℝ (D' → ℝ)}
 
 theorem Agree.symm (h : Agree Q P P') : Agree Q P' P := fun f m => (h f m).symm
-theorem Agree.trans (h : Agree Q P P') (k : Agree Q P' R) : Agree Q P R := fun f m => (h f m).trans (k f m)
 theorem Agree.le (h : Agree Q P P') : IsSummandOf Q P P' := ⟨0, by simpa using h.symm⟩
 protected theorem le_add_right : IsSummandOf Q P (P + P') := ⟨P', fun _ _ => rfl⟩
 protected theorem le_add_left : IsSummandOf Q P (P' + P) := add_comm P P' ▸ Mixture.le_add_right
@@ -72,10 +71,6 @@ theorem trans (h : IsSummandOf Q P P') (k : IsSummandOf Q P' R) : IsSummandOf Q 
 theorem add (h : IsSummandOf Q P P') (k : IsSummandOf Q R R') : IsSummandOf Q (P + R) (P' + R') := let ⟨A, h⟩ := h; let ⟨B, k⟩ := k; ⟨A + B, fun f m => by simp [h f m, k f m]; ring⟩
 theorem smul (h : IsSummandOf Q P P') (c : ℝ≥0) : IsSummandOf Q (c • P) (c • P') := let ⟨A, h⟩ := h; ⟨c • A, fun f m => by simp [h f m, mul_add]⟩
 theorem of_le {c c' : ℝ≥0} (h : c ≤ c') : IsSummandOf Q (c • P) (c' • P) := by obtain ⟨d, rfl⟩ := exists_add_of_le h; rw [add_smul]; exact Mixture.le_add_right
-
-theorem sum {s : Finset I} {P P' : I → Mixture D} (h : ∀ i, IsSummandOf Q (P i) (P' i)) : IsSummandOf Q (∑ i ∈ s, P i) (∑ i ∈ s, P' i) := by
-  choose R h using h
-  exact ⟨∑ i ∈ s, R i, fun f m => by simp [h _ f m, Finset.sum_add_distrib]⟩
 
 theorem map (h : IsSummandOf Q P P') {u : D → D'} (k : ∀ f ∈ Q', (fun x => f (u x)) ∈ Q) : IsSummandOf Q' (map u P) (map u P') :=
   let ⟨A, h⟩ := h; ⟨.map u A, fun f m => by simp [h _ (k f m)]⟩

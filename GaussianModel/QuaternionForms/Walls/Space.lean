@@ -66,8 +66,6 @@ theorem map_comp (σ : P.Hom Q) (e' : y''.comap σ.base = y') (e'') : (σ.comp �
 
 theorem pulls : Pulls (π.map e) (P.coords y') (Z.coords y) := ⟨π.continuous_map e, by rintro _ ⟨h, k, rfl⟩; exact (π.coord e k).mem⟩
 
-theorem realDepth_map (i) : Z.realDepth y i ∘ π.map e = P.realDepth y' (π.line i) := by ext; simp [realDepth, π.depth_eq]
-
 theorem isProperMap (s : Surjective π.line) : IsProperMap (π.map e) :=
   isProperMap_of_depths (by fun_prop) <| s.forall.2 fun i => ⟨fun x => Z.depth i x, by fun_prop, fun x => x.2.2 i, fun _ => (π.depth_eq ..).symm⟩
 

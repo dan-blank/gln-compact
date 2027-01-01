@@ -54,8 +54,6 @@ variable {J : Type} {𝓕 : J → Factor} (P : ∀ j, B.Part L (𝓕 j)) {u d : 
 
 def total : Compositum 𝓕 (B.flow L) := ⟨(P · |>.emb), (P · |>.const), fun j _ _ t _ => (P j).flow t⟩
 
-def fibre : Compositum 𝓕 (B.baseFlow L) := ⟨(P · |>.emb), fun j _ _ _ m => B.consts_le ((P j).const m), fun j _ _ t _ => (P j).flow t⟩
-
 structure Expected [Fintype J] (x : ∀ i, B.Point L (r i)) (d : ℕ) : Prop where
   pos : 0 < d
   independent : Independent x
@@ -103,11 +101,6 @@ end Expected
 
 theorem exists_independent' [Nonempty I] (𝓖 : ∀ i, Setting L (r i)) : ∃ (B : Base) (x : ∀ i, B.Point L (r i)), Independent x :=
   let ⟨B, _, h⟩ := exists_independent 𝓖 ⟨hyperfilter ℕ, _, tendsto_natCast_atTop_atTop.mono_left Nat.hyperfilter_le_atTop⟩; ⟨B, h⟩
-
-theorem Independent.expected_part (h : Independent x) {𝓖 : ∀ i, Setting L (r i)} (sees : ∀ i, (𝓖 i).SeesLegs) (two : ∃ i, 2 ≤ frank (r i)) :
-    Expected (fun i => (x i).part (sees i)) x (2 * ∑ i, (frank (r i) - 1)) :=
-  have e : ∑ i, (2 * frank (r i) - 2 : ℝ) = (2 * ∑ i, (frank (r i) - 1) : ℕ) := by push_cast [Nat.cast_pred (fieldRank_pos _), mul_sum, mul_sub, mul_one]; rfl
-  ⟨mul_pos two_pos (sum_pos' (by simp) (two.imp fun _ _ => ⟨mem_univ _, by omega⟩)), h, fun i V v => ⟨i, V, v, rfl⟩, Eq.trans (by simp) e, e⟩
 
 variable {x : Fin u → B.Point L n} (𝓖 : Setting L n) {F : CoverField L} (𝓜 : F.Moderate) (𝓣 : F.Two)
 

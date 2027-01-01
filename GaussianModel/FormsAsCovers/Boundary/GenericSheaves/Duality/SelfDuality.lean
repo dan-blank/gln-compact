@@ -15,8 +15,6 @@ variable {n N : ℕ} {P : Type} [Divisors P] {S : Set P} {c c' : P → Chain n} 
 
 variable [HasField n] [IsPrincipalIdealRing (𝓞 (Fld n))] [NeZero N] [NeZero n] (K : Charts S c τ N) (K' : Charts S c' τ' N) {i j : frames n} {p : S}
 
-abbrev frame (i : frames n) (p : S) : Global.Frame n := move i.1 ((K.patch i).label p)
-
 variable (S c c') in
 def Dual : Prop := ∀ p : S, (c p).IsFixed ∧ c' p = (c p).fieldMirror
 

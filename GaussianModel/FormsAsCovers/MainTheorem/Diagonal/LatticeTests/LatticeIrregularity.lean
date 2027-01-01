@@ -23,8 +23,6 @@ namespace Keeps
 
 variable {ρ : B →+* Module.End R V} {ρ' : B →+* Module.End R W} {N N' : G → Submodule R V}
 
-theorem top : Keeps 𝒜 ρ ⊤ := fun _ _ _ _ _ _ => trivial
-
 theorem of_map (h : ∀ ⦃a b x⦄, x ∈ 𝒜 (b - a) → (N a).map (ρ x) ≤ N b) : Keeps 𝒜 ρ N := fun _ _ _ m v k => h m ⟨v, k, rfl⟩
 
 theorem range {M} (ψ : M ⟶ amb 𝒜 ρ) : Keeps 𝒜 ρ fun a => (ψ.app a).hom.range := by

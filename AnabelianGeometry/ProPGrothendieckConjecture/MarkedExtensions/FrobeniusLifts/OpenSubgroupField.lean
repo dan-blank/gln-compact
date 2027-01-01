@@ -1,4 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.ClopenClassStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.HyperbolicMarkedExtension
+import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Assembly.MovingCuspExistence
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.FrobeniusGroupData
 import AnabelianGeometry.ProPGrothendieckConjecture.RestrictedRamification.CharacterExtension
 import AnabelianGeometry.ProPGrothendieckConjecture.HomConjecture.AlgebraicSubextensionFinite
@@ -8,12 +9,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.ProfiniteSurfaceGroup.Co
 noncomputable section
 namespace ProPGrothendieck.MarkedExtensions₂.B
 open IntermediateField Filter
-theorem Fb_of_Fb_of_comap_mem {K K' Ω Ω' : Type} [Field K] [Field K'] [Field Ω] [Field Ω'] [Algebra K Ω] [Algebra K' Ω'] {S S'} {s : Ω ≃ₐ[K] Ω} {s' : Ω' ≃ₐ[K'] Ω'} (θ : Ω' ≃+* Ω) (h : ∀ y, θ (s' y) = s (θ y))
-    (c : ∀ A : ValuationSubring Ω, (A.comap θ).comap (algebraMap K' Ω') ∈ S' → A.comap (algebraMap K Ω) ∈ S) {q} : IsFrobeniusOffSet S s q → IsFrobeniusOffSet S' s' q := fun ⟨A, a, b, d⟩ =>
-  ⟨A.comap θ, fun e => a (top_unique fun y _ => by simpa using e.ge (ValuationSubring.mem_top (θ.symm y))), mt (c A) b, fun y m => by
-    have := d _ m
-    rw [FinitelyGeneratedFields.valuation_lt_one_iff_eq_zero_or_inv_not_mem₁₂] at this ⊢
-    rwa [ValuationSubring.mem_comap, map_inv₀, ← θ.map_eq_zero_iff, RingHom.coe_coe, map_sub, map_pow, h]⟩
 theorem exists_field_of_open_subgroup₂ {K Ω : Type} [Field K] [Field Ω] [Algebra K Ω] [IsAlgClosure K Ω] (U : Subgroup (Ω ≃ₐ[K] Ω)) (o : IsOpen (U : Set (Ω ≃ₐ[K] Ω))) :
     ∃ (F : Type) (_ : Field F) (_ : Algebra K F) (_ : Algebra F Ω) (_ : IsScalarTower K F Ω), FiniteDimensional K F ∧ (∀ s, s ∈ U ↔ ∀ x, s (algebraMap F Ω x) = algebraMap F Ω x) ∧
       ∀ A : ValuationSubring K, {W : ValuationSubring F | W.comap (algebraMap K F) = A}.Finite := by
@@ -47,33 +42,4 @@ theorem exists_field_of_open_subgroup₂ {K Ω : Type} [Field K] [Field Ω] [Alg
   obtain ⟨s, v⟩ := QuotientGroup.mk_out_eq_mul (U.map r) g
   refine ⟨g, ValuationSubring.ext _ _ fun x => .trans (iff_of_eq (congrArg (· ∈ O) ?_)) (e x)⟩
   exact (DFunLike.congr_fun v x.1).trans (congrArg g (x.2 s))
-theorem openSubgroupsAreCurveGroups_holds : OpenSubgroupsAreCurveGroups := by
-  intro k K Ω _ _ _ _ _ _ _ S U fg d fS o
-  obtain ⟨F, _, _, _, _, _, hU, fin⟩ := exists_field_of_open_subgroup₂ U o
-  let _ : Algebra k F := ((algebraMap K F).comp (algebraMap k K)).toAlgebra
-  have : IsScalarTower k K F := .of_algebraMap_eq fun _ => rfl
-  have : Algebra.EssFiniteType k K := fg_top_iff.1 fg
-  have : Algebra.EssFiniteType k F := .comp k K F
-  have := finite_of_isAlgebraic_of_essFiniteType k (algebraicClosure k F) F
-  have : IsAlgClosure F Ω := ⟨IsAlgClosure.isAlgClosed K, Algebra.IsAlgebraic.tower_top (K := K) F⟩
-  let θ := IsAlgClosure.equiv F (AlgebraicClosure F) Ω
-  let e : (AlgebraicClosure F ≃ₐ[F] AlgebraicClosure F) ≃ₜ* U :=
-    { toFun s := ⟨(θ.autCongr s).restrictScalars K, (hU _).2 (θ.autCongr s).commutes⟩
-      invFun u := θ.autCongr.symm (.ofRingEquiv (f := u.1.toRingEquiv) ((hU _).1 u.2))
-      left_inv s := θ.autCongr.symm_apply_apply s
-      right_inv u := Subtype.ext (congrArg (AlgEquiv.restrictScalars K) (θ.autCongr.apply_symm_apply _))
-      map_mul' s t := Subtype.ext (congrArg (AlgEquiv.restrictScalars K) (θ.autCongr.map_mul s t))
-      continuous_toFun := (RestrictedRamification.continuous_algEquiv_of_eventually_eq₂ _ fun t z => (RestrictedRamification.eventually_algEquiv_apply_eq₃ t (θ.symm z)).mono fun s h => congrArg θ h).subtype_mk _
-      continuous_invFun := RestrictedRamification.continuous_algEquiv_of_eventually_eq₂ _ fun t z => ((continuous_subtype_val.tendsto t).eventually (RestrictedRamification.eventually_algEquiv_apply_eq₃ t.1 (θ z))).mono fun s h => congrArg θ.symm h }
-  have h : ∀ s y, θ (s y) = (e s).1 (θ y) := fun s y => congrArg (fun z => θ (s z)) (θ.symm_apply_apply y).symm
-  have c : ∀ x : K, θ (algebraMap F _ (algebraMap K F x)) = algebraMap K Ω x := fun x => (θ.commutes _).trans (IsScalarTower.algebraMap_apply K F Ω x).symm
-  refine ⟨algebraicClosure k F, F, inferInstance, Module.finite_of_finite k, inferInstance, inferInstance, algebraMap k _, {W | W.comap (algebraMap K F) ∈ S}, e,
-    fg_top_iff.2 (.of_comp k _ F), ?_, algebraicClosure.algebraicClosure_eq_bot k F, (fS.biUnion fun A _ => fin A).subset fun W m => Set.mem_biUnion m rfl,
-    fun s q => ⟨Fb_of_Fb_of_comap_mem θ.symm.toRingEquiv (fun y => θ.symm_apply_eq.2 ((h s _).trans (congrArg _ (θ.apply_symm_apply y))).symm) fun A m => ?_, Fb_of_Fb_of_comap_mem θ.toRingEquiv (h s) fun A m => ?_⟩,
-    fun s => ⟨fun m y => ?_, fun m y => θ.injective ((h s y).trans (m ⟨θ y, θ.toMonoidHom.isOfFinOrder y.2⟩))⟩⟩
-  · have := trdeg_add_eq k (algebraicClosure k F) (A := F)
-    rwa [← trdeg_add_eq k K (A := F), d, trdeg_eq_zero, trdeg_eq_zero (R := K), zero_add, add_zero] at this
-  · exact Set.mem_of_eq_of_mem (s := S) (ValuationSubring.ext _ _ fun x => by exact iff_of_eq (congrArg (· ∈ A) (θ.symm_apply_eq.2 (c x).symm).symm)) m
-  · exact Set.mem_of_eq_of_mem (s := S) (ValuationSubring.ext _ _ fun x => by exact iff_of_eq (congrArg (· ∈ A) (c x).symm)) m
-  · exact (congrArg θ (m ⟨θ.symm y, θ.symm.toMonoidHom.isOfFinOrder y.2⟩)).trans (θ.apply_symm_apply y)
 end ProPGrothendieck.MarkedExtensions₂.B

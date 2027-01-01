@@ -20,10 +20,4 @@ theorem near (c : Continuous f) (a : B.IsAdditive τ) (k : B.IsContinuous τ) (d
 
 end Box
 
-theorem narrow (c : Continuous f) (σ : Z) (pos : 0 < ε) : ∃ δ > 0, ∀ {Ω : Lin} [Tensor Ω] [Complete Ω] [Products Ω] {A : Type} (B : Box Ω Z A),
-    (∀ z, B.ψ z ≠ 0 → dist z σ < δ) → ∀ τ, B.IsAdditive τ → B.IsContinuous τ → B.HasDensity τ f →
-    ∀ P' P, B.IsMod P' P → |τ P' P - f σ * B.len P' P| ≤ ε * B.len P' P :=
-  (Metric.continuous_iff.1 c σ ε pos).imp fun _ h => ⟨h.1, fun B n _ a k d _ _ m =>
-    Box.near c a k d m B.profile le_rfl (by simp) fun z e => (h.2 z (n z e)).le⟩
-
 end FormsAsCovers.Period.Pieces

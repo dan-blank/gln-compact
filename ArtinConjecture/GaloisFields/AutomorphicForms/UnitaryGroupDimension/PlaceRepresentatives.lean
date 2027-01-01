@@ -34,21 +34,6 @@ theorem iso_up {Γ : Type} [Group Γ] {σ : Rp Γ} {i : Γ →* G} {Λ : Module.
   rw [LinearMap.sub_apply, LinearMap.smul_apply, Module.End.one_apply, sub_eq_zero] at this
   exact this
 
-theorem fr_hom {Y : Type} [AddCommGroup Y] [Module ℂ Y] (d : ℕ) (V : Submodule ℂ Y) [FiniteDimensional ℂ V]
-    (T : Submodule ℂ ((Fin d → ℂ) →ₗ[ℂ] Y)) (hT : ∀ φ ∈ T, ∀ v, φ v ∈ V) :
-    FiniteDimensional ℂ T ∧ Module.finrank ℂ T ≤ d * Module.finrank ℂ V := by
-  let f : T →ₗ[ℂ] ((Fin d → ℂ) →ₗ[ℂ] V) :=
-    { toFun := fun φ => φ.1.codRestrict V (hT φ.1 φ.2)
-      map_add' := fun a b => rfl
-      map_smul' := fun c a => rfl }
-  have inj : Function.Injective f := fun a b e => Subtype.ext (LinearMap.ext fun v => by
-    have := congrArg Subtype.val (LinearMap.congr_fun e v)
-    exact this)
-  have : FiniteDimensional ℂ T := Module.Finite.of_injective f inj
-  refine ⟨this, ?_⟩
-  calc Module.finrank ℂ T ≤ Module.finrank ℂ ((Fin d → ℂ) →ₗ[ℂ] V) := LinearMap.finrank_le_finrank_of_injective inj
-    _ = d * Module.finrank ℂ V := by rw [Module.finrank_linearMap]; simp
-
 end abs
 
 section pick

@@ -1,4 +1,7 @@
-import ArtinConjecture.AllFields.RigidSpaces.Tangent
+import ArtinConjecture.AllFields.RigidSpaces.Etale
+import ArtinConjecture.AllFields.RigidSpaces.RegularLocalRings
+import ArtinConjecture.AllFieldsProofs.RigidSpaces.KunzHeightFormula.DimensionOne
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CohenCoefficientRings
 namespace ArtinAllFields.Stalk
 open IsLocalRing ArtinSoluble CA TensorProduct
 

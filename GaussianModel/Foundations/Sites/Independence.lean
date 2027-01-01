@@ -15,9 +15,6 @@ theorem comap_tens (X : L.Sub ι) (Y : L.Sub κ) (f : Mat μ ι) : (X.comap f).t
   rw [tens, tens, comap_inf, inf_assoc, inf_eq_right.2 (right_le_comap Y f), left_comap]
 theorem tens_inf_ker_left (X : L.Sub ι) (Y : L.Sub κ) (f : Mat ι μ) : X.tens Y ⊓ ker (f.left κ) = (X ⊓ ker f).tens Y := by
   simp only [tens, left_inf, left_comap, left_bot]; exact inf_right_comm ..
-theorem tens_inf_ker_right (X : L.Sub ι) (Y : L.Sub κ) (f : Mat κ μ) : X.tens Y ⊓ ker (f.right ι) = X.tens (Y ⊓ ker f) := by
-  simp only [tens, right_inf, right_comap, right_bot]; exact inf_assoc ..
-
 section
 variable [Sited L]
 
@@ -115,14 +112,10 @@ theorem tens_map (h : Indep X Y) (f : Mat κ μ) : X.tens (Y.map f) = (X.tens Y)
   rw [← tens_comm, map_tens h.symm, ← tens_comm Y X]; simp only [reindex_eq_map, Lin.Sub.map_map]; ext; simp
 
 theorem exc_tens_left_eq_mul_rk (h : Indep X Y) (h' : Indep X' Y) : exc (X.tens Y) (X'.tens Y) = exc X X' * rk Y := isProduct_tens.excess_tensor_eq h h'
-theorem exc_tens_right_eq_rk_mul (h : Indep X Y) (h' : Indep X Y') : exc (X.tens Y) (X.tens Y') = rk X * exc Y Y' :=
-  (isProduct_tens.flip.excess_tensor_eq h h').trans (mul_comm ..)
 theorem dist_tens_left (h : Indep X Y) (h' : Indep X' Y) : dist (X.tens Y) (X'.tens Y) = dist X X' * rk Y := isProduct_tens.dist_eq h h'
 theorem dist_tens_right (h : Indep X Y) (h' : Indep X Y') : dist (X.tens Y) (X.tens Y') = rk X * dist Y Y' :=
   (isProduct_tens.flip.dist_eq h h').trans (mul_comm ..)
 theorem tens_le_iff_left (h : Indep X Y) (h' : Indep X' Y) (n : Y ≠ ⊥) : X.tens Y ≤ X'.tens Y ↔ X ≤ X' := isProduct_tens.le_iff h h' n
-theorem tens_le_iff_right (h : Indep X Y) (h' : Indep X Y') (n : X ≠ ⊥) : X.tens Y ≤ X.tens Y' ↔ Y ≤ Y' := isProduct_tens.flip.le_iff h h' n
-
 theorem rk_tens_sup_tens (h : Indep X Y') (k : Indep X' Y) (k' : Indep X' Y') (lX : X' ≤ X) (lY : Y' ≤ Y) :
     rk (X'.tens Y ⊔ X.tens Y') = rk X * rk Y - (rk X - rk X') * (rk Y - rk Y') := by
   rw [sup_comm, isProduct_tens.rk_sup k k' h lX lY]; ring

@@ -11,9 +11,6 @@ theorem adjugate_mem_order {m} (h : m ∈ order ℓ B C) : m.adjugate ∈ order 
   rw [adjugate_fin_two]; exact ⟨h.2.2.2, neg_mem h.2.1, neg_mem h.2.2.1, h.1⟩
 theorem smul_mem_order {z m} (a : z ∈ Zhat ℓ) (h : m ∈ order ℓ B C) : z • m ∈ order ℓ B C :=
   ⟨mul_mem a h.1, Zhat_mul a h.2.1, Zhat_mul a h.2.2.1, mul_mem a h.2.2.2⟩
-theorem order_anti {B' C'} (b : B ∣ B') (c : C ∣ C') : order ℓ B' C' ≤ order ℓ B C :=
-  fun _ h => ⟨h.1, box_anti b h.2.1, box_anti c h.2.2.1, h.2.2.2⟩
-
 theorem mem_level {g} : g ∈ level ℓ B C ↔ ∃ u : SL(2, Af ℓ), u.1 ∈ order ℓ B C ∧ fin u = g :=
   exists_congr fun _ => and_congr_left' (and_iff_left_of_imp adjugate_mem_order)
 
@@ -21,10 +18,6 @@ theorem fin_mem_level {u : SL(2, Af ℓ)} : fin u ∈ level ℓ B C ↔ u.1 ∈ 
   refine mem_level.trans ⟨fun ⟨v, h, e⟩ => ?_, fun h => ⟨u, h, rfl⟩⟩
   obtain ⟨-, z, e⟩ := ((isCls_fin v).eq_iff (isCls_fin u)).1 e
   exact e ▸ smul_mem_order (mem_Zhat_of_sq (sq_eq_one_of_SL e)) h
-
-theorem level_anti {B' C'} (b : B ∣ B') (c : C ∣ C') : level ℓ B' C' ≤ level ℓ B C :=
-  Subgroup.map_mono (Subgroup.comap_mono (Submonoid.units_mono (order_anti b c)))
-theorem diagonalModLevelUnits_anti (h : M ∣ M') : DiagonalModLevelUnits ℓ M' ≤ DiagonalModLevelUnits ℓ M := Submonoid.units_mono (order_anti h h)
 
 theorem mem_order_of_principal {u} (h : u ∈ principal ℓ M) : u.1 ∈ order ℓ M M :=
   have k i : u.1 i i ∈ Zhat ℓ := by simpa using add_mem (box_le_Zhat (h i i)) (one_mem _)
@@ -48,9 +41,6 @@ theorem isCompact_level : IsCompact (level ℓ B C : Set (G ℓ)) :=
   (SpecialLinearGroup.isClosedEmbedding_toGL.isCompact_preimage (Submonoid.units_isCompact isCompact_order)).image continuous_fin
 theorem isOpen_diagonalModLevelUnits (h : M ≠ 0) : IsOpen (DiagonalModLevelUnits ℓ M : Set (GL (Fin 2) (Af ℓ))) := Submonoid.isOpen_units (isOpen_order h h)
 
-theorem isCompact_principal : IsCompact (principal ℓ M : Set SL(2, Af ℓ)) :=
-  ((Homeomorph.subRight 1).isClosedEmbedding.comp SpecialLinearGroup.isClosedEmbedding_val).isCompact_preimage
-    (isCompact_Zhat.of_isClosed_subset (isClosed_box M) fun _ => box_le_Zhat).matrix
 theorem isOpen_principal (h : M ≠ 0) : IsOpen (principal ℓ M : Set SL(2, Af ℓ)) :=
   (isOpen_box (M := M) (mod_cast h)).matrix.preimage (continuous_subtype_val.sub continuous_const)
 
@@ -68,7 +58,6 @@ theorem hasBasis_principal : (𝓝 (1 : SL(2, Af ℓ))).HasBasis (¬ℓ ∣ ·) 
 theorem isOpen_real_mul_image {s} {t : Set SL(2, Af ℓ)} (a : IsOpen s) (b : IsOpen t) : IsOpen (real '' s * fin '' t) := by
   rw [← image2_mul, image2_image_left, image2_image_right, ← image_prod]; exact isOpenMap_real_mul_fin _ (a.prod b)
 
-theorem isOpen_real_mul_V (h : M ≠ 0) {s} (o : IsOpen s) : IsOpen (real '' s * (V ℓ M : Set (G ℓ))) := isOpen_real_mul_image o (isOpen_principal h)
 theorem isOpen_real_mul_U (h : M ≠ 0) {s} (o : IsOpen s) : IsOpen (real '' s * (U ℓ M : Set (G ℓ))) :=
   isOpen_real_mul_image o ((isOpen_diagonalModLevelUnits h).preimage SpecialLinearGroup.continuous_toGL)
 theorem commute_real_level {u} (h : u ∈ level ℓ B C) (r) : Commute (real r) u := have ⟨u, _, e⟩ := h; e ▸ commute_real_fin r u
@@ -103,20 +92,11 @@ theorem fin_int_mem_level (b : ¬ℓ ∣ B) (c : ¬ℓ ∣ C) {γ : SL(2, ℤ)} 
     fin (γ.map (Int.castRingHom _)) ∈ level ℓ B C ↔ (B : ℤ) ∣ γ 0 1 ∧ (C : ℤ) ∣ γ 1 0 := by
   simp [fin_mem_level, order, intCast_mem_box, b, c]
 
-theorem conj_finiteAdelicGL_real (h) (r) : conj (finiteAdelicGL (ℓ := ℓ) h) (real r) = real r :=
-  ((isCls_real r).conj h).eq (isCls_real r) rfl (by rw [mul_one, h.mul_inv])
-
-theorem conj_mem_U {h u} (m : h ∈ DiagonalModLevelUnits ℓ M) (k : u ∈ U ℓ M) : conj (finiteAdelicGL h) u ∈ U ℓ M := by
-  obtain ⟨u, a, rfl⟩ := mem_level.1 k
-  exact mem_level.2 ⟨⟨_, (det_units_conj h u.1).trans u.2⟩, mul_mem (mul_mem m.1 a) m.2, (isCls_fin _).eq ((isCls_fin u).conj h) rfl rfl⟩
-
 theorem OfLevel.mul_left {φ : G ℓ → ℝ} (h : OfLevel M φ) {u} (m : u ∈ U ℓ M) (g) : φ (u * g) = φ g := by
   obtain ⟨v, a, e⟩ := id m
   rw [← h.mul_right u m g, ← h.conj _ a (g * u), show finiteAdelicGL v.toGL = (slToAdelicGL (pairSL (1, v))).1 from Units.ext rfl, conj_coe,
     show cls (slToAdelicGL (pairSL (1, v))) = u from e, ← mul_assoc, mul_inv_cancel_right]
 
-theorem OfLevel.of_dvd {φ : G ℓ → ℝ} (h : OfLevel M φ) (d : M ∣ M') : OfLevel M' φ :=
-  ⟨fun u m => h.mul_right u (level_anti d d m), fun u m => h.conj u (diagonalModLevelUnits_anti d m)⟩
 theorem OfLevel.inv {φ : G ℓ → ℝ} (h : OfLevel M φ) : OfLevel M fun g => φ g⁻¹ :=
   ⟨fun u m g => by rw [_root_.mul_inv_rev, h.mul_left (inv_mem m)], fun u m g => by rw [← map_inv, h.conj u m]⟩
 

@@ -159,22 +159,5 @@ theorem expand_mk (φ : ∀ i, A →+ Matrix (V i) (W i) B) (x) : expand l P Q �
 
 variable {C C' : (τ → A) → Prop} [SumClosed C] [SumClosed C'] {x y : Legs τ A} {S : Set Site}
 
-theorem expand_mul {φ : ∀ i, A →+ Matrix (U i) (V i) B} {ψ : ∀ i, A →+ Matrix (V i) (W i) B} {χ : ∀ i, A →+ Matrix (U i) (W i) B}
-    (hx : x ∈ sized C (Set.range l)ᶜ) (hy : y ∈ sized C' S) (h : ∀ {a b}, C a → C' b → ∀ᶠ i in τ.𝒰, φ i (a i) * ψ i (b i) = χ i (a i * b i)) :
-    expand l O P φ x * expand l P Q ψ y = expand l O Q χ (x * y) := by
-  obtain ⟨⟨T, x, t, hx, rfl⟩, _, y, -, hy, rfl⟩ := hx, hy
-  rw [← map_mul, expand_mk, expand_mk, expand_mk, flat_mul O P Q (g := fun i => entries (φ i) (x i)) (hx.1.mono fun _ h _ _ => Rows.map_on (Rows.on_mono h t) _)]
-  have (i : τ) : NeZero (τ.N i) := ⟨(τ.N_pos i).ne'⟩
-  refine flat_congr O Q ((eventually_forall (a := fun _ => id) (p := fun i (z : Fin 3 → Site → Fin (τ.N i)) =>
-    φ i ((x i).row (z 0) (z 1)) * ψ i ((y i).row (z 1) (z 2)) = χ i ((x i).row (z 0) (z 1) * (y i).row (z 1) (z 2)))
-      fun _ _ => h (hx.2 ..) (hy.2 ..)).mono fun i k => Matrix.ext fun u w => (Rows.map_mul_eq _ _ _ _ _ fun p q r => ?_).symm)
-  exact congr($(k ![p, q, r]) u w).symm
-
-theorem expand_mem [Fintype Λ] {φ : ∀ i, A →+ Matrix (V i) (W i) B} {D : (τ → B) → Prop} [SumClosed D] (hx : x ∈ sized C S)
-    (h : ∀ {a}, C a → Entries D fun i => φ i (a i)) (k k') (m : ∀ j, l j ∈ S := by simp) : expand l P Q φ x k k' ∈ sized D S := by
-  obtain ⟨T, x, t, hx, rfl⟩ := hx
-  refine flat_mem P Q (fun y e => ⟨(e.and hx.1).mono fun _ ⟨⟨_, _, e⟩, h⟩ => e ▸ Rows.map_on h _, fun p q => ?_⟩) t m k k'
-  exact h (hx.2 p q) _ (e.mono fun _ ⟨v, w, e⟩ => ⟨v, w, e ▸ rfl⟩)
-
 end Place
 end Arakelov

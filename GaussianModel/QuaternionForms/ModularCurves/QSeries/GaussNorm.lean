@@ -33,8 +33,6 @@ theorem GaussNormLe₂.add (h : P.GaussNormLe₂ r F) (k : P.GaussNormLe₂ r G)
 
 theorem GaussNormLe₂.neg (h : P.GaussNormLe₂ r F) : P.GaussNormLe₂ r (-F) := ⟨neg_mem h.mem, by simpa using h.le⟩
 
-theorem GaussNormLe₂.sub (h : P.GaussNormLe₂ r F) (k : P.GaussNormLe₂ r G) : P.GaussNormLe₂ r (F - G) := sub_eq_add_neg F G ▸ h.add k.neg
-
 theorem GaussNormLe₂.sum {ι : Type*} {t : Finset ι} {F : ι → Ser} (h : ∀ i ∈ t, P.GaussNormLe₂ r (F i)) : P.GaussNormLe₂ r (∑ i ∈ t, F i) :=
   sum_induction _ _ (fun _ _ => .add) P.le_zero h
 
@@ -142,10 +140,6 @@ theorem _root_.QuaternionForms.Modular.Lead.inv (l : Lead F α c) (n : c ≠ 0) 
 theorem GaussNormLe₂.inv (h : P.GaussNormLe₂ 1 F) (l : Lead F α c) (u : P.v c = 1) : P.GaussNormLe₂ 1 F⁻¹ :=
   have n : c ≠ 0 := P.v.ne_zero_iff.1 (u ▸ one_ne_zero)
   le_of_pow (m := 1) (inv_mem h.mem) (l.inv n) l (by simp [u]) u (by simp) h (by simpa [l.ne_zero n] using P.le_one)
-
-theorem GaussNormLe₂.tw (h : P.GaussNormLe₂ r F) {φ : ℚ → ℂ} (k : ∀ α, F.coeff α ≠ 0 → P.v (φ α) ≤ 1) : P.GaussNormLe₂ r (tw φ F) := ⟨tw_mem_grid h.mem _, fun α => by
-  by_cases e : F.coeff α = 0; · simp [e]
-  rw [coeff_tw, map_mul]; exact mul_le_of_le_one_of_le (k α e) (h.le α)⟩
 
 end Place
 end QuaternionForms.Modular

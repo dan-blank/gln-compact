@@ -104,10 +104,6 @@ theorem iwasawa_mem_boundaryValues (ℓ) {y : Chars p σ → Qp p} (h : IsIwasaw
 
 end BV
 
-variable {D : Fields p} {Y : Data D} {L : D.TotallyRealLayer} {J : Finset (Marked p)} {Z : Zeta Y C} {𝒯 : Torus Y L} {τ : ZMod D.f}
-
-local instance : BoundaryPointRing.IsInt p Y.O := ⟨Y.O_injective, Y.O_range⟩
-
-local instance : Nonempty (Y.𝕋 →ₐ[Y.O] Y.O) := ⟨Y.origin, fun a => by simp [ArtinSoluble.R.Family.origin, Y.axis_O]⟩
+variable {J : Finset (Marked p)} 
 
 end ArtinSoluble.D.Tests.MomentBoundaryValues

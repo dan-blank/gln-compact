@@ -70,8 +70,6 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.NonsplitCompleteCurves.C
 namespace AbsoluteGrothendieck.SurfaceGroupCrossedProduct
 variable (p : ℕ) [Fact p.Prime]
 
-theorem surfaceGroupCrossedProduct_Sec : Sec_Cut p := PlaceStabiliser.sk_main p (ClosedSurfaceTowers.CrossedProductTowers.closedSurfaceTowers_Gal p)
-theorem surfaceGroupCrossedProduct_Trf : Trf_Cut p := Tf.towers_points_pass_to_semidirect
 theorem nonsplit_converse_implication_holds : Conv_Of p := Cv.closedSurfaceExtension_converse p
 
 end AbsoluteGrothendieck.SurfaceGroupCrossedProduct

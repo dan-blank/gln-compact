@@ -241,11 +241,6 @@ theorem ell_conj (g x : 𝔾 p) : B.ell (g * x * g⁻¹) = B.sign g • B.ell x 
 theorem ell_unr {w : Place p} (hw : w ∉ pPlaces p) (hx : x ∈ w.I) : B.ell x = 0 := by
   by_cases h : x ∈ B.LimitFieldOfE
   exacts [(B.ell_eq h).trans (B.ellHom_spec.1.unr w hw ⟨x, h⟩ hx), dif_neg h]
-theorem ell_fixed (x : 𝔾 p) : B.ell (ofAbsGaloisRat p (toAbsoluteGalois p x)) = B.ell x := by
-  have m : ofAbsGaloisRat p (toAbsoluteGalois p x) ∈ B.LimitFieldOfE ↔ x ∈ B.LimitFieldOfE := by simp [LimitFieldOfE]
-  by_cases h : x ∈ B.LimitFieldOfE
-  · rw [B.ell_eq h, B.ell_eq (m.2 h), B.ellHom_spec.2 1 ⟨x, h⟩ _ (by simp)]; simp [sign]
-  · simp [ell, m, h]
 theorem ell_inertia (hx : x ∈ (B.place g).I) : B.ell x = B.sign g • P.padicLogarithm ((eps p x : ℤ_[p]) : ℚ_[p]) := by
   have h := B.inertia_le hx
   rw [B.ell_eq h, ← tendsto_nhds_unique (B.ellHom_spec.1.log g ⟨x, h⟩ hx) (BaseAux.tendsto_padicLog_unit (eps p x)), smul_smul,

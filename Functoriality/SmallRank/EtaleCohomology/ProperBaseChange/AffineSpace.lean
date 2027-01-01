@@ -76,11 +76,6 @@ theorem IsAff.bc' {A A' S' : SmallScheme₂} {ι : Type} {f : A ⟶ S} {t : ι �
     exact hu _ ⟨by rw [Category.assoc, sq.w, ← Category.assoc, hb1], fun i => by rw [fn_comp_g1, hb2]⟩
   · rw [sq.lift_snd, hb1]
 
-theorem IsAff.surj' {A : SmallScheme₂} {ι : Type} {f : A ⟶ S} {t : ι → Γ(A, ⊤)} (h : IsAff f t) : Surjective f := by
-  obtain ⟨a, ⟨ha, -⟩, -⟩ := h S (𝟙 S) fun _ => 0
-  have : Surjective (a ≫ f) := by rw [ha]; infer_instance
-  exact Surjective.of_comp a f
-
 theorem IsAff.succ' {A B : SmallScheme₂} {d : ℕ} {f : A ⟶ S} {t : Fin d → Γ(A, ⊤)} (h : IsAff f t) {g : B ⟶ A}
     {s : Γ(B, ⊤)} (h' : IsAffineLineOver g s) :
     IsAff (g ≫ f) (Fin.cons s fun i => fn g (t i) : Fin (d + 1) → _) := by
@@ -250,7 +245,6 @@ theorem isA1_spec (R : Type) [CommRing R] : IsAffineLineOver (specMapOfRingHom�
 theorem IsAff.isAffineHom {A : SmallScheme₂} {ι : Type} {f : A ⟶ S} {t : ι → Γ(A, ⊤)} (h : IsAff f t) : IsAffineHom f := h.isAffineHom'
 theorem IsAff.smooth {A : SmallScheme₂} {d : ℕ} {f : A ⟶ S} {t : Fin d → Γ(A, ⊤)} (h : IsAff f t) :
     SmoothOfRelativeDimension d f := h.smooth'
-theorem IsAff.surjective {A : SmallScheme₂} {ι : Type} {f : A ⟶ S} {t : ι → Γ(A, ⊤)} (h : IsAff f t) : Surjective f := h.surj'
 theorem IsAff.succ {A B : SmallScheme₂} {d : ℕ} {f : A ⟶ S} {t : Fin d → Γ(A, ⊤)} (h : IsAff f t) {g : B ⟶ A} {s : Γ(B, ⊤)}
     (h' : IsAffineLineOver g s) : IsAff (g ≫ f) (Fin.cons s fun i => fn g (t i) : Fin (d + 1) → _) := h.succ' h'
 theorem exists_chart {d : ℕ} (f : X ⟶ S) [SmoothOfRelativeDimension d f] {A : SmallScheme₂} {a : A ⟶ S} {t : Fin d → Γ(A, ⊤)}

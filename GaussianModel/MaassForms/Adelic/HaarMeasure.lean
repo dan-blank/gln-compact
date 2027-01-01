@@ -61,11 +61,6 @@ theorem quasiMeasurePreserving_mk : Measure.QuasiMeasurePreserving ((↑) : G �
   exact (h.fundamental _).measure_zero_of_invariant _
     (fun γ => Set.ext fun g => mem_smul_set_iff_inv_smul_mem.trans (iff_of_eq (congrArg (· ∈ A) (QuotientGroup.mk_mul_of_mem g γ⁻¹.2)))) (h.volume_apply a ▸ z)
 
-theorem ae_quotient {P : G ℓ ⧸ Λ → Prop} : (∀ᵐ x, P x) ↔ ∀ᵐ g : G ℓ, P g := by
-  obtain ⟨s, m, e, -, -, v⟩ := exists_section Λ
-  refine ⟨(quasiMeasurePreserving_mk Λ).ae, fun h => ?_⟩
-  simpa only [e] using ae_of_ae_map (p := fun g : G ℓ => P g) m.aemeasurable (v.symm ▸ ae_restrict_of_ae h)
-
 theorem openPos_quotient : (volume : Measure (G ℓ ⧸ Λ)).IsOpenPosMeasure :=
   ⟨fun _ o n z => (o.preimage QuotientGroup.continuous_mk).measure_ne_zero _ (n.preimage QuotientGroup.mk_surjective) ((quasiMeasurePreserving_mk Λ).preimage_null z)⟩
 attribute [instance] invariant_quotient openPos_quotient
@@ -83,22 +78,6 @@ theorem lintegral_unfold {f : G ℓ → ℝ≥0∞} (h : AEMeasurable f) : ∫�
     v ▸ (h.comp_quasiMeasurePreserving (measurePreserving_smul γ _).quasiMeasurePreserving).restrict
   rw [d.lintegral_eq_tsum'', ← v, ← lintegral_tsum a, lintegral_map' (.tsum a) m.aemeasurable]
   exact lintegral_congr fun x => AdelicHaarMeasure.tsum_out Λ f (e x)
-
-theorem integral_unfold {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {f : G ℓ → E} (h : Integrable f) :
-    Integrable (fun x : G ℓ ⧸ Λ => ∑' γ : Λ, f (x.out * γ)) ∧ ∫ x : G ℓ ⧸ Λ, ∑' γ : Λ, f (x.out * γ) = ∫ g, f g := by
-  obtain ⟨s, m, e, -, d, v⟩ := exists_section Λ
-  have a (γ : Λ.op) : AEStronglyMeasurable (fun g => f (γ • g)) (volume.map s) :=
-    v ▸ (h.1.comp_measurePreserving (measurePreserving_smul γ _)).restrict
-  have t := h.2
-  rw [HasFiniteIntegral, d.lintegral_eq_tsum'', ← v] at t
-  have i : Integrable (fun g => ∑' γ : Λ.op, f (γ • g)) (volume.map s) :=
-    ⟨.tsum a, (lintegral_mono fun _ => enorm_tsum_le_tsum_enorm).trans_lt ((lintegral_tsum fun γ => (a γ).enorm).trans_lt t)⟩
-  rw [d.integral_eq_tsum'' f h, ← v, ← integral_tsum a t.ne, integral_map m.aemeasurable i.1, funext fun x => AdelicHaarMeasure.tsum_out Λ f (e x)]
-  exact ⟨i.comp_measurable m, rfl⟩
-
-theorem locallyIntegrable_comp_mk {E : Type} [NormedAddCommGroup E] {f : G ℓ ⧸ Λ → E} (h : Integrable f) : LocallyIntegrable fun g : G ℓ => f g := fun g => by
-  obtain ⟨s, n, t⟩ := AdelicHaarMeasure.exists_transversal_nhds Λ g
-  exact ⟨s, n, (AdelicHaarMeasure.volume_eq (t.fundamental _) ▸ h).comp_measurable QuotientGroup.measurable_coe⟩
 
 variable (ℓ) in
 abbrev Edges := G ℓ ⧸ Γe ℓ

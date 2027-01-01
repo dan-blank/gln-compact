@@ -198,10 +198,6 @@ theorem smul (hf : IsLimFn S f) (z) : B.lim star π S (fun g => z * f g) = z * B
     (c.mono fun m h => h.comp₂ h (fun _ y => t m * y) (by fun_prop))).unique ?_
   simpa using ht.mul d
 
-theorem sub (hf : IsLimFn S f) (hk : IsLimFn S k) :
-    B.lim star π S (fun g => f g - k g) = B.lim star π S f - B.lim star π S k := by
-  rw [eq_sub_iff_add_eq, ← h.add (hf.comp₂ hk _ continuous_sub) hk]; simp
-
 theorem sum {ι : Type} (s : Finset ι) (z : ι → Ultra ℂ_[p]) {f : ι → L.toSubgroup → Ultra ℂ_[p]}
     (hf : ∀ i, IsLimFn S (f i)) :
     B.lim star π S (fun g => ∑ i ∈ s, z i * f i g) = ∑ i ∈ s, z i * B.lim star π S (f i) := by
@@ -210,20 +206,6 @@ theorem sum {ι : Type} (s : Finset ι) (z : ι → Ultra ℂ_[p]) {f : ι → L
   | cons i s hi ih =>
     simp only [Finset.sum_cons]
     rw [h.add ((IsLimFn.const _).mul (hf i)) (.sum s fun i => (IsLimFn.const _).mul (hf i)), ih, h.smul (hf i)]
-
-theorem of_field (e : ∀ᶠ m in NatHyperfilter, (π₁ m).G = (π m).G) : Seq B L π₁ S :=
-  ⟨h.z, h.le_E, fun s => (h.field s).trans (eventually_congr (e.mono fun m e => by simp only [e])), h.level⟩
-
-theorem twist (hS : IsSetSeq S S') (hc : Continuous k) {k'} (e : IsFnSeq k k')
-    (hk : ∀ᶠ m in NatHyperfilter, IsChar (π m).G (S' m) (k' m)) (ht : ∀ᶠ m in NatHyperfilter, (π m).IsTwist B.ι (k' m) (π₁ m))
-    (hf : IsLimFn S f) : B.lim star π₁ S f = B.lim star π S fun g => k g * f g := by
-  obtain ⟨f', b, c⟩ := hf.exists_seq h.field hS
-  refine ((h.of_field (ht.mono fun _ h => h.field)).hasLim star hf.cont hS b
-    ((c.and ht).mono fun m h => h.2.field ▸ h.1)).unique ?_
-  refine (h.hasLim star (f' := k' * f') (hc.mul hf.cont) hS (fun s hs => (e s hs).mul (b s hs))
-    ((hk.and c).mono fun m h => h.1.isFn.comp₂ h.2 _ continuous_mul)).congr ?_
-  filter_upwards [h.ae_le, h.modulus star hS, hk, ht, c] with m h1 h2 h3 h4 h5
-  exact (h.z.twist _ _ _ _ h1 h2 _ _ h3 h4 _ h5).symm
 
 theorem conj {a : ℕ → GQ} (h₁ : Seq B L₁ π₁ T) (hT : ∀ w, ofSeq p a • w ∈ T ↔ w ∈ S)
     (ha : ∀ᶠ m in NatHyperfilter, (π m).IsConj (a m) (π₁ m)) (hL : ∀ g ∈ L, ofSeq p a * g * (ofSeq p a)⁻¹ ∈ L₁)
@@ -242,55 +224,6 @@ theorem conj {a : ℕ → GQ} (h₁ : Seq B L₁ π₁ T) (hT : ∀ w, ofSeq p a
   have := h.z.conj _ _ _ _ h1 h2 _ _ _ h3 h4 _ h5
   rw [B.smul_P h4] at this
   exact this.symm
-
-theorem extension (h₁ : Seq B L₁ π₁ T) (hL : L₁ ≤ L) (star) : ∃ u : ℂ_[p], u ^ 4 = 1 ∧
-    ((∀ g ∈ L, ∀ x ∈ L₁, g * x * g⁻¹ ∈ L₁) → Odd (L₁.toSubgroup.relIndex L) → u = 1) ∧
-    ∀ (π π₁ : ℕ → Form) S N (χ : L.toSubgroup →* ℂ_[p]), Seq B L π S → Seq B L₁ π₁ S → IsSeqChar S χ →
-      ((∀ᶠ m in NatHyperfilter, (π₁ m).N = N) → (∀ᶠ m in NatHyperfilter, (π m).IsInd (π₁ m)) →
-        B.lim star π₁ S (fun g => up χ (incl hL g)) = algebraMap _ _ (u ^ N) * B.lim star π S (up χ)) ∧
-      ((∀ᶠ m in NatHyperfilter, (π m).N = N) → (∀ᶠ m in NatHyperfilter, (π m).IsBC (π₁ m)) →
-        ∀ (I : Type) [Fintype I] (α : I → L.toSubgroup →* ℂ_[p]), Fintype.card I = L₁.toSubgroup.relIndex L →
-        (∀ i, IsFinChar S (α i)) → (∀ i g, α i (incl hL g) = 1) → Function.Injective α →
-        B.lim star π₁ S (fun g => up χ (incl hL g)) =
-          algebraMap _ _ (u ^ N) * ∏ i, B.lim star π S fun g => up χ g * up (α i) g) := by
-  have hle := h.field.le h₁.field hL
-  obtain ⟨t, ht⟩ := ((h.ae_le.and hle).mono fun m k => h.z.extension star _ _ (B.P star) k.1 k.2).choice
-  obtain ⟨u, -, hu⟩ := (Ultrafilter.eventually_exists_mem_iff (f := NatHyperfilter) (P := fun u m => t m = u)
-    (Polynomial.nthRootsFinset 4 (1 : ℂ_[p])).finite_toSet).1 (ht.mono fun m h => ⟨_, by simpa using h.1, rfl⟩)
-  refine ⟨u, ?_, fun hn ho => ?_, fun σ σ₁ S N χ k k₁ hχ => ?_⟩
-  · obtain ⟨m, a, rfl⟩ := (ht.and hu).exists; exact a.1
-  · have : ∀ᶠ m in NatHyperfilter, ∀ g ∈ (π m).G, ∀ x ∈ (π₁ m).G, g * x * g⁻¹ ∈ (π₁ m).G := los_eventually_forall fun g hg => los_eventually_forall fun x hx =>
-      (h₁.field (g * x * g⁻¹)).1 (by simpa using hn _ ((h.field g).2 hg) _ ((h₁.field x).2 hx))
-    obtain ⟨m, ⟨a, rfl⟩, b, c⟩ := ((ht.and hu).and (this.and (h.field.relIndex h₁.field))).exists
-    exact a.2.1 b (c ▸ ho)
-  obtain ⟨S', hS⟩ := k.exists_set
-  obtain ⟨χ', c, e⟩ := hχ.seq _ _ k.field hS
-  have cont : ∀ {χ : L.toSubgroup →* ℂ_[p]}, IsSeqChar S χ → Continuous (up χ) :=
-    fun h => (continuous_algebraMap ℂ_[p] _).comp h.cont
-  have l := k₁.hasLim star (f := fun g => up χ (incl hL g)) (f' := χ') ((cont hχ).comp (incl hL).continuous) hS
-    (fun s hs => e s (hL hs)) ((c.and (k.field.le k₁.field hL)).mono fun m h => h.1.isFn.mono h.2 le_rfl)
-  have main := (ht.and <| (h.field.unique k.field).and <| (h₁.field.unique k₁.field).and <| (k.modulus star hS).and c).mono
-    fun m h => h.1.2.2 (σ m) (σ₁ m) (S' m) (χ' m) h.2.1 h.2.2.1 (h.2.1 ▸ h.2.2.2.1) (h.2.1 ▸ h.2.2.2.2)
-  refine ⟨fun hN hi => l.unique ?_, fun hN hb I _ α hI hα h1 hinj => l.unique ?_⟩
-  · refine ((HasLim.const _).mul (k.hasLim star (cont hχ) hS e (c.mono fun _ h => h.isFn))).congr ?_
-    filter_upwards [main, hN, hi, hu] with m a b c d
-    subst b d; exact (a.1 c).symm
-  choose α' c' e' using fun i => exists_charSeq (α i) (hα i).lc (hα i).unr k.field hS
-  refine ((HasLim.const _).mul (HasLim.prod _ fun i _ => k.hasLim star (f' := χ' * α' i) ((cont hχ).mul (cont (hα i).isSeqChar)) hS
-    (fun s hs => (e s hs).mul (IsFnSeq.of_exact (e' i) s hs)) ((c.and (c' i)).mono fun _ h => (h.1.mul' h.2).isFn))).congr ?_
-  have x : ∀ᶠ m in NatHyperfilter, ∀ i, IsChar (σ m).G (S' m) (α' i m) ∧ ∀ g ∈ (σ₁ m).G, α' i m g = 1 := eventually_all.2 fun i =>
-    (c' i).and <| los_eventually_forall fun s hs => (e' i s (incl hL ⟨_, (k₁.field s).2 hs⟩) rfl).mono fun m h => h.trans (h1 _ _)
-  have y : ∀ᶠ m in NatHyperfilter, ∀ i j, i ≠ j → ∃ g ∈ (σ m).G, α' i m g ≠ α' j m g := eventually_all.2 fun i =>
-    eventually_all.2 fun j => eventually_imp_distrib_left.2 fun ne => by
-      obtain ⟨s, g, hg, eg⟩ := (denseRange_ofSeq p).exists_mem_open
-        (L.isOpen.isOpenMap_subtype_val _ (isOpen_ne_fun (hα i).lc.continuous (hα j).lc.continuous))
-        (Set.Nonempty.image _ (DFunLike.ne_iff.1 (hinj.ne ne)))
-      filter_upwards [e' i s g eg.symm, e' j s g eg.symm, (k.field s).1 (eg ▸ g.2)] with m a b c
-      exact ⟨_, c, by rw [a, b]; exact hg⟩
-  filter_upwards [main, hN, hb, hu, x, y, k.field.relIndex k₁.field, h.field.unique k.field,
-    h₁.field.unique k₁.field] with m a b c d x y r e e₁
-  rw [← e, ← e₁] at a
-  subst b d; exact (a.2 c I (α' · m) (hI.trans r.symm) x y).symm
 
 end Seq
 

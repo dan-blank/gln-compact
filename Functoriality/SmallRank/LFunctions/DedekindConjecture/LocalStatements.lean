@@ -218,10 +218,6 @@ def Lam (x : SimpleTraceFormula.GF F n) : Set K := {α | ∀ v, ‖xv v (coords 
 def Cond (γ : GL (Fin n) F) (S : Finset (Pl F)) (x : SimpleTraceFormula.GF F n) : Prop := (∀ v ∈ S, SimpleTraceFormula.cp v x = 1) ∧
   ∀ w ∉ S, (SimpleTraceFormula.cp w x)⁻¹ * gv w γ * SimpleTraceFormula.cp w x ∈ IntegralGLSubgroup w (Fin n) ∧ ‖xv w (vec b) ᵥ* (SimpleTraceFormula.cp w x).val‖ ≤ 1
 
-structure Hyp (θ : 𝓞 K) (γ : GL (Fin n) F) (S : Finset (Pl F)) : Prop where
-  eq : γ.val = mat b θ
-  good : ∀ v ∉ S, ‖(gv v γ).val.det‖ = 1 ∧ ‖(cyc (gv v γ).val (xv v (vec b))).det‖ = 1
-
 variable {b}
 variable {θ : 𝓞 K} {γ : GL (Fin n) F} {S : Finset (Pl F)} {x : SimpleTraceFormula.GF F n}
 

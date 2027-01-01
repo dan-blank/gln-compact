@@ -79,11 +79,8 @@ theorem fibre (f : Mat ι κ) {X' Y'} (k : E.At F X' Y') : E.At F (X ⊓ X'.coma
 
 include k
 
-theorem sup : E.At F (X ⊔ X') (Y ⊔ Y') :=
-  ⟨(On _).sup h.mem k.mem, h.ge.trans le_sup_left, sup_le h.le k.le, by rw [(E.induces F).sup h.mem k.mem h.le, h.eq, k.eq]⟩
 theorem inf : E.At F (X ⊓ X') (Y ⊓ Y') := by simpa using h.fibre 1 k
 theorem exc_eq_mass_mul_exc : exc X X' = E.mass F * exc Y Y' := by rw [← h.eq, ← k.eq, mass, (E.induces F).rk_sub_mul_exc_eq_exc_ind h.mem k.mem, h.ind_eq, k.ind_eq]
-theorem dist_eq : dist X X' = E.mass F * dist Y Y' := by simp [dist_eq_excess_add_excess, h.exc_eq_mass_mul_exc k, k.exc_eq_mass_mul_exc h, mul_add]
 theorem le_iff : X ≤ X' ↔ Y ≤ Y' := by rw [← excess_eq_zero₂, h.exc_eq_mass_mul_exc k]; simp [(E.mass_pos F).ne']
 theorem eq_iff : X = X' ↔ Y = Y' := by simp only [le_antisymm_iff, h.le_iff k, k.le_iff h]
 

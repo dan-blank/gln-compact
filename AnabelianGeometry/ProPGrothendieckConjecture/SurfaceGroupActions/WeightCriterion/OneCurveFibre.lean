@@ -10,8 +10,6 @@ open scoped Pointwise Matrix
 
 theorem ns_top_of_ns {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} {Z : Ac Y} {A : Subgroup Z.E} (h : Z.HasNoStableCyclicClass A) : Z.HasNoStableCyclicClass ⊤ :=
   fun x hx ⟨U, hU⟩ => h x hx ⟨U, fun e _ he => hU e trivial he⟩
-theorem nr_of_forall_mem {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} {Z : Ac Y} {A : Subgroup Z.E} {R : Z.E → Prop} (h : ∀ e ∈ A, R e) : Z.HoldsNearOne A R :=
-  ⟨⊤, fun e he _ => h e he⟩
 theorem we_ns_h2_de_of_n1_lo_cw (n1 : N1) (lo : DecompositionLocalConj) (cw : CurveFibreWeights) : ForAllBaseExtensionNormalForms fun _ _ _ Z W _ o _ _ _ _ _ _ =>
     ∀ V ∈ W.P, o V → Z.HasWeightsZeroOne₂ (W.De V) ∧ Z.HasNoStableCyclicClass (W.De V) ∧ ∀ e ∈ W.De V, Z.H2 e :=
   fun p _ Y Z W K _ _ _ _ _ F D π a b c d e f g V hV o => cw p Y Z _ (lo p Y Z W V hV).1 ((n1 p Y Z W K F D π a b c d e f g).1 V hV o)

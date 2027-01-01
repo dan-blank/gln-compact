@@ -9,8 +9,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.GenusZeroAn
 namespace AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.Top
 variable (p : ℕ) [Fact p.Prime]
 
-theorem genus_zero_weights_zero_one_atEveryPrime : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.GenusZeroStatementAtEveryPrime p := AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.TopG.genusZeroWeightsZeroOne_holds_atEveryPrime p
-
 theorem restriction_to_open_subgroup_atEveryPrime : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.RestrictionStatementAtEveryPrime p := AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.OpenSubgroupRestriction₂.restrictionToOpenSubgroup_holds₃_atEveryPrime p
 
 theorem cusp_group_conditions_imply_atEveryPrime : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.LinkStatementAtEveryPrime p := AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.WeightOneMultiplicity₂.link_main_atEveryPrime p

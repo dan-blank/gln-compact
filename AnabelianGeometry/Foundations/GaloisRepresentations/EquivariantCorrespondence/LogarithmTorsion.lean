@@ -74,20 +74,4 @@ theorem log_eq_zero_of_prime_pow_torsion (hN1 : N1) (hN3 : N3) {l : ℕ} {K : Ty
   have hl0 : (0 : ℝ) < (l : ℝ) ^ m := pow_pos (by exact_mod_cast hQl.1.pos) m
   exact norm_eq_zero.mp ((div_eq_zero_iff.mp h1).resolve_right hl0.ne')
 
-theorem levelLogarithmVanishing_holds (hN1 : N1) (hN3 : N3) (hL3 : L3) : LevelLogarithmVanishing := by
-  intro l _ Ω κ F F' _ _ _ _ _ _ b e ε M M' k τ τ' T T' φ φ' θ N ζ ζ' L w
-  obtain ⟨-, -, -, -, hIc', -⟩ := L.ok
-  have hQl := bundledCover_splitting_padic_condition hL3 L.S'
-  have hLo := L.S'.V.md.2.2.1
-  obtain ⟨m, hm⟩ := exists_pow_smul_norm_le_one₂ w.1
-  apply log_eq_zero_of_prime_pow_torsion hN1 hN3 L.S'.C.toCe hQl L.S'.V.L hLo _ ((L.io' w).1 0).2 m
-  obtain ⟨h0, e0⟩ := hIc' w 0
-  show (l ^ m) • L.S'.at (L.io' w) 0 = 0
-  rw [e0, ← map_nsmul]
-  have : (l ^ m) • (⟨T'.b (((l : ℚ_[l]) ^ 0)⁻¹ • w.1), h0⟩ : M'.SameDiscClasses) = 0 := by
-    apply Subtype.ext
-    show (l ^ m) • T'.b (((l : ℚ_[l]) ^ 0)⁻¹ • w.1) = 0
-    rw [← map_nsmul, pow_zero, inv_one, one_smul, ← Nat.cast_smul_eq_nsmul ℚ_[l], Nat.cast_pow]
-    exact (T'.ker _).2 hm
-  rw [this, map_zero]
 end PadicSections.G.LocalCurveModels

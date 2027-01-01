@@ -67,9 +67,6 @@ namespace Presents
 variable (h : Y.Presents a c S g)
 include h
 
-theorem image (φ : Op L →ₒ Op L') : (Y.image φ).Presents a (c.image φ.toSitedFieldEmbedding.toEmb) S g :=
-  ⟨h.1.image _, h.2, h.3.imp fun _ k => ⟨k.1, k.2.1, by simp [← k.2.2]⟩⟩
-
 theorem solves_iff : (u a).events.Solves c S g ↔ Y.Solves u := by
   obtain ⟨k, l, π, e, ab, rfl⟩ := h
   simp only [Galois.Label.Solves, events_on, ← events_smul, isMul_events]

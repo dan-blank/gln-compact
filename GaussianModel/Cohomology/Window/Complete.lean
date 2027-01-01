@@ -53,16 +53,6 @@ theorem exists_difference (W : Window X B) (ε : B →ₐ[k] k) : ∃ W' : Windo
 
 variable [X.IsSmooth]
 
-theorem Long.exists_rep {σ : Type} [Fintype σ] [LinearOrder σ] {S : X.System σ} {n : ℕ} (L : Long S n) :
-    ∃ c > (0 : ℝ), ∃ ε > (0 : ℝ), ∀ (R : Type) [Ring R] [Algebra k R] [Norm R] [Neumann R], Full R → ∀ x : ClassSpace X R, ‖x‖ ≤ ε →
-      ∃ (ρ : Ray.Alg S n →ₐ[k] R) (t : R), t * t = t ∧ L.window.Regular ρ t ∧ L.window.cl ρ t = c • 1 + x := by
-  obtain ⟨c, p, ε, q, h⟩ := L.exists_reach
-  refine ⟨c, p, ε, q, fun R _ _ _ _ full x l => ?_⟩
-  obtain ⟨P, e⟩ := full.pairing k
-  obtain ⟨V, _, _, reg, l, cl⟩ := h R R R P full.allRanks x l
-  obtain ⟨ρ, t, c, idem, f, hom, bij⟩ := V.exists_ideal (by linarith) (Ray.nonempty_scalar L.pos).some
-  exact ⟨ρ, t, idem, ⟨c, (Test.regular_congr hom bij).2 reg⟩, by rw [cl_def _ c, clMod_congr hom bij, cl, e]⟩
-
 variable (X)
 
 theorem exists_wild_complete : ∃ (B : Type) (_ : Ring B) (_ : Algebra k B) (_ : Module.Finite k B) (W : Window X B), ∃ ε > (0 : ℝ),

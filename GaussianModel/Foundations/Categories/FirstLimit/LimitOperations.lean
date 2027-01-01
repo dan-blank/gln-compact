@@ -14,11 +14,6 @@ theorem tendsto_rank_im_hyperfilter (f : κ → (E ⟶ F)) :
     simp [← Φ.map_comp]
   exact key Λ.lim ▸ (Λ.tendsto_rank (biproduct.lift f)).congr fun n => key (term n)
 
-theorem ev_injective {f : κ → (E ⟶ F)} (h : ∀ n, Injective (ev fun i => (f i).hom n)) : Injective (ev fun i => Λ.lim.map (f i)) := by
-  have r := tendsto_nhds_unique ((Λ.tendsto_rank_im_hyperfilter f).congr fun n => size_im _ (h n)) (Λ.tendsto_rank_obj E)
-  exact (injective_iff_map_eq_zero _).2 fun a e => mem_bot.1 <|
-    Λ.bundle E (back (fun i => Λ.lim.map (f i)) ⊥) (by simp [size_back rank, r]) ▸ mem_back.2 e
-
 theorem exists_fraction (φ : Λ.lim.obj E ⟶ Λ.lim.obj F) : ∃ (G : _) (p : G ⟶ E) (q : G ⟶ F), IsIso (Λ.lim.map p) ∧ Λ.lim.map p ≫ φ = Λ.lim.map q := by
   obtain ⟨G, _, f, g, s, e⟩ := Λ.recover (subbundle_iff.2 ((sat_bot (Λ.bundle F) ⊤).back fun _ : Unit => Λ.lim.map biprod.fst ≫ φ + Λ.lim.map (-biprod.snd)))
   have := (Λ.exact f g s).mono
@@ -104,11 +99,6 @@ theorem of_excess (h : ∀ E (f : κ → (E ⟶ F)), Tendsto (fun n => excess (i
   have e n : (im fun i => (biproduct.π (fun _ : κ => F) i).hom n) = ⊤ := im_sum (term n)
   simpa only [e, im_sum, excess_of_ge le_top, sub_sub_cancel] using (Λ.sumTo_top (F := F) (κ := κ)).tendsto_rank_of_sumTo.sub (h _ (biproduct.π fun _ => F))
 
-theorem sup (h : Λ.SumTo X Y) (k : Λ.SumTo X' Y') : Λ.SumTo (fun n => X n ⊔ X' n) (Y ⊔ Y') := by
-  obtain ⟨⟨E, f, rfl, s⟩, G, g, rfl, t⟩ := And.intro h k
-  exact ⟨_, _, (sup_map Λ.lim f g).symm, squeeze_zero (fun _ => dist_nonneg)
-    (fun n => (congrArg (dist · _) (sup_map (term n) f g)).ge.trans (dist_sup ..)) (add_zero (0 : ℝ) ▸ s.add t :)⟩
-
 theorem inf (h : Λ.SumTo X Y) (k : Λ.SumTo X' Y') : Λ.SumTo (fun n => X n ⊓ X' n) (Y ⊓ Y') := by
   obtain ⟨Z, z⟩ := Λ.exists_sumTo (Y ⊓ Y')
   refine z.sumTo_of_tendsto_excess_rank (squeeze_zero (fun _ => excess_nonneg ..) (fun _ => excess_inf ..) ?_) ?_
@@ -126,19 +116,9 @@ theorem comap (h : Λ.SumTo X Y) (m : Mat ν κ) : Λ.SumTo (fun n => (X n).coma
 
 theorem reindex (h : Λ.SumTo X Y) (e : κ ≃ ν) : Λ.SumTo (fun n => (X n).reindex e) (Y.reindex e) := h.comap _
 
-theorem prod {X' : ∀ n, SumSubobject (F.obj n) ν} {Y'} (h : Λ.SumTo X Y) (k : Λ.SumTo X' Y') : Λ.SumTo (fun n => (X n).prod (X' n)) (Y.prod Y') :=
-  (h.comap _).inf (k.comap _)
-
 theorem push (h : Λ.SumTo X Y) (u : F ⟶ F') : Λ.SumTo (fun n => push (u.hom n) (X n)) (push (Λ.lim.map u) Y) := by
   obtain ⟨E, f, rfl, t⟩ := h
   exact ⟨E, fun i => f i ≫ u, by simp, squeeze_zero (fun _ => dist_nonneg) (fun n => .trans (by simp) (dist_push (u.hom n) ..)) t⟩
-
-theorem along {X : ∀ n, SumSubobject (F.obj n) Unit} {Y} (h : Λ.SumTo X Y) (u : κ → (F ⟶ F')) :
-    Λ.SumTo (fun n => along (fun i => (u i).hom n) (X n)) (along (fun i => Λ.lim.map (u i)) Y) := by
-  obtain ⟨E, f, rfl, t⟩ := h
-  obtain ⟨f, rfl⟩ : ∃ g, (fun _ => g) = f := ⟨f (), rfl⟩
-  exact ⟨E, fun i => f ≫ u i, by simp [along_im],
-    squeeze_zero (fun _ => dist_nonneg) (fun n => .trans (by simp [along_im]) (dist_along (fun i => (u i).hom n) ..)) t⟩
 
 theorem back (h : Λ.SumTo X Y) (u : κ → (F' ⟶ F)) : Λ.HasSubobjectLimit (fun n => back (fun i => (u i).hom n) (X n)) (back (fun i => Λ.lim.map (u i)) Y) :=
   to_iff.2 <| .of_excess fun E f => by
@@ -162,15 +142,6 @@ namespace HasSubobjectLimit
 variable {X X' : ∀ n, Subobject (F.obj n)} {Y Y' : Subobject (Λ.lim.obj F)}
 
 theorem sum (h : Λ.HasSubobjectLimit X Y) : Λ.SumTo (fun n => auxiliaryTransform (X n)) (auxiliaryTransform Y) := to_iff.1 h
-
-theorem tendsto_rank (h : Λ.HasSubobjectLimit X Y) : Tendsto (fun n => rank (X n : C n)) (hyperfilter ℕ) (𝓝 (rank (Y : Λ.D))) := by
-  simpa using h.sum.tendsto_rank_of_sumTo
-
-theorem inf (h : Λ.HasSubobjectLimit X Y) (k : Λ.HasSubobjectLimit X' Y') : Λ.HasSubobjectLimit (fun n => X n ⊓ X' n) (Y ⊓ Y') := to_iff.2 (by simpa using h.sum.inf k.sum)
-theorem sup (h : Λ.HasSubobjectLimit X Y) (k : Λ.HasSubobjectLimit X' Y') : Λ.HasSubobjectLimit (fun n => X n ⊔ X' n) (Y ⊔ Y') := to_iff.2 (by simpa using h.sum.sup k.sum)
-
-theorem img (h : Λ.HasSubobjectLimit X Y) (u : F ⟶ F') : Λ.HasSubobjectLimit (fun n => subobjectImage (u.hom n) (X n)) (subobjectImage (Λ.lim.map u) Y) :=
-  to_iff.2 (by simpa only [ofSubobject_img] using h.sum.push u)
 
 end HasSubobjectLimit
 end GaussianFoundations.Cat.LimitCategory

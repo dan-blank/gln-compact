@@ -73,18 +73,6 @@ def psi (v : Pl F) : AddChar (Fv F v) Circle where
     rw [ap_eq (exists_ap v (x + y)).choose_spec (q' := (exists_ap v x).choose + (exists_ap v y).choose)
       ⟨by convert norm_add_le_of_le_local hx.1 hy.1 using 2; rw [map_add]; ring,
         fun w hw => by rw [map_add]; exact norm_add_le_of_le_local (hx.2 w hw) (hy.2 w hw)⟩, neg_add, AddChar.map_add_eq_mul]
-theorem psi_eq {v : Pl F} {x : Fv F v} {q : F} (h : IsPrincipalPartApprox v x q) : psi v x = eT (-q) :=
-  by
-  have := ap_eq (exists_ap v x).choose_spec h
-  unfold psi
-  rw [AddChar.coe_mk]; exact this
-theorem psi_triv (v : Pl F) (x : Fv F v) (h : ‖x‖ ≤ 1) : psi v x = 1 := by
-  rw [psi_eq (q := 0) ⟨by simpa using h, by simp⟩]; simp
-theorem psi_cont (v : Pl F) : Continuous (psi v) := by
-  refine IsLocallyConstant.continuous ((IsLocallyConstant.iff_eventually_eq _).2 fun x => ?_)
-  filter_upwards [Metric.closedBall_mem_nhds x one_pos] with y hy
-  have : y = x + (y - x) := by ring
-  rw [this, AddChar.map_add_eq_mul, psi_triv v (y - x) (by simpa [dist_eq_norm] using hy), mul_one]
 theorem coe_prod {ι : Type} (s : Finset ι) (f : ι → Circle) : ((∏ i ∈ s, f i : Circle) : ℂ) = ∏ i ∈ s, (f i : ℂ) :=
   map_prod Circle.coeHom f s
 end LocalHarmonicAnalysis.WeilRepresentationPresentation

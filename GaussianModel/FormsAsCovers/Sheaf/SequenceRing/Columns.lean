@@ -21,8 +21,6 @@ structure Base where
   nonneg (i) : 0 ≤ T.deg i H
   le (i) : T.deg i H ≤ T.deg i T.H
 
-abbrev whole : T.Base := ⟨fun _ => ⊤, by simp, by simp, T.H, T.H_nonneg, fun _ => le_rfl⟩
-
 variable {T} (𝔹 : T.Base) (s : β → T.Seq)
 
 variable {𝔹 s}

@@ -52,10 +52,4 @@ def slide : ∀ {j}, (Fin j → Fin n → 𝔸) → Frame n (j + 1) → Frame n 
   | 0, _, Λ => Λ
   | _ + 1, x, Λ => Fin.cons (Λ 0 + comb (x 0) (Fin.tail Λ)) (slide (Fin.tail x) (Fin.tail Λ))
 
-structure IsKernel (μ : Test (Fin n) ℂ) : Prop where
-  compact : HasCompactSupport μ
-  eq_zero (t : Fin (frank n) → Fld n) : (t ≠ fun i => if i.1 = 0 then 1 else 0) → ∫ x, psi (x ⬝ᵥ (twist n).1 *ᵥ rat (restrictionCoordinates n t)) * μ x = 0
-
-def average (μ : Test (Fin n) ℂ) (w : Frame n (j + 1) → ℂ) (Λ : Frame n (j + 1)) : ℂ := ∫ x : Fin j → Fin n → 𝔸, (∏ i, μ (x i)) * w (slide x Λ)
-
 end FormsAsCovers.Boundary

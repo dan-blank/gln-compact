@@ -12,9 +12,6 @@ theorem rpow {k : ℝ} (h : 1 ≤ k) : IsYoung (|·| ^ k) := by
 
 theorem sq : IsYoung (· ^ 2) := by simpa using rpow one_le_two
 
-theorem exp : IsYoung fun x => Real.exp x - 1 - x :=
-  ⟨(convexOn_exp.sub (concaveOn_const 1 convex_univ)).sub (concaveOn_id convex_univ), by simp, fun x => by linarith [x.add_one_le_exp]⟩
-
 variable (h : IsYoung φ)
 include h
 

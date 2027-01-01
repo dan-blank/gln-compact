@@ -71,7 +71,6 @@ theorem t4S : T4S := CyclicBaseChange.t4S hy
 theorem bdDn : BdDn := CyclicBaseChange.bdDn hy
 theorem pInf : TemperedOfCongruentAtInfinity := CyclicBaseChange.pInf hy tGx cls invF invI t4S bdDn
 theorem pFin : TemperedOfCongruentAtFinitePlace := CyclicBaseChange.pFin hy tGx cls invF invI t4S bdDn
-theorem qAE : HalfCongruentBoundAE := CyclicBaseChange.qAE hy tGx cls invF invI t4S bdDn
 end Top
 theorem ramAlg : RamAlg := by
   rintro F _ _ h f ⟨τ, l, hl, c⟩
@@ -83,11 +82,6 @@ theorem ramAlg : RamAlg := by
   obtain ⟨x, hx, rfl⟩ := Multiset.mem_map.1 ha
   obtain ⟨y, hy, rfl⟩ := Multiset.mem_map.1 hb
   simpa using c x hx y hy
-theorem ramSq : RamSq := by
-  rintro F _ _ h f ⟨v, hv⟩
-  obtain ⟨k, _, σ, pl, tr, -, -, m⟩ := model F h
-  obtain ⟨π, M⟩ := m f
-  exact M.tmp (Top.pFin k tr π ⟨pl v, jacS k π _ (M.jp _ v hv)⟩)
 end CyclicBaseChange
 end
 section
@@ -100,32 +94,7 @@ theorem I : AutomorphicTensorProduct.In := O.core.gl
 theorem hx : TotallyRealFunctoriality.MbX := ArchimedeanWhittakerTheory.cm_exact_gamma_product_of_general O.mb
 theorem hB : ArchimedeanWhittakerTheory.R.BlockParameterFunctionalEquation := TotallyRealFunctoriality.archB_of O.ab
 theorem hC : ArchimedeanWhittakerTheory.R.ComplexArchimedeanFactorCodiscrete := O.op4.ac
-theorem inf : UnitaryConverseTheorem.SolubleBaseChangeInduction.WeakBaseChangeInfinitesimalCharacter := UnitaryConverseTheorem.SolubleBaseChangeInduction.inf' I hx hB hC
-theorem bs : CMFieldHalfIntegrality := cmFieldHalfIntegrality_of_tempered Top.pInf O.op4.op3.supercuspidalCorrespondenceExists_holds (TotallyRealFunctoriality.smf I) UnitaryConverseTheorem.SolubleBaseChangeInduction.tpInf
-theorem core (F K L : CharactersWithLocalConditions.Fld) [NumberField F] [IsTotallyReal F] [NumberField K] (h1 : F ≤ K) (h2 : K ≤ L)
-    (st : CharactersWithLocalConditions.SolStep F L) (π : AutomorphicTensorProduct.CF K) (c : ℝ) (u : π.f.Unitary) (al : InfCharRealPartsCongruent c {π}) :
-    UnitaryConverseTheorem.SolubleBaseChangeInduction.HalfIntegralInfinityType {π} ∧ ∀ w, UnitaryConverseTheorem.SolubleBaseChangeInduction.HalfIntegralSupportExponents {π} w :=
-  corec bs UnitaryConverseTheorem.SolubleBaseChangeInduction.fieldX inf (UnitaryConverseTheorem.SolubleBaseChangeInduction.temperedCyclicDescent_of_temperedIffHalfIntegral (UnitaryConverseTheorem.SolubleBaseChangeInduction.up' I hx hB hC) inf UnitaryConverseTheorem.SolubleBaseChangeInduction.tpInf)
-    (UnitaryConverseTheorem.SolubleBaseChangeInduction.temperedFromInduction_of_halfIntegral (CMBaseChange.ramanujan_almost_all_rank_le_five O.core) O.op4.op1.t4i UnitaryConverseTheorem.SolubleBaseChangeInduction.tpInf) (UnitaryConverseTheorem.SolubleBaseChangeInduction.ai' I hx hB hC) (UnitaryConverseTheorem.SolubleBaseChangeInduction.bc' I hx hB hC)
-    UnitaryConverseTheorem.SolubleBaseChangeInduction.locEx F K L h1 h2 st π u al
 end SolvableCase
-theorem ramAlgSol : RamAlgSol := by
-  intro F K L _ _ _ _ _ _ _ _ _ _ _ _ hs f c hf
-  obtain ⟨π, -, -, hi, -, ht⟩ := RamanujanSelberg.dnF K f
-  obtain ⟨f₀, k, l, _, _, _, ⟨σ⟩, a, b, st⟩ := RamanujanSelberg.mod.2 F K L hs
-  obtain ⟨pl, hq, hd, hu⟩ := RamanujanSelberg.ClauseTransportFieldIso.setup RamanujanSelberg.tr σ
-  obtain ⟨x, r⟩ := hd π
-  refine ht (RamanujanSelberg.ClauseTransportFieldIso.temperedCondition_of_rel r ((RamanujanSelberg.b3 RamanujanSelberg.parU RamanujanSelberg.jacB).1 k x (sol O.op4.op3.supercuspidalCorrespondenceExists_holds (TotallyRealFunctoriality.smf I) UnitaryConverseTheorem.SolubleBaseChangeInduction.tpInf
-    (fun F K L _ _ _ h1 h2 st π c u al => core F K L h1 h2 st π c u al) f₀ k l a b st x c fun φ z hz => ?_)))
-  have e : φ = (φ.comp (σ.symm : K →+* k)).comp (σ : k →+* K) := by
-    ext y; simp
-  rw [e] at hz
-  have h2 := r.hinf (φ.comp (σ.symm : K →+* k))
-  change z ∈ RamanujanSelberg.inf x _ at hz
-  rw [h2] at hz
-  obtain ⟨l', hl', hc⟩ := hf (φ.comp (σ.symm : K →+* k))
-  rw [hi _ _ hl'] at hz
-  exact hc z hz
 end CyclicBaseChange
 end
 section
@@ -135,18 +104,6 @@ noncomputable section
 namespace CyclicBaseChange
 open RamanujanSelberg
 open TotallyRealFunctoriality (ofUnitaryCusp)
-theorem tempered_of_temperedAE₃ : ForallTotallyRealOrCM fun F _ _ => ∀ f : RamanujanSelberg.Form F, f.IsTemperedAtAlmostAllPlaces → f.Tempered := by
-  intro F _ _ h f hf
-  obtain ⟨k, _, σ, pl, tr, -, -, m⟩ := model F h
-  obtain ⟨π, M⟩ := m f
-  refine M.tmp (Top.t4S k tr π ?_)
-  have e : ∀ᶠ v in cofinite, CMBaseChange.Tp {ofUnitaryCusp π} (pl v) := hf.mono fun v ⟨a, ha, hn⟩ => by
-    obtain ⟨s, e⟩ := M.sat v a ha
-    refine ⟨AutomorphicTensorProduct.isobaric_spherical_singleton_iff.2 s, fun α hα => hn α ?_⟩
-    rw [AutomorphicTensorProduct.isobaric_satake_singleton] at hα
-    exact e ▸ hα
-  have e2 := pl.symm.injective.tendsto_cofinite.eventually e
-  exact e2.mono fun v h => by simpa using h
 variable {F : Type} [Field F] [NumberField F]
 theorem ConjugateCuspForm.infinite_finitePlace_type : Infinite (Pl F) := by
   choose v hv hl using fun p : Nat.Primes => have : (Ideal.span {(p : ℤ)}).IsMaximal :=
@@ -161,43 +118,6 @@ theorem ConjugateCuspForm.infinite_finitePlace_type : Infinite (Pl F) := by
 end CyclicBaseChange
 end
 end
-section
-open NumberField Filter
-namespace CyclicBaseChange
-open TotallyRealFunctoriality (ofUnitaryCusp)
-theorem bd_of {F : Type} [Field F] [NumberField F] {k : CharactersWithLocalConditions.Fld} [NumberField k] {σ : k ≃+* F} {pl f} {π : AutomorphicRepresentationsGL.UC k}
-    (M : FormModel σ pl f π) (u : Upg) (tr : TotallyRealFunctoriality.IsTotallyRealOrCM₂ k) (hq : ∀ v, SymplecticTransfer.qv (pl v) = RamanujanSelberg.q v) {δ : ℝ} (b : ExponentBoundAE {ofUnitaryCusp π} δ) :
-    ∀ v a, RamanujanSelberg.Sat v f.φ a → ∀ z ∈ a, ‖z‖ ≤ RamanujanSelberg.q v ^ δ := fun v a h z hz => by
-  obtain ⟨s, e⟩ := M.sat v a h
-  rw [← hq]
-  exact u k tr (ofUnitaryCusp π) δ π.2.2 b (pl v) (CMBaseChange.spherical_singleton_iff.2 s) z (by rw [CMBaseChange.satake_singleton₃]; exact e ▸ hz)
-theorem bound_of (u : Upg) : Bound := by
-  rintro F _ _ h f h2
-  obtain ⟨k, _, σ, pl, tr, -, hq, m⟩ := model F h
-  obtain ⟨π, M⟩ := m f
-  obtain ⟨c, hc, -⟩ := Top.tGx k tr
-  have e : (ofUnitaryCusp π).rk = f.n := M.rk
-  exact bd_of M u tr hq (e ▸ ramanujanBoundAE_of_inputs Top.inn Top.delT Top.exE k c hc (ofUnitaryCusp π) π.2.2 (e ▸ h2))
-theorem quarter_of (u : Upg) : Quarter := by
-  rintro F _ _ h f c
-  obtain ⟨k, _, σ, pl, tr, -, hq, m⟩ := model F h
-  obtain ⟨π, M⟩ := m f
-  refine bd_of M u tr hq (Top.qAE k tr (ofUnitaryCusp π) π.2.2 (c.imp (fun ⟨v, hv⟩ => ⟨pl v, (jacT k π _ (M.jp _ v hv)).2⟩)
-    fun ⟨τ, l, hl, c⟩ => ⟨τ.comp (σ : k →+* F), fun a ha b hb => ?_⟩))
-  have e : exI (τ.comp (σ : k →+* F)) (ofUnitaryCusp π) = l.map (·.re) := congrArg _ (M.inf τ l hl)
-  rw [e] at ha hb
-  obtain ⟨x, hx, rfl⟩ := Multiset.mem_map.1 ha
-  obtain ⟨y, hy, rfl⟩ := Multiset.mem_map.1 hb
-  obtain ⟨m, hm⟩ := c x hx
-  obtain ⟨m', hm'⟩ := c y hy
-  exact ⟨m - m', by push_cast; linarith⟩
-theorem oneFin_of (o : TemperedOfTemperedAtFinitePlace) : OneFin := by
-  rintro F _ _ h f ⟨v, hv⟩
-  obtain ⟨k, _, σ, pl, tr, -, -, m⟩ := model F h
-  obtain ⟨π, M⟩ := m f
-  exact M.tmp (o k tr π ⟨pl v, (jacT k π _ (M.jp _ v hv)).1⟩)
-end CyclicBaseChange
-end
 namespace CyclicBaseChange
 namespace Top
 theorem nonunitaryTensorDominance_holds : NonunitaryTensorAtSplitPrincipalSeries := CyclicBaseChange.nonunitaryTensorDominance_of_tensorDominance o2.core (CMBaseChange.w2I o2.core o2.tt2)
@@ -206,21 +126,10 @@ theorem exponentDictionary_holds : ExponentDictionary := CyclicBaseChange.expone
 theorem upX : UpX := CyclicBaseChange.upX o2.sch o3.recT o2.smF o2.recS o3.X2'
 theorem redP : PrincipalSeriesReduction := CyclicBaseChange.principalSeriesReduction_holds o2.core hy (CMBaseChange.principalSeriesOverTower_of_core o2.core (AutomorphicTensorProduct.own o2.core))
 theorem topC : FinitePlaceExponentLeOfAE := CyclicBaseChange.finitePlaceExponentLeOfAE_holds inn redP upX exponentDictionary_holds (splitPlaceExponentBound_holds inn (AutomorphicTensorProduct.finalT1 o2.core) sh nonunitaryTensorDominance_holds)
-theorem upgradeStatement_holds : Upg := CyclicBaseChange.finitePlace_exponent_bound_of_ae inn exponentDictionary_holds topC
 end Top
-theorem bound : Bound := bound_of Top.upgradeStatement_holds
-theorem quarter : Quarter := quarter_of Top.upgradeStatement_holds
-end CyclicBaseChange
-namespace CyclicBaseChange
-namespace Top
-theorem noT1 : NoQuarterExponents := CyclicBaseChange.noQuarterExponents_holds redP upX (noTypeOneFinitePlace_of_tensorDominance inn (AutomorphicTensorProduct.finalT1 o2.core) sym sh delT invF exponentDictionary_holds nonunitaryTensorDominance_holds)
-theorem oneF : TemperedOfTemperedAtFinitePlace := CyclicBaseChange.oneF inn tGx sym sh delT pow invF noT1 t4S
-end Top
-theorem oneFin : OneFin := oneFin_of Top.oneF
 end CyclicBaseChange
 namespace CyclicBaseChange
 theorem ramanujanTemperedOfSquareIntegrableCoefficient_holds : RamanujanTemperedOfSquareIntegrableCoefficient := ramanujanTemperedOfSquareIntegrableCoefficient_of_finite Top.pFin
-theorem temperedOfTemperedAtOnePlace_holds : TemperedOfTemperedAtOnePlace := temperedOfTemperedAtOnePlace_of_finite Top.oneF
 theorem boundU' : HeckeUEigenvalueBound := boundU Top.inn Top.tGx (ramanujanBoundAE_of_inputs Top.inn Top.delT Top.exE) Top.exponentDictionary_holds Top.topC
 end CyclicBaseChange
 namespace CyclicBaseChange
@@ -233,17 +142,7 @@ theorem sumI : ComplexExponentsAdd := CyclicBaseChange.complexExponentsAdd_of_sp
   (zeroX2 o2.core (ArchimedeanWhittakerTheory.weakTensorInfinitesimalCharacter_holds inn) RankinSelbergTheory.PoleAnalysis.poleG2 mb twist_tempered o2.sch o2.t3F o2.smF) (zeroMirrorImage_of_inputs inn mb twist_tempered o2.smF o2.sch) nVX)
 theorem topI : InfinitePlaceExponentBound := CyclicBaseChange.topI inn (AutomorphicTensorProduct.finalT1 o2.core) sh sumI
 end Top
-theorem boundInf' : BoundInf := boundInf Top.hy model Top.tGx (ramanujanBoundAE_of_inputs Top.inn Top.delT Top.exE) Top.topI
 theorem boundInf2' : InfinitePlaceBoundTowardRamanujan := boundInf2 Top.hy model Top.tGx (ramanujanBoundAE_of_inputs Top.inn Top.delT Top.exE) Top.topI
-end CyclicBaseChange
-namespace CyclicBaseChange
-namespace Top
-theorem dominance_at_infinity_of_finite_part_vanishing (tz : FinitePartVanishesToPoleOrder) : MultiplicityDominanceAtPlace := CyclicBaseChange.dominance_at_infinity_of_density o2.core ArchimedeanWhittakerTheory.HeckeCharacterDensity.heckeInfinityTypeDensity_holds (dominance_at_infinity_zero_of_nonvanishing o2.core
-  (zero_order_of_finite_part_vanishing o2.core (ArchimedeanWhittakerTheory.weakTensorInfinitesimalCharacter_holds inn) tz twist_tempered o2.sch o2.t3F o2.smF) (zeroMirrorImageOrder_of_inputs inn mb twist_tempered o2.smF o2.sch) nVX)
-theorem oneI (tz : FinitePartVanishesToPoleOrder) : TemperedOfHalfIntegralAtInfinity := CyclicBaseChange.oneI hy inn (AutomorphicTensorProduct.finalT1 o2.core) sym sh delT pow invI
-  (noTypeOneComplexPlace_of_inputs inn (AutomorphicTensorProduct.finalT1 o2.core) sym sh delT cls invI topI (dominance_at_infinity_of_finite_part_vanishing tz))
-end Top
-theorem oneInf_of (tz : FinitePartVanishesToPoleOrder) : OneInf := oneInf model (Top.oneI tz)
 end CyclicBaseChange
 namespace CyclicBaseChange
 theorem V.l2_converse_at_infinity : V.ArchimedeanTemperedConverse := V.archimedeanTemperedConverse_holds (fun 𝕜 _ => ⟨V.smallLowerBlockVolume_holds 𝕜, V.hold 𝕜, V.kFiniteCoefficientDecay_holds 𝕜, V.langlandsLimitAgainstDecay_holds 𝕜, V.zer 𝕜⟩) V.hilEx V.invariantProbMeasureUnique_holds V.mem
@@ -273,7 +172,6 @@ theorem linkAll : Link := link facOp sb irrAll link1'
 end CyclicBaseChange.I
 namespace CyclicBaseChange
 theorem finite_part_vanishes_to_pole_order : FinitePartVanishesToPoleOrder := I.finite_part_vanishes_to_pole_order_of_link I.pi' (I.padL I.hI) I.link1'
-theorem oneInfAll : OneInf := oneInf_of finite_part_vanishes_to_pole_order
 end CyclicBaseChange
 namespace CyclicBaseChange.I
 theorem tz (k : CharactersWithLocalConditions.Fld) [NumberField k] [NumberField.IsTotallyComplex k] : CyclicBaseChange.C.CriticalStripHolomorphy k :=

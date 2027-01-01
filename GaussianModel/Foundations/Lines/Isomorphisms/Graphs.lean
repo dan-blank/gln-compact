@@ -64,9 +64,6 @@ namespace Flags
 theorem IsTripod.rescale (h : A.IsTripod) (p : 0 < q) : (A.rescale q).IsTripod :=
   let ⟨_, _, _, _, m, _⟩ := exists_legs h h; (m.rescale q p).isTripod
 
-theorem IsTripod.unit_rescale (h : A.IsTripod) (p : 0 < q) : (A.rescale q).unit = A.unit / q :=
-  let ⟨_, _, _, _, m, _⟩ := exists_legs h h; (m.rescale q p).unit.symm.trans (congrArg (· / q) m.unit)
-
 theorem IsGraph.rescale (g : IsGraph A A' L) (h : A.IsTripod) (h' : A'.IsTripod) (p : 0 < q) :
     IsGraph (A.rescale q) (A'.rescale q) fun c => L (c / q) :=
   let ⟨_, _, _, _, m, m'⟩ := exists_legs h h'

@@ -29,39 +29,10 @@ theorem dlo_00 (h : GL (Fin m) 𝕜) : (dlo h).val 0 0 = 1 := by
   have := dlo_val h (Fin.last m) (Fin.last m)
   rwa [finRotate_apply, Fin.last_add_one, LastRowIntegrationFormula.upper_left_embedding_last_last] at this
 
-theorem cxp_dlo_mul_sg_inv_mul_uc (h : GL (Fin m) 𝕜) (x : Fin m → 𝕜) : cxp (dlo h * (sg (m + 1))⁻¹ * uc x) = x := by
-  obtain ⟨c1, c2, _⟩ := CellParametrisation.coords (1 : 𝕜ˣ) h x (dlo h) (lowerBlock_apply_succ_succ h) (dlo_s0 h) (dlo_00 h)
-  rw [CellBlockCoordinates.cellUnipotentCoordinate_eq _ (by rw [c1]; exact CellBlockCoordinates.det_val_ne_zero₂ h), c2]
-
-theorem rsp_eq_zero_of_notMem (S : Set (Fin m → 𝕜)) (F : GL (Fin (m + 1)) 𝕜 → ℂ) (hF : IsSupportedInCellOver S F) (x : Fin m → 𝕜) (hx : x ∉ S) : lastColumnRestriction F x = 0 := by
-  funext h
-  unfold lastColumnRestriction
-  by_contra hne
-  have : F (dlo h * (sg (m + 1))⁻¹ * uc x) ≠ 0 := fun e => hne (by rw [e]; simp)
-  exact hx (cxp_dlo_mul_sg_inv_mul_uc h x ▸ (hF _ this).2)
-
 theorem md_det_wl_mul_uni_eq_one (y : GL (Fin n) 𝕜) (hy : Uni y) : md (wl n * y).val.det = 1 := by
   rw [Units.val_mul, Matrix.det_mul, CellParametrisation.det_uni y hy, mul_one]
   have : (wl n : GL (Fin n) 𝕜).val = (1 : Matrix (Fin n) (Fin n) 𝕜).submatrix Fin.revPerm id := rfl
   rw [this, Matrix.det_permute, Matrix.det_one, mul_one]
   rcases Int.units_eq_one_or (Equiv.Perm.sign (Fin.revPerm : Equiv.Perm (Fin n))) with h | h <;> simp [h, md]
-
-theorem rsp_apply_wl_mul_nN (F : GL (Fin (m + 1)) 𝕜 → ℂ) (x : Fin m → 𝕜) (y) :
-    lastColumnRestriction F x (wl m * nN y) = F (dlo (wl m * nN y) * (sg (m + 1))⁻¹ * uc x) := by
-  unfold lastColumnRestriction mp; rw [md_det_wl_mul_uni_eq_one _ (UnipotentGroupHaarMeasure.nN_uni y)]; simp
-
-theorem sub_mem_inducedSpace (L : List CharacterEntry) (f g : GL (Fin n) 𝕜 → ℂ) (hf : f ∈ NormalisedPrincipalSeries L) (hg : g ∈ NormalisedPrincipalSeries L) : f - g ∈ NormalisedPrincipalSeries L := by
-  refine ⟨fun x => ?_, fun y t x hy => ?_⟩
-  · obtain ⟨Φ, h1, h2⟩ := hf.1 x
-    obtain ⟨Ψ, h3, h4⟩ := hg.1 x
-    exact ⟨Φ - Ψ, h1.sub h3, fun h => by rw [Pi.sub_apply, h2, h4]; rfl⟩
-  · simp only [Pi.sub_apply]; rw [hf.2 y t x hy, hg.2 y t x hy, mul_sub]
-
-theorem sup_cont : Continuous (fun g : GL (Fin n) 𝕜 => sup 0 g) := by
-  unfold sup
-  refine continuous_finsetSum _ fun a _ => continuous_finsetSum _ fun b _ => ?_
-  split_ifs
-  · exact ((continuous_apply b).comp (continuous_apply a)).comp (Units.continuous_val (M := Matrix (Fin n) (Fin n) 𝕜))
-  · exact continuous_const
 
 end GeneralLinearForms.Proofs₂.JacquetFunctionalTransitivity

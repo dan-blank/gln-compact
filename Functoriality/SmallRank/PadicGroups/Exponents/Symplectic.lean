@@ -34,7 +34,4 @@ theorem abs_sum {n : ℕ} {μ μ' : Fin n → ℤ} {π : Equiv.Perm (DoubledInde
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {lam : Fin n → ℤ}
 theorem prod_residueCard_rpow {ι : Type} (s : Finset ι) (f : ι → ℝ) : ∏ i ∈ s, qv v ^ f i = qv v ^ ∑ i ∈ s, f i :=
   (Real.rpow_sum_of_pos (residueCard_pos₃ v) f s).symm
-variable (v) in
-def chi (lam : Fin n → ℤ) (s : ℤ → ℝ) (g : Sp n (Fv F v)) : ℝ :=
-  ∏ c ∈ (Finset.univ.image lam).filter (0 < ·), blkAb v lam c g ^ s c
 end SymplecticTransfer.G2

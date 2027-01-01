@@ -58,9 +58,6 @@ theorem Htpy.zsmul (h : Htpy R e f g) (n : ℤ) : Htpy R e (fun x => n • f x) 
 
 theorem Htpy.neg (h : Htpy R e f g) : Htpy R e (fun x => -f x) fun x => -g x := by simpa using h.zsmul (-1)
 
-theorem Htpy.sub (h : Htpy R e f g) (h' : Htpy R e f' g') : Htpy R e (fun x => f x - f' x) fun x => g x - g' x := by
-  simpa only [sub_eq_add_neg] using h.add h'.neg
-
 theorem Htpy.smul (h : Htpy R e f g) (hN : IsDifferentialGraded R N) (r : R) : Htpy R e (fun x => r • f x) fun x => r • g x :=
   let ⟨h, a, b⟩ := h; ⟨r • h, fun _ _ m => hN.smul_mem r (a m), fun x => by simp [← smul_sub, b, hN.d_smul]⟩
 

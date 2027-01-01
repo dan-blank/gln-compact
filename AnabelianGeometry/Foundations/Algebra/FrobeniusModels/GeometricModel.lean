@@ -1,6 +1,6 @@
 import Mathlib
 import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.PsiOperator
-import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.Axioms
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.Defs
 
 noncomputable section
 

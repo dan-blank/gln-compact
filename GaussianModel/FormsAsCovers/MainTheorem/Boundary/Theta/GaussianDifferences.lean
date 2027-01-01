@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.ShtukaGraph.Bands.EvenFourierTransform
-import GaussianModel.AllRanks.Chain.Defs
 
 noncomputable section
 namespace FormsAsCovers.Summit.Boundary.Theta

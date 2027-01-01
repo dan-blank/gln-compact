@@ -34,9 +34,6 @@ theorem comp {g : Ω' → Ω} (m : MeasurePreserving g ν μ) : Random ν fun ω
 protected theorem map (s : f.IsSpec) : Random μ fun ω => (y ω).map f :=
   ⟨(continuous_flagMap f s).comp_aestronglyMeasurable h.1, by simpa only [s.norm] using h.2⟩
 
-protected theorem smul (p : 0 ≤ C) : Random μ fun ω => C • y ω :=
-  ⟨(Sq.continuous_smul.comp (.prodMk_right C)).comp_aestronglyMeasurable h.1, by simpa only [Flag.norm_smul _ p] using h.2.const_mul C⟩
-
 include k
 
 theorem memLp_d2 : MemLp (fun ω => d2 (y ω) (z ω)) 2 μ :=
@@ -136,21 +133,6 @@ theorem bary_map (e : f.IsEmb) : bary μ (fun ω => (y ω).map f) = (bary μ y).
     (Isometry.of_dist_eq (f := fun b : Sq α => Sq.mk (b.1.map f)) fun _ _ => e.d2 ..).isClosedEmbedding.isClosed_range
   refine k.bary_eq ?_ (by simp [e.pair, e.norm, h.norm_bary_sq])
   rw [← Sq.mk.inj q]; simpa only [e.pair] using h.le_pair_bary b.1
-
-theorem jensen {φ : Flag α → ℝ≥0∞} (lsc : LowerSemicontinuous fun a : Sq α => φ a.1) (c : ∀ a b, 2 * φ (mid a b) ≤ φ a + φ b) :
-    φ (bary μ y) ≤ ∫⁻ ω, φ (y ω) ∂μ := h.isBary.jensen h.1 lsc fun _ _ => c ..
-
-theorem jensen₂ {z : Ω → Flag β} (k : Random μ z) {φ : Flag α → Flag β → ℝ≥0∞} (lsc : LowerSemicontinuous fun p : Sq α × Sq β => φ p.1.1 p.2.1)
-    (c : ∀ a a' b b', 2 * φ (mid a a') (mid b b') ≤ φ a b + φ a' b') : φ (bary μ y) (bary μ z) ≤ ∫⁻ ω, φ (y ω) (z ω) ∂μ :=
-  (h.isBary.prod k.isBary).jensen (φ := fun p => φ p.fst.1 p.snd.1) ((WithLp.prod_continuous_toLp ..).comp_aestronglyMeasurable (h.1.prodMk k.1))
-    (lsc.comp (WithLp.prod_continuous_ofLp ..)) fun _ _ => c ..
-
-theorem cost_diffMean_barycentre_le (k : Random μ z) {φ} (c : IsYoung φ) : cost φ (bary μ y) (bary μ z) ≤ ∫⁻ ω, cost φ (y ω) (z ω) ∂μ :=
-  h.jensen₂ k (c.lowerSemicontinuous.comp (Sq.continuous_val.prodMap Sq.continuous_val)) c.cost_diffMean_mid_le
-
-theorem lintegral_bary_le {φ} (c : IsYoung φ) : ∫⁻ x, .ofReal (φ x) ∂(bary μ y).law ≤ ∫⁻ ω, ∫⁻ x, .ofReal (φ x) ∂(y ω).law ∂μ := by
-  have e : bary μ (fun _ => (0 : Flag α)) = 0 := (const 0).bary_eq (by simp) (by simp)
-  simpa only [e, cost_differenceMean_zero _ c.continuous.measurable] using h.cost_diffMean_barycentre_le (const 0) c
 
 end Random
 

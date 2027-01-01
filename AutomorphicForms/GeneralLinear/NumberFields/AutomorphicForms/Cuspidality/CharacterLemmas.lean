@@ -53,7 +53,6 @@ theorem eq_of_le (a : IsChar d ψ) (b : IsChar d φ) (h : Eff (φ - ψ)) : ψ = 
   obtain ⟨c, h, k⟩ := dim_sub a b h
   obtain rfl : c = 0 := by omega
   exact (sub_eq_zero.1 (eq_zero_of_isChar h)).symm
-theorem Eff.trans (a : Eff (φ - ψ)) (b : Eff (ψ - χ)) : Eff (φ - χ) := (a.add b).congr (by ring)
 theorem Eff.exists_le (h : Eff φ) (z : φ ≠ 0) : ∃ ψ, Irred ψ ∧ Eff (φ - ψ) := by
   obtain ⟨s, i, rfl⟩ := split h
   induction s using Multiset.induction_on with

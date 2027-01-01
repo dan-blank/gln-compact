@@ -29,23 +29,6 @@ end
 
 variable [HasCoproducts.{0} V]
 
-theorem generated_of_retract {S : V → Prop} {A B : V} (r : Retract A B) (h : Generated S B) : Generated S A := by
-  let ι := Sigma.ι fun _ : ℕ => B
-  have g := Generated.sigma fun _ : ℕ => h
-  refine .cone (.biprod (∐ fun _ : ℕ => B) A) g (g.iso ⟨biprod.lift
-    (Sigma.desc fun n => ι n - r.r ≫ r.i ≫ ι n + n.casesOn 0 fun k => r.r ≫ r.i ≫ ι k) (Sigma.desc fun n => n.casesOn r.r fun _ => 0),
-    biprod.desc (Sigma.desc fun n => ι n - r.r ≫ r.i ≫ ι n + r.r ≫ r.i ≫ ι (n + 1)) (r.i ≫ ι 0), ?_, ?_⟩)
-  · ext (_ | n) <;> simp [ι]
-  · ext (_ | n) <;> simp [ι]
-
-theorem generated_of_built {S : V → Prop} {A : V} (h : Built S A) : Generated S A := by
-  induction h with
-  | of h => exact .of h
-  | zero h => exact .zero h
-  | ext t _ _ a b => exact .ext t a b
-  | shift _ a => exact a.shift
-  | retract r _ a => exact generated_of_retract r a
-
 variable [HasProductsOfShape ℕ V] [HasCoproducts.{0} D] [HasProductsOfShape ℕ D]
 
 structure Converges (P : V → Prop) (μ : V → ℝ) (B : V → Prop) : Prop where
@@ -97,18 +80,6 @@ theorem mono (h : Converges P μ B) (b : ∀ X, B' X → B X) (p : ∀ X, P X �
     ⟨p _ c.1 fun _ e => have ⟨n, l⟩ := (c.2.eventually_le_const e).exists; ⟨A n, k n, .inr ⟨i n, l⟩⟩, c.2⟩
 
 variable {P : ObjectProperty V} [P.IsTriangulated] [P.IsClosedUnderIsomorphisms]
-
-theorem of_le (h : Converges P μ B) (b : ∀ X, B X → P X) (p : ∀ X, 0 ≤ μ X) (q : ∀ X, 0 ≤ ν X) {C' : ℝ}
-    (l : ∀ X, P X → μ X ≤ C * ν X ∧ ν X ≤ C' * μ X) : Converges P ν B := by
-  have u {X : ℕ → V} (s : Summable fun n => ν (X n)) (m : ∀ n, P (X n)) : Summable fun n => μ (X n) :=
-    (s.mul_left C).of_nonneg_of_le (fun _ => p _) fun n => (l _ (m n)).1
-  have v {X : ℕ → V} (s : Tendsto (fun n => μ (X n)) atTop (𝓝 0)) (m : ∀ n, P (X n)) : Tendsto (fun n => ν (X n)) atTop (𝓝 0) :=
-    squeeze_zero (fun _ => q _) (fun n => (l _ (m n)).2) (by simpa using s.const_mul C')
-  constructor <;> intro _ _ _ _ k s t <;> have m n := b _ (k n)
-  · have c := h.colimit k (u s fun _ => mem_cone P _ (m _) (m _)) t
-    exact ⟨c.1, v c.2 fun n => mem_cone P _ (m n) c.1⟩
-  · have c := h.limit k (u s fun _ => mem_cone P _ (m _) (m _)) t
-    exact ⟨c.1, v c.2 fun n => mem_cone P _ c.1 (m n)⟩
 
 theorem complete {ρ : Slicing P.FullSubcategory} (N : IsNorm fun E : P.FullSubcategory => μ E.obj)
     (h : ∀ a b, ∃ B, Converges P μ B ∧ ∀ E, ρ.above a E → ρ.below b E → B E.obj) : ρ.Complete fun E => μ E.obj := by

@@ -71,12 +71,6 @@ protected theorem perm (x : USize h 𝒰 X s δ) (g) : USize h 𝒰 (perm g X) s
   exact ⟨_, ultralimit_perm A g, fun i => F.perm_mem g (m i), fun b ε p => (a b ε p).mono fun i a => by
     rwa [(h b).emb.map_perm g (m i), hasSize_perm]⟩
 
-protected theorem prod {Y : (FieldUltrapower 𝒰 Ω).Sub κ} (x : USize h 𝒰 X s δ) (y : USize h 𝒰 Y t η) : USize h 𝒰 (X.prod Y) (s + t) (δ + η) :=
-  (x.comap _).inf (y.comap _)
-
-protected theorem sup (x : USize h 𝒰 X s δ) (y : USize h 𝒰 Y t η) : USize h 𝒰 (X ⊔ Y) (s + t) (δ + η) := by
-  rw [Lin.Sub.sup_eq_map]; exact (x.prod y).map _
-
 protected theorem relSymm {R : (FieldUltrapower 𝒰 Ω).Sub (ι ⊕ κ)} (x : USize h 𝒰 R s δ) : USize h 𝒰 R.relSymm s δ := x.comap _
 
 protected theorem relComp {μ : Type} [Finite μ] {S : (FieldUltrapower 𝒰 Ω).Sub (κ ⊕ μ)} {R : (FieldUltrapower 𝒰 Ω).Sub (ι ⊕ κ)} (x : USize h 𝒰 S s δ)

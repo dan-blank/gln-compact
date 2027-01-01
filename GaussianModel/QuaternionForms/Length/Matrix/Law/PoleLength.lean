@@ -78,10 +78,6 @@ theorem concaveOn_lenTo (a : Matrix ι κ E) : ConcaveOn ℝ (Set.Ici 0) (Mx.len
   obtain ⟨c, h, -⟩ := exists_like a
   simp only [h.lenTo]; exact (QuaternionForms.concaveOn_lenTo c).smul (Nat.cast_nonneg _)
 
-theorem tendsto_lenTo (a : Matrix ι κ E) : Tendsto (fun s => ENNReal.ofReal (Mx.lenTo s a)) atTop (𝓝 (Mx.len a)) := by
-  obtain ⟨c, h, -⟩ := exists_like a
-  simpa [h.lenTo, h.len] using ENNReal.Tendsto.const_mul (a := card ι) (QuaternionForms.tendsto_lenTo c) (by simp)
-
 theorem len_eq_zero_iff : Mx.len a = 0 ↔ Mx.rks 0 a = card ι := by
   obtain ⟨c, h, -⟩ := exists_like a
   by_cases n : card ι = 0 <;> simp [h.len, h.rks, QuaternionForms.len_eq_zero_iff, n]

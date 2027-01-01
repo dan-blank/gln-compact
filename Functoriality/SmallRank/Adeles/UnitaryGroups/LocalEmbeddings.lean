@@ -475,7 +475,6 @@ theorem star_upd_eq_upd_conj (w : Pl E) (x : Fv E w) : star (AutomorphicRepresen
     rw [show (AutomorphicRepresentationsGL.upd w 0 x) (cP u) = 0 from (AutomorphicRepresentationsGL.ev_update_ne h2 _ _).trans (map_zero _)]
     exact map_zero _
 theorem loc_eq' (w : Pl E) (x : Fv E w) : (ψ.loc w x : ℂ) = ψ.χ (0, AutomorphicRepresentationsGL.upd w 0 x) := (ψ.loc_eq w x).symm
-theorem ev_alg (w : Pl E) (e : E) : AutomorphicRepresentationsGL.ev w (algebraMap E (AutomorphicRepresentationsGL.FiniteAdeles₄ E) e) = toV w e := rfl
 theorem norm_toCompletion_le_one (w : Pl E) (b : 𝓞 E) : ‖toV w (b : E)‖ ≤ 1 := by
   have hv : Valued.v (toV w (b : E)) = w.valuation E b := IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_eq_valuation' w _
   rw [Valued.toNormedField.norm_le_one_iff, hv]

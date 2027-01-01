@@ -15,16 +15,8 @@ theorem of_divides (h : a ∣ᵥ b) : IsRow a b a := ⟨.refl a, h, 1, 0, by sim
 
 theorem divides (h : IsRow a b d) (p : c ∣ᵥ a) (q : c ∣ᵥ b) : c ∣ᵥ d := let ⟨_, _, x, y, e⟩ := h.span; e ▸ (p.mul_right x).add (q.mul_right y)
 
-theorem smul (h : IsRow a b d) (g : 𝔖) : IsRow (g • a) (g • b) (g • d) :=
-  let ⟨x, y, p, q, e⟩ := h.span; ⟨h.left.smul g, h.right.smul g, g • x, g • y, by simp [p, q, e]⟩
-
 theorem map (h : IsRow a b d) (φ : E →ᵥ E') : IsRow (φ a) (φ b) (φ d) :=
   let ⟨x, y, p, q, e⟩ := h.span; ⟨h.left.map φ, h.right.map φ, φ x, φ y, by simp [p, q, e]⟩
-
-theorem point {a b d : 𝒪 E} (h : IsRow (a : E) b d) (x : 𝒪 E →ᵣ 𝒪 E') : IsRow (x a : E') (x b) (x d) := by
-  obtain ⟨y, w, p, q, e⟩ := h.span
-  exact ⟨𝒪.coe_divides.2 (map_dvd x (𝒪.coe_divides.1 h.left)), 𝒪.coe_divides.2 (map_dvd x (𝒪.coe_divides.1 h.right)),
-    x (.mk y p), x (.mk w q), by simp [show d = a * .mk y p + b * .mk w q from 𝒪.ext e]⟩
 
 theorem mul_left (h : IsRow a b d) (c : E) : IsRow (c * a) (c * b) (c * d) :=
   let ⟨x, y, p, q, e⟩ := h.span; ⟨h.left.mul_left c, h.right.mul_left c, x, y, p, q, by simp [e, mul_add, mul_assoc]⟩

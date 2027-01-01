@@ -53,6 +53,4 @@ structure Datum where
 
 attribute [instance] Datum.field Datum.numberField
 
-abbrev Datum.datumEmbedding (D : Datum) := D.emb
-
 end RankTwoForms

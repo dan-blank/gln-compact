@@ -82,8 +82,6 @@ theorem zpow (c : K) {m : τ → ℤ} (h : Tendsto (fun i => (m i / τ.N i : ℝ
   exact ⟨adm_of_le (D := (|t| + 1) • |logs c|) ((h.abs.eventually_le_const (lt_add_one _)).mono fun i h v => le (by grw [le_abs_self (_ * _), abs_mul, h]; rfl)),
     fun v d l => ((h.mul_const (logs c v)).eventually_le_const l).mono fun i h => ⟨_, rfl, le h⟩⟩
 
-theorem pow (c : K) (h : (Width.N τ).Ratio m t) : Poles e (t • logs c) fun i => e c ^ m i := by simpa using zpow (e := e) c (m := (m ·)) h
-
 theorem symm (h : Poles e D x) (fin : ∀ 𝔭, D (.inr 𝔭) ≤ E (.inr 𝔭)) (inf : ∀ σ, D (.inl σ) + D (.inl (ComplexEmbedding.conjugate σ)) ≤ 2 * E (.inl σ)) :
     Poles e E x where
   adm := h.adm

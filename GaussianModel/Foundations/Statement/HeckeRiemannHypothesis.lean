@@ -28,9 +28,6 @@ structure Hecke.IsHeckeLFunction (ψ : Hecke K) (L : ℂ → ℂ) : Prop where
 def RiemannHypothesis : Prop := ∀ (K : Type) [Field K] [NumberField K] (ψ : Hecke K),
   ∃ L, ψ.IsHeckeLFunction L ∧ ∀ s : ℂ, 1 / 2 < s.re → ¬ψ.IsPower (s - 1) → L s ≠ 0
 
-def PrimeSums : Prop := ∀ (K : Type) [Field K] [NumberField K] (ψ : Hecke K), (∀ s, ¬ψ.IsPower s) → ∀ ε > (0 : ℝ),
-  (fun x : ℝ => ∑ᶠ (𝔭 : Ideal (𝓞 K)) (_ : 𝔭.IsMaximal ∧ 𝔭.absNorm ≤ x), ψ.χ 𝔭) =O[atTop] fun x => x ^ (1 / 2 + ε)
-
 open IsDedekindDomain IdeleClassGroup
 
 def IdelicRiemannHypothesis : Prop :=

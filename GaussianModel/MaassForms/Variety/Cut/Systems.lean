@@ -85,11 +85,6 @@ theorem share_le (h : IsCut k V j η C X) : C.rank ≤ ((1 - V.rank) ^ j + η) *
   obtain ⟨J, C, N, A, b, h, rfl, rfl⟩ := h
   simpa [add_mul] using h.share_le b
 
-theorem sup (h : IsCut k V j η C X) (d : IsCut k V j η' D X) : ∃ E, IsCut k V j (η + η') E X ∧ C.IsSub k E ∧ D.IsSub k E := by
-  obtain ⟨J, C, N, A, b, h, rfl, rfl⟩ := h
-  obtain ⟨D, h', rfl⟩ := d.exists_on b h.source h.kernel
-  exact ⟨_, ⟨J, _, N, A, b, add_mul η .. ▸ h.sup h', rfl, rfl⟩, ⟨_, _, _, h.const, le_sup_left, rfl, rfl⟩, _, _, _, h'.const, le_sup_right, rfl, rfl⟩
-
 theorem mul_right (h : IsCut k V j η C X) (x : k X.source) (y : k Y.source) : IsCut k V j η (C * Y) (X * Y) := by
   obtain ⟨J, C, N, A, b, h, rfl, rfl⟩ := h
   obtain ⟨S, M, B, ⟨c, n, a, o⟩, m, p, rfl⟩ := Cut.exists_apart Y fun S => On S C ∧ On S N ∧ On S A ∧ ∀ l, On S (J l)

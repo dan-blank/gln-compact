@@ -112,10 +112,6 @@ def TwistedAsaiOrdersAnyBase : Prop := Quad fun k k' _ _ _ σ η C => ∀ (ρ : 
     ∀ t : ℝ, IsConjugateSelfDualTwist₂ (fun _ => True) C.le σ ρ (cx χ) t →
       (AsL C.le ρ (cx χ) S' (fun s => s - 1 - t * Complex.I) ∧ AsL C.le ρ (fun v => cx χ v * cx η v) S' 1) ∨
       (AsL C.le ρ (cx χ) S' 1 ∧ AsL C.le ρ (fun v => cx χ v * cx η v) S' fun s => s - 1 - t * Complex.I)
-def QuadraticModelAnyBase : Prop := ∀ (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
-  (σ : K ≃ₐ[F] K), Module.finrank F K = 2 → σ ≠ 1 → ∃ (k k' : Fld) (_ : NumberField k) (_ : NumberField k') (s : _) (σ' : k' ≃+* k')
-    (η : Hecke k) (C : CycExt k k' 2 s σ' η) (e : k ≃+* F) (e' : k' ≃+* K),
-    (∀ x, e' (incl C.le x) = algebraMap F K (e x)) ∧ ∀ x, e' (σ' x) = σ (e' x)
 section
 open AsaiPoleTheorem
 variable {k k' : Fld} [NumberField k] [NumberField k']
@@ -191,37 +187,6 @@ theorem unramifiedHeckeExtensionAnyBase_of (hE : QuadraticAdeleEmbeddingExists) 
   refine ⟨χ', u, ?_⟩
   filter_upwards [E.ae, CMBaseChange.AsaiHolomorphy.eventually_forall_placesOver (LocalCoefficients.BaseChangeRankOne.unr_ae χ')] with v hv hu
   exact HeckeCharacterExtension.prod_loc_unif_over_eq_loc_unif E e hv hu
-open FieldModels in
-theorem quadraticModelAnyBase_holds : QuadraticModelAnyBase := fun F K _ _ _ _ _ σ h2 hσ => by
-  obtain ⟨k, k', n1, n2, e, e', le, he, hi⟩ := exQ (F := F) (K := K) h2
-  have : FiniteDimensional F K := Module.finite_of_finrank_pos (by omega)
-  have nm : GalOver k k' := ⟨le, fun g hg h hh => by
-    have N : ((Gal k').subgroupOf (Gal k)).Normal := Subgroup.normal_of_index_eq_two hi
-    have := N.conj_mem ⟨h, Gal_anti le hh⟩ (Subgroup.mem_subgroupOf.2 hh) ⟨g, hg⟩
-    exact Subgroup.mem_subgroupOf.1 this⟩
-  obtain ⟨s, σ', η, C⟩ := CMBaseChange.cyc_of le Nat.prime_two nm hi
-  have fix : ∀ x : k, σ' (incl le x) = incl le x := fun x =>
-    Subtype.ext ((C.res _).trans (mem_Gal.1 C.mem x x.2))
-  let τ : K ≃ₐ[F] K := AlgEquiv.ofRingEquiv (f := (e'.symm.trans σ').trans e') fun x => by
-    obtain ⟨y, rfl⟩ := e.surjective x
-    rw [← he y]
-    simp [fix]
-  have ht : ∀ x, τ x = e' (σ' (e'.symm x)) := fun x => rfl
-  have hτ : τ ≠ 1 := fun c => by
-    obtain ⟨ξ, h1, h3⟩ := C.hom
-    have f : ∀ a : k', σ' a = a := fun a => e'.injective (by
-      have := ht (e' a)
-      rw [c] at this
-      simpa using this.symm)
-    have m : s ∈ Gal k' := mem_Gal.2 fun x hx => by
-      rw [← C.res ⟨x, hx⟩, f]
-    have := (h1 ⟨s, C.mem⟩).2 m
-    rw [h3] at this
-    exact absurd this (by decide)
-  have eq := aut_eq h2 τ σ hτ hσ
-  refine ⟨k, k', n1, n2, s, σ', η, C, e, e', he, fun x => ?_⟩
-  rw [← eq, ht]
-  simp
 end AsaiPoleEmbedding
 end CyclicBaseChange.A
 end
@@ -340,17 +305,6 @@ theorem twistedAsaiOrdersAnyBase_of (I : AutomorphicTensorProduct.In) (hP : Asai
   obtain ⟨f₂, x₂, d₂, p₂, n₂⟩ := H₂ S' (fun a m => hS' (Finset.mem_union_left _ (Finset.mem_union_right _ m)))
   exact fin' I hPl C hS ρ g g₂ u₁ _ hg hg₂ S' d₁ d₂ p₁ p₂ n₁ n₂ (fun v hv => (gd v hv).1) (fun v hv => (gd v hv).2.1)
     (fun v hv => (gd v hv).2.2.1) (fun v hv => (gd v hv).2.2.2)
-open AsaiPoleTransport in
-theorem asaiPole' (hA : TwistedAsaiOrdersAnyBase) (hC : FieldModelCorrespondenceExists) (hM : QuadraticModelAnyBase) : CyclicBaseChange.AsaiPoleAll := by
-  intro F K _ _ _ _ _ σ h2 hσ f b hb
-  obtain ⟨k, k', _, _, s, σ', η, C, e, e', c1, c2⟩ := hM F K σ h2 hσ
-  obtain ⟨pl, q1, i1, -⟩ := hC F k e
-  obtain ⟨pl', q2, i2, c3, -⟩ := hC K k' e'
-  obtain ⟨π, -, hs, -⟩ := c3 f
-  have hb' : ∀ᶠ w in cofinite, satI {(⟨π.1, π.2.1⟩ : CF k')} (pl' w) = b w := hb.mono fun w h =>
-    (isobaricSatake_singleton_eq_satake_local _ _).trans (hs w _ h).2
-  obtain ⟨S0, H⟩ := hA k k' s σ' η C ⟨π.1, π.2.1⟩ (Hecke.one k) π.2.2 unitary_hecke_one₂
-  exact core C q1 q2 i1 i2 c1 c2 _ b hb' S0 H
 end AsaiPoleEmbedding
 end CyclicBaseChange.A
 end

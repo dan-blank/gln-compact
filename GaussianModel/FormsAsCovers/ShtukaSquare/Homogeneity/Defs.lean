@@ -29,10 +29,6 @@ def mul (s : R) : Y.Amb →ₗ[V.O] Y.Amb := (DistribSMul.toLinearMap Y.Λ Y.Amb
 
 def ker (b : ℬ) (σ : R) (w t r r' : ℝ) : ℝ≥0∞ := V.Len (V.L b t r ⊓ (V.L b (w + t) r').comap (V.mul σ)) (V.L b t r')
 
-structure Symmetric (𝔾 : Type) [Group 𝔾] [MulSemiringAction 𝔾 R] [MulAction 𝔾 ℬ] : Prop where
-  mem (g : 𝔾) {b a r s} : s ∈ V.A b a r → g • s ∈ V.A (g • b) a r
-  ker (g : 𝔾) {b w σ} (t r r') : σ ∈ V.A b w 0 → V.ker (g • b) (g • σ) w t r r' = V.ker b σ w t r r'
-
 def Integral (o : ℬ) : Prop :=
   ∀ ⦃w σ⦄, 0 < w → σ ∈ sec R w → σ ≠ 0 → ∀ δ > 0, ∀ S : Finset ℝ,
     ∃ τ ∈ AddSubgroup.closure {s | ∃ c ∈ consts R, ∃ b ∈ sec R w, s = c * σ * b}, τ ∈ V.A o (2 * w) 0 ∧

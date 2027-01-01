@@ -182,9 +182,6 @@ theorem above.between_lo (h : σ.above a E) (θ : ℝ) : σ.Between a θ (σ.lo 
 
 theorem below.between_hi (h : σ.below b E) (θ : ℝ) : σ.Between θ b (σ.hi θ E) := ⟨σ.above_hi θ E, h.hi θ⟩
 
-theorem Cuts.below_iff (t : σ.Cuts θ A E B) : σ.below a E ↔ σ.below a A ∧ σ.below a B :=
-  ⟨fun h => ⟨(h.lo θ).of_iso t.loIso, (h.hi θ).of_iso t.hiIso⟩, fun h => t.1.below₂ h.1 h.2⟩
-
 theorem Cuts.above_iff (t : σ.Cuts θ A E B) : σ.above a E ↔ σ.above a A ∧ σ.above a B :=
   ⟨fun h => ⟨(h.lo θ).of_iso t.loIso, (h.hi θ).of_iso t.hiIso⟩, fun h => t.1.above₂ h.1 h.2⟩
 

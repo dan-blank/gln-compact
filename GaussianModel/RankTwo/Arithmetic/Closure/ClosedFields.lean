@@ -35,9 +35,6 @@ theorem isClosure_ultrapower : IsClosure (k.upow 𝒰) (k.upow 𝒰) := by
     (FieldUltraproduct.ultra 𝒰 _) fun _ => Remote.separablyClosed (Remote.isClosure_lin h r)) (k.incl.upow 𝒰)
   simpa only [SitedFieldEmbedding.upow, SitedFieldEmbedding.range_uprod, k.range_incl] using this
 
-theorem isClosure_top_ultrapower_lin : IsClosure (⊤ : SubField (FieldUltrapower 𝒰 k.lin)) ⊤ := by
-  simpa only [SubField.upow, SubField.uprod_top] using (Remote.isClosure_lin h r).isClosure_ultrapower (Remote.isRich_of_isClosure h r).out 𝒰
-
 omit r in
 theorem galois_le (g : IsGaloisExt E N) (r : E.Rich) (l : E ≤ k) : N ≤ k := le_sup_right.trans (h.le (g.enlarge r l))
 
@@ -62,19 +59,6 @@ theorem mem_closed {M : SubField Ω} {D : SubField Ω'} (σ : PartialFieldEmb M 
   obtain ⟨Ω'', _, _, j, τ, e⟩ := ((Theory.out Ω).facts ρ r').extend (σ.restrict inf_le_left)
   have k := (g.hasRoots r τ (F := D.image j) fun _ _ X x => ⟨_, (l x).2, (e (le x)).symm⟩).isGaloisExt (p.image j)
   simpa [e ⟨m, n⟩] using (h.image j).le k (SubField.sup_right (τ.range_self n))
-
-theorem exists_emb_of_point (x : Maass.PPoint N Ω') (σ : PartialFieldEmb E Ω') (h : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X : Ω.Sub ι⦄, E X → x X = σ X) :
-    ∃ τ : PartialFieldEmb N Ω', ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), τ X = x X := by
-  obtain ⟨G, _, _, _, _, _, ⟨ρ⟩⟩ := g
-  have f := (Theory.out Ω).facts ρ r
-  obtain ⟨Ω'', _, _, j, τ, e⟩ := f.extend σ
-  obtain ⟨γ, k⟩ := f.conjugate N.toLin N.toLin τ.toSitedFieldEmbedding.toPoint (x.push j).toPoint fun _ _ X m =>
-    show j (x (N.incl (N.toLin X))) = τ (N.incl (N.toLin X)) by rw [N.incl_toLin (ρ.le m), e m, h m]
-  replace k {ι : Type} [Finite ι] {X : Ω.Sub ι} (m : N X) : j (x X) = τ.comp (ρ γ) (fun _ _ _ => ρ.mem γ) X := by
-    have : j (x (N.incl (N.toLin X))) = τ (N.incl (N.toLin (ρ γ X))) := k m
-    rwa [N.incl_toLin m, N.incl_toLin (ρ.mem γ m)] at this
-  refine ⟨x.toPartialFieldEmb fun _ _ X Y a b => ?_, fun _ => rfl⟩
-  rw [← j.rk_eq (x X ⊔ _), Hom.map_sup, k a, k b, ← PHom.map_sup _ a b, PartialRankEmbedding.rk_eq _ (Class.sup _ a b)]
 
 end IsGaloisExt
 end GaussianFoundations.Galois

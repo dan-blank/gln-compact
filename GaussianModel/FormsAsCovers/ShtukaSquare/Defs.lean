@@ -67,7 +67,4 @@ structure Space.Symmetric (Y : Space R) : Prop where
   sec (g : 𝔾) {t : ℝ} {s : R} : s ∈ sec R t → g • s ∈ sec R t
   len (g : 𝔾) {ι : Type} [Fintype ι] {s : ι → R} {w : ℝ} (t : ℝ) : (∀ j, s j ∈ Blur.sec R w) → Y.len (⨆ j, Y.im (g • s j) t) = Y.len (⨆ j, Y.im (s j) t)
 
-def Space.Homogeneous (Y : Space R) (C : ℝ) : Prop :=
-  ∀ ⦃w t : ℝ⦄ ⦃σ : R⦄, 0 < w → C * w ≤ w + t → σ ∈ sec R w → σ ≠ 0 → Y.G (Y.Γ (w + t)) (⨆ (g : 𝔾) (c : consts R), Y.im (c * g • σ) t) = 0
-
 end FormsAsCovers.Blur

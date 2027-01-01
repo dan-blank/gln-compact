@@ -8,12 +8,6 @@ namespace FormsAsCovers.Summit.Hecke
 open CategoryTheory Limits RamanujanBound RamanujanBound.Axes RamanujanBound.Axes.Large FormsAsCovers.Language FormsAsCovers.Tests Transport Grand.GradedComplexes Filter
 open FormsAsCovers.Tests.Cox (IsomorphismClass ob ob_eq_ob_iff_nonempty_iso)
 
-theorem eventually_nef {P} {Y : Space P} {Φ : Sheaves P → Prop} (h : ∀ᶠ T in Y.rich, Φ T) : ∀ᶠ T in Y.rich, ∀ T' : Sheaves P, T'.Nef = T.Nef → Φ T' := by
-  obtain ⟨s, l, c, k⟩ := mem_countableGenerate_iff.1 h
-  refine mem_countableGenerate_iff.2 ⟨s, l, c, fun T m T' e => k fun t o => ?_⟩
-  obtain ⟨u, -, rfl⟩ := l o
-  exact e.ge (m _ o)
-
 variable {G B S P : Type} [AddCommGroup G] [Module ℝ G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] {r : ℕ}
   {𝔸 𝔸' : Axes 𝒜 r} {R : Type} [Ring R] [BigLength R] {h g : G} {M : 𝔸.Mod R}
 

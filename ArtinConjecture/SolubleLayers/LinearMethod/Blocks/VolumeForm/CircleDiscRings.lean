@@ -140,8 +140,6 @@ instance instNormedAlgebra [NormedField k] [NormedAlgebra k R] : NormedAlgebra k
     change ‖coeff a (const (algebraMap k R c) * f)‖ ≤ _
     grw [coeff_const_mul, ← Algebra.smul_def, norm_smul, coeff_le]
 
-theorem algebraMap_eq [NormedField k] [NormedAlgebra k R] (c : k) : algebraMap k (Circ R) c = const (algebraMap k R c) := rfl
-
 variable (R) in
 def reg : Subring (Circ R) where
   carrier := {f | ∀ a < 0, coeff a f = 0}

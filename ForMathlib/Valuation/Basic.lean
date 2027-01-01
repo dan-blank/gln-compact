@@ -9,14 +9,6 @@ abbrev IsOver (O : ValuationSubring K) (k : Type*) [CommSemiring k] [Algebra k K
 
 def IsOver.toSubalgebra (hO : O.IsOver k) : Subalgebra k K := { O with algebraMap_mem' := hO }
 
-theorem IsOver.comap (hO : O.IsOver k) (F : Type*) [Field F] [Algebra k F] [Algebra F K]
-    [IsScalarTower k F K] : (O.comap (algebraMap F K)).IsOver k := fun a => by
-  simpa [← IsScalarTower.algebraMap_apply] using hO a
-
-theorem IsOver.trans {F : Type*} [Field F] [Algebra k F] [Algebra F K] [IsScalarTower k F K]
-    {V : ValuationSubring F} (hV : V.IsOver k) (hO : O.IsOver V) : O.IsOver k := fun a =>
-  IsScalarTower.algebraMap_apply k F K a ▸ hO ⟨_, hV a⟩
-
 theorem div_mem_of_valuation_le (O : ValuationSubring K) {a b : K}
     (le : O.valuation a ≤ O.valuation b) : a / b ∈ O := by
   rw [← O.valuation_le_one_iff, map_div₀]

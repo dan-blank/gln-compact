@@ -25,11 +25,6 @@ def Cramer : Prop := BoundedLaws → ∀ (g : ℕ) (ι τ K : Type) [Fintype ι]
   (∀ i, Bounded g (b i)) → (∀ u : ι → K, (∀ i, ∑ j, aeval w (M i j) * u j = 0) → u = 0) →
   (∀ i, ∑ j, aeval w (M i j) * y j = aeval w (b i)) → ∀ j, QuotOfSize ((card ι + 1) * (g + card ι + 1)) w (y j)
 
-def TangentQuotients : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r g : ℕ) (𝓛 : Locus σ r)
-  (x : σ ⊕ Fin r → ℚ) (V : Matrix σ (σ ⊕ Fin r) ℚ) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ), 𝓛.Size g → 𝓛.At x V A →
-  ∀ l, (∀ i, QuotOfSize (tangentSize (card σ + r) g) (Sum.elim 𝓛.c x) (V i l)) ∧
-    ∀ k, QuotOfSize (tangentSize (card σ + r) g) (Sum.elim 𝓛.c x) (A k l)
-
 def ChartNatural : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (s s' r r' D W l' : ℕ) (κ : Chart σ s s' r)
   (S S' : Type) [CommRing S] [CommRing S'] (f : S →+* S') (z : Columns (σ ⊕ Fin r) s s' r' S),
   (∀ i, κ.pivot (z.map f) i = f (κ.pivot z i)) ∧ κ.base (z.map f) = f (κ.base z) ∧
@@ -47,7 +42,5 @@ def ChartSizes : Prop := BoundedLaws → ∀ (σ : Type) [Fintype σ] [Decidable
 def LegalCharts : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (s s' r W : ℕ),
   {κ : Chart σ s s' r | κ.Legal W}.Finite ∧
     Set.ncard {κ : Chart σ s s' r | κ.Legal W} ≤ chartCount (card σ + r) s' W
-
-def TangentQuotientsOf : Prop := BoundedLaws → Cramer → TangentQuotients
 
 end AbcNumberFields.Extra.Towers.Gate

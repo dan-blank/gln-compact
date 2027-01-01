@@ -13,16 +13,11 @@ variable {E : Type} [NormedField E] [CharZero E] (F : Quadratic ℓ E)
 @[simp] theorem zeros_single (a j) : F.zeros (.single a j) = (X - C (F.pos a)) ^ j := by simp [zeros]
 theorem zeros_add (n n') : F.zeros (n + n') = F.zeros n * F.zeros n' := Finsupp.prod_add_index' (by simp) (by simp [pow_add])
 
-theorem zeros_sum {I : Type*} (s : Finset I) (n : I → (Fin 2 → ℚ) →₀ ℕ) : F.zeros (∑ i ∈ s, n i) = ∏ i ∈ s, F.zeros (n i) := by
-  induction s using Finset.cons_induction <;> simp [zeros_add, *]
-
 theorem monic_zeros (n) : (F.zeros n).Monic := monic_prod_of_monic _ _ fun _ _ => (monic_X_sub_C _).pow _
 @[simp] theorem zeros_ne_zero (n) : F.zeros n ≠ 0 := (F.monic_zeros n).ne_zero
 
 @[simp] theorem natDegree_zeros (n) : (F.zeros n).natDegree = n.degree := by
   induction n using Finsupp.induction_linear <;> simp [zeros_add, natDegree_mul, *]
-
-theorem degree_zeros (n) : (F.zeros n).degree = (n.degree : ℕ) := by simp [degree_eq_natDegree]
 
 @[simp] theorem rootMultiplicity_zeros (n a) : (F.zeros n).rootMultiplicity (F.pos a) = n a := by
   induction n using Finsupp.induction_linear with
@@ -32,10 +27,6 @@ theorem degree_zeros (n) : (F.zeros n).degree = (n.degree : ℕ) := by simp [deg
     obtain rfl | h := eq_or_ne a b
     · simp [rootMultiplicity_X_sub_C_pow]
     · simp [h, sub_eq_zero, F.pos_injective.eq_iff]
-
-theorem zeros_dvd_iff {h : E[X]} : F.zeros n ∣ h ↔ ∀ a, (X - C (F.pos a)) ^ n a ∣ h := by
-  refine ⟨fun d a => .trans (by simpa using pow_rootMultiplicity_dvd (F.zeros n) (F.pos a)) d, fun d => ?_⟩
-  exact Finset.prod_dvd_of_coprime (fun a _ b _ z => (pairwise_coprime_X_sub_C F.pos_injective z).pow) fun a _ => d a
 
 theorem eval_zeros (n) (x : E) : (F.zeros n).eval x = n.prod fun a j => (x - F.pos a) ^ j := by simp [zeros, Finsupp.prod, eval_prod]
 
@@ -69,9 +60,6 @@ theorem exists_orders_le (D : Div ℓ) : ∃ C : ℕ, ∀ r N (g : Shift ℓ) a,
   rw [orders_apply]; split
   · rw [orders_of_mem (disc_mono l ‹_›)]; gcongr; exact h _
   · exact zero_le
-
-theorem orders_sup : orders r N (D ⊔ D') = orders r N D ⊔ orders r N D' := by
-  ext a; by_cases h : a ∈ disc ℓ r <;> simp [orders_apply, h, max_mul_of_nonneg, Nat.floor_mono.map_max]
 
 open Classical in
 theorem filter_orders (l : r ≤ R) (h : c ∈ disc ℓ R) :
@@ -110,15 +98,5 @@ theorem exists_degree_filter_orders (D : Div ℓ) {ε : ℝ} (h : 0 < ε) : ∃ 
   refine (exists_degree_orders D h).imp fun n h j x N y r l g c m => ?_
   have := h j (by omega) N y (shift (-addr ℓ c) * g)
   rwa [mul_smul, ← filter_orders l m, Finsupp.equivMapDomain_eq_mapDomain, Finsupp.degree_mapDomain] at this
-
-theorem tendsto_degree_orders_smul {σ : Scale} {r : σ → ℤ} (h : Tendsto r σ.𝒰 atTop) (g : σ → Shift ℓ) (D : Div ℓ) :
-    Tendsto (fun i => ((orders (r i) (σ.N i) (g i • D)).degree : ℕ) / ((ℓ : ℝ) ^ (2 * r i) * σ.N i)) σ.𝒰 (𝓝 D.mass) := by
-  refine Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun ε p => ?_
-  obtain ⟨n, k⟩ := exists_degree_orders D p
-  filter_upwards [h.eventually_ge_atTop n, σ.tendsto_N.eventually_ge_atTop n] with i x y using k _ x _ y _
-
-theorem tendsto_degree_orders {σ : Scale} {r : σ → ℤ} (h : Tendsto r σ.𝒰 atTop) (D : Div ℓ) :
-    Tendsto (fun i => ((orders (r i) (σ.N i) D).degree : ℕ) / ((ℓ : ℝ) ^ (2 * r i) * σ.N i)) σ.𝒰 (𝓝 D.mass) := by
-  simpa using tendsto_degree_orders_smul h 1 D
 
 end Maass.Line

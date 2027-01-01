@@ -90,10 +90,6 @@ theorem moduleProduct_ext (f g : (ι → V) →ₗ[R] W) {y} (m : y ∈ modulePr
 theorem sum_vec_eq_of_mem_moduleProduct {w : F → ι → K} (h : ∀ ξ ∈ N, ∀ i, ∑ k, w k i * ξ k = ξ i) {y} (m : y ∈ moduleProduct φ N) : ∑ k, vec φ (w k) (y k) = y := by
   simpa using moduleProduct_ext (∑ k, vec φ (w k) ∘ₗ .proj k.1) .id m fun ξ m v => funext fun i => by simpa using congr(φ $(h ξ m i) v)
 
-theorem Seen.eq_zero (h : Seen N F) (g : N.FG) {y} (m : y ∈ moduleProduct φ N) (z : ∀ i ∈ F, y i = 0) : y = 0 := by
-  obtain ⟨w, -, e⟩ := h.exists_frame g
-  rw [← sum_vec_eq_of_mem_moduleProduct e m]; simp [z]
-
 variable (φ) in
 theorem exists_on [Fintype κ] (f : (κ → K) →ₗ[Kᵐᵒᵖ] ι → K) : ∃ g : (κ → V) →ₗ[R] ι → V, ∀ ξ v, g (vec φ ξ v) = vec φ (f ξ) v := by
   obtain ⟨w, -, e⟩ := exists_cols f

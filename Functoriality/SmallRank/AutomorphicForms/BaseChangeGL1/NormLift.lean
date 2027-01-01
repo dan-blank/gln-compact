@@ -3,7 +3,6 @@ import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.HasseNormTensor
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.CompatibleSystems
 import Functoriality.SmallRank.AutomorphicForms.ArthurClozel.StrongLifting
-import Functoriality.SmallRank.RealGroups.LanglandsClassification.GL1Characters
 section
 open NumberField Matrix Filter Topology
 set_option backward.isDefEq.respectTransparency false
@@ -224,40 +223,14 @@ variable {R' : Type} [CommRing R'] {s' : R' →+* R'} (κ : R →+* R') (h : ∀
 include h
 theorem map_iterate_of_semiconj₂ (j y) : κ (s^[j] y) = s'^[j] (κ y) := (Function.Semiconj.iterate_right h j) y
 theorem cc_map : κ (cc s x d) = cc s' (κ x) d := by simp only [cc, map_prod, map_iterate_of_semiconj₂ κ h]
-theorem map_YY_eq : κ (HilbertNinetyResolvent s x t d) = HilbertNinetyResolvent s' (κ x) (κ t) d := by simp only [HilbertNinetyResolvent, map_sum, map_mul, map_iterate_of_semiconj₂ κ h, cc_map κ h]
 end alg
 variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] [IsGalois K L]
   {g : L ≃ₐ[K] L} (hg : ∀ x, x ∈ Subgroup.zpowers g)
 theorem iterate_ringHom_eq_pow_apply (j a) : (g : L →+* L)^[j] a = (g ^ j) a := by rw [AlgEquiv.coe_pow]; rfl
-theorem ne_Y {R F : Type} [CommRing R] [Field F] {s : R →+* R} (p : R →+* F) (i : L →+* R)
-    (h : ∀ y, i ((g : L →+* L) y) = s (i y)) (x) :
-    ∃ W : Submodule ℚ L, W ≠ ⊤ ∧ ∀ θ ∉ W, p (HilbertNinetyResolvent s x (i θ) (orderOf g)) ≠ 0 := by
-  have := charZero_of_injective_ringHom (p.comp i).injective
-  let f : L →+ F := ⟨⟨fun θ => p (HilbertNinetyResolvent s x (i θ) (orderOf g)), by simp [HilbertNinetyResolvent]⟩, fun a b => by
-    simp [HilbertNinetyResolvent, ← map_iterate_of_semiconj₂ i h, mul_add, sum_add_distrib]⟩
-  refine ⟨LinearMap.ker f.toRatLinearMap, fun e => ?_, fun θ n => n⟩
-  let m : Fin (orderOf g) → (L →* F) := fun j => ((p.comp i).comp (g ^ j.val : L ≃ₐ[K] L)).toMonoidHom
-  have := Fintype.linearIndependent_iff.1 ((linearIndependent_monoidHom L F).comp m fun a b e =>
-    Fin.ext (pow_injOn_Iio_orderOf a.2 b.2 (AlgEquiv.ext fun z => (p.comp i).injective (DFunLike.congr_fun e z))))
-    (fun j => p (cc s x j)) (funext fun θ => by
-      have : f θ = 0 := (show θ ∈ LinearMap.ker f.toRatLinearMap from e ▸ trivial)
-      rw [Pi.zero_apply, ← this]
-      simp [f, m, HilbertNinetyResolvent, ← map_iterate_of_semiconj₂ i h, iterate_ringHom_eq_pow_apply, sum_range]) ⟨0, orderOf_pos g⟩
-  simp [cc] at this
 include hg
 theorem prod_g {M : Type} [CommMonoid M] (F : (L ≃ₐ[K] L) → M) : ∏ j ∈ range (orderOf g), F (g ^ j) = ∏ h, F h :=
   prod_bij (fun j _ => g ^ j) (by simp) (fun a ha b hb e => pow_injOn_Iio_orderOf (mem_range.1 ha) (mem_range.1 hb) e)
     (fun h _ => by simpa using (mem_zpowers_iff_mem_range_orderOf).1 (hg h)) fun _ _ => rfl
-theorem cc_fin (X : FiniteAdeles₄ L) (v) (w) (o : w ∈ placesOver₃ L v) : ∃ f : Fv K v →+* Fv L w,
-    ev w (cc (afH g.toRingEquiv) X (orderOf g)) = f (ev v (finiteAdeleNorm₂ K X)) := by
-  obtain ⟨f, hf⟩ := exists_completion_hom_of_mem_plOv o
-  refine ⟨f, congrFun (ring_ext (f := fun X => ev w (cc (afH g.toRingEquiv) X (orderOf g)))
-    ((ev_cont w).comp (continuous_finsetProd _ fun j _ => continuous_finiteAdeleTransport.iterate j)) (hf.1.comp (continuous_ev_finiteAdeleNorm v)) fun a => ?_) X⟩
-  show _ = f (ev v (finiteAdeleNorm₂ K _))
-  rw [← cc_map (s := (g : L →+* L)) (algebraMap L (FiniteAdeles₄ L)) fun y => (finiteAdeleTransport_algebraMap (σ := g.toRingEquiv) y).symm, finiteAdeleNorm_algebraMap, ev_alg, ev_alg]
-  refine Eq.trans (congrArg _ ?_) (hf.2 _).symm
-  simp only [cc, iterate_ringHom_eq_pow_apply]
-  rw [prod_g hg fun h => h a, Algebra.norm_eq_prod_automorphisms]
 def sI (g : L ≃ₐ[K] L) : ((L →+* ℂ) → ℂ) →+* ((L →+* ℂ) → ℂ) := RingHom.pi fun φ => Pi.evalRingHom _ (φ.comp g)
 omit hg in
 theorem iterate_sI_apply (j F φ) : (sI g)^[j] F φ = F (φ.comp (g ^ j : L ≃ₐ[K] L)) := by
@@ -272,69 +245,6 @@ theorem cc_inf (x : IdeleGroup₃ L) (φ) : cc (sI g) (fun φ => embeddingCompon
     (fun a _ b _ e => AlgEquiv.ext fun z => φ.injective (DFunLike.congr_fun e z)) (fun ψ h => ?_) fun _ _ => rfl
   obtain ⟨σ, e⟩ := ComplexEmbedding.exists_comp_symm_eq_of_comp_eq φ ψ (mem_filter.1 h).2.symm
   exact ⟨σ.symm, mem_univ _, e⟩
-omit hg in
-theorem plE_mem_plOv_iff {v w} : plE g.toRingEquiv w ∈ placesOver₃ L v ↔ w ∈ placesOver₃ (K := K) L v := by
-  rw [mem_placesOver_iff₃, mem_placesOver_iff₃, show (plE g.toRingEquiv w).asIdeal.under (𝓞 K) = w.asIdeal.under (𝓞 K) from Ideal.ext fun x => by
-    change RingOfIntegers.mapRingHom g.toRingEquiv.toRingHom (algebraMap _ _ x) ∈ w.asIdeal ↔ algebraMap _ _ x ∈ w.asIdeal
-    rw [show RingOfIntegers.mapRingHom g.toRingEquiv.toRingHom (algebraMap _ _ x) = algebraMap _ _ x from
-      RingOfIntegers.ext (g.commutes x)]]
-theorem idelic_hilbertNinety_hecke_eq_one_of_norm_eq_one {χ : Hecke L} (inv : ∀ y, χ.χ (cjI g.toRingEquiv y) = χ.χ y) {x : IdeleGroup₃ L} (hx : nmI K x = 1) : χ.χ x = 1 := by
-  obtain ⟨T₁, h₁⟩ := R.exists_finset_ideleComponent_mem_units₂ x
-  let T := T₁ ∪ (Set.Finite.toFinset (unr_ae χ))
-  let S := (T.image fun w : AdelicSymplecticBasics.Pl L => w.under (𝓞 K)).biUnion (placesOver₃ L)
-  have sS : ∀ w, plE g.toRingEquiv w ∈ S ↔ w ∈ S := fun w => by simp only [S, mem_biUnion, plE_mem_plOv_iff]
-  let iI : L →+* ((L →+* ℂ) → ℂ) := RingHom.pi fun φ => φ
-  choose W₁ a₁ b₁ using fun w : S => ne_Y (g := g) (s := afH g.toRingEquiv) (ev w.1) (algebraMap L (FiniteAdeles₄ L))
-    (fun y => (finiteAdeleTransport_algebraMap (σ := g.toRingEquiv) y).symm) x.2.val
-  choose W₂ a₂ b₂ using fun φ : L →+* ℂ => ne_Y (g := g) (s := sI g) (Pi.evalRingHom _ φ) iI (fun _ => rfl) fun φ => embeddingComponent x φ
-  obtain ⟨θ, hθ⟩ := (Set.ne_univ_iff_exists_notMem _).1 (Subspace.biUnion_ne_univ_of_top_notMem
-    (s := univ.image W₁ ∪ univ.image W₂) (by simp [a₁, a₂]))
-  simp only [Set.mem_iUnion, not_exists, mem_union, mem_image, mem_univ, true_and] at hθ
-  have n₁ := fun w => b₁ w θ (hθ _ (.inl ⟨w, rfl⟩))
-  have n₂ := fun φ => b₂ φ θ (hθ _ (.inr ⟨φ, rfl⟩))
-  have gθ : (g : L →+* L)^[orderOf g] θ = θ := by rw [iterate_ringHom_eq_pow_apply, pow_orderOf_eq_one]; rfl
-  have e₁ := h90 (s := afH g.toRingEquiv) (x := x.2.val) (t := algebraMap _ _ θ) (d := orderOf g) (ext_ev fun w => by
-    obtain ⟨f, e⟩ := cc_fin hg x.2.val (w.under (𝓞 K)) w (mem_placesOver_iff₃.2 rfl)
-    rw [e, show finiteAdeleNorm₂ K x.2.val = 1 from congrArg Units.val ((relativeIdeleNorm_finite x).symm.trans (congrArg Prod.snd hx))]; simp)
-    (by rw [← map_iterate_of_semiconj₂ (s := (g : L →+* L)) (algebraMap L (FiniteAdeles₄ L)) fun y => (finiteAdeleTransport_algebraMap (σ := g.toRingEquiv) y).symm, gθ])
-  have e₂ := h90 (s := sI g) (x := fun φ => embeddingComponent x φ) (t := iI θ) (d := orderOf g) (funext fun φ => by
-    rw [cc_inf hg, hx, embeddingComponent_eq_one_of_fst_eq_one rfl]; rfl) (by rw [← map_iterate_of_semiconj₂ (s := (g : L →+* L)) iI fun _ => rfl, gθ])
-  set Y₁ := HilbertNinetyResolvent (afH g.toRingEquiv) x.2.val (algebraMap _ _ θ) (orderOf g)
-  let κ : ((L →+* ℂ) → ℂ) →+* ((L →+* ℂ) → ℂ) := RingHom.pi fun φ => (starRingEnd ℂ).comp (Pi.evalRingHom _ (conjugation₂ φ))
-  have e₃ := map_YY_eq (s := sI g) (s' := sI g) (x := fun φ => embeddingComponent x φ) (t := iI θ) (d := orderOf g) κ fun _ => rfl
-  rw [show κ (fun φ => embeddingComponent x φ) = fun φ => (embeddingComponent x φ : ℂ) from funext fun φ => by simp [κ, embeddingComponent_conj, unitsConj_val],
-    show κ (iI θ) = iI θ from funext fun φ => Complex.conj_conj _] at e₃
-  set Y₂ := HilbertNinetyResolvent (sI g) (fun φ => (embeddingComponent x φ : ℂ)) (iI θ) (orderOf g)
-  obtain ⟨y₁, hy⟩ := exists_unit (E := L) (fun w => if w ∈ S then ev w Y₁ else 1)
-    (fun w => by split_ifs with h; exacts [n₁ ⟨w, h⟩, one_ne_zero])
-    (S.eventually_cofinite_notMem.mono fun w h => by simp [h])
-  replace hy : ∀ w, ev w y₁.val = if w ∈ S then ev w Y₁ else 1 := hy
-  obtain ⟨y, y2, rfl⟩ := exists_idele_embeddingComponent_eq (fun φ => Units.mk0 _ (n₂ φ)) (fun φ => Units.ext (by
-    have := congrFun e₃ (conjugation₂ φ)
-    simp only [κ, RingHom.pi_apply, RingHom.comp_apply, embeddingConj_embeddingConj] at this
-    exact this.symm)) y₁
-  let r := x * cjI g.toRingEquiv y * y⁻¹
-  have r1 : r.1 = 1 := congrArg Prod.fst (idele_ext_embeddingComponent (x := r) (y := (1, r.2)) (fun φ => by
-    have := embeddingComponent_mul r y φ
-    rw [inv_mul_cancel_right, embeddingComponent_mul, ecp_cjI_eq_ecp_comp, y2, y2] at this
-    rw [embeddingComponent_eq_one_of_fst_eq_one (x := (1, r.2)) rfl]
-    exact mul_right_cancel (this.symm.trans ((Units.ext (congrFun e₂ φ)).trans (one_mul _).symm))) rfl)
-  have r2 : ∀ w, (evI w r : Fv L w) * ev w y.2.val = ev w x.2.val * completionTransportEquiv g.toRingEquiv w (ev _ y.2.val) := fun w =>
-    (map_mul (ev w) _ _).symm.trans ((congrArg (fun z : IdeleGroup₃ L => ev w z.2.val) (inv_mul_cancel_right _ y)).trans
-      (map_mul (ev w) _ _))
-  have := fin_prod χ ∅ r fun w _ => by
-    have q := r2 w
-    rw [hy, hy] at q
-    by_cases h : w ∈ S
-    · rw [if_pos h, if_pos ((sS w).2 h), ← ev_finiteAdeleTransport, ← map_mul, e₁, mul_left_eq_self₀] at q
-      rw [show evI w r = 1 from Units.ext (q.resolve_right (n₁ ⟨w, h⟩)), map_one]
-    · rw [if_neg h, if_neg (mt (sS w).1 h), map_one, mul_one, mul_one] at q
-      have : w ∉ T := fun m => h (mem_biUnion.2 ⟨_, mem_image_of_mem _ m, mem_placesOver_iff₃.2 rfl⟩)
-      simp only [T, mem_union, not_or, Set.Finite.mem_toFinset, Set.mem_compl_iff, not_not] at this
-      refine this.2 _ (q ▸ ?_)
-      exact (SymplecticTransfer.norm_of_val w (k := 0) ((mem_completionUnits_iff_valued.1 (h₁ w this.1)).trans (by simp))).trans (by simp)
-  rw [← r1, prod_empty] at this
-  simpa [r, inv] using (show χ.χ r = 1 from this)
 end LocalCoefficients.Lift
 end
 end

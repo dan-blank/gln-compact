@@ -53,10 +53,6 @@ theorem Good.depth (h : Good p x) : x.depthAt p = .ofReal (Real.exp (lev p x)) :
 theorem depth_iff : x.depthAt p = .ofReal (Real.exp τ) ↔ Good p x ∧ lev p x = τ :=
   ⟨fun e => ⟨⟨by simp [e, Real.exp_pos], by simp [e]⟩, by simp [lev, e, Real.exp_nonneg]⟩, fun h => h.2 ▸ h.1.depth⟩
 
-theorem isOpen_good (x : Point d) : IsOpen {p | Good p x} := by
-  convert ((isOpen_ne (x := 0)).inter (isOpen_ne (x := ⊤))).preimage x.continuous_depthAt
-  exact Set.ext fun _ => ⟨fun h => ⟨h.1, h.2⟩, fun h => ⟨h.1, h.2⟩⟩
-
 theorem isClosed_lev (x : Point d) {K : Set ℝ} (k : IsCompact K) : IsClosed {p | Good p x ∧ lev p x ∈ K} := by
   convert (k.image (ENNReal.continuous_ofReal.comp Real.continuous_exp)).isClosed.preimage x.continuous_depthAt
   exact Set.ext fun p => ⟨fun h => ⟨_, h.2, h.1.depth.symm⟩, fun ⟨τ, m, e⟩ => (depth_iff.1 e.symm).imp_right fun e : lev p x = τ => e ▸ m⟩

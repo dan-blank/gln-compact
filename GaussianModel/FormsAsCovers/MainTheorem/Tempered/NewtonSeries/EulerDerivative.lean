@@ -23,12 +23,6 @@ theorem add (k : IsEuler U U') : IsEuler (T + U) (T' + U') := fun W x R p => ((h
 
 theorem right (B : FormOperator n) : IsEuler (T · * B) (T' · * B) := fun W => h (B W)
 
-theorem pow (j : ℕ) : IsEuler (fun R => (R : ℂ) ^ j • T R) fun R => (R : ℂ) ^ j • ((j : ℂ) • T R + T' R) := fun W x R p => by
-  refine ((hasDerivAt_pow j (R : ℂ)).comp_ofReal.fun_smul (h W x R p)).congr_deriv ?_
-  have := Complex.ofReal_ne_zero.2 p.ne'
-  simp only [LinearMap.smul_apply, LinearMap.add_apply, Forms.smul_apply, Forms.add_apply, ← Complex.coe_smul]
-  cases j <;> push_cast <;> match_scalars <;> field_simp <;> ring
-
 end IsEuler
 
 def _root_.FormsAsCovers.Infinity.Newton.Bump.euler (φ : Bump n) : Bump n :=

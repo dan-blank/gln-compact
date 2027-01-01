@@ -31,9 +31,6 @@ theorem idelic_act (h : idelic A X) (a : (z, u) ∈ A.rel) : idelic A (N.act z X
 def act (a : (z, u) ∈ A.rel) : SitedFieldEmbedding (idelic A).lin (idelic A).lin :=
   ((idelic A).toLin.comp ((N.act z).restrict (show idelic A ≤ _ from fun _ _ _ h => (mem_idelic.1 h).1)) fun _ _ _ h => idelic_act h a).toSitedFieldEmbedding
 
-theorem incl_act (a : (z, u) ∈ A.rel) (X : (idelic A).lin.Sub ι) : (idelic A).incl (act a X) = N.act z ((idelic A).incl X) :=
-  (idelic A).incl_retract (idelic_act ((idelic A).incl_mem X) a)
-
 variable [ExactLines] [Boxes] [TwoLines] [Reciprocity] [Integers.Large L]
 
 end Theta

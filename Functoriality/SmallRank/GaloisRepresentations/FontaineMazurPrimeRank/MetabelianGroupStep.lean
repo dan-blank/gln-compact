@@ -1,7 +1,7 @@
 import Mathlib
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.CyclicMatrices
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.CurveStepStatement
-import Functoriality.SmallRank.GaloisRepresentations.DworkResidualMatching.InverseTranspose
+import Functoriality.SmallRank.GaloisRepresentations.DworkMonodromy.DecompositionAndGeometricGroups
 import Functoriality.SmallRank.GaloisRepresentations.DworkResidualMatching.Defs
 import Functoriality.SmallRank.GaloisRepresentations.DworkResidualMatching.AdjointRationalConjugacy
 import Functoriality.SmallRank.GaloisRepresentations.DworkResidualMatching.RationalTransvections
@@ -107,45 +107,4 @@ theorem gs {Γ Q R E : Type} [Group Γ] [Group Q] [Group R] [Group E] (α : Γ �
     exact H.mul_mem (out _ h3) (H.inv_mem (out _ hg₀))
   · exact out g hg
 end DworkFamily.F.Fr
-end
-section
-
-open scoped Matrix Classical commutatorElement
-open CharactersWithLocalConditions AutomorphyLiftingStatement
-
-noncomputable section
-namespace DworkFamily.F.Fr
-open DworkFamily.R
-
-section ad
-variable {n : ℕ} {K : Type} [Field K]
-
-lemma inner_one_apply (M : Mat n K) : C.inn (1 : Mat n K) M = M := by simp [C.inn]
-
-def adg : GL (Fin n) K →* Equiv.Perm (Mat n K) where
-  toFun X := ⟨C.inn X.val, C.inn X⁻¹.val, fun M => by
-      show (C.inn X⁻¹.val ∘ C.inn X.val) M = M
-      rw [H.inn_comp_inn, inv_mul_cancel, Units.val_one]; exact inner_one_apply M, fun M => by
-      show (C.inn X.val ∘ C.inn X⁻¹.val) M = M
-      rw [H.inn_comp_inn, mul_inv_cancel, Units.val_one]; exact inner_one_apply M⟩
-  map_one' := by
-    apply Equiv.ext; intro M
-    show C.inn (1 : GL (Fin n) K).val M = M
-    rw [Units.val_one]; exact inner_one_apply M
-  map_mul' A B := by
-    apply Equiv.ext; intro M
-    show C.inn (A * B).val M = (C.inn A.val ∘ C.inn B.val) M
-    rw [H.inn_comp_inn]
-
-end ad
-
-section main
-variable {n p f : ℕ} {K : Type} [Field K] [IsAlgClosed K] [Fact p.Prime] [CharP K p]
-
-def S0 {G' : Type} (q : ℕ) (Γ : Set G') (ρ τ : G' → GL (Fin n) K) : Set G' :=
-  {g | g ∈ Γ ∧ ∃ Z : GL (Fin n) K, C.Fix q Z.val ∧ adg (τ g) * adg Z = adg Z * adg (ρ g)}
-
-end main
-end DworkFamily.F.Fr
-end
 end

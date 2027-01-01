@@ -9,38 +9,6 @@ noncomputable section
 namespace GeneralLinearForms.Proofs₂.CuspidalSubspacesThirdPart
 open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.GodementJacquet GeneralLinearForms.WhittakerRays GeneralLinearForms.EigenvectorFromZeros GeneralLinearForms.ArchimedeanWhittaker GeneralLinearForms.ArchimedeanParameters GeneralLinearForms.ArchimedeanConverse
 
-section gen
-variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [SecondCountableTopology X]
-
-theorem int_mul (μ : Measure X) {w : X → ℂ} (hw : Integrable w μ) (v : X →ᵇ ℂ) : Integrable (fun x => w x * v x) μ :=
-  hw.mul_bdd (c := ‖v‖) v.continuous.aestronglyMeasurable (Eventually.of_forall fun x => v.norm_coe_le_norm x)
-
-def pr (μ : Measure X) (w : X → ℂ) (hw : Integrable w μ) : (X →ᵇ ℂ) →L[ℂ] ℂ :=
-  LinearMap.mkContinuous
-    { toFun := fun v => ∫ x, w x * v x ∂μ
-      map_add' := fun v v' => by
-        simp only [BoundedContinuousFunction.coe_add, Pi.add_apply, mul_add]
-        exact integral_add (int_mul μ hw v) (int_mul μ hw v')
-      map_smul' := fun c v => by
-        simp only [BoundedContinuousFunction.coe_smul, smul_eq_mul, RingHom.id_apply]
-        rw [← integral_const_mul]
-        congr 1; funext x; ring }
-    (∫ x, ‖w x‖ ∂μ) (fun v => by
-      show ‖∫ x, w x * v x ∂μ‖ ≤ _
-      refine (norm_integral_le_integral_norm _).trans ?_
-      rw [← integral_mul_const]
-      refine integral_mono (int_mul μ hw v).norm (hw.norm.mul_const _) fun x => ?_
-      show ‖w x * v x‖ ≤ ‖w x‖ * ‖v‖
-      rw [norm_mul]
-      exact mul_le_mul_of_nonneg_left (v.norm_coe_le_norm x) (norm_nonneg _))
-
-theorem pr_apply_eq_integral (μ : Measure X) (w : X → ℂ) (hw : Integrable w μ) (v : X →ᵇ ℂ) : pr μ w hw v = ∫ x, w x * v x ∂μ := rfl
-
-theorem integrable_conj_boundedContinuous (μ : Measure X) [IsFiniteMeasure μ] (u : X →ᵇ ℂ) : Integrable (fun x => conj (u x)) μ := by
-  refine Integrable.of_bound (C := ‖u‖) (Complex.continuous_conj.comp u.continuous).aestronglyMeasurable (Eventually.of_forall fun x => ?_)
-  rw [RCLike.norm_conj]; exact u.norm_coe_le_norm x
-end gen
-
 variable {k : Type} [Field k] [NumberField k] {n : ℕ}
 
 theorem fourierCoeff_rightTranslate [AdeleTopologyProperties k] (c : k) (φ : G k n → ℂ) (y : G k n) (j : ℕ) : coF c (fun g => φ (g * y)) j = fun g => coF c φ j (g * y) := by
@@ -59,16 +27,6 @@ theorem fourierCoeff_zero [AdeleTopologyProperties k] (c : k) (j : ℕ) : coF c 
   | succ j ih =>
     funext g
     simp [coF, ih, step, avg]
-
-theorem rightTranslate_rightTranslate₁₃ (y y' : G k n) (v : AdelicBoundedContinuous k n) : RightTranslationOperator₂ y (RightTranslationOperator₂ y' v) = RightTranslationOperator₂ (y * y') v := by
-  ext g
-  show v (g * y * y') = v (g * (y * y'))
-  rw [mul_assoc]
-
-theorem rightTranslate_one₁₇ (v : AdelicBoundedContinuous k n) : RightTranslationOperator₂ 1 v = v := by
-  ext g
-  show v (g * 1) = v g
-  rw [mul_one]
 
 theorem sd_vol : IsSelfDualMeasure (volume : Measure ℝ) := by
   refine ⟨inferInstance, ?_⟩

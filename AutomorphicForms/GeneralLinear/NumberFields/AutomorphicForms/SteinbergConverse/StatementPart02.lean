@@ -128,11 +128,7 @@ variable (k)
 def St_supA : Prop := ∀ n ≥ 1, ∀ m (h : n + 1 < m) (D : Data k n) ε κ (η : ℝ → ℂ), D.Kern h ε κ → ContDiff ℝ ∞ η → HasCompactSupport η →
   ∃ C > (0 : ℝ), ∀ x ≥ (0 : ℝ), ∀ α φ, Arcs.InClass α φ → D.Unr φ → Arcs.IsUniformlyBoundedBy φ 1 →
     Arcs.IsUniformlyBoundedBy (opD D.S (fun y => conj (near η x κ y)) φ) (C * Real.exp ((1 - m) / 2 * x)) ∧ Arcs.IsUniformlyBoundedBy (opS D.S (near η x κ) φ) (C * Real.exp ((1 - m) / 2 * x))
-def St_norm : Prop := ∀ m ≥ 1, ∀ (S : Finset (Pl k)) (κ : G k m → ℂ), Continuous κ → HasCompactSupport κ → IsBiInvariantIntegralFinite κ → (∀ y, κ y ≠ 0 → ∀ v ∈ S, gv v y ∈ KO v m) →
-  ∃ T : Spectral.Op m k, (∀ w f, Arcs.Bc f → Spectral.Rep w f → Spectral.Rep (T w) (opS S κ f)) ∧ ∀ M R (A B : ℝ), IsModulus₂ S M → Rels S R → 0 < A → 0 < B →
-    (∀ α φ, InF M R α φ → Arcs.IsUniformlyBoundedBy φ 1 → Arcs.IsUniformlyBoundedBy (opD S (fun y => conj (κ y)) φ) A ∧ Arcs.IsUniformlyBoundedBy (opS S κ φ) B) → ∀ w, IsCuspidalLevelRelationVector M R w → ‖T w‖ ≤ √(A * B) * ‖w‖
 def St_kern : Prop := ∀ n ≥ 1, ∀ m (h : n + 1 < m) (D : Data k n), ∀ ε > 0, ∃ κ, D.Kern h ε κ
-def St_loc : Prop := ∀ n m (D : Data k n), Even m → 4 ≤ m → ∃ (F : _ → G k m → ℂ) (μ : _) (Λ : _) (M : _), D.Loc F μ Λ M
 def St_seed : Prop := ∀ m, ∀ᶠ ε in 𝓝[>] (0 : ℝ), (∃ β : G k m → ℂ, Beta ε β) ∧ ∃ f : G k m → ℂ, Seed ε f
 def St_zeta : Prop := ∀ ε > 0, ∃ ζ : (Ad k)ˣ → ℂ, Zeta ε ζ
 def St_bump : Prop := ∀ n m (D : Data k n) M ε (β : G k m → ℂ) (Ω : Set (G k m)), IsModulus₂ D.S M → Beta ε β → IsCompact Ω → ∃ C : ℝ, ∀ τ ≠ 0, ‖τ‖ ≤ 1 → ∃ (b : G k m → ℂ) (B : ℝ),

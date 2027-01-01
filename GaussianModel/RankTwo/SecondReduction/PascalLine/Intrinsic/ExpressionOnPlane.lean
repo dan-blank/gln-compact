@@ -107,46 +107,4 @@ theorem step_anti (b) (l : s ≤ t) : step F (some b) t ≤ step F (some b) s :=
   rw [Lin.Map.mem_preimage, Lin.Sub.mem_bot] at m ⊢
   rw [← F.cut_jet (.adm _) l, m, map_zero]
 
-theorem expr_step (dis : Disjoint F.sites G.sites) {n c : ℕ} (l : c + 12 ≤ n) (a b p : Fld) {q} (z : q ≠ 0) :
-    let X (F : Frame W M) o (k : ℕ) := step F o (k / n)
-    expr (X F) (X G) n a b p q c ∈ Set.Icc (X F (some (a - p / q * b)) (c + 12) ⊓ X F none (n - 4)) (X F (some (a - p / q * b)) c ⊔ X G (some 0) 1) := by
-  intro X
-  obtain ⟨H, prod⟩ := exists_product F G dis
-  have n0 : (0 : ℝ) < n := by norm_cast; omega
-  obtain ⟨d, r, fit⟩ : ∃ d, M.Ratio d (n : ℝ)⁻¹ ∧ ∀ i, n * d i ≤ M i :=
-    ⟨_, M.ratio_len (by positivity), fun i => mod_cast (le_inv_mul_iff₀ n0).1 (Nat.floor_le (a := (n : ℝ)⁻¹ * M i) (by positivity))⟩
-  have pos : ∀ᶠ i in τ.𝒰, 0 < d i := (r.eventually_const_lt (inv_pos.2 n0)).mono fun i h => Nat.pos_of_ne_zero fun e => by simp [e] at h
-  let B i := LinearMap.range (poly (K := Qbar) (M i))
-  let P (Y : τ → Submodule Qbar Qbar[X][X]) Z := (∀ i, Y i ≤ B i) ∧ H.Rep (plane M) (fun i => (Y i).comap (poly (M i))) Z
-  have inf {x y x' y'} (h : P x x') (k : P y y') : P (fun i => x i ⊓ y i) (x' ⊓ y') := ⟨fun i => inf_le_left.trans (h.1 i), h.2.inf k.2⟩
-  have sup {x y x' y'} (h : P x x') (k : P y y') : P (fun i => x i ⊔ y i) (x' ⊔ y') := ⟨fun i => sup_le (h.1 i) (k.1 i), (h.2.sup k.2).congr (.of_forall fun i => by
-    refine (Submodule.comap_map_eq_self (f := poly (M i)) (le_sup_of_le_left (LinearMap.ker_le_comap _))).symm.trans ?_
-    rw [Submodule.map_sup, Submodule.map_comap_eq_self (h.1 i), Submodule.map_comap_eq_self (k.1 i)])⟩
-  have le {x y x' y'} (h : P x x') (k : P y y') (l : ∀ i, blocks (d i) 0 0 0 (· < n ∧ · < n) ≤ B i → x i ≤ y i) : x' ≤ y' :=
-    h.2.le k.2 (pos.mono fun i p => Submodule.comap_mono (l i (blocks_le_range _ p (fit i))))
-  have base o k : P (fun i => fst datum.emb (B i) (d i) o k) (X F o k) ∧ P (fun i => snd datum.emb (B i) (d i) o k) (X G o k) := by
-    have s (F : Frame W M) := step_eq_ker F o (n := (k * d ·)) (t := k / n) (by simpa [Width.Ratio, div_eq_mul_inv, mul_assoc] using r.const_mul (k : ℝ)) (by positivity)
-    have top : H.sub (plane M) = ⊤ := top_unique fun x _ => by
-      have := (prod _ .one).1
-      simp only [one_kronecker_one, F.act_one] at this
-      simp [Acts.mem_sub, this]
-    have ker {a b} (h : Entries Adm a) (h' : Entries Adm b) := Acts.Rep.ker H.toActs (plane M) (plane M) (h.kronecker h' fun _ _ => RingClosed.mul)
-    have has {i} (p : 0 < d i) u : Has o (k * d i) u ↔ Has o k (u / d i) := by cases o <;> simp [Nat.div_lt_iff_lt_mul p, Nat.le_div_iff_mul_le p]
-    have u := ker (s F).1 .one
-    have v := ker .one (s F).1
-    rw [(prod _ (s F).1).1, top, top_inf_eq, ← (s F).2] at u
-    rw [(prod _ (s F).1).2, top, top_inf_eq, ← (s G).2] at v
-    refine ⟨⟨fun _ => inf_le_left, u.congr (pos.mono fun i p => ?_)⟩, fun _ => inf_le_left, v.congr (pos.mono fun i p => ?_)⟩ <;>
-      rw [← outside_zero, ker_outside] <;> simp only [fst, snd, blocks, has p, or_false, false_or, Submodule.comap_inf, B, ← Submodule.map_top,
-        Submodule.comap_map_eq, top_sup_eq, top_inf_eq]
-  have bot : P (fun _ => ⊥) ⊥ := by
-    convert (base none 0).1
-    · exact .symm (bot_unique (inf_le_right.trans (terms_le (by simp))))
-    · simp [X, step]
-  have e := expr_rel P (a := a) (s := b) (p := p) (q := q) l bot sup inf (fun o _ k _ => (base o k).1) fun o _ k _ => (base o k).2
-  have slope : datum.emb (p / q) * datum.emb q = datum.emb p := by simp [z]
-  have top : X G none n = ⊤ := by simp [X, n0.ne', Acts.polys_eq_top]
-  refine ⟨?_, le e (sup (base ..).1 (base ..).2) fun i b => expr_le b slope (by simp) (by simpa) c⟩
-  simpa [top] using le (inf (base (some (a - p / q * b)) _).1 (inf (base ..).1 (base ..).2)) e fun i b => le_expr b slope (by simp) c
-
 end RankTwoForms.Integers.Pascal.Intrinsic

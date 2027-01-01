@@ -30,7 +30,6 @@ theorem eq_zero_of_inf (d : D ⊓ V = 0) {z} (m : V.1 z ≠ 0) : D.1 z = 0 := by
 
 namespace SizeOn
 theorem congr (h : W.SizeOn Z D x) (e : ∀ᶠ i in τ.𝒰, x i = y i) : W.SizeOn Z D y := SumClosed.congr h e
-theorem neg (h : W.SizeOn Z D x) : W.SizeOn Z D fun i => -x i := SumClosed.neg h
 theorem add (h : W.SizeOn Z D x) (h' : W.SizeOn Z D y) : W.SizeOn Z D fun i => x i + y i := SumClosed.add h h'
 theorem sub (h : W.SizeOn Z D x) (h' : W.SizeOn Z D y) : W.SizeOn Z D fun i => x i - y i := SumClosed.sub h h'
 
@@ -46,9 +45,6 @@ theorem glue {Z'' D'} (h : W.SizeOn Z D x) (h' : W.SizeOn Z' D' x) (l : ∀ z �
   obtain ⟨⟨A, a⟩, B, b⟩ := And.intro (h.finite n) (h'.finite n)
   exact ⟨A ⊓ B, fun z m => (l z m).elim (fun l => (W.rat.divisor_mono inf_le_left z).trans ((a z l.1).trans l.2))
     fun l => (W.rat.divisor_mono inf_le_right z).trans ((b z l.1).trans l.2)⟩
-
-theorem inf (h : W.SizeOn Z D x) (h' : W.SizeOn Z E x) : W.SizeOn Z (D ⊓ E) x :=
-  h.glue h' fun z m => (le_total (D.1 z) (E.1 z)).imp (⟨m, le_min le_rfl ·⟩) (⟨m, le_min · le_rfl⟩)
 
 theorem union (h : W.SizeOn Z D x) (h' : W.SizeOn Z' D x) : W.SizeOn (Z ∪ Z') D x := h.glue h' (by simp)
 

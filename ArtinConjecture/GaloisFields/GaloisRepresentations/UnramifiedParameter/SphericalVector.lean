@@ -66,41 +66,4 @@ theorem component_iso_local_of_linked (hn : 0 < n) {v : RamanujanSelberg.Pl F} {
       ((RamanujanSelberg.linkedFormLocalComparison_holds RamanujanSelberg.hkL RamanujanSelberg.satakeLocalComponentProperties_holds F n φ π u hL).1 a ha).2]
   exact RegularReciprocity.WeilDeligneComparison₂.repIso_trans ⟨e, he⟩ (RamanujanSelberg.strongMultiplicityOneSatake_holds F n π' π hn hsat v).1
 
-theorem sph_of_unr (hn : 0 < n) {w : RamanujanSelberg.Pl F} {φ : RamanujanSelberg.G F n → ℂ} (hc : RamanujanSelberg.IsCuspForm φ) (hu : ArtinGalois.Aut.Unr w φ)
-    {σ : LocalCorrespondence.Irr (LocalCorrespondence.lf w) n} (hσ : ArtinGalois.Aut.Loc w φ σ) : (rp0 σ).Sph := by
-  obtain ⟨hs, ψ, hψ, hψ0, a, ha⟩ := hu
-  have hcψ : RamanujanSelberg.IsCuspForm ψ := (ArtinGaloisProofs.F8B_cen.cen_main hc hs hψ hψ0).1.1
-  obtain ⟨π, -, hL⟩ : ∃ π : AutomorphicRepresentationsGL.Cusp F (Fin n), π.Unitary ∧ RamanujanSelberg.Link φ π := RamanujanSelberg.down F ⟨n, hn, φ, hc⟩
-  obtain ⟨π', -, hL'⟩ : ∃ π' : AutomorphicRepresentationsGL.Cusp F (Fin n), π'.Unitary ∧ RamanujanSelberg.Link ψ π' := RamanujanSelberg.down F ⟨n, hn, ψ, hcψ⟩
-  have d' := (RamanujanSelberg.linkedFormLocalComparison_holds RamanujanSelberg.hkL RamanujanSelberg.satakeLocalComponentProperties_holds F n ψ π' w hL').1 a ha
-  have hsat : ∀ᶠ u in cofinite, RamanujanSelberg.satR π u = RamanujanSelberg.satR π' u := by
-    filter_upwards [hs, ArtinGaloisProofs.StrongMultiplicityOneSatake₂.sat_span hψ] with u hb h2
-    obtain ⟨b, hb⟩ := hb
-    exact ((RamanujanSelberg.linkedFormLocalComparison_holds RamanujanSelberg.hkL RamanujanSelberg.satakeLocalComponentProperties_holds F n φ π u hL).1 b hb).2.trans
-      ((RamanujanSelberg.linkedFormLocalComparison_holds RamanujanSelberg.hkL RamanujanSelberg.satakeLocalComponentProperties_holds F n ψ π' u hL').1 b (h2 b hb)).2.symm
-  obtain ⟨y, hy0, hy⟩ : (π.loc w).Sph := (RamanujanSelberg.strongMultiplicityOneSatake_holds F n π π' hn hsat w).2.1.2 d'.1
-  obtain ⟨e, he⟩ := component_iso_local_of_linked hn hσ π hL
-  refine ⟨e.symm y, by simpa using hy0, fun k hk => e.injective ?_⟩
-  rw [he, e.apply_symm_apply, hy k hk]
-
-theorem unr_of_sph {a : LocalCorrespondence.ArtinMapFamily} {ε : LocalCorrespondence.EpsilonFactorFunction} {r : LocalCorrespondence.Rec} (hL : LocalCorrespondence.IsLocalLanglandsData a ε r) {v : RamanujanSelberg.Pl F}
-    (σ : LocalCorrespondence.Irr (LocalCorrespondence.lf v) n) (hs : (rp0 σ).Sph) : (r _ n σ).Unr := by
-  obtain ⟨M⟩ := LocalCorrespondence.Fin0.modelNonempty_holds (LocalCorrespondence.lf v)
-  have h1 := (LocalCorrespondence.MOD_of_supercuspidalCorrespondenceExists LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal a ε r hL _ M).2.2 n σ
-  have pU := WeilDeligneDictionary.Fin1.pUnr (LocalCorrespondence.lf v) M n (r _ n σ)
-  have good : (AutomorphicRepresentationsGL.Ld.pull M.c (rp0 σ)).Good := by
-    refine ⟨fun y => ?_, ?_⟩
-    · exact (σ.smooth y).preimage M.tp.gcont
-    · obtain ⟨hne, hW⟩ := RegularReciprocity.WeilDeligneComparison₂.irred_of σ
-      refine ⟨hne, fun W hW' => hW W fun g u hu => ?_⟩
-      obtain ⟨g', rfl⟩ := AutomorphicRepresentationsGL.Ld.gm_surj (c := M.c) g
-      exact hW' g' u hu
-  have sph : (AutomorphicRepresentationsGL.Ld.pull M.c (rp0 σ)).Sph := by
-    obtain ⟨y, hy0, hy⟩ := hs
-    exact ⟨y, hy0, fun k hk => hy _ (M.tp.map_mem_integralGL_iff₃.2 hk)⟩
-  have cas := AutomorphicRepresentationsGL.LocalGLRepresentationTheorems.cas (LocalCoefficients.Det.locP LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal) M.pt (Fin n) (AutomorphicRepresentationsGL.Ld.pull M.c (rp0 σ)) good
-  refine pU.1.2 ?_
-  rw [h1]
-  exact cas.1 sph
-
 end ArtinGaloisProofs.UnramifiedWeilDeligneSum

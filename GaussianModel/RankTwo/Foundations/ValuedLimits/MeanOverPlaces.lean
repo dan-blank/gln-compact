@@ -36,8 +36,6 @@ theorem ae_iff {P : L.Place → Prop} : (∀ᵐ v ∂m, P v) ↔ ∀ᵐ v, 0 < o
   rw [h.eq, placesOf, ae_withDensity_iff ((measurable_order V).div_const _).ennreal_ofReal]
   exact eventually_congr ((ae_ord_eq_order V).mono fun v e => by simp [e, h.pos])
 
-theorem ae_of {P : L.Place → Prop} (k : ∀ᵐ v, P v) : ∀ᵐ v ∂m, P v := h.ae_iff.2 (k.mono fun _ k _ => k)
-
 theorem ae_ord_pos : ∀ᵐ v ∂m, 0 < ord V v := h.ae_iff.2 (.of_forall fun _ => id)
 
 theorem integral_eq (g : L.Place → ℝ) : ∫ v, g v ∂m = (∫ v, order V v * g v) / ddeg V := by
@@ -63,24 +61,6 @@ theorem integral_testAt : ∫ v, testAt V v θ f X ∂m = lenAt (θ • V) f X /
     refine integral_congr_ae ?_
     filter_upwards [ae_ord_eq_order V, order_smul h.nonneg p.le] with v e k
     rw [k, ← e, mul_comm θ, ← mul_sheafTest (mul_nonneg (by simp) p.le), testAt_eq_sheafTest _ _ _ _ x]; field_simp
-
-theorem integral_exc_testAt : ∫ v, (testAt V v).exc θ X Y ∂m = (distAt (θ • V) X Y + rk X - rk Y) / 2 := by
-  have := h.isProbability
-  simp [Tests.exc, integral_sub, h.integral_testAt p, distAt]; ring
-
-theorem integral_dist : ∫ v, (testAt V v).dist θ X Y ∂m = distAt (θ • V) X Y := by
-  have := h.isProbability
-  simp only [testAt_dist_eq, add_sub_assoc]
-  rw [integral_add ((integrable_testAt_excess ..).const_mul _) (integrable_const _), integral_const_mul, h.integral_exc_testAt p]; simp; ring
-
-theorem measure_le_dist_le (e : 0 < ε) : m.real {v | ε ≤ (testAt V v).dist θ X Y} ≤ distAt (θ • V) X Y / ε := by
-  have := h.isProbability
-  rw [le_div_iff₀' e, ← h.integral_dist p]
-  exact mul_meas_ge_le_integral_of_nonneg (.of_forall fun _ => testAt_dist_nonneg ..) (integrable_testAt_dist ..) ε
-
-theorem integral_dist_le {θ'} (l : θ' ≤ θ) : ∫ v, (testAt V v).dist θ' X Y ∂m ≤ distAt (θ • V) X Y :=
-  have := h.isProbability
-  (integral_mono (integrable_testAt_dist ..) (integrable_testAt_dist ..) fun _ => testAt_dist_mono _ _ _ _ l).trans_eq (h.integral_dist p X Y)
 
 end PlaceLaw
 end RankTwoForms

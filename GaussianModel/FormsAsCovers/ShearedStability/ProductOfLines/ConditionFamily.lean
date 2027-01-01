@@ -23,16 +23,6 @@ structure IsFamily (I : Finset (Fin r)) (ι : D → (lines r).Large R) (σ : (Fi
 namespace IsFamily
 variable {ι : D → (lines r).Large R} {κ : T → (lines r).Large R} {σ σ' : (Fin r → ℍ) → Stability D} {τ : (Fin r → ℍ) → Stability T}
 
-theorem unique (h : IsFamily S univ ι σ) (k : IsFamily S univ ι σ') : σ = σ' := by
-  have eq (z) (t : (σ z).Turns (σ' z) id π) : σ z = σ' z := Stability.eq_of_turns t (funext fun E => (h.Z z E).trans (k.Z z E).symm)
-  have loc : IsLocallyConstant fun z => σ z = σ' z := (IsLocallyConstant.iff_eventually_eq _).2 fun z => by
-    filter_upwards [h.cont z _ pi_div_two_pos, k.cont z _ pi_div_two_pos] with z' a b
-    exact propext ⟨fun e => eq _ (a.symm.comp (e ▸ b)).mono, fun e => eq _ (a.comp (e ▸ b.symm)).mono⟩ |>.symm
-  obtain ⟨w, l⟩ := exists_short r
-  have l θ : θ - ∑ _ : Fin r, low w ≤ θ + π - ∑ _ : Fin r, top w := by simp only [sum_const, card_fin, nsmul_eq_mul]; linarith
-  exact funext fun z => (loc.apply_eq_of_preconnectedSpace (fun _ => w) z).mp <| eq _
-    ⟨fun θ _ b => k.below fun a m => (h.of_below b a m).mono (l θ), raises_id_iff.1 fun θ _ b => h.below fun a m => (k.of_below b a m).mono (l θ)⟩
-
 variable [IsTriangulated D] [IsTriangulated T]
 
 theorem add {U : D ⥤ T} {s : D ⥤ D} (h : IsFamily S (I.erase j) κ τ) (m : j ∈ I) (P : ∀ E, Splits j (ι E) (κ (U.obj (s.obj E))) (κ (U.obj E)))

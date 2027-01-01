@@ -56,13 +56,6 @@ theorem inv_res (hα : IsTwist α) {L : LimitField p} (hL : L.toSubgroup ≤ K.t
   rw [e.inv hα.1 z, ← limitLocalInvariant_res hL hα.1 z]
   exact E2.inv ⟨e.1, fun a b => e.2 (Subgroup.inclusion hL a) (Subgroup.inclusion hL b)⟩ hα.1 (z.mono (inf_le_inf_left _ hL))
 
-theorem mem_B2_of_degree (hα : IsTwist α) (L : LimitField p)
-    (hL : ∀ x : M, L.toSubgroup.relIndex (w.D ⊓ K) • x = 0) (hc : c ∈ Z2 α w.D) : c ∈ B2 α (w.D ⊓ L) := by
-  obtain ⟨C, e, z⟩ := exists_z2 rfl hα.ag hc
-  refine (b2_iff (inf_assoc _ _ _) hα.ag ⟨e.1, fun a b ha hb => e.2 a b ha.1 hb.1⟩).2 (((isInvL (L ⊓ K) w).eq_zero hα.1 (z.mono fun _ h => ⟨h.1, h.2.2⟩)).1 ?_)
-  rw [limitLocalInvariant_res (L := L ⊓ K) (fun _ h => h.2) hα.1 z, ← hL (limitLocalInvariant K w M C)]
-  exact congrArg (fun H : Subgroup ↥(w.D ⊓ K.toSubgroup) => H.index • limitLocalInvariant K w M C) (Subgroup.ext fun x => and_iff_left x.2.2)
-
 theorem inv_deep (hα : IsTwist α) (hq : q.IsDeep K) (hu : q.w.I ≤ K) (hc : c ∈ Z2 α q.w.D)
     {τ φ : K.toSubgroup} (hτ : ↑τ = q.τ) (hφ : ↑φ = q.φ) :
     pmul (q.w.tame q.τ) (inv q.w c) = c τ φ - c φ τ := by
@@ -281,21 +274,6 @@ theorem card_pairs [DecidableEq ι] (hK : TotallyComplex K.toSubgroup) (hS : IsL
   have := hB.equiv g x y
   rw [hu w hw g hg, Place.eps_eq_one_of_mem_I (fun h => hw (hS.pPlaces_subset h)) hg, Units.val_one, pmul_one hB.tors] at this
   rw [map_sub, this, sub_self]
-
-theorem hasse [Finite M] (hK : TotallyComplex K.toSubgroup) (hα : IsTwist α) (hc : c ∈ Z2 α ⊤)
-    (h0 : ∀ w : Place p, c ∈ B2 α w.D) : c ∈ B2 α ⊤ := by
-  obtain ⟨C, e, z⟩ := exists_z2 (top_inf_eq _) hα.ag hc
-  obtain ⟨S, hS, l⟩ := exists_level_rightInvariantTwoCochainOn (K := K) hα.1 z.1
-  obtain ⟨n, hn⟩ := hα.1
-  have : Finite (M →+ ZMod (p ^ n)) := DFunLike.finite _
-  have t : IsTorsionKilledByPow p (M →+ ZMod (p ^ n)) := (IsTorsionKilledByPow.zmod n).imp fun _ h f => AddMonoidHom.ext fun _ => h _
-  obtain ⟨T, hT, le, det⟩ := exists_detect t hS
-  obtain ⟨_, v, hv⟩ := hT.exists_reps
-  obtain ⟨u, s, -, h⟩ := sha_two_vanishes_limitField (B := .eval) hK hT hv ⟨isMod_tw hα.1 _, isMod_triv t _, .zmod n, inferInstance,
-    fun g _ x y => map_pmul hα.1 (.zmod n) y _ x, eq_zero_of_hom hn, fun _ h => AddMonoidHom.ext h⟩ (l le hT.stable hv).2
-    (fun f h => det hv f h.1 h.2.1 fun k _ => h.2.2 k (Finset.mem_univ _)) z (l le hT.stable hv).1
-    fun k => (b2_iff rfl hα.ag e.res).1 (h0 _)
-  exact (b2_iff (top_inf_eq _) hα.ag e).2 ⟨u, s, h⟩
 
 theorem hasse_level (hK : TotallyComplex K.toSubgroup) (hS : IsLevel K S) (hB : IsDual ρ ρ' B)
     (hu : ∀ w ∉ S, TrivialOn ρ w.I) (h1 : ∀ h' ∈ Z1S ρ' S, (∀ w ∈ S, h' ∈ B1 ρ' w.D) → h' ∈ B1 ρ' ⊤)

@@ -11,7 +11,6 @@ variable {L : Lin} [World L] [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Pri
 def Beyond (Ω ξ : ℝ) : Prop := Ω ^ 12 ≤ exp ξ
 
 theorem Beyond.mono (h : Beyond Ω ξ) (l : ξ ≤ ξ') : Beyond Ω ξ' := le_trans h (by gcongr)
-theorem Beyond.of_le (h : Beyond Ω ξ) (p : 0 ≤ M) (l : M ≤ Ω) : Beyond M ξ := le_trans (by gcongr) h
 theorem Beyond.error (h : Beyond Ω ξ) (p : 0 < Ω) : Ω * exp (-ξ / 4) ≤ (Ω ^ 2)⁻¹ := by
   have : Ω ^ 3 ≤ exp (ξ / 4) := le_of_pow_le_pow_left₀ four_ne_zero (exp_pos _).le (by rw [← pow_mul, ← exp_nat_mul]; exact h.trans_eq (by ring_nf))
   grw [neg_div, exp_neg, ← this]; field_simp; rfl
@@ -59,11 +58,6 @@ theorem mono (l : M ≤ N) : A.BoundsData N :=
 theorem le_pow (n : ℕ) (k : n ≠ 0 := by norm_num) : M ≤ M ^ n := le_self_pow₀ h.one_le k
 theorem pow_le (m n : ℕ) (k : m ≤ n := by norm_num) : M ^ m ≤ M ^ n := pow_le_pow_right₀ h.one_le k
 theorem pow (n : ℕ) (k : n ≠ 0 := by norm_num) : A.BoundsData (M ^ n) := h.mono (h.le_pow n k)
-
-theorem gap (m n : ℕ) (k : m < n := by norm_num) : 10000 * M ^ m ≤ M ^ n := by have := h.pos; grw [h.big, ← pow_succ', h.pow_le _ _ k]
-
-theorem inv_gap (m n : ℕ) (k : m < n := by norm_num) : 10000 * (M ^ n)⁻¹ ≤ (M ^ m)⁻¹ := by
-  have := h.pos; field_simp; exact h.gap m n k
 
 theorem weight (f : Beyond M ξ) (n : 0 ≤ ℓ) (l : ξ ≤ P) : ℓ - (M ^ 2)⁻¹ ≤ (weights ℓ P).degree ∧ (weights ℓ P).degree ≤ ℓ + (M ^ 2)⁻¹ := by
   have := abs_le.1 ((h.weighs n l).trans (f.error h.pos)); constructor <;> linarith

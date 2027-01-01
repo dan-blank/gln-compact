@@ -137,11 +137,6 @@ theorem euler_mul (h : IsCoprime 𝔪 𝔫) : euler c (𝔪 * 𝔫) = euler c �
 theorem euler_pow_mul (h : ¬v.asIdeal ∣ 𝔫) (k : ℕ) : euler c (v.asIdeal ^ k * 𝔫) = c v k * euler c 𝔫 := by
   rw [euler_mul one (isCoprime_place.2 h).pow_left, euler_pow one]
 
-theorem euler_prime_mul (h : ¬v.asIdeal ∣ 𝔫) : euler c (v.asIdeal * 𝔫) = c v 1 * euler c 𝔫 := by simpa using euler_pow_mul one h 1
-
-theorem euler_mul_euler (one' : ∀ v, d v 0 = 1) (h : 𝔫 ≠ ⊥) : euler c 𝔫 * euler d 𝔫 = euler (fun v k => c v k * d v k) 𝔫 := by
-  rw [euler_eq one h, euler_eq one' h, euler_eq (by simp [one, one']) h, prod_mul_distrib]
-
 theorem euler_twist {H : Type} [FunLike H (Ideal (𝓞 F)) ℂ] [MonoidHomClass H (Ideal (𝓞 F)) ℂ] (χ : H) (h : 𝔫 ≠ ⊥) :
     euler (fun v k => c v k * χ v.asIdeal ^ k) 𝔫 = euler c 𝔫 * χ 𝔫 := by
   rw [euler_eq one h, euler_eq (by simp [one]) h, prod_mul_distrib]
@@ -179,9 +174,6 @@ omit [NumberField F] in
 omit [NumberField F] in
 @[simp] theorem without_empty : without ∅ c = c := by ext1; simp
 
-omit [NumberField F] in
-theorem without_without [DecidableEq (Place F)] : without S (without T c) = without (S ∪ T) c := by ext1; grind [without]
-
 open Classical in
 theorem euler_without (one : ∀ v, c v 0 = 1) (h : 𝔫 ≠ ⊥) : euler (without S c) 𝔫 = if ∀ v ∈ S, ¬v.asIdeal ∣ 𝔫 then euler c 𝔫 else 0 := by
   split_ifs with k
@@ -191,14 +183,6 @@ theorem euler_without (one : ∀ v, c v 0 = 1) (h : 𝔫 ≠ ⊥) : euler (witho
   obtain ⟨_ | k, 𝔪, n, rfl⟩ := exists_pow_mul v h
   · exact (n (by simpa using d)).elim
   simp [euler_pow_mul (without_zero one) n, s]
-
-theorem norm_euler_without (one : ∀ v, c v 0 = 1) (h : 𝔫 ≠ ⊥) : ‖euler (without S c) 𝔫‖ ≤ ‖euler c 𝔫‖ := by
-  rw [euler_without one h]; split <;> simp
-
-open Classical in
-theorem euler_without_insert [DecidableEq (Place F)] (one : ∀ v, c v 0 = 1) (h : 𝔫 ≠ ⊥) :
-    euler (without (insert v S) c) 𝔫 = if v.asIdeal ∣ 𝔫 then 0 else euler (without S c) 𝔫 := by
-  simp only [euler_without one h, forall_mem_insert]; grind
 
 def dilate (𝔯 : Ideal (𝓞 F)) (a : Ideal (𝓞 F) → ℂ) : Ideal (𝓞 F) → ℂ := Function.extend (𝔯 * ·) a 0
 
@@ -212,27 +196,6 @@ theorem sum_ideals_mul {M : Type} [AddCommMonoid M] (h : 𝔯 ≠ ⊥) {g : Idea
   have e (𝔪) : 𝔯 * 𝔪 ∈ ideals F X ↔ 𝔪 ∈ ideals F (X / 𝔯.absNorm) := by simp [mem_ideals, h, le_div_iff₀' (absNorm_pos h)]
   exact (sum_of_injOn _ (mul_right_injective₀ h).injOn (fun 𝔪 => (e 𝔪).2)
     (fun 𝔫 m n => z 𝔫 fun ⟨𝔪, k⟩ => n ⟨𝔪, (e 𝔪).1 (k ▸ m), k.symm⟩) fun _ _ => rfl).symm
-
-theorem sum_dilate (h : 𝔯 ≠ ⊥) (a g : Ideal (𝓞 F) → ℂ) (X : ℝ) :
-    ∑ 𝔫 ∈ ideals F X, dilate 𝔯 a 𝔫 * g 𝔫 = ∑ 𝔪 ∈ ideals F (X / 𝔯.absNorm), a 𝔪 * g (𝔯 * 𝔪) := by
-  rw [sum_ideals_mul h fun 𝔫 n => by simp [dilate_of_not_dvd n]]; simp only [dilate_mul h]
-
-theorem euler_hecke (one : ∀ v, c v 0 = 1) (e : c v = sym α β) (h : 𝔫 ≠ ⊥) :
-    euler c (v.asIdeal * 𝔫) = (α + β) * euler c 𝔫 - α * β * dilate v.asIdeal (euler c) 𝔫 := by
-  obtain ⟨_ | k, 𝔪, n, rfl⟩ := exists_pow_mul v h
-  · simp [euler_prime_mul one n, e, dilate_of_not_dvd n]
-  rw [← mul_assoc, ← pow_succ', euler_pow_mul one n, euler_pow_mul one n, pow_succ', mul_assoc v.asIdeal, dilate_mul v.ne_bot,
-    euler_pow_mul one n, e, sym_add_two]
-  ring
-
-theorem euler_without_eq [DecidableEq (Place F)] (one : ∀ v, c v 0 = 1) (s : v ∉ S) (e : c v = sym α β) (h : 𝔫 ≠ ⊥) :
-    euler (without (insert v S) c) 𝔫 = euler (without S c) 𝔫 - (α + β) * dilate v.asIdeal (euler (without S c)) 𝔫 +
-      α * β * dilate v.asIdeal (dilate v.asIdeal (euler (without S c))) 𝔫 := by
-  rw [euler_without_insert one h]
-  split_ifs with d
-  · obtain ⟨𝔪, rfl⟩ := d
-    rw [dilate_mul v.ne_bot, dilate_mul v.ne_bot, euler_hecke (without_zero one) ((without_of_notMem s).trans e) (right_ne_zero_of_mul h)]; ring
-  simp [dilate_of_not_dvd d]
 
 variable (f : Eigenform F)
 

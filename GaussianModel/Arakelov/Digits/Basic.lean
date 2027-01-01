@@ -113,9 +113,7 @@ theorem congr (h : Digits₂ u a) (e : ∀ i, a i = b i) : Digits₂ u b := fune
 theorem comp (h : Digits₂ u a) (e : J → I) : Digits₂ (u <| e ·) (a <| e ·) := DigitsOn.comp h e
 theorem unit {u'} (h : Digits₂ u a) (l : Short u' u) : Digits₂ u' a := DigitsOn.unit h l
 theorem zero : Digits₂ u fun i => (0 : Matrix (V i) (W i) R) := of fun _ _ _ => .const 0
-theorem add (h : Digits₂ u a) (k : Digits₂ u b) : Digits₂ u fun i => a i + b i := of fun _ _ _ => (h.seq ..).add (k.seq ..)
 theorem sub (h : Digits₂ u a) (k : Digits₂ u b) : Digits₂ u fun i => a i - b i := of fun _ _ _ => (h.seq ..).sub (k.seq ..)
-theorem neg (h : Digits₂ u a) : Digits₂ u fun i => -a i := of fun _ _ _ => (h.seq ..).neg
 theorem smul (h : Digits₂ u a) (k : Digits u f) : Digits₂ u fun i => f i • a i := of fun e _ _ => (k.comp e).mul (h.seq ..)
 theorem map {F : Type} [FunLike F R R'] [RingHomClass F R R'] (h : Digits₂ u a) (φ : F) : Digits₂ u fun i => (a i).map φ := of fun _ _ _ => (h.seq ..).map φ
 theorem one [∀ i, DecidableEq (V i)] : Digits₂ u fun i => (1 : Matrix (V i) (V i) R) := of fun _ _ _ => .ite (.const 1) (.const 0)
@@ -127,9 +125,6 @@ theorem mul [∀ i, Fintype (W i)] [s : CardHasFewDigits u W] {b : ∀ i, Matrix
 
 theorem sum {s : Finset α} {a : α → ∀ i, Matrix (V i) (W i) R} (h : ∀ p, Digits₂ u (a p)) : Digits₂ u fun i => ∑ p ∈ s, a p i :=
   of fun _ _ _ => (Digits.finset_sum fun p _ => (h p).seq ..).congr fun _ => (Matrix.sum_apply ..).symm
-
-theorem fromCols {b : ∀ i, Matrix (V i) (W' i) R} (h : Digits₂ u a) (k : Digits₂ u b) : Digits₂ u fun i => (a i).fromCols (b i) :=
-  (h.union k).mono fun _ _ ⟨v, w, e⟩ => by cases w; exacts [.inl ⟨v, _, e⟩, .inr ⟨v, _, e⟩]
 
 theorem blocks [Finite α] {a : α → ∀ i, Matrix (V i) (W i) R} (h : ∀ p, Digits₂ u (a p)) {b : ∀ i, Matrix (V' i) (W' i) R}
     (e : ∀ i v' w', ∃ p v w, a p i v w = b i v' w') : Digits₂ u b := (DigitsOn.iUnion h).mono fun i _ ⟨v, w, k⟩ => Set.mem_iUnion.2 (k ▸ e i v w)
@@ -145,7 +140,6 @@ theorem const (g : G) : ShortDeg u fun _ => g := fun _ => .const _
 theorem smul {n : I → ℕ} (s : Short u n) (g : G) : ShortDeg u fun i => n i • g := fun φ => (s.mul (φ g).natAbs).mono fun _ => by simp [Int.natAbs_mul, mul_comm]
 theorem map (a : ShortDeg u g) (f : G →+ H) : ShortDeg u fun i => f (g i) := fun φ => a (φ.comp f)
 theorem comp {J : Type} (a : ShortDeg u g) (e : J → I) : ShortDeg (u <| e ·) (g <| e ·) := fun φ => (a φ).comp e
-theorem unit {u'} (a : ShortDeg u g) (l : Short u' u) : ShortDeg u' g := fun φ => l.trans (a φ)
 theorem prod {h : I → H} (a : ShortDeg u g) (b : ShortDeg u h) : ShortDeg u fun i => (g i, h i) := by simpa using (a.map (.inl G H)).add (b.map (.inr G H))
 
 theorem pi {ι : Type} [Fintype ι] {g : I → ι → ℤ} (h : ∀ a, Short u fun i => (g i a).natAbs) : ShortDeg u g := by

@@ -63,8 +63,5 @@ theorem placeWeakApproximation_of_placeSeparation₂ (hsep : PlaceSeparation) : 
   obtain ⟨s, hs1, hs⟩ := hev.exists
   exact ⟨(1 + u ^ s)⁻¹, valuation_inv_one_add_pow_sub_one_lt V u hV s hs1, hs⟩
 
-theorem placeWeakApproximation_of_placeSeparation (hsep : PlaceSeparation) : PlaceWeakApproximation :=
-  placeWeakApproximation_of_placeSeparation₂ hsep
-
 end H
 end PadicSections

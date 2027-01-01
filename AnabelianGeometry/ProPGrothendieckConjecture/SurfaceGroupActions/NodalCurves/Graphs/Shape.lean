@@ -138,9 +138,6 @@ theorem graphShape_all (hF : FlowExistence) : ForAllGraphQuotients fun p _ _ _ A
     rw [(hl0 _).1 ((k9 _).1 h), Subgroup.zpowers_one_eq_bot, Subgroup.mem_bot] at this
     exact congrArg Subtype.val this
 
-theorem nonBridge_stabilized_and_pow_le_card_stabilizer : FlowExistence → ForAllGraphQuotients fun p _ _ _ A G Z q r => ∀ m : ℕ, IsElementaryAbelianQuotient p ⊥ G → GenusWeightedGraph.Km A G Z q r p → Nat.card G = p ^ m → Z.eu = m - 2 → (∀ η, ¬ Z.Br (r η) → ∃ γ ∈ G, γ ≠ 1 ∧ A.H γ η = η) ∧ ∀ v, p ^ (2 * Z.g (q v)) ≤ {γ ∈ G | A.V γ v = v}.ncard :=
-  fun hF p Y Γ _ _ A G Z q r hp hp2 hΓ hY hC m hE hK hm he => (graphShape_all hF p Y Γ A G Z q r hp hp2 hΓ hY hC m hE hK hm he).1
-
 theorem sharpCount_of_flowExistence_cov : FlowExistence → CoveringStatement₂ → SharpCount := by
   intro hF _ p Y Γ _ _ A G Z q r hp hp2 hΓ hY hC m hE hK hm he
   obtain ⟨⟨h1, h2⟩, h3⟩ := graphShape_all hF p Y Γ A G Z q r hp hp2 hΓ hY hC m hE hK hm he

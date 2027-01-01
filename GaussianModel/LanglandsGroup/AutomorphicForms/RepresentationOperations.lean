@@ -1,5 +1,6 @@
 import GaussianModel.LanglandsGroup.AutomorphicForms.RepresentationOperations.RationalLabels
-import GaussianModel.LanglandsGroup.AutomorphicForms.RepresentationOperations.RiemannHypothesis
+import GaussianModel.LanglandsGroup.AutomorphicForms.RepresentationOperations.Induction
+import GaussianModel.LanglandsGroup.AutomorphicForms.RepresentationOperations.EulerProducts
 
 namespace LanglandsGroupTheory
 open GaussianFoundations GaussianFoundations.Integers Filter Statement
@@ -62,8 +63,6 @@ theorem induce (h : Represents Θ α) (e : ∀ᶠ p : Nat.Primes in cofinite, �
   obtain rfl : q = p := Subtype.ext ((Forms.pnorm_of_mem n).symm.trans (Forms.pnorm_of_mem m))
   rw [Subgroup.subtype_apply, pow, Forms.primeDegree_rat, pow_one]
   exact Forms.eq_of_euler (fun z => by simpa using split.isSpectrum.norm_eq z) (e w m).1 fun x => (k θ fr x).trans ((e w m).2 x).symm
-
-theorem riemann (h : Represents Θ α) : Riemann α := let ⟨_, _, _, h⟩ := h; Forms.riemann h
 
 end Represents
 

@@ -59,20 +59,4 @@ theorem Zeta.values (s : Bool) : Z.HasSign s (Z.sign s) := by
 
 variable {𝒱 : Weight N} {U : Subgroup (FiniteAdelicGeneralLinear₂ K N)} {hU : IsNeat U} {ϰ : U →* ℂ_[p]ˣ} {S : Set (RamanujanSelberg.Pl K)} {Φ : ∀ v, GL (Fin N) (𝒦 v) → ℂ_[p]}
 
-theorem Frame.isVec_t {s χ} (pos : ∀ v, (F v).PosOn s 𝒱 (χ.comp (X.inc v))) (hΦ : ∀ v, IsCc (Φ v))
-    (h : IsCor (X.level 𝒱 hU ϰ) (X.level 𝒱 hU ϰ) (X.cor 𝒱 ϰ Φ)) :
-    X.IsVec (X.level 𝒱 hU ϰ) (X.level 𝒱 hU ϰ) (toChar χ) (X.t F s 𝒱 χ Φ) := ZetaEigenvalues.isVec_t pos hΦ h
-
-theorem Frame.cor_unit (std : (X.level 𝒱 hU ϰ).IsStd p S ϰ) (h : ∀ a : FiniteAdelicGeneralLinear₂ K N, ∏ v, Φ v (a.map (X.π v)) = nebentypusIndicator U ϰ (part (tame p K)ᶜ a)) :
-    IsCor (X.level 𝒱 hU ϰ) (X.level 𝒱 hU ϰ) (X.cor 𝒱 ϰ Φ) ∧ ∀ η, (X.level 𝒱 hU ϰ).IsCo η → hecke U (X.cor 𝒱 ϰ Φ) η = η := by
-  suffices X.cor 𝒱 ϰ Φ = ZetaEigenvalues.one (X.level 𝒱 hU ϰ) by rw [this]; exact ⟨ZetaEigenvalues.isCor_one, fun _ => ZetaEigenvalues.hecke_one⟩
-  funext a
-  rw [Frame.cor, h]
-  by_cases t : part (tame p K) a ∈ U
-  · rw [← ZetaEigenvalues.nebentypusIndicator_mul₂ (.inl t), AdelicRules.part_mul_compl]
-    by_cases m : a ∈ U
-    · rw [ZetaEigenvalues.nebentypusIndicator_of_mem₂ m, ← map_inv]; exact (ZetaEigenvalues.one_mem (L := X.level 𝒱 hU ϰ) ⟨a, m⟩).symm
-    · rw [ZetaEigenvalues.nebentypusIndicator_of_not_mem m, zero_smul, ZetaEigenvalues.one, dif_neg]; exact m
-  · rw [ZetaEigenvalues.nebentypusIndicator_of_not_mem t, zero_mul, zero_smul, ZetaEigenvalues.one, dif_neg]; exact mt (std.prod _ a) t
-
 end ArtinSoluble.L.Op

@@ -73,11 +73,6 @@ theorem linSubst_rename {ι : Type} [Fintype ι] [DecidableEq ι] (G H : ι → 
 
 end LocalModelProperties
 
-theorem isCc_nebentypusIndicator₂ {G R : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MonoidWithZero R] {J : Subgroup G}
-    (ho : IsOpen (J : Set G)) (hc : IsCompact (J : Set G)) {ϰ : J →* Rˣ} (hϰ : IsLocallyConstant ϰ) : IsCc (nebentypusIndicator J ϰ) :=
-  LocalModelProperties.isCc_extend (X := J) (e := Subtype.val) (S := .univ) ho.isOpenEmbedding_subtypeVal (hϰ.comp fun u => u⁻¹.1) (by simp)
-    (by simpa using J.isClosed_of_isOpen ho) (by simpa using hc)
-
 namespace Model
 open LocalModelProperties
 variable {F : Model 𝔈 K} {s : Bool} {Φ Φ' : GL (Fin N) K → ℂ_[p]}

@@ -5,10 +5,6 @@ namespace Maass.Line
 open Polynomial Finset Matrix
 variable {ℓ : ℕ} [Fact ℓ.Prime] {E : Type} [NormedField E] [CharZero E] (F : Quadratic ℓ E)
 
-omit [CharZero E] in
-theorem pow_dvd_iff_taylor {z : E} {d : ℕ} {h : E[X]} : (X - C z) ^ d ∣ h ↔ ∀ s < d, (taylor z h).coeff s = 0 := by
-  rw [← X_pow_dvd_iff, ← map_dvd_iff (taylorEquiv z)]; change taylor z _ ∣ taylor z _ ↔ _; simp
-
 namespace Quadratic
 variable (n : (Fin 2 → ℚ) →₀ ℕ) {I : Type} [Fintype I] (c : I ↪ (Fin 2 → ℚ) × ℕ)
 
@@ -71,45 +67,6 @@ theorem coeff_expand (x u) : (F.expand n c (c u).1 x).coeff (n (c u).1 - ((c u).
   rw [Fintype.sum_eq_single u fun v d => ?_, ite_eq_left ⟨rfl, by omega⟩, smul_eq_mul, mul_one]
   rw [ite_eq_right fun e => d (c.injective (Prod.ext e.1 (by omega))), smul_zero]
 
-theorem numer_injective : Function.Injective (F.numer n c) := (injective_iff_map_eq_zero _).2 fun x e => funext fun u => by
-  have : F.expand n c (c u).1 x = 0 := by simpa [e] using F.expand_mul hc (c u).1 x
-  rw [← F.coeff_expand hc x u, this]; rfl
-
-theorem range_numer : LinearMap.range (F.numer n c) = degreeLT E n.degree := by
-  apply Submodule.eq_of_le_of_finrank_eq
-  · rw [numer, Fintype.range_linearCombination, Submodule.span_le]
-    rintro _ ⟨u, rfl⟩
-    have := congrArg Finsupp.degree (tsub_add_cancel_of_le (Finsupp.single_le_iff.2 (show (c u).2 + 1 ≤ n (c u).1 from hc.1 ⟨u, rfl⟩)))
-    rw [map_add, Finsupp.degree_single] at this
-    rw [SetLike.mem_coe, mem_degreeLT, degree_zeros, Nat.cast_lt]; omega
-  · rw [LinearMap.finrank_range_of_inj (F.numer_injective hc), (degreeLTEquiv E _).finrank_eq]
-    simpa using Fintype.card_congr ((Equiv.ofInjective c c.injective).trans (Equiv.subtypeEquivRight fun _ => hc) : I ≃ Slots n)
-
-theorem pow_dvd_numer {x} {d : ℕ} : (X - C (F.pos b)) ^ d ∣ F.numer n c x ↔ ∀ s < d, (F.expand n c b x).coeff s = 0 := by
-  simp only [pow_dvd_iff_taylor, ← coeff_coe, ← F.expand_mul hc, ← PowerSeries.X_pow_dvd_iff]
-  exact IsUnit.dvd_mul_right (PowerSeries.isUnit_iff_constantCoeff.2 (by simpa using F.eval_zeros_ne_zero (n := n.erase b) (by simp)))
-
 end Quadratic
 
-namespace Poles
-variable {σ : Scale} {r : σ → ℤ} {w : ℝ} {ι : σ → Type} [∀ i, Fintype (ι i)] (P : Poles ℓ r w ι)
-
-theorem numerator_eq (i) : P.numerator F i = F.numer (P.order i) (P.coord i) := rfl
-
-theorem numerator_injective (i) : Function.Injective (P.numerator F i) := F.numer_injective P.mem_range
-
-theorem range_numerator (i) : LinearMap.range (P.numerator F i) = degreeLT E (P.order i).degree := F.range_numer P.mem_range
-
-theorem degree_numerator (i x) : (P.numerator F i x).degree < ((P.order i).degree : ℕ) := mem_degreeLT.1 ((P.range_numerator F i).le ⟨x, rfl⟩)
-
-theorem laurent_mulVec (i x p) : (P.laurent F i *ᵥ x) p = (F.expand (P.order i) (P.coord i) p.1 x).coeff p.2 := by
-  simp only [Quadratic.expand, Fintype.linearCombination_apply, map_sum, map_smul, Quadratic.series, PowerSeries.coeff_mk]
-  exact dotProduct_comm _ _
-
-theorem jets_mulVec (D i x p) : (P.jets F D i *ᵥ x) p = (F.expand (P.order i) (P.coord i) p.1.1 x).coeff p.1.2 := P.laurent_mulVec F i x p
-
-theorem jets_eq_zero {D i x} : P.jets F D i *ᵥ x = 0 ↔ F.zeros (orders (r i) (σ.N i) D) ∣ P.numerator F i x := by
-  simp [funext_iff, jets_mulVec, F.zeros_dvd_iff, numerator_eq, F.pow_dvd_numer P.mem_range]
-
-end Poles
 end Maass.Line

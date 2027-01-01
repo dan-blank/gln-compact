@@ -272,14 +272,6 @@ variable [NeZero n] {σ : GA F S0 n → AdelicMetaplecticGroup C M}
 theorem gen_lt {h : AdelicMetaplecticGroup C M → ℂ} (hh : Gen h) (k : AdelicMetaplecticGroup C M) : Gen fun w => h (k * w) := fun z x hz => by
   dsimp only
   rw [← mul_assoc, ker_comm hz, mul_assoc, hh z _ hz]
-theorem R_shift {h φ : AdelicMetaplecticGroup C M → ℂ} (hh : Gen h) (hφ : Gen φ) (x k : AdelicMetaplecticGroup C M) :
-    Rop m.μ h φ (x * k) = ∫ y, h (k⁻¹ * liftH C M y) * φ (x * liftH C M y) ∂m.μ := by
-  have := m.haar
-  rw [Rop, ← integral_mul_left_eq_self (fun y => h (k⁻¹ * liftH C M y) * φ (x * liftH C M y)) (prH C M k)]
-  refine integral_congr_ae (.of_forall fun y => ?_)
-  have := (gen_lt hh k⁻¹).mul_eq (gen_lt hφ x) (x := k * liftH C M y) (y := liftH C M (prH C M k * y))
-    (by rw [metaplecticProjection_mul, metaplecticProjection_lift, metaplecticProjection_lift])
-  simpa [mul_assoc] using this
 theorem unif {h : AdelicMetaplecticGroup C M → ℂ} (hh : IsTest f h) : ∃ K, IsCompact K ∧ ∀ δ > (0 : ℝ),
     ∀ᶠ g in 𝓝 (1 : GA F S0 n), ∃ k, prH C M k = g ∧ ∀ w, ‖h (k⁻¹ * w) - h w‖ ≤ δ ∧
       (h (k⁻¹ * w) - h w ≠ 0 → prH C M w ∈ K) ∧ (h (k⁻¹ * w) ≠ 0 → prH C M w ∈ K) := by

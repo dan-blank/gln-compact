@@ -14,7 +14,6 @@ structure Germ (x w : V) (f : V → ℝ) (a b : ℝ) : Prop where
 
 namespace Germ
 theorem congr (h : Germ x w f a b) (p : a = a') (q : b = b') : Germ x w f a' b' := p ▸ q ▸ h
-theorem const (c : ℝ) : Germ x w (fun _ => c) c 0 := ⟨rfl, hasDerivAt_const ..⟩
 theorem add (h : Germ x w f a b) (k : Germ x w g a' b') : Germ x w (fun x => f x + g x) (a + a') (b + b') := ⟨by rw [h.eq, k.eq], h.deriv.add k.deriv⟩
 theorem sub (h : Germ x w f a b) (k : Germ x w g a' b') : Germ x w (fun x => f x - g x) (a - a') (b - b') := ⟨by rw [h.eq, k.eq], h.deriv.sub k.deriv⟩
 theorem smul (h : Germ x w f a b) (c : ℝ) : Germ x w (fun x => c * f x) (c * a) (c * b) := ⟨by rw [h.eq], h.deriv.const_mul c⟩

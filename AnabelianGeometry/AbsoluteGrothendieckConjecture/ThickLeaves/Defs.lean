@@ -184,9 +184,6 @@ def L2 (b cnt : ℕ) : Prop := ∀ (CC : Type) [NontriviallyNormedField CC] (io 
 variable {g : ℕ} (G : GaussField₂ p g)
 def bt (c : Fin g → Fin M.h → ℂ_[p]) (b : Fin m → Fin M.h → ℂ_[p]) : Fin (m + 1) → (Fin M.h → ℤ_[p]) → G.CC :=
   Fin.cons (fun a => ∑ k, G.θ k * G.io (form (c k) a)) fun i a => G.io (form (b i) a)
-def at' (c : Fin g → Fin M.h → ℂ_[p]) (b : Fin m → Fin M.h → ℂ_[p]) (w : Fin m → ℤ) :
-    LeafModule₂ p G.CC m M.h M.R M.f := M.lf G.io (M.bt G c b) (Fin.cons 1 w)
-def ln (c : Fin g → Fin M.h → ℂ_[p]) : LeafModule₂ p G.CC 0 M.h M.R M.f := M.at' G c Fin.elim0 Fin.elim0
 def IsPt (c : Fin g → Fin M.h → ℂ_[p]) (b : Fin m → Fin M.h → ℂ_[p]) (w : Fin m → ℤ) : Prop :=
   c ≠ 0 ∧ (∀ k, WtF p M.act 1 (c k)) ∧ (∀ i, w i ≠ 0 ∧ WtF p M.act (w i) (b i)) ∧
     LinearIndependent ℂ_[p] (Sum.elim (fun k : {k : Fin g // c k ≠ 0} => c k) b)
@@ -196,11 +193,6 @@ section
 variable (p) {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F]
 def AugmentationJetsHodgeTate (ρ : H0 →* MulAut F) : Prop := ∀ N : Subgroup F, IsOpen (N : Set F) → N.Normal → ∀ j : ℕ,
   Spd p ρ {f | Continuous f ∧ ∀ l : List F, (∀ v ∈ l, v ∈ N) → l.length = j → ∀ y, dif l (fun z => f (z * y)) = 0}
-def nxt (ρ : H0 →* MulAut F) (V : Subgroup F) : Subgroup F :=
-  Subgroup.closure {v | v ∈ V ∧ ∀ l : F → ℤ_[p], IsHom p V l →
-    (∀ y : V, (∀ φ ∈ HomsOfWeight₂ p ρ V 1, φ y = 0) → l y = 0) → (p : ℤ_[p]) ∣ l v}
-def tow (ρ : H0 →* MulAut F) (V : Subgroup F) (i : ℕ) : Subgroup F := (nxt p ρ)^[i] V
-def TowerIntersection (ρ : H0 →* MulAut F) (V : Subgroup F) : Subgroup F := ⨅ i, tow p ρ V i
 end
 
 variable (p)

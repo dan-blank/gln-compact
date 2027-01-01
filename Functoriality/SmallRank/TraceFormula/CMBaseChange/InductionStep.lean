@@ -147,58 +147,6 @@ namespace UnitaryWhittaker.R.CMInductionStep
 open SimpleTraceFormula SimpleTraceFormula.SpectralComparison
 
 section
-variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] {m n : ℕ} {wI : RP F ≃ CP L}
-theorem lev (d : BaseChangeDescentAtOne) (lt : LocalFieldTransport₂) (hn : 0 < n) (σ : L ≃ₐ[F] L)
-    (l1 : ∀ x : Pl L, ∃ (u : Pl F) (ι : Fv F u →+* Fv L x), IsExt ι)
-    (l2 : ∀ (x : Pl L) (u u' : Pl F) (ι : Fv F u →+* Fv L x) (ι' : Fv F u' →+* Fv L x), IsExt ι → IsExt ι' → u = u')
-    (l3 : ∀ (x : Pl L) (u : Pl F) (ι ι' : Fv F u →+* Fv L x), IsExt ι → IsExt ι' → ι = ι')
-    (l6 : ∀ T N : Finset (Pl F), (∀ u ∈ T, Splits L u) → (∀ u ∈ N, ¬ Splits L u) → Nonempty (CMBaseChangeDatum σ m n T N wI))
-    (ρ : ∀ u : Pl F, Rp (GLv (Fin n) u)) (g : ∀ u, (ρ u).Good) {v : Pl F} (t : SimpleSupercuspidalType v n) {l} (hl : t.In (ρ v) l)
-    (S : Finset (Pl F)) (hv : v ∈ S) (hS : ∀ u ∉ S, (ρ u).Sph) : ∃ J Φ V, Lev σ m ρ t S J Φ V := by
-  choose U U1 U2 U3 U4 using exists_compactOpen_fixes ρ g t hl S hv hS
-  have h1 : ∀ u, ∃ (J : Subgroup (GLv (Fin n) u)) (Φ : ∀ x : Pl L, GLv (Fin n) x → ℂ), IsCompactOpenSubgroup₄ J ∧ J ≤ U u ∧
-      (u ∉ S → J = U u) ∧ ∀ x, IsLocallyConstantCompactSupport₂ (Φ x) ∧ (u ∈ S → ¬ Splits L u → MatchesIndicator σ m J (Φ x)) := fun u => by
-    by_cases h : u ∈ S ∧ ¬ Splits L u
-    · obtain ⟨b⟩ := l6 ∅ {u} (by simp) (by simpa using h.2)
-      obtain ⟨J, Φ, a, a', a''⟩ := exists_compactOpen_matchesIndicator (m := m) d hn σ u (U u) (U1 u) (fun x x' ι ι' e e' =>
-        (b.w_uniq ⟨u, by simp⟩ x ι e).trans (b.w_uniq ⟨u, by simp⟩ x' ι' e').symm) (fun x => l3 x u)
-      exact ⟨J, Φ, a, a', fun x => (x h.1).elim, fun x => ⟨(a'' x).1, fun _ _ => (a'' x).2⟩⟩
-    · exact ⟨U u, 0, U1 u, le_rfl, fun _ => rfl, fun x => ⟨locallyConstantCompactSupport_zero₄, fun a b => (h ⟨a, b⟩).elim⟩⟩
-  choose J Φ J1 J2 J3 J4 using h1
-  have JK : ∀ u ∉ S, J u = SymplecticTransfer.IntegralGLSubgroup u (Fin n) := fun u h => (J3 u h).trans (U2 u h)
-  have h2 : ∀ x : Pl L, ∃ V : Subgroup (GLv (Fin n) x), IsCompactOpenSubgroup₄ V ∧
-      (∀ u ∉ S, ∀ (ι : Fv F u →+* Fv L x), IsExt ι → V = SymplecticTransfer.IntegralGLSubgroup x (Fin n)) ∧
-      (∀ u (ι : Fv F u ≃+* Fv L x), IsExt ι.toRingHom → (∀ a, ‖ι a‖ = ‖a‖) →
-        V = (J u).map (GeneralLinearGroup.map ι.toRingHom)) ∧
-      ∀ u ∈ S, ¬ Splits L u → ∀ (ι : Fv F u →+* Fv L x), IsExt ι → BiInv V (Φ u x) := fun x => by
-    obtain ⟨u, ι, e⟩ := l1 x
-    by_cases h : ∃ ι : Fv F u ≃+* Fv L x, IsExt ι.toRingHom ∧ ∀ a, ‖ι a‖ = ‖a‖
-    · obtain ⟨ι, e, e'⟩ := h
-      have := lt F L n u x ι e'
-      refine ⟨_, this.2.1 (J u) (J1 u), fun u' h ι' a => ?_, fun u' ι' a _ => ?_, fun u' _ h ι' a => ?_⟩ <;>
-        obtain rfl := l2 x _ _ _ _ e a
-      · rw [JK u h]; exact this.2.2.1
-      · rw [l3 _ _ _ _ e a]
-      · exact (h ⟨x, _, e, ι.surjective⟩).elim
-    by_cases hu : u ∈ S
-    · obtain ⟨V, o, k, b⟩ := (operatorDatum _ (mv n x) lGrp_GLv).1 _ (J4 u x).1
-      refine ⟨V, ⟨o, k⟩, fun u' h ι' a => ?_, fun u' ι' a a' => ?_, fun u' _ h ι' a => ?_⟩ <;>
-        obtain rfl := l2 x _ _ _ _ e a
-      exacts [(h hu).elim, (h ⟨ι', a, a'⟩).elim, b]
-    · refine ⟨_, coK x, fun u' h ι' a => rfl, fun u' ι' a a' => ?_, fun u' h' h ι' a => ?_⟩ <;>
-        obtain rfl := l2 x _ _ _ _ e a
-      exacts [(h ⟨ι', a, a'⟩).elim, (hu h').elim]
-  choose V V1 V2 V3 V4 using h2
-  refine ⟨J, Φ, V, J1, JK, fun u => fix_le (J2 u) (U3 u), fun ρ' l' h => fix_le (J2 v) (U4 v rfl ρ' l' h),
-    fun u x => (J4 u x).1, fun u a b x => (J4 u x).2 a b, V1, ?_, fun u h x => V2 x u h, fun u x => V3 x u,
-    fun u a b x => V4 x u a b⟩
-  obtain ⟨b⟩ := l6 (S.filter (Splits L)) (S.filter fun u => ¬ Splits L u) (by simp) (by simp)
-  filter_upwards [b.SL.eventually_cofinite_notMem] with x hx
-  obtain ⟨u, ι, e⟩ := l1 x
-  refine V2 x u (fun h => hx ((b.SL_iff u x ι e).2 ?_)) ι e
-  by_cases Splits L u <;> simp [*]
-end
-section
 variable {K : Type} [Field K] [NumberField K] {n : ℕ} {c : ℝ} (s : L2Setting K n c)
 theorem tr0 {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] {c : ℂ}
     (h : HasTr (0 : E →L[ℂ] E) c) : c = 0 :=
@@ -225,77 +173,10 @@ theorem tr_if {Y : s.π.E →L[ℂ] s.π.E} {t val : Cusp K (Fin n) → ℂ} (re
       rw [h3 P b.1 a] at this
       rw [if_pos b]; exact tr0 this
     · rw [if_neg b]
-theorem term (hS : SmoothSpectralSide) (hAd : SmoothTestFunctionsAdmissible) (hn : 0 < n) (hc : 0 < c) {ι N 𝒦 : Type} [Fintype ι] [Fintype N] (w : ι ⊕ N → Pl K)
-    (hw : Function.Injective w) {A} (hA : SmI A) (E : Finset N)
-    (F : 𝒦 → (∀ u : N, GLv (Fin n) (w (.inr u)) → ℂ) → ∀ i, GLv (Fin n) (w i) → ℂ) (F1 : ∀ κ φ u, F κ φ (.inr u) = φ u)
-    (F2 : ∀ κ φ φ' i, F κ φ (.inl i) = F κ φ' (.inl i)) (φ₀) (F3 : ∀ κ i, IsLocallyConstantCompactSupport₂ (F κ φ₀ (.inl i))) (κ₀ : 𝒦)
-    (F4 : ∃ i, CuspLoc (F κ₀ φ₀ (.inl i))) (I : s.π.E →L[ℂ] s.π.E)
-    (hI : ∀ u ∈ E, ∀ h, IsLocallyConstantCompactSupport₂ h → BiInv (AutomorphicRepresentationsGL.Iw _ n) h → Commute I (s.Ov (w (.inr u)) h))
-    {τ : Cusp K (Fin n)} (hτ : Triv c τ) (sc : 𝒦 → ι → ℂ) (hsc : ∀ κ i, opR (mv n _) (τ.loc _) (F κ φ₀ (.inl i)) =
-      sc κ i • opR (mv n _) (τ.loc _) (F κ₀ φ₀ (.inl i))) :
-    ∃ a : ℂ, ∀ κ φ, (∀ u, IsLocallyConstantCompactSupport₂ (φ u)) → (∀ u ∉ E, φ u = φ₀ u) → (∀ u ∈ E, BiInv (AutomorphicRepresentationsGL.Iw _ n) (φ u)) →
-      HasTr (s.p τ * (I * s.R (ProductTestFunction₃ w A (F κ φ))) * s.p τ)
-        ((∏ i, sc κ i) * (a * ∏ u ∈ E, trR (mv n _) (τ.loc (w (.inr u))) (φ u))) := by
-  have S1 := (hAd K n c s hn hc).2 _ w A hw hA
-  obtain ⟨-, S3, S4⟩ := hS K n c s hn hc _ w A hw hA τ hτ
-  have nm : ∀ i, Sum.inl i ∉ E.map (Function.Embedding.inr (α := ι)) := fun i => by simp
-  obtain ⟨a, ha⟩ := S4 (E.map Function.Embedding.inr) (fun i => AutomorphicRepresentationsGL.Iw _ n) I (F κ₀ φ₀) (fun i hi => by
-      obtain ⟨u, hu, rfl⟩ := Finset.mem_map.1 hi
-      have := iwahoriBruhat K (w (.inr u)) n (SymplecticTransfer.unif _) (SymplecticTransfer.norm_unif _)
-      exact ⟨⟨this.1, this.2.1⟩, hI u hu⟩) fun f l e =>
-    trc s hn hc (S1 f l (F4.elim fun i x => ⟨.inl i, by rwa [e _ (nm i)]⟩)) I
-  refine ⟨a, fun κ φ l e b => ?_⟩
-  have L : ∀ κ i, IsLocallyConstantCompactSupport₂ (F κ φ i) := by
-    rintro κ (i | u)
-    · rw [F2 κ φ φ₀]; exact F3 κ i
-    · rw [F1]; exact l u
-  have h1 := ha (F κ₀ φ) (L κ₀) (by
-    rintro (i | u) hi
-    · exact F2 _ _ _ i
-    · rw [F1, F1, e u fun x => hi (Finset.mem_map_of_mem _ x)]) fun i hi => by
-      obtain ⟨u, hu, rfl⟩ := Finset.mem_map.1 hi
-      show BiInv _ (F κ₀ φ (.inr u))
-      rw [F1]; exact b u hu
-  have h2 := S3 (F κ φ) (F κ₀ φ) (Sum.elim (sc κ) 1) (by
-    rintro (i | u) <;> refine ⟨L _ _, L _ _, ?_⟩
-    · rw [F2 κ φ φ₀, F2 κ₀ φ φ₀]; exact hsc κ i
-    · rw [F1, F1]; exact (one_smul _ _).symm)
-  have h3 := tr_smul h1 (∏ i, sc κ i)
-  rw [Finset.prod_map] at h3
-  rw [Fintype.prod_sum_type] at h2
-  simp only [Sum.elim_inl, Sum.elim_inr, Pi.one_apply, Finset.prod_const_one, mul_one] at h2
-  convert h3 using 1
-  · simp only [mul_assoc, h2, mul_smul_comm]
-  · congr 2
-    exact Finset.prod_congr rfl fun u _ => congrArg _ (F1 κ₀ φ u).symm
 end
 section
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] {m n : ℕ} {σ : L ≃ₐ[F] L} {c : ℝ}
   {wI : RP F ≃ CP L} {T N : Finset (Pl F)} {J : ∀ u : Pl F, Subgroup (GLv (Fin n) u)} {v : T} {t : SimpleSupercuspidalType v.1 n}
-theorem hasTr_projected_Tf_wF (hS : SmoothSpectralSide) (hAd : SmoothTestFunctionsAdmissible) (s : L2Setting F n c) (hn : 0 < n) (hc : 0 < c) (S : Finset (Pl F)) (dj : Disjoint T N)
-    (co : ∀ u, IsCompactOpenSubgroup₄ (J u)) {A : ArchimedeanGL₄ F n → ℂ} (hA : SmI A) :
-    ∃ (l a : Cusp F (Fin n) → ℂ), ∀ τ', Triv c τ' → (∃ l, t.In (τ'.loc v) l) → t.In (τ'.loc v) (l τ') ∧
-      ∀ z f, IsAdmissibleLocalChoice (PlacesOutside N S) (fun u => AutomorphicRepresentationsGL.Iw u.1 n) (fun u => doubleCosetIndicator₄ (J u.1) 1) f →
-        HasTr (s.p τ' * (1 * s.R (ProductTestFunction₃ (wF T N) A (fF J v t z f))) * s.p τ')
-          (l τ' ^ z * (a τ' * ∏ u ∈ PlacesOutside N S, trR (mv n _) (τ'.loc u.1) (f u))) := by
-  have hw : Function.Injective (wF T N) := Function.Injective.sumElim Subtype.val_injective Subtype.val_injective
-    fun a b e => Finset.disjoint_left.1 dj a.2 (by have : a.1 = b.1 := e; rw [this]; exact b.2)
-  have key : ∀ τ', ∃ l a : ℂ, Triv c τ' → (∃ l, t.In (τ'.loc v) l) → t.In (τ'.loc v) l ∧
-      ∀ z f, IsAdmissibleLocalChoice (PlacesOutside N S) (fun u => AutomorphicRepresentationsGL.Iw u.1 n) (fun u => doubleCosetIndicator₄ (J u.1) 1) f →
-        HasTr (s.p τ' * (1 * s.R (ProductTestFunction₃ (wF T N) A (fF J v t z f))) * s.p τ')
-          (l ^ z * (a * ∏ u ∈ PlacesOutside N S, trR (mv n _) (τ'.loc u.1) (f u))) := fun τ' => by
-    by_cases x : Triv c τ' ∧ ∃ l, t.In (τ'.loc v) l
-    swap
-    · exact ⟨0, 0, fun a b => (x ⟨a, b⟩).elim⟩
-    obtain ⟨x, l, hl⟩ := x
-    obtain ⟨a, ha⟩ := term s hS hAd hn hc (wF T N) hw hA (PlacesOutside N S) (fF J v t) (fun _ _ _ => rfl) (fun _ _ _ _ => rfl)
-      (fun u => doubleCosetIndicator₄ (J u.1) 1) (fun z u => lcc_fT hn co z u) 0 ⟨v, cuspLoc_fT hn 0⟩ 1 (fun _ _ _ _ _ => Commute.one_left _) x
-      (fun z u => if u = v then l ^ z else 1) fun z u => opR_fT_eq_smul_opR_fT_zero hn (fun u => τ'.loc u.1) (good s hn hc x _) hl z u
-    refine ⟨l, a, fun _ _ => ⟨hl, fun z f hf => ?_⟩⟩
-    have := ha z f hf.1 hf.2.1 hf.2.2
-    rwa [Finset.prod_ite_eq', if_pos (Finset.mem_univ _)] at this
-  choose l a k using key
-  exact ⟨l, a, fun τ' x y => ⟨(k τ' x y).1, (k τ' x y).2⟩⟩
 theorem R_Tf_wF_apply_eq_zero (hS : SmoothSpectralSide) (s : L2Setting F n c) (hn : 0 < n) (hc : 0 < c) (dj : Disjoint T N)
     (co : ∀ u, IsCompactOpenSubgroup₄ (J u)) {A : ArchimedeanGL₄ F n → ℂ} (hA : SmI A) {τ' : Cusp F (Fin n)} (h : Triv c τ') (x3 : ¬ ∃ l, t.In (τ'.loc v) l) (z f)
     (hf : ∀ u : N, IsLocallyConstantCompactSupport₂ (f u)) : ∀ y ∈ s.Z τ', s.R (ProductTestFunction₃ (wF T N) A (fF J v t z f)) y = 0 := by
@@ -304,44 +185,6 @@ theorem R_Tf_wF_apply_eq_zero (hS : SmoothSpectralSide) (s : L2Setting F n c) (h
   refine ((hS F n c s hn hc _ _ A hw hA τ' h).1 _ ?_ (.inl ⟨.inl v, opR_fT_eq_zero_of_not_exists hn (good s hn hc h _) x3 z⟩))
   rintro (u | u)
   exacts [lcc_fT hn co z u, hf u]
-theorem hasTr_projected_Tf_wL (hS : SmoothSpectralSide) (hAd : SmoothTestFunctionsAdmissible) (lt : LocalFieldTransport₂) (s : L2Setting L n c) (hn : 0 < n) (hc : 0 < c) (b : CMBaseChangeDatum σ m n T N wI) (S : Finset (Pl F))
-    (co : ∀ u, IsCompactOpenSubgroup₄ (J u)) (φ₀ : ∀ u : N, GLv (Fin n) (b.w u) → ℂ) (l0 : ∀ u, IsLocallyConstantCompactSupport₂ (φ₀ u))
-    (hw : Function.Injective (cmPlacesAbove b)) (I : s.π.E →L[ℂ] s.π.E)
-    (hI : ∀ u ∈ PlacesOutside N S, ∀ h, IsLocallyConstantCompactSupport₂ h → BiInv (AutomorphicRepresentationsGL.Iw (b.w u) n) h → Commute I (s.Ov (b.w u) h))
-    {A : ArchimedeanGL₄ L n → ℂ} (hA : SmI A) :
-    ∃ (l : Cusp L (Fin n) → Fin (m + 1) → ℂ) (a : Cusp L (Fin n) → ℂ), ∀ P, Triv c P →
-      (∀ k, ∃ l, t.In (pb (P.loc (b.wT v k)) (b.ιT v k)) l) → (∀ k, t.In (pb (P.loc (b.wT v k)) (b.ιT v k)) (l P k)) ∧
-      ∀ κ f, IsAdmissibleLocalChoice (PlacesOutside N S) (fun u => AutomorphicRepresentationsGL.Iw (b.w u) n) φ₀ f →
-        HasTr (s.p P * (I * s.R (ProductTestFunction₃ (cmPlacesAbove b) A (fL b J v t κ f))) * s.p P)
-          ((∏ k, l P k ^ κ k) * (a P * ∏ u ∈ PlacesOutside N S, trR (mv n _) (P.loc (b.w u)) (f u))) := by
-  have LT := fun u k => lt F L n _ _ (b.ιT u k) (b.ιT_ext u k).2.1
-  have lc : ∀ z u k, IsLocallyConstantCompactSupport₂ (pf (b.ιT u k) (fT J v t z u)) := fun z u k => ((LT u k).1 _).1 (lcc_fT hn co z u)
-  have key : ∀ P, ∃ (l : Fin (m + 1) → ℂ) (a : ℂ), Triv c P → (∀ k, ∃ l, t.In (pb (P.loc (b.wT v k)) (b.ιT v k)) l) →
-      (∀ k, t.In (pb (P.loc (b.wT v k)) (b.ιT v k)) (l k)) ∧
-      ∀ κ f, IsAdmissibleLocalChoice (PlacesOutside N S) (fun u => AutomorphicRepresentationsGL.Iw (b.w u) n) φ₀ f →
-          HasTr (s.p P * (I * s.R (ProductTestFunction₃ (cmPlacesAbove b) A (fL b J v t κ f))) * s.p P)
-            ((∏ k, l k ^ κ k) * (a * ∏ u ∈ PlacesOutside N S, trR (mv n _) (P.loc (b.w u)) (f u))) := fun P => by
-    by_cases x : Triv c P ∧ ∀ k, ∃ l, t.In (pb (P.loc (b.wT v k)) (b.ιT v k)) l
-    swap
-    · exact ⟨0, 0, fun a b => (x ⟨a, b⟩).elim⟩
-    obtain ⟨x, y⟩ := x
-    choose l hl using y
-    obtain ⟨a, ha⟩ := term s hS hAd hn hc (cmPlacesAbove b) hw hA (PlacesOutside N S) (fL b J v t) (fun _ _ _ => rfl) (fun _ _ _ _ => rfl)
-      φ₀ (fun κ p => lc _ _ _) 0
-      ⟨(0, v), ((LT v 0).1 _).2 (lcc_fT hn co 0 v) (cuspLoc_fT hn 0)⟩ I hI x
-      (fun κ p => if p.2 = v then l p.1 ^ κ p.1 else 1) fun κ p => by
-        obtain ⟨-, r, hr⟩ := (LT p.2 p.1).2.2.2 _ (good s hn hc x _)
-        refine (hr _ (lcc_fT hn co _ _)).trans ?_
-        rw [opR_fT_eq_smul_opR_fT_zero hn (fun u => pb (P.loc (b.wT u p.1)) (b.ιT u p.1)) ((LT v p.1).2.2.2 _ (good s hn hc x _)).1 (hl p.1),
-          smul_comm, ← hr _ (lcc_fT hn co _ _)]
-        rfl
-    refine ⟨l, a, fun _ _ => ⟨hl, fun κ f hf => ?_⟩⟩
-    have := ha κ f hf.1 hf.2.1 hf.2.2
-    rw [Fintype.prod_prod_type] at this
-    simp only [Finset.prod_ite_eq', if_pos (Finset.mem_univ _)] at this
-    exact this
-  choose l a ky using key
-  exact ⟨l, a, fun P x y => ⟨(ky P x y).1, (ky P x y).2⟩⟩
 theorem R_Tf_wL_apply_eq_zero (hS : SmoothSpectralSide) (lt : LocalFieldTransport₂) (s : L2Setting L n c) (hn : 0 < n) (hc : 0 < c) (b : CMBaseChangeDatum σ m n T N wI) (co : ∀ u, IsCompactOpenSubgroup₄ (J u))
     (hw : Function.Injective (cmPlacesAbove b)) {A : ArchimedeanGL₄ L n → ℂ} (hA : SmI A) {P : Cusp L (Fin n)} (tr : Triv c P)
     (x3 : ¬ ∀ k, ∃ l, t.In (pb (P.loc (b.wT v k)) (b.ιT v k)) l) (κ f) (hf : ∀ u : N, IsLocallyConstantCompactSupport₂ (f u)) :
@@ -773,8 +616,6 @@ theorem bd1 {x : ℂ} {Q R : ℝ} (h1 : ‖x‖ ≤ Q) (h2 : ‖x⁻¹‖ ≤ Q)
   exact (inv_le_comm₀ p R0).1 (h2.trans hQ)
 theorem unl_of_unl_pow {q : ℝ} {α : Fin n → ℂ} {d : ℕ} (h : IsUnlinkedParameter (q ^ d) fun i => α i ^ d) : IsUnlinkedParameter q α := fun i j e =>
   h i j (by beta_reduce; rw [e, mul_pow]; push_cast; rfl)
-theorem co_pos {u : Pl K} {U : Subgroup (GLv (Fin n) u)} (h : IsCompactOpenSubgroup₄ U) : 0 < (mv n u).real U :=
-  ENNReal.toReal_pos (h.1.measure_pos _ ⟨1, Subgroup.one_mem _⟩).ne' h.2.measure_lt_top.ne
 end
 section
 variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsTotallyComplex L] [Algebra F L]
@@ -1102,145 +943,6 @@ theorem Cx.fin (y : CMPlaceChoice x hv b HF HL lF aF lL aL) (C0 : C₂ C₁ S₀
       · rw [e2 P]; field_simp
       · field_simp
 end
-end UnitaryWhittaker.R.CMInductionStep
-end
-end
-section
-open scoped NumberField Topology ENNReal ComplexConjugate Classical
-open MeasureTheory Filter Matrix NumberField
-open AutomorphicComparison (Rp GLv)
-open AdelicSymplecticBasics (Pl Fv)
-open AutomorphicRepresentationsGL (GA RP CP finitePlaceEmbeddingGL Cusp IsIsomorphicRep Fixes HeckeM)
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace UnitaryWhittaker.R.CMInductionStep
-open SimpleTraceFormula SimpleTraceFormula.SpectralComparison
-
-section
-variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L] {m n : ℕ}
-theorem ex_gl (S₀ : Finset (Pl F)) (f : ∀ u : Pl F, GLv (Fin n) u → ℂ) (Φ : Pl F → ∀ x : Pl L, GLv (Fin n) x → ℂ)
-    (l1 : ∀ x : Pl L, ∃ (u : Pl F) (ι : Fv F u →+* Fv L x), IsExt ι)
-    (l2 : ∀ (x : Pl L) (u u' : Pl F) (ι : Fv F u →+* Fv L x) (ι' : Fv F u' →+* Fv L x), IsExt ι → IsExt ι' → u = u')
-    (l3 : ∀ (x : Pl L) (u : Pl F) (ι ι' : Fv F u →+* Fv L x), IsExt ι → IsExt ι' → ι = ι') (x : Pl L) :
-    ∃ g : GLv (Fin n) x → ℂ, (∀ u (ι : Fv F u ≃+* Fv L x), IsExt ι.toRingHom → u ∈ S₀ → Splits L u → g = pf ι (f u)) ∧
-      (∀ u (ι : Fv F u →+* Fv L x), IsExt ι → u ∈ S₀ → ¬ Splits L u → g = Φ u x) ∧
-      ∀ u (ι : Fv F u →+* Fv L x), IsExt ι → u ∉ S₀ → g = doubleCosetIndicator₄ (SymplecticTransfer.IntegralGLSubgroup x (Fin n)) 1 := by
-  obtain ⟨u, ι, e⟩ := l1 x
-  suffices h : ∃ g : GLv (Fin n) x → ℂ, (∀ ι' : Fv F u ≃+* Fv L x, IsExt ι'.toRingHom → u ∈ S₀ → Splits L u → g = pf ι' (f u)) ∧
-      (u ∈ S₀ → ¬ Splits L u → g = Φ u x) ∧ (u ∉ S₀ → g = doubleCosetIndicator₄ (SymplecticTransfer.IntegralGLSubgroup x (Fin n)) 1) by
-    obtain ⟨g, h1, h2, h3⟩ := h
-    refine ⟨g, fun u' ι' a => ?_, fun u' ι' a => ?_, fun u' ι' a => ?_⟩ <;> obtain rfl := l2 x _ _ _ _ e a
-    exacts [h1 ι' a, h2, h3]
-  by_cases h0 : u ∈ S₀
-  · by_cases h1 : Splits L u
-    · by_cases h2 : ∃ ι' : Fv F u ≃+* Fv L x, IsExt ι'.toRingHom
-      · obtain ⟨ι', e'⟩ := h2
-        refine ⟨pf ι' (f u), fun ι'' a _ _ => ?_, fun _ b => (b h1).elim, fun b => (b h0).elim⟩
-        have : ι'' = ι' := RingEquiv.ext fun z => DFunLike.congr_fun (l3 x u _ _ a e') z
-        rw [this]
-      · exact ⟨0, fun ι' a => (h2 ⟨ι', a⟩).elim, fun _ b => (b h1).elim, fun b => (b h0).elim⟩
-    · exact ⟨Φ u x, fun _ _ _ b => (h1 b).elim, fun _ _ => rfl, fun b => (b h0).elim⟩
-  · exact ⟨doubleCosetIndicator₄ _ 1, fun _ _ b => (h0 b).elim, fun b => (h0 b).elim, fun _ => rfl⟩
-theorem c2_ne {v : Pl F} {t : SimpleSupercuspidalType v n} {J : ∀ u : Pl F, Subgroup (GLv (Fin n) u)} (co : ∀ u, IsCompactOpenSubgroup₄ (J u)) {C₁ : ℂ} (C0 : C₁ ≠ 0)
-    (S₀ : Finset (Pl F)) (wv : Pl F → Pl L) : C₂ C₁ S₀ J t m wv ≠ 0 := by
-  refine mul_ne_zero (mul_ne_zero C0 (Complex.ofReal_ne_zero.2 (Finset.prod_ne_zero_iff.2 fun u _ => ?_)))
-    (Complex.ofReal_ne_zero.2 (Finset.prod_ne_zero_iff.2 fun u _ => (div_pos (integralSubgroupVolume_pos₂ u) (integralSubgroupVolume_pos₂ _)).ne'))
-  refine (pow_pos (div_pos ?_ (integralSubgroupVolume_pos₂ u)) m).ne'
-  by_cases h : u = v
-  · subst h
-    rw [if_pos rfl, Function.update_self]
-    exact co_pos ⟨t.op, t.cpt⟩
-  · rw [if_neg h]; exact co_pos (co u)
-end
-theorem step : TStepG := by
-  intro hAt lf hDs hAd hS hP hE hD hT hX F L _ _ _ _ _ _ _ _ σ m n wI pr fr ord hn hW gxF gxL c τ v t l S₀ α hc hτ hl hv hα
-  by_cases sv : ¬ Splits L v
-  · exact ⟨fun τ' => if τ' = τ then 1 else 0, 0, 1, one_ne_zero, (hasSum_ite_eq τ 1).summable, by simp [summable_zero],
-      fun τ' => by show (0 : ℝ) ≤ if τ' = τ then 1 else 0; split_ifs <;> simp, by simp, fun T N hv' b sub sp ns => (sv (sp v hv')).elim⟩
-  have sv := not_not.1 sv
-  have hc' : 0 < ((m : ℝ) + 1) * c := by positivity
-  obtain ⟨sF⟩ := ex_sd F hn hc'
-  obtain ⟨sL⟩ := ex_sd L hn hc
-  obtain ⟨I, hI, -⟩ := twistedKernelTraceFormula_of_traceCalculus traceCalculus_holds _ _ sL.μ sL.D (SimpleTraceFormula.AdelicUnipotentRadicals L n) sL.hD (((soft L n).fd hn c hc sL.μ inferInstance).2 _ sL.hD)
-    ((soft L n).disc hn c hc) _ ((soft L n).aut hn c hc sL.μ inferInstance σ.toRingEquiv)
-  obtain ⟨l1, l2, l3, -, l5, l6⟩ := lf F L σ m n wI pr fr ord hn hW
-  obtain ⟨-, W, hW', de⟩ := hDs F L σ m n wI pr fr ord hn hW
-  obtain ⟨B, sB, tB, pos⟩ := hP F n _ sF hn hc' τ hτ W hW'
-  obtain ⟨A, sA, om⟩ := de B sB tB
-  obtain ⟨J, Φ, V, lv⟩ := lev desc1 loct_holds₂ hn σ l1 l2 l3 l6 τ.loc (good sF hn hc' hτ) t hl S₀ hv fun u x => (hα u x).2.1.1
-  obtain ⟨C₁, C0, tri⟩ := hT F L σ m n wI pr fr ord hn hW c sF sL I hc hI
-  have T₀s : ∀ u ∈ S₀.filter (Splits L), Splits L u := fun u h => (Finset.mem_filter.1 h).2
-  have N₀s : ∀ u ∈ S₀.filter (fun u => ¬ Splits L u), ¬ Splits L u := fun u h => (Finset.mem_filter.1 h).2
-  obtain ⟨b₀⟩ := l6 _ _ T₀s N₀s
-  have mem₀ : ∀ u, u ∈ S₀.filter (Splits L) ∪ S₀.filter (fun u => ¬ Splits L u) ↔ u ∈ S₀ := fun u => by
-    simp only [Finset.mem_union, Finset.mem_filter]; tauto
-  have sub₀ : S₀ ⊆ S₀.filter (Splits L) ∪ S₀.filter (fun u => ¬ Splits L u) := fun u h => (mem₀ u).2 h
-  have hv₀ : v ∈ S₀.filter (Splits L) := Finset.mem_filter.2 ⟨hv, sv⟩
-  have dj₀ : Disjoint (S₀.filter (Splits L)) (S₀.filter fun u => ¬ Splits L u) :=
-    Finset.disjoint_left.2 fun u a b => N₀s u b (T₀s u a)
-  have ok₀ : Ok L (S₀.filter (Splits L)) (S₀.filter fun u => ¬ Splits L u) :=
-    ⟨T₀s, N₀s, fun u h => (hα u fun z => h (sub₀ z)).1⟩
-  choose gl G1 G2 G3 using ex_gl S₀ (gf J v t) Φ l1 l2 l3
-  have x0 : ∀ u x (ι : Fv F u →+* Fv L x), IsExt ι → (x ∈ b₀.SL ↔ u ∈ S₀) := fun u x ι e =>
-    (b₀.SL_iff u x ι e).trans (mem₀ u)
-  have hwv : ∀ u : Pl F, ∃ y : Pl L, ∀ x (ι : Fv F u →+* Fv L x), ¬ Splits L u → IsExt ι → x = y := fun u => by
-    by_cases h : Splits L u
-    · exact ⟨b₀.wT ⟨v, hv₀⟩ 0, fun _ _ a => (a h).elim⟩
-    · obtain ⟨b⟩ := l6 ∅ {u} (by simp) (by simpa using h)
-      exact ⟨b.w ⟨u, by simp⟩, fun x ι _ e => b.w_uniq ⟨u, by simp⟩ x ι e⟩
-  choose wv w0 using hwv
-  obtain ⟨hw₀, rg₀, -, -⟩ := hD F L σ m n wI pr fr ord hn hW c sF sL I hc hI _ _ b₀ ok₀
-  have hwF₀ : Function.Injective (wF (S₀.filter (Splits L)) (S₀.filter fun u => ¬ Splits L u)) :=
-    Function.Injective.sumElim Subtype.val_injective Subtype.val_injective
-      fun a b e => Finset.disjoint_left.1 dj₀ a.2 (by have : a.1 = b.1 := e; rw [this]; exact b.2)
-  have eF := Tf_wF_zero_eq_cmTensorTestFunction (B := B) (t := t) hv lv.K hv₀ sub₀ dj₀
-  have eL := Tf_wL_zero_eq_cmTensorTestFunction (A := A) hv lv.K l1 (fun u x ι e h h' => G1 x u ι e h h') (fun u x ι e h => G3 x u ι e h) x0 hv₀ b₀ sub₀ T₀s hw₀ rg₀
-  have adF : Adm (SimpleTraceFormula.AdelicUnipotentRadicals F n) sF.hD (CMTensorTestFunction S₀ B (gf J v t)) := by
-    rw [← eF]
-    refine (hAd F n _ sF hn hc').2 _ _ B hwF₀ sB _ ?_ ⟨.inl ⟨v, hv₀⟩, cuspLoc_fT hn _⟩
-    rintro (u | u)
-    exacts [lcc_fT hn lv.co _ u, doubleCoset_locConstCompact (lv.co _) _]
-  have glc : ∀ u : S₀.filter (fun u => ¬ Splits L u), IsLocallyConstantCompactSupport₂ (gl (b₀.w u)) := fun u => by
-    rw [G2 _ _ _ (b₀.le_ext u) (Finset.mem_filter.1 u.2).1 (N₀s _ u.2)]; exact lv.lcc _ _
-  have adL : Adm (SimpleTraceFormula.AdelicUnipotentRadicals L n) sL.hD (CMTensorTestFunction b₀.SL A gl) := by
-    rw [← eL]
-    refine (hAd L n c sL hn hc).2 _ _ A hw₀ sA _ ?_
-      ⟨.inl (0, ⟨v, hv₀⟩), ((loct_holds₂ F L n _ _ (b₀.ιT ⟨v, hv₀⟩ 0) (b₀.ιT_ext _ _).2.1).1 _).2 (lcc_fT hn lv.co _ _) (cuspLoc_fT hn _)⟩
-    rintro (p | u)
-    · exact ((loct_holds₂ F L n _ _ (b₀.ιT p.2 p.1) (b₀.ιT_ext p.2 p.1).2.1).1 _).1 (lcc_fT hn lv.co _ _)
-    · exact glc u
-  obtain ⟨x₂, h₂⟩ := trc sF hn hc' adF 1
-  obtain ⟨x₁, h₁⟩ := trc sL hn hc adL (cl I)
-  obtain ⟨tF, e₂, z₂, s₂, -⟩ := hE F n _ sF hn hc' _ _ h₂
-  obtain ⟨tL, e₁, -, s₁, -⟩ := hE L n c sL hn hc _ _ h₁
-  have ps : ∀ τ', Triv ((m + 1) * c) τ' → _ := fun τ' tr => pos _ _ ⟨v, hv₀⟩ t J J dj₀ (fun u => ⟨lv.co u, lv.co u⟩) τ' (tF τ') tr (by
-    have := e₂ τ' tr
-    rwa [one_mul, ← eF] at this)
-  have im : ∀ τ', (tF τ').im = 0 := fun τ' => by
-    by_cases h : Triv ((m + 1) * c) τ'
-    · exact (ps τ' h).2.1
-    · rw [z₂ τ' h]; rfl
-  have re : ∀ τ', 0 ≤ (tF τ').re := fun τ' => by
-    by_cases h : Triv ((m + 1) * c) τ'
-    · exact (ps τ' h).1
-    · rw [z₂ τ' h]; simp
-  have n0 : tF τ ≠ 0 := (ps τ hτ).2.2 rfl ⟨_, hl⟩ (fun u _ _ => lv.fix u) (fun u _ => lv.fix u)
-    fun u h => (hα u fun z => h (sub₀ z)).2.1.1
-  have p0 : 0 < (tF τ).re := (re τ).lt_of_ne fun e => n0 (Complex.ext e.symm (im τ))
-  have x : Cx σ m n wI c sF sL I τ v t S₀ α J Φ V A B gl b₀.SL wv tF tL C₁ :=
-    ⟨pr, fr, ord, hW, hI, hn, hc, hS, hAd, hE, hD, hX, hAt, gxF, gxL, l1, l5, hτ, ⟨_, hl⟩, hv, hα, lv, sA, sB, om, fun u x ι e h h' => G1 x u ι e h h',
-      fun u x ι e h h' => G2 x u ι e h h', fun u x ι e h => G3 x u ι e h, x0, w0, e₂, e₁, s₂, s₁, im, tri⟩
-  refine ⟨fun τ' => (tF τ').re, tL, C₂ C₁ S₀ J t m wv, c2_ne lv.co C0 S₀ wv,
-    Summable.of_norm_bounded s₂ fun τ' => Complex.abs_re_le_norm _, s₁, re, p0, fun T N hv' b sub sp ns => ?_⟩
-  have ok : Ok L T N := ⟨sp, ns, fun u h => (hα u fun z => h (sub z)).1⟩
-  have dj : Disjoint T N := Finset.disjoint_left.2 fun u a b => ns u b (sp u a)
-  obtain ⟨hw, rg, hθ, cm⟩ := hD F L σ m n wI pr fr ord hn hW c sF sL I hc hI T N b ok
-  obtain ⟨HF, HL, H0, H1, H2, H3⟩ := hX F L σ m n wI pr fr ord hn hW c sF sL I hc hI T N b ⟨v, hv'⟩ τ ok hτ
-  obtain ⟨lF, aF, f3⟩ := hasTr_projected_Tf_wF (v := ⟨v, hv'⟩) (t := t) hS hAd sF hn hc' S₀ dj lv.co sB
-  obtain ⟨lL, aL, g3⟩ := hasTr_projected_Tf_wL (v := ⟨v, hv'⟩) (t := t) hS hAd loct_holds₂ sL hn hc b S₀ lv.co (fun u => gl (b.w u)) (x.lcc_gl_of_not_splits ns b) hw (cl I)
-    (fun u z => cm u (hα _ (mem_placesOutside.1 z)).1) sA
-  obtain ⟨gF, gL, a1, a2, a3, a4⟩ := x.fin (⟨sub, sp, ns, hw, rg, hθ, H0, H1, H2, H3, f3, g3⟩ : CMPlaceChoice x hv' b HF HL lF aF lL aL) (c2_ne lv.co C0 S₀ wv)
-  exact ⟨gF, gL, lF, lL, a1, a2, a3, a4⟩
 end UnitaryWhittaker.R.CMInductionStep
 end
 end

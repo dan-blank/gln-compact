@@ -55,9 +55,6 @@ structure IsOver (A : NonUnitalSubring (Adele k)) (H : Set (G k n)) : Prop where
   sub : IsClosedSub H
   mem : ∀ u ∈ Uni k n, u ∈ H ↔ ∀ i j, i < j → u i j ∈ A
 
-theorem IsOver.inter (h : IsOver A H) (h' : IsOver A' H') : IsOver (A ⊓ A') (H ∩ H') :=
-  ⟨h.sub.inter h'.sub, fun u hu => by simp [h.mem u hu, h'.mem u hu, imp_and, forall_and]⟩
-
 theorem IsOver.closedSub (h : IsOver A H) : IsClosedSub (unipotent k n ∩ H) := (IsClosedSub.of _ isClosed_Uni).inter h.sub
 
 theorem IsOver.ofRoots_mem (h : IsOver A H) {x : Root n → Adele k} (hx : ∀ a, x a ∈ A) : ofRoots x ∈ H :=

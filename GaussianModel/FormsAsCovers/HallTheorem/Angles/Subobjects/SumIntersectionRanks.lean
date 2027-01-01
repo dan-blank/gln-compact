@@ -24,18 +24,9 @@ theorem of_fac (t : IsTri n q) {v : X ⟶ Y} (w : Y ⟶ Q) (e : v ≫ w = q) : F
   rw [e, t.zero, F.zero] at this
   linarith [F.sylvester n v, F.exact t]
 
-theorem of_fac' (t : IsTri n q) {v : Y ⟶ X} (w : N ⟶ Y) (e : w ≫ v = n) : F.r v = F.r n + F.r (v ≫ q) := by
-  have := F.frobenius w v q
-  rw [reassoc_of% e, e, t.zero, F.zero] at this
-  linarith [F.sylvester v q, F.exact t]
-
 theorem lift (t : IsTri n q) (u : X ⟶ Y) : F.r (biprod.lift q u) = F.r q + F.r (n ≫ u) := by
   rw [F.of_fac t biprod.fst (biprod.lift_fst q u)]
   exact congrArg _ (le_antisymm (F.le_of_left biprod.inr (by ext <;> simp [t.zero])) (F.le_of_left biprod.snd))
-
-theorem desc (t : IsTri n q) (u : Y ⟶ X) : F.r (biprod.desc n u) = F.r n + F.r (u ≫ q) := by
-  rw [F.of_fac' t biprod.inl (biprod.inl_desc n u)]
-  exact congrArg _ (le_antisymm (F.le_of_right biprod.snd (by ext <;> simp [t.zero])) (F.le_of_right biprod.inr))
 
 end RankFn
 

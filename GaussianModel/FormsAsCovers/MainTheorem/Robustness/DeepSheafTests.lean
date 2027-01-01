@@ -35,10 +35,6 @@ def gauge (θ : ℝ) (X : 𝔸.Mod R) : ℝ := thin κ.U h (θ • h) X + θ * s
 
 def IsAdditive (t : 𝔸.Mod R → ℝ) : Prop := ∀ ⦃X Y Z⦄, IsExt X Y Z → κ.Has h X → κ.Has h Y → κ.Has h Z → t Y = t X + t Z
 
-structure IsTest (θ b : ℝ) (t : 𝔸.Mod R → ℝ) : Prop where
-  add : κ.IsAdditive h t
-  bound ⦃X⦄ : κ.Has h X → |t X| ≤ size h X + b * κ.gauge h θ X
-
 end Kind
 end
 

@@ -150,7 +150,6 @@ theorem isLeg (h : y ≠ 0) : IsLeg y y.leg := by obtain ⟨z, a, b⟩ := y.leg_
 theorem leg_unity_eq : leg unity f = ‖f.theta‖₊ :=
   congr($((isLeg unity_ne_zero).unique (w' := NormedField.valuation.comap theta.toRingHom) ⟨⟨by simp, by simpa using theta_le⟩, by simp⟩) f)
 @[simp] theorem leg_teich (a) : y.leg (teich a) = ‖a‖₊ := y.leg_spec.choose_spec.1.teich a
-theorem leg_le_gauss (h : y ≠ 0) : y.leg f ≤ gauss y.size f := (isLeg h).le f
 theorem leg_frob (h : y ≠ 0) : ((ℓ : ℚ_[ℓ]) • y).leg f.frob = y.leg f ^ ℓ := by
   have k := isLeg (smul_ne_zero Curve.ell_ne h)
   obtain ⟨w, e⟩ := exists_rpow (((ℓ : ℚ_[ℓ]) • y).leg.comap frob.toRingEquiv.toRingHom) (inv_pos.2 (two_pos.trans_le two_le))

@@ -172,12 +172,8 @@ theorem mono (h : MultiAt T N k M) (hk : k ≤ l) (hM : M ≤ M') : MultiAt T N 
 
 theorem zero : MultiAt (fun _ : κ → Test ι 𝕜 => (0 : Class P)) N k 0 := ⟨le_rfl, ⟨0, fun _ => rfl⟩, by simp⟩
 
-theorem neg (h : MultiAt T N k M) : MultiAt (fun φ => -T φ) N k M := ⟨h.1, let ⟨F, e⟩ := h.2; ⟨-F, by simp [e]⟩, fun d => (norm_neg _).trans_le (h.3 d)⟩
-
 theorem add (h : MultiAt T N k M) (h' : MultiAt S N k M') : MultiAt (fun φ => T φ + S φ) N k (M + M') :=
   ⟨add_nonneg h.1 h'.1, let ⟨F, e⟩ := h.2; let ⟨F', e'⟩ := h'.2; ⟨F + F', by simp [e, e']⟩, fun d => add_mul M M' _ ▸ norm_add_le_of_le (h.3 d) (h'.3 d)⟩
-
-theorem sub (h : MultiAt T N k M) (h' : MultiAt S N k M') : MultiAt (fun φ => T φ - S φ) N k (M + M') := by simpa only [sub_eq_add_neg] using h.add h'.neg
 
 theorem sum {T : A → (κ → Test ι 𝕜) → Class P} {M : A → ℝ} {s : Finset A} (h : ∀ a ∈ s, MultiAt (T a) N k (M a)) :
     MultiAt (fun φ => ∑ a ∈ s, T a φ) N k (∑ a ∈ s, M a) := by

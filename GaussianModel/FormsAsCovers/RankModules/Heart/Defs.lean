@@ -30,12 +30,8 @@ structure Twists (σ : Stability D) (J : Type) (β : ℝ) (size : ℝ → ℕ) w
 
 attribute [instance] Twists.commShift Twists.triangulated Twists.equivalence
 
-def margin (β : ℝ) : ℝ := β ^ 4 / 30
-
 namespace Twists
 variable {σ : Stability D} {J : Type} {β : ℝ} {size : ℝ → ℕ} (W : Twists σ J β size)
-
-def tilt (l : ℝ) (E : D) : ℝ := Shear.rank σ ((W.T W.last).obj E) - l * Shear.rank σ E
 
 structure Regular (E : D) : Prop where
   below : σ.below (π / 2) E

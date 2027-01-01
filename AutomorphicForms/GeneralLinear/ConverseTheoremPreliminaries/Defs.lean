@@ -74,8 +74,6 @@ def sumOverUnipotentCosets (A : G k m → ℂ) (h : G k m) : ℂ :=
   ∑' γ : Quotient (QuotientGroup.rightRel (Subgroup.closure {y : GL (Fin m) k | Uni y})), A (rat γ.out * h)
 def Cong (T : Finset (Pl k)) (M : (Ad k)ˣ) (y : G k n) : Prop :=
   ∀ v ∈ T, gv v y ∈ KO v n ∧ ∀ a b, ‖((gv v y).val - 1) a b‖ ≤ ‖pv v M.val‖
-def Aut (T : Finset (Pl k)) (a : G k m → ℂ) (𝒲 : Set (G k (m + 1) → ℂ)) : Prop := ∃ M, IsModulus₂ T M ∧ ∀ W ∈ 𝒲, ∀ γ, Cong T M (rat γ) →
-  sumOverUnipotentCosets (rs (fun g => W (g * rat γ)) a) 1 = sumOverUnipotentCosets (rs W a) 1
 def zt [AdeleTopologyProperties k] (c : k) (A φ : G k m → ℂ) (s : ℂ) : ℂ := ∫ h, A h * co c 0 φ h * exp (s * lnd h) ∂qm k m 0
 def Pure (f : Form k) : Prop := Eigen f ∧ (∃ M, IsModulus₂ Set.univ M ∧ Lev Set.univ M f.φ) ∧
   FiniteDimensional ℂ (Submodule.span ℂ {ψ : G k f.n → ℂ | ∃ o, transposeInverse₃ o = o ∧ ψ = fun g => f.φ (g * jE o)})

@@ -6,44 +6,6 @@ namespace ArtinGaloisProofs.F8B_hk2
 open ArtinGalois.Fam.F8B_hk2 ArtinGalois.Aut
 open LocalCorrespondence (lf)
 
-theorem centralCharacter_of_mem_formSpace (hS : ArtinGalois.Fam.NonzeroMembersCuspidalSameSpace) {K : DworkFamily.St.Fld} [NumberField K] {n : ℕ} {φ : RamanujanSelberg.G K n → ℂ} (hn : 0 < n)
-    (hφ : ArtinGalois.Fam.IsAlmostSphericalCuspForm φ) {c : (RamanujanSelberg.Ad K)ˣ →* Circle} (hc : Cen φ c) : ∀ ψ ∈ SatakeSpan φ, Cen ψ c := by
-  intro ψ hψ z
-  by_cases h0 : ψ = 0
-  · subst h0; intro g; simp
-  have hφs : φ ∈ SatakeSpan φ := self_mem_formSpace hφ.2 hφ.1
-  obtain ⟨a, ha⟩ := ((hS K n φ hn hφ ψ hψ h0).1).1.cen z
-  have hφ0 : φ ≠ 0 := hφ.1.ne
-  obtain ⟨g1, hg1⟩ := ne_at h0
-  have hcz : ∀ g, φ (RamanujanSelberg.blockScalarDiagonal n z * g) = (c z : ℂ) * φ g := hc z
-  suffices e : a = c z by intro g; rw [ha, e]
-  by_cases hs : φ + ψ = 0
-  · have hψ' : ψ = -φ := by rw [← sub_eq_zero, sub_neg_eq_add, add_comm]; exact hs
-    have h1 := ha g1
-    rw [hψ'] at h1 hg1
-    simp only [Pi.neg_apply, hcz, mul_neg, neg_inj] at h1 hg1
-    have hg1' : φ g1 ≠ 0 := neg_ne_zero.1 hg1
-    exact (mul_right_cancel₀ hg1' h1.symm)
-  obtain ⟨b, hb⟩ := ((hS K n φ hn hφ (φ + ψ) (Submodule.add_mem _ hφs hψ) hs).1).1.cen z
-  have key : ∀ g, ((c z : ℂ) - b) * φ g = (b - a) * ψ g := fun g => by
-    have := hb g
-    simp only [Pi.add_apply, hcz, ha] at this
-    linear_combination this
-  by_contra hne
-  by_cases hba : b = a
-  · subst hba
-    obtain ⟨g, hg⟩ := ne_at hφ0
-    have := key g
-    rw [sub_self, zero_mul] at this
-    exact hne (sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_right hg)).symm
-  · have hba' : b - a ≠ 0 := sub_ne_zero.2 hba
-    have hψv : ∀ g, ψ g = ((c z : ℂ) - b) / (b - a) * φ g := fun g => by
-      rw [div_mul_eq_mul_div, key g, mul_div_cancel_left₀ _ hba']
-    have h1 := ha g1
-    rw [hψv, hψv, hcz] at h1
-    have h2 : (c z : ℂ) * ψ g1 = a * ψ g1 := by rw [hψv]; linear_combination h1
-    exact hne (mul_right_cancel₀ hg1 h2).symm
-
 section sat
 variable {K : Type} [Field K] [NumberField K]
 
@@ -80,12 +42,4 @@ theorem satake_characterForm {c : (RamanujanSelberg.Ad K)ˣ →* Circle} {w : Ra
     simp [Multiset.esymm, Multiset.powersetCard_one, mul_comm]
 
 end sat
-theorem satakeAt_characterForm_prod {K : DworkFamily.St.Fld} [NumberField K] {n : ℕ} {φ : RamanujanSelberg.G K n → ℂ} {c : (RamanujanSelberg.Ad K)ˣ →* Circle} (hk : IsUnitaryHeckeCharacter₆ c)
-    (hcs : ∀ ψ ∈ SatakeSpan φ, Cen ψ c) {w : RamanujanSelberg.Pl K} {a : Multiset ℂ} (h : ArtinGalois.Fam.SatAt w φ a) :
-    ArtinGalois.Fam.SatAt w (toG c) {a.prod} := by
-  obtain ⟨ψ, hψ, hne, hs⟩ := h
-  have hc := hcs ψ hψ
-  refine ⟨toG c, self_mem_formSpace (spherical_characterForm hk) (isCuspForm_characterForm hk), (isCuspForm_characterForm hk).ne, satake_characterForm _ ?_ ?_⟩
-  · exact fun u => cen_unit hc hne w hs.2.1 u
-  · exact fun ϖ hϖ => cen_unif hc hne hs ϖ hϖ
 end ArtinGaloisProofs.F8B_hk2

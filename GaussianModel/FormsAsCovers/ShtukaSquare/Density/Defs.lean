@@ -29,8 +29,6 @@ attribute [instance] Equation.finι Equation.finJ Equation.finH
 
 def Equation.row {E : Type} [Ring E] (e : Equation K F) (y x : F → E) (i : e.ι) : E := y (e.a i) - ∑ j, ∑ h, y (e.a' j) * x (e.b h) * y (emb K F (e.c i j h))
 
-def Equation.Holds (e : Equation K F) (𝒞 : Contacts F) (ε : ℝ) : Prop := ∀ E [VField E] y x, 𝒞 E y x → Thin (3 / 4) ε (range (e.row y x))
-
 theorem Inside.map {l : Filter I} {κ} {A B : I → Set F} (h : Inside K l κ A B) (φ : F →ₒ Φ) {ψ : K →ₒ K'} (e : ∀ a, φ (emb K F a) = emb K' Φ (ψ a)) :
     Inside K' l κ (φ '' A ·) (φ '' B ·) := fun Λ z ε p => (h Λ z ε p).mono fun _ => (excess_image_le ψ.toRingHom φ.toRingHom e _ _).trans
 

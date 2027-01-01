@@ -9,25 +9,6 @@ open GeneralLinearForms.Proofs₂.CellBlockDeterminant GeneralLinearForms.Satake
 
 variable {𝕜 : Type} [RCLike 𝕜] {m : ℕ}
 
-lemma cel_iff_det_Bk_ne_zero (g : GL (Fin (m + 1)) 𝕜) : InLastColumnCell g ↔ (LowerLeftBlock₅ g.val).det ≠ 0 := by
-  show IsUnit (LowerLeftBlock₅ g.val) ↔ _
-  rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ne_zero]
-
-lemma cellLeviPart_val (g : GL (Fin (m + 1)) 𝕜) (h : (LowerLeftBlock₅ g.val).det ≠ 0) : (lowerLeftBlock₆ g).val = LowerLeftBlock₅ g.val := by
-  have hu : IsUnit (of fun a b : Fin m => g.val a.succ b.castSucc) := (cel_iff_det_Bk_ne_zero g).mpr h
-  unfold lowerLeftBlock₆ gm
-  rw [dif_pos hu]
-  rfl
-
-lemma cellUnipotentCoordinate_eq (g : GL (Fin (m + 1)) 𝕜) (h : (LowerLeftBlock₅ g.val).det ≠ 0) : cxp g = xk g.val := by
-  unfold cxp xk
-  rw [Matrix.coe_units_inv, cellLeviPart_val g h]
-  rfl
-
-lemma cap_eq (g : GL (Fin (m + 1)) 𝕜) (h : (LowerLeftBlock₅ g.val).det ≠ 0) : cap g = ak g.val := by
-  unfold cap ak
-  rw [cellUnipotentCoordinate_eq g h]
-
 lemma val_mul_diagonal_entry {k : ℕ} (y : GL (Fin k) 𝕜) (t : Fin k → 𝕜ˣ) (a c : Fin k) : (y * dg t).val a c = y.val a c * (t c).val := by
   rw [Units.val_mul]
   show (y.val * diagonal fun i => (t i).val) a c = _

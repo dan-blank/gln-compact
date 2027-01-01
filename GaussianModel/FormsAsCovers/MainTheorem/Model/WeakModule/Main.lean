@@ -143,14 +143,6 @@ theorem kernels {B ω} (g : G a) (k : IsConvex u.1) (ample : ∃ δ > (0 : ℝ),
 
 variable (A : Action (H := H) ⊤ (emb Y.C F)) [C.Fits A] (big : X.IsBig H)
 
-abbrev matrices : Matrices C.Y'.all C.Y'.C A.n := (C.rows A big).matrices
-
-variable {A} in
-theorem piece [NeZero d] {m : Deg H → ℕ} {W : ∀ a, Matrix (Fin (A.n a)) (Fin (m a)) F} (o : ∀ a i j, Lies (range odd) (W a i j))
-    (h : IsPiece A.R.matrices (Mx.img <| W ·)) : IsPiece (C.matrices A big) fun a => Mx.img ((W a).map C.values) := by
-  simp only [fun a => C.map_odd (o a)]
-  exact ((C.ready A).isPiece big (h.map C.mean) fun a i j => C.lies_mean (o a i j)).map (MulSemiringAction.toRingHom 𝔖 C.Y'.C regroup)
-
 end Conversion
 
 end FormsAsCovers.Summit.Weak

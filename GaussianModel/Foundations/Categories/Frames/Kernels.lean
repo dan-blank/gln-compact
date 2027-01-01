@@ -10,15 +10,6 @@ variable {S D : Type} [SmallCategory D] [Abelian D] [MonoidalCategory D] [Symmet
   {B W : S} {L : Lin} [World L] {κ : Type} [Finite κ] {C : Constants L} {Z : Flow} {A' : Z → L.Sub Unit} {σ : Sections C A'}
   {t : Chart L (ι.obj B)} (τ : Widths σ t) {w w' : ℝ≥0} {j k : ℕ} {π : Primes Z} (K : ModelKernelFamily π σ) {ψ φ : Z → ℝ} {E F : D}
 
-namespace Widths
-
-def emb (k) (X : Subobject (ι.obj (τ.T.obj w))) := t (rep (fun i : Fin k => ι.map (τ.m w i)) X)
-
-variable (l : w ≤ k) (X Y : Subobject (ι.obj (τ.T.obj w)))
-include l
-
-end Widths
-
 structure HasKernels (t : Chart L (ι.obj B)) (A : Z → Subobject (ι.obj W)) : Prop where
   keeps : Keeps t
   near {ψ : Z → ℝ} (k : ℕ) (w : ℝ) : IsProfile ψ → K.K k ψ ⊓ σ.T k w ∈ closure (.range (t ·))

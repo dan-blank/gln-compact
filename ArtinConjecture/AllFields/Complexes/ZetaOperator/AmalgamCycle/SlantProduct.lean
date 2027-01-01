@@ -16,7 +16,6 @@ theorem valid_units : (unitSys X S χ).Valid :=
 def sl (F : List (CoveringVertex n K) → M) (s : List (SubspaceFlagVertex K n)) : (unitSys X S χ).Ch →ₗ[R] M := Sys.desc _ fun t c => c • ez F s t
 
 theorem IsTwistedInvariantCochain.post (h : IsTwistedInvariantCochain X S χ F) (f : M →ₗ[R] N) : IsTwistedInvariantCochain X S χ fun s => f (F s) := ⟨by simp [h.nil], fun g m s => by rw [← map_smul, h.inv g m]⟩
-protected theorem IsTwistedInvariantCochain.cob (h : IsTwistedInvariantCochain X S χ F) : IsTwistedInvariantCochain X S χ (cob F) := ⟨rfl, fun g m s => by simp only [cob_map, ← cob_smul, h.inv g m]⟩
 theorem IsTwistedInvariantCochain.sl_of (h : IsTwistedInvariantCochain X S χ F) (s t c) : sl F s ((unitSys X S χ).of t c) = c • ez F s t :=
   Sys.IsCo.desc_of (Φ := unitSys X S χ) (η := fun t c => c • ez F s t) ⟨by simp, fun _ => ⟨by simp [add_smul], by simp [mul_smul]⟩, by simp, fun u t c _ _ => by
     have := eilenbergZilber_list_map id (u.1 * ·) F s t

@@ -57,19 +57,6 @@ theorem of_append (h : X.RegularSeq M (s ++ t)) : X.RegularSeq (M ⧸ (Ideal.ofL
   · obtain ⟨b, hb, n⟩ := SetLike.not_le_iff_exists.1 l
     exact seqAt_of_mem n hb
 
-theorem powers (h : X.RegularSeq M s) (e : List.Forall₂ (fun a b => ∃ n : ℕ, b = a ^ n) s t) : X.RegularSeq M t := by
-  refine fun x hx => weaklyRegular_powers (h x ?_) e
-  clear h
-  induction e with
-  | nil => exact hx
-  | cons e _ ih =>
-    obtain ⟨n, rfl⟩ := e
-    simp only [mem_zeros, Ideal.ofList_cons, sup_le_iff, Ideal.span_singleton_le_iff_mem] at hx ⊢
-    exact ⟨x.isPrime.mem_of_pow_mem n hx.1, ih hx.2⟩
-
-theorem pow (h : X.RegularSeq M s) (n : ℕ) : X.RegularSeq M (s.map (· ^ n)) :=
-  h.powers (List.forall₂_map_right_iff.2 (List.forall₂_same.2 fun _ _ => ⟨n, rfl⟩))
-
 theorem perm [IsNoetherianRing X.A] [Module.Finite X.A M] (h : X.RegularSeq M s) (e : s.Perm t) : X.RegularSeq M t := by
   rw [regularSeq_iff_seqAt] at h ⊢
   intro x hx

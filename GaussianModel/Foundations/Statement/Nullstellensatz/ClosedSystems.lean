@@ -11,8 +11,6 @@ def ExistsFlatSpecialisation : Prop := ∀ (K : Lin) [Tensor K] [Complete K], Ri
     (∀ b, ρ.LawSupportedIn (Iic b) → ρ'.LawSupportedIn (Iic b)) ∧ entropy ρ ≤ entropy ρ' ∧
     ∀ d C, P.IsTest d C → Flag.pair (P.statePower ρ d) (img E.j.toEmb C) ≤ Flag.pair (P.statePower ρ' d) (img E'.j.toEmb C)
 
-def Family.steps [Complete L] {I : Type} (C : I → RankOneConstantFlag L) : Family (fun _ => I × ℝ) L := fun n a => ((C a.1).above a.2).pow (Fin n)
-
 variable {J : Type} {ι : J → Type} [∀ a, Finite (ι a)]
 
 variable (ι) in
@@ -23,9 +21,5 @@ variable (ι) in
 instance WordIndex.finite : ∀ w, Finite (WordIndex ι w)
   | [] => inferInstanceAs (Finite Unit)
   | a :: w => have := finite w; inferInstanceAs (Finite (WordIndex ι w × ι a))
-
-def Spins.word (P : Spins) (X : ∀ a, L.Sub (ι a)) : ∀ w, L.Sub (WordIndex ι w)
-  | [] => ⊤
-  | a :: w => (P.word X w).tens (P.copy w.length (X a))
 
 end GaussianFoundations.Nullstellensatz

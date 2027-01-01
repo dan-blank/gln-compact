@@ -12,11 +12,6 @@ attribute [local instance] Abelian.hasFiniteBiproducts
 variable {F : Type} [OpField F] {ι κ : Type} [Fintype ι] [Fintype κ] {J : Type 1} {V : J → Type 1} [∀ j, Category.{0} (V j)] [∀ j, Abelian (V j)]
   [∀ j, SemiLength (V j)] [∀ j, Acts F (V j)] {g g' g'' : ∀ j, Pencil ι (V j) → ℝ} {c d : ℝ}
 
-theorem ExplicitWith.of_limit (h : ∀ η > 0, ∃ g', ExplicitWith F c g' ∧ ∀ j A, |g' j A - g j A| ≤ η * A.size) : ExplicitWith F c g :=
-  ⟨(h 1 one_pos).choose_spec.1.1, fun _ p =>
-    let ⟨g', e, near⟩ := h _ (half_pos p)
-    (e.2 _ (half_pos p)).imp fun _ h j A => (abs_sub_le _ (g' j A) _).trans (by linarith [h j A, near j A])⟩
-
 theorem ExplicitWith.add (h : ExplicitWith F c g) (h' : ExplicitWith F d g') : ExplicitWith F (c + d) fun j A => g j A + g' j A := by
   refine ⟨add_nonneg h.1 h'.1, fun η p => ?_⟩
   obtain ⟨y, a⟩ := h.2 _ (half_pos p)
@@ -36,14 +31,6 @@ theorem ExplicitWith.const_mul (h : ExplicitWith F d g) (p : 0 ≤ c) : Explicit
 theorem Explicit.add (h : Explicit F g) (h' : Explicit F g') : Explicit F fun j A => g j A + g' j A := ⟨_, h.choose_spec.add h'.choose_spec⟩
 
 theorem Explicit.const_mul (h : Explicit F g) (p : 0 ≤ c) : Explicit F fun j A => c * g j A := ⟨_, h.choose_spec.const_mul p⟩
-
-variable (F) in
-theorem Explicit.ordinary [Algebra ℚ F] [∀ j, Linear ℚ (V j)] (y : Rep ι) : Explicit F fun j (A : Pencil ι (V j)) => y.corank A :=
-  ⟨y.size + 1, by positivity, fun _ p => (Model.exists_ordinary F V y).imp fun _ e _ A => by simpa [e] using mul_nonneg p.le A.size_nonneg⟩
-
-theorem Explicit.subst [Algebra ℚ F] [∀ j, Linear ℚ (V j)] (h : Explicit F g) (m : ι → κ → ℚ) :
-    Explicit F fun j (A : Pencil κ (V j)) => g j ⟨A.src, A.tgt, fun i => ∑ k, m i k • A.map k⟩ :=
-  h.imp fun _ => .imp_right fun h η p => let ⟨y, h⟩ := h η p; (y.exists_subst V m).imp <| by intro _ e j A; rw [e]; exact h j _
 
 theorem Explicit.gain_le (h : Explicit F g) {j} {A B : Pencil ι (V j)} {X Y} {u : X ⟶ A.tgt} {v : Y ⟶ B.tgt}
     (le : ∀ y : Model F ι, IsNormal y.1 y.2 → A.gain y.corank u ≤ B.gain y.corank v) : A.gain (g j) u ≤ B.gain (g j) v := by

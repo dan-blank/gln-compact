@@ -59,10 +59,6 @@ theorem add (a : HasMean g m) (b : HasMean h n) : HasMean (fun v => g v + h v) (
 theorem map (a : HasMean g m) (L : V →L[ℝ] V') : HasMean (fun v => L (g v)) (L m) :=
   ((L.continuous.tendsto m).comp a).congr fun _ => by simp
 
-theorem neg (a : HasMean g m) : HasMean (fun v => -g v) (-m) := by simpa using a.map (-ContinuousLinearMap.id ℝ V)
-
-theorem sub (a : HasMean g m) (b : HasMean h n) : HasMean (fun v => g v - h v) (m - n) := by simpa only [sub_eq_add_neg] using a.add b.neg
-
 theorem sum {ι : Type} (s : Finset ι) {g : ι → Place F → V} {m : ι → V} (a : ∀ i ∈ s, HasMean (g i) (m i)) :
     HasMean (fun v => ∑ i ∈ s, g i v) (∑ i ∈ s, m i) :=
   (tendsto_finsetSum s a).congr fun _ => by simp only [smul_sum]; exact sum_comm
@@ -71,10 +67,6 @@ theorem const_mul {𝕜 : Type} [NormedRing 𝕜] [NormedAlgebra ℝ 𝕜] {g : 
     HasMean (fun v => c * g v) (c * m) := a.map (.mul ℝ 𝕜 c)
 
 theorem re {g : Place F → ℂ} {m} (a : HasMean g m) : HasMean (fun v => (g v).re) m.re := a.map Complex.reCLM
-
-theorem star {g : Place F → ℂ} {m} (a : HasMean g m) : HasMean (fun v => conj (g v)) (conj m) := a.map Complex.conjCLE.toContinuousLinearMap
-
-theorem ofReal {g : Place F → ℝ} {m} (a : HasMean g m) : HasMean (fun v => (g v : ℂ)) m := a.map Complex.ofRealCLM
 
 theorem congr (a : HasMean g m) (e : ∀ᶠ v in cofinite, g v = h v) : HasMean h m :=
   (a.add (hasMean_of_summable (g := h - g) (summable_zero.congr_cofinite (e.mono fun v e => by simp [e])))).of_eq (by simp) (by simp)

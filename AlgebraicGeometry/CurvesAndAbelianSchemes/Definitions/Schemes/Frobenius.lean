@@ -140,14 +140,6 @@ theorem frobenius_Spec {R : Type u} [CommRing R] (p n : ℕ) (hp : p.Prime) (hR 
       (((Spec (.of R)).frobenius p n hp (natCast_eq_zero_ΓSpec hR)).appTop s) = _
   rw [frobenius_appTop_apply, map_pow]
 
-theorem isIso_frobenius_Spec_of_bijective {R : Type u} [CommRing R] (p n : ℕ) (hp : p.Prime)
-    (hR : (p : R) = 0) (hbij : Function.Bijective (powCharRingHom R p n hp hR)) :
-    IsIso ((Spec (.of R)).frobenius p n hp (natCast_eq_zero_ΓSpec hR)) := by
-  rw [frobenius_Spec p n hp hR]
-  have : IsIso (CommRingCat.ofHom (powCharRingHom R p n hp hR)) :=
-    (ConcreteCategory.isIso_iff_bijective (CommRingCat.ofHom (powCharRingHom R p n hp hR))).2 hbij
-  infer_instance
-
 end Scheme
 
 end AlgebraicGeometry

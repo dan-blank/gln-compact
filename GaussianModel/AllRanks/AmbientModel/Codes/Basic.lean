@@ -37,11 +37,6 @@ theorem const {X : L.Sub ι} (h : Neutral X) : Precode W P fun _ => X :=
   ⟨fun _ e => ⟨0, fun _ => ⟨X, h.1, by simp [h.2, e.le]⟩⟩, fun _ e => ⟨1, one_pos, fun ξ => .of_forall fun p _ => by
     rw [distAt_eq (posDiv_cross one_pos ξ p), dist_self]; exact e.le⟩⟩
 
-theorem shift (h : Precode W P A) (t : ℝ) : Precode W P fun ξ => A (ξ + t) :=
-  ⟨fun ε e => let ⟨C, k⟩ := h.cheap ε e; ⟨C * exp t, fun ξ => by simpa only [mul_assoc, ← exp_add, add_comm t] using k (ξ + t)⟩, fun ε e =>
-    let ⟨c, z, k⟩ := h.crosses ε e
-    ⟨c * exp t, by positivity, fun ξ => by simpa only [mul_assoc c, ← exp_add, add_comm t, sub_add_eq_add_sub] using k (ξ + t)⟩⟩
-
 protected theorem perm (h : Precode W P A) (g) : Precode W P fun ξ => perm g (A ξ) :=
   ⟨fun ε e => (h.cheap ε e).imp fun _ k ξ => let ⟨X, x, k⟩ := k ξ; ⟨perm g X, (subbundle_perm_iff g).2 x, by simpa [ht_perm g x]⟩, by simpa only [distAt_perm] using h.crosses⟩
 
@@ -100,8 +95,6 @@ theorem map (h : Precode W P A) (f : Mat ι κ) : Precode W P fun ξ => (A ξ).m
 theorem comap (h : Precode W P A) (f : Mat κ ι) : Precode W P fun ξ => (A ξ).comap f := by
   simpa using (const (Neutral.relSymm (Neutral.relOfMat (f := f)))).relImage h
 theorem inf (h : Precode W P A) (k : Precode W P B) : Precode W P fun ξ => A ξ ⊓ B ξ := by convert (h.prod k).comap (Mat.pair 1 1 : Mat ι (ι ⊕ ι)) using 2; ext; simp
-theorem sup (h : Precode W P A) (k : Precode W P B) : Precode W P fun ξ => A ξ ⊔ B ξ := by simpa only [Lin.Sub.sup_eq_map] using (h.prod k).map (.fst + .snd)
-
 theorem finsetInf {J : Type*} {S : Finset J} {A : J → ℝ → L.Sub ι} (h : ∀ a ∈ S, Precode W P (A a)) : Precode W P fun ξ => S.inf (A · ξ) := by
   simpa only [← Finset.inf_apply] using Finset.inf_induction (p := Precode W P) (const Neutral.top) (fun _ a _ => a.inf) h
 

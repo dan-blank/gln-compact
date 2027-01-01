@@ -201,9 +201,6 @@ theorem Le.h0_eq (H : S.Le a b t) (h : Pair P a b) (l : t + w ≤ 0) : S.h0 a b 
   (S.h0_nonneg h w).antisymm' ((S.h0_mono h (by linarith)).trans ((S.le_iff h).1 H))
 theorem QuotientSlopesGe.h1_eq (H : S.QuotientSlopesGe a b t) (h : Pair P a b) (l : 0 ≤ t + w) : S.h1 a b w = 0 :=
   (S.h1_nonneg h w).antisymm' ((S.h1_anti h (by linarith)).trans ((S.ge_iff h).1 H))
-theorem QuotientSlopesGe.h0_eq (H : S.QuotientSlopesGe a b t) (h : Pair P a b) (l : 0 ≤ t + w) : S.h0 a b w = d b - d a + w * (r b - r a) :=
-  sub_eq_zero.1 (H.h1_eq h l)
-
 theorem Le.h0_le (H : S.Le a b t) (h : Pair P a b) (w : ℝ) : S.h0 a b w ≤ max (t + w) 0 * (r b - r a) := by
   obtain l | l := le_total (t + w) 0
   · simp [H.h0_eq h l, l]

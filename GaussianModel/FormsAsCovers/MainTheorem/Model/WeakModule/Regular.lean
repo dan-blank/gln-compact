@@ -64,43 +64,6 @@ theorem action_one (l : a.1 ≤ b.1) : (A.action big).act a b 1 = A.seqMat a b 1
 variable (A : Ready (H := H) ⊤ 𝕋) (big : X.IsBig H) [NeZero d] {m : Deg H → ℕ} {W : ∀ a, Matrix (Fin (A.n a)) (Fin (m a)) 𝕋.base.C} (piece : IsPiece A.R.matrices (Mx.img <| W ·))
 include piece
 
-theorem right_of_piece ⦃b : Deg H⦄ (c : IsConvex b.1) (_ : (⊤ : Degrees H) b) : ∀ ε > 0, ∃ᶠ θ : ℝ in 𝓝[>] 0, Mx.rk (W (b + θ • 𝐡)) ≤ Mx.rk (W b) + ε := fun ε p => by
-  let alg := algebraAlong ℚ (twice 𝕋.base.K)
-  obtain ⟨χ, val⟩ := piece.exists_hilbert
-  refine ((exists_small_step χ b 𝐡 p).and_eventually self_mem_nhdsWithin).mono fun θ h => ?_
-  linarith [h.1, show _ = Mx.rk (W b) from val b c, show _ = Mx.rk (W (b + θ • 𝐡)) from val _ (isConvex_add c (le_of_lt h.2) rfl)]
-
-theorem exactOn_wideMat_limitMatrix {Q} (q : X.Near H Q) {y : ℕ → Fin (d + 1) → Subring.center Y.Ring} (hy : ∀ n, Y.all.IsChart (Q n ∘ X.val n) (y n)) :
-    ExactOn (fun i a b => (A.wideMat big).act a b (Y.seq fun q => y q.1 i)) fun a => Mx.img (limitMatrix fun _ => W a) := by
-  obtain ⟨u, chart, val⟩ := exists_chart_eq Y H
-  have old : ExactOn (fun i a b => (A.wideMat big).act a b (Y.seq fun _ => u i)) fun a => Mx.img (limitMatrix fun _ => W a) :=
-    (piece.exact.map (mk₃.comp (Pi.constRingHom ..))).congr fun i a => by
-      rw [coordinates, val, A.wideMat_seq big (.of_forall fun _ => mem_step (u := 𝐡) (Y.mem_of_isChart chart i) a)]; rfl
-  refine have k := keeps_wide big (A := A) ⟨piece.one, piece.mem⟩ (A.right_of_piece piece); ExactOn.change (R := Rows.matrices (F := Y.wide) (A.wideMat big)) ⟨k.one, k.mem⟩ (x := fun i => ⟨_, seq_central fun q => (y q.1 i).2⟩) (y := fun i => ⟨_, seq_central fun _ => (u i).2⟩)
-    (seq_chart_mem_wideSec q hy) (fun i => Free.seq_mem (g := 𝐡) (fun _ => Y.mem_of_isChart chart i) H.2) (fun j => ?_) old
-  obtain ⟨b, near, e⟩ := exists_near_sum q hy (SetLike.pow_mem_graded (A := Y.all.part H) (i := 𝐡) (d + 1) (Y.mem_of_isChart chart j))
-  refine ⟨fun i => Y.seq fun q => b i q.1, fun i => (mem_wideSec (nsmul_mem H.2 d)).2 ⟨_, (seq_apply _).symm, (near i).comp Summit.tendsto_stage⟩, ?_⟩
-  simp only [← map_mul, ← map_sum, ← map_pow]
-  rw [seq_apply, seq_apply]
-  exact mk₃_eq_iff.2 ((e.comp Summit.tendsto_stage).congr fun _ => by simp)
-
-theorem isPiece (o : ∀ a i j, Lies (range TestsBoundedBy.odd) (W a i j)) : IsPiece (A.action big).matrices fun a => Mx.img (limitMatrix fun _ => W a) := by
-  have keeps : Keeps (A.action big).matrices fun a => Mx.img (limitMatrix fun _ => W a) :=
-    ⟨fun c m => by dsimp only; rw [A.action_one big le_rfl]; exact proj_piece (A := A) ⟨piece.one, piece.mem⟩ c _ m, fun p q m => action_mem big (A := A) ⟨piece.one, piece.mem⟩ (A.right_of_piece piece) o p q m _⟩
-  obtain ⟨x, chart, val⟩ := exists_chart_eq 𝕋.base.flat H
-  obtain ⟨Q, q⟩ := X.exists_near H.2
-  choose y N hy t span mem using fun n => 𝕋.exists_slow_chart (q.polytope n)
-  obtain ⟨v, eq⟩ : ∃ v : _ → Subring.center 𝕋.base.flat.Ring, ∀ i, (v i).1 = fun n => twice _ (𝕋.change.hom (Y.fn (y n i))) :=
-    ⟨fun i => Tests.Tower.scalar (T := 𝕋.base.flat.tower) fun n => ⟨_, map_central (twice _) (map_central 𝕋.change.hom (Subring.mem_center_iff.2
-      ((UltraPower.mk_surjective late).forall.2 fun s => Commute.map (Subring.mem_center_iff.1 (y n i).2 s) Y.fn)))⟩, fun _ => rfl⟩
-  have sec i : (v i).1 ∈ 𝕋.base.flat.all.sec H := eq i ▸ (Tests.Tower.mem_sec (T := 𝕋.base.flat.tower) q).2 (.of_mem (mem · i))
-  have mid : ExactOn (fun i a b => (A.action big).act a b (v i)) _ := (A.exactOn_wideMat_limitMatrix big piece q hy).congr fun i a =>
-    (action_eq_wide A big (x := fun q => 𝕋.change.hom (Y.fn (y q.1 i))) (β := fun q => y q.1 i) (a := a) (b := a + 𝐡) (fun n => ⟨_, t n, fun _ => span n i⟩) q (sec i)
-      (congrArg 𝕋.base.flat.fn (eq i)) (.of_forall fun _ => rfl) (seq_chart_mem_wideSec q hy i) le_rfl |>.trans (congrArg _ (ev_central fun q => (y q.1 i).2))).symm
-  refine ⟨keeps, (ExactOn.change keeps (x := x) (y := v) (mem_of_isChart chart) sec (fun j => ?_) mid).congr fun i a => by rw [coordinates, val]⟩
-  simpa only [zero_add] using! exists_sum_chart chart (Model.Near.zero (X := X)).convex
-    (𝕋.base.flat.sec_le (zero_add _).ge (SetLike.pow_mem_graded (A := 𝕋.base.flat.all.part H) (i := 𝐡) (d + 1) (sec j)))
-
 end Ready
 
 end FormsAsCovers.Summit.Weak

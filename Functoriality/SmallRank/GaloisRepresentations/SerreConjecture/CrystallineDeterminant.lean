@@ -56,16 +56,6 @@ end TotallyRealModularity.H.i
 end
 end
 section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField PadicHodge PH WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A LocalCoefficients.Gal
-noncomputable section
-namespace TotallyRealModularity.H.i
-variable {l : ℕ} [Fact l.Prime]
-def rk (k : Type) [Field k] [Algebra k Qb] (j : Qb →+* Ql l) : k →+* Ql l := j.comp (algebraMap k Qb)
-end TotallyRealModularity.H.i
-end
-end
-section
 open scoped Matrix Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing LocalLiftingRing.B PadicHodge PH
 noncomputable section

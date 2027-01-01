@@ -56,9 +56,5 @@ def holomorphicSubringOfExpAdd [IsUltrametricDist CC] (β : Fin (m + 1) → (Fin
   mul_mem' := fun ⟨K, hK⟩ ⟨L, hL⟩ => ⟨_, HLe_mul_of hr hex hβ hK hL⟩
   neg_mem' := fun ⟨K, hK⟩ => ⟨K, HLe_neg hK⟩
 
-theorem mem_holomorphic_ring_iff_mem_Hl [IsUltrametricDist CC] (hr : ∀ i, 0 ≤ r i)
-    (hex : ∀ y z : Fin (m + 1) → CC, ex y * ex z = (ex (y + z) : PS m CC))
-    (hβ : ∀ i a b, β i (a + b) = β i a + β i b) (f : PS m CC) :
-    f ∈ holomorphicSubringOfExpAdd β r hr hex hβ ↔ f ∈ HolomorphicFunctions β r := Iff.rfl
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm

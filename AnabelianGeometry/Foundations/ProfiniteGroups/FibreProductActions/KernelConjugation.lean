@@ -1,5 +1,6 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.Statement
+import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
+import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
 
 noncomputable section
 

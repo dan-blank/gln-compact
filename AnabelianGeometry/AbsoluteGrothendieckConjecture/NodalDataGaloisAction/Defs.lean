@@ -27,12 +27,6 @@ structure Mor (X : Fam p S) (X' : Fam p S') where
   hvx : ∀ b : GraphFlag k n, S'.vx (τ b) = σ (S.vx b)
   hfl : ∀ b : GraphFlag k n, τ (flip b) = flip (τ b)
   ψ : ∀ (v : Fin (S.r + 1)) (w : Fin (S'.r + 1)), σ v = w → (X v).M ≃+* (X' w).M
-def Mor.refl (X : Fam p S) : Mor X X where
-  σ := Equiv.refl _
-  τ := Equiv.refl _
-  hvx _ := rfl
-  hfl _ := rfl
-  ψ v w h := by cases h; exact RingEquiv.refl _
 def Mor.trans {X : Fam p S} {X' : Fam p S'} {X'' : Fam p S''} (μ : Mor X X') (μ' : Mor X' X'') : Mor X X'' where
   σ := μ.σ.trans μ'.σ
   τ := μ.τ.trans μ'.τ

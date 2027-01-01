@@ -61,10 +61,6 @@ theorem limit (h : ∀ ε > 0, ∃ X', Descends F X' ∧ ∀ B g, dist (X B g) (
   (h _ (half_pos pos)).mono fun _ ⟨Y, y, h⟩ => ⟨Y, y, fun B g u c => by
     grw [dist_triangle _ ((each κ u).image (X' B g)), Lin.Map.dist_image_le, k, h B g u c, add_halves]⟩
 
-theorem prod (h : Descends F X) (k : Descends F Y) : Descends F fun B g => (X B g).prod (Y B g) := (h.comap _).inf (k.comap _)
-
-theorem sup (h : Descends F X) (k : Descends F X') : Descends F fun B g => X B g ⊔ X' B g := ((h.prod k).map _).congr fun _ _ => (Lin.Sub.sup_eq_map ..).symm
-
 theorem inter {X : β → Board σ → GalQ → L.Sub κ} (h : ∀ b, Descends F (X b)) : Descends F fun B g => .inter (X · B g) := by
   unfold Lin.Sub.inter
   induction @Finset.univ β (.ofFinite β) using Finset.cons_induction with

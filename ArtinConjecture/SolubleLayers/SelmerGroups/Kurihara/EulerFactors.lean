@@ -48,10 +48,6 @@ theorem apply_euler (f : Iwasawa A (Cl K S) →+* B) (w φ) :
     f (θ.euler S w φ) = ((θ.H w).map (f.comp (algebraMap A _))).eval (f (of A (cl K S φ))) := by
   rw [euler, aeval_def, hom_eval₂, eval_map]
 
-theorem apply_cofactor (f : Iwasawa A (Cl K S) →+* B) (q : Marked p) : f (θ.cofactor S q) =
-    -f (of A (cl K S q.φ)) * ((θ.H q.w).map (f.comp (algebraMap A _))).derivative.eval (f (of A (cl K S q.φ))) := by
-  rw [cofactor, aeval_def, hom_eval₂, derivative_map, eval_map, eval₂_mul, eval₂_neg, eval₂_X]
-
 @[simp] theorem mapCoeff_euler (j : A →+* A') (w φ) : mapCoeff _ j (θ.euler S w φ) = (θ.map j).euler S w φ := by
   rw [euler, euler, aeval_def, aeval_def, hom_eval₂, map_H, eval₂_map, mapCoeff_of]
   congr 1; exact RingHom.ext fun a => mapCoeff_algebraMap j a
@@ -130,10 +126,6 @@ theorem lower_eul (h : S ⊆ T) (hZ : IsPrimeSet K Z) : lower K A h (θ.eul T Z)
   refine (MonoidHom.map_finprod_mem _ (lower K.toSubgroup A h).toMonoidHom (finite_out hZ)).trans ?_
   exact finprod_mem_congr rfl fun v _ => θ.lower_euler h _ _
 
-theorem mapCoeff_eul (j : A →+* A') (hZ : IsPrimeSet K Z) : mapCoeff _ j (θ.eul S Z) = (θ.map j).eul S Z := by
-  refine (MonoidHom.map_finprod_mem _ (mapCoeff (Cl K.toSubgroup S) j).toMonoidHom (finite_out hZ)).trans ?_
-  exact finprod_mem_congr rfl fun v _ => θ.mapCoeff_euler j _ _
-
 theorem eul_mem (M : Submonoid (Iwasawa A (Cl K.toSubgroup S)))
     (h : ∀ w ∈ Z, ∀ φ, w.IsFrob K φ → θ.euler S w φ ∈ M) : θ.eul S Z ∈ M :=
   finprod_mem_induction (s := {v : MulAction.orbitRel.Quotient K.toSubgroup (Place p) | v.out ∈ Z}) (· ∈ M)
@@ -165,26 +157,6 @@ theorem NormRel.eul_prime (h : θ.NormRel S) (hw : w ∉ S) (hφ : w.IsFrob K φ
     θ.eul S (w.prime K) = θ.euler S w φ := by
   simp only [eul, mem_prime_iff, Quotient.out_eq, finprod_cond_eq_left]
   exact h.euler_eq hw hφ (mem_prime_iff.2 (Quotient.out_eq _)) (Classical.epsilon_spec (Place.exists_isFrob K _))
-
-theorem NormRel.eul_biUnion (h : θ.NormRel S) {v : ι → Place p} (hv : ∀ i j, ∀ g ∈ K.toSubgroup, g • v i = v j → i = j)
-    {φ : ι → 𝔾 p} (hφ : ∀ i, (v i).IsFrob K (φ i)) (I : Finset ι) (hS : ∀ i ∈ I, v i ∉ S) :
-    θ.eul S (⋃ i ∈ I, (v i).prime K) = ∏ i ∈ I, θ.euler S (v i) (φ i) := by
-  classical
-  induction I using Finset.induction_on with
-  | empty => simp
-  | insert i I hi ih =>
-    rw [Finset.set_biUnion_insert, θ.eul_union (Place.isPrimeSet_prime _ _) (isPrimeSet_biUnion v I)
-      (disjoint_prime (isPrimeSet_biUnion v I).stable (notMem_biUnion hv hi)).symm,
-      ih fun j hj => hS j (by simp [hj]), h.eul_prime (hS i (by simp)) (hφ i), Finset.prod_insert hi]
-
-theorem NormRel.eul_eq_prod [Fintype ι] (h : θ.NormRel S) (hZ : IsStable K Z) {v : ι → Place p} (hv : IsReps K Z v)
-    {φ : ι → 𝔾 p} (hφ : ∀ i, (v i).IsFrob K (φ i)) (hS : ∀ i, v i ∉ S) :
-    θ.eul S Z = ∏ i, θ.euler S (v i) (φ i) := by
-  rw [← h.eul_biUnion hv.inj hφ _ fun i _ => hS i]
-  congr 1
-  refine Set.Subset.antisymm (fun w hw => ?_) (Set.iUnion₂_subset fun i _ => prime_subset hZ (hv.mem i))
-  obtain ⟨i, hi⟩ := hv.surj w hw
-  exact Set.mem_biUnion (Finset.mem_univ i) hi
 
 theorem NormRel.lower_meas (h : θ.NormRel S) (hT : IsLevel K T) (k : S ⊆ T) :
     lower K A k (θ.meas T) = θ.eul S (T \ S) * θ.meas S := by

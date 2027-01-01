@@ -239,32 +239,6 @@ theorem finite_residue_ps [IsLocalRing A] [Finite (ResidueField A)] :
   rw [maximalIdeal_eq, Ideal.mem_comap, map_sub, constantCoeff_C]
   exact Ideal.Quotient.eq.1 (Quotient.out_eq _)
 
-omit [Finite σ] in
-theorem ker_map_eq (P : Ideal A) (hP : P.FG) :
-    RingHom.ker (MvPowerSeries.map (σ := σ) (Ideal.Quotient.mk P)) = P.map (C (σ := σ)) := by
-  classical
-  apply le_antisymm
-  · obtain ⟨s, rfl⟩ := hP
-    intro f hf
-    have : ∀ d, ∃ c : s → A, ∑ i, c i • (i : A) = coeff d f := by
-      intro d
-      have h1 : coeff d f ∈ Ideal.span (s : Set A) := by
-        rw [← Ideal.Quotient.eq_zero_iff_mem, ← coeff_map, (RingHom.mem_ker).1 hf]; simp
-      exact (Submodule.mem_span_finset' ..).1 h1
-    choose c hc using this
-    let g : s → MvPowerSeries σ A := fun i d => c d i
-    have : f = ∑ i : s, g i * C (i : A) := by
-      ext d
-      rw [map_sum, ← hc d]
-      simp only [coeff_mul_C, smul_eq_mul]
-      rfl
-    rw [this]
-    exact Ideal.sum_mem _ fun i _ =>
-      Ideal.mul_mem_left _ _ (Ideal.mem_map_of_mem _ (Ideal.subset_span i.2))
-  · rw [Ideal.map_le_iff_le_comap]
-    intro a ha
-    simp [RingHom.mem_ker, Ideal.Quotient.eq_zero_iff_mem.2 ha]
-
 theorem le_dim_ps : ringKrullDim A + Nat.card σ ≤ ringKrullDim (MvPowerSeries σ A) := by
   have h : ∀ n : ℕ, ringKrullDim A + n ≤ ringKrullDim (MvPowerSeries (Fin n) A) := by
     intro n

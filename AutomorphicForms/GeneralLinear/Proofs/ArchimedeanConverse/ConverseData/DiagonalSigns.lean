@@ -71,14 +71,6 @@ theorem cS_up (hb : St_base) (S : Finset (Pl k)) (h : G k m) : EisensteinSums.cS
     · rfl
     · rw [map_one]
 
-theorem cS_tinv_eq_tinv_cS (hb : St_base) (hW : InverseTransposeLongWeylRules) (S : Finset (Pl k)) (h : G k n) : EisensteinSums.cS S (transposeInverse₃ h) = transposeInverse₃ (EisensteinSums.cS S h) := by
-  refine (hb.cmp k n).ext _ _ ?_ fun v => ?_
-  · rw [(cS_spec (hb.cmp k _) S _).1, infComponent_transposeInv hW, (cS_spec (hb.cmp k _) S _).1, t1]
-  · rw [(cS_spec (hb.cmp k _) S _).2, localComponent_transposeInv hW, localComponent_transposeInv hW, (cS_spec (hb.cmp k _) S _).2]
-    split_ifs
-    · rfl
-    · rw [t1]
-
 theorem act_eq (hc : AdelicGLComponentProperties k n) (S : Finset (Pl k)) (μ : G k n →₀ ℂ) (κ : G k n → ℂ) {x x' : G k n} (e : ∀ v ∈ S, gv v x = gv v x') :
     act μ (fun g => κ (EisensteinSums.cS S g)) x = act μ (fun g => κ (EisensteinSums.cS S g)) x' := by
   unfold act

@@ -54,8 +54,6 @@ variable {ℓ r : ℕ} [Fact ℓ.Prime] (S : System ℓ r) {p : ℕ} {σ : GalQ}
 
 def intTrace (p k : ℕ) : ℤ := powerSum (S.χ p) k
 
-theorem eventually_good : ∀ᶠ p : Nat.Primes in cofinite, S.Good p := eventually_primes_iff.2 S.pure
-
 namespace Good
 variable {S} (h : S.Good p)
 include h

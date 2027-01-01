@@ -97,10 +97,5 @@ theorem exists_open_subgroup_map_mem (hG : IsOpen (G1 : Set (padicAbsGaloisGroup
   obtain rfl : τ = σ := Subtype.ext h3
   exact h2
 
-theorem hom_conj_invariant {V : Subgroup F} {φ : V → ℂ_[p]} (hφ : isContinuousHomToCp p V φ) (a b : V) : φ (a * b * a⁻¹) = φ b := by
-  have h1 := hφ.2 (a * b * a⁻¹) a
-  rw [inv_mul_cancel_right, hφ.2 a b] at h1
-  linear_combination -h1
-
 end
 end AbsoluteGrothendieck.CrossedProductTowers.TowerReduction₂

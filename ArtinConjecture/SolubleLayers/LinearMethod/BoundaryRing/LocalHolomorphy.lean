@@ -22,9 +22,6 @@ theorem UnifLim.inv {X : Type} {M : Submonoid (X → C)} {U : Set X} (hM : UnifL
 
 namespace Chars
 variable {D Dp : Set G} {X Y : Set (Chars G C)}
-theorem seesOnly_iff {f : Chars G C → α} : SeesOnly D f ↔ ∀ χ ψ : Chars G C, (∀ d ∈ D, χ d = ψ d) → f χ = f ψ :=
-  ⟨fun h χ ψ k => by simpa using h ψ (χ / ψ) fun d hd => by simp [k d hd], fun h χ ν k => h _ _ fun d hd => by simp [k d hd]⟩
-
 namespace HolOn
 theorem mono (h : HolOn X f) (k : Y ⊆ X) : HolOn Y f := fun U hU χ hχ =>
   let ⟨a, b, ha, hb, n, e⟩ := h U hU χ (hχ.imp_left (k ·)); ⟨a, b, ha, hb, n, fun ψ h => e ψ (h.imp_left (k ·))⟩
@@ -47,15 +44,8 @@ theorem smul {f : Chars G C → C} (h : HolOn X f) (k : HolOn X g) : HolOn X fun
 theorem mul {f g : Chars G C → R} (h : HolOn X f) (k : HolOn X g) : HolOn X fun χ => f χ * g χ :=
   bilin (LinearMap.mul C R) norm_mul_le h k
 theorem neg (h : HolOn X f) : HolOn X fun χ => -f χ := by simpa using (const (-1 : C)).smul h
-theorem sub (h : HolOn X f) (k : HolOn X g) : HolOn X fun χ => f χ - g χ := by simpa only [sub_eq_add_neg] using h.add k.neg
 theorem sum (s : Finset α) {f : α → Chars G C → V} (h : ∀ i ∈ s, HolOn X (f i)) : HolOn X fun χ => ∑ i ∈ s, f i χ := by
   rw [← Finset.sum_fn]; exact Finset.sum_induction f _ (fun _ _ => add) (const 0) h
-theorem prod (s : Finset α) {f : α → Chars G C → A} (h : ∀ i ∈ s, HolOn X (f i)) : HolOn X fun χ => ∏ i ∈ s, f i χ := by
-  rw [← Finset.prod_fn]; exact Finset.prod_induction f _ (fun _ _ => mul) (const 1) h
-theorem pow {f : Chars G C → A} (h : HolOn X f) (n : ℕ) : HolOn X fun χ => f χ ^ n := by simpa using prod (Finset.range n) fun _ _ => h
-theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h : ∀ i j, HolOn X fun χ => f χ i j) :
-    HolOn X fun χ => (f χ).det := by
-  simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
 end HolOn
 
 namespace BddOver
@@ -80,12 +70,6 @@ theorem mul {f g : Chars G C → R} (h : BddOver D f) (k : BddOver D g) : BddOve
   bilin (LinearMap.mul C R) norm_mul_le h k
 theorem sum (s : Finset α) {f : α → Chars G C → V} (h : ∀ i ∈ s, BddOver D (f i)) : BddOver D fun χ => ∑ i ∈ s, f i χ := by
   rw [← Finset.sum_fn]; exact Finset.sum_induction f _ (fun _ _ => add) (const 0) h
-theorem prod (s : Finset α) {f : α → Chars G C → A} (h : ∀ i ∈ s, BddOver D (f i)) : BddOver D fun χ => ∏ i ∈ s, f i χ := by
-  rw [← Finset.prod_fn]; exact Finset.prod_induction f _ (fun _ _ => mul) (const 1) h
-theorem pow {f : Chars G C → A} (h : BddOver D f) (n : ℕ) : BddOver D fun χ => f χ ^ n := by simpa using prod (Finset.range n) fun _ _ => h
-theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h : ∀ i j, BddOver D fun χ => f χ i j) :
-    BddOver D fun χ => (f χ).det := by
-  simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
 end BddOver
 end Chars
 
@@ -150,15 +134,11 @@ theorem smul {f : Chars G C → C} (h : E.HolAt c f) (k : E.HolAt c g) : E.HolAt
 theorem mul {f g : Chars G C → R} (h : E.HolAt c f) (k : E.HolAt c g) : E.HolAt c fun χ => f χ * g χ :=
   bilin (LinearMap.mul C R) norm_mul_le h k
 theorem neg (h : E.HolAt c f) : E.HolAt c fun χ => -f χ := by simpa using (const (-1 : C)).smul h
-theorem sub (h : E.HolAt c f) (k : E.HolAt c g) : E.HolAt c fun χ => f χ - g χ := by simpa only [sub_eq_add_neg] using h.add k.neg
 theorem sum (s : Finset α) {f : α → Chars G C → V} (h : ∀ i ∈ s, E.HolAt c (f i)) : E.HolAt c fun χ => ∑ i ∈ s, f i χ := by
   rw [← Finset.sum_fn]; exact Finset.sum_induction f _ (fun _ _ => add) (const 0) h
 theorem prod (s : Finset α) {f : α → Chars G C → A} (h : ∀ i ∈ s, E.HolAt c (f i)) : E.HolAt c fun χ => ∏ i ∈ s, f i χ := by
   rw [← Finset.prod_fn]; exact Finset.prod_induction f _ (fun _ _ => mul) (const 1) h
 theorem pow {f : Chars G C → A} (h : E.HolAt c f) (n : ℕ) : E.HolAt c fun χ => f χ ^ n := by simpa using prod (Finset.range n) fun _ _ => h
-theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h : ∀ i j, E.HolAt c fun χ => f χ i j) :
-    E.HolAt c fun χ => (f χ).det := by
-  simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
 theorem of_pow (M : ℝ) (h : ∀ k : ℕ, ∃ g, E.HolAt c g ∧ ∀ χ ∈ E.nearSet C c, ‖f χ - g χ‖ ≤ M * ‖E.t χ‖ ^ k) : E.HolAt c f := by
   refine E.holAt_iff.2 fun U hU => .of_approx |M| fun ε hε => ?_
   obtain ⟨r, -, h1, hr⟩ := hU.subset_ball_on E.D
@@ -193,9 +173,6 @@ theorem sum (s : Finset α) {f : α → Chars G C → V} (h : ∀ i ∈ s, E.Hol
 theorem prod (s : Finset α) {f : α → Chars G C → A} (h : ∀ i ∈ s, E.HolNear (f i)) : E.HolNear fun χ => ∏ i ∈ s, f i χ := by
   rw [← Finset.prod_fn]; exact Finset.prod_induction f _ (fun _ _ => mul) (const 1) h
 theorem pow {f : Chars G C → A} (h : E.HolNear f) (n : ℕ) : E.HolNear fun χ => f χ ^ n := by simpa using prod (Finset.range n) fun _ _ => h
-theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h : ∀ i j, E.HolNear fun χ => f χ i j) :
-    E.HolNear fun χ => (f χ).det := by
-  simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
 theorem inv {f g : Chars G C → C} (h : E.HolNear f) (hg : E.HolNear g) (k : ∀ᶠ χ in E.near C, ‖f χ * g χ - 1‖ ≤ ‖E.t χ‖) :
     E.HolNear fun χ => (f χ)⁻¹ := by
   refine (hg.mul (((h.mul hg).eventually.and (E.eventually_near'.1 k)).exists.imp fun _ h => h.1.inv h.2)).congr (k.mono fun χ k => ?_)
@@ -218,8 +195,6 @@ theorem affine (h : E.HolNear f) (χ₀ : Chars G C) (k : E.IsHom E' φ) : E'.Ho
   rintro _ ⟨g, j, rfl⟩
   exact (((k.1.pow j).mul (((Hol.apply g).affine χ₀ φ).holAt E' _)).unif hU).congr fun χ _ => by simp [t]
 theorem comp (h : E.HolNear f) (k : E.IsHom E' φ) : E'.HolNear fun χ => f (χ.comp φ) := by simpa using h.affine 1 k
-theorem translate (h : E.HolNear f) (χ₀ : Chars G C) : E.HolNear fun χ => f (χ₀ * χ) := by
-  simpa only [show ∀ χ : Chars G C, χ.comp (.id G) = χ from fun _ => rfl] using h.affine χ₀ E.isHom_id
 theorem approx (h : E.HolNear f) (hU : Affinoid U) : ∀ᶠ χ in E.near C, Approx U fun δ => f (χ * δ) := by
   obtain ⟨c, h⟩ := h
   obtain ⟨r, h0, h1, hr⟩ := hU.subset_ball_on E.D
@@ -237,8 +212,6 @@ end HolNear
 namespace OverFun
 theorem congr (h : E.OverFun f) (k : ∀ᶠ χ in E.near C, f χ = g χ) : E.OverFun g :=
   ⟨h.1.congr k, h.2.imp fun _ h => (h.and k).mono fun _ h => h.2 ▸ h.1⟩
-theorem apply [CompactSpace G] (g : G) : E.OverFun fun χ : Chars G C => (χ g : C) :=
-  ⟨(Hol.apply g).holNear E, 1, .of_forall fun χ => (norm_eq_one χ g).le⟩
 theorem const (v : V) : E.OverFun fun _ : Chars G C => v := ⟨.const v, ‖v‖, by simp⟩
 theorem add (h : E.OverFun f) (k : E.OverFun g) : E.OverFun fun χ => f χ + g χ :=
   ⟨h.1.add k.1, let ⟨a, h⟩ := h.2; let ⟨b, k⟩ := k.2; ⟨a + b, (h.and k).mono fun _ h => norm_add_le_of_le h.1 h.2⟩⟩
@@ -253,15 +226,8 @@ theorem smul {f : Chars G C → C} (h : E.OverFun f) (k : E.OverFun g) : E.OverF
 theorem mul {f g : Chars G C → R} (h : E.OverFun f) (k : E.OverFun g) : E.OverFun fun χ => f χ * g χ :=
   bilin (LinearMap.mul C R) norm_mul_le h k
 theorem neg (h : E.OverFun f) : E.OverFun fun χ => -f χ := by simpa using (const (-1 : C)).smul h
-theorem sub (h : E.OverFun f) (k : E.OverFun g) : E.OverFun fun χ => f χ - g χ := by simpa only [sub_eq_add_neg] using h.add k.neg
 theorem sum (s : Finset α) {f : α → Chars G C → V} (h : ∀ i ∈ s, E.OverFun (f i)) : E.OverFun fun χ => ∑ i ∈ s, f i χ := by
   rw [← Finset.sum_fn]; exact Finset.sum_induction f _ (fun _ _ => add) (const 0) h
-theorem prod (s : Finset α) {f : α → Chars G C → A} (h : ∀ i ∈ s, E.OverFun (f i)) : E.OverFun fun χ => ∏ i ∈ s, f i χ := by
-  rw [← Finset.prod_fn]; exact Finset.prod_induction f _ (fun _ _ => mul) (const 1) h
-theorem pow {f : Chars G C → A} (h : E.OverFun f) (n : ℕ) : E.OverFun fun χ => f χ ^ n := by simpa using prod (Finset.range n) fun _ _ => h
-theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h : ∀ i j, E.OverFun fun χ => f χ i j) :
-    E.OverFun fun χ => (f χ).det := by
-  simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
 theorem pi [Fintype α] {f : Chars G C → α → V} (h : ∀ i, E.OverFun fun χ => f χ i) : E.OverFun f := by
   classical simpa [Finset.univ_sum_single] using sum Finset.univ fun i _ => (h i).map (.single C (fun _ => V) i)
 theorem affine (h : E.OverFun f) (χ₀ : Chars G C) (k : E.IsHom E' φ) : E'.OverFun fun χ => f (χ₀ * χ.comp φ) :=

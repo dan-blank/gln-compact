@@ -41,39 +41,6 @@ theorem isMor_lin (A : Matrix ι κ (Q2 p)) : (𝔈.disc κ).IsMor (𝔈.disc ι
   rw [Finset.sum_fn] at this
   exact this ()
 
-theorem tendsto_rad_smul {S : Type} {l : Filter S} {k : S → Q2 p} {x : S → 𝔈.X} (hk : Tendsto k l (𝓝 0)) (hρ : ρ < 1)
-    (hx : ∀ᶠ s in l, 𝔈.D.rad (x s) ≤ ρ) : Tendsto (fun s => 𝔈.D.rad (k s • x s)) l (𝓝 0) := by
-  have e (n : ℕ) (x : 𝔈.X) : 𝔈.D.rad ((p : Q2 p) ^ n • x) = 𝔈.D.rad x ^ (p ^ 2) ^ n := by
-    induction n with
-    | zero => simp
-    | succ n ih => rw [pow_succ', mul_smul, Nat.cast_smul_eq_nsmul, rad_p, ih, ← pow_mul, ← pow_succ]
-  refine tendsto_order.2 ⟨fun a ha => .of_forall fun s => ha.trans_le (norm_nonneg _), fun ε hε => ?_⟩
-  obtain ⟨n, hn⟩ := exists_pow_lt_of_lt_one hε hρ
-  have p0 : (p : Q2 p) ^ n ≠ 0 := pow_ne_zero _ (Nat.cast_ne_zero.2 hp.out.ne_zero)
-  filter_upwards [hx, NormedAddGroup.tendsto_nhds_zero.1 hk _ (norm_pos_iff.2 p0)] with s h1 h2
-  rw [← div_mul_cancel₀ (k s) p0, mul_smul]
-  refine (𝔈.rad_smul _ _ (by rw [norm_div]; exact div_le_one_of_le₀ h2.le (norm_nonneg _))).trans_lt ?_
-  rw [e]
-  exact ((pow_le_pow_of_le_one (norm_nonneg _) (𝔈.D.rad_lt _).le (Nat.lt_pow_self (Nat.one_lt_pow two_ne_zero hp.out.one_lt)).le).trans
-    (pow_le_pow_left₀ (norm_nonneg _) h1 n)).trans_lt hn
-
-theorem tendsto_T_add {S : Type} {l : Filter S} {x y : S → 𝔈.X} (h0 : 0 < ρ) (hρ : ρ < 1) (hx : ∀ᶠ s in l, 𝔈.D.rad (x s) ≤ ρ)
-    (hy : Tendsto (fun s => 𝔈.D.rad (y s)) l (𝓝 0)) (b : PInvertedNaturals p) :
-    Tendsto (fun s => 𝔈.D.T (x s + y s) () b - 𝔈.D.T (x s) () b) l (𝓝 0) := by
-  have r {u v} (hu : 𝔈.D.rad u ≤ ρ) (hv : 𝔈.D.rad v ≤ ρ) : (𝔈.D.prod 𝔈.D).rad (u, v) ≤ ρ :=
-    (pi_norm_le_iff_of_nonneg h0.le).2 (Sum.rec (fun _ => (rad_eq 𝔈 u).ge.trans hu) fun _ => (rad_eq 𝔈 v).ge.trans hv)
-  have := tendsto_sub (Disc.mem_hol (𝔈.add_mor () b)) hρ (x := fun s => (x s, y s)) (y := fun s => (x s, 0))
-    ((hx.and (hy.eventually_le_const h0)).mono fun s h => r h.1 h.2) (hx.mono fun s h => r h ((rad_zero 𝔈).le.trans h0.le)) <| by
-    rintro (i | ⟨⟨⟩⟩) a
-    · simpa [Disc.prod] using tendsto_const_nhds
-    by_cases ha : a = 0
-    · simpa [ha] using tendsto_const_nhds
-    simp only [Disc.prod, Sum.elim_inr, T_zero 𝔈 ha, sub_zero]
-    have := hy.rpow_const (.inr (Ser.exponent_nonneg₂ a))
-    rw [Real.zero_rpow (by simpa)] at this
-    exact tendsto_zero_iff_norm_tendsto_zero.2 (this.congr fun s => by rw [norm_addChar, rad_eq])
-  simpa only [add_zero] using this
-
 theorem ppow_add (m n : ℤ) : ppow p (m + n) = ppow p m * ppow p n :=
   Subtype.ext (zpow_add₀ (Nat.cast_ne_zero.2 hp.out.ne_zero) m n)
 theorem ppow_zero : ppow p 0 = 1 := Subtype.ext (zpow_zero _)
@@ -128,25 +95,6 @@ theorem isUnit_zpow (n : ℤ) : IsUnit (Matrix.diagonal fun _ : ι => (p : Q2 p)
 theorem pull_zpow (n : ℤ) (a : Pole p ι) : 𝔈.pull (.diagonal fun _ => (p : Q2 p) ^ n) (.single a) = .single (scalePole (2 * n) a) := by
   simp only [pull_single 𝔈 (isUnit_zpow n), lin_diagonal, T_zpow]
   exact Disc.inv_pows (D := 𝔈.disc ι) (scalePole (2 * n) a)
-
-theorem eventually_pull (a : Pole p ι) {ε : ℝ} (hε : 0 < ε) : ∀ᶠ A : GL ι (Q2 p) in 𝓝 1, ‖𝔈.pull A.1 (.single a) - .single a‖ ≤ ε := by
-  obtain ⟨δ, hδ, H⟩ := exists_inv_close (𝔈.disc ι) one_half_pos one_half_lt_one hε a
-  let l := 𝓝 (1 : GL ι (Q2 p)) ×ˢ 𝓟 {x | (𝔈.disc ι).rad x ≤ 1 / 2}
-  have hx (j) : ∀ᶠ s in l, 𝔈.D.rad (s.2 j) ≤ 1 / 2 := eventually_prod_principal_iff.2 <| .of_forall fun _ x h =>
-    ((rad_eq 𝔈 _).le.trans (Ser.norm_T_le (D := 𝔈.disc ι) x j)).trans h
-  have hk (i j) : Tendsto (fun s => (s.1.1 - 1) i j) l (𝓝 0) :=
-    (((Units.continuous_val.sub continuous_one).matrix_elem i j).tendsto' (1 : GL ι (Q2 p)) 0 (by simp)).comp tendsto_fst
-  have hy (i) : Tendsto (fun s => 𝔈.D.rad (𝔈.lin (s.1.1 - 1) s.2 i)) l (𝓝 0) := by
-    have := tendsto_finset_sum Finset.univ fun j _ => tendsto_rad_smul 𝔈 (hk i j) one_half_lt_one (hx j)
-    rw [Finset.sum_const_zero] at this
-    exact squeeze_zero (fun _ => norm_nonneg _) (fun s => Finset.le_sum_of_subadditive 𝔈.D.rad (rad_zero 𝔈).le
-      (fun x y => (𝔈.rad_add x y).trans (max_le_add_of_nonneg (norm_nonneg _) (norm_nonneg _))) _ _) this
-  filter_upwards [eventually_all.2 fun i => eventually_prod_principal_iff.1 (NormedAddGroup.tendsto_nhds_zero.1
-    (tendsto_T_add 𝔈 one_half_pos one_half_lt_one (hx i) (hy i) (a.e i)) δ hδ)] with A h
-  rw [pull_single 𝔈 A.isUnit]
-  refine H _ (isSys_lin 𝔈 A.isUnit _) fun i x k => ?_
-  rw [show 𝔈.lin A.1 x i = x i + 𝔈.lin (A.1 - 1) x i by simp [Curve.lin, sub_smul, Matrix.one_apply]]
-  exact (h i x k).le
 
 theorem pull_fromBlocks {B : Matrix κ κ (Q2 p)} (hA : IsUnit A) (hB : IsUnit B) (α : M p ι) (β : M p κ) :
     𝔈.pull (.fromBlocks A 0 0 B) (α.tmul β) = (𝔈.pull A α).tmul (𝔈.pull B β) := by

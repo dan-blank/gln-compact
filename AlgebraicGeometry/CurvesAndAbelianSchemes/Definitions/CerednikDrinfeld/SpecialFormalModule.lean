@@ -281,19 +281,6 @@ def actRingHom (X : FormalODModule p B) : Zp2 p →+* MvFormalGroup.End X.F wher
 
 abbrev Lie (_X : FormalODModule p B) : Type u := Fin 2 → B
 
-def lieAct (X : FormalODModule p B) (a : Zp2 p) : X.Lie →ₗ[B] X.Lie :=
-  Matrix.mulVecLin (MvFormalGroup.linearPart (X.act a))
-
-def lieZero (j : Zp2 p →+* B) (X : FormalODModule p B) : Submodule B X.Lie :=
-  ⨅ a : Zp2 p, LinearMap.ker (X.lieAct a - j a • LinearMap.id)
-
-def lieOne (j : Zp2 p →+* B) (X : FormalODModule p B) : Submodule B X.Lie :=
-  ⨅ a : Zp2 p, LinearMap.ker (X.lieAct a - j (WittVector.frobenius a) • LinearMap.id)
-
-def IsSpecial (j : Zp2 p →+* B) (X : FormalODModule p B) : Prop :=
-  IsCompl (X.lieZero j) (X.lieOne j) ∧
-    Module.Invertible B ↥(X.lieZero j) ∧ Module.Invertible B ↥(X.lieOne j)
-
 def IsODHom (X Y : FormalODModule p B) (φ : Series B) : Prop :=
   IsLawHom X.F Y.F φ ∧ (∀ a, φ.comp (X.act a) = (Y.act a).comp φ) ∧
     φ.comp X.varpi = Y.varpi.comp φ
@@ -352,24 +339,7 @@ def IsIso (f : Hom X Y) : Prop := ∃ g : Hom Y X, g.comp f = Hom.id X ∧ f.com
 
 end Hom
 
-abbrev KerAlgebra (φ : Series B) : Type u :=
-  MvPowerSeries (Fin 2) B ⧸ Ideal.span (Set.range φ)
-
-def HasKernelOfDegree (φ : Series B) (d : ℕ) : Prop :=
-  Module.Finite B (KerAlgebra φ) ∧ Module.Projective B (KerAlgebra φ) ∧
-    ∀ (κ : Type u) [Field κ] (f : B →+* κ), Module.finrank κ (KerAlgebra (φ.map f)) = d
-
-def HasHeight (X : FormalODModule p B) (h : ℕ) : Prop :=
-  HasKernelOfDegree (X.act (p : Zp2 p)) (p ^ h)
-
 end FormalODModule
-
-structure SpecialFormalODModule (p : ℕ) [Fact p.Prime] {B : Type u} [CommRing B] (j : Zp2 p →+* B)
-    extends FormalODModule p B where
-
-  isSpecial : toFormalODModule.IsSpecial j
-
-  hasHeight : toFormalODModule.HasHeight 4
 
 namespace SpecialFormal
 
@@ -434,39 +404,6 @@ theorem map_comp (g : B' →+* B'') (f : B →+* B') (t : Rigidified p Φ B) :
     (by rw [map_ρ, map_ρ, map_ρ, reduceMap_comp, Series.map_map])
 
 end Rigidified
-
-structure ModuliPackage (p : ℕ) [Fact p.Prime] (O : Type v) [CommRing O] : Type (max (u + 1) v) where
-
-  obj : ∀ (B : Type u) [CommRing B] (_ψ : O →+* B), IsNilpotent (p : B) → Type u
-
-  map : ∀ {B B' : Type u} [CommRing B] [CommRing B'] {ψ : O →+* B} {ψ' : O →+* B'}
-    (hB : IsNilpotent (p : B)) (hB' : IsNilpotent (p : B')) (f : B →+* B'),
-    f.comp ψ = ψ' → obj B ψ hB → obj B' ψ' hB'
-
-  map_id : ∀ {B : Type u} [CommRing B] {ψ : O →+* B} (hB : IsNilpotent (p : B)) (x : obj B ψ hB),
-    map hB hB (RingHom.id B) (RingHom.id_comp ψ) x = x
-
-  map_comp : ∀ {B B' B'' : Type u} [CommRing B] [CommRing B'] [CommRing B'']
-    {ψ : O →+* B} {ψ' : O →+* B'} {ψ'' : O →+* B''}
-    (hB : IsNilpotent (p : B)) (hB' : IsNilpotent (p : B')) (hB'' : IsNilpotent (p : B''))
-    (g : B' →+* B'') (f : B →+* B') (hf : f.comp ψ = ψ') (hg : g.comp ψ' = ψ'') (x : obj B ψ hB),
-    map hB hB'' (g.comp f) (by rw [RingHom.comp_assoc, hf, hg]) x =
-      map hB' hB'' g hg (map hB hB' f hf x)
-
-namespace ModuliPackage
-
-variable {O : Type v} [CommRing O]
-
-def twist (τ : O →+* O) (M : ModuliPackage.{u, v} p O) : ModuliPackage.{u, v} p O where
-  obj B _ ψ hB := M.obj B (ψ.comp τ) hB
-  map hB hB' f hf := M.map hB hB' f (by rw [← RingHom.comp_assoc, hf])
-  map_id hB x := M.map_id hB x
-  map_comp hB hB' hB'' g f hf hg x := M.map_comp hB hB' hB'' g f _ _ x
-
-@[simp] theorem twist_obj (τ : O →+* O) (M : ModuliPackage.{u, v} p O) (B : Type u) [CommRing B]
-    (ψ : O →+* B) (hB : IsNilpotent (p : B)) : (M.twist τ).obj B ψ hB = M.obj B (ψ.comp τ) hB := rfl
-
-end ModuliPackage
 
 end SpecialFormal
 

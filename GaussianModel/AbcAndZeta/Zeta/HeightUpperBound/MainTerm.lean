@@ -250,10 +250,6 @@ theorem sum {I : Finset ι} {a : ι → κ → DigitProfile} {C : ι → ℝ≥0
       Finset.sum_mul, ← Finset.sum_add_distrib]
     exact .coneSum fun i hi => (h i hi).nearHeightLEOn V mem (part i hi)
 
-theorem add (h : S.HeightLEMainTerm X C a B) (h' : S.HeightLEMainTerm X C' a' B) :
-    S.HeightLEMainTerm X (C + C') (a + a') B := by
-  simpa using sum (I := .univ) (a := ![a, a']) (C := ![C, C']) (by simpa using ⟨h, h'⟩)
-
 theorem mul_profileInner_le (h : S.HeightLEMainTerm X C a B) :
     S.upperEnd * S.n * profileInner a a ≤ C ^ 2 * S.heightErrorTerm κ := by
   grw [(S.isWindowSum_support _).profileInner_self_le h.le_support]

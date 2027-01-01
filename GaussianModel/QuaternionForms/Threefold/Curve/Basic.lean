@@ -98,17 +98,6 @@ section
 variable (Y) (t : TestOn φ U)
 include t
 
-theorem Ω_congr (a : SmoothOn H g (tsupport φ)) (b : SmoothOn H w (tsupport φ)) (e : ∀ x ∈ tsupport φ, f =ᶠ[boxes H x] g) : Y.Ω φ f w = Y.Ω φ g w := by
-  simpa using Ω_linear (κ := Unit) (f := f) Y t 1 (fun _ => a) b (by simpa using e)
-
-theorem Ω_sum {f : κ → X → ℝ} (r : κ → ℝ) (a : ∀ i, SmoothOn H (f i) (tsupport φ)) (b : SmoothOn H w (tsupport φ)) :
-    Y.Ω φ (∑ i, r i • f i) w = ∑ i, r i • Y.Ω φ (f i) w := Ω_linear Y t r a b fun _ _ => .of_forall (by simp)
-
-theorem Ω_mul (a : SmoothOn H f (tsupport φ)) (b : SmoothOn H g (tsupport φ)) (c : SmoothOn H w (tsupport φ)) :
-    Y.Ω φ (f * g) w = Y.Ω (φ * f) g w + Y.Ω (φ * g) f w := by
-  rw [(Y.chain (f := f * g) (h := ![f, g]) (Φ := fun y => y 0 * y 1) t (Fin.forall_fin_two.2 ⟨a, b⟩) (by fun_prop) fun _ _ => .rfl).1 w c]
-  simp [partialDeriv_mul_fin_two, add_comm, Pi.mul_def]
-
 theorem cauchy (p : 0 ≤ φ) (a : SmoothOn H f (tsupport φ)) (b : SmoothOn H g (tsupport φ)) : ‖Y.Ω φ f g‖ ^ 2 ≤ (Y.Ω φ f f).re * (Y.Ω φ g g).re := by
   have h (c d) := Y.nonneg (f := ![f, g]) ![c, d] t p (Fin.forall_fin_two.2 ⟨a, b⟩)
   have q : 0 ≤ (Y.Ω φ f f).re * (Y.Ω φ g g).re := by simpa using mul_nonneg (h 1 0) (h 0 1)

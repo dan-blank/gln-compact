@@ -26,10 +26,6 @@ variable (𝒜) in
 abbrev single : Free 𝒜 ⥤ FreeComplex₂ 𝒜 := (bounded _).lift (HomotopyCategory.singleFunctor _ 0) fun V =>
   ⟨0, 0, fun j _ => HomologicalComplex.isZero_single_obj_X (.up ℤ) 0 V j (by omega)⟩
 
-variable (𝒜) in
-abbrev twist (g : G) : FreeComplex₂ 𝒜 ⥤ FreeComplex₂ 𝒜 :=
-  (bounded _).lift ((bounded _).ι ⋙ (Free.twist 𝒜 g).mapHomotopyCategory _) fun ⟨_, a, b, h⟩ => ⟨a, b, h.map _⟩
-
 variable (𝔸 : Axes 𝒯 r) (M : GrMod 𝒜 (GrMod 𝒯 (ModuleCat.{0} R)))
 
 abbrev large : HomotopyCategory (Free 𝒜) (.up ℤ) ⥤ 𝔸.Large R := (Free.val M).mapHomotopyCategory _ ⋙ 𝔸.LargeLocalisation R

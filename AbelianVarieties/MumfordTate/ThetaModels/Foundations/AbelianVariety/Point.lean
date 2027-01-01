@@ -205,19 +205,6 @@ namespace Abc.AbelianVariety
 open CategoryTheory AlgebraicGeometry NumberField IsDedekindDomain
 variable {K F : AlgNumberField}
 
-structure TangentChart (X : Variety K) where
-  U : X.X.left.Opens
-  t : Fin (varietyDimension X) → Γ(X.X.left, U)
-  exp : ∀ σ : K →+* ℂ, ∃ u : (Fin (varietyDimension X) → ℂ) →+ ValuedPoint X σ, IsExponential t u
-
-def TangentChartExists : Prop := ∀ (K : AlgNumberField) (X : Variety K), Nonempty (TangentChart X)
-
-def ExponentialLattice : Prop :=
-  ∀ (K : AlgNumberField) (X : Variety K) (U : X.X.left.Opens) (t : Fin (varietyDimension X) →
-    Γ(X.X.left, U))
-    (σ : K →+* ℂ) (u : (Fin (varietyDimension X) → ℂ) →+ ValuedPoint X σ), IsExponential t u →
-    DiscreteTopology u.ker ∧ Submodule.span ℝ (u.ker : Set (Fin (varietyDimension X) → ℂ)) = ⊤
-
 def TorsionCount : Prop :=
   ∀ (K : AlgNumberField) (X : Variety K) (Ω : Type) [Field Ω] [IsAlgClosed Ω] (i : K →+* Ω) (n : ℕ),
     n ≠ 0 →
@@ -241,75 +228,3 @@ def MultiplicationIsogeny : Prop :=
 end Abc.AbelianVariety
 
 end
-
-section
-open Abc.Galois
-namespace Abc.AbelianVariety
-
-open NumberField CategoryTheory AlgebraicGeometry Limits MonObj
-variable {K F M : AlgNumberField}
-
-theorem exists_finset_fixing_point {A : Variety K} (P : GeometricPoint A) :
-    ∃ S : Finset AlgNumbers, ∀ g : AbsGalois K, (∀ z ∈ S, g.1 z = z) → g • P = P := by
-  classical
-  obtain ⟨x⟩ : Nonempty (Spec (.of AlgNumbers)) := inferInstance
-  obtain ⟨R, j, _, hj, -⟩ := Scheme.exists_affine_mem_range_and_range_subset
-    (TopologicalSpace.Opens.mem_top (P.toSchemeHom x))
-  have hr : Set.range P.toSchemeHom ⊆ Set.range j := by
-    rintro _ ⟨y, rfl⟩
-    rwa [Subsingleton.elim y x]
-  obtain ⟨a, ha⟩ := Spec.map_surjective (IsOpenImmersion.lift j P.toSchemeHom hr)
-  obtain ⟨b, hb⟩ := Spec.map_surjective (j ≫ A.X.hom)
-  have e : Spec.map a ≫ j = P.toSchemeHom := by rw [ha, IsOpenImmersion.lift_fac]
-  have hft : b.hom.FiniteType := by
-    rw [← HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType), hb]
-    infer_instance
-  have hab : b ≫ a = CommRingCat.ofHom (algebraMap K AlgNumbers) := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, hb, ← Category.assoc, e]
-    exact toSchemeHom_comp_structure P
-  let _ : Algebra K R := b.hom.toAlgebra
-  obtain ⟨T, hT⟩ := Algebra.FiniteType.out (R := K) (A := R) (self := hft)
-  refine ⟨T.image a, fun g hg => ValuedPoint.ext ?_⟩
-  show specMorphism (g.1 : AlgNumbers →+* AlgNumbers) ≫ P.toSchemeHom = _
-  rw [← e, ← Category.assoc, specMorphism, ← Spec.map_comp]
-  congr 2
-  ext z
-  have hz : z ∈ Algebra.adjoin K (T : Set R) := hT ▸ trivial
-  show g.1 (a z) = a z
-  induction hz using Algebra.adjoin_induction with
-  | mem y hy => exact hg _ (Finset.mem_image_of_mem _ hy)
-  | algebraMap y =>
-    have : a (algebraMap K R y) = y :=
-      congrArg (fun f : CommRingCat.of K ⟶ .of AlgNumbers => f y) hab
-    rw [this]
-    exact g.2 _ y.2
-  | add y y' _ _ h h' => rw [map_add, map_add, h, h']
-  | mul y y' _ _ h h' => rw [map_mul, map_mul, h, h']
-
-end Abc.AbelianVariety
-
-end
-
-namespace Abc.AbelianVariety
-
-open CategoryTheory AlgebraicGeometry Matrix
-variable {f f' : ℂ → ℂ → ℂ}
-
-theorem eval_specMap_comp {Y : Scheme.{0}} (σ : ℂ →+* ℂ) (x : Spec (.of ℂ) ⟶ Y) (U : Y.Opens)
-    (h' : ⊤ ≤ (specMorphism σ ≫ x) ⁻¹ᵁ U) :
-    ⊤ ≤ x ⁻¹ᵁ U ∧ ∀ s, sectionValue (specMorphism σ ≫ x) U s = σ (sectionValue x U s) := by
-  have h : ⊤ ≤ x ⁻¹ᵁ U := fun y _ => by
-    have := h' (Set.mem_univ y)
-    have e : specMorphism σ y = y := Subsingleton.elim (α := PrimeSpectrum ℂ) _ _
-    change x (specMorphism σ y) ∈ U at this
-    rwa [e] at this
-  refine ⟨h, fun s => ?_⟩
-  rw [sectionValue, sectionValue, dite_eq_left h', dite_eq_left h,
-    ← Scheme.Hom.appLE_comp_appLE (specMorphism σ) x _ ⊤ ⊤ h le_rfl]
-  exact congrArg (fun g => g.hom (x.appLE _ ⊤ h s))
-    (Scheme.ΓSpecIso_naturality (CommRingCat.ofHom σ))
-
-
-end Abc.AbelianVariety
-

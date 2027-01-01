@@ -24,15 +24,6 @@ theorem rank_le_exc_add_rank (j : X ⟶ Z) (h : Y ⟶ Z) : rank h ≤ exc j h + 
 
 @[simp] theorem exc_comp_self (j : X ⟶ Z) (c : Y ⟶ X) : exc j (c ≫ j) = 0 := by simp [exc]
 
-theorem rank_desc (j : X ⟶ Z) (h : Y ⟶ Z) : rank (biprod.desc j h) = rank j + exc j h := by
-  have e : exc j (biprod.desc j h) = exc j h := by simp [exc, biprod.desc_eq]
-  have := rank_frobenius biprod.inl (biprod.desc j h) (cokernel.π j)
-  simp only [biprod.inl_desc, biprod.inl_desc_assoc, cokernel.condition, rank_zero] at this
-  linarith [rank_le_exc_add_rank j (biprod.desc j h), show exc j (biprod.desc j h) = rank (biprod.desc j h ≫ cokernel.π j) from rfl]
-
-theorem rank_add_exc_comm (j : X ⟶ Z) (h : Y ⟶ Z) : rank j + exc j h = rank h + exc h j := by
-  rw [← rank_desc, ← rank_desc, ← rank_epi_comp (biprod.braiding Y X).hom]; congr 1; ext <;> simp
-
 theorem rank_map_π (F : D ⥤ C) [F.Additive] [PreservesFiniteColimits F] {X Y Z : D} (j : X ⟶ Z) (h : Y ⟶ Z) :
     rank (F.map (h ≫ cokernel.π j)) = exc (F.map j) (F.map h) := by
   rw [← rank_comp_mono _ (PreservesCokernel.iso F j).hom, F.map_comp, Category.assoc, PreservesCokernel.π_iso_hom, exc]

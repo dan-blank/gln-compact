@@ -47,12 +47,4 @@ abbrev Rows := (degrees B).Frame fun v w => secs X (deg w - deg v)
 
 variable {B deg} (F : Rows B deg)
 
-structure Rows.IsTrue (ρ : (P → ℝ) → ℝ) : Prop where
-  mul_base (v w s x) : F.act v w (s * twice (emb B.Ω X.F) x) = F.act v w s * ev (raise x)
-  base_mul {v w s} (x) : s ∈ secs X (deg w - deg v) → F.act v w (twice (emb B.Ω X.F) x * s) = ev (raise x) * F.act v w s
-  lies {v w s T} : s ∈ secs X (deg w - deg v) → Lies T s → Lies (F.S ∪ TestsBoundedBy.even '' T) (F.act v w s)
-  rank (v) : ‖F.act v v 1‖ = ρ (deg v) / ∑ w, ρ (deg w)
-  le_norm {v w s} : s ∈ secs X (deg w - deg v) → ‖s‖ * ‖F.act v v 1‖ ≤ ‖F.act v w s‖
-  calm {u v w a y x} : (0, x) ∈ F.graph u v w a y → ‖x‖ ≤ ‖y‖ * ‖F.act w w 1‖
-
 end FormsAsCovers.Summit.Far

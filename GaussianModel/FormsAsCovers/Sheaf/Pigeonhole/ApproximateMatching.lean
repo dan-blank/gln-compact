@@ -34,27 +34,6 @@ theorem Near.map (h : Near (.id A) R Z ε η T z₀ d Λ σ) (φ : A →+* A') :
   near_map.2 ⟨h.index, fun b => (rank_ringHom φ _).trans_le (h.root b), fun b i k => (rank_ringHom φ _).trans_le (h.comm b i k),
     fun b => by rw [rank_ringHom]; exact h.onto b, fun z => le_trans (sub_le_sub_right (Mx.rk_map_le φ (.of _)) _) (h.rank z)⟩
 
-theorem Near.move (h : Near (.id A) R Z ε η T z₀ d Λ σ) {τ y : A} (u : 1 - ‖τ‖ ≤ r) (v : ‖y‖ ≤ r) (k : ∀ b j, y ∣ (σ b).coeff j * τ - (σ' b).coeff j)
-    (l : ε + 2 * ((Fintype.card β + 1) * r) ≤ ε') : Near (.id A) R Z ε' η T z₀ d Λ σ' := by
-  have near b (z : ℕ) : ‖(σ b).eval (z : A) * τ - (σ' b).eval (z : A)‖ ≤ ‖y‖ := by
-    rw [← eval_mul_C_of_commute (Nat.cast_commute z τ).symm, ← eval_sub, eval_eq_sum_range]
-    obtain ⟨c, e⟩ : y ∣ _ := Finset.dvd_sum fun j (_ : j ∈ Finset.range ((σ b * C τ - σ' b).natDegree + 1)) => (k b j).mul_right ((z : A) ^ j)
-    simpa [e] using rank_mul_le_left y c
-  refine ⟨h.index, h.root, h.comm, fun b => ?_, fun z => ?_⟩
-  · have := h.onto b
-    simp only [RingHom.id_apply] at this ⊢
-    linarith [(norm_sub_norm_le ..).trans (near b z₀), rank_sylvester ((σ b).eval (z₀ : A)) τ, mul_nonneg (Fintype.card β).cast_nonneg ((norm_nonneg y).trans v)]
-  let M (σ : Bool → A[X]) : Matrix Bool (Option β) A := .of fun b i => (i.elim 1 d).eval (Λ b * z.1) * (σ b).eval (z.1 : A)
-  classical
-  let D : Matrix (Option β) (Option β) A := .diagonal fun _ => τ
-  have a : Mx.rk (M σ' - M σ * D) ≤ 2 * ((Fintype.card β + 1) * r) := (Mx.rk_le_sum _).trans <|
-    (Finset.sum_le_sum fun b _ => Finset.sum_le_sum (g := fun _ => r) fun i _ => by
-      simpa [M, D, mul_assoc, mul_sub] using (rank_mul_le_right ((i.elim 1 d).eval (Λ b * z.1)) _).trans ((norm_sub_rev ..).trans_le ((near b z).trans v))).trans (by simp)
-  have b := Mx.rk_add_le (M σ' - M σ * D) (M σ * D)
-  have c : Mx.rk (M σ) - _ ≤ _ := h.rank z
-  rw [sub_add_cancel] at b
-  show Mx.rk (M σ') - _ ≤ _
-  linarith [Mx.rk_mul_le_left (M σ) D]
 end
 
 variable [Algebra ℚ A] {a b : A}

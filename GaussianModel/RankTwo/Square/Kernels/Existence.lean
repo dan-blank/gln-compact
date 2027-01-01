@@ -16,7 +16,7 @@ namespace RankTwoForms
 open GaussianFoundations GaussianFoundations.Integers GaussianFoundations.Probe
 open GaussianFoundations.Flow (line)
 open GaussianFoundations.Moduli (fieldOfConstants)
-variable {L L' : Lin} [World L] [World L'] {Θ : Integers.Theta L}
+variable {L L' : Lin} [World L] [World L'] 
 
 theorem exists_sections_image {I : Type} {C : Constants L} {A : I → L.Sub Unit} (σ : Sections C A) (φ : Ext L L') (k : φ.KeepsSlopes) :
     ∃ C' : Constants L', fieldOfConstants C' = (fieldOfConstants C).image φ.toFieldEmbedding ∧ Nonempty (Sections C' fun i => φ (A i)) := by
@@ -66,44 +66,5 @@ theorem exists_realisation [HasCopies L] {Θ : GaussianFoundations.Integers.Thet
   · obtain ⟨p, u, g⟩ := isRich_field₂.exists_generic (fun _ _ _ m => c'.C.neutral (l m)) cD cG
     exact ⟨_, g, MeasureTheory.frequently_ae_iff.1 (frequently_pure p (j.continuous.comp Θ.code.uniformContinuous.continuous) u)⟩
   · exact image ▸ swaps.image _
-
-class Square.Swaps [Sheaves L] [Places L] (Q : Square Θ) : Prop where
-  out : (fieldOfConstants Q.curve.C).Swaps (fieldOfConstants Q.curve.C)
-  line : ∃ c : Curve L .line, c.C = Q.curve.C ∧ (∀ z, c.A z = Q.O.old.A (line.pos z)) ∧ c.Lipschitz ∧ c.Arithmetic ∧
-    ∀ {v t}, Flow.line.real t ∈ c.stab v → ∃ u ∈ Q.normal.big.stab v, Q.O.Z.pos u = t
-
-theorem Integers.Theta.Over.exists_square [Large L] (O : Θ.Over) : ∃ (L' : Lin) (_ : World L') (φ : Ext L L') (k : φ.Keeps) (_ : Large L')
-    (Q : Square (Θ.map φ.weak)), Q.Swaps ∧ Q.O = O.map φ k := by
-  obtain ⟨U, n, on⟩ := exists_on_of_continuous Θ.uniformContinuous.continuous
-  obtain ⟨L', _, large, R, swaps, d⟩ := exists_realisation O.N n
-  obtain ⟨A, a, e⟩ := R.code
-  let O' := O.map R.ext R.keeps
-  have same := O.sameCover R.ext R.keeps
-  have code : (O'.N.act · (R.ext A)) = R.curve.A := funext fun z => (same.act z a).trans (e z).symm
-  have field : fieldOf R.curve.A = O'.N.field := by
-    refine (congrArg fieldOf code.symm).trans (O'.N.fieldOf_eq (same.mem a) ?_ ?_) <;> rw [code]
-    · exact R.curve.injective
-    exact fieldOf_le.2 ⟨constants_le_fieldOf _, fun t => (fieldOf_le (F := .preimage R.ext.toFieldEmbedding (fieldOf R.curve.A))).2
-      ⟨fun _ _ _ n => constants_le_fieldOf _ (R.ext.neutral_iff.2 n), fun z => by have := fieldOf_self R.curve.A z; rwa [e] at this⟩
-      ((R.fieldOf_eq a e).ge (O.N.le (O.old.mem t)))⟩
-  have mem (z) : O'.N.field (R.curve.A z) := field.le (fieldOf_self _ z)
-  have le : R.curve.Alg ≤ O'.N.field.toClass :=
-    R.curve.alg_le O'.N.field.closed (fun _ _ _ k => O'.N.act.constants_le (R.curve.C.neutral k)) fun g z => O'.N.field.perm_mem g (mem z)
-  have old : Θ.field.toClass ≤ (R.curve.C.algebraic fun z => R.ext (Θ.A (posFlow.out z))).preimage R.ext.toHom :=
-    (fieldOf_toClass _).trans_le <| ((Class.closed_closure _).preimage R.ext.toEmb).span_le.2 ⟨fun _ _ _ n => Class.le_span _ _ (R.const n), fun p => by
-      change R.curve.C.algebraic _ (R.ext _); rw [R.ext.map_perm]
-      exact Class.span_self _ (fun p : Equiv.Perm Site × posFlow => perm p.1 (R.ext (Θ.A (posFlow.out p.2)))) (p.1, posFlow.of p.2)⟩
-  let C : Square.Closure O' := {
-    big := R.curve
-    alg t := R.alg (O.le (Θ.mem t))
-    off t := R.ext.on_iff.2 (On.compl (on t) d)
-    tr_eq := fun (u : O.Z) => R.curve.alg_ext (R.curve.tr u) ((O'.N.act u).toPartialRankEmbedding.restrict le)
-      (fun _ k => (R.curve.tr_const k).trans (O'.N.act.const u (R.curve.C.neutral k)).symm) fun g z => by
-        refine .trans ?_ ((O'.N.act u).map_perm g (mem z)).symm
-        rw [Curve.tr_perm, e, R.tr_ext (O.N.act.mem z a)]; exact congrArg _ (same.act u (O.N.act.mem z a)).symm
-    algebraic_base t := old (O.auxiliary_comparison (O.old.mem t))
-    pure_of_base := Box.eventually_agrees R }
-  exact ⟨L', _, R.ext, R.keeps, large, C.square (Motives.GaloisCurveConstruction.arithmetic R) field,
-    ⟨swaps, R.base, rfl, fun _ => rfl, R.base_lipschitz, Motives.GaloisCurveConstruction.arithmetic (Motives.GaloisCurveConstruction.toBase R), R.exists_mem_stab⟩, rfl⟩
 
 end RankTwoForms

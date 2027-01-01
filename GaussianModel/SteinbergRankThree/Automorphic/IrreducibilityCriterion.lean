@@ -1,6 +1,6 @@
 import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.Equidistribution
 import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.MeanSquareConcentration
-import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.SpectralTriples
+import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.ExtremeEigenspaces
 
 namespace SteinbergRankThree.Analysis.More
 

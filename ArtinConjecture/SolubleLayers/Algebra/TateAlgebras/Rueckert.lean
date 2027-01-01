@@ -21,12 +21,6 @@ theorem Good.mem_radical (h : Good e) {I : Ideal A} {f : A} (k : ∀ z, (∀ a �
 theorem Good.exists_point (h : Good e) {I : Ideal A} (k : I ≠ ⊤) : ∃ z, ∀ a ∈ I, e z a = 0 :=
   by_contra fun n => k (Ideal.radical_eq_top.1 ((Ideal.eq_top_iff_one _).2 (h.mem_radical fun z hz => (n ⟨z, hz⟩).elim)))
 
-theorem Good.isUnit (h : Good e) {f : A} (k : ∀ z, e z f ≠ 0) : IsUnit f := by_contra fun n =>
-  (h.exists_point (Ideal.span_singleton_ne_top n)).elim fun z hz => k z (hz _ (Ideal.mem_span_singleton_self f))
-
-theorem Good.dvd_pow (h : Good e) {f g : A} (k : ∀ z, e z g = 0 → e z f = 0) : ∃ n : ℕ, g ∣ f ^ n :=
-  (h.mem_radical fun z hz => k z (hz _ (Ideal.mem_span_singleton_self g))).imp fun _ => Ideal.mem_span_singleton.1
-
 theorem surj (φ : A →ₐ[K] K) : Function.Surjective φ := fun c => ⟨_, φ.commutes c⟩
 
 theorem Good.jacobson (h : Good e) : IsJacobsonRing A := isJacobsonRing_iff_prime_eq.2 fun P hP =>

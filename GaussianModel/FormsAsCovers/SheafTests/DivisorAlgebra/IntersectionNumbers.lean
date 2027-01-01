@@ -43,10 +43,5 @@ end
 variable {S : ℕ → Stage K P} (big : ∃ D Q, Near S D Q ∧ 0 < volume (D ⊔ 0)) {φ : ∀ n, (S n).E} (e : ∀ᶠ n in late, ((S n).val · (φ n)) = u) {A : Set P}
   (h : ∀ p, p ∈ A ↔ u p ≤ 0)
 
-omit [Algebra ℚ K] in
-include m e in
-theorem unit_mem : (fun n => (S n).X.unit (φ n)) ∈ (tower S big).secOn A (u ·) := ⟨u, fun _ => le_rfl, (Tower.mem_sec (T := tower S big) (Q := fun n G => G (φ n))
-  ⟨.of_unit m, fun n => ⟨{φ n}, by simp, rfl⟩, .of_eq e⟩).2 (.of_mem fun n => (S n).X.unit_mem fun _ => le_rfl)⟩
-
 end Stage
 end FormsAsCovers.Tests

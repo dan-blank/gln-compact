@@ -82,9 +82,6 @@ theorem Apart.disjoint {p : ℕ} (h : Apart p D D') (u : ℝ) : D u = 0 ∨ D' u
 theorem FermatBelow.mono {ϖ : Λ} {p : ℕ} (h : FermatBelow ϖ p S M) (le : M' ≤ M) : FermatBelow ϖ p S M' :=
   fun _ _ _ _ _ hL hD hD' h₁ h₂ => h hL hD hD' (h₁.trans le) (h₂.trans le)
 
-theorem UnramifiedBelow.mono {ϖ : Λ} {p : ℕ} (h : UnramifiedBelow ϖ p S M) (le : M' ≤ M) :
-    UnramifiedBelow ϖ p S M' := fun _ _ _ _ hL hD hD' h₁ => h hL hD hD' (h₁.trans le)
-
 namespace RochBelow
 
 variable (h : RochBelow S M)

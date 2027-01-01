@@ -32,14 +32,4 @@ theorem refines_lat (a : A'.1 * M.map (↑) = A.1) (b : res N k'.1 * M.map (↑)
 theorem exists_real_eq (h : M.det ≠ 0) : ∃ B : GL (Fin n) ℝ, B.1 = M.map (↑) :=
   (isUnit_iff_isUnit_det _).2 (by rw [← Int.cast_det]; exact Ne.isUnit (Int.cast_ne_zero.2 h))
 
-namespace Refines
-variable (r : Refines N M g g')
-include r
-
-theorem mul_left {h : GL (Fin n) 𝔸} (m : finiteGL h ∈ integralGL _) : Refines N M (h * g) (h * g') := by
-  constructor <;> simp only [map_mul, Units.val_mul, mul_assoc, ← mul_sub, r.real_eq]
-  exacts [mul_mem m r.1, mul_mem m r.2, fun i j => mulVec_mem_of_integral (mem_integralGL.1 m).1 (mem_lattice.2 (r.congr · j)) i trivial]
-
-end Refines
-
 end Grand.Far

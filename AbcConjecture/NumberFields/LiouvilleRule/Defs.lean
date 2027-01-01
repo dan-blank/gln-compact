@@ -118,9 +118,6 @@ structure TowerLimitStructure (X : ExactnessPredicate) (R : Regime) (τ : ι →
 attribute [instance] TowerLimitStructure.rk
 
 variable {dep}
-def TowerLimitStructure.eval {X : ExactnessPredicate} {R : Regime} {τ : ι → ℝ≥0} (W : TowerLimitStructure dep X R τ) (s : Scale) {V : Type} (Y : V → ι → IntegerSeq)
-    (x : LatticeWord (Letter ι V)) : W.𝔏 :=
-  (x.bind fun a => Scale.S dep s (mapPt Y a)).eval W.val
 end World
 
 section Mod

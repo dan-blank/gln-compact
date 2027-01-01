@@ -103,34 +103,10 @@ theorem rk_multiples (l : t ≤ v) (l' : v ≤ Nat.card κ) : rk (𝒜.multiples
   rw [e, 𝒜.rk_polys q.nonneg (l.trans l'), 𝒜.rk_polys (q.nonneg.trans l) l'] at h
   exact eq_sub_of_add_eq h
 
-theorem rem_mul (p : IsPoly R f) (d : Q.DegLe f r) (h : x ∈ 𝒜.polys κ v) (z : 0 ≤ v) (l : v + r ≤ Nat.card κ) :
-    𝒜.rem κ m (𝒜.mul κ f x) = 𝒜.oper κ κ (fun i p => f i * p %ₘ m i) (𝒜.rem κ m x) := by
-  rw [𝒜.oper_rem (q.rem.comp (.mul p)) q, rem, 𝒜.oper_mul q.rem p d h z l]; refine 𝒜.oper_ext fun i p => ?_
-  exact (modByMonic_eq_of_dvd_sub (q.1 i) (_root_.mul_sub (f i) .. ▸ (dvd_modByMonic_sub ..).mul_left _)).symm
-
-theorem rem_mul_mem_iff (p : IsPoly R f) (d : Q.DegLe f r) (b : Bezout R m f) (h : x ∈ 𝒜.polys κ v) (z : 0 ≤ v) (l : v + r ≤ Nat.card κ) (s : 𝒜.Stable Y) :
-    𝒜.rem κ m (𝒜.mul κ f x) ∈ Y.pow κ ↔ 𝒜.rem κ m x ∈ Y.pow κ := by
-  refine ⟨fun k => ?_, fun k => by rw [𝒜.rem_mul q p d h z l]; exact 𝒜.oper_mem (q.rem.comp (.mul p)) s k⟩
-  obtain ⟨u, w, -, b, e⟩ := b
-  have o := q.rem.comp (.mul b)
-  refine Set.mem_of_eq_of_mem ?_ (SetLike.mem_coe.2 (𝒜.oper_mem (κ' := κ) o s k))
-  rw [𝒜.oper_rem o q, 𝒜.oper_mul (o.comp q.rem) p d h z l, rem]; refine 𝒜.oper_ext fun i p => ?_
-  exact modByMonic_eq_of_dvd_sub (q.1 i) ⟨u i * p + w i * (f i * p /ₘ m i), by rw [modByMonic_eq_sub_mul_div]; linear_combination -p * e i⟩
-
 end
 
 theorem rk_kernel (p : Powers R c) (z : 0 ≤ ε) (l : ε ≤ v) (l' : v ≤ Nat.card κ) : rk (𝒜.kernel κ v c ε) = v - ε := by
   rw [𝒜.kernel_eq p z, 𝒜.rk_multiples (.root p z) l l']
-
-theorem polys_inf_preimage (p : Powers R c) (z : 0 ≤ ε) (z' : 0 ≤ v) (s : 𝒜.Stable Y) :
-    𝒜.polys κ v ⊓ (𝒜.jet κ c ε).preimage (Y.pow κ) = 𝒜.kernel κ v c ε ⊔ 𝒜.polys κ v ⊓ Y.pow κ := by
-  have q : IsMonic R Q _ _ := .root p z
-  refine le_antisymm (fun x h => ?_) (sup_le (inf_le_inf_left _ (Lin.Map.preimage_mono _ bot_le))
-    (inf_le_inf_left _ fun x h => Lin.Map.mem_preimage.2 (𝒜.jet_mem p ε s h)))
-  have k : 𝒜.rem κ _ x ∈ _ := 𝒜.oper_mem_of_le q.rem (fun _ _ => degree_modByMonic_le_left) z' h.1
-  rw [𝒜.kernel_eq p z]
-  exact Lin.Sub.mem_sup.2 ⟨_, Lin.Sub.mem_inf.2 ⟨sub_mem h.1 k, by simp [𝒜.rem_rem q q]⟩, _,
-    Lin.Sub.mem_inf.2 ⟨k, (𝒜.jet_mem_iff p z s).1 (Lin.Map.mem_preimage.1 h.2)⟩, sub_add_cancel ..⟩
 
 theorem jet_mul (q : Powers R c) (p : IsPoly R f) (d : Q.DegLe f r) (h : x ∈ 𝒜.polys κ v) (z : 0 ≤ v) (l : v + r ≤ Nat.card κ) :
     𝒜.jet κ c ε (𝒜.mul κ f x) = 𝒜.cut κ ε (𝒜.mul κ (fun i => taylor c (f i)) (𝒜.jet κ c ε x)) := by
@@ -140,14 +116,6 @@ theorem jet_mul (q : Powers R c) (p : IsPoly R f) (d : Q.DegLe f r) (h : x ∈ �
   refine 𝒜.oper_congr_cut ((IsOper.jet q _).comp (.mul p)) (.of_forall fun i p _ => ?_)
   rw [taylor_mul, ← modByMonic_eq_of_dvd_sub (monic_X_pow (Q.len ε i)) (_root_.mul_sub (taylor c (f i)) .. ▸ (dvd_modByMonic_sub (taylor c p) (X ^ Q.len ε i)).mul_left _)]
   simp [cut_cut_eq, min_comm, min_left_comm]
-
-theorem jet_mul_mem (q : Powers R c) (p : IsPoly R f) (d : Q.DegLe f r) (h : x ∈ 𝒜.polys κ v) (z : 0 ≤ v) (l : v + r ≤ Nat.card κ) (s : 𝒜.Stable Y)
-    (k : 𝒜.jet κ c ε x ∈ Y.pow κ) : 𝒜.jet κ c ε (𝒜.mul κ f x) ∈ Y.pow κ := by
-  rw [𝒜.jet_mul q p d h z l]; exact 𝒜.jet_mem .zero _ s (𝒜.mul_mem ((IsOper.taylor q).poly p) s k)
-
-theorem jet_mul_mem_iff (q : Powers R c) (e : 0 ≤ ε) (p : IsPoly R f) (d : Q.DegLe f r) (b : Bezout R (Q.root c ε) f) (h : x ∈ 𝒜.polys κ v) (z : 0 ≤ v)
-    (l : v + r ≤ Nat.card κ) (s : 𝒜.Stable Y) : 𝒜.jet κ c ε (𝒜.mul κ f x) ∈ Y.pow κ ↔ 𝒜.jet κ c ε x ∈ Y.pow κ := by
-  rw [𝒜.jet_mem_iff q e s, 𝒜.jet_mem_iff q e s, 𝒜.rem_mul_mem_iff (.root q e) p d b h z l s]
 
 section
 variable {s : Finset α} {m : α → τ → Qbar[X]} {t : α → ℝ} (q : ∀ j ∈ s, IsMonic R Q (m j) (t j)) (d : (s : Set α).Pairwise fun j k => Bezout R (m j) (m k))
@@ -179,25 +147,11 @@ theorem rem_prod_mem_iff (o : 𝒜.Stable Y) : 𝒜.rem κ (fun i => ∏ j ∈ s
   ⟨fun h j n => by rw [← 𝒜.rem_rem (q j n) (.prod q) (.of_forall fun i => dvd_prod_of_mem (m · i) n)]; exact 𝒜.oper_mem (q j n).rem o h,
     fun h => by rw [← e]; exact sum_mem fun j n => 𝒜.oper_mem (a j n) o (h j n)⟩
 
-theorem exists_rem_eq (l : ∑ j ∈ s, t j ≤ Nat.card κ) (y : α → κ → L.M) : ∃ x ∈ 𝒜.polys κ (∑ j ∈ s, t j),
-    (∀ j ∈ s, 𝒜.rem κ (m j) x = 𝒜.rem κ (m j) (y j)) ∧ ∀ Y : L.Sub Unit, 𝒜.Stable Y → (∀ j ∈ s, y j ∈ Y.pow κ) → x ∈ Y.pow κ :=
-  let ⟨_, a, _, e⟩ := 𝒜.exists_chinese (κ := κ) q d
-  ⟨_, 𝒜.rem_mem_polys (.prod q) _, fun j n => (𝒜.rem_rem (q j n) (.prod q) (.of_forall fun i => dvd_prod_of_mem (m · i) n) _).trans (e l y j n),
-    fun _ o h => 𝒜.oper_mem (IsMonic.prod q).rem o (sum_mem fun j n => 𝒜.oper_mem (a j n) o (h j n))⟩
-
 end
 
 section
 variable {s : Finset α} {c : α → Qbar} {ε : α → ℝ} (p : ∀ j ∈ s, Powers R (c j)) (z : ∀ j ∈ s, 0 ≤ ε j) (d : (s : Set α).Pairwise fun j k => Distinct R (c j) (c k))
 include p z
-
-theorem jet_rem_equation {j} (n : j ∈ s) (x) : 𝒜.jet κ (c j) (ε j) (𝒜.rem κ (Q.equation s c ε) x) = 𝒜.jet κ (c j) (ε j) x := by
-  simp only [𝒜.jet_eq_rem (p j n) (z j n), 𝒜.rem_rem (.root (p j n) (z j n)) (.equation p z) (.of_forall fun i => dvd_prod_of_mem (fun j => Q.root (c j) (ε j) i) n)]
-
-theorem jet_mul_equation {j} (n : j ∈ s) (h : x ∈ 𝒜.polys κ v) (z' : 0 ≤ v) (l : v + ∑ j ∈ s, ε j ≤ Nat.card κ) :
-    𝒜.jet κ (c j) (ε j) (𝒜.mul κ (Q.equation s c ε) x) = 0 := by
-  have q : IsMonic R Q _ _ := .equation p z
-  rw [← 𝒜.jet_rem_equation p z n, 𝒜.rem_mul_of_dvd q q.poly q.degLe (by simp) h z' l, map_zero]
 
 include d
 
@@ -236,20 +190,6 @@ theorem rem_pow {n} (p : Powers R c) (h : Q.Ratio n ε) : (𝒜.rem κ fun i => 
   simpa only [(taylor_div_mod ..).2, taylor_taylor, neg_add_cancel, taylor_zero] using!
     𝒜.oper_cut_congr (κ := κ) (κ' := κ) (.taylor p.neg) (.taylor p) h (Q.ratio_len (IsMonic.pow p h).nonneg)
 
-theorem rem_root_of_kills (p : Powers R c) (p' : Powers R c') (z : 0 ≤ ε) (z' : 0 ≤ θ) (k : 𝒜.Kills fun i => (c' - c) ^ Q.len θ i) (x) :
-    𝒜.rem κ (Q.root c' ε) (𝒜.rem κ (Q.root c (ε + θ)) x) = 𝒜.rem κ (Q.root c' ε) x := by
-  have r := Q.ratio_add (Q.ratio_len z) (Q.ratio_len z')
-  obtain ⟨u, w, -, b, e⟩ := exists_add_pow (sub_mem X_mem_powerRing p'.mem) (p'.sub p).mem (Q.short_len ε) (Q.short_len θ)
-  rw [show X - C c' + C (c' - c) = X - C c by rw [C_sub]; ring] at e
-  rw [← 𝒜.rem_pow p r]
-  exact 𝒜.rem_rem_of_kills k (.root p' z) (.pow p r) b (.of_forall fun i => ⟨u i, by rw [← e, C_pow, Width.root]; ring⟩) x
-
-theorem jet_jet (p : Powers R c) (p' : Powers R c') (z : 0 ≤ ε) (z' : 0 ≤ θ) (k : 𝒜.Kills fun i => (c' - c) ^ Q.len θ i) (x) :
-    𝒜.jet κ (c' - c) ε (𝒜.jet κ c (ε + θ) x) = 𝒜.jet κ c' ε x := by
-  rw [𝒜.jet_eq_rem p' z, ← 𝒜.rem_root_of_kills p p' z z' k, ← 𝒜.jet_eq_rem p' z, 𝒜.jet_eq_rem p (add_nonneg z z'), 𝒜.jet_eq p', 𝒜.jet_eq (p'.sub p),
-    𝒜.affine_affine .one (p'.sub p) .one p]
-  simp
-
 theorem dist_multiples_le {m''} (q : IsMonic R Q m t) (q' : IsMonic R Q m' t) (q'' : IsMonic R Q m'' (t + θ)) (z : 0 ≤ θ) (l : t ≤ v) (l' : v ≤ Nat.card κ)
     (h : ∀ x, 𝒜.rem κ m (𝒜.rem κ m'' x) = 𝒜.rem κ m x) (h' : ∀ x, 𝒜.rem κ m' (𝒜.rem κ m'' x) = 𝒜.rem κ m' x) :
     dist (𝒜.multiples κ v m) (𝒜.multiples κ v m') ≤ 2 * θ := by
@@ -258,12 +198,5 @@ theorem dist_multiples_le {m''} (q : IsMonic R Q m t) (q' : IsMonic R Q m' t) (q
   have low : v - (t + θ) ≤ rk (𝒜.multiples κ v m'') :=
     (le_total (t + θ) v).elim (fun l => (𝒜.rk_multiples q'' l l').ge) fun l => (sub_nonpos.2 l).trans (rk_nonneg _)
   rw [dist_eq_rk]; linarith [rk_mono k, 𝒜.rk_multiples q l l', 𝒜.rk_multiples q' l l', rk_sup_add_inf (𝒜.multiples κ v m) (𝒜.multiples κ v m')]
-
-theorem dist_kernel_le (p : Powers R c) (p' : Powers R c') (z : 0 ≤ ε) (z' : 0 ≤ θ) (l : ε ≤ v) (l' : v ≤ Nat.card κ)
-    (k : 𝒜.Kills fun i => (c' - c) ^ Q.len θ i) : dist (𝒜.kernel κ v c ε) (𝒜.kernel κ v c' ε) ≤ 2 * θ := by
-  have q : IsMonic R Q _ _ := .root p (add_nonneg z z')
-  rw [𝒜.kernel_eq p z, 𝒜.kernel_eq p' z]
-  exact 𝒜.dist_multiples_le (.root p z) (.root p' z) q z' l l' (𝒜.rem_rem (.root p z) q (.of_forall fun i => pow_dvd_pow _ (Q.len_mono (by linarith) i)))
-    (𝒜.rem_root_of_kills p p' z z' k)
 
 end RankTwoForms.Planes.Acts

@@ -19,23 +19,4 @@ theorem Setup.near_mono {F : Setup Y} {Z W : P → ℝ} (h : W ≤ Z) (l) : F.ne
 
 theorem Setup.Semi.mono {F : Setup Y} {l l' u} (h : F.Semi l u) (le : l' ≤ l) : F.Semi l' u := fun ε e => (h ε e).imp fun _ => .imp_left (le ·)
 
-namespace Line
-
-variable {F : Setup Y} (L : Line F) (Z : P → ℝ) (T : Sheaves P)
-
-def inner : P → ℝ := Z ⊓ (F.z * (1 - L.g.1))
-
-def outer : P → ℝ := Z ⊓ (F.z * L.g.1)
-
-def Divides (ζ : J → Poly P) : Prop :=
-  ∀ W ≤ Z, ∀ U : Ultrafilter P, (∀ᶠ p in U, 0 < W p) → F.co (F.near W U) L.g = 0 → HasSum (fun j => F.cls (F.near W U) (ζ j)) 0
-
-variable {L Z T} {W : P → ℝ} {ζ : J → Poly P} {c : J → ℝ} {s t s' t' : T.Ob → ℝ}
-
-variable (L)
-
-variable {L}
-
-end Line
-
 end FormsAsCovers.Infinity.Norm

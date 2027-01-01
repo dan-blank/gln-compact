@@ -14,9 +14,6 @@ inductive IsIntegralPolynomialLimit (S : Set (Y → K)) : (Y → K) → Prop
 
 namespace IsIntegralPolynomialLimit
 variable {S : Set (Y → K)} {h k : Y → K}
-theorem sub (a : IsIntegralPolynomialLimit S h) (b : IsIntegralPolynomialLimit S k) : IsIntegralPolynomialLimit S fun y => h y - k y := by
-  simpa [sub_eq_add_neg] using a.add ((const (a := -1) (by simp)).mul b)
-
 theorem comp (a : IsIntegralPolynomialLimit S h) {S' : Set (Z → K)} (φ : Z → Y) (hφ : ∀ s ∈ S, IsIntegralPolynomialLimit S' fun z => s (φ z)) : IsIntegralPolynomialLimit S' fun z => h (φ z) := by
   induction a with
   | const a => exact const a

@@ -16,8 +16,6 @@ structure Levels (F : Flag α) (l h : ℝ) : Prop where
 
 theorem Levels.eq_top (L : Levels F l h) (k : u ≤ l) : F u = ⊤ := top_unique (L.top ▸ F.antitone k)
 theorem Levels.eq_bot (L : Levels F l h) (k : h ≤ u) : F u = ⊥ := bot_unique (L.bot ▸ F.antitone k)
-theorem Levels.mono (L : Levels F l h) (p : u ≤ l) (q : h ≤ v) : Levels F u v := ⟨p.trans (L.le.trans q), L.eq_top p, L.eq_bot q⟩
-
 theorem exists_levels (k : F.IsFinite) : ∃ l h, Levels F l h := by
   obtain ⟨l, p⟩ := k.isClosed.mem_of_tendsto F.tendsto_atBot (.of_forall mem_range_self)
   obtain ⟨h, q⟩ := k.isClosed.mem_of_tendsto F.tendsto_atTop (.of_forall mem_range_self)

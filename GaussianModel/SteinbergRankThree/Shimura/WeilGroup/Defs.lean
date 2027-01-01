@@ -56,8 +56,5 @@ structure Local (p : ℕ) [Fact p.Prime] (H : Subgroup Z) where
 
 variable {L : Lin} [World L] {Θ : Integers.Theta L}
 
-def IsLocal (N : Cover Θ Z) : Prop :=
-  ∀ ⦃Ω : Lin⦄ [Tensor Ω] (x : CoverPoint N Ω) (p : ℕ) [Fact p.Prime], Z.HasLength x.periods (Real.log p) → Nonempty (W.Local p x.periods)
-
 end Weil
 end SteinbergRankThree

@@ -89,8 +89,6 @@ theorem tendsto (h : I.Bounded f) : Tendsto f I.𝒰 (𝓝 (I.lim f)) := by
   obtain ⟨C, h⟩ := h
   obtain ⟨a, -, ha⟩ := (isCompact_Icc (a := -C) (b := C)).ultrafilter_le_nhds' (I.𝒰.map f) (h.mono fun i => abs_le.1)
   exact tendsto_nhds_limUnder ⟨a, ha⟩
-theorem const (a : ℝ) : I.Bounded fun _ => a := of_tendsto tendsto_const_nhds
-theorem add (h : I.Bounded f) (k : I.Bounded g) : I.Bounded fun i => f i + g i := of_tendsto (h.tendsto.add k.tendsto)
 theorem mul (h : I.Bounded f) (k : I.Bounded g) : I.Bounded fun i => f i * g i := of_tendsto (h.tendsto.mul k.tendsto)
 theorem lim_const_mul (h : I.Bounded f) (c : ℝ) : I.lim (fun i => c * f i) = c * I.lim f := lim_eq (h.tendsto.const_mul c)
 end Bounded
@@ -199,8 +197,6 @@ theorem of_bounds (hi : I.SizeLE m a) (lo : ∀ b < a, ∀ᶠ i in I.𝒰, Real.
     exact (le_abs_self _).trans_lt e
 theorem squeeze (h : I.HasSize m' a) (le : ∀ᶠ i in I.𝒰, m' i ≤ m i) (hi : I.SizeLE m a) : I.HasSize m a :=
   of_bounds hi fun b hb => by filter_upwards [h.eventually_gt hb, le] with i x y using x.le.trans y
-theorem add (h : I.HasSize m a) (k : I.HasSize m' a) : I.HasSize (fun i => m i + m' i) a :=
-  h.squeeze (k.pos.mono fun _ p => by linarith) (h.sizeLE.add k.sizeLE)
 theorem max (h : I.HasSize m a) (k : I.HasSize m' a) : I.HasSize (fun i => Max.max (m i) (m' i)) a :=
   h.squeeze (.of_forall fun _ => le_max_left _ _) (h.sizeLE.max k.sizeLE)
 theorem min (h : I.HasSize m a) (k : I.HasSize m' a) : I.HasSize (fun i => Min.min (m i) (m' i)) a :=

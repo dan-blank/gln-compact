@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.Sheaf.Growth.InductionStep
-import GaussianModel.FormsAsCovers.Sheaf.SequenceRing.Main
+import GaussianModel.FormsAsCovers.Sheaf.SequenceRing.Columns
 import GaussianModel.FormsAsCovers.Sheaf.SequenceRing.LimitModule
 
 namespace FormsAsCovers.Sheaf.Growth
@@ -23,9 +23,6 @@ theorem exists_edges (p : IsPolytope h) (z : 0 ≤ h) : ∃ r, Edges r h := by
   obtain ⟨φ, m, e⟩ := vertex G
   exact le_trans (by simp [seg, ← e]) (Finset.single_le_sum (f := fun j => seg (s.equivFin.symm j).1) (fun _ _ => Toric.seg_nonneg _) (Finset.mem_univ (s.equivFin ⟨φ, m⟩)) G)
 
-theorem Edges.nsmul (n : ℕ) : Edges r h → Edges r (n • h)
-  | ⟨φ, a, b, c⟩ => ⟨(n • φ ·), fun j => by grw [seg_nsmul, a], nsmul_nonneg b n, by simp only [seg_nsmul, ← Finset.smul_sum]; gcongr⟩
-
 variable [Module ℚ E] (X : Variety K E d)
 
 theorem vol_nsmul_seg (p : IsPolytope h) (φ : E) (n : ℕ) : X.vol (h + n • seg φ) = X.vol h + n * (X.vol (h + seg φ) - X.vol h) := by
@@ -46,30 +43,8 @@ def Legs (φ ψ : E) : Prop := ∃ c > 0, ∀ᶠ N : ℕ in atTop, c * N ^ 2 ≤
 
 variable {X}
 
-theorem Legs.le_vol : Legs X φ ψ → ∃ c > 0, ∀ {S N : ℕ}, 0 < S → 0 < N → c * (S * N) ≤ X.vol (X.H + seg (S • ψ) + seg (N • φ)) := by
-  refine Exists.imp fun c => And.imp_right fun l S N s n => ?_
-  obtain ⟨k, z, l⟩ := ((eventually_gt_atTop 0).and ((tendsto_id.atTop_mul_const' (mul_pos s n)).eventually l)).exists
-  have p φ := X.polytope.add (Toric.isPolytope_seg φ)
-  grw [id, show X.H + (k * (S * N)) • (seg φ + seg ψ) = X.H + seg ((k * S) • N • φ) + (k * N) • seg (S • ψ) by simp only [seg_nsmul]; module,
-    vol_nsmul_seg_le X (p _) _ (mul_pos z n), add_right_comm, seg_nsmul (k * S), vol_nsmul_seg_le X (p _) _ (mul_pos z s)] at l
-  exact le_of_mul_le_mul_left (a := (k ^ 2 * S * N : ℝ)) (by push_cast at l; linarith) (by positivity)
-
 variable (l : Legs X φ ψ) {𝒰 : Ultrafilter I} {c N : I → ℕ+} (S : I → ℕ+) (fast : Tendsto (fun i => (c i ^ d / N i : ℝ)) 𝒰 (𝓝 0))
 
-include l fast in
-theorem Legs.huge : Tendsto (fun i => X.vol ((c i : ℕ) • X.H + seg ((S i : ℕ) • ψ)) / X.vol ((c i : ℕ) • X.H + seg ((S i : ℕ) • ψ) + seg ((N i : ℕ) • φ))) 𝒰 (𝓝 0) := by
-  obtain ⟨a, z, low⟩ := l.le_vol
-  refine squeeze_zero (fun _ => div_nonneg (vol_nonneg ..) (vol_nonneg ..)) (fun i => ?_) (zero_mul (X.vol (X.H + seg ψ) / a) ▸ fast.mul_const _)
-  have up : X.vol ((c i : ℕ) • X.H + seg ((S i : ℕ) • ψ)) ≤ S i * (c i ^ d * X.vol (X.H + seg ψ)) := by
-    have p := X.polytope
-    rw [← vol_nat_smul X (by fun_prop), Nat.cast_smul_eq_nsmul, smul_add, seg_nsmul]
-    exact (vol_nsmul_seg_le X (by fun_prop) _ (S i).pos).trans (by gcongr; exact le_self_nsmul (Toric.seg_nonneg _) (c i).ne_zero)
-  exact (div_le_div₀ ((vol_nonneg ..).trans up) up (by positivity) ((low (S i).pos (N i).pos).trans (by gcongr; exact le_self_nsmul X.H_nonneg (c i).ne_zero))).trans_eq
-    (by field_simp)
-
 variable [Algebra ℚ K]
-
-abbrev Legs.tower : Tower I (ℚ × ℚ) := .of X 𝒰 _ _ (fun _ => by have := X.polytope; fun_prop)
-  (fun i => ⟨1, one_pos, (one_smul ..).trans_le (le_add_of_le_of_nonneg (le_self_nsmul X.H_nonneg (c i).ne_zero) (Toric.seg_nonneg _))⟩) (l.huge S fast)
 
 end FormsAsCovers.Sheaf.Growth

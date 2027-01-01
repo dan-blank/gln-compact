@@ -25,18 +25,6 @@ namespace Labels
 
 variable (L : Labels n P)
 
-def fibre (hY : ∀ u, u ∈ Y.Convex ↔ IsConvex u) {H : P → ℝ} (h : IsConvex fun p => H p - L.z p) : Fibre Y where
-  z := L.z
-  H := H
-  nonneg := L.z_nonneg
-  dom := ⟨(hY _).2 (L.convex_z.dominates.mono h).1, (hY _).2 h⟩
-  unit := let ⟨u, m, e⟩ := L.unit; ⟨u, (hY _).2 (.of_unit m), (hY _).2 (.of_unit (neg_mem m)), funext fun p => (e p).symm⟩
-  closed h := (hY _).2 <| .of_limit fun ε p => by
-    obtain ⟨S, s⟩ := L.convex_z.exists_size
-    have := s.nonneg
-    obtain ⟨v, c, l⟩ := h (ε / (S + 1)) (by positivity)
-    exact ⟨v, (hY _).1 c, fun q => (l q).trans (by grw [(s.mono (le_add_of_nonneg_right zero_le_one)).le q]; exact le_of_eq (by field_simp))⟩
-
 structure IsAtlas {F : Fibre Y} (A : Atlas n F) (N : ℕ) (κ : L.Cell) (y₀ : ℝ) : Prop where
   group : A.Γ = congruence n N
   labels : A.At = L.Lies N κ

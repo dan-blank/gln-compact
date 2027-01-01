@@ -21,8 +21,6 @@ theorem isZero (h : IsKilledByForm 1 X) : IsZero X := FinPart.isZero_iff.2 ((avo
 
 theorem mono (h : IsKilledByForm p X) (d : p ∣ q) : IsKilledByForm q X := h.of_dvd d
 
-theorem iso (h : IsKilledByForm p X) (e : X ≅ Y) : IsKilledByForm p Y := kills_iso ((isFin _).ι.mapIso e) h
-
 theorem shift (h : IsKilledByForm p X) (n : ℤ) : IsKilledByForm p (X⟦n⟧) := kills_iso (FinPart.shiftIso ..).symm ((kills_shift n).2 h)
 
 theorem twist (h : IsKilledByForm p X) (g : G) : IsKilledByForm p ((tw g).obj X) := kills_twist_obj.2 h

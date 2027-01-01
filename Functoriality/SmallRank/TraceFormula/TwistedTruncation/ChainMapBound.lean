@@ -289,11 +289,6 @@ theorem cl_all (hIB : LeviIntegrationByPartsTsupport) (hU : LeviUnfolding) (hC :
     have e3 : 0 < U.card := Finset.card_pos.2 ⟨w0, hw0⟩
     exact ih _ _ (Finset.insert_nonempty _ _) (by omega) (by omega)
 end BreakInductionStep
-theorem rec' (hIB : LeviIntegrationByPartsTsupport) (hU : LeviUnfolding) (hC : ConstantTermStep) (hW : MeasurableIwasawaPartExists) (hF : LeviHaarAndWeightsExist) : LeviBreakInduction := by
-  intro d1 h2 dd fa cp E _ _ _ N _ _ hLL h0 hcmp B U J δ _ _ w μ α hB hc hJo hJc hμ hα
-  obtain ⟨r0, h⟩ := BreakInductionStep.cl_all hIB hU hC hW hF d1 h2 dd fa cp hLL h0 hcmp hJo hJc (w := w) (N / 2) B U hB (by omega) hc μ α hμ hα
-  obtain ⟨r', C, C', T1, hfin⟩ := h r0 le_rfl
-  exact ⟨r0, r', C, C', T1, hfin⟩
 end C
 end TwistedTraceFormula
 end

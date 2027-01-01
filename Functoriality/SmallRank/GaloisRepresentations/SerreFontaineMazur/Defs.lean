@@ -106,45 +106,21 @@ def UnramifiedExtensionKeepsSLTwo : Prop := ∀ (l : ℕ) [Fact l.Prime] (F L : 
     ∃ g ∈ Gal L, eb l g = -1 ∧ (r g).val.trace = 0
 def AdequacyOfBigResidualImage : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (L : Fld) (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)), C < l →
   IsBigResidualCyclotomicDet L r → DualRed (Gal L) R r → Big L (red R) ∧ Irr (Gal L) (red R)
-def SplitAbsorbingFieldTower : Prop := ∀ (l : ℕ) (F F' N₀ : Fld) (S U : Set (Ideal Zb)) (B : Finset ℕ), l.Prime → l ≠ 2 → TR F' →
-  GalOver F F' → UnramIn l F' → FiniteDimensional ℚ N₀ → Disjoint S U →
-  (∀ P ∈ S ∪ U, P.IsMaximal ∧ (l : Zb) ∉ P ∧ ¬ Off B P) → (∀ P ∈ S, ∀ g ∈ Gal F, g • P ∈ S) →
-  (∀ P ∈ U, ∀ g ∈ Gal F, g • P ∈ U) → (∀ P ∈ S, Dec P ≤ Gal F') →
-  ∃ K E₀ : Fld, GalOver F K ∧ F' ≤ K ∧ IsAdmissibleBasePair K E₀ ∧ UnramIn l K ∧ SplC l E₀ ∧ (∀ P ∈ S, Dec P ≤ Gal (K ⊔ E₀)) ∧
-    ∀ P ∈ U, loc K P ≤ Gal N₀ ⊓ Gal E₀
-def IntersectionSolubleTotallyReal₂ : Prop := ∀ (l : ℕ) [Fact l.Prime] (F F₁ T L X : Fld) (r : Rep 2 (ZMod l)), 5 ≤ l → TR F → SolStep F F₁ →
-  SolStep F T → FiniteDimensional ℚ L → FiniteDimensional ℚ X → GalOver F L → GalOver F X → IsBigResidualCyclotomicDet F r → IsBigResidualCyclotomicDet L r →
-  (∀ g ∈ Gal F₁ ⊓ Gal T, r g = 1 → ∃ h ∈ Gal L, h⁻¹ * g ∈ Gal X) → (∀ c, IsComplexConjugation₄ c → ∃ h ∈ Gal L, h⁻¹ * c ∈ Gal X) →
-  ∃ B : Fld, SolStep F B ∧ TR B ∧ B ≤ L ∧ B ≤ X ∧ LinearlyDisjointFromGalois B L X
-def CMCurveTorsionFieldSoluble : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld), l ≠ 2 → TR F → SolStep F (tf F E₁ l) ∧
-  ∀ (r : Rep 2 (ZMod l)) (P : Ideal Zb) (φ c : G), IsOpenKernelHom (Gal F) r → (∀ g ∈ Gal F, (r g).val.det = eb l g) → P.IsMaximal →
-    (l : Zb) ∉ P → (2 : Zb) ∉ P → Unram F P r → IsFrob F P φ → (c = 1 ∨ IsComplexConjugation₄ c) → c⁻¹ * φ ∈ Gal (tf F E₁ l) → r φ = r c →
-    TorIso F (loc F P) E₁ r ∧ Cen (loc F P) r
 def AtS {K : Fld} [NumberField K] (ι : Ql l ≃+* ℂ) (E₀ : Fld) (π : Cusp K (Fin 2)) (R : Rep 2 (Ol l)) : Prop :=
   ∃ B : Finset ℕ, ∀ P hP, Off B P → Dec P ≤ Gal E₀ → Sph π P ∧ UnramifiedWithFrobeniusCharpoly ι K P R (hp2 π P hP)
 def PotentialModularityOfLift₂ : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F X : Fld) (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)),
   TR F → C < l → UnramIn l F → CrystallineLiftDatum F R r → IsPotentiallyPeuRamifiee F r → FiniteDimensional ℚ X → GalOver F X →
   ∃ (K E₀ : Fld) (_ : NumberField K) (π : Cusp K (Fin 2)), GalOver F K ∧ TR K ∧ ImaginaryQuadratic E₀ ∧ UnramIn l (K ⊔ E₀) ∧ W2 π ∧
     AtS ι E₀ π R ∧ ∃ B : Fld, SolStep F B ∧ TR B ∧ B ≤ K ∧ B ≤ X ∧ LinearlyDisjointFromGalois B (K ⊔ E₀) X
-def PotentialModularityImplication : Prop := ResidualPotentialModularityTotallyReal → UnramifiedLiftingStep → RankTwoModularityLifting.AutomaticUnipotence → UnramifiedExtensionKeepsSLTwo → AdequacyOfBigResidualImage → PotentialModularityOfLift₂
 def DisjointFieldsGaloisDescent : Prop := ∀ (l : ℕ) [Fact l.Prime] (B K₁ K₂ E E' : Fld) [NumberField B] [NumberField K₁] [NumberField K₂]
   (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) (π₁ : Cusp K₁ (Fin 2)) (π₂ : Cusp K₂ (Fin 2)), TR B → TR K₁ → TR K₂ → ImaginaryQuadratic E → ImaginaryQuadratic E' →
   GalOver B K₁ → GalOver B K₂ → LinearlyDisjointFromGalois B (K₂ ⊔ E') (K₁ ⊔ E) → IsRep (Gal B) R →
   (∃ S : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off S P → Unram B P R) →
   (∀ g ∈ Gal B, eps l g * (gen R g).val.det = 1) → Irr (Gal (K₁ ⊔ E ⊔ (K₂ ⊔ E'))) (red R) →
   W2 π₁ → W2 π₂ → AtS ι E π₁ R → AtS ι E' π₂ R → IsModularWeightTwo (F := B) ι R
-def AuxiliaryImplication : Prop := HilbertGaloisRepresentation.WeightTwoHilbertGaloisRepExists → TotallyRealFunctoriality.WeakInductionRealOrCM → BcX → CuspCM → Pair → Mem → ExactnessAtSplitPlacesAndInfinity → CentralCharacterFromSatake → DisjointFieldsGaloisDescent
-def CyclicDescentTotallyReal : Prop := ∀ (k K : Fld) [NumberField k] [IsTotallyReal k] [NumberField K] [IsTotallyReal K] (g : GalOver k K)
-  (π : Cusp K (Fin 2)) (t : Ideal Zb → ℂ), (k.relfinrank K).Prime → QuaternionJacquetLanglands.IsWeightTwo π → (∀ x ∈ Gal k, ∀ P, t (x • P) = t P) →
-  AlmostAllDegreeOnePlaces K (fun P hP => (sI {cf π two_pos} P hP).sum = t P) →
-  ∃ ρ : Cusp k (Fin 2), QuaternionJacquetLanglands.IsWeightTwo ρ ∧ WBC g.1 {cf ρ two_pos} {cf π two_pos}
-def CycDOf : Prop := TotallyRealAndCMFunctoriality.FunctorialityTheorems → TotallyRealFunctoriality.WeakInductionRealOrCM → TotallyRealFunctoriality.WeakBaseChangeRealOrCM → CyclicBaseChange.Adj → CyclicBaseChange.BcF → TrEq → BaseChangeInductionTraces → CyclicDescentTotallyReal
 def SolubleDescentTotallyReal : Prop := ∀ (l : ℕ) [Fact l.Prime] (F B : Fld) [NumberField F] [NumberField B] (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)),
   TR F → TR B → SolStep F B → IsRep (Gal F) R → (∃ S : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off S P → Unram F P R) →
   (∀ g ∈ Gal F, eps l g * (gen R g).val.det = 1) → Irr (Gal B) (red R) → IsModularWeightTwo (F := B) ι R → IsModularWeightTwo (F := F) ι R
-def SolDOf : Prop := HilbertGaloisRepresentation.WeightTwoHilbertGaloisRepExists → CyclicDescentTotallyReal → CentralCharacterFromSatake → SolubleDescentTotallyReal
-def ResidualPotModularityImplication : Prop := CurveA → ModularityTotallyRealSubfields → IwahoriLevelBaseChange → UnramifiedExtensionKeepsSLTwo → SplitAbsorbingFieldTower → IntersectionSolubleTotallyReal₂ → CMCurveTorsionFieldSoluble → ChebotarevDegreeOne₂ → GoodModelsExist → ResidualPotentialModularityTotallyReal
-def FontaineMazurUnramifiedImplication : Prop := PotentialModularityOfLift₂ → DisjointFieldsGaloisDescent → SolubleDescentTotallyReal → UnramifiedExtensionKeepsSLTwo → AdequacyOfBigResidualImage → FontaineMazurRankTwo₂
 end TotallyRealModularity
 end
 end
@@ -259,64 +235,10 @@ def Up (a d : Aˣ) (b : A) : GL (Fin 2) A :=
 lemma Up_mul (a d a' d' : Aˣ) (b b' : A) :
     Up a d b * Up a' d' b' = Up (a * a') (d * d') (a * b' + b * d') := Units.ext (by simp)
 lemma Up_one : Up (1 : Aˣ) 1 0 = 1 := Units.ext (by simp [Matrix.one_fin_two])
-lemma U_pow (x : A) (n : ℕ) : Up 1 1 x ^ n = Up 1 1 (n * x) := by
-  induction n with
-  | zero => simp [Up_one]
-  | succ n ih => rw [pow_succ, ih, Up_mul]; congr 1 <;> simp; ring
-lemma U_div (x y : A) : Up 1 1 x * (Up 1 1 y)⁻¹ = Up 1 1 (x - y) := by
-  rw [mul_inv_eq_iff_eq_mul, Up_mul]; simp
-lemma upperTriangular_conj_scalarUnipotent {g : GL (Fin 2) A} (h : g.val 1 0 = 0) {d : Aˣ} {x y : A} (e : g.val 0 0 * x = y * g.val 1 1) :
-    g * Up d d x * g⁻¹ = Up d d y := by
-  rw [mul_inv_eq_iff_eq_mul]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, h, e] <;> ring
-lemma conj_unipotent_val_of_det_eq_one {h : GL (Fin 2) A} (d : h.val.det = 1) (k : A) : (h * Up 1 1 k * h⁻¹).val =
-    !![1 - k * h.val 0 0 * h.val 1 0, k * h.val 0 0 ^ 2; -(k * h.val 1 0 ^ 2), 1 + k * h.val 0 0 * h.val 1 0] := by
-  rw [Units.val_mul, Units.mul_inv_eq_iff_eq_mul]
-  rw [Matrix.det_fin_two] at d
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  · ring
-  · linear_combination (-k * h.val 0 0) * d
-  · ring
-  · linear_combination (-k * h.val 1 0) * d
 end
 variable {l : ℕ} [Fact l.Prime]
 
-lemma eq_zero_of_unipotent_pow_eq_one {p j : ℕ} (c : l.Coprime p) {x : ZMod l} (h : Up 1 1 x ^ p ^ j = 1) : x = 0 := by
-  rw [U_pow] at h
-  have := congrArg (fun u => u.val 0 1) h
-  have p0 : (p : ZMod l) ≠ 0 := fun e =>
-    (Fact.out : l.Prime).coprime_iff_not_dvd.1 c ((ZMod.natCast_eq_zero_iff _ _).1 e)
-  simpa [p0] using this
-lemma nz (hl : 5 ≤ l) {n : ℕ} (a : 0 < n) (b : n < 5) : (n : ZMod l) ≠ 0 := fun e =>
-  absurd (Nat.le_of_dvd a ((ZMod.natCast_eq_zero_iff _ _).1 e)) (by omega)
-
-lemma grp (hl : 5 ≤ l) {p : ℕ} (c : l.Coprime p) (H : Subgroup (GL (Fin 2) (ZMod l)))
-    (det : ∀ h ∈ H, h.val.det = 1) (com : ∀ g ∈ H, ∀ h ∈ H, ∃ j, (g * h * g⁻¹ * h⁻¹) ^ p ^ j = 1)
-    {b : ZMod l} (b0 : b ≠ 0) (hb : Up 1 1 b ∈ H) : ∀ h ∈ H, h.val 1 0 = 0 ∧ h.val 0 0 ^ 2 = 1 := by
-  have all : ∀ x, Up 1 1 x ∈ H := fun x => by
-    simpa [U_pow, b0] using pow_mem hb (x / b).val
-  have A : ∀ h ∈ H, h.val 1 0 = 0 → h.val 0 0 ^ 2 = 1 := fun h m z => by
-    obtain ⟨j, hj⟩ := com h m _ (all 1)
-    have d := det h m
-    rw [Matrix.det_fin_two, z] at d
-    rw [upperTriangular_conj_scalarUnipotent z (y := h.val 0 0 ^ 2) (by linear_combination (-h.val 0 0) * d), U_div] at hj
-    exact sub_eq_zero.1 (eq_zero_of_unipotent_pow_eq_one c hj)
-  refine fun h m => (and_iff_left_of_imp (A h m)).2 (by_contra fun z => ?_)
-  have t : (2 : ZMod l) ≠ 0 := by exact_mod_cast nz hl (n := 2) (by omega) (by omega)
-  have cj := fun k => mul_mem (mul_mem m (all k)) (inv_mem m)
-  have := A _ (mul_mem (mul_mem (cj (-2⁻¹)) (all (-(h.val 1 0 ^ 2)⁻¹))) (cj 1))
-  rw [Units.val_mul, Units.val_mul, conj_unipotent_val_of_det_eq_one (det h m), conj_unipotent_val_of_det_eq_one (det h m)] at this
-  simp only [Up_val, Matrix.mul_fin_two] at this
-  have := this (by simp; field_simp; ring)
-  refine nz hl (n := 3) (by omega) (by omega) ?_
-  have e : ∀ x : ZMod l, x ^ 2 = 1 → x = 2 → ((3 : ℕ) : ZMod l) = 0 := by
-    rintro _ e rfl; push_cast; linear_combination e
-  exact e _ this (by simp; field_simp; ring)
-
 variable {F : Fld} {P : Ideal Zb} {s : Rep 2 (ZMod l)} {φ : G}
-lemma smooth_of_openKernel {Q : Type} [Monoid Q] {f : G → Q} {H : Subgroup G} (h : IsOpenKernelHom H f) : Sm H f :=
-  h.2.imp fun _ h => ⟨h.1, fun g a b => h.2 g ⟨a, b⟩⟩
-
 end TotallyRealModularity.Kb
 end
 end

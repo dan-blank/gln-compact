@@ -20,8 +20,6 @@ def In (j : Qb →+* Ql p) (x : Qb) : Prop := j x ∈ Ol p
 variable {j : Qb →+* Ql p} {x y : Qb}
 
 lemma residueMap_eq_residue_mk {y : Ql p} (h : y ∈ Ol p) : rs p y = IsLocalRing.residue (Ol p) ⟨y, h⟩ := dif_pos h
-lemma residueMap_coe_integers (y : Ol p) : rs p (y : Ql p) = IsLocalRing.residue (Ol p) y := residueMap_eq_residue_mk y.2
-
 lemma In.add (hx : In j x) (hy : In j y) : In j (x + y) := by
   unfold In; rw [map_add]; exact add_mem hx hy
 lemma In.mul (hx : In j x) (hy : In j y) : In j (x * y) := by
@@ -141,74 +139,6 @@ lemma chr_div (hs : Std m P Q) (hde : m = d * e) (he : 0 < e) {x : Zb ⧸ P} (hx
   simp
 
 end chr
-
-end DworkFamily.M.TwistedCountIntegrality
-end
-end
-section
-
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
-open scoped Classical
-
-noncomputable section
-namespace DworkFamily.M.TwistedCountIntegrality
-variable {p : ℕ} [Fact p.Prime]
-
-def rU (p : ℕ) [Fact p.Prime] : (Ol p)ˣ →* (kl p)ˣ := Units.map (IsLocalRing.residue (Ol p)).toMonoidHom
-def omU (p : ℕ) [Fact p.Prime] : G →* (kl p)ˣ := (rU p).comp (WeilDeligneTheory.A.integralCyclotomicCharacter₂ p)
-
-lemma coe_modCyclotomicCharacterUnit (g : G) : ((omU p g : (kl p)ˣ) : kl p) = om p g := by
-  show IsLocalRing.residue (Ol p) (WeilDeligneTheory.A.integralCyclotomicCharacter₂ p g : Ol p) = rs p (eps p g)
-  rw [← WeilDeligneTheory.A.coe_integralCyclotomicCharacter, residueMap_coe_integers]
-
-variable {M : Fld} {ψ ψ' : G → (kl p)ˣ} {w w' : ℕ}
-
-variable {j : Qb →+* Ql p}
-
-variable {m s : ℕ} {a : Fin s → ZMod m}
-
-end DworkFamily.M.TwistedCountIntegrality
-end
-end
-section
-
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
-open scoped Classical
-
-noncomputable section
-namespace DworkFamily.M.TwistedCountIntegrality
-variable {p : ℕ} [Fact p.Prime] {j : Qb →+* Ql p}
-
-lemma modCyclotomicCharacter_eq_of_action {g : G} {a : ℕ} (h : ∀ z : Qb, z ^ p = 1 → g z = z ^ a) : ((omU p g : (kl p)ˣ) : kl p) = (a : kl p) := by
-  have h1 : PadicInt.toZModPow 1 ((cyclotomicCharacter Qb p g.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) = (a : ZMod (p ^ 1)) := by
-    rw [cyclotomicCharacter.toZModPow]
-    symm
-    refine modularCyclotomicCharacter.unique _ _ _ fun t ht => ?_
-    have hz : (t : Qb) ^ p ^ 1 = 1 := by simpa using congrArg Units.val ((mem_rootsOfUnity _ _).1 ht)
-    rw [ZMod.val_natCast, ← pow_eq_pow_mod _ hz]
-    exact h t (by simpa using hz)
-  have h2 : ((cyclotomicCharacter Qb p g.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) - (a : ℤ_[p]) ∈
-      RingHom.ker (PadicInt.toZModPow 1 : ℤ_[p] →+* ZMod (p ^ 1)) := by
-    rw [RingHom.mem_ker, map_sub, h1, map_natCast, sub_self]
-  rw [PadicInt.ker_toZModPow, Ideal.mem_span_singleton] at h2
-  obtain ⟨t, ht⟩ := h2
-  let y : Ol p := ⟨algebraMap ℚ_[p] (Ql p) (t : ℚ_[p]), mem_padicClosureIntegers_iff_norm_le_one₂.2 (by
-    rw [norm_algebraMap']; exact PadicInt.norm_le_one _)⟩
-  have e : (WeilDeligneTheory.A.integralCyclotomicCharacter₂ p g : Ol p) = (a : Ol p) + (p : Ol p) * y := by
-    apply Subtype.ext
-    rw [WeilDeligneTheory.A.coe_integralCyclotomicCharacter]
-    have e1 : ((cyclotomicCharacter Qb p g.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) = a + p * t := by
-      rw [pow_one] at ht
-      rw [← ht]; ring
-    unfold eps
-    rw [e1]
-    push_cast
-    simp [y]
-  show IsLocalRing.residue (Ol p) (WeilDeligneTheory.A.integralCyclotomicCharacter₂ p g : Ol p) = _
-  have hp0 : (p : kl p) = 0 := by
-    have := PolarisedDeformation.hf.char_kl (l := p)
-    exact CharP.cast_eq_zero _ p
-  rw [e, map_add, map_mul, map_natCast, map_natCast, hp0, zero_mul, add_zero]
 
 end DworkFamily.M.TwistedCountIntegrality
 end

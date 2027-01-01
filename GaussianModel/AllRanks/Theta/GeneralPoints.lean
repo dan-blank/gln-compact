@@ -81,13 +81,6 @@ theorem error_nonneg (h : H.Size X s δ) : 0 ≤ δ := not_lt.1 fun n => by
 
 theorem mono (h : H.Size X s δ) (l : s ≤ t) (l' : δ ≤ ε) : H.Size X t ε := ⟨h.1, fun Λ p => (h.le Λ p).trans (by gcongr)⟩
 
-protected theorem frequently (h : H.Size X s δ) (l : 2 * s < t) (l' : 2 * δ < ε) : ∃ᶠ y in H.filter, HasSize (H.emb (v.val y X)) t ε := by
-  have p : 0 < t := by linarith [h.size_nonneg]
-  have q : 0 < ε := by linarith [h.error_nonneg]
-  have r := div_pos p q
-  refine ((h.le _ r.le).frequently (t := t) (by nlinarith [div_mul_cancel₀ t q.ne'])).mono fun y k => ?_
-  simpa [p.ne'] using hasSize_tiltHt r k.le
-
 end Size
 
 variable [IsRich Ω]
@@ -171,10 +164,6 @@ protected theorem mul (h : H.Size a.1.graph s δ) (k : H.Size b.1.graph t ε) : 
   Auto.graph_mul a b ▸ h.relComp k
 
 protected theorem inv (h : H.Size a.1.graph s δ) : H.Size a⁻¹.1.graph s δ := Auto.graph_inv a ▸ h.relSymm
-
-protected theorem pow (h : H.Size a.1.graph s δ) : ∀ m : ℕ, H.Size (a ^ m).1.graph (m * s) (m * δ)
-  | 0 => by simpa only [Nat.cast_zero, zero_mul, pow_zero] using Size.one
-  | m + 1 => by simpa only [Nat.cast_succ, add_one_mul, pow_succ] using (h.pow m).mul h
 
 end Size
 

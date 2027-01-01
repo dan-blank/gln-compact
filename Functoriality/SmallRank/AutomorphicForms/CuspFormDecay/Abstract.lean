@@ -354,8 +354,6 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι] [LinearOrder ι] {n : ℕ}
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)}
 def rG {A : Type} [CommRing A] (e : Fin n ≃o ι) : GL ι A →* GL (Fin n) A :=
   Units.map (reindexAlgEquiv ℤ A e.toEquiv.symm).toRingEquiv.toMonoidHom
-def toG (e : Fin n ≃o ι) : AdelicGL F S0 ι →* GA F S0 n := adelicSiegelLeviHom.comp ((rG e).prodMap (rG e))
-def hL (e : Fin n ≃o ι) (g : AdelicGL F S0 ι) : ℝ := 1 + htA (toG e g)
 open IteratedFiniteDifferences in
 theorem comb [NeZero n] (e : Fin n ≃o ι) {τ : ι → ℝ} {x D : ℝ} (x0 : 0 ≤ x) (D0 : 0 ≤ D)
     (ht : ∀ i j, i ⋖ j → -x ≤ τ i - τ j) (hD : |∑ i, τ i| ≤ D) : (∀ i, |τ i| ≤ D + n * (2 * n * x)) ∨
@@ -540,75 +538,20 @@ variable (F S0 n) in
 abbrev ColumnUnipotentRadical (k : ℕ) := adelicUnipotentRadicalGL F S0 (Fin n) (wV n k)
 theorem mem_columnUnipotentRadical_iff {k : ℕ} {u : GG F S0 n} : u ∈ ColumnUnipotentRadical n F S0 k ↔ Col k u.1 ∧ Col k u.2 := by
   rw [mem_adelicRadicalGL_iff, rad_col, rad_col]
-theorem columnUnipotentRadical_antitone {k k' : ℕ} (h : k ≤ k') : ColumnUnipotentRadical n F S0 k' ≤ ColumnUnipotentRadical n F S0 k := fun u hu =>
-  mem_columnUnipotentRadical_iff.2 ⟨Col.mono (mem_columnUnipotentRadical_iff.1 hu).1 h, Col.mono (mem_columnUnipotentRadical_iff.1 hu).2 h⟩
 def InR (k : ℕ) (g : GG F S0 n) : Prop := g.1 ∈ rowGrp n k _ ∧ g.2 ∈ rowGrp n k _
 theorem InR.conj {k : ℕ} {g u : GG F S0 n} (h : InR k g) (hu : u ∈ ColumnUnipotentRadical n F S0 k) : g * u * g⁻¹ ∈ ColumnUnipotentRadical n F S0 k :=
   mem_columnUnipotentRadical_iff.2 ⟨(mem_columnUnipotentRadical_iff.1 hu).1.conj h.1, (mem_columnUnipotentRadical_iff.1 hu).2.conj h.2⟩
 theorem InR.inv {k : ℕ} {g : GG F S0 n} (h : InR k g) : InR k g⁻¹ := ⟨inv_mem h.1, inv_mem h.2⟩
-theorem inR_V {k k' : ℕ} {u : GG F S0 n} (h : u ∈ ColumnUnipotentRadical n F S0 k) : InR k' u :=
-  ⟨unitriangular_le_rowGrp _ (mem_columnUnipotentRadical_iff.1 h).1.mem, unitriangular_le_rowGrp _ (mem_columnUnipotentRadical_iff.1 h).2.mem⟩
-theorem inR_rat {k : ℕ} {γ : GL (Fin n) F} (h : γ ∈ rowGrp n k F) : InR (S0 := S0) k (rationalToAdelicGL₃ γ) :=
-  ⟨map_rowGrp _ h, map_rowGrp _ h⟩
-theorem rat_N {k k' : ℕ} {γ : GL (Fin n) F} (h : (rationalToAdelicGL₃ γ : GG F S0 n) ∈ ColumnUnipotentRadical n F S0 k) : γ ∈ rowGrp n k' F :=
-  unitriangular_le_rowGrp _ (rad_col.1 (mem_unipotentRadicalGL.1 (rationalGL_mem_adelicRadicalGL_iff.1 h))).mem
 def sA (u : GG F S0 n) : AA F S0 := (supA u.1.val, supA u.2.val)
 def en (u : GG F S0 n) (i j : Fin n) : AA F S0 := (u.1.val i j, u.2.val i j)
 def pc (c : Fin n) (u : GG F S0 n) : IndexBelow c → AA F S0 := fun i => en u i.1 c
-theorem continuous_adelicEntry (i j) : Continuous fun u : GG F S0 n => en u i j :=
-  ((gl_entry_cont _ _).comp continuous_fst).prodMk ((gl_entry_cont _ _).comp continuous_snd)
 theorem sA_cont : Continuous (sA : GG F S0 n → _) :=
   (continuous_superdiagonalSum.comp (Units.continuous_val.comp continuous_fst)).prodMk
     (continuous_superdiagonalSum.comp (Units.continuous_val.comp continuous_snd))
 theorem unitriangular_of_columnUnipotent {A : Type} [CommRing A] {k} {u : GL (Fin n) A} (h : Col k u) : UniT u := fun i j e => by
   rw [h i j (.inl e), one_apply]; simp [eq_comm]
-theorem sA_mul {k k'} {u v : GG F S0 n} (hu : u ∈ ColumnUnipotentRadical n F S0 k) (hv : v ∈ ColumnUnipotentRadical n F S0 k') : sA (u * v) = sA u + sA v :=
-  Prod.ext (superdiagonalSum_mul (unitriangular_of_columnUnipotent (mem_columnUnipotentRadical_iff.1 hu).1) (unitriangular_of_columnUnipotent (mem_columnUnipotentRadical_iff.1 hv).1))
-    (superdiagonalSum_mul (unitriangular_of_columnUnipotent (mem_columnUnipotentRadical_iff.1 hu).2) (unitriangular_of_columnUnipotent (mem_columnUnipotentRadical_iff.1 hv).2))
-theorem sA_rat (γ : GL (Fin n) F) : sA (rationalToAdelicGL₃ γ : GG F S0 n) = toA F S0 (supA γ.val) :=
-  Prod.ext (superdiagonalSum_map₂ (toSemilocalRing F S0) γ.val) (superdiagonalSum_map₂ (toFiniteAdelesAway F S0) γ.val)
-theorem sA_conj (hbc : (c : ℕ) = b + 1) {γ : GL (Fin n) F} (h : γ ∈ rowGrp n c F) {u : GG F S0 n}
-    (hu : u ∈ ColumnUnipotentRadical n F S0 c) : sA (rationalToAdelicGL₃ γ * u * (rationalToAdelicGL₃ γ)⁻¹) =
-      sA u - en u b c + ∑ i : IndexBelow c, toA F S0 (row b c γ i) * pc c u i :=
-  Prod.ext ((superdiagonalSum_conj hbc (inR_rat h).1 (mem_columnUnipotentRadical_iff.1 hu).1).trans (by simp [Prod.fst_sum, sA, en, pc]; rfl))
-    ((superdiagonalSum_conj hbc (inR_rat h).2 (mem_columnUnipotentRadical_iff.1 hu).2).trans (by simp [Prod.snd_sum, sA, en, pc]; rfl))
-theorem columnProjection_mul {u v : GG F S0 n} (hu : u ∈ ColumnUnipotentRadical n F S0 c) (hv : v ∈ ColumnUnipotentRadical n F S0 c) : pc c (u * v) = pc c u + pc c v :=
-  funext fun i => Prod.ext (col_add (mem_columnUnipotentRadical_iff.1 hu).1 (mem_columnUnipotentRadical_iff.1 hv).1 i) (col_add (mem_columnUnipotentRadical_iff.1 hu).2 (mem_columnUnipotentRadical_iff.1 hv).2 i)
-theorem columnProjection_eq_zero {u : GG F S0 n} (hu : u ∈ ColumnUnipotentRadical n F S0 (c + 1)) : pc c u = 0 :=
-  funext fun i => Prod.ext (col_zero (mem_columnUnipotentRadical_iff.1 hu).1 i) (col_zero (mem_columnUnipotentRadical_iff.1 hu).2 i)
-theorem mem_succ {u : GG F S0 n} (hu : u ∈ ColumnUnipotentRadical n F S0 c) (h : pc c u = 0) : u ∈ ColumnUnipotentRadical n F S0 (c + 1) :=
-  mem_columnUnipotentRadical_iff.2 ⟨col_succ (mem_columnUnipotentRadical_iff.1 hu).1 fun i => congrArg Prod.fst (congrFun h i),
-    col_succ (mem_columnUnipotentRadical_iff.1 hu).2 fun i => congrArg Prod.snd (congrFun h i)⟩
-theorem radical_le_columnUnipotentRadical (hbc : (c : ℕ) = b + 1) : adelicUnipotentRadicalGL F S0 (Fin n) (CuspFormDecay.wc b) ≤ ColumnUnipotentRadical n F S0 c := fun u hu => by
-  have k : ∀ x y, wV n c x ≤ wV n c y → CuspFormDecay.wc b x ≤ CuspFormDecay.wc b y := fun x y h => not_lt.1 fun e => by
-    have := CuspFormDecay.wc_lt_wc_iff.1 e
-    simp only [wV, Fin.le_def, Fin.lt_def] at h this; omega
-  exact mem_adelicRadicalGL_iff.2 ⟨fun x y h => (mem_adelicRadicalGL_iff.1 hu).1 x y (k x y h), fun x y h => (mem_adelicRadicalGL_iff.1 hu).2 x y (k x y h)⟩
 def sc (b c : Fin n) (x : IndexBelow c → AA F S0) : GG F S0 n :=
   CuspFormDecay.uA b fun p => if h : (p.1 : ℕ) < c then x ⟨p.1, h⟩ else 0
-theorem sc_cont : Continuous (sc b c : (IndexBelow c → AA F S0) → _) :=
-  CuspFormDecay.continuous_adelicUnipotent₂.comp (continuous_pi fun p => by split_ifs <;> fun_prop)
-theorem sc_mem (hbc : (c : ℕ) = b + 1) (x) : (sc b c x : GG F S0 n) ∈ ColumnUnipotentRadical n F S0 c := radical_le_columnUnipotentRadical hbc (CuspFormDecay.adelicUnipotent_mem_radical₂ _)
-theorem columnProjection_columnSection (hbc : (c : ℕ) = b + 1) (x : IndexBelow c → AA F S0) : pc c (sc b c x) = x := funext fun i => by
-  have h := i.2
-  have ne : i.1 ≠ c := fun e => by rw [e] at h; omega
-  have l : CuspFormDecay.wc b c < CuspFormDecay.wc b i.1 := CuspFormDecay.wc_lt_wc_iff.2 ⟨Fin.le_def.2 (by omega), Fin.lt_def.2 (by omega)⟩
-  refine Prod.ext ?_ ?_ <;> simp [pc, en, sc, CuspFormDecay.uA, CuspFormDecay.unipotentOfMatrix_val, CuspFormDecay.mk_apply, l, Fin.lt_def.2 h, one_apply_ne ne]
-theorem isRationalAdditiveSurjection_columnProjection (hbc : (c : ℕ) = b + 1) : IsRationalAdditiveSurjection₂ (ΓL F S0 (Fin n)) (ColumnUnipotentRadical n F S0 c) fun u => pc c u.1 :=
-  ⟨continuous_pi fun i => (continuous_adelicEntry _ _).comp continuous_subtype_val, fun u v => columnProjection_mul u.2 v.2, fun γ h => by
-    obtain ⟨δ, e⟩ := mem_ΓL.1 h
-    exact ⟨fun i => δ.val i.1 c, e ▸ rfl⟩, fun x => ⟨⟨_, sc_mem hbc x⟩, columnProjection_columnSection hbc x⟩⟩
-theorem superdiagonalSum_eq_entry_of_mem_radical (hbc : (c : ℕ) = b + 1) {u : GG F S0 n} (hu : u ∈ adelicUnipotentRadicalGL F S0 (Fin n) (CuspFormDecay.wc b)) : sA u = en u b c := by
-  have k : ∀ {A : Type} [CommRing A] {x : Matrix (Fin n) (Fin n) A}, Rad (CuspFormDecay.wc b) x → supA x = x b c :=
-    fun {A} _ x hx => by
-    rw [superdiagonalSum_fin, Finset.sum_eq_single b (fun i _ hi => Finset.sum_eq_zero fun j _ => ?_) (by simp),
-      Finset.sum_eq_single c (fun j _ hj => if_neg fun e => hj (Fin.ext (by omega))) (by simp), if_pos hbc]
-    split_ifs with e
-    · rw [hx i j (not_lt.1 fun l => hi (Fin.ext (by
-        have := CuspFormDecay.wc_lt_wc_iff.1 l; simp only [Fin.le_def, Fin.lt_def] at this; omega))),
-        one_apply_ne fun e' => by rw [e'] at e; omega]
-    · rfl
-  exact Prod.ext (k (mem_adelicRadicalGL_iff.1 hu).1) (k (mem_adelicRadicalGL_iff.1 hu).2)
 end LocalHarmonicAnalysis.Four
 end
 end

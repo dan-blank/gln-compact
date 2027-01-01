@@ -227,9 +227,6 @@ theorem unr_ae {n : ℕ} (ρ : Cusp K.K (Fin n)) : ∀ᶠ v : TotallyRealFieldFi
   (A.G.flath _ _ ρ).unr.mono fun v h =>
     (A.O _ (pt K v) ρ).2.2.2.2.2.1.1 (h _ (A.B.locF _ _ ρ v).1)
 theorem par_unr (ρ : UC K.K) : ∀ᶠ v : TotallyRealFieldFinitePlace K in cofinite, Unr (ρ.par (.inl v)) := A.unr_ae _
-theorem par_one : ∀ v, (UC.one K.K).par v = {((WeilDeligneTheory.loc K v).one, 0)}
-  | .inl v => one_par A.W A.B A.G (pt K v)
-  | .inr _ => one_parR A.B _
 omit A in
 theorem par_congr {ρ : UC K.K} {n} {π : Cusp K.K (Fin n)} (h : ρ.1 = ⟨n, π⟩) :
     (∀ v, ρ.par (.inl v) = Cusp.par (pt K v) π) ∧ ∀ w, ρ.par (.inr w) = π.parR ⟨w, K.tr.isReal w⟩ := by
@@ -239,58 +236,6 @@ theorem par_congr {ρ : UC K.K} {n} {π : Cusp K.K (Fin n)} (h : ρ.1 = ⟨n, π
 theorem par_dual (ρ : UC K.K) : ∀ v, ρ.dual.par v = dualP (ρ.par v)
   | .inl v => ((par_congr ρ.dual_val).1 v).trans (A.O _ (pt K v) ρ.1.2).1
   | .inr w => ((par_congr ρ.dual_val).2 w).trans ((A.B.locInf _ _ ρ.1.2).1 _).2.1
-theorem cc_unit (ρ : UC K.K) (v : TotallyRealFieldFinitePlace K) (u : Unr (ρ.par (.inl v))) : ‖(sat (ρ.par (.inl v))).prod‖ = 1 := by
-  refine (norm_sat (A.W.laws (pt K v)) (GaloisRepresentationBasics.q_pos _) u).trans ?_
-  erw [sym_sum (A.G.exp K ρ (.inl v)).2]; simp
-theorem cc_loc (x : Pt) {n} (π : Cusp x.k (Fin n)) {ω} (h : π.IsCC ω) (u : Unr (π.par x)) (w : x.W) :
-    (ω.loc x.v (weilReciprocityMap x w) : ℂ) = (sat (π.par x)).prod ^ (-deg x.k x.P w) := by
-  obtain ⟨l, hl⟩ : ∃ l : List ℂ, sat (π.par x) = l := ⟨_, (Multiset.coe_toList _).symm⟩
-  have ne : ∀ i, l.get i ≠ 0 := fun i => GaloisRepresentationBasics.sat_ne u _ (by rw [hl]; simp)
-  let σ : x.W →* Mat l.length ℂ :=
-    { toFun := fun g => diagonal fun i => l.get i ^ (-deg x.k x.P g)
-      map_one' := by simp [deg_one weil]
-      map_mul' := fun a b => by
-        rw [diagonal_mul_diagonal, Subgroup.coe_mul, weil.mul x _ a.2 _ b.2, neg_add]
-        simp only [zpow_add₀ (ne _)] }
-  have L := A.B.locF _ n π x.v
-  rw [← (A.G.recs.1 x).cc _ _ _ _ σ L.1.1 (L.2.2.2.2.2.1 ω h) ⟨⊥, inferInstance, fun g hg _ => by
-    simp [σ, (mem_localInertiaGroup_iff_deg_eq_zero weil g.2).1 hg]⟩ (funext fun g => ?_), hl]
-  · simp [σ, Finset.prod_zpow]
-  · rw [parameterCharacter_eq_invariant weil]
-    by_cases hg : g ∈ x.W
-    · rw [show rec' x _ _ = π.par x from rfl, GaloisRepresentationBasics.Z_unr u _ hg, hl, ch, subgroupExtendByZero_of_mem₂ _ hg]
-      simp [σ, Fin.sum_univ_fun_getElem l fun a => (a ^ deg x.k x.P g)⁻¹]
-    · rw [Z_not _ _ _ hg, ch, subgroupExtendByZero_of_not_mem _ hg]
-theorem hecke_one (ω : Hecke K.K) (h : ∀ᶠ v in cofinite, ω.loc v = 1) : ω = Hecke.one _ := by
-  refine Hecke.cusp_inj (A.G.smo _ _ _ _ (h.mono fun v e => ?_))
-  refine (A.G.recs.1 (pt K v)).inj _ _ _ (A.B.locF _ _ _ v).1.1 (A.B.locF _ _ _ v).1.1 ?_
-  refine (char_par A.W A.B A.G A.O (pt K v) ω).trans
-    (Eq.trans ?_ (char_par A.W A.B A.G A.O (pt K v) (Hecke.one _)).symm)
-  congr 1
-  exact e.trans ((Hecke.one _).loc_eq v).symm
-theorem cc_one (ρ : UC K.K) (h : ∀ᶠ v : TotallyRealFieldFinitePlace K in cofinite, (sat (ρ.par (.inl v))).prod = 1) :
-    ρ.1.2.IsCC (Hecke.one _) := by
-  obtain ⟨ω, hω⟩ := ρ.1.2.exists_cc
-  rwa [← A.hecke_one ω ?_]
-  filter_upwards [h, A.par_unr ρ] with v e u
-  ext a
-  obtain ⟨w, rfl⟩ := A.W.rc.surj (pt K v) a
-  refine (A.cc_loc (pt K v) ρ.1.2 hω u w).trans ?_
-  rw [show (sat (Cusp.par (pt K v) ρ.1.2)).prod = 1 from e]; simp
-theorem cc (ρ : UC K.K) (h : ∀ᶠ v : TotallyRealFieldFinitePlace K in cofinite, (sat (ρ.par (.inl v))).prod = 1) (w) :
-    detSign (ρ.par (.inr w)) = 0 := by
-  have := ((A.B.locInf _ _ ρ.1.2).1 ⟨w, K.tr.isReal w⟩).2.2.2.2 _ (A.cc_one ρ h)
-  change _ = (-1) ^ (detSign (ρ.par (.inr w))).val at this
-  generalize detSign (ρ.par (.inr w)) = d at this
-  fin_cases d
-  · rfl
-  · have : (1 : ℂ) = (-1) ^ 1 := this
-    norm_num at this
-theorem small (S : Multiset (UC K.K × ℝ)) (h : ∀ p ∈ S, p.2 = 0) (v) :
-    Loc.Small (S.bind fun p => Loc.shift p.2 (p.1.par v)) := fun a ha => by
-  obtain ⟨p, hp, ha⟩ := Multiset.mem_bind.1 ha
-  rw [h p hp, shift_zero] at ha
-  exact (A.G.exp K p.1 v).1 a ha
 theorem unitary_of {n} (hn : 0 < n) (π : Cusp K.K (Fin n)) (v : TotallyRealFieldFinitePlace K)
     (h : (Cusp.par (pt K v) π).map (fun a => (a.1, -a.2)) = Cusp.par (pt K v) π) : π.Unitary := by
   obtain ⟨x, u⟩ := (A.B.cusps _ n π).2.2.2.2.2.2 hn

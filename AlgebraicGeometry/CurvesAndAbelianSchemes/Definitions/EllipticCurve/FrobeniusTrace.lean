@@ -30,17 +30,6 @@ def galoisRepModuleEnd (W' : Affine R) (n : ℕ) :
     galoisRepModuleEnd S W' n σ x = σ • x :=
   rfl
 
-variable (S) in
-
-def galoisTrace (W' : Affine R) (n : ℕ) (σ : K ≃ₐ[S] K) : ZMod n :=
-  LinearMap.trace (ZMod n) (Submodule.torsionBy ℤ (W'⁄K).Point n) (galoisRepModuleEnd S W' n σ)
-
-lemma galoisTrace_def (W' : Affine R) (n : ℕ) (σ : K ≃ₐ[S] K) :
-    galoisTrace S W' n σ =
-      LinearMap.trace (ZMod n) (Submodule.torsionBy ℤ (W'⁄K).Point n)
-        (galoisRepModuleEnd S W' n σ) :=
-  rfl
-
 end WeierstrassCurve.Affine.Point
 
 namespace ValuationSubring

@@ -44,8 +44,4 @@ def EisensteinAutomorphicOfTwoLines : Prop := ∀ (k : Type) [Field k] [NumberFi
 omit [IsTotallyReal k] [AdeleTopologyProperties k] in
 def CuspFormArchimedeanListsExist : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] [AdeleTopologyProperties k] (A : UniformInfinitePlaces k ℝ (k →+* ℂ)) (e : Form k) (S : Finset (Pl k)) (b : Sys k) (y : ℝ), (∀ n τ, (gA A τ : G k n →* GL (Fin n) ℝ) = gr τ) → Par e S b →
   ∃ L, IsArchimedeanParameterList volume A e L ∧ ∀ S' ⊇ S, S'.Nonempty → IsUnramifiedCharacterOff (1 : k) S' → ∃ Φ : G k e.n → ℂ, HasLocalGodementJacquetData A S' (fun u => (b u).map (· * ((q u ^ y : ℝ) : ℂ))) (fun τ => shiftExponents (L τ) (-y)) Φ
-omit [IsTotallyReal k] [AdeleTopologyProperties k] in
-def OddCharacterTwistStability : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] [AdeleTopologyProperties k] (A : UniformInfinitePlaces k ℝ (k →+* ℂ)) (n : ℕ) (T S : Finset (Pl k)) η κ a β (Φ : G k n → ℂ), (∀ n τ, (gA A τ : G k n →* GL (Fin n) ℝ) = gr τ) → IsOddCharacterWithParameters T η κ → T ⊆ S →
-  HasLocalGodementJacquetData A S a β Φ → ∃ Φ' : G k n → ℂ, HasLocalGodementJacquetData A S (fun u => (a u).map (· * κ u)) (fun τ => (β τ).map (· + (1, 0))) Φ'
-
 end GeneralLinearForms.ArchimedeanConverse

@@ -53,9 +53,6 @@ theorem tendsto_mul_slow : Tendsto (fun p : (I → ℕ) × (I → ℕ) => p.1 * 
 
 theorem slow_mul (h : ∀ᶠ k in slow l, P k) : ∀ᶠ k in slow l, ∀ᶠ k' in slow l, P (k * k') := (tendsto_mul_slow.eventually h).curry
 
-theorem frequently_slow_of_mul (h : ∃ᶠ k in slow l, ∃ᶠ k' in slow l, P (k * k')) : ∃ᶠ k in slow l, P k :=
-  fun n => h ((slow_mul n).mono fun _ a b => b a)
-
 theorem slow_forall_pos {P : ℝ → (I → ℕ) → Prop} (h : ∀ ε > 0, ∀ᶠ k in slow l, P ε k) (mono : ∀ ⦃ε δ k⦄, 0 < ε → ε ≤ δ → P ε k → P δ k) :
     ∀ᶠ k in slow l, ∀ ε > 0, P ε k := by
   filter_upwards [eventually_countable_forall.2 fun m : ℕ => h (1 / (m + 1)) (by positivity)] with k h ε e

@@ -35,9 +35,6 @@ theorem exists_coord_eq {x : Var P → Cl} (h : ∀ i, ‖x i - coord z i‖₊ 
   obtain ⟨y, -, e⟩ := exists_mem_disc ((lt_div_iff₀ (height_pos z)).1 ((pi_nnnorm_lt_iff (by simp)).2 h)) (nnnorm_le_pi_nnnorm (x - coord z))
   exact ⟨y, funext (by simpa using e)⟩
 
-theorem nnnorm_wall_eq (h : r * height z < 1) (m : y ∈ disc z r) {a} (k : a ∈ walls (P := P)) : ‖a (coord y)‖₊ = ‖a (coord z)‖₊ :=
-  nnnorm_wall_eq' h m k
-
 theorem exists_radius (z : P) : ∃ r > 0, r * height z < 1 := by simpa only [mul_comm] using exists_pos_mul_lt one_pos (height z)
 
 theorem poly_ext (z : P) (h : 0 < r) {p q : MvPolynomial (Var P) Cl} (e : ∀ y ∈ disc z r, p.eval (coord y) = q.eval (coord y)) : p = q := by
@@ -47,36 +44,5 @@ theorem poly_ext (z : P) (h : 0 < r) {p q : MvPolynomial (Var P) Cl} (e : ∀ y 
   have m (i) : ‖x i - coord z i‖₊ ≤ r ⊓ s := mem_closedBall_iff_norm.1 (m i trivial)
   obtain ⟨y, rfl⟩ := exists_coord_eq fun i => (mul_le_mul_left ((m i).trans inf_le_right) _).trans_lt l
   exact e y fun i => (m i).trans inf_le_left
-
-theorem not_finite_cl : ¬ Module.Finite ℚ_[ℓ] Cl := fun _ => by
-  have := FiniteDimensional.proper ℚ_[ℓ] Cl
-  obtain ⟨t, m, h⟩ := (Metric.isCompact_of_isClosed_isBounded (isClosed_ball (0 : Cl) 1) Metric.isBounded_ball).exists_isMaxOn
-    ⟨0, by simp⟩ continuous_nnnorm.continuousOn
-  obtain ⟨u, a, b⟩ := exists_nnnorm_between (show ‖t‖₊ < 1 from mem_ball_zero_iff.1 m)
-  exact a.not_ge (h (mem_ball_zero_iff.2 b))
-
-theorem denseRange_coord : DenseRange (coord : P → _) := fun x => by
-  obtain ⟨𝕜, m⟩ := Coef.exists_subset (finite_range x)
-  let K : Submodule ℚ_[ℓ] Cl := 𝕜.field.toSubalgebra.toSubmodule
-  have : Module.Finite ℚ_[ℓ] K := 𝕜.finite
-  let b := Module.Basis.ofVectorSpace ℚ_[ℓ] (Cl ⧸ K)
-  have : Infinite (Module.Basis.ofVectorSpaceIndex ℚ_[ℓ] (Cl ⧸ K)) :=
-    ⟨fun _ => have := Module.Finite.of_basis b; not_finite_cl (.of_submodule_quotient K)⟩
-  obtain ⟨v, i⟩ : ∃ v : Var P → Cl ⧸ K, LinearIndependent ℚ_[ℓ] v :=
-    ⟨_, b.linearIndependent.comp _ ((Infinite.natEmbedding _).injective.comp (exists_injective_nat (Var P)).choose_spec)⟩
-  obtain ⟨u, rfl⟩ := K.mkQ_surjective.comp_left v
-  have c : Continuous fun t : ℚ_[ℓ] => x + t • u := by fun_prop
-  refine mem_closure_of_tendsto (b := 𝓝[≠] 0) ((c.tendsto' 0 x (by simp)).mono_left nhdsWithin_le_nhds)
-    (eventually_nhdsWithin_of_forall fun t (n : t ≠ 0) => (exists_coord _).2 fun a k z => ?_)
-  have m : K.mkQ (a x) = 0 := (Submodule.Quotient.mk_eq_zero K).2 ((Leaf.isWall a k).mem (𝕜 := 𝕜) fun i => m ⟨i, rfl⟩)
-  obtain ⟨c, o, e⟩ := Leaf.isWall a k
-  have f : a (x + t • u) = a x + ∑ i, (c.2 i * t) • u i := by simp [e, Finset.sum_add_distrib, add_assoc, mul_smul]
-  have g := congrArg K.mkQ (f.symm.trans z)
-  simp only [map_add, m, zero_add, map_sum, map_smul, map_zero] at g
-  have g : c.2 = 0 := funext (by simpa [n] using Fintype.linearIndependent_iff.1 i _ g)
-  have z : c.1 = 0 := by simpa [e, g] using z
-  simp [Prod.norm_def, g, z] at o
-
-theorem Leaf.nonempty : Nonempty P := denseRange_coord.nonempty
 
 end SteinbergRankThree.Half

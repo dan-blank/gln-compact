@@ -21,9 +21,6 @@ structure Fld where
   eq : ∀ (τ : Emb p K) x, τ (j x) = padicEmb ι (σ τ) x
 attribute [instance] Fld.fin
 
-variable (k ι) in
-def IsRoots (z : P.Roots p) : Prop := ∀ (F : Fld k ι) x, C.Rec.psi z (F.j x) = ι (psi k (idem {F.w} * x))
-
 namespace Fld
 variable (F : Fld k ι)
 def ball (x : Af k) (m : ℕ) : F.K → ℂ_[p] := Set.indicator {y | ‖y - F.j x‖ ≤ ‖(m : F.K)‖} 1
@@ -53,7 +50,6 @@ structure LocalFactorType where
   dense : Dense {α | ∃ Ψ, C.Rec.IsSchwartz Ψ ∧ α = l.G.D.frac (fun i => l.G.q (I i)) (fun a : l.K => a • v) Ψ 1 1}
 
 variable {l z} (t : l.LocalFactorType z)
-def LocalFactorType.Fits (Φ : Finset (k →+* ℂ)) : Prop := ∀ τ, l.σ τ ∈ Φ ↔ ∃ i, t.I i = τ
 end Leg
 
 end ArtinSoluble.Z.K.ResidueDiscCover.StandardCover

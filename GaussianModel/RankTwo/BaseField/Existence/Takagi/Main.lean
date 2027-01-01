@@ -65,30 +65,6 @@ theorem arises [Finite B] (ray : Ray r ψ) : Arises ψ := by
   have := nrRealPlaces_eq_zero_iff.1 (InfinitePlace.IsPrimitiveRoot.nrRealPlaces_eq_zero_of_two_lt (by simp) z)
   exact .descend ray (arises_complex ⊤ (ray.relNorm E) (by simp))
 
-theorem exists_field [Finite B] (ray : Ray r ψ) (onto : ∀ b, ∃ 𝔞, Away r 𝔞 ∧ ψ 𝔞 = b) :
-    ∃ (H : Type) (_ : Field H) (_ : NumberField H) (_ : Algebra K H), IsAbelianGalois K H ∧ finrank K H = Nat.card B ∧
-      ∀ᶠ P in away H, P.IsMaximal → (ψ (P.under (𝓞 K)) = 1 ↔ P.absNorm = (P.under (𝓞 K)).absNorm) := by
-  obtain ⟨M, _, _, _, _, χ, -, same⟩ := arises ray
-  let H := IntermediateField.fixedField χ.ker
-  let e := (IsGalois.normalAutEquivQuotient χ.ker).symm.trans (QuotientGroup.quotientKerEquivOfSurjective χ fun b => by
-    obtain ⟨_, a, rfl⟩ := onto b
-    refine ray.all (P := (∃ g, χ g = ·)) ((eventually_above same).mono fun 𝔭 above p => ?_) a
-    obtain ⟨P, k, m, rfl, g, f⟩ := above (isMaximal_of_prime p)
-    exact ⟨g, (k m g f).symm⟩)
-  have : IsMulCommutative Gal(H/K) := ⟨⟨fun a b => e.injective (by rw [e.map_mul, e.map_mul, mul_comm])⟩⟩
-  obtain ⟨s, s0, art, frob⟩ := exists_isFrob K H
-  refine ⟨H, _, inferInstance, _, {}, (IsGalois.card_aut_eq_finrank ..).symm.trans (Nat.card_congr e.toEquiv), ?_⟩
-  filter_upwards [eventually_above same, tendsto_under.eventually (eventually_away (K := K) s0)] with Q above w max
-  obtain ⟨g, f, eq⟩ : ∃ g : Gal(H/K), IsArithFrobAt (𝓞 K) g Q ∧ ψ (Q.under (𝓞 K)) = e g := by
-    obtain ⟨P, k, m, rfl, -⟩ := above max
-    obtain ⟨g, f⟩ := exists_frob K P
-    exact ⟨IsGalois.normalAutEquivQuotient χ.ker g, frob_restrict f, by rw [under_under, k m g f, MulEquiv.trans_apply, MulEquiv.symm_apply_apply]; rfl⟩
-  rw [eq, e.map_eq_one_iff]
-  refine ⟨by rintro rfl; rw [← relNorm_eq_under f, absNorm_relNorm], fun k => (frob Q g max w f).symm.trans (frob Q 1 max w (frob_iff.2 fun x => k ▸ Ideal.Quotient.eq.1 ?_))⟩
-  let := Ideal.Quotient.field Q
-  have := Fintype.ofFinite (𝓞 H ⧸ Q)
-  exact (Nat.card_eq_fintype_card (α := 𝓞 H ⧸ Q) ▸ FiniteField.pow_card (x : 𝓞 H ⧸ Q)).symm
-
 open GaussianFoundations Topology
 open GaussianFoundations.Ideles hiding Class
 
@@ -155,15 +131,5 @@ theorem exists_prime (c : Ideles.Class K) (r : ℕ) : ∃ v : DegOne K, r < pnor
     not_forall.1 fun h => ne (Ideles.real K t) (pos_real t) ((tsum_congr fun v => mul_eq_zero_of_right _ (h v)).trans tsum_zero)
   have := abs_le.1 (show |Real.log (pnorm v.1) + -t| ≤ R by simpa using bound _ (subset_closure ne))
   exact ⟨v, not_le.1 fun h => by linarith [Real.log_le_log (Nat.cast_pos.2 v.2.pos) (Nat.cast_le.2 h)], by simpa [real_eq_one o] using mt (@f0 _) ne⟩
-
-theorem exists_classField : ∃ (H : Type) (_ : Field H) (_ : NumberField H) (_ : Algebra K H), IsAbelianGalois K H ∧ finrank K H = S.index ∧
-    ∀ᶠ P : Place H in cofinite, primeClass (P.under (𝓞 K)) ∈ S ↔ pnorm P = pnorm (P.under (𝓞 K)) := by
-  have := finiteIndex o
-  obtain ⟨r, ψ, ray, e⟩ := exists_ray o
-  obtain ⟨H, _, _, _, abelian, deg, s, s0, h⟩ := exists_field ray <| QuotientGroup.forall_mk.2 fun c =>
-    let ⟨v, l, k⟩ := exists_prime o c r; ⟨v.1.asIdeal, Nat.coprime_of_lt_prime ray.one_lt.pos.ne' l v.2, (e _).trans k⟩
-  refine ⟨H, _, ‹_›, _, abelian, deg, mem_of_superset (finite_factors (I := span {(s : 𝓞 H)}) (by simpa using s0.ne')).compl_mem_cofinite fun P n => ?_⟩
-  refine .trans ?_ (h P.asIdeal (away_iff_isCoprime.2 (HeckeCharacters₂.coprime_iff.2 n)) P.isMaximal)
-  rw [← QuotientGroup.eq_one_iff, ← e]; rfl
 
 end Takagi

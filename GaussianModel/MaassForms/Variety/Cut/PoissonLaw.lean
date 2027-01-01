@@ -67,49 +67,4 @@ theorem tendsto_tail (t : 0 ≤ τ) (l : 1 ≤ y) : Tendsto (fun m => y ^ m * (e
   rw [mul_pow, mul_div_assoc]
   gcongr; simp
 
-theorem exists_lower (t : 0 ≤ τ) (y0 : 0 ≤ y) (l : τ * y ^ 2 ≤ 1 / 16) : ∃ (g : ℕ → ℝ) (G : ℝ), HasSum (fun r => τ ^ r / r ! * g r) G ∧ exp τ / 54 ≤ G ∧
-    ∀ r : ℕ, g r ≤ if r ≤ τ then exp ((r - τ) * y) else 0 := by
-  have e := exp_one_lt_three.le
-  have third {x : ℝ} (h : -1 ≤ x) : 1 / 3 ≤ exp x := by grw [← h, exp_neg, one_div]; gcongr
-  obtain o | o := le_total τ 1
-  · refine ⟨fun r => if r = 0 then 1 / 3 else 0, _, hasSum_single 0 (by simp +contextual), by grw [exp_le_exp.2 o, e]; norm_num, fun r => ?_⟩
-    obtain rfl | n := eq_or_ne r 0
-    · simpa [t] using third (x := -(τ * y)) (by nlinarith [mul_nonneg t (sq_nonneg (y - 1))])
-    · simp only [n, ite_false]; positivity
-  have p : 0 < τ := by linarith
-  refine ⟨_, _, hasSum_poly τ 0 (-16 * τ * √τ / (432 * τ ^ 2)) (12 * τ / (432 * τ ^ 2)) (-1 / (432 * τ ^ 2)), by field_simp; linarith, fun r => ?_⟩
-  obtain ⟨s, s0, rfl⟩ : ∃ s > 0, s ^ 2 = τ := ⟨_, sqrt_pos.2 p, sq_sqrt t⟩
-  simp only [← sub_nonpos (a := (r : ℝ)), sqrt_sq s0.le]
-  generalize r - s ^ 2 = z
-  refine le_of_eq_of_le (b := -z * (z + 4 * s) * (z - 2 * s) ^ 2 / (432 * s ^ 4)) (by field_simp; ring) ?_
-  by_cases h : -z * (z + 4 * s) ≤ 0
-  · exact (div_nonpos_of_nonpos_of_nonneg (mul_nonpos_of_nonpos_of_nonneg h (sq_nonneg _)) (by positivity)).trans (by positivity)
-  have a : z ≤ 0 := by nlinarith
-  have b : -4 * s ≤ z := by nlinarith
-  have c : s * y ≤ 1 / 4 := by nlinarith [sq_nonneg (s * y - 1 / 4)]
-  rw [ite_eq_left a]
-  calc _ ≤ 4 * s ^ 2 * (36 * s ^ 2) / (432 * s ^ 4) := by gcongr ?_ * ?_ / _ <;> nlinarith [sq_nonneg (z + 2 * s)]
-    _ = 1 / 3 := by field_simp; norm_num
-    _ ≤ _ := third (by nlinarith)
-
-theorem exists_weights (t : 0 ≤ τ) (y0 : 0 ≤ y) (l : 200 * (τ * y ^ 2 * exp y) < θ) (o : θ ≤ 1) : ∃ (f : ℕ → ℝ) (S : ℝ),
-    HasSum (fun r => τ ^ r / r ! * f r) S ∧ S < exp τ ∧ ∀ r : ℕ, (if r ≤ τ then 1 - θ else 1) * exp ((r - τ) * y) ≤ f r := by
-  have q : 0 ≤ τ * y ^ 2 * exp y := by positivity
-  have p : 0 ≤ θ := by linarith
-  obtain ⟨g, G, h, lo, le⟩ := exists_lower t y0 (by linarith [le_mul_of_one_le_right (by positivity : 0 ≤ τ * y ^ 2) (one_le_exp y0)])
-  refine ⟨fun r => exp ((r - τ) * y) - θ * g r, exp (-(τ * y)) * exp (τ * exp y) - θ * G, ?_, ?_, fun r => ?_⟩
-  · convert ((hasSum_exp (τ * exp y)).mul_left _).sub (h.mul_left θ) using 2 with r
-    dsimp only
-    rw [sub_mul, sub_eq_add_neg (_ * y), exp_add, exp_nat_mul]; ring
-  · have a := mul_le_mul_of_nonneg_right (add_one_le_exp (-y)) (exp_nonneg y)
-    rw [← exp_add, neg_add_cancel, exp_zero] at a
-    have b : -(τ * y) + τ * exp y ≤ τ * y ^ 2 * exp y + τ := by linear_combination τ * (1 + y) * a
-    generalize τ * y ^ 2 * exp y = x at *
-    have c := (abs_le.1 (abs_exp_sub_one_le (x := x) (abs_le.2 ⟨by linarith, by linarith⟩))).2
-    rw [abs_of_nonneg q] at c
-    grw [← exp_add, b, exp_add, ← lo]
-    nlinarith [exp_pos τ]
-  · have := mul_le_mul_of_nonneg_left (le r) p
-    split_ifs at this ⊢ <;> linarith
-
 end Maass.Cut

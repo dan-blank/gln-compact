@@ -18,9 +18,6 @@ structure IsWild (t : M → ℝ) (L : ℝ) : Prop where
 
 variable (K : D ⥤ M) (Φ : M ⥤ M') (F : D)
 
-def HasShare (ρ : M' → ℝ) {Z : M'} (z : Z ⟶ Φ.obj (K.obj F)) (μ : ℝ) : Prop :=
-  ∀ ⦃G⦄ (q : K.obj F ⟶ G), Epi q → (∀ f : F ⟶ F, ∃ c, q ≫ c = K.map f ≫ q) → ρ (image (z ≫ Φ.map q)) = μ * ρ (Φ.obj G)
-
 variable {σ : Stability D} {J : Type} [Fintype J] {β : ℝ} {size : ℝ → ℕ} (W : Twists σ J β size) (t : D → ℝ) (r g t' : M' → ℝ)
 
 structure Setting [IsTriangulated D] (L : ℝ) : Prop where

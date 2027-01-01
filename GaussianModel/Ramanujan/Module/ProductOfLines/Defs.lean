@@ -84,16 +84,4 @@ theorem BoxCohomologyVanishesBelow.upper {X : (lines r).Large R} (h : BoxCohomol
 theorem BoxCohomologyVanishesBelow.above (h : BoxCohomologyVanishesBelow c j E.obj) (l : θ < j * π + r * arg (1 + c - z)) : (stab r R z).above θ E :=
   Slicing.upper_obj.1 (h.upper l)
 
-theorem exists_point (r : ℕ) (c : ℤ) (v : ℝ) {ε : ℝ} (h : 0 < ε) :
-    ∃ (z : ℍ) (c' : ℤ), v ≤ z.im ∧ c ≤ c' ∧ r * arg (z - c) < ε ∧ -ε < r * arg (1 + c' - z) := by
-  have t (w : ℂ) : Tendsto (fun n : ℕ => r * arg (n + w)) atTop (nhds 0) := by
-    have := ((Complex.continuousAt_arg (by simp)).tendsto.comp ((tendsto_const_div_atTop_nhds_zero_nat w).const_add 1)).const_mul (r : ℝ)
-    simp only [add_zero, Complex.arg_one, mul_zero, Function.comp] at this
-    refine this.congr' ((eventually_gt_atTop 0).mono fun n p => congrArg _ ?_)
-    rw [← Complex.arg_real_mul _ (Nat.cast_pos.2 p)]; simp [mul_add, mul_div_cancel₀, p.ne']
-  let w : ℂ := ⟨0, max v 1⟩
-  obtain ⟨n, a, b⟩ := (((t w).eventually_lt_const h).and ((t (1 - w)).eventually_const_lt (neg_lt_zero.2 h))).exists
-  refine ⟨⟨n + w + c, by simp [w]⟩, c + 2 * n, by simp [w], by omega, by simpa using a, b.trans_eq ?_⟩
-  congr 2; push_cast; ring
-
 end RamanujanBound.Lines

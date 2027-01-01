@@ -49,27 +49,14 @@ abbrev adm : Forms τ X.A X.G := forms X (.ofUnit τ.N .refl)
 
 variable {x : X.System σ} {y : (adm τ X).Axes r}
 
-variable (x y) in
-structure Among : Prop where
-  unit : y.unit = x.deg
-  val (j) : ∃ s, ∀ i, y.val j i = x.val s ^ τ.N i
-
 section
 variable {U V W : ℕ+ → Type} [∀ n, Fintype (U n)] [∀ n, Fintype (V n)] [∀ n, Fintype (W n)] {f : ∀ n, Matrix (U n) (V n) X.A} {g : ∀ n, Matrix (V n) (W n) X.A}
 
 theorem Matrices.germ (h : Matrices X PNat.val a f) : Entries ((adm τ X).deg a) fun i => f (τ.unit i) := h.entries τ.unit .refl (.of_forall fun _ => rfl)
 
-theorem IsSplit.germ (h : IsSplit x PNat.val c (b - a) f) (o : Among x y) : y.IsSplit c a b fun i => f (τ.unit i) := ⟨h.1.germ, fun j =>
-  have ⟨s, e⟩ := o.val j; have ⟨_, m, k⟩ := h.out s; ⟨_, o.unit ▸ m.germ, .of_forall fun i => by rw [k, e, pow_mul']; rfl⟩⟩
-
-theorem IsExact.germ [∀ n, DecidableEq (V n)] (h : IsExact x PNat.val c (b - a) (e - b) f g) (o : Among x y) : y.IsExact c a b e (f <| τ.unit ·) (g <| τ.unit ·) :=
-  ⟨h.left.germ, h.right.germ, .of_forall fun _ => h.zero _, fun j =>
-    have ⟨s, e⟩ := o.val j; have ⟨_, _, m, n, k⟩ := h.out s; ⟨_, _, o.unit ▸ m.germ, o.unit ▸ n.germ, .of_forall fun i => by rw [k, e, pow_mul']; rfl⟩⟩
 end
 
 theorem Arrow.Fits.rows {f : Arrow X} {T n} (h : f.Fits x T c n) : Arakelov.Fits (f.V <| τ.unit ·) n := h.card_le.imp fun _ h => .of_forall fun _ => le_self_add.trans (h _)
-theorem Arrow.Fits.cols {f : Arrow X} {T n} (h : f.Fits x T c n) : Arakelov.Fits (f.W <| τ.unit ·) n := h.card_le.imp fun _ h => .of_forall fun _ => le_add_self.trans (h _)
-
 variable (T : (adm τ X).graded.Mod K) (μ : Gauge K)
 
 variable {T μ}

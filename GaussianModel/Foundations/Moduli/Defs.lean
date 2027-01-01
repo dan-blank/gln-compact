@@ -53,15 +53,4 @@ class InfinitelyMany : Prop where
 class Finiteness : Prop where
   out {L : Lin} [World L] [Sheaves L] [Places L] (c : SmoothCurve L) {F : SubField L} : c.Flowing F → Integers.FiniteOver F c.field
 
-class HasSubbundlesInSubfields : Prop where
-  out {L : Lin} [World L] [Sheaves L] [Places L] (c : SmoothCurve L) {F : SubField L} : c.Flowing F →
-    ∃ (B : L.Sub Unit) (ξ : ℝ), F B ∧ Bdl B ∧ c.flow ξ B ≠ B
-
-class HasSubcurves : Prop where
-  out {L : Lin} [World L] [Sheaves L] [Places L] (c : SmoothCurve L) {F : SubField L} {B : L.Sub Unit} {ξ : ℝ} : c.Flowing F → F B → Bdl B →
-    c.flow ξ B ≠ B → ∃ c' : SmoothCurve L, c'.field ≤ F ∧ c.Covers c' ∧ (∃ q > 0, c'.SameTangent c q c'.self c.self) ∧ ∀ p, c'.HasChar p → c.HasChar p
-
-class Counted : Prop where
-  out {L : Lin} [World L] [Sheaves L] [Places L] (c : SmoothCurve L) : c.Rigid → c.AlmostAllPrimes
-
 end GaussianFoundations.Moduli

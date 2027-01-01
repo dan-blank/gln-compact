@@ -40,10 +40,6 @@ variable (F : CoverField L)
 theorem tiltHt_flow (X : F.lin.Sub ι) (t) (z : 0 ≤ T) : tiltHt (Real.exp t * T) (F.incl (F.flow t X)) = Real.exp t * tiltHt T (F.incl X) := by
   rw [incl_flow, tiltHt_frob (F.closure_incl X) z]
 
-theorem scales : F.scaling.Scales F.height := fun A t T p z => by
-  have := F.tiltHt_flow A t.log z
-  rwa [Real.exp_log p] at this
-
 theorem hasSize_flow {X : F.lin.Sub ι} (h : HasSize (F.incl X) s δ) (t) : HasSize (F.incl (F.flow t X)) (Real.exp t * s) δ :=
   (hasSize_of_scale t.exp_pos fun _ => F.tiltHt_flow X t).2 h
 

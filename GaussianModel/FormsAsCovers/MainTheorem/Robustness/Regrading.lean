@@ -24,16 +24,4 @@ theorem exists_height (am : IsAmple (Y.all.rich H) h) (pos : 0 < X.vol h) :
   obtain ⟨V, Q, near, l, -⟩ := Or.resolve_left m z
   exact fun t ⟨U, u, k⟩ => ⟨U + V, u.add near.1, fun x => by have := l x; have := k x; simp at *; linarith⟩
 
-theorem exists_regrade (am : IsAmple (Y.all.rich H) h) (pos : 0 < X.vol h) (le : h.1 ≤ g.1) : ∃ ψ : Deg H → Deg H, (∀ D, D.1 ≤ (ψ D).1) ∧ (∀ t ≥ (0 : ℝ), ψ (t • h) = t • g) ∧
-    ∀ ⦃a b x⦄, x ∈ Y.all.deg H (b - a) → ∃ y ∈ Y.all.deg H (ψ b - ψ a), Y.all.value y = Y.all.value x := by
-  obtain ⟨f, p, e, mono⟩ := exists_height am pos
-  have eff {t : ℝ} (z : 0 ≤ t) : 0 ≤ (t • (g - h)).1 := smul_nonneg z (sub_nonneg.2 le)
-  refine ⟨fun D => D + f D • (g - h), fun D => le_add_of_nonneg_right (eff (p D)), fun t z => by dsimp only; rw [e t z]; module, fun a b x m => ?_⟩
-  obtain ⟨s, k, rfl⟩ := exists_of m
-  obtain rfl | z := eq_or_ne s 0
-  · exact ⟨0, zero_mem _, by rw [value_of k, map_zero]⟩
-  refine ⟨_, of_mem _ s, (value_of (Y.sec_le (fun x => ?_) k)).trans (value_of k).symm⟩
-  have := eff (sub_nonneg.2 (mono a b s k z)) x
-  simp at this ⊢; linarith
-
 end FormsAsCovers.Summit.Robustness

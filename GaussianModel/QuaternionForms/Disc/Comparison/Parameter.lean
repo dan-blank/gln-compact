@@ -20,8 +20,6 @@ namespace Space
 
 variable (U : Space F)
 
-def image (a : 𝒪 F) : Submodule (Const F)ᵐᵒᵖ (ℕ → Const F) := ⨅ n, tail n ⊔ (U.row a).lin.range
-
 structure Basis (T : SeriesSpace F) where
   α : (Row (Const F))ˣ
   ξ : 𝒪 F

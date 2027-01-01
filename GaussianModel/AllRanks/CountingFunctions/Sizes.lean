@@ -195,16 +195,12 @@ namespace Bounded
 
 theorem systems (x : H.Bounded 𝒰 X) : Systems k 𝒰 X := have ⟨_, h⟩ := x; (h 1 one_pos).systems
 
-theorem subset (x : H.Bounded 𝒰 X) (l : H' ⊆ H) : H'.Bounded 𝒰 X := x.imp fun _ h T p => (h T p).subset p.le l
-
 protected theorem one : H.Bounded 𝒰 1 := Size.one.bounded 𝒰
 
 protected theorem mul : H.Bounded 𝒰 X → H.Bounded 𝒰 Y → H.Bounded 𝒰 (X * Y) := fun ⟨_, x⟩ ⟨_, y⟩ => ⟨_, fun T p => (x T p).mul (y T p) p.le⟩
 
 protected theorem prod {A : Finset α} {X : α → I → Sys Ω} (h : ∀ a ∈ A, H.Bounded 𝒰 (X a)) : H.Bounded 𝒰 (∏ a ∈ A, X a) :=
   prod_induction _ _ (fun _ _ => .mul) .one h
-
-protected theorem pow (x : H.Bounded 𝒰 X) (m : ℕ) : H.Bounded 𝒰 (X ^ m) := by simpa using Bounded.prod (A := range m) fun _ _ => x
 
 theorem part (x : H.Bounded 𝒰 X) (h : IsPart k 𝒰 K X) : H.Bounded 𝒰 K :=
   have ⟨_, x⟩ := x; have ⟨_, p, h⟩ := h; ⟨_, fun T q => (x T q).part p h q.le⟩

@@ -52,9 +52,6 @@ namespace Corner
 variable {n : ℕ} {a b : Fin n → E} (h : Corner q a b)
 include h
 
-theorem smul (g : 𝔖) : Corner (g • q) (g • a) (g • b) := ⟨by simpa using h.left, by simpa using h.right,
-  by simp [← smul_mul', ← Finset.smul_sum, h.sum], by simp [← smul_mul', h.mul], by simpa using h.rank⟩
-
 theorem apply_mul (x : E) (i) : b i * ∑ j, a j * x * b j = q * x * b i := by simp [Finset.mul_sum, ← mul_assoc, h.mul]
 
 theorem mul_right (i) : a i * q = a i := by simpa [Finset.sum_mul, mul_assoc, h.mul] using congrArg (· * a i) h.sum

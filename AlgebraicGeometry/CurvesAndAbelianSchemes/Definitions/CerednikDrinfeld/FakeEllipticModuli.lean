@@ -9,10 +9,23 @@ import Mathlib.LinearAlgebra.Trace
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.GoodReductionJacobian.RelativePicardZero
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.QuaternionAlgebra.SubmoduleLocalBox
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.QuaternionAlgebra.ReducedNorm
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.UniformizedHeckeCurve
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModularCurveX0
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.LaurentCoefficientBaseChange
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.DivisorClassGroup
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.ModularFormHeckeOperator
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.BaseChangeGalois
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AlgebraicCurve.IsCurveOver
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.TwoPlaceTorsionDatum
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CerednikDrinfeld.DegeneracyKernel
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.ModularCurve.HeckeGaloisEichlerShimura
+import Mathlib.RepresentationTheory.Rep.Basic
+import Mathlib.Algebra.Group.End
+import Mathlib.Algebra.Ring.AddAut
+import Mathlib.Algebra.Ring.Action.Submonoid
+import Mathlib.NumberTheory.RamificationInertia.Galois
+import Mathlib.RingTheory.Invariant.Galois
+import Mathlib.FieldTheory.Galois.Basic
+import Mathlib.Tactic.LinearCombination
+import Mathlib.Tactic.Ring
 
 
 noncomputable section
@@ -170,85 +183,8 @@ def IsPullback {S S' : Type u} [CommRing S] [CommRing S'] (φ : S →+* S')
     (∀ {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' E'.f),
       FactorsThrough E'.lev P → ∃ P₀ : T ⟶ E.C, P₀ ≫ E.lev = P.1 ≫ g)
 
-def HeckeNeighbour {S : Type u} [CommRing S] (ℓ : ℕ) (E E' : FakeEllipticCurve Λ N S) : Prop :=
-  ∃ (φ : E.A ⟶ E'.A) (hφ : φ ≫ E'.f = E.f) (ψ : E'.A ⟶ E.A) (hψ : ψ ≫ E.f = E'.f),
-    (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E.f),
-      mapPt φ hφ (E.L.mul t P Q) = E'.L.mul t (mapPt φ hφ P) (mapPt φ hφ Q)) ∧
-    (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E'.f),
-      mapPt ψ hψ (E'.L.mul t P Q) = E.L.mul t (mapPt ψ hψ P) (mapPt ψ hψ Q)) ∧
-    (∀ x : ↥Λ, E.act x ≫ φ = φ ≫ E'.act x) ∧ (∀ x : ↥Λ, E'.act x ≫ ψ = ψ ≫ E.act x) ∧
-    (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E.f),
-      FactorsThrough E.lev P → FactorsThrough E'.lev (mapPt φ hφ P)) ∧
-    (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E'.f),
-      FactorsThrough E'.lev P → FactorsThrough E.lev (mapPt ψ hψ P)) ∧
-    (∀ hℓ : ((ℓ : ℚ) : ℍ[ℚ, a, b]) ∈ Λ,
-      φ ≫ ψ = E.act ⟨((ℓ : ℚ) : ℍ[ℚ, a, b]), hℓ⟩ ∧ ψ ≫ φ = E'.act ⟨((ℓ : ℚ) : ℍ[ℚ, a, b]), hℓ⟩) ∧
-    ¬ IsIso φ ∧ ¬ IsIso ψ
-
 end FakeEllipticCurve
 
 end CerednikDrinfeld.QM
-
-namespace CerednikDrinfeld
-
-open CerednikDrinfeld.QM
-
-variable {a b : ℚ}
-
-structure ShimuraCurveModel.ModuliWitness {R₀ : Submodule ℤ ℍ[ℚ, a, b]}
-    {ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ}
-    {𝒮 : ℕ → Set (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ}
-    (M : ShimuraCurveModel R₀ ι 𝒮) (Λ : Submodule ℤ ℍ[ℚ, a, b]) (N q q' : ℕ) : Type 1 where
-
-  X : Scheme.{0}
-
-  [isIntegral : IsIntegral X]
-
-  πX : X ⟶ Spec (CommRingCat.of (Localization.Away ((N * q * q' : ℕ) : ℤ)))
-
-  smooth : Smooth πX
-
-  proper : IsProper πX
-
-  sbar : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ Spec (CommRingCat.of (Localization.Away ((N * q * q' : ℕ) : ℤ)))
-
-  geometricPoint_over : sbar ≫ Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away ((N * q * q' : ℕ) : ℤ)))) =
-    Spec.map (CommRingCat.ofHom (algebraMap ℤ (AlgebraicClosure ℚ)))
-
-  pt : ∀ (S : Type) [CommRing S]
-    (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of (Localization.Away ((N * q * q' : ℕ) : ℤ)))),
-    FakeEllipticCurve Λ N S → SchemeHomOver s πX
-
-  eF : M.F ≃+* ↥(X.functionField)
-
-  pts : Place (AlgebraicClosure ℚ) M.Fbar ≃ SchemeHomOver sbar πX
-
-  pt_iso : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ _) (E E' : FakeEllipticCurve Λ N S),
-    FakeEllipticCurve.Iso E E' → pt S s E = pt S s E'
-
-  pt_pullback : ∀ (S S' : Type) [CommRing S] [CommRing S'] (φ : S →+* S')
-    (s : Spec (CommRingCat.of S) ⟶ _) (s' : Spec (CommRingCat.of S') ⟶ _),
-    Spec.map (CommRingCat.ofHom φ) ≫ s = s' → ∀ (E : FakeEllipticCurve Λ N S) (E' : FakeEllipticCurve Λ N S'),
-    FakeEllipticCurve.IsPullback φ E E' → (pt S' s' E').1 = Spec.map (CommRingCat.ofHom φ) ≫ (pt S s E).1
-
-  pt_surjective : ∀ (k : Type) [Field k] [IsAlgClosed k] (s : Spec (CommRingCat.of k) ⟶ _) (P : SchemeHomOver s πX),
-    ∃ E : FakeEllipticCurve Λ N k, pt k s E = P
-
-  pt_injective : ∀ (k : Type) [Field k] [IsAlgClosed k] (s : Spec (CommRingCat.of k) ⟶ _)
-    (E E' : FakeEllipticCurve Λ N k), pt k s E = pt k s E' → FakeEllipticCurve.Iso E E'
-
-  pts_gal : ∀ (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (P : Place (AlgebraicClosure ℚ) M.Fbar),
-    (pts (M.gal σ • P)).1 = Spec.map (CommRingCat.ofHom (σ : AlgebraicClosure ℚ →+* AlgebraicClosure ℚ)) ≫ (pts P).1
-
-  pts_stalk : ∀ (P : Place (AlgebraicClosure ℚ) M.Fbar) (x : M.F),
-    M.toBar x ∈ P.toValuationSubring ↔
-      eF x ∈ (algebraMap ↥(X.presheaf.stalk ((pts P).1.base default)) ↥(X.functionField)).range
-
-  hecke : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime), ¬ ℓ ∣ N → ∀ (P Q : Place (AlgebraicClosure ℚ) M.Fbar),
-    Q ∈ (M.geometricCorrespondence ℓ hℓ (Finsupp.single P 1)).support ↔
-      ∃ E E' : FakeEllipticCurve Λ N (AlgebraicClosure ℚ),
-        pt _ sbar E = pts P ∧ pt _ sbar E' = pts Q ∧ FakeEllipticCurve.HeckeNeighbour ℓ E E'
-
-end CerednikDrinfeld
 
 end

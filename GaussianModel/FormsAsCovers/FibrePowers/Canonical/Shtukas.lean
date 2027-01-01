@@ -27,34 +27,6 @@ def coreFlow (t : ℝ) : SitedFieldEmbedding (coreField P).lin (coreField P).lin
 
 @[simp] theorem incl_coreFlow (t) (X : Lin.Sub _ ι) : (coreField P).incl (coreFlow P t X) = P.top.φ.emb t ((coreField P).incl X) := SitedFieldEmbedding.incl_codRestrict ..
 
-variable {P} in
-theorem core_ext {X Y : (coreField P).lin.Sub ι} (e : (coreField P).incl X = (coreField P).incl Y) : X = Y := (coreField P).incl.isometry.injective e
-
-abbrev coreGround : Ground L n where
-  F := (coreField P).lin
-  const := (genBase ..).comp G.const
-  φ.emb := coreFlow P
-  φ.emb_one X := core_ext (by rw [incl_coreFlow, Scaling.emb_one])
-  φ.emb_mul p q X := core_ext (by simp only [incl_coreFlow, Scaling.emb_mul _ p q])
-  φ.emb_const := by
-    rintro _ _ t _ ⟨C, -, rfl⟩
-    exact core_ext (by rw [incl_coreFlow, SitedFieldEmbedding.comp_apply, incl_genBase, ← P.flow, G.φ.emb_const _ (SitedFieldEmbedding.range_self ..)])
-  into := have ⟨_, σ, e⟩ := P.top.into; ⟨_, σ.comp (coreField P).incl, fun C => by simp only [SitedFieldEmbedding.comp_apply, incl_genBase, P.const, e]⟩
-  one := (genBase ..).comp G.one
-  one_const _ := by simp only [SitedFieldEmbedding.comp_apply, G.one_const]
-  one_flow X t := core_ext (by simp only [SitedFieldEmbedding.comp_apply, incl_coreFlow, incl_genBase, G.one_flow, P.flow])
-
-abbrev core : G.Power u where
-  top := coreGround P
-  emb := genBase ..
-  const _ := rfl
-  flow X t := core_ext (by simp only [incl_coreFlow, incl_genBase, P.flow])
-  one _ := rfl
-  points := have ⟨_, σ, e⟩ := P.points; ⟨_, σ.comp (coreField P).incl, fun C => by simp only [SitedFieldEmbedding.comp_apply, incl_genBase, e]⟩
-  copy j := ⟨genCopy _ _ j, fun C => core_ext (by simp only [SitedFieldEmbedding.comp_apply, incl_genBase, incl_genCopy, P.const, (P.copy j).const]),
-    fun X t => core_ext (by simp only [incl_coreFlow, incl_genCopy, (P.copy j).flow]), fun z => by
-      constructor <;> exact core_ext (by simp only [SitedFieldEmbedding.comp_apply, incl_genBase, incl_genCopy, P.one, (P.copy j).legs z])⟩
-
 end
 
 end FormsAsCovers.Powers.Canonical

@@ -75,17 +75,6 @@ theorem pnorm_eq {𝔭 : DegOne F} {p} (m : 𝔭.1 ∈ primesAbove F p) : pnorm 
   obtain ⟨f, -, -, e⟩ := exists_pnorm_eq_pow (mem_primesAbove.1 m)
   exact (Nat.prime_dvd_prime_iff_eq 𝔭.2 p.2).1 (𝔭.2.dvd_of_dvd_pow e.dvd)
 
-theorem withDensity_eq (f : Factors D div) : ∀ᶠ p : Nat.Primes in cofinite, ∀ 𝔭, pnorm 𝔭 = p → ∀ s,
-    volume.withDensity (fun v => .ofReal (order ((Module.finrank ℚ F : ℝ) • div 𝔭) v)) s =
-      Module.finrank ℚ F * placesOver D p (s ∩ {v | Selects D div p v 𝔭}) := f.ae_selects_iff.mono fun p h 𝔭 e s => by
-  rw [← Measure.restrict_apply' measurableSet_selects, ← smul_eq_mul, ← Measure.smul_apply, placesOver, restrict_withDensity measurableSet_selects,
-    ← withDensity_indicator measurableSet_selects, ← withDensity_smul' _ _ (by simp)]
-  refine congrFun (congrArg _ (withDensity_congr_ae ?_)) s
-  filter_upwards [h, order_smul (f.nonneg 𝔭) (Module.finrank ℚ F).cast_nonneg] with v h k
-  by_cases s : Selects D div p v 𝔭
-  · simp [k, s, s.order_eq, e, Real.logb_self_eq_one (Nat.one_lt_cast.2 p.2.one_lt), ENNReal.ofReal_mul]
-  simp [k, s, (not_lt.1 (mt (h.1 𝔭 (mem_primesAbove_of_eq e)) s)).antisymm (order_nonneg ..)]
-
 variable [HasCopies L] {Θ : Integers.Theta L} (N : Cover Θ Z)
 
 theorem period_unique (lie : Z.Lie) : ∀ᶠ x in likely Θ.primes, ∀ u ∈ N.act.periods x.2, ∀ w ∈ N.act.periods x.2, Z.pos u = Z.pos w → u = w := by

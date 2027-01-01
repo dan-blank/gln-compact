@@ -40,8 +40,5 @@ structure Twist (σ : SitedFieldEmbedding Ω Ω) (g : E →+ E) (γ : 𝒮.G →
 
 variable {𝓢 f e 𝒮}
 
-def Chart.Maps (γ : 𝒮.G → 𝒮.G) (g : E → E) {V V'} (A : Chart 𝓢 f e 𝒮 V) (B : Chart 𝓢 f e 𝒮 V') : Prop := ∃ (i : A.X.F →ₒ B.X.F) (j : V →+ V'),
-  (∀ s, i (A.hom s) = B.hom (γ s)) ∧ (∀ ψ, (j ψ).1 = g ψ) ∧ ∀ {D s}, s ∈ A.X.𝒜 D → UltraPower.map late i s ∈ B.X.𝒜 fun G => D (G.comp j)
-
 end
 end FormsAsCovers.Cover.Model

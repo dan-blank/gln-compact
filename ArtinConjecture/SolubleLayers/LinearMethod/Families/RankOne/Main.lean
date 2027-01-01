@@ -11,7 +11,7 @@ noncomputable section
 namespace ArtinSoluble.L.Fam
 open Filter
 variable {p : ℕ} [Fact p.Prime] {B : Base p} [IsIso B] {K : LimitField p} [B.Over K.toSubgroup] {S : Set (Place p)}
-  [Fact (IsLevel K.toSubgroup S)] {𝒞 𝒞' : Coef p} {ν : Ch K} {V : Values B .one} {π : ℕ → Z.Form}
+  [Fact (IsLevel K.toSubgroup S)] {𝒞 𝒞' : Coef p} {ν : Ch K} {π : ℕ → Z.Form}
 
 local instance FamilyRankOne.cnl : CA.IsCNL 𝒞.WW := {}
 
@@ -42,27 +42,6 @@ theorem univ_eq (W : Type) [CommRing W] [Algebra ℤ_[p] W] {ω : K.toSubgroup �
   MonoidHom.ext fun g => Matrix.ext fun _ _ => by simp [CharacterCase.univ, h]
 
 variable [Algebra ℤ_[p] 𝒞.WW] [C.Mix.Coef p 𝒞.WW]
-
-theorem exists_xi (X : Xi₁ B K S 𝒞 ν) (t : Bool) : ∃ Δ : (places hs).Form 𝒞.WW S, (places hs).IsStrictGaloisForm X.ω Δ ∧ Has 𝒞.WW.subtype (X.val t) fun χ =>
-    C.Gal.app (𝒞.isPoint_ultralimitRing.evHom χ ∘ Δ) ((places hs).glue fun v i => chainAt 𝒞.WW.subtype ((X.H v).c (resEmb _ (s v (!t) i))) χ) := by
-  let e : (places hs).EmbeddingIndex ≃ Σ v : B.PrimesAboveP K, cmType v.K (!t) := .sigmaCongrRight fun v => (hs v).equiv _
-  let ε := (X.e (!t)).trans e.symm
-  refine ⟨fun g => X.Δ (g ∘ ε), X.isGal.imp fun w => And.imp_right fun h => ?_, ?_⟩
-  · rw [show CharacterCase.univ 𝒞.WW S X.ω = .ofChar ((Units.map (Int.castRingHom _).toMonoidHom).comp X.sgn * C.universalChar 𝒞.WW K.toSubgroup S) from
-      univ_eq _ X.ω_eq]
-    have := WedgeDagger.reindex h ε
-    exact this
-  let c (y : Σ v : B.PrimesAboveP K, cmType v.K (!t)) := ((X.H y.1).c y.2.1).mapDomain fun s => B.dec y.1.emb s.1
-  rw [Xi₁.val, show X.cond t = (c ∘ e) ∘ ε from funext fun i => congrArg c (e.apply_symm_apply _).symm, ← WedgeDagger.app_reindex]
-  have := HasBoundaryChainValues.app 𝒞.isPoint_ultralimitRing (fun i : (places hs).EmbeddingIndex => (hasC 𝒞.WW.subtype ((X.H i.1).over_c (resEmb _ (s i.1 (!t) i.2)))).mapDomain
-    fun s => B.dec (Base.PrimesAboveP.emb i.1) s.1) fun g => has_ev (edge B K S) 𝒞.isPoint_ultralimitRing (X.Δ (g ∘ ε))
-  exact this
-
-theorem cancel {I F : Type} [Fintype I] [Field F] {U b x e : I → F} {θ c ξ : F} (ne : ∀ i, U i ≠ 0) (h : ∀ i, b i * x i = U i * e i)
-    (k : (∏ i, U i) * θ = c * ((∏ i, x i) * ξ)) : (∏ i, b i) * θ = c * (∏ i, e i) * ξ := by
-  have : (∏ i, b i) * ∏ i, x i = (∏ i, U i) * ∏ i, e i := by simp only [← Finset.prod_mul_distrib, h]
-  refine mul_left_cancel₀ (Finset.univ.prod_ne_zero_iff.2 fun i _ => ne i) ?_
-  linear_combination (∏ i, b i) * k + c * ξ * this
 
 end FamilyRankOne
 

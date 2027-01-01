@@ -19,9 +19,6 @@ theorem half {l : SymmetricPowerDeduction.Loc} {φ : l.Par} (h : ∀ a ∈ φ, a
   push_cast
   ring
 end CasselmanCriterion
-theorem jacT : JacquetCasselmanTemperednessCriterion := fun k _ π v h => by
-  have t := RamanujanSelberg.SegmentExponentVanishing.jac k π v (CasselmanCriterion.jb (LocalHarmonicAnalysis.locAll.1 k _ π.1.2 v).1.1 h)
-  exact ⟨t, CasselmanCriterion.half t⟩
 theorem jacS : StrictJacquetExponentCongruence := fun k _ π v h => by
   obtain ⟨M, s, -⟩ := AutomorphicTensorProduct.TensorProductFromCohomology.unitaryCuspSmallCentres_holds k (AutomorphicTensorProduct.cf π.1.2 π.2.1) v π.2.2
   have c1 := CasselmanCriterion.card (x := WeilDeligneTheory.ptV k v) π.2.1 (LocalHarmonicAnalysis.locAll.1 k _ π.1.2 v).1.1 h (AutomorphicTensorProduct.cc_unit π.2.2 v) s

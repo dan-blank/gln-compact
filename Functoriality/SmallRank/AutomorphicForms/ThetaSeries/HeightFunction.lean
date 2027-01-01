@@ -44,13 +44,9 @@ theorem localHeight_iwasawa_eq_norm_det (a : GL (Fin n) (Fv F v)) (b) {k} (hk : 
   have h2 := norm_det_integralGLSubgroup (integralGLSubgroup_of_P (this ▸ mul_mem hk' (inv_mem hk)))
   have h3 : a = a' * (a'⁻¹ * a) := by group
   rw [h3, Units.val_mul, det_mul, norm_mul, h2, mul_one]
-theorem localHeight_eq_one_of_mem_Kv {k} (hk : k ∈ Kv n v) : LocalIwasawaHeight k = 1 := by simpa using localHeight_iwasawa_eq_norm_det 1 0 hk
 theorem localHeight_mul_of_mem_Kv (g) {k} (hk : k ∈ Kv n v) : LocalIwasawaHeight (g * k) = LocalIwasawaHeight g := by
   obtain ⟨a, b, k', hk', rfl⟩ := iwasawa_Siegel g
   rw [mul_assoc _ k', localHeight_iwasawa_eq_norm_det a b (mul_mem hk' hk), localHeight_iwasawa_eq_norm_det a b hk']
-theorem localHeight_pos₂ (g : Sp n (Fv F v)) : 0 < LocalIwasawaHeight g := by
-  obtain ⟨a, b, k', hk', rfl⟩ := iwasawa_Siegel g
-  rw [localHeight_iwasawa_eq_norm_det a b hk']; exact norm_pos_iff.2 a.det_ne_zero
 theorem isLocallyConstant_localHeight : IsLocallyConstant (LocalIwasawaHeight : Sp n (Fv F v) → ℝ) :=
   FSmooth.isLocallyConstant (smooth_iff_exists_open_subgroup.2 ⟨Kv n v, isOpen_Kv, fun _ hk => funext fun g => localHeight_mul_of_mem_Kv g hk⟩)
 end loc
@@ -128,8 +124,6 @@ theorem adelicHeight_siegelParabolic_mul (a) {u : GA F S0 n} (hu : u ∈ adelicU
 theorem adelicHeight_mul_of_mem_KA (g : GA F S0 n) {k} (hk : k ∈ AdelicMaximalCompactSp S0 n) : AdelicIwasawaHeight (g * k) = AdelicIwasawaHeight g := by
   obtain ⟨a', u', hu', k', hk', rfl⟩ := adelic_iwasawa_siegel g
   rw [mul_assoc _ k', adelicIwasawaHeight_eq_absDet _ hu' (mul_mem_KA hk' hk), adelicIwasawaHeight_eq_absDet _ hu' hk']
-theorem eventually_localHeight_eq_one (g : FiniteAdelicSymplecticGroup F S0 n) : ∀ᶠ v in cofinite, LocalIwasawaHeight (spMap (finiteAdeleEval v) g) = 1 :=
-  (eventually_spMap_evf_mem_Kv g).mono fun _ h => localHeight_eq_one_of_mem_Kv h
 theorem Hf_locConst : IsLocallyConstant fun g : FiniteAdelicSymplecticGroup F S0 n => ∏ᶠ v, LocalIwasawaHeight (spMap (finiteAdeleEval v) g) :=
   FSmooth.isLocallyConstant (smooth_iff_exists_open_subgroup.2 ⟨Kf S0 n, Kf_open, fun _ hk => funext fun g =>
     finprod_congr fun v => by rw [spMap_mul, localHeight_mul_of_mem_Kv _ (mem_Kf.1 hk v)]⟩)

@@ -113,16 +113,6 @@ variable [CompleteSpace α]
 theorem cost_differenceMean_add_le (y z x : Flag α) : cost φ (y + x) (z + x) ≤ cost φ y z := by
   apply h.cost_differenceMean_mono <;> intro c _ <;> simpa [excess_self] using excess_add_le _ x _ x c 0
 
-theorem cost_diffMean_convex (y y' z z' : Flag α) (p : 0 ≤ s) (q : 0 ≤ t) (e : s + t = 1) :
-    cost φ (s • y + t • y') (s • z + t • z') ≤ .ofReal s * cost φ y z + .ofReal t * cost φ y' z' := by
-  apply h.cost_meanDeviation_le_of_excess_le p q <;> intro c <;> rw [← excess_smul _ _ _ p, ← excess_smul _ _ _ q] <;>
-    exact le_trans (by rw [← add_mul, e, one_mul]) (excess_add_le ..)
-
-theorem cost_diffMean_mid_le (y y' z z' : Flag α) : 2 * cost φ (mid y y') (mid z z') ≤ cost φ y z + cost φ y' z' := by
-  have := h.cost_diffMean_convex (s := 2⁻¹) (t := 2⁻¹) y y' z z' (by simp) (by simp) (by norm_num)
-  rw [← Flag.smul_add _ _ (by simp), ← Flag.smul_add _ _ (by simp), ← mul_add, ofReal_inv_of_pos two_pos, ofReal_ofNat] at this
-  exact (mul_le_iff_le_inv (by simp) (by simp)).2 this
-
 end IsYoung
 
 theorem momentDist_comm (k) : dk k y z = dk k z y := by rw [dk, cost_diffMean_swap]; simp [dk]

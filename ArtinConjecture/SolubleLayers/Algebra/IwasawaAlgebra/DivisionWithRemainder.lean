@@ -168,16 +168,6 @@ theorem IsPrimitive.exists_remainder (hθ : IsPrimitive θ) (x : Iwasawa A G) :
   obtain ⟨r, h, h'⟩ := Remainder.exists_remainder hθ.residue_mem_nonZeroDivisors x
   exact ⟨r, h, fun B _ f J _ => h' B f J⟩
 
-theorem IsPrimitive.dvd_of_forall_mapAdd (hθ : IsPrimitive θ) (f : A →+* B) (J : Ideal B) [IsAdicComplete J B]
-    (hf : ∀ a ∈ maximalIdeal A, f a ∈ J.radical) (ℓ : ι → B →+ A) (hlin : ∀ i a b, ℓ i (f a * b) = a * ℓ i b)
-    (hsep : ∀ b, (∀ i, ℓ i b = 0) → b = 0) {x : Iwasawa B G} (h : ∀ i, θ ∣ mapAdd G (ℓ i) x) :
-    mapCoeff G f θ ∣ x := by
-  let _ := f.toAlgebra
-  have : IsAdicComplete (maximalIdeal A) B := (IsAdicComplete.map_algebraMap_iff (S := B) _ _).1
-    (Adic.isAdicComplete_of_le_radical (I := J) (Ideal.map_le_iff_le_comap.2 hf) (Ideal.FG.map (IsNoetherian.noetherian _) _))
-  exact Remainder.dvd_of_forall hθ.residue_mem_nonZeroDivisors (C := fun _ => A) (fun i => ⟨(ℓ i).toAddHom, hlin i⟩) hsep
-    (fun i => mapAdd G (ℓ i) x) (fun i => coeff_proj_mapAdd _ _) (by simpa using h)
-
 end Weierstrass
 end Iwasawa
 end ArtinSoluble

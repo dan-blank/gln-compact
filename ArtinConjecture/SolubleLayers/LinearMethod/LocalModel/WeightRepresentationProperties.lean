@@ -12,17 +12,6 @@ theorem isBasic_one : IsBasic .one one := by unfold IsBasic; decide
 theorem IsBasic.low {W : Basic} {𝒱 : Weight W.N} (h : 𝒱.IsBasic W) : 𝒱.low = -W.top := by
   refine 𝒱.isLeast.unique ⟨⟨Fin.rev ⟨0, Nat.succ_pos _⟩, by rw [h, Fin.rev_rev]; simp [Basic.wt]⟩, Set.forall_mem_range.2 fun i => ?_⟩
   rw [h, Basic.wt, le_sub_iff_add_le, neg_add_cancel]; positivity
-theorem IsBasic.fact {W : Basic} {𝒱 : Weight W.N} (h : 𝒱.IsBasic W) (k : ℤ) : 𝒱.fact k = W.fac k := 
-  Fintype.prod_equiv Fin.revPerm _ _ fun i => by rw [h]; rfl
-theorem IsBasic.doubledWeightSize_eq_size {W : Basic} {𝒱 : Weight W.N} (h : 𝒱.IsBasic W) (k : ℤ) : 𝒱.doubledWeightSize k = W.size k := by
-  have h1 : ∀ i, 𝒱.wt i.rev = -𝒱.wt i := fun i => by
-    have : ((i.rev : ℕ) : ℤ) = 2 * W.b - (i : ℕ) := by have := i.2; have : W.N = 2 * W.b + 1 := rfl; rw [Fin.val_rev]; omega
-    rw [h, h, Fin.rev_rev, Basic.wt, Basic.wt, this, Basic.top]; push_cast; ring
-  have h2 := Equiv.sum_comp Fin.revPerm 𝒱.wt
-  simp only [Fin.revPerm_apply, h1, Finset.sum_neg_distrib] at h2
-  simp [Weight.doubledWeightSize, Basic.size, ← Finset.mul_sum, Finset.sum_add_distrib]
-  linarith
-
 variable (𝒱 : Weight N) {R R' : Type} [CommRing R] [CommRing R']
 
 theorem two_mul_deg (k : ℤ) : 2 * (∑ i, (𝒱.hw i : ℤ) + N * (k + 𝒱.shift)) = 𝒱.doubledWeightSize k + N ^ 2 := by

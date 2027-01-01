@@ -380,33 +380,6 @@ theorem Setup.inj [ProperSpace k] (S : Setup p ψ β) (hπ : Smooth π) (x : V)
 end TensorProductLifting.W
 
 namespace TensorProductLifting.W
-lemma common {A W : Type} [AddCommGroup W] [Module ℂ W] (o : A → Module.End ℂ W)
-    (hc : ∀ a b, Commute (o a) (o b)) (n : ℕ) : ∀ S : Submodule ℂ W, FiniteDimensional ℂ S →
-    Module.finrank ℂ S = n → S ≠ ⊥ → (∀ a, ∀ v ∈ S, o a v ∈ S) →
-    ∃ v ∈ S, v ≠ 0 ∧ ∀ a, ∃ c : ℂ, o a v = c • v := by
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-  intro S fS hn h0 hS
-  by_cases h : ∀ a, ∃ c : ℂ, ∀ v ∈ S, o a v = c • v
-  · obtain ⟨v, a, b⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h0
-    exact ⟨v, a, b, fun x => (h x).imp fun _ e => e v a⟩
-  push Not at h
-  obtain ⟨a, ha⟩ := h
-  have := Submodule.nontrivial_iff_ne_bot.2 h0
-  obtain ⟨c, hc'⟩ := Module.End.exists_eigenvalue ((o a).restrict (hS a))
-  obtain ⟨w, w1, w2⟩ := hc'.exists_hasEigenvector
-  have lt : S ⊓ (o a).eigenspace c < S := lt_of_le_of_ne inf_le_left fun e => by
-    obtain ⟨v, x, y⟩ := ha c
-    exact y (Module.End.mem_eigenspace_iff.1 (e.ge x).2)
-  obtain ⟨v, x, y⟩ := ih _ (hn ▸ Submodule.finrank_lt_finrank_of_lt lt)
-    (S ⊓ (o a).eigenspace c) inferInstance rfl
-    (fun e => w2 (Subtype.ext ((Submodule.eq_bot_iff _).1 e w ⟨w.2, Module.End.mem_eigenspace_iff.2
-      (congrArg Subtype.val (Module.End.mem_eigenspace_iff.1 w1))⟩)))
-    fun b v hv => ⟨hS b v hv.1, Module.End.mem_eigenspace_iff.2 (by
-      rw [← Module.End.mul_apply, (hc a b).eq, Module.End.mul_apply,
-        Module.End.mem_eigenspace_iff.1 hv.2, map_smul])⟩
-  exact ⟨v, x.1, y⟩
-
 variable {k : Type} [NontriviallyNormedField k] {m : ℕ} {p : k} {ψ : AddChar k ℂ} {β : Fin m → k}
 lemma diagonalUnit_val₆ (d : Fin m → kˣ) : (diagonalTorusElement d).val = Matrix.diagonal fun i => (d i : k) := rfl
 lemma diagonalUnit_mul₃ (d e : Fin m → kˣ) : diagonalTorusElement (d * e) = diagonalTorusElement d * diagonalTorusElement e := by

@@ -117,8 +117,6 @@ theorem Len_eq_top (h : Rk X Y ≠ 0) : Len X Y = ∞ := by
   obtain ⟨a, m, n⟩ := this
   rw [Rk_span, ← le_zero_iff]; exact iInf₂_le_of_le a m (by simp [isUnit_iff_rank.1 (isUnit_of_len n)])
 
-theorem Saturated.closed (h : Saturated Y) : Len.Closed Y := fun _ e => h (by_contra fun n => by simp [Len_eq_top n] at e)
-
 theorem Len_iSup_right (g : X.FG) [Nonempty α] {Y : α → Submodule (𝒪 E)ᵐᵒᵖ M} (d : Directed (· ≤ ·) Y) : Len X (⨆ i, Y i) = ⨅ i, Len X (Y i) := by
   induction X, g using fg_induction generalizing Y with
   | singleton x => simp only [Len_span, mem_iSup_of_directed _ d, iInf_exists]; exact iInf_comm

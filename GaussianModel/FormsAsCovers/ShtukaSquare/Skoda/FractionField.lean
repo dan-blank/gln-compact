@@ -191,13 +191,8 @@ variable (Φ : Functions 𝓦)
 
 abbrev Place := Pt (Entire Φ.L) × Bar
 
-def value (x : Φ.Place) (c : I → F) : x.1.Field := special x.1 (Function.invFun Φ.j.hom (lim c))
-
 def Moderate (μ : Measure Φ.Place) : Prop :=
   ∀ q s, 𝓦.Sec Φ.j q s → height μ.fst s ≤ .ofReal (10 * q) ∧ (IsUnit s → height μ.fst (Ring.inverse s) ≤ .ofReal (10 * q))
-
-protected def Dominates (A : ℕ → ℕ → Set (I → F)) (b : I → F) : Prop := ∀ μ, IsProbabilityMeasure μ → Φ.Moderate μ →
-  (∀ j t, ∀ c ∈ A j t, ∀ᵐ x ∂μ, (j * x.2 - 5 * t : ℝ) ≤ v (Φ.value x c)) → ∀ᵐ x ∂μ, (x.2 : ℝ) ≤ mean (Φ.value x b)
 
 variable {Φ}
 

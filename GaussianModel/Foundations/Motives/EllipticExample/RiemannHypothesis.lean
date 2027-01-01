@@ -9,15 +9,6 @@ namespace GaussianFoundations.Motives.Series
 open Polynomial Filter Topology NumberField
 open Statement (GaloisPower EllipticPower EllipticZeros)
 
-theorem agree {f g : ℂ → ℂ} {a b : ℝ} (l : a ≤ b) (hf : MeromorphicOn f {s | a < s.re}) (hg : MeromorphicOn g {s | a < s.re})
-    (e : ∀ s : ℂ, b < s.re → f s = g s) {s : ℂ} (h : a < s.re) (x : ContinuousAt f s) (y : ContinuousAt g s) : f s = g s := by
-  have o : {s : ℂ | b < s.re} ∈ 𝓝 ((b : ℂ) + 1) := (isOpen_lt continuous_const Complex.continuous_re).mem_nhds (by simp)
-  have i : (b : ℂ) + 1 ∈ {s : ℂ | a < s.re} := by simp; linarith
-  have t := (hf.sub hg).meromorphicOrderAt_eq_top_of_isPreconnected (convex_halfSpace_re_gt a).isPreconnected i h <|
-    meromorphicOrderAt_eq_top_iff.2 <| nhdsWithin_le_nhds <| mem_of_superset o fun s h => sub_eq_zero.2 (e s h)
-  exact sub_eq_zero.1 <| tendsto_nhds_unique ((x.sub y).mono_left (nhdsWithin_le_nhds (s := {s}ᶜ)))
-    (tendsto_const_nhds.congr' (EventuallyEq.symm (meromorphicOrderAt_eq_top_iff.1 t)))
-
 section
 variable (W : WeierstrassCurve ℤ) {p : ℕ} [hp : Fact p.Prime] (d : ¬(p : ℤ) ∣ W.Δ)
 include d

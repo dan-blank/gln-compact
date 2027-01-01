@@ -99,8 +99,4 @@ variable (Z : ∀ i, Set (Form ((C i).Y.all.deg (C i).H)))
 
 abbrev Member (i : ι) (E : (C i).Cx) : Prop := (kind (Z i)).Has (C i).p E
 
-structure IsTest (h : ∀ i, Deg (C i).H) (t : ∀ i, (C i).Cx → ℝ) : Prop where
-  add : ∀ᶠ i in 𝒰, (kind (Z i)).IsAdditive (C i).p (t i)
-  norm : HasNorm 𝒰 h (Member C Z) t 1
-
 end FormsAsCovers.Summit.Robustness.Inner

@@ -15,13 +15,6 @@ variable {L : Lin} [World L] [Sheaves L] [Places L] {ι κ μ ν : Type} [Finite
 variable {V v} in
 theorem hasOrder_ord (h : 0 ≤ V) (o : 0 < ord V v) : HasOrder v V (ord V v) := hasOrder_toReal h (ENNReal.toReal_pos_iff.1 o).2.ne
 
-variable {V} in
-theorem ord_place_smul (h : 0 ≤ V) {c : ℝ} (p : 0 ≤ c) : ord (c • V) v = c * ord V v := by simp [ord, ordAt_smul h p, p]
-
-variable {V} in
-theorem testAt_smul (h : 0 ≤ V) {c : ℝ} (p : 0 ≤ c) : testAt (c • V) v θ f X = testAt V v (c * θ) f X := by
-  simp only [testAt, ord_place_smul v h p, mul_assoc, mul_left_comm c]
-
 theorem intervalIntegrable_rkAt (a s t : ℝ) : IntervalIntegrable (fun t => rkAt v (t * a) f X) volume s t := by
   obtain h | h := le_total 0 a
   exacts [((monotone_rkAt v f X).comp (monotone_id.mul_const h)).intervalIntegrable,
@@ -63,9 +56,6 @@ theorem testAt_le_add_excess : testAt V v θ f X ≤ testAt V v θ f Y + exc X Y
 theorem testAt_le_add_dist : testAt V v θ f X ≤ testAt V v θ f Y + dist X Y := by grw [testAt_le_add_excess V v θ f X Y, excess_le_dist₂]
 theorem lipschitz_testAt : LipschitzWith 1 (testAt V v θ f) := .of_le_add (testAt_le_add_dist V v θ f)
 
-theorem abs_testAt_sub_le : |testAt V v θ f X - testAt V v θ f Y| ≤ dist X Y := by
-  simpa [Real.dist_eq] using (lipschitz_testAt V v θ f).dist_le_mul X Y
-
 theorem monotone_testAt : Monotone (testAt V v · f X) := fun _ _ l =>
   (testAt_le_add_of (c := 0) fun t p => by rw [add_zero]; gcongr; simp).trans_eq (add_zero _)
 
@@ -98,9 +88,6 @@ theorem mul_testAt_sub_mem (l : θ ≤ θ') : θ' * testAt V v θ' f X - θ * te
   rw [← smul_eq_mul, ← smul_eq_mul (θ' - θ), ← intervalIntegral.integral_const, ← intervalIntegral.integral_const]
   exact ⟨intervalIntegral.integral_mono_on l (by simp) (i _ _) fun s m => by gcongr; exacts [by simp, m.1],
     intervalIntegral.integral_mono_on l (i _ _) (by simp) fun s m => by gcongr; exacts [by simp, m.2]⟩
-
-theorem mul_loss_testAt_mono (l : θ ≤ θ') : θ * (rk (X.map f) - testAt V v θ f X) ≤ θ' * (rk (X.map f) - testAt V v θ' f X) := by
-  nlinarith [(mul_testAt_sub_mem V v f X l).2, rkAt_le_rk v (ord V v * θ') f X]
 
 theorem testAt_le_rkAt (p : 0 ≤ θ) : testAt V v θ f X ≤ rkAt v (ord V v * θ) f X :=
   testAt_le_of fun _ m => monotone_rkAt v f X (mul_le_of_le_one_left (mul_nonneg (by simp) p) m.2)
@@ -141,9 +128,6 @@ private theorem sub_le_of_lenTo {F' G' : L.Sheaf κ} (h : ∀ a, lenTo G' v a - 
   le_of_tendsto_of_tendsto ((tendsto_sheafTest ..).sub (tendsto_sheafTest ..)) ((tendsto_sheafTest ..).sub (tendsto_sheafTest ..)) <|
     eventually_nhdsWithin_of_forall fun a p => by
       simp only [← sub_div]; exact div_le_div_of_nonneg_right (h a) ((le_max_right ..).trans p.le)
-
-theorem sheafTest_map_sub_le (l : F ≤ G) : sheafTest V v θ (G.map f) - sheafTest V v θ (F.map f) ≤ sheafTest V v θ G - sheafTest V v θ F :=
-  sub_le_of_lenTo V v θ (lenTo_map_le f l v)
 
 theorem sheafTest_sup_sub_le (l : F ≤ G) (H) : sheafTest V v θ (G ⊔ H) - sheafTest V v θ (F ⊔ H) ≤ sheafTest V v θ G - sheafTest V v θ F :=
   sub_le_of_lenTo V v θ (lenTo_sup_sub_le l H v)

@@ -62,29 +62,4 @@ theorem exists_elements (R : Realisation K L') (sees : Sees div K G 1) : ∃ Fr 
   exact (ae j pos).mono fun z e => (h.ind_eq onto (fun _ => degree_pos _) (pow ·.1) (tρ.comp φ) cl ((c.pow j).symm.trans e)).trans <| by
     rw [← Finset.sum_coe_sort (primesAbove F p)]; rfl
 
-theorem exists_weil (sees : ∀ n ≠ 0, Sees div K G n) : ∃ V : Weil F G, (∀ g, V.pos g = Y.pos g) ∧
-    ∀ {H : Type} [Group H] [TopologicalSpace H] (ρ : G →ₜ* H), Galois.NoSmallSubgroups H →
-      ∀ᶠ x in likely Θ.primes, ∀ 𝔭, Selects Θ.primes div x.1 x.2 𝔭 → ∃ u : G, IsConj (ρ (V.Fr 𝔭)) (ρ u) ∧ u.1 ∈ K.act.periods x.2 ∧ Y.pos u = Real.log (pnorm 𝔭) := by
-  have := Zeros.riemann Main.riemann
-  obtain ⟨L', _, _, _, ⟨R⟩⟩ := CoversAreCurves.out K
-  have A := Crossings.arith (Motives.GaloisCurveConstruction.arithmetic R)
-  obtain ⟨_, r⟩ := Motives.GaloisCurveConstruction.exists_restricts K M le
-  obtain ⟨S, H⟩ := (Motives.GaloisCurveConstruction.matches_of_true R true r).setting R.curve.crosses_total
-  obtain ⟨W, posW, terms⟩ := index ▸ exists_lGroup H.crosses H.gives H.integral G o
-  obtain ⟨Fr, pos, h⟩ := exists_elements o index f true le R (sees 1 one_ne_zero)
-  refine ⟨⟨W, Fr, fun 𝔭 => (posW _).trans (pos 𝔭), fun {d φ} c => ?_, fun ψ => ?_⟩, posW, fun ρ lie => (h ρ lie).1⟩
-  · obtain ⟨ρ, k, u, e⟩ := id c
-    obtain rfl := funext e
-    filter_upwards [Integers.eventually_prime (h ⟨ρ.codRestrict _ u, k.subtype_mk _⟩ Motives.Local.noSmall_unitary).2] with p h hp j pos
-    refine (terms c hp pos).trans ((integral_congr_ae (h hp (·.1.trace) c.map_conj j pos)).trans (.trans ?_ (localSum_eq (p := ⟨p, hp⟩) _ pos).symm))
-    rw [integral_const, Measure.real, slice_univ A.solved.choose_spec.full hp pos, ENNReal.toReal_ofReal hp.log_pos.le]; rfl
-  obtain ⟨n, ne, k⟩ := exists_level ψ
-  obtain ⟨B, q, a, lie, ker, val⟩ := sees n ne
-  obtain ⟨χ, c, e⟩ := k B q ker
-  refine ⟨_, c.comp a.1 a.2, eventually_primesAbove.1 ?_⟩
-  filter_upwards [f.exists_selects ((h a lie).1.and val), eventually_primesAbove.2 e] with p h e 𝔭 m
-  obtain ⟨v, -, s, h, val⟩ := h 𝔭 m ∅ (by simp)
-  obtain ⟨u, k, per, p⟩ := h 𝔭 s
-  exact (c.eq_of_isConj k).trans ((congrArg χ (val 𝔭 s u per p).2).trans (e 𝔭 m))
-
 end Automorphic.Tower

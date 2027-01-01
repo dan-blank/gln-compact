@@ -75,9 +75,6 @@ theorem sum_below_prod (f : Lat O K n → V) (x : ℂ) (N : ℕ) (A : Lat O K n)
   rw [prod_eq_sum_qBinom _ _ (N := N) (by omega), sum_smul]
   exact sum_congr rfl fun k _ => by rw [smul_smul, mul_right_comm]
 
-theorem dual_mem_below : B.dual ∈ below a A.dual ↔ B ∈ above a A := by
-  simp only [mem_below, mem_above, dual_le_dual, level_dual]; grind
-
 namespace IsEigen
 
 theorem below_prod (h : IsEigen α f) (x : ℂ) (N : ℕ) (A : Lat O K n) :
@@ -115,10 +112,6 @@ theorem cyclicBelow (h : IsEigen α f) (ne : a ≠ 0) (A : Lat O K n) : ∑ B �
   · rw [show gens B A = 1 by omega, prod_range_one, pow_zero, one_mul, inv_smul_smul₀]
     simp [sub_eq_zero, q1.ne']
   · rw [prod_eq_zero (i := 1) (by grind)] <;> simp [Nat.ne_zero_of_lt q1]
-
-theorem above (h : IsEigen α f) (N : ℕ) (A : Lat O K n) : ∑ B ∈ above N A, f B = (heckeSeries (residues O) α 0).coeff N • f A := by
-  refine .trans ?_ ((h.dual.below N A.dual).trans (by simp))
-  exact sum_equiv dualEquiv (fun B => dual_mem_below.symm) (by simp)
 
 end IsEigen
 

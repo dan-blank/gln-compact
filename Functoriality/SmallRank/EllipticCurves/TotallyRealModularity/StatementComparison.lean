@@ -20,13 +20,6 @@ def sg (v : Pl F) : v.adicCompletion F →ₙ+* FiniteAdeleRing (𝓞 F) F where
 
 def kk (v : Pl F) : GL (Fin 2) (v.adicCompletion F) →* GL (Fin 2) (FiniteAdeleRing (𝓞 F) F) := GT.emb (sg v)
 
-theorem jFin_eq (v : Pl F) (k : GL (Fin 2) (v.adicCompletion F)) : GT.jFin v k = TotallyRealEllipticStatement.jAf (kk v k) := by
-  refine Units.ext ?_
-  show (1 : Matrix (Fin 2) (Fin 2) (GT.Ad F)) + (k.val - 1).map _ =
-    1 + (((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) + (k.val - 1).map (sg v)) - 1).map _
-  rw [add_sub_cancel_left]
-  rfl
-
 theorem continuous_kk (v : Pl F) : Continuous (kk v) :=
   Continuous.units_map _ (continuous_const.add ((continuous_id.sub continuous_const).matrix_map
     (RamanujanSelberg.FiniteInfinitePlaceEmbedding.single_cont v)))

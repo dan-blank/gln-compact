@@ -58,9 +58,6 @@ theorem mark_comp (e : ∀ ω, K.u (γ.1 ω) = K.u ω) : M.mark K (x ∘ γ.1) =
 theorem digit_lemma1 (e : ∀ ω, K.u (γ.1 ω) = K.u ω) : R.gate γ • M.mark K x = M.mark K (x ∘ γ⁻¹.1) := by
   rw [M.mark_comp h fun ω => by simpa using (e (γ⁻¹.1 ω)).symm, inv_inv]
 
-theorem moment_mark {φ} (Y : IsYoung φ) : ∫⁻ t, .ofReal (φ t) ∂(M.mark K x).law ≤ ∫⁻ t, .ofReal (φ t) ∂gaussianReal 0 1 :=
-  ((M.random h).lintegral_bary_le Y).trans ((lintegral_mono fun _ => M.moment_c _ Y).trans (by simp))
-
 theorem d2_mark_le (h' : VariesOn K.u x') (e : ∀ ω, dist (x ω) (x' ω) ≤ ε) : d2 (M.mark K x) (M.mark K x') ≤ M.C * ε ^ (3⁻¹ : ℝ) :=
   (M.random h).d2_bary_le_of_le (M.random h') (.of_forall fun a => M.d2_c_le (h.shift a).isVariable (h'.shift a).isVariable (by simpa [Control.shift]))
 

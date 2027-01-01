@@ -37,26 +37,6 @@ theorem exists_on_of_stronglyMeasurable (m : StronglyMeasurable A) : ∃ S : Set
 theorem integrable_excess₃ {μ : Measure T} [IsFiniteMeasure μ] (a : StronglyMeasurable A) (b : StronglyMeasurable B) :
     Integrable (fun t => exc (A t) (B t)) μ := (integrable_rk (a.sup b)).sub (integrable_rk b)
 
-theorem Partition.In.mul_infDist_le {F : SubField L} {Q : Partition L Bool} (q : Q.In F.toClass) (x : F X) (y : Q.Off Y) :
-    rk (Q true) * Metric.infDist Y {Z | F Z} ≤ dist (X ⊓ (Q true).pow ι) (Y ⊓ (Q true).pow ι) := by
-  obtain ⟨S, R, s, r, d, o, o'⟩ := Indep.exists_countable (X := Y) (Y := .pi Q) (.symm ((Apart Y).pi fun a => (y a).symm))
-  have o' a : On R (Q a) := map_pull_pi Q a ▸ (On R).map o'
-  refine le_of_forall_pos_le_add fun ε e => ?_
-  obtain ⟨Z, z, l⟩ := (Metric.infDist_lt_iff (x := Y) (s := {Z | F Z}) ⟨X, x⟩).1 (lt_add_of_pos_right _ e)
-  obtain ⟨U, u, d', oz⟩ := exists_on_union S Z
-  obtain ⟨g, f, n⟩ := exists_copy s u r d'
-  have i : Q.Off (perm g Z) := Partition.In.off_of_disjoint o' (d.union_left n.symm) (On.copy oz f)
-  have a := Metric.infDist_le_dist_of_mem (x := Y) (s := {Z | F Z})
-    (F.sup (F.inf x (F.pow (q true))) (F.inf (F.perm_mem g z) (F.pow (q false))))
-  have b := dist_sup_sup (Y ⊓ (Q true).pow ι) (Y ⊓ (Q false).pow ι) (X ⊓ (Q true).pow ι) (perm g Z ⊓ (Q false).pow ι)
-  have c : dist Y (perm g Z) = dist Y Z := by rw [← (perm g).dist_eq Y Z, On.fixed o f]
-  rw [dist_inf_pow (y _) (i _), c, dist_comm (Y ⊓ _),
-    show Y ⊓ (Q true).pow ι ⊔ Y ⊓ (Q false).pow ι = Y by simpa [Partition.mix] using Q.mix_const y] at b
-  have p : rk (Q false) = 1 - rk (Q true) := by linarith [Fintype.sum_bool fun a => rk (Q a), Q.sum_rk]
-  have := mul_le_mul_of_nonneg_right l.le (rk_nonneg (Q false))
-  rw [p] at this b
-  nlinarith [rk_nonneg (Q true)]
-
 end Maass
 
 namespace GaussianFoundations.Galois.Label
@@ -103,7 +83,6 @@ theorem hasIntegral_mix (f : T → α) (m) {X : α → L.Sub ι} (x : ∀ a, u.O
 
 namespace HasIntegral
 
-protected theorem reindex (h : u.HasIntegral A X) (e : ι ≃ κ) : u.HasIntegral (fun t => (A t).reindex e) (X.reindex e) := h.comap _
 protected theorem relPreimage {R : T → L.Sub (κ ⊕ ι)} {Z} (k : u.HasIntegral R Z) (h : u.HasIntegral A X) :
     u.HasIntegral (fun t => (R t).relPreimage (A t)) (Z.relPreimage X) := ((h.comap _).inf k).map _
 protected theorem finsetSup {s : Finset β} {A : T → β → L.Sub ι} {X : β → L.Sub ι} (h : ∀ a ∈ s, u.HasIntegral (A · a) (X a)) :
@@ -113,19 +92,12 @@ protected theorem finsetSup {s : Finset β} {A : T → β → L.Sub ι} {X : β 
   | cons a s _ k => simpa only [Finset.sup_cons] using (h a (by simp)).sup (k fun a m => h a (by simp [m]))
 
 theorem rk_inf (h : u.HasIntegral A X) (o : u.Off Y) : rk (X ⊓ Y) = ∫ t, rk (A t ⊓ Y) ∂u.law := (h.inf (hasIntegral_const o)).rk_eq
-theorem dist_le (h : u.HasIntegral A X) (k : u.HasIntegral B Y) (l : ∀ᵐ t ∂u.law, dist (A t) (B t) ≤ c) : dist X Y ≤ c := by
-  simpa [h.dist_eq k] using integral_mono_ae (integrable_dist h.measurable k.measurable) (integrable_const c) l
-
 theorem le_iff (h : u.HasIntegral A X) (k : u.HasIntegral B Y) : X ≤ Y ↔ ∀ᵐ t ∂u.law, A t ≤ B t := by
   rw [← excess_eq_zero₂, h.exc_eq_integral k, integral_eq_zero_iff_of_nonneg (fun _ => exc_nonneg ..) (integrable_excess₃ h.measurable k.measurable)]
   simp [EventuallyEq]
 
 theorem eq_iff (h : u.HasIntegral A X) (k : u.HasIntegral B Y) : X = Y ↔ ∀ᵐ t ∂u.law, A t = B t := by
   simp only [le_antisymm_iff, h.le_iff k, k.le_iff h, eventually_and]
-
-protected theorem continuous [TopologicalSpace β] [SequentialSpace β] {A : β → T → L.Sub ι} {X : β → L.Sub ι}
-    (h : ∀ b, u.HasIntegral (A b) (X b)) (c : ∀ t, Continuous (A · t)) : Continuous X :=
-  SeqContinuous.continuous fun _ b l => (h b).tendsto (fun _ => h _) fun t => ((c t).tendsto b).comp l
 
 theorem exists_mix (h : u.HasIntegral A X) (e : 0 < ε) : ∃ (n : ℕ) (f : T → Fin n) (m : ∀ a, MeasurableSet (f ⁻¹' {a})) (s : Fin n → T),
     ∫ t, dist (A t) (A (s (f t))) ∂u.law < ε ∧ dist X ((u.partition f m).mix fun a => A (s a)) < ε := by
@@ -167,12 +139,6 @@ theorem value' (h : u.HasIntegral A X) (ξ : PPoint C P L') {v : Label L' T} (c 
 protected theorem value (h : u.HasIntegral A X) (ξ : PPoint C P L') (c : P.Closed) (p : u.In C) (a : ∀ t, P (A t)) :
     (u.value ξ p).HasIntegral (fun t => ξ (A t)) (ξ X) := h.value' ξ c (p.mono ξ.le) (fun _ => rfl) a
 
-protected theorem point (h : u.HasIntegral A X) (ξ : Point L L') {v : Label L' T} (e : ∀ V, ξ (u V) = v V) :
-    v.HasIntegral (fun t => ξ (A t)) (ξ X) :=
-  h.of_mix (P := ⊤) (φ := (ξ ·)) (.mk_one fun _ _ _ _ => ξ.dist_le ..) (fun _ => trivial) (fun _ => trivial) trivial
-    (law_eq_of_rk_eq fun V => e V ▸ ξ.rk_eq _) (fun t V => e V ▸ (h.apart t V).imp fun _ => .imp ξ.on ξ.on)
-    fun _ _ _ _ => ξ.map_mix (fun _ => e _) fun _ => off_partition (h.off _)
-
 theorem mem_of_ae (h : u.HasIntegral A X) (c : P.Closed) (p : u.In P) (a : ∀ᵐ t ∂u.law, P (A t)) : P X := by
   classical
   borelize (L.Sub ι)
@@ -180,26 +146,6 @@ theorem mem_of_ae (h : u.HasIntegral A X) (c : P.Closed) (p : u.In P) (a : ∀�
     (.ite (h.measurable.measurable (c ι).measurableSet) h.measurable stronglyMeasurable_const) fun t => by split_ifs; exacts [h.off t, Class.bot _]
   rw [(h.eq_iff k).2 (a.mono fun t a => by simp [a])]
   exact k.mem c p fun t => by split_ifs with a; exacts [a, P.bot]
-
-theorem mem_iff {F : SubField L} (h : u.HasIntegral A X) (p : u.In F.toClass) : F X ↔ ∀ᵐ t ∂u.law, F (A t) := by
-  classical
-  refine ⟨fun x => ?_, h.mem_of_ae F.closed p⟩
-  have key s (n : ¬F (A s)) : ∃ ε > 0, u.law {t | dist (A t) (A s) < ε} = 0 := by
-    obtain ⟨ε, e0, e⟩ := exists_between (((F.closed ι).notMem_iff_infDist_pos ⟨X, x⟩).1 n)
-    have m : MeasurableSet {t | dist (A t) (A s) < ε} := measurableSet_lt (h.measurable.dist stronglyMeasurable_const).measurable measurable_const
-    have r : (fun t => decide (dist (A t) (A s) < ε)) ⁻¹' {true} = {t | dist (A t) (A s) < ε} := by ext; simp
-    have l := (p.partition (m := fun a => measurable_to_bool (r ▸ m) (measurableSet_singleton a))).mul_infDist_le x (off_partition (h.off s))
-    rw [partition_apply, r, u.rk_eq m, h.dist_inf_event (hasIntegral_const (h.off s)) m] at l
-    have := l.trans (setIntegral_mono_on (integrable_dist h.measurable stronglyMeasurable_const) (integrable_const ε) m fun _ l => l.out.le)
-    rw [setIntegral_const, smul_eq_mul] at this
-    exact ⟨ε, e0, (measureReal_eq_zero_iff).1 (le_antisymm (by nlinarith) measureReal_nonneg)⟩
-  choose! ε e0 e using key
-  have := h.measurable.isSeparable_range.secondCountableTopology
-  obtain ⟨I, c, i⟩ := TopologicalSpace.isOpen_iUnion_countable (fun s : {s // ¬F (A s)} => Metric.ball (⟨A s, s, rfl⟩ : range A) (ε s))
-    fun _ => Metric.isOpen_ball
-  refine measure_mono_null (fun t n => ?_) ((measure_biUnion_null_iff c).2 fun s _ => e s s.2)
-  obtain ⟨s, m, l⟩ := mem_iUnion₂.1 (i.ge (mem_iUnion.2 ⟨⟨t, n⟩, Metric.mem_ball_self (e0 t n)⟩))
-  exact mem_iUnion₂.2 ⟨s, m, l⟩
 
 end HasIntegral
 end GaussianFoundations.Galois.Label

@@ -54,20 +54,6 @@ def PlacesDiscrete₂ (q : ℕ) : Prop :=
   ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k q] [Field F] [Algebra k F], q.Prime → IsFunField k F →
     ∀ V : HPlace k F, ∃ t : F, IsUnif V t ∧ ∀ h : F, h ≠ 0 → ∃ n : ℤ, V.1.valuation h = V.1.valuation t ^ n
 
-def PlacesWeakApproximation (q : ℕ) : Prop :=
-  ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k q] [Field F] [Algebra k F], q.Prime → IsFunField k F →
-    ∀ (m : ℕ) (V : Fin m → HPlace k F), Function.Injective V → ∀ i, ∃ u : F,
-      (V i).1.valuation (u - 1) < 1 ∧ ∀ j, j ≠ i → (V j).1.valuation u < 1
-
-def ZeroCountLeExtensionDegree (q : ℕ) : Prop :=
-  ∀ (k F : Type u) [Field k] [IsAlgClosed k] [CharP k q] [Field F] [Algebra k F], q.Prime → IsFunField k F →
-    ∀ f : F, (∀ c : k, f ≠ algebraMap k F c) → FiniteDimensional (IntermediateField.adjoin k {f}) F →
-      ∀ (m : ℕ) (V : Fin m → HPlace k F), Function.Injective V → (∀ i, (V i).1.valuation f < 1) →
-        m ≤ Module.finrank (IntermediateField.adjoin k {f}) F
-
-def FormPullbackInjCoprimeDegImplication (q : ℕ) : Prop :=
-  SeparableOfCoprimeDegree.{u} q → FormPullbackInjSeparable.{u} → FormPullbackInjCoprimeDeg.{u} q
-
 def FrobeniusRankLeImplication (q : ℕ) : Prop :=
   FiniteOverTranscendental₂.{u} q → FrobeniusRankLe.{u} q
 
@@ -82,21 +68,6 @@ def ValueZPowUniformizerImplication (q : ℕ) : Prop :=
 
 def OCaInPlaceLOf (q : ℕ) : Prop :=
   PlacesDiscrete₂.{u} q → OCaInPlace.{u} q
-
-def PlacesWeakApproximationImplication (q : ℕ) : Prop :=
-  PlacesDiscrete₂.{u} q → PlacesWeakApproximation.{u} q
-
-def ZeroCountLeDegreeImplication (q : ℕ) : Prop :=
-  PlacesWeakApproximation.{u} q → ZeroCountLeExtensionDegree.{u} q
-
-def ExistsPrincipalDivisorImplication (q : ℕ) : Prop :=
-  ZeroCountLeExtensionDegree.{u} q → FiniteOverTranscendental₂.{u} q → PlacesDiscrete₂.{u} q → ExistsPrincipalDivisor.{u} q
-
-def SeparableOfCoprimeDegreeUnconditional (q : ℕ) : Prop :=
-  SeparableOfCoprimeDegree.{u} q
-
-def FormPullbackInjSeparableUnconditional (q : ℕ) : Prop :=
-  FormPullbackInjSeparable.{u}
 
 def FiniteOverTranscendentalUnconditional (q : ℕ) : Prop :=
   FiniteOverTranscendental₂.{u} q

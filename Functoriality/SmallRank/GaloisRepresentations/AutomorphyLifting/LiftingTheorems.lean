@@ -7,11 +7,8 @@ import Functoriality.SmallRank.AutomorphicForms.InductionCuspidality.TensorReduc
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.DescentStep
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.AttachedRepresentations
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitary.AutomorphicModule
-import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitary.SmallLevel
-import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitary.PairedSystems
-import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.ChangeOfWeight
+import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitary.Sphericity
 import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.AutomorphicModule
-import Functoriality.SmallRank.GaloisRepresentations.LiftingTheorems.FrobeniusRatioPlaces
 import Functoriality.SmallRank.GaloisRepresentations.LiftingTheorems.TowerPrescribedCompletion
 import Functoriality.SmallRank.GaloisRepresentations.LiftingTheorems.LiftingTheoremB
 import Functoriality.SmallRank.GaloisRepresentations.LiftingEveryRank.AttachedBaseChange
@@ -34,14 +31,5 @@ variable (I : LiftingTheoremHypotheses)
 include I
 theorem aut : T.AutOf0 := T.autOf0 I.g _root_.TameTaylorWilesSystems.finIdx (_root_.TameTaylorWilesSystems.uComm _root_.TameTaylorWilesSystems.finIdx) _root_.TameTaylorWilesSystems.jac
   _root_.TameTaylorWilesSystems.T.psi _root_.TameTaylorWilesSystems.T.principalSeriesOfTraces_holds global_property_holds
-theorem sys1 : SystemSmallAuxiliaryLevel := systemSmallAuxiliaryLevel_of_weightZero I.u I.aut LR.sysTMain out I.c _root_.TameTaylorWilesSystems.finIdx attachedProperties_holds lifting_auxiliary_first_holds global_property_holds
-theorem g4 : CuspFormLocalPropertyOddRank := cuspFormLocalPropertyOddRank_of_baseChange_exists I.u I.aut LR.interpolation_holds bf attachedProperties_holds lifting_auxiliary_first_holds global_property_holds fieldConstructions_unconditional baseChange_existence_holds lifting_auxiliary_third_holds
-theorem systemLargePrime_holds₂ : SystemLargePrime := IharaSystemOccurrence.systemLargePrime_of_iwahoriBlockCharacter₂ I.u I.aut LR.sysTMain I.c I.g4 _root_.TameTaylorWilesSystems.finIdx
-  (_root_.TameTaylorWilesSystems.uComm _root_.TameTaylorWilesSystems.finIdx) _root_.TameTaylorWilesSystems.jac _root_.TameTaylorWilesSystems.T.psi attachedProperties_holds global_property_holds unitaryCuspSmallCentres_holds _root_.TameTaylorWilesSystems.T.formsFreeBaseChange_holds
-  _root_.TameTaylorWilesSystems.h1 _root_.TameTaylorWilesSystems.ParahoricCharacters.blkIw
-theorem l1 : MinimalLiftingOddRank := minimalLiftingOddRank_of PolarisedDeformation.patchMain I.sys1 (T.suppV_of_copIrr PolarisedDeformation.C.copIrr) (T.smoothUnramifiedPoint_of_tameGalois _root_.TameTaylorWilesSystems.tameGal) PolarisedDeformation.C.copIrr
-  PerfectRingCohomology.boxCrystallineQuotientExists_holds PerfectRingCohomology.boxEta PerfectRingCohomology.dimLe attachedProperties_holds exponent_finite_place_holds global_property_holds
-theorem l2 : IharaAvoidanceParahoricOddRank := iharaAvoidanceParahoricOddRank_of PolarisedDeformation.patchMain I.systemLargePrime_holds₂ PolarisedDeformation.C.copIrr PolarisedDeformation.C.copFlat LR_T_Rw LR_T_fontaineLaffailleIrreducible _root_.TameTaylorWilesSystems.TameRingJordanTypes.tDim
-  _root_.TameTaylorWilesSystems.chi _root_.TameTaylorWilesSystems.L.iA _root_.TameTaylorWilesSystems.tameGal PerfectRingCohomology.boxCrystallineQuotientExists_holds PerfectRingCohomology.dimLe PerfectRingCohomology.dimEq
 end LiftingTheoremHypotheses
 end AutomorphyLifting

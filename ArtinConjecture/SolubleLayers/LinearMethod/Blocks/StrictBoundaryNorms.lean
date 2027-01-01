@@ -93,27 +93,6 @@ theorem exists_gauge {O : Subring R} (b : IsBounded (O : Set R)) (ball : ∀ x, 
   rw [← map_mul, he, he]
   exact le_antisymm (by simpa using sc 1 x) ((le_inv_mul_iff₀ r0).1 (by simpa using sc (-1) (T * x)))
 
-theorem bound_of_scale {S : Type} [NormedCommRing S] [Nontrivial R] (f : R ≃+* S) (hf : Continuous f) {T : R} (h : IsScale T)
-    (k : ∀ y, ‖f T * y‖ = ‖T‖ * ‖y‖) : ∀ᶠ M in atTop, ∀ x, ‖f x‖ ≤ M * ‖x‖ := by
-  have r0 := norm_pos_iff.2 h.unit.ne_zero
-  obtain ⟨ε, hε, b⟩ := Metric.continuous_iff.1 hf 0 1 one_pos
-  simp only [map_zero, dist_zero_right] at b
-  have step (a : ℝ) : (∀ x, ‖x‖ < ‖T‖ * a * ε → ‖f x‖ < ‖T‖ * a) ↔ ∀ x, ‖x‖ < a * ε → ‖f x‖ < a := by
-    rw [(IsUnit.isUnit_iff_mulLeft_bijective.1 h.unit).2.forall]
-    simp only [map_mul, k, h.mul, mul_assoc, mul_lt_mul_iff_right₀ r0]
-  have all (n : ℤ) : ∀ x, ‖x‖ < ‖T‖ ^ n * ε → ‖f x‖ < ‖T‖ ^ n := by
-    induction n with
-    | zero => simpa using b
-    | succ n ih => rwa [zpow_add_one₀ r0.ne', mul_comm _ ‖T‖, step]
-    | pred n ih => rwa [← step, ← zpow_one_add₀ r0.ne', add_sub_cancel]
-  refine (eventually_ge_atTop (‖T‖⁻¹ / ε)).mono fun M hM x => ?_
-  obtain rfl | e := eq_or_ne x 0
-  · simp
-  obtain ⟨n, h1, h2⟩ := exists_mem_Ico_zpow (div_pos (norm_pos_iff.2 e) hε) ((one_lt_inv₀ r0).2 h.lt)
-  rw [div_lt_iff₀ hε, inv_zpow'] at h2
-  grw [(all _ x h2).le, ← inv_zpow', zpow_add_one₀ (by positivity), h1, ← hM]
-  exact le_of_eq (by ring)
-
 variable (p) in
 theorem scale_pow {N : ℕ} (hN : N ≠ 0) : ∃ q : ℕ, ‖(N : ℚ_[p])‖ * q = 1 ∧ ∀ {R : Type} [NormedCommRing R] [IsUltrametricDist R] [CompleteSpace R]
     [Nontrivial R] {x : R}, IsScale (x - 1) → ‖(p : R)‖ ≤ ‖x - 1‖ ^ q → IsScale (x ^ N - 1) ∧ ‖x ^ N - 1‖ = ‖x - 1‖ ^ q := by
@@ -154,40 +133,6 @@ theorem scale_pow {N : ℕ} (hN : N ≠ 0) : ∃ q : ℕ, ‖(N : ℚ_[p])‖ * 
       fun y => (norm_mul_le _ _).antisymm (by rw [n, ← q, ← s.mul, mul_assoc]; exact int _ _)⟩, n⟩
 
 variable [FiniteDimensional ℚ_[p] K] [FiniteDimensional ℚ_[p] K']
-
-theorem exists_strict [Algebra (Unr p) R] [Coef p R] [Nontrivial R] (h : Near (c + 1) δ) :
-    ∃ (S : Type) (_ : NormedCommRing S) (_ : Algebra (Unr p) S) (_ : Coef p S) (e : R ≃+* S) (η : Kˣ →ₜ* Sˣ),
-      Spec e.toRingHom δ η ∧ Spec e.symm.toRingHom η δ ∧ Strict c η ∧
-      (IsScale (tOf δ) → ‖tOf η‖ = ‖tOf δ‖ ∧ ∃ M, ∀ x, ‖e x‖ ≤ M * ‖x‖ ∧ ‖x‖ ≤ M * ‖e x‖) := by
-  have := Coef.ultra p (R := R)
-  have := Coef.complete p (R := R)
-  obtain ⟨r, r0, r1, hr⟩ : ∃ r : ℝ, 0 < r ∧ r < 1 ∧ (IsScale (tOf δ) → r = ‖tOf δ‖) := by
-    by_cases s : IsScale (tOf δ)
-    exacts [⟨_, norm_pos_iff.2 s.unit.ne_zero, s.lt, fun _ => rfl⟩, ⟨_, one_half_pos, one_half_lt_one, fun k => (s k).elim⟩]
-  obtain ⟨τ, hτ, k⟩ := near_iff.1 h
-  obtain ⟨O, b, k, ball, o⟩ := big_exists (k.and ((big_ball R).and (big_char δ)))
-  obtain ⟨S, _, e, u, c1, c2, one, sc⟩ := exists_gauge b ball h.unit.unit (sub_mem (o _ gen_lt) O.one_mem) (nil δ gen_lt) r0 r1
-  rw [IsUnit.unit_spec] at sc
-  have := e.injective.nontrivial
-  obtain rfl : ‖e (tOf δ)‖ = r := by
-    simpa [(one_le_norm_one S).antisymm' (by simpa using one 1 O.one_mem)] using sc 1
-  have s : IsScale (e (tOf δ)) := ⟨h.unit.map e, r1, sc⟩
-  have key {x} (h : τ ^ (c + 1) * x ∈ O) : ‖e x‖ ≤ ‖e (tOf δ)‖ ^ (c + 1) := by
-    have := mul_le_of_le_one_right (pow_pos r0 (c + 1)).le (one _ h)
-    rwa [← scale_pow_mul s, ← map_pow, ← map_mul, ← mul_assoc, ← mul_pow, mul_comm _ τ, hτ, one_pow, one_mul] at this
-  let _ := (e.toRingHom.comp (algebraMap (Unr p) R)).toAlgebra
-  have t : tOf (push e.toRingHom c1 δ) = e (tOf δ) := by rw [tOf_eq δ, map_sub, map_one]; rfl
-  have co : Coef p S := ⟨u, (UniformEquiv.mk e.toEquiv (uniformContinuous_addMonoidHom_of_continuous c1 :)
-    (uniformContinuous_addMonoidHom_of_continuous c2 :)).completeSpace_iff.1 ‹_›, fun u => one _ (ball _ (Coef.norm_le u)),
-    by simpa using (key k.1).trans_lt (pow_lt_one₀ r0.le r1 c.succ_ne_zero), s.unit.unit, r1, sc⟩
-  refine ⟨S, inferInstance, inferInstance, co, e, push e.toRingHom c1 δ,
-    ⟨⟨c1, fun _ => rfl⟩, fun _ => rfl⟩, ⟨⟨c2, fun _ => e.symm_apply_apply _⟩, fun _ => e.symm_apply_apply _⟩,
-    .mono ⟨?_, ?_, fun d a b => ?_⟩ c.le_succ, fun q => ?_⟩ <;> rw [t]
-  · exact s
-  · simpa using key k.1
-  · have := key (k.2 d a b); rwa [map_sub, map_one] at this
-  exact ⟨hr q, ((bound_of_scale e c1 q (hr q ▸ sc)).and (bound_of_scale e.symm c2 s (by simpa [hr q] using q.mul))).exists.imp
-    fun M h x => ⟨h.1 x, by simpa using h.2 (e x)⟩⟩
 
 theorem cyc_eq {w : weil K} (h : deg w.1 = 0) : ((cyc w.1 : ℤ_[p]) : ℚ_[p]) = Algebra.norm ℚ_[p] (recip w : K) := by simp [algNorm_recip, h]
 
@@ -236,35 +181,5 @@ theorem exists_emb {s : Weil p} (h : ∀ w : weil K', s⁻¹ * w * s ∈ weil K)
     (stabilizer_isOpen_of_isIntegral (K := ℚ_[p]) (gal s x))).preimage continuous_subtype_val) fun w => ?_
   exact (gal s).symm_apply_eq.1 (h w x)
 
-variable (K K') in
-theorem strict_conj (s : Weil p) (c' : ℕ) : ∃ c, ∀ {R : Type} [NormedCommRing R] [Algebra (Unr p) R] [Coef p R] [Nontrivial R]
-    {δ : Kˣ →ₜ* Rˣ} {δ' : K'ˣ →ₜ* Rˣ}, Conj s (ofChar δ) (ofChar δ') → Strict c δ → Strict c' δ' ∧ ctr δ' = ctr δ := by
-  by_cases m : ∀ w : weil K', s⁻¹ * w * s ∈ weil K
-  swap; exact ⟨0, fun k => (m k.conj_mem).elim⟩
-  obtain ⟨j, hj⟩ := exists_emb m
-  have tower {L M : Type} [Field L] [Field M] [Algebra ℚ_[p] L] [Algebra ℚ_[p] M] (j : L →ₐ[ℚ_[p]] M) : ∃ N,
-      Module.finrank ℚ_[p] L * N = Module.finrank ℚ_[p] M ∧ @Algebra.norm L M _ _ j.toAlgebra (p + 1) = (p + 1) ^ N ∧
-      ∀ x, Algebra.norm ℚ_[p] (@Algebra.norm L M _ _ j.toAlgebra x) = Algebra.norm ℚ_[p] x := by
-    algebraize [j.toRingHom]
-    exact ⟨_, Module.finrank_mul_finrank _ L M, norm_natCast L M p, fun _ => Algebra.norm_norm⟩
-  obtain ⟨N, hN, g, nn⟩ := tower j
-  obtain ⟨q, hq, k⟩ := scale_pow p (right_ne_zero_of_mul (hN.trans_ne Module.finrank_pos.ne'))
-  refine ⟨max q (q * c'), fun {R _ _ _ _ δ δ'} co h => ?_⟩
-  have := Coef.ultra p (R := R)
-  have := Coef.complete p (R := R)
-  have e (u) : (δ' u : R) = δ (normAlong j u) := by
-    obtain ⟨w, rfl⟩ := recip_surjective u
-    rw [← recip_conj hj]; exact (congrFun₂ (co.eq w) () ()).symm
-  replace k := k (x := (δ (gen K) : R)) h.scale (h.mono (le_max_left ..)).prime
-  replace h := h.mono (le_max_right ..)
-  rw [← Units.val_pow_eq_pow_val, ← map_pow, ← show normAlong j (gen K') = gen K ^ N from Units.ext g, ← e, ← tOf_eq, ← tOf_eq] at k
-  refine ⟨⟨k.1, ?_, fun d a b => ?_⟩, ?_⟩
-  · rw [k.2, ← pow_mul]; exact h.prime
-  · rw [k.2, ← pow_mul, e]
-    refine h.ker _ (lt_of_le_of_lt ?_ a) ((nn _).trans b)
-    rw [← LocalCharacterWeights.norm_emb K.val, map_sub, map_one, normAlong, Units.coe_map, LocalCharacterWeights.emb_norm]
-    exact Finset.prod_induction _ (fun x : PadicAlgCl p => ‖x - 1‖ ≤ ‖(d : K') - 1‖) (fun _ _ => mul_sub_one_le a.le) (by simp)
-      fun τ _ => by rw [← LocalCharacterWeights.norm_emb τ, map_sub, map_one]
-  rw [ctr, k.2, centre_pow, ← hN, Nat.cast_mul, mul_right_comm, norm_mul, mul_assoc, hq, mul_one, ctr]
 end StrictBoundaryNorm
 end ArtinSoluble.L.Blk

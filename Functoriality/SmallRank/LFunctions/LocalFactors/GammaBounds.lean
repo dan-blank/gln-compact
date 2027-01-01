@@ -135,15 +135,4 @@ lemma expStrips_inv_GammaReal : ExpStrips fun s => (Gammaℝ s)⁻¹ := by
   convert this using 2 with s
   rw [Gammaℝ_def, mul_inv, neg_div, cpow_neg, inv_inv]
 
-lemma fin_exp {q : ℝ} (hq : 0 < q) (α : ℂ) : ExpStrips fun s => 1 - α * (q : ℂ) ^ (-s) := by
-  refine BddStrips.exp fun a b => ?_
-  obtain ⟨C, hC⟩ := cpow_bdd hq (-b) (-a)
-  refine ⟨1 + ‖α‖ * C, fun s h1 h2 => (norm_sub_le _ _).trans ?_⟩
-  have := hC (-s) (by simpa) (by simpa)
-  rw [norm_one, norm_mul]; gcongr
-
-lemma LocalLFactorData.inv_exp (F : LocalLFactorData) (h : ∀ j, 1 < F.q j) : ExpStrips F.inv :=
-  (ExpStrips.prod _ fun j => expStrips_inv_GammaReal.shift (F.μ j)).mul
-    (ExpStrips.prod _ fun j => fin_exp (zero_lt_one.trans (h j)) _)
-
 end LocalFactorsTheory

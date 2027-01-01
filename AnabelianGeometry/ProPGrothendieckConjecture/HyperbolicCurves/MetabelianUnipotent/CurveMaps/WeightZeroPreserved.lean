@@ -92,19 +92,4 @@ theorem mu_tw (Y : ClosedProPSurfaceGroup p) (i : Ix Y.g) : ∃ α : Y.Q →* Y.
       rw [map_mul, map_inv, e, e, if_pos h, if_neg (by cases i <;> simp), mul_one, mul_inv_cancel_right]
     · exact ⟨_, by rw [e, if_neg h, mul_one]⟩
   exact ⟨κ, c, ⟨A.injective_of_continuous_surjective_hopfian (proP_su_group Y) Y.sf c s, s⟩, e⟩
-theorem mu_fz {M M' : IntermediateField (Qb p) X.Ω} {P Q : Type} [Group P] [TopologicalSpace P] [T2Space P] [Group Q] [TopologicalSpace Q] {h : Ge M →* P} {h' : Ge M' →* Q} (G : IsProPCurveGroup p ∅ h) (G' : IsProPCurveGroup p ∅ h')
-    (θ : X.Ω ≃ₐ[Qb p] X.Ω) (ψ : P →* Q) (a : ∀ z ∈ M', θ z ∈ M) (b : ∀ (u : Ge M) (u' : Ge M'), (∀ x, u.1 (θ x) = θ (u'.1 x)) → ψ (h u) = h' u') :
-    HodgeTateWeightZeroPart p h' ⊤ ≤ (HodgeTateWeightZeroPart p h ⊤).comap (LinearMap.funLeft ℂ_[p] ℂ_[p] fun x => ⟨ψ x.1, trivial⟩) := by
-  classical
-  have := G.1.2.2.2.1
-  obtain ⟨Γ, c, e⟩ := exists_continuous_galoisGroup_hom_of_mapsTo (θ.restrictScalars ℚ_[p]) a
-  obtain ⟨φ, cφ, f⟩ := exists_lift_of_maxProPUnramifiedKernel_le_ker G (h'.comp Γ) (G'.2.1.comp c) fun n o => (b n _ (e n)).symm.trans ((congrArg ψ (G.2.2.2.ge o)).trans (map_one ψ))
-  obtain rfl : φ = ψ := MonoidHom.ext (G.2.2.1.forall.2 fun u => (f u).trans (b u _ (e u)).symm)
-  refine Submodule.span_le.2 fun l ⟨c1, c2, S, H⟩ => Submodule.subset_span ⟨c1.comp ((cφ.comp continuous_subtype_val).subtype_mk _), fun x y => (congrArg l (Subtype.ext (map_mul φ _ _))).trans (c2 _ _),
-    S.image θ, fun s hs σ cσ hσ u v x y o hx hy => ?_⟩
-  obtain ⟨t, ht, -⟩ := exists_aut_conj_res_eq θ s
-  refine H t (fun z m => θ.injective ((ht z).trans (hs _ (Finset.mem_image_of_mem _ m)))) σ cσ (fun c d k => hσ c d ?_) (Γ u) (Γ v) _ _ (fun z => θ.injective ?_)
-    ((f u).symm.trans (congrArg φ hx)) ((f v).symm.trans (congrArg φ hy))
-  · rw [← θ.commutes, ← ht, k, θ.commutes]
-  · exact (e v _).symm.trans ((congrArg v.1 (ht z)).trans ((o _).trans ((congrArg s (e u z)).trans (ht _).symm)))
 end ProPGrothendieck.HyperbolicCurves

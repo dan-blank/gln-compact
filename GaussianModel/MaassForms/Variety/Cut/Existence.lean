@@ -17,18 +17,6 @@ private theorem flat (x : 𝓕.Over X) (p : ∀ n, 0 < κ n) (l : 0 ≤ Λ) (l' 
   rw [← sub_div, div_le_iff₀ (p n)] at h
   linarith
 
-theorem Timed.exists_cut (t : 𝓕.Timed V j τ) (x : 𝓕.Over X) (p : ∀ n, 0 < κ n) (l : 0 ≤ Λ) (l' : Λ < Λ')
-    (h : 𝓕.hullIn (X * V) κ Λ' ≤ 𝓕.hullIn (X * V) κ Λ) :
-    ∃ σ C, 𝓕.IsCut V j σ C X ∧ ∀ c > τ * 𝓕.hullIn (X * V) κ Λ, ∀ᶠ n in 𝓕.𝒰, (X n).size - (C n).size ≤ c * κ n * (X n).rank := by
-  obtain ⟨η, -, e, f⟩ := exists_slow_pos fun _ e => (flat (x.mul t.over) p l l' h e).and (x.and t.over)
-  obtain ⟨σ, C, cut, q⟩ := x.exists_isCut (f.mono fun n ⟨f, x, v⟩ => Cut.exists_cut (𝓕.term n).rich v.source x.source (j n) (mul_nonneg l (p n).le)
-    (mul_lt_mul_of_pos_right l' (p n)) f) (by simpa using t.time.mul e)
-  refine ⟨σ, C, cut, fun c lt => ?_⟩
-  filter_upwards [q, (t.time.mul (tendsto_hullIn (x.mul t.over) p (l.trans l'.le))).eventually_le_const
-    ((mul_le_mul_of_nonneg_left h t.nonneg).trans_lt lt)] with n q r
-  rw [← mul_div_assoc, div_le_iff₀ (p n)] at r
-  exact q.trans (mul_le_mul_of_nonneg_right r (X n).rank_nonneg)
-
 theorem Timed.taylor (t : 𝓕.Timed V j τ) (x : 𝓕.Over X) (p : ∀ n, 0 < κ n) (l : 0 ≤ Λ) (l' : Λ < Λ') (m : ℕ) (f : ℕ → ℝ)
     (h : ∀ r < m, 𝓕.hullIn (X * V ^ (r + 1)) κ Λ' ≤ 𝓕.hullIn (X * V ^ (r + 1)) κ Λ)
     (le : ∀ r σ C, 𝓕.IsCut V j σ C (X * V ^ r) → σ * 𝓕.hullIn C κ Λ' ≤ f r) :
@@ -119,34 +107,6 @@ theorem IsPad.hasCut_exact [DecidableEq ι] {i : ι} {D : ℝ} (h : 𝓕.IsPad T
   have w : exp (-τ) * exp τ = 1 := by simp [← exp_add]
   simp only [zero_mul, add_zero] at z q
   exact absurd q (not_le.2 (by linear_combination mul_pos (sub_pos.2 lt) (mul_pos (sub_pos.2 l) p) + P * b i * w - z))
-
-theorem IsPad.hasCut {x α : ℝ} (h : 𝓕.IsPad T κ fun _ => x) (t : 𝓕.Timed V j τ) (v : 𝓕.Even V a) (o : ∀ r : ℕ, 𝓕.Absorbed (T * V ^ r) κ)
-    (l : ∀ i, a i ≤ α) (l' : α ≤ x) : 𝓕.HasCut V j ((1 - cutConst (Fintype.card ι) * τ * (α / x) ^ 2) * exp (-τ)) (T * V ^ ⌊τ⌋₊) := by
-  refine t.hasCut_of_lt (h.box.even.over.mul (v.over.pow _)) fun s s0 lt => by_contra fun n => ?_
-  obtain ⟨θ, rfl⟩ : ∃ θ, (1 - θ) * exp (-τ) = s := ⟨1 - s / exp (-τ), by simp⟩
-  rw [mul_lt_mul_iff_left₀ (exp_pos _), sub_lt_sub_iff_left] at lt
-  replace s0 := pos_of_mul_pos_left s0 (exp_nonneg _)
-  have t0 := t.nonneg
-  have y0 : 0 ≤ ∑ i, a i / x := sum_nonneg fun i _ => div_nonneg (v.deg_eq ▸ deg_nonneg V i) (h.pos i).le
-  have y1 : ∑ i, a i / x ≤ Fintype.card ι * (α / x) := (sum_le_sum fun i _ => div_le_div_of_nonneg_right (l i) (h.pos i).le).trans (by simp)
-  have y2 : ∑ i, a i / x ≤ Fintype.card ι := (sum_le_sum fun i _ => (div_le_one (h.pos i)).2 ((l i).trans l')).trans (by simp)
-  obtain ⟨f, S, s, small, le⟩ := Cut.exists_weights (θ := θ) t0 y0
-    (calc _ ≤ 200 * (τ * (Fintype.card ι * (α / x)) ^ 2 * exp (Fintype.card ι)) := by gcongr
-      _ < θ := by unfold cutConst at lt; linarith) (by linarith)
-  have p : 0 < ∏ _ : ι, x := prod_pos fun i _ => h.pos i
-  refine (h.le_of_cuts (f := fun r => exp (-τ) * (∏ _ : ι, x) * f r) t v o ((s.mul_left (exp (-τ) * ∏ _ : ι, x)).congr_fun fun r => by ring)
-    (fun r => by grw [← le]; positivity) fun r σ _ c z => ?_).not_gt ?_
-  · have u : σ ≤ (if r ≤ τ then 1 - θ else 1) * exp (-τ) := by
-      split
-      · refine le_of_not_ge fun l => n ?_
-        simpa only [mul_assoc, pow_mul_pow_sub _ (Nat.le_floor ‹r ≤ τ›)] using (c.mono l).mul_right (v.over.pow (⌊τ⌋₊ - r))
-      · simpa using c.share_le t
-    have w : ∏ i, (x + (r - τ) * a i) ≤ (∏ _ : ι, x) * exp ((r - τ) * ∑ i, a i / x) := by
-      rw [mul_sum, exp_sum, ← prod_mul_distrib]
-      exact prod_le_prod₀ (fun i _ => z i) fun i _ => by have : 0 < x := h.pos i; grw [← add_one_le_exp]; field_simp; linarith
-    grw [← le]
-    exact (mul_le_mul u w (prod_nonneg fun i _ => z i) (by positivity)).trans_eq (by ring)
-  · exact (mul_lt_mul_of_pos_left small (by positivity)).trans_eq (by rw [mul_right_comm, ← exp_add]; simp)
 
 end
 end Maass.Varieties

@@ -45,10 +45,6 @@ namespace ResidualGaloisRep
 
 variable {k : Type} [Field k]
 
-def IsIrreducible (ρ : ResidualGaloisRep k) : Prop :=
-  ∀ W : Submodule k ρ.V, (∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
-    ∀ x ∈ W, ρ.ρ σ x ∈ W) → W = ⊥ ∨ W = ⊤
-
 abbrev baseChange (k' : Type) [Field k'] [Algebra k k'] (ρ : ResidualGaloisRep k) :
     ResidualGaloisRep k' :=
   { V := k' ⊗[k] ρ.V

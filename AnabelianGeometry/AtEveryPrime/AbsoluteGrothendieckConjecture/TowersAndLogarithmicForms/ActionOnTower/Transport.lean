@@ -28,14 +28,8 @@ theorem e3_tr_one_atEveryPrime (w : X.F → ℂ_[p]) : e3_tr_atEveryPrime (1 : A
 theorem e3_tr_inv_atEveryPrime (f : ArithSemidirectProduct₂AtEveryPrime A) (w : X.F → ℂ_[p]) : e3_tr_atEveryPrime f⁻¹ (e3_tr_atEveryPrime f w) = w := by
   rw [← e3_tr_mul_atEveryPrime, inv_mul_cancel, e3_tr_one_atEveryPrime]
 
-theorem transport_transport_inv_atEveryPrime (f : ArithSemidirectProduct₂AtEveryPrime A) (w : X.F → ℂ_[p]) : e3_tr_atEveryPrime f (e3_tr_atEveryPrime f⁻¹ w) = w := by
-  rw [← e3_tr_mul_atEveryPrime, mul_inv_cancel, e3_tr_one_atEveryPrime]
-
 theorem conjugateSubgroup_inv_conjugateSubgroup₂_atEveryPrime (f : ArithSemidirectProduct₂AtEveryPrime A) (V : Subgroup X.F) : conjugateSubgroup₄AtEveryPrime f⁻¹ (conjugateSubgroup₄AtEveryPrime f V) = V := by
   rw [← conjugateSubgroup_mul₂_atEveryPrime, inv_mul_cancel, conjugateSubgroup_one₂_atEveryPrime]
-
-theorem conjugateSubgroup_conjugateSubgroup_inv₂_atEveryPrime (f : ArithSemidirectProduct₂AtEveryPrime A) (V : Subgroup X.F) : conjugateSubgroup₄AtEveryPrime f (conjugateSubgroup₄AtEveryPrime f⁻¹ V) = V := by
-  rw [← conjugateSubgroup_mul₂_atEveryPrime, mul_inv_cancel, conjugateSubgroup_one₂_atEveryPrime]
 
 end
 

@@ -90,19 +90,6 @@ theorem mem_of_fixing (o : ρ.Over φ) {S : Set L} (s : IsOpSubfield S) (l : ∀
   obtain ⟨H, -, m, k⟩ := o.exists_subgroup j l
   exact k.mem_range.2 fun d => h d (forall_mem_range.2 ((m d).1 d.2))
 
-theorem exists_near (o : ρ.Over φ) {ε : ℝ} (h : ∀ d, ‖ρ d x - x‖ ≤ ε) : ∃ y, ‖φ y - x‖ ≤ ε := by
-  obtain ⟨G, _, _, _, _, π, E, _, i, j, ρ', s, rfl, o', f, q, r, -⟩ := o.exists_small (countable_singleton x)
-  obtain ⟨x, rfl⟩ := r rfl
-  obtain ⟨u, n, a⟩ := o'.exists_isNormal f x
-  obtain ⟨y, e⟩ := n.directIntegral_mem_range o' a.symm
-  have p := ρ'.integrand_conj a.symm
-  have c := Label.integrand_const a.symm
-  refine ⟨y, ?_⟩
-  rw [OpHom.comp_apply, ← map_sub, j.rank_map, ← Label.directIntegral_const a.symm, e, ← p.directIntegral_sub c, (p.sub c).norm_directIntegral]
-  refine (integral_mono (Label.integrable_rank (p.sub c).1 _) (integrable_const ε) fun g => ?_).trans (by simp)
-  obtain ⟨d, w⟩ := s g⁻¹
-  simpa only [← q, ← map_sub, j.rank_map, w] using h d
-
 theorem exists_compositum (o : ρ.Over φ) (f : ρ.Faithful) (τ : L →ₒ Ω) (j : E →ₒ Ω) (l : ∀ x, τ (φ x) ∈ range j) :
     ∃ (N : Type) (_ : OpField N) (σ : L →ₒ N) (i : E →ₒ N) (k : N →ₒ Ω) (H : Subgroup Δ) (ρ' : OpAction H N),
       k.comp σ = τ ∧ k.comp i = j ∧ IsClosed (H : Set Δ) ∧ ρ'.Over i ∧ (∀ d x, ρ' d (σ x) = σ (ρ d x)) ∧

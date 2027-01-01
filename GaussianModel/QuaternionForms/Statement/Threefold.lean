@@ -49,10 +49,6 @@ structure Product {n : ℕ} (Y : Fin n → Curve E) where
 attribute [instance] Product.ring Product.lines
 
 variable {E} in
-def Product.inter {n : ℕ} {Y : Fin n → Curve E} (P : Product Y) (φ : ∀ j, (Y j).Fn) (q : Fin n → Form (P.Z.space (.ground E))) : ℝ :=
-  P.Z.inter _ (∏ j, (φ j * (Y j).w) ∘ P.map j) (Finset.univ.val.map q + ∑ j, (Y j).c.map (.comap (P.map j)))
-
-variable {E} in
 def Product.integral {n : ℕ} {Y : Fin n → Curve E} (P : Product Y) (q : Fin n → Form (P.Z.space (.ground E)))
     (Φ : (∀ j, (Y j).Z.space (.ground E)) → ℝ) : ℝ :=
   P.Z.inter _ (fun x => Φ (P.map · x) * ∏ j, (Y j).w (P.map j x)) (Finset.univ.val.map q + ∑ j, (Y j).c.map (.comap (P.map j)))

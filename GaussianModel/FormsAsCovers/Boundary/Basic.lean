@@ -26,8 +26,6 @@ namespace Small
 
 protected theorem zero : Small c 0 := ⟨1, one_ne_zero, 0, le_rfl, by simp⟩
 
-protected theorem legs (z : N ≠ 0) : Small c fun p => legs (c p) N := ⟨N, z, 1, zero_le_one, by simp [abs_of_nonneg (legs_nonneg ..)]⟩
-
 theorem of_le (h : Small c u) (le : ∀ p, |v p| ≤ |u p|) : Small c v :=
   have ⟨N, z, C, q, b⟩ := h; ⟨N, z, C, q, fun p => (le p).trans (b p)⟩
 
@@ -174,8 +172,6 @@ theorem Near.eventually : Near late Q l Λ → ∀ᶠ Λ' in 𝓝 Λ, Near late 
   | ⟨g, b, q⟩ => (eventually_all.2 fun i => ((continuous_apply i).tendsto Λ).eventually (b i).eventually).mono fun _ b => ⟨g, b, q⟩
 
 theorem Near.mono (h : Near late Q l Λ) (q : IsLower Q) (le : Under l' l) : Near late Q l' Λ := h.imp fun _ => .imp_right (q · (le.add .rfl))
-
-theorem Near.vertical {S : Support P n} (h : Near late S.Null l Λ) : Near late S.Vertical l Λ := h.imp fun _ => .imp_right (·.vertical)
 
 theorem Good.eventually [Divisors P] {S : Support P n} : ∀ {j} {Λ : Frame n j}, Good early late S j l Λ → ∀ᶠ Λ' in 𝓝 Λ, Good early late S j l Λ'
   | 0, _, h => .of_forall fun _ => h

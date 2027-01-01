@@ -54,31 +54,13 @@ structure InComp (k : GQ → Finset ℤ) (τ : GQ) (S : Set (Place p)) (a : GQ �
 
 def MemTwistComponent (k : GQ → Finset ℤ) (τ : GQ) (S : Set (Place p)) (χ : Twist L) : Prop := ∃ a, F.InComp k τ S a χ
 
-def OfType (n : ℕ) (τ : GQ) : Prop := ∃ φ, F.v.IsFrob φ ∧ F.τ₀ * φ⁻¹ ^ n ∈ F.embeddingsOver₂ τ
-
 def IsCrit (τ : GQ) (π : ℕ → Form) (S' : ℕ → Set QPlace) (χ : Twist L) (π' : ℕ → Form) : Prop :=
   ∃ (χ' : ℕ → GQ → ℂ_[p]) (χ₀ : GQ → ℂ_[p]) (n : ℕ), 0 < n ∧
     IsFnSeq (fun g => algebraMap ℂ_[p] _ ((χ g : PadicAlgCl p) : ℂ_[p])) χ' ∧
     ∀ᶠ m in NatHyperfilter, IsChar (π m).G (S' m) (χ' m) ∧ (∀ g ∈ (π m).G, χ' m g ^ n = χ₀ g) ∧
       (π m).IsTwist B.ι (χ' m) (π' m) ∧ (π' m).Critical (F.type τ)
 
-structure IsEll (S : Set (Place p)) (ℓ : L.toSubgroup →ₜ* Multiplicative ℚ_[p]) : Prop where
-  unr : UnrOut S ℓ
-  eq : ∀ v ∈ F.mixed, ∀ g : L.toSubgroup, ↑g ∈ (Place.ofQ p v).I →
-    (v ∈ B.P false → (ℓ g).toAdd = P.padicLogarithm ((eps p g : ℤ_[p]) : ℚ_[p])) ∧
-    (v ∈ B.P true → (ℓ g).toAdd = -P.padicLogarithm ((eps p g : ℤ_[p]) : ℚ_[p]))
-
 end Flip
-
-def Coeffs.theta (𝒞 : Coeffs B) (ℓ : L.toSubgroup →ₜ* Multiplicative ℚ_[p]) (n : ℕ) : Twist L :=
-  𝒞.bd.e.comp <| ContinuousMonoidHom.comp
-    { toFun := fun a : Multiplicative ℚ_[p] => .ofAdd (a.toAdd / (p : ℚ_[p]) ^ n)
-      map_one' := by simp
-      map_mul' := by simp [add_div]
-      continuous_toFun := continuous_ofAdd.comp (continuous_toAdd.div_const _) } ℓ
-
-def OnTorus {Y : Type} [TopologicalSpace Y] (S : Set (Place p)) (f : L.toSubgroup → Y) : Prop :=
-  Continuous f ∧ ∀ g h, IsOfFinOrder (toCl L.toSubgroup S h) → f (g * h) = f g
 
 namespace Family
 
@@ -99,9 +81,6 @@ structure Flippable (F : Flip B) (k : GQ → Finset ℤ) : Prop where
   unr : ∀ x ∈ X.pts, ∀ᶠ m in NatHyperfilter, ∀ v ∈ F.mixed, (X.π x m).Unr v
   algebraic : ∀ x ∈ X.pts, ∃ y : A →+* 𝒞.C, x = 𝒞.emb.comp y ∧ ∀ a, IsAlgebraic 𝒞.bd.j.range (y a)
   stable : ∀ x ∈ X.pts, ∀ y : A →+* 𝒞.C, X.IsLin 𝒞 y → RingHom.ker y = RingHom.ker x → 𝒞.emb.comp y ∈ X.pts
-
-def OnOpen {A₁ : Type} [CommRing A₁] (X₁ : Family B L₁ A₁) (j : A₁ →+* A) (r : Form → Form → Prop) : Prop :=
-  ∃ d ∈ nonZeroDivisors A, ∀ x ∈ X.pts, x d ≠ 0 → x.comp j ∈ X₁.pts ∧ ∀ᶠ m in NatHyperfilter, r (X.π x m) (X₁.π (x.comp j) m)
 
 end Family
 
@@ -127,37 +106,6 @@ variable {X : Family B L A} {𝒞 : Coeffs B} {F : Flip B} {k : GQ → Finset �
 
 def val (y : A → J) (τ : GQ) (S : Set (Place p)) (χ : Twist L) (f : L.toSubgroup → PadicAlgCl p) : J :=
   ∑' i, Θ.θ i τ S (fun g => χ g * f g) • y (Θ.e i)
-
-def series (y : A → J) (τ : GQ) (S : Set (Place p)) (χ : Twist L) (t : Coords L σ) : MvPowerSeries σ J :=
-  fun n => Θ.val y τ S χ (binom t n)
-
-def IsCoeff (F : Flip B) (S : Set (Place p)) (f : L.toSubgroup → PadicAlgCl p) : Prop :=
-  OnTorus S f ∧ (∀ w ∈ F.mix, ∀ g h : L.toSubgroup, ↑h ∈ w.I → f (g * h) = f g) ∧
-    ∀ g, ∃ a : ℤ_[p], f g = algebraMap ℚ_[p] _ a
-
-structure Boundary where
-  θ : ℕ → (L.toSubgroup →ₜ* Multiplicative ℚ_[p]) → Set (Place p) →
-    (L.toSubgroup → PadicAlgCl p) →ₗ[PadicAlgCl p] 𝒞.bd.F
-  bound : ∀ S ℓ, IsLevel L S → X.S₀ ⊆ S → F.IsEll S ℓ → ∀ i f, OnTorus S f →
-    (∀ r : ℝ, (∀ g, ‖f g‖ ≤ r) → ‖θ i ℓ S f‖ ≤ r) ∧
-    ((∀ g, ∃ a : ℤ_[p], f g = algebraMap ℚ_[p] _ a) → θ i ℓ S f ∈ 𝒞.bd.O {c | ∃ b, X.IsConst 𝒞 b c})
-  z : ℕ → Aˣ
-  b : ℕ → L.toSubgroup
-  const : Twist L → ℕ → 𝒞.Cˣ
-  start : Twist L → ℕ
-  const_eq : ∀ χ χ' : Twist L, (∀ w ∈ F.mix, ∀ g : L.toSubgroup, ↑g ∈ w.I → χ g = χ' g) →
-    const χ = const χ' ∧ start χ = start χ'
-  bounded_overconvergent : ∀ S ℓ, IsLevel L S → X.S₀ ⊆ S → F.IsEll S ℓ → ∀ τ (χ : Twist L), F.MemTwistComponent k τ S χ → OnTorus S χ →
-    𝒞.bd.Bounded (start χ) {a | ∃ i f, IsCoeff F S f ∧ a = θ i ℓ S fun g => χ g * f g}
-  value : ∀ S ℓ, IsLevel L S → X.S₀ ⊆ S → F.IsEll S ℓ → ∀ τ (χ : Twist L), F.MemTwistComponent k τ S χ → OnTorus S χ →
-    ∀ n ≥ start χ, F.OfType n τ → ∀ f, IsCoeff F S f → ∀ y : A → 𝒞.C, X.IsLin 𝒞 y →
-      ∑' i, 𝒞.bd.ι n (θ i ℓ S fun g => χ g * f g) * y (Θ.e i) =
-        const χ n * ((𝒞.theta ℓ n * χ) (b n) : PadicAlgCl p) •
-          Θ.val (fun a => y (z n * a)) τ S (𝒞.theta ℓ n * χ) fun g => f (b n * g)
-  norm : ∀ S ℓ, IsLevel L S → X.S₀ ⊆ S → F.IsEll S ℓ → ∀ w ∉ S, ∀ φ : L.toSubgroup, w.IsFrob L φ →
-    ∃ t, 𝒞.bd.Takes atTop t (fun n => algebraMap (PadicAlgCl p) _ (𝒞.theta ℓ n φ)) ∧
-      ∀ f, OnTorus S f → ∀ y : A → 𝒞.C, X.IsLin 𝒞 y → ∑' i, y (Θ.e i) • θ i ℓ (S ∪ w.prime L) f =
-        ∑ j ∈ Finset.range (X.N + 1), t ^ j * ∑' i, y ((X.H w).coeff j * Θ.e i) • θ i ℓ S fun g => f (φ ^ j * g)
 
 end Flipped
 

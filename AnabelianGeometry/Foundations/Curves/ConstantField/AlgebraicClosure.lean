@@ -1,9 +1,7 @@
 import Mathlib
-import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.KummerRelation
+import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.SubgroupTowers
 import AnabelianGeometry.Foundations.Curves.PRank.CartierFixedForms
 import AnabelianGeometry.Foundations.CurvesGoodReduction.CurveStatements.TorsionAutomorphisms
-import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.KummerRelationOnLevels
-import AnabelianGeometry.Foundations.Assembly.FunctionFieldReconstruction.Part01
 import AnabelianGeometry.Foundations.Curves.ConstantField.FrobeniusFixedSubfield
 
 noncomputable section
@@ -12,29 +10,6 @@ namespace G
 namespace ConstantsAlgebraicClosure
 
 open ConstantElementsSubfield
-
-section Gen
-variable (ka Om : Type) [Field ka] [Finite ka] [Field Om] [CharP Om (ringChar ka)]
-
-theorem one_lt_card : 1 < Nat.card ka := Finite.one_lt_card
-
-theorem mem_valSub {F : Type} [Field F] (W : ValuationSubring F) {c : F} {N : ℕ} (hN : 2 ≤ N)
-    (hc : c ^ N = c) : c ∈ W := by
-  by_cases h0 : c = 0
-  · rw [h0]; exact W.zero_mem
-  rcases W.mem_or_inv_mem c with h | h
-  · exact h
-  · have h1 : c ^ (N - 1) = 1 := by
-      have : c ^ (N - 1) * c = 1 * c := by
-        rw [← pow_succ, Nat.sub_add_cancel (by omega), one_mul, hc]
-      exact mul_right_cancel₀ h0 this
-    have : c = (c⁻¹) ^ (N - 2) := by
-      rw [inv_pow]
-      refine eq_inv_of_mul_eq_one_left ?_
-      rw [← pow_succ', show N - 2 + 1 = N - 1 by omega, h1]
-    rw [this]; exact W.pow_mem h _
-
-end Gen
 
 section Alg
 variable {ka Om : Type} [Field ka] [Finite ka] [Field Om] [Algebra ka Om]

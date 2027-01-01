@@ -459,54 +459,6 @@ theorem Pres.split [IsSimpleRing (K ⊗[E] B)] {y : K ⊗[E] L}
   exact ⟨(AlgEquiv.ofBijective G ⟨hi, hs⟩).trans
     (algEquivMatrix (Module.finBasisOfFinrankEq K _ hd'))⟩
 
-theorem Pres.div (hp : n.Prime) (hK : IsField (K ⊗[E] L))
-    (hy : ∀ y : K ⊗[E] L, Algebra.norm K y ≠ algebraMap E K a) (x : K ⊗[E] B) (hx : x ≠ 0) :
-    IsUnit x := by
-  have := h.simple K hn hσ ha hK
-  obtain ⟨_, hd⟩ := h.dim hn hσ ha
-  have : IsArtinianRing (K ⊗[E] B) := IsArtinianRing.of_finite K _
-  obtain ⟨m, _, D, _, _, _, ⟨ψ⟩⟩ :=
-    IsSimpleRing.exists_algEquiv_matrix_divisionRing_finite K (K ⊗[E] B)
-  have hm := ψ.toLinearEquiv.finrank_eq
-  rw [Module.finrank_baseChange, hd, Module.finrank_matrix, Fintype.card_fin, ← sq] at hm
-  rcases (Nat.dvd_prime hp).1 ((Nat.pow_dvd_pow_iff two_ne_zero).1 ⟨_, hm⟩) with rfl | rfl
-  · have e : ψ x = scalar (Fin 1) (ψ x 0 0) := by
-      ext i j; simp [Subsingleton.elim i 0, Subsingleton.elim j 0]
-    have h0 : ψ x 0 0 ≠ 0 := fun h0 => hx (ψ.injective (by rw [e, h0, map_zero, map_zero]))
-    have hu := (IsUnit.mk0 _ h0).map (scalar (Fin 1))
-    rw [← e] at hu
-    simpa using hu.map ψ.symm
-  · exfalso
-    have h1 : Module.finrank K D = 1 :=
-      (Nat.eq_of_mul_eq_mul_left (pow_pos hp.pos 2) ((mul_one _).trans hm)).symm
-    let v : Fin m → D := 1
-    have hv : v ≠ 0 := one_ne_zero
-    let g : K ⊗[E] L →ₗ[K] (Fin m → D) :=
-      { toFun := fun r => ψ (iK K ι r) *ᵥ v
-        map_add' := fun r s => by simp [add_mulVec]
-        map_smul' := fun c r => by simp [smul_mulVec] }
-    have hg : ∀ r, g r = ψ (iK K ι r) *ᵥ v := fun r => rfl
-    have hi : Function.Injective g := (injective_iff_map_eq_zero g).2 fun r hr => by
-      by_contra h0
-      obtain ⟨s, hs⟩ := hK.mul_inv_cancel h0
-      apply hv
-      rw [← one_mulVec v, ← map_one ψ, ← map_one (iK K ι), ← hs, mul_comm, map_mul, map_mul,
-        ← mulVec_mulVec, ← hg, hr, mulVec_zero]
-    obtain ⟨y, e⟩ := (LinearMap.injective_iff_surjective_of_finrank_eq_finrank (by
-      simp [hn, Module.finrank_pi_fintype, h1])).1 hi (ψ (1 ⊗ₜ u) *ᵥ v)
-    have key : ∀ k, ψ ((1 ⊗ₜ u) ^ k) *ᵥ v = g (∏ i ∈ Finset.range k, (T K σ)^[i] y) := fun k => by
-      induction k with
-      | zero => simp [hg]
-      | succ k ih =>
-        rw [pow_succ', map_mul, ← mulVec_mulVec, ih, hg, mulVec_mulVec, ← map_mul,
-          ← RingHom.coe_coe (iK K ι), h.huK K, map_mul, ← mulVec_mulVec, ← e, hg, mulVec_mulVec,
-          prod_succ, hg, mul_comm y, map_mul, map_mul]
-        rfl
-    have := key m
-    rw [h.unK K, ← norm_eq' K hn hσ, ← (iK K ι).commutes, ← hg] at this
-    have := hK.nontrivial
-    exact hy y ((algebraMap K (K ⊗[E] L)).injective (hi ‹_›)).symm
-
 omit hn hσ ha h [FiniteDimensional E L] [IsGalois E L] [Nontrivial B] in
 theorem div_desc [FiniteDimensional E B] (hK : ∀ x : K ⊗[E] B, x ≠ 0 → IsUnit x) (b : B) :
     IsUnit b ∨ b = 0 := by

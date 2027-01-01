@@ -59,11 +59,6 @@ def Valuation.valued (v : Valuation 𝔸 M Γ β.δ c V) (sub : β.Γ 0 ⊆ Γ) 
 
 def Valuation.trivial : Valuation 𝔸 M Γ δ c ℝ := ⟨⟨fun _ _ => True, by simp, by simp, by simp, by simp⟩, fun _ => 0, by simp, by simp⟩
 
-def Valuation.prod (v w : Valuation 𝔸 M Γ δ c V) : Valuation 𝔸 M Γ δ c (V × V) :=
-  ⟨⟨fun x p => v.Has x p.1 ∧ w.Has x p.2, fun h l => ⟨v.mono h.1 l, w.mono h.2 l⟩, ⟨v.zero, w.zero⟩, fun h k => ⟨v.add h.1 k.1, w.add h.2 k.2⟩,
-    fun t h => ⟨v.smul t h.1, w.smul t h.2⟩⟩, fun Z o => (v.u Z o, w.u Z o), fun d m n p q h => ⟨v.compare d m n p q h, w.compare d m n p q h⟩,
-    fun n _ _ _ m p h => ⟨v.pow n m p h, w.pow n m p h⟩⟩
-
 abbrev Span.of [HasLengths M] (f : M ⟶ N) : Span M N := ⟨tuple fun _ : Unit => 𝟙 M, f⟩
 
 variable [Module ℝ G] (A : Language.Rich 𝔹)

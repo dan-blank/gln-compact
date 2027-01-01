@@ -95,10 +95,6 @@ theorem nonneg : 0 ≤ ε := (rk_nonneg _).trans h.ker
 theorem off_bot (j) : On τ.auxᶜ (W.bot j : L.Sub ι) := (On _).pow (On.mono (h.on j).1 fun _ h => h.2)
 theorem off_top (j) : On τ.auxᶜ (W.top j : L.Sub ι) := (On _).pow (On.mono (h.on j).2 fun _ h => h.2)
 
-theorem mono {δ} (l : ε ≤ δ) : τ.Fits K W δ :=
-  ⟨h.on, h.weight, fun p => (h.slopes p).trans (mul_le_mul_of_nonneg_left l (sub_nonneg.2 (rk_mono (τ.subq p).3))), h.ker.trans l,
-    h.dom.imp fun _ ⟨a, b, c, d⟩ => ⟨a, b.trans l, c.trans l, d⟩⟩
-
 theorem rk_bot : rk (τ.pull W.bot : L.Sub ι) ≤ Nat.card ι * ε := by unfold Pieces.bot; rw [pull_pow, rk_pow]; gcongr; exact h.ker
 
 variable (ι) in

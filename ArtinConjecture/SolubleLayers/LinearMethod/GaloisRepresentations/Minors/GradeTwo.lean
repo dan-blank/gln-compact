@@ -12,17 +12,6 @@ structure Frames (f : R →+* S) (c : S) (e : ι → S) : Prop where
   indep : ∀ r : ι → R, ∑ i, e i * f (r i) = 0 → ∀ i, r i = 0
   span : ∀ y, ∃ r : ι → R, c * y = ∑ i, e i * f (r i)
 
-theorem Serre.of_normal [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R] : Serre (1 : R) := by
-  intro q hq h1 h
-  obtain ⟨a, ha, a0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot (p := q) (by rintro rfl; simp at h)
-  obtain ⟨b, hb, k⟩ := Set.not_subset.1 fun k : (q : Set R) ⊆ ⋃ P ∈ associatedPrimes R (R ⧸ Ideal.span {a}), P => by
-    obtain ⟨P, hP, le⟩ := (Ideal.subset_union_prime_finite (associatedPrimes.finite R _) ⊥ ⊥ fun _ h _ _ => h.1).1 k
-    exact h ((Ideal.height_mono le).trans (CA.height_of_isAssociatedPrime a0 hP).le)
-  rw [biUnion_associatedPrimes_eq_zero_divisors] at k
-  refine ⟨a, ha, b, hb, 1, h1, fun y => ⟨by simp [a0], ?_⟩⟩
-  simp only [one_mul, ← Ideal.Quotient.eq_zero_iff_dvd]
-  exact fun e => by_contra fun n => k ⟨_, n, e⟩
-
 theorem Serre.ascend {c₀ : R} (h : Serre c₀) {f : R →+* S} (hf : f.IsIntegral) {c} {e : ι → S} (F : Frames f c e) :
     Serre (f c₀ * c) := by
   intro q hq hc hh
@@ -47,45 +36,6 @@ theorem Serre.free {c : R} (h : Serre c) [Algebra R S] [Module.Finite R S] [Modu
   have k (r : _ → R) : ∑ i, e i * algebraMap R S (r i) = ∑ i, r i • e i := by simp [Algebra.smul_def, mul_comm]
   simpa using h.ascend (f := algebraMap R S) Algebra.IsIntegral.isIntegral (c := 1) (e := e)
     ⟨fun r h => Fintype.linearIndependent_iff.1 e.linearIndependent r (k r ▸ h), fun y => ⟨e.repr y, by simp [k]⟩⟩
-
-theorem Serre.equiv {c : R} (h : Serre c) (e : R ≃+* S) : Serre (e c) := by
-  simpa using h.ascend (f := e.toRingHom) (RingHom.isIntegral_of_surjective _ e.surjective) (c := 1) (e := fun _ : Unit => 1)
-    ⟨fun r h _ => by simpa using h, fun y => ⟨fun _ => e.symm y, by simp⟩⟩
-
-theorem exists_frames [IsDomain R] [IsNoetherianRing R] [IsIntegrallyClosed R] [IsDomain S] [Algebra R S] [FaithfulSMul R S]
-    [Module.Finite R S] (P : Ideal R) [hP : P.IsPrime] (h : P.height ≤ 1) :
-    ∃ c ∉ P, ∃ (ι : Type) (_ : Fintype ι) (e : ι → S), Frames (algebraMap R S) (algebraMap R S c) e := by
-  have : IsPrincipalIdealRing (Localization.AtPrime P) := by
-    rcases h.eq_or_lt with h | h
-    · have := CA.isDiscreteValuationRing_of_height_one P h
-      infer_instance
-    · have : P = ⊥ := by simpa [Ideal.height_eq_zero_iff_eq_bot] using h
-      refine (IsLocalRing.isField_iff_maximalIdeal_eq.2 ?_).isPrincipalIdealRing
-      rw [← Localization.AtPrime.map_eq_maximalIdeal]
-      exact (congrArg _ this).trans Ideal.map_bot
-  let f := LocalizedModule.mkLinearMap P.primeCompl S
-  have := Module.finitePresentation_of_finite (Localization.AtPrime P) (LocalizedModule P.primeCompl S)
-  obtain ⟨ι, e, B, hB⟩ := Module.exists_basis_of_span_of_flat (R := Localization.AtPrime P) f (by
-    simpa only [Set.image_univ] using span_eq_top_of_isLocalizedModule (Localization.AtPrime P) P.primeCompl f Submodule.span_univ)
-  have := Module.Finite.finite_basis B
-  have := Fintype.ofFinite ι
-  have li : LinearIndependent R e := .of_comp f (by
-    rw [show f ∘ e = B from (funext hB).symm]; exact B.linearIndependent.restrict_scalars' R)
-  have : ⟨P, hP⟩ ∉ Module.support R (S ⧸ Submodule.span R (Set.range e)) := by
-    rw [Module.notMem_support_iff']
-    rintro ⟨y⟩
-    obtain ⟨t, ht⟩ := multiple_mem_span_of_mem_localization_span P.primeCompl _ _ _ (B.mem_span (f y))
-    rw [show B = f ∘ e from funext hB, Set.range_comp, ← Submodule.map_span] at ht
-    obtain ⟨z, hz, k⟩ := ht
-    obtain ⟨s, hs⟩ := IsLocalizedModule.exists_of_eq (S := P.primeCompl) (k.trans (f.map_smul t.1 y).symm)
-    refine ⟨s * t, (s * t).2, (Submodule.Quotient.mk_eq_zero _).2 ?_⟩
-    exact Set.mem_of_eq_of_mem ((mul_smul s.1 t.1 y).trans hs.symm) (Submodule.smul_mem _ s.1 hz)
-  obtain ⟨c, hc, n⟩ := SetLike.not_le_iff_exists.1 (mt Module.mem_support_iff_of_finite.2 this)
-  have k (r : _ → R) : ∑ i, e i * algebraMap R S (r i) = ∑ i, r i • e i := by simp [Algebra.smul_def, mul_comm]
-  refine ⟨c, n, ι, ‹_›, e, fun r h => Fintype.linearIndependent_iff.1 li r (k r ▸ h), fun y => ?_⟩
-  obtain ⟨r, hr⟩ := (Submodule.mem_span_range_iff_exists_fun R).1
-    ((Submodule.Quotient.mk_eq_zero _ (x := c • y)).1 (Module.mem_annihilator.1 hc (Submodule.Quotient.mk y)))
-  exact ⟨r, by rw [k, hr, Algebra.smul_def]⟩
 
 variable [IsNoetherianRing R] {P : Ideal R} [hP : P.IsPrime]
 

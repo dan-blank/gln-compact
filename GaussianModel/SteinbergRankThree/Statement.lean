@@ -80,9 +80,6 @@ def Riemann : Prop := ∀ χ, ∃ L : ℂ → ℂ, Differentiable ℂ L ∧
 
 def Ramanujan : Prop := ∀ v ∉ f.S, ∀ i, ‖f.α v i‖ = 1
 
-def Degenerate : Prop := ∃ n > 0, ∃ χ, ∀ ε > 0, ∀ᶠ v : HeightOneSpectrum (𝓞 E) in cofinite,
-  v.asIdeal.absNorm.Prime → ∃ i, ‖f.α v i ^ (n : ℕ) - charAt v χ‖ < ε
-
 end Eigenform
 
 def IsRational : Prop := v.asIdeal.absNorm.Prime ∧ (v.asIdeal.absNorm : 𝓞 E) ∉ v.asIdeal ^ 2

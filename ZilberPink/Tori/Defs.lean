@@ -11,8 +11,6 @@ noncomputable section
 
 def mn {F ι : Type} [Field F] [Fintype ι] (a : ι → ℤ) (x : ι → F) : F := ∏ i, x i ^ a i
 
-def pw {F ι κ : Type} [Field F] [Fintype ι] (b : κ → ι → ℤ) (x : ι → F) : κ → F := fun l => mn (b l) x
-
 def HasNonzeroCoords {F ι : Type} [Field F] (x : ι → F) : Prop := ∀ i, x i ≠ 0
 
 def td (C : Type) {F ι : Type} [Field C] [Field F] [Algebra C F] (x : ι → F) : ℕ :=
@@ -23,22 +21,6 @@ instance charZeroStar (F : Type) [Field F] [CharZero F] : CharZero (ZilberPinkMo
     (RingHom.injective ((Germ.coeRingHom hyp).comp (Pi.constRingHom ℕ F) : F →+* ZilberPinkModular.Z.Star F))
 
 def cj {F ι : Type} [Field F] [Algebra ℚ F] (σ : F ≃ₐ[ℚ] F) (x : ι → F) : ι → F := fun i => σ (x i)
-
-def B4 : Prop :=
-  (∀ (C E E' ι : Type) [Field C] [Field E] [Field E'] [Algebra C E] [Algebra C E'] [Fintype ι]
-    (x : ι → E) (y : ι → E'),
-    (∀ G : MvPolynomial ι C, MvPolynomial.aeval x G = 0 → MvPolynomial.aeval y G = 0) → td C y ≤ td C x) ∧
-  (∀ (E E' ι κ : Type) [Field E] [Field E'] [CharZero E] [CharZero E'] [Fintype ι] [Fintype κ]
-    (x : ι → E) (y : ι → E') (b : κ → ι → ℤ), HasNonzeroCoords x → HasNonzeroCoords y →
-    (∀ G : MvPolynomial ι ℤ, MvPolynomial.aeval x G = 0 ↔ MvPolynomial.aeval y G = 0) →
-      td ℚ (pw b x) = td ℚ (pw b y) ∧ td ℚ x = td ℚ y) ∧
-  (∀ (C E ι κ π : Type) [Field C] [Field E] [CharZero C] [CharZero E] [Algebra C E] [Fintype ι]
-    [Fintype κ] [Fintype π] (p : π → E) (y : ι → E) (b : κ → ι → ℤ),
-    (∀ l, pw b y l ∈ IntermediateField.adjoin C (Set.range p)) →
-      td C (Sum.elim p y) + td ℚ (pw b y) ≤ td C p + td ℚ y) ∧
-  ∀ (C E ι : Type) [Field C] [Field E] [Algebra C E] [Fintype ι] (x : ι → E),
-    ∃ I : Finset ι, I.card = td C x ∧ AlgebraicIndependent C (fun i : I => x i) ∧
-      ∀ i, IsAlgebraic (IntermediateField.adjoin C (Set.range fun i : I => x i)) (x i)
 
 def NuLe (F : Type) [Field F] [NumberField F] {ι : Type} (y : ι → F) (θ : ℝ) : Prop :=
   ∀ T : Finset (HeightOneSpectrum (𝓞 F)), (∀ v ∈ T, ∃ i, v.valuation F (y i) ≠ 1) →

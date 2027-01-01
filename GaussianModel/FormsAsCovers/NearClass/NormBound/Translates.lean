@@ -64,12 +64,6 @@ abbrev moved : Sheaves P where
   layers h k l := moved_built (T.layers (by simpa using h) (by simpa using k) (moved_liesOn ▸ l))
   glue e f := by simp only [moved_liesOn, map_add]; exact T.glue (moved_eff e) (moved_eff f)
 
-theorem Rules.moved {C K} (r : Rules T C K) : Rules (moved T φ pos) C K := by
-  have inh {M N} (i : Inherits T M N) : Inherits (Near.moved T φ pos) M N := fun G p d => i (move_nonneg _ _ p) (moved_dom.1 d)
-  refine ⟨r.const, r.one_le, fun h k l => r.segre h k (by simpa using l), fun e => r.summand (moved_eff e), fun {ι _ D M} p d k => moved_built ?_,
-    fun p d n a add x y => r.even (move_nonneg _ _ p) (moved_dom.1 d) n a add (fun N i l => x N (inh i) (moved_liesOn ▸ l)) fun N i => by simpa using y N (inh i)⟩
-  exact (r.cut (fun i => move_nonneg φ pos (p i)) (fun s => by simpa using moved_dom.1 (d s)) (by simpa using k)).mono fun _ => And.imp_left inh
-
 theorem NormOn.mono {Q ζ b} (h : NormOn T Q ζ a) (l : a ≤ b) : NormOn T Q ζ b := fun _ _ t M m => by
   have := t.nonneg; have := T.mass_nonneg M; grw [h t m, l]
 

@@ -24,9 +24,6 @@ theorem blockRank_twist {A K α β : Type} [Ring A] [OpField K] [Fintype α] [Fi
       blockRank M (fun i => f.deg (a i) + o) (fun j => f.deg (b j) + o) fun j i => F.of (f.deg (b j) + o - (f.deg (a i) + o)) (f.ring (s j i)) := by
   simp only [add_sub_add_right_eq_sub]; exact blockRank_res f _ m
 
-theorem Multiple.trans {K K' K'' : Type} [OpField K] [OpField K'] [OpField K''] {S : Set (Deg H)} {w w' U V W} (h : Multiple (Y := Y) (K := K) (K' := K') S w W V)
-    (k : Multiple (K' := K'') S w' V U) : Multiple S (w * w') W U := fun _ _ _ _ _ _ _ a b m => by rw [h a b m, k a b m, mul_assoc]
-
 variable (Y) in
 def _root_.FormsAsCovers.Summit.Robustness.Link.Proper.self : Proper X.self Y id :=
   ⟨⟨fun _ => .inl ⟨_, fun _ => rfl⟩, id⟩, Diagonal.PartialClassEmbedding.ground Y, Diagonal.PartialClassEmbedding.ground_mem Y, fun m => by

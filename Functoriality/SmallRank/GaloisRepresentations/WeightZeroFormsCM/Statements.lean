@@ -68,15 +68,6 @@ def Lift1U : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [Number
 def Lift0U : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] (ι : Ql l ≃+* ℂ) (B : Finset ℕ)
   (U : Set (Ideal Zb)) (π' : Cusp F (Fin 2)) (R : Rep 2 (Ol l)), IsAdmissibleCMField F → LargeUnramifiedSplitPrime C l F → IsAuxiliaryLevelPlaceSet l F U → IsLiftingTarget F U R → Lev U π' →
   HeckeCongruentResidual ι B U π' (red R) → ∃ π : Cusp F (Fin 2), Lev U π ∧ ∀ P hP, Cmp l F B U P → UnramifiedWithFrobeniusCharpoly ι F P R (hp2 π P hP)
-section
-variable {l : ℕ} [Fact l.Prime]
-def IsGenericWithConjugatesIn (F N : Fld) (ρb : Rep 2 (kl l)) : Prop := ∃ σ : G, (∀ x : G, x * σ * x⁻¹ ∈ Gal N) ∧ eb l σ ^ 12 ≠ 1 ∧
-  ∀ (x s : G) (α β α' β' : kl l), InducesComplexConjugation F s → (ρb (x * σ * x⁻¹)).val.charpoly = (X - C α) * (X - C β) →
-    (ρb (s * (x * σ * x⁻¹) * s⁻¹)).val.charpoly = (X - C α') * (X - C β') →
-    α ≠ eb l σ * β ∧ α * α' ≠ eb l σ ^ 2 * (β * β') ∧ α * α' ≠ eb l σ ^ 4 * (β * β')
-end
-def ResOfU : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) [NumberField F] [IsCMField F] (E : Cf l)
-  (U : Set (Ideal Zb)) (R : Rep 2 (Ol l)), IsAdmissibleCMField F → LargeUnramifiedSplitPrime C l F → Tg₀ F U R → Over E (Gal F) (red R) → LocalGlobalTorsion.Res F E (red R)
 end ModularityOverCMFields
 end
 end

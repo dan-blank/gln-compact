@@ -28,21 +28,6 @@ theorem deg_add (D E : HDiv K F) : HDiv.deg (D + E) = D.deg + E.deg := by
   unfold HDiv.deg
   exact Finsupp.sum_add_index' (fun _ => by simp) (fun _ _ _ => by ring)
 
-theorem deg_sum {ι : Type} (s : Finset ι) (D : ι → HDiv K F) : HDiv.deg (∑ j ∈ s, D j) = ∑ j ∈ s, (D j).deg := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [HDiv.deg]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, deg_add, ih]
-
-theorem deg_sum_single {ι : Type} [Fintype ι] (Q : ι → HPlace K F) (n : ι → ℤ) :
-    HDiv.deg (∑ j, (Finsupp.single (Q j) (n j) : HDiv K F)) = ∑ j, n j * (Q j).deg := by
-  rw [deg_sum]; simp only [deg_single]
-
-theorem eq_sum_support (D : HDiv K F) :
-    D = ∑ v : D.support, (Finsupp.single (v : HPlace K F) (D v) : HDiv K F) := by
-  rw [Finset.sum_coe_sort D.support (fun v => Finsupp.single v (D v))]
-  exact (Finsupp.sum_single D).symm
-
 end RiemannRochSpaceMul
 end G
 end PadicSections

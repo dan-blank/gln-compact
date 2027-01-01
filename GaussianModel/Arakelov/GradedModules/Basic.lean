@@ -194,10 +194,6 @@ theorem short_prod (a) : Short ((Hom.id S).prod (0 : S.Hom T)) .snd a := ⟨Line
 
 variable (μ : Gauge Λ)
 
-theorem Short.length {φ : S.Hom T} {ψ : T.Hom U} (h : Short φ ψ a) : T.length μ a = S.length μ a + U.length μ a := by
-  rw [Mod.length, ← μ.add_of_le (Y := (ψ a).ker) le_top bot_le, μ.top_ker h.surjective, h.exact.linearMap_ker_eq, μ.range_left,
-    Submodule.comap_bot, LinearMap.ker_eq_bot.2 h.injective, add_comm]
-
 theorem Sub.length_mod (I : T.Sub) : I.mod.length μ a = μ (I a) ⊥ := μ.top_bot_subtype _
 
 theorem Sub.length_quot (I : T.Sub) : I.quot.length μ a = μ ⊤ (I a) := μ.top_bot_quotient _
@@ -219,8 +215,6 @@ namespace Axes.Room.Closed
 variable {x : 𝒜.Axes r} {R : Type} [Ring R] {ρ : x.Room R} {𝒦 𝒦' : Set (𝒜.Mod Λ)} {T : 𝒜.Mod Λ}
 
 theorem univ : ρ.Closed (.univ : Set (𝒜.Mod Λ)) := by constructor <;> simp
-
-theorem mod (h : ρ.Closed 𝒦) (k : T ∈ 𝒦) (I : T.Sub) : I.mod ∈ 𝒦 := h.sub I.incl (I.short · |>.injective) k
 
 end Axes.Room.Closed
 end Arakelov.Graded

@@ -43,9 +43,4 @@ attribute [instance] Sheaf.group Sheaf.base Sheaf.module Sheaf.tower Sheaf.finit
 
 variable {S}
 
-structure Additive (μ : Sheaf S → ℤ → ℝ) : Prop where
-  null (E a) : (∀ᶠ t in Filter.atTop, E.part t = ⊥) → μ E a = 0
-  exact (E F G : Sheaf S) (a b c) (u : E.M →ₗ[ring S] F.M) (v : F.M →ₗ[ring S] G.M) : Function.Injective u → Function.Exact u v → Function.Surjective v →
-    (∀ t, Set.MapsTo u (E.part (t + a)) (F.part (t + b)) ∧ Set.MapsTo v (F.part (t + b)) (G.part (t + c))) → μ F b = μ E a + μ G c
-
 end GaussianCohomology.Weil

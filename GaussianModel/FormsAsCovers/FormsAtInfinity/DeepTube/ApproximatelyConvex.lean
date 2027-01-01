@@ -47,11 +47,7 @@ theorem mono (h : FlatTo Z θ u) (l : Z' ⊆ Z) : FlatTo Z' θ u := ⟨h.1.mono 
 
 theorem congr (h : FlatTo Z θ u) (e : ∀ p ∈ Z, v p = u p) : FlatTo Z θ v := ⟨h.1.congr e, h.2.congr fun p m => by rw [e p m]⟩
 
-theorem neg (h : FlatTo Z θ u) : FlatTo Z θ fun p => -u p := ⟨h.2, by simpa using h.1⟩
-
 theorem add (h : FlatTo Z θ u) (k : FlatTo Z θ v) : FlatTo Z θ fun p => u p + v p := ⟨h.1.add k.1, (h.2.add k.2).congr fun _ _ => neg_add ..⟩
-
-theorem sub (h : FlatTo Z θ u) (k : FlatTo Z θ v) : FlatTo Z θ fun p => u p - v p := h.add k.neg
 
 end FlatTo
 

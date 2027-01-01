@@ -248,22 +248,6 @@ theorem tendsto_vectorEntries (hΦ : IsCc Φ) (h1 : ∀ g, Φ g ≠ 0 → ‖(g.
 
 variable {R R' : Type} [CommRing R] [Algebra ℂ_[p] R] [CommRing R'] [Algebra ℂ_[p] R']
 
-theorem isTest_t {J : Subgroup (GL (Fin N) K)} {ϰ : J →* ℂ_[p]ˣ} (h : IsCc (nebentypusIndicator J ϰ)) :
-    F.IsTest J (fun g => (ϰ g : ℂ_[p]) • 𝒱.loc χ g) (F.t s 𝒱 χ (nebentypusIndicator J ϰ)) := by
-  refine ⟨null_t, fun g k a => ?_⟩
-  have inn (x : J) : nebentypusIndicator J ϰ x = ((ϰ x)⁻¹ : ℂ_[p]ˣ) := Subtype.val_injective.extend_apply ..
-  have off {x} (hx : x ∉ J) : nebentypusIndicator J ϰ x = 0 := extend_apply' _ _ _ fun ⟨y, e⟩ => hx (e ▸ y.2)
-  have e : (((ϰ g : ℂ_[p]) * ϰ k) • fun x => nebentypusIndicator J ϰ (g * x * k)) = nebentypusIndicator J ϰ := funext fun x => by
-    rw [Pi.smul_apply, smul_eq_mul]
-    by_cases hx : x ∈ J
-    · lift x to J using hx
-      rw [← J.coe_mul, ← J.coe_mul, inn, inn, map_mul, map_mul]; push_cast; field_simp
-    · rw [off hx, off (by rwa [J.mul_mem_cancel_right k.2, J.mul_mem_cancel_left g.2]), mul_zero]
-  have := hχ.t_smul (isCc_translate h g k) ((ϰ g : ℂ_[p]) * ϰ k)
-  rw [e] at this
-  rw [Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_mul, hχ.act_t h, smul_smul, this, Pi.smul_apply]
-
-
 end PosOn
 end Model
 end ArtinSoluble.L.Loc

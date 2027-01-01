@@ -59,8 +59,6 @@ structure In (K : Class L) : Prop where
   base : K P.base
   lines (j) : K (P.lines j)
 
-theorem In.mono {P : LPoint X L} {K K' : Class L} (h : P.In K) (l : K ≤ K') : P.In K' := ⟨l h.base, fun j => l (h.lines j)⟩
-
 theorem base_eq : P.base = P fun _ => ⊤ := by ext; simp [Unique.forall_iff]
 
 @[ext] theorem ext {P Q : LPoint X L} (h : ∀ (ι : Type) [Finite ι] (E : X → Submodule k (ι → k)), Subbundle E → P E = Q E) : P = Q := by

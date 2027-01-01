@@ -25,7 +25,4 @@ variable (C) in
 def Edge.valAlg (E : Edge p G) (ι : Λ →+* A) : Subalgebra C (Chars G C → A) :=
   Algebra.adjoin C {f | ∃ (x : E.𝔸 Λ) (χ₀ : Chars G C), x.IsOver ∧ f = fun χ => E.val ι x (χ₀ * χ)}
 
-def Chars.linForm [NormedAlgebra ℚ_[p] C] (c : G →₀ C) (μ : G →ₜ* Multiplicative ℚ_[p]) : C :=
-  c.sum fun g a => a * algebraMap ℚ_[p] C (μ g).toAdd
-
 end ArtinSoluble.L

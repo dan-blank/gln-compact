@@ -19,16 +19,11 @@ theorem composite_mem (P : Class Ω) {n} {G : Fin n → Graph Ω} (h : ∀ i, P 
   | zero => exact P.relOfMat
   | succ n k => exact P.relComp (h 0) (k fun _ => h _)
 
-theorem map_composite (φ : Hom Ω Ω) {n} (G : Fin n → Graph Ω) : φ (composite G) = composite fun i => φ (G i) := by
-  induction n <;> simp [composite, *]
-
 theorem graph_prod {n} (θ : Fin n → Laurent.Op Ω) : (List.ofFn θ).prod.graph = composite fun i => (θ i).graph := by
   induction n <;> simp [composite, Op.graph_one, Op.graph_mul, *]
 
 theorem turn_eq_relImage (X : Ω.Sub Unit) : turn Θ X = Θ.relImage X := by
   ext; simp [mem_turn, Unique.forall_iff]; rfl
-
-theorem turn_mem (P : Class Ω) {X : Ω.Sub ι} (t : P Θ) (x : P X) : P (turn Θ X) := P.pack (P.packAlong t) (P.left x)
 
 variable [Tensor Ω] {T : Partition Ω α}
 
@@ -45,20 +40,6 @@ theorem mix_composite {n} {G : α → Fin n → Graph Ω} (h : ∀ c i, T.Off (G
 theorem exists_units (h : IsChart G) : ∃ θ : (Laurent.Op Ω)ˣ, θ.1.graph = G :=
   let ⟨_, u, e⟩ := Op.exists_unit h.isPacking
   ⟨u.unit, e⟩
-
-theorem exists_emb (h : IsPacking Θ) : ∃ φ : Emb Ω Ω, ∀ (ι : Type) [Finite ι] (X : Ω.Sub ι), φ X = turn Θ X := by
-  obtain ⟨θ, u, rfl⟩ := Op.exists_unit h
-  exact ⟨Op.turnEmb u, fun _ _ _ => rfl⟩
-
-theorem turn_of_indep (h : IsPacking Θ) {X : Ω.Sub ι} (i : Indep Θ X) : turn Θ X = X := by
-  refine eq_of_le_of_rk_le (fun x m => ?_) (rk_turn h X).ge
-  obtain ⟨θ, -, rfl⟩ := Op.exists_unit h
-  obtain ⟨v, k, rfl⟩ := Op.mem_turn_graph.1 m
-  exact Op.apply_mem i.symm k
-
-theorem isChart_turn (h : IsPacking Θ) (c : IsChart G) : IsChart (turn Θ G) :=
-  let ⟨φ, e⟩ := exists_emb h
-  e _ G ▸ c.map φ.toHom
 
 theorem isChart_mix {G : α → Graph Ω} (h : ∀ c, IsChart (G c)) (o : ∀ c, T.Off (G c)) : IsChart (T.mix G) :=
   ⟨by simp [← T.mix_map _ o, (h _).total], by simp [← T.mix_comap, (h _).injective]⟩
@@ -89,12 +70,6 @@ theorem off_prod {θ : Fin R → Fin R → Laurent.Op Ω} (o : ∀ i j, Q.Off (�
 theorem graph_eq_total {θ : Fin R → Fin R → Laurent.Op Ω} {Ψ} (o : ∀ i j, Q.Off (θ i j).graph)
     (h : IsMixture Q (fun π => (List.ofFn fun i => θ i (π i)).prod) Ψ) : Ψ.graph = total Q fun i j => (θ i j).graph := by
   simp only [(isMixture_iff (off_prod o)).1 h, graph_prod, total]
-
-theorem displacement_map (φ : Emb Ω Ω) (q : ∀ π, φ (Q π) = Q π) (u : φ U = U) (θ) :
-    (displacement Q U fun i j => φ (θ i j)) = displacement Q U θ := by
-  have : Q.image φ = Q := Partition.ext q
-  rw [displacement, displacement, ← φ.dist_eq (turn (total Q θ) U), map_turn, u]
-  simp only [total, Q.map_mix, this, map_composite]
 
 theorem displacement_mix {θ : α → Fin R → Fin R → Graph Ω} (q : Q.In T.Off) (u : T.Off U) (o : ∀ c i j, T.Off (θ c i j)) :
     (displacement Q U fun i j => T.mix (θ · i j)) = ∑ c, rk (T c) * displacement Q U (θ c) := by

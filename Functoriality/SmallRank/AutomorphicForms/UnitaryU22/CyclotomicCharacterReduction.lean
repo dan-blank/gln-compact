@@ -190,24 +190,6 @@ def up (h : Dg l w) : (FinitePlaceCompletion w)ˣ →* CompletionUnits w where
 
 def cl (h : Dg l w) (m : ℕ) : (FinitePlaceCompletion w)ˣ →* (ZMod (l ^ m))ˣ := ((unitReductionModPow h m).comp (up h))⁻¹
 
-theorem up_of (h : Dg l w) {y : (FinitePlaceCompletion w)ˣ} (hy : Valued.v (y : FinitePlaceCompletion w) = 1) : ((up h y : CompletionUnits w) : (FinitePlaceCompletion w)ˣ) = y := by
-  have : od y = 0 := completion_ord_eq_iff.2 (by simpa using hy)
-  show y * lu h ^ (-od y) = y
-  rw [this]; simp
-
-theorem cl_spec (h : Dg l w) (m : ℕ) {y : (FinitePlaceCompletion w)ˣ} (hy : Valued.v (y : FinitePlaceCompletion w) = 1) {n : ℤ}
-    (hn : Valued.v ((y : FinitePlaceCompletion w) - n) ≤ exp (-(m : ℤ))) : ((cl h m y : (ZMod (l ^ m))ˣ) : ZMod (l ^ m)) * n = 1 := by
-  have e : ((unitReductionModPow h m (up h y) : (ZMod (l ^ m))ˣ) : ZMod (l ^ m)) = n := by
-    show rdZ h m (((up h y : CompletionUnits w) : (FinitePlaceCompletion w)ˣ) : FinitePlaceCompletion w) = n
-    rw [up_of h hy]; exact rdZ_eq_of_valued_sub_le h hn
-  show (((unitReductionModPow h m (up h y))⁻¹ : (ZMod (l ^ m))ˣ) : ZMod (l ^ m)) * n = 1
-  rw [← e, Units.inv_mul]
-
-theorem cl_one (h : Dg l w) (m : ℕ) {y : (FinitePlaceCompletion w)ˣ} (hy : Valued.v (y : FinitePlaceCompletion w) = 1)
-    (h1 : Valued.v ((y : FinitePlaceCompletion w) - 1) ≤ exp (-(m : ℤ))) : cl h m y = 1 := by
-  have := cl_spec h m hy (n := 1) (by simpa using h1)
-  ext; simpa using this
-
 theorem coprime_q (hl : l.Prime) (h : (l : 𝓞 F) ∉ w.asIdeal) : Nat.Coprime (Ideal.absNorm w.asIdeal) l := by
   haveI := w.isMaximal
   letI : Field (𝓞 F ⧸ w.asIdeal) := Ideal.Quotient.field _
@@ -444,52 +426,6 @@ open AdelicSymplecticBasics (Pl)
 open WeilDeligneTheory.F (FinitePlaceCompletion PlaceLiesOverAlong₂ Ex PlacesOverHom exT isContinuousExtension_placesOverHom mem_placesOverHom)
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeOneReductionModPower
-section gen
-variable {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {c : K →+* L} {v : Pl K} {w : Pl L}
-  {f : FinitePlaceCompletion v →+* FinitePlaceCompletion w} {l : ℕ}
-
-theorem ex_val1 (h : Dg l w) (ho : PlaceLiesOverAlong₂ c v w) (hf : Ex c f) (a : FinitePlaceCompletion v) : Valued.v (f a) = Valued.v a := by
-  obtain ⟨e, he, hv⟩ := hf.val ho
-  have h1 := hv (l : FinitePlaceCompletion v)
-  rw [map_natCast, h.val] at h1
-  have g0 : Valued.v (l : FinitePlaceCompletion v) ≠ 0 := fun z => by
-    rw [z, zero_pow he] at h1; exact exp_ne_zero h1
-  obtain ⟨k, hk⟩ : ∃ k : ℤ, Valued.v (l : FinitePlaceCompletion v) = exp k := ⟨_, (exp_log g0).symm⟩
-  rw [hk, ← exp_nsmul, exp_inj] at h1
-  have e1 : e = 1 := by
-    have : (e : ℤ) ∣ 1 := ⟨-k, by simp at h1; linarith⟩
-    exact Nat.dvd_one.1 (by exact_mod_cast this)
-  rw [hv a, e1, pow_one]
-
-theorem ex_surj (h : Dg l w) (hf : Ex c f) : Function.Surjective f := by
-  have hc : IsClosed (f '' {x : FinitePlaceCompletion v | Valued.v x ≤ 1}) := ((WeilDeligneTheory.F.compact_O v).image hf.1).isClosed
-  have key : ∀ z : FinitePlaceCompletion w, Valued.v z ≤ 1 → z ∈ f '' {x : FinitePlaceCompletion v | Valued.v x ≤ 1} := fun z hz => by
-    by_contra hn
-    obtain ⟨n, hn⟩ := WeilDeligneTheory.F.small w (((continuous_add_const z).tendsto' 0 z (by simp)) (hc.isOpen_compl.mem_nhds hn))
-    obtain ⟨k, hk⟩ := approx h n.natAbs hz
-    have e : Valued.v ((k : FinitePlaceCompletion w) - z) ≤ exp n := by
-      rw [Valuation.map_sub_swap]; exact hk.trans (exp_le_exp.2 (by omega))
-    refine hn _ e ⟨(k : FinitePlaceCompletion v), v_int_le k, ?_⟩
-    simp
-  intro z
-  rcases eq_or_ne z 0 with rfl | z0
-  · exact ⟨0, map_zero f⟩
-  have hv0 : Valued.v z ≠ 0 := (Valuation.ne_zero_iff _).2 z0
-  obtain ⟨t, ht⟩ : ∃ t : ℤ, Valued.v z = exp t := ⟨_, (exp_log hv0).symm⟩
-  have : Valued.v ((l : FinitePlaceCompletion w) ^ t.toNat * z) ≤ 1 := by
-    rw [map_mul, v_pow h, ht, ← exp_add, ← exp_zero, exp_le_exp]; omega
-  obtain ⟨y, -, hy⟩ := key _ this
-  refine ⟨y / (l : FinitePlaceCompletion v) ^ t.toNat, ?_⟩
-  rw [map_div₀, hy, map_pow, map_natCast, mul_div_cancel_left₀ _ (pow_ne_zero _ (l_ne h))]
-
-theorem norm_eq_of_surjective (hs : Function.Surjective f) (y : FinitePlaceCompletion v) : letI := f.toAlgebra; Algebra.norm (FinitePlaceCompletion v) (f y) = y := by
-  letI := f.toAlgebra
-  have h1 : Module.finrank (FinitePlaceCompletion v) (FinitePlaceCompletion w) = 1 := finrank_eq_one (1 : FinitePlaceCompletion w) one_ne_zero fun z => by
-    obtain ⟨y, rfl⟩ := hs z
-    exact ⟨y, by rw [Algebra.smul_def, mul_one]; rfl⟩
-  have := Algebra.norm_algebraMap (R := FinitePlaceCompletion v) (S := FinitePlaceCompletion w) y
-  rwa [h1, pow_one] at this
-end gen
 variable {F : Type} [Field F] [NumberField F] {l : ℕ}
 
 def vOf (hl : l.Prime) : Pl ℚ where
@@ -534,24 +470,6 @@ theorem ov_iff_mem_asIdeal (hl : l.Prime) {w : Pl F} : PlaceLiesOverAlong₂ (al
 
 variable (hl : l.Prime) (hS : ∀ w : Pl F, (l : 𝓞 F) ∈ w.asIdeal → Dg l w)
 include hS
-theorem norm_loc (a : F) : ∃ y : PlacesOverHom (algebraMap ℚ F) (vOf hl) → FinitePlaceCompletion (vOf hl),
-    (∀ u, exT u (y u) = algebraMap F (FinitePlaceCompletion u.1) a) ∧
-      algebraMap ℚ (FinitePlaceCompletion (vOf hl)) (Algebra.norm ℚ a) = ∏ u, y u := by
-  have hs : ∀ u : PlacesOverHom (algebraMap ℚ F) (vOf hl), Function.Surjective (exT u) := fun u =>
-    ex_surj (hS _ ((ov_iff_mem_asIdeal hl).1 (mem_placesOverHom.1 u.2))) (isContinuousExtension_placesOverHom u)
-  choose y hy using fun u => hs u (algebraMap F (FinitePlaceCompletion u.1) a)
-  refine ⟨y, hy, ?_⟩
-  have h2 := WeilDeligneTheory.F.norm_prod (c := algebraMap ℚ F) (vOf hl) a
-  have e2 : ∀ u : PlacesOverHom (algebraMap ℚ F) (vOf hl), (letI := (exT u).toAlgebra;
-      Algebra.norm (FinitePlaceCompletion (vOf hl)) (algebraMap F (FinitePlaceCompletion u.1) a)) = y u := fun u => by
-    rw [← hy u]; exact norm_eq_of_surjective (hs u) (y u)
-  rw [Finset.prod_congr rfl fun u _ => e2 u] at h2
-  have ei : (algebraMap ℚ F).toAlgebra = (inferInstance : Algebra ℚ F) := Subsingleton.elim _ _
-  have gen : ∀ (g g' : ℚ →+* FinitePlaceCompletion (vOf hl)) (x x' : ℚ), x = x' → g x = g' x' := fun g g' x x' e => by
-    rw [e, Subsingleton.elim g g']
-  rw [← h2]
-  refine gen _ _ _ _ ?_
-  rw [ei]
 end ArithmeticGroupCohomology.DegreeOneReductionModPower
 end
 end
@@ -567,111 +485,9 @@ variable {F : Type} [Field F] [NumberField F] {l : ℕ}
 def PrimeToLNorm (l : ℕ) (b : 𝓞 F) : ℕ :=
   ∏ᶠ w : Pl F, if (l : 𝓞 F) ∈ w.asIdeal then 1 else Ideal.absNorm w.asIdeal ^ cnt w b
 
-theorem absNorm_eq_of_isDegreeOneUnramified {w : Pl F} (h : Dg l w) : Ideal.absNorm w.asIdeal = l := by
-  rw [Ideal.absNorm_apply, Submodule.cardQuot_apply]; exact h.card
-
-theorem prod_cong {K : Type} [Field K] [NumberField K] {v : Pl K} {ι : Type} (s : Finset ι) (x : ι → FinitePlaceCompletion v) (k : ι → ℤ) {γ : ℤᵐ⁰}
-    (hx : ∀ i ∈ s, Valued.v (x i) ≤ 1) (h : ∀ i ∈ s, Valued.v (x i - k i) ≤ γ) (h1 : 0 < γ) :
-    Valued.v (∏ i ∈ s, x i - ((∏ i ∈ s, k i : ℤ) : FinitePlaceCompletion v)) ≤ γ := by
-  induction s using Finset.induction_on with
-  | empty => simp [h1.le]
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.prod_insert ha]
-    have i1 := ih (fun i hi => hx i (Finset.mem_insert_of_mem hi)) (fun i hi => h i (Finset.mem_insert_of_mem hi))
-    have e : x a * ∏ i ∈ s, x i - ((k a * ∏ i ∈ s, k i : ℤ) : FinitePlaceCompletion v) =
-        x a * (∏ i ∈ s, x i - ((∏ i ∈ s, k i : ℤ) : FinitePlaceCompletion v)) + ((∏ i ∈ s, k i : ℤ) : FinitePlaceCompletion v) * (x a - k a) := by
-      push_cast; ring
-    rw [e]
-    refine (Valuation.map_add _ _ _).trans (max_le ?_ ?_)
-    · rw [map_mul]
-      calc _ ≤ 1 * Valued.v (∏ i ∈ s, x i - ((∏ i ∈ s, k i : ℤ) : FinitePlaceCompletion v)) := by
-            gcongr; exact hx a (Finset.mem_insert_self _ _)
-        _ ≤ γ := by rw [one_mul]; exact i1
-    · rw [map_mul]
-      calc _ ≤ 1 * Valued.v (x a - k a) := by gcongr; exact v_int_le _
-        _ ≤ γ := by rw [one_mul]; exact h a (Finset.mem_insert_self _ _)
-
 variable (hl : l.Prime) (hS : ∀ w : Pl F, (l : 𝓞 F) ∈ w.asIdeal → Dg l w)
 include hS
 
-theorem N_eq {b : 𝓞 F} (hb : b ≠ 0) : (Algebra.norm ℤ b).natAbs =
-    PrimeToLNorm l b * l ^ ∑ w ∈ PlacesOverHom (algebraMap ℚ F) (vOf hl), cnt w b := by
-  have f1 : (Function.mulSupport fun w : Pl F => if (l : 𝓞 F) ∈ w.asIdeal then 1 else
-      Ideal.absNorm w.asIdeal ^ cnt w b).Finite := (cnt_fin hb).subset fun w hw => by
-    intro e; apply hw; simp [show cnt w b = 0 from e]
-  have f2 : (Function.mulSupport fun w : Pl F => if (l : 𝓞 F) ∈ w.asIdeal then l ^ cnt w b else 1).Finite :=
-    (cnt_fin hb).subset fun w hw => by
-      intro e; apply hw; simp [show cnt w b = 0 from e]
-  have e1 : (∏ᶠ w : Pl F, Ideal.absNorm w.asIdeal ^ cnt w b) =
-      ∏ᶠ w : Pl F, (if (l : 𝓞 F) ∈ w.asIdeal then 1 else Ideal.absNorm w.asIdeal ^ cnt w b) *
-        (if (l : 𝓞 F) ∈ w.asIdeal then l ^ cnt w b else 1) := finprod_congr fun w => by
-    by_cases h : (l : 𝓞 F) ∈ w.asIdeal
-    · simp [h, absNorm_eq_of_isDegreeOneUnramified (hS w h)]
-    · simp [h]
-  rw [abs_norm_eq hb, e1, finprod_mul_distrib f1 f2, PrimeToLNorm]
-  congr 1
-  rw [finprod_eq_prod_of_mulSupport_subset (s := PlacesOverHom (algebraMap ℚ F) (vOf hl)) _ fun w hw => by
-    rw [Finset.mem_coe, mem_placesOverHom, ov_iff_mem_asIdeal hl]
-    by_contra h; exact hw (by simp [h]), ← Finset.prod_pow_eq_pow_sum]
-  exact Finset.prod_congr rfl fun w hw => by
-    rw [if_pos ((ov_iff_mem_asIdeal hl).1 (mem_placesOverHom.1 hw))]
-
-theorem exists_pow_dvd_Qn_sub_prod [IsCMField F] (m : ℕ) {b : 𝓞 F} (hb : b ≠ 0) : ∃ n : Pl F → ℤ,
-    (∀ w, (l : 𝓞 F) ∈ w.asIdeal →
-      Valued.v (algebraMap F (FinitePlaceCompletion w) b / (l : FinitePlaceCompletion w) ^ cnt w b - n w) ≤ exp (-(m : ℤ))) ∧
-    (l : ℤ) ^ m ∣ (PrimeToLNorm l b : ℤ) - ∏ w ∈ PlacesOverHom (algebraMap ℚ F) (vOf hl), n w := by
-  have hd : ∀ u : PlacesOverHom (algebraMap ℚ F) (vOf hl), Dg l u.1 := fun u => hS _ ((ov_iff_mem_asIdeal hl).1 (mem_placesOverHom.1 u.2))
-  have ho : ∀ u : PlacesOverHom (algebraMap ℚ F) (vOf hl), PlaceLiesOverAlong₂ (algebraMap ℚ F) (vOf hl) u.1 := fun u => mem_placesOverHom.1 u.2
-  have huv : ∀ w : Pl F, Dg l w → Valued.v (algebraMap F (FinitePlaceCompletion w) b / (l : FinitePlaceCompletion w) ^ cnt w b) = 1 := fun w h => by
-    rw [map_div₀, v_b hb, v_pow h]; exact div_self exp_ne_zero
-  have hn : ∀ w : Pl F, ∃ k : ℤ, (l : 𝓞 F) ∈ w.asIdeal →
-      Valued.v (algebraMap F (FinitePlaceCompletion w) b / (l : FinitePlaceCompletion w) ^ cnt w b - k) ≤ exp (-(m : ℤ)) := fun w => by
-    by_cases h : (l : 𝓞 F) ∈ w.asIdeal
-    · obtain ⟨k, hk⟩ := approx (hS w h) m (huv w (hS w h)).le
-      exact ⟨k, fun _ => hk⟩
-    · exact ⟨0, fun e => absurd e h⟩
-  choose n hn using hn
-  refine ⟨n, hn, ?_⟩
-  obtain ⟨y, hy, hN⟩ := norm_loc hl hS (b : F)
-  let y' : PlacesOverHom (algebraMap ℚ F) (vOf hl) → FinitePlaceCompletion (vOf hl) := fun u => y u / (l : FinitePlaceCompletion (vOf hl)) ^ cnt u.1 b
-  have hf : ∀ u, exT u (y' u) = algebraMap F (FinitePlaceCompletion u.1) b / (l : FinitePlaceCompletion u.1) ^ cnt u.1 b := fun u => by
-    simp only [y']; rw [map_div₀, hy, map_pow, map_natCast]
-  have hv1 : ∀ u, Valued.v (y' u) ≤ 1 := fun u => by
-    rw [← ex_val1 (hd u) (ho u) (isContinuousExtension_placesOverHom u), hf, huv _ (hd u)]
-  have hv2 : ∀ u, Valued.v (y' u - n u.1) ≤ exp (-(m : ℤ)) := fun u => by
-    rw [← ex_val1 (hd u) (ho u) (isContinuousExtension_placesOverHom u), map_sub, hf, map_intCast]
-    exact hn _ ((ov_iff_mem_asIdeal hl).1 (ho u))
-  have hp := prod_cong Finset.univ y' (fun u => n u.1) (fun u _ => hv1 u) (fun u _ => hv2 u)
-    (zero_lt_iff.2 exp_ne_zero)
-  have b0 : (b : F) ≠ 0 := by simpa using hb
-  have hpos : 0 < Algebra.norm ℤ b := by
-    have := norm_pos' b0
-    rw [← Algebra.coe_norm_int] at this
-    exact_mod_cast this
-  have hnat : Algebra.norm ℚ (b : F) = (((Algebra.norm ℤ b).natAbs : ℕ) : ℚ) := by
-    rw [← Algebra.coe_norm_int]
-    have : (((Algebra.norm ℤ b).natAbs : ℕ) : ℤ) = Algebra.norm ℤ b := Int.natAbs_of_nonneg hpos.le
-    calc ((Algebra.norm ℤ b : ℤ) : ℚ) = ((((Algebra.norm ℤ b).natAbs : ℕ) : ℤ) : ℚ) := by rw [this]
-      _ = _ := Int.cast_natCast _
-  have l0 : (l : FinitePlaceCompletion (vOf hl)) ≠ 0 := by
-    have := hd
-    exact Nat.cast_ne_zero.2 hl.ne_zero
-  have hq : ∏ u, y' u = (PrimeToLNorm l b : FinitePlaceCompletion (vOf hl)) := by
-    simp only [y']
-    rw [Finset.prod_div_distrib, ← hN, hnat, map_natCast, N_eq hl hS hb, Finset.prod_pow_eq_pow_sum,
-      Finset.sum_coe_sort (PlacesOverHom (algebraMap ℚ F) (vOf hl)) (fun w => cnt w b)]
-    push_cast
-    exact mul_div_cancel_right₀ _ (pow_ne_zero _ l0)
-  rw [hq, Finset.prod_coe_sort (PlacesOverHom (algebraMap ℚ F) (vOf hl)) n] at hp
-  obtain ⟨w₀, h₀⟩ := QuaternionJacquetLanglands.HeckeCharacterExtension₃.exists_place_liesOver₃ (F := ℚ) (L := F) (vOf hl)
-  let u₀ : PlacesOverHom (algebraMap ℚ F) (vOf hl) := ⟨w₀, mem_placesOverHom.2 h₀⟩
-  have hz : Valued.v ((((PrimeToLNorm l b : ℤ) - ∏ w ∈ PlacesOverHom (algebraMap ℚ F) (vOf hl), n w : ℤ)) : FinitePlaceCompletion w₀) ≤ exp (-(m : ℤ)) := by
-    have := ex_val1 (hd u₀) (ho u₀) (isContinuousExtension_placesOverHom u₀)
-      ((PrimeToLNorm l b : FinitePlaceCompletion (vOf hl)) - ((∏ w ∈ PlacesOverHom (algebraMap ℚ F) (vOf hl), n w : ℤ) : FinitePlaceCompletion (vOf hl)))
-    rw [map_sub, map_natCast, map_intCast] at this
-    push_cast at this hp ⊢
-    exact this.trans_le hp
-  exact dvd_of_v (hd u₀) hz
 end ArithmeticGroupCohomology.DegreeOneReductionModPower
 end
 end
@@ -707,26 +523,11 @@ theorem evJ_jI_of_ne {u w : Pl F} (hu : u ≠ w) (y : (FinitePlaceCompletion w)�
     show AutomorphicRepresentationsGL.ev u (AutomorphicRepresentationsGL.upd w 1 y.val) = 1
     rw [AutomorphicRepresentationsGL.ev_update_ne hu, map_one])
 
-theorem cl_gen {w : Pl F} (h : Dg l w) (m : ℕ) (y : (FinitePlaceCompletion w)ˣ) {c : ℕ} (hc : od y = c) {n : ℤ}
-    (hn : Valued.v ((y : FinitePlaceCompletion w) / (l : FinitePlaceCompletion w) ^ c - n) ≤ exp (-(m : ℤ))) :
-    ((cl h m y : (ZMod (l ^ m))ˣ) : ZMod (l ^ m)) * n = 1 := by
-  have e : ((unitReductionModPow h m (up h y) : (ZMod (l ^ m))ˣ) : ZMod (l ^ m)) = n := by
-    show rdZ h m (((up h y : CompletionUnits w) : (FinitePlaceCompletion w)ˣ) : FinitePlaceCompletion w) = n
-    have e2 : (((up h y : CompletionUnits w) : (FinitePlaceCompletion w)ˣ) : FinitePlaceCompletion w) = (y : FinitePlaceCompletion w) / (l : FinitePlaceCompletion w) ^ c := by
-      show ((y * lu h ^ (-od y) : (FinitePlaceCompletion w)ˣ) : FinitePlaceCompletion w) = _
-      rw [hc, zpow_neg, zpow_natCast, Units.val_mul, Units.val_inv_eq_inv_val, Units.val_pow_eq_pow_val,
-        div_eq_mul_inv]
-      rfl
-    rw [e2]; exact rdZ_eq_of_valued_sub_le h hn
-  show (((unitReductionModPow h m (up h y))⁻¹ : (ZMod (l ^ m))ˣ) : ZMod (l ^ m)) * n = 1
-  rw [← e, Units.inv_mul]
-
 variable (hl : l.Prime) (hS : ∀ w : Pl F, (l : 𝓞 F) ∈ w.asIdeal → Dg l w) (m : ℕ)
 
 def cw (w : Pl F) : (FinitePlaceCompletion w)ˣ →* (ZMod (l ^ m))ˣ :=
   if h : (l : 𝓞 F) ∈ w.asIdeal then cl (hS w h) m else cq hl h m
 
-theorem cw_eq_cl_of_mem_asIdeal {w : Pl F} (h : (l : 𝓞 F) ∈ w.asIdeal) : cw hl hS m w = cl (hS w h) m := dif_pos h
 theorem cw_eq_cq_of_not_mem {w : Pl F} (h : (l : 𝓞 F) ∉ w.asIdeal) : cw hl hS m w = cq hl h m := dif_neg h
 
 include hl in
@@ -743,91 +544,6 @@ theorem supp_fin (x : (AutomorphicRepresentationsGL.FiniteAdeles₄ F)ˣ) : (Fun
   rw [cw_eq_cq_of_not_mem hl hS m hn.1]
   exact cq_eq_one_of_valued_eq_one hl hn.1 m (by rw [coe_ideleComponent]; exact hn.2)
 
-def cyc0 : (AutomorphicRepresentationsGL.FiniteAdeles₄ F)ˣ →* (ZMod (l ^ m))ˣ where
-  toFun x := ∏ᶠ w, cw hl hS m w (evJ w x)
-  map_one' := by simp
-  map_mul' x y := by
-    simp only [map_mul]
-    exact finprod_mul_distrib (supp_fin hl hS m x) (supp_fin hl hS m y)
-
-theorem cyc0_jI_eq_cw (w : Pl F) (y : (FinitePlaceCompletion w)ˣ) : cyc0 hl hS m (AutomorphicRepresentationsGL.localIdeleEmbedding₂ w y).2 = cw hl hS m w y := by
-  show ∏ᶠ u, cw hl hS m u (evJ u (AutomorphicRepresentationsGL.localIdeleEmbedding₂ w y).2) = _
-  rw [finprod_eq_single _ w fun u hu => by rw [evJ_jI_of_ne hu, map_one], ideleEval_localInclusion_self]
-
-theorem cw_evJ_eq_one_of_mem_Bo {x : (AutomorphicRepresentationsGL.FiniteAdeles₄ F)ˣ} (hx : x ∈ CongruenceUnitIdeles₂ (PlacesOverHom (algebraMap ℚ F) (vOf hl)) (-(m : ℤ))) (w : Pl F) :
-    cw hl hS m w (evJ w x) = 1 := by
-  obtain ⟨h1, h2⟩ := valued_of_mem_congruenceUnitIdeles hx
-  by_cases h : (l : 𝓞 F) ∈ w.asIdeal
-  · rw [cw_eq_cl_of_mem_asIdeal hl hS m h]
-    exact cl_one _ m (by rw [coe_ideleComponent]; exact h1 w)
-      (by rw [coe_ideleComponent]; exact h2 w (mem_placesOverHom.2 ((ov_iff_mem_asIdeal hl).2 h)))
-  · rw [cw_eq_cq_of_not_mem hl hS m h]
-    exact cq_eq_one_of_valued_eq_one hl h m (by rw [coe_ideleComponent]; exact h1 w)
-
-theorem cyc_open : IsOpen ((cyc0 hl hS m).ker : Set (AutomorphicRepresentationsGL.FiniteAdeles₄ F)ˣ) :=
-  Subgroup.isOpen_mono (H₁ := CongruenceUnitIdeles₂ (PlacesOverHom (algebraMap ℚ F) (vOf hl)) (-(m : ℤ)))
-    (fun x hx => MonoidHom.mem_ker.2 (finprod_eq_one_of_forall_eq_one fun w => cw_evJ_eq_one_of_mem_Bo hl hS m hx w)) (isOpen_congruenceUnitIdeles _ _)
-
-theorem cyc_int [IsCMField F] {b : 𝓞 F} (hb : b ≠ 0) (b0 : (b : F) ≠ 0) : cyc0 hl hS m (io F (Units.mk0 (b : F) b0)) = 1 := by
-  have hev : ∀ w : Pl F, ((evJ w (io F (Units.mk0 (b : F) b0)) : (FinitePlaceCompletion w)ˣ) : FinitePlaceCompletion w) = algebraMap F (FinitePlaceCompletion w) b := fun w => by
-    rw [coe_ideleComponent]; rfl
-  have hod : ∀ w : Pl F, od (evJ w (io F (Units.mk0 (b : F) b0))) = cnt w b := fun w =>
-    completion_ord_eq_iff.2 (by rw [hev]; exact v_b hb)
-  obtain ⟨n, hn, hd⟩ := exists_pow_dvd_Qn_sub_prod hl hS m hb
-  have f1 : (Function.mulSupport fun w : Pl F => ((if (l : 𝓞 F) ∈ w.asIdeal then 1 else
-      Ideal.absNorm w.asIdeal ^ cnt w b : ℕ))).Finite := (cnt_fin hb).subset fun w hw => by
-    intro e; apply hw; simp [show cnt w b = 0 from e]
-  let x := io F (Units.mk0 (b : F) b0)
-  let Gw : Pl F → ZMod (l ^ m) := fun w => ((cw hl hS m w (evJ w x) : (ZMod (l ^ m))ˣ) : ZMod (l ^ m))
-  let aw : Pl F → ZMod (l ^ m) := fun w => (((if (l : 𝓞 F) ∈ w.asIdeal then 1 else
-      Ideal.absNorm w.asIdeal ^ cnt w b : ℕ)) : ZMod (l ^ m))
-  let bw : Pl F → ZMod (l ^ m) := fun w => if (l : 𝓞 F) ∈ w.asIdeal then Gw w else 1
-  have hG : ∀ w, Gw w = aw w * bw w := fun w => by
-    by_cases h : (l : 𝓞 F) ∈ w.asIdeal
-    · simp [aw, bw, h]
-    · have e1 : Gw w = ((qU hl h m ^ od (evJ w x) : (ZMod (l ^ m))ˣ) : ZMod (l ^ m)) := by
-        simp only [Gw, cw_eq_cq_of_not_mem hl hS m h]; rfl
-      have e2 : aw w = ((Ideal.absNorm w.asIdeal ^ cnt w b : ℕ) : ZMod (l ^ m)) := by simp [aw, h]
-      have e3 : bw w = 1 := by simp [bw, h]
-      rw [e1, e2, e3, mul_one, hod, zpow_natCast, Units.val_pow_eq_pow_val, Nat.cast_pow]
-      rfl
-  have hV : ((cyc0 hl hS m x : (ZMod (l ^ m))ˣ) : ZMod (l ^ m)) = ∏ᶠ w, Gw w :=
-    map_finprod (Units.coeHom (ZMod (l ^ m))) (supp_fin hl hS m x)
-  have fa : (Function.mulSupport aw).Finite := f1.subset fun w hw e => hw
-    ((congrArg (Nat.cast : ℕ → ZMod (l ^ m)) e).trans Nat.cast_one)
-  have sS : Function.mulSupport bw ⊆ (PlacesOverHom (algebraMap ℚ F) (vOf hl) : Set (Pl F)) := fun w hw => by
-    rw [Finset.mem_coe, mem_placesOverHom, ov_iff_mem_asIdeal hl]
-    by_contra h; exact hw (by simp [bw, h])
-  have fb : (Function.mulSupport bw).Finite := (Finset.finite_toSet _).subset sS
-  have hA : ∏ᶠ w, aw w = (PrimeToLNorm l b : ZMod (l ^ m)) := (map_finprod (Nat.castRingHom (ZMod (l ^ m))) f1).symm
-  have hB : ∏ᶠ w, bw w = ∏ w ∈ PlacesOverHom (algebraMap ℚ F) (vOf hl), Gw w := by
-    rw [finprod_eq_prod_of_mulSupport_subset _ sS]
-    exact Finset.prod_congr rfl fun w hw => by simp [bw, (ov_iff_mem_asIdeal hl).1 (mem_placesOverHom.1 hw)]
-  have hQ : (PrimeToLNorm l b : ZMod (l ^ m)) = ((∏ w ∈ PlacesOverHom (algebraMap ℚ F) (vOf hl), n w : ℤ) : ZMod (l ^ m)) := by
-    have := (ZMod.intCast_eq_intCast_iff_dvd_sub (∏ w ∈ PlacesOverHom (algebraMap ℚ F) (vOf hl), n w) (PrimeToLNorm l b : ℤ) (l ^ m)).2
-      (by exact_mod_cast hd)
-    rw [this]; simp
-  apply Units.ext
-  rw [Units.val_one, hV, finprod_congr hG, finprod_mul_distrib fa fb, hA, hB, hQ, Int.cast_prod,
-    ← Finset.prod_mul_distrib]
-  refine Finset.prod_eq_one fun w hw => ?_
-  have h := (ov_iff_mem_asIdeal hl).1 (mem_placesOverHom.1 hw)
-  have := cl_gen (hS w h) m (evJ w x) (hod w) (by rw [hev]; exact hn w h)
-  rw [mul_comm]
-  simp only [Gw, cw_eq_cl_of_mem_asIdeal hl hS m h]
-  exact this
-
-theorem cyc_triv [IsCMField F] (a : Fˣ) : cyc0 hl hS m (io F a) = 1 := by
-  obtain ⟨b, c, hc, e⟩ := IsFractionRing.div_surjective (A := 𝓞 F) (a : F)
-  have c0 : c ≠ 0 := nonZeroDivisors.ne_zero hc
-  have cc : (c : F) ≠ 0 := by simpa using c0
-  have bb : (b : F) ≠ 0 := fun z => a.ne_zero (by
-    rw [← e]; show (b : F) / (c : F) = 0; rw [z, zero_div])
-  have b0 : b ≠ 0 := fun z => bb (by simp [z])
-  have h : a = Units.mk0 (b : F) bb * (Units.mk0 (c : F) cc)⁻¹ := Units.ext (by
-    rw [← e]; simp [div_eq_mul_inv])
-  rw [h, map_mul, map_inv, map_mul, map_inv, cyc_int hl hS m b0 bb, cyc_int hl hS m c0 cc]
-  simp
 end ArithmeticGroupCohomology.DegreeOneReductionModPower
 end
 end
@@ -893,73 +609,8 @@ def prodSqLocalChar (T : Finset (Pl F)) : (AutomorphicRepresentationsGL.FiniteAd
   map_mul' x y := by
     simp only [map_mul, mul_pow]; exact Finset.prod_mul_distrib
 
-theorem chi_ker (T X : Finset (Pl F))
-    (hu : ∀ u : (𝓞 F)ˣ, (∀ w ∈ X, (u : 𝓞 F) - 1 ∈ w.asIdeal) → ∃ y : (𝓞 F)ˣ, u = y ^ (l ^ m * (l - 1)))
-    (a : Fˣ) {u : (AutomorphicRepresentationsGL.FiniteAdeles₄ F)ˣ} (hU : u ∈ CongruenceUnitIdeles₂ X (-1)) (e : io F a * u = 1) : prodSqLocalChar hl hS m T u = 1 := by
-  obtain ⟨h1, h2⟩ := valued_of_mem_congruenceUnitIdeles hU
-  have hc : ∀ w : Pl F, algebraMap F (FinitePlaceCompletion w) (a : F) * u.val w = 1 := fun w => by
-    have := congrArg (fun t : (AutomorphicRepresentationsGL.FiniteAdeles₄ F)ˣ => ((evJ w t : (FinitePlaceCompletion w)ˣ) : FinitePlaceCompletion w)) e
-    simp only [map_mul, Units.val_mul, map_one, Units.val_one, coe_ideleComponent] at this
-    exact this
-  have hv : ∀ w : Pl F, w.valuation F (a : F) = 1 := fun w => by
-    rw [← WeilDeligneTheory.F.val_alg]
-    have := congrArg Valued.v (hc w)
-    rwa [map_mul, h1 w, mul_one, map_one] at this
-  obtain ⟨ε, hε⟩ := unit_of_val hv
-  obtain ⟨y, hy⟩ := hu ε fun w hw => by
-    rw [← w.valuation_lt_one_iff_mem (K := F), ← WeilDeligneTheory.F.val_alg, lt_one_iff]
-    have e1 : algebraMap F (FinitePlaceCompletion w) (algebraMap (𝓞 F) F ((ε : 𝓞 F) - 1)) =
-        algebraMap F (FinitePlaceCompletion w) (a : F) * (1 - u.val w) := by
-      rw [mul_sub, hc w, mul_one, map_sub, map_one, map_sub, map_one]
-      congr 1
-      exact congrArg _ hε
-    rw [e1, map_mul, WeilDeligneTheory.F.val_alg, hv w, one_mul, Valuation.map_sub_swap]
-    exact h2 w hw
-  let Y : Fˣ := Units.map (algebraMap (𝓞 F) F).toMonoidHom y
-  have ha : a = Y ^ (l ^ m * (l - 1)) := Units.ext (by
-    rw [← hε, hy]; simp [Y])
-  have hu' : u = (io F a)⁻¹ := (inv_eq_of_mul_eq_one_right e).symm
-  rw [hu', ha, map_inv, map_pow, map_pow, pow_K hl, inv_one]
-
 def zmodUnitsToIntegralClosureModPow (l m : ℕ) [Fact l.Prime] : (ZMod (l ^ m))ˣ →* (IntegralClosureModPow l m)ˣ := Units.map (zHom (prime_pow_eq_zero_integralClosureModPow m)).toMonoidHom
 
-structure IsExtendedCharacter [Fact l.Prime] (T X : Finset (Pl F)) (μ : (AutomorphicRepresentationsGL.FiniteAdeles₄ F)ˣ →* (IntegralClosureModPow l m)ˣ) : Prop where
-  one : ∀ a, μ (io F a) = 1
-  onU : ∀ u ∈ CongruenceUnitIdeles₂ X (-1), μ u = zmodUnitsToIntegralClosureModPow l m (prodSqLocalChar hl hS m T u)
-  opn : IsOpen (μ.ker : Set (AutomorphicRepresentationsGL.FiniteAdeles₄ F)ˣ)
-  fin : Finite μ.range
-
-theorem ex_mu [Fact l.Prime] (T X : Finset (Pl F))
-    (hu : ∀ u : (𝓞 F)ˣ, (∀ w ∈ X, (u : 𝓞 F) - 1 ∈ w.asIdeal) → ∃ y : (𝓞 F)ˣ, u = y ^ (l ^ m * (l - 1))) :
-    ∃ μ, IsExtendedCharacter hl hS m T X μ := by
-  obtain ⟨μ, hμ⟩ := WeilDeligneTheory.B.extend_div (M := (AutomorphicRepresentationsGL.FiniteAdeles₄ F)ˣ) (K := Fˣ × CongruenceUnitIdeles₂ X (-1)) (A := (IntegralClosureModPow l m)ˣ)
-    (fun n hn => pow_surjective_units_integralClosureModPow (l := l) m n hn)
-    ((io F).coprod (CongruenceUnitIdeles₂ X (-1)).subtype)
-    (((zmodUnitsToIntegralClosureModPow l m).comp (prodSqLocalChar hl hS m T)).comp ((CongruenceUnitIdeles₂ X (-1)).subtype.comp (MonoidHom.snd Fˣ (CongruenceUnitIdeles₂ X (-1))))) (by
-      rintro ⟨a, u⟩ hz
-      have : prodSqLocalChar hl hS m T u = 1 := chi_ker hl hS m T X hu a u.2 (MonoidHom.mem_ker.1 hz)
-      rw [MonoidHom.mem_ker]
-      show zmodUnitsToIntegralClosureModPow l m (prodSqLocalChar hl hS m T (u : (AutomorphicRepresentationsGL.FiniteAdeles₄ F)ˣ)) = 1
-      rw [this, map_one])
-  have h1 : ∀ a, μ (io F a) = 1 := fun a => by simpa using hμ (a, 1)
-  have h2 : ∀ u ∈ CongruenceUnitIdeles₂ X (-1), μ u = zmodUnitsToIntegralClosureModPow l m (prodSqLocalChar hl hS m T u) := fun u hu' => by
-    simpa using hμ (1, ⟨u, hu'⟩)
-  have hB : ∀ b ∈ CongruenceUnitIdeles₂ (X ∪ T) (-((m : ℤ) + 1)), μ b = 1 := fun b hb => by
-    obtain ⟨b1, b2⟩ := valued_of_mem_congruenceUnitIdeles hb
-    have hbX : b ∈ CongruenceUnitIdeles₂ X (-1) := mem_Bo_of_valued b1 fun w hw =>
-      (b2 w (Finset.mem_union_left _ hw)).trans (exp_le_exp.2 (by omega))
-    have hc : prodSqLocalChar hl hS m T b = 1 := Finset.prod_eq_one fun w hw => by
-      have : cw hl hS m w (evJ w b) = 1 := by
-        by_cases h : (l : 𝓞 F) ∈ w.asIdeal
-        · rw [cw_eq_cl_of_mem_asIdeal hl hS m h]
-          exact cl_one _ m (by rw [coe_ideleComponent]; exact b1 w) (by
-            rw [coe_ideleComponent]; exact (b2 w (Finset.mem_union_right _ hw)).trans (exp_le_exp.2 (by omega)))
-        · rw [cw_eq_cq_of_not_mem hl hS m h]
-          exact cq_eq_one_of_valued_eq_one hl h m (by rw [coe_ideleComponent]; exact b1 w)
-      rw [this, one_pow]
-    rw [h2 b hbX, hc, map_one]
-  exact ⟨μ, h1, h2, Subgroup.isOpen_mono (fun b hb => MonoidHom.mem_ker.2 (hB b hb)) (isOpen_congruenceUnitIdeles _ _),
-    fin_range μ (isOpen_congruenceUnitIdeles _ _) hB h1⟩
 end ArithmeticGroupCohomology.DegreeOneReductionModPower
 end
 end
@@ -973,9 +624,6 @@ open scoped Classical
 noncomputable section
 namespace ArithmeticGroupCohomology.DegreeOneReductionModPower
 variable {l : ℕ} {F : CharactersWithLocalConditions.Fld} [NumberField F]
-
-theorem isDegreeOneUnramified_of_splitC (hl : l.Prime) (h : MiddleDegreeVanishing.SplitsCompletelyIn F l) (w : Pl F) (hw : (l : 𝓞 F) ∈ w.asIdeal) : Dg l w :=
-  ⟨hl, (h w hw).1, (h w hw).2⟩
 
 theorem v_one_of {w : Pl F} {y : FinitePlaceCompletion w} (h : Valued.v (y - 1) < 1) : Valued.v y = 1 := by
   have := Valuation.map_one_add_of_lt Valued.v h
@@ -1002,101 +650,7 @@ theorem chi_j_in (hl : l.Prime) (hS : ∀ w : Pl F, (l : 𝓞 F) ∈ w.asIdeal �
   rw [Finset.prod_eq_single w (fun u _ hu => by rw [evJ_jI_of_ne hu, map_one, one_pow])
     (fun h => absurd hw h), ideleEval_localInclusion_self]
 
-theorem cyc_ex [Fact l.Prime] [IsCMField F] (hl : l.Prime) (hS : ∀ w : Pl F, (l : 𝓞 F) ∈ w.asIdeal → Dg l w) {m : ℕ} {E : Cf l} {A : Type} [CommRing A] [Algebra (OE E) A] (hA : (l : A) ^ m = 0) :
-    ∃ cyc : LocalGlobalTorsion.RC F A, (∀ a, ∃ o : OE E, (cyc.η a : A) = algebraMap _ _ o) ∧
-      (∀ w ∉ UnitaryTraceFormula.ovP F l, cyc.Unr w ∧ ∀ ϖ, TameTaylorWilesSystems.Unif ϖ → (cyc.loc w ϖ.val : A) = LocalGlobalTorsion.qw w) ∧
-      ∀ w ∈ UnitaryTraceFormula.ovP F l, ∀ y (n : ℤ), Valued.v y = 1 → CongruentIntModPow w m y n → (cyc.loc w y : A) * n = 1 := by
-  let ι : (ZMod (l ^ m))ˣ →* Aˣ := Units.map (zHom hA).toMonoidHom
-  have hι : ∀ c, ((ι c : Aˣ) : A) = zHom hA (c : ZMod (l ^ m)) := fun _ => rfl
-  let cy : LocalGlobalTorsion.RC F A := ⟨ι.comp (cyc0 hl hS m), Subgroup.isOpen_mono (fun x hx => MonoidHom.mem_ker.2 (by
-      rw [MonoidHom.comp_apply, MonoidHom.mem_ker.1 hx, map_one])) (cyc_open hl hS m), fun a => by
-      show ι (cyc0 hl hS m (io F a)) = 1
-      rw [cyc_triv hl hS m a, map_one]⟩
-  have hloc : ∀ (w : Pl F) (y : FinitePlaceCompletion w) (y0 : y ≠ 0), ((cy.loc w y : Aˣ) : A) =
-      zHom hA ((cw hl hS m w (Units.mk0 y y0) : (ZMod (l ^ m))ˣ) : ZMod (l ^ m)) := fun w y y0 => by
-    rw [LocalGlobalTorsion.RC.loc, dif_neg y0]
-    show ((ι (cyc0 hl hS m (AutomorphicRepresentationsGL.localIdeleEmbedding₂ w (Units.mk0 y y0)).2) : Aˣ) : A) = _
-    rw [cyc0_jI_eq_cw]; rfl
-  refine ⟨cy, fun a => ?_, fun w hw => ⟨fun y hy => ?_, fun ϖ hϖ => ?_⟩, fun w hw y n hy hn => ?_⟩
-  · obtain ⟨k, hk⟩ := ZMod.intCast_surjective ((cyc0 hl hS m a : (ZMod (l ^ m))ˣ) : ZMod (l ^ m))
-    refine ⟨(k : OE E), ?_⟩
-    show ((ι (cyc0 hl hS m a) : Aˣ) : A) = _
-    rw [hι, ← hk, map_intCast, map_intCast]
-  · have y0 : y ≠ 0 := fun e => by rw [e, map_zero] at hy; exact zero_ne_one hy
-    apply Units.ext
-    rw [hloc w y y0, cw_eq_cq_of_not_mem hl hS m hw, cq_eq_one_of_valued_eq_one hl hw m (by simpa using hy)]
-    simp
-  · have y0 : ϖ.val ≠ 0 := ϖ.ne_zero
-    have e : Units.mk0 ϖ.val y0 = ϖ := Units.ext rfl
-    rw [hloc w _ y0, e, cw_eq_cq_of_not_mem hl hS m hw, cq_eq_absNorm_of_od_eq_one hl hw m (completion_ord_eq_iff.2 hϖ), map_natCast]
-  · have y0 : y ≠ 0 := fun e => by rw [e, map_zero] at hy; exact zero_ne_one hy
-    have := cl_spec (hS w hw) m (y := Units.mk0 y y0) (by simpa using hy) (n := n) hn
-    rw [hloc w y y0, cw_eq_cl_of_mem_asIdeal hl hS m hw]
-    have h2 := congrArg (zHom hA) this
-    rwa [map_mul, map_intCast, map_one] at h2
 end ArithmeticGroupCohomology.DegreeOneReductionModPower
 
-namespace ArithmeticGroupCohomology
-open DegreeOneReductionModPower
-theorem psiEx2 : PsiEx2 := by
-  intro l _ F _ _ E₁ m X fd hsp hX hu
-  have hl : l.Prime := Fact.out
-  have hS := isDegreeOneUnramified_of_splitC hl hsp
-  choose μ hμ using fun T : Finset (Pl F) => ex_mu hl hS m T X hu
-  let S := PlacesOverHom (algebraMap ℚ F) (vOf hl)
-  let St : Set (IntegralClosureModPow l m)ˣ := ⋃ T ∈ S.powerset, ((μ T).range : Set (IntegralClosureModPow l m)ˣ)
-  have hfin : St.Finite := S.powerset.finite_toSet.biUnion fun T _ =>
-    have := (hμ T).fin
-    Set.toFinite _
-  let Lf : Set (Ql l) := (fun d => ((lf d : Ol l) : Ql l)) '' St
-  have hLf : Lf.Finite := hfin.image _
-  have fdA : FiniteDimensional ℚ_[l] (IntermediateField.adjoin ℚ_[l] Lf) :=
-    have : Finite Lf := hLf
-    IntermediateField.finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x
-  refine ⟨E₁ ⊔ IntermediateField.adjoin ℚ_[l] Lf, le_sup_left, inferInstance, fun A _ _ hA =>
-    ⟨cyc_ex hl hS hA, fun Js hJs => ?_⟩⟩
-  let T := S.filter (· ∈ Js)
-  have hT : T ∈ S.powerset := Finset.mem_powerset.2 (Finset.filter_subset _ _)
-  have memT : ∀ w, w ∈ T ↔ w ∈ Js := fun w => by
-    simp only [T, Finset.mem_filter, and_iff_right_iff_imp]
-    exact fun h => mem_placesOverHom.2 ((ov_iff_mem_asIdeal hl).2 (hJs h))
-  have hE : ∀ x, ((lf (μ T x) : Ol l) : Ql l) ∈ E₁ ⊔ IntermediateField.adjoin ℚ_[l] Lf := fun x =>
-    (le_sup_right : IntermediateField.adjoin ℚ_[l] Lf ≤ _)
-      (IntermediateField.subset_adjoin _ _ ⟨μ T x, Set.mem_biUnion hT ⟨x, rfl⟩, rfl⟩)
-  obtain ⟨ψ, h1, h2, h3⟩ := rc_of hA (μ T) (hμ T).opn (hμ T).one hE
-  have hone : ∀ (w : Pl F) (y : FinitePlaceCompletion w) (y0 : y ≠ 0), w ∉ T → Valued.v y = 1 →
-      (w ∈ X → Valued.v (y - 1) ≤ exp (-1 : ℤ)) → ψ.loc w y = 1 := fun w y y0 hw hy hx => by
-    rw [LocalGlobalTorsion.RC.loc, dif_neg y0]
-    apply h2
-    rw [(hμ T).onU _ (jI_mem_congruenceUnitIdeles (by simpa using hy) (by simpa using hx)), chi_j_ne hl hS m hw, map_one]
-  refine ⟨ψ, h1, fun w hwX hwJ y hy => ?_, fun w hw y hy => ?_, fun w hw y n hy hn => ?_⟩
-  · have y0 : y ≠ 0 := fun e => by rw [e, map_zero] at hy; exact zero_ne_one hy
-    exact hone w y y0 (fun h => hwJ ((memT w).1 h)) hy fun h => absurd h hwX
-  · have hy1 := v_one_of hy
-    have y0 : y ≠ 0 := fun e => by rw [e, map_zero] at hy1; exact zero_ne_one hy1
-    exact hone w y y0 (fun h => hX w hw (hJs ((memT w).1 h))) hy1 fun _ => lt_one_iff.1 hy
-  · have y0 : y ≠ 0 := fun e => by rw [e, map_zero] at hy; exact zero_ne_one hy
-    have hwT := (memT w).2 hw
-    have hlw : (l : 𝓞 F) ∈ w.asIdeal := hJs hw
-    have hj : (AutomorphicRepresentationsGL.localIdeleEmbedding₂ w (Units.mk0 y y0)).2 ∈ CongruenceUnitIdeles₂ X (-1) :=
-      jI_mem_congruenceUnitIdeles (by simpa using hy) fun hx => absurd (hJs hw) (hX w hx)
-    have e1 := (hμ T).onU _ hj
-    rw [chi_j_in hl hS m hwT] at e1
-    obtain ⟨k, hk⟩ := ZMod.intCast_surjective
-      ((cw hl hS m w (Units.mk0 y y0) ^ 2 : (ZMod (l ^ m))ˣ) : ZMod (l ^ m))
-    have e2 : ((μ T (AutomorphicRepresentationsGL.localIdeleEmbedding₂ w (Units.mk0 y y0)).2 : (IntegralClosureModPow l m)ˣ) : IntegralClosureModPow l m) = (k : IntegralClosureModPow l m) := by
-      rw [e1]
-      show zHom (prime_pow_eq_zero_integralClosureModPow m) ((cw hl hS m w (Units.mk0 y y0) ^ 2 : (ZMod (l ^ m))ˣ) : ZMod (l ^ m)) = _
-      rw [← hk, map_intCast]
-    have e3 := h3 _ k e2
-    have hcl := cl_spec (hS w hlw) m (y := Units.mk0 y y0) (by simpa using hy) (n := n) hn
-    rw [← cw_eq_cl_of_mem_asIdeal hl hS m hlw] at hcl
-    have e4 : ((k : ZMod (l ^ m)) * (n : ZMod (l ^ m)) ^ 2) = 1 := by
-      rw [hk, Units.val_pow_eq_pow_val, ← mul_pow, hcl, one_pow]
-    have e5 := congrArg (zHom hA) e4
-    rw [map_mul, map_pow, map_intCast, map_intCast, map_one] at e5
-    rw [LocalGlobalTorsion.RC.loc, dif_neg y0, e3]
-    exact e5
-end ArithmeticGroupCohomology
 end
 end

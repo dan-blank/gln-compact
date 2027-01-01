@@ -141,11 +141,6 @@ def CornerGermSemilinear : Prop := ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPS
   (∀ γ ∈ S.X.PointwiseFixingSubgroup (T ∪ S.X.ConstantField₃), ψ' (s * γ * s⁻¹) = S.X.res s • ψ (f * S.π v γ * f⁻¹) ∧ c' (s * γ * s⁻¹) = S.X.res s • c (f * S.π v γ * f⁻¹)) →
   zC p (S.X.χ s) * cr S.X S.t ψ' c' (s • V) = S.X.res s • S.cv ψ c f v V
 def CornerKernelWeightZero : Prop := AA fun p _ Y Z A => ∀ [Algebra SeriesGrowthTranscendence.Ab ℂ_[p]] O h (x : Ix h → _) S, Y.IsSurfaceSystemOf O x → Z.HasWeightsZeroOne₂ A → Z.HoldsNearOne A Z.H2 → Z.IsVertexArithmeticGroupNearOne A S → (∀ m, ∀ ζ ∈ PrimePowerTorsionTuples p m, S.CocycleValueSpan O x ζ = Z.W0 A O x ζ) ∧ Dim p (S.CocycleValueSpan O x)
-def FibreTransport : Prop := AA fun p _ Y Z A => ∀ X t S e, Z.IsBoundedFibreOverLine A X t S → ∃ (s : S.X.Au) (S' : NodalCurveWithGroup p Y.Q Y.g) (i : S.X.Ω ≃ₐ[Qb p] S'.X.Ω) (ν : Fin (S.r + 1) ≃ Fin (S'.r + 1)),
-  Z.IsBoundedFibreOverLine (A.map (MulAut.conj e).toMonoidHom) X t S' ∧ S'.k = S.k ∧ S.X.res s = Z.pr e ∧ s S.t = S.t ∧ i S.t = S'.t ∧ S'.B = Z.pr e '' S.B ∧
-    (∀ (O : Subgroup Y.Q) G G', (∀ f v, G' (Z.κ e f) (ν v) = i (s (G f v))) → (S'.IsLayerDualisingSection (O.map (Z.κ e).toMonoidHom) G' ↔ S.IsLayerDualisingSection O G)) ∧ ∀ v, (∀ z, i (s z) ∈ S'.M (ν v) ↔ z ∈ S.M v) ∧
-    (∀ γ ∈ S.X.PointwiseFixingSubgroup (S.M v), ∀ γ' : S'.X.Au, (∀ z, γ' (i (s z)) = i (s (γ z))) → S'.π (ν v) γ' = Z.κ e (S.π v γ)) ∧ ∀ V V', (∀ z, i (s z) ∈ V' ↔ z ∈ V) → (S'.IsMarkedPlaceAtVertex (ν v) V' ↔ S.IsMarkedPlaceAtVertex v V) ∧
-      ∀ (O : OpenSubgroup Y.Q) l f, NodalCurveWithGroup.IsCharacterCocyclePair O.toSubgroup 1 l → V ∈ S.X.PP S.t S.Bᶜ → zC p (S.X.χ s) * S'.cv 1 (fun u => Z.pr e • l (Z.κ e⁻¹ u)) (Z.κ e f) (ν v) V' = Z.pr e • S.cv 1 l f v V
 def ForAllCompleteValueGroups (T : ∀ (p : ℕ) [Fact p.Prime] (Q : Type) [Group Q] [TopologicalSpace Q] (g : ℕ) (_ : NodalCurveWithGroup p Q g) (A : Type) [NormedAddCommGroup A], ℝ → Prop) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [TotallyDisconnectedSpace Q] g (S : NodalCurveWithGroup p Q g) (A : Type) [NormedAddCommGroup A]
     [IsUltrametricDist A] [CompleteSpace A] (M : ℝ), p ≠ 2 → (∀ U : OpenSubgroup Q, ∃ e, U.toSubgroup.index = p ^ e) → (∀ a : A, ‖p • a‖ * p ≤ ‖a‖) → 0 ≤ M → T p Q g S A M
@@ -157,16 +152,8 @@ def LayerMayerVietoris : Prop := ForAllCompleteValueGroups fun _ _ Q _ _ _ S A _
   (∀ f i a, S.y (i, true) a ∈ O → l (f * S.τ i) (S.vx (i, false)) (S.y (i, false) a) + l f (S.vx (i, true)) (S.y (i, true) a) = 0) →
   ∃ m : Q → A, ContinuousOn m O ∧ (∀ u ∈ O, ‖m u‖ ≤ M ∧ ∀ w ∈ O, m (u * w) = m u + m w) ∧ ∀ f v, ∀ u ∈ D v ∩ O, m (f * u * f⁻¹) = l f v u
 def DecompositionLocalConj : Prop := ForAllUnramifiedBaseExtensions fun _ _ _ Z W => ∀ V ∈ W.P, Z.Lo (W.De V) ∧ ∀ e, W.De (W.π e • V) = (W.De V).map (MulAut.conj e).toMonoidHom
-def HomActionMatrixExists : Prop := ForAllUnramifiedBaseExtensions fun _ _ Y _ W => ∀ O h (x : Ix h → _), Y.IsSurfaceSystemOf O x → ∃ U T ρ, W.IsHomActionMatrix O x U T ρ
-def SenOperatorWeightCriterion : Prop := ForAllUnramifiedBaseExtensions fun _ _ Y Z W => ∀ O h (x : Ix h → _) U T ρ, Y.IsSurfaceSystemOf O x → W.IsHomActionMatrix O x U T ρ → ∀ V ∈ W.P, (Z.HasWeightsZeroOneOn (W.De V) O ↔ ∃ w, (∀ i, w i = 0 ∨ w i = -1) ∧ W.X.IsHodgeTateAtValuation ρ V w) ∧
-  (Z.HasWeightsZeroOneOn (W.De V) O → ∀ Θ, W.X.IsSenOperatorAt ρ V Θ → Θ * Θ = -Θ ∧ ∀ l, NodalCurveWithGroup.IsCharacterCocyclePair O 1 l → (l ∈ Z.WeightHomSpan₂ (W.De V) O 0 ↔ Θ *ᵥ (l ∘ x ∘ finSumFinEquiv.symm) = 0))
-def WeightsSpreadOverPlaces : Prop := ForAllUnramifiedBaseExtensions fun _ _ _ Z W => ∀ V ∈ W.P, ∀ V' ∈ W.P, Z.HasWeightsZeroOne₂ (W.De V) → Z.HasWeightsZeroOne₂ (W.De V')
-def BaseCoordinateStatement : Prop := ForAllUnramifiedBaseExtensions fun p _ _ _ W => ∀ t ∈ adjoin (Qb p) W.S, Transcendental (Qb p) t → ∃ B : Set (Qb p), B.Finite ∧ ∀ V ∈ W.X.PP t Bᶜ, V ∈ W.P ∧ ∀ s ∈ W.X.PointwiseFixingSubgroup (insert t W.X.ConstantField₃), s • V = V → s ∈ W.X.PointwiseFixingSubgroup W.S
 def SmoothFibreTower : Prop := ∀ (p : ℕ) [Fact p.Prime] (Y : ClosedProPSurfaceGroup p) (S : NodalCurveWithGroup p Y.Q Y.g), S.k = 0 → S.r = 0 ∧ ∃ (T : BranchedGaloisCover (Qb p) Y.Q) (i : T.KK →ₐ[Qb p] S.X.Ω), T.IsFreeOnPlacesWithGenus Y.g ∧ (fx _ T.af ⊤).map i = S.M 0 ∧
   (∀ q, ∃ s ∈ S.X.PointwiseFixingSubgroup (S.M 0), S.π 0 s = q) ∧ (∀ s ∈ S.X.PointwiseFixingSubgroup (S.M 0), ∀ z, i (T.af (S.π 0 s) z) = s (i z)) ∧ ∀ z, (∀ s ∈ S.X.PointwiseFixingSubgroup (S.M 0), S.π 0 s = 1 → s z = z) → z ∈ i.range
-def FibreAtEachPlace : Prop := ForAllUnramifiedBaseExtensions fun p _ Y Z W => ∀ V ∈ W.P, Z.HasWeightsZeroOne₂ (W.De V) → Z.HoldsNearOne (W.De V) Z.H2 → ∀ X t, Transcendental (Qb p) t → (∃ S, Z.IsBoundedFibreOverLine (W.De V) X t S) ∧ ∀ S, Z.IsBoundedFibreOverLine (W.De V) X t S →
-  ∀ [Algebra SeriesGrowthTranscendence.Ab ℂ_[p]] O h (x : Ix h → _), Y.IsSurfaceSystemOf O x → (∀ m, ∀ ζ ∈ PrimePowerTorsionTuples p m, S.CocycleValueSpan O x ζ = Z.W0 (W.De V) O x ζ) ∧ Dim p (S.CocycleValueSpan O x) ∧
-    ∀ U T ρ Θ, W.IsHomActionMatrix O x U T ρ → W.X.IsSenOperatorAt ρ V Θ → Θ * Θ = -Θ ∧ ∀ α, α ∈ S.CocycleValueSpan O x 1 ↔ Θ *ᵥ (α ∘ finSumFinEquiv.symm) = 0
 def CurveChangeOfConstants : Prop := ∀ (p : ℕ) [Fact p.Prime] (Q k κ k' κ' : Type) [Group Q] [TopologicalSpace Q] [Field k] [CharZero k] [Field κ] [Algebra k κ] [IsAlgClosure k κ] [Field k'] [Field κ'] [Algebra k' κ']
   (f : k →+* k') (ι : κ ≃+* κ') (R : (κ ≃ₐ[k] κ) → (Q → Q) → Prop) (R' : (κ' ≃ₐ[k'] κ') → (Q → Q) → Prop), (∀ a, ι (algebraMap k κ a) = algebraMap k' κ' (f a)) →
   (∀ σ σ' c, (∀ y, ι (σ y) = σ' (ι y)) → R' σ' c → R σ c) → SurfaceActionLimitTower.IsCompleteCurveOuterAction p R → SurfaceActionLimitTower.IsCompleteCurveOuterAction p R'
@@ -182,7 +169,6 @@ def N0 : Prop := ∀ T : ∀ (_ _ : ℕ) (Q E : Type) [Group Q] [Group E], (Q �
   (ForAllBaseExtensionNormalForms fun p _ Y Z W G o w d n h s c => T p Y.g Y.Q Z.E Z.j G d (∃ V ∈ W.P, o V) (∃ V ∈ W.P, w V) n h s c (∀ V ∈ W.P, o V)) → ForAllSurfaceGroupSettings T
 def N1 : Prop := ForAllBaseExtensionNormalForms fun _ _ _ Z W _ o _ d n h _ _ => (∀ V ∈ W.P, o V → Z.ExistsTowerActedOn (W.De V)) ∧ (d → W.HasPlacesWithSmallValues o) ∧ (n ↔ Z.HasNoStableCyclicClass ⊤) ∧ (h ↔ ∀ e, Z.H2 e)
 def N2 : Prop := ForAllBaseExtensionNormalForms fun _ _ _ Z W _ _ w _ _ _ _ _ => ∀ V, w V ↔ Z.HasWeightsZeroOne₂ (W.De V)
-def SurfaceActionCore : Prop := ForAllBaseExtensionNormalForms fun _ _ _ Z W _ _ _ _ n _ _ c => (∀ V ∈ W.P, Z.HasWeightsZeroOne₂ (W.De V) ∧ Z.HoldsNearOne (W.De V) Z.H2) → n → c
 def F1 : Prop := SurfaceActionLimitTower.ForAllSurfaceExtensionsOverCurve fun _ _ _ _ _ _ _ _ _ o w n _ _ _ => o → w ∧ n
 def CurveWithInvolutionExists : Prop := ∀ (k : Type) [Field k] [CharZero k] (r : ℕ), ∃ (Ω : Type) (_ : Field Ω) (_ : Algebra k Ω) (_ : IsAlgClosed Ω) (M₀ M : IntermediateField k Ω), M₀ ≤ M ∧ relfinrank M₀ M = 2 ∧ Cv M₀ ∅ ∧ Cv M ∅ ∧
   ∀ [CharZero (algebraicClosure k Ω)] [IsAlgClosed (algebraicClosure k Ω)], IsFunctionFieldOfGenus (algebraicClosure k Ω) (CurvesBelowTowersStatements.GeometricFunctionField M) r

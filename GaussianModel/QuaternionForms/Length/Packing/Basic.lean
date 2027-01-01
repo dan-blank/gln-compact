@@ -13,8 +13,6 @@ instance nominal [Finite ι] [Finite κ] [Nominal A] : Nominal (Matrix ι κ A) 
 
 theorem entry_apart {i j} (h : a ⫫ z) : a i j ⫫ z := h.of fun _ e => congrFun₂ e i j
 
-theorem lies_iff [Finite ι] [Finite κ] {S} : Lies S a ↔ ∀ i j, Lies S (a i j) := (lies_pi (x := fun i j => a i j)).trans (forall_congr' fun _ => lies_pi)
-
 theorem copy_mul [Fintype κ] (g : 𝔖) (a : Matrix ι κ A) (b : Matrix κ μ A) : g • (a * b) = g • a * g • b := by
   ext; simp [mul_apply, Finset.smul_sum]
 

@@ -40,8 +40,6 @@ def ofQuot (U : OpenSubgroup G) (α : G ⧸ U.toSubgroup →* ℂ_[p]ˣ) : Finit
 @[simp] theorem ev_of (g : G) : ψ.ev x (of A g) = ψ.u g := eval_of ..
 @[simp] theorem ev_algebraMap (a : A) : ψ.ev x (algebraMap A _ a) = x a := eval_algebraMap ..
 theorem ev_push (φ : H →ₜ* G) (Θ) : ψ.ev x (push A φ Θ) = (ψ.comp φ).ev x Θ := eval_push ..
-theorem ev_mapCoeff (f : A' →+* A) (Θ) : ψ.ev x (mapCoeff G f Θ) = ψ.ev (x.comp f) Θ := eval_mapCoeff ..
-
 end FiniteOrderCharacter
 
 variable [IsTopologicalGroup G]
@@ -205,11 +203,6 @@ theorem At.push [IsTopologicalGroup H] [CompactSpace H] (h : X.At S) (hη : UnrO
     push A φ (X.meas star S η γ) = X.meas star S η (φ.comp γ) :=
   ext_of_ev X.dense fun x hx ψ => by
     rw [FiniteOrderCharacter.ev_push, h.ev hη hγ hx, h.ev hη (fun w hw g hg => by simp [hγ w hw g hg]) hx]; rfl
-
-theorem At.mapCoeff {X' : Family B L A'} (h : X.At S) (h' : X'.At S) (j : A →+* A')
-    (hj : ∀ x ∈ X'.pts, x.comp j ∈ X.pts ∧ X.π (x.comp j) = X'.π x) (hη : UnrOut S η) (hγ : UnrOut S γ) :
-    mapCoeff G j (X.meas star S η γ) = X'.meas star S η γ :=
-  ext_of_ev X'.dense fun x hx ψ => by rw [FiniteOrderCharacter.ev_mapCoeff, h.ev hη hγ (hj x hx).1, h'.ev hη hγ hx, (hj x hx).2]
 
 end Family
 

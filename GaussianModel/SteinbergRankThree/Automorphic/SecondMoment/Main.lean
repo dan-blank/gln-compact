@@ -60,30 +60,4 @@ theorem energy_le (p : 0 < δ) : ∃ C > (0 : ℝ), ∃ M : ℕ, ∀ ψ : Hecke 
   grw [norm_pow, norm_norm, this, le, u]; gcongr
   simp [abs_of_pos (sub_pos.2 m.1)]; linarith [m.2]
 
-instance hasSecond [HasSieve F] : HasSecond F where
-  out {S} A B := by
-    obtain ⟨C, _, M, h⟩ := energy_le A one_half_pos
-    obtain ⟨D, s⟩ := HasSieve.sieve (F := F) B
-    obtain ⟨c, e⟩ := exists_one F
-    refine ⟨C * (∏ w : InfinitePlace F, (2 + |B|) ^ w.mult) ^ M * (D * (1 + ∫ t, rexp (-t ^ 2))), finrank ℚ F * M, fun Q o T => ?_⟩
-    have o₂ : 1 ≤ Q ^ 2 := one_le_pow₀ o
-    have card := s S Q o c 0
-    simp only [e _ o₂, norm_one, one_pow, mul_one] at card
-    replace card := card.trans (le_mul_of_one_le_right (le_trans (by positivity) card) (one_le_mass A o₂))
-    have i (ψ) (_ : ψ ∈ chars S B Q) := integrable_mul_poly integrable_gauss (Q ^ 2) A.coeff ψ T
-    have sum : ∑ ψ ∈ chars S B Q, blur A (Q ^ 2) ψ T ≤ (∫ t, rexp (-t ^ 2)) * (D * Q ^ 2 * mass (Q ^ 2) A.coeff) := by
-      unfold blur
-      rw [← integral_finsetSum _ i, ← integral_mul_const]
-      refine integral_mono (integrable_finsetSum _ i) (integrable_gauss.mul_const _) fun t => ?_
-      dsimp only; grw [← mul_sum, s S Q o]
-    refine (sum_le_sum (g := fun ψ => C * ((∏ w : InfinitePlace F, (2 + |B|) ^ w.mult) * (1 + |T|) ^ finrank ℚ F) ^ M * (1 + blur A (Q ^ 2) ψ T))
-      fun ψ m => ?_).trans (by grw [← mul_sum, sum_add_distrib, card, sum]; apply le_of_eq; ring)
-    have f := inFamily_of_mem m
-    have := blur_nonneg A (Q ^ 2) ψ T
-    have := one_le_archSize ψ T
-    refine (h ψ f.primitive Q f.le T).trans ?_
-    grw [show Q ^ (3 / 2 + 1 / 2 : ℝ) = Q ^ 2 by norm_num, archSize_le, archSize]
-    gcongr _ * ((∏ w, ?_ ^ _) * _) ^ _ * _ with w
-    simpa [f.even, abs_div] using ((div_le_self (abs_nonneg _) w.one_le_mult).trans (f.frequency w)).trans (le_abs_self B)
-
 end SteinbergRankThree.Analysis.Second

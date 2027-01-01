@@ -44,60 +44,7 @@ private abbrev appAt {X : Cᵒᵖ} (s : (presheafHom F.presheaf N.presheaf).obj 
     (x : F.obj (Opposite.op Y.unop.left)) :
     appAt (toPresheafHom F N X φ) Y x = φ.1 Y.unop.hom.op x := rfl
 
-private noncomputable def linearSub : Subfunctor (presheafHom F.presheaf N.presheaf) where
-  obj X := { s | ∀ (Y : (Over X.unop)ᵒᵖ) (r : R.obj (Opposite.op Y.unop.left))
-    (x : F.obj (Opposite.op Y.unop.left)), appAt s Y (r • x) = r • appAt s Y x }
-  map h _ hs Y r x := hs (Opposite.op ((Over.map h.unop).obj Y.unop)) r x
-
-private noncomputable def ofPresheafHom (X : Cᵒᵖ) (s : (linearSub F N).obj X) : naturalFamilies F N X :=
-  ⟨fun Y f =>
-    { toFun := fun x => appAt s.1 (Opposite.op (Over.mk f.unop)) x
-      map_add' := fun x x' => (s.1.app _).hom.map_add _ _
-      map_smul' := fun r x => s.2 (Opposite.op (Over.mk f.unop)) r x }, by
-    intro Y Z f g x
-    change N.map g (appAt s.1 (Opposite.op (Over.mk f.unop)) x) =
-      appAt s.1 (Opposite.op (Over.mk (g.unop ≫ f.unop))) (F.map g x)
-    have := s.1.naturality (Over.homMk g.unop rfl : Over.mk (g.unop ≫ f.unop) ⟶ Over.mk f.unop).op
-    exact (ConcreteCategory.congr_hom this x).symm⟩
-
-private noncomputable def equivLinearSub (X : Cᵒᵖ) : naturalFamilies F N X ≃ (linearSub F N).obj X where
-  toFun φ := ⟨toPresheafHom F N X φ, fun Y r x => (φ.1 Y.unop.hom.op).map_smul r x⟩
-  invFun s := ofPresheafHom F N X s
-  left_inv φ := by
-    apply naturalFamilies_ext; intro Y f x; rfl
-  right_inv s := by rfl
-
-private noncomputable def isoLinearSub :
-    InternalHom.presheaf F N ⋙ forget AddCommGrpCat ≅ (linearSub F N).toFunctor :=
-  NatIso.ofComponents (fun X => (equivLinearSub F N X).toIso) (by intros; rfl)
-
 variable {F N}
-
-private lemma linearSub_local {J : GrothendieckTopology C}
-    (hNsep : Presieve.IsSeparated J (N.presheaf ⋙ forget AddCommGrpCat))
-    (X : Cᵒᵖ) (s : (presheafHom F.presheaf N.presheaf).obj X)
-    (hs : (linearSub F N).sieveOfSection s ∈ J X.unop) : s ∈ (linearSub F N).obj X := by
-  intro Y r x
-  obtain ⟨Y⟩ := Y
-  apply (hNsep _ (J.pullback_stable Y.hom hs)).ext
-  intro W k hk
-
-  have nat : ∀ x' : F.obj (Opposite.op Y.left),
-      appAt s (Opposite.op (Over.mk (k ≫ Y.hom))) (F.map k.op x') =
-        N.map k.op (appAt s (Opposite.op Y) x') := fun x' =>
-    ConcreteCategory.congr_hom (s.naturality (Over.homMk k rfl : Over.mk (k ≫ Y.hom) ⟶ Y).op) x'
-
-  have hlin : ∀ (ρ : R.obj (Opposite.op W)) (z : F.obj (Opposite.op W)),
-      appAt s (Opposite.op (Over.mk (k ≫ Y.hom))) (ρ • z) =
-        ρ • appAt s (Opposite.op (Over.mk (k ≫ Y.hom))) z := fun ρ z => by
-    have h := hk (Opposite.op (Over.mk (𝟙 W))) ρ z
-    have e := presheafHom_map_app_op_mk_id (F := F.presheaf) (G := N.presheaf) (k ≫ Y.hom) s
-    dsimp only [appAt] at h ⊢
-    erw [e] at h
-    exact h
-  change N.map k.op (appAt s (Opposite.op Y) (r • x)) = N.map k.op (r • appAt s (Opposite.op Y) x)
-  rw [← nat, N.map_smul, ← nat, F.map_smul]
-  exact hlin _ _
 
 end InternalHom
 
@@ -106,24 +53,6 @@ end PresheafOfModules
 end
 
 namespace PresheafOfModules p2m_export "PresheafOfModules" "sheafification sheafify presheaf sections pullback naturality_apply pushforward evaluation inverseImage_W_toPresheaf_eq_inverseImage_isomorphisms map map_comp_apply IsLocallyInjective Hom toPresheaf unit free restriction pullbackComp mk homMk obj IsLocallySurjective" end PresheafOfModules
-p2m_open_scoped "PresheafOfModules" in
-
-private theorem PresheafOfModules.isSheaf_ihomObj {C : Type u} [Category.{u} C]
-    {R : Cᵒᵖ ⥤ CommRingCat.{u}} (F N : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat))
-    {J : GrothendieckTopology C} (hN : Presheaf.IsSheaf J N.presheaf) :
-    Presheaf.IsSheaf J (PresheafOfModules.ihomObj F N).presheaf := by
-  change Presheaf.IsSheaf J (PresheafOfModules.InternalHom.presheaf F N)
-  rw [Presheaf.isSheaf_iff_isSheaf_comp J _ (forget AddCommGrpCat), isSheaf_iff_isSheaf_of_type]
-  refine Presieve.isSheaf_iso J (PresheafOfModules.InternalHom.isoLinearSub F N).symm ?_
-  have hH : Presieve.IsSheaf J (presheafHom F.presheaf N.presheaf) :=
-    (isSheaf_iff_isSheaf_of_type _ _).1 (hN.hom F.presheaf)
-  have hNsep : Presieve.IsSeparated J (N.presheaf ⋙ forget AddCommGrpCat) :=
-    ((isSheaf_iff_isSheaf_of_type _ _).1
-      ((Presheaf.isSheaf_iff_isSheaf_comp J N.presheaf (forget AddCommGrpCat)).1 hN)).isSeparated
-  rw [(PresheafOfModules.InternalHom.linearSub F N).isSheaf_iff hH]
-  intro X s hs
-  exact PresheafOfModules.InternalHom.linearSub_local hNsep X s hs
-
 end SheafOfModulesMonoidalLemmas
 
 section InverseTrivializationRestrict
@@ -305,10 +234,6 @@ private noncomputable def trivializationOnSmallerOpen {U V : X.Opens} (h : V ≤
     (Modules.pullback (X.homOfLE h)).mapIso e ≪≫
     Scheme.Modules.pullbackUnitIso (X.homOfLE h)
 
-private noncomputable def dualSheaf (L : X.Modules) : X.Modules where
-  val := PresheafOfModules.ihomObj L.val (𝟙_ X.PresheafOfModules)
-  isSheaf := PresheafOfModules.isSheaf_ihomObj L.val _ (SheafOfModules.unit X.ringCatSheaf).isSheaf
-
 variable (U : X.Opens)
 
 private noncomputable def restrictRingCatSheafHom : (U : Scheme.{u}).ringCatSheaf ⟶
@@ -424,46 +349,13 @@ private local instance isIso_sheafify_map_ev (L : X.Modules) [Fact (Scheme.Modul
     exact hW
   exact h
 
-private noncomputable def tensorDualSheafIso (L : X.Modules) [Fact (Scheme.Modules.IsInvertible L)] :
-    L ⊗ dualSheaf L ≅ 𝟙_ X.Modules :=
-  (Scheme.Modules.tensorIsoSheafify L (dualSheaf L)).symm ≪≫
-    asIso ((Modules.sheafify X).map (ev (R := X.sheaf.obj) L.val)) ≪≫
-    SheafOfModules.sheafifyUnitIso X.sheaf.obj X.ringCatSheaf.property
-
-private theorem isInvertible_dualSheaf (L : X.Modules) [Fact (Scheme.Modules.IsInvertible L)] :
-    Scheme.Modules.IsInvertible (dualSheaf L) := by
-  refine ⟨fun x => ?_⟩
-  obtain ⟨U, hxU, ⟨eU⟩⟩ := (Fact.out : Scheme.Modules.IsInvertible L).1 x
-  refine ⟨U, hxU, ⟨?_⟩⟩
-  exact (λ_ _).symm ≪≫ (eU.symm ⊗ᵢ Iso.refl _) ≪≫
-    Functor.Monoidal.μIso (Modules.pullback U.ι) L (dualSheaf L) ≪≫
-    (Modules.pullback U.ι).mapIso (tensorDualSheafIso L) ≪≫
-    pullbackTensorUnitObjIso U.ι
-
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Hom Scheme.Opens.ι_appIso Scheme.Hom.image_preimage_eq_opensRange_inf Scheme IsSeparated Scheme.Modules Scheme.Opens Scheme.Opens.opensRange_ι" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "forget ringCatSheaf Modules.pullback Hom mk Γ Opens.ι_appIso Hom.image_preimage_eq_opensRange_inf Modules.restrictFunctor restrictFunctor Modules.pullbackCongr Modules Opens homOfLE_ι grothendieckTopology Opens.opensRange_ι PresheafOfModules Modules.pullbackComp evaluation" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "toPresheaf pushforward pullback presheaf Hom restrictFunctor restrictFunctorIsoPullback pullbackCongr isSheaf map_smul pullbackComp" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.Modules.IsInvertible" "pullback mk" end IsInvertible end Modules end Scheme end AlgebraicGeometry
-p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.IsInvertible" in
-open _root_.AlgebraicGeometry _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse_monoidalV2.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme.Modules _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse_monoidalV2.AlgebraicGeometry.Scheme.Modules in
-
-private theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_tensor_inverse {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules}
-    (hL : AlgebraicGeometry.Scheme.Modules.IsInvertible L) :
-    ∃ M : X.Modules, AlgebraicGeometry.Scheme.Modules.IsInvertible M ∧
-      Nonempty (L ⊗ M ≅ 𝟙_ X.Modules) :=
-  haveI : Fact (Scheme.Modules.IsInvertible L) := ⟨hL⟩
-  ⟨dualSheaf L, isInvertible_dualSheaf L, ⟨tensorDualSheafIso L⟩⟩
-
 end InverseTrivializationRestrict
 
 universe u
 
-open CategoryTheory _root_.CategoryTheory.MonoidalCategory in
-theorem solution
-    {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules}
-    (hL : AlgebraicGeometry.Scheme.Modules.IsInvertible L) :
-    ∃ M : X.Modules, AlgebraicGeometry.Scheme.Modules.IsInvertible M ∧
-      Nonempty (L ⊗ M ≅ 𝟙_ X.Modules) :=
-  AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_tensor_inverse hL
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse_monoidalV2
 end FermatProofs
 section

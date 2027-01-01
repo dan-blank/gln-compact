@@ -54,9 +54,6 @@ protected theorem piece_has_scalarComap (h : P.Has X) (f : Matrix ι κ k) : P.H
 protected theorem map (h : P.Has X) (f : Mat ι κ) : P.Has (X.map f ⊔ P.bot) :=
   ⟨Class.sup _ (Class.map _ h.1) P.has_bot.1, le_sup_right, sup_le (map_le_iff.2 (h.3.trans (pow_le_comap ..))) P.bot_le_top⟩
 
-protected theorem comap (h : P.Has X) (f : Mat κ ι) : P.Has (X.comap f ⊓ P.top) :=
-  ⟨Class.inf _ (Class.comap _ h.1) P.has_top.1, le_inf ((pow_le_comap ..).trans (comap_mono f h.2)) P.bot_le_top, inf_le_right⟩
-
 protected theorem pi {X : α → L.Sub ι} (h : ∀ a, P.Has (X a)) : P.Has (.pi X) :=
   ⟨Class.pi _ fun a => (h a).1, (pow_right ..).ge.trans (pi_le_pi.2 fun a => (h a).2), (pi_le_pi.2 fun a => (h a).3).trans (pow_right ..).le⟩
 
@@ -74,11 +71,8 @@ protected theorem inf (h : P.Fin X) (h' : P.Fin Y) : P.Fin (X ⊓ Y) := ⟨h.1.i
 protected theorem sup (h : P.Fin X) (h' : P.Fin Y) : P.Fin (X ⊔ Y) := ⟨h.1.sup h'.1, fun v => Class.sup _ (h.2 v) (h'.2 v)⟩
 
 protected theorem map (h : P.Fin X) (f : Mat ι κ) : P.Fin (X.map f ⊔ P.bot) := ⟨h.1.map f, fun v => Class.sup _ (Class.map _ (h.2 v)) (P.fin_bot.2 v)⟩
-protected theorem comap (h : P.Fin X) (f : Mat κ ι) : P.Fin (X.comap f ⊓ P.top) := ⟨h.1.comap f, fun v => Class.inf _ (Class.comap _ (h.2 v)) (P.fin_top.2 v)⟩
 protected theorem pi {X : α → L.Sub ι} (h : ∀ a, P.Fin (X a)) : P.Fin (.pi X) := ⟨.pi fun a => (h a).1, fun v => Class.pi _ fun a => (h a).2 v⟩
 protected theorem pow {Q : L.Sub Unit} (h : P.Fin Q) : P.Fin (Q.pow ι) := ⟨h.1.pow, fun v => Class.pow _ (h.2 v)⟩
-protected theorem reindex (h : P.Fin X) (e : ι ≃ κ) : P.Fin (X.reindex e) := ⟨h.1.reindex e, fun v => Class.reindex _ (h.2 v)⟩
-
 end Fin
 
 variable (P)
@@ -187,9 +181,6 @@ protected theorem stages_has_scalarComap (h : W.Has X) (f : Matrix ι κ k) : W.
 protected theorem map (h : W.Has X) (f : Mat ι κ) : W.Has fun n j => (X n j).map f ⊔ (W n j).bot :=
   ⟨fun n j => (h.1 n j).map f, fun n j => Class.sup _ (Class.map _ (h.2 n j)) (W.has_bot.2 n j)⟩
 
-protected theorem comap (h : W.Has X) (f : Mat κ ι) : W.Has fun n j => (X n j).comap f ⊓ (W n j).top :=
-  ⟨fun n j => (h.1 n j).comap f, fun n j => Class.inf _ (Class.comap _ (h.2 n j)) (W.has_top.2 n j)⟩
-
 protected theorem pi {X : α → W.Family ι} (h : ∀ a, W.Has (X a)) : W.Has fun n j => .pi (X · n j) :=
   ⟨fun n j => .pi fun a => (h a).1 n j, fun n j => Class.pi _ fun a => (h a).2 n j⟩
 
@@ -205,8 +196,6 @@ theorem of (h : ∀ n j, (W n j).Fin (X n j)) (o : ∀ n j, On W.sites (X n j)) 
 protected theorem inf (h : W.Fin X) (h' : W.Fin Y) : W.Fin fun n j => X n j ⊓ Y n j := ⟨h.1.inf h'.1, fun n j => ((h.piece n j).inf (h'.piece n j)).2⟩
 protected theorem sup (h : W.Fin X) (h' : W.Fin Y) : W.Fin fun n j => X n j ⊔ Y n j := ⟨h.1.sup h'.1, fun n j => ((h.piece n j).sup (h'.piece n j)).2⟩
 protected theorem map (h : W.Fin X) (f : Mat ι κ) : W.Fin fun n j => (X n j).map f ⊔ (W n j).bot := ⟨h.1.map f, fun n j => ((h.piece n j).map f).2⟩
-protected theorem comap (h : W.Fin X) (f : Mat κ ι) : W.Fin fun n j => (X n j).comap f ⊓ (W n j).top := ⟨h.1.comap f, fun n j => ((h.piece n j).comap f).2⟩
-
 protected theorem pi {X : α → W.Family ι} (h : ∀ a, W.Fin (X a)) : W.Fin fun n j => .pi (X · n j) :=
   ⟨.pi fun a => (h a).1, fun n j => (Piece.Fin.pi fun a => (h a).piece n j).2⟩
 

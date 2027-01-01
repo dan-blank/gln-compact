@@ -15,7 +15,6 @@ theorem _root_.GaussianFoundations.IsProfile.profile (h : IsProfile ψ) : Profil
 def cut (n : ℕ) (ψ : Z → ℝ) : Z → ℝ := {z | |Z.pos z| < n}.indicator ψ
 
 theorem isOpen_abs_pos_lt (n : ℕ) : IsOpen {z | |Z.pos z| < n} := isOpen_lt (by fun_prop) continuous_const
-theorem cut_add (n) : cut n (φ + ψ) = cut n φ + cut n ψ := indicator_add' ..
 theorem cut_sup (n) : cut n (φ ⊔ ψ) = cut n φ ⊔ cut n ψ := by ext; simp only [cut, indicator, Pi.sup_apply]; split <;> simp
 
 theorem eventually_cut (ψ : Z → ℝ) (z : Z) : ∀ᶠ n in atTop, cut n ψ z = ψ z :=
@@ -112,8 +111,6 @@ theorem _root_.GaussianFoundations.Rules.IsOpenProfile.isOpen (h : IsOpenProfile
 
 namespace OpenProfile
 theorem zero : OpenProfile (0 : Z → ℝ) := IsOpenProfile.zero.isOpen
-theorem add (h : OpenProfile φ) (k : OpenProfile ψ) : OpenProfile (φ + ψ) := ⟨h.1.add k.1, fun n => cut_add n ▸ (h.2 n).add (k.2 n)⟩
-theorem sup (h : OpenProfile φ) (k : OpenProfile ψ) : OpenProfile (φ ⊔ ψ) := ⟨h.1.sup k.1, fun n => cut_sup n ▸ (h.2 n).sup (k.2 n)⟩
 theorem adj (h : OpenProfile ψ) : OpenProfile (Z.adj ψ) := ⟨h.1.adj, fun n => adj_cut n ▸ (h.2 n).adj⟩
 end OpenProfile
 

@@ -12,27 +12,6 @@ variable {ℓ : ℕ} [Fact ℓ.Prime] {L k : Lin} [World L] [Tensor k] {δ ε M 
 
 def Thin (O : ℝ → Set (Plane ℓ)) (s ε : ℝ) : Set (Profile (Shift ℓ)) := {α | ∀ x, α (shift x) ≠ 0 → x ∈ O ε ∧ α (shift x) ≤ ε * s}
 
-theorem thin_mem (h : ∀ ε > 0, O ε ∈ 𝓝 0) (p : 0 < s) (e : 0 < ε) : ∀ᶠ α in thin (Shift ℓ), α ∈ Thin O s ε := by
-  filter_upwards [thin_le (mul_pos e p), thin_support (G := Shift ℓ) (h ε e)] with α a b x n using ⟨b (subset_tsupport _ n), a _⟩
-
-def modulusOf (h : ∀ ε > 0, O ε ∈ 𝓝 (0 : Plane ℓ)) (p : 0 < s) : Modulus (Shift ℓ) := ⟨fun ε => Thin O s (ε / 9), fun _ => thin_mem h p (by positivity)⟩
-
-namespace IsTheta
-variable {A : Plane ℓ → k.Sub Unit} (h : IsTheta C emb μ M s c R O B A)
-include h
-
-theorem hasSections (m : 0 < M) (p : 0 < s') (l : s' ≤ s) : HasSections C .univ A (1 / 2) (s * M) (modulusOf h.nhds p) := by
-  have f : ∀ᶠ v in farIn (Shift ℓ) .univ, v ∈ B := by simpa [farIn, far_plane] using h.far
-  refine ⟨f.mono h.rk_eq, ⟨R, h.countable, f.mono h.on⟩, (eventually_gt_atTop (s * M)).mono fun w g η e => ?_⟩
-  obtain ⟨T, t, w, d, S, le, r, -, follows⟩ := h.sections w g
-  have u := T.unit_pos; have q := mul_pos (p.trans_le l) m
-  refine ⟨T, t, w, f.mono fun v i => On.compl (h.on v i) d.symm, S, le, le_trans (mul_le_mul_of_nonneg_left ?_ u.le) r, fun ε z α a => f.mono fun v i => ?_⟩
-  · nlinarith [mul_nonneg q.le (sq_nonneg c)]
-  grw [follows (ε / 9) (by positivity) α (fun x n => (a x n).imp_right fun b => by grw [b, l]) v i]
-  linarith [mul_nonneg (mul_pos u e).le α.mass_nonneg]
-
-end IsTheta
-
 variable {I : Type} [Countable I] (𝒲 : Ultrafilter I) {A A' : I → Plane ℓ → k.Sub Unit}
 
 variable [Complete k] [IsRich k]

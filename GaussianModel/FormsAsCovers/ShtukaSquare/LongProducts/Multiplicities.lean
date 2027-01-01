@@ -51,7 +51,4 @@ theorem hull_sub_le_add {η} (x : X ∈ 𝓑) (s : Systems k 𝒰 X) (l : 0 < Λ
 
 end Volumes
 
-theorem LongLe.of_le [Complete Ω] [Products Ω] [Exact k] {𝓢 : Counting k 𝒰} {X Y : Fam k 𝒰} (W : Fam k 𝒰) (h : 𝓢.meter.HullLe₂ X Y) : LongLe k 𝒰 𝓢.hull W X Y :=
-  fun ε e => .of_forall fun m M s _ l => ((h.pow m).trans (.of_dvd (dvd_mul_right _ (W ^ ⌈ε * m⌉₊)))).cov e.le ⟨M, s⟩ l
-
 end FormsAsCovers.Blur.Long

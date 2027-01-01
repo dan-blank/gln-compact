@@ -57,7 +57,6 @@ theorem irreducible_ϖ : Irreducible (ϖ ι) := Prime.irreducible ⟨isRegular_�
 instance : IsDiscreteValuationRing (Witt ι) := .ofHasUnitMulPowIrreducibleFactorization ⟨ϖ ι, irreducible_ϖ, fun h =>
   let ⟨n, u, e⟩ := exists_eq_pow_mul h; ⟨n, u, e.symm⟩⟩
 
-theorem maximalIdeal_eq : maximalIdeal (Witt ι) = .span {ϖ ι} := irreducible_ϖ.maximalIdeal_eq
 end
 
 theorem algebraMap_injective [IsReduced R] [Nontrivial R] : Function.Injective (algebraMap F.O (Witt ι)) := by

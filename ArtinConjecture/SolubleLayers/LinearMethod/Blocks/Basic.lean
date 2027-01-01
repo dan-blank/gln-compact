@@ -47,11 +47,6 @@ variable {s t u : Weil p} {τ : ContinuousWeilRep K' R n}
 
 @[simp] theorem Conj.pull_one (h : Conj 1 ρ ρ) (x) : h.pull x = x := by
   obtain ⟨c, hc, rfl⟩ := x.exists_cls; simp [h.pull_cls hc]
-theorem Conj.pull_pull {τ' : ContinuousWeilRep K'' R n} (b : Conj t τ τ') (a : Conj s ρ τ) (d : Conj u ρ τ') (e : t * s = u) (x) :
-    b.pull (a.pull x) = d.pull x := by
-  subst e
-  obtain ⟨c, hc, rfl⟩ := x.exists_cls
-  rw [a.pull_cls hc, b.pull_cls (a.mem hc), d.pull_cls hc]; simp [mul_smul, mul_assoc]
 theorem Over.map_pull {ρ' τ'} (h : Over f ρ ρ') (k : Over f τ τ') (a : Conj s ρ τ) (b : Conj s ρ' τ') (x) :
     k.map (a.pull x) = b.pull (h.map x) := by
   obtain ⟨c, hc, rfl⟩ := x.exists_cls

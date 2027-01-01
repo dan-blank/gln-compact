@@ -94,11 +94,6 @@ protected theorem one : S.Bounded l fun _ => 1 := ⟨0, .const S.one⟩
 
 protected theorem mul : S.Bounded l X → S.Bounded l Y → S.Bounded l fun i => X i * Y i := fun ⟨_, h⟩ ⟨_, k⟩ => ⟨_, h.mul k⟩
 
-protected theorem pow (h : S.Bounded l X) (m : ℕ) : S.Bounded l fun i => X i ^ m := ⟨_, h.choose_spec.pow m⟩
-
-protected theorem prod {A : Finset β} {X : β → I → M} (h : ∀ a ∈ A, S.Bounded l (X a)) : S.Bounded l fun i => ∏ a ∈ A, X a i := by
-  choose! s h using h; exact ⟨_, .prod h⟩
-
 end Bounded
 
 namespace Negligible
@@ -151,9 +146,6 @@ protected theorem mul (h : S.Agree l X Y) (k : S.Agree l X' Y') : S.Agree l (fun
 protected theorem pow (h : S.Agree l X Y) (m : ℕ) : S.Agree l (fun i => X i ^ m) fun i => Y i ^ m := by
   simpa only [Agree, div_pow] using Negligible.pow h m
 
-protected theorem prod {A : Finset β} {X Y : β → I → M} (h : ∀ a ∈ A, S.Agree l (X a) (Y a)) : S.Agree l (fun i => ∏ a ∈ A, X a i) fun i => ∏ a ∈ A, Y a i := by
-  simpa only [Agree, Finset.prod_div_distrib] using Negligible.prod h
-
 variable [S.Cancels]
 
 protected theorem symm (h : S.Agree l X Y) : S.Agree l Y X := fun ε p => (h ε p).mono fun _ h => by simpa using Cancels.inv h
@@ -163,9 +155,6 @@ protected theorem trans (h : S.Agree l X Y) (k : S.Agree l Y Z) : S.Agree l X Z 
   simpa using Cancels.trans h k
 
 protected theorem inv (h : S.Agree l X Y) : S.Agree l (fun i => (X i)⁻¹) fun i => (Y i)⁻¹ := by simpa only [Agree, inv_div_inv] using h.symm
-
-protected theorem div (h : S.Agree l X Y) (k : S.Agree l X' Y') : S.Agree l (fun i => X i / X' i) fun i => Y i / Y' i := by
-  simpa only [div_eq_mul_inv] using h.mul k.inv
 
 theorem within (h : S.Agree l X Y) (k : S.Within l Y s) : S.Within l X s := fun ε p => by
   filter_upwards [h _ (half_pos p), k _ (half_pos p)] with i h k

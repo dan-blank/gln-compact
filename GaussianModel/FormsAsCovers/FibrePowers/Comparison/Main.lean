@@ -1,4 +1,7 @@
-import GaussianModel.FormsAsCovers.FibrePowers.Comparison.Lengths
+import GaussianModel.FormsAsCovers.FibrePowers.Comparison.Negligible
+import GaussianModel.FormsAsCovers.FibrePowers.Comparison.ConstantExtension
+import GaussianModel.FormsAsCovers.FibrePowers.Dimension.UpperBound
+import GaussianModel.FormsAsCovers.FibrePowers.StableMultiplicities.Exponent
 import GaussianModel.FormsAsCovers.FibrePowers.Dimension.Projection
 
 noncomputable section

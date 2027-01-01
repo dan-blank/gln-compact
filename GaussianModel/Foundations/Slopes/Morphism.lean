@@ -83,9 +83,6 @@ theorem add_const (V : L.Div) : IsMor (fun i => D i + V) (fun k => E k + V) R :=
 
 end IsMor
 
-theorem isMor_of_neutral {R : L.Sub (ι ⊕ κ)} (n : Neutral R) (h : ∀ y, R.Rel 0 y → y = 0) : IsMor 0 0 R :=
-  ⟨n.1, h, by simp [n.2, (Neutral.map n).2]⟩
-
 def Lin.Map.Mor (f : L.Map ι κ) (D : ι → L.Div) (E : κ → L.Div) : Prop := IsMor D E f.graph
 
 namespace Lin.Map

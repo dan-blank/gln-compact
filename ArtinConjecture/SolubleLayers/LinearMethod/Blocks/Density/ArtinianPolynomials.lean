@@ -47,44 +47,6 @@ variable {K : PField p} [FiniteDimensional ℚ_[p] K] [HasQuad K]
 theorem avoids_of {f : A →+* C} (hf : ∀ a, IsUnit a ↔ f a ≠ 0) (l : IsLin p f) {δ : Kˣ →ₜ* Aˣ} {η κ} (h : Spec f δ η) (o : Avoids η κ) : Avoids δ κ :=
   avoids_iff.2 ((avoids_iff.1 o).imp fun u k => by rw [hf, map_sub, h.eq, l]; exact k.ne_zero)
 
-include hp in
-theorem exists_chart {δ : X → Kˣ →ₜ* Aˣ} (h : IsFam M U δ) {x₀} (hx : x₀ ∈ U) (o : Off (δ x₀)) :
-    ∃ (g : X → C) (s : Emb p K → ∀ x, H (δ x)) (L : Emb p K → ∀ x, Module.Dual A (H (δ x))), UnifLim M U g ∧ g x₀ ≠ 0 ∧ (∀ σ, IsSec M U (s σ)) ∧
-      (∀ σ, IsForm M U (L σ)) ∧ ∀ x ∈ U, ∀ v, algebraMap C A (g x) • v = ∑ σ, L σ x v • s σ x := by
-  obtain ⟨f, hf⟩ := exists_res C A
-  obtain ⟨R, η, u⟩ := h.exists_fn ⟨_, hx⟩
-  obtain ⟨N, g, s, d, e, ch⟩ := exists_charts hp η
-  replace ch x hx := ch A _ _ (u x hx) (R.lin x)
-  obtain ⟨i, hi⟩ : ∃ i, IsUnit (R.ev x₀ (g i)) := by
-    by_contra! k
-    exact (maximalIdeal.isMaximal A).ne_top (top_unique (((ch _ hx).1.1 o).ge.trans (Ideal.span_le.2 (Set.range_subset_iff.2 k))))
-  have := IsArtinianRing.of_finite C A
-  obtain ⟨n, hn⟩ := IsArtinianRing.isNilpotent_jacobson_bot (R := A)
-  let a x := f (R.ev x (g i))
-  have ha : UnifLim M U a := (R.hol _).map ⟨f.toLinearMap, cont p _⟩
-  let b x := algebraMap C A (a x)
-  have hb : UnifLim M U b := ha.map (algebraMapCLM C A)
-  let γ x := ∑ k ∈ .range n, b x ^ k * (b x - R.ev x (g i)) ^ (n - 1 - k)
-  have hγ : UnifLim M U γ := .sum _ fun _ _ => (hb.pow h.bdd _).mul h.bdd ((hb.sub (R.hol _)).pow h.bdd _)
-  have E x : γ x * R.ev x (g i) = b x ^ n := by
-    have : (b x - R.ev x (g i)) ^ n = 0 := hn.le (Ideal.pow_mem_pow (maximalIdeal_le_jacobson _ (by simp [hf, a, b])) n)
-    simpa [this] using geom_sum₂_mul (b x) (b x - R.ev x (g i)) n
-  choose t ht te using fun σ => u.exists_sec (s i σ)
-  have this x (hx : x ∈ U) : ∃ L : Emb p K → Module.Dual A (H (δ x)), (∀ v, b x ^ (n + 1) • v = ∑ σ, L σ v • t σ x) ∧
-      ∀ c σ, b x * γ x * R.ev x (d i c σ) = L σ ((u x hx).map c) := by
-    by_cases z : a x = 0
-    · exact ⟨0, by simp [b, z]⟩
-    obtain ⟨B, hB⟩ := (ch x hx).2 i ((hf _).2 z)
-    refine ⟨fun σ => b x ^ (n + 1) • B.coord σ, fun v => by simp [← te _ x hx, ← hB, mul_smul, ← Finset.smul_sum], fun c σ => ?_⟩
-    have := congrArg (u x hx).map (e i c)
-    simp only [map_sum, map_smulₛₗ, ← hB] at this
-    have := congrArg (B.repr · σ) this
-    simp only [B.repr_sum_self] at this
-    rw [← this, pow_succ, ← E]; simp; ring
-  choose! L l1 l2 using this
-  refine ⟨_, t, fun σ x => L x σ, ha.pow h.bdd (n + 1), pow_ne_zero _ ((hf _).1 hi), ht, fun σ w hw => ?_, by simpa only [map_pow] using l1⟩
-  obtain ⟨c, hc⟩ := u.exists_cls hw
-  exact ((hb.mul h.bdd hγ).mul h.bdd (R.hol (d i c σ))).congr fun x hx => by rw [l2 x hx, hc x hx]
 end
 
 variable {K : V → PField p} [∀ a, FiniteDimensional ℚ_[p] (K a)] [∀ a, HasQuad (K a)]

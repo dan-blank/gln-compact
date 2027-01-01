@@ -1,4 +1,3 @@
-import GaussianModel.FormsAsCovers.ShearedStability.SmallCones
 import GaussianModel.FormsAsCovers.ShearedStability.FibreDescent
 import GaussianModel.Ramanujan.Descent.ProductOfLines
 

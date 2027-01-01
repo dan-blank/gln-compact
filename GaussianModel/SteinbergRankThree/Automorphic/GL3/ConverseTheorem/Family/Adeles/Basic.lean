@@ -15,8 +15,6 @@ theorem IsInt.neg (h : IsInt x) : IsInt (-x) := (intAdeles k).neg_mem h
 theorem IsInt.mul (h : IsInt x) (h' : IsInt y) : IsInt (x * y) := (intAdeles k).mul_mem h h'
 theorem IsInt.sum {ι : Type*} {s : Finset ι} {f : ι → Adele k} (h : ∀ i ∈ s, IsInt (f i)) : IsInt (∑ i ∈ s, f i) :=
   (intAdeles k).sum_mem h
-theorem IsInt.prod {ι : Type*} {s : Finset ι} {f : ι → Adele k} (h : ∀ i ∈ s, IsInt (f i)) : IsInt (∏ i ∈ s, f i) :=
-  (intAdeles k).prod_mem h
 @[simp] theorem isInt_zero : IsInt (0 : Adele k) := (intAdeles k).zero_mem
 @[simp] theorem isInt_one : IsInt (1 : Adele k) := (intAdeles k).one_mem
 @[simp] theorem isInt_natCast (q : ℕ) : IsInt (q : Adele k) := natCast_mem (intAdeles k) q
@@ -24,10 +22,8 @@ theorem IsInt.prod {ι : Type*} {s : Finset ι} {f : ι → Adele k} (h : ∀ i 
 theorem IsMul.isInt (h : IsMul q x) : IsInt x := fun v => (h v).trans (isInt_natCast q v)
 theorem IsMul.add (h : IsMul q x) (h' : IsMul q y) : IsMul q (x + y) := fun v => Valued.v.map_add_le (h v) (h' v)
 theorem IsMul.sub (h : IsMul q x) (h' : IsMul q y) : IsMul q (x - y) := fun v => Valued.v.map_sub_le (h v) (h' v)
-theorem IsMul.neg (h : IsMul q x) : IsMul q (-x) := fun v => (Valued.v.map_neg _).trans_le (h v)
 theorem IsMul.mul_right (h : IsMul q x) (h' : IsInt y) : IsMul q (x * y) := fun v =>
   (Valued.v.map_mul _ _).trans_le (mul_le_of_le_of_le_one (h v) (h' v))
-theorem IsMul.mul_left (h : IsMul q x) (h' : IsInt y) : IsMul q (y * x) := mul_comm x y ▸ h.mul_right h'
 theorem IsMul.mul (h : IsMul q x) (h' : IsMul q' y) : IsMul (q * q') (x * y) := fun v => by
   simpa using mul_le_mul' (h v) (h' v)
 @[simp] theorem isMul_zero (q : ℕ) : IsMul q (0 : Adele k) := fun v => by simp

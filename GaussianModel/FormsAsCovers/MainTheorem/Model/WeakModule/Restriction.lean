@@ -47,9 +47,6 @@ theorem Rows.dim_under (R : Rows L G n Y.all.sec) (a) : (R.under U).dim a = R.di
 theorem Rows.Kernels.under {R : Rows L G n Y.all.sec} {r} (h : R.Kernels a v r) : (R.under U).Kernels a v r := fun _ m u =>
   (R.dim_under U a).trans_le (h _ (spread_mem U.c U.same m) (u.map _))
 
-theorem Rows.Keeps.under {R : Rows L G n Y.all.sec} {W} (h : R.Keeps W) : (R.under U).Keeps W :=
-  ⟨fun c m => by simpa only [_root_.map_one] using h.one c m, fun p q m => h.mem p q (spread_mem U.c U.same m)⟩
-
 abbrev Action.restrict (A : Action G (emb Y.C F)) : Action G (emb Z.C F) where
   n := A.n
   R := A.R.under U

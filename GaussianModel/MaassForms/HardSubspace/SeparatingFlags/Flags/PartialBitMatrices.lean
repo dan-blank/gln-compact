@@ -9,18 +9,8 @@ variable {L : Lin} {ι κ β ρ A B P : Type} [Finite ι] [Finite κ] [Finite β
 variable (L) in
 def Injects (g : Mat ι ι) : Prop := Injective (g.app (M := L.M))
 
-variable (L) in
-def Undoes (f g : Mat ι ι) : Prop := ∃ d ≠ (0 : ℤ), ∀ x : ι → L.M, f.app (g.app x) = d • x
-
 section
 variable {f g : Mat ι ι}
-
-omit [Finite ι] in
-theorem Undoes.injects [IsAddTorsionFree L.M] (h : Undoes L f g) : Injects L g := fun x y e =>
-  let ⟨_, n, h⟩ := h; zsmul_right_injective n (by simp only [← h, e])
-
-omit [Finite ι] in
-theorem Undoes.left (h : Undoes L f g) (ρ) : Undoes L (f.left ρ) (g.left ρ) := h.imp fun _ h => ⟨h.1, fun x => by ext; simp [h.2]⟩
 
 omit [Finite ι] in
 theorem Injects.left (h : Injects L g) (ρ) : Injects L (g.left ρ) := fun x y e => funext fun p =>
@@ -34,16 +24,6 @@ def Injects.map (h : Injects L g) : GaussianFoundations.Flag.Map (L.Sub ι) (L.S
   .ofRk (Lin.Sub.map g) (fun _ _ => Lin.Sub.map_mono g) (eq_of_le_of_rk_le le_top (h.rk_eq _).ge) h.rk_eq
 
 theorem Injects.isEmb (h : Injects L g) : h.map.IsEmb := ⟨⟨h.rk_eq⟩, fun _ _ => SetLike.coe_injective (image_inter h)⟩
-
-theorem Undoes.close [IsAddTorsionFree L.M] (h : Undoes L f g) {y : SubspaceFlag₂ L ι} (a : ∀ t, (y t).map g ≤ y (t - w)) (b : ∀ t, (y t).map f ≤ y (t - w)) :
-    Close (y.map h.injects.map) y w := fun t => ⟨a t, fun x m => by
-  have i := h.injects
-  obtain ⟨d, n, h⟩ := h
-  obtain ⟨u, -, rfl⟩ := mem_map.1 (i.map.top.ge (mem_top (x := x)))
-  have k : (y (t - w)).map (f.comp g) = y (t - w) := eq_of_le_of_rk_le (Lin.Sub.map_le_iff.2 fun x m => by simpa [h] using zsmul_mem m d)
-    (rk_map_eq fun x _ => by simp [h, n]).ge
-  obtain ⟨v, m, e⟩ := mem_map.1 (k.ge (b t (mem_map.2 ⟨_, m, rfl⟩)))
-  exact mem_map.2 ⟨v, m, congrArg _ (zsmul_right_injective n (by simpa only [Mat.comp_app, h] using e))⟩⟩
 
 end
 

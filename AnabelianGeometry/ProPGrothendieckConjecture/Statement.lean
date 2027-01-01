@@ -18,10 +18,7 @@ def IsStableUnramifiedProPQuotient : Prop := Continuous h ∧ Function.Surjectiv
 def om (l m : Q →* Multiplicative ℤ_[p]) : ℤ_[p] := ∑ i, ((l (a i)).toAdd * (m (b i)).toAdd - (l (b i)).toAdd * (m (a i)).toAdd)
 def ActsOnSecondHomologyBy₂ (s : Ω ≃ₐ[L] Ω) (u : ℤ_[p]) : Prop := ∀ c : Q → Q, (∀ x y : Ge L, y.1 = s * x.1 * s⁻¹ → h y = c (h x)) →
   ∀ l m : Q →* Multiplicative ℤ_[p], Continuous l → Continuous m → om p (c ∘ a) (c ∘ b) l m = u * om p a b l m
-def IsGroupOfUniqueCompleteCurve : Prop := ∃! M : IntermediateField K Ω, M ≤ L ∧ Algebra.trdeg K M = 1 ∧ ∃ i : Ge M →* Q, i.ker = MaxProPUnramifiedKernel M ∅ p ∧
-  ∀ (s : Ge L) (t : Ge M), (∀ x, t.1 x = s.1 x) → i t = h s
 variable (ι : algebraicClosure K Ω →+* PadicAlgCl p)
-def Lc : Prop := FiniteDimensional ℚ_[p] (IntermediateField.adjoin ℚ_[p] (Set.range fun c : K => ι (algebraMap K _ c)))
 end
 def IsSubPadic (p : ℕ) [Fact p.Prime] (K : Type) [Field K] : Prop :=
   ∃ (F : Type) (_ : Field F) (_ : Algebra ℚ_[p] F), (⊤ : IntermediateField ℚ_[p] F).FG ∧ Nonempty (K →+* F)
@@ -30,6 +27,4 @@ def ForallSurfaceQuotients (T : ∀ (p : ℕ) [Fact p.Prime] (K Ω Q : Type) [Fi
   ∀ (p : ℕ) [Fact p.Prime] (K Ω Q : Type) [Field K] [CharZero K] [Field Ω] [Algebra K Ω] [IsAlgClosed Ω] (L : IntermediateField K Ω) C
     [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [T2Space Q] (g : ℕ) (a b : Fin g → Q) (h : Ge L →* Q),
     p ≠ 2 → Cv L C → IsProPSurfaceGroup p a b → IsStableUnramifiedProPQuotient L C p h → T p K Ω Q L g a b h
-def SurfaceQuotientExamples : Prop := ∀ q g₀ : ℕ, q.Prime → q ≠ 2 → 2 ≤ g₀ → ¬ ForallSurfaceQuotients fun p _ K _ _ _ _ _ L _ _ g _ _ h =>
-  p = q → g = g₀ → NumberField K → h.ker ≤ MaxProPUnramifiedKernel L ∅ p
 end ProPGrothendieck

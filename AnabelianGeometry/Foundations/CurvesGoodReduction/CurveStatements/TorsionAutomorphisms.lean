@@ -16,9 +16,5 @@ def IsAlgebraicOverFiniteField (k : Type u) [Field k] : Prop := ∀ x : k, IsInt
 
 def IsAlgebraicOverPrimeField (k : Type u) [Field k] : Prop := IsAlgebraicOverRat k ∨ IsAlgebraicOverFiniteField k
 
-def PicTorsionCardOverPrimeClosure : Prop := ∀ (k F : Type u) [Field k] [IsAlgClosed k] [Field F] [Algebra k F],
-  IsAlgebraicOverPrimeField k → IsFunField k F → ∀ g : ℕ, IsGenus k F g → ∀ N : ℕ, 1 ≤ N → (N : k) ≠ 0 →
-    Finite (Pic0Tors k F N) ∧ Nat.card (Pic0Tors k F N) = N ^ (2 * g)
-
 end V
 end PadicSections

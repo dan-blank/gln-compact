@@ -47,8 +47,6 @@ theorem sup (hx : G.FiltOn s x) (hy : G.FiltOn s y) : G.FiltOn s (x ⊔ y) := fu
 
 theorem inf (hx : G.FiltOn s x) (hy : G.FiltOn s y) : G.FiltOn s (x ⊓ y) := fun a => (hx a).inf (hy a)
 
-theorem translate (h : G.FiltOn s x) (c : ℝ) : G.FiltOn s (x.translate c) := fun _ => h _
-
 theorem smul (h : G.FiltOn s x) (a : ℝ≥0) : G.FiltOn s (a • x) :=
   filtOn_iff.2 fun f hf => by rw [Embedding.filt_smul, h.rename_eq hf]
 

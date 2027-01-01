@@ -24,10 +24,6 @@ theorem conj_ex' (k : Fld) [NumberField k] (w : RP k) : ∃ (c : Gal k) (φ : Qb
   obtain ⟨c, φ, h1, h2, h3⟩ := conj_ex k w.1
   have e : ∀ x : k, φ x = reE w x := fun x => (h2 x).trans (InfinitePlace.embedding_of_isReal_apply w.2 x).symm
   exact ⟨⟨c, mem_Gal.2 fun x hx => φ.injective (by rw [h3, e ⟨x, hx⟩, Complex.conj_ofReal])⟩, φ, h1, e, h3⟩
-theorem ker_norm {Γ : Type} [Group Γ] {H N : Subgroup Γ} (χ : H →* ℂˣ) (hχ : ∀ g, χ g = 1 ↔ (g : Γ) ∈ N)
-    (le : N ≤ H) : ∀ g ∈ H, ∀ n ∈ N, g * n * g⁻¹ ∈ N := fun g hg n hn =>
-  (hχ (⟨g, hg⟩ * ⟨n, le hn⟩ * ⟨g, hg⟩⁻¹)).1 (by
-    rw [map_mul, map_mul, (hχ ⟨n, le hn⟩).2 hn, mul_one, ← map_mul, mul_inv_cancel, map_one])
 variable (W : WeilGroupTheorems) (B : Bas) (H : LocalLanglandsGL) (A : T.ArtinFiniteOrderGaloisToHeckeCharacter)
 include W B H A
 end AutomorphicRepresentationsGL

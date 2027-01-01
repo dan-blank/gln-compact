@@ -36,9 +36,6 @@ theorem trans (h : AlgClosedIn k F) (h' : AlgClosedIn F N) (r : k.Rich) (l : k �
 theorem iInf {A : Sort*} {k : A → SubField Ω} (h : ∀ a, AlgClosedIn (k a) F) (r : (⨅ a, k a).Rich) : AlgClosedIn (⨅ a, k a) F :=
   fun _ _ _ m x => SubField.iInf_apply.2 fun a => h a m (x.mono r (iInf_le k a))
 
-theorem restrict (h : AlgClosedIn k ⊤) (r : (k ⊓ F).Rich) : AlgClosedIn (k ⊓ F) F :=
-  fun _ _ _ m a => ⟨h trivial (a.mono r inf_le_left), m⟩
-
 theorem preimage (h : AlgClosedIn k F) (σ : SitedFieldEmbedding Ω₁ Ω) (r : (k.preimage σ).Rich) : AlgClosedIn (k.preimage σ) (F.preimage σ) :=
   fun _ _ X m a => h (X := σ X) m (a.map r σ le_rfl)
 

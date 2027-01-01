@@ -150,31 +150,3 @@ theorem cont_lev {L : ArithmeticGroupCohomology.Level ℂ Gf} (ol : OpenLev L) {
   exact e.symm
 end gen
 end ArtinGaloisProofs.HeckeAdjointTranslation
-
-namespace ArtinGalois.HarmonicCochainModel
-open ArtinGalois.Fam ArtinGalois.CohomologicalHeckeSystems ArtinGalois.Aut ArtinGalois.CuspidalCohomologyInputs
-open LocalHarmonicAnalysis SimpleTraceFormula UnitaryBaseChange
-open scoped ArtinGalois.ArchimedeanStandardDatum
-attribute [local instance] ArtinGalois.ArchimedeanStandardDatum.loI
-
-set_option maxHeartbeats 800000 in
-theorem heckeAdjointHarmonic_holds : ArtinGalois.HarmonicCochainModel.HeckeAdjointHarmonic := by
-  intro hIn B D Uw S A M i hr hh T c hc y hy
-  have ol : LocallySymmetricDeRham.OpenLev (AutomorphicCohomology.pulledBackGeneralLinearLevel (E := D.K) (n := M.n) M.L) :=
-    (ArtinGalois.ArchimedeanStandardDatum.cohN_holds AutomorphicCohomology.cohIso_holds AutomorphicCohomology.zSplit_holds AutomorphicCohomology.twChar_holds D.K M.n M.l M.u M.L M.S0 M.hLev).1
-  have cf : Continuous (hr y) := by
-    refine continuous_pi fun p => ?_
-    obtain ⟨φ, -, e⟩ := hh.rep y p
-    have h := φ.2.1.comp M.u.d.g.e.symm.continuous
-    refine h.congr fun x => ?_
-    exact (e _).trans (congrArg (fun z => hr y z p) (M.u.d.g.e.apply_symm_apply x))
-  have iF : ∀ γ ∈ LocallySymmetricDeRham.latticeImage M.u.d.g, ∀ x, hr y (γ * x) = hr y x := by
-    rintro _ ⟨γ, hγ, rfl⟩ x
-    funext p
-    obtain ⟨φ, -, e⟩ := hh.rep y p
-    have h := φ.2.2.1 γ hγ (M.u.d.g.e.symm x)
-    rw [e, e, map_mul, ContinuousMulEquiv.apply_symm_apply] at h
-    exact h
-  have cc : Continuous c := ArtinGaloisProofs.HeckeAdjointTranslation.cont_lev ol (fun z => (hc.1.2 z).cont) hc.1.1.lev
-  exact (ArtinGaloisProofs.HeckeAdjointTranslation.adj M.u.d.g cc cf hc.1.1.inv iF hc.2.2.2 T).2.2
-end ArtinGalois.HarmonicCochainModel

@@ -1,6 +1,9 @@
 import Mathlib.RingTheory.Valuation.RamificationGroup
 import Mathlib.RingTheory.Valuation.ValuationSubring
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.FreyData
+import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import Mathlib.Algebra.Field.ZMod
+import Mathlib.RingTheory.Int.Basic
+import Mathlib.Tactic.ModCases
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.FreyCurve.TorsionGaloisIrreducibility
 
 
@@ -21,21 +24,5 @@ def inertiaSubgroupIn (A : ValuationSubring L) : Subgroup (L ≃ₐ[K] L) :=
   (A.inertiaSubgroup K).map (A.decompositionSubgroup K).subtype
 
 end ValuationSubring
-
-namespace WeierstrassCurve.Affine.Point
-
-open WeierstrassCurve
-
-variable {R : Type*} {S : Type*} {K : Type*} [CommRing R] [Field S] [Field K]
-  [DecidableEq K] [Algebra R S] [Algebra R K] [Algebra S K] [IsScalarTower R S K]
-
-variable (S K) in
-
-def GaloisRepUnramifiedAt (W' : Affine R) (n : ℕ) (q : ℕ) : Prop :=
-  ∀ A : ValuationSubring K, A.LiesOverPrime q →
-    ∀ σ ∈ A.inertiaSubgroupIn S,
-    ∀ x : Submodule.torsionBy ℤ (W'⁄K).Point n, σ • x = x
-
-end WeierstrassCurve.Affine.Point
 
 end

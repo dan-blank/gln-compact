@@ -80,9 +80,6 @@ namespace Admits
 variable {f g : I → Series d R} {r : I → R}
 theorem congr (h : Admits u f) (e : ∀ i, f i = g i) : Admits u g := funext e ▸ h
 theorem comp {J : Type} (h : Admits u f) (e : J → I) : Admits (u <| e ·) (f <| e ·) := fun _ _ => h _
-theorem unit {u'} (h : Admits u f) (l : Short u' u) (k : Short u u') : Admits u' f := fun _ e α s => (h e α ((k.comp e).trans s)).unit (l.comp e)
-theorem add (h : Admits u f) (k : Admits u g) : Admits u fun i => f i + g i := fun _ e α s => (h e α s).add (k e α s)
-theorem sub (h : Admits u f) (k : Admits u g) : Admits u fun i => f i - g i := fun _ e α s => (h e α s).sub (k e α s)
 theorem map (h : Admits u f) (φ : R →+* R') : Admits u fun i => (f i).map φ := fun _ e α s => (h e α s).map φ
 
 theorem monomial (h : Digits u r) (α : I → Fin d →₀ ℕ) : Admits u fun i => monomial (α i) (r i) :=
@@ -185,19 +182,6 @@ abbrev σ := swap T.θ
 @[simp] theorem σ_θ (r) : T.σ (T.θ r) = C r := T.back r
 
 @[simp] theorem σ_σ (f) : T.σ (T.σ f) = f := hom_ext (φ := T.σ.comp T.σ) (ψ := .id _) (by simp) (by simp) (fun _ _ h => ⟨swap_high (swap_high h), h⟩) f
-
-theorem sub_sum (f : Series d R) (t) : f - ∑ α : Mono d t, monomial α.1 (coeff α.1 f) ∈ high t := mem_high.2 fun α l => by
-  rw [map_sub, map_sum, sum_eq_single ⟨α, l⟩] <;> simp +contextual [coeff_monomial, eq_comm]
-
-theorem σ_digits {f : I → Series d R} (h : Admits u f) : Admits u fun i => T.σ (f i) := fun J e α s => by
-  have s' := s.add (.const 1)
-  have := cardHasFewDigits_monomials_of_short (d := d) s'
-  have l := (s'.comp Sigma.fst).mono fun p : Σ j, Mono d ((α j).degree + 1) => p.2.2.le
-  have term (β : Fin d →₀ ℕ) (r) : T.σ (monomial β r) = T.θ r * monomial β ((-1) ^ β.degree) := by
-    simp [monomial_eq', Finsupp.prod, neg_pow (X _), prod_mul_distrib, prod_pow_eq_pow_sum, Finsupp.degree_apply]
-  refine (Admits.sum (u := (u <| e ·)) (f := fun j (β : Mono d ((α j).degree + 1)) => T.σ (monomial β.1 (coeff β.1 (f (e j)))))
-    (((T.digits (h _ _ l)).mul (.monomial (.power _ l) _)).congr fun _ => (term ..).symm) id α s).congr fun j => ?_
-  exact .symm (by simpa [sub_eq_zero] using mem_high.1 (swap_high (θ := T.θ) (sub_sum (f (e j)) _)) (α j) (Nat.lt_succ_self _))
 
 theorem exists_tensor [Algebra k R] [Algebra k R'] (lin : ∀ c, T.θ (algebraMap k R c) = algebraMap k _ c) : ∃ T' : Shift (R ⊗[k] R') d,
     ∀ a b, T'.θ (a ⊗ₜ b) = (T.θ a).map (algebraMap R (R ⊗[k] R')) * C (1 ⊗ₜ[k] b) := by

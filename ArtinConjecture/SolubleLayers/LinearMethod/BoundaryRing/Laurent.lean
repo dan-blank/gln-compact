@@ -251,15 +251,6 @@ theorem Round.rot (h : Round U) : Rot U fun (m : ℤ) x => x ^ m := fun m n k =>
 
 theorem Round.rot_nat (h : Round U) : Rot U fun (m : ℕ) x => x ^ m := by simpa using h.rot.comp Nat.cast_injective
 
-theorem cauchy (h : ∀ y : C, ‖y‖ = ‖x‖ → HasSum (fun m => a m * y ^ m) (f y) ∧ ‖f y‖ ≤ M) (m : ℤ) : ‖a m‖ * ‖x‖ ^ m ≤ M := by
-  simpa using (round (· = ‖x‖)).rot.cauchy (fun y k => (h y k).1) (fun y k => (h y k).2) m (x := x) rfl
-
-theorem cauchy_norm_coeff_le_of_eventually_rim [(normFromBelowFilter C 1).NeBot] (h : ∀ᶠ y in normFromBelowFilter C 1, HasSum (fun m => a m * y ^ m) (f y) ∧ ‖f y‖ ≤ M) (m : ℤ) :
-    ‖a m‖ ≤ M := by
-  obtain ⟨r, hr, h⟩ := (rim_hasBasis_annuli 1).eventually_iff.1 h
-  simpa using le_of_tendsto (((tendsto_norm_rim (C := C) 1).zpow₀ m (.inl one_ne_zero)).const_mul ‖a m‖)
-    ((rim_hasBasis_annuli 1).eventually_iff.2 ⟨r, hr, fun x hx => cauchy (fun y e => h (by simpa [e] using hx)) m⟩)
-
 variable [CompleteSpace C]
 
 theorem Round.exists_laurent (h : Round U) (h0 : 0 ∉ U) (hf : UnifLim (laurentMonomials C) U f) :

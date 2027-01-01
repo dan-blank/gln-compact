@@ -126,28 +126,5 @@ theorem flat_pull (f : Map Y X) {y : Y.Point} (le : y.ideal.comap f.ring ≤ x.i
 
 end Equations
 
-theorem Equations.cut {t : X.Form} {l : List X.Form} {y : (X.cut (.span {t.val})).Point} (h : ((X.cutMap _).pt y).Equations J (t :: l)) :
-    y.Equations (J.map (X.cutMap _).ring) (l.map (X.cutMap _).form) := by
-  let f := X.cutMap (.span {t.val})
-  have su : Function.Surjective f.ring := Ideal.Quotient.mk_surjective
-  have key (l : List X.Form) (a) : f.ring a ∈ Ideal.ofList ((l.map f.form).map Form.val) ↔ a ∈ Ideal.ofList ((t :: l).map Form.val) := by
-    rw [show (l.map f.form).map Form.val = (l.map Form.val).map f.ring by rw [List.map_map, List.map_map]; rfl, ← Ideal.map_ofList,
-      List.map_cons, Ideal.ofList_cons, sup_comm]
-    exact Ideal.mem_quotient_iff_mem_sup
-  have loc {l : List X.Form} {a} (h : ∃ b ∉ (f.pt y).ideal, b * a ∈ Ideal.ofList ((t :: l).map Form.val)) :
-      ∃ b ∉ y.ideal, b * f.ring a ∈ Ideal.ofList ((l.map f.form).map Form.val) :=
-    h.elim fun b e => ⟨f.ring b, fun m => e.1 ((ideal_pt_cut (y := y)).ge m), (key ..).2 e.2⟩
-  refine ⟨List.forall_mem_map.2 fun s m => Ideal.mem_map_of_mem _ (h.mem s (by simp [m])), ?_, fun a m => ?_⟩
-  · replace h := h.regular
-    induction l using List.reverseRec with
-    | nil => exact .nil ..
-    | append_singleton l s ih =>
-      rw [← List.cons_append] at h
-      simp only [List.map_append] at h ⊢
-      replace h := regular_concat.1 h
-      exact (regular_concat (s := f.ring s.val)).2 ⟨ih h.1, su.forall.2 fun a m => loc (h.2 a ((key ..).1 m))⟩
-  · obtain ⟨a, ha, rfl⟩ := (Ideal.mem_map_iff_of_surjective _ su).1 m
-    exact loc (h.span a ha)
-
 end Point
 end RamanujanBound.Variety

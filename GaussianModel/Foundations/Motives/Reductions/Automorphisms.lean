@@ -80,13 +80,6 @@ theorem emb_eq_self {X : L.Sub ι} (h : Indep (graph τ) X) : emb τ X = X :=
 
 theorem smul_eq_self {X : L.Sub Unit} (h : On S (graph τ)) (x : On Sᶜ X) : τ • X = X := by rw [← emb_unit, emb_eq_self ⟨S, h, x⟩]
 
-theorem commute (h : On S (graph σ)) (k : On Sᶜ (graph τ)) : Commute σ τ := by
-  refine Subtype.ext (Units.ext (Lin.Map.ext fun x => ?_))
-  have m : diagMap _ σ.1.1 (Sum.elim x (τ.1.1 x)) ∈ emb σ (graph τ) := by
-    rw [emb_eq]; exact mem_image.2 ⟨_, mem_graph.2 rfl, rfl⟩
-  rw [emb_eq_self ⟨S, h, k⟩, mem_graph, diagMap_apply] at m
-  exact m.symm
-
 variable (σ τ)
 
 def copy (g : Equiv.Perm Site) : Aut L →* Aut L :=

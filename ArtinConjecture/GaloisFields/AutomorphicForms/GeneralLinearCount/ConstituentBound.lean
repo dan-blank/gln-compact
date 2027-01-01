@@ -23,25 +23,3 @@ theorem cuspEq {k : CharactersWithLocalConditions.Fld} [NumberField k] {n : ℕ}
   simpa using congrArg Subtype.val e2
 
 end ArtinGaloisProofs.CuspidalSpaceEquality
-
-theorem ArtinGalois.GL.h_group_holds : ArtinGalois.GL.H_group := by
-  unfold ArtinGalois.GL.H_group ArtinGalois.GL.Group
-  intro hM p _ d1 d2 d3 κ _ Sf f₀ r₀ w₀ w₁ w₁' _ _ _ _ _ e₀ B _ _ _ _ _ C A F l π₀ σ₀ hOk
-  have hp : (p : ℕ).Prime := Fact.out
-  obtain ⟨hU, hD, hH, -⟩ := hOk
-  have hodd : Odd p := ⟨d3.b, d3.hb⟩
-  obtain ⟨c, hc⟩ := hM d2.k B p C Sf A F l hU hodd hp.one_lt hD hH
-  refine ⟨c, fun r π σ Pi hind hy y₀ => ?_⟩
-  set s := Finset.univ.filter fun y => ∀ w ∉ Sf, w ≠ w₁ → w ≠ AutomorphyLiftingStatement.conjPlace d2.k w₁ →
-    AutomorphicTensorProduct.sat ((Pi y).loc w) = AutomorphicTensorProduct.sat ((Pi y₀).loc w) with hs
-  refine hc (Pi y₀) s.card (fun i => π (s.equivFin.symm i).1)
-    (hind.comp (Subtype.val_injective.comp s.equivFin.symm.injective)) fun i => ?_
-  obtain ⟨h1, h2, h3⟩ := hy (s.equivFin.symm i).1
-  refine ⟨⟨_, h1⟩, ?_⟩
-  have hmem := (Finset.mem_filter.1 (s.equivFin.symm i).2).2
-  have e : Pi (s.equivFin.symm i).1 = Pi y₀ := ArtinGaloisProofs.CuspidalSpaceEquality.cuspEq hp.pos _ _ h2.unit ((hy y₀).2.1).unit
-    (insert w₁ (insert (AutomorphyLiftingStatement.conjPlace d2.k w₁) Sf)) fun w hw => by
-      simp only [Finset.mem_insert, not_or] at hw
-      exact hmem w hw.2.2 hw.1 hw.2.1
-  rw [← e]
-  exact h2

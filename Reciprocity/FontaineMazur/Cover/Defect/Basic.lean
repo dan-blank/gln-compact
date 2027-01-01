@@ -42,10 +42,6 @@ theorem of_dist_lat (ge : -X.farDepth V (base c) +ᵥ (X.farBundle W).o ≤ Y') 
     X.HasDefect V d S t c U Y' (η + dist Y Y') := ⟨h.jets, h.ge, ge, le, by
   linarith [h.le, h.jets.curve.farLength_le_add t U Y Y', dist_eq_relVal_add_relVal Y Y', val_sub_val Y Y']⟩
 
-theorem of_le (ge : t.left (S (base c)) ≤ U') (le : U' ≤ U) :
-    X.HasDefect V d S t c U' Y (η + d * (val U - val U')) :=
-  ⟨h.jets, ge, h.lat_ge, h.lat_le, by linarith [h.le, h.jets.curve.farLength_mono t le Y]⟩
-
 theorem of_jets_le (jets : HasJets V d S c') (le : c ≤ c') : X.HasDefect V d S t c' U Y η :=
   ⟨jets, (jets.left_le t h.jets.isDivisor (base_mono le)).trans h.ge,
     (jets.twist_le X W h.jets.isDivisor (base_mono le)).trans h.lat_ge, h.lat_le, h.le⟩
@@ -97,12 +93,6 @@ namespace Scales.HasLattice
 section
 
 omit [IsSpace W] [law.Along X]
-
-theorem jets (h : X.HasLattice V d S t c U Y η) : HasJets V d S c := h.choose_spec.jets
-
-theorem lat_ge (h : X.HasLattice V d S t c U Y η) : -X.farDepth V (base c) +ᵥ (X.farBundle W).o ≤ Y := h.choose_spec.lat_ge
-
-theorem lat_le (h : X.HasLattice V d S t c U Y η) : Y ≤ (X.farBundle W).o := h.choose_spec.lat_le
 
 theorem mono (h : X.HasLattice V d S t c U Y η) (le : η ≤ η') : X.HasLattice V d S t c U Y η' :=
   h.imp fun _ h => h.mono (by linarith)

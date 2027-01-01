@@ -17,7 +17,6 @@ def vl (α β : Fin g → GL n A) (i : Fin g ⊕ Fin g) : Matrix n n A := (Sum.e
 end
 section
 variable {p : ℕ} [Fact p.Prime] {X : Fr p} {σ n : Type} [Fintype n] [DecidableEq n]
-def ConvergesOnOpenPolydisc₄ (f : PS p σ) : Prop := ∀ r < (1 : ℝ), 0 < r → ∃ M, ∀ I : σ →₀ ℕ, ‖f I‖ ≤ M * r⁻¹ ^ I.degree
 def HasTwoMinors (b : Prop) (ρ : X.Q →* Matrix n n (PS p σ)) (i : ℕ) : Prop := HasScalarCommutant₂ ρ ∧
   (∃ (D : Fin ((2 * X.g - 2) * Fintype.card n ^ 2 + 2) → X.Q → Matrix n n (PS p σ)) (w w' : _ → GeometricWordSpace X), (∀ j, De ρ (D j) ∧ (b → ∀ m k l I, ‖D j (X.z m) k l I‖ ≤ 1)) ∧
     (of fun k j => dF ρ (w k) (w' k) (D j)).det ≠ 0) ∧
@@ -40,25 +39,4 @@ def RelationHenselLemma : Prop := (ForAllSurfaceMatrixTuples fun A n _ _ _ _ α 
   ∀ (O σ n : Type) [CommRing O] [Finite σ] [Fintype n] [DecidableEq n] (g : ℕ) (α β : Fin g → GL n (MvPowerSeries σ O)) J o ξ (c : Matrix n n (MvPowerSeries σ O)),
     IsGeneratorCorrectionData α β (RingHom.ker MvPowerSeries.constantCoeff) J o ξ → (rel α β).1 = 1 + J ^ 2 • c → (∀ k l, c k l 0 = 0) →
     ∃ (W : n × n → MvPowerSeries σ O) (α' β' : _), W (o, o) = 0 ∧ (∀ x, W x 0 = 0) ∧ rel α' β' = 1 ∧ vl α' β' = vl α β + J • ∑ x, W x • ξ x
-def PowerSeriesEvaluationSubalgebra : Prop := (∀ (p : ℕ) [Fact p.Prime] (σ : Type) [Finite σ], ∃ (A : Subalgebra ℂ_[p] (PS p σ)) (e : (σ → ℂ_[p]) → A →ₐ[ℂ_[p]] ℂ_[p]), (∀ f, f ∈ A ↔ ConvergesOnOpenPolydisc₄ f) ∧
-    ∀ t : σ → ℂ_[p], (∀ i, ‖t i‖ < 1) → (∀ f : A, HasSum (fun I : σ →₀ ℕ => f.1 I * I.prod fun i m => t i ^ m) (e t f) ∧
-      (∀ η > 0, ∃ ε > 0, ∀ s : σ → ℂ_[p], (∀ i, ‖s i - t i‖ ≤ ε) → ‖e s f - e t f‖ ≤ η) ∧ (f ≠ 0 → ∀ ε > 0, ∃ s : σ → ℂ_[p], (∀ i, ‖s i - t i‖ ≤ ε ∧ ‖s i‖ < 1) ∧ e s f ≠ 0)) ∧
-      ∃ φ : MvPowerSeries σ 𝓞_ℂ_[p] →+* 𝓞_ℂ_[p], ∀ f, HasSum (fun I : σ →₀ ℕ => (f I : ℂ_[p]) * I.prod fun i m => t i ^ m) (φ f) ∧ ‖(φ f : ℂ_[p]) - f 0‖ < 1) ∧
-  ForAllIntegralFamilies fun p _ _ σ _ _ _ ρ => ∀ t : σ → ℂ_[p], (∀ i, ‖t i‖ < 1) → ∃ ρ', IsSpecializationAt ρ t ρ' ∧ IsIntegralResiduallyTrivial ρ'
-def CupProductAlgebra : Prop := ∀ (A n : Type) [CommRing A] [Fintype n] [DecidableEq n] (g : ℕ), (∀ x y : Fin g ⊕ Fin g → Matrix n n A, cup 1 x y = (mu x y).trace) ∧
-  (∀ r x y : Fin g ⊕ Fin g → Matrix n n A, (∀ i, IsUnit (r i)) → IsLinearMap A (cup r x) ∧ IsLinearMap A (cup r · y) ∧
-    (∀ (B : Type) [CommRing B] (f : A →+* B), cup (fun i => (r i).map f) (fun i => (x i).map f) (fun i => (y i).map f) = f (cup r x y)) ∧
-    (∀ P : GL n A, cup (ad P ∘ r) (ad P ∘ x) (ad P ∘ y) = cup r x y) ∧ (∀ i D, IsUnit (du r D i)) ∧
-    (IsLinearMap A fun t : Fin 3 → Fin g ⊕ Fin g → Matrix n n A => (cup (du r (t 0)) (du x (t 1)) (du y (t 2))).snd) ∧
-    (∀ x' y', (cup (du r 0) (du x x') (du y y')).snd = cup r x' y + cup r x y') ∧
-    ∀ Z, (cup (du r fun i => Z * r i - r i * Z) (du x fun i => Z * x i - x i * Z) (du y fun i => Z * y i - y i * Z)).snd = 0) ∧
-  ∀ (G : Type) [Group G] (a b : Fin g → G) (r : G →* Matrix n n A) (D D' : G → Matrix n n A), rel a b = 1 → (∀ x y, D (x * y) = D x * r y + r x * D y) →
-    (∀ x y, D' (x * y) = D' x * r y + r x * D' y) → IsTrivialActionTwoCocycle (fun x y => (D x * D' y * r (x * y)⁻¹).trace) ∧
-    cup (r ∘ Sum.elim a b) (D ∘ Sum.elim a b) (D' ∘ Sum.elim a b) = cv (fun x y => (D x * D' y * r (x * y)⁻¹).trace) a b
-def GoodnessMinorCriterion : Prop := ForAllIntegralFamilies fun _ _ _ _ _ _ _ ρ => ∀ i, (Gd ρ i → HasTwoMinors True ρ i) ∧ (HasTwoMinors False ρ i → Gd ρ i)
-def LevelCommutatorInner : Prop := ForAllFrattiniTrivialActions fun p _ X => ∀ ν T (O : Subgroup X.Q) c (w : GeometricWordSpace X), IsNaturalTensorDerivation X.χ 0 ν → CommutesWithGeometricPart ν → IsInducedOperator ν T → IsOpen (O : Set X.Q) →
-  ∃ x : X.Q →₀ ℂ_[p], ∀ f, IsKilledByAugmentationPower O c f → ∀ y, ev w (T f) y - T (ev w f) y = x.sum fun q r => r * (f (q * y) - f (y * q))
-def StableLevelsAndProductFunctions : Prop := ForAllFrattiniTrivialActions fun _ _ X => ∀ O : Subgroup X.Q, IsOpen (O : Set X.Q) → ∃ N ≤ O, IsOpen (N : Set X.Q) ∧ N.Normal ∧ (∀ e, ∀ q ∈ N, X.κ e q ∈ N) ∧ (O = ⊤ → N = ⊤) ∧
-  ∀ c f, IsKilledByAugmentationPower N c f → (∀ q, (IsKilledByAugmentationPower N c fun y => f (q * y)) ∧ IsKilledByAugmentationPower N c fun y => f (y * q)) ∧ (IsKilledByAugmentationPower N c fun y => f y⁻¹) ∧
-    ∃ (d : ℕ) (u v : Fin d → X.F), (∀ k, IsKilledByAugmentationPower N c (u k) ∧ IsKilledByAugmentationPower N c (v k)) ∧ ∀ x y, f (x * y) = ∑ k, u k x * v k y
 end ProPGrothendieck.SurfaceGroupOuterActions.B

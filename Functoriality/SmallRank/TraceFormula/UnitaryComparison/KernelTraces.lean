@@ -109,74 +109,6 @@ theorem Hyp.cover : ∃ Q, IsCompact Q ∧ ∀ x, ∃ γ ∈ Γ, ∃ q ∈ Q, x 
   refine ⟨Q, hQ, fun x => ?_⟩
   obtain ⟨a, ha, b, hb, rfl⟩ : x ∈ (Γ : Set H) * Q := by rw [Set.compl_empty_iff.1 this]; trivial
   exact ⟨a, ha, b, hb, rfl⟩
-theorem Hyp.finite_mem_mul_inv_of_isCompact {S K : Set H} (hS : IsCompact S) (hK : IsCompact K) : {γ : Γ | γ.1 ∈ S * K⁻¹}.Finite :=
-  ((h.disc _ (hS.mul hK.inv)).preimage Subtype.val_injective.injOn).subset fun γ hγ => ⟨hγ, γ.2⟩
-theorem Hyp.memLp {φ : H → ℂ} (c : Continuous φ) : MemLp φ 2 (μ.restrict D) := by
-  obtain ⟨Q, hQ, e⟩ := h.cpt
-  obtain ⟨C, hC⟩ := hQ.exists_bound_of_continuousOn c.continuousOn
-  have := h.fin
-  exact .of_bound c.aestronglyMeasurable C ((ae_restrict_mem h.ms).mono fun x hx => hC x (e hx))
-theorem Hyp.dense (f : Lp ℂ 2 (μ.restrict D)) :
-    f ∈ (LinearMap.range (closedInvariantToLp (cuspidalL2Space_closed_invariant (𝒩 := ∅) h.fd))).topologicalClosure := by
-  classical
-  obtain ⟨Q, hQ, e⟩ := h.cpt
-  obtain ⟨χ, χ1, -, χs, χr⟩ := exists_continuous_one_zero_of_isCompact hQ isClosed_empty (by simp)
-  set F := (h.finite_mem_mul_inv_of_isCompact χs hQ).toFinset
-  refine Metric.mem_closure_iff.2 fun δ hδ => ?_
-  have f0 : MemLp (D.indicator f) 2 μ := (memLp_indicator_iff_restrict h.ms).2 (Lp.memLp f)
-  set ε := δ / (F.card + 1)
-  have ε0 : 0 < ε := by positivity
-  obtain ⟨g, -, hg, gc, gm⟩ := f0.exists_hasCompactSupport_eLpNorm_sub_le (by simp) (ε := ENNReal.ofReal ε)
-    (by simpa using ε0)
-  have sup : ∀ {K : Set H} {x} (γ : Γ), x ∈ K → (χ (γ * x) : ℂ) * g (γ * x) ≠ 0 → γ.1 ∈ tsupport χ * K⁻¹ :=
-    fun {K x} γ hx hγ => ⟨_, subset_tsupport _ fun z => hγ (by rw [z]; simp), _, Set.inv_mem_inv.2 hx,
-      mul_inv_cancel_right _ _⟩
-  let P : H → ℂ := fun x => ∑ᶠ γ : Γ, (χ (γ * x) : ℂ) * g (γ * x)
-  have Pc : Continuous P := continuous_finsum (fun γ => by fun_prop) fun x => by
-    obtain ⟨K, hK, hx⟩ := exists_compact_mem_nhds x
-    exact ⟨K, hx, (h.finite_mem_mul_inv_of_isCompact χs hK).subset fun γ ⟨y, a, b⟩ => sup γ b a⟩
-  have Pm : P ∈ C2S Γ μ D ∅ := ⟨Pc, fun γ hγ x => by
-    simp only [P, ← mul_assoc]
-    exact finsum_comp_equiv (Equiv.mulRight (⟨γ, hγ⟩ : Γ)) (f := fun γ : Γ => (χ (γ * x) : ℂ) * g (γ * x)),
-    h.memLp Pc, fun _ h => h.elim⟩
-  refine ⟨_, ⟨⟨P, Pm⟩, rfl⟩, ?_⟩
-  have dj : ∀ᵐ x ∂μ.restrict D, ∀ γ : Γ, γ ≠ 1 → γ.1 * x ∉ D := by
-    refine ae_all_iff.2 fun γ => ?_
-    by_cases h1 : γ = 1
-    · simp [h1]
-    have := h.fd.aedisjoint (inv_ne_one.2 h1)
-    refine (ae_restrict_iff' h.ms).2 (measure_mono_null (fun x hx => ?_) this)
-    simp only [Set.mem_compl_iff, Set.mem_setOf_eq, not_forall, not_not] at hx
-    obtain ⟨a, -, b⟩ := hx
-    exact ⟨Set.mem_inv_smul_set_iff.2 b, by simpa using a⟩
-  let k : H → ℂ := fun y => (χ y : ℂ) * (D.indicator f - g) y
-  have km : AEStronglyMeasurable k μ := (by fun_prop : Continuous fun y => (χ y : ℂ)).aestronglyMeasurable.mul (f0.sub gm).aestronglyMeasurable
-  have ke : eLpNorm k 2 μ ≤ ENNReal.ofReal ε := (eLpNorm_mono km fun y => by
-    rw [norm_mul, Complex.norm_real, Real.norm_of_nonneg (χr y).1]
-    exact mul_le_of_le_one_left (norm_nonneg _) (χr y).2).trans hg
-  have ae : (f - closedInvariantToLp (cuspidalL2Space_closed_invariant (𝒩 := ∅) h.fd) ⟨P, Pm⟩ : Lp ℂ 2 (μ.restrict D)) =ᵐ[μ.restrict D]
-      ∑ γ ∈ F, fun x => k (γ * x) := by
-    filter_upwards [Lp.coeFn_sub f (closedInvariantToLp (cuspidalL2Space_closed_invariant (𝒩 := ∅) h.fd) ⟨P, Pm⟩), jH_ae_eq_restrict (cuspidalL2Space_closed_invariant (𝒩 := ∅) h.fd) ⟨P, Pm⟩,
-      dj, ae_restrict_mem h.ms] with x h1 h2 h3 hx
-    rw [h1, Pi.sub_apply, Finset.sum_apply]
-    refine (congrArg (f x - ·) h2).trans ?_
-    simp only [k, Pi.sub_apply, mul_sub, Finset.sum_sub_distrib]
-    congr 1
-    · rw [Finset.sum_eq_single 1 (fun γ _ h1 => by simp [Set.indicator_of_notMem (h3 γ h1)]) fun h1 => (h1 (by
-        simp only [F, Set.Finite.mem_toFinset]
-        exact ⟨x, subset_tsupport _ (by simp [χ1 (e hx)]), _, Set.inv_mem_inv.2 (e hx), mul_inv_cancel x⟩)).elim]
-      simp [χ1 (e hx), hx]
-    · exact finsum_eq_sum_of_support_subset _ fun γ hγ => by
-        rw [Set.Finite.coe_toFinset]; exact sup γ (e hx) hγ
-  have m : ∀ γ : Γ, MeasurePreserving (fun x => γ.1 * x) μ μ := fun γ => measurePreserving_mul_left μ _
-  rw [dist_eq_norm, Lp.norm_def, eLpNorm_congr_ae ae]
-  have : eLpNorm (∑ γ ∈ F, fun x => k (γ * x)) 2 (μ.restrict D) ≤ ENNReal.ofReal (F.card * ε) := by
-    refine (eLpNorm_mono_measure _ Measure.restrict_le_self).trans ((eLpNorm_sum_le one_le_two).trans ?_)
-    refine (Finset.sum_le_card_nsmul _ _ (ENNReal.ofReal ε) fun γ _ => ?_).trans (by
-      rw [ENNReal.ofReal_mul (Nat.cast_nonneg _), nsmul_eq_mul, ENNReal.ofReal_natCast])
-    exact (eLpNorm_comp_measurePreserving km (m γ)).trans_le ke
-  refine (ENNReal.toReal_le_of_le_ofReal (by positivity) this).trans_lt ?_
-  rw [← mul_div_assoc, div_lt_iff₀ (by positivity)]; nlinarith
 end UnitaryTraceComparison.Tr
 end
 end
@@ -210,19 +142,6 @@ theorem K_l (a : H → ℂ) {γ} (hγ : γ ∈ Γ) (x z) : K Γ a (γ * x) z = K
   simp [mul_assoc]
 variable (h : Hyp Γ μ D)
 include h
-theorem Hyp.gb {a : H → ℂ} (m : Measurable a) (b : Bd Γ a) : HasBoundedKernel Γ a := by
-  obtain ⟨Q, hQ, c⟩ := h.cover
-  obtain ⟨M, hM⟩ := b _ (hQ.union hQ.inv)
-  refine ⟨m, M, fun x y => ?_⟩
-  obtain ⟨γ, hγ, q, hq, e⟩ := c x⁻¹
-  obtain ⟨γ', hγ', q', hq', rfl⟩ := c y
-  obtain rfl : x = q⁻¹ * γ⁻¹ := by rw [← mul_inv_rev, ← e, inv_inv]
-  obtain ⟨s, t⟩ := hM q⁻¹ (.inr (Set.inv_mem_inv.2 hq)) q' (.inl hq')
-  let ε : Γ ≃ Γ := (Equiv.mulLeft (⟨γ, hγ⟩ : Γ)⁻¹).trans (Equiv.mulRight ⟨γ', hγ'⟩)
-  have e : (fun δ : Γ => ‖a (q⁻¹ * γ⁻¹ * δ * (γ' * q'))‖) = fun δ => ‖a (q⁻¹ * (ε δ : Γ) * q')‖ := by
-    simp [ε, mul_assoc]
-  rw [e]
-  exact ⟨ε.summable_iff.2 s, (ε.tsum_eq fun δ => ‖a (q⁻¹ * δ * q')‖).trans_le t⟩
 theorem Hyp.int {a : H → ℂ} (ha : HasBoundedKernel Γ a) : Integrable a μ := by
   obtain ⟨m, M, hM⟩ := ha
   have := h.fin

@@ -14,11 +14,6 @@ variable (O : ValuationSubring k) (r : O →+* k')
 def IsReductionOfClosedFields : Prop := IsAlgClosed k ∧ IsAlgClosed k' ∧ IsLocalHom r
 def up : O →+* F := (algebraMap k F).comp O.subtype
 variable {l : ℕ} [Fact l.Prime] {n : ℕ} {a : Fin n → Option k}
-def HasFractionalPart (c : ℚ_[l]) (y : PruferGroup l) : Prop := ∃ q : ℚ, (q : AddCircle (1 : ℚ)) = y.1 ∧ ‖c - q‖ ≤ 1
-def EmbeddingFixingSet (i : F →+* MarkedLineTower l a) : Set (MarkedLineGaloisGroup l a) := {g | ∀ f, g (i f) = i f}
-def IsKummerPairingPicardTorsion (e : PruferGroup l → k) (i : F →+* MarkedLineTower l a) (T : PicardTorsionBasis l k F) (μ : MarkedLineGaloisGroup l a → Fin T.w → ℚ_[l]) : Prop :=
-  ∀ v (r : ℕ) (D : HDiv k F) f, T.b v = QuotientAddGroup.mk D → IsPrincipalDivisorOf f (l ^ r • D) →
-    ∃ y, y ^ l ^ r = i f ∧ ∀ g ∈ EmbeddingFixingSet i, ∀ u, HasFractionalPart (μ g ⬝ᵥ v) u → g y = cM l a (e u) * y
 def qc {ι : Type} (v : ι → ℚ_[l]) : ι → ℂ_[l] := fun i => algebraMap ℚ_[l] ℂ_[l] (v i)
 def ch (l : ℕ) [Fact l.Prime] (g : k ≃+* k) : ℂ_[l] := zc ((cyclotomicCharacter k l g : ℤ_[l]ˣ) : ℤ_[l])
 def IsArtinSchreierCurve (l : ℕ) (Y w : F) : Prop := l.Prime ∧ l ≠ 2 ∧ CharP k l ∧ IsAlgClosed k ∧ Transcendental k w ∧ adjoin k {Y, w} = ⊤ ∧ w ^ l - w = Y ^ 2

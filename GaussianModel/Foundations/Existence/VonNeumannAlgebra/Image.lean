@@ -56,10 +56,6 @@ theorem image_fromCols (f : Matrix ι κ N) (g : Matrix ι μ N) : image (fromCo
 theorem image_submatrix (f : Matrix ι κ N) {e : μ → κ} (s : e.Surjective) : image (f.submatrix id e) = image f :=
   eq_of_forall_ge_iff (by simp [image_le, ← Matrix.ext_iff, mul_apply, s.forall])
 
-theorem image_row (f : Matrix Unit κ N) : image f = Finset.univ.sup fun j => im (f () j) :=
-  eq_of_forall_ge_iff (by simp [image_le, im_le, pr, ← Matrix.ext_iff, mul_apply, Unique.forall_iff])
-
-theorem image_unit (f : Matrix Unit Unit N) : image f = im (f () ()) := by simp [image_row]
 theorem perm_image (g) (f : Matrix ι κ N) : perm g (image f) = image (f.map (move g)) := proj_injective (by simp [Constants.proj_perm, proj_image, matrixRangeProjection_move])
 def push (f : Matrix κ ι N) (A : (k N).Sub ι) : (k N).Sub κ := image (f * proj A)
 

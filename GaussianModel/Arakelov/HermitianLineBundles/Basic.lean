@@ -84,11 +84,6 @@ theorem pow (h : Y.Sec D f) : ∀ n : ℕ, Y.Sec (n • D) (f ^ n)
   | 0 => by rw [zero_smul, pow_zero]; exact one
   | n + 1 => by rw [succ_nsmul, pow_succ]; exact (h.pow n).mul h
 
-theorem prod {D : κ → MetrisedLineBundle σ ι} {f : κ → A} {s : Finset κ} (h : ∀ k ∈ s, Y.Sec (D k) (f k)) : Y.Sec (∑ k ∈ s, D k) (∏ k ∈ s, f k) := by
-  induction s using Finset.cons_induction with
-  | empty => exact one
-  | cons k s _ ih => rw [forall_mem_cons] at h; rw [sum_cons, prod_cons]; exact h.1.mul (ih h.2)
-
 theorem number {z : ℂ} (l : ‖z‖ ≤ exp e) : Y.Sec (.const e) (algebraMap ℂ A z) :=
   ⟨by rw [Algebra.algebraMap_eq_smul_one]; exact Submodule.smul_mem _ _ one_mem, by simp [l]⟩
 

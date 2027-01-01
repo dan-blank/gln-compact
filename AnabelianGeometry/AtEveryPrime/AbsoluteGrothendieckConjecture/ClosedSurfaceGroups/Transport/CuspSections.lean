@@ -101,9 +101,6 @@ theorem tr_k_psh_atEveryPrime (hCL : ClassesOfPointAtEveryPrime p) (f : padicInt
 theorem tr_k_th_atEveryPrime (hCL : ClassesOfPointAtEveryPrime p) (z : PtAtEveryPrime M) (a : M.B) : tr_k z.G.io z.β (th p a - 1) = es (z.β a) - 1 := by
   rw [map_sub, map_one, tr_k_eq, tr_th_atEveryPrime hCL]
 
-theorem tr_tors_atEveryPrime (hCL : ClassesOfPointAtEveryPrime p) (z : PtAtEveryPrime M) {ψ : AddChar M.B z.G.CC} (h : ∃ n : ℕ, ∀ a, ψ a ^ p ^ n = 1) :
-    Tors z.β ψ := ⟨h, fun a ha => by rw [tr_inj_atEveryPrime z hCL ha, AddChar.map_zero_eq_one]⟩
-
 theorem tr_del_ne_atEveryPrime (hCL : ClassesOfPointAtEveryPrime p) (z : PtAtEveryPrime M) : ∃ r, es (z.β (M.δ r)) - 1 ≠ 0 := by
   obtain ⟨_, w, i0, -, -, h, -⟩ := (hCL X M z).1
   by_contra hn

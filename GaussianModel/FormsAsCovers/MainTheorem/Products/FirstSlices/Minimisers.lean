@@ -42,16 +42,6 @@ theorem bot (p : 𝒟.Has g) (l : 𝒟.bot ≤ T) : Best Δ 𝒟 g (steep d)⁻�
   rw [𝒟.span_bot] at a; rw [penalisedRank, penalisedRank, excess_self₂]
   linarith [(inv_mul_le_iff₀ (steep_pos d)).2 (b.trans (le_trans (by unfold steep; linarith) (mul_le_mul_of_nonneg_left a (steep_pos d).le)))]⟩
 
-theorem kernel (h : Best Δ 𝒟 g u T I γ) (t : 𝒟.Def g T) (l : I ≤ T) (m : (steep d)⁻¹ ≤ u) : 𝒟.kernel g (Dir.one.by 1) I T ≤ steep d * γ := by
-  refine le_of_forall_pos_le_add fun η p => ?_
-  obtain ⟨N, n, a, b, c, e⟩ := h.1.exists_kernel fits.fine t l (e := Dir.one.by 1) rfl (η := (steep d)⁻¹ * η / 2) (by positivity [steep_pos d])
-  have x := h.3 n (.of_le b)
-  have y := congrArg (u * ·) (excess_bot_sub_excess_bot fits.fine h.1 n)
-  rw [excess_eq_zero_of_le a] at y; unfold penalisedRank at x
-  refine (sub_nonneg.1 c.1).trans (le_of_mul_le_mul_left ?_ (inv_pos.2 (steep_pos d)))
-  rw [mul_add, inv_mul_cancel_left₀ (steep_pos d).ne']
-  linarith [φ_le Δ h.1 n, mul_le_mul_of_nonneg_right m (excess_nonneg₃ g N I)]
-
 theorem embed {κ : Type} {T'} (h : Best Δ 𝒟 (g + e) u T' J γ) (low : IsLowSubspace Δ 𝒟 g u I τ) (t : 𝒟.Def g T) (t' : 𝒟.Def (g + e) T') (l : Sits g I T) (z : e .slow = 0)
     (m : u ∈ Set.Icc 0 (steep d)) {f : κ → W.Endo e} (op : ∀ i, 𝒟.Op (f i)) (top : ∀ i, Sits g T ((f i).comap T')) (keeps : ∀ i, Sits g I ((f i).comap J)) (s : Finset κ) :
     Best Δ 𝒟 g u T I (#s * γ + steep d * exc g (T ⊓ s.inf fun i => (f i).comap J) I + τ) := by

@@ -1,6 +1,5 @@
 import GaussianModel.Foundations.Graphs.Thickness
 import GaussianModel.Foundations.Graphs.Basic
-import GaussianModel.Foundations.Graphs.TranslationDegree
 import GaussianModel.Foundations.Graphs.Heights.Main
 import GaussianModel.Foundations.Graphs.Boxes.Main
 

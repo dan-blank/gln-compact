@@ -42,11 +42,6 @@ class HallLemma : Prop where
 
 theorem hallSub_le : hallSub S N r X J ≤ X := inf_le_right
 
-theorem excess_inf_pow_le_of_le (l : X' ≤ X) (g : G ≤ N) (i : Indep X G) (i' : Indep X' G) (J : L.Sub ι) :
-    exc (X ⊓ G.pow ι) J ≤ rk G * (rk X - rk X') + exc (X' ⊓ N.pow ι) J := by
-  have : exc (X' ⊓ G.pow ι) J ≤ exc (X' ⊓ N.pow ι) J := excess_mono₃ (inf_le_inf_left _ fun x m => mem_pow.2 fun i => g (mem_pow.1 m i)) le_rfl
-  linarith [excess_triangle₄ (X ⊓ G.pow ι) (X' ⊓ G.pow ι) J, excess_of_ge₂ l ▸ excess_inf_pow₃ i i']
-
 theorem Hall.excess_eq_sub (n : On S N) (o : On Sᶜ X') (l : X' ≤ X) : exc (X' ⊓ N.pow ι) J = rk X' * rk N - rk (X ⊓ N.pow ι ⊓ J ⊓ X') := by
   rw [excess_eq_rank_sub_rank_inf₂, rk_inf_pow (On.indep_compl n o).symm, inf_comm _ X', ← inf_assoc, ← inf_assoc, inf_eq_left.2 l]
 
@@ -103,10 +98,6 @@ theorem hallRank_le (n : On S N) (x : On Sᶜ X) (l : r ≤ rk N) (x' : On Sᶜ 
 theorem hallRank_le_add (n : On S N) (x : On Sᶜ X) (l : r ≤ rk N) (J J' : L.Sub ι) : hallRank S N r X J ≤ hallRank S N r X J' + exc J' J :=
   (hallRank_le n x l (hallSub_off (N := N) (r := r) (J := J') x) hallSub_le).trans <| by
     rw [hallRank]; linarith [excess_triangle₄ (hallSub S N r X J' ⊓ N.pow ι) J' J]
-
-theorem excess_le_hallRank (n : On S N) (g : On (S ∪ Q) G) (l : G ≤ N) (x : On (S ∪ Q)ᶜ X) (j : On Qᶜ J) :
-    exc (X ⊓ G.pow ι) J ≤ hallRank S N (rk G) X J :=
-  excess_inf_pow_le_of_le hallSub_le l (On.indep_compl g x).symm (On.indep_compl g (hallSub_on n x (On.mono j (by grind)))).symm J
 
 theorem IsHall.near {P : Class L} (h : IsHall S Q N G ε P) (x : On (S ∪ Q)ᶜ X) (j : P J') (J : L.Sub ι) :
     hallRank S N (rk G) X J ≤ exc (X ⊓ G.pow ι) J + ε * rk X + dist J J' := by

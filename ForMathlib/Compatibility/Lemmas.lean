@@ -55,9 +55,6 @@ theorem CompatibilityTheory.exists_subset_nhds_of_compactSpace.{u, u_1} {X : Typ
 theorem CompatibilityTheory.MeasureTheory.MemLp.mul.{u_1, u_2} {α : Type u_1} {x__ : MeasurableSpace α} {𝕜 : Type u_2} [NormedRing 𝕜] {μ : MeasureTheory.Measure α} {p q r : ENNReal} {f φ : α → 𝕜} (hf : MeasureTheory.MemLp f q μ) (hφ : MeasureTheory.MemLp φ p μ) [hpqr : ENNReal.HolderTriple p q r] : MeasureTheory.MemLp (φ * f) r μ := by
   exact _root_.MeasureTheory.MemLp.mul hφ hf
 
-theorem CompatibilityTheory.MeasureTheory.MemLp.mul'.{u_1, u_2} {α : Type u_1} {x__ : MeasurableSpace α} {𝕜 : Type u_2} [NormedRing 𝕜] {μ : MeasureTheory.Measure α} {p q r : ENNReal} {f φ : α → 𝕜} (hf : MeasureTheory.MemLp f q μ) (hφ : MeasureTheory.MemLp φ p μ) [hpqr : ENNReal.HolderTriple p q r] : MeasureTheory.MemLp (fun (x : α) => φ x * f x) r μ := by
-  exact _root_.MeasureTheory.MemLp.mul hφ hf
-
 theorem CompatibilityTheory.MeasureTheory.MemLp.smul.{u_1, u_2, u_3} {𝕜 : Type u_1} {α : Type u_2} {E : Type u_3} {m : MeasurableSpace α} {μ : MeasureTheory.Measure α} [NormedRing 𝕜] [NormedAddCommGroup E] [MulActionWithZero 𝕜 E] [IsBoundedSMul 𝕜 E] {p q r : ENNReal} {f : α → E} {φ : α → 𝕜} (hf : MeasureTheory.MemLp f q μ) (hφ : MeasureTheory.MemLp φ p μ) [hpqr : ENNReal.HolderTriple p q r] : MeasureTheory.MemLp (φ • f) r μ := by
   exact _root_.MeasureTheory.MemLp.smul hφ hf
 
@@ -66,9 +63,6 @@ theorem CompatibilityTheory.JoinedIn.map.{u_1, u_2} {X : Type u_1} {Y : Type u_2
 
 theorem CompatibilityTheory.Function.Injective.encard_range.{u_1, u_2} {α : Type u_1} {β : Type u_2} {f : α → β} (hf : Function.Injective f) : ENat.card α ≤ Set.encard (Set.range f) := by
   exact (_root_.Function.Injective.encard_range hf).ge
-
-theorem CompatibilityTheory.List.tfae_cons_of_mem {a b : Prop} {l : List Prop} (h : b ∈ l) : List.TFAE (a :: l) ↔ (a ↔ b) ∧ List.TFAE l := by
-  exact List.tfae_cons h
 
 theorem CompatibilityTheory.Algebra.isMulCommutative_adjoin.{uR, uA} (R : Type uR) {A : Type uA} [CommSemiring R] [Semiring A] [Algebra R A] {s : Set A} (hcomm : ∀ x ∈ s, ∀ y ∈ s, x * y = y * x) : IsMulCommutative ↥(Algebra.adjoin R s) := by
   exact _root_.Algebra.isMulCommutative_adjoin R (fun x hx y hy _ => hcomm x hx y hy)

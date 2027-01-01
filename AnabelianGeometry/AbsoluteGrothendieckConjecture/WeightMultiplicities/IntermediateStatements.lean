@@ -61,10 +61,6 @@ def WeightsOnInvariantPart : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)
       Module.finrank ℂ_[p] (Module.End.eigenspace Th (k : ℂ_[p]) ⊓ Iso p M V 1 :
         Submodule ℂ_[p] (ContinuousPadicComplexHoms p M)) = mult p V ThV k
 
-def NormOrNormalizerProperty : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), ProP p F →
-    MarkSys p α β x → ∀ c t : F, MaxCyc c → Cyc (t * c * t⁻¹) ≤ Cyc c → t ∈ Cyc c
-
 def Nbr {F : Type} [Group F] {k r : ℕ} (D : Fin r → Subgroup F) (o t : Fin k → Fin r) (a a' : Fin k → F)
     (q q' : Fin r × F) : Prop :=
   (q.1 = q'.1 ∧ q.2⁻¹ * q'.2 ∈ D q.1) ∨ ∃ s g, q = (o s, g * a s) ∧ q' = (t s, g * a' s)

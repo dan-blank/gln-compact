@@ -1,5 +1,5 @@
 import GaussianModel.MaassForms.Automorphic.AdelicLift.SelbergKernel
-import GaussianModel.MaassForms.Automorphic.SpectralGap.PoincareSeries
+import GaussianModel.MaassForms.Automorphic.SpectralGap.TreeWalk
 import GaussianModel.MaassForms.Automorphic.NewformExistence.HeckeCommutativity
 import GaussianModel.MaassForms.Automorphic.AdelicLift.Newform
 import GaussianModel.MaassForms.Automorphic.LSeries.Whittaker
@@ -20,13 +20,13 @@ theorem exists_joint {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   obtain ⟨v, a, b⟩ := Submodule.exists_mem_ne_zero_of_ne_bot n
   exact ⟨v, v.2, by simpa, fun i => ⟨χ i, congrArg Subtype.val (mem_eigenspace_iff.1 ((Submodule.mem_iInf _).1 a i))⟩⟩
 
-variable {ℓ : ℕ} [Fact ℓ.Prime] {v : H ℓ} {f : ℍ → ℝ} {p : ℕ} {k : ℝ → ℝ}
+variable {ℓ : ℕ} [Fact ℓ.Prime] {f : ℍ → ℝ} {p : ℕ} {k : ℝ → ℝ}
 
 theorem padded_hecke {N} (q : p.Prime) (d : ¬p ∣ N) (f) : padded (heckeSum p f) = heckeAll N p (padded f) := funext fun z => by
   by_cases l : 0 < z.im
   · simpa [padded_coe _ ⟨z, l⟩, hecke_eq q d, q.ne_zero, heckeSum] using hecke_padded (N := N) (n := p) f ⟨z, l⟩
   · simp [heckeAll_prime q, fold, padded_apply, l, q.pos]
 
-variable [Adelic.Decay ℓ]
+
 
 end Maass.Automorphic.Exists

@@ -92,7 +92,6 @@ def comap (φ : R →ᵣ R') (τ : RankType R') : RankType R := ⟨fun a => τ.r
 @[simp] theorem rank_comap (φ : R →ᵣ R') (τ : RankType R') (a) : (τ.comap φ).rank a = τ.rank (φ a) := rfl
 @[simp] theorem comap_type₂ (φ : R →ᵣ R') (x : R' →ᵣ E) : x.tp.comap φ = (x.comp φ).tp := rfl
 @[simp] theorem comap_id (τ : RankType R) : τ.comap (.id R) = τ := rfl
-theorem comap_comap {A : Type} [NRing A] (ψ : A →ᵣ R) (φ : R →ᵣ R') (τ : RankType R') : (τ.comap φ).comap ψ = τ.comap (φ.comp ψ) := rfl
 theorem exists_eq_type (τ : RankType R) : ∃ (E : Type) (_ : OpField E) (x : R →ᵣ E), τ = x.tp := let ⟨E, _, x, e⟩ := τ.out; ⟨E, _, x, RankType.ext (funext e)⟩
 theorem isEmbedding_rank : Topology.IsEmbedding (rank (R := R)) := ⟨⟨rfl⟩, fun _ _ => RankType.ext⟩
 instance instT2Space : T2Space (RankType R) := isEmbedding_rank.t2Space

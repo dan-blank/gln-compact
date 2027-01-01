@@ -5,10 +5,6 @@ variable {ι : Type} [LinearOrder ι]
 
 def eps (a : ι) (J : Finset ι) : ℤ := ∏ b ∈ J, if b < a then -1 else 1
 def sh (J K : Finset ι) : ℤ := ∏ a ∈ J, eps a K
-section
-variable {A : Type} [Ring A]
-def IsAlt {κ : Type} (M : Matrix κ κ A) : Prop := (∀ i, M i i = 0) ∧ ∀ i j, M j i = -M i j
-end
 
 variable [Fintype ι] {R : Type} [CommRing R]
 abbrev GrassmannAlgebra (R ι : Type) [CommRing R] := ExteriorAlgebra R (ι → R)

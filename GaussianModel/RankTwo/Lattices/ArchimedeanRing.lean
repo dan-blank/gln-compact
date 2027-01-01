@@ -56,9 +56,7 @@ def eval : ArchOf F →ₐ[ℝ] ℂ := (Pi.evalAlgHom ℝ _ v).comp toPi
 @[simp] theorem sum_apply {ι : Type*} (s : Finset ι) (f : ι → ArchOf F) : (∑ i ∈ s, f i) v = ∑ i ∈ s, f i v := map_sum (eval v) ..
 @[simp] theorem prod_apply {ι : Type*} (s : Finset ι) (f : ι → ArchOf F) : (∏ i ∈ s, f i) v = ∏ i ∈ s, f i v := map_prod (eval v) ..
 
-theorem norm_def : ‖x‖ = ‖(x : _ → ℂ)‖ := rfl
 theorem norm_apply_le : ‖x v‖ ≤ ‖x‖ := norm_le_pi_norm (x : _ → ℂ) v
-theorem norm_le_iff {x : ArchOf F} {r : ℝ} : ‖x‖ ≤ r ↔ ∀ v, ‖x v‖ ≤ r := pi_norm_le_iff_of_nonempty (x : _ → ℂ)
 theorem isClosedEmbedding_coe : IsClosedEmbedding fun x : ArchOf F => (x : _ → ℂ) := (AddMonoidHomClass.isometry_of_norm toPi fun _ => rfl).isClosedEmbedding
 theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → ArchOf F} : Continuous f ↔ ∀ v, Continuous (f · v) :=
   isClosedEmbedding_coe.continuous_iff.trans continuous_pi_iff

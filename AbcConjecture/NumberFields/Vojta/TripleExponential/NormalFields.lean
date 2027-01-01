@@ -89,37 +89,9 @@ def ValidSystem : Prop := ∀ (γ σ : Type) [Fintype γ] [Fintype σ] [Decidabl
       (∃ y, ∀ i, aeval (Sum.elim x (Sum.elim c fun b => cond b ϑ y)) (V i) = 0) ↔
         𝒮.Valid ρ c e ∧ 𝒮.Regular c (x ∘ e) ϑ ∧ 𝒮.coord c (x ∘ e) ϑ ∘ .inl = x
 
-def RationalWitness : Prop := ∀ (γ σ E : Type) [Fintype γ] [Fintype σ] [DecidableEq σ] [Field E] [NumberField E]
-  (s r n N : ℕ) (𝒮 : Sheet γ s (σ ⊕ Fin r)) ρ (c : γ → ℚ) (h : ℝ) (y : Finset E) (z : Fin (card σ) → γ → E) q t₀ ϑ₀,
-  𝒮.Witness ρ (algebraMap ℚ E ∘ c) n z q t₀ ϑ₀ → Module.finrank ℚ E ≤ N → y.card ≤ N → (n + 1) ^ ((card σ + r) ^ s + 1) ≤ N →
-  1 ≤ h → (∀ x ∈ y, ht x ≤ h) → (∀ b k, z b k ∈ y) → (∀ b I l k α, (q b I l k).coeff α ∈ insert 0 (y : Set E)) →
-    ∃ (z' : Fin (card σ) → γ → ℤ) (m₀ m₁ : ℕ), 0 < m₀ ∧ 0 < m₁ ∧ Real.log (m₀ * m₁) ≤ (N + 2) ^ 6 * h ∧
-      (∀ b k, ht (z' b k : ℚ) ≤ (N + 2) ^ 6 * h) ∧ 𝒮.Spanning (algebraMap ℚ E ∘ c) t₀ ϑ₀ (fun b k => (z' b k : E)) ∧
-      ∀ (t : Fin s → ℚ) (ϑ : ℚ), 𝒮.Regular c t ϑ → ∀ b, 𝒮.Tangential ρ c t ϑ (fun k => z' b k) ∧ ∀ w I v,
-        𝒮.minor c t ϑ I ≠ 0 → (∀ I', absAt w (𝒮.minor c t ϑ I') ≤ absAt w (𝒮.minor c t ϑ I)) →
-        (∀ j, 𝒮.logSlope c t ϑ (Sum.elim (fun k => z' b k) v) (I j) = 0) → ∀ l,
-          absAt w (m₀ * 𝒮.logSlope c t ϑ (Sum.elim (fun k => z' b k) v) l) ≤ w.elim (m₀ * m₁ : ℝ) fun _ => 1
-
-def ComponentAtPoint : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r : ℕ) (𝓛 : Locus σ r) (g : ℕ) (x : σ ⊕ Fin r → ℚ) V A
-  (ρ : Fin r → MvPolynomial (σ ⊕ Fin r) ℤ), card σ + r ≤ a → (∀ i, 𝓛.ρ i = rename .inr (ρ i)) → 𝓛.Size g → 𝓛.At x V A →
-  let t := fun i => x (.inl (𝓛.e i))
-  HasRelation (G g) (G g * 𝓛.height) t ∨ ∃ (γ : Type) (_ : Fintype γ) (𝒮 : Sheet γ 𝓛.s (σ ⊕ Fin r)) (c : γ → ℚ) (ϑ : ℚ),
-    𝒮.Size ρ (G g) ∧ (∀ k, ht (c k) ≤ G g * 𝓛.height) ∧ 𝒮.Valid ρ c 𝓛.e ∧ 𝒮.Regular c t ϑ ∧ 𝒮.coord c t ϑ = x ∧
-    QuotOfSize (G g) (Sum.elim c x) ϑ ∧ (∀ j l, 𝒮.logSlope c t ϑ (Sum.elim 0 (Pi.single j 1)) l = A j l / x l) ∧
-    ∀ (E : Type) [Field E] [CharZero E] (z : Fin (card σ) → γ → ℤ) (t₀ : Fin 𝓛.s → E) (ϑ₀ : E) (h : ℝ),
-      (∀ b k, ht (z b k : ℚ) ≤ h) → 𝒮.Regular (algebraMap ℚ E ∘ c) t₀ ϑ₀ →
-      𝒮.Spanning (algebraMap ℚ E ∘ c) t₀ ϑ₀ (fun b k => (z b k : E)) →
-        HasRelation (G g) (G g * (𝓛.height + |h|)) t ∨ 𝒮.Spanning c t ϑ fun b k => (z b k : ℚ)
-
 def IntegralDegreeOf : Prop := Chevalley.LinearNormalisation → Size.MinpolyDegree →
   ∀ a G G', Step a G G' → IntegralDegree a G'
 def GenericWitnessOf : Prop := Bertini.LogPlace → Bertini.DualDerivations → Bertini.DerivationExt →
   ∀ a G G', Step a G G' → IntegralDegree a G → GenericWitness a G'
 def SystemsOf : Prop := ∀ a G G', Step a G G' → WitnessSystem a G' ∧ ValidSystem a G'
-def ComponentAtPointOf : Prop := EffSharp.Adjunction.RelativeLift → ∀ a G G', Step a G G' → QuotHeight G →
-  EtaleParameters a G → Generator a G → InverseInRoot G → ComponentAtPoint a G'
-def NormalFieldsOf : Prop := Chevalley.Transfer → Chevalley.SmallSolution → RationalWitness → ∀ a G G', Step a G G' →
-  ComponentAtPoint a G → GenericWitness a G → WitnessSystem a G → ValidSystem a G →
-  NormalFields a G' fun g => 2 ^ G' g
-
 end AbcNumberFields.V.Four

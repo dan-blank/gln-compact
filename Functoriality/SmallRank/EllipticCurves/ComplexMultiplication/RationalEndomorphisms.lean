@@ -56,8 +56,6 @@ def EndomorphismRationality : Prop := ∀ (K : Type) [Field K] (W : WeierstrassC
   IsRational W f
 def CMCriterionAlgClosure : Prop := ∀ (k : Fld) (W : WeierstrassCurve Qb), IsEllipticCurveOver k W → EllipticTateModule.IsDihedralCurve k W →
   ∃ f, IsRational W f ∧ ∀ n : ℤ, ∃ P, f P ≠ n • P
-def CMTypeViaPrimes : Prop := ∀ (F : Type) [Field F] [NumberField F] (σ : F →+* Qb) (k : Fld) (W : WeierstrassCurve F) [W.IsElliptic],
-  (∀ x, x ∈ k ↔ ∃ y, σ y = x) → IsOfCMType W → IsEllipticCurveOver k (W.map σ) ∧ EllipticTateModule.IsDihedralCurve k (W.map σ)
 end TotallyRealModularity.X
 end
 end

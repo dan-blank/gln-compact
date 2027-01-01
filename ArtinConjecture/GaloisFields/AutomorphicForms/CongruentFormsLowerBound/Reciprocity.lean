@@ -6,9 +6,6 @@ open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.BMid ArtinGalois.Au
 
 namespace ArtinGaloisProofs.B3low
 
-theorem place_ext₃ {K : Type} [Field K] [NumberField K] {v w : RamanujanSelberg.Pl K} (h : v.asIdeal = w.asIdeal) : v = w :=
-  IsDedekindDomain.HeightOneSpectrum.ext h
-
 section loc
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
 

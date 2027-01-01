@@ -23,16 +23,12 @@ theorem add (h : SharpCongruentModP x u) (k : SharpCongruentModP y v) : SharpCon
 theorem sub (h : SharpCongruentModP x u) (k : SharpCongruentModP y v) : SharpCongruentModP (x - y) (u - v) := ⟨norm_sub_le_of_le_ultrametric₂ h.1 k.1, by
   refine le_of_eq_of_le (congrArg norm ?_) (norm_sub_le_of_le_ultrametric₂ h.2 ((self (norm_sub_le_of_le_ultrametric₂ h.1 k.1)).add k).2); rw [sub_add_cancel]; ring⟩
 theorem mul (h : SharpCongruentModP x u) (k : SharpCongruentModP y v) : SharpCongruentModP (x * y) (u * v) := ⟨nmul h.1 k.1, by rw [map_mul]; exact norm_mul_sub_mul_le (self h.1).le k.le h.2 k.2⟩
-theorem pow (h : SharpCongruentModP x u) (n : ℕ) : SharpCongruentModP (x ^ n) (u ^ n) := ⟨npow h.1 n, by rw [map_pow]; exact (norm_pow_sub_pow_le₂ (self h.1).le h.le n).trans h.2⟩
 theorem dist (h : SharpCongruentModP x u) (k : SharpCongruentModP y u) : ‖x - y‖ ≤ ‖(p : C)‖ := ((h.sub k).le_iff le_rfl).2 (by simp)
 theorem left (h : SharpCongruentModP x u) (e : ‖y - x‖ ≤ ‖(p : C)‖) : SharpCongruentModP y u := by
   simpa using h.add (y := y - x) (v := 0) ⟨e.trans (mixed B le_rfl).lt.le, by simpa [B.norm_sharp]⟩
 end SharpCongruentModP
 
 theorem norm_frobenius_le_one₂ (h : ‖x‖ ≤ 1) (l : ℤ) : ‖frobeniusZPow p l x‖ ≤ 1 := by rw [norm_frobeniusIterate]; exact Real.rpow_le_one (norm_nonneg _) h (by positivity)
-theorem norm_frobenius_lt_one₂ (h : ‖x‖ < 1) (l : ℤ) : ‖frobeniusZPow p l x‖ < 1 := by rw [norm_frobeniusIterate]; exact Real.rpow_lt_one (norm_nonneg _) h (zpow_pos pR0 _)
-theorem sharp_lt (h : ‖x‖ < 1) (l : ℤ) : ‖B.sharp (frobeniusZPow p l x)‖ < 1 := by rw [B.norm_sharp]; exact norm_frobenius_lt_one₂ h l
-
 theorem root_le (n : ℕ) : ‖frobeniusZPow p (-n) x - frobeniusZPow p (-n) y‖ ≤ ‖(p : C)‖ ↔ ‖x - y‖ ≤ ‖(p : C)‖ ^ p ^ n := by
   rw [← map_sub, ← pow_le_pow_iff_left₀ (n := p ^ n) (norm_nonneg _) (norm_nonneg _) q_ne, ← norm_pow, frobenius_pow_prime_pow]; simp
 
@@ -64,49 +60,4 @@ instance completeT : CompleteSpace B.T := by
   rw [← sub_sub, ← root_le]
   exact this.dist (.self (B.norm_sharp _ ▸ this.le))
 
-variable {B} in
-theorem SharpCongruentModP.law {R : Type} [CommRing R] [IsDomain R] {E : IntegralType p f R B.T} {E' : IntegralType p f R C} {l : ℤ} (hτ : ∀ a, SharpCongruentModP (frobeniusZPow p l (E.τ a)) (E'.τ a))
-    (a : R) {x y : E.Pt} {u v : E'.Pt} (h : SharpCongruentModP (frobeniusZPow p l x.c) u.c) (k : SharpCongruentModP (frobeniusZPow p l y.c) v.c) : SharpCongruentModP (frobeniusZPow p l (a • x + y).c) (a • u + v).c := by
-  have key U : SharpCongruentModP (frobeniusZPow p l (E.ev ![x.c, y.c] U)) (E'.ev ![u.c, v.c] U) := by
-    induction U using MvPolynomial.induction_on with
-    | C r => simpa using hτ r
-    | add U V a b => simpa using a.add b
-    | mul_X U i a => simp only [map_mul]; exact a.mul (by fin_cases i <;> simpa)
-  have h0 := (mixed B le_rfl).pos
-  obtain ⟨n, h1, h2⟩ := ((((tendsto_iff_norm_sub_tendsto_zero.1 (E.tendsto_law a x.lt y.lt)).rpow_const_nhds_zero (zpow_pos (pR0 (p := p)) l)).eventually_le_const h0).and
-    ((tendsto_iff_norm_sub_tendsto_zero.1 (E'.tendsto_law a u.lt v.lt)).eventually_le_const h0)).exists
-  rw [IntegralType.Pt.c_op, IntegralType.Pt.c_op]
-  exact ((key _).right h2).left (by rwa [norm_sub_rev, ← map_sub, norm_frobeniusIterate])
-
-theorem teichmuller_succ_eq_frobenius_inv (n : ℕ) (x : B.T) : B.tm (n + 1) x = B.ς (B.tm n (frobeniusZPow p (-1) x)) := by
-  have := B.sharp_fr ((B.fr⁻¹ ^ (n + 1)) (frobeniusZPow p (-1) x))
-  rw [← map_pow, ← map_pow, ← frobenius_one_eq_pow, frobenius_frobenius, ← RingAut.mul_apply, pow_succ', mul_inv_cancel_left] at this
-  rw [B.teichmuller_apply, B.teichmuller_apply, this, pow_succ']; simp
-
-variable (f) in
-def TwoSidedLogarithm (n : ℕ) (l : ℤ) (x : B.T) : C := ∑' i : ℤ, (p : C) ^ (-i) * B.tm n (frobeniusZPow p (l + f * i) x)
-
-theorem twoSidedLogarithm_succ (n : ℕ) (l : ℤ) (x : B.T) : TwoSidedLogarithm f B (n + 1) l x = B.ς (TwoSidedLogarithm f B n (l - 1) x) := by
-  rw [TwoSidedLogarithm, TwoSidedLogarithm, (AddMonoidHomClass.isometry_of_norm B.ς B.norm_ς).isClosedEmbedding.map_tsum]
-  refine tsum_congr fun i => ?_
-  rw [map_mul, map_zpow₀, map_natCast, teichmuller_succ_eq_frobenius_inv, frobenius_frobenius]; ring_nf
-
-variable {B} in
-theorem tendsto_hondaLog_twoSidedLogarithm (hf : 2 ≤ f) (hx : ‖x‖ < 1) {l : ℤ} {u : ℕ → C} (hu : ∀ k, ‖u k‖ < 1) (h : ∀ k : ℕ, SharpCongruentModP (frobeniusZPow p (l - f * k) x) (u k)) :
-    Tendsto (fun k => p ^ k * lg p f (u k)) atTop (𝓝 (TwoSidedLogarithm f B 0 l x)) := by
-  have M := mixed B hf
-  refine tendsto_sub_nhds_zero_iff.1 (squeeze_zero_norm (fun k => ?_) (tendsto_pow_atTop_nhds_zero_of_lt_one M.pos.le M.lt))
-  let F (i : ℤ) := (p : C) ^ (-i) * B.sharp (frobeniusZPow p (f * i + (l - f * k)) x)
-  have e : TwoSidedLogarithm f B 0 l x = p ^ k * ∑' i, F i := by
-    rw [TwoSidedLogarithm, ← (Equiv.subRight (k : ℤ)).tsum_eq, ← tsum_mul_left]
-    refine tsum_congr fun i => ?_
-    simp only [F, Equiv.subRight_apply, ← mul_assoc, ← zpow_natCast, ← zpow_add₀ M.ne, show ∀ x, B.tm 0 x = B.sharp x from fun _ => rfl]; ring_nf
-  have h1 : HasSum (fun n : ℕ => F n) _ := (M.hasSum (sharp_lt hx (l - f * k))).congr_fun fun n => by
-    rw [← map_pow, ← pow_mul, frobenius_pow_prime_pow]; simp [F, div_eq_inv_mul]
-  have h2 (n : ℕ) : ‖F (-(n + 1))‖ ≤ ‖(p : C)‖ ^ n :=
-    nmul' (by rw [neg_neg, zpow_add_one₀ M.ne]; exact nmul' (by simp) M.lt.le) (sharp_lt hx _).le
-  rw [e, (h1.of_nat_of_neg_add_one ((summable_geometric_of_lt_one M.pos.le M.lt).of_norm_bounded h2).hasSum).tsum_eq,
-    ← mul_sub, norm_mul, norm_pow, norm_sub_rev, add_sub_right_comm]
-  exact mul_le_of_le_one_right (by positivity) (norm_add_le_of_le_ultrametric₄ ((M.lipschitz_norm_hondaLog_sub_le (sharp_lt hx _) (hu k) (h k).2).trans ((h k).2.trans M.lt.le))
-    (IsUltrametricDist.norm_tsum_le_of_forall_le fun n => (h2 n).trans (pow_le_one₀ M.pos.le M.lt.le)))
 end ArtinSoluble.P.Honda

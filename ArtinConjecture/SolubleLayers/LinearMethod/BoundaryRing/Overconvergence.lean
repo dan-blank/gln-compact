@@ -72,9 +72,6 @@ theorem OrderZero.of_mul (h : OrderZero (x * y)) (k : OrderZero y) : OrderZero x
   convert sub_mem hu (Ideal.mul_mem_left _ x hv) using 1; ring
 
 theorem orderZero_one : OrderZero (1 : Bdry I T) := ⟨1, by simp⟩
-theorem OrderZero.of_sub_mem (h : OrderZero x) (k : y - x ∈ ideal I T) : OrderZero y :=
-  h.imp fun _ h => by simpa using add_mem k h
-
 section
 variable [IsNoetherianRing R]
 instance instIsNoetherianRing : IsNoetherianRing (Bdry I T) := CA.isNoetherianRing_adicCompletion _
@@ -337,7 +334,6 @@ include h
 theorem mem_pow {k : ℕ} (hx : x ∈ ideal I T ^ k) : F x ∈ ideal I' T' ^ k :=
   map_mem_pow (fun a ha => h.eq a ▸ Ideal.mem_map_of_mem _ (h.le ha)) hx
 theorem mem (hx : x ∈ ideal I T) : F x ∈ ideal I' T' := by simpa using h.mem_pow (k := 1) (by simpa using hx)
-theorem orderZero (hx : OrderZero x) : OrderZero (F x) := hx.elim fun u hu => ⟨u.map f, by simpa [h.eq] using h.mem hu⟩
 theorem primitive (hx : Primitive (F x)) : Primitive x := fun ⟨n, hn⟩ => hx ⟨n, by simpa using h.mem hn⟩
 
 variable [IsNoetherianRing R'] [Regular I' T']

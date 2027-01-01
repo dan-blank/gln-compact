@@ -29,25 +29,6 @@ theorem isAlgebraic_adjoin_of_isFunField {k M : Type} [Field k] [Field M] [Algeb
   have := hb.isAlgebraic_field
   rwa [show Set.range ![h] = {h} by simp] at this
 
-theorem finiteDimensional_adjoin_of_transcendental₃ {k M : Type} [Field k] [Field M] [Algebra k M] (hF : B.IsFunField k M)
-    (h : M) (hh : Transcendental k h) : FiniteDimensional (IntermediateField.adjoin k {h}) M := by
-  have halg := isAlgebraic_adjoin_of_isFunField hF h hh
-  obtain ⟨s, hs⟩ := hF.1
-  have htop : IntermediateField.adjoin (IntermediateField.adjoin k {h}) (s : Set M) = ⊤ := by
-    rw [eq_top_iff]
-    intro x _
-    have hx : x ∈ IntermediateField.adjoin k (s : Set M) := by rw [hs]; trivial
-    have hle : IntermediateField.adjoin k (s : Set M) ≤
-        (IntermediateField.adjoin (IntermediateField.adjoin k {h}) (s : Set M)).restrictScalars k := by
-      rw [IntermediateField.adjoin_le_iff]
-      exact IntermediateField.subset_adjoin _ _
-    exact hle hx
-  have : FiniteDimensional (IntermediateField.adjoin k {h})
-      (IntermediateField.adjoin (IntermediateField.adjoin k {h}) (s : Set M)) :=
-    IntermediateField.finiteDimensional_adjoin fun x _ => (halg.isAlgebraic x).isIntegral
-  rw [htop] at this
-  exact (IntermediateField.topEquiv).toLinearEquiv.finiteDimensional
-
 end KummerReductionSourceData
 end G
 end PadicSections

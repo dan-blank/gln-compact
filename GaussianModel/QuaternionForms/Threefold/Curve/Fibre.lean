@@ -62,48 +62,6 @@ end Grad
 
 namespace Cut
 
-theorem IsFibreProduct.energy {f : κ → X → ℝ} {f' : κ' → X' → ℝ} {c : κ → X × X' → ℍ} {c' : κ' → X × X' → ℍ} {u : X × X' → ℝ≥0∞}
-    (m : ∀ a, StronglyMeasurable (c a)) (m' : ∀ a, StronglyMeasurable (c' a)) (n : Measurable u)
-    (s : ∀ p, u p ≠ 0 → p ∈ U ×ˢ U' ∧ (∀ a, SmoothAt H (f a) p.1) ∧ ∀ a, SmoothAt H' (f' a) p.2) :
-    ∫⁻ y, u (π y, π' y) * ‖∑ a, G''.d (f a ∘ π) y <• c a (π y, π' y) + ∑ a, G''.d (f' a ∘ π') y <• c' a (π y, π' y)‖ₑ ^ 2 ∂G''.μ =
-    ∫⁻ p, u p * .ofReal (
-      let α := ∑ a, G.d (f a) p.1 <• c a p
-      let β := ∑ a, G'.d (f' a) p.2 <• c' a p
-      ‖α‖ ^ 2 * ‖G'.d η' p.2‖ ^ 2 + 2 * (herm α (G.d η p.1) * herm (G'.d η' p.2) β).re + ‖G.d η p.1‖ ^ 2 * ‖β‖ ^ 2) ∂G.μ.prod G'.μ := by
-  obtain ⟨K, k, l, a, b⟩ := exists_compacts₂ G G'' e.pulls.1 (isRegion_family Y f)
-  obtain ⟨K', k', l', a', b'⟩ := exists_compacts₂ G' G'' e.pulls'.1 (isRegion_family Y' f')
-  have cover (p : X × X') (a : _ → ∃ n, p.1 ∈ K n) (b : _ → ∃ n, p.2 ∈ K' n) (z : u p ≠ 0) : ∃ n : ℕ × ℕ, p ∈ K n.1 ×ˢ K' n.2 :=
-    (a (And.intro (s p z).1.1 (s p z).2.1)).elim fun i a => (b (And.intro (s p z).1.2 (s p z).2.2)).elim fun j b => ⟨(i, j), a, b⟩
-  let N : κ ⊕ κ' → κ ⊕ κ' → X × X' → ℍ
-    | .inl a, .inl b, p => ‖G'.d η' p.2‖ ^ 2 • herm (G.d (f a) p.1) (G.d (f b) p.1)
-    | .inl a, .inr b, p => herm (G.d (f a) p.1) (G.d η p.1) * herm (G'.d η' p.2) (G'.d (f' b) p.2)
-    | .inr a, .inl b, p => herm (G'.d (f' a) p.2) (G'.d η' p.2) * herm (G.d η p.1) (G.d (f b) p.1)
-    | .inr a, .inr b, p => ‖G.d η p.1‖ ^ 2 • herm (G'.d (f' a) p.2) (G'.d (f' b) p.2)
-  refine .trans (by simp) <| (Grad.energy (S := fun n : ℕ × ℕ => K n.1 ×ˢ K' n.2) (c := Sum.elim c c') (N := N) (ν := G.μ.prod G'.μ)
-    (v := Sum.elim (fun a => G''.d (f a ∘ π)) fun a => G''.d (f' a ∘ π')) (measurable_fibre e)
-    (fun _ => (k _).measurableSet.prod (k' _).measurableSet) (Sum.rec m m') n ((b.and b').mono fun y h => cover (π y, π' y) h.1 h.2)
-    (((Measure.quasiMeasurePreserving_fst.ae a).and (Measure.quasiMeasurePreserving_snd.ae a')).mono fun p h => cover p h.1 h.2) fun n => ?_).trans
-    (lintegral_congr fun p => ?_)
-  · choose s a using l n.1
-    choose s' a' using l' n.2
-    have D {F F'} := dens_Ω (f := F) (g := F') G'' (e.proper.isCompact_preimage ((k n.1).prod (k' n.2))) fun _ m => e.subset ⟨s m.1, s' m.2⟩
-    have p (i y) (m : (π y, π' y) ∈ K n.1 ×ˢ K' n.2) := e.pulls.smoothAt (a m.1 i)
-    have q (i y) (m : (π y, π' y) ∈ K n.1 ×ˢ K' n.2) := e.pulls'.smoothAt (a' m.2 i)
-    have M (i j) := pushes_mixed e G G' (k _) (k' _) s s' (D (p i) (q j)) (fun _ m => a m i) fun _ m => a' m j
-    rintro (i | i) (j | j)
-    · exact pushes_left e G G' (k _) (k' _) s s' (D (p i) (p j)) (fun _ m => a m i) fun _ m => a m j
-    · exact M i j
-    · simpa [N] using (M j i).clm starL
-    · exact pushes_right e G G' (k _) (k' _) s s' (D (q i) (q j)) (fun _ m => a' m i) fun _ m => a' m j
-  have A (a b c d : ℍ) : a * (b * c) * d = a * b * (c * d) := by simp only [mul_assoc]
-  simp only [Fintype.sum_sum_type, Finset.sum_add_distrib, N, Sum.elim_inl, Sum.elim_inr, A, mul_smul_comm, smul_mul_assoc]
-  simp only [← op_smul_herm, ← herm_op_smul (c := c _ p), ← herm_op_smul (c := c' _ p), ← Finset.smul_sum, ← Finset.sum_mul_sum, ← herm_sum, ← sum_herm]
-  generalize ∑ a, G.d (f a) p.1 <• c a p = α, ∑ a, G'.d (f' a) p.2 <• c' a p = β
-  rw [← star_herm (α := G'.d η' p.2) (β := β), ← star_herm (α := α) (β := G.d η p.1), ← star_mul]
-  simp only [Quaternion.re_add, Quaternion.re_smul, Quaternion.re_star, re_herm, real_inner_self_eq_norm_sq, smul_eq_mul]
-  congr 2
-  ring
-
 theorem IsFibreProduct.d_eq : ∀ᵐ y ∂G''.μ, π y ∈ U → π' y ∈ U' → G''.d (η ∘ π) y = G''.d (η' ∘ π') y := by
   refine (ae_of_compact ((e.pulls.isRegion Y.isRegion).inter (e.pulls'.isRegion Y'.isRegion)).isOpen fun L s l => ?_).mono fun _ h a b => h ⟨a, b⟩
   obtain ⟨s, s'⟩ : π '' L ⊆ U ∧ π' '' L ⊆ U' := by simpa using s

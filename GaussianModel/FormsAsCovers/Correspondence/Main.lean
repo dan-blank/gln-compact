@@ -1,6 +1,8 @@
 import GaussianModel.FormsAsCovers.Correspondence.GeometricHypotheses
 import GaussianModel.FormsAsCovers.Correspondence.OrthogonalityDichotomy
-import GaussianModel.FormsAsCovers.Correspondence.CuspidalSpectrum.HeckeSatakeComparison
+import GaussianModel.FormsAsCovers.Correspondence.CuspidalSpectrum.AdelicComparison
+import GaussianModel.SteinbergForms.Automorphic.StandardLFunction.Tamagawa
+import GaussianModel.Ramanujan.BaseChange.Whittaker.NormsToLattices
 import GaussianModel.AllRanks.Zeta.EulerProduct.LeadingForms
 import GaussianModel.Ramanujan.Automorphic.Spectrum.GL2
 import GaussianModel.LanglandsGroup.Main

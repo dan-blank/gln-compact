@@ -158,9 +158,6 @@ theorem H0_quotSmul (h : Apart I F) (l : I' ≤ I) (l' : F' ≤ F) (w : ℝ) : H
 theorem H1_quotSmul (h : Apart I F) (l : I' ≤ I) (l' : F' ≤ F) (w : ℝ) : H1 (I' • F ⊔ I • F') (I • F) w = H1 (I' ⊠ F ⊔ I ⊠ F') (I ⊠ F) w := by
   simp only [← H1_reindex (.punitProd ι) (sup_le (product_mono_left h l) (product_mono_right h l')), smul_def, reindex_eq_map, Lin.Sub.map_sup]
 
-theorem Below.smul (H : Below ⊥ I a) (H' : Below ⊥ F b) : Below ⊥ (I • F) (a + b) := by
-  rw [below_iff bot_le, H0_smul, ← below_iff bot_le]; exact H.product H'
-
 theorem Above.smul (H : Above ⊥ I a) (H' : Above ⊥ F b) : Above ⊥ (I • F) (a + b) := by
   rw [above_iff bot_le, H1_smul, ← above_iff bot_le]; exact H.product H'
 

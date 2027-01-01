@@ -26,16 +26,6 @@ theorem IsGaussFamily.comp (h : v.IsGaussFamily K T) {f : τ → ι} (hf : f.Inj
   coeff_le P d := by
     simpa [aeval_rename, coeff_rename_mapDomain f hf] using h.coeff_le (rename f P) (d.mapDomain f)
 
-theorem IsGaussFamily.comap {K' L' : Type*} [Field K'] [Field L'] [Algebra K' L'] {a : K →+* K'}
-    {j : L →+* L'} (hj : j.comp (algebraMap K L) = (algebraMap K' L').comp a) {v' : Valuation L' Γ}
-    (h : v'.IsGaussFamily K' (j ∘ T)) : (v'.comap j).IsGaussFamily K T where
-  le_one := h.le_one
-  coeff_le P d := by
-    have constant (c : K) : j (algebraMap K L c) = algebraMap K' L' (a c) := RingHom.congr_fun hj c
-    have aeval_eq : j (aeval T P) = aeval (j ∘ T) (P.map a) := by
-      simp only [aeval_def, eval₂_comp_left, eval₂_map, hj]
-    simpa only [comap_apply, aeval_eq, constant, coeff_map] using h.coeff_le (P.map a) d
-
 namespace IsGaussFamily
 
 variable (h : v.IsGaussFamily K T)

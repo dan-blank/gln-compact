@@ -72,10 +72,6 @@ theorem unnormalisedHull_inf_const (h : k.Rich) (l : 0 ≤ Λ) (kn : k N) (km : 
   rw [excess_of_ge₂ i, (On.indep_compl n m).rk_inf, excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, inf_comm N]
   linear_combination Λ * r - p - Λ * q
 
-theorem IsMinimiser.inf_const (i : IsMinimiser k Λ N A K) (h : k.Rich) (km : k M) (n : On S N) (a : On S A) (o : On S K) (m : On Sᶜ M) :
-    IsMinimiser k Λ (N ⊓ M) A (K ⊓ M) := ⟨i.nonneg, k.inf i.source km, k.inf i.mem km, inf_le_inf_right _ i.le, by
-  rw [unnormalisedHull_inf_const h i.nonneg i.source km n a m, excess_inf_eq_mul_rk₂ o a m, inf_comm K, excess_inf_right_of_le₂ inf_le_right, excess_inf_eq_mul_rk₂ n o m, i.eq]; ring⟩
-
 theorem le_unnormalisedHull_inf_sup (h : k.Rich) (l : 0 ≤ Λ) (kn : k N) (km : k M) (n : On S N) (a : On S A) (m : On Sᶜ M) (b : On Sᶜ B) :
     rawHull k Λ N A * exc M B ≤ rawHull k Λ (N ⊓ M) (A ⊔ B) := by
   have full {t K A'} (i : IsMinimiser k t N A K) (p : t ≤ Λ) (o : On S K) (a' : On S A') (le : A ≤ A') :

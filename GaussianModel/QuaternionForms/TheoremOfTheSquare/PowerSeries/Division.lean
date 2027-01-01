@@ -132,8 +132,6 @@ theorem pow (h : Div φ M a m) (n : ℕ) : Div φ M (a ^ n) (n * m) := by
   | zero => simpa using one
   | succ n q => simpa [pow_succ, add_mul] using q.mul h
 
-theorem nonneg (h : Div φ M a m) : 0 ≤ m := by obtain ⟨κ, _, e, ι, h, rfl, p⟩ := h; positivity
-
 theorem reg (h : Div φ M a m) (l : S ⊆ M) : RIdeal.colon (span B⟦X⟧ᵐᵒᵖ (C '' S)) a ≤ span _ (C '' S) := fun u o => by
   obtain ⟨κ, _, e, ι, h, -, p⟩ := h
   obtain ⟨q, m, e⟩ := (divide_span h (fun s m => passes (p s (l m))) (RIdeal.mem_colon.1 o)).2

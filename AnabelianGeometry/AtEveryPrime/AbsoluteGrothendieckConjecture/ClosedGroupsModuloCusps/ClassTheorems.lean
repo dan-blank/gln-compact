@@ -28,8 +28,6 @@ theorem data_statement_holds_atEveryPrime : Dat_Cut_atEveryPrime p := by apply C
 
 theorem up_existence_statement_holds_atEveryPrime : Up.L0.MarkedGroupDataExist₂AtEveryPrime p := UnconditionalSenOperator.b0_upEx_atEveryPrime p
 
-theorem closedSurfaceClasses_Ex_atEveryPrime (h : L0.ClosedGroupStatementAtEveryPrime p) : L0.ClosedGroupDataExist₂AtEveryPrime p := UnconditionalSenOperator.b0_Ex_atEveryPrime h
-
 theorem oneCuspOpenSubgroup_of_oneCuspSectionProperties_atEveryPrime (h : L0.ClosedGroupStatementAtEveryPrime p) : L0.OneCaseStatementAtEveryPrime p := UnconditionalSenOperator.b0_One_atEveryPrime h
 
 theorem classesOfPoint_and_cuspStatement_and_dictionary_atEveryPrime : Up.L0.GradedOrGrowthStatementAtEveryPrime p ∧ Up.L0.ClassesOfPointAtEveryPrime p ∧ L0.CuspStatementAtEveryPrime p ∧ L0.EigensectionDictionaryAtEveryPrime p ∧ L0.ClassesOfPointAtEveryPrime p := by

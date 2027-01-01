@@ -15,14 +15,6 @@ theorem chi_pow_eq_cyclotomicCharPow (σ : padicInertiaSubgroup p) (n : ℕ) : c
   rw [cyclotomicCharPow, zpow_natCast, Units.val_pow_eq_pow_val, map_pow]
   rfl
 
-theorem chi_inertia_ne_zero₂ (σ : padicInertiaSubgroup p) : chi p (σ : padicAbsGaloisGroup p) ≠ 0 := by
-  intro h
-  have h1 := chiPow_add (p := p) σ 1 (-1)
-  rw [← pow_one (chi p (σ : padicAbsGaloisGroup p)), chi_pow_eq_cyclotomicCharPow] at h
-  simp only [Nat.cast_one] at h
-  rw [h, zero_mul, add_neg_cancel] at h1
-  simp [cyclotomicCharPow] at h1
-
 theorem cyclotomicCharPow_neg_one_mul_chi (σ : padicInertiaSubgroup p) : cyclotomicCharPow p σ (-1) * chi p (σ : padicAbsGaloisGroup p) = 1 := by
   rw [← pow_one (chi p (σ : padicAbsGaloisGroup p)), chi_pow_eq_cyclotomicCharPow, chiPow_add]
   simp [cyclotomicCharPow]

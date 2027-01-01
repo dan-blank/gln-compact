@@ -71,14 +71,7 @@ protected theorem inter {X : α → ℕ → L.Sub ι} {Y} (h : ∀ a, Λ.To (X a
 protected theorem pi {X : α → ℕ → L.Sub ι} {Y} (h : ∀ a, Λ.To (X a) (Y a)) : Λ.To (fun n => Lin.Sub.pi (X · n)) (Lin.Sub.pi Y) :=
   .inter fun a => (h a).comap _
 
-protected theorem left (h : Λ.To X Y) (κ : Type) [Finite κ] : Λ.To (fun n => (X n).left κ) (Y.left κ) := .inter fun _ => h.comap _
 protected theorem right (h : Λ.To X Y) (κ : Type) [Finite κ] : Λ.To (fun n => (X n).right κ) (Y.right κ) := .inter fun _ => h.comap _
-
-protected theorem pow {X} {Y : L'.Sub Unit} (h : Λ.To X Y) (κ : Type) [Finite κ] : Λ.To (fun n => (X n).pow κ) (Y.pow κ) :=
-  .inter fun _ => h.comap _
-
-protected theorem tens {X'} {Y' : L'.Sub κ} (h : Λ.To X Y) (h' : Λ.To X' Y') : Λ.To (fun n => (X n).tens (X' n)) (Y.tens Y') :=
-  (h.left κ).inf (h'.right ι)
 
 protected theorem relImage {R} {R' : L'.Sub (ι ⊕ κ)} (r : Λ.To R R') (h : Λ.To X Y) : Λ.To (fun n => (R n).relImage (X n)) (R'.relImage Y) :=
   ((h.comap _).inf r).map _
@@ -135,8 +128,6 @@ theorem _root_.GaussianFoundations.Motives.SubspaceLimitRule.degree_eq₂ (d : (
 end To
 
 theorem smul_mem_divisors {V : L.Div} {V' : L'.Div} (d : (V, V') ∈ Λ.divs) (c : ℝ) : (c • V, c • V') ∈ Λ.divs := Λ.divs.smul_mem c d
-
-def fixed (Λ : SubspaceLimitRule 𝒰 L L) : Class L := ⟨fun X => Λ.To (fun _ => X) X, Λ.to_top, To.inf, (To.map · _), (To.comap · _)⟩
 
 end SubspaceLimitRule
 end GaussianFoundations.Motives

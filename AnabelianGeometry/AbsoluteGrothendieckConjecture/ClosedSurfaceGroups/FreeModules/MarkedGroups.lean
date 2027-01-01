@@ -72,7 +72,6 @@ abbrev B : Type := Fin M.h → ℤ_[p]
 def IsFull : Prop :=
   ∀ v : M.V, M.ab (v : X.F) = 0 ↔ ∀ φ ∈ HomsOfWeight₂ p X.ρ M.V 1, (∀ y : M.V, (y : X.F) ∈ Rad X.x → φ y = 0) → φ v = 0
 def IsModPowerKernel (k : ℕ) (W : Subgroup X.F) : Prop := ∀ v, v ∈ W ↔ v ∈ M.V ∧ ∀ i, (p : ℤ_[p]) ^ k ∣ M.ab v i
-def Perfect : Prop := ∀ v ∈ M.V, v ∈ Cusp X.x → M.ab v = 0 → v = 1
 def MarkedFormHasWeight (k : ℤ) (c : Fin M.h → ℂ_[p]) : Prop := (fun v : M.V => form c (M.ab v)) ∈ HomsOfWeight₂ p X.ρ M.V k
 end Mod
 

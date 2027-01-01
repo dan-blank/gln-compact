@@ -41,8 +41,6 @@ def span (e : ℚ) (A : Set (Row E k Ω)) : Sub 𝒜 (onColumns Ω T.fn) := .sum
 abbrev top (P : Formal E k) := T.span ω P.e P.gen
 abbrev bot (P : Formal E k) := T.span ω P.e P.rel ⊔ (T.nil.twist ((P.e : ℝ) • ω)).pi P.Ω
 
-def len (ℓ : QuaternionForms.Gauge R) (P : Formal E k) (D : G) : ENNReal := ℓ ((T.top ω P).row D) ((T.bot ω P).row D)
-
 variable {e e' : ℚ} {A C : Set (Row E k Ω)}
 
 theorem span_union : T.span ω e (A ∪ C) = T.span ω e A ⊔ T.span ω e C := Sub.ext (funext fun _ => iSup_union)

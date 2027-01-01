@@ -30,10 +30,4 @@ theorem Blocked.move (h : Blocked S) (g) (p : 0 < w) : Blocked (S.move g p) := f
 
 theorem Whole.smul (h : Whole c) (g : GL (Fin n) 𝔸) : Whole (g • c) := ⟨h.fwd.move g one_pos, h.bwd.move (dualGL g) (absDet_pos g⁻¹)⟩
 
-theorem upto_move {c' : Chain n} {p : 0 < w} (e : c'.fwd.1 = c.fwd.1.move g p) (z : φ 0 = 0) (s) : c'.upto s φ = w * c.upto s (g⁻¹ • φ) := by
-  have a := (c'.tendsto_upto_atBot z).const_sub (c'.upto s φ)
-  have b := ((c.tendsto_upto_atBot (φ := g⁻¹ • φ) (by simpa)).const_sub (c.upto s (g⁻¹ • φ))).const_mul w
-  rw [sub_zero] at a b
-  exact tendsto_nhds_unique_of_eventuallyEq a b ((eventually_le_atBot s).mono fun _ l => by simp only [upto_sub _ l, e, Radii.integral_move])
-
 end FormsAsCovers.Boundary.Bars

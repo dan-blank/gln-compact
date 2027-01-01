@@ -226,26 +226,6 @@ open AdelicSymplecticBasics (Pl Fv)
 open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (psi psi_cont psi_ne)
 open Polynomial Ld
 variable {K : Type} [Field K] [NumberField K] {v : Pl K} {n : ℕ} {ψ : AddChar (Fv K v) Circle}
-theorem sgn_ind {β : Blocks n} {σ : ∀ i, Rp (GLv (β.B i) v)} (g : ∀ i, (σ i).Good) {c : Fin β.r → ℂ}
-    (hc : ∀ i, (σ i).π (GeneralLinearGroup.scalar _ (-1)) = c i • 1) : centralCharacterNegOne (parabolicProduct β σ) = ∏ i, c i := by
-  have : Nontrivial (parabolicProduct β σ).Y := Submodule.nontrivial_iff_ne_bot.2 (Lc.ind_ne g)
-  refine sgn_eq (LinearMap.ext fun f => Subtype.ext (funext fun x => ?_))
-  have := (Lc.mem_I.1 f.2).2 (fun i => GeneralLinearGroup.scalar _ (-1)) (GeneralLinearGroup.scalar _ (-1)) x
-    ⟨fun a b h => by simp [show a ≠ b by rintro rfl; exact lt_irrefl _ h],
-      fun i a b => by simp [diagonal_apply, Subtype.ext_iff]⟩
-  show f.1 (x * _) = (∏ i, c i) • f.1 x
-  rw [← GeneralLinearGroup.scalar_commute, this, Lc.act, show (fun i => (σ i).π (GeneralLinearGroup.scalar _ (-1))) =
-    fun i => c i • (1 : Module.End ℂ (σ i).Y) from funext hc, Lc.map_smul', PiTensorProduct.map_one]
-  simp
-theorem sig_sc (χ : Cusp K (Fin 1)) (u : Fin 2 → ℂ) (v : Pl K) (i) :
-    (sig χ u v i).π (GeneralLinearGroup.scalar _ (-1)) = (χ.loc v).π (GeneralLinearGroup.scalar _ (-1)) := by
-  have e : Lc.rx (v := v) (Fintype.equivFinOfCardEq (Lc.card_borel i)) (GeneralLinearGroup.scalar _ (-1)) =
-      GeneralLinearGroup.scalar _ (-1) := Units.ext (Matrix.ext fun a b => by
-    simp [Lc.reindexGL_val₅, diagonal_apply])
-  show ((χ.loc v).tw (u i)).π (Lc.rx _ _) = _
-  rw [e]
-  show (‖(GeneralLinearGroup.scalar (Fin 1) (-1 : (Fv K v)ˣ)).val.det‖ : ℂ) ^ (u i) • (χ.loc v).π _ = _
-  simp
 theorem le_fin {ι : Type} [Fintype ι] [DecidableEq ι] {ρ : Rp (GLv (Fin n) v)} (h : Fintype.card ι = 1) (e : ι ≃ Fin 1)
     (σ : Rp (GLv (Fin 1) v)) {P Pd ε} (L : HasPairLAndEpsilonFactors ρ σ ψ P Pd ε) : HasPairLAndEpsilonFactors ρ (reindexToFin (reidx e σ)) ψ P Pd ε := by
   have key : ∀ (d : ℕ) (hd : d = 1) (f : Fin d ≃ ι), HasPairLAndEpsilonFactors ρ (reidx f (reidx e σ)) ψ P Pd ε := by
@@ -258,82 +238,6 @@ theorem le_fin {ι : Type} [Fintype ι] [DecidableEq ι] {ρ : Rp (GLv (Fin n) v
         rw [Subsingleton.elim (f.symm (e.symm a)) a, Subsingleton.elim (f.symm (e.symm b)) b])⟩
     exact (Eqv.le Eqv.rfl b).1 L
   exact key _ h _
-theorem setup (F : FacEx) {N : ℕ} (hN : 1 < N) (ρ : Cusp K (Fin N)) (χ : Cusp K (Fin 1)) (u₁ u₂ : ℂ) (v : Pl K)
-    {P₁ Pd₁ : ℂ[X]} {ε₁ : ℂ → ℂ} (uρ : ρ.Unitary) (uχ : χ.Unitary) (L₁ : HasPairLAndEpsilonFactors (ρ.loc v) (χ.loc v) (psi v) P₁ Pd₁ ε₁) :
-    IsIrreducibleGeneric₂ (ρ.loc v) (psi v) ∧ LocalHarmonicAnalysis.WhittakerTypeLFactors.HasWhittakerTypeFunctional (Ich χ u₁ u₂ v) (psi v)⁻¹ ∧ centralCharacterNegOne (Ich χ u₁ u₂ v) = 1 ∧
-    LocalHarmonicAnalysis.Ja.Mono v (fun s => ε₁ (s + u₁)) ∧ LocalHarmonicAnalysis.Ja.Mono v (fun s => ε₁ (s + u₂)) ∧
-    ∃ P Pd ε, HasPairLAndEpsilonFactors (ρ.loc v) (Ich χ u₁ u₂ v) (psi v) P Pd ε ∧ Pd.eval 0 = 1 ∧
-      ∀ s, ε s * evq v P s * (evq v (sh v (-u₁) Pd₁) (1 - s) * evq v (sh v (-u₂) Pd₁) (1 - s)) =
-        ((ε₁ (s + u₁) * evq v (sh v u₁ P₁) s) * (ε₁ (s + u₂) * evq v (sh v u₂ P₁) s)) * evq v Pd (1 - s) := by
-  have hc := psi_cont v
-  have h1 := psi_ne v
-  have e1 : ψb true v = psi v := by simp [ψb]
-  obtain ⟨g, -, w⟩ := (F K N ρ true (by omega) uρ).1 v
-  obtain ⟨g2, -, w2⟩ := (F K 1 χ true one_pos uχ).1 v
-  rw [e1] at w w2
-  let U : Fin 2 → ℂ := ![u₁, u₂]
-  have gp : ∀ i, (sig χ U v i).Good := fun i => Lc.good_reidx _ (BaseChangeAndInduction.S1.good_tw' g2 _)
-  have wp : ∀ i, Generic (reindexToFin (sig χ U v i)) (psi v) := fun i => by
-    have : Unique ((borel 2).B i) := (Fintype.equivFinOfCardEq (Lc.card_borel i)).unique
-    exact BaseChangeAndInduction.S1.gen_one (gp i) hc h1
-  have wt : LocalHarmonicAnalysis.WhittakerTypeLFactors.HasWhittakerTypeFunctional (parabolicProduct (borel 2) (sig χ U v)) (psi v) := LocalHarmonicAnalysis.WhittakerTypeLFactors.wt_ind hc h1 gp wp
-  have W0 := LocalHarmonicAnalysis.WhittakerTypeLFactors.wt_good hc h1 g w
-  have L₂ : LEpsilonFactorsOfLt (ρ.loc v) (χ.loc v) (psi v) P₁ Pd₁ ε₁ := by
-    rcases L₁ with ⟨_, L⟩ | ⟨l, _⟩ | ⟨h, _⟩
-    · exact L
-    · omega
-    · omega
-  have lp : ∀ i : Fin (borel 2).r, HasPairLAndEpsilonFactors (ρ.loc v) (reindexToFin (sig χ U v i)) (psi v) (sh v (U i) P₁) (sh v (-U i) Pd₁) (fun s => ε₁ (s + U i)) :=
-    fun i => le_fin (Lc.card_borel i) _ _ (.inl ⟨hN, le_tw hN (U i) L₂⟩)
-  have mo : ∀ i : Fin (borel 2).r, LocalHarmonicAnalysis.Ja.Mono v (fun s => ε₁ (s + U i)) := fun i =>
-    LocalHarmonicAnalysis.Ja.mono_LE g (Lc.good_reidx _ (gp i)) hc h1 w (wp i) (lp i)
-  obtain ⟨c₀, hc₀⟩ := ex_cc g2 (-1)
-  have sq : c₀ * c₀ = 1 := by
-    have := g2.2.1
-    have k : (χ.loc v).π (GeneralLinearGroup.scalar _ (-1)) * (χ.loc v).π (GeneralLinearGroup.scalar _ (-1)) = 1 := by
-      rw [← map_mul, ← map_mul]; simp
-    rw [hc₀] at k
-    refine smul_left_injective ℂ (one_ne_zero (α := Module.End ℂ (χ.loc v).Y)) ?_
-    simpa [smul_smul] using k
-  obtain ⟨P, Pd, ε, L⟩ := LocalHarmonicAnalysis.WhittakerTypeLFactors.exists_LE (by omega) two_pos W0 wt
-  have M := gamma_factor_multiplicative two_pos (by omega) hc h1 (fun i => ⟨gp i, wp i⟩) g w L lp
-  refine ⟨isIrreducibleGeneric_of_generic g hc h1 w, wt.flip, ?_, mo (show Fin 2 from 0), mo (show Fin 2 from 1), P, Pd, ε, L, (LocalHarmonicAnalysis.WhittakerTypeLFactors.LE.one L).2, fun s => ?_⟩
-  · refine (sgn_ind gp (c := fun _ => c₀) fun i => (sig_sc χ U v i).trans hc₀).trans ?_
-    show (∏ i : Fin 2, c₀) = 1
-    rw [Fin.prod_univ_two]; exact sq
-  · have := M s
-    change ε s * evq v P s * ∏ i : Fin 2, evq v (sh v (-U i) Pd₁) (1 - s) =
-      (∏ i : Fin 2, (ε₁ (s + U i)) * evq v (sh v (U i) P₁) s) * evq v Pd (1 - s) at this
-    rw [Fin.prod_univ_two, Fin.prod_univ_two] at this
-    exact this
-theorem locP (F : FacEx) : InducedLocalFunctionalEquation := fun K _ _ N ρ χ u₁ u₂ v P₁ Pd₁ ε₁ W' hN uρ uχ hu L₁ hW' e1 => by
-  obtain ⟨S, S', sg, m1, m2, P, Pd, ε, L, hPd, G⟩ := setup F (by omega) ρ χ u₁ u₂ v uρ uχ L₁
-  have L₂ : LEpsilonFactorsOfLt (ρ.loc v) (Ich χ u₁ u₂ v) (psi v) P Pd ε := by
-    rcases L with ⟨_, L⟩ | ⟨l, _⟩ | ⟨h, _⟩
-    · exact L
-    · omega
-    · omega
-  obtain ⟨W, hW, o⟩ := exists_testVector_lowerRank_of_whittakerType (j := 0) S S' (by omega) (psi_cont v) (psi_ne v) hW' e1
-  have one : ∀ s, PsiJ (psi v) 0 W W' s = 1 := fun s => (congrFun psiJ_eq_zeta_integrand s).trans (o.zt _ s).2
-  refine ⟨W, hW, one, ?_⟩
-  obtain ⟨e, e', q, q', fe⟩ := feJ S (by omega) L₂ hW hW'
-  rw [funext one] at q
-  refine core hPd G q' (fun s => ?_) m1 m2
-  rw [fe, sg, one_pow, one_mul, quot_one q]
-theorem localTestVectorGLTwoGLTwo_of_facEx (F : FacEx) : LocalTestVectorGLTwoGLTwo := fun K _ _ ρ χ u₁ u₂ v P₁ Pd₁ ε₁ W' uρ uχ hu L₁ hW' e1 => by
-  obtain ⟨S, S', sg, m1, m2, P, Pd, ε, L, hPd, G⟩ := setup F one_lt_two ρ χ u₁ u₂ v uρ uχ L₁
-  have L₂ : LEpsilonFactorsOfEq (ρ.loc v) (Ich χ u₁ u₂ v) (psi v) P Pd ε := by
-    rcases L with ⟨l, _⟩ | ⟨l, _⟩ | ⟨h, L⟩
-    · omega
-    · omega
-    · exact L
-  obtain ⟨W, hW, Φ, hΦ, o⟩ := exists_testVector_equalRank_of_whittakerType two_pos S S' hW' e1
-  have one : ∀ s, PsiE W W' Φ s = 1 := fun s => (congrFun psiE_eq_zeta s).trans (o.zt _ s).2
-  refine ⟨W, hW, Φ, hΦ, one, ?_⟩
-  obtain ⟨e, e', q, q', fe⟩ := functional_equation_equal_rank (psi_cont v) (psi_ne v) L₂ hW hW' hΦ
-  rw [funext one] at q
-  refine core hPd G q' (fun s => ?_) m1 m2
-  rw [fe, sg, one_pow, one_mul, quot_one q]
 end RankinSelbergTheory.LocalTestVectors
 end
 end

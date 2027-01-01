@@ -32,28 +32,6 @@ theorem BlockBundleRank.off_of_points
   constructor <;> refine fun m hm => span_top δ fun C _ _ _ _ f η s l => ?_ <;> simp only [map_sub, s.eq, l _, ← isUnit_iff_ne_zero]
   exacts [avoids_iff.1 ((h C f η s l).1 m hm), avoids_iff.1 ((h C f η s l).2 m hm)]
 
-theorem finite_collisions (δ : Kˣ →ₜ* Rˣ) : {m | (∀ σ, m σ ≤ 0) ∧ ¬ Avoids δ (mono m) ∨ (∀ σ, 0 < m σ) ∧ ¬ Avoids δ (mono m * absK)}.Finite := by
-  classical
-  have key : ∀ κ u, ¬ Avoids δ κ → ‖κ u‖ ≤ ‖(δ u : R)‖ := fun κ u n => by
-    obtain ⟨C, _, _, _, _, f, l, b, le⟩ := exists_point p n
-    have := RingHom.mem_ker.1 (le (Ideal.subset_span ⟨u, rfl⟩))
-    rw [map_sub, sub_eq_zero, l] at this
-    simpa [this] using b (δ u)
-  have e : ∀ m : Emb p K → ℤ, ‖mono m (BlockBundleRank.P K)‖ = (p : ℝ) ^ (-∑ σ, m σ) := fun m => by
-    rw [← norm_algebraMap' ℂ_[p], ← BlockBundleRank.X_val, BlockBundleRank.X_P, norm_zpow, BlockBundleRank.norm_p, inv_zpow']
-  obtain ⟨N, hN⟩ := pow_unbounded_of_one_lt (max ‖(δ (BlockBundleRank.P K) : R)‖ (‖(δ (BlockBundleRank.P K)⁻¹ : R)‖ / ‖absK (BlockBundleRank.P K)⁻¹‖)) (BlockBundleRank.one_lt_p p)
-  rw [max_lt_iff, ← zpow_natCast, div_lt_iff₀ (norm_pos_iff.2 (zpow_ne_zero _ (NeZero.ne _)))] at hN
-  refine (Set.Finite.pi' fun _ : Emb p K => Set.finite_Icc (-N : ℤ) N).subset ?_
-  rintro m (⟨h, n⟩ | ⟨h, n⟩) σ <;> have := h σ
-  · have a := (key _ _ n).trans_lt hN.1
-    rw [e, zpow_lt_zpow_iff_right₀ (BlockBundleRank.one_lt_p p), ← Finset.sum_neg_distrib] at a
-    have := Finset.single_le_sum (fun i _ => neg_nonneg.2 (h i)) (Finset.mem_univ σ)
-    constructor <;> omega
-  · have a := lt_of_mul_lt_mul_right (((norm_mul _ _).ge.trans (key _ _ n)).trans_lt hN.2) (norm_nonneg _)
-    rw [show mono m (BlockBundleRank.P K)⁻¹ = (mono m (BlockBundleRank.P K))⁻¹ by simp [mono], norm_inv, e, zpow_neg, inv_inv, zpow_lt_zpow_iff_right₀ (BlockBundleRank.one_lt_p p)] at a
-    have := Finset.single_le_sum (fun i _ => (h i).le) (Finset.mem_univ σ)
-    constructor <;> omega
-
 theorem BlockBundleRank.exists_presentsHomology_map (M : Model (ofChar δ)) (h : Spec f δ η) : ∃ κ, PresentsHomology (M.d₀.map f) (M.d₁.map f) κ ∧ ∀ x, M.κ h.over x = κ x.1 :=
   exists_presentsHomology (by rw [← Matrix.map_mul, M.d_d]; simp) _ (M.surj _) (M.κ_eq_zero _)
 

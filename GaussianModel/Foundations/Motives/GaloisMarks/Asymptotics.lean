@@ -22,11 +22,6 @@ variable {i j : ℕ} {ξ η : ℝ}
 theorem nonneg (h : Far j ξ) : 0 ≤ ξ := le_trans (by positivity) h
 theorem mono (h : Far j ξ) (k : ξ ≤ η) : Far j η := le_trans h k
 
-theorem of_le (h : Far j ξ) (k : i ≤ j) : Far i ξ := by
-  obtain rfl | hi := i.eq_zero_or_pos
-  · simpa [Far] using h.nonneg
-  · exact le_trans (by gcongr) h
-
 end Far
 
 namespace Moderate

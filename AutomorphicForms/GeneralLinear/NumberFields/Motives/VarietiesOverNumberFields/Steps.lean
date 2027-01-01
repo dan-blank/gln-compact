@@ -22,7 +22,4 @@ theorem all (r : St_res) {P} (h : AllVarieties P) (K : Type) [Field K] [NumberFi
   exact ⟨⟨max N n, α, fun p l hp => (x p (le_of_max_le_left l) hp).imp_right fun z E _ _ m hm => e' p (le_of_max_le_right l) hp E m hm ▸ z E m hm⟩,
     fun N α x => y (max N n) α fun p l hp => (x p (le_of_max_le_left l) hp).imp_right fun z E _ _ m hm => (e' p (le_of_max_le_right l) hp E m hm).symm ▸ z E m hm⟩
 
-theorem join (r : St_res) (h : JoinVarieties) (K : Type) [Field K] [NumberField K] : JoinVarietiesOver K :=
-  ⟨all r h.1 K, fun hI Q F hK hC hB => all r (h.2 hI Q F hK hC hB).1 K⟩
-
 end GeneralLinearForms.Link.W

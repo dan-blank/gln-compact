@@ -42,9 +42,6 @@ theorem mono (x : IsConvex (H' - H)) (y : IsConvex (Z' - Z)) (le : B ≤ B') : �
   exact (h fit R one (by convert add_mem a x using 1; ext; simp) N big
     (by convert add_mem b (T.Nef.smul_mem (zero_le_one.trans big) y) using 1; ext; dsimp; ring)).mono (by gcongr)
 
-theorem smul (c : ℝ) : (c • ζ).IsExact V H Z κ m (|c| * B) := fun Y _ σ s => (h Y σ s).mono fun T h fit R one a N big b =>
-  pull_smul (ζ := ζ) ▸ ((h fit R one a N big b).smul c).mono (le_of_eq (by ring))
-
 theorem add (k : ξ.IsExact V H Z κ m B') : (ζ + ξ).IsExact V H Z κ m (B + B') := fun Y _ σ s => ((h Y σ s).and (k Y σ s)).mono fun T h fit R one a N big b =>
   pull_add (ζ := ζ) ▸ ((h.1 fit R one a N big b).add (h.2 fit R one a N big b)).mono (le_of_eq (by ring))
 

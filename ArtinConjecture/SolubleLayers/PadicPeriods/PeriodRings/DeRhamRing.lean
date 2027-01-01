@@ -147,14 +147,6 @@ theorem DeRhamContinuousOn.mono (a : DeRhamContinuousOn S w) (l : S' ⊆ S) : De
   | of h => exact .of (h.mono l)
   | add _ _ a b => exact a.add b
   | mul _ _ a b => exact a.mul b
-theorem DeRhamContinuousOn.bdd (a : DeRhamContinuousOn S w) : ∃ n, ∀ g, w g ∈ Fil p n := by
-  induction a with
-  | const x => exact ⟨_, fun _ => (exists_fil x).choose_spec⟩
-  | orbit s x => exact ⟨_, fun _ => fil_σ _ (exists_fil x).choose_spec⟩
-  | of h => exact ⟨_, fun _ => (leadingTerm_zero_al _).mem⟩
-  | add _ _ a b => exact ⟨_, fun g => add_mem (fil_le (a.choose_spec g) (min_le_left _ b.choose)) (fil_le (b.choose_spec g) (min_le_right ..))⟩
-  | mul _ _ a b => exact ⟨_, fun g => fil_mul (a.choose_spec g) (b.choose_spec g)⟩
-
 theorem DeRhamContinuousOn.lead (a : DeRhamContinuousOn S w) {c : Γ p → ℂ_[p]} (h : ∀ g ∈ S, HasLeadingTerm₂ n (w g) (c g)) : ContinuousOn c S := by
   obtain ⟨Λ, _, _, _, _, _, σ, I, cr, θ, ℓ, A, -, D, -, -, -, -, pt⟩ := PhiModuleTheory.T.familyRingsAndPointsExist_holds p ℤ_[p] coef_padicInt₂
   obtain ⟨ev, eL, e1, e2, -, e3, -⟩ := pt ⊥ (Algebra.ofId _ _) 1 inferInstance

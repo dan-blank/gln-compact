@@ -282,17 +282,6 @@ theorem genMap_inj : Function.Injective
 theorem gen_eq_one {g : G} (h : gen R g = 1) : R g = 1 :=
   genMap_inj (h.trans (map_one _).symm)
 
-theorem rho_one (hρ : St.IsRep F ρ) : ρ 1 = 1 := by
-  have h1 : (1 : G) ∈ Gal F := one_mem _
-  have := hρ.1 1 h1 1 h1
-  rw [mul_one] at this
-  exact mul_eq_left.1 this.symm
-
-theorem rho_inv (hρ : St.IsRep F ρ) {g : G} (hg : g ∈ Gal F) : ρ g⁻¹ = (ρ g)⁻¹ := by
-  have := hρ.1 g⁻¹ (inv_mem hg) g hg
-  rw [inv_mul_cancel, rho_one hρ] at this
-  exact eq_inv_of_mul_eq_one_left this.symm
-
 section
 variable (hρ : St.IsRep F ρ) (hX : ∀ g ∈ Gal F, gen R g = X * ρ g * X⁻¹)
 include hρ hX

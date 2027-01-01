@@ -146,13 +146,6 @@ def mulGL (g h : GL (Fin N) K) : GL (F.Idx N) (Q2 p) :=
 
 theorem isUnit_mulMat (g h : GL (Fin N) K) : IsUnit (F.mulMat g.1 h.1) := (F.mulGL g h).isUnit
 
-theorem continuous_mulGL : Continuous fun g : GL (Fin N) K × GL (Fin N) K => F.mulGL g.1 g.2 := by
-  have c {g h : GL (Fin N) K × GL (Fin N) K → GL (Fin N) K} (hg : Continuous g) (hh : Continuous h) :
-      Continuous fun x => F.mulMat (g x).1 (h x).1 := continuous_matrix fun i j => (continuous_apply i.1).comp <|
-    F.repr.toLinearMap.continuous_of_finiteDimensional.comp <|
-      (((Units.continuous_val.comp hg).matrix_elem _ _).mul continuous_const).mul ((Units.continuous_val.comp hh).matrix_elem _ _)
-  exact Units.continuous_iff.2 ⟨c continuous_fst continuous_snd, c continuous_fst.inv continuous_snd.inv⟩
-
 theorem mulMat_zpow (n : ℤ) : F.mulMat (N := N) ((p : K) ^ n • 1) 1 = .diagonal fun _ => (p : Q2 p) ^ n :=
   ext_iff_mulVec.2 (F.vec_bijective.2.forall.2 fun k => funext fun i => by
     rw [mulMat_vec, mulVec_diagonal]
@@ -185,14 +178,6 @@ theorem coord_mem (σ : Emb p K) (r c : Fin N) : (fun x => F.coord s σ x r c) �
   simp only [coord_eq_sum]
   rw [← Finset.sum_fn]
   exact Subring.sum_mem _ fun i _ => Subring.mul_mem _ (Disc.const_mem (Subring.mem_top _)) (𝔈.coord_mem s _ (i, r, c))
-
-theorem pull_one : F.pull (N := N) 1 1 = 1 := by rw [pull, Units.val_one, mulMat_one, 𝔈.pull_one]
-
-theorem pull_pull (g g' h h' : GL (Fin N) K) (α) : F.pull g' h' (F.pull g h α) = F.pull (g * g') (h' * h) α := by
-  simp only [pull, Units.val_mul, ← mulMat_mul, 𝔈.pull_mul (F.isUnit_mulMat g h) (F.isUnit_mulMat g' h')]; rfl
-
-theorem continuous_pull (α : M p (F.Idx N)) : Continuous fun g : GL (Fin N) K × GL (Fin N) K => F.pull g.1 g.2 α :=
-  ((𝔈.continuous_pull α).comp F.continuous_mulGL :)
 
 def jac (N : ℕ) : Matrix (F.Idx N) (F.Idx N) ℂ_[p] :=
   .of fun i j => if i.2 = j.2 then embIn ℂ_[p] (F.emb (s, i.1)) (F.b j.1) else 0

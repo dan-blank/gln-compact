@@ -24,11 +24,4 @@ variable [PreservesFiniteLimits U] [PreservesFiniteColimits U]
 
 variable [SemiLength C] {τ : Stability (𝔸.Mod R)} (E : Explicit τ)
 
-abbrev bundle {w : ℕ → ℝ≥0} (M : ℕ → GrMod 𝒜 C) (h : ∀ a, isBdd (hyperfilter ℕ) (fun i => Scaled (w i) C) fun i => (M i).obj a) : GrMod 𝒜 (Family C w) where
-  obj a := ⟨_, h a⟩
-  act a b := .mk' (fun x => BddFamily.homMk fun i => (M i).act a b x) fun _ _ => BddFamily.hom_ext fun i => ((M i).act a b).map_add ..
-  act_of_ne m n := BddFamily.hom_ext fun i => (M i).act_of_ne m n
-  act_one a := BddFamily.hom_ext fun i => (M i).act_one a
-  act_mul c y m n := BddFamily.hom_ext fun i => (M i).act_mul c y m n
-
 end FormsAsCovers.GenericFibreTheory.Bands

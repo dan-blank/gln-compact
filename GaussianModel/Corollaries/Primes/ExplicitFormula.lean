@@ -1,5 +1,5 @@
 import GaussianModel.Corollaries.Basic
-import GaussianModel.LanglandsGroup.AutomorphicForms.RepresentationOperations.RiemannHypothesis
+import GaussianModel.LanglandsGroup.AutomorphicForms.RepresentationOperations.EulerProducts
 import GaussianModel.Foundations.SlidingFunctions.Consequences.ExplicitFormulas
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.WeilGroupCharacters.InvariantMean
 

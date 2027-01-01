@@ -96,28 +96,4 @@ theorem orth (R : St_rankin) {S T : Finset (Pl k)} {a α : Sys k} (ha : IsUnimod
 
 end Geo
 
-theorem s_geo : St_geo := by
-  intro R L _ _ Θ hE k _ _ H n f G
-  rcases le_or_gt n 2 with hn | hn
-  · exact represents_low hE Θ hn f
-  by_contra na
-  obtain ⟨g, hg⟩ := (s_eig k).2 n (by omega) (ofReleaseK f)
-  have ha : IsUnimodularCuspidalOff f.S (FormsAsCovers.Statement.params f) := ⟨⟨g, hg⟩, fun v hv => unr k g v _ (hg v hv)⟩
-  have hb : IsUnimodularCuspidalOff f.S (cj (FormsAsCovers.Statement.params f)) := ⟨(Main.Top.s_RankinSelbergIntegrals_satakeTheoryBasicProperties k).cj _ _ ha.1, fun v hv z hz => by
-    obtain ⟨w, hw, rfl⟩ := Multiset.mem_map.1 hz
-    exact (RCLike.norm_conj _).trans (ha.2 v hv w hw)⟩
-  have bA := (auxiliary_assembly_step_holds k).tm _ ha.tm
-  have e (v) : tr (cj (FormsAsCovers.Statement.params f)) v = conj (tr (FormsAsCovers.Statement.params f) v) := (map_multiset_sum conj _).symm
-  obtain ⟨r1, r2⟩ := R k _ _ _ ha hb
-  refine G hn L Θ hE (fun L' _ _ Θ' s => ?_) (Geo.persists (A := tr (FormsAsCovers.Statement.params f)) bA r1 (r2.imp (fun h => by simpa only [e] using h) fun ⟨t, h⟩ =>
-    ⟨t, (ev_notMem f.S).mono fun v hv => ?_⟩))
-  · have u := Geo.uncorrelated (Θ := Θ') bA fun α h => let ⟨_, _, _, hc, e⟩ := H α (h.transfer s); Geo.orth R ha na hc e
-    have u1 := u 1
-    have u2 := u (-I)
-    simp only [one_mul, neg_mul, neg_re, I_mul_re, neg_neg] at u1 u2
-    exact ⟨u1, u2⟩
-  · rw [← e]
-    refine (congrArg Multiset.sum (h v hv)).trans ?_
-    rw [Multiset.sum_map_mul_right, Multiset.map_id']; rfl
-
 end GeneralLinearForms.Descent

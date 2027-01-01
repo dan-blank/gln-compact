@@ -118,9 +118,6 @@ def eval {U : V.Opens} (W : V.affineOpens) (hW : W.1 ≤ U) : (internalHom F G).
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem eval_apply {U : V.Opens} (W : V.affineOpens) (hW : W.1 ≤ U) (φ : (internalHom F G).obj U) (x : F.obj W.1) :
-    eval F G W hW φ x = φ.1 ⟨W, hW⟩ x := rfl
-
 def toAffHom (φ : (internalHom F G).obj ⊤) : AffHom F G where
   app W := φ.1 ⟨W, le_top⟩
   app_smul W a x := φ.2.1 ⟨W, le_top⟩ a x

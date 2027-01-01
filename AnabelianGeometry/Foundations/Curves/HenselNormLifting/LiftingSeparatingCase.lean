@@ -115,9 +115,5 @@ theorem point_lifting_of_separating_count (hCh : NormLiftingChoices) (hTh : Norm
   rw [Finset.sum_sub_distrib, smul_sub]
   abel
 
-theorem equalChar_hensel_lifting_of_separating_count (hRU : Api_RedUnit5G.{0}) (hCh : NormLiftingChoices) (hTh : NormPolynomialReduction)
-    (hJac : HasseJacobianNonvanishing) (hCnt : NormLiftZeroCountSeparating) : DivisibleDivisorFunctionLifting :=
-  divisibleDivisorLifting_of_classLifting hRU (classLifting_of_pointLifting (point_lifting_of_separating_count hCh hTh hJac hCnt))
-
 end G
 end PadicSections

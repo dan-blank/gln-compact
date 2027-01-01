@@ -63,11 +63,6 @@ protected theorem mono (h : T.IsVector M p γ t u α) (le : t ≤ t') (le' : u �
   · refine ⟨h.free, fun τ hτ => ?_⟩
     simpa using T.vectors.lack_widen (N := 1) (t' := t' + τ) τ α h.free (by simp) lt (h.lack τ hτ)
 
-protected theorem neg (h : T.IsVector M p γ t u α) : T.IsVector M p γ t u (-α) := by simpa using h.smul (N := -1) (t' := t) (by simp)
-
-protected theorem sub (h : T.IsVector M p γ t u α) (k : T.IsVector M p γ t u α') : T.IsVector M p γ t u (α - α') :=
-  sub_eq_add_neg α α' ▸ h.add k.neg
-
 theorem depth (h : T.IsVector M p γ t u α) {σ ξ τ δ} {g ε : I.K} (hτ : 0 ≤ τ) (le : t + τ ≤ t') (hg : 0 < g) (hε : 0 < ε)
     (k : (T.gen.β τ).map α.hom ≤ T.piece (M.turn σ) t' ξ (u + g / ε))
     (hδ : δ ≤ ξ + (ε ^ 2 * g * p.log).log - M.logConductor p) :

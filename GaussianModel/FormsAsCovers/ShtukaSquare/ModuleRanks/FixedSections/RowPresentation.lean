@@ -72,14 +72,6 @@ structure Fits (π : ℚ → ℚ → R → consts R) (𝓡₀ 𝓡' : Graded ℚ
   needs : P.needs 𝓡₀ ⊆ 𝓡'.all
   lies {a b : ℚ} {s : R} {S : Set Site} : s ∈ 𝓡'.sec (b - a) → Lies Sᶜ s → Lies (even '' S)ᶜ (π a b s).1
 
-theorem _root_.FormsAsCovers.Blur.ModuleRanks.IsModel.off {K : Type} [OpField K] {d : ℕ} [NeZero d] {X : Polarised K Unit d} {ν τ 𝓡 π} (m : IsModel X ν τ 𝓡 π) {a b s S}
-    (x : s ∈ 𝓡.sec (b - a)) (o : Lies Sᶜ s) : Lies (even '' S)ᶜ (π a b s).1 := (m.lies.choose_spec.2 x o).mono <| by
-  rintro _ (⟨u, m, rfl⟩ | ⟨u, -, rfl⟩) ⟨v, n, e⟩
-  exacts [m (even.injective e ▸ n), disjoint_halves.notMem_of_mem_left ⟨v, e⟩ ⟨u, rfl⟩]
-
-theorem _root_.FormsAsCovers.Blur.ModuleRanks.IsModel.fits {K : Type} [OpField K] {d : ℕ} [NeZero d] {X : Polarised K Unit d} {ν τ 𝓡₀ 𝓡 π} (m : IsModel X ν τ 𝓡 π) {P : Stencil X.Lim k}
-    (sub : P.needs 𝓡₀ ⊆ 𝓡.all) : P.Fits π 𝓡₀ 𝓡 := ⟨m.isRep, sub, m.off⟩
-
 def row (π : ℚ → ℚ → R → consts R) (t : ℚ) (r : Fin k) : R := ∑ i, (π (t - P.deg r) t (od (P.q r i))).1 * P.coeff r i
 
 def rels (N : SubquotientModule₂ ℚ R Λ) (π : ℚ → ℚ → R → consts R) (T t : ℚ) : Submodule Λ N.V := ⨆ r, (N.top (T - P.deg' r)).map (N.act (T - P.deg' r) T (P.row π t r))
@@ -89,8 +81,6 @@ variable {P}
 namespace Fits
 variable (f : P.Fits π 𝓡₀ 𝓡')
 include f
-
-theorem mem (t r i) : od (P.q r i) ∈ 𝓡'.sec (t - (t - P.deg r)) := Graded.mem_sub (f.needs (.inr ⟨(r, i), rfl⟩)) t
 
 theorem mem_ev {a s} (m : s ∈ 𝓡₀.sec a) : ev s ∈ 𝓡'.sec a := f.needs (.inl ⟨(a, s), m, rfl⟩)
 

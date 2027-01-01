@@ -29,10 +29,6 @@ theorem re_num_nonneg (h0 : 0 ≤ D) (h : x ∈ nef P) : 0 ≤ (num (cls D * x))
     simpa only [t.cls_eq, (c _).tame.cls_eq] using nonneg t h0 c
   · simp [cls_of_not_tame t]
 
-theorem re_num_nonneg_of_nef (h : x ∈ nef P) : 0 ≤ (num x).re :=
-  nef_induction (Q := fun x => 0 ≤ (num x).re) (fun k H c => by simpa only [(c _).tame.cls_eq] using nonneg_convex c) (by simp)
-    (fun x y a b => by simpa using add_nonneg a b) h
-
 theorem num_nonneg (h0 : 0 ≤ D) (h : x ∈ nef P) : 0 ≤ num (cls D * x) := by
   rw [← ofReal_re_num (by simp [star_of_mem_nef h])]; exact_mod_cast re_num_nonneg h0 h
 

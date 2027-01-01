@@ -73,7 +73,6 @@ variable {ρ : OpAction Δ L} {φ : R →ₒ L} {x : L}
 @[simp] theorem apply_inv_apply (d) : ρ d (ρ d⁻¹ x) = x := by simp [← mul_apply]
 theorem one_eq : ρ 1 = .id L := OpHom.ext ρ.one_apply
 theorem mul_eq (d e) : ρ (d * e) = (ρ d).comp (ρ e) := OpHom.ext (ρ.mul_apply d e)
-theorem surjective (d) : Surjective (ρ d) := fun _ => ⟨_, apply_inv_apply d⟩
 theorem Faithful.eq (h : ρ.Faithful) {d e} (k : ∀ x, ρ d x = ρ e x) : d = e := inv_mul_eq_one.1 (h _ (by simp [← k]))
 theorem Over.fixes (h : ρ.Over φ) (d x) : ρ d (φ x) = φ x := h.mem_range.1 ⟨x, rfl⟩ d
 theorem Over.comp_eq (h : ρ.Over φ) (d) : (ρ d).comp φ = φ := OpHom.ext (h.fixes d)

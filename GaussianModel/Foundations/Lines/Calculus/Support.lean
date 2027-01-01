@@ -76,11 +76,9 @@ variable {P : L → Prop} (h : IsGround P)
 include h
 protected theorem iSup {X : ι → L} (k : ∀ n, P (X n)) : P (⨆ n, X n) := h.sSup (Set.forall_mem_range.2 k)
 protected theorem iInf {X : ι → L} (k : ∀ n, P (X n)) : P (⨅ n, X n) := h.sInf (Set.forall_mem_range.2 k)
-protected theorem bot : P ⊥ := by simpa using h.sSup (s := ∅) (by simp)
 protected theorem top : P ⊤ := by simpa using h.sInf (s := ∅) (by simp)
 protected theorem sup (a : P X) (b : P Y) : P (X ⊔ Y) := sSup_pair (a := X) ▸ h.sSup (by simp [a, b])
 protected theorem inf (a : P X) (b : P Y) : P (X ⊓ Y) := sInf_pair (a := X) ▸ h.sInf (by simp [a, b])
-protected theorem proj (a : P C) (b : P K) (c : P X) : P (proj C K X) := h.inf (h.sup c b) a
 protected theorem total {u v : ℝ → L} (a : ∀ s, P (u s)) (b : ∀ s, P (v s)) (t) : P (total u v t) :=
   h.iSup fun _ => h.inf (a _) (b _)
 end IsGround

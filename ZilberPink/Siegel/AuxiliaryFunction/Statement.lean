@@ -9,8 +9,6 @@ def SmallMonic {σ : Type} (p : Polynomial (MvPolynomial σ ℤ)) (X : ℕ) : Pr
 
 def P1 : Prop := ∀ (σ : Type) [Fintype σ] (f : MvPolynomial σ ℤ) (D : ℕ) (B : ℝ), PS f D B →
   f.totalDegree ≤ D ∧ ∀ μ, |((f.coeff μ : ℤ) : ℝ)| ≤ B
-def P2 : Prop := ∀ (σ : Type) [Fintype σ] (f : MvPolynomial σ ℤ) (D : ℕ) (B : ℝ), f.totalDegree ≤ D →
-  (∀ μ, |((f.coeff μ : ℤ) : ℝ)| ≤ B) → PS f D (((D : ℝ) + 1) ^ Fintype.card σ * B)
 def P3 : Prop := ∀ (σ : Type) (f : MvPolynomial σ ℤ) (D : ℕ) (B : ℝ) (i : σ),
   (PS f D B → PS (pderiv i f) D (2 ^ D * B)) ∧ (∀ m : ℕ, PS (X i ^ m * f) D B → PS f D B) ∧
   (f ≠ 0 → ∃ (a : ℕ) (J : MvPolynomial σ ℤ), f = X i ^ a * J ∧ ¬ X i ∣ J)

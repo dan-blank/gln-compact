@@ -67,55 +67,12 @@ section
 open ArtinSoluble.C.Zeta (grp pl ord)
 variable {A : Type} [CommGroup A] [TopologicalSpace A] (F : IntermediateField ℚ Qb) [NumberField F] {χ : GQ → A}
 
-theorem exists_symbol {g : GQ} (hK : ∀ s, s ∈ K.fixingSubgroup ↔ B.loc g s ∈ grp F) {x : Fˣ} {u : Kˣ} (h : B.emb g x.1 = u.1) :
-    ∃ s : K.fixingSubgroup, artin K u = QuotientGroup.mk s ∧ B.loc g s = ArtinSoluble.C.Zeta.art F (B.inducedPlace g) x := by
-  obtain ⟨d, m⟩ := (ArtinSoluble.C.Zeta.isArt F).mem (B.inducedPlace g) x
-  obtain ⟨s, q⟩ := (B.mem_D_inducedPlace g).1 d
-  obtain ⟨e, E⟩ := ClassFieldsTheory.LT.exists_emb (y := ArtinSoluble.C.Zeta.ArtinReciprocity.pt F (B.inducedPlace g)) (B.ind_inducedPlace g)
-  let X : ClassFieldTheory₃.Model K (B.emb g) := ⟨_, e, E, Subgroup.ext fun s => by
-    rw [hK, LarsenPink.mem_localGaloisSubgroup_iff (B.ind_inducedPlace g), ← B.loc_eq_res]; rfl⟩
-  refine ⟨⟨s, (hK s).2 (q ▸ m)⟩, X.artin_eq_iff.2 ⟨_, q.symm.trans (congrFun (B.loc_eq_res g) s), ?_⟩, q⟩
-  exact (congrArg (e ∘ Units.val) (ArtinSoluble.C.Zeta.ArtinReciprocity.localReciprocity_lift F (B.inducedPlace g) x)).trans ((E.2.2 x.1).trans h)
-
-theorem apply_loc_art [T2Space A] {S} (c : Z.IsChar (grp F) S χ) {g : GQ} (hK : ∀ s, s ∈ K.fixingSubgroup ↔ B.loc g s ∈ grp F) {x : Fˣ} {u : Kˣ}
-    (h : B.emb g x.1 = u.1) : χ (B.loc g (art K u)) = χ (ArtinSoluble.C.Zeta.art F (B.inducedPlace g) x) := by
-  obtain ⟨s, a, e⟩ := exists_symbol B F hK h
-  rw [← e]
-  exact onUnits_eq ⟨.mk' (fun s => χ (B.locHom g s)) fun a b => by rw [Subgroup.coe_mul, map_mul]; exact c.mul _ ((hK _).1 a.2) _ ((hK _).1 b.2),
-    by exact c.cont.comp_continuous (f := fun s : K.fixingSubgroup => B.locHom g s) ((B.locHom g).continuous.comp continuous_subtype_val) fun s => (hK _).1 s.2⟩ a
-
-def primeUnit₄ (K : PField p) : Kˣ := .mk0 p (Nat.cast_ne_zero.2 hp.out.ne_zero)
-
 theorem totallyComplex (le : grp F ≤ B.E) : IsTotallyComplex F := ⟨fun w => InfinitePlace.isComplex_iff.2 fun r => by
   obtain ⟨g, e⟩ := ArtinSoluble.C.Zeta.emb_onto F w.embedding
   refine B.imaginary ?_
   simpa [mul_assoc] using (Subgroup.normal_of_index_eq_two B.index).conj_mem _ (@le (g⁻¹ * Qb.conj * g) fun x => g.symm_apply_eq.2
     (Qb.toC.injective (DFunLike.congr_fun ((Z.PadicHeckeCharacter.emb_conj g).symm.trans (ComplexEmbedding.isReal_iff.1 (e ▸ r))) x))) g⟩
 
-theorem prod_loc_artin_eq_one [Finite A] [DiscreteTopology A] {G : Subgroup GQ} (o : IsOpen (G : Set GQ)) (le : G ≤ B.E) (c : Z.IsChar G {v | v.char = p} χ)
-    {ι : Type} [Fintype ι] (K : ι → PField p) [∀ i, FiniteDimensional ℚ_[p] (K i)] (g : ι → GQ)
-    (hK : ∀ i s, s ∈ (K i).fixingSubgroup ↔ B.loc (g i) s ∈ G) (sur : ∀ w : QPlace, w.char = p → ∃ i, w ∈ Z.primeOf G (B.inducedPlace (g i)))
-    (inj : ∀ i j, B.inducedPlace (g j) ∈ Z.primeOf G (B.inducedPlace (g i)) → i = j) (fin : Z.IsFinitePlaceSet G {v | v.char = p}) :
-    ∏ i, χ (B.loc (g i) (art (K i) (primeUnit₄ _))) = 1 := by
-  classical
-  obtain ⟨F, _, rfl⟩ := ArtinSoluble.C.Zeta.exists_field o
-  have := totallyComplex B F le
-  obtain ⟨r, hr⟩ := ((ArtinSoluble.C.Zeta.isArt F).recip A).glob _ χ fin c
-  let x : Fˣ := .mk0 p (Nat.cast_ne_zero.2 hp.out.ne_zero)
-  have pe : ∀ {v w}, pl F v = pl F w ↔ w ∈ Z.primeOf (grp F) v := by intro v w; rw [ArtinSoluble.C.Zeta.place_eq_iff_exists_smul]; rfl
-  rw [← r.prod x, finprod_eq_prod_of_mulSupport_subset (s := Finset.univ.image fun i => pl F (B.inducedPlace (g i))),
-    Finset.prod_image fun i _ j _ e => inj i j (pe.1 e)]
-  · exact Finset.prod_congr rfl fun i _ => (apply_loc_art B F c (hK i) (by simp [x, primeUnit₄])).trans (hr _ x)
-  intro v n
-  obtain ⟨w, m, rfl⟩ : v ∈ pl F '' {v | v.char = p} := by
-    by_contra h
-    obtain ⟨w, rfl⟩ := ArtinSoluble.C.Zeta.place_surjective_of_field (F := F) v
-    have : (pl F w).valuation F p = 1 := by
-      rw [← map_natCast (algebraMap (𝓞 F) F), IsDedekindDomain.HeightOneSpectrum.valuation_eq_one_iff_notMem]
-      refine fun m => h ⟨w, (Nat.prime_dvd_prime_iff_eq w.char_prime hp.out).1 ((w.natCast_mem_iff p).1 ?_), rfl⟩
-      exact (congrArg (· ∈ w.ideal) (map_natCast _ p)).mp (Ideal.mem_comap.1 m)
-    exact n (by simp [r.unr _ h, ord, x, this])
-  simpa [pe] using sur w m
 end
 
 end ArtinSoluble.L.Fam.Hecke

@@ -34,8 +34,6 @@ theorem periods (h : c.SameType x x') : c.periods x = c.periods x' :=
 
 theorem free (h : c.SameType x x') (f : c.Free ℓ x') : c.Free ℓ x := by rwa [Free, h.periods]
 
-theorem shift (h : c.SameType x x') (ξ) : c.SameType (c.shift ξ x) (c.shift ξ x') := fun _ _ _ _ a b => h (c.alg_tr _ a) (c.alg_tr _ b)
-
 end SameType
 
 variable (c) in

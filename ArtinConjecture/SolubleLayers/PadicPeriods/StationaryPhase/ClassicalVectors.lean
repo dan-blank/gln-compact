@@ -16,24 +16,6 @@ theorem IsAnalytic.sum {ι : Type} (s : Finset ι) (c : ι → C) {Φ : ι → (
   simp +contextual only [e]
   exact (LubinTateResidues.Ana.sum s c H).isAnalytic
 
-theorem IsAnalytic.indicator (hΦ : L.IsAnalytic n Φ) (S : Set (d → WittVector p κ)) (h : ℕ)
-    (hS : ∀ b ∈ S, ∀ a : d → WittVector p κ, (∀ i, (p : WittVector p κ) ^ h ∣ a i) → b + a ∈ S) :
-    L.IsAnalytic n (S.indicator Φ) := by
-  have := B.complete; have := B.ultraC
-  obtain ⟨Ψ, H, rfl⟩ := LubinTateResidues.exists_ana_comp_zz_of_isAnalytic hΦ
-  obtain ⟨e, le, H⟩ := ((eventually_ge_atTop h).and H).exists
-  choose A hA E using H
-  refine ⟨S.indicator A, e, fun b => ?_⟩
-  by_cases hb : b ∈ S
-  · rw [Set.indicator_of_mem hb]
-    refine ⟨hA b, fun a ha => ?_⟩
-    rw [Set.indicator_of_mem (hS b hb a fun i => (pow_dvd_pow _ le).trans (ha i)), map_add]
-    exact E b _ (LubinTateResidues.norm_zz_le_iff_dvd.2 ha)
-  · rw [Set.indicator_of_notMem hb]
-    refine ⟨LubinTateResidues.conv_zero, fun a ha => ?_⟩
-    rw [LubinTateResidues.sumAt_zero, Set.indicator_of_notMem fun o => hb (by
-      simpa using hS _ o (-a) fun i => ((pow_dvd_pow _ le).trans (ha i)).neg_right)]
-
 theorem IsAnalytic.comp (hΦ : L.IsAnalytic n Φ) (g : Matrix d d (WittVector p κ)) (b : d → WittVector p κ) :
     L.IsAnalytic n fun x => Φ (g *ᵥ x + b) := by
   have := B.complete; have := B.ultraC

@@ -238,7 +238,7 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.GeometricMonodromyImage.GeometricMonodromyPolarisation
 open DworkFamily DworkFamily.F DworkFamily.F.Fr DworkFamily.ResidualMatchingAllRanks.DworkCurveMonodromyGroups DworkFamily.ResidualMatchingAllRanks.DworkCurvePolarisationInputs DworkFamily.ResidualMatchingAllRanks.DworkMonodromyPolarisation DworkFamily.ResidualMatchingAllRanks.DworkMonodromyPolarisation.P
-open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.R DworkFamily.R.P DworkFamily.M.MonodromyDecompositionGroup
+open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.R DworkFamily.M.MonodromyDecompositionGroup
 open DworkFamily.M.DworkMonodromyPermutation (tt_ne root_const)
 
 theorem polarised_of_geometrically_irreducible {N n u q : ℕ} [Fact q.Prime] {j : Qb →+* Ql q} {J : Jac q j}

@@ -69,26 +69,6 @@ theorem translate_apply (h k : GL (Fin n) ℂ) (f : Weights n) (g) : Capelli.tra
 theorem flipped_translate (h k : GL (Fin n) ℂ) : flipped (Capelli.translate (transposed k) (transposed h)) = Capelli.translate h k :=
   LinearMap.ext fun f => Weights.ext fun g _ => congrArg f (show (k.1.transpose * (Matrix.of g).transpose * h.1.transpose).transpose = h.1 * .of g * k.1 by simp [mul_assoc])
 
-theorem leftF_mul_translate (h k : GL (Fin n) ℂ) (e i j) :
-    leftFunDerivation e i j * Capelli.translate h k = Capelli.translate h k * ∑ a, ∑ b, (tw e (h.1 a i) * tw e (h⁻¹.1 j b)) • leftFunDerivation e a b := by
-  have one : (h.1.map (tw e)).transpose * (h⁻¹.1.map (tw e)).transpose = 1 := by rw [← Matrix.transpose_mul, ← Matrix.map_mul, Units.inv_mul]; simp
-  change _ = _ * between (h.1.map (tw e)).transpose (h⁻¹.1.map (tw e)).transpose (leftFunDerivation e) i j
-  have law := leftDer_translate h k e
-  generalize (h.1.map (tw e)).transpose = u, (h⁻¹.1.map (tw e)).transpose = v at one law
-  have tr : ∑ i, between u v (.of (leftDer e)) i i = ∑ i, leftDer e i i := by
-    simp only [between, Matrix.of_apply]
-    rw [sum_comm]; refine sum_congr rfl fun a _ => ?_; rw [sum_comm]
-    simp only [← sum_smul, mul_comm (u _ a), ← Matrix.mul_apply, mul_eq_one_comm.1 one]; simp [Matrix.one_apply]
-  rw [leftFunDerivation, traceless, ← less_between one, less_apply, less_apply, sub_mul, mul_sub, Matrix.of_apply, law]
-  simp [sum_mul, law, ← mul_sum, tr]
-
-theorem rightF_translate (h k : GL (Fin n) ℂ) (e i j) :
-    rightF e i j * Capelli.translate h k = Capelli.translate h k * ∑ a, ∑ b, (tw e (k.1 i a) * tw e (k⁻¹.1 b j)) • rightF e a b := by
-  simpa only [map_mul flipped, map_sum, map_smul, flipped_leftF, flipped_translate] using! congrArg flipped (leftF_mul_translate (transposed k) (transposed h) e i j)
-
-theorem translate_rightF (h : GL (Fin n) ℂ) (e i j) : Commute (Capelli.translate h 1) (rightF e i j) :=
-  ((rightF_translate h 1 e i j).trans (by simp [Matrix.one_apply])).symm
-
 section
 variable {A : Type*} [Ring A] [Algebra ℂ A] (r : Matrix (Fin n) (Fin n) A)
 

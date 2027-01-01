@@ -138,8 +138,5 @@ abbrev functor (K : Type*) [Ring K] (C : Type u) [Category.{v} C] [Abelian C] [S
 abbrev _root_.RamanujanBound.LenFunctor.descend [Length D] (F : LenFunctor K C D c) : LenFunctor K (NullSerreQuotient C) D c where
   toFunctor := lift F.toFunctor fun X h => isZero_of_len (by rw [RamanujanBound.len_obj F.toFunctor, h, mul_zero])
 
-abbrev _root_.RamanujanBound.LenFunctor.neglect [SemiLength D] (F : LenFunctor K C D c) : LenFunctor K (NullSerreQuotient C) (NullSerreQuotient D) c :=
-  (F.trans (functor K D)).descend
-
 end NullSerreQuotient
 end RamanujanBound

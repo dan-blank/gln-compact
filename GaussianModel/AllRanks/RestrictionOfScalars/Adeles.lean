@@ -51,8 +51,6 @@ theorem adelicCoordinates_symm_apply (u i) : (adelicCoordinates n).symm u i = �
 @[fun_prop] theorem continuous_adelicCoordinates_symm : Continuous (adelicCoordinates n).symm := (adelicCoordinates n).symm.continuous
 theorem adelicCoordinates_smul (r x) : adelicCoordinates n (adeleInclusion n r • x) = r • adelicCoordinates n x := (adele n).vec_smul r x
 theorem adelicCoordinates_rat (t : Fin (frank n) → Fld n) : adelicCoordinates n (fun i => algebraMap (Fld n) _ (t i)) = rat (restrictionCoordinates n t) := (adele n).vec_emb t
-theorem adelicCoordinates_symm_rat (t) : (adelicCoordinates n).symm (rat t) = fun i => algebraMap (Fld n) _ ((restrictionCoordinates n).symm t i) :=
-  (adelicCoordinates n).injective (by simp [adelicCoordinates_rat])
 theorem adelicLinearForm₂_dot (x y) : adelicLinearForm₂ n (x ⬝ᵥ y) = adelicCoordinates n x ⬝ᵥ (twist n).1 *ᵥ adelicCoordinates n y := (adele n).form_dot x y
 
 def resMat : Matrix (Fin (frank n)) (Fin (frank n)) (Adele (Fld n)) →+* Matrix (Fin n) (Fin n) 𝔸 := (adele n).mat

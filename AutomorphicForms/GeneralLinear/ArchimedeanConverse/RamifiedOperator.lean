@@ -29,19 +29,6 @@ def IsCut (S : Finset (Pl k)) (M₁ : (Ad k)ˣ) (μc : G k (m + 1) →₀ ℂ) (
 def IsMean (S : Finset (Pl k)) (X : Subgroup (G k m)) (χ : G k m → ℂ) (μX : G k (m + 1) →₀ ℂ) (M' : (Ad k)ˣ) : Prop :=
   (∀ y ∈ μX.support, ∃ x ∈ X, y = uh x ∧ μX y = conj (χ x)) ∧ 1 ∈ μX.support ∧ ∀ F : G k (m + 1) → ℂ, Lev S M' F → ∀ x ∈ X, ∀ g, act μX F (g * uh x) = χ x * act μX F g
 
-def UnipotentTranslateCombinationExists : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] [AdeleTopologyProperties k] (m : ℕ) (S : Finset (Pl k)) (u₀ : Pl k) (M : (Ad k)ˣ), u₀ ∈ S → IsModulus₂ (S.erase u₀ : Finset (Pl k)) M →
-  ∃ (μ₀ : G k (m + 1) →₀ ℂ) (M' : (Ad k)ˣ), (∀ y ∈ μ₀.support, IsTrivialOffPlaces {u₀} y ∧ Uni y) ∧ IsModulus₂ S M' ∧ (∀ v, ‖pv v M'.val‖ ≤ ‖pv v M.val‖) ∧ (∀ Λ : G k (m + 1) → ℂ, Lev S M Λ → Lev S M' (act μ₀ Λ)) ∧
-  (∀ Λ : G k (m + 1) → ℂ, IsPartialWhittakerType 1 S 0 Λ → Lev S M Λ → Λ 1 ≠ 0 → act μ₀ Λ 1 ≠ 0) ∧
-  ∀ Θ : G k (m + 1) → ℂ, Continuous Θ → IsInvariantRationalUnipotentFromRow (m + 1) Θ → Lev Set.univ M Θ → ∀ ν : G k (m + 1) →₀ ℂ, (∀ y ∈ ν.support, IsUnipotentFromRow m (gv u₀ y)) → ColumnMeansVanishOn 1 {g | IsUnipotentFromRow m (gv u₀ g)} (act ν (act μ₀ Θ))
-def RamifiedGroupAndCharacterExist : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] [AdeleTopologyProperties k] (m : ℕ) (S : Finset (Pl k)) (u₀ : Pl k) (M : (Ad k)ˣ), 2 ≤ m → u₀ ∈ S → IsUnramifiedCharacterOff (1 : k) (S.erase u₀ : Finset (Pl k)) → IsModulus₂ S M →
-  ∃ (δ ϖ₀ : (u₀.adicCompletion k)ˣ) (X : Subgroup (G k m)) (χ : G k m → ℂ) (M₁ : (Ad k)ˣ), HasAddCharConductorMaximalIdeal u₀ δ ∧ Unif u₀ ϖ₀ ∧ ‖δ.val‖ * ‖ϖ₀.val‖ = 1 ∧ CompactSubgroupCharacter S u₀ δ ϖ₀ M X χ M₁
 def RamifiedMeanExists : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] [AdeleTopologyProperties k] (m : ℕ) (S : Finset (Pl k)) (u₀ : Pl k) δ ϖ₀ (M : (Ad k)ˣ) X χ M₁ μc M' U, CompactSubgroupCharacter (m := m) S u₀ δ ϖ₀ M X χ M₁ → IsCut (m := m) S M₁ μc M' U →
   ∃ μX, IsMean S X χ μX M'
-def RamifiedOperatorDirectSide : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] [AdeleTopologyProperties k] (m : ℕ) (S : Finset (Pl k)) (u₀ : Pl k) δ ϖ₀ (M : (Ad k)ˣ) X χ M₁ μc M' U μX, u₀ ∈ S → CompactSubgroupCharacter (m := m) S u₀ δ ϖ₀ M X χ M₁ → IsCut S M₁ μc M' U →
-  IsMean S X χ μX M' → ∀ Λ : G k (m + 1) → ℂ, IsPartialWhittakerType 1 S 0 Λ → Lev S M Λ → IsWhittakerTypeWeight S 1 (fun h => act μX (act μc Λ) (uh (EisensteinSums.cS S h))) ∧ (Λ 1 ≠ 0 → act μX (act μc Λ) 1 ≠ 0)
-def RamifiedOperatorDualSide : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] [AdeleTopologyProperties k] (m : ℕ) (S : Finset (Pl k)) (u₀ : Pl k) δ ϖ₀ (M : (Ad k)ˣ) X χ M₁ μc M' U μX, u₀ ∈ S → CompactSubgroupCharacter (m := m) S u₀ δ ϖ₀ M X χ M₁ → IsCut S M₁ μc M' U →
-  IsMean S X χ μX M' → ∀ Λ : G k (m + 1) → ℂ, IsPartialWhittakerType 1 S 0 Λ → Lev S M Λ → IsWhittakerTypeWeight S (-1) (fun h => act μX (act μc Λ) (wl (m + 1) * transposeInverse₃ (uh (EisensteinSums.cS S h))))
-def St_muZd : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] [AdeleTopologyProperties k] (m : ℕ) (S : Finset (Pl k)) (u₀ : Pl k) δ ϖ₀ (M : (Ad k)ˣ) X χ M₁ μX M', u₀ ∈ S → CompactSubgroupCharacter (m := m) S u₀ δ ϖ₀ M X χ M₁ →
-  IsMean S X χ μX M' → ∀ Θ : G k (m + 1) → ℂ, Continuous Θ → IsInvariantRationalUnipotentFromRow (m + 1) Θ → Lev Set.univ M Θ → ∀ ν : G k (m + 1) →₀ ℂ, Lev S M' (act ν Θ) → ColumnMeansVanishOn 1 {g | IsUnipotentFromRow m (gv u₀ g)} (act μX (act ν Θ) ∘ transposeInverse₃)
-
 end GeneralLinearForms.ArchimedeanConverse

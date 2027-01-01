@@ -91,11 +91,6 @@ theorem extend_mono (e : IsOpenEmbedding π) (h : P ≤ Q) : P.extend π ≤ Q.e
 theorem Inside.extend (h : P ⋐ Q) (e : IsOpenEmbedding π) : P.extend π ⋐ Q.extend π := by
   simpa [Inside, tsupport_extend e, extend_apply e] using h
 
-theorem Fits.extend (h : Fits B C P) (e : IsOpenEmbedding π) : Fits (B.extend π) (C.extend π) (P.extend π) := fun σ τ m n => by
-  obtain ⟨σ, b, rfl⟩ := (tsupport_extend e B).le (mem_tsupport m)
-  obtain ⟨τ, c, rfl⟩ := (tsupport_extend e C).le (mem_tsupport n)
-  simpa only [← map_mul, extend_apply e, π.discExp_map] using h.le b c
-
 theorem FitsInside.extend (h : FitsInside B C P) (e : IsOpenEmbedding π) : FitsInside (B.extend π) (C.extend π) (P.extend π) := by
   simpa only [FitsInside, tsupport_extend e, forall_mem_image, ← map_mul, extend_apply e, π.discExp_map] using h
 

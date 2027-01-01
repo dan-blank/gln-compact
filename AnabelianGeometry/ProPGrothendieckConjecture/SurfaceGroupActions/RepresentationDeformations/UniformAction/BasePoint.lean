@@ -32,17 +32,6 @@ structure isFrameBelow : Prop extends isBasePointData r B In where
   lj : ∀ q, ∃ e, pr e = X.j q ∧ π e = 1
   ine : ∀ e, In (π e) → ∃ q, X.κ (pr e) = X.κ (X.j q)
 variable {n : Type} [Fintype n] [DecidableEq n]
-theorem exp_conj_mul_eq_mul_exp (U : GL n ℂ_[p]) (A : Matrix n n ℂ_[p]) : exp (U.1 * A * U⁻¹.1) * U.1 = U.1 * exp A := by
-  have : exp (ConjAct.toConjAct U • A) = ConjAct.toConjAct U • exp A := by
-    simp only [exp_eq_tsum_rat, ← tsum_const_smul']
-    simp only [ConjAct.units_smul_def, Units.conj_pow, mul_smul_comm, smul_mul_assoc]
-  simp only [ConjAct.units_smul_def, ConjAct.ofConjAct_toConjAct] at this
-  rw [this, Units.inv_mul_cancel_right]
-omit [DecidableEq n] in
-theorem map_smul_bc_mul (σ : padicAbsGaloisGroup p) (A : Matrix n n ℚ_[p]) (P : Matrix n n ℂ_[p]) : (bc A * P).map (σ • ·) = bc A * P.map (σ • ·) := by
-  have := Matrix.map_mul (L := bc A) (M := P) (f := MulSemiringAction.toRingHom (padicAbsGaloisGroup p) ℂ_[p] σ)
-  refine this.trans (congrArg (· * _) (Eq.symm ?_))
-  ext i j; exact (padicAbsGalois_smul_algebraMap σ _).symm
 theorem nv_preimage_coe_iff [IsTopologicalGroup E] (U : Subgroup E) (o : IsOpen (U : Set E)) (S : Set E) (a : E → padicAbsGaloisGroup p) (ρ : E → Matrix n n ℚ_[p]) (R) :
     EventuallyMatrixRelation (((↑) : U → E) ⁻¹' S) (fun e => a e) (fun e => ρ e) R ↔ EventuallyMatrixRelation S a ρ R := by
   refine exists_congr fun P => ?_
@@ -68,36 +57,6 @@ theorem exists_openNormal_integral_commuting (h : IsOuterRepresentation ρ) : �
   simpa [← map_mul, mul_assoc, Commute, SemiconjBy] using (congrArg (· * ρ (X.j q * x)) this).symm
 variable {r B In pr π rb} [IsTopologicalGroup E] [CompactSpace E] (D : isFrameBelow r B In pr π rb)
 include D
-theorem eval_eq_of_isHiggsFieldIndependent (h : IsOuterRepresentation ρ) : ∃ Θ, EventuallyMatrixRelation (π ⁻¹' B) (r ∘ π) (ρ ∘ pr) (SenExponentialRelation Θ) ∧ (∀ (w : n → ℤ) (P : GL n ℂ_[p]), Θ * P.1 = P.1 * diagonal (fun i => (w i : ℂ_[p])) →
-    EventuallyMatrixRelation (π ⁻¹' B) (r ∘ π) (ρ ∘ pr) fun c P P' => P' = P * diagonal fun i => c ^ w i) ∧ ∀ g Ξ, EventuallyMatrixRelation {e | g⁻¹ * π e * g ∈ B} (r ∘ π) (ρ ∘ pr) (SenExponentialRelation Ξ) →
-    ∀ Φ, IsHiggsFieldIndependent (Set.range (ρ ∘ X.j)) Θ Φ → Φ.eval (fun x => Ξ x.1 x.2) = Φ.eval fun x => Θ x.1 x.2 := by
-  obtain ⟨U, k⟩ := exists_openNormal_integral_commuting h
-  have o : IsOpen (U.toSubgroup.comap pr : Set E) := U.isOpen.preimage D.c1
-  have : CompactSpace (U.toSubgroup.comap pr) := isCompact_iff_compactSpace.1 (Subgroup.isClosed_of_isOpen _ o).isCompact
-  obtain ⟨Θ, a, b, c⟩ := D.fp (U.toSubgroup.comap pr) n (π.comp (Subgroup.subtype _)) (ρ.comp (pr.comp (Subgroup.subtype _))) (D.c2.comp continuous_subtype_val)
-    (by rw [MonoidHom.range_comp, Subgroup.range_subtype]; exact D.op _ o) (h.1.comp (D.c1.comp continuous_subtype_val)) (fun e => (k _ e.2).1)
-    fun e m => (D.ine e m).elim (k _ e.2).2.1
-  exact ⟨Θ, (nv_preimage_coe_iff _ o _ _ _ _).1 a, fun w P e => (nv_preimage_coe_iff _ o _ _ _ _).1 (b w P e), fun g Ξ e Φ l => c g Ξ ((nv_preimage_coe_iff _ o _ _ _ _).2 e) Φ
-    fun T θ u v => l T θ u (by rintro _ ⟨q, rfl⟩; exact v _ fun e => (k _ e.2).2.2 q)⟩
-omit [CompactSpace E] [IsTopologicalGroup E] in
-theorem isSenOperator_comp_section (h : IsOuterRepresentation ρ) {H : Subgroup (padicInertiaSubgroup p)} {s : H →* X.E} (c : Continuous s) (hs : ∀ t, rb (s t) = t ∧ ∃ e, pr e = s t ∧ π e ∈ B) {Θ}
-    (v : EventuallyMatrixRelation (π ⁻¹' B) (r ∘ π) (ρ ∘ pr) (SenExponentialRelation Θ)) : IsSenOperator (ρ.comp s) Θ := by
-  obtain ⟨U, k⟩ := exists_openNormal_integral_commuting h
-  obtain ⟨P, v⟩ := v
-  have u : (U : Set X.E) ∈ nhds 1 := U.isOpen.mem_nhds (one_mem _)
-  have := D.op.image_mem_nhds (v.and (D.c1.tendsto' 1 1 (map_one _) u))
-  rw [map_one] at this
-  refine ⟨P, ?_⟩
-  filter_upwards [(continuous_subtype_val.comp continuous_subtype_val).tendsto' (1 : H) 1 rfl (D.nb _ this), c.tendsto' 1 1 (map_one _) u]
-  rintro t ⟨_, ⟨e', ⟨a1, a2⟩, rfl⟩, a3, a4⟩ m
-  obtain ⟨b1, e, b2, b3⟩ := hs t
-  have a4 : r (π e') = t.1.1 := a4
-  obtain ⟨q, w⟩ := D.ine (e'⁻¹ * e) (D.bi _ (by simpa using mul_mem (inv_mem a3) b3) (by simp [a4, ← D.cm e, b2, b1]))
-  have z := (k _ (by simpa [b2] using mul_mem (inv_mem a2) m)).2.1 q w
-  have z : ρ (s t) = ρ (pr e') := by simpa [← map_mul, b2] using congrArg (ρ (pr e') * ·) z
-  have := a1 a3
-  simp only [Function.comp, a4, ← z] at this
-  exact this
 end
 section
 variable {p : ℕ} [Fact p.Prime] {Q E : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [TotallyDisconnectedSpace Q] [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
@@ -136,36 +95,11 @@ theorem isOpen_trivialModPSubgroup : IsOpen (trivialModPSubgroup p κ : Set E) :
   exact mem_trivialModPSubgroup_of_generators hP sf ck fun l c i => k i l c)
 omit hP sf ck
 variable {Γ : Type} [Group Γ] [TopologicalSpace Γ]
-omit [IsTopologicalGroup Q] in
-theorem totallyDisconnectedSpace_of_exact [TotallyDisconnectedSpace Γ] [T2Space E] {j : Q →* E} {π : E →* Γ} (cj : Continuous j) (ij : Function.Injective j) (c : Continuous π) (k : π.ker = j.range) : TotallyDisconnectedSpace E := by
-  refine ⟨fun S _ h x u y v => ?_⟩
-  have s : (x⁻¹ * ·) '' S ⊆ Set.range j := by
-    rintro _ ⟨z, w, rfl⟩
-    exact k.le (show π _ = 1 by simp [(h.image π c.continuousOn).subsingleton ⟨z, w, rfl⟩ ⟨x, u, rfl⟩])
-  have := h.image (x⁻¹ * ·) (by fun_prop)
-  rw [← Set.image_preimage_eq_of_subset s, (cj.isClosedEmbedding ij).isInducing.isPreconnected_image] at this
-  have := this.subsingleton.image j
-  rw [Set.image_preimage_eq_of_subset s] at this
-  exact mul_left_cancel (this ⟨x, u, rfl⟩ ⟨y, v, rfl⟩)
 omit [IsTopologicalGroup Q] [TotallyDisconnectedSpace Q] in
 theorem exists_continuous_conj_action_on_normal [T2Space E] {j : Q →* E} (cj : Continuous j) (ij : Function.Injective j) [j.range.Normal] :
     ∃ κ : E →* MulAut Q, (Continuous fun x : E × Q => κ x.1 x.2) ∧ ∀ e q, j (κ e q) = e * j q * e⁻¹ := by
   let κ : E →* MulAut Q := (MulAut.congr (MonoidHom.ofInjective ij).symm).toMonoidHom.comp MulAut.conjNormal
   have h : ∀ e q, j (κ e q) = e * j q * e⁻¹ := fun e q => MonoidHom.apply_ofInjective_symm ij _
   exact ⟨κ, (cj.isClosedEmbedding ij).isInducing.continuous_iff.2 (by simp only [Function.comp_def, h]; fun_prop), h⟩
-omit [TopologicalSpace E] [IsTopologicalGroup E] in
-theorem infinite_range_cyclotomicChar_comp (hp : p ≠ 2) {f : E →* padicAbsGaloisGroup p} (h : (f.range : Set (padicAbsGaloisGroup p)) ∈ nhds 1) : Infinite (padicCyclotomicChar.comp f).range := by
-  obtain ⟨_, k⟩ := SenTheoryCharts.tb_holds₃ p hp ⟨_, Subgroup.isOpen_of_mem_nhds _ h⟩
-  refine Set.infinite_coe_iff.2 fun n => ?_
-  obtain ⟨ε, e, l⟩ := Metric.isOpen_iff.1 (((n.image Units.val).subset (Set.sdiff_subset (t := {1}))).isClosed.isOpen_compl) 1 (by simp)
-  obtain ⟨_, ⟨⟨x, rfl⟩, -⟩, u, v, -⟩ := k ε e
-  exact l (mem_ball_iff_norm.2 v) ⟨⟨_, ⟨x, rfl⟩, rfl⟩, by simpa using u⟩
-end
-section
-variable {p : ℕ} [Fact p.Prime] {Q E Γ : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q] [Group E] [TopologicalSpace E]
-  [IsTopologicalGroup E] [CompactSpace E] [Group Γ] [TopologicalSpace Γ] {g : ℕ} {a b : Fin g → Q} {r : Γ →* padicAbsGaloisGroup p} {B : Subgroup Γ} {In : Γ → Prop} {j : Q →* E} {κ : E →* MulAut Q} {π : E →* Γ}
-theorem isOpenMap_of_surjective_continuous [IsTopologicalGroup Γ] [TotallySeparatedSpace Γ] (s : Function.Surjective π) (c : Continuous π) : IsOpenMap π :=
-  have := s.compactSpace c
-  π.isOpenMap_of_sigmaCompact s c
 end
 end ProPGrothendieck.SurfaceGroupOuterActions.C

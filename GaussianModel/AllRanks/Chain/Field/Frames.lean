@@ -15,9 +15,6 @@ namespace Chain.Frames
 theorem map_cast {k l : ℕ} {R S : Type} [Ring R] [Ring S] (A : Matrix (Fin k) (Fin l) ℤ) (f : R →+* S) : (A.map (Int.cast : ℤ → R)).map f = A.map Int.cast := by
   ext; simp
 
-theorem cast_mul {R : Type} [Ring R] (A B : Matrix (Fin j) (Fin j) ℤ) : (A * B).map (Int.cast : ℤ → R) = A.map (Int.cast : ℤ → R) * B.map (Int.cast : ℤ → R) :=
-  Matrix.map_mul (f := Int.castRingHom R)
-
 variable [HasField n] {a : Fld n} {A : Matrix (Fin n) (Fin n) ℤ}
 
 theorem multIn_of_cast (e : A.map (Int.cast : ℤ → ℚ) = mult n a) (R : Type) [CommRing R] [Algebra ℚ R] : multIn n R a = A.map Int.cast := by
@@ -28,10 +25,6 @@ end Chain.Frames
 open Chain.Frames
 
 variable [HasField n] {ρ : Fld n →ₐ[ℚ] Matrix (Fin j) (Fin j) ℚ} {w : InfinitePlace (Fld n)}
-
-theorem BlurredBall.IsLinear.flow {b : BlurredBall n j} (h : b.IsLinear ρ w) (r) : (b.flow r).IsLinear ρ w :=
-  ⟨⟨h.g_mul, fun a => by simp only [BlurredBall.flow, BallForms.flow, Matrix.mul_smul, Matrix.smul_mul, h.q_eq]; exact smul_comm ..,
-    fun a => by simp only [BlurredBall.flow, BallForms.flow, Matrix.mul_smul, Matrix.smul_mul, h.q'_eq]; exact smul_comm ..⟩, h.fin_eq⟩
 
 theorem BlurredBall.IsLinear.exists_int {b : BlurredBall n j} (h : b.IsLinear ρ w) {a} {A : Matrix (Fin n) (Fin n) ℤ} (e : A.map (Int.cast : ℤ → ℚ) = mult n a) :
     ∃ R : Matrix (Fin j) (Fin j) ℤ, R.map (Int.cast : ℤ → ℚ) = ρ a ∧ b.gf * R.map (Int.cast : ℤ → Zhat) = A.map (Int.cast : ℤ → Zhat) * b.gf := by

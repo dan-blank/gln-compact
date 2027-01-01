@@ -52,20 +52,6 @@ theorem FlatOn.isoOn_eval [Module.Finite X.A M] (h : X.FlatOn S M) : X.IsoOn S (
   · have : ∑ i, u (v i) • c i = t • u := LinearMap.ext fun m => by simpa [mul_comm] using congr(u $(e m))
     simpa [mul_comm] using congr(w $this)
 
-theorem FlatOn.isoOn_dualTensorHom [Module.Finite X.A M] (h : X.FlatOn S M) : 
-    X.IsoOn (M := Module.Dual X.A M ⊗[X.A] N) S (dualTensorHom X.A M N) := fun x hx => by
-  have := Module.finitePresentation_of_finite X.A M
-  obtain ⟨t, ht, n, v, c, e⟩ := (h.flatAt hx).exists_dual
-  refine ⟨x.injective_iff.2 fun w z => ⟨t, ht, ?_⟩,
-    x.surjective_iff.2 fun u => ⟨t, ht, ∑ i, c i ⊗ₜ u (v i), LinearMap.ext fun m => by simpa using congr(u $(e m))⟩⟩
-  suffices t • w = ∑ i, c i ⊗ₜ dualTensorHom X.A M N w (v i) by simpa [z]
-  clear z
-  induction w using TensorProduct.inductionOn with
-  | add _ _ p q => simp [p, q, tmul_add, Finset.sum_add_distrib]
-  | tmul u y => ?_
-  have : ∑ i, u (v i) • c i = t • u := LinearMap.ext fun m => by simpa [mul_comm] using congr(u $(e m))
-  simp only [smul_tmul', ← this, sum_tmul, dualTensorHom_apply, ← smul_tmul]
-
 theorem Mod.exists_embedding (M : X.Mod) [Module.Finite X.A M] :
     ∃ (n : ℕ) (d : Fin n → X.G) (u : M ⟶ X.free d), ∀ S, X.FlatOn S M → X.InjOn S u.hom ∧ X.FlatOn S (Mod.coker u) := by
   have := Module.finitePresentation_of_finite X.A M

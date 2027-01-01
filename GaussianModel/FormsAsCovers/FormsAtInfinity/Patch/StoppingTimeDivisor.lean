@@ -308,12 +308,4 @@ theorem exists_stop' [NeZero n] {R : ℝ} (hR : 0 < R) :
     (show 0 < c.z * log 2 by positivity)
   exact stop ((all i).mono (by rw [nsmul_eq_mul] at hi; linarith))
 
-theorem exists_stop {P : Type} [Divisors P] {chain : P → Chain n} (hc : HasUnits chain) {R : ℝ} (hR : 0 < R) :
-    ∃ w > 0, 2 * w ≤ R ∧ ∃ (T : P → ℝ) (C : ℝ),
-    (IsConvex fun p => -T p) ∧ ∀ (p : P) (B : Blurred (chain p)), (∀ R, ∃ θ > 0, Free (wt B) (addr B) θ R) →
-      (∀ τ, Runs B w R τ → τ - C * (chain p).z ≤ T p) ∧ Runs B w (2 * w) (T p - C * (chain p).z) :=
-  have : NeZero n := ⟨(chain (Divisors.nonempty P).some).dim_ne_zero⟩
-  have ⟨w, a, b, C, h⟩ := exists_stop' n hR
-  ⟨w, a, b, (h hc).imp fun _ h => ⟨C, h⟩⟩
-
 end FormsAsCovers.Infinity.Patch

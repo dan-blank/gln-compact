@@ -70,27 +70,6 @@ variable (κ) in
 def Swaps (j : C →ₒ K) : Prop := ∀ (g : 𝔊) ⦃R S : Set Site⦄ ⦃N : Type⦄ (x : N → K), #N ≤ κ → R.Countable → S.Countable → (∀ n, Lies S (x n)) → (∀ s ∈ R, g s = s) →
   ∃ u : C, IsUnit u ∧ Lies Rᶜ u ∧ ∀ n, j u * x n = g • x n * j u
 
-theorem Swaps.extend (h : Swaps κ (.id C)) {j : C →ₒ K} (serves : ∀ (g : 𝔊) (x : K), ∃ u : C, IsUnit u ∧ j u * x = g • x * j u) : Swaps κ j := by
-  intro g R S N x card r s l fix
-  have few := r.union s
-  obtain ⟨k, f, far, a, b⟩ := exists_aside few g
-  obtain ⟨T, t, sub, room⟩ := exists_room (few.union (few.image k))
-  replace l (n) := (l n).mono (subset_union_right (s := R))
-  have each (n) : ∃ u : C, IsUnit u ∧ Lies T u ∧ j u * x n = k • x n * j u := by
-    obtain ⟨u, unit, e⟩ := serves k (x n)
-    obtain ⟨p, q, on⟩ := exists_within u (few.union (few.image k)) sub room
-    refine ⟨p • u, unit.map (MulSemiringAction.toRingHom 𝔊 C p), on, ?_⟩
-    simpa only [smul_mul', map_smul, (l n).fixed fun s m => q s (.inl m), ((l n).image k).fixed fun s m => q s (.inr m)] using congrArg (p • ·) e
-  choose v unit on e using each
-  obtain ⟨u, i, off, key⟩ := h f v card (r.union (few.image k)) t on fun s m => m.elim (fun m => (a s (.inl m)).trans (fix s m)) (b s)
-  refine ⟨u, i, off.mono (by simp), fun n => (((unit n).map (MulSemiringAction.toRingHom 𝔊 C f)).map j).mul_left_cancel ?_⟩
-  have c := ((j.lies_iff.2 off).apart ((l n).image k) (disjoint_compl_left.mono_right subset_union_right)).commute
-  have y : j u * j (v n) = j (f • v n) * j u := by rw [← map_mul, ← map_mul]; exact congrArg j (key n)
-  have z := congrArg (f • ·) (e n)
-  simp only [smul_mul', ← map_smul, ((l n).image k).fixed b, (l n).congr a] at z
-  change j (f • v n) * _ = j (f • v n) * _
-  rw [← mul_assoc, ← y, mul_assoc, e, ← mul_assoc, c.eq, mul_assoc, y, ← mul_assoc, ← z, mul_assoc]
-
 variable {I : Type} [Countable I] (𝒰 : Ultrafilter I)
 
 theorem Swaps.diag {j : C →ₒ K} (h : Swaps κ j) (big : ℵ₀ ≤ κ) : Swaps κ ((UltraPower.diag 𝒰).comp j) := by
@@ -106,9 +85,6 @@ theorem Swaps.diag {j : C →ₒ K} (h : Swaps κ j) (big : ℵ₀ ≤ κ) : Swa
   have := congrArg (UltraPower.mk 𝒰) (show (fun _ => j u) * a n = g • a n * fun _ => j u from funext fun i => key (n, i))
   rw [map_mul, map_mul] at this
   rw [← e]; exact this.trans (congrArg (· * _) (UltraPower.smul_mk ..).symm)
-
-theorem Swaps.ultra (h : Swaps κ (.id C)) (big : ℵ₀ ≤ κ) : Swaps κ (.id (UltraPower C 𝒰)) := fun g _ _ _ x card r s l fix =>
-  let ⟨_, i, off, e⟩ := h.diag 𝒰 big g x card r s l fix; ⟨_, i.map (UltraPower.diag 𝒰), (UltraPower.diag 𝒰).lies_iff.2 off, e⟩
 
 variable {B : Ground}
 

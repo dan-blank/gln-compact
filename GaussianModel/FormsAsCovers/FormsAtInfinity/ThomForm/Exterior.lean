@@ -160,7 +160,6 @@ theorem zero : Takes x 0 0 := fun _ => by simp
 theorem one : Takes x 1 1 := fun _ => by simp
 theorem add (a : Takes x A u) (b : Takes x B v) : Takes x (A + B) (u + v) := fun W => by simp [a W, b W]
 theorem sub (a : Takes x A u) (b : Takes x B v) : Takes x (A - B) (u - v) := fun W => by simp [a W, b W]
-theorem neg (a : Takes x A u) : Takes x (-A) (-u) := fun W => by simp [a W]
 theorem mul (a : Takes x A u) (b : Takes x B v) : Takes x (A * B) (u * v) := fun W => by simp [a _, b W]
 
 theorem sum {α} {s : Finset α} {A : α → FormOperator n} {u : α → ExteriorAlgebra ℂ (Cov x)} (a : ∀ i, Takes x (A i) (u i)) :

@@ -263,7 +263,7 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing P
 noncomputable section
 namespace DeRhamReciprocity.MonodromyResidualImage.SymmetricFormComparison
 open DworkFamily DworkFamily.Q DworkFamily.Q.R DworkFamily.ResidualMatchingAllRanks.DworkCurvePolarisationInputs
-open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.R DworkFamily.F.Fr DworkFamily.R.P DworkFamily.M.MonodromyDecompositionGroup
+open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.R DworkFamily.F.Fr DworkFamily.M.MonodromyDecompositionGroup
 open DworkFamily.M.DworkMonodromyPermutation (tt_ne root_const)
 open DworkFamily.R.I
 open DeRhamReciprocity.MonodromyResidualImage (SymmetricFormDiscriminantPower Pty)

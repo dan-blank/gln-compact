@@ -30,37 +30,8 @@ theorem sum_quot {s t : Finset (G ⧸ U)} (θ : G ≃ G) (h : ∀ a b, a⁻¹ * 
   exact (out_eq f hf (θ x.out)).symm.trans (congrArg (fun x => f (e x).out) x.out_eq)
 end group
 
-theorem smith {O : Type} [CommRing O] [IsDomain O] [IsPrincipalIdealRing O] {N : ℕ} {A : Matrix (Fin N) (Fin N) O} (h : A.det ≠ 0) :
-    ∃ u v : GL (Fin N) O, (u.val * A * v.val).IsSymm := by
-  have i : Function.Injective A.mulVecLin := (injective_iff_map_eq_zero _).2 fun _ => eq_zero_of_mulVec_eq_zero h
-  let e := LinearEquiv.ofInjective _ i
-  obtain ⟨b, a, c, H⟩ := Submodule.exists_smith_normal_form_of_rank_eq (Pi.basisFun O (Fin N)) e.symm.finrank_eq
-  have ex (b : Module.Basis (Fin N) O (Fin N → O)) : ∃ u : GL (Fin N) O, u.val = .of fun i j => b j i :=
-    @isUnit_of_invertible _ _ _ ((Pi.basisFun O (Fin N)).invertibleToMatrix b)
-  obtain ⟨u, hu⟩ := ex b
-  obtain ⟨v, hv⟩ := ex (c.map e.symm)
-  have : A * v.val = u.val * diagonal a := Matrix.ext fun i j => by
-    rw [mul_diagonal, hu, hv, mul_comm _ (a j)]; exact congrFun ((congrArg Subtype.val (e.apply_symm_apply (c j))).trans (H j)) i
-  exact ⟨u⁻¹, v, by rw [mul_assoc, this, u.inv_mul_cancel_left]; exact isSymm_diagonal _⟩
-
-theorem cartan {E : Type} [Field E] (O : ValuationSubring E) [IsPrincipalIdealRing O] {N : ℕ} (g : GL (Fin N) E) :
-    ∃ t : GL (Fin N) E, t.val.IsSymm ∧ MemDoubleCoset₃ (GeneralLinearGroup.map O.subtype).range g t := by
-  obtain ⟨c, A, c0, e⟩ : ∃ (c : E) (A : Matrix (Fin N) (Fin N) O), c ≠ 0 ∧ A.map O.subtype = c • g.val := by
-    obtain ⟨c, h⟩ := IsLocalization.exist_integer_multiples_of_finite (nonZeroDivisors O) fun i : Fin N × Fin N => g.val i.1 i.2
-    choose A h using h
-    exact ⟨c.1, .of A.curry, by simp, Matrix.ext fun i j => h (i, j)⟩
-  obtain ⟨u, v, s⟩ := smith (A := A) (ne_zero_of_map (f := O.subtype) (by
-    rw [RingHom.map_det, RingHom.mapMatrix_apply, e, det_smul]; exact mul_ne_zero (pow_ne_zero _ c0) g.det_ne_zero))
-  refine ⟨_, ?_, .symm ⟨_, ⟨u, rfl⟩, _, ⟨v, rfl⟩, rfl⟩⟩
-  have s := (s.map O.subtype).smul c⁻¹
-  rwa [Matrix.map_mul, Matrix.map_mul, e, Matrix.mul_smul, Matrix.smul_mul, inv_smul_smul₀ c0] at s
-
 section field
 variable {E : Type} [NontriviallyNormedField E] {N : ℕ}
-
-theorem dense_gl : DenseRange (Units.val : GL (Fin N) E → _) := fun x => by
-  have c : Continuous fun t : E => algebraMap E (Matrix (Fin N) (Fin N) E) t - -x := (continuous_algebraMap _ _).sub continuous_const
-  simpa using map_mem_closure (t := .range (Units.val : GL (Fin N) E → _)) c (dense_univ.diff_finite (-x).finite_spectrum 0) fun t h => spectrum.notMem_iff.1 h.2
 
 open scoped Matrix.Norms.Operator in
 theorem isOpenMap_gl [CompleteSpace E] : IsOpenMap (Units.val : GL (Fin N) E → _) :=
@@ -181,20 +152,6 @@ structure IsBiInvariant (φ : 𝕄 → R) : Prop where
   left : ∀ u ∈ RamanujanSelberg.KO w N, ∀ x, φ (u.val * x) = φ x
   right : ∀ u ∈ RamanujanSelberg.KO w N, ∀ x, φ (x * u.val) = φ x
 
-theorem inverseTranspose_mem_maximalCompact {u} (h : u ∈ RamanujanSelberg.KO w N) : it u ∈ RamanujanSelberg.KO w N := mem_maximalCompact_iff_val_and_inv_mem.2 ⟨fun i j => (mem_maximalCompact_iff_val_and_inv_mem.1 h).2 j i, fun i j => (mem_maximalCompact_iff_val_and_inv_mem.1 h).1 j i⟩
-
-theorem memDoubleCoset_inverseTranspose_inv (g : GL (Fin N) 𝕜) : MemDoubleCoset₃ (RamanujanSelberg.KO w N) (it g) g⁻¹ := by
-  obtain ⟨t, s, u, a, v, b, e⟩ := cartan (w.adicCompletionIntegers K) g
-  refine .trans ⟨_, inverseTranspose_mem_maximalCompact a, _, inverseTranspose_mem_maximalCompact b, ?_⟩ (MemDoubleCoset₃.inv ⟨u, a, v, b, e⟩).symm
-  rw [e, it.map_mul, it.map_mul, mul_left_inj, mul_right_inj]; exact inv_injective (Units.ext s)
-
-theorem IsBiInvariant.transpose {φ : 𝕄 → R} (b : IsBiInvariant φ) (x : 𝕄) : φ xᵀ = φ x := by
-  obtain ⟨g, e, f⟩ := (@dense_gl 𝕜 (Valued.toNontriviallyNormedField _ _) N).mem_nhds
-    ((b.smooth.eventually_eq x).and ((b.smooth.comp_continuous continuous_id.matrix_transpose).eventually_eq x))
-  obtain ⟨u, hu, v, hv, h⟩ := memDoubleCoset_inverseTranspose_inv g⁻¹
-  refine f.symm.trans (?_ : φ (it g⁻¹).val = _)
-  rw [h, inv_inv, Units.val_mul, b.right v hv, Units.val_mul, b.left u hu, e]
-
 theorem IsBiInvariant.inv {φ : 𝕄 → R} (b : IsBiInvariant φ) (x a u) (h : u ∈ RamanujanSelberg.KO w N) : φ ((a * u)⁻¹.val * x) = φ (Units.val a⁻¹ * x) := by
   rw [_root_.mul_inv_rev, Units.val_mul, mul_assoc, b.left _ (inv_mem h)]
 
@@ -210,13 +167,6 @@ theorem IsBiInvariant.conv [AddCommMonoid R] {φ : 𝕄 → R} (b : IsBiInvarian
   left u h x := (sum_quot (s := orb y) (.mulLeft u) (by simp [mul_assoc])
     (fun a => by rw [mem_orb, mem_orb]; exact (MemDoubleCoset₃.iff ⟨u, h, 1, one_mem _, (mul_one _).symm⟩).symm) (fun a => φ (a⁻¹.val * (u.val * x))) (b.inv _)).trans
     (by simp only [T, Equiv.coe_mulLeft, _root_.mul_inv_rev, Units.val_mul, mul_assoc, Units.inv_mul_cancel_left])
-
-theorem IsBiInvariant.gelfand [AddCommMonoid R] {φ : 𝕄 → R} (b : IsBiInvariant φ) (y x) : T y φ x = ∑ h ∈ orb y⁻¹, φ (x * h.out.val) := by
-  rw [← (b.conv y).transpose, sum_quot (s := orb y) it.toEquiv (fun a c => ?_) (fun a => mem_orb.trans (.trans ⟨.inv, .inv⟩ (mem_orb.trans (memDoubleCoset_inverseTranspose_inv a).iff).symm))
-    (fun a => φ (x * a.val)) fun a u h => by rw [Units.val_mul, ← mul_assoc, b.right u h]]
-  · exact Finset.sum_congr rfl fun h _ => by rw [← b.transpose, transpose_mul]; rfl
-  · change _ ↔ (it a)⁻¹ * it c ∈ _
-    rw [← it.map_inv, ← it.map_mul]; exact ⟨inverseTranspose_mem_maximalCompact, inverseTranspose_mem_maximalCompact⟩
 
 def one (x : 𝕄) : ℕ := if x ∈ IntegralMatrixRing 𝕜 N then 1 else 0
 

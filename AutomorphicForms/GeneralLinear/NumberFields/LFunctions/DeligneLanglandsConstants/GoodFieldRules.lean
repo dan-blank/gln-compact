@@ -2,7 +2,6 @@ import AutomorphicForms.GeneralLinear.NumberFields.ClassFieldTheory.LocalArtinMa
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodFieldLocal.Main
 import GaussianModel.SteinbergForms.ArithmeticGroups.AdelesAwayFromPrimes
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GaussianField.LocalFactors
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RationalField.QuadraticDecompositionLaw
 import GaussianModel.SteinbergForms.TrueCovers.Patching.Main
 import GaussianModel.SteinbergForms.TrueCovers.StandardLFunction.Main
 import GaussianModel.FiniteCovers.Assembly.Reciprocity

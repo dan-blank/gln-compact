@@ -5,8 +5,6 @@ import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedGroup
 namespace AbsoluteGrothendieck.ClosedSurfaceClasses
 variable (p : ℕ) [Fact p.Prime]
 
-theorem closedModCusps_Ex_atEveryPrime : L0.ClosedGroupDataExist₂AtEveryPrime p := closedSurfaceClasses_Ex_atEveryPrime p (AbsoluteGrothendieck.DepthThreeToAllJets.oneCuspSectionProperties_holds_atEveryPrime p)
-
 theorem closedModCusps_one_atEveryPrime : L0.OneCaseStatementAtEveryPrime p := oneCuspOpenSubgroup_of_oneCuspSectionProperties_atEveryPrime p (AbsoluteGrothendieck.DepthThreeToAllJets.oneCuspSectionProperties_holds_atEveryPrime p)
 
 end AbsoluteGrothendieck.ClosedSurfaceClasses

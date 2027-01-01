@@ -296,15 +296,6 @@ theorem exists_hasValue (h : C.Has a) : ∃ a', HasValue (V.point s).toSpec a a'
   refine ⟨⟨V.act a, _, rel⟩, .of_le fun x y => (rel x y).1, (V.rk_lift s (e.trans ?_)).trans (r rfl)⟩
   rw [value_top]; exact SetLike.ext fun _ => (Lin.Map.mem_image (L := V.lin s) (f := ⟨V.act a, _, rel⟩) (X := ⊤)).symm
 
-def values (h : C.Splits P) : Class (V.lin s) where
-  Mem X := ∃ A, P A ∧ V.point s A = X
-  top := ⟨⊤, P.top, Lax.map_top _⟩
-  inf := by rintro _ _ _ _ ⟨A, a, rfl⟩ ⟨B, b, rfl⟩; exact (V.exists_inf h a b).imp fun _ k => ⟨k.1, group_inj k.2⟩
-  map := by rintro _ _ _ _ f _ ⟨A, a, rfl⟩; exact (V.exists_map h f a).imp fun _ k => ⟨k.1, group_inj k.2⟩
-  comap := by
-    rintro _ _ _ _ f _ ⟨A, a, rfl⟩; obtain ⟨K, m, k⟩ := V.exists_comap h f P.top a
-    rw [value_top, top_inf_eq] at k; exact ⟨K, m, group_inj k⟩
-
 end Vectors
 end Category
 end

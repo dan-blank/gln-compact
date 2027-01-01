@@ -48,11 +48,6 @@ theorem trans_apply : p.trans q X = q (p X) := by
   simp only [apply_eq, up_im, push_im]; refine (im_eq_im ((α_ _ _ E).inv ≫ μ ι _ _ ▷ E) fun i => ?_).symm
   simp [← whisker_exchange_assoc]
 
-theorem of_apply (e : V ⟶ A) [IsIso (ι.map e)] : of (ι := ι) e X = push (ι.map e) X := by
-  obtain ⟨E, f, -, rfl⟩ := exists_im X
-  simp only [apply_eq, up_im, push_im]; refine (im_eq_im ((λ_ E).inv ≫ ε ι ▷ E) fun i => ?_).symm
-  simp [← whisker_exchange_assoc]
-
 theorem beside_trans (X : SumSubobject (ι.obj (V ⊗ T)) κ) : (p.trans q).beside T X = q.beside T (p.beside T X) := by
   rw [← trans_apply (p.beside T)]; exact congr X (𝟙 _) (by dsimp; monoidal)
 
@@ -61,9 +56,6 @@ theorem beside_right : p.beside Q (right s X) = right s (p X) := by
 
 theorem beside_left (v : Spectator (ι.obj V)) (a : Spectator (ι.obj A)) (X : SumSubobject (ι.obj T) κ) : p.beside T (left v X) = left a X := by
   rw [← trans_apply]; exact congr X p.u (by simp)
-
-theorem braid_left : push (ι.map (β_ Q V).hom) (left s X) = right s X := by simp [apply_eq]
-theorem braid_right : push (ι.map (β_ V Q).hom) (right s X) = left s X := by simp [apply_eq, ← Functor.map_comp]
 
 include p in
 theorem spec_iff : Spectator (ι.obj V) ↔ Spectator (ι.obj A) :=

@@ -9,9 +9,6 @@ namespace ArtinAllFields.GaloisLifts.Classicality₂.ClassicalControl
 open Top Top.InductionDescent₂ MonoidAlgebra MulAction
 variable {K O : Type} [Field K] [NumberField K] [CommRing O] {N b : ℕ} {v : Pl K}
 
-theorem invTranspose_mem_maxCompact {k : GL (Fin N) (Fv K v)} (h : k ∈ Loc.maxCompact _ _) : it k ∈ Loc.maxCompact _ _ :=
-  Loc.mem_maxCompact.2 fun i j => (Loc.mem_maxCompact.1 h j i).symm
-
 theorem invTranspose_invTranspose₁₁ (x : GL (Fin N) (Fv K v)) : it (it x) = x := rfl
 
 theorem inv_it_dg_mul_tk_mem_maxCompact (i : Fin N) : (it (dg v i))⁻¹ * UnitaryTraceFormula.tk v N (i + 1) ∈ Loc.maxCompact (Fin N) (Fv K v) := by
@@ -23,32 +20,6 @@ theorem inv_it_dg_mul_tk_mem_maxCompact (i : Fin N) : (it (dg v i))⁻¹ * Unita
   obtain rfl | ne := eq_or_ne j l
   · by_cases h : j ≤ i <;> simp [Loc.onSet, Nat.lt_succ_iff, h, e]
   · simp [ne]
-
-theorem symm_reps {G : Type} [Group G] {U : Subgroup G} (it : G →* G) (it_it : ∀ x, it (it x) = x) (it_mem : ∀ {k}, k ∈ U → it k ∈ U)
-    (finite_orb : ∀ x : G ⧸ U, (orbit U x).Finite) {d d' : G} (hd : it d = d⁻¹) (hd' : (it d)⁻¹ * d' ∈ U) : ∃ r : G ⧸ U → G, ∀ {M : Type} [AddCommGroup M] (F : G → M),
-    (∀ x, ∀ k ∈ U, F (x * k) = F x) → hs U d F = ∑ x ∈ (finite_orb d).toFinset, F (r x) ∧ hs U d' F = ∑ x ∈ (finite_orb d).toFinset, F (r x)⁻¹ := by
-  have ex (x) (m : x ∈ (finite_orb d).toFinset) : ∃ r, QuotientGroup.mk r = x ∧ it r = r⁻¹ := by
-    obtain ⟨k, rfl⟩ := (Set.Finite.mem_toFinset _).1 m
-    exact ⟨k * d * (it k.1)⁻¹, QuotientGroup.mk_mul_of_mem _ (inv_mem (it_mem k.2)), by simp [hd, it_it, mul_assoc]⟩
-  choose! r hr sy using ex
-  refine ⟨r, fun {M} _ F hF => ⟨?_, ?_⟩⟩
-  · exact (finsum_mem_eq_finite_toFinset_sum _ (finite_orb _)).trans (Finset.sum_congr rfl fun x m => by rw [← out_inv hF (r x), hr x m])
-  obtain ⟨φ, hφ⟩ : ∃ φ : G ⧸ U → G ⧸ U, ∀ x, φ (QuotientGroup.mk x) = QuotientGroup.mk (it x) :=
-    ⟨fun x => QuotientGroup.mk (it x.out), fun x => QuotientGroup.eq.2 (by simpa using it_mem (QuotientGroup.eq.1 (QuotientGroup.out_eq' (QuotientGroup.mk x))))⟩
-  have inv : ∀ x, φ (φ x) = x := QuotientGroup.forall_mk.2 (by simp [hφ, it_it])
-  have orb {g x} (m : x ∈ (finite_orb (QuotientGroup.mk g)).toFinset) : φ x ∈ (finite_orb (QuotientGroup.mk (it g))).toFinset := by
-    obtain ⟨k, rfl⟩ := (Set.Finite.mem_toFinset _).1 m
-    exact (Set.Finite.mem_toFinset _).2 ⟨⟨_, it_mem k.2⟩, ((hφ (k * g)).trans (congrArg _ (it.map_mul ..))).symm⟩
-  rw [hs, ← QuotientGroup.eq.2 hd', finsum_mem_eq_finite_toFinset_sum _ (finite_orb _)]
-  exact (Finset.sum_nbij' φ φ (fun _ => orb) (fun _ m => it_it d ▸ orb m) (fun _ _ => inv _) (fun _ _ => inv _) fun x m => by
-    rw [← sy x m, ← out_inv hF, ← hφ, hr x m]).symm
-
-variable (v) in
-theorem exists_reps (i : Fin N) : ∃ r : _ → GL (Fin N) (Fv K v), ∀ {M : Type} [AddCommGroup M] (F : GL (Fin N) (Fv K v) → M),
-    (∀ x, ∀ k ∈ Loc.maxCompact _ _, F (x * k) = F x) → hs (Loc.maxCompact _ _) (dg v i) F = ∑ x ∈ cosets v i, F (r x) ∧
-      hs (Loc.maxCompact _ _) (UnitaryTraceFormula.tk v N (i + 1)) F = ∑ x ∈ cosets v i, F (r x)⁻¹ := by
-  exact symm_reps (U := Loc.maxCompact (Fin N) (Fv K v)) (d := dg v i) (it (F := Fv K v) (N := N)) (invTranspose_invTranspose₁₁ (v := v) (N := N)) (invTranspose_mem_maxCompact (v := v) (N := N))
-    (finite_orb (v := v) (N := N)) (by rw [dg, map_inv, it_diag_eq_inv]) (inv_it_dg_mul_tk_mem_maxCompact i)
 
 section
 variable {G : Type} [Group G] {J : Subgroup G}

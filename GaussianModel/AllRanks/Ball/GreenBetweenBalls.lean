@@ -49,8 +49,6 @@ def Mid (e f : Idem X) : Submodule ℝ C(X, ℝ) where
   smul_mem' c h a x := by simp [a x]
 
 theorem Mid.inv (m : h ∈ Mid e f) : T e.1 h = h := ContinuousMap.ext fun x => (m x).1
-theorem Mid.sup (m : h ∈ Mid e f) : h ⊔ 0 ∈ Mid e f := fun x => by simp [m x]
-
 theorem Mid.diff (l : e ≤ f) (h) : T e.1 h - T f.1 h ∈ Mid e f := fun x => by
   simp [← add_assoc, e.2.eq, f.2.eq, add_comm f.1 e, Idem.le_def.1 l]
 

@@ -454,9 +454,6 @@ theorem Rel.trans {γ γ' γ'' : Mat n F} (h : Rel γ γ') (h' : Rel γ' γ'') :
   obtain ⟨a, h⟩ := h
   obtain ⟨a', h'⟩ := h'
   exact ⟨a * a', by rw [h, h', Units.val_mul, Matrix.mul_assoc]⟩
-def IsFrame (c : Pl F → GL (Fin n) F) (g : Mat n F) : Prop :=
-  ∀ v, ∃ (b : Matrix (Fin n) (Fin n) F) (k : Mat n F), b.IsSymm ∧ InLocalMaxCompactSp (k.map (toV v)) ∧
-    g = siegelUnipotentMatrix b * siegelLeviBlockMatrix (c v) * k
 end Fr
 end AdelicSymplecticBasics
 end

@@ -109,7 +109,6 @@ def SystemUniquenessImplication : Prop := Mns → Degs → AllFieldsUnramifiedCh
 def Chi : Prop := ∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K], (∃ χ : Pl K → ℂ, ∀ σ : Gal(K/ℚ), Chr (fun v => χ (Hk.gal σ v)) ∧ (σ ≠ 1 → Free fun v => χ (Hk.gal σ v) / χ v)) ∧
   (∀ᶠ v : Pl K in cofinite, ∀ b : Sys K, res K (inductionToRat b) v = ∑ σ : Gal(K/ℚ), b (Hk.gal σ v)) ∧ (AllRanksTemperedAE K → ∀ S (c : Sys K) (σ : Gal(K/ℚ)), IsUnimodularCuspidalOff S c → IsWeaklyAutomorphic fun v => c (Hk.gal σ v))
 def St_chi : Prop := Degs → AllFieldsUnramifiedCharacterRules → Was → Chi
-def Match : Prop := ∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K] (R : Sys K → Prop), Ring R → AllRanksTemperedAE ℚ → AllRanksTemperedAE K → WeakInduction ℚ K → ∀ S c, IsUnimodularCuspidalOff S c → R c
 def Cut : Prop := ∀ (H : Type) [Group H] [TopologicalSpace H] (d : ℕ) (ρ : Param H d) (P : Matrix (Fin d) (Fin d) ℂ), IsStarProjection P → (∀ g, Commute P (ρ g).val) →
   ∃ (e : ℕ) (σ : Param H e) (V : Matrix (Fin d) (Fin e) ℂ), Vᴴ * V = 1 ∧ V * Vᴴ = P ∧ ∀ g, (σ g).val = Vᴴ * (ρ g).val * V
 def Dec : Prop := ∀ (H : Type) [Group H] [TopologicalSpace H] (d : ℕ) (ρ : Param H d), ∃ (r : ℕ) (e : Fin r → ℕ) (σ : ∀ i, Param H (e i)), (∀ g, (ρ g).val.trace = ∑ i, (σ i g).val.trace) ∧

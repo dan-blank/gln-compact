@@ -61,9 +61,6 @@ theorem unnormalisedHull_self (z : 0 ≤ Λ') (p : Λ' ≤ Λ) (a : A ≤ A') : 
   have : Λ * exc K A ≤ rawHull k Λ K A := by linarith [rawHull_le_add_excess (k := k) h.nonneg N K A, h.eq]
   exact (unnormalisedHull_le_mul h.mem z).antisymm (by linarith [price_rawHull_le_add_sub_mul_excess (A := A) h.mem z p, mul_exc_sub_unnormalisedHull_anti h.mem z a])
 
-theorem restrict (x : k X) (lo : K ≤ X) (hi : X ≤ N) : IsMinimiser k Λ X A K := isMinimiser_of_le x h.nonneg h.mem lo <| by
-  linarith [rawHull_le_add_excess (k := k) h.nonneg N X A, h.eq, excess_of_ge₂ lo, excess_of_ge₂ hi, excess_of_ge₂ h.le]
-
 theorem split (z : 0 ≤ Λ') : rawHull k Λ' N A = rawHull k Λ' K A + rawHull k Λ' N (A ⊔ K) := by
   refine le_antisymm ?_ (unnormalisedHull_add_quot h.mem z h.le A)
   obtain p | p := le_total Λ Λ'
@@ -80,15 +77,6 @@ theorem sup (h' : IsMinimiser k Λ' X A' K') (p : Λ ≤ Λ') (l : X ≤ N) (a :
   refine isMinimiser_of_le h.source h.nonneg (k.sup h'.mem h.mem) (sup_le (h'.le.trans l) h.le) ?_
   rw [h.eq, excess_sup_eq_add₅ K' A K, sup_comm K' K, exc_sup_eq_sub_of_le (h'.le.trans l)]
   linarith [(mul_le_mul p (excess_mono₃ (le_refl K') (sup_le_sup_right a K)) (exc_nonneg ..) h'.nonneg).trans (h'.mul_exc_sup_le_exc h.mem)]
-
-theorem layer (h' : IsMinimiser k Λ' N A K') (z : 0 ≤ t) :
-    rawHull k t K (A ⊔ K') ∈ Set.Icc (min Λ t * exc K (A ⊔ K')) (min Λ' t * exc K (A ⊔ K')) := by
-  constructor
-  · rw [← h.unnormalisedHull_self (le_min h.nonneg z) (min_le_left ..) le_sup_left]
-    exact unnormalisedHull_mono (le_min h.nonneg z) (min_le_right ..) le_rfl le_rfl
-  obtain p | p := le_total Λ' t
-  · rw [h'.unnormalisedHull_quot h.mem h.le p, min_eq_left p]; exact h'.exc_le_mul_exc_sup h.mem h.le
-  · rw [min_eq_right p]; exact unnormalisedHull_le_mul h.mem z
 
 end IsMinimiser
 

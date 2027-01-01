@@ -32,9 +32,5 @@ def expConvergenceSubgroup (b : (Fin h → ℤ_[p]) → CC) (hb : ∀ x y, b (x 
 theorem mem_expConvergenceSubgroup (b : (Fin h → ℤ_[p]) → CC) (hb : ∀ x y, b (x + y) = b x + b y) (ρ : ℝ) (hρ : 0 ≤ ρ)
     (a : Fin h → ℤ_[p]) : a ∈ expConvergenceSubgroup b hb ρ hρ ↔ ρ * ‖b a‖ < expConvergenceRadius p := Iff.rfl
 
-theorem additive_form_map_sub (b : (Fin h → ℤ_[p]) → CC) (hb : ∀ x y, b (x + y) = b x + b y) (x y : Fin h → ℤ_[p]) :
-    b (x - y) = b x - b y := by
-  have := hb (x - y) y; rw [sub_add_cancel] at this; linear_combination -this
-
 end
 end AbsoluteGrothendieck.DiscClassDeformation.FiniteOrderTranslations

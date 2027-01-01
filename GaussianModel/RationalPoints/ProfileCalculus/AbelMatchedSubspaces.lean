@@ -25,9 +25,6 @@ variable {F G : Axis c} {R : Z → ℝ} {w : ℝ} {X X' Y Y' : L.Sub ι}
 theorem top : Matched F G R w ((F.K R ⊓ F.T (w + mass R)).pow ι) ((G.T w).pow ι) := by
   simpa only [top_inf_eq] using off (F := F) (G := G) (R := R) (w := w) (N := (⊤ : L.Sub ι)) (Class.top _) (Class.top _)
 
-theorem bot : Matched F G R w (⊥ : L.Sub ι) ⊥ := by
-  simpa only [bot_inf_eq] using off (F := F) (G := G) (R := R) (w := w) (N := (⊥ : L.Sub ι)) (Class.bot _) (Class.bot _)
-
 theorem le (h : Matched F G R w X X') : X ≤ (F.K R ⊓ F.T (w + mass R)).pow ι ∧ X' ≤ (G.T w).pow ι := by
   induction h with
   | off | Γ | value => simp only [pow_unit, inf_le_right, and_self]

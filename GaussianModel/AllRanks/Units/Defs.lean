@@ -103,8 +103,6 @@ variable (s : Sight n k) (u u' : InvertibleMatrixClass k) (φ ψ : Test (Fin n) 
 
 def gap : ℝ := disc (InvertibleMatrixClass.emb s.emb u) (s.ρ φ)
 
-def sizes : Sizes (InvertibleMatrixClass k) := (InvertibleMatrixClass.sizes s.world).comap (InvertibleMatrixClass.emb s.emb)
-
 theorem gap_comp (γ f) : (s.comp γ f).gap u φ = s.gap (InvertibleMatrixClass.emb γ u) (f φ) := by simp [gap, InvertibleMatrixClass.emb_comp]
 
 theorem gap_nonneg : 0 ≤ s.gap u φ := disc_nonneg ..
@@ -129,28 +127,12 @@ protected theorem one : s.Agrees l (fun _ => 1) 0 := by simpa only [Agrees, gap_
 
 include h
 
-theorem agree (h' : s.Agrees l u' φ) : s.sizes.Agree l u u' := fun ε p => by
-  filter_upwards [(add_zero (0 : ℝ) ▸ Tendsto.add h h').eventually_le_const p] with i e
-  have k := s.gap_mul (u i) (u' i)⁻¹ φ (-φ)
-  rw [gap_inv, add_neg_cancel, gap, s.ρ.zero, ← div_eq_mul_inv] at k
-  simpa only [sizes, Sizes.comap_apply, InvertibleMatrixClass.sizes_apply, div_one] using size_of_disc (k.trans e)
-
 theorem comp {J : Type*} {l' : Filter J} {f : J → I} (t : Tendsto f l' l) : s.Agrees l' (fun j => u (f j)) φ := Tendsto.comp (g := fun i => s.gap (u i) φ) h t
-
-theorem cauchy : s.sizes.Agree (l ×ˢ l) (u ·.1) (u ·.2) := (h.comp tendsto_fst).agree (h.comp tendsto_snd)
 
 protected theorem mul (h' : s.Agrees l u' ψ) : s.Agrees l (fun i => u i * u' i) (φ + ψ) :=
   squeeze_zero (fun _ => s.gap_nonneg ..) (fun _ => s.gap_mul ..) (add_zero (0 : ℝ) ▸ Tendsto.add h h')
 
 protected theorem inv : s.Agrees l (fun i => (u i)⁻¹) (-φ) := by simpa only [Agrees, gap_inv]
-
-protected theorem pow (m : ℕ) : s.Agrees l (fun i => u i ^ m) (m • φ) := by
-  induction m with
-  | zero => simpa using .one
-  | succ m k => simpa only [pow_succ, succ_nsmul] using k.mul h
-
-theorem within {t : ℝ} (b : (s.ρ φ).Size t 0) : s.sizes.Within l u t := fun _ p =>
-  (Tendsto.eventually_le_const p h).mono fun _ e => by simpa [sizes] using b.of_disc e
 
 end Agrees
 end Sight

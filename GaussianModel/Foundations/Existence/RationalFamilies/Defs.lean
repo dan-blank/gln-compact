@@ -82,11 +82,7 @@ def ofVal [Finite ι] (a : X → (k N).Sub ι) : K.Sub ι := Classical.epsilon (
 
 theorem val_ofVal [Finite ι] {a : X → (k N).Sub ι} (h : ∃ A, K.HasVal A a) : K.HasVal (K.ofVal a) a := Classical.epsilon_spec h
 
-def span (f : X → N) : K.Sub Unit := K.ofVal fun x => im (f x)
-
 def act (f : X → N) (A : K.Sub Unit) : K.Sub Unit := K.ofVal fun x => f x • K.val A x
-
-def graph (φ : X → ℂ) : K.Sub (Unit ⊕ Unit) := K.ofVal fun x => image (Matrix.fromRows (1 : Matrix Unit Unit N) (φ x • 1))
 
 end FunctionField
 end GaussianFoundations.Existence

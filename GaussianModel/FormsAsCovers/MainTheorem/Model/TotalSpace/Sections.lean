@@ -31,12 +31,5 @@ theorem eventually_quot {ψ a} (m : W.monos.Mono ψ a) :
   (W.eventually_narrows (Set.countable_range fun i => {(-ψ, a i)})).mono fun _ k n i =>
     ((k n).tendsto (by rintro _ _ rfl; exact neg_mem i) fun _ => Source.eventually_thin_mono m).congr fun _ => Set.image_singleton (f := Powers.term W.x)
 
-namespace Atlas
-variable {A : W.Atlas} (Y : A.model.Over)
-
-def lim : (ℕ → W.F) →+* Y.Ring := (Pi.constRingHom ..).comp ((UltraPower.map late Y.change.hom).toRingHom.comp (UltraPower.mk late))
-
-end Atlas
-
 end Counted
 end FormsAsCovers.Summit

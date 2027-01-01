@@ -151,12 +151,4 @@ theorem rapid (U : HasUnits c) (v : IsBase 𝒱 fun p => c (f p)) (d : ∃ H, Do
     exact (split.second.misses v.second (long (i := -i) (by grind)) (by positivity)).imp fun V h => ⟨h.1, fun p k => h.2 p k.mirror⟩
   · exact ⟨3 * J, by omega, fun i m => split.rest _ (range (by grind)) _ (range (by grind))⟩
 
-omit hY in
-theorem Norms.Rapid.null {F : Type u} [AddCommGroup F] [Module ℝ F] {ν : Norms P F} {t} {b ε : ℝ} {h : P → ℝ} (r : ν.Rapid b h (majorant ∘ f) t)
-    (hb : 1 < b) (hε : 0 < ε) : ν.Null (h - ε • majorant ∘ f) t := fun δ hδ => by
-  have := (tendsto_pow_atTop_atTop_of_one_lt hb).inv_tendsto_atTop
-  obtain ⟨J, r, x, y⟩ := ((r 1).and ((this.eventually_le_const hε).and (this.eventually_le_const hδ))).exists
-  rw [pow_one] at r
-  exact ν.mono r (fun p => sub_le_sub_left (mul_le_mul_of_nonneg_right x (majorant_pos _).le) _) y
-
 end FormsAsCovers.Boundary.Good

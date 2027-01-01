@@ -1,6 +1,6 @@
 import AnabelianGeometry.Foundations.Statements.FermatCovers.Main
-import AnabelianGeometry.Foundations.Statements.SectionsOfLine.EqualClasses
-import AnabelianGeometry.Foundations.Statements.FreeGroups.InjectiveDerivation
+import AnabelianGeometry.Foundations.Algebra.FrobeniusModels.LocalizedPolynomialRing
+import AnabelianGeometry.Foundations.FundamentalGroups.AffineTowerLinear.Defs
 import AnabelianGeometry.Foundations.Statements.MarkedExtensions.Basic
 import AnabelianGeometry.Foundations.Statements.FermatCovers.WittVectorEmbedding
 

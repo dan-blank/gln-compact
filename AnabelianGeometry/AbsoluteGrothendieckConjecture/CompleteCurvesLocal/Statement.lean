@@ -90,7 +90,5 @@ def CurveUniqueness : Prop := ∀ (X : Base p) (A : Arith X), Pts A → OpenTowe
 def RiemannHurwitzFormula : Prop := ∀ (X : Base p) (A : Arith X) (T : Pre A) (V : Subgroup X.F)
     [FiniteDimensional (RatFunc (Qb p)) (T.M ⊤)] [FiniteDimensional (RatFunc (Qb p)) (T.M V)], IsOpen (V : Set X.F) →
     (FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M V) : ℤ) - 1 = (T.D ⊓ V).relIndex T.D * ((FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M ⊤) : ℤ) - 1)
-def FullTowerIsCurveTower : Prop := ∀ (X : Base p) (A : Arith X) (T : Pre A) [FiniteDimensional (RatFunc (Qb p)) (T.M ⊤)],
-    T.E = ⊤ → FunctionFieldAdelesRiemannRoch.gen (Qb p) (T.M ⊤) ≤ X.g → IsCurve1 p A.ρ1 (nil X.F) X.g
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers

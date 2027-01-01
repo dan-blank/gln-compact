@@ -76,10 +76,6 @@ theorem ofCells_eq_zero {x} (m : finite x ∉ lattice ι d) : ofCells d f x = 0 
   classical
   rw [ofCells_eq, sum_apply]; exact Finset.sum_eq_zero fun t _ => ite_eq_right fun k => m (mem_of_cellPoint k.2)
 
-theorem level_ofCells_one : (ofCells 1 f).level ∣ M := by
-  classical
-  rw [ofCells_eq, one_mul]; exact level_sum_dvd fun t _ => level_cell_dvd _ (one_le_lattice (NeZero.ne M) (cellPoint_mem t)) dvd_rfl
-
 theorem inv_mul_sq (N : ℕ) : (N : ℚ)⁻¹ * (N ^ 2 : ℕ) = N := by rw [sq, Nat.cast_mul, ← mul_assoc, inv_mul_mul_self]
 
 theorem level_ofCells_inv (f : (ι → ZMod (M ^ 2)) → 𝓢(Euc ι, E)) : (ofCells (M : ℚ)⁻¹ f).level ∣ M := by

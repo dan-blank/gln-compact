@@ -747,109 +747,12 @@ open ArithmeticGroupCohomology DerivedPatching.UnitaryDoubleCosetTransport Shrun
 variable {l : ℕ} [Fact l.Prime] {F : CharactersWithLocalConditions.Fld} [NumberField F] [IsCMField F] {E : Cf l} {q N m : ℕ}
   {R : UnitaryCohomologyData F E q N m} {J₀ : ∀ w : Pl F, Subgroup (TameTaylorWilesSystems.Gv w 4)}
 
-theorem not_sq {w : Pl F} (h : Valued.v (l : Fv w) = WithZero.exp (-1 : ℤ)) : (l : 𝓞 F) ∉ w.asIdeal ^ 2 := fun hm => by
-  have e : Valued.v (algebraMap F (Fv w) (((l : 𝓞 F)) : F)) = w.intValuation (l : 𝓞 F) :=
-    (IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_eq_valuation' w _).trans (w.valuation_of_algebraMap _)
-  rw [show algebraMap F (Fv w) (((l : 𝓞 F)) : F) = (l : Fv w) by simp, h] at e
-  have h2 := (w.intValuation_le_pow_iff_mem (l : 𝓞 F) 2).2 hm
-  rw [← e, WithZero.exp_le_exp] at h2
-  omega
-
 theorem char_res [IsLocalRing (Aco E q N m)] (hl : (l : Aco E q N m) ∈ maximalIdeal (Aco E q N m)) :
     CharP (ResidueField (Aco E q N m)) l := by
   refine (CharP.charP_iff_prime_eq_zero (Fact.out : l.Prime)).2 ?_
   have := (residue_eq_zero_iff _).2 hl
   rwa [map_natCast] at this
 
-structure DiagramChaseHypotheses₂ : Prop where
-  abs : IntegralDiagramChase
-  sF : SteinF
-  sD : SteinbergDevissage
-  tB : TopBd
-  tS : TopSt
-  tF : TopFin
-  lD : LevDesc
-  dC : CharacterDevissage
-  sh : ShapiroLemma₃
-  str : KlingenBorelStrataDie
-  tr : TranspU
-  act : ActMk
-  ls : LocStr
-  lg : LocGlob
-  lc : LocComm
-  geo : ConnectedGeometryUnitary
-  neat : NeatLevelUnitary
-  spl : LargePrimeSplits
-
-set_option maxHeartbeats 1600000 in
-theorem s6_run (H : DiagramChaseHypotheses₂) (hLow : LowAt l F E) (hUn : UnitaryLift.Unr F) (fd : FiniteDimensional ℚ_[l] E) (hOk : R.Ok) {Cc : ℕ} (hl2 : 2 < l)
-    (hLg : PolarisedDeformation.Lrg Cc l F) (fl : FinLocA E (Aco E q N m)) (Nd : Ideal (Aco E q N m)) :
-    ∃ (a : R.Y.L.Act (SphericalPolynomialRing R)) (ϖ : OE E) (X : Geom (unitaryRationalToAdelic F) R.Y.L.K (8 * Fintype.card (AutomorphicRepresentationsGL.CP F))),
-      (ϖ : Ql l) ≠ 0 ∧ ‖(ϖ : Ql l)‖ < 1 ∧ (∀ x : SphericalVariableIndex R, a.op (MvPolynomial.X x) = dq _ R.D x.1.1 (x.2.val + 1)) ∧ Orb X.Pln (siegel F) ∧
-      Module.Finite (OE E) (RestrictScalars (OE E) (SphericalPolynomialRing R) (coh a Nd (unitaryRationalToAdelic F) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F)))) ∧
-      (∃ t ∉ RingHom.ker (rr hOk), ∀ x : coh a Nd (unitaryRationalToAdelic F) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F)),
-        (∃ c : ℕ, (algebraMap (OE E) (SphericalPolynomialRing R) ϖ ^ c) • x = 0) → t • x = 0) ∧
-      ∀ c : ℕ, ∃ t ∉ RingHom.ker (rr hOk), ∀ x : groupCohomology (funRep X.Pln (coef a Nd (unitaryRationalToAdelic F))) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F)),
-        (algebraMap (OE E) (SphericalPolynomialRing R) ϖ ^ c) • x = 0 → t • x ∈ LinearMap.range (toStr X.Pln (coef a Nd (unitaryRationalToAdelic F)) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F))) := by
-  have := fl.1
-  have := fl.2.1
-  have := fl.2.2
-  have := noethO fd
-  obtain ⟨ϖ, h0, h1, h2⟩ := unif fd
-  obtain ⟨J₀, hJ⟩ := exists_smallLevel hOk
-  have hker := ker_eq_maximalIdeal_coeffRing hOk
-  have hϖm : algebraMap (OE E) (Aco E q N m) ϖ ∈ maximalIdeal (Aco E q N m) := by
-    rw [← hker]; exact (res_O hOk ϖ).trans (residue_eq_zero_iff_norm_lt_one₃.2 h1)
-  have hlm : (l : Aco E q N m) ∈ maximalIdeal (Aco E q N m) := by
-    rw [← hker, ← map_natCast (algebraMap (OE E) (Aco E q N m)) l]
-    exact (res_O hOk _).trans (residue_eq_zero_iff_norm_lt_one₃.2 norm_natCast_coefficientRing_lt_one)
-  have fk := fin_res fd h1 h2 hϖm
-  have ck := char_res hlm
-  have hr0 : ∀ a ∈ maximalIdeal (Aco E q N m), rr hOk (C a) = 0 := fun a ha => by
-    rw [rr_C_eq_res_C]; rw [← hker] at ha; exact ha
-  obtain ⟨D, a₀', e, d1, d2, d3, d4, d5, d6⟩ := dat_ex H.act H.ls H.lg H.lc hOk hJ hr0
-  have M₀ := mid_L hJ
-  have M₁ := mid_th M₀
-  have Mt : ∀ (S : Type) [CommRing S], Mid (Level.triv S (Lth R.Y.L).K) (unitaryProductLevel₃ J₀) (unitaryProductLevel₃ R.D.J) := fun S _ => mid_triv M₁.h0 M₁.h1
-  obtain ⟨X, oP, oL, oF, hCn⟩ := H.geo F R.Y.L.K hUn ⟨M₀.h1.trans (prod_integralGLSubgroup hOk), J₀, hJ.lev, M₀.h0⟩
-    (H.neat F _ R.w₀ l Fact.out (by omega) hOk.fs.2.2 (not_sq (H.spl Cc l F Fact.out hLg _ hOk.fs.2.2).1.2.2) fun k hk i j =>
-      hOk.neat _ ((mem_prod (D := R.D)).1 (M₀.h1 hk) _) i j)
-  have dp := card_complexPlaces_pos₅ (F := F)
-  have hrk : ∀ x, D.rk (MvPolynomial.X x) = rr hOk (MvPolynomial.X x) := fun x => by
-    rw [← e, D.hr, MvPolynomial.map_X]
-  have dF : ∀ j, LocalisationVanishes (RingHom.ker D.rk) (groupCohomology (Rep.res (borelU F).subtype (coef D.ak (ResidueField (Aco E q N m)) (unitaryRationalToAdelic F))) j) := fun j =>
-    strat H.str H.ls H.lg H.lc hOk hJ (Mt _) D.ak d2 D.rk hrk _ (by simp) j
-  have dL : ∀ j, LocalisationVanishes (RingHom.ker D.rk) (groupCohomology (Rep.res (klingen F).subtype (coef D.ak (ResidueField (Aco E q N m)) (unitaryRationalToAdelic F))) j) := fun j =>
-    strat H.str H.ls H.lg H.lc hOk hJ (Mt _) D.ak d2 D.rk hrk _ (by simp) j
-  have hTr := transp H.tr H.ls hOk hJ (Mt _) D.ak D.ak' d3 d4
-  have hrkc : rr hOk = D.rk.comp (MvPolynomial.map (residue _)) := RingHom.ext fun t => by rw [← e]; exact D.hr t
-  have hrO : ∀ o : OE E, rr hOk (C (algebraMap _ _ o)) = rs E o := fun o => by rw [rr_C_eq_res_C]; exact res_O hOk o
-  have lowC := low H.act H.ls H.lg H.lc hOk hJ.sub hLow _ (Mt _) (open_of hOk hJ (Mt _)) fl hrO a₀' (fun w => cP (E := F) w) cP_comp_cc
-    (fun _ => cP_good_of_not_mem hOk) (fun _ => split_of_cP_condition) (fun _ _ => conjPlace_mem_placesOver₈) qw_apply_cP d5 (ResidueField (Aco E q N m)) inferInstance inferInstance
-    (4 * Fintype.card (AutomorphicRepresentationsGL.CP F) - 1) (by omega)
-  have hD' : LocalisationVanishes (RingHom.ker D.rk) (coh D.ak' (ResidueField (Aco E q N m)) (unitaryRationalToAdelic F) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F) - 1)) := by
-    obtain ⟨β, -, hβ⟩ := semi_eqv (coef a₀' (ResidueField (Aco E q N m)) (unitaryRationalToAdelic F)) (coef D.ak' (ResidueField (Aco E q N m)) (unitaryRationalToAdelic F)) (fnE _ a₀' D.ak') (fun _ _ => rfl)
-      (4 * Fintype.card (AutomorphicRepresentationsGL.CP F) - 1)
-    refine dies_ker_of_semilinear_equiv₂ D.rk _ β (fun t x => hβ t _ (fun f => fnE_smul_eq_map_residue_smul a₀' D.ak' d6 t f) x) ?_
-    rw [← hrkc]; exact lowC
-  have hQ : ∀ c, Finite (QuotientByPowerSMul Nd (algebraMap (OE E) (Aco E q N m) ϖ) c) := fun c => by
-    have := fin_quot fd h1 h2 c
-    exact finite_quotient_of_finite_mod_pow Nd ϖ c
-  have hDL : LocalisationVanishes (RingHom.ker D.r) (coh D.a (QuotientByPowerSMul Nd (algebraMap (OE E) (Aco E q N m) ϖ) 1) (unitaryRationalToAdelic F) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F) - 1)) := by
-    have := hQ 1
-    rw [e]
-    exact low H.act H.ls H.lg H.lc hOk hJ.sub hLow _ M₀ (open_of hOk hJ M₀) fl hrO D.a id (fun _ => rfl) (fun _ h => h) (fun _ h => h)
-      (fun _ _ h => h) (fun _ => rfl) d1 _ inferInstance inferInstance _ (by omega)
-  have hϖ : algebraMap (OE E) (SphericalPolynomialRing R) ϖ ∈ RingHom.ker D.r := by
-    rw [e, RingHom.mem_ker, MvPolynomial.algebraMap_apply]
-    exact hr0 _ hϖm
-  have hnz : ∀ x : (Aco E q N m), algebraMap (OE E) (Aco E q N m) ϖ * x = 0 → x = 0 := fun x hx => by
-    rw [← Algebra.smul_def] at hx
-    exact (smul_eq_zero.1 hx).resolve_left fun h => h0 (by rw [h]; rfl)
-  have core := D.core (unitaryRationalToAdelic F) X H.abs H.sF H.sD H.tB H.tS H.tF H.lD H.dC H.sh hCn (4 * Fintype.card (AutomorphicRepresentationsGL.CP F))
-    (4 * Fintype.card (AutomorphicRepresentationsGL.CP F) - 1) (by omega) (by omega) rfl ϖ Nd hϖ fl.2.1 hnz (complO fd h0 h1) hQ (borelU F) (klingen F) oF oL dF dL hTr hD' hDL
-  rw [e] at core
-  exact ⟨D.a, ϖ, X, h0, h1, d1, oP, core⟩
 end DerivedPatching.HeckePolynomialMap
 end
 end
@@ -975,22 +878,6 @@ theorem transfer (hSh : ShapiroLemma₃) (hOk : R.Ok) (a : R.Y.L.Act (SphericalP
   exact hx
 end DerivedPatching.HeckePolynomialMap
 
-open DerivedPatching.HeckePolynomialMap in
-set_option maxHeartbeats 1600000 in
-theorem ArithmeticGroupCohomology.s6int_of (hDL : ArithmeticGroupCohomology.DiesFiniteLengthLevel) (hAbs : ArithmeticGroupCohomology.IntegralDiagramChase) (hSF : ArithmeticGroupCohomology.SteinF) (hSD : ArithmeticGroupCohomology.SteinbergDevissage) (hStr : ArithmeticGroupCohomology.KlingenBorelStrataDie) (hTr : ArithmeticGroupCohomology.TranspU)
-    (hTB : ArithmeticGroupCohomology.TopBd) (hTS : ArithmeticGroupCohomology.TopSt) (hGeo : ArithmeticGroupCohomology.ConnectedGeometryUnitary) (hSh : ArithmeticGroupCohomology.ShapiroLemma₃) (hN : ArithmeticGroupCohomology.NeatLevelUnitary) (hTF : ArithmeticGroupCohomology.TopFin) (hLD : ArithmeticGroupCohomology.LevDesc)
-    (hDC : ArithmeticGroupCohomology.CharacterDevissage) (hA : ArithmeticGroupCohomology.ActMk) (hLS : ArithmeticGroupCohomology.LocStr) (hLG : ArithmeticGroupCohomology.LocGlob) (hLC : ArithmeticGroupCohomology.LocComm) (hSp : ArithmeticGroupCohomology.LargePrimeSplits) (hAco : LocallySymmetricDeRham.CoeffRingLocalFreeReduced) : ArithmeticGroupCohomology.FlatCoefficientCohomologyFiniteness := by
-  obtain ⟨C₀, hC₀⟩ := hDL
-  refine ⟨max C₀ 2, fun l _ F _ _ E q N m R Λ _ _ bs us un lg fd hOk _ _ => ?_⟩
-  have hLg : PolarisedDeformation.Lrg C₀ l F := ⟨lt_of_le_of_lt (le_max_left _ _) lg.1, lg.2⟩
-  have hl2 : 2 < l := lt_of_le_of_lt (le_max_right _ _) lg.1
-  have hLow : LowAt l F E := fun A I _ _ L a V j ϖ y r Nm _ _ h1 h2 h3 h4 h5 h6 h7 =>
-    hC₀ l F E A I L a V j ϖ y r Nm bs us un hLg fd h1 h2 h3 h4 h5 h6 h7
-  have H : DiagramChaseHypotheses₂ := ⟨hAbs, hSF, hSD, hTB, hTS, hTF, hLD, hDC, hSh, hStr, hTr, hA, hLS, hLG, hLC, hGeo, hN, hSp⟩
-  obtain ⟨a, ϖ, X, -, h1, d1, oP, f1, f2, f3⟩ := s6_run H hLow un fd hOk hl2 hLg (hAco l E q N m fd hOk.pos).1
-    (RingHom.ker (algebraMap (ArithmeticGroupCohomology.Aco E q N m) Λ))
-  obtain ⟨J₀, hJ⟩ := exists_smallLevel hOk
-  exact transfer hSh hOk a ϖ _ X h1 (act_cmp hA hLS hLG hLC hOk hJ a d1) oP _ _ f1 f2 f3
 end
 end
 section

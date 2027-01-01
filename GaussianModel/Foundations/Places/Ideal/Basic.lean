@@ -131,7 +131,6 @@ instance : Lattice (IdealMonoid₂ Λ) where
 
 variable {J K E : IdealMonoid₂ Λ}
 
-theorem le_def : J ≤ K ↔ Below J.rep K.rep := .rfl
 theorem rep_inf (J K : IdealMonoid₂ Λ) : Below (J ⊓ K).rep (J.rep ⊓ K.rep) ∧ Below (J.rep ⊓ K.rep) (J ⊓ K).rep := rep_mk _
 theorem col_rep_add (J K : IdealMonoid₂ Λ) : col (J + K).rep = col J.rep + col K.rep := (col_congr (rep_add J K)).trans (col_add ..)
 

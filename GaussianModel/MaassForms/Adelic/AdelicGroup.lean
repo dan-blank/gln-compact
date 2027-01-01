@@ -84,7 +84,6 @@ def conj : GL (Fin 2) (𝔸 ℓ) →* MulAut (G ℓ) :=
       smul_one h := (f h).map_one }
   MulDistribMulAction.toMulAut _ _
 
-theorem conj_cls (h) (g : AdelicGLRationalDet ℓ) : conj h (cls g) = cls (MulAut.conjNormal h g) := rfl
 theorem conj_coe (h : AdelicGLRationalDet ℓ) (g : G ℓ) : conj h.1 g = cls h * g * (cls h)⁻¹ := by obtain ⟨g, rfl⟩ := cls_surjective g; rfl
 
 @[fun_prop] theorem continuous_conj : Continuous fun p : GL (Fin 2) (𝔸 ℓ) × G ℓ => conj p.1 p.2 :=
@@ -128,8 +127,6 @@ def V (M : ℕ) : Subgroup (G ℓ) := (principal ℓ M).map fin
 def hecke (M p : ℕ) : Option (Fin p) → G ℓ
   | some b => finPart !![p, M * ℓ * b.1; 0, 1]
   | none => finPart !![1, 0; 0, p]
-
-def heckeSet (M p : ℕ) : Set (G ℓ) := DoubleCoset.doubleCoset (finPart !![1, 0; 0, p]) (U ℓ M) (U ℓ M)
 
 variable {ℓ}
 

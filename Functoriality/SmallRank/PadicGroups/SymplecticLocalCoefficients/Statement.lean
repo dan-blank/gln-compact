@@ -41,13 +41,6 @@ theorem IsQuasiCharacter₃.near (h : IsQuasiCharacter₃ κ) : ∃ δ : ℝ, 0 
   refine ⟨δ, d0, fun x a hx ha => ?_⟩
   rw [show x + a = x * (1 + a / x) by field_simp, h.mul, H (1 + a / x), mul_one]
   rwa [add_sub_cancel_left, norm_div, div_le_iff₀ (norm_pos_iff.2 hx)]
-theorem IsQuasiCharacter₃.cont (h : IsQuasiCharacter₃ κ) {x} (hx : x ≠ 0) : ContinuousAt κ x := by
-  obtain ⟨δ, d0, H⟩ := h.near
-  refine (continuousAt_const (y := κ x)).congr ?_
-  filter_upwards [Metric.closedBall_mem_nhds x (mul_pos d0 (norm_pos_iff.2 hx))] with y hy
-  rw [← H x (y - x) hx (by simpa [dist_eq_norm] using hy), add_sub_cancel]
-theorem IsQuasiCharacter₃.meas (h : IsQuasiCharacter₃ κ) : Measurable κ :=
-  measurable_of_continuousOn_compl_singleton 0 fun _ hx => (h.cont hx).continuousWithinAt
 theorem norm_one_of {u : Fv F v} (h : ‖u - 1‖ < 1) : ‖u‖ = 1 := by
   have := IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm (x := u - 1) (y := 1) (by simpa using h.ne)
   simpa [h.le] using this
@@ -60,13 +53,6 @@ variable (ψ : AddChar (Fv F v) Circle)
 variable {ψ} (hc : Continuous ψ) (h1 : ψ ≠ 1)
 include hc
 include h1
-omit hc h1 in
-theorem IsQuasiCharacter₃.far (h : IsQuasiCharacter₃ κ) (u) : ∃ R : ℝ, ‖u‖ ≤ R ∧ ∀ x, R < ‖x‖ → κ (x + u) = κ x := by
-  obtain ⟨δ, d0, H⟩ := h.near
-  refine ⟨max ‖u‖ (‖u‖ / δ), le_max_left _ _, fun x hx => H x u
-    (norm_pos_iff.1 (((norm_nonneg _).trans (le_max_left _ _)).trans_lt hx)) ?_⟩
-  have := ((le_max_right _ _).trans_lt hx).le
-  rwa [div_le_iff₀' d0] at this
 end LocalCoefficients.SymplecticLocalCoefficients₂
 end
 end

@@ -19,8 +19,6 @@ open AbcFoundations.WittJets.PrimeClasses (ex)
 
 def TT (m : ℕ) : ℕ := 8 * (m + 1) ^ 2
 def GG (d κ j : ℕ) : ℕ := (8 * d) ^ j * (κ + 1)
-def kA (d r s l m κ : ℕ) : ℕ := 100 * d * r ^ 4 * (TT m * (l + s + 1) + GG d κ (d + 1))
-
 def HasCertificateAt (s l m κ : ℕ) : Prop :=
   ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [Infinite K] [CharP K p] (r : ℕ), r < p → κ < p →
     ∃ (h : MvPolynomial (Fin 2) K) (δ : ℕ), h ≠ 0 ∧ h.IsHomogeneous δ ∧ δ ≤ κ ∧
@@ -35,6 +33,4 @@ end Field
 
 def rN (d t : ℕ) : ℕ := 22 * (t + 2) * 2 ^ (d + 2)
 def lN (s d t : ℕ) : ℕ := 40 * (s + 1) * (t + 2) * 2 ^ (d + 2)
-def aN (cF : ℕ → ℕ → ℕ) (d t J₀ Q : ℕ) : ℕ := rN d t * cF d (rN d t) + J₀ + Q + 1
-
 end AbcNumberFields.UniformInequality

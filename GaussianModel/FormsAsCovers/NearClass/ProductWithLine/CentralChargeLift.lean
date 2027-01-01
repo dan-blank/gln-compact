@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.NearClass.Archimedean.PolynomialLimit
+import GaussianModel.FormsAsCovers.NearClass.Archimedean.NormBound
+import GaussianModel.FormsAsCovers.SheafTests.Main
 import GaussianModel.FormsAsCovers.NearClass.Thick.Sheaf
 import GaussianModel.FormsAsCovers.NearClass.Lift.TowerRegularity
 import GaussianModel.FormsAsCovers.NearClass.Lift.Uniform

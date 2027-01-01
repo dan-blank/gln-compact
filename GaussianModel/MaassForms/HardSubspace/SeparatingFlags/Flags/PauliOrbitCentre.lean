@@ -24,10 +24,6 @@ variable (A : Action G α) (y z : GaussianFoundations.Flag α)
 
 def Fixes (X : α) : Prop := ∀ g, A g X = X
 
-theorem isLat : IsLat A.Fixes := ⟨by simp [Fixes], by simp [Fixes], fun u v g => by rw [(A.emb g).inf, u, v], fun u v g => by rw [(A.emb g).sup, u, v]⟩
-
-theorem map_mul (g h) : y.map (A (g * h)) = (y.map (A h)).map (A g) := by ext1; exact A.mul ..
-
 @[simp] theorem map_one : y.map (A 1) = y := by ext1; exact A.one _
 
 def comp {H : Type} [Group H] (f : H →* G) : Action H α := ⟨fun h => A (f h), fun _ => A.emb _, by simp [A.one], by simp [A.mul]⟩
@@ -42,8 +38,6 @@ def ofInvolution {f : Map α α} (e : f.IsEmb) (h : ∀ X, f (f X) = X) : Action
   ⟨fun k => by simpa [ofInvolution] using k (-1), fun k u => by simp only [ofInvolution]; split_ifs; exacts [rfl, k]⟩
 
 variable [Fintype G] [CompleteSpace α]
-
-def centre : GaussianFoundations.Flag α := Flags.centre fun g => y.map (A g)
 
 end
 

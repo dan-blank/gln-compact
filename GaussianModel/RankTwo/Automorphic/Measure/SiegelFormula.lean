@@ -72,12 +72,4 @@ instance : IsProbabilityMeasure (slLaw F) := by
   refine isProbabilityMeasure_iff_real.2 (Complex.ofReal_eq_one.1 (mul_right_cancel₀ (sub_ne_zero.2 n) ?_))
   linear_combination this - p + q
 
-theorem IsModular.eq_zero {E : Type*} [NormedAddCommGroup E] {H : GA F → E} (i : IsModular H) (c : Continuous H) (z : ∀ᵐ g ∂slLaw F, H g = 0)
-    (d : g.det = 1) : H g = 0 := by
-  borelize E
-  by_contra n
-  refine ae_det_slLaw.frequently (measure_eq_zero_iff_ae_notMem.1 (measure_null_of_locally_null {x : GA F | x.det = 1} fun x (o : _ = _) => ?_))
-  exact ⟨_, nhdsWithin_le_nhds ((c.comp (continuous_mul_const (x⁻¹ * g))).continuousAt.eventually_ne (y := 0) (by simpa)),
-    (i.identDistrib (h := x⁻¹ * g) c.measurable (by simp [o, d])).symm.ae_snd (p := (· = 0)) (measurableSet_singleton 0) z⟩
-
 end Automorphic

@@ -34,17 +34,4 @@ def ParametrisedFamilies.gauge : QuaternionForms.Gauge R where
 @[simp] theorem ParametrisedFamilies.gauge_bot (X : Submodule R M) : gauge R X ⊥ = moduleLength R X :=
   (moduleLength_congr (equivMapOfInjective _ (LinearMap.ker_eq_bot.1 (ker_mkQ ⊥)) X)).symm
 
-abbrev ToricAlg.Sheaf.times [Algebra ℚ R] {𝒜 : ToricAlg E} (S : 𝒜.Sheaf R) [Module ℚ S.M] (V : Blocks) : (V.alg 𝒜).Sheaf R :=
-  have e := V.exact_times S.exact
-  have c := V.counts_times (𝔤 := ParametrisedFamilies.gauge R) (χ := S.chi) S.exact fun P p => by
-    rw [zero_add, ParametrisedFamilies.gauge_bot]; exact ⟨S.finite p, S.len_sec p⟩
-  { M := S.M ⊗[ℚ] V.K
-    act := V.act S.act
-    sec P := V.times S.sec (V.start 0 + P)
-    act_mem _ _ a x := add_left_comm _ (V.start (0 : Val E → ℝ)) _ ▸ V.act_mem S.act S.act_mem a x
-    exact := ⟨.zero, e.le, by simpa only [zero_add] using @e.sup, by simpa only [zero_add] using @e.inf⟩
-    chi := V.chi S.chi ∘ₗ .mulLeft ℝ (Chow.ch (V.start 0))
-    finite p := ParametrisedFamilies.gauge_bot (R := R) (M := S.M ⊗[ℚ] V.K) _ ▸ (c _ p).1
-    len_sec p := by rw [← ParametrisedFamilies.gauge_bot, (c _ p).2, Chow.chernCharacter_add e.polytope.toric p.toric]; rfl }
-
 end Grand

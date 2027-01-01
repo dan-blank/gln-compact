@@ -39,16 +39,6 @@ theorem th_scalar (hw : L.w 0 = 1) (a : Fin (m + 1) → Fin h → ℤ_[p]) (B : 
   linear_combination (ik (MvPowerSeries.C (L.β 0 (a 0))) * (sK m CC)⁻¹ ^ B *
     (ik (AbsoluteGrothendieck.DiscClassDeformation.br L.β a) * ik g)) * hus
 
-theorem th_step (hw : L.w 0 = 1) (a : Fin (m + 1) → Fin h → ℤ_[p]) (B : ℕ) (g : PS m CC) (γ : CC)
-    (ψ : Fin R → LeafSeriesFractionField m CC) :
-    L.pol (Polynomial.X - Polynomial.C (γ + L.β 0 (a 0))) (((sK m CC)⁻¹ ^ B * ik (AbsoluteGrothendieck.DiscClassDeformation.br L.β a * g)) • ψ) =
-      ((sK m CC)⁻¹ ^ B * ik (AbsoluteGrothendieck.DiscClassDeformation.br L.β a * g)) • L.pol (Polynomial.X - Polynomial.C γ) ψ +
-      ((sK m CC)⁻¹ ^ (B + 1) * ik (AbsoluteGrothendieck.DiscClassDeformation.br L.β a * shiftedOperatorCoefficient L a B g)) • ψ := by
-  rw [pol_X_sub_C, pol_X_sub_C, nabla_smul_leibniz, ← th_scalar L hw a B g]
-  funext j
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, map_add]
-  ring
-
 theorem normLe_shiftedOperatorCoefficient (hr : ∀ i, 0 ≤ r i) {μ : ℝ} (h1 : 1 ≤ μ * r 0)
     (hC : ∀ (i : Fin m) a, ‖(L.w i.succ : CC) * L.β i.succ a‖ * r i.succ ≤ μ * r 0)
     (a : Fin (m + 1) → Fin h → ℤ_[p]) (B : ℕ) {g : PS m CC} {K' : ℝ} (hg : HasGaussNormLe r g K') :
@@ -67,15 +57,6 @@ theorem normLe_shiftedOperatorCoefficient (hr : ∀ i, 0 ≤ r i) {μ : ℝ} (h1
   have := gaussLe_sub hr (gaussLe_add hr (gaussLe_mul hr hS hg) hE) hB
   rw [shiftedOperatorCoefficient]
   simpa only [max_self] using this
-
-theorem localizedNormLe_inv_s_pow_mul_bracket_mul (hr0 : 0 < r 0) (a : Fin (m + 1) → Fin h → ℤ_[p]) {g : PS m CC} {K' : ℝ} (hg : HasGaussNormLe r g K') :
-    ∀ B : ℕ, NLe L.β r ((sK m CC)⁻¹ ^ B * ik (AbsoluteGrothendieck.DiscClassDeformation.br L.β a * g)) (K' / r 0 ^ B) := by
-  intro B
-  induction B with
-  | zero => simpa using NLe_of_HLe (HLe_ex (β := L.β) a hg)
-  | succ B ih =>
-    have := NLe_sK_inv_mul hr0 ih
-    rwa [← mul_assoc, ← pow_succ', div_div, ← pow_succ] at this
 
 end
 end AbsoluteGrothendieck.DiscClassDeformation.GrowthVectors

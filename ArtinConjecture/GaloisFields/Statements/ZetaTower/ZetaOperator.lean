@@ -168,14 +168,11 @@ def Lev.Katz (Z : D.Lift Unit) : Prop := D.Integral Z ∧
     D.Acts (RingHom.id _) (D.val (RingHom.id _) Z χ fun _ => 1) y π (π'.Val B.ι (B.type star) (fun _ => B.Ω) G.S G.T) ∧
     π'.IsBracket G.S G.T (π'.bracket G.S G.T)
 variable (B)
-def KatzOp : Prop := ∀ star (G : Geo B star ∅) (D : Lev G), ∃ Z, D.Katz Z
 end op
 
 section flip
 open PadicHodge ArtinSoluble.P
 variable {p : ℕ} [Fact p.Prime] {B : Base p} (F : Flip B)
-def IsRes (ι : ℂ →+* ℂ_[p]) (res : Γ p →* GQ) : Prop :=
-  ∀ s (x : Qb) (y : Qp p), (y : ℂ_[p]) = ι (Qb.toC x) → ((s y : Qp p) : ℂ_[p]) = ι (Qb.toC (res s x))
 def Ine (s : Γ p) : Prop := ∀ (x : Qp p) (n : ℕ), ¬ p ∣ n → x ^ n = 1 → s x = x
 structure LocDat (p : ℕ) [Fact p.Prime] where
   f : ℕ
@@ -238,9 +235,6 @@ structure LocVec (c : ℂ_[p] →+* C) (l : LocDat p) where
         Bd.Null (thr fun w => along (π w) χ) (fun i => ev (A i) χ) ∧
         ∀ n : ℕ, (n : ZMod l.f) = τ → thr (fun w => along (π w) χ) ≤ n → ∀ i, ev (A i) χ ∈ Bd.R n ∧
           Bd.ι n (ev (A i) χ) = cst n (fun w => along (π w) χ) * t n (fun w => along (π w) (Bd.θ ℓ n * χ)) i
-def Fits (ι : ℂ →+* ℂ_[p]) (c : ℂ_[p] →+* C) : Prop := (∀ x, ‖c x‖ = ‖x‖) ∧
-  (∀ x : PadicAlgCl p, c x = algebraMap _ C x) ∧
-  ∀ n : ℕ, ((Bd.ζ n : PadicAlgCl p) : ℂ_[p]) = ι (Complex.exp (2 * Real.pi * Complex.I / (p : ℂ) ^ n))
 def Geo.Loc (G : Geo B false F.mixed) (res : Γ p →* GQ) (l : LocDat p) (g : Fin l.n → GQ) : Prop :=
   G.T = B.P false ∧ ∃ h : l.N = G.N, IsLoc F res G.K l (h ▸ G.k) G.O (h ▸ G.V) g
 def Lev.Flip {G : Geo B false F.mixed} (D : Lev G) (c : ℂ_[p] →+* C) (res : Γ p →* GQ) {l : LocDat p} (v : LocVec Bd c l)

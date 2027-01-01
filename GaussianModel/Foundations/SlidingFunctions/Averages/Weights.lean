@@ -71,8 +71,6 @@ theorem IsMarking.marked (h : IsMarking B ξ m) : Marked m :=
 
 namespace Marked
 
-theorem confined (h : Marked m) (k : BddReal g) (l : ∀ ζ, m ζ = 0 → g ζ = 0) : Confined g := ⟨k, support₂ h.2 h.2 fun ζ _ => l ζ⟩
-
 theorem map {F : L.SubspaceFlag → L.SubspaceFlag} (h : Marked m) (l : ∀ y z, d2 (F y) (F z) ≤ d2 y z) (e : F 0 = 0) : Marked fun ζ => F (m ζ) :=
   ⟨.of_le (h.measurable.map l) (fun ζ => by simpa [e] using l (m ζ) 0) h.1.norm, support₂ h.2 h.2 (by simp +contextual [e])⟩
 

@@ -24,9 +24,6 @@ theorem IsCor.isCo_hecke {h} (hh : IsCor L L' h) (hη : L'.IsCo η) : L.IsCo (he
 
 theorem IsCor.cob_hecke {h} (hh : IsCor L L' h) (η : AdelicCochain K N R δ') : cob (hecke L'.U h η) = hecke L'.U h (cob η) := Slant.cob_hecke hh η
 
-theorem IsCor.hecke_cap {h} (hh : IsCor L'' L h) (f : Chain K N) (k : Ker K N R δ δ') (η : AdelicCochain K N R δ') :
-    hecke L.U h (cap f k η) = cap f (fun t a a' => ∑ᶠ x : FiniteAdelicGeneralLinear₂ K N ⧸ L.U, k t (a * x.out) a' * h x.out) η := Slant.hecke_cap hh f k η
-
 theorem IsCor.cap_hecke {h} (hh : IsCor L' L'' h) (hk : IsKer L L' (top K N) k) (closed : cob k = 0) (hf : IsFund f) :
     NullHtpy L L'' fun η => cap (f L'.U) k (hecke L''.U h η) -
       cap (f L''.U) (fun t a a'' => ∑ᶠ x : FiniteAdelicGeneralLinear₂ K N ⧸ L'.U, h x.out⁻¹ * k t a (a'' * x.out)) η := Slant.cap_hecke hh hk closed hf

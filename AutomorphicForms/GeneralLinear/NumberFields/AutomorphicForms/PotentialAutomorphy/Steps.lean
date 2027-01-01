@@ -63,10 +63,6 @@ def St_part : Prop := ∀ R, Pre R → (∀ (K : Type) [Field K] [NumberField K]
 open Automorphic Automorphic.Primes in
 def St_rankin : Prop := ∀ (k : Type) [Field k] [NumberField k] S (a b : Sys k), IsUnimodularCuspidalOff S a → IsUnimodularCuspidalOff S b → Mean (fun v => tr a v * conj (tr a v)) 1 ∧
   (Mean (fun v => tr a v * conj (tr b v)) 0 ∨ ∃ t, ∀ v ∉ S, a v = (b v).map (· * osc t v))
-def St_geo : Prop := St_rankin → ∀ (L : GaussianFoundations.Lin) [GaussianFoundations.World L] [GaussianFoundations.Integers.Large L] (Θ : GaussianFoundations.Integers.Theta L), LanglandsGroupTheory.Equipped L →
-  ∀ (k : Type) [Field k] [NumberField k], (∀ α : Sys k, LanglandsGroupTheory.Represents Θ α →
-    ∃ (S : Finset (Pl k)) (r : ℕ) (c : Fin r → Sys k), (∀ i, IsUnimodularCuspidalOff S (c i) ∧ LanglandsGroupTheory.Represents Θ (c i)) ∧ ∀ v ∉ S, α v = ∑ i, c i v) →
-  ∀ n (f : FormsOfAllRanks.Statement.Eigenform n k), (3 ≤ n → FormsAsCovers.Close.Geometry f) → LanglandsGroupTheory.Represents Θ (FormsAsCovers.Statement.params f)
 def St_pre : Prop := ∀ (L : GaussianFoundations.Lin) [GaussianFoundations.World L] [GaussianFoundations.Integers.Large L] (Θ : GaussianFoundations.Integers.Theta L), LanglandsGroupTheory.Equipped L →
   Pre fun _ _ _ => LanglandsGroupTheory.Represents Θ
 end GeneralLinearForms.Descent

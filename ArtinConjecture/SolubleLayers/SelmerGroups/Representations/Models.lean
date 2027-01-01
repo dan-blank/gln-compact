@@ -160,9 +160,6 @@ theorem selmerDetIdeal_extend (hρ : ρ.IsRep A S) (hZ : IsBalanced E K S Z) : �
   obtain ⟨n, D, u, -, P, -⟩ := hρ.exists_square hZ
   exact (hρ.presents_H1_extend B hZ.level.toIsPrimeSet hZ.stable P).symbolIdeal_eq.trans P.symbolIdeal_eq.symm
 
-theorem selmerDetGenerator_extend (hρ : ρ.IsRep A S) (hZ : IsBalanced E K S Z) : ρ.selmerDetGenerator B S Z = ρ.selmerDetGenerator A S Z := by
-  rw [selmerDetGenerator, hρ.selmerDetIdeal_extend B hZ, selmerDetGenerator]
-
 end Extend
 
 theorem span_selDet (hρ : ρ.IsRep A S) (hZ : IsBalanced E K S Z) : Ideal.span {ρ.selmerDetGenerator A S Z} = ρ.selmerDetIdeal A S Z := by

@@ -48,8 +48,6 @@ theorem ApproximatesTwoCochain.rl (h : ApproximatesTwoCochain U c C) :
     ⟨h.1, fun r s => (n.eq r.2.2 s.2.2).trans (h.2 _ r.1 _ s.1).symm⟩
 
 theorem ApproximatesOneCochain.inf (h : ApproximatesOneCochain U f F) : ApproximatesOneCochain (fun i => U' i ⊓ U i) f F := ⟨h.1, h.2.mono fun _ h => ⟨h.1, fun x hx => h.2 x hx.2⟩⟩
-theorem ApproximatesTwoCochain.inf (h : ApproximatesTwoCochain U c C) : ApproximatesTwoCochain (fun i => U' i ⊓ U i) c C :=
-  ⟨h.1, h.2.mono fun _ h => ⟨h.1, fun x hx y hy => h.2 x hx.2 y hy.2⟩⟩
 theorem ApproximatesOneCochain.comp₂ (h : ApproximatesOneCochain U f F) (k : ApproximatesOneCochain U g G) (Φ : X → Y → Z) :
     ApproximatesOneCochain U (fun a => Φ (f a) (g a)) fun i x => Φ (F i x) (G i x) :=
   ⟨h.1.comp₂ k.1 Φ, by filter_upwards [h.2, k.2] with i h k using ⟨h.1.comp₂ k.1 Φ, fun x hx => by rw [h.2 x hx, k.2 x hx]⟩⟩

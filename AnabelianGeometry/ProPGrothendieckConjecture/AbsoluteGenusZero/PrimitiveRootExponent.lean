@@ -3,17 +3,6 @@ import AnabelianGeometry.ProPGrothendieckConjecture.AbsoluteGenusZero.CuspSteps
 noncomputable section
 namespace ProPGrothendieck.AbsoluteGenusZero
 open Multiplicative PadicInt Polynomial
-@[ext] structure CochainSemidirectProduct (G A : Type) where
-  f : G → A
-  s : G
-section
-variable {G A B : Type} [AddCommGroup G] [AddCommGroup A] [AddCommGroup B]
-instance : Mul (CochainSemidirectProduct G A) := ⟨fun x y => ⟨fun i => x.f i + y.f (i - x.s), x.s + y.s⟩⟩
-instance : One (CochainSemidirectProduct G A) := ⟨⟨0, 0⟩⟩
-instance : Inv (CochainSemidirectProduct G A) := ⟨fun x => ⟨fun i => -x.f (i + x.s), -x.s⟩⟩
-instance : Group (CochainSemidirectProduct G A) := Group.ofLeftAxioms (fun x y z => CochainSemidirectProduct.ext (funext fun i => show x.f i + y.f _ + z.f (i - (x.s + y.s)) = x.f i + (y.f _ + z.f (i - x.s - y.s)) by rw [sub_sub, add_assoc]) (add_assoc _ _ _))
-  (fun x => CochainSemidirectProduct.ext (funext fun i => show 0 + x.f (i - 0) = _ by simp) (zero_add _)) fun x => CochainSemidirectProduct.ext (funext fun i => show -x.f (i + x.s) + x.f (i - -x.s) = 0 by simp) (neg_add_cancel _)
-end
 variable {p : ℕ} [Fact p.Prime]
 theorem isLocallyConstant_toZModPow₅ (k : ℕ) : IsLocallyConstant (toZModPow (p := p) k) := (IsLocallyConstant.iff_eventually_eq _).2 fun x => by
   filter_upwards [Metric.closedBall_mem_nhds x (zpow_pos (Nat.cast_pos.2 (Fact.out : p.Prime).pos) (-k : ℤ))] with y h

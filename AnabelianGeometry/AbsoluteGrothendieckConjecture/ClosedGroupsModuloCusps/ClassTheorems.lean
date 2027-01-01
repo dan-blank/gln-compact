@@ -30,7 +30,6 @@ theorem moduloCusps_Ln_holds : GaussLineGradedMatrixExists p :=
 theorem marking_statement_holds : Mark_Cut p := by apply CuspClasses₃.eucl_top_Mark
 theorem data_statement_holds : Dat_Cut p := by apply CuspClasses₃.eucl_top_Dat
 theorem up_existence_statement_holds : Up.L0.MarkedGroupDataExist₂ p := UnconditionalSenOperator.b0_upEx p
-theorem closedSurfaceClasses_Ex (h : L0.ClosedGroupStatement p) : L0.ClosedGroupDataExist₂ p := UnconditionalSenOperator.b0_Ex h
 theorem oneCuspOpenSubgroup_of_oneCuspSectionProperties (h : L0.ClosedGroupStatement p) : L0.OneCaseStatement p := UnconditionalSenOperator.b0_One h
 theorem classesOfPoint_and_cuspStatement_and_dictionary : Up.L0.GradedOrGrowthStatement p ∧ Up.L0.ClassesOfPoint p ∧ L0.CuspStatement p ∧ L0.EigensectionDictionary p ∧ L0.ClassesOfPoint p := by
   apply CuspClasses₃.eucl_top; exact moduloCusps_Ln_holds p

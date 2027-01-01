@@ -19,8 +19,6 @@ theorem eventually_degOne {p : Place F → Prop} : (∀ᶠ v in degOne F, p v) �
 
 theorem degOne_le : degOne F ≤ cofinite := inf_le_left
 
-theorem eventually_prime : ∀ᶠ v in degOne F, (pnorm v).Prime := eventually_degOne.2 (.of_forall fun _ => id)
-
 theorem tendsto_pnorm : Tendsto (fun v : Place F => (pnorm v : ℝ)) cofinite atTop :=
   tendsto_atTop.2 fun X => (primes F X).eventually_cofinite_notMem.mono fun _ h => le_of_not_ge (mt mem_primes.2 h)
 
@@ -41,23 +39,7 @@ theorem primeSum_eventuallyEq (e : g =ᶠ[degOne F] h) (ℓ) : (primeSum ℓ · 
 
 @[simp] theorem primeSum_zero : primeSum ℓ P (fun _ : Place F => (0 : E)) = 0 := by simp [primeSum_eq]
 
-theorem primeSum_add : primeSum ℓ P (fun v => g v + h v) = primeSum ℓ P g + primeSum ℓ P h := by simp [primeSum_eq, sum_add_distrib]
-
-theorem primeSum_map (L : E →ₗ[ℝ] E') : primeSum ℓ P (fun v => L (g v)) = L (primeSum ℓ P g) := by simp [primeSum_eq]
-
-theorem primeSum_split (h : 0 ≤ ℓ) (h' : 0 ≤ ℓ') : primeSum (ℓ + ℓ') P g = primeSum ℓ P g + primeSum ℓ' (P + ℓ) g := by
-  rw [primeSum_eq, ← sum_filter_add_sum_filter_not _ fun v => Real.log (pnorm v) < P + ℓ, primeSum_eq, primeSum_eq]
-  congr 2 <;> ext v <;> simp only [mem_filter, mem_primeWindow] <;> grind
-
 end Linear
-
-theorem primeSum_const_mul {A : Type} [Ring A] [Algebra ℝ A] (c : A) (g : Place F → A) : primeSum ℓ P (fun v => c * g v) = c * primeSum ℓ P g :=
-  primeSum_map (.mulLeft ℝ c)
-
-theorem primeSum_mul_const {A : Type} [Ring A] [Algebra ℝ A] (c : A) (g : Place F → A) : primeSum ℓ P (fun v => g v * c) = primeSum ℓ P g * c :=
-  primeSum_map (.mulRight ℝ c)
-
-theorem primeSum_re (g : Place F → ℂ) : primeSum ℓ P (fun v => (g v).re) = (primeSum ℓ P g).re := primeSum_map Complex.reLm
 
 section Order
 variable {g h : Place F → ℝ}
@@ -70,9 +52,6 @@ theorem primeSum_le (le : ∀ v ∈ primeWindow F ℓ P, g v ≤ h v) : primeSum
 theorem primeSum_nonneg (le : ∀ v, 0 ≤ g v) : 0 ≤ primeSum ℓ P g := primeSum_zero.ge.trans (primeSum_mono le)
 
 end Order
-
-theorem MeanSquare.congr {t t' : Place F → ℂ} {m : ℝ} (h : MeanSquare t m) (e : ∀ᶠ v in degOne F, ‖t v‖ = ‖t' v‖) : MeanSquare t' m :=
-  fun ℓ l => (h ℓ l).congr' (primeSum_eventuallyEq (e.mono fun _ k => congrArg (· ^ 2) k) ℓ)
 
 variable (F)
 
@@ -109,24 +88,7 @@ instance : (degOne F).NeBot := ⟨fun e => by
     (primeSum_eventuallyEq (F := F) (g := fun _ => (1 : ℝ)) (h := fun _ => 0) (e ▸ eventually_bot) 1)).exists
   exact a (b.trans primeSum_zero)⟩
 
-theorem le_card_moduli {ε : ℝ} (h : 0 < ε) : ∀ᶠ Q : ℝ in atTop, Q ^ (1 - ε) ≤ #(moduli F Q) := by
-  have two := Real.log_pos one_lt_two
-  filter_upwards [((tendsto_primeSum_one F two.le).comp Real.tendsto_log_atTop).eventually_const_le (half_lt_self two), eventually_ge_atTop 2,
-    (isLittleO_log_rpow_atTop h).bound (c := Real.log 2 / 4) (by positivity)] with Q a l b
-  have p : 0 < Q := by positivity
-  have s : primeWindow F (Real.log 2) (Real.log Q) ⊆ moduli F Q := fun v m => by
-    rw [mem_primeWindow, ← Real.log_mul p.ne' two_ne_zero, Real.log_le_log_iff p (pnorm_pos v), Real.log_lt_log_iff (pnorm_pos v) (by positivity)] at m
-    exact mem_moduli.2 ⟨m.1, m.2.1, by linarith⟩
-  rw [Real.norm_of_nonneg (Real.log_nonneg (by linarith)), Real.norm_of_nonneg (by positivity)] at b
-  grw [Function.comp_apply, primeSum_eq, sum_le_card_nsmul _ _ (Real.log 2 / 2 * Q ^ ε / Q) fun v m => ?_, nsmul_eq_mul, s] at a
-  · rw [Real.rpow_sub p, Real.rpow_one]; field_simp at a ⊢; linarith
-  rw [smul_eq_mul, mul_one]; gcongr
-  exacts [by linarith [(mem_primeWindow.1 m).2.2, Real.log_le_log two_pos l], (mem_moduli.1 (s m)).2.1]
-
 variable {F}
-
-theorem meanSquare_unit {t : Place F → ℂ} (h : ∀ᶠ v in degOne F, ‖t v‖ = 1) : MeanSquare t 1 :=
-  MeanSquare.congr (t := 1) (fun ℓ l => by simpa using tendsto_primeSum_one F l.le) (h.mono fun _ e => by simp [e])
 
 variable {E H : Type} [Field E] [NumberField E] [Algebra F E] [Field H] [NumberField H] [Algebra F H] [Algebra E H] {w : Place E}
 
@@ -137,12 +99,6 @@ variable {E H : Type} [Field E] [NumberField E] [Algebra F E] [Field H] [NumberF
 @[simp] theorem below_self (v : Place F) : below F v = v := rfl
 
 instance (w : Place E) : w.asIdeal.LiesOver (below F w).asIdeal := ⟨rfl⟩
-
-variable (F) in
-theorem pnorm_below_pow (w : Place E) : pnorm (below F w) ^ w.asIdeal.inertiaDeg (𝓞 F) = pnorm w := Ideal.absNorm_pow_inertiaDeg ..
-
-variable (F) in
-theorem pnorm_below (h : (pnorm w).Prime) : pnorm (below F w) = pnorm w := (h.pow_eq_iff.1 (pnorm_below_pow F w)).1
 
 open Classical in
 variable (E) in

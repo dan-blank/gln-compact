@@ -178,9 +178,6 @@ protected theorem map {f : Map α β} (s : f.IsSpec) : Converges (fun i => (y i)
 protected theorem smul {c : ι → ℝ} {d : ℝ} (t : Tendsto c l (𝓝 d)) : Converges (fun i => c i • y i) l (d • a) :=
   converges_iff.2 ((Sq.continuous_smul.tendsto _).comp (t.prodMk_nhds h.sq))
 
-protected theorem shift {c : ι → ℝ} {d : ℝ} (t : Tendsto c l (𝓝 d)) : Converges (fun i => (y i).shift (c i)) l (a.shift d) :=
-  converges_iff.2 ((Sq.continuous_shift.tendsto _).comp (h.sq.prodMk_nhds t))
-
 theorem unique [l.NeBot] (h' : Converges y l b) : a = b := tendsto_nhds_unique h.tendsto h'.tendsto
 
 include k

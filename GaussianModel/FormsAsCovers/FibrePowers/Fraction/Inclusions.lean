@@ -85,10 +85,6 @@ theorem spec (h : Frac K ε N M) (a : Sep N M) (r : Sep (N ∪ M) R) : ∃ σ y,
   rw [e, e', inv_smul_smul, copy_eq (S := N) fun s m => f s (by simp [m]), copy_eq (S := M) fun s m => f s (by simp [m])] at d
   exact ⟨_, _, by simpa, d, by simpa only [Finset.smul_finset_union, sep_union, Finset.smul_finset_singleton] using s⟩
 
-theorem exists_le (h : Frac K ε N M) (a : Sep N M) (r : Sep (N ∪ M) R) :
-    ∃ σ y : F, IsUnit σ ∧ ‖y‖ ≤ ε ∧ Sep N {σ} ∧ Sep {σ} R ∧ sp K (σ • N) ≤ sp K M ⊔ ideal K y :=
-  let ⟨σ, y, n, d, u, _⟩ := h.spec a r; ⟨σ, y, d.unit, n, d.sep, u, by simpa using d.smul_le 1⟩
-
 theorem tail_le (h : Frac K ε N M) (n : Sep N C) (m : Sep M C) : tail K Λ (N * C) ≤ tail K Λ (M * C) + ε := by
   obtain ⟨g, a⟩ := exists_sep M (N ∪ C)
   rw [sep_union'] at a

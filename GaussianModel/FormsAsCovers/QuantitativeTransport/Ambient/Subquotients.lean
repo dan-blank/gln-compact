@@ -23,11 +23,6 @@ theorem exists_ev {s : K} (h : Lies (range even) s) : ∃ t, ev t = s := by
   obtain ⟨g, e⟩ := Site.exists_extend (countable_of_injective_of_countable_image even.injective.injOn c) even.injective.injOn
   exact ⟨g⁻¹ • s, (move_eq even ((l.image g⁻¹).mono (by rintro _ ⟨_, ⟨t, m, rfl⟩, rfl⟩; simpa [← e t m])) e).trans (by simp)⟩
 
-theorem scalar_comm {e : Matrix ι ι K} (l : Lies (range odd) e) (c : K) : scalar ι (ev c) * e = e * scalar ι (ev c) := by
-  ext i j
-  obtain ⟨t, h⟩ := Grand.Variety.exists_oddEmbedding_eq ((l.apply i).apply j)
-  simpa [← h] using (Grand.Variety.evenEmbedding_apart_oddEmbedding c t).commute.eq
-
 theorem exists_odd (e : Matrix ι ι K) (h : ∀ c : K, e * scalar ι (ev c) * e = scalar ι (ev c) * e) : ∃ f, Lies (range odd) f ∧ f * e = e ∧ e * f = f := by
   obtain ⟨A, c, l⟩ := exists_lies e
   obtain ⟨g, fix, into⟩ := exists_into (S := A ∩ range odd) even (c.mono inter_subset_left) c
@@ -63,14 +58,6 @@ theorem exists_odd (e : Matrix ι ι K) (h : ∀ c : K, e * scalar ι (ev c) * e
   · have : e * g • e = g • e := by simp only [eq, ← mul_assoc, h]
     simpa only [mul, l.fixed keep] using congr(k • $this)
 
-theorem exists_odd_retraction {X : Spaces Kᵐᵒᵖ} (φ : X ⟶ free K ι) [Mono φ] (h : ∀ c : K, ∃ u, u ≫ φ = φ ≫ mat (scalar ι (ev c))) :
-    ∃ p, φ ≫ p = 𝟙 _ ∧ ∃ e, Lies (range odd) e ∧ p ≫ φ = mat e := by
-  obtain ⟨p, r⟩ := exists_retraction φ
-  obtain ⟨e, q⟩ := mat_surjective (p ≫ φ)
-  obtain ⟨f, l, a, b⟩ := exists_odd e fun c => mat_injective <| (h c).elim fun u h => by simp only [← mat_comp, q, Category.assoc, ← h, ← reassoc_of% h, reassoc_of% r]
-  refine ⟨mat f ≫ p, ?_, f, l, by rw [Category.assoc, ← q, mat_comp, b]⟩
-  simpa only [← mat_comp, q, Category.assoc, reassoc_of% r, r, Category.comp_id] using congr(φ ≫ mat $a ≫ p)
-
 variable {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] [AddSubgroupClass S B] {𝒜 : G → S} [GradedRing 𝒜] (ρ : B →+* K)
 
 structure Presentation (M : GrMod 𝒜 (Spaces Kᵐᵒᵖ)) where
@@ -85,15 +72,8 @@ structure Presentation (M : GrMod 𝒜 (Spaces Kᵐᵒᵖ)) where
 
 attribute [instance] Presentation.fintype Presentation.dec
 
-theorem lies_mul {ι κ μ : Type} [Fintype κ] {T} {a : Matrix ι κ K} {b : Matrix κ μ K} (h : Lies T a) (k : Lies T b) : Lies T (a * b) :=
-  (lies_prod.2 ⟨h, k⟩).of fun g e => .trans (by ext; simp [Matrix.mul_apply, Finset.smul_sum]) congr($e.1 * $e.2)
-
 namespace Presentation
 variable {ρ} {M N : GrMod 𝒜 (Spaces Kᵐᵒᵖ)} (P : Presentation ρ M)
-
-theorem comm (a) (c : K) : P.p a ≫ P.i a ≫ mat (scalar P.ι (ev c)) = mat (scalar P.ι (ev c)) ≫ P.p a ≫ P.i a := by
-  obtain ⟨e, l, h⟩ := P.lies a
-  rw [← Category.assoc, h, mat_comp, mat_comp, scalar_comm l]
 
 theorem sum (P : Presentation ρ M) (Q : Presentation ρ N) : Nonempty (Presentation ρ (M ⊞ N)) := by
   have total a : (biprod.fst : M ⊞ N ⟶ _).app a ≫ (biprod.inl : _ ⟶ M ⊞ N).app a + (biprod.snd : M ⊞ N ⟶ _).app a ≫ (biprod.inr : _ ⟶ M ⊞ N).app a = 𝟙 _ :=
@@ -117,36 +97,6 @@ theorem sum (P : Presentation ρ M) (Q : Presentation ρ N) : Nonempty (Presenta
 
 variable (const : ∀ c : K, ∃ s ∈ 𝒜 0, ρ s = ev c)
 include const
-
-theorem exists_end (a) (c : K) : ∃ s, M.act a a s ≫ P.i a = P.i a ≫ mat (scalar P.ι (ev c)) ∧ P.p a ≫ M.act a a s = mat (scalar P.ι (ev c)) ≫ P.p a := by
-  obtain ⟨s, m, e⟩ := const c
-  refine ⟨s, ?_, ?_⟩ <;> rw [P.act (by simpa), e]
-  · simp only [Category.assoc, ← comm, reassoc_of% P.split]
-  · rw [reassoc_of% P.comm, P.split, Category.comp_id]
-
-theorem sub (P : Presentation ρ M) (f : N ⟶ M) [Mono f] : Nonempty (Presentation ρ N) := by
-  have mono (a) : Mono (f.app a ≫ P.i a) := mono_comp' ((GrMod.eval 𝒜 _ a).map_mono f) (mono_of_mono_fac (P.split a))
-  choose p r e l h using fun a => exists_odd_retraction (f.app a ≫ P.i a) fun c =>
-    let ⟨s, h, _⟩ := P.exists_end const a c; ⟨N.act a a s, by rw [← Category.assoc, f.comm, Category.assoc, h, Category.assoc]⟩
-  simp only [Category.assoc] at r
-  refine ⟨P.ι, fun a => f.app a ≫ P.i a, fun a => P.p a ≫ P.i a ≫ p a, by simp [reassoc_of% P.split, r], fun a => ?_, fun m => ?_⟩
-  · obtain ⟨g, k, x⟩ := P.lies a
-    exact ⟨_, lies_mul (l a) k, by simp only [← mat_comp, ← h, ← x, Category.assoc]⟩
-  · rw [Category.assoc, ← reassoc_of% P.act m, ← reassoc_of% f.comm, r, Category.comp_id]
-
-theorem quot (P : Presentation ρ M) (f : M ⟶ N) [Epi f] : Nonempty (Presentation ρ N) := by
-  have key a : ∃ i, i ≫ P.p a ≫ f.app a = 𝟙 _ ∧ ∃ e, Lies (range odd) e ∧ P.p a ≫ f.app a ≫ i = mat (ι := P.ι) (κ := P.ι) e := by
-    have : Epi (P.p a ≫ f.app a) := epi_comp' (epi_of_epi_fac (P.split a)) ((GrMod.eval 𝒜 _ a).map_epi f)
-    obtain ⟨p, r, e, l, h⟩ := exists_odd_retraction (kernel.ι (P.p a ≫ f.app a)) fun c => let ⟨s, _, h⟩ := P.exists_end const a c
-      ⟨_, kernel.lift_ι _ _ (by rw [Category.assoc, ← reassoc_of% h, f.comm, reassoc_of% kernel.condition (P.p a ≫ f.app a), zero_comp])⟩
-    obtain ⟨i, x⟩ : ∃ i, (P.p a ≫ f.app a) ≫ i = 𝟙 _ - p ≫ kernel.ι _ := ⟨_, Abelian.comp_epiDesc _ _ (by simp [reassoc_of% r])⟩
-    exact ⟨i, (cancel_epi (P.p a ≫ f.app a)).1 (by rw [← Category.assoc, x]; simp), 1 - e,
-      l.of fun g q => by rw [smul_sub, q]; congr 1; ext; simp [Matrix.one_apply], by simpa [h] using x⟩
-  choose i r e l h using key
-  refine ⟨P.ι, fun a => i a ≫ P.p a ≫ P.i a, fun a => P.p a ≫ f.app a, by simp [reassoc_of% P.split, r], fun a => ?_, fun m => ?_⟩
-  · obtain ⟨g, k, x⟩ := P.lies a
-    exact ⟨_, lies_mul k (l a), by simp only [← mat_comp, ← h, ← x, Category.assoc]⟩
-  · rw [Category.assoc, Category.assoc, ← reassoc_of% P.act m, f.comm, reassoc_of% r]
 
 end Presentation
 

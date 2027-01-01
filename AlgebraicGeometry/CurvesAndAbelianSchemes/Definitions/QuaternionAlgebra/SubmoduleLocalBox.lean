@@ -1,5 +1,4 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.QuaternionAlgebra.SubmoduleFiniteAdeleBox
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.QuaternionAlgebra.Order
 
 
 open scoped TensorProduct Pointwise Quaternion

@@ -49,11 +49,6 @@ theorem exists_clears : ∃ d, D.Clears d := by
     convert ((t.nsmul 4).sub (s.pow 2)).nsmul n using 1; simp only [det_times, nsmul_eq_mul, e]; ring
   exact Fin.forall_fin_two.2 ⟨by convert (s.nsmul n).add (b.zsmul Q.tr) using 1; simp; ring, by convert b.nsmul 2 using 1; simp; ring⟩
 
-theorem clears_one (g : Generates Q) : D.Clears 1 := ⟨one_ne_zero, fun {a} h => by
-  obtain ⟨⟨m, s⟩, n, t⟩ := (D.isIntegral_trace h).imp IsIntegrallyClosed.isIntegral_iff.1 IsIntegrallyClosed.isIntegral_iff.1
-  obtain ⟨i, j, b, c⟩ := g (a 0) (a 1) m n s.symm (det_times Q a ▸ t.symm)
-  simpa [Fin.forall_fin_two, b, c] using ⟨isIntegral_algebraMap (x := i), isIntegral_algebraMap (x := j)⟩⟩
-
 variable {D} in
 theorem Clears.norm_le (c : D.Clears d) {p : ℕ} [P : Fact p.Prime] {a} {r : ℚ} (n : r ≠ 0)
     (h : ∀ v : Place F, (p : 𝓞 F) ∈ v.asIdeal → ‖algebraMap F (v.adicCompletion F) (D.num a)‖ ≤ ‖(d * r : v.adicCompletion F)‖) (i) :
@@ -202,8 +197,6 @@ theorem lift_toPlane (a) : D.lift (toPlane ℓ a) = D.away * D.toAdele a := D.ex
 
 @[simp] theorem ev_lift (u) : Ideles.ev D.place (D.lift u) = 0 :=
   dense_toPlane.induction_on u (isClosed_eq (by fun_prop) (by fun_prop)) (by simp [lift_toPlane])
-
-theorem isClosedEmbedding_lift : IsClosedEmbedding D.lift := Function.LeftInverse.isClosedEmbedding D.proj_lift D.continuous_proj D.continuous_lift
 
 @[simp] theorem real_arch_lift (u) : D.real (arch (D.lift u)) = fun i => (u i).1 := funext fun i => by rw [← proj_fst, proj_lift]
 

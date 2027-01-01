@@ -48,39 +48,4 @@ theorem le_height_ideal_of_linearIndependent {n : ℕ} (v : Fin n → Fin m → 
     push_cast; gcongr; exact ih _ (hv.comp _ (Fin.succ_injective _))
 end
 
-variable (p) in
-def RankGE (n : ℕ) (H : Subgroup G) : Prop :=
-  ∃ (g : Fin n → G) (a : Fin n → G →ₜ* Multiplicative ℤ_[p]), (∀ i, g i ∈ H) ∧ ∀ i j, a i (g j) = 1 ↔ i ≠ j
-
-theorem exists_cover [IsMulTorsionFree G] {ι : Type} [Finite ι] (H : ι → Subgroup G) {n : ℕ} (h : ∀ t, RankGE p n (H t)) :
-    ∃ a : Fin n → ι → G, (∀ i t, a i t ∈ H t) ∧ (∀ i t, a i t ≠ 1) ∧ ∀ (P : Ideal (Iwasawa k G)) (N : Subgroup G), IsClosed (N : Set G) →
-      (∀ g (m : ℕ), m ≠ 0 → g ^ m ∈ N → g ∈ N) → (∀ g ∈ N, of k g - 1 ∈ P) → (∀ i, ∃ t, a i t ∈ N) → n ≤ P.height := by
-  obtain ⟨m, ⟨e⟩⟩ := IsFiniteZpModule.exists_basis (p := p) G
-  let E : (Fin m → ℤ_[p]) → G := fun v => e.symm (.ofAdd v)
-  have hE : Continuous E := e.symm.continuous
-  let sub (N : Subgroup G) : AddSubgroup (Fin m → ℤ_[p]) := (N.comap e.symm.toMonoidHom).toAddSubgroup'
-  have hsub N v : v ∈ sub N ↔ E v ∈ N := .rfl
-  obtain ⟨a, ha, hi⟩ := exists_general (R := ℤ_[p]) (fun t => sub (H t)) n fun t => by
-    obtain ⟨g, a, hg, ha⟩ := h t
-    refine ⟨fun i => (e (g i)).toAdd, fun i => by simpa [hsub, E] using hg i, Fintype.linearIndependent_iff.2 fun c hc i => ?_⟩
-    let f : (Fin m → ℤ_[p]) →+ ℤ_[p] := .mk' (fun v => (a i (E v)).toAdd) (by simp [E])
-    have hf : Continuous f := (a i).continuous.comp hE
-    have hl (c : ℤ_[p]) v : f (c • v) = c * f v :=
-      PadicInt.denseRange_natCast.induction_on c (isClosed_eq (by fun_prop) (by fun_prop))
-        fun n => by rw [Nat.cast_smul_eq_nsmul, map_nsmul, nsmul_eq_mul]
-    have h0 j : f (e (g j)).toAdd = 0 ↔ i ≠ j := by simpa [f, E] using ha i j
-    have := congrArg f hc
-    rw [map_sum, Fintype.sum_eq_single i fun j hj => by rw [hl, (h0 j).2 hj.symm, mul_zero]] at this
-    simpa [hl, h0] using this
-  refine ⟨fun i t => E (a i t), ha, fun i t => by simpa [E] using (hi fun _ => t).ne_zero i, fun P N hc hs hP ht => ?_⟩
-  choose t ht using ht
-  refine (le_height_ideal_of_linearIndependent k e _ (hi t)).trans (Ideal.height_mono (Ideal.span_le.2 ?_))
-  rintro _ ⟨g, hg, rfl⟩
-  let N' : Submodule ℤ_[p] (Fin m → ℤ_[p]) :=
-    { sub N with smul_mem' := fun c _ => TorusCoord.smul_mem_of_isClosed (sub N) (hc.preimage hE) c }
-  obtain ⟨r, hr, h⟩ := mem_sat.1 hg
-  replace h : r • (e g).toAdd ∈ N' := (Submodule.span_le (p := N')).2 (Set.range_subset_iff.2 ht) h
-  rw [PadicInt.unitCoeff_spec hr, mul_smul, N'.smul_mem_iff_of_isUnit (Units.isUnit _), ← Nat.cast_pow, Nat.cast_smul_eq_nsmul] at h
-  refine hP g (hs g _ (pow_ne_zero r.valuation (Fact.out : p.Prime).ne_zero) ?_)
-  simpa only [E, ofAdd_nsmul, map_pow, ofAdd_toAdd, e.symm_apply_apply] using (hsub N _).1 h
 end ArtinSoluble.Transversal

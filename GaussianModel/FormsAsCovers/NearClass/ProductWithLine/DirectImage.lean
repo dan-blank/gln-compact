@@ -1,6 +1,5 @@
 import GaussianModel.FormsAsCovers.NearClass.ProductWithLine.InverseImage
 import GaussianModel.FormsAsCovers.NearClass.ProductWithLine.Koszul
-import GaussianModel.FormsAsCovers.NearClass.Lift.Cone
 
 noncomputable section
 

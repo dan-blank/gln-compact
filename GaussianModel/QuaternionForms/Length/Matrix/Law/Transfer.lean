@@ -68,15 +68,11 @@ end MatrixLaw
 theorem Like.poleAt (h : Like a c) (s : ℝ) : Mx.poleAt s a = card ι * poleAt s c := by
   simp [Mx.poleAt, QuaternionForms.poleAt, h.rks, ENNReal.ofReal_mul, lintegral_const_mul']
 
-theorem Like.pole (h : Like a c) : Mx.pole a = card ι * pole c := h.poleAt 0
-
 theorem Like.len (h : Like a c) : Mx.len a = card ι * len c := by
   simp [Mx.len, QuaternionForms.len, h.rks, ← mul_one_sub, ENNReal.ofReal_mul, lintegral_const_mul']
 
 theorem Like.lenTo (h : Like a c) (s : ℝ) : Mx.lenTo s a = card ι * lenTo s c := by
   simp [Mx.lenTo, QuaternionForms.lenTo, h.rks, ← mul_one_sub, integral_const_mul]
-
-theorem Like.mean (h : Like a c) : Mx.mean a = card ι * mean c := by simp [Mx.mean, QuaternionForms.mean, h.len, h.pole, mul_sub]
 
 section
 variable [DecidableEq σ] [Nonempty σ]

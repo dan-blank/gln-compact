@@ -12,36 +12,6 @@ open GeneralLinearForms.Descent (IR auxiliary_assembly_step_holds degs allFields
 open LocalInverseRoots LocalRootsTwistInduction
 variable {k K : Type} [Field k] [NumberField k] [Field K] [NumberField K]
 
-theorem has_one {f : Form k} (e : Eigen f) : Has ⟨1, fun _ => f, 0⟩ (FunctorialLifts₂.sat f) :=
-  ⟨fun _ => rfl, e.mono fun v hv => (sat_iff fun _ => rfl).2 ⟨fun _ => FunctorialLifts₂.sat f v, fun _ => FunctorialLifts₂.HasSatakeParameterAt.sat hv, by simp⟩⟩
-theorem single {f : Form k} (e : Eigen f) {Z : RealIsobaricSum k} (h : Has Z (FunctorialLifts₂.sat f)) : ∃ g : Form k, g.n = f.n ∧ Z.rank = f.n ∧ ∀ v a, Z.HasIsobaricSatakeParameters v a → Sat v g.φ a := by
-  have hr := Multiset.card_eq_card_of_rel (FunctorialLifts₂.cancel (auxiliary_assembly_step_holds k) (unr k) (Finset.univ.val.map Z.f) {f} (by simpa using eigen h) (by simpa using e)
-    (h.2.mono fun v hv => by rw [(FunctorialLifts₂.members h.1 hv).2]; simp [FunctorialLifts₂.sy]))
-  obtain ⟨r, g, x⟩ := Z
-  obtain rfl : r = 1 := by simpa using hr
-  have s : ∀ v a, RealIsobaricSum.HasIsobaricSatakeParameters ⟨1, g, x⟩ v a → Sat v (g 0).φ a := fun v a s => by
-    obtain ⟨b, hb, rfl⟩ := (sat_iff h.1).1 s
-    simpa using hb 0
-  obtain ⟨v, -, a, b⟩ := ((degs k).inf.and_eventually (h.2.and e)).exists
-  have : (g 0).n = f.n := (s v _ a).1.symm.trans (FunctorialLifts₂.HasSatakeParameterAt.sat b).1
-  exact ⟨g 0, this, by simpa [RealIsobaricSum.rank] using this, s⟩
-
-theorem s_unr : St_unr := by
-  intro k _ _ S Y γ h hS
-  have A := s_lr k (unr k)
-  have o := fun i => has_one (eigen h i)
-  have e : lr γ = ∑ i, lr (FunctorialLifts₂.sat (Y.f i)) := by
-    rw [← Descent.RootPowerSums.lr_sum A _ _ fun i => (A.sat _ _ (o i)).1]
-    exact A.congr _ _ (h.2.mono fun v hv => by rw [← (FunctorialLifts₂.members h.1 hv).2, FunctorialLifts₂.sy_map_univ_eq_sum_sat, Finset.sum_apply])
-  refine ⟨fun i => lr (FunctorialLifts₂.sat (Y.f i)), fun i => ?_, fun v _ => by rw [e, Finset.sum_apply]⟩
-  obtain ⟨Z, hZ, full⟩ := A.full _ (A.sat _ _ (o i)).1
-  obtain ⟨g, a, b, s⟩ := single (eigen h i) hZ
-  refine ⟨g, a, fun v hv => s v _ ((full v).2 ?_ fun z hz => (hS v hv).2 z ?_)⟩
-  · have := (hS v hv).1
-    rw [e, Finset.sum_apply, Multiset.card_sum] at this
-    exact ((Finset.sum_eq_sum_iff_of_le fun j _ => by simpa [RealIsobaricSum.rank] using (isobaric_inverseRoots_spec (o j) v).2.1).1 this i (Finset.mem_univ i)).trans b.symm
-  · rw [e, Finset.sum_apply]; exact Multiset.mem_sum.2 ⟨i, Finset.mem_univ i, hz⟩
-
 theorem lr_ind {f : Form K} {S c} (h : Par f S c) (w : IsWeaklyAutomorphic (inductionToRat c)) : lr (inductionToRat c) = inductionToRat (lr c) := by
   have := s_Ra_adelesLocallyCompact K
   have := s_Ra_adelesLocallyCompact ℚ
@@ -94,15 +64,5 @@ theorem local_factors_product_induction : LocalFactorsProductInduction := by
     rw [Finset.sum_apply, this, Multiset.sum_map_sum, ← e1]
     simp
   · simp
-
-theorem s_testOf : St_testOf := by
-  rintro k _ _ _ n D m hm α ⟨τ, φ, c, e, q, u⟩
-  refine ⟨⟨φ, c, e, fun z c g => q.1.1 z g c,
-      ⟨D.u₀, D.δ, D.ϖ, fun c => (Finset.mem_sdiff.1 D.sets.2.1).2 ((D.big.2.2.1 _).2 c), D.typ.1, D.typ.2, q.1.2.1⟩,
-      fun v c => ⟨q.1.2.2.1 v ((D.big.2.2.1 v).2 c), q.2 v ((D.big.2.2.1 v).2 c)⟩⟩, ?_⟩
-  have h := Arcs.LocalZetaIntegralTheory.cusp_of c e
-  refine ⟨FunctorialLifts₂.sat ⟨m, hm, φ, h⟩, ⟨⟨m, hm, φ, h⟩, rfl, fun v hv => ?_⟩, (Arcs.LocalZetaIntegralTheory.sat_ae c).mono fun v hv => FunctorialLifts₂.sat_eq (g := ⟨m, hm, φ, h⟩) hv⟩
-  obtain ⟨β, -, s⟩ := archimedean_converse_aux_one k v ⟨m, hm, φ, h⟩
-  exact FunctorialLifts₂.HasSatakeParameterAt.sat ⟨β, s φ (Arcs.LocalZetaIntegralTheory.cl_of hm c h c e) (u v hv)⟩
 
 end GeneralLinearForms.NoTransfers

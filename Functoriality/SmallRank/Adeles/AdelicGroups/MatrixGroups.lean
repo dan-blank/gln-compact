@@ -844,33 +844,15 @@ theorem Fam.fSmooth_of_mem_whittakerModel {𝔣 : Fam n v} {z : Fin 𝔣.β.r �
   exact smooth_iff_exists_open_subgroup.2 ⟨J, hJ, fun j hj => funext fun a => by simp [rightTranslate_mul₂, e j hj]⟩
 theorem IsWhittakerFunctionGL.rt {W : GL (Fin n) (Fv F v) → ℂ} (h : IsWhittakerFunctionGL ψ W) (a) : IsWhittakerFunctionGL ψ (rt a W) := fun u hu x => by
   simp [mul_assoc, h u hu]
-theorem translate_dualW_eq_dualW_starGL (a) (W : GL (Fin n) (Fv F v) → ℂ) : rt a (dualWhittaker₂ W) = dualWhittaker₂ (rt (starGL a) W) := by
-  ext x; simp [dualWhittaker₂, starGL_mul, mul_assoc]
-def dualWhittakerLinear : (GL (Fin n) (Fv F v) → ℂ) →ₗ[ℂ] (GL (Fin n) (Fv F v) → ℂ) where
-  toFun := dualWhittaker₂
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-theorem mem_dualWhittakerSpace {P : Submodule ℂ (GL (Fin n) (Fv F v) → ℂ)} {W'} :
-    W' ∈ dualP P ↔ ∃ W ∈ P, dualWhittaker₂ W = W' := by
-  have : dualP P = P.map dualWhittakerLinear := (P.map dualWhittakerLinear).span_eq
-  rw [this]; rfl
-theorem IsRightInvariantSpace.dualP {P : Submodule ℂ (GL (Fin n) (Fv F v) → ℂ)} (h : IsRightInvariantSpace P) : IsRightInvariantSpace (dualP P) := fun a W hW => by
-  obtain ⟨W, hW', rfl⟩ := mem_dualWhittakerSpace.1 hW
-  exact mem_dualWhittakerSpace.2 ⟨_, h _ W hW', (translate_dualW_eq_dualW_starGL a W).symm⟩
 theorem continuous_starGL : Continuous (starGL : GL (Fin n) (Fv F v) → _) := 
   Units.continuous_iff.2
     ⟨continuous_matrix fun i j => Units.continuous_coe_inv.matrix_elem j.rev i.rev,
      continuous_matrix fun i j => Units.continuous_val.matrix_elem j.rev i.rev⟩
 theorem Mp.proj_lift₂ (M : Mp n v ψ) (g) : M.pr (M.lift g) = g := Function.surjInv_eq _ _
-theorem Mp.metaplectic_pr_zz_eq_one (M : Mp n v ψ) : M.pr M.zz = 1 := (M.ker _).2 (Or.inr rfl)
 theorem Mp.eq_or_eq_central_mul_of_proj_eq (M : Mp n v ψ) {x y : M.G} (h : M.pr x = M.pr y) : x = y ∨ x = M.zz * y := by
   rcases (M.ker (x * y⁻¹)).1 (by simp [h]) with e | e
   · exact Or.inl (mul_inv_eq_one.1 e)
   · exact Or.inr (mul_inv_eq_iff_eq_mul.1 e)
-theorem Mp.central_mul_self (M : Mp n v ψ) : M.zz * M.zz = 1 := by
-  rcases (M.ker (M.zz * M.zz)).1 (by simp [M.metaplectic_pr_zz_eq_one]) with e | e
-  · exact e
-  · rw [mul_eq_left.1 e, mul_one]
 theorem weilWhittakerProduct_proj (M : Mp n v ψ) (Φ : SchwartzBruhatSpace n v) {f : M.G → GL (Fin n) (Fv F v) → ℂ}
     (hf : ∀ x, f (M.zz * x) = -f x) (x : M.G) :
     wPhi M Φ f (M.pr x) = (M.ω x Φ).1 (eA n _) * f x 1 := by
@@ -1002,9 +984,6 @@ def rationalPointsGLHom (S0 : Finset (Pl F)) : GL ι F →* AdelicGL F S0 ι :=
   (GeneralLinearGroup.map (toSemilocalRing F S0)).prod (GeneralLinearGroup.map (toFiniteAdelesAway F S0))
 @[simp] theorem rationalPointsGLHom_apply (γ : GL ι F) : rationalPointsGLHom S0 γ = rationalToAdelicGL₃ γ := rfl
 theorem rationalGL_one : (rationalToAdelicGL₃ 1 : AdelicGL F S0 ι) = 1 := (rationalPointsGLHom S0).map_one
-theorem rationalGL_mul (γ γ' : GL ι F) : (rationalToAdelicGL₃ (γ * γ') : AdelicGL F S0 ι) = rationalToAdelicGL₃ γ * rationalToAdelicGL₃ γ' :=
-  (rationalPointsGLHom S0).map_mul γ γ'
-theorem rationalGL_inv (γ : GL ι F) : (rationalToAdelicGL₃ γ⁻¹ : AdelicGL F S0 ι) = (rationalToAdelicGL₃ γ)⁻¹ := (rationalPointsGLHom S0).map_inv γ
 theorem ΓL_eq : ΓL F S0 ι = (rationalPointsGLHom S0).range := (rationalPointsGLHom (F := F) S0).range.closure_eq
 theorem mem_ΓL {g : AdelicGL F S0 ι} : g ∈ ΓL F S0 ι ↔ ∃ γ, rationalToAdelicGL₃ γ = g := by rw [ΓL_eq]; rfl
 theorem mem_adelicRadicalGL_iff {wt : ι → ℤ} {g : AdelicGL F S0 ι} :
@@ -1015,10 +994,6 @@ theorem mem_adelicRadicalGL_iff {wt : ι → ℤ} {g : AdelicGL F S0 ι} :
       mul_mem' := fun ha hb => ⟨ha.1.mul hb.1, ha.2.mul hb.2⟩
       inv_mem' := fun {x} ha => ⟨ha.1.inv x.1.inv_mul, ha.2.inv x.2.inv_mul⟩ }
   exact SetLike.ext_iff.1 S.closure_eq g
-theorem rationalGL_mem_adelicRadicalGL_iff {wt : ι → ℤ} {γ : GL ι F} :
-    (rationalToAdelicGL₃ γ : AdelicGL F S0 ι) ∈ adelicUnipotentRadicalGL F S0 ι wt ↔ γ ∈ unipotentRadicalGL wt F := by
-  rw [mem_adelicRadicalGL_iff, mem_unipotentRadicalGL]
-  exact ⟨fun h => Rad.of_map toSemilocalRing_injective h.1, fun h => ⟨h.map _, h.map _⟩⟩
 theorem abDet_one : abDet (1 : AdelicGL F S0 ι) = 1 := by
   simp [abDet, semilocalAbs_one, finiteAdelicAbs_one]
 theorem abDet_mul (a b : AdelicGL F S0 ι) : abDet (a * b) = abDet a * abDet b := by

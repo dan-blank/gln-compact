@@ -137,11 +137,6 @@ end TV
 theorem tuple_measurable {σ : Type} {Z : σ → NameSampleSpace → ℤ} (h : ∀ α, Loc (Z α)) : Measurable fun ω α => Z α ω :=
   Measurable.of_eval fun α => loc_measurable (h α)
 
-theorem tuple_ne_le {σ : Type} [Fintype σ] (Z Z' : σ → NameSampleSpace → ℤ) :
-    UniformNameMeasure.real {ω | (fun α => Z α ω) ≠ fun α => Z' α ω} ≤ ∑ α, UniformNameMeasure.real {ω | Z α ω ≠ Z' α ω} := by
-  refine (measureReal_mono fun ω hω => ?_).trans (measureReal_iUnion_fintype_le _)
-  exact Set.mem_iUnion.2 (Function.ne_iff.1 hω)
-
 theorem indepFun_of_indep {α β : Type} [MeasurableSpace α] [MeasurableSpace β] [DiscreteMeasurableSpace α]
     [DiscreteMeasurableSpace β] [Countable α] [Countable β] {f : NameSampleSpace → α} {g : NameSampleSpace → β} (h : Indep f g) :
     ProbabilityTheory.IndepFun f g UniformNameMeasure := by
@@ -203,33 +198,6 @@ theorem Exp.tendsto_log {u : ℕ → ℕ} (h : R.Exp (cst u)) : Tendsto (fun i =
       simpa using hi
   have := tendsto_sz (Eventually.of_forall fun i => Real.log_natCast_nonneg (u i)) hb
   exact ⟨this.1, this.2.1⟩
-theorem IsNegligible₂.sum {δ : σ → ℕ → ℝ} (h : ∀ α, R.IsNegligible₂ (δ α)) : R.IsNegligible₂ fun i => ∑ α, δ α i :=
-  IsBigO.fun_sum fun α _ => h α
-theorem IsNegligible₂.mono' {δ δ' : ℕ → ℝ} (h : R.IsNegligible₂ δ') (h0 : ∀ᶠ i in (R.U : Filter ℕ), 0 ≤ δ i)
-    (hle : ∀ᶠ i in (R.U : Filter ℕ), δ i ≤ δ' i) : R.IsNegligible₂ δ := by
-  refine (IsBigO.of_norm_eventuallyLE ?_).trans h
-  filter_upwards [h0, hle] with i a b
-  exact (Real.norm_of_nonneg a).trans_le b
-theorem IsNegligible₂.mono {δ δ' : ℕ → ℝ} (h : R.IsNegligible₂ δ') (h0 : ∀ i, 0 ≤ δ i) (hle : ∀ i, δ i ≤ δ' i) : R.IsNegligible₂ δ :=
-  h.mono' (Eventually.of_forall h0) (Eventually.of_forall hle)
-theorem IsNegligible₂.congr' {δ δ' : ℕ → ℝ} (h : R.IsNegligible₂ δ) (e : ∀ᶠ i in (R.U : Filter ℕ), δ i = δ' i) : R.IsNegligible₂ δ' :=
-  IsBigO.congr' h e EventuallyEq.rfl
-
-theorem AlmostEqual.comp {Z Z' : σ → IntVariableSeq} (h : ∀ α, R.AlmostEqual (Z α) (Z' α)) (f : ℕ → (σ → ℤ) → ℤ) :
-    R.AlmostEqual (fun i ω => f i fun α => Z α i ω) fun i ω => f i fun α => Z' α i ω :=
-  (IsNegligible₂.sum h).mono (fun _ => measureReal_nonneg) fun i =>
-    le_trans (measureReal_mono fun _ hω hc => hω (congrArg (f i) hc)) (tuple_ne_le (Z · i) (Z' · i))
-
-theorem Config.negligible_map_config {Z : σ → IntVariableSeq} {z} (h : R.Config Z z) {β : Type} [MeasurableSpace β]
-    [DiscreteMeasurableSpace β] (F : ℕ → (σ → ℤ) → β) :
-    R.IsNegligible₂ fun i => tv (UniformNameMeasure.map fun ω => F i fun α => Z α i ω) ((Measure.pi fun α => boxLaw (z α i)).map (F i)) := by
-  refine IsNegligible₂.mono h.2.2 (fun _ => totalVariation_nonneg _ _) fun i => ?_
-  have := totalVariation_map_le (UniformNameMeasure.map fun ω α => Z α i ω) (Measure.pi fun α => boxLaw (z α i)) (F i)
-  rwa [Measure.map_map Measurable.of_discrete (tuple_measurable (h.1 · i))] at this
-
-theorem Config.comp {Z : σ → IntVariableSeq} {z} (h : R.Config Z z) (e : τ ↪ σ) : R.Config (Z ∘ e) (z ∘ e) :=
-  ⟨fun β => h.1 (e β), fun β => h.2.1 (e β), by
-    simpa only [ProductLaws.pi_map_comp, Function.comp_apply] using h.negligible_map_config fun _ x β => x (e β)⟩
 end Regime
 
 end AbcFoundations.Heights

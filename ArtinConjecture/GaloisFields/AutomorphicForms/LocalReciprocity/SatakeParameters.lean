@@ -47,44 +47,6 @@ theorem loc_of {v : RamanujanSelberg.Pl F} {φ χ : RamanujanSelberg.G F n → �
   subst e
   exact h2 _ ha
 
-theorem loc_inj {v : RamanujanSelberg.Pl F} {σ : LocalCorrespondence.Irr (lf v) n} {T : σ.V →ₗ[ℂ] (RamanujanSelberg.G F n → ℂ)}
-    (hT0 : T ≠ 0) (hTe : ∀ g y x, T (σ.π g y) x = T y (x * RamanujanSelberg.finitePlaceEmbedding v g)) : Function.Injective T := by
-  rw [← LinearMap.ker_eq_bot]
-  have hst : ∀ (g : (lf v).G n) ⦃y : σ.V⦄, y ∈ LinearMap.ker T → σ.π g y ∈ LinearMap.ker T := fun g y hy => by
-    simp only [LinearMap.mem_ker] at hy ⊢
-    funext x
-    rw [hTe, hy]
-    rfl
-  rcases σ.irr.eq_bot_or_eq_top ⟨LinearMap.ker T, hst⟩ with e | e
-  · exact congrArg Subrepresentation.toSubmodule e
-  · exfalso
-    apply hT0
-    have e' := congrArg Subrepresentation.toSubmodule e
-    ext y : 1
-    have hy : y ∈ LinearMap.ker T := by
-      change y ∈ (⟨LinearMap.ker T, hst⟩ : Subrepresentation σ.π).toSubmodule
-      rw [e']
-      trivial
-    exact hy
-
-theorem sat_T {v : RamanujanSelberg.Pl F} {σ : LocalCorrespondence.Irr (lf v) n} {T : σ.V →ₗ[ℂ] (RamanujanSelberg.G F n → ℂ)}
-    (hTe : ∀ g y x, T (σ.π g y) x = T y (x * RamanujanSelberg.finitePlaceEmbedding v g)) {a : Multiset ℂ} {y0 : σ.V}
-    (hc : a.card = n) (hK : ∀ k ∈ RamanujanSelberg.KO v n, σ.π k y0 = y0)
-    (hH : ∀ ϖ, RamanujanSelberg.Unif v ϖ → ∀ i ≤ n, ∑ᶠ h ∈ MulAction.orbit (RamanujanSelberg.KO v n)
-      ((RamanujanSelberg.blockScalarDiagonal i ϖ : GL (Fin n) (v.adicCompletion F)) : _ ⧸ RamanujanSelberg.KO v n), σ.π h.out y0 =
-        ((√(RamanujanSelberg.q v) : ℂ) ^ (i * (n - i)) * a.esymm i) • y0) : RamanujanSelberg.Sat v (T y0) a := by
-  refine ⟨hc, fun k hk g => ?_, fun ϖ hϖ i hi g => ?_⟩
-  · rw [← hTe, hK k hk]
-  · have hfin : (MulAction.orbit (RamanujanSelberg.KO v n)
-        ((RamanujanSelberg.blockScalarDiagonal i ϖ : GL (Fin n) (v.adicCompletion F)) : _ ⧸ RamanujanSelberg.KO v n)).Finite :=
-      ((RamanujanSelberg.hkL F n v).2.2.2 ϖ hϖ i hi).1
-    have h1 := congrArg (fun y => T y g) (hH ϖ hϖ i hi)
-    simp only [finsum_mem_eq_finite_toFinset_sum _ hfin, map_sum, map_smul, Finset.sum_apply,
-      Pi.smul_apply, smul_eq_mul] at h1
-    unfold RamanujanSelberg.hecke
-    rw [finsum_mem_eq_finite_toFinset_sum _ hfin]
-    simp only [← hTe]
-    exact h1
 end glob
 
 end ArtinGaloisProofs.SatakeLocalReciprocity

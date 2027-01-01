@@ -34,10 +34,6 @@ theorem differentiableOn_mellin_halfPlane (c : Continuous L) (p : ∀ t, 0 < L t
   exact mul_le_mul_of_nonneg_left (rpow_le_rpow_add_rpow₂ (p t) hz.1.le hz.2.le) (norm_nonneg _)
 theorem mellinIntegrable_of_hasCompactSupport [IsFiniteMeasureOnCompacts μ] (c : Continuous L) (p : ∀ t, 0 < L t) (m : Continuous ω)
     (k : HasCompactSupport ω) (s) : MellinIntegrable μ L ω s := (m.mul (continuous_ofReal_cpow_of_pos c p s)).integrable_of_hasCompactSupport k.mul_right
-theorem differentiable_mellin_of_hasCompactSupport [IsFiniteMeasureOnCompacts μ] (c : Continuous L) (p : ∀ t, 0 < L t) (m : Continuous ω)
-    (k : HasCompactSupport ω) : Differentiable ℂ (MellinIntegral μ L ω) := fun s =>
-  (differentiableOn_mellin_halfPlane c p m.measurable (a := s.re - 1) fun σ _ => mellinIntegrable_of_hasCompactSupport c p m k σ).differentiableAt
-    ((isOpen_lt continuous_const Complex.continuous_re).mem_nhds (sub_one_lt s.re))
 theorem int_ne [μ.IsOpenPosMeasure] {f g : X → ℂ} (fc : Continuous f) (i : Integrable (fun t => f t * g t) μ)
     {x₀} (h0 : f x₀ ≠ 0) (h : ∀ t, f t ≠ 0 → 0 ≤ f t ∧ 0 < (g t).re) : ∫ t, f t * g t ∂μ ≠ 0 := fun z => by
   have e : ∀ t, f t ≠ 0 → 0 < (f t * g t).re := fun t e => by
@@ -98,78 +94,6 @@ theorem Hol.shift (a : ℂ) (h : Hol (x + a) M) : Hol x fun s => M (s + a) := by
   exact ⟨_, _, c.comp (by fun_prop) m, d.comp (by fun_prop) m, e, (lR_add a).eventually f⟩
 theorem hol_div {p q : ℂ → ℂ} (a : Differentiable ℂ p) (b : Differentiable ℂ q) (c : q x ≠ 0) (d : ∀ᶠ s in lR, M s * q s = p s) :
     Hol x M := ⟨p, q, a.differentiableOn, b.differentiableOn, c, d⟩
-theorem hol_end {a b r : ℂ → ℂ} (h : Hol x M) (ha : Differentiable ℂ a) (hb : Differentiable ℂ b) (hr : Differentiable ℂ r)
-    (b0 : b ≠ 0) (r0 : r x ≠ 0) (e : ∀ᶠ s in lR, a s * M s = r s * b s) : ¬ 0 < meromorphicOrderAt (a / b) x := fun o => by
-  obtain ⟨p, q, c, d, q0, f⟩ := h
-  have U : IsOpen {s : ℂ | x.re - 1 < s.re} := isOpen_lt continuous_const Complex.continuous_re
-  have xU : x ∈ {s : ℂ | x.re - 1 < s.re} := sub_one_lt x.re
-  obtain ⟨y, hy⟩ := ev_lR.1 (e.and f)
-  have k := ((ha.differentiableOn.mul c).analyticOnNhd U).eqOn_of_preconnected_of_eventuallyEq
-    (((hr.differentiableOn.mul d).mul hb.differentiableOn).analyticOnNhd U) (convex_halfSpace_re_gt _).isPreconnected
-    (z₀ := (max y x.re + 1 : ℝ)) (by simp only [mem_ofPred_eq, Complex.ofReal_re]; linarith [le_max_right y x.re]) (by
-      filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
-        (show y < Complex.re ((max y x.re + 1 : ℝ) : ℂ) by simp only [Complex.ofReal_re]; linarith [le_max_left y x.re])] with s hs
-      simp only [Pi.mul_apply, ← (hy s hs).2]; linear_combination q s * (hy s hs).1)
-  have t1 := (tendsto_zero_of_meromorphicOrderAt_pos o).mul
-    ((c.continuousOn.continuousAt (U.mem_nhds xU)).tendsto.mono_left nhdsWithin_le_nhds)
-  have t2 := ((hr.continuous.continuousAt.mul (d.continuousOn.continuousAt (U.mem_nhds xU))).tendsto.mono_left
-    (nhdsWithin_le_nhds (s := {x}ᶜ)))
-  refine mul_ne_zero r0 q0 ((tendsto_nhds_unique_of_eventuallyEq t2 t1 ?_).trans (zero_mul _))
-  filter_upwards [C4.ev_ne hb b0 x, nhdsWithin_le_nhds (U.mem_nhds xU)] with s z hs
-  have := k hs
-  simp only [Pi.mul_apply, Pi.div_apply] at this ⊢
-  field_simp; linear_combination -this
-theorem measurable_GB {μ : ℝ} {h : ℝ → ℝ} (c : Continuous h) : Measurable (GammaWeightedTransform μ h) :=
-  (StronglyMeasurable.integral_prod_right' (ν := volume.restrict (Ioi 0))
-    (f := fun z : ℝ × ℝ => gam μ z.2 * h (2 * Real.pi * z.1 / z.2)) (Measurable.stronglyMeasurable
-      ((by unfold gam; fun_prop : Measurable fun z : ℝ × ℝ => gam μ z.2).mul (c.measurable.comp (by fun_prop))))).measurable
-theorem hol_mellin_of_hol_mellin_mul_besselKernel {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] {η : Measure X} {L : X → ℝ} {ω : X → ℂ}
-    (c : Continuous L) (p : ∀ t, 0 < L t) (m : Measurable ω) (i : ∀ᶠ s in lR, MellinIntegrable η L ω s) {μ : ℝ} (hμ : 0 < μ)
-    (H : ∀ l > (0 : ℝ), Hol x (MellinIntegral η L fun t => ω t * GammaWeightedTransform μ (fun τ => Real.exp (-(l * τ))) (L t))) : Hol x (MellinIntegral η L ω) := by
-  have mm : ∀ {h : ℝ → ℝ}, Continuous h → Measurable fun t => (GammaWeightedTransform μ h (L t) : ℂ) := fun a =>
-    Complex.measurable_ofReal.comp ((measurable_GB a).comp c.measurable)
-  have ii : ∀ h ∈ HS, ∀ s, MellinIntegrable η L ω s → MellinIntegrable η L (fun t => ω t * GammaWeightedTransform μ h (L t)) s := fun h hh s a => by
-    obtain ⟨hc, C, b⟩ := HS_bd hh
-    simpa only [MellinIntegrable, mul_right_comm] using a.mul_bdd (mm hc).aestronglyMeasurable
-      (.of_forall fun t => by simpa using abs_GB_le hμ b (p t).le)
-  have k : ∀ h ∈ HS, Hol x (MellinIntegral η L fun t => ω t * GammaWeightedTransform μ h (L t)) := fun h hh => by
-    induction hh using Submodule.span_induction with
-    | mem _ m => obtain ⟨l, l0, rfl⟩ := m; exact H l l0
-    | zero => exact (hol_const 0).congr (by simp [MellinIntegral, GammaWeightedTransform])
-    | add f g a b u w =>
-      refine (u.add w).congr (i.mono fun s z => ?_)
-      obtain ⟨fc, C, fb⟩ := HS_bd a
-      obtain ⟨gc, D, gb⟩ := HS_bd b
-      rw [MellinIntegral, MellinIntegral, MellinIntegral, ← integral_add (ii f a s z) (ii g b s z)]
-      refine integral_congr_ae (.of_forall fun t => ?_)
-      simp only [GammaWeightedTransform, Pi.add_apply, mul_add, integral_add (integrableOn_gam_mul hμ fc fb (p t).le) (integrableOn_gam_mul hμ gc gb (p t).le)]
-      push_cast; ring
-    | smul r f a u =>
-      refine ((hol_const r).mul u).congr (.of_forall fun s => ?_)
-      rw [MellinIntegral, MellinIntegral, ← integral_const_mul]
-      refine integral_congr_ae (.of_forall fun t => ?_)
-      simp only [GammaWeightedTransform, Pi.smul_apply, smul_eq_mul, mul_left_comm _ r, integral_const_mul]
-      push_cast; ring
-  obtain ⟨y, hy⟩ := ev_lR.1 i
-  obtain ⟨N, hN⟩ := exists_nat_gt (y - (x.re - 1))
-  obtain ⟨h, a, C, b⟩ := kill hμ N
-  obtain ⟨hc, D, hD⟩ := HS_bd a
-  have g0 : (GammaWeightedTransform μ 1 0 : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2
-    (GB_pos_of_pos hμ continuous_one (C := 1) (by simp) (by simp) le_rfl).ne'
-  have E := differentiableOn_mellin_halfPlane (μ := η) c p (ω := fun t => ω t * (GammaWeightedTransform μ h (L t) - GammaWeightedTransform μ 1 0)) (m.mul ((mm hc).sub measurable_const))
-    (a := x.re - 1) fun σ hσ => by
-      refine ((hy (σ + (μ + (N + 1 : ℕ)) : ℝ) (by simp only [Complex.ofReal_re]; push_cast; linarith)).norm.const_mul C).mono'
-        ((m.mul ((mm hc).sub measurable_const)).mul (continuous_ofReal_cpow_of_pos c p _).measurable).aestronglyMeasurable (.of_forall fun t => ?_)
-      simp only [norm_mul, norm_ofReal_cpow_eq_rpow_re_of_pos p, Complex.ofReal_re, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs]
-      rw [Real.rpow_add (p t)]
-      calc _ ≤ ‖ω t‖ * (C * L t ^ (μ + (N + 1 : ℕ))) * L t ^ σ := by
-            gcongr; exacts [(Real.rpow_pos_of_pos (p t) _).le, b _ (p t)]
-        _ = _ := by ring
-  refine ((hol_const (GammaWeightedTransform μ 1 0 : ℂ)⁻¹).mul ((k h a).add ((hol_const (-1)).mul (hol_of E)))).congr (i.mono fun s z => ?_)
-  simp only [MellinIntegral, mul_sub, sub_mul]
-  rw [integral_sub (ii h a s z) (by simpa only [mul_right_comm] using z.mul_const (GammaWeightedTransform μ 1 0 : ℂ))]
-  simp only [mul_right_comm _ (GammaWeightedTransform μ 1 0 : ℂ), integral_mul_const]
-  field_simp; ring
 end RankinSelbergTheory.ArchimedeanUnfolding₂
 end
 end

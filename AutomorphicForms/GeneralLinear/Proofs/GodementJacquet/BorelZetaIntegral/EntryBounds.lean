@@ -10,27 +10,6 @@ open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.SymmetricFunct
 section
 variable {K : Type} [NormedField K]
 
-theorem rpow_le (x : Kˣ) (e : ℝ) (k : ℕ) (M : ℝ) (he : |e| ≤ k) (hM : max ‖x.val‖ ‖x.val‖⁻¹ ≤ M) :
-    ‖x.val‖ ^ e ≤ M ^ k := by
-  have hx : 0 < ‖x.val‖ := norm_pos_iff.2 x.ne_zero
-  have hm : 1 ≤ max ‖x.val‖ ‖x.val‖⁻¹ := by
-    rcases le_total 1 ‖x.val‖ with h | h
-    · exact h.trans (le_max_left _ _)
-    · exact (one_le_inv₀ hx).2 h |>.trans (le_max_right _ _)
-  have h1 : ‖x.val‖ ^ e ≤ (max ‖x.val‖ ‖x.val‖⁻¹) ^ |e| := by
-    rcases le_total 1 ‖x.val‖ with h | h
-    · calc ‖x.val‖ ^ e ≤ ‖x.val‖ ^ |e| := Real.rpow_le_rpow_of_exponent_le h (le_abs_self e)
-        _ ≤ _ := Real.rpow_le_rpow hx.le (le_max_left _ _) (abs_nonneg e)
-    · have hi : 1 ≤ ‖x.val‖⁻¹ := (one_le_inv₀ hx).2 h
-      calc ‖x.val‖ ^ e = (‖x.val‖⁻¹) ^ (-e) := by
-            rw [Real.inv_rpow hx.le, Real.rpow_neg hx.le, inv_inv]
-        _ ≤ (‖x.val‖⁻¹) ^ |e| := Real.rpow_le_rpow_of_exponent_le hi (neg_le_abs e)
-        _ ≤ _ := Real.rpow_le_rpow (inv_nonneg.2 hx.le) (le_max_right _ _) (abs_nonneg e)
-  calc ‖x.val‖ ^ e ≤ _ := h1
-    _ ≤ (max ‖x.val‖ ‖x.val‖⁻¹) ^ (k : ℝ) := Real.rpow_le_rpow_of_exponent_le hm he
-    _ = (max ‖x.val‖ ‖x.val‖⁻¹) ^ k := Real.rpow_natCast _ _
-    _ ≤ M ^ k := pow_le_pow_left₀ (by positivity) hM k
-
 theorem bn_sz_mul_mul_left {n : ℕ} (g x : GL (Fin n) K) (C : ℝ) (hC : 0 ≤ C) (hx : HasEntriesBoundedBy C x) : HasEntriesBoundedBy (GodementJacquet.sz g * C) (g * x) := by
   have hs : ∀ a b, ‖g.val a b‖ ≤ GodementJacquet.sz g ∧ ‖g.inv a b‖ ≤ GodementJacquet.sz g := by
     intro a b
@@ -68,11 +47,6 @@ theorem bn_sz_mul_mul_left {n : ℕ} (g x : GL (Fin n) K) (C : ℝ) (hC : 0 ≤ 
           rw [norm_mul]; exact mul_le_mul_of_nonneg_right (hx a d).2 (norm_nonneg _)
       _ = C * ∑ d, ‖g.inv d b‖ := by rw [Finset.mul_sum]
       _ ≤ _ := by rw [mul_comm (GodementJacquet.sz g)]; exact mul_le_mul_of_nonneg_left (hcol b) hC
-
-theorem one_le_sz {n : ℕ} (g : GL (Fin n) K) : 1 ≤ GodementJacquet.sz g := by
-  unfold GodementJacquet.sz
-  have : 0 ≤ ∑ a, ∑ b, (‖g.val a b‖ + ‖g.inv a b‖) := Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => by positivity
-  linarith
 
 theorem bn_sz_self {n : ℕ} (g : GL (Fin n) K) : HasEntriesBoundedBy (GodementJacquet.sz g) g := by
   have h := bn_sz_mul_mul_left g 1 1 zero_le_one (fun a b => by

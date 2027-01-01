@@ -90,37 +90,6 @@ theorem exists_rank (big : X.IsBig h) : ∃ u > (0 : ℝ), ∃ lin : (P₀ → �
   simp only [map_smul, LinearMap.smul_apply, smul_eq_mul, id] at this large
   nlinarith [mul_lt_mul_of_pos_left large (one_pos.trans_le one), big.3]
 
-open Summit.Line in
-theorem line : Projects X.line (.funLeft ℝ ℝ Prod.fst ∘ₗ pull) where
-  convex c := isConvex_fst (k.convex c)
-  rank {h} c := by
-    have int {u} (c : IsConvex u) : Integrable (X.profile u) := IntegrableOn.integrable_of_forall_notMem_eq_zero (s := .Ioo (lo u) (hi u))
-      (Integrable.of_bound (X.measurable_profile c).restrict _ (.of_forall fun _ => X.abs_profile_le c)) fun _ o => Set.indicator_of_notMem o _
-    have eq {B : P → ℝ} (b : IsConvex B) : X.profile (h + B ∘ Prod.fst) = (Set.Ioo (lo h) (hi h)).indicator fun t => X.vol (slice h t + B) := by
-      obtain ⟨C, l⟩ := b.isDivisor.exists_le
-      have ends : HasEnds (h + B ∘ Prod.fst) (lo h) (hi h) := ⟨(hasEnds c).1, fun ε p => let ⟨M, k⟩ := (hasEnds c).2 ε p
-        ⟨M + C, fun x => by dsimp; grw [add_sub_right_comm, abs_add_le, k, l.2]; linarith⟩⟩
-      rw [Model.profile, ends.eq.1, ends.eq.2]
-      refine Set.indicator_congr fun t m => congrArg _ (funext fun p => ?_)
-      obtain ⟨η, z, M, -, l⟩ := (hasEnds c).proper m
-      refine .trans (iInf_congr fun _ => add_sub_right_comm ..) (ciInf_add ⟨-(M * majorant p), Set.forall_mem_range.2 fun υ => ?_⟩ (B p)).symm
-      linarith [(l p).2 υ, mul_nonneg z.le (abs_nonneg υ)]
-    choose! u e using fun t m => k.rank (isConvex_slice (t := t) c m)
-    refine ⟨∫ t, (Set.Ioo (lo h) (hi h)).indicator u t, fun D E a b => ?_⟩
-    have i {D} (a : IsConvex D) : Integrable (X.profile (h + pull D ∘ Prod.fst)) := int (c.plus (isConvex_fst (k.convex a)))
-    refine .trans ?_ ((integral_sub' ((i (a.plus b)).add (int c)) ((i a).add (i b))).symm.trans ((congrArg _ (funext fun t => ?_)).trans (integral_mul_const ..)))
-    · rw [integral_add' (i (a.plus b)) (int c), integral_add' (i a) (i b)]; rfl
-    rw [eq (k.convex a), eq (k.convex b), eq (k.convex (a.plus b))]
-    by_cases m : t ∈ Set.Ioo (lo h) (hi h)
-    · simpa only [Pi.sub_apply, Pi.add_apply, Model.profile, Set.indicator_of_mem m] using! e t m a b
-    · simp [Model.profile, m]
-  pos := by
-    obtain ⟨h, D, c, a, pos⟩ := k.pos
-    have e {B} (b : IsConvex B) : X.line.vol (h ∘ Prod.fst + Near.Line.pt + B ∘ Prod.fst) = X.vol (h + B) :=
-      .trans (congrArg _ (by rw [one_smul, add_right_comm]; rfl)) ((X.vol_line_pt (c.plus b) zero_le_one).trans (one_mul _))
-    exact ⟨_, D, (isConvex_fst c).plus isConvex_pt, a, pos.trans_eq (.symm congr($(e (k.convex (a.plus a))) + $(show X.line.vol (h ∘ Prod.fst + Near.Line.pt) = X.vol h by
-      simpa using e convex_zero) - ($(e (k.convex a)) + $(e (k.convex a)))))⟩
-
 end Projects
 end
 

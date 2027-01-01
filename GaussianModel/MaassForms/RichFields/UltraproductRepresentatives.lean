@@ -82,18 +82,4 @@ theorem _root_.GaussianFoundations.Class.uprod_inf_on : Class.uprod 𝒰 (fun i 
 
 end
 
-section
-variable {A B : ∀ i, (K i).Sub ι} [HasLim A] [HasLim B]
-
-theorem exists_ultralimit_mem_between (y : Class.uprod 𝒰 P Y) (a : ∀ i, P i (A i)) (b : ∀ i, P i (B i)) (l : ∀ i, A i ≤ B i)
-    (lo : ulim 𝒰 A ≤ Y) (hi : Y ≤ ulim 𝒰 B) : ∃ X, HasLim X ∧ (∀ i, P i (X i)) ∧ (∀ i, A i ≤ X i) ∧ (∀ i, X i ≤ B i) ∧ ulim 𝒰 X = Y := by
-  obtain ⟨X, _, x, rfl⟩ := y
-  exact ⟨fun i => A i ⊔ X i ⊓ B i, inferInstance, fun i => by in_class, fun _ => le_sup_left, fun i => sup_le (l i) inf_le_right, by simp [lo, hi]⟩
-
-theorem exists_ultralimit_between (l : ∀ i, A i ≤ B i) (lo : ulim 𝒰 A ≤ Y) (hi : Y ≤ ulim 𝒰 B) :
-    ∃ X, HasLim X ∧ (∀ i, A i ≤ X i) ∧ (∀ i, X i ≤ B i) ∧ ulim 𝒰 X = Y :=
-  let ⟨X, s, _, h⟩ := exists_ultralimit_mem_between (Class.uprod_top Y) (fun _ => trivial) (fun _ => trivial) l lo hi; ⟨X, s, h⟩
-
-end
-
 end Maass

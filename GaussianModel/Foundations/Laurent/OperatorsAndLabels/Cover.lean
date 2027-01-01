@@ -60,14 +60,9 @@ include h
 
 theorem inv : Y'.IsIso Y m⁻¹ := ⟨by simpa using h.right.inv, by simpa using h.left.inv⟩
 theorem comp_inv : Comp m m⁻¹ Y.toLink := h.left.div_right
-theorem inv_comp : Comp m⁻¹ m Y'.toLink := h.right.div_left
-
 theorem comp (k : Y'.IsIso Y'' n) : Comp m n (m * n) := let ⟨_, r, _⟩ := h.right.exists_assoc k.left; r.eq ▸ r
 
 theorem mul (k : Y'.IsIso Y'' n) : Y.IsIso Y'' (m * n) := ⟨(h.left.assoc (h.comp k)).1 (h.comp k), ((h.comp k).assoc k.right).2 (h.comp k)⟩
-
-theorem mul_assoc {X p} (k : Y'.IsIso Y'' n) (l : Y''.IsIso X p) : m * n * p = m * (n * p) :=
-  (((h.comp k).assoc (k.comp l)).2 (h.comp (k.mul l))).eq
 
 theorem image (φ : R →ₒ R') : (Y.image φ).IsIso (Y'.image φ) (m.image φ) := ⟨h.left.image φ, h.right.image φ⟩
 theorem push (π : G →ₜ* H) : (Y.push π).IsIso (Y'.push π) (m.push π) := ⟨h.left.push π, h.right.push π⟩
@@ -85,15 +80,6 @@ theorem commute (k : Y.IsIso Y' n) (ab : a ⫫ b) : (m a b).Commute (n a b) := b
   exact (h.commute_first Y.isIso ab f.1.symm f.2.symm).mul_right (h.commute_second k f.1.symm ab f.2)
 
 end IsIso
-
-theorem exists_joint [Finite ι] (Y : Cover R G) {a : ι → Frame} (s : Pairwise (a · ⫫ a ·)) :
-    ∃ P : Label R (ι → G), ∀ i j, i ≠ j → Y (a i) (a j) = P.map fun x => x i * (x j)⁻¹ := Link.exists_joint (fun _ _ _ => Y.comp) s
-
-theorem IsIso.exists_joint [Finite ι] (h : Y.IsIso Y' m) (p : ι → Prop) [DecidablePred p] {a : ι → Frame} (s : Pairwise (a · ⫫ a ·)) :
-    ∃ P : Label R (ι → G), ∀ i j, i ≠ j →
-      (if p i then if p j then Y.toLink else m else if p j then m⁻¹ else Y'.toLink) (a i) (a j) = P.map fun x => x i * (x j)⁻¹ := by
-  refine Link.exists_joint (fun i j k => ?_) s
-  split_ifs <;> simp only [Cover.comp, h.left, h.right, h.inv.left, h.inv.right, h.comp_inv, h.inv_comp]
 
 def Isomorphic (Y Y' : Cover R G) : Prop := ∃ m, Y.IsIso Y' m
 
@@ -116,19 +102,6 @@ instance : IsEquiv (Cover R G) (· ≋ ·) where
   refl := .refl
   trans _ _ _ := .trans
   symm _ _ := .symm
-
-theorem isIso_reframe (Y : Cover R G) (f) : (Y.reframe f).IsIso Y (Y.toLink.reframe f (.id _)) :=
-  ⟨Y.comp.reframe _ _ _, by simpa using Y.comp.reframe f (.id _) (.id _)⟩
-
-theorem prod_push_fst : (Y.prod Z).push (.fst G H) ≋ Y := by
-  convert (Y.isIso_reframe ⟨Frame.fst, by simp⟩).iso using 1
-  refine Cover.ext fun a b h => ?_
-  simpa [h] using! Commute.pair_fst (u := Y a.fst b.fst) (v := Z a.snd b.snd) (m := measurable_fst) (Apart.labels (by apart))
-
-theorem prod_push_snd : (Y.prod Z).push (.snd G H) ≋ Z := by
-  convert (Z.isIso_reframe ⟨Frame.snd, by simp⟩).iso using 1
-  refine Cover.ext fun a b h => ?_
-  simpa [h] using! Commute.pair_snd (u := Y a.fst b.fst) (v := Z a.snd b.snd) (m := measurable_snd) (Apart.labels (by apart))
 
 variable {u u' : Frame →[Sym] Label R G}
 

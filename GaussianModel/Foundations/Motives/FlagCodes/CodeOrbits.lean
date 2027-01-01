@@ -85,9 +85,6 @@ def group : Subgroup (Z.ker × Z.ker) := l.colours.range.topologicalClosure
 
 instance : CompactSpace l.group := isCompact_iff_compactSpace.1 isClosed_closure.isCompact
 
-def hom : Z →ₜ* l.group := ⟨l.colours.codRestrict _ fun z => subset_closure ⟨z, rfl⟩, .subtype_mk (.prodMk (Z.continuous_phase.subtype_mk _)
-  ((Z.continuous_phase.comp (l.continuous.comp Z.continuous_pos)).subtype_mk _)) _⟩
-
 variable (ρ) in
 def Holds (Y : ℝ → L.SubspaceFlag) : Prop := (Y 0).In (N ·) ∧ ∀ ξ, move ρ (l.toFun ξ) (Y 0) = Y ξ
 

@@ -77,14 +77,6 @@ theorem preserves_iSup_img {σ : Type} [Countable σ] (ρ : Act R B) (b : σ →
 theorem preserves_img_of_apart {ρ : Act A R} {b : R} (h : b ⫫ ρ) : ρ.Preserves (img b) :=
   preserves_of_apart b fun _ _ => (Apart.comm (by apart)).mem_stab
 
-theorem Preserves.sup (h : ρ.Preserves I) (k : ρ.Preserves J) (i : Lies univ I) (j : Lies univ J) : ρ.Preserves (I ⊔ J) := by
-  obtain ⟨f, l⟩ := exists_frame_of_lies (lies_pair (Nominal.lies ρ) (lies_pair i j))
-  exact preserves_of_apart f fun a m => have := l.of_frame m; RIdeal.mem_stab_sup (h (by apart!) (by apart!)) (k (by apart!) (by apart!))
-
-theorem Preserves.inf (h : ρ.Preserves I) (k : ρ.Preserves J) (i : Lies univ I) (j : Lies univ J) : ρ.Preserves (I ⊓ J) := by
-  obtain ⟨f, l⟩ := exists_frame_of_lies (lies_pair (Nominal.lies ρ) (lies_pair i j))
-  exact preserves_of_apart f fun a m => have := l.of_frame m; RIdeal.mem_stab_inf (h (by apart!) (by apart!)) (k (by apart!) (by apart!))
-
 theorem Preserves.mul_idem (h : ρ.Preserves (img e)) (i : e * e = e) {a} (k : a ⫫ ρ) (l : a ⫫ e) : e * ρ a * e = ρ a * e :=
   (mul_assoc ..).trans ((mem_img_idem i).1 (h k (by apart) e (self_mem_img e)))
 

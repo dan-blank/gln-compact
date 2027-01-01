@@ -35,7 +35,4 @@ def ExistsCharacterWithLocalComponents : Prop := ∀ (k : Type) [Field k] [Numbe
   ∃ (χ : (Ad k)ˣ →* ℂ) (κ : Pl k → ℂ), IsChar χ ∧ AtInf m χ ∧ (∀ v ∉ T, IsUnramifiedWithValueAt χ v (κ v) ∧ ‖κ v‖ = 1) ∧ ∀ v ∈ S, κ v = e v
 def IdeleClassCharacterIsCuspForm : Prop := ∀ (k : Type) [Field k] [NumberField k] (χ : (Ad k)ˣ →* ℂ), IsChar χ → IsCuspForm (fun g : G k 1 => χ (GeneralLinearGroup.det g)) ∧
   ∀ v e, IsUnramifiedWithValueAt χ v e → Sat v (fun g : G k 1 => χ (GeneralLinearGroup.det g)) {e}
-def St_unit : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] (K : Type) [Field K] [NumberField K] [IsCMField K] [Algebra k K], Module.finrank k K = 2 →
-  ∃ T : Finset (Pl K), ∀ x : K, SU ∅ x → (∀ v ∈ T, v.valuation K (x - 1) < 1) → ∃ y : k, x = algebraMap k K y ^ 2
-
 end GeneralLinearForms.ConverseTheoremPreliminaries

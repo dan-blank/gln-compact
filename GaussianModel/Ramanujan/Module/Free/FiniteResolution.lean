@@ -25,9 +25,6 @@ structure Short (f : K ⟶ F) (g : F ⟶ V) : Prop where
 
 theorem Short.ker {g : F ⟶ V} (h : Surjective g.hom) : Short (F.incl g.hom.ker) g := ⟨Subtype.val_injective, g.hom.exact_subtype_ker_map, h⟩
 
-theorem Short.coker {f : K ⟶ F} (h : Injective f.hom) : Short f (F.toQuot f.hom.range) :=
-  ⟨h, f.hom.exact_map_mkQ_range, Submodule.mkQ_surjective _⟩
-
 structure Closed (P : X.Mod → Prop) : Prop where
   retract {V F : X.Mod} : Retract V F → P F → P V
   quot {K F V : X.Mod} {f : K ⟶ F} {g : F ⟶ V} : Short f g → P K → P F → P V

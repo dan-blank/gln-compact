@@ -16,9 +16,6 @@ def lat (x : E) : Lat E := (𝒪 E)ᵐᵒᵖ ∙ x
 
 def space (x : E) : Lat E := (img x).restrictScalars _
 
-variable (E) in
-def ball (s : ℝ) : Lat E := ⟨⟨⟨{x | (-s : ℝ) ≤ v x}, le_v_add⟩, by simp⟩, fun c x h => le_trans h (v_le_mul_right c.unop.v_nonneg x)⟩
-
 variable {U U' : Lat E} {L : ℕ → Lat E}
 
 theorem mem_lat : y ∈ lat x ↔ x ∣ᵥ y := Levels.mem_span_field

@@ -37,10 +37,6 @@ theorem sums_scalar (φ : Test ι 𝕜) : Sums (fun j => coeff j φ • ofReal �
 theorem BoundedAt.mono {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {T : Test ι E → F} {D : ℕ} (b : BoundedAt T N) (d : D ∣ N) : BoundedAt T D :=
   b.imp fun _ ⟨C, h⟩ => ⟨C, fun φ l => h φ (l.trans d)⟩
 
-def synth (v : WaveIndex ι → F) (φ : Test ι 𝕜) : F := ∑' j, coeff j φ • v j
-
-def extend (T : (κ → Test ι ℝ) → F) (Ψ : Test (ι × κ) 𝕜) : F := synth (fun j => T fun c => modulatedWindow (j.part (·, c))) Ψ
-
 theorem WaveIndex.size_part_le (j : WaveIndex ι) {f : κ → ι} (h : f.Injective) : (j.part f).size ≤ j.size := by
   have (t : ι → ℚ) : ‖real (rat (t ∘ f))‖ ≤ ‖real (rat t)‖ := by
     rw [EuclideanSpace.norm_eq, EuclideanSpace.norm_eq]

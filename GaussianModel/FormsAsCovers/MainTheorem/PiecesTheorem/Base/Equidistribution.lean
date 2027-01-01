@@ -106,8 +106,6 @@ theorem count : exc ((K ⊔ z ⊔ D) ⊓ V) (z ⊔ D) + exc V (K ⊔ z ⊔ D) �
 
 theorem excess_sup_inf_le : exc ((K ⊔ z ⊔ D) ⊓ V) (z ⊔ D) ≤ η := by linarith [h.count, h.large]
 theorem le : exc V (K ⊔ z ⊔ D) ≤ m * r + η := (le_add_of_nonneg_left (exc_nonneg ..)).trans h.count
-theorem nonneg : 0 ≤ η := (exc_nonneg ..).trans h.excess_sup_inf_le
-
 include h' in
 theorem unit (top : K ⊔ K' = ⊤) : exc (z ⊓ (K' ⊔ z' ⊔ D)) K' ≤ η := by
   have rank {A B : Ω.Sub Unit} (a : On T A) (b : On U B) : rk (B ⊓ A) = rk A * rk B := by simpa using rk_meet_pow (On.indep b a h.1.symm)

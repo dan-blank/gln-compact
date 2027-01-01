@@ -635,41 +635,6 @@ theorem st3 (hB : Basic) (hPi : Pieri) (hP : TraceMeanPrimeNumberTheorem) (hPl :
 end SatoTateGLThree
 open SatoTateGLThree RamanujanSelberg
 
-theorem satoTateGL3Reduction_holds : SatoTateGL3Reduction := by
-  intro hEx hB hPi hL hS hP hPl hDn hW
-  have key : ∀ (F : Type) [Field F] [NumberField F], (IsTotallyReal F ∨ IsCMField F) → ∀ f : Form F, f.n = 3 → Unr f →
-      Level f 1 ∧ (∀ l, 1 ≤ l → Level f l → ∀ a b, a + b ≤ l + 1 → Lift f a b) ∧
-      (CuspLift f 1 1 → Level f 2) ∧ ((∀ l, Level f l) → SatoTateGL3 f) := by
-    intro F _ _ hF f hn hU
-    obtain ⟨𝒮⟩ := hEx F hF
-    obtain ⟨π, D⟩ := exists_isRankThreeImageInSystem 𝒮 f hn hU
-    obtain ⟨S, hS2⟩ := exists_isSchurLift_of_lift hPi D (hS F hF f hn hU)
-    obtain ⟨l1, st, l2⟩ := hL F 𝒮 π D.1 ⟨S, hS2⟩
-    refine ⟨(level_iff hPi D 1).2 l1, fun l h1 hl a b hab => ?_,
-      fun hc => (level_iff hPi D 2).2 (l2 ((cusp_iff hPi D).1 hc)),
-      fun hall => st3 hB hPi hP hPl hDn hW D fun l => (level_iff hPi D l).1 (hall l)⟩
-    obtain ⟨S, h⟩ := st l h1 ((level_iff hPi D l).1 hl) a b hab
-    exact lift_of hB hPi D h
-  refine ⟨fun F _ _ hF f hn hU => ⟨(key F hF f hn hU).1, (key F hF f hn hU).2.1⟩,
-    fun F _ _ hF f hn hU hc a b hab =>
-      (key F hF f hn hU).2.1 2 (by norm_num) ((key F hF f hn hU).2.2.1 hc) a b hab, ?_⟩
-  intro F _ _ hF f hn hU
-  obtain ⟨k1, ks, _, kt⟩ := key F hF f hn hU
-  by_cases hall : ∀ l, Level f l
-  · exact Or.inl ⟨hall, kt hall⟩
-  · right
-    have hex : ∃ l, ¬ Level f l := not_forall.1 hall
-    have hl := Nat.find_spec hex
-    have hmin : ∀ k < Nat.find hex, Level f k := fun k hk => not_not.1 (Nat.find_min hex hk)
-    have h2 : 2 ≤ Nat.find hex := by
-      by_contra hlt
-      have h01 : Nat.find hex = 0 ∨ Nat.find hex = 1 := by omega
-      apply hl
-      rcases h01 with h | h <;> rw [h]
-      · exact ⟨fun a b h => k1.1 a b (by omega), fun a b a' b' m h1 h2 => k1.2 a b a' b' m (by omega) (by omega)⟩
-      · exact k1
-    exact ⟨_, h2, hl, hmin _ (by omega), fun a b hab => ks (Nat.find hex - 1) (by omega) (hmin _ (by omega)) a b (by omega)⟩
-
 theorem primeIdeal (h : TraceMeanPrimeNumberTheorem) (p : PlN) (d : PlaceCountRealVersusNatural) : PrimeIdeal := fun F _ _ => (d p F).2.2 h
 
 end CyclicBaseChange

@@ -38,18 +38,6 @@ theorem eps (s) : ArtinSoluble.eps p (loc s) = cyclotomicCharacter (Qp p) p s.to
   rw [hj]
   exact Units.ext (Subtype.ext ((algebraMap ℚ_[p] (Qp p)).injective ((PadicHodge.trans p).eps j s)))
 
-theorem toGQ_loc_injective : Function.Injective fun s => toAbsoluteGalois p (loc s) := by
-  obtain ⟨j, hj⟩ := h.exists_res
-  simpa only [hj] using ((PadicHodge.trans p).inj j).1
-
-theorem exists_inducedPlace : ∃ v : QPlace, v.char = p ∧ (∀ x, x ∈ v.D ↔ ∃ s, toAbsoluteGalois p (loc s) = x) ∧
-    ∀ s, toAbsoluteGalois p (loc s) ∈ v.I ↔ PadicHodge.Deg s 0 0 := by
-  obtain ⟨j, hj⟩ := h.exists_res
-  obtain ⟨P, m, c, i⟩ := (PadicHodge.trans p).ind j
-  simp only [hj, QPlace.D_eq]
-  exact ⟨⟨P, m⟩, QPlace.char_eq_of_mem Fact.out c,
-    fun x => (SetLike.ext_iff.1 ((PadicHodge.trans p).range _ _ i) x).symm, fun s => (PadicHodge.trans p).ine _ _ s i⟩
-
 def equiv (K : LimitField p) : K.toSubgroup.comap loc.toMonoidHom ≃ₜ* ↥(w.D ⊓ K.toSubgroup) :=
   have : CompactSpace (K.toSubgroup.comap loc.toMonoidHom) :=
     isCompact_iff_compactSpace.1 (K.isClosed.preimage loc.continuous).isCompact

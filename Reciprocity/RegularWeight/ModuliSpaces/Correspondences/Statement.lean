@@ -170,7 +170,6 @@ abbrev ia : c.A.Xs ⟶ c.S.X := c.A.i ≫ c.a
 def AtK (x : c.A.Pts) (u : NaiveModuliObject c.i c.κ) : Prop := c.toCx.IsObjectAtPoint c.sκ (x.1 ≫ c.ia) u
 def Has (Q : AbelianSchemeWithAction c.D.O c.κ c.D.g → Prop) : Set (RationalPointOver c.A.fs) := {x | ∃ u, c.AtK x u ∧ Q (toAbelianSchemeWithAction u)}
 def NonOrdinaryStratum (w : c.D.I) : Set (RationalPointOver c.A.fs) := c.Has fun X => ¬ c.L.IsOrdinaryAtPlace₂ w X
-def PS (w : c.D.I) : Set (RationalPointOver c.A.fs) := c.Has fun X => c.L.SSp w X
 def clo (P : Set (RationalPointOver c.A.fs)) : Set c.A.Xs := closure (RationalPointOver.pt '' P)
 end Cy
 def OrdSymC : Prop := ∀ (c : Cy) (w : c.D.I) (x : c.A.Pts) (u : NaiveModuliObject c.i c.κ), c.AtK x u →

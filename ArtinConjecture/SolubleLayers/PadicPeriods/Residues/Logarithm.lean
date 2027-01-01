@@ -42,9 +42,6 @@ theorem ϖ_p : (p : ℝ)⁻¹ = ϖ L ^ ((p : ℝ) ^ f - 1) := by
     Nat.cast_sub (Nat.one_le_pow _ _ hp.1.pos)]
   simp [mul_comm]
 
-theorem ϖ_ξ' (h : ℕ) : ‖(p : 𝕠) ^ h • L.ξ‖ = ϖ L ^ ((p : ℝ) ^ f * ((p : ℝ) ^ f) ^ h) := by
-  rw [L.norm_ppow, ϖ_ξ, ϖ_pow, pow_mul]; simp
-
 theorem ϖ_rad (h : ℕ) : ‖L.rad h‖ = ϖ L ^ ((p : ℝ) ^ f / p * ((p : ℝ) ^ f) ^ h) := by
   rw [Phase.LT.rad, norm_frobeniusIterate, L.norm_c, ϖ_ξ, ← Real.rpow_mul ϖ_pos.le, zpow_sub_one₀ pR0.ne', zpow_mul]
   congr 1; simp only [zpow_natCast]; ring

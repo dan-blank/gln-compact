@@ -77,40 +77,9 @@ abbrev N : SubquotientModule₂ ℚ c.R M.Λ := M.P.sheaf M.π
 
 def 𝓡 : Graded ℚ c.R := M.𝓐.comap (.id _) ev
 
-def size : ℝ≥0∞ := .ofReal M.ν * M.G (⊤ : Submodule M.Λ M.P.W) ⊥
-
 theorem le : M.𝓡 ≤ sections c.R := fun a s m => by
   obtain ⟨g, e⟩ := QuaternionForms.exists_move_eq TestsBoundedBy.even s
   exact Set.mem_of_eq_of_mem (eq_inv_smul_iff.2 e.symm) (Image.copy_mem g⁻¹ (M.model.le a m))
-
-theorem needs : M.P.needs M.𝓡 ⊆ M.𝓐.all := Set.union_subset (Set.image_subset_iff.2 fun _ => id) (Set.range_subset_iff.2 fun _ => M.mem ..)
-
-theorem thick (h : M.size ≠ ∞) : ∃ m, M.N.Thick M.𝓡 M.G c.Y {0} m := by
-  have fin : M.G (⊤ : Submodule M.Λ M.P.W) ⊥ ≠ ∞ := fun e => h (by rw [size, e, ENNReal.mul_top (ENNReal.ofReal_pos.2 M.model.comes.pos).ne'])
-  have free := (M.model.thick_free (G := M.G) M.P.const (ENNReal.coe_toNNReal (by finiteness)).ge).even M.le fun _ _ => id
-  exact ⟨_, (congrArg (SubquotientModule₂.Thick ⟨M.P.W, _, ⊤, ·⟩ _ _ _ _ _) (bot_sup_eq _)).mp (free.quot (M.model.stable_relations M.P M.needs))⟩
-
-abbrev turn (σ : Symmetry c.Y (2 * frank n - 2))
-    (h : ∃ γ, ∃ h : IsAuto _ γ, c.M.X.tower.Above (c.M.X.tower.map h (inv_pos.2 σ.pos)) ∧ UltraPower.map late γ = σ.inv) : c.Sheaf where
-  G := M.G
-  P := σ.pull M.P
-  ν := M.ν * (σ.c⁻¹ : ℚ) ^ (2 * frank n - 2)
-  τ := M.τ / σ.c⁻¹
-  𝓐 := M.𝓐.comap (.mulRight σ.c⁻¹) σ.hom.toRingHom
-  π := σ.model M.π
-  model := by
-    obtain ⟨γ, _, above, e⟩ := h
-    refine M.model.map (fun _ => above) fun a b s m => ⟨σ.hom s, by rwa [← mul_sub, mul_comm σ.c⁻¹], by rw [termwise_const, e, σ.left], ?_⟩
-    rw [termwise_const, e, inv_mul_eq_div, inv_mul_eq_div]; rfl
-  const s m := by simpa [Graded.comap] using! M.const _ (σ.const.2 m)
-  mem r i := show σ.hom (od (σ.inv _)) ∈ M.𝓐.sec (σ.c * M.P.deg r * σ.c⁻¹) by
-    rw [Variety.map_oddEmbedding, σ.right, mul_comm _ σ.c⁻¹, inv_mul_cancel_left₀ σ.pos.ne']; exact M.mem r i
-
-abbrev flow (s : {s : ℚ // 0 < s}) : c.Sheaf := M.turn (c.flow s) ⟨_, _, (c.M.root_above ⟨_, inv_pos.2 s.2⟩).2, rfl⟩
-
-abbrev cut {k : ℚ} (m : c.Θ k ∈ M.𝓡.sec k) : c.Sheaf :=
-  ⟨M.G, M.P.cut (M.le _ m), M.model, M.const,
-    Fin.cases (fun _ => Set.mem_of_eq_of_mem ((c.Θ_scalar k).odd_eq_self.trans (c.Θ_scalar k).ev_eq.symm) m) fun r => Fin.cases (by simp) (M.mem r)⟩
 
 end Sheaf
 

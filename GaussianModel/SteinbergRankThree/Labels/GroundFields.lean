@@ -9,7 +9,6 @@ import GaussianModel.MaassForms.RichFields.CountableSaturation
 import GaussianModel.MaassForms.AdicConstants.Completion.PadicMatrices
 import GaussianModel.MaassForms.AdicConstants.LargeMatrices.AllNumberFields
 import GaussianModel.SteinbergRankThree.Labels.Jets
-import GaussianModel.SteinbergRankThree.Labels.CutAxioms
 import GaussianModel.RankTwo.BaseField.Existence.NumberFieldCodesDefs
 import GaussianModel.RankTwo.SecondReduction.Orbits.Galois.MergingSites
 import GaussianModel.MaassForms.HardSubspace.Existence
@@ -34,8 +33,6 @@ structure Origin where
 attribute [instance] Origin.world
 attribute [instance] Origin.isLarge Origin.readings
 
-theorem Origin.swaps (O : Origin) : (Neutral : Class O.L).HasSwaps := Integers.Large.swaps
-
 structure Origin.Stretch (O : Origin) where
   𝒯 : Ultrafilter ℕ
   e : ℕ → ℕ+
@@ -54,41 +51,13 @@ abbrev W : AllFields S.τ S.L := .stretch S.Λ fun _ => O.W
 
 instance : HasReadings S.L := Motives.ChargedBitReadingsExist.limit S.Λ.toEquivariantLimit fun _ => O.readings
 
-theorem swaps : (Neutral : Class S.L).HasSwaps := S.Λ.hasSwaps_neutral fun _ => O.swaps
-
 end Origin.Stretch
 
 variable [Datum]
 
-structure LeafTransversalData where
-  (P Γ H : Type)
-  [leaf : Leaf P]
-  [group : Group Γ]
-  [onLeaf : MulAction Γ P]
-  [across : MulAction Γ H]
-  [topology : TopologicalSpace H]
-  [measure : MeasureSpace H]
-  [leafAction : LeafAction P Γ]
-  [transversal : Transversal Γ H]
-  window : Set H
-  isWindow : IsWindow window
 
-attribute [instance] LeafTransversalData.leaf LeafTransversalData.group LeafTransversalData.onLeaf LeafTransversalData.across LeafTransversalData.topology LeafTransversalData.measure
-attribute [instance] LeafTransversalData.leafAction LeafTransversalData.transversal
 
-def LeafTransversalData.Separates (X : LeafTransversalData) : Prop := ∀ {τ : Scale} {L : Lin} [World L] [HasReadings L] {W : AllFields τ L} {𝒱 : Ultrafilter ℕ}
-  {K : Lin} [Tensor K] [ValuedField K] [AdicField (τ.outer 𝒱) K], (Neutral : Class L).HasSwaps → Deep W 𝒱 K → Separated X.P K X.Γ X.H
 
-structure Ground {O : Origin} (S : O.Stretch) (𝒱 : Ultrafilter ℕ) where
-  K : Lin
-  [tensor : Tensor K]
-  [valued : ValuedField K]
-  [adicField : AdicField (S.τ.outer 𝒱) K]
-  deep : Deep S.W 𝒱 K
-  labels (X : LeafTransversalData) : X.Separates → Nonempty (Labelling X.P K X.Γ X.window)
-  test_neutral {ι κ : Type} [Finite ι] [Finite κ] (f : Mat ι κ) {X : S.L.Sub ι} {θ : ℝ} : Neutral X → 0 < θ →
-    ValuedField.test θ f (deep.hat (udiag 𝒱 _ X)) = rk (X.map f)
 
-attribute [instance] Ground.tensor Ground.valued Ground.adicField
 
 end SteinbergRankThree

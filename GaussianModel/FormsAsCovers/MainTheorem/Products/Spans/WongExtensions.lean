@@ -27,8 +27,6 @@ variable {v : ∀ i, N i ⟶ (Φ i).obj Y} (norm : ∀ i, IsNorm (μ i))
 theorem comp (h : ComesFromMatrixKernel Φ F μ x₀ K e v) (f : Y ⟶ X) : ComesFromMatrixKernel Φ F μ x₀ K e fun i => v i ≫ (Φ i).map f :=
   let ⟨_, _, x, p, a, b, t, h⟩ := h; ⟨_, _, x, p ≫ f, a, b, t, fun i => let ⟨l, n, r, k, z, c⟩ := h i; ⟨l, n, r, k, z, by simp [← c]⟩⟩
 
-theorem nonneg (h : ComesFromMatrixKernel Φ F μ x₀ K e v) (i) : 0 ≤ e i := let ⟨_, _, _, _, _, _, _, h⟩ := h; (h i).2.1
-
 include norm
 
 theorem zero : ComesFromMatrixKernel Φ F μ x₀ 0 0 fun i => (0 : 0 ⟶ (Φ i).obj Y) := ⟨0, 0, 0, 0, .refl _, .refl _, fun _ c _ _ => c.zero, fun i => by simp [(norm i).zero (isZero_zero _)]⟩

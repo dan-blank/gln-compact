@@ -1,5 +1,4 @@
 import Functoriality.SmallRank.AutomorphicForms.TensorProduct.Basic
-import Functoriality.SmallRank.Statements.MaassForms.ModerateGrowth
 import Functoriality.SmallRank.Statements.MaassForms.RealPlace
 section
 open NumberField IsDedekindDomain Filter Matrix
@@ -52,8 +51,6 @@ def IwahoriLevelIffUnramifiedSupport : Prop := ∀ (k : Fld) [NumberField k] (v 
 def MaassRamanujanSelberg : Prop := ∀ (π : Cusp MaassForm.RatAsTotallyRealField.K (Fin 2)) (e : ℕ) (u₁ u₂ : ℂ), π.Unitary → RankinSelbergTheory.MaassInf π e u₁ u₂ →
   (u₁ + u₂).re = 0 → |(u₁ - u₂).re| < 1 → ((u₁ - u₂).re = 0 ∨ (u₁ - u₂).im = 0) →
   (u₁ - u₂).re = 0 ∧ ∀ v α, HeckeM (π.loc v) α → ∀ i, ‖α i‖ = 1
-def Head : Prop := (MaassForm.Selberg ∧ MaassForm.Ramanujan) ∧ MaassForm.SelbergMod ∧ MaassForm.RamanujanMod
-def E8 : Prop := MaassRamanujanSelberg → Head
 end AutomorphicTensorProduct
 end
 end

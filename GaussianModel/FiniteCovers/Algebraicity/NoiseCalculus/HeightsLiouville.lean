@@ -72,11 +72,8 @@ namespace Neutral
 
 protected theorem β (w) : T.Neutral (T.gen.β w) := fun _ => .β w
 protected theorem map (h : T.Neutral Y) (f : A.Hom B) : T.Neutral (Y.map f) := fun ξ => (h ξ).map f
-protected theorem smul (h : T.Neutral Y) (N : I.Z) : T.Neutral (N • Y) := h.map _
 protected theorem pull (h : T.Neutral Y) (f : A.Hom B) (k : T.Neutral V) : T.Neutral (Y.pull f V) :=
   fun ξ => by simpa using (h ξ).pull f (k ξ)
-protected theorem sup (h : T.Neutral Y) (k : T.Neutral Y') : T.Neutral (Y ⊔ Y') := fun ξ => by simpa using (h ξ).sup (k ξ)
-protected theorem prod (h : T.Neutral Y) (k : T.Neutral V) : T.Neutral (Y.prod V) := (h.map _).sup (k.map _)
 protected theorem pi (h : T.Neutral Y) (n) : T.Neutral (.pi n fun _ => Y) :=
   fun ξ => by simpa using Ht.pi (n := n) (Y := fun _ => Y) (H := fun _ => 0) fun _ _ => h ξ
 
@@ -88,7 +85,6 @@ namespace Spans
 
 protected theorem map (h : T.Spans ξ H Y Z) (f : A.Hom B) : T.Spans ξ H (Y.map f) (Z.map f) :=
   let ⟨_, g, W, h, a, b⟩ := h; ⟨_, f.comp g, W, h, by simp [a, b, map_map]⟩
-protected theorem smul (h : T.Spans ξ H Y Z) (N : I.Z) : T.Spans ξ H (N • Y) (N • Z) := h.map _
 protected theorem sup (h : T.Spans ξ H Y Z) (k : T.Spans ξ H' Y' Z') : T.Spans ξ (H + H') (Y ⊔ Y') (Z ⊔ Z') :=
   let ⟨_, g, W, h, a, b⟩ := h; let ⟨_, g', W', k, c, d⟩ := k
   ⟨_, g.coprod g', W.prod W', h.prod k, by simp [a, b, c, d, map_coprod]⟩

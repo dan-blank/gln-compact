@@ -50,13 +50,6 @@ theorem Division.times (h : Division a e ι) (k : Division b e' ι') : Division 
 theorem Division.mul_unit (h : Division a e ι) (u : IsUnit b) : Division (a * b) e ι :=
   ⟨by rw [img_mul_unit u]; exact h.1, fun z => u.mul_right_eq_zero.1 (h.regular (mul_assoc a .. ▸ z))⟩
 
-theorem Division.unit_mul (h : Division a e ι) (u : IsUnit b) : Division (b * a) e fun j => b * ι j := by
-  have k (f) : b * f ∈ img (b * a) ↔ f ∈ img a := by simp [mem_img, Dvd.dvd, mul_assoc, u.mul_right_inj]
-  refine ⟨⟨h.idem, by simp [mul_assoc, h.mul], fun f => ?_, by simpa [mul_assoc, ← Finset.mul_sum, k] using h.free⟩,
-    fun z => h.regular (u.mul_right_eq_zero.1 (mul_assoc b .. ▸ z))⟩
-  obtain ⟨f, rfl⟩ := u.dvd (a := f)
-  simpa [mul_assoc, ← Finset.mul_sum, ← mul_sub, k] using h.span f
-
 theorem Series.X_mem_stab : X ∈ RIdeal.stab I := fun f m => commute_X f ▸ RIdeal.mul_mem m X
 
 theorem IsBasisMod.rem_mul_sum {C : B →+* Z} {I : RIdeal Z} {ι : κ → Z} (h : IsBasisMod C I e ι) (a : Z) (r : κ → B) :

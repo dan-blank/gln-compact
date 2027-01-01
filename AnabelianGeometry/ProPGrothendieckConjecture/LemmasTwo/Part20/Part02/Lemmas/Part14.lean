@@ -30,7 +30,6 @@ theorem form_shift (s : ZMod q) (v w : ZMod q → ZMod m) : form (shift s v) (sh
   Fintype.sum_equiv (Equiv.subRight s) _ _ fun i => by simp [shift, sub_add_eq_add_sub]
 theorem form_add (v w w' : ZMod q → ZMod m) : form v (w + w') = form v w + form v w' := dotProduct_add ..
 theorem add_form (v v' w : ZMod q → ZMod m) : form (v + v') w = form v w + form v' w := add_dotProduct ..
-theorem form_sub (v w w' : ZMod q → ZMod m) : form v (w - w') = form v w - form v w' := dotProduct_sub ..
 theorem sub_form (v v' w : ZMod q → ZMod m) : form (v - v') w = form v w - form v' w := sub_dotProduct ..
 theorem smul_form (i : ℕ) (v w : ZMod q → ZMod m) : form (i • v) w = i • form v w := smul_dotProduct ..
 theorem form_smul (i : ℕ) (v w : ZMod q → ZMod m) : form v (i • w) = i • form v w := dotProduct_smul ..
@@ -38,7 +37,6 @@ theorem form_neg (v w : ZMod q → ZMod m) : form (-v) w = -form v w := neg_dotP
 end
 theorem shift_add (s : ZMod q) (v w : ZMod q → ZMod m) : shift s (v + w) = shift s v + shift s w := rfl
 theorem shift_sub (s : ZMod q) (v w : ZMod q → ZMod m) : shift s (v - w) = shift s v - shift s w := rfl
-theorem shift_neg (s : ZMod q) (v : ZMod q → ZMod m) : shift s (-v) = -shift s v := rfl
 theorem shift_shift (s t : ZMod q) (v : ZMod q → ZMod m) : shift s (shift t v) = shift (s + t) v := by
   ext i; simp [shift, sub_sub]
 theorem shift_zero (v : ZMod q → ZMod m) : shift 0 v = v := by ext i; simp [shift]

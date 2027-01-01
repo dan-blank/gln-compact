@@ -33,7 +33,4 @@ structure Universe (K : Type) [Field K] where
 
 attribute [instance] Universe.isUniverse Universe.field Universe.algClosed Universe.algebra
 
-def Universe.Within {K : Type} [Field K] (U U' : Universe K) : Prop := ∃ φ : U.R →+* U'.R,
-  (∀ (g : Sym) x, φ (g • x) = g • φ x) ∧ ∀ c, φ (algebraMap _ _ (U.base c)) = algebraMap _ _ (U'.base c)
-
 end GaussianFoundations.Laurent.Companion

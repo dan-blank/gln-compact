@@ -56,14 +56,6 @@ theorem exists_inv (h : HasDet γ.toLinearMap c) : ∃ d, HasDet γ⁻¹.toLinea
 
 theorem inv (h : HasDet γ.toLinearMap c) : HasDet γ⁻¹.toLinearMap c⁻¹ := let ⟨_, h, e⟩ := h.exists_inv; inv_eq_of_mul_eq_one_right e ▸ h
 
-theorem sign (h : HasDet (permute π : Aut R).toLinearMap c) : ∃ s : ℤˣ, ∀ (R : Type) [Field R], HasDet (permute π : Aut R).toLinearMap (s : ℤ) := by
-  obtain ⟨I, k, -⟩ := h.exists
-  have fix (p) (n : p ∉ I) : π.symm p = p := by simpa [single_apply, eq_comm] using k (single p 1) p n
-  let σ : Perm I := Perm.subtypePerm π.symm fun p => by have := fix p; have := fix (π.symm p); have := π.symm.injective (a₁ := p) (a₂ := π.symm p); grind
-  refine ⟨σ.sign, fun R _ => ?_⟩
-  convert Changes.hasDet (I := I) (f := (permute π : Aut R).toLinearMap) fun x p n => congrArg x (fix p n)
-  rw [← Matrix.det_permutation]; congr 1; ext p q; simp [block, σ, single_apply, Subtype.ext_iff, eq_comm, -SetLike.coe_eq_coe]
-
 end HasDet
 
 variable {M N : Aut ℝ}
@@ -77,8 +69,6 @@ def halfDet (M : Aut ℝ) : ℝ := Classical.epsilon (HasDet (half M))
 theorem Changes.half (h : Changes I M.toLinearMap) : Changes I (half M) := fun x p n => by simp [half_apply, show M x p = _ from h x p n]; ring
 
 theorem HasDet.halfDet_eq {c} (h : HasDet (half M) c) : halfDet M = c := unique (Classical.epsilon_spec ⟨c, h⟩) h
-
-theorem HasDet.halfDet {c} (h : HasDet M.toLinearMap c) : HasDet (half M) (halfDet M) := let ⟨_, h, _⟩ := h.exists; Classical.epsilon_spec ⟨_, h.half.hasDet⟩
 
 @[simp] theorem halfDet_one : halfDet 1 = 1 := by simpa using (Changes.half (I := ∅) (M := 1) fun _ _ _ => rfl).hasDet.halfDet_eq
 

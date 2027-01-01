@@ -110,9 +110,6 @@ theorem good [Module.Flat k K] (h : M.Good g) : N.Good (f.deg g) :=
 omit E
 variable {k K : Type} [Field k] [Field K] [Algebra k K] {X : Variety k} {Y : Variety K} {f : Map Y X} [f.Linear] {M : X.Mod} {N : Y.Mod}
 
-theorem h_eq (E : f.Extends M N) (i : ℕ) (g : X.G) : N.h i (f.deg g) = M.h i g := ((E.H i).part g).symm.finrank_eq.trans Module.finrank_baseChange
-theorem euler (E : f.Extends M N) (g : X.G) : N.euler (f.deg g) = M.euler g := by simp only [Mod.euler, E.h_eq]
-
 end Extends
 end Map
 
@@ -153,9 +150,6 @@ def extendH : K ⊗[k] (M.H i).deg g ≃ₗ[K] (((X.extendMap K).pull M).H i).de
 
 theorem extendH_tmul (a : K) (c : (M.H i).deg g) :
     (M.extendH K i g (a ⊗ₜ c)).1 = a • (X.extendMap K).mapH i ((X.extendMap K).toPull M) c := rfl
-
-variable {M g} in
-theorem Good.extend (h : M.Good g) : ((X.extendMap K).pull M).Good g := (M.extends_pull K).good h
 
 variable {k : Type} [Field k] {X : Variety k} (K : Type) [Field K] [Algebra k K] (M : X.Mod)
 

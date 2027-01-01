@@ -72,13 +72,6 @@ def Ramanujan (n : ℕ) : Prop :=
   ∀ (E : Type) [Field E] [NumberField E] (v : HeightOneSpectrum (𝓞 E)) (φ : GL (Fin n) 𝔸[E] → ℂ) (α : Fin n → ℂ),
     IsCuspForm φ → HasSatake v φ α → ∀ i, ‖α i‖ = 1
 
-def QuadraticBaseChange (n : ℕ) : Prop :=
-  ∀ (E L : Type) [Field E] [NumberField E] [Field L] [NumberField L] [Algebra E L], Module.finrank E L = 2 →
-  ∀ (u v : HeightOneSpectrum (𝓞 E)) (t w : HeightOneSpectrum (𝓞 L)),
-    u.asIdeal.map (algebraMap (𝓞 E) (𝓞 L)) = t.asIdeal ^ 2 → v.asIdeal.map (algebraMap (𝓞 E) (𝓞 L)) = w.asIdeal →
-  ∀ (φ : GL (Fin n) 𝔸[E] → ℂ) (α : Fin n → ℂ), IsCuspForm φ → HasCentralCharacter φ → IsUnramified u φ → HasSatake v φ α →
-    ∃ Φ : GL (Fin n) 𝔸[L] → ℂ, IsCuspForm Φ ∧ HasSatake w Φ fun i => α i ^ 2
-
 def FormsExist (n : ℕ) : Prop :=
   ∀ (E : Type) [Field E] [NumberField E] (v : HeightOneSpectrum (𝓞 E)),
     ∃ (φ : GL (Fin n) 𝔸[E] → ℂ) (α : Fin n → ℂ), IsCuspForm φ ∧ HasSatake v φ α

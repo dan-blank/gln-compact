@@ -38,11 +38,6 @@ variable {K : Type*} [Field K] [NumberField K] {Ω : Type*} [Field Ω] [Algebra 
 def Place.IsBelow (w : Place K) (v : AbsoluteValue Ω ℝ) : Prop :=
   ∀ x : K, v (algebraMap K Ω x) = w.abs x
 
-theorem Place.IsBelow.under {k : Type*} [Field k] [NumberField k] [Algebra k K] [Algebra k Ω]
-    [IsScalarTower k K Ω] {w : Place K} {v : AbsoluteValue Ω ℝ} (h : w.IsBelow v) :
-    (w.under k).IsBelow v := fun x ↦ by
-  rw [IsScalarTower.algebraMap_apply k K Ω, h, Place.abs_algebraMap]
-
 namespace Place.IsBelow
 
 variable {l : HeightOneSpectrum (𝓞 K)} {v : AbsoluteValue Ω ℝ} (h : (Place.finite l).IsBelow v)

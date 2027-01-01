@@ -120,57 +120,6 @@ theorem keeps (k : C.IsModule σ T N) (d : Disjoint (C.g '' C.S) T) (a : 0 ≤ v
     (rank_mul_le_right ((1 - N (v + w)) * σ (C.pad x.1.1 w)) ((1 - N v) * (σ (C.g • C.pad x.2 v) * Q) * X))
   exact le_trans (le_of_eq (congrArg _ (by noncomm_ring))) (this.trans (by linarith))
 
-theorem onto (n : C.V t ≠ 0) (l : t + t ≤ C.top) (p : 0 < η) (M : R) (r0 : 0 ≤ r) : ∀ᶠ x in (C.jets T).curry C.thin, ∀ ⦃Q⦄, C.IsSeed M r x.2 Q →
-    ‖C.p x.1.1‖ * ‖σ (C.pad x.2 t) * Q‖ ≤ ‖σ (C.link x) * Q * cst σ (C.V (t + t))‖ + 3 * (r + 1) * η * (‖C.p x.1.1‖ * ‖C.p x.2‖) := by
-  have t0 := h.nonneg n
-  filter_upwards [h.value A t0 t0 l p M r, (tendsto_fst.mono_left curry_le_prod).eventually
-    ((eventually_swaps t0 t0 l p).and (tendsto_jets.eventually (h.exists_sample n p)))] with x val ⟨⟨s, _⟩, sample⟩ Q q
-  obtain ⟨c, sc, -⟩ := sample Set.countable_empty (by simp)
-  obtain ⟨a, o, inv⟩ := sc.exists_left
-  obtain ⟨g, e, f⟩ := Lift.exists_even C.g
-  rw [← Laurent.rank_smul g (_ * Q), smul_mul', q.lies.fixed f, A.smul e fun t m => f t (A.subset m)]
-  have oc : Lies (C.g '' C.S)ᶜ (C.g • c) := C.g.image_compl _ ▸ sc.lies.image C.g
-  have k₁ := h.rank_mul_pad A (lies_off A (C.g.image_compl _ ▸ o.image C.g)) x.2 t Q
-  grw [norm_hom, Laurent.rank_smul, inv] at k₁
-  have k₂ := ((lies_cst A (C.lies_p x.1.1)).apart (on_mul (lies_off A (((C.lies_pad x.2 t).image C.g).mono C.disjoint.subset_compl_left)) (q.lies.mono odd_off))
-    disjoint_compl_right).rank_mul
-  have k₃ := q.near A (σ (C.link x)) (x.1.2.1 * C.pairs t t) (C.V (t + t) * (x.1.2.1 * C.pairs t t))
-  grw [← one_sub_mul, ← mul_assoc (1 - _), s.deg, map_mul _ (C.V _), ← mul_assoc, rank_mul_le_left (_ * cst σ (C.V _))] at k₃
-  have k₄ := (norm_sub_norm_le _ _).trans ((norm_sub_rev _ _).trans_le (val q))
-  have k₅ := rank_mul_le_mid (σ (C.g • a)) (σ (C.pad x.1.1 t) * (σ (C.g • C.pad x.2 t) * Q)) (cst σ (C.g • c))
-  have eq : σ (C.g • a) * (σ (C.pad x.1.1 t) * (σ (C.g • C.pad x.2 t) * Q)) * cst σ (C.g • c) =
-      σ (C.g • (a * (C.g • C.e x.1.1 * emb K F c))) * (σ (C.g • C.pad x.2 t) * Q) := by
-    rw [mul_assoc, mul_assoc, q.mul_cst A, (((C.lies_pad ..).image _).apart (on_emb oc) disjoint_compl_right).commute.eq]
-    conv_rhs => rw [← sc.deg]
-    simp only [pad, smul_mul', map_mul, map_smul (emb K F), smul_smul, mul_assoc]
-  rw [smul_sub, map_sub, sub_mul, map_smul (emb K F), smul_smul, norm_sub_rev] at k₁
-  rw [eq] at k₅
-  rw [norm_hom] at k₂
-  have := (norm_sub_norm_le (cst σ (C.p x.1.1) * _) _).trans k₁
-  linarith
-
-theorem large (a : 0 ≤ v) (n : C.V w ≠ 0) (l : v + w ≤ C.top) (p : 0 < η) : ∀ᶠ x in C.jets T, ∀ ⦃M r k Q X⦄, C.IsSeed M r k Q → Lies (even '' C.S)ᶜ X → Q * X = X →
-    cst σ (C.g • C.V v) * X = X → ‖C.p x.1‖ * ‖X‖ ≤ ‖cst σ (x.2.1 * C.pairs v w) * X‖ + 5 * η * ‖C.p x.1‖ * (r * ‖C.p k‖) := by
-  filter_upwards [eventually_swaps a (h.nonneg n) l p, tendsto_jets.eventually (h.exists_sample n p)] with ⟨i, m, θ⟩ ⟨s, s'⟩ sample M r k Q X q o e e'
-  dsimp only at *
-  obtain ⟨Z, sub, cZ, oZ⟩ := o.exists_countable
-  obtain ⟨c, sc, oc⟩ := sample ((cZ.preimage even.injective).image C.g)
-    ((Set.disjoint_image_iff C.g.injective).2 (Set.disjoint_left.2 fun t a b => sub b ⟨t, a, rfl⟩))
-  have comm : Commute (cst σ (C.g • c)) X := ((lies_cst A (oc.image C.g)).apart oZ (Set.disjoint_left.2 (by
-    rintro _ ⟨_, ⟨t, n, rfl⟩, rfl⟩ m; exact n ⟨_, m, C.smul_smul t⟩))).commute
-  obtain ⟨b, inj⟩ := h.injective s' sc
-  rw [← Laurent.rank_smul C.g, ← sc.pairs] at inj
-  simp only [smul_sub, smul_mul', smul_pairs, smul_smul] at inj
-  have near : ‖C.p i * C.g • C.V v - C.g • b * θ * (m * C.pairs v w) * C.g • c‖ ≤ 5 * η * ‖C.p i‖ := by
-    rw [norm_sub_rev]
-    exact le_trans (le_of_eq (congrArg _ (by simp only [mul_sub, sub_mul, mul_assoc]; abel)))
-      ((norm_add_le_of_le inj ((rank_mul_le_mid (C.g • b) _ (C.g • c)).trans s.symm)).trans (by linarith))
-  have := (rank_mul_le_left _ X).trans ((q.rank_cst A _).trans (mul_le_mul_of_nonneg_right near ((norm_nonneg _).trans q.le)))
-  rw [mul_assoc _ Q, e, map_sub, sub_mul, map_mul, map_mul _ _ (C.g • c), mul_assoc (cst σ _), e', mul_assoc (cst σ _), comm.eq, map_mul, ← mul_assoc _ X,
-    mul_assoc (cst σ _)] at this
-  grw [← norm_sub_norm_le, rank_mul_le_mid, ((lies_cst A (C.lies_p i)).apart o disjoint_compl_right).rank_mul, norm_hom] at this
-  linarith
-
 variable [IsOrderedAddMonoid G]
 
 theorem degree (m : C.IsModule σ ∅ M) (l : u ≤ C.top) (p : 0 < η) (r0 : 0 ≤ r) : ∀ᶠ x in (C.jets T).curry C.thin, ∀ ⦃Q⦄, C.IsSeed (M 0) r x.2 Q →

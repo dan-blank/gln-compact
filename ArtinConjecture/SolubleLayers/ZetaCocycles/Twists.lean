@@ -83,12 +83,6 @@ theorem congr (t : π.IsTwist ι χ π') (e : Set.EqOn χ ψ π.G) : π.IsTwist 
   ⟨t.field, t.alg.imp fun _ ⟨g, a⟩ => ⟨g, a.rank, PadicHeckeCharacter.char_congr a.char (g ▸ e), a.frob.mono fun _ h φ f => e (g.le f.1) ▸ h φ f⟩,
     t.frob.mono fun _ h φ f => e f.1 ▸ h φ f⟩
 
-theorem cancel (t : π.IsTwist ι χ π') (t₁ : π.IsTwist ι (χ * ψ) π₁) (h : ∃ α : Form, α.G = π.G ∧ α.IsPadicAvatar ι ψ) : π'.IsTwist ι ψ π₁ := by
-  refine ⟨t₁.field.trans t.field.symm, t.field ▸ h, ?_⟩
-  filter_upwards [t.frob, t₁.frob] with v a b φ f
-  rw [t.field] at f
-  simp [a φ f, b φ f, Polynomial.comp_assoc, mul_assoc]
-
 theorem isConj (t : π.IsTwist ι χ π') (t₁ : π₁.IsTwist ι ψ π₁') (c : π.IsConj a π₁) (h : ∀ g ∈ π.G, ψ (a * g * a⁻¹) = χ g) : π'.IsConj a π₁' := by
   refine ⟨t.field ▸ t₁.field ▸ c.field, ?_⟩
   filter_upwards [ae_val t, ae_euler t, ae_smul (ae_euler t₁), c.frob] with v ⟨φ, z, f, e⟩ x y k
@@ -105,81 +99,14 @@ theorem isBC (t : π.IsTwist ι χ π') (t₁ : π₁.IsTwist ι χ π₁') (c :
 
 theorem place_eq_iff_exists_smul₃ {w} : π.pl v = π.pl w ↔ ∃ g ∈ π.G, g • v = w := C.Zeta.place_eq_iff_exists_smul π.K
 
-theorem of_above (le : π₁.G ≤ π.G) {w} : π₁.pl w ∈ π₁.pl '' {w | π.pl w = π.pl v} → ∃ g ∈ π.G, g • v = w := fun ⟨_, a, b⟩ =>
-  place_eq_iff_exists_smul₃.1 ((Eq.symm a).trans (place_eq_iff_exists_smul₃.2 ((place_eq_iff_exists_smul₃.1 b).imp fun _ h => ⟨le h.1, h.2⟩)))
-
 theorem wt_mul (g) (h : a ∈ π.G) : π.wt (g * a) = π.wt g :=
   congrArg π.weights (RingHom.ext fun z => congrArg (fun z => Qb.toC (g z)) (h z))
-
-theorem isInd (t : π.IsTwist ι χ π') (t₁ : π₁.IsTwist ι χ π₁') (c : π.IsInd π₁) {k : GQ → ℤ} (hk : ∀ g, ∀ a ∈ π.G, k (g * a) = k g)
-    (w : ∀ g, π'.wt g = (π.wt g).image (· + k g)) (w₁ : ∀ g, π₁'.wt g = (π₁.wt g).image (· + k g)) : π'.IsInd π₁' := by
-  refine ⟨t.field ▸ t₁.field ▸ c.le, ?_, fun g n => ?_⟩
-  · filter_upwards [ae_val t, ae_euler t, ae_smul (ae_euler_up t t₁ c.le), c.frob] with v ⟨φ, z, f, e⟩ x y ⟨s, b, k⟩
-    refine ⟨s, ?_, ?_⟩
-    · rw [Set.BijOn, Set.SurjOn, Set.image_subset_iff] at b ⊢
-      simpa only [Set.MapsTo, Set.InjOn, Set.preimage, Set.mem_image, place_eq_iff_exists_smul₃, t.field, t₁.field] using b
-    rw [x φ z f e, k, Polynomial.prod_comp, t.field, t₁.field]
-    refine Finset.prod_congr rfl fun u hu => ?_
-    obtain ⟨g, hg, rfl⟩ := of_above c.le (b.1 hu)
-    have m := (isChar t).3
-    rw [y g _ z (frob_smul (fun _ => by rw [mul_mem_cancel_right (inv_mem hg), mul_mem_cancel_left hg]) f) (by
-      rw [m _ (mul_mem hg f.1) _ (inv_mem hg), mul_comm, ← m _ (inv_mem hg) _ (mul_mem hg f.1), inv_mul_cancel_left, e])]
-    simp [Polynomial.comp_assoc, mul_pow]
-  · simp only [w, w₁, Finset.image_add_right, Finset.mem_preimage, c.wt, t.field]
-    exact exists_congr fun a => and_congr_right fun h => by rw [hk g a h]
 
 theorem card_wt (π : Form) (g) : (π.wt g).card = π.N := by
   obtain ⟨P, h⟩ := π.exists_isCusp
   have this (σ) : (P.inf σ).card = π.f.n := UnitaryWhittaker.Im.card_inf P σ
   simp only [h.inf, Multiset.card_map] at this
   exact this _
-
-theorem rank_ind (c : π.IsInd π₁) (d : ∀ w, (π.euler w).natDegree ≤ π.N) (d₁ : ∀ᶠ v in almostAll, (π₁.euler (π₁.pl v)).coeff π₁.N ≠ 0) :
-    π₁.G.relIndex π.G * π₁.N ≤ π.N := by
-  obtain ⟨n, hn⟩ := ae_iff.1 (c.frob.and (ae_smul d₁))
-  obtain ⟨U, hU⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one (PadicHeckeCharacter.open_grp (K := π₁.K)) π₁.G.one_mem
-  obtain ⟨v, lt, i, f⟩ := GQ.chebotarev (U := U.toSubgroup) U.isOpen 1 n
-  obtain ⟨φ, hφ⟩ := v.exists_isFrob
-  have sp : v.D ≤ U.toSubgroup := fun g hg => by
-    obtain ⟨k, j, hj, h⟩ := hφ.generates (U := U.toSubgroup) U.isOpen hg
-    exact (mul_mem_cancel_left (inv_mem (mul_mem (pow_mem (by simpa using f φ hφ) k) (i v rfl hj)))).1 (QuotientGroup.eq.1 h.symm)
-  obtain ⟨⟨s, b, e⟩, nz⟩ := hn v lt.le
-  replace nz (w) (h : w ∈ s) : (π₁.euler (π₁.pl w)).coeff π₁.N ≠ 0 := (of_above c.le (b.1 h)).elim fun g k => k.2 ▸ nz g
-  choose r m hr using fun g : π.G => b.2.2 ⟨g.1⁻¹ • v, place_eq_iff_exists_smul₃.2 ⟨g, g.2, smul_inv_smul _ _⟩, rfl⟩
-  have inj (x y) (e : r x = r y) : x.1⁻¹ * y.1 ∈ π₁.G := by
-    obtain ⟨g, hg, e⟩ := place_eq_iff_exists_smul₃.1 ((hr x).symm.trans (e ▸ hr y))
-    have : (y.1 * g * x.1⁻¹) • v = v := by rw [mul_smul, mul_smul, e, smul_inv_smul]
-    simpa [mul_assoc] using π₁.G.mul_mem (hU (U.isNormal'.conj_mem' _ (sp (QPlace.mem_D.2 this)) x)) (inv_mem hg)
-  have : π₁.G.relIndex π.G ≤ Nat.card s := Nat.card_le_card_of_injective (fun x => ⟨r x.out, m _⟩) fun x y e =>
-    Quotient.out_equiv_out.1 (QuotientGroup.leftRel_apply.2 (inj _ _ (congrArg Subtype.val e)))
-  refine (Nat.mul_le_mul_right _ this).trans (le_trans ?_ (d (π.pl v)))
-  simp only [e, ← expand_eq_comp_X_pow, Nat.card_eq_finsetCard]
-  have pos (w) := Nat.div_pos (Nat.le_of_dvd (π₁.resDeg_ne_zero w).bot_lt (resDeg_dvd c.le w)) (π.resDeg_ne_zero w).bot_lt
-  rw [natDegree_prod _ _ fun w h => (expand_ne_zero (pos w)).2 fun z => nz w h (by rw [z]; rfl)]
-  exact Finset.card_nsmul_le_sum _ _ _ fun w h => by
-    rw [natDegree_expand]; exact (le_natDegree_of_ne_zero (nz w h)).trans (Nat.le_mul_of_pos_right _ (pos w))
-
-theorem per_ind {M : Type} [CommMonoid M] (f : ℤ → M) (c : π.IsInd π₁) (r : π₁.G.relIndex π.G * π₁.N ≤ π.N) :
-    ∏ᶠ σ : GQ ⧸ π₁.G, ∏ k ∈ π₁.wt σ.out, f k = ∏ᶠ σ : GQ ⧸ π.G, ∏ k ∈ π.wt σ.out, f k := by
-  have := π₁.G.quotient_finite_of_isOpen (PadicHeckeCharacter.open_grp (K := π₁.K))
-  have := π₁.G.finiteIndex_of_finite_quotient
-  have := Subgroup.finiteIndex_of_le c.le
-  have := Fintype.ofFinite (GQ ⧸ π.G)
-  have := Fintype.ofFinite (π.G ⧸ π₁.G.subgroupOf π.G)
-  have e (g) : (π.wt g).val = ∑ h : π.G ⧸ π₁.G.subgroupOf π.G, (π₁.wt (g * h.out)).val := by
-    refine Multiset.eq_of_le_of_card_le ((Multiset.le_iff_subset (π.wt g).2).2 fun k hk => ?_)
-      (by simpa [card_wt, Subgroup.relIndex, Subgroup.index] using r)
-    obtain ⟨h, m, hk⟩ := (c.wt g k).1 hk
-    obtain ⟨a, e⟩ := QuotientGroup.mk_out_eq_mul (π₁.G.subgroupOf π.G) ⟨h, m⟩
-    exact Multiset.mem_sum.2 ⟨QuotientGroup.mk ⟨h, m⟩, Finset.mem_univ _, by rw [e, Subgroup.coe_mul, ← mul_assoc, wt_mul (a := a.1.1) _ a.2]; exact hk⟩
-  rw [← finprod_eq_of_bijective (f := fun x => ∏ k ∈ π₁.wt (x.1.out * x.2.out), f k) _ (Subgroup.quotientEquivProdOfLE c.le).symm.bijective]
-  · simp only [finprod_eq_prod_of_fintype, Fintype.prod_prod_type]
-    refine Finset.prod_congr rfl fun σ _ => ?_
-    rw [Finset.prod_eq_multiset_prod (π.wt _), e, ← Multiset.coe_mapAddMonoidHom, map_sum, Multiset.prod_sum]; rfl
-  · rintro ⟨σ, h⟩
-    obtain ⟨a, e⟩ := QuotientGroup.mk_out_eq_mul π₁.G (σ.out * h.out)
-    rw [show (Subgroup.quotientEquivProdOfLE c.le).symm (σ, h) = QuotientGroup.mk (σ.out * h.out) from
-      congrArg (fun h => (Subgroup.quotientEquivProdOfLE c.le).symm (σ, h)) h.out_eq.symm, e, wt_mul _ a.2]
 
 theorem bracket_eq {F} (h : π.IsBracket S T F) : π.bracket S T = F := by
   obtain ⟨d, c, a⟩ : π.IsBracket S T (π.bracket S T) := Classical.epsilon_spec ⟨F, h⟩
@@ -216,22 +143,6 @@ theorem isBracket_insert {F} (h : π.IsBracket S T F) (hS : IsFinitePlaceSet π.
   refine ⟨f u * L, (hasProd_subtype_iff_mulIndicator (f := f⁻¹) (s := (U ∪ {u})ᶜ)).2 (((hasProd_ite_eq u (f u)).mul
     ((hasProd_subtype_iff_mulIndicator (f := f⁻¹) (s := Uᶜ)).1 hL)).congr_fun fun w => ?_), by rw [e, mul_assoc]⟩
   by_cases k : w = u <;> simp [Set.mulIndicator, k, n, ne]
-
-theorem bracket_conj (h : ∀ g, a * g * a⁻¹ ∈ π₁.G ↔ g ∈ π.G) (eu : ∀ v, π₁.euler (π₁.pl (a • v)) = π.euler (π.pl v)) :
-    π₁.bracket (a • S) ∅ = π.bracket S ∅ := by
-  have onto (π : Form) : Surjective π.pl := fun v => ⟨⟨_, (WeilDeligneTheory.ptV π.K v).max⟩, IsDedekindDomain.HeightOneSpectrum.ext (WeilDeligneTheory.ptV π.K v).ov⟩
-  have k (v w) : π₁.pl (a • v) = π₁.pl (a • w) ↔ π.pl v = π.pl w := by
-    rw [place_eq_iff_exists_smul₃, place_eq_iff_exists_smul₃, (MulAut.conj a).surjective.exists]; simp [h, mul_smul]
-  obtain ⟨e, he⟩ : ∃ e : _ ≃ _, ∀ v, e (π.pl v) = π₁.pl (a • v) := by
-    choose r hr using onto π
-    exact ⟨.ofBijective (fun w => π₁.pl (a • r w)) ⟨fun _ _ => by simp [k, hr],
-      ((onto π₁).comp (MulAction.surjective a)).forall.2 fun v => ⟨π.pl v, (k _ _).2 (hr _)⟩⟩, fun v => (k _ _).2 (hr _)⟩
-  have m : ∀ w, w ∉ π.pl '' S ↔ e w ∉ π₁.pl '' (a • S) := (onto π).forall.2 fun v => by
-    rw [← Set.image_smul, Set.image_image]; simp only [he, Set.mem_image, k]
-  have f : ∀ w, π₁.euler (e w) = π.euler w ∧ (LocalCorrespondence.lf (e w)).q = (LocalCorrespondence.lf w).q := (onto π).forall.2 fun v => by
-    rw [he, eu, residueCard_place_eq_char_pow_resDeg, residueCard_place_eq_char_pow_resDeg, resDeg_smul h]; simp
-  refine congrArg Classical.epsilon (funext fun F => ?_)
-  simp only [Form.IsBracket, Set.image_empty, finprod_mem_empty, ← (e.subtypeEquiv (q := (· ∉ π₁.pl '' (a • S))) m).hasProd_iff, comp_def, Equiv.subtypeEquiv_apply, f]
 
 theorem finite_of_zero {B : Base p} (h : C.IsAlg B G χ 0) : ∃ n, 0 < n ∧ ∀ g ∈ G, χ g ^ n = 1 := by
   obtain ⟨F, _, rfl⟩ := C.Zeta.exists_field (PadicHeckeCharacter.isAlg_iff.1 h).1

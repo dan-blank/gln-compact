@@ -23,36 +23,6 @@ variable {M}
 
 def rows (f : A ⟶ M) : W.total A ⟶ W.total M := biproduct.map fun a => (W.T a).map f
 
-inductive Made (S : Subring (End (W.total M))) (G : Set (W.Good M)) : ∀ {B : D}, (B ⟶ W.total M) → Prop
-  | id : Made S G (𝟙 _)
-  | given {C} : C ∈ G → Made S G (W.rows C.ι)
-  | comp {A : D} {f : A ⟶ _} {u : W.total M ⟶ W.total M} : Made S G f → End.of u ∈ S → Made S G (f ≫ u)
-  | sum {A B : D} {f : A ⟶ _} {g : B ⟶ _} : Made S G f → Made S G g → Made S G (biprod.desc f g)
-  | pull {A B P Q : D} {f : A ⟶ _} {g : B ⟶ _} {u : W.total M ⟶ W.total M} {h : _ ⟶ Q} {p : P ⟶ A} :
-    Made S G f → Made S G g → End.of u ∈ S → IsTri g h → IsTri p (f ≫ u ≫ h) → Made S G (p ≫ f)
-  | closure {A : D} {θ : ℝ} {f : A ⟶ _} {C : W.Good M} : Made S G f → θ < Real.pi / 2 →
-    (∀ C' : W.Good M, C ≤ C' ↔ σ.loι θ A ≫ f ≫ biproduct.π _ W.first ≫ (W.T W.first).map C'.p = 0) → Made S G (W.rows C.ι)
-
-structure Fits (Φ : Chart (W.total M) L) (K : Kron k ι) (j : SitedFieldEmbedding k L) : Prop where
-  p : Φ.op (W.act M (𝟙 (W.T W.first))) = up j K.p
-  q : Φ.op (W.act M (𝟙 (W.T W.last))) = up j K.q
-  sec {a b s} : s ∈ W.sec a b → ∃ x ∈ own K.toMod, Φ.op (W.act M s) = up j x
-
 end Twists
-
-structure Atlas (W : Twists σ J β size) (M : D) (j : SitedFieldEmbedding k L) (ι : Type) where
-  regular : W.Regular M
-  rat : Subring (End (W.total M))
-  first_mem : End.of (W.act M (𝟙 (W.T W.first))) ∈ rat
-  sec_mem {s} : s ∈ W.sec W.first W.last → End.of (W.act M s) ∈ rat
-  tools : Subring (End (W.total M))
-  le : rat ≤ tools
-  K : ℕ → Kron k ι
-  apart (i i') : Disjoint (K i).sites (K i').spare
-  chart : ℕ → Chart (W.total M) L
-  accurate : Accurate σ chart
-  fits (i) : W.Fits (chart i) (K i) j
-  full_rat {i x} : x ∈ off (K i).ring (K i).spare → ∃ u ∈ rat, (chart i).op u = up j x
-  full {i x} : Lies (K i).sitesᶜ x → Lies (K i).spareᶜ x → ∃ u ∈ tools, (chart i).op u = x
 
 end FormsAsCovers.Labels

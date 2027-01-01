@@ -40,9 +40,6 @@ def Exact (C : AdelicCochain K N R δ → Prop) (η : AdelicCochain K N R δ) : 
 def NullHtpy (L : Level K N R δ) (L' : Level K N R δ') (f : AdelicCochain K N R δ' → AdelicCochain K N R δ) : Prop :=
   ∃ D : AdelicCochain K N R δ' →ₗ[R] AdelicCochain K N R δ, ∀ η, L'.IsCo η → L.IsCo (D η) ∧ f η = cob (D η) + D (cob η)
 
-def toCo {U : Subgroup (FiniteAdelicGeneralLinear₂ K N)} {ρ : Representation R U (δ → R)} {n : ℕ} (c : (Fin n → GL (Fin N) K) → ArtinGalois.Z.EquivariantFunctions₃ U ρ) : AdelicCochain K N R δ :=
-  fun s a => if s.length = n + 1 then (c fun i => (s.getD i 1)⁻¹ * s.getD (i + 1) 1).1 ((iK K N (s.getD 0 1))⁻¹ * a) else 0
-
 structure IsCor (L : Level K N R δ) (L' : Level K N R δ') (h : FiniteAdelicGeneralLinear₂ K N → Matrix δ' δ R) : Prop where
   compact : HasCompactSupport h
   eqv : ∀ (u : L.U) (u' : L'.U) (x : FiniteAdelicGeneralLinear₂ K N), L'.σ u' * h (u * x * u') * L.σ u = h x

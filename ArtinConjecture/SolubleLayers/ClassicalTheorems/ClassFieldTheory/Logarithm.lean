@@ -76,19 +76,4 @@ theorem exists_dual [Group A] [CompactSpace A] {V : Type} [AddCommGroup V] [Modu
   rw [← toAdd_eq_zero, ← PadicInt.coe_eq_zero, e, hu]
   simp [c0, Finsupp.single_apply_eq_zero]
 
-theorem exists_extend [CommGroup A] [IsTopologicalGroup A] {Z : Type} [CommGroup Z] [TopologicalSpace Z] [IsTopologicalGroup Z]
-    {P U : Subgroup A} (hU : IsOpen (U : Set A)) (f : U →* Z) (hf : Continuous f) (h : ∀ u : U, u.1 ∈ P → f u = 1) :
-    ∃ μ : A →* Z, Continuous μ ∧ (∀ a ∈ P, μ a = 1) ∧ ∀ u : U, μ u = f u ^ (P ⊔ U).index := by
-  have : ∀ a : A, ∃ u : U, (u.1 : A ⧸ P) = a ^ (P ⊔ U).index := fun a => by
-    obtain ⟨x, hx, u, hu, e⟩ := Subgroup.mem_sup.1 ((P ⊔ U).pow_index_mem a)
-    exact ⟨⟨u, hu⟩, by rw [← QuotientGroup.mk_pow, ← e]; simpa using hx⟩
-  choose u hu using this
-  have key : ∀ (a : A) (v : U), (v.1 : A ⧸ P) = a ^ (P ⊔ U).index → f (u a) = f v := fun a v e => by
-    rw [← inv_mul_eq_one, ← map_inv, ← map_mul]; exact h _ (QuotientGroup.eq.1 ((hu a).trans e.symm))
-  let μ : A →* Z := .mk' (fun a => f (u a)) fun a b => by rw [← map_mul]; exact key _ _ (by simp [hu, mul_pow])
-  have e : ∀ v : U, μ v = f v ^ (P ⊔ U).index := fun v => by rw [← map_pow]; exact key _ _ (by simp)
-  refine ⟨μ, continuous_of_continuousAt_one _ (ContinuousOn.continuousAt ?_ (hU.mem_nhds U.one_mem)),
-    fun a ha => (key a 1 (by simp [(QuotientGroup.eq_one_iff a).2 ha])).trans f.map_one, e⟩
-  exact continuousOn_iff_continuous_restrict.2 ((hf.pow _).congr fun v => (e v).symm)
-
 end ArtinSoluble.CFT

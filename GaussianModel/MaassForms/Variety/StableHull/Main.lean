@@ -69,40 +69,13 @@ end
 
 open scoped Classical
 
-theorem IsPad.hull_le (t : 𝓕.IsPad T κ a) (x : 𝓕.Over X) (l : 0 ≤ Λ) : 𝓕.hull X Λ ≤ 𝓕.hullIn (T * X) κ Λ := by
-  simpa [hullOver_univ x l] using t.hullOver_le .univ x l
-
-theorem IsPad.hull_le_sub (t : 𝓕.IsPad T κ a) (x : 𝓕.Over X) (l : 0 ≤ Λ)
-    (k : ∀ᶠ n in 𝓕.𝒰, (K n).IsSub (𝓕.const n) (T n * X n) ∧ (T n * X n).size - (K n).size ≤ c * κ n * (T n * X n).rank)
-    (share : Tendsto (fun n => (K n).rank / (T n * X n).rank) 𝓕.𝒰 (𝓝 σ)) : 𝓕.hull X Λ ≤ σ * 𝓕.hull K Λ + c := by
-  have h := t.hullOver_le_sub (s := .univ) (c := c) x l (by simpa only [Finset.compl_univ, Finset.prod_empty, mul_one] using k) share
-  rw [hullOver_univ x l] at h
-  obtain z | y := Ultrafilter.eventually_or.1 (piece_of_sub (t.box.even.over.mul x) (k.mono fun _ h => h.1) share).alt
-  · simpa [tendsto_nhds_unique (share.congr' z) tendsto_const_nhds] using h
-  · rwa [hullOver_univ y l] at h
-
 theorem hull_le_hullAt (x : 𝓕.Over X) (p : ∀ i, 0 < a i) (l : 0 ≤ Λ) : 𝓕.hull X Λ ≤ 𝓕.hullAt X a Λ := hullOver_univ x l ▸ hullOver_le_hullAt x p l
-
-theorem tendsto_hullAt (x : 𝓕.Over X) (l : 0 ≤ Λ) : Tendsto (𝓕.hullAt X · Λ) (𝓝[{a | ∀ i, 0 < a i}] 0) (𝓝 (𝓕.hull X Λ)) :=
-  hullOver_univ x l ▸ tendsto_hullAt_univ x l
 
 theorem hull_nonneg (x : 𝓕.Over X) (l : 0 ≤ Λ) : 0 ≤ 𝓕.hull X Λ := hullOver_univ x l ▸ hullOver_nonneg x l
 theorem price_hull_le_parameter₂ (x : 𝓕.Over X) (l : 0 ≤ Λ) : 𝓕.hull X Λ ≤ Λ := hullOver_univ x l ▸ price_hullOver_le_of_nonneg x l
 
 theorem hull_mono (x : 𝓕.Over X) (l : 0 ≤ Λ) (l' : Λ ≤ Λ') : 𝓕.hull X Λ ≤ 𝓕.hull X Λ' :=
   hullOver_univ x l ▸ hullOver_univ x (l.trans l') ▸ hullOver_mono x l l'
-
-theorem concaveOn_hull (x : 𝓕.Over X) : ConcaveOn ℝ (.Ici 0) (𝓕.hull X) := (concaveOn_hullOver x).congr fun _ => hullOver_univ x
-
-theorem Covers.hull_le (h : 𝓕.Covers X Y) (x : 𝓕.Over X) (y : 𝓕.Over Y) (l : 0 ≤ Λ) : 𝓕.hull Y Λ ≤ 𝓕.hull X Λ :=
-  hullOver_univ x l ▸ hullOver_univ y l ▸ h.hullOver_le x y l
-
-theorem hull_mul_le (x : 𝓕.Over X) (l : 0 ≤ Λ) (e : 0 < ε) :
-    ∃ δ > 0, ∀ Z, 𝓕.Rational Z → (∀ i, 𝓕.deg Z i ≤ δ) → 𝓕.hull (X * Z) Λ ≤ 𝓕.hull X Λ + ε :=
-  (hullOver_mul_le .univ x l e).imp fun _ => .imp_right fun h Z z d => hullOver_univ x l ▸ hullOver_univ (x.mul z.over) l ▸ h Z z fun i _ => d i
-
-theorem Incl.hull_eq (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.Even Y a) (l : ∏ i, a i ≤ Λ) : 𝓕.hull X Λ = 𝓕.dim X := by
-  simpa [dim, dimOver, hullOver_univ x, (Finset.prod_nonneg fun i _ => y.nonneg i).trans l] using h.hullOver_eq x y l
 
 theorem Box.hull_eq (v : 𝓕.Box V a) (l : 0 ≤ Λ) : 𝓕.hull V Λ = min (∏ i, a i) Λ := hullOver_univ v.even.over l ▸ v.hullOver_eq l
 

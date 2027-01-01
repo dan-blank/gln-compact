@@ -335,34 +335,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField IsDede
 noncomputable section
 namespace LocalCoefficients.Gal
 variable {l : ℕ} [Fact l.Prime]
-theorem pure (x : Pt) {μ : x.Kˣ →* ℂˣ} (c : Continuous μ) {r : ℝ}
-    (h : ∀ w : x.W, ‖(μ (weilReciprocityMap x w) : ℂ)‖ = (x.q : ℝ) ^ (deg x.k x.P w * r)) : ∀ a ∈ parameterOfQuasicharacter x μ, a.2 = r := by
-  obtain ⟨ρ, ⟨N, n1, n2⟩, e⟩ := (LocalCoefficients.wlf.rc.ch1 x _).2 ⟨μ, c, rfl⟩
-  have e1 : ∀ w : x.W, ρ w 0 0 = μ (weilReciprocityMap x w) := fun w => by
-    have := congrFun e w
-    rw [chQ, ch, subgroupExtendByZero_of_mem₂ _ w.2, subgroupExtendByZero_of_mem₂ _ w.2] at this
-    simpa [trace_fin_one] using this.symm
-  let ρ' : x.W →* Mat 1 ℂ := MonoidHom.mk ⟨fun w => weilNormHom weil x (-r) w • ρ w, by simp⟩ fun a b => by
-    simp [smul_smul, mul_comm]
-  have i : IsIrr x.k x.P (ch ρ') := ⟨1, ρ', ⟨N, n1, fun g a b => by
-      show nrm x.k x.P (-r) g • ρ g = 1
-      rw [n2 g a b, nrm_I weil x _ a, one_smul]⟩,
-    ⟨one_pos, fun V _ => (isSimpleModule_iff_finrank_eq_one.2 (by simp)).eq_bot_or_eq_top V⟩, ⟨1, fun g i j => by
-      show ‖nrm x.k x.P (-r) g * ρ g i j‖ ≤ 1
-      have := (weil.phi x).2.2.1
-      rw [Subsingleton.elim i 0, Subsingleton.elim j 0, norm_mul, norm_nrm weil, e1, h, ← Real.rpow_add (by positivity)]
-      simp⟩, rfl⟩
-  have : parameterOfQuasicharacter x μ = {((⟨_, i⟩, 0), r)} := Z_inj weil x (funext fun t => funext fun g => by
-    rw [parameterOfQuasicharacter, invariant_parameterOfCharacter weil x (isWeilCharacter_iff.1 ⟨ρ, ⟨N, n1, n2⟩, e⟩), Z_single, TwistedIrreducibleInvariant, e]
-    simp only [ch, subgroupExtendByZero₃, Pi.mul_apply]
-    split_ifs with m
-    · have := congrFun (nrm_add weil x (-r) r) g
-      rw [show (-r + r : ℂ) = 0 by simp, nrm_zero] at this
-      show _ = (nrm x.k x.P (-r) g • ρ ⟨g, m⟩).trace * _ * _
-      rw [trace_smul, smul_eq_mul, mul_right_comm _ (trace _), show nrm _ _ _ g * nrm _ _ _ g = 1 from this.symm]
-      simp
-    · simp)
-  rw [this]; simp
 variable {k : Fld} [NumberField k] {ι : Ql l ≃+* ℂ} {ψ : Hecke k} {ν : G → (Ol l)ˣ}
 theorem wt_uniq {a a'} (h : ψ.cusp.Wt a) (h' : ψ.cusp.Wt a') (τ) : a τ 0 = a' τ 0 := by
   simpa using (h τ).2.symm.trans (h' τ).2
@@ -388,10 +360,6 @@ noncomputable section
 namespace LocalCoefficients.Gal
 variable {l : ℕ} [Fact l.Prime] {F k : Fld} [NumberField F] [NumberField k] {ι : Ql l ≃+* ℂ} {ψ χ' : Hecke k}
   {χ : Hecke F} {ν : G → (Ol l)ˣ}
-theorem tot (p : Plus F k) (φ : F →+* ℂ) : (InfinitePlace.mk φ).IsReal := by
-  obtain ⟨φ', h⟩ := La.ext_emb φ
-  exact InfinitePlace.isReal_mk_iff.2 (RingHom.ext fun a => by
-    simpa [h] using ((p.2.2 a).1 a.2).2 φ')
 variable {C : FC 1 → Prop}
 theorem par_of_tr (π : FC 1) (t : TRe π) (r : π.π.IsRegularAlgebraic) : HasParallelWeight π := by
   obtain ⟨k, fd, π⟩ := π

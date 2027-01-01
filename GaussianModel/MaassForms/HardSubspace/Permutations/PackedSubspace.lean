@@ -36,37 +36,4 @@ theorem exists_packed (h : IsPacking Φ) : ∃ Q : Partition K ι, (∀ A, span 
 def Near (c ε : ℝ) (n : ℕ) (Q : Partition K ι) (X : K.Sub Unit) (f : κ → ι → M) : Prop :=
   ∃ B : κ → K.Sub Unit, (∀ k, SplitsBy Q (f k) (B k)) ∧ Small c ε n (Fintype.card κ * Fintype.card M) (𝔼 k, dist X (B k))
 
-theorem exists_wide_near (h : Separating (⊤ : Class K)) (two : Halves K) (packs : (⊤ : SubField K).HasPackings) :
-    ∃ c > (0 : ℝ), ∀ ε > (0 : ℝ), ∃ᶠ n : ℕ in .atTop, ∀ {κ κ' M M' : Type} [Fintype κ] [Fintype κ'] [Fintype M] [Fintype M']
-      [Nonempty κ] [Nonempty κ'] [Nonempty M] [Nonempty M'] (f : κ → (Fin n → Bool) → M) (f' : κ' → (Fin n → Bool) → M'),
-      ∃ (Q : Partition K _) (X : K.Sub Unit) (u : _ → Bool), c / 4 ≤ width (Q.map u) X ∧ Near c ε n Q X f ∧ Near c ε n Q X f' := by
-  classical
-  obtain ⟨c, p, h⟩ := exists_moved_swap_ge_and_small h
-  refine ⟨c, p, fun ε e => (h (min ε (c ^ 2 / 16)) (by positivity)).mono fun n h κ κ' _ _ _ _ _ _ _ _ _ _ f f' => ?_⟩
-  obtain ⟨g, t⟩ := exists_message_test (K := K) f
-  obtain ⟨g', t'⟩ := exists_message_test (K := K) f'
-  obtain ⟨X, s, w, m, m'⟩ := h ((walshMatrix n).right Unit) g g'
-  obtain ⟨B, b, d⟩ := t X
-  obtain ⟨B', b', d'⟩ := t' X
-  obtain ⟨A, a⟩ := exists_wide_cut two X
-  obtain ⟨S, cS, oX, o, o'⟩ := Site.exists_large <| (eventually_on X).and <|
-    (Filter.eventually_all.2 fun k => eventually_on (B k)).and (Filter.eventually_all.2 fun k => eventually_on (B' k))
-  obtain ⟨Φ, φ, i⟩ : ∃ Φ : K.Sub ((Fin n → Bool) ⊕ Unit), IsPacking Φ ∧ On Sᶜ Φ :=
-    let ⟨Φ, h, _⟩ := packs (Fin n → Bool); let ⟨g, o⟩ := exists_on_compl cS Φ; ⟨_, h.perm g, o⟩
-  obtain ⟨Q, q, k⟩ := exists_packed φ
-  refine ⟨Q, pack Φ X, fun a => a ∈ A, ?_, ⟨fun j => pack Φ (B j), fun j _ => k _ _ (b j _), fun j l => ?_⟩,
-    fun j => pack Φ (B' j), fun j _ => k _ _ (b' j _), fun j l => ?_⟩
-  · have r A : rk (pack Φ X ⊓ span Q A) = rk (X ⊓ rows K A) / 2 ^ n := by
-      rw [q, ← φ.packs.pack_inf, φ.rk_pack (by unfold rows; indep)]; simp
-    have := w 0 le_rfl
-    simp only [Nat.cast_zero, zero_div, Real.zero_rpow p.ne'] at this
-    have : 2 * moved X ((walshMatrix n).right Unit) ≤ c / 4 := le_of_mul_le_mul_left (by linarith [min_le_right ε (c ^ 2 / 16)]) p
-    have : width (Q.map fun a => decide (a ∈ A)) (pack Φ X) = (rk X - rk (X ⊓ rows K A) - rk (X ⊓ rows K Aᶜ)) / 2 ^ n := by
-      simp [width, map_eq_span, r, φ.rk_pack (On.indep_compl oX i), Set.preimage, Set.compl_def]; ring
-    linarith
-  · simp only [φ.dist_pack (On.indep_compl oX i) (On.indep_compl (o _) i), ← expect_div]
-    exact (m.mono p d j (by simpa)).trans (by gcongr; simp)
-  · simp only [φ.dist_pack (On.indep_compl oX i) (On.indep_compl (o' _) i), ← expect_div]
-    exact (m'.mono p d' j (by simpa)).trans (by gcongr; simp)
-
 end Maass.HardSubspace₂.Permutations

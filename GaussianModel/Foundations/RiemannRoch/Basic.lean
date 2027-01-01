@@ -76,9 +76,6 @@ theorem Γ_prod {G : L.Sheaf κ} (hF : σ.Dom F) (hG : σ.Dom G) :
     σ.Γ k (F.prod G) = ((σ.Γ k F).prod (σ.Γ k G)).reindex (prodSumDistrib ..).symm := by
   rw [Lin.Sub.prod, σ.Γ_inf k (Class.comap _ hF) (Class.comap _ hG), σ.Γ_comap k _ hF, σ.Γ_comap k _ hG]; ext; simp
 
-theorem Γ_left (hF : σ.Dom F) : σ.Γ k (F.left κ) = ((σ.Γ k F).left κ).reindex (prodAssoc ..) := by
-  rw [Lin.Sub.left, σ.Γ_inter_comap _ fun _ => hF]; ext; simp
-
 theorem mem_Γ_pi {F : α → L.Sheaf ι} (h : ∀ a, σ.Dom (F a)) {x} : x ∈ σ.Γ k (pi F) ↔ ∀ a, (fun p => x (p.1, a, p.2)) ∈ σ.Γ k (F a) := by
   rw [Lin.Sub.pi, σ.Γ_inter_comap _ h]; simp
 
@@ -86,10 +83,6 @@ theorem mem_Γ_right (hF : σ.Dom F) {x} : x ∈ σ.Γ k (F.right κ) ↔ ∀ a,
 
 theorem mem_Γ_pow {F : L.Sheaf Unit} (hF : σ.Dom F) {x} : x ∈ σ.Γ k (F.pow κ) ↔ ∀ a, (fun p => x (p.1, a)) ∈ σ.Γ k F := by
   rw [Lin.Sub.pow, σ.Γ_inter_comap _ fun _ => hF]; simp
-
-theorem Γ_tens {X : L.Sub κ} (hF : σ.Dom F) (h : C X) (o : On σ.sitesᶜ X) :
-    σ.Γ k (F.tens (sheaf X)) = ((σ.Γ k F).tens X).reindex (prodAssoc ..) := by
-  rw [tens, ← sheaf_right (C.bundle_of_constant h), σ.Γ_inf_const (Class.left _ hF) (C.right h) (Class.right _ o), σ.Γ_left hF]; ext; simp
 
 theorem on_Γ (h : Lies S F) : On (σ.sites ∪ S) (σ.Γ k F) := by
   obtain ⟨T, l, c, e⟩ := h
@@ -221,10 +214,6 @@ theorem exc_sections_T_le_mul_rk (hF : σ.Dom F) (p : 0 ≤ w) (l : w ≤ w') (l
 
 theorem rk_Γw_le (hF : σ.Dom F) (p : 0 ≤ w) (l : w ≤ k) : rk (σ.Γw k w F) ≤ w * rk (sat F) := by simpa using σ.exc_sections_T_le_mul_rk hF le_rfl p l
 theorem rk_Γ_le (hF : σ.Dom F) : rk (σ.Γ k F) ≤ k * rk (sat F) := by simpa using σ.rk_Γw_le hF k.cast_nonneg le_rfl
-
-theorem generation_le (f : Mat ι κ) (hF : σ.Dom F) (p : 0 ≤ w) (l : w ≤ w') (l' : w' ≤ k) :
-    exc ((σ.Γw k w' F).map (f.right (Fin k))) ((σ.T k w).left κ) ≤ (w' - w) * rk ((sat F).map f) :=
-  (excess_mono₃ (σ.map_Γw_le f hF) le_rfl).trans (by simpa using σ.exc_sections_T_le_mul_rk (Class.map _ (f := f) hF) p l l')
 
 theorem exc_weightedSections_map_le_H1 (f : Mat ι κ) (hF : σ.Dom F) (p : 0 ≤ w) (l : w ≤ k) :
     exc (σ.Γw k w (F.map f)) ((σ.Γw k w F).map (f.right (Fin k))) ≤ H1 ⊥ (F ⊓ ker f) w := by

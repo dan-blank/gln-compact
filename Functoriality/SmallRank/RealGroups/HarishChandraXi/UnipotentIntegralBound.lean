@@ -8,20 +8,6 @@ noncomputable section
 namespace SymplecticTransfer.HeightCountXiIntegral
 open AdelicSymplecticBasics
 variable {n : ℕ}
-theorem K_bdd (n : ℕ) : ∃ c, 0 ≤ c ∧ ∀ k ∈ Kre n, matrixEntrySupNorm k.val ≤ c := by
-  have hc : Continuous fun k : Sp n ℝ => matrixEntrySupNorm k.val :=
-    mnorm_cont.comp (continuous_subtype_val (p := fun g => g ∈ Sp n ℝ))
-  obtain ⟨c, h⟩ := (Kre_compact (n := n)).bddAbove_image hc.continuousOn
-  exact ⟨max c 0, le_max_right _ _, fun k hk => (h ⟨k, hk, rfl⟩).trans (le_max_left _ _)⟩
-end SymplecticTransfer.HeightCountXiIntegral
-end
-end
-section
-open MeasureTheory Filter Topology Matrix
-noncomputable section
-namespace SymplecticTransfer.HeightCountXiIntegral
-open AdelicSymplecticBasics
-variable {n : ℕ}
 theorem diag_ne {R : Type} [Field R] {t : GL (Fin n) R} (ht : IsDiag' t) (i) : t.val i i ≠ 0 := fun h => by
   have := congrFun (congrFun t.mul_inv i) i
   rw [mul_apply, Finset.sum_eq_single i (fun j _ hj => by rw [ht i j hj.symm, zero_mul]) (by simp), h] at this

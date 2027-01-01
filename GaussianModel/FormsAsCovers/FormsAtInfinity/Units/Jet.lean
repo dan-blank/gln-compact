@@ -89,9 +89,6 @@ theorem neg (h : Jet δ f C) : Jet δ (fun y => -f y) C := by simpa using h.cons
 
 theorem sub (h : Jet δ f C) (k : Jet δ g D) : Jet δ (fun y => f y - g y) (C + D) := h.add k.neg
 
-theorem restrict (i : Y' → Y) : Jet δ f C → Jet (fun y => δ (i y)) (fun y => f (i y)) C
-  | ⟨c, ℓ, a, b, e⟩ => ⟨c, ℓ, a, b, fun _ => e _⟩
-
 theorem lip {x c l d : ℝ} (hd : 0 ≤ d) (a : |c| ≤ C) (b : |l| ≤ C * d) (e : |x| ≤ C ∧ |x - c - l| ≤ C * d ^ 2) : |x - c| ≤ 2 * C * d := by
   have z := (abs_nonneg _).trans a
   obtain h | h := le_total d 1

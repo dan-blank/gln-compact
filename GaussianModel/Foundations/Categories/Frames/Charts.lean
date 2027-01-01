@@ -27,8 +27,6 @@ namespace Keeps
 variable (h : Keeps c)
 include h
 
-theorem isSubbundlePair_of_le (l : Y' ≤ Y) : IsSubbundlePair (c Y') (c Y) := ⟨h.bdl _, h.bdl _, c.mono l⟩
-
 theorem pull (u : W' ⟶ W) [IsIso u] : Keeps (c.pull u) :=
   ⟨fun _ => h.bdl _, fun s => by simpa using h.ht_eq (sat_push s u), fun s t q => h.h0_eq (sat_push s u) (sat_push t u) (q.push u)⟩
 
@@ -95,15 +93,7 @@ def Reads (c : Chart L W) (F : SumSubobject W κ) (Y : ∀ k, SumSubobject W (Fi
 
 def Holds (X : L.Sub ν) (f : Mat ν κ) (Y : ∀ k, L.Sub (Fin k × κ)) : Prop := σ.Dom ((sheaf X).map f) ∧ ∀ k, Y k = σ.Γ k ((sheaf X).map f)
 
-structure Carries (c c' : Chart L W) : Prop where
-  regular {κ : Type} [Finite κ] {X : SumSubobject W κ} : C.regular A (c X) → C.regular A (c' X)
-  holds {κ ν : Type} [Finite κ] [Finite ν] {X : SumSubobject W ν} {f : Mat ν κ} {Y : ∀ k, SumSubobject W (Fin k × κ)} : Sat X ⊤ →
-    Holds σ (c X) f (fun k => c (Y k)) → Holds σ (c' X) f fun k => c' (Y k)
-
 variable {σ} {Y Y' : ∀ k, SumSubobject W (Fin k × κ)}
-
-theorem Carries.trans {c' c'' : Chart L W} (h : Carries σ c c') (k : Carries σ c' c'') : Carries σ c c'' :=
-  ⟨fun r => k.regular (h.regular r), fun s r => k.holds s (h.holds s r)⟩
 
 theorem Reads.const (s : Sat X ⊤) (k : C (c X)) (o : On σ.sitesᶜ (c X)) : Reads σ c X fun _ => X.right _ :=
   ⟨_, .of_sat s, σ.dom_const k o, by simp [σ.Γ_const _ k o]⟩
@@ -119,27 +109,5 @@ theorem Reads.comap (f : Mat ν κ) : Reads σ c F Y → Reads σ c (F.comap f) 
 
 theorem Reads.map (f : Mat κ ν) (i : F ⊓ ker f = ⊥) : Reads σ c F Y → Reads σ c (F.map f) fun k => (Y k).map (f.right _) := fun ⟨_, m, d, e⟩ =>
   ⟨_, m.map f, σ.Dom.map d, by simp [e, σ.Γ_map_of_injective f d (by rw [← Sheaf.sat_eq_bot, (m.inf_ker h f).sat_eq h, i, c.map_bot])]⟩
-
-theorem Keeps.carries (θ : W ⟶ W) [IsIso θ] {Φ : SumSubobject W Bool} (e : Φ = im fun b => bif b then θ else 𝟙 W) (k : C (c Φ)) (o : On σ.sitesᶜ (c Φ)) :
-    Carries σ c (c.pull θ) := by
-  let Ψ (κ : Type) [Finite κ] : SumSubobject W (κ ⊕ κ) := inter fun i : κ => Φ.comap (.pull fun b => bif b then .inr i else .inl i)
-  have mem {κ : Type} [Finite κ] x : x ∈ Ψ κ ↔ ∀ i, el θ (x (.inl i)) = x (.inr i) := by simp [Ψ, e, mem_im, funext_iff]
-  have k (κ : Type) [Finite κ] : C (c (Ψ κ)) ∧ On σ.sitesᶜ (c (Ψ κ)) := by simp only [Ψ, c.map_inter, c.map_comap]; constructor <;> in_class
-  have s (κ : Type) [Finite κ] : Sat (Ψ κ) ⊤ := sat_top_of_dgr_eq_zero c.spec.const <|
-    (flat c.spec.const).inter fun _ => (flat c.spec.const).comap (e ▸ dgr_im_eq_zero c.spec.const c.spec.const _)
-  have eq {κ : Type} [Finite κ] (X : SumSubobject W κ) : (X.comap .fst ⊓ Ψ κ).map .snd = push θ X := by
-    ext y; simp only [mem_map, Lin.Sub.mem_inf, mem_comap, mem, mem_push, Mat.pull_app]
-    exact ⟨fun ⟨x, h, e⟩ => ⟨_, h.1, e ▸ funext h.2⟩, fun ⟨x, h, e⟩ => ⟨Sum.elim x y, ⟨h, congrFun e⟩, rfl⟩⟩
-  refine ⟨fun r => ?_, fun {κ _ _ _ X f Y} t r => ?_⟩
-  · rw [Chart.pull_apply, ← eq, c.map_map, c.map_inf, c.map_comap]; exact Class.map _ (Class.inf _ (Class.comap _ r) (C.regular_const (k _).1))
-  obtain ⟨G, m, d, e⟩ := ((Reads.comap h .fst ⟨_, .mk f t, r⟩).inf h (.const (s κ) (k κ).1 (k κ).2)).map h .snd <| le_bot_iff.1 fun x l => by
-    have z i : x (.inr i) = 0 := by simpa using congrFun (Lin.Sub.mem_bot.1 l.2) i
-    simpa [funext_iff, z] using (mem x).1 l.1.2
-  rw [eq, ← pushHom_apply, Hom.map_map] at m
-  obtain rfl := m.unique h (.mk f (sat_push t θ))
-  refine ⟨d, fun j => .trans (congrArg (c ·) ?_) (e j)⟩
-  ext y; simp only [mem_map, Lin.Sub.mem_inf, mem_comap, mem_right, mem, pushHom_apply, mem_push, Mat.pull_app, Mat.right_app]
-  exact ⟨fun ⟨x, h, e⟩ => ⟨fun p => Sum.elim (x ⟨p.1, ·⟩) (y ⟨p.1, ·⟩) p.2, ⟨h, fun _ _ => congrFun e _⟩, rfl⟩,
-    fun ⟨x, h, e⟩ => ⟨_, h.1, e ▸ funext fun _ => h.2 ..⟩⟩
 
 end GaussianFoundations.Cat.Frames

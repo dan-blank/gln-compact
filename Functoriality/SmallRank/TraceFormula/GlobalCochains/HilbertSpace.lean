@@ -487,12 +487,7 @@ theorem coordinatewise_apply {E ι : Type} [NormedAddCommGroup E] [InnerProductS
     (c : PiLp 2 (fun _ : ι => E)) (p : ι) : cwL ι A c p = A (c p) := rfl
 
 def CommutesOnSmoothVectors (f : π.E → π.E) : Prop := ∀ v ∈ SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π, f v ∈ SmoothVectorEstimates.SmoothVectors₄ (SymmetricComplexGL N) π ∧ f (A v) = A (f v)
-def GC' (f : CH π δ → CH π δ) : Prop := ∀ c, SmC π c → SmC π (f c) ∧ f (cwL _ A c) = cwL _ A (f c)
-
 variable {A}
-theorem CommutesOnSmoothVectors.lift {f : π.E → π.E} (h : CommutesOnSmoothVectors A f) :
-    GC' (δ := δ) A (fun c => (WithLp.equiv 2 _).symm fun p => f (c p)) := fun c hc =>
-  ⟨fun p => (h _ (hc p)).1, by ext p; exact (h _ (hc p)).2⟩
 theorem CommutesOnSmoothVectors.comp {f g : π.E → π.E} (hf : CommutesOnSmoothVectors A f) (hg : CommutesOnSmoothVectors A g) : CommutesOnSmoothVectors A (fun v => f (g v)) := fun v hv =>
   ⟨(hf _ (hg v hv).1).1, by beta_reduce; rw [(hg v hv).2, (hf _ (hg v hv).1).2]⟩
 theorem CommutesOnSmoothVectors.add {f g : π.E → π.E} (hf : CommutesOnSmoothVectors A f) (hg : CommutesOnSmoothVectors A g) : CommutesOnSmoothVectors A (fun v => f v + g v) := fun v hv =>

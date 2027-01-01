@@ -150,53 +150,6 @@ theorem poly_le (μ : Fin n → ℤ) (h : Antitone μ) : ∏ i, ∏ j ∈ Finset
   · nlinarith [abs_le.1 (a i), abs_le.1 (a j)]
   · rw [Finset.prod_const, ← pow_mul]
     exact pow_le_pow_right₀ (by linarith) (Nat.mul_le_mul_left _ (by simpa using Finset.card_le_univ (Finset.Ioi i)))
-theorem bd {m : ℕ} {𝒲 : Submodule ℂ (Sp (m + 1) (Fv F v) → ℂ)} {𝔣 : Fam (m + 1) v} {θ : ℝ}
-    (hG : WhittakerBoundSp 𝒲 ψ) (hB : InSchurBd (m + 1)) (h1 : IsWhittakerModel₂ ψ 𝒲) (h2 : JacquetExponentBoundSp 𝒲 θ) {χ : 𝔣.Z}
-    (hχ : ∀ i, ‖χ i‖ = 1) {W' : 𝔣.Z → _} (hW' : ∀ z, IsCasselmanShalika ψ (𝔣.y χ z) (W' z)) {W} (hW : W ∈ 𝒲)
-    (k : Kv (m + 1) v) (Φ : SchwartzBruhatSpace (m + 1) v) {η : ℝ} (hη : 0 < η) (Y : ℝ) :
-    ∃ u : (Fin (m + 1) → ℤ) → ℝ, Summable u ∧ ∀ μ, ∀ z : 𝔣.Z,
-      (∀ i, (z i).re + 1 / 2 - θ ∈ Set.Ioo η Y) → ‖((qv v ^ ex _ μ : ℝ) : ℂ) *
-        W (mS (tμ _ v μ) * k.1) * Φ.1 (eA _ _ ᵥ* (tμ _ v μ).val) * W' z (tμ _ v μ)‖ ≤ u μ := by
-  obtain ⟨C, c, D, hC⟩ := hG θ h1 h2 W hW
-  obtain ⟨B, hΦ⟩ := Φ.2.1.continuous.bounded_above_of_compact_support Φ.2.2
-  obtain ⟨u, hu, hu'⟩ := coneSum m (D + 2 * (m + 1) * (m + 1)) c (qv v) η Y (one_lt_residueCard₇ v) hη
-  have q0 := residueCard_pos₃ v
-  refine ⟨fun μ => |C * B * u μ|, (hu.mul_left _).abs, fun μ z hz => ?_⟩
-  obtain ⟨s, b⟩ := hC μ k.1 k.2
-  by_cases h0 : W (mS (tμ _ v μ) * k.1) = 0
-  · simp [h0]; positivity
-  rw [IsCasselmanShalika.t (hW' z)]
-  split_ifs with hμ
-  swap
-  · simp; positivity
-  have ny : ∀ i, ‖𝔣.y χ z i‖ = qv v ^ (-(z (𝔣.β.blk i)).re) := fun i => by
-    simp [Fam.y, hχ, Complex.norm_cpow_eq_rpow_re_of_pos q0]
-  obtain ⟨π, hπ⟩ := hB μ (𝔣.y χ z) hμ fun i => norm_pos_iff.1 (by rw [ny]; positivity)
-  have U := hu' μ (fun i => (s h0).2 _ _ (by simp)) (by rw [← lastZ_eq_apply_last m μ]; exact (s h0).1)
-    (fun i => (z (𝔣.β.blk i)).re + 1 / 2 - θ) (fun i => ⟨(hz _).1.le, (hz _).2.le⟩) π
-  have d0 : 0 < δnh v μ := by rw [δnh_eq]; positivity
-  have d1 : 0 < δBh _ v μ := by rw [δBh_eq]; positivity
-  have S0 : 0 < 1 + ∑ i, |(μ i : ℝ)| := by positivity
-  have B0 : 0 ≤ B := (norm_nonneg _).trans (hΦ 0)
-  have C0 : 0 ≤ C := by
-    by_contra hc
-    have := mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (mul_neg_of_neg_of_pos (not_le.1 hc) d1)
-      (Real.rpow_pos_of_pos q0 (θ * ∑ i, (μ i : ℝ)))) (pow_pos S0 D)
-    linarith [norm_nonneg (W (mS (tμ _ v μ) * k.1))]
-  have hs := hπ.trans (mul_le_mul_of_nonneg_right (poly_le μ hμ) (by positivity))
-  refine le_trans ?_ ((mul_le_mul_of_nonneg_left U (mul_nonneg C0 B0)).trans (le_abs_self _))
-  simp only [norm_mul, Complex.norm_real, Real.norm_of_nonneg d0.le,
-    Real.norm_of_nonneg (Real.rpow_pos_of_pos q0 _).le]
-  refine le_of_le_of_eq (mul_le_mul (mul_le_mul (mul_le_mul_of_nonneg_left b (by positivity)) (hΦ _)
-    (norm_nonneg _) (by positivity)) (mul_le_mul_of_nonneg_left hs d0.le) (by positivity)
-    (by positivity)) ?_
-  have e : ∏ i, (qv v ^ (-μ i : ℝ)) ^ ((z (𝔣.β.blk (π i))).re + 1 / 2 - θ) =
-      (qv v ^ ex _ μ * δBh _ v μ * δnh v μ) * qv v ^ (θ * ∑ i, (μ i : ℝ)) *
-        ∏ i, ‖𝔣.y χ z (π i)‖ ^ μ i := by
-    simp only [δ_all, ny, ← Real.rpow_intCast, ← Real.rpow_mul q0.le, ← Real.rpow_sum_of_pos q0,
-      ← Real.rpow_add q0, Finset.mul_sum, ← Finset.sum_add_distrib]
-    exact congrArg _ (Finset.sum_congr rfl fun i _ => by ring)
-  rw [e, pow_add]; ring
 end SymplecticTransfer.LC
 end
 end

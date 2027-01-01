@@ -21,12 +21,4 @@ def SettlesOver (D : Datum) : Prop := ∀ ⦃τ : Maass.Scale⦄ ⦃L₀ : Lin�
 open Classical in
 @[irreducible] noncomputable def datum : Datum := if ∀ D, FormsHaveCoverTraces D then epsilon (¬SettlesOver ·) else epsilon (¬FormsHaveCoverTraces ·)
 
-theorem forall_settles (h : FormsHaveCoverTraces datum) (D) : FormsHaveCoverTraces D := by
-  by_contra n
-  exact Classical.epsilon_spec (p := (¬FormsHaveCoverTraces ·)) ⟨D, n⟩ (by rwa [datum, ite_eq_right fun k => n (k D)] at h)
-
-theorem forall_settlesOver (h : FormsHaveCoverTraces datum) (k : SettlesOver datum) (D) : SettlesOver D := by
-  by_contra n
-  exact Classical.epsilon_spec (p := (¬SettlesOver ·)) ⟨D, n⟩ (by rwa [datum, ite_eq_left (forall_settles h)] at k)
-
 end RankTwoForms

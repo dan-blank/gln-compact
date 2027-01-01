@@ -439,11 +439,6 @@ theorem cuspidalSupportUniqueness_holds : AutomorphicRepresentationsGL.CuspidalS
 theorem isobaricStrongMultiplicityOne_holds : AutomorphicRepresentationsGL.JacquetShalikaIsobaricClassification := GammaVerticalStrips.isobaricStrongMultiplicityOne_of_partial (part s e)
 theorem gs : AutomorphicRepresentationsGL.RankinSelbergBoundedInStrips := GammaVerticalStrips.gs (ent s e)
 theorem localFactorsHaveNoPoles : LocalFactorsHaveNoPoles₂ := LocalZetaIntegrals₂.localFactorsHaveNoPoles_of_entire (part s e) (ent s e) (WhittakerModels.facEx s)
-theorem pole (b : MaassFixedVectorBesselFactorisation) : Pole' :=
-  ArchimedeanUnfolding₂.pole globalIntegralEntire₂ Eu.euler Core0.cuspidalUnfolding_holds RootExchange₂.exch (conjugateRankinSelbergEntire_of_kirillovKernel s e) (WhittakerModels.facEx s) HeckeEigenvalueBound.crude_holds₂ (WhittakerModels.factorizableArchWhittaker s) WhittakerEstimates.kirillovOneComplexPlace_holds WhittakerEstimates.stepW_holds b
-theorem archMultiplicativityGLnGL2_of_eisenstein (b : MaassFixedVectorBesselFactorisation) (E : EisensteinWithArchWhittaker) : ArchMultiplicativityGLnGL2 :=
-  GlobalIntegralRelations.archMultiplicativityGLnGL2_of_global (genDual s A1.kirillovDualProductForm_holds) b (WhittakerModels.facEx s) HeckeEigenvalueBound.crude_holds₂ (conjugateRankinSelbergEntire_of_kirillovKernel s e) (C2.fourierCoefficientMajorant_of_decay A2.decay) E
-theorem multiplicativityGL2GL2_of_eisenstein (g : GenDualE) (b : MaassWhittakerBesselFactorisation) (E : EisensteinWithArchWhittaker) : BaseChangeAndInduction.Mul22 := GlobalIntegralRelations.multiplicativityGL2GL2_of_global g b (WhittakerModels.facEx s) HeckeEigenvalueBound.crude_holds₂ (conjugateRankinSelbergEntire_of_kirillovKernel s e) E
 end RankinSelbergTheory.Core1
 namespace RankinSelbergTheory.Main
 theorem sc : WhittakerModels.ScOf := S1.scOf

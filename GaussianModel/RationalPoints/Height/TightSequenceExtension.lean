@@ -42,8 +42,6 @@ theorem nearExact_pi {P : I → σ → Point k L} (h : ∀ i j, Bdl (P i j line)
         fun l => ((sep i).commute.prod_snd .line).trans (by simp [LPoint.map_lines, (d i).joint.pi_apply])⟩
     rw [this, LPoint.map_map]; congr 1; ext p l; by_cases e : l = j <;> simp [e, hj]
 
-theorem exact_of_slack {P : Point k L} (h : Bdl (P line)) (z : P.slack = 0) : P.toL.Exact := (nearExact_toL fun _ => h).exact (i := ()) z
-
 theorem exact_pi {P : σ → Point k L} (h : ∀ j, Bdl (P j line)) (d : OnDistinctSites P) (z : ∀ j, (P j).slack = 0) : (pi P).Exact :=
   (nearExact_pi (fun _ => h) fun _ => d).exact (i := ()) (by simp [z])
 

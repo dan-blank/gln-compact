@@ -28,21 +28,5 @@ def WeightTheoremNoStableClass : Prop := ∀ (H0 : Subgroup (padicInertiaSubgrou
       ∀ V : Subgroup F, IsOpen (V : Set F) → (∀ Th, ThSpec p ρ V Th → ∀ k : ℤ, k ≠ 0 → k ≠ 1 →
         mult p V Th k = 0) → OnlyWeightsZeroOne p ρ
 
-def MayerVietorisWeights : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x →
-    ∀ (k r : ℕ) (z : Fin k → F) (D : Fin r → Subgroup F) (o t : Fin k → Fin r) (a a' : Fin k → F)
-      (gv nv : Fin r → ℕ) (α' β' : ∀ v, Fin (gv v) → D v) (y : ∀ v, Fin (nv v) → D v),
-      GraphOf p x z D o t a a' gv nv α' β' y → (∀ s, MaxCyc (z s) ∧ WtC p ρ (z s) 1) →
-      (∀ v, ∃ (H1 : Subgroup (padicInertiaSubgroup p)) (h : H1 ≤ H0) (f : H1 → F) (ρ1 : H1 →* MulAut (D v)),
-        TwistOn p ρ (D v) H1 h f ρ1 ∧ MarkedGaloisHypotheses p H1 (D v) ρ1 (α' v) (β' v) (y v) ∧ (gv v = 0 ∨ OnlyWeightsZeroOne p ρ1)) →
-      OnlyWeightsZeroOne p ρ
-
-def NondegenerateOneRelatorIsSurfaceGroup : Prop := ∀ (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (d : ℕ) (v : Fin d → (⊤ : Subgroup F)) (r : F)
-    (ε₁ : Fin d → F → ZMod p) (ε₂ : Fin d → Fin d → F → ZMod p), ProP p F → FreeSys p ⊤ d v → 2 ≤ d →
-    AbsoluteGrothendieck.DualityKoszulLatticeNorm.IsDualCharacterFamily p d v ε₁ → AbsoluteGrothendieck.DualityKoszulLatticeNorm.IsUnitriangularCoordFamily p d v ε₁ ε₂ → (∀ l, IsHom p ⊤ l → l r = 0) →
-    IsUnit (Matrix.of fun i j => ε₂ i j r).det →
-    ∃ (g : ℕ) (α β : Fin g → F), MarkSys p α β ![r⁻¹]
 end
 end AbsoluteGrothendieck.SenWeightsSurfaceGroups

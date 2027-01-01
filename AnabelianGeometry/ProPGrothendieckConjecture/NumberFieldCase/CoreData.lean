@@ -1,5 +1,4 @@
 import AnabelianGeometry.ProPGrothendieckConjecture.NumberFieldCase.WeightVectors
-import AnabelianGeometry.ProPGrothendieckConjecture.KummerCharacters.Statements
 
 noncomputable section
 namespace ProPGrothendieck.NumberFieldCase₂

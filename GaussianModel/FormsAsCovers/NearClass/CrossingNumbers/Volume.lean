@@ -35,11 +35,6 @@ theorem under_majorant (a : IsDivisor U) : U ∈ under majorant := ⟨a, a.exist
 theorem deg_congr (a : IsDivisor U) (b : IsDivisor V) (h : ∀ᶠ p in almost P, U p = V p) (x) : deg (cl U * x) = deg (cl V * x) :=
   congr($((global P).congr (under_majorant a) (under_majorant b) h) x)
 
-def Extends (u : S → ℝ) (U : P → ℝ) : Prop := IsDivisor U ∧ ∀ᶠ p in almost P, (∀ m, U p = u ⟨p, m⟩) ∧ (p ∉ S → U p = 0)
-
-def volume (u e : S → ℝ) : ℝ :=
-  deg (cl (Classical.epsilon (Extends u)) * (-cl (Classical.epsilon fun E : P → ℝ => IsDivisor E ∧ ∀ p : S, e p = E p)) ^ d)
-
 variable (π : Patch (space S) k Λ) {C : Set S}
 
 end FormsAsCovers.Near.Cross

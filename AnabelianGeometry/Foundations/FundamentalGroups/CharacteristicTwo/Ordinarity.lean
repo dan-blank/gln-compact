@@ -1,7 +1,7 @@
 import Mathlib
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.Foundations.Curves.LinearEquivalence.RiemannRochSpaces
-import AnabelianGeometry.Foundations.Assembly.FunctionFieldReconstruction.Part01
+import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.SubgroupTowers
 import AnabelianGeometry.Foundations.Curves.PRank.CartierFixedForms
 import AnabelianGeometry.Foundations.Curves.LinearEquivalence.Statements
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Curves.BasicProperties
@@ -12,7 +12,6 @@ import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.MovingLemma
 import AnabelianGeometry.Foundations.Curves.ReducedDivisors.ShiftedOrders
 import AnabelianGeometry.Foundations.OrdinaryCovers.LiftingForms.Statements
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
-import AnabelianGeometry.Foundations.FundamentalGroups.Reconstruction.KummerRelationOnLevels
 import AnabelianGeometry.Foundations.FunctionFields.KummerCover.UniformizerValue
 import AnabelianGeometry.Foundations.Curves.CartierInjectivity.CoefficientOrder
 import AnabelianGeometry.Foundations.Curves.CartierInjectivity.TameDifferentialOrder

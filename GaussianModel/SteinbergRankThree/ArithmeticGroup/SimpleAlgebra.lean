@@ -253,18 +253,8 @@ theorem exists_notMem_bot_subalgebra : ∃ x : D, x ∉ (⊥ : Subalgebra E D) :
   by_contra! s
   simpa [finrank_D] using LinearMap.finrank_le_finrank_of_surjective (f := Algebra.linearMap E D) s
 
-theorem exists_pure : ∃ c : D, c ≠ 0 ∧ divisionReducedTrace c = 0 ∧ reducedSecondCoeffBase c = 0 := by
-  obtain ⟨x, h⟩ := exists_notMem_bot_subalgebra
-  obtain ⟨c, z, t, s, -⟩ := Alg.exists_pure (x := Alg.of E x) fun r e => h ⟨r, (Alg.of E).injective (by simp [e])⟩
-  obtain ⟨c, rfl⟩ := Alg.bijective_of.2 c
-  exact ⟨c, by simpa using z, by simpa using t, s⟩
-
 theorem division_reduced_cayley_hamilton (x : D) : x ^ 3 = divisionReducedTrace x • x ^ 2 - reducedSecondCoeffBase x • x + algebraMap E D (divisionReducedNorm x) :=
   (Alg.of E).injective (by simpa [Alg.of_smul] using Alg.cube (Alg.of E x))
-
-theorem isConj_of_eq {x y : D} (t : divisionReducedTrace x = divisionReducedTrace y) (s : reducedSecondCoeffBase x = reducedSecondCoeffBase y) (n : divisionReducedNorm x = divisionReducedNorm y) : IsConj x y := by
-  have := Alg.equivD.symm.toMonoidHom.map_isConj (Alg.isConj_of_eq (x := Alg.of E x) (y := Alg.of E y) (by simpa using t) s n)
-  convert this <;> exact (Alg.equivD.symm_apply_apply _).symm
 
 theorem finrank_subalgebraD {A : Subalgebra E D} (b : A ≠ ⊥) (t : A ≠ ⊤) : finrank E A = 3 := by
   have d : finrank E A ∣ 3 ^ 2 := by

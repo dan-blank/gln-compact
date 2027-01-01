@@ -119,17 +119,4 @@ theorem Ultra.complete [Unbounded (𝒰 : Filter I)] (Λ : Ultra 𝒰 L K) : Com
 
 instance [Unbounded (𝒰 : Filter I)] : Complete (Ultraproduct 𝒰 L) := (ultra 𝒰 L).complete
 
-def Ultra.iterate {J : Type} {𝒱 : I → Ultrafilter J} {M : I × J → Lin} [∀ p, Ranked (M p)] (Λ : Ultra 𝒰 L K)
-    (Γ : ∀ i, Ultra (𝒱 i) (fun j => M (i, j)) (L i)) : Ultra (𝒰.bind fun i => (𝒱 i).map (i, ·)) M K where
-  lim X := Λ.lim fun i => (Γ i).lim fun j => X (i, j)
-  surjective Z := by
-    obtain ⟨Y, rfl⟩ := Λ.surjective Z
-    choose X e using fun i => (Γ i).surjective (Y i)
-    exact ⟨fun p => X p.1 p.2, by simp [e]⟩
-  lim_inf := by simp
-  lim_map := by simp
-  lim_comap := by simp
-  tendsto_rk {_ _ X} _ := tendsto_nhds.2 fun _ o m =>
-    ((Λ.tendsto_rk _).eventually_mem (o.mem_nhds m)).mono fun i m => (Γ i).tendsto_rk (fun j => X (i, j)) (o.mem_nhds m)
-
 end GaussianFoundations

@@ -99,8 +99,6 @@ theorem exists_has (x : W.Quot D a) : ∃ v, W.Has D x v := by obtain ⟨v⟩ :=
 theorem Has.add : W.Has D x v → W.Has D y w → W.Has D (x + y) (v + w) := by rintro ⟨a, rfl⟩ ⟨b, rfl⟩; exact ⟨add_mem a b, rfl⟩
 theorem Has.eq_iff : W.Has D x v → W.Has D y w → (x = y ↔ v - w ∈ W.N (a - D.g)) := by rintro ⟨a, rfl⟩ ⟨b, rfl⟩; exact Submodule.Quotient.eq _
 theorem Has.eq (p : W.Has D x v) (q : W.Has D y w) (e : v = w) : x = y := (p.eq_iff q).2 (by simp [e])
-theorem Has.eq_zero (p : W.Has D x v) : x = 0 ↔ v ∈ W.N (a - D.g) := by simpa using p.eq_iff (y := 0) ⟨zero_mem _, rfl⟩
-
 variable [SMulCommClass A R M] (W D)
 
 theorem exists_trunc {ζ} (k : ζ ∈ h.hat.deg H (b - a)) : ∃ f : W.Quot D a →ₗ[R] W.Quot D b, ∀ s ∈ h.hat.sec ↑(b - a), h.hat.of (b - a) s = ζ →

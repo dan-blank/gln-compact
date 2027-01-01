@@ -13,8 +13,6 @@ structure Triangular (γ : Aut R) (π : Perm Pt) : Prop where
   diag (x : Pt →₀ R) (q : Pt) : (∀ p : Pt, p.2 < q.2 → x p = 0) → γ x (π q) = x q
   finite : ∀ᶠ q in cofinite, ∀ x, γ x (π q) = x q
 
-theorem triangular_permute (h : ∀ p, (π p).2 = p.2) : Triangular (permute π : Aut R) π := ⟨h, by simp, by simp⟩
-
 namespace Triangular
 variable (h : Triangular γ π)
 include h
@@ -33,15 +31,5 @@ theorem inv : Triangular γ⁻¹ π⁻¹ := by
   simpa using (h.diag x q fun p => this _ _).symm
 
 end Triangular
-
-variable (R) in
-def tri : Subgroup (Big R) where
-  carrier := {a | ∃ π, Triangular a.1 π ∧ a.2 = (permute π, 1)}
-  one_mem' := ⟨1, by simpa using triangular_permute (R := R) (π := 1) fun _ => rfl, by simp; rfl⟩
-  mul_mem' := fun ⟨_, h, e⟩ ⟨_, k, f⟩ => ⟨_, h.mul k, by simp [e, f, permute_mul]⟩
-  inv_mem' := fun ⟨_, h, e⟩ => ⟨_, h.inv, by simp [e, permute_inv]⟩
-
-open Classical in
-def plain (a : Big R) : ℂ := if a.1 = 1 then 1 else 0
 
 end GaussianFoundations.Nullstellensatz.Gates

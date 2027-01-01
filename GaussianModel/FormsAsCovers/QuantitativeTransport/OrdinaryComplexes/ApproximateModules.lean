@@ -36,8 +36,6 @@ theorem rank_sum {M' N' : GrMod 𝒜 (Spaces R)} (f : M ⟶ M') (g : N ⟶ N') (
 
 namespace Within
 
-theorem nonneg (h : Within W φ M) (a) : 0 ≤ φ a := let ⟨_, _, p, i, _, k⟩ := h; by linarith [k a, rank_le_tgt (p.app a), rank_le_src (i.app a)]
-
 theorem mono (h : Within W φ M) (l : ∀ a, φ a ≤ ψ a) : Within W ψ M := let ⟨Z, N, p, i, o, k⟩ := h; ⟨Z, N, p, i, o, fun a => (k a).trans (l a)⟩
 
 theorem of_over (h : Over W M) : Within W 0 M := ⟨M, M, 𝟙 _, 𝟙 _, h, fun a => by simp⟩
@@ -82,14 +80,7 @@ theorem of_total {ι : Type*} [Fintype ι] {X : ι → GrMod 𝒜 (Spaces R)} {�
   have := mono_of_mono_fac (t.trans e)
   exact k.sub f
 
-theorem twist (h : Within W φ M) (g : G) : Within W (fun a => φ (a + g)) (M.twist g) :=
-  let ⟨_, _, p, i, o, k⟩ := h; ⟨_, _, (GrMod.twistF 𝒜 _ g).map p, (GrMod.twistF 𝒜 _ g).map i, o.twist g, fun a => k (a + g)⟩
-
 variable {X Y Z : 𝔸.Mod R} {j : ℤ}
-
-theorem left (h : Within W φ (rows j X)) : IsExt X Y Z → Within W (φ + fun a => len ((rows j Z).obj a)) (rows j Y)
-  | ⟨f, _, _, t⟩ => h.push ((Ordinary.spaces 𝔸 R [] j).map f) fun a =>
-    (len_exact ((Ordinary.spaces 𝔸 R [] j).map_distinguished_exact _ t) a).trans_le (add_le_add le_rfl (rank_le_tgt _))
 
 theorem right (h : Within W φ (rows j Z)) : IsExt X Y Z → Within W (φ + fun a => len ((rows j X).obj a)) (rows j Y)
   | ⟨_, g, _, t⟩ => h.pull ((Ordinary.spaces 𝔸 R [] j).map g) fun a =>
@@ -131,12 +122,6 @@ theorem push (h : Close W φ A) (f : A ⟶ A') (l : ∀ a, elen (A'.obj a) ≤ e
   obtain ⟨n, h⟩ := h
   have k a := real (l a) (ne_top_of_le_ne_top (n a) (imageLength_le_src _))
   exact ⟨fun a => (k a).1, h.push (ψ := (ψ ·)) (toSpaces.map ⟨f⟩) fun a => by rw [len_toSpaces, rank_toSpaces]; exact (k a).2⟩
-
-theorem sub (h : Close W φ A') (f : A ⟶ A') [Mono f] : Close W φ A := by
-  simpa using h.pull (ψ := 0) f fun a => le_add_right (imageLength_of_mono ((GrMod.eval 𝒜 _ a).map f)).ge
-
-theorem quot (h : Close W φ A) (f : A ⟶ A') [Epi f] : Close W φ A' := by
-  simpa using h.push (ψ := 0) f fun a => le_add_right (imageLength_of_epi ((GrMod.eval 𝒜 _ a).map f)).ge
 
 theorem _root_.FormsAsCovers.Rate.Fast.elen_le_sum_of_sum_comp_eq_id {C : Type*} [Category C] [Preadditive C] (E : C ⥤ ModuleCat.{0} R) [E.Additive] {ι : Type*} [Fintype ι] {A : C} {X : ι → C}
     {p : ∀ i, A ⟶ X i} {q : ∀ i, X i ⟶ A} (e : ∑ i, p i ≫ q i = 𝟙 A) : elen (E.obj A) ≤ ∑ i, elen (E.obj (X i)) := by

@@ -21,7 +21,6 @@ theorem mul_smul_zero (g h : G) : (g * h) • (0 : A) = g • 0 + h • 0 := by 
 variable (G A) in
 def hom : G →* Multiplicative A := .mk' (fun g => .ofAdd (g • (0 : A))) (mul_smul_zero (A := A))
 
-theorem inv_zero (g : G) : g⁻¹ • (0 : A) = -(g • 0) := map_inv (hom G A) g
 theorem zpow_zero (g : G) (m : ℤ) : g ^ m • (0 : A) = m • g • (0 : A) := map_zpow (hom G A) g m
 
 theorem smul_injective (x : A) : Injective fun g : G => g • x := fun g h e =>

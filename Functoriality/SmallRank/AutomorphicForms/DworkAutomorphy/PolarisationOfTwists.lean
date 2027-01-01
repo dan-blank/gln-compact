@@ -41,17 +41,6 @@ lemma gen_tw_tr {m : ℕ} (R : Rep m (Ol q)) (θ : G → (Ol q)ˣ) (g : G) :
     simp [gen]
   rw [this, Matrix.trace_smul, smul_eq_mul]
 
-lemma n_lt (par : Par N n u) (hN : N.Prime) : n + 1 ≤ N := by
-  have : Fact N.Prime := ⟨hN⟩
-  have hu : (u : ZMod N) ≠ 0 := fun e => by
-    have := pow_orderOf_eq_one (u : ZMod N)
-    rw [par.ord, e, zero_pow par.np.ne_zero] at this
-    exact zero_ne_one this
-  have d : n ∣ N - 1 := par.ord ▸ orderOf_dvd_of_pow_eq_one (ZMod.pow_card_sub_one_eq_one hu)
-  have := Nat.le_of_dvd (by have := hN.two_le; omega) d
-  have := hN.two_le
-  omega
-
 variable (F : Fam N n u q j J) {k : Fld} {c τ : Qb} {m : ℕ} {c₁ τ₁ : Zb}
 
 lemma iso_sc (fk : FiniteDimensional ℚ k) (k0 : K0 N n u ≤ k) (ck : c ∈ k) (τk : τ ∈ k) (m0 : 0 < m)
@@ -91,34 +80,6 @@ lemma box_sc (hLw : LocalLiftingRing.Laws PadicHodge.D) (fk : FiniteDimensional 
   have h := hLw.res n q k k P _ _ t t le_rfl (r₁.mono loc_le) (r.mono loc_le)
     (iso_mono loc_le (iso_gen (iso_symm (iso_sc F fk k0 ck τk m0 hc hτ))))
   exact ⟨h.1 a, M, h.2 M b, d⟩
-
-lemma pol_psi (par : Par N n u) (hN : N.Prime) {K : Fld} (fK : Fd K) (k0 : K0 N n u ≤ K) (cK : c ∈ kp K)
-    (τK : τ ∈ kp K) (c0 : c ≠ 0) (τN : τ ^ N ≠ c) {ψ : G → (Ol q)ˣ} (hψ : IsHom (Gal K) ψ)
-    (cd : ∀ s ∈ Gal (kp K), s ∉ Gal K → ∀ g ∈ Gal K,
-      eps q g ^ (N - n - 1) * (((ψ g : Ol q) : Ql q) * ((ψ (s * g * s⁻¹) : Ol q) : Ql q)) = 1) :
-    Pol (kp K) K (eps q) (gen (TensorProductLifting.tw (F.R c τ) fun g => (ψ g)⁻¹)) := by
-  intro s hs sn g hg
-  have Pl := F.pol K c τ fK.1.fd k0 fK.1 cK τK c0 τN
-    (fun s hs sn => SolubleExtensionTower.omNeg_aux K N n u fK par hN k0 s hs sn) s hs sn g hg
-  have H := cd s hs sn g hg
-  have hnN := n_lt par hN
-  have n0 := par.np.pos
-  have e : N - 2 = (n - 1) + (N - n - 1) := by omega
-  rw [e, pow_add] at Pl
-  rw [gen_tw_tr, gen_tw_tr]
-  rw [CharacterTwistImage.hom_inv hψ hg, inv_inv]
-  have hb : ((ψ (s * g * s⁻¹) : Ol q) : Ql q) * ((((ψ (s * g * s⁻¹))⁻¹ : (Ol q)ˣ) : Ol q) : Ql q) = 1 := by
-    have h := congrArg (algebraMap (Ol q) (Ql q)) (Units.mul_inv (ψ (s * g * s⁻¹)))
-    rw [map_mul, map_one] at h
-    exact h
-  generalize (gen (F.R c τ) (s * g * s⁻¹)).val.trace = T at Pl ⊢
-  generalize (gen (F.R c τ) g⁻¹).val.trace = T' at Pl ⊢
-  generalize ((ψ g : Ol q) : Ql q) = a at H ⊢
-  generalize ((ψ (s * g * s⁻¹) : Ol q) : Ql q) = b at H hb
-  generalize ((((ψ (s * g * s⁻¹))⁻¹ : (Ol q)ˣ) : Ol q) : Ql q) = ib at hb ⊢
-  generalize eps q g ^ (n - 1) = E1 at Pl ⊢
-  generalize eps q g ^ (N - n - 1) = E2 at Pl H
-  linear_combination a * Pl - (E1 * T * ib) * H + (E1 * T * E2 * a) * hb
 
 end ClearedFamilyPolarisation
 

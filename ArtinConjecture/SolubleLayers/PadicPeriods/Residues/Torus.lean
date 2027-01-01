@@ -25,12 +25,6 @@ theorem Ann.lt (a : Ann L h r) : r < 1 := by
   have := pR0 (p := p)
   exact Real.rpow_lt_one ϖ_pos.le ϖ_lt (by positivity)
 
-theorem Ann.cen (a : Ann L h r) {b : 𝕠} (hb : (p : 𝕠) ^ h ∣ b) : ‖b • L.ξ‖ < r := by
-  obtain ⟨s, -, k, rfl⟩ := a
-  have := pR0 (p := p)
-  refine (L.norm_dvd hb _).trans_lt ?_
-  rw [← L.norm_ppow, ϖ_ξ', ϖ_lt_iff]; gcongr
-
 theorem rad_of_ann (a : ∀ i, Ann L h ‖ρ i‖) : Rad ρ := ⟨fun i => norm_pos_iff.1 (a i).pos, fun i => (a i).lt⟩
 
 end ArtinSoluble.P.LubinTateResidues

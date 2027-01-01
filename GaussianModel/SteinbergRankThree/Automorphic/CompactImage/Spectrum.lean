@@ -48,13 +48,6 @@ theorem le_space (s : ∀ v ∈ W, A v ∈ W) (h : ∀ y, ∀ v ∈ W, A v = y �
     · simp [z]
     exact h y v m.1 (mem_space.1 m.2) z ▸ m.2
 
-theorem finrank_le_card (h : ∀ x, finrank ℂ (space A x) ≤ 1) : finrank ℂ V ≤ #(eig A) := by
-  choose v e using fun x => ((Submodule.finrank_le_one_iff_isPrincipal _).1 (h x)).principal
-  refine (finrank_le_of_span_eq_top (v := fun x : eig A => v x) (top_unique ((sup_space n).ge.trans (iSup_le fun x u m => ?_)))).trans (by simp)
-  by_cases z : u = 0
-  · simp [z]
-  exact Submodule.span_mono (Set.singleton_subset_iff.2 (Set.mem_range_self (⟨x, mem_eig.2 ⟨u, mem_space.1 m, z⟩⟩ : eig A))) ((e x).le m)
-
 theorem inner_of_eigen (h : A u = x • u) (v) : ⟪u, A v⟫ = x * ⟪u, v⟫ := by
   have : IsStarNormal (A - x • 1) := Commute.isStarNormal_sub (by simpa using (Commute.one_right A).smul_right (conj x))
   have := (ContinuousLinearMap.IsStarNormal.adjoint_apply_eq_zero_iff this u).2 (by simp [h])
@@ -146,27 +139,6 @@ theorem flow_apply (h : A v = x • v) (t : ℝ) : flow A t v = exp (t * (I * x)
 
 theorem hasDerivAt_exp_mul_I_zero (x : ℂ) : HasDerivAt (fun t : ℝ => exp (t * (I * x))) (I * x) 0 := by
   simpa using ((hasDerivAt_mul_const (x := ((0 : ℝ) : ℂ)) (I * x)).cexp).comp_ofReal
-
-theorem inner_eq_zero_of_im (h : A.IsPositive) (o : ∀ w, A w = 0 → ⟪w, v⟫ = 0) {c} (e : ∀ t, ⟪u, flow A t v⟫.im = c) : ⟪u, v⟫ = 0 := by
-  obtain ⟨b, r, p, k⟩ : ∃ (b : OrthonormalBasis (Fin (finrank ℂ V)) ℂ V) (r : _ → ℝ), (∀ i, 0 ≤ r i) ∧ ∀ i, A (b i) = (r i : ℂ) • b i :=
-    ⟨_, _, h.toLinearMap.nonneg_eigenvalues rfl, h.isSymmetric.apply_eigenvectorBasis rfl⟩
-  let a i := ⟪b i, v⟫ * ⟪u, b i⟫
-  have sum t : ⟪u, flow A t v⟫ = ∑ i, a i * exp (t * (I * r i)) := by
-    conv_lhs => rw [← b.sum_repr' v]
-    simp only [map_sum, map_smul, flow_apply (k _), inner_sum, inner_smul_right]; exact sum_congr rfl fun _ _ => by ring
-  have free : LinearIndependent ℂ fun r t : ℝ => exp (t * (I * r)) := (linearIndependent_monoidHom (Multiplicative ℝ) ℂ).comp
-    (fun r : ℝ => ⟨⟨fun t => exp (t.toAdd * (I * r)), by simp⟩, by simp [add_mul, Complex.exp_add]⟩) fun r s e => by
-      simpa using (hasDerivAt_exp_mul_I_zero r).unique ((hasDerivAt_exp_mul_I_zero s).congr_of_eventuallyEq (.of_forall fun t => DFunLike.congr_fun e (.ofAdd t)))
-  have := @free (∑ i, (.single (r i) (a i) - .single (-r i) (conj (a i)))) (.single 0 (2 * c * I)) <| funext fun t => by
-    have := Complex.sub_conj ⟪u, flow A t v⟫
-    rw [e, sum] at this; simpa [← Complex.exp_conj, -Finsupp.single_mul] using this
-  have := congr(Finsupp.linearCombination ℂ (fun r : ℝ => if 0 < r then (1 : ℂ) else 0) $this)
-  rw [map_sum] at this
-  refine .trans ?_ (this.trans (by simp [-Finsupp.single_mul]))
-  refine .trans (by simp) ((sum 0).trans (sum_congr rfl fun i _ => ?_))
-  rcases (p i).eq_or_lt' with z | z
-  · simp [a, o (b i) (by simp [k, z])]
-  simp [z, z.not_gt]
 
 theorem exists_fixed {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {S : Set E} (k : IsCompact S) (c : Convex ℝ S) (T : E →L[ℝ] E)
     (m : Set.MapsTo T S S) {x} (i : x ∈ S) : ∃ y ∈ S, T y = y := by

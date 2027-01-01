@@ -11,9 +11,6 @@ variable {L L' : Lin} [World L] [World L'] {M : SubField L} {j : PartialFieldEmb
 namespace Carries
 variable {U V : L.Div} {V' : L'.Div}
 
-theorem smul (h : Carries j V V') {s : ℝ} (p : 0 < s) : Carries j (s • V) (s • V') := fun _ _ x y a b t q => by
-  simpa only [smul_smul, mul_assoc] using h x y a b _ (mul_pos q p)
-
 theorem sum {α : Type} {s : Finset α} {V : α → L.Div} {V' : α → L'.Div} (h : ∀ a ∈ s, Carries j (V a) (V' a)) (p : ∀ a ∈ s, 0 ≤ V a ∧ 0 ≤ V' a)
     (d : (s : Set α).Pairwise fun a b => V a ⊓ V b = 0 ∧ V' a ⊓ V' b = 0) : Carries j (∑ a ∈ s, V a) (∑ a ∈ s, V' a) := fun X Y x y a b t q => by
   have r : 0 ≤ 2 * t := by positivity
@@ -36,64 +33,4 @@ theorem distAt_le (h : Carries j V V') (d : ddeg V = 1) (d' : ddeg V' = 1) {X Y 
 
 end Carries
 
-namespace Codes
-variable {p q : Nat.Primes} {𝔭 : Place F} {div : Place F → L.Div}
-
-theorem eq_of_above (h : 𝔭 ∈ primesAbove F p) (k : 𝔭 ∈ primesAbove F q) : p = q := by
-  obtain ⟨f, a, -, e⟩ := exists_pnorm_eq_pow (mem_primesAbove.1 h)
-  obtain ⟨g, -, -, e'⟩ := exists_pnorm_eq_pow (mem_primesAbove.1 k)
-  exact Subtype.ext (Nat.prime_eq_prime_of_dvd_pow p.2 q.2 (e' ▸ e ▸ dvd_pow_self _ a.ne'))
-
-theorem logb_pos (m : 𝔭 ∈ primesAbove F p) : 0 < Real.logb p (pnorm 𝔭) := one_pos.trans_le (logb_pnorm_mem m).1
-
-variable (F p) in
-def total : ℝ := ∑ 𝔭 ∈ primesAbove F p, Real.logb p (pnorm 𝔭)
-
-theorem total_pos : 0 < total F p := by
-  obtain ⟨I, max, le⟩ := Ideal.exists_le_maximal (.span {(p.1 : 𝓞 F)}) fun e => by
-    have := Ideal.absNorm_eq_one_iff.2 e
-    rw [Ideal.absNorm_span_natCast, RingOfIntegers.rank] at this
-    exact (Nat.one_lt_pow finrank_pos.ne' p.2.one_lt).ne' this
-  have m := le (Ideal.mem_span_singleton_self _)
-  exact Finset.sum_pos (fun _ => logb_pos) ⟨⟨I, max.isPrime, fun e => by simp [e, p.2.ne_zero] at m⟩, mem_primesAbove.2 m⟩
-
-theorem degree_pos : (0 : ℝ) < finrank ℚ F := mod_cast finrank_pos
-
-variable (D : PrimeDivisors L' (Option (Place F)))
-
-def primes : PrimeDivisors L' Nat.Primes :=
-  have w (p : Nat.Primes) (𝔭 : Place F) : 0 ≤ Real.logb p (pnorm 𝔭) / total F p :=
-    div_nonneg (div_nonneg (Real.log_natCast_nonneg _) (Real.log_natCast_nonneg _)) total_pos.le
-  have n p 𝔭 := smul_nonneg (w p 𝔭) (D.div_nonneg (some 𝔭))
-  { div p := ∑ 𝔭 ∈ primesAbove F p, (Real.logb p (pnorm 𝔭) / total F p) • D.div (some 𝔭)
-    div_nonneg p := Finset.sum_nonneg fun 𝔭 _ => n p 𝔭
-    divisorDegree_div p := by simp only [map_sum, map_smul, D.divisorDegree_div, smul_eq_mul, mul_one, ← Finset.sum_div]; exact div_self total_pos.ne'
-    div_inf ne := sum_inf_sum (n _) (n _) fun _ a _ b => smul_inf_smul (w ..) (w ..) (D.div_inf fun e => ne (eq_of_above a (Option.some.inj e ▸ b))) }
-
-def factor (𝔭 : Place F) : L'.Div := (finrank ℚ F : ℝ)⁻¹ • D.div (some 𝔭)
-
-theorem factors {P} (f : Factors P div) : Factors (primes D) (factor D) where
-  nonneg _ := smul_nonneg (by positivity) (D.div_nonneg _)
-  divisorDegree_div _ := by simp [factor, D.divisorDegree_div]
-  div_inf ne := smul_inf_smul (by positivity) (by positivity) (D.div_inf (by simpa))
-  sum := f.sum_logb.mono fun p (e : total F p = _) => by
-    rw [finsum_cond_eq_sum_of_cond_iff (t := primesAbove F p) _ fun _ => mem_primesAbove.symm]
-    simp [primes, factor, e, smul_smul, div_eq_mul_inv]
-
-variable {D} (h : ∀ᶠ 𝔭 in cofinite, Carries j ((finrank ℚ F : ℝ) • div 𝔭) (D.div (some 𝔭)))
-include h
-
-theorem carries {P} (f : Factors P div) : ∀ᶠ p in cofinite, Carries j (P.div p) ((primes D).div p) := by
-  filter_upwards [eventually_primesAbove.2 h, f.sum_logb, f.eventually_ddeg_abs_sub_eq_zero] with p h (e : total F p = _) null
-  have w {𝔭} (m : 𝔭 ∈ primesAbove F p) := div_pos (logb_pos m) (total_pos (F := F) (p := p))
-  have n 𝔭 (m : 𝔭 ∈ primesAbove F p) := smul_nonneg (logb_pos m).le (f.nonneg 𝔭)
-  refine .congr (.sum (fun 𝔭 m => ?_) (fun 𝔭 m => ⟨n 𝔭 m, smul_nonneg (w m).le (D.div_nonneg _)⟩) fun _ a _ b ne =>
-    ⟨smul_inf_smul (logb_pos a).le (logb_pos b).le (f.div_inf ne), smul_inf_smul (w a).le (w b).le (D.div_inf (by simpa))⟩)
-    (P.div_nonneg p) (Finset.sum_nonneg n) null
-  simpa only [e, smul_smul, div_mul_cancel₀ _ (degree_pos (F := F)).ne'] using (h 𝔭 m).smul (w m)
-
-variable (keeps : KeepsHeights j)
-include keeps
-
-end Codes
 end SteinbergRankThree.Constants

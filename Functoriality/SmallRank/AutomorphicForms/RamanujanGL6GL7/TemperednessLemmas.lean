@@ -52,9 +52,6 @@ theorem temperedAE_of_bound_zero (I : AutomorphicTensorProduct.In) {π : CF k} (
     rw [← norm_inv, ← e, Complex.norm_conj]; exact b1 β hβ
   have p : 0 < ‖α‖ := norm_pos_iff.2 (h1 α m).1
   exact le_antisymm (b1 α m) ((inv_le_one₀ p).1 n)
-theorem bd6 [IsCMField k] (s : SysEx) (c : AbstractTemperednessRankSix) {σ : CF k} (u : σ.f.Unitary) (r : σ.rk ≤ 6) : CyclicBaseChange.ExponentBoundAE {σ} 0 := by
-  obtain ⟨A, i, a, -, -, ra, ha, -⟩ := s k σ σ u u
-  exact bd_tr ha (c A a (ra ▸ r))
 theorem ev_sph (I : AutomorphicTensorProduct.In) (B : Isob k) : ∀ᶠ v in cofinite, SphI B v := by
   have : ∀ᶠ v in cofinite, ∀ ρ ∈ B.toFinset, (ρ.f.loc v).Sph :=
     (Filter.eventually_all_finset _).2 fun ρ _ => BaseChangeAndInduction.UnitarityOfLifts.glob_sph I.glob ρ

@@ -15,11 +15,6 @@ theorem blockOf_mem (h : ∀ g, F (A g)) (p : α → Perm Site) (g) : F (blockOf
 theorem tendsto_blockOf {l : Filter T} {B : T → ∀ g, Ω.Sub (s g)} (h : ∀ g, Tendsto (B · g) l (𝓝 (A g))) (p : α → Perm Site) (g) :
     Tendsto (fun t => blockOf (B t) p g) l (𝓝 (blockOf A p g)) := tendsto_sigma fun _ => ((perm _).continuous.tendsto _).comp (h _)
 
-theorem continuous_rk_blockOf [TopologicalSpace G] {A : G → Ω.Sub ι} (c : Continuous A) (p : α → Perm Site) (K : Ω.Sub (Σ _ : α, ι)) :
-    Continuous fun g : α → G => rk (blockOf A p g ⊓ K) :=
-  continuous_rk.comp (((continuous_sigmaSub (ι := fun _ : α => ι)).comp (f := fun (g : α → G) a => perm (p a) (A (g a))) (by fun_prop)).inf
-    continuous_const)
-
 theorem PPoint.map_blockOf (x : PPoint F Ω') (h : ∀ g, F (A g)) (p : α → Perm Site) (g) : x (blockOf A p g) = blockOf (fun g => x (A g)) p g := by
   simp [blockOf, h, x.map_perm]
 
@@ -54,25 +49,12 @@ theorem of_tendsto {l : Filter T} [l.NeBot] {B : T → ∀ g, Ω.Sub (s g)} {B' 
   iff_sameRanks.2 (.of_tendsto (l := l) (fun t => iff_sameRanks.1 (h t)) (fun _ => ((perm _).continuous.tendsto _).comp (a _))
     fun _ => ((perm _).continuous.tendsto _).comp (a' _))
 
-theorem of_dense [TopologicalSpace G] {e : H → G} {A : G → Ω.Sub ι} {A' : G → Ω'.Sub ι} (d : DenseRange e) (c : Continuous A)
-    (c' : Continuous A') (h : SameType j (fun h => A (e h)) fun h => A' (e h)) : SameType j A A' := fun α _ p g (K : Ω.Sub (Σ _ : α, ι)) m =>
-  (DenseRange.piMap fun _ : α => d).induction_on (p := fun g => rk (blockOf A' p g ⊓ j K) = rk (blockOf A p g ⊓ K)) g
-    (isClosed_eq (continuous_rk_blockOf c' ..) (continuous_rk_blockOf c ..)) fun g => h p g K m
-
 theorem trans {j' : PartialFieldEmb k' Ω''} {j'' : PartialFieldEmb k Ω''} (h : SameType j A A') (h' : SameType j' A' A'')
     (e : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → k' (j X) ∧ j' (j X) = j'' X) : SameType j'' A A'' := fun _ _ p g K c => by
   rw [← h p g K c, ← h' p g _ (e K c).1, (e K c).2]
 
 theorem symm {j' : PartialFieldEmb k' Ω} (h : SameType j A A') (e : ∀ {ι : Type} [Finite ι] (X : Ω'.Sub ι), k' X → k (j' X) ∧ j (j' X) = X) :
     SameType j' A' A := fun _ _ p g K c => by rw [← h p g _ (e K c).1, (e K c).2]
-
-theorem trans' {B : ∀ g, Ω.Sub (s g)} (h : SameType (.refl k) B A) (h' : SameType j A A') : SameType j B A' := h.trans h' fun _ c => ⟨c, rfl⟩
-
-theorem rk_eq (h : SameType j A A') (g) : rk (A' g) = rk (A g) := by
-  obtain ⟨e, v⟩ := Expr.exists_gen k.toClass (fun p : Perm Site × G => s p.2) (1, g)
-  simpa [v] using (iff_sameRanks.1 h).rk_eval e
-
-theorem specialises (h : SameType j A A') : Specialises j A A' := ⟨h.rk_eq, fun p g K c => (h p g K c).ge⟩
 
 variable [Complete Ω'] (h : SameType j A A')
 
@@ -112,19 +94,6 @@ theorem trans {j' : PartialFieldEmb k' Ω''} {j'' : PartialFieldEmb k Ω''} (h' 
     (e : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → k' (j X) ∧ j' (j X) = j'' X) : Specialises j'' A A'' :=
   ⟨fun g => (h'.rk_eq g).trans (h.rk_eq g), fun p g K c => (h.le p g K c).trans ((e K c).2 ▸ h'.le p g _ (e K c).1)⟩
 
-theorem antisymm {j' : PartialFieldEmb k' Ω} (h' : Specialises j' A' A) (e : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → k' (j X) ∧ j' (j X) = X) :
-    SameType j A A' := fun _ _ p g K c => (h.le p g K c).antisymm' ((h'.le p g _ (e K c).1).trans (by rw [(e K c).2]))
-
-theorem rk_blockOf (p : α → Perm Site) (g) : rk (blockOf A' p g) = rk (blockOf A p g) := by
-  have := Fintype.ofFinite α
-  simp [h.rk_eq]
-
-theorem rk_image_le (p : α → Perm Site) (g : α → G) {f : Ω.Map (Σ a, s (g a)) κ} (m : k.HasMap f) :
-    rk ((j.onMap f).image (blockOf A' p g)) ≤ rk (f.image (blockOf A p g)) := by
-  have := h.le p g f.ker (m.preimage k.bot)
-  rw [j.map_preimage m k.bot, j.map_bot] at this
-  rw [Lin.Map.rk_image, Lin.Map.rk_image, excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, h.rk_blockOf]; linarith
-
 theorem le_prod (p q : Perm Site) (a b : G) {K} (c : k K) :
     rk ((perm p (A a)).prod (perm q (A b)) ⊓ K) ≤ rk ((perm p (A' a)).prod (perm q (A' b)) ⊓ j K) := by
   let e : s a ⊕ s b ≃ Σ i : Bool, s (cond i b a) :=
@@ -156,19 +125,6 @@ end
 
 variable {A : G → Ω.Sub ι} {A' : G → Ω'.Sub ι} (h : Specialises j A A')
 include h
-
-theorem excess_specialisation_le₂ (a b) : exc (A' a) (A' b) ≤ exc (A a) (A b) := by simpa using h.excess_map_perm_le 1 1 (a := a) (b := b) (1 : Mat ι ι)
-theorem dist_le (a b) : dist (A' a) (A' b) ≤ dist (A a) (A b) := add_le_add (h.excess_specialisation_le₂ a b) (h.excess_specialisation_le₂ b a)
-
-protected theorem continuous [TopologicalSpace G] (c : Continuous A) : Continuous A' :=
-  Metric.continuous_iff'.2 fun a ε pos => (Metric.continuous_iff'.1 c a ε pos).mono fun b => (h.dist_le b a).trans_lt
-
-theorem le_pi (p : α → Perm Site) (g : α → G) {K} (c : k K) :
-    rk (.pi (fun a => perm (p a) (A (g a))) ⊓ K) ≤ rk (.pi (fun a => perm (p a) (A' (g a))) ⊓ j K) := by
-  let e := (sigmaEquivProd α ι).symm
-  have v {L : Lin} [Sited L] (A : G → L.Sub ι) (K) : rk (blockOf A p g ⊓ reindex e K) = rk (.pi (fun a => perm (p a) (A (g a))) ⊓ K) := by
-    rw [← rk_reindex e]; congr 1; ext; simp [e]
-  rw [← v, ← v, ← j.map_reindex e c]; exact h.le p g _ (k.reindex c)
 
 end Specialises
 end Maass

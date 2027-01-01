@@ -211,11 +211,6 @@ namespace Within
 variable {W} {S S' : Subalgebra ℂ A} (h : W.Within S)
 include h
 
-lemma inf (k : W.Within S') : W.Within (S ⊓ S') :=
-  ⟨fun i j => ⟨h.T i j, k.T i j⟩, fun i => ⟨h.p i, k.p i⟩, fun i => ⟨h.q i, k.q i⟩, fun i => ⟨h.dp i, k.dp i⟩,
-    fun i => ⟨h.ψ i, k.ψ i⟩, fun i => ⟨h.ι i, k.ι i⟩, fun i => ⟨h.β i, k.β i⟩, fun i => ⟨h.e i, k.e i⟩,
-    fun i => ⟨h.dσ i, k.dσ i⟩, fun i => ⟨h.ισ i, k.ισ i⟩⟩
-
 lemma mono (l : S ≤ S') : W.Within S' :=
   ⟨fun i j => l (h.T i j), fun i => l (h.p i), fun i => l (h.q i), fun i => l (h.dp i), fun i => l (h.ψ i),
     fun i => l (h.ι i), fun i => l (h.β i), fun i => l (h.e i), fun i => l (h.dσ i), fun i => l (h.ισ i)⟩

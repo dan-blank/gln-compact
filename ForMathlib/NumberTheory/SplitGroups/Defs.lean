@@ -137,15 +137,6 @@ namespace ValuedRootDatum
 
 variable {b} {G : Type*} [Group G] (D : ValuedRootDatum b G)
 
-def unipotent : Subgroup G := ⨆ (α : ι × ℤ) (_ : b.IsPos α.1), D.U α
-
-def compactTorus : Subgroup G := D.ν.ker.map D.N.subtype
-
-def parahoric (x : Apartment P) : Subgroup G :=
-  D.compactTorus ⊔ ⨆ (α : ι × ℤ) (_ : 0 ≤ x.eval α), D.U α
-
-def hyperspecial : Subgroup G := D.parahoric 0
-
 def fixer (Ω : Set (Apartment P)) : Subgroup G :=
   ((fixingSubgroup (ExtendedWeyl P) Ω).comap D.ν).map D.N.subtype ⊔
     ⨆ (α : ι × ℤ) (_ : ∀ x ∈ Ω, 0 ≤ x.eval α), D.U α
@@ -188,9 +179,6 @@ open SphericalFunctions (heckeOperator)
 variable {C : Type*} [Field C]
 
 variable {A : Type*} [CommRing A] [Algebra C A]
-
-def IsWhittaker (ψ : D.unipotent →* C) (W : G → A) : Prop :=
-  ∀ (u : D.unipotent), ∀ k ∈ D.hyperspecial, ∀ g, W (u * g * k) = ψ u • W g
 
 variable [Fintype ι] (rt : ℕ → C)
 

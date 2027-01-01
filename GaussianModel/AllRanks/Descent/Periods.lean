@@ -1,5 +1,4 @@
 import GaussianModel.MaassForms.Descent.Main
-import GaussianModel.MaassForms.Descent.Separation.AsymptoticPoints
 
 noncomputable section
 namespace Grand.Descent

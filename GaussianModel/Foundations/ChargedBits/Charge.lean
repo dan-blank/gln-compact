@@ -20,8 +20,6 @@ theorem HasKurtosisBound.map (h : HasKurtosisBound C y) (c : ℝ) (e : z.law = y
   simp only [Function.comp_def, mul_pow, integral_const_mul]
   exact ⟨h.1.const_mul _, by linear_combination (c ^ 2) ^ 2 * h.2⟩
 
-theorem HasKurtosisBound.smul (h : HasKurtosisBound C y) (c : ℝ) : HasKurtosisBound C (c • y) := h.map _ (y.law_comp _)
-
 theorem HasKurtosisBound.add [CompleteSpace α] (h : HasKurtosisBound C y) (h' : HasKurtosisBound C z) (l : 3 ≤ C) (one : rk (⊤ : α) = 1) (m : y.mean = 0) (m' : z.mean = 0)
     (i : ∀ s t, rk (y s ⊓ z t) = rk (y s) * rk (z t)) : HasKurtosisBound C (y + z) := by
   have p {y : Flag α} (h : HasKurtosisBound C y) {k} (l : k ≤ 4) : Integrable (fun x => x ^ k) y.law := (integrable_norm_iff (by fun_prop)).1 <| by

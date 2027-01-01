@@ -101,7 +101,6 @@ theorem unique (h : Comp l m n) (k : Comp l m p) : n = p := Link.ext fun a c ac 
 
 theorem eq (h : Comp l m n) : l * m = n := (dite_eq_left ⟨n, h⟩).trans (unique (Exists.choose_spec _) h)
 theorem inv (h : Comp l m n) : Comp m⁻¹ l⁻¹ n⁻¹ := fun _ _ _ ab ac bc => (h bc.symm ac.symm ab.symm).inv
-theorem div_left (h : Comp l m n) : Comp l⁻¹ n m := fun _ _ _ ab ac bc => (h ab.symm bc ac).div_left
 theorem div_right (h : Comp l m n) : Comp n m⁻¹ l := fun _ _ _ ab ac bc => (h ac ab bc.symm).div_right
 theorem image (h : Comp l m n) (φ : R →ₒ R') : Comp (l.image φ) (m.image φ) (n.image φ) := by simpa
 theorem push (h : Comp l m n) (π : G →ₜ* H) : Comp (l.push π) (m.push π) (n.push π) := fun _ _ _ ab ac bc => (h ab ac bc).map π.toMonoidHom
@@ -127,17 +126,6 @@ theorem assoc (h : Comp l m p) (k : Comp m n q) : Comp p n r ↔ Comp l q r :=
   let ⟨_, x, y⟩ := h.exists_assoc k; ⟨fun z => x.unique z ▸ y, fun z => y.unique z ▸ x⟩
 
 end Comp
-
-theorem exists_joint [Finite ι] {m : ι → ι → Link R G} (h : ∀ i j k, Comp (m i j) (m j k) (m i k)) {a : ι → Frame} (s : Pairwise (a · ⫫ a ·)) :
-    ∃ P : Label R (ι → G), ∀ i j, i ≠ j → m i j (a i) (a j) = P.map fun x => x i * (x j)⁻¹ := by
-  obtain e | ⟨⟨o⟩⟩ := isEmpty_or_nonempty ι
-  · exact ⟨const R 1, by simp⟩
-  obtain ⟨b, f⟩ := Frame.exists_fresh a
-  have k {i j} (n : i ≠ j) := h i j o (s n) (f.symm.apply i) (f.symm.apply j)
-  obtain ⟨P, e⟩ := exists_pi (fun i => m i o (a i) b) fun i j => by
-    obtain rfl | n := eq_or_ne j i
-    exacts [.refl _, (k n).commute_right]
-  exact ⟨P, fun i j n => by simp [← (k n).div_right.eq, ← e]⟩
 
 def reframe (m : Link R G) (f f' : Frame →[Sym] Frame) : Link R G := of fun a b => m (f a) (f' b)
 

@@ -76,14 +76,6 @@ def ultraFlat {M : I → Y.Mod H} (L : Flat M) : Ultra M fun a => L.mod.obj a :=
   ⟨rowLimit L, isWhole_rowLimit L, L.finite, fun a b s => (L.wide.act a b (Y.wide.of (b - a) s)).hom, fun m n => congrArg (·.hom) (act_of L.wide m n),
     fun m k v => Subtype.ext (.trans (L.limit.of_module.comm k _).symm (L.act_lim m v))⟩
 
-theorem Respects.flat {M : I → Y.Mod H} (L : Flat M) (big : X.IsBig H) (thick : AreUniformlyThick tripleUltrafilter.1 M) (am : IsAmple (Y.all.rich H) p) {R : ∀ q a, Submodule Y.Cᵐᵒᵖ ((M q).obj a)} {f}
-    (h : ∀ᶠ q in tripleUltrafilter, Respects p (R q) θ δ a b f) (lt : θ' < θ) : Respects (N := L.mod) p (fun a => (rowLimit L a).lim (R · a)) θ' δ a b f := fun e σ q r => by
-  have eq {a b : Deg H} {s} (m : s ∈ Y.flat.all.sec ↑(b - a)) : (mul L.mod a b s).hom = (ultraFlat L).act a b (Y.flat.fn s) := congrArg (·.hom) ((Y.flatMap H).res_act L.wide m)
-  have x : σ ∈ Y.flat.all.sec ↑(a - (a - e)) := by rw [sub_sub_cancel]; exact r.den
-  have y : q ∈ Y.flat.all.sec ↑(b - (a - e)) := by rw [← sub_add]; exact r.num
-  rw [eq x, eq y]
-  exact (ultraFlat L).respects big thick am h lt (Cvx.of r.convex).congr (Cvx.of r.narrow).congr (fn_mem_wideSec x) (fn_mem_wideSec y) r.rank r.near
-
 theorem Respects.next (L : Flat fun _ => N) (big : X.IsBig H) (thick : AreUniformlyThick tripleUltrafilter.1 fun _ => N) (am : IsAmple (Y.all.rich H) p) {R f}
     (h : Respects (N := N) p R θ δ a b (ev f)) (lt : θ' < θ) : Respects (N := Over.spread L.mod) p (fun a => (next L a).lim fun _ => R a) θ' δ a b f := fun e σ q r => by
   have eq {a b : Deg H} {s} (m : s ∈ Y.flat.all.sec ↑(b - a)) : (mul (Over.spread L.mod) a b s).hom = (ultraNext L).act a b (ev (Y.flat.fn s)) := LinearMap.ext (mul_next L m)

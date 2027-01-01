@@ -16,10 +16,6 @@ def Weight.share (J : K.Sub ι) : ℝ := w fun z => exc J (A z)
 
 def Weight.hull : ℝ := ⨅ J, exc N J + Λ * w.share A J
 
-structure Weight.IsMinimiser (J : K.Sub ι) : Prop where
-  le : J ≤ N
-  eq : exc N J + Λ * w.share A J = w.hull Λ N A
-
 def Weight.deficit : ℝ := Λ * w.share A N - w.hull Λ N A
 
 end
@@ -71,10 +67,6 @@ instance (X : Samp K P) : HasLim X.kernel := by unfold kernel; exact Rep.hasLim 
 
 @[simp] theorem sampled_source_kernel (X : Samp K P) : sampledSystem₂ X.source X.kernel = X := by
   simp only [sampledSystem₂, dite_eq_left (inferInstance : HasLim X.kernel), inf_of_le_right (X.kernel_le _)]; unfold source kernel; exact Quotient.out_eq X
-
-theorem exists_perm (N : K.Sub Unit) (A : P → K.Sub Unit) [HasLim A] :
-    ∃ g, (sampledSystem₂ N A).source = perm g N ∧ (sampledSystem₂ N A).kernel = fun z => perm g (N ⊓ A z) :=
-  (sample_eq_iff.1 (sampled_source_kernel (sampledSystem₂ N A)).symm).imp fun _ h => ⟨h.1.symm, funext fun z => by rw [h.2, inf_of_le_right (kernel_le ..)]⟩
 
 @[elab_as_elim] theorem ind {p : Samp K P → Prop} (h : ∀ N A [HasLim A], p (sampledSystem₂ N A)) (X) : p X := X.sampled_source_kernel ▸ h _ _
 
@@ -153,8 +145,6 @@ instance : CommMonoid (Samp K P) where
 
 variable (X Y : Samp K P) (w : Weight P) (Λ : ℝ)
 
-def size : ℝ := rk X.source
-
 def rank (z : P) : ℝ := exc X.source (X.kernel z)
 
 def hull : ℝ := w.hull Λ X.source X.kernel
@@ -162,8 +152,6 @@ def hull : ℝ := w.hull Λ X.source X.kernel
 def deficit : ℝ := Λ * w X.rank - X.hull w Λ
 
 def map (x : Galois.Point K K') : Samp K' P := sampledSystem₂ (x X.source) fun z => x (X.kernel z)
-
-def IsSub : Prop := ∃ (J N A : _) (_ : HasLim A), J ≤ N ∧ sampledSystem₂ J A = X ∧ sampledSystem₂ N A = Y
 
 def Iso : Prop := ∃ (N N' A R : _) (_ : HasLim A), GraphIso R ⊥ N ⊥ N' ∧ sampledSystem₂ N A = X ∧ sampledSystem₂ N' (fun z => R.relImage (A z)) = Y
 

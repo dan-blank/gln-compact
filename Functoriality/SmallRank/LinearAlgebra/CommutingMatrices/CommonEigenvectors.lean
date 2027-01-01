@@ -359,8 +359,6 @@ def MiddleDegreeUnitaryResidueField : Prop := ∃ C₀ : ℕ, ∀ (l : ℕ) [Fac
     LocalGlobalTorsion.SatisfiesPointRelations T x fun j i => θ j (R.relationCoordinates i)
 def CoeffRingLocalFreeReduced : Prop := ∀ (l : ℕ) [Fact l.Prime] (E : Cf l) (q N m : ℕ), FiniteDimensional ℚ_[l] E → 0 < m →
   FinLocA E (Aco E q N m) ∧ IsReduced (Aco E q N m)
-def MidOf : Prop := FlatCoefficientCohomologyFiniteness → UnitaryCohomologyBaseChange → Chr → SatakeHeckePolynomialGL4 → PointSeparatedAlgebra → SubQTor → NoLowU → ChrForm → PtAlg → HeckePointHasEigenvector → ReducedOfSemisimple → ComplexSystemsSatisfyHypotheses → CoeffRingLocalFreeReduced →
-  ActMk → LocStr → LocComm → LocGlob → UnitarySystemExists → NeatLevelUnitary → MiddleDegreeUnitaryResidueField
 end LocallySymmetricDeRham
 end
 end

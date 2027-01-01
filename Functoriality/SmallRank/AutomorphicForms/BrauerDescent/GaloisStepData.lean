@@ -49,8 +49,6 @@ variable {l n : ℕ} [Fact l.Prime] {L Lp : Fld} [NumberField L] {ι : Ql l ≃+
   {D : Set (Ideal Zb)}
 def Br.X (b : Br l n L Lp ι r D) : Isob L := ∑ i, (b.m i).toNat • b.A i
 def Br.Y (b : Br l n L Lp ι r D) : Isob L := ∑ i, (-b.m i).toNat • b.A i
-def Br.ip (b : Br l n L Lp ι r D) (i j : b.I) : ℂ :=
-  (Nat.card b.Γ : ℂ)⁻¹ * ∑ᶠ γ : b.Γ, SymmetricPowerDeduction.indChar (b.H i) (b.χ i) γ * SymmetricPowerDeduction.indChar (b.H j) (b.χ j) γ⁻¹
 end
 
 end DworkFamily.BrauerGaloisStep

@@ -13,20 +13,6 @@ open AdelicSymplecticBasics SymplecticTransfer G1 G2 G4
 open AutomorphicComparison (Rp GLv)
 variable {F : Type} [Field F] [NumberField F] {v : Pl F} {n : ℕ} {lam lam' : Fin n → ℤ} {γ : ℤ → ℤ} {c : ℤ}
   {p : Sp n (Fv F v)}
-theorem mem_positiveWeightValues : c ∈ positiveWeightValues lam ↔ (∃ a, lam a = c) ∧ 0 < c := by simp [positiveWeightValues]
-def sb (lam : Fin n → ℤ) (c : ℤ) (p : Sp n (Fv F v)) : Matrix (Blk lam c) (Blk lam c) (Fv F v) :=
-  p.val.submatrix (fun i => .inl i.1) fun i => .inl i.1
-theorem lev_blk (h : ∀ a, 0 ≤ lam a) (hc : 0 < c) : Lev lam c fun i : Blk lam c => Sum.inl i.1 :=
-  ⟨fun _ _ e => Subtype.ext (Sum.inl_injective e), fun a => by
-    rcases a with a | a
-    · simp [wtL]
-    · have := h a; simp [wtL]; omega⟩
-theorem blkAb_eq (h : ∀ a, 0 ≤ lam a) (hc : 0 < c) : blkAb v lam c p = ‖(sb lam c p).det‖ := by
-  let e : Blk lam c ≃ {a // wtL lam a = c} := Equiv.ofBijective (fun i => ⟨.inl i.1, i.2⟩)
-    ⟨fun _ _ e => Subtype.ext (Sum.inl_injective (congrArg (·.1) e)), fun a => by
-      obtain ⟨i, e⟩ := ((lev_blk h hc).2 a.1).1 a.2
-      exact ⟨i, Subtype.ext e⟩⟩
-  rw [blkAb, ← det_submatrix_equiv_self e]; rfl
 structure Ref (lam lam' : Fin n → ℤ) (γ : ℤ → ℤ) : Prop where
   p' : ∀ a, 0 ≤ lam' a
   m : Monotone γ
@@ -37,48 +23,6 @@ variable (R : Ref lam lam' γ)
 include R
 theorem nn (a) : 0 ≤ lam a := by rw [R.e, ← R.z]; exact R.m (R.p' a)
 theorem pos (h : 0 < γ c) : 0 < c := lt_of_not_ge fun e => by have := R.m e; rw [R.z] at this; omega
-theorem wt {a b} (h : wtL lam' a ≤ wtL lam' b) : wtL lam a ≤ wtL lam b := by
-  rcases a with a | a <;> rcases b with b | b <;> simp only [wtL, Sum.elim_inl, Sum.elim_inr] at h ⊢
-  · rw [R.e, R.e]; exact R.m h
-  · have := R.p' a; have := R.p' b
-    rw [R.e, R.e, show lam' a = 0 by omega, show lam' b = 0 by omega, R.z]; rfl
-  · have := R.nn a; have := R.nn b; omega
-  · rw [R.e, R.e]; exact neg_le_neg (R.m (neg_le_neg_iff.1 h))
-theorem par : parabolicSp v lam' ≤ parabolicSp v lam := fun _ h => mem_parabolicSp.2 fun a b e =>
-  mem_parabolicSp.1 h a b (lt_of_not_ge fun c => e.not_ge (R.wt c))
-theorem lev : leviSp v lam' ≤ leviSp v lam := fun _ h => mem_leviSp.2 fun a b e =>
-  mem_leviSp.1 h a b fun c => e ((R.wt c.le).antisymm (R.wt c.ge))
-theorem det (hc : 0 < c) (hp : p ∈ parabolicSp v lam') :
-    blkAb v lam c p = ∏ c' ∈ (positiveWeightValues lam').filter (γ · = c), blkAb v lam' c' p := by
-  have : (sb lam c p).BlockTriangular fun i => -lam' i.1 := fun i j h =>
-    mem_parabolicSp.1 hp _ _ (neg_lt_neg_iff.1 h)
-  rw [blkAb_eq R.nn hc, this.det, norm_prod]
-  symm
-  refine Finset.prod_nbij' Neg.neg Neg.neg (fun x hx => ?_) (fun x hx => ?_) (by simp) (by simp) fun x hx => ?_
-  · obtain ⟨hx, e⟩ := Finset.mem_filter.1 hx
-    obtain ⟨⟨a, rfl⟩, -⟩ := mem_positiveWeightValues.1 hx
-    exact Finset.mem_image.2 ⟨⟨a, (R.e a).trans e⟩, Finset.mem_univ _, rfl⟩
-  · obtain ⟨a, -, rfl⟩ := Finset.mem_image.1 hx
-    have := (R.e a.1).symm.trans a.2
-    rw [neg_neg]
-    exact Finset.mem_filter.2 ⟨mem_positiveWeightValues.2 ⟨⟨_, rfl⟩, R.pos (hc.trans_eq this.symm)⟩, this⟩
-  · obtain ⟨hx, e⟩ := Finset.mem_filter.1 hx
-    let f : Blk lam' x ≃ {i : Blk lam c // -lam' i.1 = -x} :=
-      ⟨fun a => ⟨⟨a.1, by rw [R.e, a.2, e]⟩, congrArg _ a.2⟩, fun a => ⟨a.1.1, neg_injective a.2⟩,
-        fun _ => rfl, fun _ => rfl⟩
-    rw [blkAb_eq R.p' (mem_positiveWeightValues.1 hx).2, ← det_submatrix_equiv_self f]; rfl
-theorem prod (hp : p ∈ parabolicSp v lam') (s : ℤ → ℝ) : ∏ c ∈ positiveWeightValues lam, blkAb v lam c p ^ s c =
-    ∏ c ∈ positiveWeightValues lam', blkAb v lam' c p ^ if 0 < γ c then s (γ c) else 0 := by
-  rw [Finset.prod_congr (s₁ := positiveWeightValues lam') (g := fun c => if 0 < γ c then blkAb v lam' c p ^ s (γ c) else 1) rfl
-    fun c _ => by split_ifs <;> simp, ← Finset.prod_filter,
-    ← Finset.prod_fiberwise_of_maps_to (s := (positiveWeightValues lam').filter (0 < γ ·)) (t := positiveWeightValues lam) (g := γ) fun x hx => ?_]
-  · refine Finset.prod_congr rfl fun c hc => ?_
-    rw [R.det (mem_positiveWeightValues.1 hc).2 hp, ← Real.finset_prod_rpow _ (blkAb v lam' · p) fun _ _ => norm_nonneg _, Finset.filter_filter]
-    refine Finset.prod_congr (Finset.filter_congr fun x _ => ⟨fun e => ⟨e ▸ (mem_positiveWeightValues.1 hc).2, e⟩, (·.2)⟩)
-      fun x hx => by rw [(Finset.mem_filter.1 hx).2.2]
-  · obtain ⟨hx, e⟩ := Finset.mem_filter.1 hx
-    obtain ⟨⟨a, rfl⟩, -⟩ := mem_positiveWeightValues.1 hx
-    exact mem_positiveWeightValues.2 ⟨⟨a, R.e a⟩, e⟩
 end Ref
 def md (lam lam' : Fin n → ℤ) (γ : ℤ → ℤ) (p : Sp n (Fv F v)) : ℝ :=
   ∏ c ∈ positiveWeightValues lam', blkAb v lam' c p ^ (rhoL lam' c - if 0 < γ c then rhoL lam (γ c) else 0)
@@ -138,18 +82,6 @@ theorem blockExtension_mem_symplectic {A : Type} [CommRing A] (e : Fin m ↪o Fi
     Matrix.mul_assoc, k, k1, k2, k3, Matrix.one_mul, Matrix.mul_one]
   abel
 def symplecticBlockEmbedding (e : Fin m ↪o Fin n) (h : Sp m (Fv F v)) : Sp n (Fv F v) := ⟨_, blockExtension_mem_symplectic e h⟩
-theorem jSp_zero {e : Fin m ↪o Fin n} {h : Sp m (Fv F v)} {r : Fin n ⊕ Fin n → Fin n ⊕ Fin n → Prop} (ir : ∀ i, ¬ r i i)
-    (H : ∀ i j, r (ee e i) (ee e j) → h.val i j = 0) (i j) (k : r i j) : (symplecticBlockEmbedding e h).val i j = 0 := by
-  have ne : i ≠ j := by rintro rfl; exact ir _ k
-  by_cases a : i ∈ Set.range (ee e)
-  · by_cases b : j ∈ Set.range (ee e)
-    · obtain ⟨i, rfl⟩ := a; obtain ⟨j, rfl⟩ := b
-      exact (blockExtension_apply_embedding _ _ _ _).trans (H _ _ k)
-    · exact (ext_r _ _ _ b).trans (one_apply_ne ne)
-  · exact (ext_l _ _ a _).trans (one_apply_ne ne)
-theorem jSp_out {e : Fin m ↪o Fin n} (h : Sp m (Fv F v)) {i} (a : i ∉ Set.range e) (j) :
-    (symplecticBlockEmbedding e h).val (.inl i) (.inl j) = (1 : Matrix _ _ (Fv F v)) i j :=
-  (ext_l _ _ (by rintro ⟨x | x, k⟩ <;> simp [ee] at k; exact a ⟨x, k⟩) _).trans (by simp [one_apply])
 end AutomorphicRepresentationsGL.Sp
 end
 end

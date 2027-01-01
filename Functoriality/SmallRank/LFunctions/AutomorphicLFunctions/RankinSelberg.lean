@@ -127,8 +127,5 @@ theorem rs (ρ ρ' : UC K.K) : ∀ᶠ S : Finset (SymmetricPowerDeduction.Pl K) 
           exact UC.dual_inj (a.trans (UC.abs_zero _))
     exact ⟨_, div_ne_zero (h2 1 (by simp)) q,
       ((h1.continuous.tendsto 1).div (C.dQ.continuous.tendsto 1) q).mono_left nhdsWithin_le_nhds⟩
-omit sh in
-theorem pairParameter_one (ρ : UC K.K) : pp X ρ (UC.one _) = (world X).par ρ := funext fun v =>
-  (congrArg (tenP _) (A.par_one v)).trans ((lf.laws K v).tensorParameter_one _)
 end AutomorphicLFunctionHypotheses
 end AutomorphicRepresentationsGL

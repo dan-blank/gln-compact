@@ -28,47 +28,6 @@ theorem ex_zmod {Γ : Type} [Group Γ] [Finite Γ] [Nontrivial Γ] [Group.IsSolv
     ((Pi.evalMonoidHom _ i).comp (e.toMonoidHom.comp Abelianization.of)), s, Nat.minFac_prime (h1 i).ne', ?_⟩
   have : e (Abelianization.of s) = fun _ => Multiplicative.ofAdd 1 := (congrArg e hs).trans (e.apply_symm_apply _)
   simp [this, ZMod.cast_one (m i).minFac_dvd]
-theorem IsCyclicPrimeDegreeExtension.sup {d F F' E₀} (K : GaloisRepresentationFacts) (h : IsCyclicPrimeDegreeExtension d F F') (t : TR F') (hE : ImaginaryQuadratic E₀) : IsCyclicPrimeDegreeExtension d (F ⊔ E₀) (F' ⊔ E₀) := by
-  obtain ⟨hd, le, ξ, s, h1, h2, h3, h4⟩ := h
-  obtain ⟨-, -, -, cx, ⟨c, hc⟩, -⟩ := K.cmf F' E₀ t hE
-  obtain ⟨-, -, -, -, -, tw, -⟩ := K.cmf F E₀ (t.of_le le) hE
-  have c1 := gal_anti le (cx c hc).1
-  obtain ⟨s', a, b⟩ : ∃ s' ∈ Gal (F ⊔ E₀), ξ s' = Multiplicative.ofAdd 1 := by
-    by_cases e : s ∈ Gal E₀
-    · exact ⟨s, mem_Gal_sup.2 ⟨h3, e⟩, h4⟩
-    · exact ⟨s * c, mem_Gal_sup.2 ⟨mul_mem h3 c1, tw s h3 c c1 e (cx c hc).2.1⟩, by
-        rw [h1 _ h3 _ c1, (h2 c c1).2 (cx c hc).1, mul_one, h4]⟩
-  exact ⟨hd, sup_le_sup_right le _, ξ, s', h1.mono Gal_sup_le_left, fun g hg => by
-    rw [h2 g (Gal_sup_le_left hg), mem_Gal_sup, and_iff_left (Gal_sup_le_right hg)], a, b⟩
-theorem tw_of_res (hn : 0 < n) {k k' : Fld} (ι : Ql l ≃+* ℂ) (go : GalOver k k') {R r : Rep n (Ql l)}
-    (hR : IsHom (Gal k) R) (hr : IsHom (Gal k) r) (i : Irr (Gal k') R) (Y : GL (Fin n) (Ql l))
-    (e : ∀ g ∈ Gal k', r g = Y * R g * Y⁻¹) : ∃ χ : Gal k →* ℂˣ, (∀ g : Gal k, (g : G) ∈ Gal k' → χ g = 1) ∧
-      ∀ g ∈ Gal k, r g = Y * twF ι R χ g * Y⁻¹ := by
-  have : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
-  have key : ∀ s : Gal k, ∃ a : Ql l, (Y⁻¹ * r s * Y * (R s)⁻¹).val = a • 1 := fun ⟨s, hs⟩ =>
-    i.schur hn _ fun g hg => by
-      have g' := gal_anti go.1 hg
-      have h1 := e _ ((WeilDeligneTheory.GalOver.conj_iff go hs).2 hg)
-      rw [hr _ (mul_mem (inv_mem hs) g') _ hs, hr _ (inv_mem hs) _ g', hr.inv hs,
-        hR _ (mul_mem (inv_mem hs) g') _ hs, hR _ (inv_mem hs) _ g', hR.inv hs, e g hg] at h1
-      rw [← Units.val_mul, ← Units.val_mul]; congr 1
-      calc _ = Y⁻¹ * r s * (Y * ((R s)⁻¹ * R g * R s) * Y⁻¹) * Y * (R s)⁻¹ := by group
-        _ = _ := by rw [← h1]; group
-  choose a ha using key
-  have v : ∀ s : Gal k, (Y⁻¹ * r s * Y).val = a s • (R s).val := fun s => by
-    rw [← inv_mul_cancel_right (Y⁻¹ * r s * Y) (R s), Units.val_mul, ha, Matrix.smul_mul, Matrix.one_mul]
-  have inj : ∀ (s : GL (Fin n) (Ql l)) (b c : Ql l), b • s.val = c • s.val → b = c := fun s b c h =>
-    smul_left_injective _ s.ne_zero h
-  have one : ∀ s : Gal k, (s : G) ∈ Gal k' → a s = 1 := fun s hs => inj (R s) _ _ (by
-    rw [← v, e _ hs, one_smul]; congr 1; group)
-  let f : Gal k →* ℂ := ι.toMonoidHom.comp ⟨⟨a, one 1 (one_mem _)⟩, fun s t => inj (R (s * t : Gal k)) _ _ (by
-    show a _ • _ = (a s * a t) • _
-    rw [← v, Subgroup.coe_mul, hR _ s.2 _ t.2, hr _ s.2 _ t.2, Units.val_mul (R s), ← smul_mul_smul_comm, ← v, ← v,
-      ← Units.val_mul]; congr 1; group)⟩
-  refine ⟨f.toHomUnits, fun g hg => Units.ext (by simp [f, one g hg]), fun g hg => ?_⟩
-  rw [show twF ι R f.toHomUnits g = Y⁻¹ * r g * Y from Units.ext (by
-    rw [characterTwist_val _ _ _ hg, v ⟨g, hg⟩]; simp [f])]
-  group
 end AutomorphicRepresentationsGL.PotentialAutomorphyCyclicTowers
 end
 end

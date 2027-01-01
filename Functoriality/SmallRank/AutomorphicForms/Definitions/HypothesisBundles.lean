@@ -240,12 +240,6 @@ def CycOf : Prop := ∀ (k k' : Fld) [NumberField k] [NumberField k'] (d : ℕ) 
   ξ s = Multiplicative.ofAdd 1 → ∃ σ η, CycExt k k' d s σ η
 def Norm : Prop := ∀ (k k' : Fld) [NumberField k] [NumberField k'] (h : k ≤ k') (χ : Hecke k),
   ∃ χ' : Hecke k', IsStrongBaseChange h χ.cusp χ'.cusp
-def HeckeCM : Prop := ∀ (k : Fld) (fd : FiniteDimensional ℚ k),
-  letI : NumberField k := { to_finiteDimensional := fd }
-  ∀ [IsCMField k] (a : (k →+* ℂ) → ℤ), (∀ τ, a ((starRingEnd ℂ).comp τ) = -a τ) →
-  ∃ ψ : Hecke k, ψ.cusp.Unitary ∧ ψ.cusp.IsRegularAlgebraicConjSelfDual ∧ ψ.cusp.Wt (fun τ _ => a τ) ∧
-    (∀ τ, ψ.cusp.parameterAtEmbedding τ = {(-2 * a τ, 0)}) ∧
-    ∀ c, IsCx c → ForAlmostAllPrimes₂ fun P => Same k P (c • P) → FC.sat ⟨k, fd, ψ.cusp⟩ P = {1}
 end AutomorphicRepresentationsGL.T
 end
 end

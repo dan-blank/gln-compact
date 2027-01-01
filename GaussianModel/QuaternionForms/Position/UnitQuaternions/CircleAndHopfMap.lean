@@ -37,8 +37,6 @@ theorem abs_re_le (q : S3) : |q.1.re| ≤ 1 := abs_le.2 ⟨by nlinarith [sum_sq 
 @[simp] theorem conjBy_conjBy : conjBy p (conjBy q H) = conjBy (p * q) H := by ext; simp [mul_assoc]
 theorem conjBy_eq_self : conjBy g H = H ↔ g ∈ normalizer H := Subgroup.mem_normalizer_iff_map_conj_eq.symm
 @[simp] theorem conjBy_normal [H.Normal] : conjBy g H = H := conjBy_eq_self.2 (H.normalizer_eq_top ▸ trivial)
-theorem normalizer_conjBy : normalizer (conjBy g H) = conjBy g (normalizer H) := (H.map_equiv_normalizer_eq _).symm
-
 @[simp] theorem coe_ofCircle (z : Circle) : (ofCircle z).1 = ((z : ℂ) : ℍ) := rfl
 
 @[fun_prop] theorem continuous_ofCircle : Continuous ofCircle :=
@@ -101,9 +99,6 @@ theorem span_pin : Submodule.span ℝ (Subtype.val '' (conjBy g pin : Set S3)) =
   simp only [mul_add, add_mul]
   have i := circle_le_pin I_mem
   exact add_mem (add_mem (add_mem (k (one_mem _) _) (k i _)) (k J_mem _)) (k (mul_mem i J_mem) _)
-
-theorem span_top : Submodule.span ℝ (Subtype.val '' ((⊤ : Subgroup S3) : Set S3)) = ⊤ :=
-  top_unique ((span_pin (g := 1)).ge.trans (Submodule.span_mono (image_mono (subset_univ _))))
 
 theorem pin_ne_top : pin ≠ ⊤ := fun e => by
   simpa using mem_pin.1 (e.ge (x := ⟨⟨3 / 5, 0, 4 / 5, 0⟩, GaussianFoundations.Lie.S3.mem.2 (by norm_num)⟩) trivial)

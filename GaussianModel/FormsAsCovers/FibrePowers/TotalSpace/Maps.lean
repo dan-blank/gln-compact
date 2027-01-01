@@ -20,14 +20,6 @@ theorem IsFree.map [Module.Finite ℚ E] {x : AddChar E F} (h : IsFree K x) (com
 
 variable {X : Pads K E} {Q : Val E → ℝ}
 
-omit [Module ℚ E'] [Consts K F] in
-theorem IsNarrow.image [Consts F₀ F] [Consts F₁ X.F] {x : AddChar E' F} {N : Set F} {t} {g : 𝔖} {f : E' → E} {σ : F₀ → F₁} (h : IsNarrow X Q δ (term X.x '' (Prod.map f σ '' t)))
-    (i : F →ₒ X.F) (units : ∀ φ, i (x φ) = X.x (f φ)) (old : ∀ s, i (emb F₀ F s) = emb F₁ X.F (σ s)) (sub : (g • ·) '' N ⊆ term x '' t) : IsNarrow X Q δ (i '' N) :=
-  Eventually.mono h fun n => le_trans <| (excess_tens_copy g ..).ge.trans <| excess_mono le_rfl (tens_mono (by
-    rintro _ ⟨_, ⟨s, m, rfl⟩, rfl⟩
-    obtain ⟨p, m, e⟩ := sub ⟨s, m, rfl⟩
-    exact ⟨_, ⟨p, m, rfl⟩, by simpa [term, units, old] using congrArg i e⟩) subset_rfl) subset_rfl
-
 theorem tendsto_of_isNarrow {N : ℕ → Set X.F} (f : ∀ i, (N i).Finite) (h : ∀ t > (0 : ℚ), ∀ δ > 0, ∀ᶠ i in late, IsNarrow X ((t : ℝ) • X.H) δ (N i)) :
     Tendsto N late (X.sections 0) := fun U u => by
   obtain ⟨n, z, ε, p, mem⟩ := ((eventually_gt_atTop 0).and (tendsto_inv_nat.eventually (X.eventually_basis u))).exists

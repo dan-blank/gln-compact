@@ -48,8 +48,6 @@ def restrict (H : Subgroup G) : Action H L := ρ.comp H.subtype continuous_subty
 @[simp] theorem restrict_apply (H : Subgroup G) (h : H) : ρ.restrict H h = ρ h := rfl
 @[simp] theorem fixed_restrict (H : Subgroup G) : (ρ.restrict H).fixed = ρ.fixedBy H := by ext; simp
 
-theorem Faithful.restrict {ρ : Action G L} (h : ρ.Faithful) (H : Subgroup G) : (ρ.restrict H).Faithful := fun g e => Subtype.ext (h g e)
-
 theorem Faithful.eq {ρ : Action G L} (h : ρ.Faithful) {g k : G} (e : ∀ (ι : Type) [Finite ι] (X : L.Sub ι), ρ g X = ρ k X) : g = k :=
   mul_inv_eq_one.1 (h _ fun ι _ X => by simp [mul_apply, e])
 

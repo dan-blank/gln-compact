@@ -20,8 +20,6 @@ theorem add (H : X.IsHilbert f P) (H' : X.IsHilbert f' Q) : X.IsHilbert (f + f')
 theorem smul (H : X.IsHilbert f P) (c : ℝ) : X.IsHilbert (c • f) (c • P) :=
   ⟨H.1.imp fun _ a l m => by rw [foldr_eq, map_smul, ← foldr_eq, a l m, smul_zero], H.2.const_smul c⟩
 
-theorem sub (H : X.IsHilbert f P) (H' : X.IsHilbert f' Q) : X.IsHilbert (f - f') (P - Q) := by simpa [sub_eq_add_neg] using H.add (H'.smul (-1))
-
 theorem sum {ι : Type*} (s : Finset ι) {f P : ι → X.G → ℝ} (H : ∀ i, X.IsHilbert (f i) (P i)) : X.IsHilbert (∑ i ∈ s, f i) (∑ i ∈ s, P i) := by
   induction s using Finset.cons_induction with
   | empty => exact zero

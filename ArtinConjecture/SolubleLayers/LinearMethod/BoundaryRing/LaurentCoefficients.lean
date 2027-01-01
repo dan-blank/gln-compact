@@ -149,8 +149,6 @@ theorem coeff_term (n : ℤ) (a : R) (i : ℕ) : K.coeff n (algebraMap R _ a * i
   (K.exists_coeff n).choose_spec.1 a i
 theorem coeff_mem {k : ℕ} (h : x ∈ ideal I T ^ k) (n) : K.coeff n x ∈ maximalIdeal S ^ k :=
   (K.exists_coeff n).choose_spec.2 k x h
-theorem coeff_algebraMap (n : ℤ) (a : R) : K.coeff n (algebraMap R _ a) = K.co n a := by simpa using K.coeff_term n a 0
-
 theorem mem_of_sub {k i n : ℕ} {a : R} (h : x - algebraMap R _ a * inv I T ^ i ∈ ideal I T ^ k)
     (hx : K.coeff (n - i) x ∈ maximalIdeal S ^ k) : PowerSeries.coeff n (K.Φ a) ∈ maximalIdeal S ^ k := by
   simpa [coeff_term, co_nat] using sub_mem hx (K.coeff_mem h (n - i))
@@ -159,13 +157,6 @@ theorem eq_zero (h : ∀ n, K.coeff n x = 0) : x = 0 := Iwasawa.Adic.eq_zero (id
   obtain ⟨a, i, ha⟩ := approx x k
   exact (Submodule.sub_mem_iff_left _ (Ideal.mul_mem_right _ _ (algebraMap_mem
     (K.mem_iff_nat.2 fun n => K.mem_of_sub ha (by simp [h]))))).1 ha
-
-theorem exists_eq_algebraMap (h : ∀ n < 0, K.coeff n x = 0) : ∃ a, x = algebraMap R _ a := by
-  refine ⟨K.Φ.symm (.mk fun n => K.coeff n x), sub_eq_zero.1 (K.eq_zero fun n => ?_)⟩
-  rw [map_sub, coeff_algebraMap]
-  rcases lt_or_ge n 0 with e | e
-  · simp [h n e, K.co_neg e]
-  · lift n to ℕ using e; simp [co_nat]
 
 theorem coeff_inv_pow_mul (n : ℤ) (i : ℕ) (x) : K.coeff n (inv I T ^ i * x) = K.coeff (n + i) x :=
   eq_of_terms (maximalIdeal S) (fun x => K.coeff n (inv I T ^ i * x)) (K.coeff (n + i))

@@ -55,9 +55,6 @@ theorem tendsto_ultrafilterLimitMean_of_le (h : ∀ᶠ i in 𝒰, |f i| ≤ C) :
   obtain ⟨a, -, t⟩ := (isCompact_Icc (a := -C) (b := C)).ultrafilter_le_nhds' (𝒰.map f) (h.mono fun _ => abs_le.1)
   rwa [ultrafilterLimitMean_eq t]
 
-variable (𝒰 f) in
-theorem tendsto_ultrafilterLimitMean (b : Bdd f := by fun_prop) : Tendsto f 𝒰 (𝓝 (ultrafilterLimitMean 𝒰 f)) := b.elim fun _ h => tendsto_ultrafilterLimitMean_of_le (.of_forall h)
-
 theorem ultrafilterLimitMean_congr (h : ∀ᶠ i in 𝒰, f i = g i) : ultrafilterLimitMean 𝒰 f = ultrafilterLimitMean 𝒰 g := by
   rw [← sub_eq_zero, ← Weight.map_sub]; exact ultrafilterLimitMean_eq (EventuallyEq.tendsto (h.mono fun _ => sub_eq_zero.2))
 
@@ -102,24 +99,6 @@ theorem tendsto_ultralimit₃ (t : ∀ x, Tendsto (fun i => f i (x i)) 𝒰 (�
 
 instance : (Weight.ulim 𝒰 w).IsMean :=
   ⟨tendsto_nhds_unique (tendsto_ultralimit₃ (𝒰 := 𝒰) w (f := fun _ _ => 1) fun _ => tendsto_const_nhds) (by simp)⟩
-
-theorem ulim_ultrafilterLimitMean_comm {C : ℝ} (h : ∀ᶠ i in 𝒰, ∀ z, |f i z| ≤ C) : (Weight.ulim 𝒰 w fun x => ultrafilterLimitMean 𝒰 fun i => f i (x i)) = ultrafilterLimitMean 𝒰 fun i => w i (f i) :=
-  have t (x : ∀ i, P i) := tendsto_ultrafilterLimitMean_of_le (h.mono fun i h => h (x i))
-  (ultrafilterLimitMean_eq (tendsto_ultralimit₃ w t ⟨C, fun x => le_of_tendsto (t x).abs (h.mono fun _ h => h _)⟩)).symm
-
-variable (𝒰) in
-theorem tendsto_prob_ulim_eventually (p : ∀ i, P i → Prop) :
-    Tendsto (fun i => (w i).prob {z | p i z}) 𝒰 (𝓝 ((Weight.ulim 𝒰 w).prob {x | ∀ᶠ i in 𝒰, p i (x i)})) := by
-  refine tendsto_ultralimit₃ w (fun x => EventuallyEq.tendsto ?_) ((Bdd.const 1).indicator _)
-  by_cases h : ∀ᶠ i in 𝒰, p i (x i)
-  · exact h.mono fun i k => by simp [h, k]
-  · exact (Ultrafilter.eventually_not.2 h).mono fun i k => by simp [Set.indicator, h, k]
-
-theorem ae_ulim_iff_tendsto_prob_zero {p : ∀ i, P i → Prop} :
-    (∀ᶠ x in (Weight.ulim 𝒰 w).ae, ∀ᶠ i in 𝒰, p i (x i)) ↔ Tendsto (fun i => (w i).prob {z | ¬p i z}) 𝒰 (𝓝 0) := by
-  have t := tendsto_prob_ulim_eventually 𝒰 w fun i z => ¬p i z
-  simp only [ae_iff, ← Ultrafilter.eventually_not]
-  exact ⟨fun h => h ▸ t, tendsto_nhds_unique t⟩
 
 end Weight
 end RankTwoForms

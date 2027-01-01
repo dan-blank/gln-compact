@@ -41,19 +41,4 @@ theorem mul_scalarMatrix_comm_field (z : 𝕜ˣ) (x : GL (Fin n) 𝕜) : x * blo
   show x.val * (diagonal fun _ => (z : 𝕜)) = (diagonal fun _ => (z : 𝕜)) * x.val
   rw [← Matrix.smul_one_eq_diagonal]; simp
 
-theorem uni_one : Uni (1 : GL (Fin n) 𝕜) := fun a b _ => by simp [Matrix.one_apply]
-
-theorem main : InducedWhittakerFunctionGrowth → WhittakerCentreAndRightTranslates := by
-  intro hC n c L hc f hf
-  refine ⟨⟨hC n c L hc f hf, fun z => ∏ i : Fin n, ch (L.getD i 0) z * mp z.val (((n : ℂ) - 1) / 2 - i.val), fun z g => ?_⟩, fun x => ⟨mul_right_mem_inducedSpace hf x, fun g => ?_⟩⟩
-  · unfold Wf
-    have : (fun x : GL (Fin n) ℝ => f (x * (blockScalarDiagonal n z * g))) = (∏ i : Fin n, ch (L.getD i 0) z * mp z.val (((n : ℂ) - 1) / 2 - i.val)) • fun x => f (x * g) := by
-      funext x
-      have h := hf.2 1 (fun _ => z) (x * g) uni_one
-      rw [one_mul, ← scalarMatrix_eq_diagonal_const] at h
-      rw [← mul_assoc, mul_scalarMatrix_comm_field, mul_assoc, h]; rfl
-    rw [this, map_smul]; rfl
-  · unfold Wf
-    congr 1; funext y; show f (y * (g * x)) = f (y * g * x); rw [mul_assoc]
-
 end GeneralLinearForms.Proofs₂.ZetaWhittakerNonvanishing

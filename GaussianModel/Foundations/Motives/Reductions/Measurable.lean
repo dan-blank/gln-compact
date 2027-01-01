@@ -67,9 +67,6 @@ protected theorem twistAt {t : Ω → ℝ} (m : Measurable t) : Meas v a fun ω 
   Normal.spliced (Z := fun ω => twistAt (v ω) (a ω) (t ω)) ⟨Unit, inferInstance, ⊤, fun _ => t, 1, fun _ => m, fun ω _ => by
     rw [Lin.Sub.map_one, Lax.map_top, top_inf_eq, box_const, pow_unit]⟩
 
-protected theorem box {Q : ∀ ω, ι → (Loc (v ω) (a ω)).Sub Unit} (h : ∀ i, Meas v a (Q · i)) : Meas v a fun ω => box (Q ω) :=
-  (Meas v a).inter fun i => (Meas v a).comap (h i)
-
 theorem congr (z : Meas v a Z) (e : ∀ ω, 0 < a ω → Z ω = Y ω) : Meas v a Y := fun hv ha ε p =>
   let ⟨B, n, b, m, d⟩ := z hv ha ε p; ⟨B, n, b, m, fun ω => e _ ω.2 ▸ d ω⟩
 

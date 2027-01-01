@@ -8,7 +8,6 @@ import AnabelianGeometry.Foundations.Curves.ReductionLifting.UnramifiedTransitiv
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.Defs
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.Tower
 import AnabelianGeometry.Foundations.Curves.SClassGroup.PrincipalDivisorDegree
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
 import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
 import AnabelianGeometry.Foundations.Curves.WeilBound.Main
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.FunctionField
@@ -18,7 +17,6 @@ import AnabelianGeometry.Foundations.FundamentalGroups.Descent.FiniteData
 import AnabelianGeometry.Foundations.Assembly.FiniteClasses.AbstractFrame
 import AnabelianGeometry.Foundations.CurvesGoodReduction.Tower.KrullTopology
 import AnabelianGeometry.Foundations.GaloisCohomology.KummerReadings.FunctionModule
-import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.RootResidue
 import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.FrobeniusOrbits
 import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.RootMultiplicity
 import AnabelianGeometry.Foundations.RepresentationTheory.SumsOfLinearCharacters.FourierParseval

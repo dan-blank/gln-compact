@@ -11,12 +11,6 @@ variable [SteinbergRankThree.Datum] {K : Type} [NontriviallyNormedField K] [Norm
 namespace Roots
 variable {y : Roots ℂ_[ℓ]} {f g : Curve}
 theorem ne_of_log (o : log y ≠ 0) : y ≠ 0 := fun h => o (by simp [h])
-theorem leg_tElement_ne_zero (o : log y ≠ 0) : y.leg elementT ≠ 0 := fun h => by
-  obtain ⟨c, e⟩ := (leg_eq_zero (ne_of_log o)).1 h
-  obtain rfl : c = 0 := by simpa [o] using congrArg log e.symm
-  simp at e
-theorem leg_self (y : Roots ℂ_[ℓ]) : y.leg (fn y) = 0 := by
-  obtain rfl | h := eq_or_ne y 0; exacts [by simp, (leg_eq_zero h).2 ⟨1, by simp⟩]
 omit [NeZero n] in
 theorem leg_mulVec {v : Fin n → Curve} (h : ∀ i, y.leg (v i) = 0) (M : Matrix (Fin n) (Fin n) Curve) (i) : y.leg ((M *ᵥ v) i) = 0 :=
   nonpos_iff_eq_zero.1 (y.leg.map_sum_le (s := univ) (f := fun j => M i j * v j) fun j _ => by simp [h])
@@ -59,51 +53,8 @@ structure IsDual (Q : Fin n → Curve) : Prop where
 
 variable {z}
 
-theorem exists_adjugate (o : log z.base ≠ 0) : ∃ j i, z.base.leg (z.mat.adjugate j i) ≠ 0 := by
-  by_contra! h
-  have y := Roots.ne_of_log o
-  choose N e using fun j i => Roots.fn_dvd y (k := n - 1) (by
-    have := Curve.frob.toRingHom.map_adjugate z.mat
-    rw [frob_mat, adjugate_smul, Fintype.card_fin] at this; exact congrFun₂ this j i) (h j i)
-  have d := det_adjugate z.mat
-  rw [show z.mat.adjugate = fn z.base • of N from Matrix.ext e, det_smul, det_eq, Fintype.card_fin, ← pow_sub_one_mul (NeZero.ne n), mul_pow,
-    mul_assoc, mul_comm, mul_left_inj' (by simp [y])] at d
-  simpa [Roots.leg_self, Roots.leg_tElement_ne_zero o] using congrArg z.base.leg d.symm
-
-theorem leg_mat_adjugate (k i) : z.base.leg (∑ j, z.mat k j * z.mat.adjugate j i) = 0 := by
-  rw [← mul_apply, mul_adjugate]; simp [det_eq, Roots.leg_self]
-
-theorem leg_cross (o : log z.base ≠ 0) (h : ∀ i, z.base.leg (∑ j, z.mat i j * Q j) = 0) (k : ∀ i, z.base.leg (∑ j, z.mat i j * R j) = 0) (u v : Fin n → Curve) :
-    z.base.leg (u ⬝ᵥ Q * v ⬝ᵥ R - v ⬝ᵥ Q * u ⬝ᵥ R) = 0 := by
-  obtain ⟨j, i, d⟩ := exists_adjugate o
-  obtain ⟨A, _, _, φ, e⟩ : ∃ (A : Type) (_ : Field A) (_ : DecidableEq A) (φ : Curve →+* A), ∀ f, z.base.leg f = 0 ↔ φ f = 0 :=
-    ⟨z.base.leg.supp.ResidueField, _, Classical.decEq _, algebraMap .., fun f => by simp⟩
-  simp only [Ne, e, adjugate_apply, φ.map_det] at h k d ⊢
-  have (Q : Fin n → Curve) (h : ∀ i, φ (∑ j, z.mat i j * Q j) = 0) : φ ∘ Q = φ (Q j) • (φ.mapMatrix (z.mat.updateRow i (Pi.single j 1)))⁻¹ *ᵥ Pi.single i 1 := by
-    rw [← mulVec_smul, show φ (Q j) • Pi.single i 1 = φ.mapMatrix (z.mat.updateRow i (Pi.single j 1)) *ᵥ φ ∘ Q from ?_, mulVec_mulVec, nonsing_inv_mul _ (Ne.isUnit d), one_mulVec]
-    ext l; obtain rfl | e := eq_or_ne l i
-    · simp [mulVec, dotProduct, Pi.single_apply]
-    · simpa [mulVec, dotProduct, e] using (h l).symm
-  simp only [map_sub, map_mul, φ.map_dotProduct, this Q h, this R k, dotProduct_smul, smul_eq_mul]; ring
-
 namespace IsDual
 theorem ne (h : z.IsDual Q) : z.base ≠ 0 := Roots.ne_of_log h.off
-theorem sup (h : z.IsDual Q) : (univ.sup fun j => z.base.leg (Q j)) = 1 :=
-  let ⟨j, e⟩ := h.unit; (Finset.sup_le fun j _ => h.le j).antisymm (le_sup_of_le (mem_univ j) e.ge)
-
-theorem exists_mul (h : z.IsDual Q) (k : ∀ i, z.base.leg (∑ j, z.mat i j * R j) = 0) : ∃ c, ∀ u, z.base.leg (u ⬝ᵥ R) = z.base.leg (u ⬝ᵥ Q) * c := by
-  obtain ⟨j, e⟩ := h.unit
-  refine ⟨z.base.leg (R j), fun u => ?_⟩
-  simpa [e] using (z.base.leg.map_add_supp (Pi.single j 1 ⬝ᵥ Q * u ⬝ᵥ R) (leg_cross h.off h.kills k u (Pi.single j 1))).symm
-
-theorem second (h : z.IsDual Q) (u) : z.second u = z.base.leg (∑ j, u j • Q j) := by
-  choose c e using fun i => h.exists_mul (leg_mat_adjugate · i)
-  have f (i j) : z.base.leg (z.mat.adjugate j i) = z.base.leg (Q j) * c i := by simpa using e i (Pi.single j 1)
-  obtain ⟨j, i, d⟩ := exists_adjugate h.off
-  simp only [dotProduct] at e
-  simp only [Shtuka.second, Algebra.smul_def, e, f, ← NNReal.mul_finset_sup, ← NNReal.finset_sup_mul, h.sup, one_mul]
-  exact mul_div_cancel_right₀ _ fun o => d (by simp [f, (Finset.sup_eq_bot_iff _ _).1 o i])
-
 theorem sl_smul (h : z.IsDual Q) (γ : SL(n, ℚ_[ℓ])) : (γ • z).IsDual Q := by
   have e : (γ • z).base = z.base := by simp [Shtuka.sl_smul, base_smul]
   refine ⟨e ▸ h.off, fun i => ?_, e ▸ h.le, e ▸ h.unit⟩

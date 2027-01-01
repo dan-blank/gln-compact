@@ -43,13 +43,10 @@ namespace IndepOver
 
 @[symm] theorem symm : IndepOver S X Y → IndepOver S Y X := fun ⟨T, a, b⟩ => ⟨Tᶜ, b, by rwa [compl_compl]⟩
 theorem of_left (h : On S X) : IndepOver S X Y := On.indepOver h (on_univ Y) (by simp)
-theorem of_right (h : On S Y) : IndepOver S X Y := (of_left h).symm
 theorem mono (h : IndepOver S X Y) (l : S ⊆ T) : IndepOver T X Y := let ⟨_, a, b⟩ := h; On.indepOver a b (by grind)
 
 theorem image (h : IndepOver S X Y) (g : Perm Site) : IndepOver (g '' S) (perm g X) (perm g Y) :=
   let ⟨_, a, b⟩ := h; On.indepOver (On.image a g) (On.image b g) (by rw [← Set.image_inter g.injective]; exact Set.image_mono (by grind))
-
-protected theorem perm (h : IndepOver S X Y) (hg : ∀ s ∈ S, g s = s) : IndepOver S (perm g X) (perm g Y) := Site.image_of_fix hg ▸ h.image g
 
 theorem exists_countable (h : IndepOver S X Y) : ∃ T U : Set Site, T.Countable ∧ U.Countable ∧ Disjoint S T ∧ Disjoint S U ∧ Disjoint T U ∧
     On (S ∪ T) X ∧ On (S ∪ U) Y := by
@@ -68,28 +65,9 @@ theorem exists_conj (hS : S.Countable) (h : IndepOver S X Y) (hg : ∀ s ∈ S, 
   exact ⟨k, fun s m => x s (.inl m), On.fixed (On.inter a a') fun s m => x s (by grind),
     On.congr (On.inter b (on_perm.1 b')) fun s m => by have := x s; have := y s; simp only [Perm.one_apply] at *; grind⟩
 
-theorem exists_between [Complete L] {Y : L.Sub ι} (h : IndepOver S X Y) (l : X ≤ Y) : ∃ Z, On S Z ∧ X ≤ Z ∧ Z ≤ Y := by
-  obtain ⟨T, a, b⟩ := h
-  obtain ⟨A, t, c, b⟩ := On.exists_countable b
-  let Z := ⨆ Z : {Z // On (S ∪ Aᶜ) Z ∧ Z ≤ Y}, Z.1
-  have le {W} (o : On (S ∪ Aᶜ) W) (l : W ≤ Y) : W ≤ Z := le_iSup_of_le ⟨W, o, l⟩ le_rfl
-  have inv (g : Perm Site) (hg : ∀ s ∈ A, g s = s) : perm g Z ≤ Z := by
-    rw [Emb.map_iSup]
-    refine iSup_le fun W => le (On.mono (On.image W.2.1 g) ?_) (((perm g).le_iff.2 W.2.2).trans (On.fixed b hg).le)
-    rintro _ ⟨s, m, rfl⟩; have := fun m => g.injective (hg (g s) m); grind
-  have o : On A Z := (on_iff c).2 fun g hg => eq_of_le_of_rk_le (inv g hg) ((perm g).rk_eq Z).ge
-  exact ⟨Z, On.mono (On.inter o (on_iSup fun Z => Z.2.1)) (by grind), le (On.mono a fun s m => by have := @t s; grind) l, iSup_le fun Z => Z.2.2⟩
-
 end IndepOver
 
 @[simp] theorem indepOver_empty : IndepOver ∅ X Y ↔ Indep X Y := by simp [IndepOver, Indep]
-def ApartOver (S : Set Site) (Y : L.Sub κ) : Class L where
-  Mem X := IndepOver S X Y
-  top := .of_left (by simp)
-  inf := fun ⟨_, a, b⟩ ⟨_, c, d⟩ => On.indepOver ((On _).inf (On.inl a) (On.inr c)) (On.inter b d) (by grind)
-  map := fun ⟨T, a, b⟩ => ⟨T, (On _).map a, b⟩
-  comap := fun ⟨T, a, b⟩ => ⟨T, (On _).comap a, b⟩
-
 theorem eventually_indepOver (S : Set Site) (X : L.Sub ι) (Y : L.Sub κ) : ∀ᶠ g in freshPerms S, IndepOver S X (perm g Y) :=
   let ⟨T, c, o⟩ := exists_on X; (eventually_on_off S c Y).mono fun _ h => ⟨T, On.inr o, h⟩
 
@@ -120,9 +98,6 @@ theorem excOver_eq (hg : ∀ s ∈ S, g s = s) (i : IndepOver S X (perm g Y)) : 
 theorem IndepOver.excOver_eq (i : IndepOver S X Y) : excessOver₂ S X Y = exc X Y := by
   simpa using Maass.excOver_eq hS (g := 1) (X := X) (Y := Y) (by simp) (by simpa using i)
 
-theorem excessOver₂_of_on_left (h : On S X) (Y : L.Sub ι) : excessOver₂ S X Y = exc X Y := (IndepOver.of_left h).excOver_eq hS
-theorem excessOver₂_of_on_right (h : On S Y) (X : L.Sub ι) : excessOver₂ S X Y = exc X Y := (IndepOver.of_right h).excOver_eq hS
-
 theorem eventually_excessOver₂ (X Y : L.Sub ι) : ∀ᶠ g in freshPerms S, excessOver₂ S X Y = exc X (perm g Y) := by
   filter_upwards [eventually_fix S, eventually_indepOver S X Y] with g using excOver_eq hS
 
@@ -138,23 +113,11 @@ theorem excessOver₂_image (g : Perm Site) (X Y : L.Sub ι) : excessOver₂ (g 
 theorem excessOver₂_perm_left (hg : ∀ s ∈ S, g s = s) (X Y : L.Sub ι) : excessOver₂ S (perm g X) Y = excessOver₂ S X Y := by
   rw [← excessOver₂_image hS g X Y, Site.image_of_fix hg, excessOver₂_perm_right hS hg]
 
-theorem eventually_excessOver_eq_exc_perm (X Y : L.Sub ι) : ∀ᶠ g in freshPerms S, excessOver₂ S X Y = exc (perm g X) Y := by
-  filter_upwards [eventually_fix S, eventually_indepOver S Y X] with g a b
-  rw [← b.symm.excOver_eq hS, excessOver₂_perm_left hS a]
-
 private theorem of_fresh {p : Prop} (h : ∀ᶠ _ in freshPerms S, p) : p := (exists_freshPerm hS h).choose_spec.2
-
-theorem excess_le_excOver_add (X Y Z : L.Sub ι) : exc X Z ≤ excessOver₂ S X Y + excessOver₂ S Y Z := of_fresh hS <| by
-  filter_upwards [eventually_excessOver₂ hS X Y, eventually_excessOver_eq_exc_perm hS Y Z] with g a b
-  rw [a, b]; exact excess_triangle₄ ..
 
 theorem excessOver₂_le_add (X Y X' Y' : L.Sub ι) : excessOver₂ S X Y ≤ exc X X' + excessOver₂ S X' Y' + exc Y' Y := of_fresh hS <| by
   filter_upwards [eventually_excessOver₂ hS X Y, eventually_excessOver₂ hS X' Y'] with g a b
   linarith [excess_triangle₄ X X' (perm g Y), excess_triangle₄ X' (perm g Y') (perm g Y), (perm g).excess_hom_eq Y' Y]
-
-theorem excessOver₂_inf_inf (X Y X' Y' : L.Sub ι) : excessOver₂ S (X ⊓ Y) (X' ⊓ Y') ≤ excessOver₂ S X X' + excessOver₂ S Y Y' := of_fresh hS <| by
-  filter_upwards [eventually_excessOver₂ hS (X ⊓ Y) (X' ⊓ Y'), eventually_excessOver₂ hS X X', eventually_excessOver₂ hS Y Y'] with g a b c
-  simp [a, b, c, excess_inf_inf]
 
 theorem IndepOver.distOver_eq (i : IndepOver S X Y) : distOver S X Y = dist X Y := by
   rw [distOver, i.excOver_eq hS, i.symm.excOver_eq hS, dist_eq_excess_add_excess]
@@ -167,8 +130,6 @@ theorem distOver_eq (hg : ∀ s ∈ S, g s = s) (i : IndepOver S X (perm g Y)) :
   rw [← i.distOver_eq hS, distOver_perm_right hS hg]
 theorem eventually_distOver (X Y : L.Sub ι) : ∀ᶠ g in freshPerms S, distOver S X Y = dist X (perm g Y) := by
   filter_upwards [eventually_fix S, eventually_indepOver S X Y] with g using distOver_eq hS
-theorem distOver_le_add (X Y X' Y' : L.Sub ι) : distOver S X Y ≤ dist X X' + distOver S X' Y' + dist Y' Y := by
-  simp only [distOver, dist_eq_excess_add_excess]; linarith [excessOver₂_le_add hS X Y X' Y', excessOver₂_le_add hS Y X Y' X']
 theorem distOver_eq_zero : distOver S X Y = 0 ↔ X = Y ∧ On S X := by
   refine ⟨fun h => ?_, by rintro ⟨rfl, o⟩; simp [distOver_of_on_left hS o]⟩
   obtain ⟨g, a, i⟩ := exists_indepOver hS X Y

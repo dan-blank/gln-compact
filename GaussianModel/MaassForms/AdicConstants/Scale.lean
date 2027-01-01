@@ -126,24 +126,13 @@ theorem Null.add (h : Null x) (h' : Null y) : Null fun i => x i + y i := Null.mo
 
 theorem Moderate.neg (h : Moderate x) : Moderate fun i => -x i := by simpa [Moderate] using h
 
-theorem Null.neg (h : Null x) : Null fun i => -x i := by simpa [Null] using h
-
 theorem Moderate.sub (h : Moderate x) (h' : Moderate y) : Moderate fun i => x i - y i := by simpa only [sub_eq_add_neg] using h.add h'.neg
-
-theorem Null.sub (h : Null x) (h' : Null y) : Null fun i => x i - y i := by simpa only [sub_eq_add_neg] using h.add h'.neg
 
 @[simp] theorem Bounded.zero : Bounded fun i => (0 : Matrix (α i) (β i) W) := .of_le_one (by simp)
 
 theorem Bounded.add (h : Bounded a) (h' : Bounded b) : Bounded fun i => a i + b i := bounded_iff.2 ((bounded_iff.1 h).add (bounded_iff.1 h'))
 
 theorem Bounded.sub (h : Bounded a) (h' : Bounded b) : Bounded fun i => a i - b i := bounded_iff.2 ((bounded_iff.1 h).sub (bounded_iff.1 h'))
-
-theorem Bounded.neg (h : Bounded a) : Bounded fun i => -a i := bounded_iff.2 (bounded_iff.1 h).neg
-
-theorem Bounded.transpose (h : Bounded a) : Bounded fun i => (a i)ᵀ := h.imp fun _ h => h.mono fun _ h _ _ => h _ _
-
-theorem Bounded.submatrix (h : Bounded a) (e : ∀ i, γ i → α i) (f : ∀ i, δ i → β i) : Bounded fun i => (a i).submatrix (e i) (f i) :=
-  h.imp fun _ h => h.mono fun _ h _ _ => h _ _
 
 theorem Bounded.eventually (h : Bounded a) : ∀ᶠ C : ℝ in atTop, ∀ᶠ i in σ.𝒰, ∀ u v, ‖a i u v‖ ≤ Real.exp (C * σ.N i) := by
   simpa only [Prod.forall] using (bounded_iff.1 h).eventually
@@ -167,10 +156,6 @@ theorem norm_dotProduct_le {n : Type*} [Fintype n] {x y : n → E} {r s : ℝ} (
     ‖x ⬝ᵥ y‖ ≤ r * s := IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg (by positivity) fun a _ => by grw [norm_mul, h, h']
 
 theorem Bounded.moderate (h : Bounded a) (m : Moderate x) : Moderate fun i => a i *ᵥ x i :=
-  let ⟨C, h⟩ := h
-  m.mono C (h.mono fun _ h _ p l u => norm_dotProduct_le (Real.exp_nonneg _) p.le (h u) l)
-
-theorem Bounded.null (h : Bounded a) (m : Null x) : Null fun i => a i *ᵥ x i :=
   let ⟨C, h⟩ := h
   m.mono C (h.mono fun _ h _ p l u => norm_dotProduct_le (Real.exp_nonneg _) p.le (h u) l)
 

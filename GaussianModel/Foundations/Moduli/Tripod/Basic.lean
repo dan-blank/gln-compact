@@ -98,8 +98,6 @@ theorem Valid.exists_subset (h : V.Valid) (o : V.In (On S)) : ∃ T ⊆ S, T.Cou
 theorem Apart.symm (h : V.Apart V') : V'.Apart V := let ⟨S, a, b⟩ := h; ⟨Sᶜ, b, by simpa⟩
 theorem Apart.map (h : V.Apart V') (j : SitedFieldEmbedding Ω Ω') : (V.map (j ·)).Apart (V'.map (j ·)) :=
   h.imp fun _ h => ⟨h.1.map fun _ => j.on, h.2.map fun _ => j.on⟩
-theorem Apart.rescale (h : V.Apart V') (q r) : (V.rescale q).Apart (V'.rescale r) := h.imp fun _ h => ⟨h.1.rescale q, h.2.rescale r⟩
-
 theorem Valid.exists_apart (h : V.Valid) (h' : V'.Valid) : ∃ g, V.Apart (V'.map (perm g ·)) :=
   let ⟨S, c, o⟩ := h.exists_on; let ⟨_, c', o'⟩ := h'.exists_on; let ⟨g, d⟩ := Site.exists_disjoint c' c
   ⟨g, S, o, o'.map fun _ o => On.compl (On.image o g) d⟩

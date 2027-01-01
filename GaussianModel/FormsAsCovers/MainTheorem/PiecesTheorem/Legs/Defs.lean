@@ -54,15 +54,6 @@ theorem toSquare_apply : toSquare h X = h.emb (toOne L n X) := rfl
 
 @[simp] theorem toSquare_const (C : (Const L).Sub ι) : toSquare h (Sht.const _ n C) = F.sqConst C := by simp [toSquare_apply]
 
-theorem toSquare_legs {Z : F.lin.Sub ι} (z : legField L n (F.incl Z)) :
-    toSquare h (Sht.leg₁ L n (F.incl Z)) = F.leg₁ Z ∧ toSquare h (Sht.leg₂ L n (F.incl Z)) = F.leg₂ Z := by
-  simp only [toSquare_apply, toOne_legs z]; exact ⟨h.emb_leg₁ (legField_base.ge z), h.emb_leg₂ (legField_base.ge z)⟩
-
-theorem legs_mem_range {Z : F.lin.Sub ι} (z : legField L n (F.incl Z)) : (toSquare h).range (F.leg₁ Z) ∧ (toSquare h).range (F.leg₂ Z) :=
-  ⟨⟨_, (legFunctions_legs z).1, (toSquare_legs h z).1⟩, _, (legFunctions_legs z).2, (toSquare_legs h z).2⟩
-
-theorem isGaloisExt (G : Weil F) : IsGaloisExt (toSquare h).range ⊤ := G.isGaloisExt fun _ _ _ z => legs_mem_range h (intField_le_legField L n z)
-
 variable [Subsingleton (NumberField.InfinitePlace (Fld n))]
 
 theorem exists_shift_eq (a : SitedFieldEmbedding (Sht (matrices L) n) Ω) (b : SitedFieldEmbedding (RankOneShtuka L n) Ω) (legs : ∀ ⦃ι : Type⦄ [Finite ι] ⦃Z : L.Sub ι⦄, legField L n Z →

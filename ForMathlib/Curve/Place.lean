@@ -24,8 +24,6 @@ theorem ord_eq_neg_of_valuation_eq_exp {n : ℤ} (hf : P.1 f = exp n) : P.ord f 
 
 theorem valuation_le_one_iff : P.1 f ≤ 1 ↔ 0 ≤ P.ord f := P.1.ord_nonneg_iff.symm
 
-theorem valuation_lt_one_iff (hf : f ≠ 0) : P.1 f < 1 ↔ 0 < P.ord f := (P.1.ord_pos_iff hf).symm
-
 theorem one_lt_valuation_iff : 1 < P.1 f ↔ P.ord f < 0 := by
   simpa only [not_le] using P.valuation_le_one_iff.not
 

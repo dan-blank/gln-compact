@@ -38,6 +38,5 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Represen
 namespace ProPGrothendieck.SurfaceGroupOuterActions
 theorem openImage_an_holds : LogarithmConvergenceBounds := A.logarithm_bounds_of_parts (A.a1_main A.padicCharacterCoordinates_holds) A.a2_main
 theorem rp_holds₂ : FamiliesDerivationsFromGenerators := A.families_from_generators_of_bounds openImage_an_holds A.r1_main
-theorem fm_holds₂ : A.GradedRingOneRelation := A.gradedRingOneRelation_of rp_holds₂
 theorem inducedOperatorExists_holds : InducedOperatorExists := op_of_an_of_rp openImage_an_holds rp_holds₂
 end ProPGrothendieck.SurfaceGroupOuterActions

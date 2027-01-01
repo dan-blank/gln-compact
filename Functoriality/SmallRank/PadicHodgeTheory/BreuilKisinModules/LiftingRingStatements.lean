@@ -1397,10 +1397,6 @@ theorem mono (h : Bd κ c x) (le : c ≤ c') : Bd κ c' x := by
   obtain ⟨r, d, e⟩ := h
   obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le le
   exact ⟨p ^ k * r, p ^ k * d, by rw [map_mul, map_pow, map_natCast]; linear_combination (p : BdRPlus p) ^ k * e⟩
-theorem anti {κ'} (h : Bd κ c x) (le : κ' ≤ κ) : Bd κ' c x := by
-  obtain ⟨r, d, e⟩ := h
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le le
-  exact ⟨r, xiBdRPlus p ^ k * d, by rw [e]; ring⟩
 theorem sum {ι : Type} {s : Finset ι} {F : ι → BdRPlus p} (h : ∀ i ∈ s, Bd κ c (F i)) : Bd κ c (∑ i ∈ s, F i) :=
   Finset.sum_induction _ _ (fun _ _ => add) ⟨0, 0, by simp⟩ h
 theorem shift (h : Bd κ c ((p : BdRPlus p) ^ c' * x)) : Bd κ (c + c') x := by

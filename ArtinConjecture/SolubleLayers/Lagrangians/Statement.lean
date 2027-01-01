@@ -65,14 +65,6 @@ structure IsForms (π : ℕ → Form) : Prop where
 
 end Setting
 
-def HasClassical {A : Type} [CommRing A] (pts : Set (A →+* UltrapowerIntegers p)) : Prop :=
-  ∃ (O : Type) (_ : CommRing O) (_ : IsDomain O) (_ : IsDiscreteValuationRing O)
-    (_ : IsAdicComplete (IsLocalRing.maximalIdeal O) O) (j : O →+* UltrapowerIntegers p) (l : ℕ)
-    (f : MvPowerSeries (Fin l) O →+* A) (a : A),
-    Function.Injective j ∧ IsLocalHom j ∧ Function.Injective f ∧ f.Finite ∧ a ≠ 0 ∧
-    ∀ x : A →+* UltrapowerIntegers p, (∀ c, x (f (MvPowerSeries.C c)) = j c) →
-      (∀ i, ∃ k, (1 + x (f (MvPowerSeries.X i))) ^ p ^ k = 1) → x a ≠ 0 → x ∈ pts
-
 namespace Setting
 variable {B : Base p} {ι Γ : Type} [CommGroup Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
   (X : Setting B ι Γ) (F : Flip B) (τ : GQ)
@@ -95,10 +87,6 @@ structure Pair where
   critical : ∀ᶠ n in NatHyperfilter, ∃ π', (π n).IsTwist B.ι (α n) π' ∧ π'.Critical (F.type τ) ∧
     (e : ℤ) = ∑ᶠ (σ : GQ ⧸ π'.G) (_ : σ.out ∈ F.embeddingsOver₂ (Qb.conj * τ)), ∑ k ∈ π'.wt σ.out, (2 * k - 1)
 
-namespace Pair
-variable {X F τ} (Y : X.Pair F τ) (θ : X.K.toSubgroup →ₜ* ℂ_[p])
-def twist (g : X.K.toSubgroup) : Ultra ℂ_[p] := Y.η g * algebraMap ℂ_[p] _ (θ g)
-end Pair
 end Setting
 
 end ArtinSoluble.T

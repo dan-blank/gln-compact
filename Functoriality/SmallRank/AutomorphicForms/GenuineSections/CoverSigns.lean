@@ -28,23 +28,12 @@ def θr (x : N.G) : ℂ := N.ω x (S1 n) 0
 theorem ωr_mul (x y : N.G) (Φ) : N.ω (x * y) Φ = N.ω x (N.ω y Φ) := by rw [map_mul]; rfl
 theorem θr_one : θr N 1 = 1 := by simp [θr, S1, (exists_S1 n).choose_spec]
 theorem realTheta_center_mul (x) : θr N (N.zz * x) = -θr N x := by simp [θr, ωr_mul, N.weilRep_central_eq_neg]
-theorem θr_m (a x) : θr N (N.mt a * x) = (N.γψ a.val.det)⁻¹ * (|a.val.det| ^ (1 / 2 : ℝ) : ℝ) * θr N x := by
-  rw [θr, ωr_mul, N.ω_m, zero_vecMul]; rfl
-theorem θr_n (b x) : θr N (N.nt b * x) = θr N x := by simp [θr, ωr_mul, N.ω_n]
-theorem ev_cont (x : Fin n → ℝ) : Continuous fun Φ : SchwartzMap (Fin n → ℝ) ℂ => Φ x :=
-  (continuous_eval_const (F := BoundedContinuousFunction (Fin n → ℝ) ℂ) x).comp
-    (SchwartzMap.toBoundedContinuousFunctionCLM ℂ (Fin n → ℝ) ℂ).continuous
-theorem θr_cont : Continuous (θr N) :=
-  (ev_cont 0).comp (N.ω_cont.comp (continuous_id.prodMk continuous_const))
 end re
 section fin
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {χ : AddChar (Fv F v) Circle} (N : Mp n v χ)
 def θf (x : N.G) : ℂ := (N.ω x (LA.oS n v)).1 0
 theorem θf_one : θf N 1 = 1 := by simp [θf, LA.oS_apply_zero]
 theorem finiteTheta_center_mul (x) : θf N (N.zz * x) = -θf N x := by simp [θf, LA.ω_mul, N.weilRep_central_eq_neg]
-theorem θf_m (a x) : θf N (N.mt a * x) = (N.γψ a.val.det)⁻¹ * (‖a.val.det‖ ^ (1 / 2 : ℝ) : ℝ) * θf N x := by
-  rw [θf, LA.ω_mul, N.ω_m, zero_vecMul]; rfl
-theorem θf_n (b x) : θf N (N.nt b * x) = θf N x := by simp [θf, LA.ω_mul, N.ω_n]
 theorem θf_s (h : OddUnram v χ) (k) : θf N (N.s k) = 1 := by
   rw [θf, (N.good h).2.2.2 k _ LA.oS_val_eq_oneO, LA.oS_apply_zero]
 end fin
@@ -121,72 +110,9 @@ theorem Gen.norm_eq {f : AdelicMetaplecticGroup C M → ℂ} (h : Gen f) {x y : 
   have := congrArg norm (h.mul_eq h hp)
   rw [norm_mul, norm_mul] at this
   exact (mul_self_inj (norm_nonneg _) (norm_nonneg _)).1 this
-def γR (C : SemilocalMetaplecticCovers ψ n) (a : GL (Fin n) (RR F S0)) : ℂ :=
-  (∏ w, (C.re w).γψ (evR w a.val.det)) * ∏ v, (C.fin v).γψ (evS v a.val.det)
-def γF (M : Mps ψ n) (a : FiniteAdelicGL₅ F S0 n) : ℂ := ∏ᶠ v, (M v).γψ (finiteAdeleEval v a.val.det)
-theorem γH_eq (a) : γH C M a = γR C a.1 * γF M a.2 := rfl
-def mR (C : SemilocalMetaplecticCovers ψ n) (a : GL (Fin n) (RR F S0)) : C.G :=
-  (fun w => (C.re w).mt (GeneralLinearGroup.map (evR w) a), fun v => (C.fin v).mt (GeneralLinearGroup.map (evS v) a))
 def mF (M : Mps ψ n) (a : FiniteAdelicGL₅ F S0 n) : Ghf M := ⟨(mS a, fun v => (M v).mt (GeneralLinearGroup.map (finiteAdeleEval v) a)),
   mem_Ghf.2 ⟨fun v => by rw [Mp.proj_auxMap_eq, spMap_siegelLevi],
     ((ae_good ψ).and (eventually_map_finiteAdeleEval_mem_integralGL a)).mono fun v h => exists_eq_of_mem_integralGL_of_oddUnramified (M v) h.1 h.2⟩⟩
-theorem mH_eq_mR_mF (a) : mH C M a = (mR C a.1, mF M a.2) := by
-  obtain ⟨h1, h2, -, h3⟩ := mH_components (C := C) (M := M) a
-  exact Prod.ext (Prod.ext (funext h1) (funext h2)) (Ghf_ext h3)
-theorem det_map {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (a : GL (Fin n) A) :
-    (GeneralLinearGroup.map f a).val.det = f a.val.det := (f.map_det _).symm
-theorem γ_ae (a : FiniteAdelicGL₅ F S0 n) : ∀ᶠ v in cofinite, (M v).γψ (finiteAdeleEval v a.val.det) = 1 := by
-  filter_upwards [ae_good ψ, eventually_norm_finiteAdeleEval_unit_eq_one (GeneralLinearGroup.det a)] with v h1 h2 using ((M v).good h1).2.2.1 _ h2
-theorem fp_pow (a : FiniteAdelicGL₅ F S0 n) (r : ℝ) : (∀ᶠ v in cofinite, ((‖finiteAdeleEval v a.val.det‖ ^ r : ℝ) : ℂ) = 1) ∧
-    ∏ᶠ v, ((‖finiteAdeleEval v a.val.det‖ ^ r : ℝ) : ℂ) = (finiteAdelicAbs F S0 a.val.det ^ r : ℝ) := by
-  have h : ∀ᶠ v in cofinite, ‖finiteAdeleEval v a.val.det‖ = 1 := eventually_norm_finiteAdeleEval_unit_eq_one (GeneralLinearGroup.det a)
-  refine ⟨h.mono fun v h => by simp [h], ?_⟩
-  obtain ⟨T, hT⟩ := ae_T h
-  rw [finiteAdelicAbs, fp_eqR T hT, fp_eq T fun v hv => by simp [hT v hv], ← Real.finsetProd_rpow _ _ fun _ _ => norm_nonneg _,
-    ← Finset.prod_coe_sort T]
-  push_cast; rfl
-theorem ΘF_m (a) (x : Ghf M) : ΘF (mF M a * x) = (γF M a)⁻¹ * (finiteAdelicAbs F S0 a.val.det ^ (1 / 2 : ℝ) : ℝ) * ΘF x := by
-  have h1 : ∀ᶠ v in cofinite, ((M v).γψ (finiteAdeleEval v a.val.det))⁻¹ = 1 := (γ_ae (M := M) a).mono fun v h => by simp [h]
-  rw [γF, ← finprod_inv_distrib, ← (fp_pow a _).2, ← fp_mul h1 (fp_pow a _).1, ΘF, ΘF,
-    ← fp_mul ((h1.and (fp_pow a _).1).mono fun v h => by rw [h.1, h.2, one_mul]) (θf_ae x)]
-  exact finprod_congr fun v => (θf_m _ _ _).trans (by rw [det_map])
-theorem ΘR_m (a) (x : C.G) : ΘR (mR C a * x) = (γR C a)⁻¹ * (semilocalAbs F S0 a.val.det ^ (1 / 2 : ℝ) : ℝ) * ΘR x := by
-  have h1 (w) : θr (C.re w) ((mR C a * x).1 w) = _ := θr_m _ _ _
-  have h2 (w) : θf (C.fin w) ((mR C a * x).2 w) = _ := θf_m _ _ _
-  simp only [ΘR, h1, h2, det_map, γR, semilocalAbs, Finset.prod_mul_distrib, Finset.prod_inv_distrib]
-  rw [Real.mul_rpow (by positivity) (by positivity), ← Real.finsetProd_rpow _ _ fun _ _ => abs_nonneg _,
-    ← Real.finsetProd_rpow _ _ fun _ _ => norm_nonneg _]
-  push_cast
-  have : ∀ a b c d e f : ℂ, a * b * c * (d * e * f) = a * d * (b * e) * (c * f) := by intros; ring
-  rw [mul_inv]; exact this ..
 def ad (r : ℝ) (a : AdelicGL F S0 (Fin n)) : ℂ := (abDet a ^ r : ℝ)
-theorem ad_mul (r) (a b : AdelicGL F S0 (Fin n)) : ad r (a * b) = ad r a * ad r b := by
-  rw [ad, abDet_mul, Real.mul_rpow (abDet_pos _).le (abDet_pos _).le, Complex.ofReal_mul]; rfl
 @[simp] theorem ad_one (r) : ad r (1 : AdelicGL F S0 (Fin n)) = 1 := by simp [ad, abDet_one]
-theorem ad_split (r) (a : AdelicGL F S0 (Fin n)) :
-    ad r a = (semilocalAbs F S0 a.1.val.det ^ r : ℝ) * (finiteAdelicAbs F S0 a.2.val.det ^ r : ℝ) := by
-  rw [ad, abDet, Real.mul_rpow (semilocalAbs_pos (gl_det_isUnit _)).le (finiteAdelicAbs_pos (gl_det_isUnit _)).le, Complex.ofReal_mul]
-theorem Θ_m (a) (x : AdelicMetaplecticGroup C M) : Θ (mH C M a * x) = (γH C M a)⁻¹ * ad (1 / 2) a * Θ x := by
-  rw [mH_eq_mR_mF, Θ, Prod.fst_mul, Prod.snd_mul, ΘR_m, ΘF_m, γH_eq, ad_split, Θ, mul_inv]; ring
-theorem Θ_n {u} (hu : u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) (x : AdelicMetaplecticGroup C M) : Θ (nH C M u * x) = Θ x := by
-  obtain ⟨-, h1, h2, h3⟩ := nH_exists_components (C := C) (M := M) hu
-  refine congrArg₂ (· * ·) (congrArg₂ (· * ·) (Finset.prod_congr rfl fun w _ => ?_)
-    (Finset.prod_congr rfl fun w _ => ?_)) (finprod_congr fun w => ?_)
-  · obtain ⟨b, e⟩ := h1 w
-    exact (congrArg (fun y => θr _ (y * x.1.1 w)) e).trans (θr_n _ _ _)
-  · obtain ⟨b, e⟩ := h2 w
-    exact (congrArg (fun y => θf _ (y * x.1.2 w)) e).trans (θf_n _ _ _)
-  · obtain ⟨b, e⟩ := h3 w
-    exact (congrArg (fun y => θf _ (y * x.2.1.2 w)) e).trans (θf_n _ _ _)
-theorem γR_norm (a) : ‖γR C a‖ = 1 := by
-  rw [γR, norm_mul, norm_prod, norm_prod, Finset.prod_eq_one, Finset.prod_eq_one, one_mul]
-  · exact fun v _ => (C.fin v).γψ_norm _ ((gl_det_isUnit a).map (evS v)).ne_zero
-  · exact fun v _ => (C.re v).γψ_norm _ ((gl_det_isUnit a).map (evR v)).ne_zero
-theorem γF_norm (a) : ‖γF M a‖ = 1 := fp_ind (‖·‖ = 1) norm_one (fun _ _ h h' => by rw [norm_mul, h, h', one_mul])
-    fun v => (M v).γψ_norm _ ((gl_det_isUnit a).map (finiteAdeleEval v)).ne_zero
-theorem γH_norm (a) : ‖γH C M a‖ = 1 := by rw [γH_eq, norm_mul, γR_norm, γF_norm, one_mul]
-abbrev rh (n : ℕ) : ℝ := ((n : ℝ) + 1) / 2
-def Psi (f : AdelicMetaplecticGroup C M → ℂ) (x : AdelicMetaplecticGroup C M) (a : AdelicGL F S0 (Fin n)) : ℂ :=
-  (γH C M a * ad (rh n) a)⁻¹ * f (mH C M a * x)
-def IsSiegelUnipotentInvariant (f : AdelicMetaplecticGroup C M → ℂ) : Prop := ∀ u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n), ∀ x, f (nH C M u * x) = f x
 end SymplecticTransfer.E4

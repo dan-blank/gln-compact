@@ -211,36 +211,6 @@ theorem s_zero {M : Multiset (Cl x × ℕ)} (h : ∀ p ∈ M, nx p.1 = 0) {y : �
   refine Multiset.sum_eq_zero fun z m => ?_
   obtain ⟨p, hp, rfl⟩ := Multiset.mem_map.1 m
   rw [h p hp, hy]; simp
-theorem cg_sum (a b : ℕ) : ∑ i ∈ Finset.range (min a b + 1), (((a + b - 2 * i : ℕ) : ℝ) + 1) = (a + 1) * (b + 1) := by
-  have h : ∀ i ∈ Finset.range (min a b + 1), (((a + b - 2 * i : ℕ) : ℝ) + 1) = ((a : ℝ) + b + 1) - 2 * i := fun i hi => by
-    have := Finset.mem_range.1 hi
-    rw [Nat.cast_sub (by omega)]; push_cast; ring
-  rw [Finset.sum_congr rfl h, Finset.sum_sub_distrib, ← Finset.mul_sum, sum_id]
-  simp only [Finset.sum_const, Finset.card_range, nsmul_eq_mul]
-  rcases le_total a b with l | l
-  · rw [min_eq_left l]; push_cast; ring
-  · rw [min_eq_right l]; push_cast; ring
-theorem dm_tw_cc_of_dm_eq_one {a b : Cl x} (ha : dm a = 1) : dm (tw (cc a) b) = dm b := by
-  obtain ⟨χ, kχ, rfl⟩ := exists_charClass_of_dim_eq_one ha
-  rw [centralChar_charClass kχ]; exact rank_class_twist kχ _
-theorem posPart_clebschGordan_dim_one {p q : Cl x × ℕ} (hp : dm p.1 = 1) (hq : dm q.1 = 1) :
-    hg 0 (cg1 p q) = wt p * wt q * max (nx p.1 + nx q.1) 0 := by
-  rw [hg_eq, cg1, Multiset.map_map]
-  show ∑ i ∈ Finset.range (min p.2 q.2 + 1), wt (tw (cc p.1) q.1, p.2 + q.2 - 2 * i) * max (nx (tw (cc p.1) q.1) - 0) 0 = _
-  simp only [wt, dm_tw_cc_of_dm_eq_one hp, nx_tw_eq_add hp hq, sub_zero, hp, hq, Nat.cast_one, one_mul]
-  rw [← Finset.sum_mul, cg_sum]
-theorem lhs {M N : Multiset (Cl x × ℕ)} (hM : ∀ p ∈ M, dm p.1 = 1 ∧ (nx p.1 = 1 / 4 ∨ nx p.1 = -1 / 4))
-    (hN : ∀ p ∈ N, dm p.1 = 1 ∧ (nx p.1 = 1 / 4 ∨ nx p.1 = -1 / 4)) :
-    hg 0 (cgM M N) = 2 * (M.map fun p => wt p * (nx p.1 + 1 / 4)).sum * (N.map fun p => wt p * (nx p.1 + 1 / 4)).sum := by
-  have t : ∀ p ∈ M, hg 0 (N.bind fun q => cg1 p q) =
-      2 * (wt p * (nx p.1 + 1 / 4)) * (N.map fun p => wt p * (nx p.1 + 1 / 4)).sum := fun p m => by
-    rw [hg_bind, ← Multiset.sum_map_mul_left]
-    refine congrArg _ (Multiset.map_congr rfl fun q m' => ?_)
-    rw [posPart_clebschGordan_dim_one (hM p m).1 (hN q m').1]
-    have mx : max (nx p.1 + nx q.1) 0 = 2 * (nx p.1 + 1 / 4) * (nx q.1 + 1 / 4) := by
-      rcases (hM p m).2 with a | a <;> rcases (hN q m').2 with b | b <;> rw [a, b] <;> norm_num
-    rw [mx]; ring
-  rw [cgM, hg_bind, Multiset.map_congr rfl t, Multiset.sum_map_mul_right, Multiset.sum_map_mul_left]
 end loc
 section
 variable {k : Fld} [NumberField k]
@@ -360,89 +330,5 @@ theorem sum_rk (B : Isob k) : (B.map fun σ => (σ.rk : ℝ) / 4).sum = (rank B 
   simp only [Function.comp_def]
   ring
 end CyclicBaseChange.ShiftZeroMember
-namespace CyclicBaseChange
-open AutomorphicRepresentationsGL hiding WBC
-open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct CMBaseChange ShiftZeroMember
-open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
-open LocalHarmonicAnalysis.ClassTwistDual (mirrorClass)
-open LocalHarmonicAnalysis.GeometricLemma (nx)
-open BaseChangeAndInduction.UnitarityOfLifts (uu yy U unitaryNormalisation_unitary)
-set_option maxHeartbeats 1000000 in
-theorem noTypeOneFinitePlace_of_tensorDominance (I : AutomorphicTensorProduct.In) (t : AutomorphicTensorProduct.T1) (hs : Sym) (h : Sh) (d : ExponentBelowHalfExists) (f : FiniteExponentInvariance) (x : ExponentDictionary) (td : NonunitaryTensorAtSplitPrincipalSeries) : NoTypeOneFinitePlace := by
-  intro k _ _ b ρ v uρ ps ty
-  obtain ⟨sρ, p1, p2⟩ := ps
-  let ρ' : CF k := cf ρ.f.dual ρ.2
-  have ud : ρ'.f.Unitary := uρ.dual
-  have dS : ∀ {u : AutomorphicTensorProduct.Pl k}, SphI {ρ} u → SphI {ρ'} u := fun s =>
-    isobaric_spherical_singleton_iff.2 (sat_dual I.glob I.exp ρ.2 uρ (isobaric_spherical_singleton_iff.1 s)).1
-  have dP : ∀ {u : AutomorphicTensorProduct.Pl k}, PS (isobaricSupport {ρ} u) → PS (isobaricSupport {ρ'} u) := fun {u} h c a => by
-    obtain ⟨-, -, -, d, -, hd, -⟩ := I.glob k _ ρ.f u ρ.2
-    rw [AutomorphicTensorProduct.support_singleton_eq_local_support, show localComponentClass ρ'.f u = mirrorClass (localComponentClass ρ.f u) from hd, support_classDual (d.symm ▸ ρ.2)] at a
-    obtain ⟨b, hb, rfl⟩ := Multiset.mem_map.1 a
-    rw [rank_classDual]; exact h b (by rw [AutomorphicTensorProduct.support_singleton_eq_local_support]; exact hb)
-  have vρ : AutomorphicTensorProduct.Unit {ρ} := fun π e => Multiset.mem_singleton.1 e ▸ uρ
-  have vρ' : AutomorphicTensorProduct.Unit {ρ'} := fun π e => Multiset.mem_singleton.1 e ▸ ud
-  obtain ⟨B, rB, hsB, -⟩ := t k {ρ} {ρ'} b vρ vρ'
-  have key : ∀ u, SphI {ρ} u → SphI {ρ} (cv u) → satI B u = tens (satI {ρ} u) (satI {ρ'} u) := fun u a c =>
-    (hsB u (fun π m => (Multiset.mem_add.1 m).elim (c π) ((dS c) π)) a (dS a)).2
-  have cvE : ∀ {P : AutomorphicTensorProduct.Pl k → Prop}, (∀ᶠ u in cofinite, P u) → ∀ᶠ u in cofinite, P (cv u) := fun h =>
-    (Function.Involutive.injective conjPlace_conjPlace₂).tendsto_cofinite.eventually h
-  have W : IsWeakTensorProduct₂ {ρ} {ρ'} B := by
-    filter_upwards [sph_ev I {ρ}, cvE (sph_ev I {ρ})] with u a c
-    exact key u a c
-  have tg : HasTensorProductsForInvolution (cv : AutomorphicTensorProduct.Pl k → AutomorphicTensorProduct.Pl k) := ⟨conjPlace_conjPlace₂, fun X Z uX uZ => t k X Z b uX uZ⟩
-  obtain ⟨δ, δ0, δ1, hδ⟩ := d k cv tg {ρ} vρ (Multiset.singleton_ne_zero _)
-  have bd : ExponentBoundAE {ρ} δ := by
-    filter_upwards [sph_ev I {ρ}, cvE (sph_ev I {ρ})] with u a c
-    exact (hδ u ⟨a, c⟩).1
-  have sh := h k {ρ} {ρ'} B δ vρ vρ' W δ0 bd
-  have iv := f k (Or.inr inferInstance) v
-  have cuS : ∀ c ∈ supp (localComponentClass ρ.f v), Cu c := fun c m => (AutomorphicTensorProduct.mem_sup I (A := {ρ}) (by rw [AutomorphicTensorProduct.support_singleton_eq_local_support]; exact m)).1
-  have tyd : HasQuarterExponents v ρ' := fun e me => by
-    obtain ⟨c, mc, rfl⟩ := ((x k ρ' v ud).1 e).1 me
-    obtain ⟨-, -, -, d, -, hd, -⟩ := I.glob k _ ρ.f v ρ.2
-    rw [show localComponentClass ρ'.f v = mirrorClass (localComponentClass ρ.f v) from hd, support_classDual (d.symm ▸ ρ.2)] at mc
-    obtain ⟨c', hb, rfl⟩ := Multiset.mem_map.1 mc
-    obtain ⟨j, hj⟩ := ty _ (((x k ρ v uρ).1 _).2 ⟨c', hb, rfl⟩)
-    rw [nx_thc_eq_neg (cuS c' hb)]
-    exact ⟨-j - 1, by push_cast; linarith⟩
-  have hB : ∀ σ ∈ B, ∀ e ∈ exF v σ, ∃ m : ℤ, e = 0 + m / 2 := fun σ m e me => by
-    obtain ⟨a, ha, c, hc, j, rfl⟩ := iv.ten ρ ρ' B uρ ud W σ m e me
-    obtain ⟨m1, rfl⟩ := ty a ha
-    obtain ⟨m2, rfl⟩ := tyd c hc
-    exact ⟨m1 + m2 + 1 + 2 * j, by push_cast; ring⟩
-  have sy := (hs k).2 {ρ} {ρ'} B vρ vρ' W
-  have thm : ∀ σ ∈ B, th σ ∈ B := fun σ m => by
-    rw [← sy]; exact Multiset.mem_map_of_mem _ m
-  have P : ∀ σ ∈ B, H v σ + H v (th σ) ≤ (σ.rk : ℝ) / 4 ∧ (yy σ = 0 → H v σ + H v (th σ) = 0) := fun σ m =>
-    pair I hs x iv (lt_of_le_of_lt (sh σ m) δ1) (hB σ m) (hB _ (thm σ m))
-  obtain ⟨σ₀, m₀, y₀⟩ := pole_zero I ρ uρ W
-  have lt : (B.map fun σ => H v σ + H v (th σ)).sum < (B.map fun σ => (σ.rk : ℝ) / 4).sum := by
-    refine Multiset.sum_lt_sum (fun σ m => (P σ m).1) ⟨σ₀, m₀, ?_⟩
-    rw [(P σ₀ m₀).2 y₀]
-    have : (0 : ℝ) < (σ₀.rk : ℝ) := by exact_mod_cast σ₀.2
-    linarith
-  rw [Multiset.sum_map_add, ← sum_th sy, sum_rk, rB] at lt
-  have maj := td k b ρ ρ' B v uρ ud W ⟨fun u => (sρ u).imp_right fun a π m => by
-      simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at m
-      rcases m with rfl | rfl
-      exacts [a _ (Multiset.mem_singleton_self _), (dS a) _ (Multiset.mem_singleton_self _)],
-    principalSeries_support_pair p1 (dP p1), principalSeries_support_pair p2 (dP p2)⟩ 0
-  rw [posPart_segments_eq_sum, isobaricSegments_singleton, isobaricSegments_singleton] at maj
-  have dd : ∀ {σ : CF k}, σ.f.Unitary → PS (isobaricSupport {σ} v) → HasQuarterExponents v σ → ∀ p ∈ sg (localComponentClass σ.f v),
-      dm p.1 = 1 ∧ (nx p.1 = 1 / 4 ∨ nx p.1 = -1 / 4) := fun u a c p m =>
-    ⟨dim_eq_one_of_principalSeries (by rw [← (isUnlinkedSegmentProduct_localComponentClass I _ v).supp, ← AutomorphicTensorProduct.support_singleton_eq_local_support]; exact a) m,
-      q_of (cen I x u v (1 / 4) c m) (small_iff_abs_exponent_lt_half.1 (small_segments_localComponentClass I v u) p m).2⟩
-  rw [lhs (dd uρ p1 ty) (dd ud (dP p1) tyd), s_plus (seg_u I uρ v).1 (seg_u I uρ v).2,
-    s_plus (seg_u I ud v).1 (seg_u I ud v).2] at maj
-  have rr : rank ({ρ} : Isob k) = ρ.rk := by simp [rank]
-  have rr' : rank ({ρ'} : Isob k) = ρ.rk := by simp [rank, ρ']
-  rw [rr, rr'] at lt
-  have e : 2 * ((ρ.rk : ℝ) / 4) * ((ρ'.rk : ℝ) / 4) = ((ρ.rk * ρ.rk : ℕ) : ℝ) / 8 := by
-    show 2 * ((ρ.rk : ℝ) / 4) * ((ρ.rk : ℝ) / 4) = _
-    push_cast; ring
-  rw [e] at maj
-  linarith
-end CyclicBaseChange
 end
 end

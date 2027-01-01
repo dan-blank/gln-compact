@@ -89,8 +89,6 @@ theorem res_eq (h : f.Vanishes 𝓕) : f.res 𝓕 = 0 := h.2 o le_rfl
 theorem add (h : f.Vanishes 𝓕) (k : f.Vanishes 𝓖) : f.Vanishes fun γ => 𝓕 γ + 𝓖 γ :=
   ⟨h.1.add k.1, fun j l => by rw [h.1.1.period_add k.1.1, h.1.2.moment_add k.1.2, h.2 j l, k.2 j l, add_zero]⟩
 
-theorem smul (h : f.Vanishes 𝓕) (c : ℂ) : f.Vanishes fun γ => c • 𝓕 γ := ⟨h.1.smul c, fun j l => by rw [f.period_smul, moment_smul, h.2 j l, smul_zero]⟩
-
 theorem lead_ray (h : f.Vanishes 𝓕) (a : ℝ) : f.lead (fun γ => 𝓕 (ray a * γ)) = Complex.exp (-(s * a)) • f.lead 𝓕 := by
   rw [lead, f.period_ray, h.1.2.moment_shift, Finset.sum_range_succ, Finset.sum_eq_zero fun j l => by rw [h.2 j (Finset.mem_range_succ_iff.1 l), smul_zero]]
   simp [lead]

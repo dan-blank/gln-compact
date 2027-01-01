@@ -8,8 +8,6 @@ variable {G A Λ ι : Type} [AddCommGroup G] [Ring A] [Ring Λ] {𝒜 : Graded G
 
 def Axes.torsion (n : ℕ) : Set (𝒜.Mod Λ) := {T | T ∈ 𝒦 ∧ T.Regular x (x.ball n) ∧ T.Finite μ (x.ball n)}
 
-def Axes.tame (n : ℕ) : Set (𝒜.Mod Λ) := {T | T ∈ 𝒦 ∧ ∀ a ∈ x.ball n, T.homology μ x.form (x.from a) ≠ ⊤}
-
 def Axes.Narrow [Fintype ι] (D : ι → G) : Prop :=
   ∃ e : ι → G, (∀ j, e j ∈ x.cone ∧ e j + D j ∈ x.cone ∧ e j - D j ∈ x.cone) ∧ x.unit - ∑ j, e j ∈ x.cone
 

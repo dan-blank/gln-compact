@@ -43,39 +43,6 @@ theorem volume_mono (h : Nef ξ) (h' : Nef η) (l : ξ ≤ η) : 𝓕.volume ξ 
 theorem volume_smul (h : Nef ξ) (p : 0 ≤ t) : 𝓕.volume (t • ξ) = t ^ Fintype.card ι * 𝓕.volume ξ := by
   classical rw [lists_univ.volume_eq h, lists_univ.volume_eq (h.smul p), lists_univ.edge_smul h p, mul_pow]
 
-theorem minkowski (h : Nef ξ) (h' : Nef η) :
-    𝓕.volume ξ ^ (Fintype.card ι : ℝ)⁻¹ + 𝓕.volume η ^ (Fintype.card ι : ℝ)⁻¹ ≤ 𝓕.volume (ξ + η) ^ (Fintype.card ι : ℝ)⁻¹ := by
-  classical simpa only [lists_univ.volume_eq, h, h', h.add h', Real.pow_rpow_inv_natCast (edge_nonneg ..) Fintype.card_ne_zero] using lists_univ.edge_add h h'
-
-theorem tendsto_volume (h : Nef ξ) (h' : Nef η) : Tendsto (fun t : ℝ => 𝓕.volume (ξ + t • η)) (𝓝[>] 0) (𝓝 (𝓕.volume ξ)) := by
-  refine tendsto_order.2 ⟨fun b lt => eventually_mem_nhdsWithin.mono fun t (p : 0 < t) =>
-    lt.trans_le (volume_mono h (h.add (h'.smul p.le)) (le_add_of_nonneg_right (h'.smul p.le).nonneg)), fun b lt => ?_⟩
-  obtain ⟨X, x, rfl⟩ := h.exists_cls
-  obtain ⟨Y, y, rfl⟩ := h'.exists_cls
-  obtain ⟨t, -, mem, lim⟩ := exists_seq_strictAnti_tendsto' (zero_lt_one' ℝ)
-  have p (m) := (mem m).1
-  choose Z z c d using fun m => exists_fraction y (p m).le (mem m).2.le
-  obtain ⟨k, e, f⟩ := ((hull_slow x).and (eventually_countable_forall.2 fun m => (z m).slow.and (hull_slow (x.mul (z m))))).exists
-  have b0 := (volume_nonneg h).trans lt.le
-  obtain ⟨δ, d0, small⟩ := hull_mul_le (𝓕 := 𝓕.scale k) (x.over.pows k) b0 (half_pos (sub_pos.2 lt))
-  obtain ⟨m, le⟩ := (eventually_all.2 fun i => (lim.mul_const (𝓕.deg Y i)).eventually_le_const (u := δ) (by simpa)).exists
-  have small := small _ (f m).1.rational (by simpa [(f m).1.deg_eq, d])
-  have f := (f m).2 b b0
-  rw [cls_mul x (z m), c] at f
-  simp only [Pi.mul_def, mul_pow] at f small
-  rw [f, e b b0, min_eq_left lt.le] at small
-  filter_upwards [Ioc_mem_nhdsGT (p m)] with s ⟨s0, s1⟩
-  refine (volume_mono (h.add (h'.smul s0.le)) (h.add (h'.smul (p m).le)) (add_le_add le_rfl (smul_le_smul_of_nonneg_right s1 h'.nonneg))).trans_lt ?_
-  obtain _ | _ := min_le_iff.1 small <;> linarith
-
-theorem BoundsDescents.volume_le {l f} (b : 𝓕.BoundsDescents l f) (nodup : l.Nodup) (all : ∀ i, i ∈ l) (h : Nef ξ) (p : 0 < t) :
-    𝓕.volume (ξ + t • 𝓕.rulings) ≤ f l (ξ + t • 𝓕.rulings) := by
-  classical
-  have u : Lists l := ⟨nodup, by ext; simp [all]⟩
-  refine le_trans ?_ (w_le_of_bounds b List.suffix_rfl (nef_ample h p.le))
-  rw [u.volume_eq (nef_ample h p.le), ← root_pow u.ne, u.length]
-  exact pow_le_pow_left₀ (edge_nonneg ..) (u.edge_ample h p) _
-
 theorem bogomolov {α : Type} {s : Finset α} {c Λ : α → ℝ} (x : 𝓕.Rational X) (p : ∀ j ∈ s, 0 ≤ c j ∧ 0 ≤ Λ j)
     (h : ∀ r, 0 ≤ r → ∑ j ∈ s, c j * min (r ^ Fintype.card ι) (Λ j) ≤ r) :
     (∑ j ∈ s, c j * 𝓕.hull X (Λ j)) ^ Fintype.card ι ≤ 𝓕.volume (𝓕.cls X) := by
@@ -92,23 +59,6 @@ theorem hull_pow_le (x : 𝓕.Rational X) (l : 0 ≤ Λ) : 𝓕.hull X Λ ^ Fint
   have := bogomolov x (under_single k r0).1 (card ▸ (under_single k r0).2)
   rw [Finset.sum_singleton, mul_pow, inv_pow, inv_mul_le_iff₀' (by positivity), pow_right_comm] at this
   simpa [card] using this
-
-theorem hull_sub_le (x : 𝓕.Rational X) (l : 0 < Λ) (l' : Λ ≤ Λ') (full : 𝓕.hull X Λ = Λ) :
-    𝓕.hull X Λ' - Λ ≤ Λ' / Λ * (𝓕.volume (𝓕.cls X) - Λ) := by
-  obtain ⟨k, card⟩ := Nat.exists_eq_add_one.2 (Fintype.card_pos (α := ι))
-  obtain rfl | lt := l'.eq_or_lt
-  · simpa [full, card, pow_succ', l, l.ne'] using hull_pow_le x l.le
-  obtain ⟨a, a0, rfl⟩ := exists_root k l
-  obtain ⟨b, b0, rfl⟩ := exists_root k (l.trans lt)
-  have lt := lt_of_pow_lt_pow_left₀ _ b0.le lt
-  obtain ⟨c, d, -, d0, u, low, -, -, slope⟩ := exists_chord k a0.le lt
-  obtain ⟨e, e0, excess⟩ := exists_nonneg_add_of_le (full ▸ hull_mono x.over l.le l')
-  have v := bogomolov x u.1 (card ▸ u.2)
-  simp only [Fin.sum_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one, full, ← excess, card] at v ⊢
-  rw [show c * a ^ (k + 1) + d * (a ^ (k + 1) + e) = a + d * e by linarith] at v
-  have v := (tangent k a0.le (by positivity)).trans v
-  rw [div_mul_eq_mul_div, le_div_iff₀ l]
-  linear_combination b ^ (k + 1) * v + e * a ^ (k + 1) * slope + (k + 1) * d * e * a ^ k * b ^ k * lt.le
 
 end
 end Maass.Varieties

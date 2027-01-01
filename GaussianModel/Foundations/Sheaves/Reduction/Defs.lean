@@ -41,9 +41,6 @@ instance : Complete (Red V) := Reductions.complete V
 abbrev RedOn (V : L.Div) (S : Set Site) : Class (Red V) := Reduction.spanned (red V).toLax (On S)
 
 theorem On.redOn {S : Set Site} {X : L.Sub ι} (h : On S X) : RedOn V S (red V X) := fun _ m => m.2 h
-theorem RedOn.closed (S : Set Site) : (RedOn V S).Closed := by
-  rw [RedOn, Reduction.spanned, sInf_eq_iInf']; exact Class.closed_iInf fun Q => Q.2.1
-
 section
 variable (h : PosDiv V) (X Y Z : L.Sub ι)
 include h

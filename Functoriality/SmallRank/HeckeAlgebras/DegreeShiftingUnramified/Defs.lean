@@ -251,7 +251,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 def UnramifiedUnitaryEmbedding : Prop := ∀ (F : Type) [Field F] [NumberField F] [IsCMField F] (l m : ℕ) (S₀ Λ T : Type) [CommRing S₀] [CommRing Λ]
   [CommRing T] [Algebra (GeometricSumRing S₀ (l ^ m)) Λ] [Algebra (GeometricSumRing S₀ (l ^ m)) T] (J : ∀ w : Pl F, Subgroup (TameTaylorWilesSystems.Gv w 4))
   (J' : ∀ w : Pl F, Subgroup (TameTaylorWilesSystems.Gv w 2)) (L : Level (GeometricSumRing S₀ (l ^ m)) (UUa F)) (LM : Level (GeometricSumRing S₀ (l ^ m)) (GLa F 2))
@@ -315,7 +315,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 open _root_.ArithmeticGroupCohomology.EmbeddingValuationBounds
 namespace UnramifiedLocalCoordinates
 variable {F : Type} [Field F] [NumberField F] {w : Pl F}
@@ -479,7 +479,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 open _root_.ArithmeticGroupCohomology.SiegelIntegralityBlocks
 namespace UnramifiedIntegralLevel
 variable {F : Type} [Field F] [NumberField F]
@@ -524,7 +524,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 namespace PadicRankOfLocalIntegers
 variable {F : Type} [Field F] [NumberField F] {w : Pl F} {l : ℕ}
 
@@ -794,7 +794,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 namespace AdditiveSurjectionZMod
 open PadicRankOfLocalIntegers
 variable {F : Type} [Field F] [NumberField F] {w : Pl F} {l m : ℕ}
@@ -923,7 +923,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 namespace LocalNormCongruence
 open PadicRankOfLocalIntegers AdditiveSurjectionZMod
 variable {F : Type} [Field F] [NumberField F] {w : Pl F} {l m : ℕ}
@@ -1030,7 +1030,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 namespace CoordinateBasisModPower
 variable {F : Type} [Field F] [NumberField F] {w : Pl F} {l : ℕ}
 theorem unit_nat {R : Type} [CommRing R] [IsLocalRing R] {l f : ℕ} (hl : (l : R) ∈ maximalIdeal R) (hf : 0 < f) (hq : 0 < l ^ f) :
@@ -1167,7 +1167,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 namespace PadicIntegersEmbedding
 variable {l : ℕ} [Fact l.Prime]
 theorem mem_integers (x : Ql l) (h : ‖x‖ ≤ 1) : x ∈ Ol l := by

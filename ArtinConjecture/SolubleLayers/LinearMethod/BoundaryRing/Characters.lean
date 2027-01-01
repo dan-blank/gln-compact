@@ -99,10 +99,6 @@ theorem isOfFinOrder_of_eventually [IsTopologicalGroup G] [CompactSpace G] (h : 
   have := Subgroup.quotient_finite_of_isOpen _ (χ.toMonoidHom.ker.isOpen_of_mem_nhds h)
   exact isOfFinOrder_iff_pow_eq_one.2 ⟨χ.toMonoidHom.ker.index, Nat.card_pos, ContinuousMonoidHom.ext fun g => by
     rw [pow_apply, ← map_pow]; exact χ.toMonoidHom.ker.pow_index_mem g⟩
-theorem isOfFinOrder_iff [IsFiniteZpModule p G] : IsOfFinOrder χ ↔ ∃ k : ℕ, χ ^ p ^ k = 1 := by
-  refine ⟨fun h => ?_, fun ⟨k, h⟩ => isOfFinOrder_iff_pow_eq_one.2 ⟨_, pow_pos hp.out.pos k, h⟩⟩
-  obtain ⟨V, hV⟩ := exists_level h
-  exact (IsFiniteZpModule.exists_pow_mem (p := p) V).imp fun k hk => ContinuousMonoidHom.ext fun g => by simpa using hV _ (hk g)
 theorem exists_separate [IsAlgClosed C] [IsFiniteZpModule p G] [NormedAlgebra ℚ_[p] C] {N : Subgroup G} (hN : IsClosed (N : Set G))
     {g : G} (hg : g ∉ N) : ∃ χ : Chars G C, IsOfFinOrder χ ∧ (∀ n ∈ N, χ n = 1) ∧ χ g ≠ 1 := by
   have : CharZero C := charZero_of_injective_algebraMap (algebraMap ℚ_[p] C).injective
@@ -126,7 +122,6 @@ def map : Chars G C →* Chars G C' :=
   .mk' (fun χ => ofHom (f.toMonoidHom.comp ((Units.coeHom C).comp χ.toMonoidHom))
     ((AddMonoidHomClass.isometry_of_norm f hf).continuous.comp (continuous_val χ))) fun _ _ => ext_val fun _ => map_mul f _ _
 @[simp] theorem map_apply (χ : Chars G C) (g : G) : (map f hf χ g : C') = f (χ g) := rfl
-theorem map_comp (χ : Chars G C) (φ : H →ₜ* G) : map f hf (χ.comp φ) = (map f hf χ).comp φ := ext_val fun _ => rfl
 theorem map_injective : Function.Injective (map (G := G) f hf) := fun χ ψ h => ext_val fun g =>
   f.injective (by rw [← map_apply f hf, h]; rfl)
 theorem norm_map_sub_one (χ : Chars G C) (g : G) : ‖(map f hf χ g : C') - 1‖ = ‖(χ g : C) - 1‖ := by simp [← hf]

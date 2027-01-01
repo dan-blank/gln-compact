@@ -22,24 +22,10 @@ theorem average_add (h : Avg D l s m) (k : IsMarks D m') (o : ∀ ω, R.From S (
   simp only [Aut.smul_add]
   exact average_add_apart (h.map (τ • ·)) (k.map (τ • ·)) (fun ω t => a (o ω t)) fun ω t => b (o' ω t)
 
-theorem rampDist_add (v r) (o : R.From S y) (o' : R.From S z) (k : R.From T w) : rampDist v r (y + w) (z + w) = rampDist v r y z := by
-  obtain ⟨τ, U, a, b⟩ := R.exists_apart d
-  simpa only [← Aut.smul_add, rampDist_aut] using
-    rampDist_add_apart v r (y := τ • y) (z := τ • z) (w := τ • w) (fun t => a (o t)) (fun t => a (o' t)) fun t => b (k t)
-
 theorem midRampPairing_add_right (v r) (o : R.From S y) (o' : R.From S y') (u : R.From S z) (k : R.From T w) :
     midRampPairing v r y y' (z + w) = midRampPairing v r y y' z + (y.mean + y'.mean) / 2 * w.mean := by
   obtain ⟨τ, U, a, b⟩ := R.exists_apart d
   simpa only [← Aut.smul_add, midRampPairing_aut, mean_aut] using midRampPairing_add_disjoint_right v r (y := τ • y) (y' := τ • y') (z := τ • z) (w := τ • w)
     (fun t => a (o t)) (fun t => a (o' t)) (fun t => a (u t)) fun t => b (k t)
-
-omit d in
-theorem midRampPairing_add_left (D : PrimeDivisors L Nat.Primes) (p) : ∀ᵐ v ∂placesOver D p, ∀ {S T : Finset I} {y y' z w w' : L.SubspaceFlag} (r), Disjoint (S : Set I) T →
-    R.From S y → R.From S y' → R.From S z → R.From T w → R.From T w' →
-      midRampPairing v r (y + w) (y' + w') z = midRampPairing v r y y' z + (w.mean + w'.mean) / 2 * z.mean :=
-  (midRampPairing_add_disjoint_left D p).mono fun v h S T y y' z w w' r d o o' u k k' => by
-    obtain ⟨τ, U, a, b⟩ := R.exists_apart d
-    simpa only [← Aut.smul_add, midRampPairing_aut, mean_aut] using h r U (τ • y) (τ • y') (τ • z) (τ • w) (τ • w')
-      (fun t => a (o t)) (fun t => a (o' t)) (fun t => a (u t)) (fun t => b (k t)) fun t => b (k' t)
 
 end GaussianFoundations.Motives.Readings

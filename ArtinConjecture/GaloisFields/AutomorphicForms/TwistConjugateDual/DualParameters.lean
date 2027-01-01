@@ -124,25 +124,7 @@ theorem good_dualForm : Good (n := n) (th : RamanujanSelberg.G F n →* Ramanuja
   surj g := ⟨th g, th_th g⟩
   ne _ := one_ne_zero
 
-theorem complexCharacter_inv₂ (k : ℤ) (u z : ℂ) : AutomorphicRepresentationsGL.chC k u z⁻¹ = AutomorphicRepresentationsGL.chC (-k) (-u) z := by
-  unfold AutomorphicRepresentationsGL.chC
-  have h1 : ((‖z‖ : ℝ) : ℂ).arg ≠ Real.pi := by
-    rw [Complex.arg_ofReal_of_nonneg (norm_nonneg z)]; exact Real.pi_ne_zero.symm
-  rw [norm_inv, Complex.ofReal_inv, ← inv_div_inv, inv_inv, inv_inv, ← inv_div z, _root_.inv_zpow', Complex.inv_cpow _ _ h1,
-    ← Complex.cpow_neg, mul_neg]
-
-theorem th_jInf (w : InfinitePlace F) (e : w.Completion ≃+* ℂ) (x : GL (Fin n) ℂ) :
-    th (RamanujanSelberg.infinitePlaceEmbedding w e x) = RamanujanSelberg.infinitePlaceEmbedding w e (th x) := th_emb _ _
-
 def dX (X : Matrix (Fin n) (Fin n) ℂ) : Matrix (Fin n) (Fin n) ℂ :=
   Classical.choose (AutomorphicRepresentationsGL.Loc.star_exp X)
-
-theorem infinite_transfer_invTranspose (a : Fin n → ℤ × ℂ) :
-    InfMv (th : GL (Fin n) ℂ →* GL (Fin n) ℂ) dX (fun i => AutomorphicRepresentationsGL.chC (a i).1 (a i).2)
-      (fun i => AutomorphicRepresentationsGL.chC (-(a i.rev).1) (-(a i.rev).2)) where
-  ku _ h := AutomorphicRepresentationsGL.Loc.starGL_mem_unitaryMaximalCompact h
-  exp X t := Classical.choose_spec (AutomorphicRepresentationsGL.Loc.star_exp X) t
-  inv := th_th
-  principalSeriesCompMemSpan f hf := Submodule.subset_span (AutomorphicRepresentationsGL.Loc.mem_prin_congr (fun i x hx => by simp [complexCharacter_inv₂]) (AutomorphicRepresentationsGL.Loc.comp_starGL_mem_prin hf))
 
 end ArtinGaloisProofs.F8B_tw

@@ -202,9 +202,6 @@ theorem lengthMod_eq (δ : Λ) (S T : E.Sub) : lengthMod δ S T = size δ * relV
 
 theorem contact_nonneg (h : 0 ≤ δ) (S T : E.Sub) : 0 ≤ contact δ S T := sub_nonneg.2 (lengthMod_le h S T)
 
-theorem contact_le (δ : Λ) (S T : E.Sub) : contact δ S T ≤ size δ * relVal S T :=
-  sub_le_self _ (lengthMod_nonneg ..)
-
 @[simp] theorem contact_zero (S T : E.Sub) : contact 0 S T = 0 := by simp [contact]
 
 theorem contact_of_red_le (h : S.red δ ≤ T.red δ) : contact δ S T = size δ * relVal S T := by

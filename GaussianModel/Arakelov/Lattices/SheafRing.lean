@@ -19,9 +19,6 @@ variable {ι κ ν : Type} [Finite ι] [Finite κ] [Finite ν] {Y : L.Sheaf κ} 
 namespace AdditiveSheafSize
 variable (μ : AdditiveSheafSize)
 
-theorem anti (h : G' ≤ G) : μ.of F G ≤ μ.of F G' := by
-  rw [← μ.self_inf, ← μ.self_inf F G', ← μ.add_of_le inf_le_left (inf_le_inf_left F h)]; exact le_self_add
-
 theorem sup_self (F G : L.Sheaf ι) : μ.of (F ⊔ G) G = μ.of F G := by
   have a : (F.prod G).map (.fst + .snd) = F ⊔ G := by
     ext x; simp only [Lin.Sub.mem_map, Lin.Sub.mem_sup, Lin.Sub.mem_prod]

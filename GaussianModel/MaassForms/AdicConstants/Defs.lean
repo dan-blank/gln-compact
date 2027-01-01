@@ -78,8 +78,6 @@ def Kills {α : σ → Type*} (a : ∀ i, Matrix (α i) (ι i) E) : Cond E ι :=
 
 def IsCond (P : Cond E ι) : Prop := ∃ a : ∀ i, Matrix (ι i) (ι i) E, Bounded a ∧ ∀ x, Moderate x → (P x ↔ Kills a x)
 
-def share (P : Cond E ι) : ℝ := ⨆ Y : {Y // Within Y P}, limUnder (σ.𝒰 : Filter σ) fun i => (Module.finrank E (Y.1 i) / Fintype.card (ι i) : ℝ)
-
 structure IsProj {n : Type} [Fintype n] (Y : Submodule E (n → E)) (p : Matrix n n E) : Prop where
   norm_le (u v) : ‖p u v‖ ≤ 1
   mem (x) : p *ᵥ x ∈ Y

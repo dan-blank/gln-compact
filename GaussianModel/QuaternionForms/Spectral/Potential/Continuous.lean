@@ -109,11 +109,6 @@ theorem const_mul (h : IsContinuousPotential K u) (p : 0 ≤ c) : IsContinuousPo
 theorem sum {S : Finset α} {u : α → Pt R → ℝ} (h : ∀ i ∈ S, IsContinuousPotential K (u i)) : IsContinuousPotential K fun x => ∑ i ∈ S, u i x := by
   simpa only [← Finset.sum_apply] using Finset.sum_induction u (IsContinuousPotential K) (fun _ _ => add) (.const le_rfl) h
 
-theorem of_approx (h : ∀ ε > 0, ∃ w, IsContinuousPotential K w ∧ ∀ x ∈ K, |u x - w x| ≤ ε) : IsContinuousPotential K u := fun ε p => by
-  obtain ⟨w, k, l⟩ := h _ (half_pos p)
-  obtain ⟨f, b, n⟩ := k _ (half_pos p)
-  exact ⟨f, b, fun x m => by linarith [abs_sub_le (u x) (w x) (f x), l x m, n x m]⟩
-
 end IsContinuousPotential
 
 open Potential in

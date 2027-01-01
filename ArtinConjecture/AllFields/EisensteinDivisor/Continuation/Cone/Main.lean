@@ -5,13 +5,6 @@ namespace ArtinAllFields.EisensteinContinuation₃
 open Matrix IsLocalRing ConeAux
 variable {Λ D R U n : Type} [CommRing Λ] [CommRing D] [CommRing R] [Fintype n] [DecidableEq n]
 
-theorem cone (B B' : Matrix (Fin 2) (Fin 2) R) (coord : IsCoord fun i : Fin 2 × Fin 2 => B i.1 i.2)
-    (𝔫 J : Ideal R) (h𝔫 : 𝔫 = ideal fun i : Fin 2 × Fin 2 => B i.1 i.2)
-    (hJ : J = Ideal.span {B.det, trace (B.adjugate * B')}) (two : IsUnit (2 : R)) (node : B'.det ∉ 𝔫)
-    (far : 6 ≤ (𝔫 ⊔ ideal fun i : Fin 2 × Fin 2 => B' i.1 i.2).height) :
-    Prime B.det ∧ J.IsPrime ∧ ∀ (j : ℕ) (s x : R), s ∉ 𝔫 → s * x ∈ J ⊔ 𝔫 ^ j → x ∈ J ⊔ 𝔫 ^ j := by
-  exact cone' B B' coord 𝔫 J h𝔫 hJ node far
-
 variable {der : U → Derivation ℤ Λ Λ} {B B' : Matrix n n Λ}
 
 theorem Versal.of_ker_le {K K' : Type} [CommRing K] [IsDomain K] [CommRing K'] [IsDomain K']

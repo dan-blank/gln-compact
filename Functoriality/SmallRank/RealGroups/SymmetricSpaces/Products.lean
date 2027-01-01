@@ -389,7 +389,6 @@ def Sym.pi : Sym (∀ i, G i) (∀ i, A i) (Σₗ i, ι i) (Σ i, κ i) := SP.sy
 theorem Sym.pi_mem_K {k : ∀ i, G i} : k ∈ (Sym.pi S s hs hS).K ↔ ∀ i, k i ∈ (S i).K := SP.mem_productMaximalCompact S
 theorem Sym.pi_r (x : ∀ i, G i) (i : I) : (Sym.pi S s hs hS).r x i = (S i).r (x i) := rfl
 theorem Sym.pi_g : (Sym.pi S s hs hS).g = Submodule.pi Set.univ fun i => (S i).g := rfl
-theorem Sym.pi_Y (i : I) (j : ι i) : ((Sym.pi S s hs hS).Y (toLex ⟨i, j⟩)).1 = Pi.single i ((S i).Y j).1 := rfl
 theorem Sym.pi_ex_Y (i : I) (j : ι i) (t : ℝ) :
     (Sym.pi S s hs hS).ex ((Sym.pi S s hs hS).Y (toLex ⟨i, j⟩)) t = Pi.mulSingle i ((S i).ex ((S i).Y j) t) :=
   SP.exp_lieSingle (fun i => (S i).toLG) i _ t

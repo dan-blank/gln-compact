@@ -19,8 +19,6 @@ def quad (a : ℚ) (g : AbsGaloisRat) : ℤ := if g (sq a) = sq a then 1 else -1
 def FinGal (F : Fld) : Prop := FiniteDimensional ℚ F ∧ IsGalois ℚ F
 def TotReal (F : Fld) : Prop := ∀ c, RegularReciprocity.St.IsComplexConjugationElement c → ∀ x ∈ F, c x = x
 def IsTotallyComplexField (F : Fld) : Prop := ∀ c, RegularReciprocity.St.IsComplexConjugationElement c → ∃ x ∈ F, c x ≠ x
-def IsCMSubfield (F : Fld) : Prop := IsTotallyComplexField F ∧ (∀ c, RegularReciprocity.St.IsComplexConjugationElement c → ∀ x ∈ F, c x ∈ F) ∧
-  ∀ c c', RegularReciprocity.St.IsComplexConjugationElement c → RegularReciprocity.St.IsComplexConjugationElement c' → ∀ x ∈ F, c x = c' x
 def UnrIn (F : Fld) (l : ℕ) : Prop :=
   ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∀ g ∈ Ine P, ∀ σ : AbsGaloisRat, ∀ x ∈ F, g (σ x) = σ x
 def SplitIn (F : Fld) (l : ℕ) : Prop :=
@@ -222,11 +220,8 @@ variable {d5 : I5 d4} {d6 : I6 d5} (d : I7 d6)
 def frakKPlus : Fld := d.s2 ⊔ d.s3
 def kk : Fld := d2.k ⊔ d.frakKPlus
 def frakKCompositumM : Fld := d.kk ⊔ d6.M
-def Claims : Prop := UnrIn d.kk p ∧ ∀ v ∈ [d3.v0, d3.v1], ∀ P, Over p P → LieOverSamePlace d2.k P v → qN d.kk P = p ^ (2 * d.n0)
 end I7
 
-def IsConjugateSelfDual₃ {N : ℕ} (F : Fld) (r : Rep p N) : Prop := ∀ c, RegularReciprocity.St.IsComplexConjugationElement c → ∃ X : GL (Fin N) (Ql p),
-  ∀ g ∈ Gal F, (r g).valᵀ * X.val * (r (c * g * c)).val = X.val
 open Classical in
 def IndRep {N : ℕ} (s : Fin N → AbsGaloisRat) (Mf : Fld) (ψ : Rep p 1) : Rep p N := fun g =>
   let A : Matrix (Fin N) (Fin N) (Ql p) := fun a b => if (s a)⁻¹ * g * s b ∈ Gal Mf then (ψ ((s a)⁻¹ * g * s b)).val 0 0 else 0
@@ -242,18 +237,6 @@ def IsCharacterWithWeights (E Mf : Fld) (j : Qb →+* Ql p) (w : (Qb →+* Ql p)
       Nat.Coprime ((Ine P ⊓ Gal F').relIndex (Ine P ⊓ Gal Mf)) p ∧
       IsCrystallineRep (localGaloisSubgroup j' F' P) (pullbackToLocalGalois j' ψ) ∧
       ∀ γ : Γ p, HasHodgeTateWeightMultiset (localGaloisSubgroup j' Mf P) (pullbackToLocalGalois j' ψ) γ {-(w ((γ : Ql p →+* Ql p).comp j'))}
-def LemmaB1_2 (E : Fld) (j : Qb →+* Ql p) : Prop := (∃ a : ℚ, a < 0 ∧ E = sqrtF a ∧ ¬ ∃ b : ℚ, b ^ 2 = a) → SplitIn E p →
-  ∀ Mf : Fld, E ≤ Mf → FiniteDimensional ℚ Mf → IsCMSubfield Mf →
-  UnrIn Mf p → ∀ w : (Qb →+* Ql p) → ℤ, (∀ σ σ' : Qb →+* Ql p, (∀ x ∈ Mf, σ x = σ' x) → w σ = w σ') → ∃ ψ : Rep p 1, IsCharacterWithWeights E Mf j w ψ
-def KillsRoots (E Mf : Fld) (j : Qb →+* Ql p) (w : (Qb →+* Ql p) → ℤ) : Prop :=
-  ∀ P, Over p P → ∀ j' : Qb →+* Ql p, Ind j' P → (∀ x ∈ E, j' x = j x) → ∀ Sg : Finset (Γ p),
-    (∀ γ : Γ p, ∃ γ' ∈ Sg, γ'⁻¹ * γ ∈ localGaloisSubgroup j' Mf P) → (∀ γ ∈ Sg, ∀ γ' ∈ Sg, γ'⁻¹ * γ ∈ localGaloisSubgroup j' Mf P → γ = γ') →
-    ∀ ζ : Ql p, (∃ m : ℕ, 0 < m ∧ ζ ^ m = 1) → (∀ γ ∈ localGaloisSubgroup j' Mf P, γ ζ = ζ) →
-      ∏ γ ∈ Sg, (γ ζ) ^ (w ((γ : Ql p →+* Ql p).comp j')) = 1
-def LemmaB1_2' (E : Fld) (j : Qb →+* Ql p) : Prop := (∃ a : ℚ, a < 0 ∧ E = sqrtF a ∧ ¬ ∃ b : ℚ, b ^ 2 = a) → SplitIn E p →
-  ∀ Mf : Fld, E ≤ Mf → FiniteDimensional ℚ Mf → IsCMSubfield Mf → UnrIn Mf p → ∀ w : (Qb →+* Ql p) → ℤ,
-  (∀ σ σ' : Qb →+* Ql p, (∀ x ∈ Mf, σ x = σ' x) → w σ = w σ') → KillsRoots E Mf j w →
-  ∃ ψ : Rep p 1, IsCharacterWithWeights E Mf j w ψ ∧ ∀ P, Over p P → ∀ j' : Qb →+* Ql p, Ind j' P → IsCrystallineRep (localGaloisSubgroup j' Mf P) (pullbackToLocalGalois j' ψ)
 structure I8 {d5 : I5 d4} {d6 : I6 d5} (d7 : I7 d6) where
   w : (Qb →+* Ql p) → ℤ
   weightEqOfRestrictEq : ∀ σ σ' : Qb →+* Ql p, (∀ x ∈ d7.frakKCompositumM, σ x = σ' x) → w σ = w σ'
@@ -271,17 +254,6 @@ structure I8 {d5 : I5 d4} {d6 : I6 d5} (d7 : I7 d6) where
     ∀ σ : Qb →+* Ql p, ∀ P, Ind σ P → LieOverSamePlace d7.frakKCompositumM P Pv → w σ = -(d3.b * d4.κ : ℤ)
   ψ : Rep p 1
   hψ : IsCharacterWithWeights d2.E d7.frakKCompositumM d3.j w ψ
-namespace I8
-variable {d5 : I5 d4} {d6 : I6 d5} {d7 : I7 d6} (d : I8 d7)
-def r0 : Rep p p := IndRep d.s d7.frakKCompositumM d.ψ
-def Claims : Prop := IsConjugateSelfDual₃ d7.kk d.r0 ∧
-  (∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∉ P → RegularReciprocity.St.UnrAt (d7.kk ⊔ d6.Mt) P d.r0) ∧
-  HasStepHodgeTateWeights d7.kk d3.b d4.κ d.r0 ∧ RedIs d7.kk d.r0 d3.residualCharpoly ∧
-  (∀ P, Over p P → LieOverSamePlace d2.k P d3.v0 → ∀ j' : Qb →+* Ql p, Ind j' P → ∀ i,
-    Break (localGaloisSubgroup j' d7.kk P) (pullbackToLocalGalois j' d.r0) d4.κ i ↔ i = 1) ∧
-  (∀ P, Over p P → LieOverSamePlace d2.k P d3.v1 → ∀ j' : Qb →+* Ql p, Ind j' P → ∀ i,
-    ¬ Break (localGaloisSubgroup j' d7.kk P) (pullbackToLocalGalois j' d.r0) d4.κ i)
-end I8
 end six
 
 section nine
@@ -305,17 +277,9 @@ namespace I9
 variable {d8 : I8 d7} (d : I9 d8)
 def F : Fld := d.t d.m
 def K : Fld := Kf d7 d.F
-def Claims : Prop :=
-  (∃ m, Module.finrank ℚ d.F = 2 * m * Module.finrank ℚ (d2.kp ⊔ d1.Q' : Fld)) ∧
-  (∀ σ1 ∈ Gal d1.Q', ∀ σ3 : AbsGaloisRat, ∀ σ2 ∈ Gal d2.kp, ∀ σ4 ∈ Gal d2.kp, ∃ g ∈ Gal d.F, (∀ x ∈ d1.L, g x = σ1 x) ∧ (∀ x ∈ d2.k, g x = σ2 x) ∧
-    (∀ x ∈ cyc p, g x = σ3 x) ∧ ∀ x ∈ d6.Mt, g x = σ4 x) ∧
-  ∀ (m' : ℕ) (t' : ℕ → Fld), Tower p d5.T d5.T' (d1.L ⊔ d2.k' ⊔ d6.Mt ⊔ d7.kk ⊔ d.F) d.F m' t' → Large d8 (t' m')
 def IsAdaptedConjugation (c : AbsGaloisRat) : Prop := c ∈ Gal d.F ∧ (∀ x ∈ d1.L ⊔ d.F ⊔ d6.M, c x = x) ∧
   (∃ c', RegularReciprocity.St.IsComplexConjugationElement c' ∧ ∀ x ∈ d2.k ⊔ cyc p, c x = c' x) ∧ d2.ω c = -1
 end I9
-def LargeExist (d8 : I8 d7) : Prop := ∃ (m : ℕ) (t : ℕ → Fld),
-  Tower p d5.T d5.T' (d1.L ⊔ d2.k' ⊔ d6.Mt ⊔ d7.kk) (d7.frakKPlus ⊔ d1.Q') m t ∧ Large d8 (t m)
-
 def CycExt (e : ℕ) (F' F'' : Fld) : Prop := F' ≤ F'' ∧ FiniteDimensional ℚ F'' ∧
   Module.finrank ℚ F'' = e * Module.finrank ℚ F' ∧ (∀ g ∈ Gal F', ∀ x ∈ F'', g x ∈ F'') ∧
   ∃ σ ∈ Gal F', ∀ g ∈ Gal F', ∃ m : ℕ, ∀ x ∈ F'', g x = (σ ^ m) x
@@ -331,27 +295,16 @@ def OmegaP (F KM Ω : Fld) : Prop :=
       ∃ ψ : AbsGaloisRat → ZMod l, (∀ a ∈ Gal F', ∀ b ∈ Gal F', ψ (a * b) = ψ a + ψ b) ∧
         (∃ F1 : Fld, F' ≤ F1 ∧ F1 ≤ Ω ∧ FiniteDimensional ℚ F1 ∧ ∀ a ∈ Gal F', ∀ h ∈ Gal F1, ψ (a * h) = ψ a) ∧
         (∃ g ∈ Gal F', ψ g ≠ 0) ∧ ∀ P ∈ Z, ∀ g ∈ DecompositionGroupAt P ⊓ Gal F', ψ g = χ P g
-def LemmaB2_2 (d8 : I8 d7) : Prop := ∀ d9 : I9 d8, ∃ Ω : Fld, OmegaP (p := p) d9.F (d9.K ⊔ d6.Mt) Ω
 structure AuxiliaryFieldDatum {d8 : I8 d7} (d9 : I9 d8) where
   Ω : Fld
   hΩ : OmegaP (p := p) d9.F (d9.K ⊔ d6.Mt) Ω
 def Ground (F Ω F' : Fld) : Prop := ∃ (m : ℕ) (t : ℕ → Fld), t 0 = F ∧ t m = F' ∧
   ∀ i < m, t (i + 1) ≤ Ω ∧ ∃ e, CycExt e (t i) (t (i + 1))
 
-def IsConjugationInvariant (F G : Fld) (lam : AbsGaloisRat → Ql p) : Prop := ∀ g ∈ Gal F, ∀ h ∈ Gal G, lam (g * h * g⁻¹) = lam h
-def IsContinuousGaloisHom (G : Fld) (lam : AbsGaloisRat → Ql p) : Prop :=
-  (∀ a ∈ Gal G, ∀ b ∈ Gal G, lam (a * b) = lam a + lam b) ∧ ContinuousOn lam (Gal G)
-def LemmaB2_3' (F KM Ω : Fld) : Prop := ∀ lam : AbsGaloisRat → Ql p, IsContinuousGaloisHom KM lam →
-  (¬ IsConjugationInvariant F KM lam → ∀ U : Subgroup AbsGaloisRat, IsOpen (U : Set AbsGaloisRat) → ∃ h ∈ U ⊓ Gal (KM ⊔ Ω), lam h ≠ 0) ∧
-  ∀ g ∈ Gal F, g ^ 2 ∈ Gal KM → ¬ IsConjugationInvariant F KM (fun h => lam h + lam (g * h * g⁻¹)) →
-    ∀ (y : Ql p) (O : Set AbsGaloisRat), IsOpen O → (O ∩ Gal (KM ⊔ Ω)).Nonempty → ∃ h ∈ O ∩ Gal (KM ⊔ Ω), lam ((h * g) ^ 2) ≠ y
 end nine
 
 section axis
 variable {p : ℕ} [Fact p.Prime]
-def padicBinomModP (x : ℤ_[p]) (e : ℕ) : ZMod p := (Nat.choose (PadicInt.appr x (e + 1)) e : ZMod p)
-def universalCharacterModP {d : ℕ} (a : AbsGaloisRat → Fin d → ℤ_[p]) (h : AbsGaloisRat) : MvPowerSeries (Fin d) (ZMod p) :=
-  fun e => ∏ i, padicBinomModP (a h i) (e i)
 structure IsAbelianProPQuotient₂ (G Gv : Fld) (c : AbsGaloisRat) (Pv : Ideal Zb) (d : ℕ) (a : AbsGaloisRat → Fin d → ℤ_[p]) : Prop where
   hom : ∀ x ∈ Gal G, ∀ y ∈ Gal G, a (x * y) = a x + a y
   cont : ContinuousOn a (Gal G)
@@ -362,10 +315,6 @@ structure IsAbelianProPQuotient₂ (G Gv : Fld) (c : AbsGaloisRat) (Pv : Ideal Z
     (∀ h ∈ Gal G, lam (c * h * c⁻¹) = -lam h) →
     (∀ P : Ideal Zb, P.IsMaximal → ¬ LieOverSamePlace Gv P Pv → ¬ LieOverSamePlace Gv P (c • Pv) → ∀ h ∈ Ine P ⊓ Gal G, lam h = 0) →
     ∃! ℓ : (Fin d → ℤ_[p]) →ₗ[ℤ_[p]] ℤ_[p], ∀ h ∈ Gal G, lam h = ℓ (a h)
-open Classical in
-def Vax {N d : ℕ} (t : Fin N → AbsGaloisRat) (G : Fld) (a : AbsGaloisRat → Fin d → ℤ_[p]) (h : AbsGaloisRat) :
-    Matrix (Fin N) (Fin N) (MvPowerSeries (Fin d) (ZMod p)) :=
-  fun x y => if (t x)⁻¹ * h * t y ∈ Gal G then universalCharacterModP a ((t x)⁻¹ * h * t y) else 0
 def Good (K : Fld) (c g : AbsGaloisRat) : Prop := g ∈ Gal K ∧ ∃ lam : AbsGaloisRat → ℤ_[p], (∀ x ∈ Gal K, ∀ y ∈ Gal K, lam (x * y) = lam x + lam y) ∧
   ContinuousOn lam (Gal K) ∧ (∀ h ∈ Gal K, lam (c * h * c⁻¹) = -lam h) ∧ lam g ≠ 0
 def Refl (F KΩ : Fld) (ω : AbsGaloisRat → ℤ) (g : AbsGaloisRat) : Prop := g ∈ Gal F ∧ g ∈ Gal KΩ ∧ ω g = -1
@@ -377,22 +326,6 @@ end axis
 section eleven
 variable {p : ℕ} [Fact p.Prime] {d1 : I1} {d2 : I2 d1} {d3 : I3 p d1 d2} {d4 : I4 d3} {d5 : I5 d4} {d6 : I6 d5}
   {d7 : I7 d6} {d8 : I8 d7}
-def SmallV (d8 : I8 d7) (Pv : Ideal Zb) : Prop := Over p Pv ∧ LieOverSamePlace d2.k Pv d3.v0 ∧
-  ∀ σ : Qb →+* Ql p, ∀ P, Ind σ P → LieOverSamePlace d7.frakKCompositumM P Pv → d8.w σ = -(d3.b * d4.κ : ℤ)
-def AbsIrr {R : Type} [CommRing R] {N : ℕ} (H : Fld) (ρ : AbsGaloisRat → Matrix (Fin N) (Fin N) R) : Prop :=
-  ∃ g : Fin (N * N) → AbsGaloisRat, (∀ i, g i ∈ Gal H) ∧ LinearIndependent R fun i => ρ (g i)
-def PropB2_4 (d9 : I9 d8) (d10 : AuxiliaryFieldDatum d9) : Prop :=
-  ∀ c : AbsGaloisRat, d9.IsAdaptedConjugation c → ∀ Pv : Ideal Zb, SmallV d8 Pv → ∀ (dW : ℕ) (a : AbsGaloisRat → Fin dW → ℤ_[p]),
-  IsAbelianProPQuotient₂ (d2.k ⊔ d9.F ⊔ d6.M) d7.frakKCompositumM c Pv dW a → ∀ tt : Fin p → AbsGaloisRat, Cosets (d2.k ⊔ d9.F) (d2.k ⊔ d9.F ⊔ d6.M) tt →
-  (AbsIrr (d9.K ⊔ d10.Ω) (fun g => (d8.r0 g).val) ∧ AbsIrr (d9.K ⊔ d10.Ω) (Vax tt (d2.k ⊔ d9.F ⊔ d6.M) a)) ∧
-  ((∃ g, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω g) ∧
-    (∀ g, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω g → General (p := p) d2.E g →
-      ∃ O : Set AbsGaloisRat, IsOpen O ∧ g ∈ O ∧ ∀ h ∈ O, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω h → General (p := p) d2.E h) ∧
-    ∀ O : Set AbsGaloisRat, IsOpen O → (∃ h ∈ O, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω h) →
-      ∃ h ∈ O, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω h ∧ General (p := p) d2.E h) ∧
-  ∀ c', RegularReciprocity.St.IsComplexConjugationElement c' → ∃ g ∈ Gal d9.F, (∀ x ∈ d9.K ⊔ d10.Ω, g x = c' x) ∧ Good (p := p) d9.K c (g ^ 2) ∧
-    (d8.r0 (g ^ 2)).val.charpoly.rootMultiplicity 1 = 1 ∧
-    (Vax tt (d2.k ⊔ d9.F ⊔ d6.M) a (g ^ 2)).charpoly.rootMultiplicity 1 = 1
 structure ReflectionTowerDatum {d9 : I9 d8} (d10 : AuxiliaryFieldDatum d9) where
   gs : Finset AbsGaloisRat
   refl : ∀ g ∈ gs, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω g ∧ General (p := p) d2.E g
@@ -408,30 +341,11 @@ structure ReflectionTowerDatum {d9 : I9 d8} (d10 : AuxiliaryFieldDatum d9) where
 namespace ReflectionTowerDatum
 variable {d9 : I9 d8} {d10 : AuxiliaryFieldDatum d9} (d : ReflectionTowerDatum d10)
 def R : Set (ℕ → Ideal Zb) := (fun g => d.q g) '' d.gs
-def Claims : Prop := ∀ g ∈ d.gs, ∀ n,
-  (∀ h ∈ DecompositionGroupAt (d.q g n) ⊓ Gal d9.F, ∀ x ∈ d9.K, h x = x) ∧ (qN d9.F (d.q g n) : ZMod (p ^ n)) = 1 ∧
-  (∀ f, IsFrob d9.F (d.q g n) f → ∀ i, ‖((d8.r0 f⁻¹).val.charpoly -
-      (X - 1) ^ (d3.b + 1) * (X + 1) ^ d3.b).coeff i‖ < 1) ∧
-  (∀ c, d9.IsAdaptedConjugation c → ∀ σ ∈ Gal d9.F, ∀ f, IsFrob d9.K (σ • d.q g n) f → Good (p := p) d9.K c f) ∧
-  ∀ F', Ground d9.F d10.Ω F' → FiniteDimensional ℚ F' → ∃ n0, ∀ n ≥ n0, ∀ h ∈ DecompositionGroupAt (d.q g n) ⊓ Gal d9.F, ∀ σ ∈ Gal d9.F,
-    ∀ x ∈ F', h (σ x) = σ x
 end ReflectionTowerDatum
 
-def DataExist : Prop :=
-  (∀ (d1 : I1) (S : Finset ℕ), (∀ l ∈ S, l.Prime) → ∃ d2 : I2 d1, d2.S = S) ∧
-  (∀ (d1 : I1) (d2 : I2 d1) (M : ℕ), ∃ p > M, ∃ _ : Fact p.Prime, Nonempty (I3 p d1 d2)) ∧
-  ∀ (p : ℕ) [Fact p.Prime] (d1 : I1) (d2 : I2 d1) (d3 : I3 p d1 d2) (d4 : I4 d3) (d5 : I5 d4),
-    Nonempty (I6 d5) ∧ ∀ d6 : I6 d5, Nonempty (I7 d6) ∧ ∀ d7 : I7 d6, Nonempty (I8 d7) ∧ ∀ d8 : I8 d7,
-    Nonempty (I9 d8) ∧ ∀ d9 : I9 d8, Nonempty (AuxiliaryFieldDatum d9) ∧ ∀ d10 : AuxiliaryFieldDatum d9, ∀ gs : Finset AbsGaloisRat,
-      (∀ g ∈ gs, Refl d9.F (d9.K ⊔ d10.Ω) d2.ω g ∧ General (p := p) d2.E g) → ∃ d11 : ReflectionTowerDatum d10, d11.gs = gs
-def LemmaB2_3 {d9 : I9 d8} (d10 : AuxiliaryFieldDatum d9) : Prop := LemmaB2_3' (p := p) d9.F (d9.K ⊔ d6.Mt) d10.Ω
 def LamExists (d9 : I9 d8) : Prop := ∀ c, d9.IsAdaptedConjugation c → ∀ c', RegularReciprocity.St.IsComplexConjugationElement c' → ∃ lam : AbsGaloisRat → ℚ_[p],
   (∀ x ∈ Gal d9.K, ∀ y ∈ Gal d9.K, lam (x * y) = lam x + lam y) ∧ ContinuousOn lam (Gal d9.K) ∧
   (∀ h ∈ Gal d9.K, lam (c * h * c⁻¹) = -lam h) ∧ (∀ h ∈ Gal d9.K, lam (c' * h * c'⁻¹) = lam h) ∧ ∃ h ∈ Gal d9.K, lam h ≠ 0
-def AxisExist (d9 : I9 d8) : Prop := ∀ c, d9.IsAdaptedConjugation c → ∀ Pv, SmallV d8 Pv →
-  (∃ (dW : ℕ) (a : AbsGaloisRat → Fin dW → ℤ_[p]), IsAbelianProPQuotient₂ (d2.k ⊔ d9.F ⊔ d6.M) d7.frakKCompositumM c Pv dW a) ∧
-  ∃ tt : Fin p → AbsGaloisRat, Cosets (d2.k ⊔ d9.F) (d2.k ⊔ d9.F ⊔ d6.M) tt
-def CExists (d9 : I9 d8) : Prop := ∃ c, d9.IsAdaptedConjugation c
 end eleven
 
 section lemmas
@@ -465,38 +379,19 @@ def LemmaB1_1 : Prop := ∀ (F : Fld), FiniteDimensional ℚ F → ∀ (l : ℕ)
     ∃ c, IsContinuousOneCocycle ρ (Gal F) c ∧ ∀ v ∈ Z, Coh ρ (DecompositionGroupAt₂ F v) c (cv v)) ∧
   ∀ z, IsContinuousTwoCocycle ρ F z → (∀ v : PlaceOfAlgebraicClosure, (∀ P, v = .inl P → P.IsMaximal) → IsContinuousTwoCoboundary ρ (DecompositionGroupAt₂ F v) z) →
     IsContinuousTwoCoboundary ρ (Gal F) z
-def LemmaB1_3 : Prop := ∀ (p : ℕ), p.Prime → ∀ (V : Type) [AddCommGroup V] [Module ℚ V] (γ : V ≃ₗ[ℚ] V), γ ^ p = 1 →
-  ∀ x0 : V, (∃ a : Fin p, (γ ^ (a : ℕ)) x0 ≠ x0) → ∀ n : Fin p → ℚ,
-    γ (∑ a, n a • (γ ^ (a : ℕ)) x0) = ∑ a, n a • (γ ^ (a : ℕ)) x0 → ∀ a b, n a = n b
 variable {p n : ℕ} [Fact p.Prime]
 def UnrQuot (H : Subgroup (Γ p)) (W : LocalGaloisMatrixFunction p n) : ℕ :=
   sSup {e | ∃ V : Submodule (PadicAlgClosure p) (Fin n → PadicAlgClosure p), (∀ g ∈ H, ∀ v ∈ V, (W g).val *ᵥ v ∈ V) ∧
     (∀ g ∈ H, PadicHodge.Deg g 0 0 → ∀ x, (W g).val *ᵥ x - x ∈ V) ∧ Module.finrank (PadicAlgClosure p) ((Fin n → PadicAlgClosure p) ⧸ V) = e}
-def SlopesRes : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (H H' : Subgroup (Γ p)) (U : LocalGaloisMatrixFunction p n) (s : Multiset ℝ),
-  H' ≤ H → IsOpen (H' : Set (Γ p)) → Slopes H U s → Slopes H' U s
 def LemmaB1_4 : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (H : Subgroup (Γ p)) (W : LocalGaloisMatrixFunction p n), IsCrystallineRep H W →
   (∀ γ M, HasHodgeTateWeightMultiset H W γ M → ∀ m ∈ M, m ≤ 0) → (∃ s, Slopes H W s) →
   ∀ s, Slopes H W s → (∀ x ∈ s, 0 ≤ x) ∧ s.count 0 = UnrQuot H W
-def B1_1 : Prop := ∀ (p : ℕ) [Fact p.Prime] (n κ : ℕ) (H : Subgroup (Γ p)) (χ : Fin n → LocalGaloisMatrixFunction p 1) (U : LocalGaloisMatrixFunction p n)
-  (wt : Fin n → Γ p → ℤ), 0 < κ → IsOpen (H : Set (Γ p)) → (∀ a, IsCrystallineRep H (χ a) ∨ ∃ H', H' ≤ H ∧ IsOpen (H' : Set (Γ p)) ∧ IsCrystallineRep H' (χ a)) →
-  (∀ a γ, HasHodgeTateWeightMultiset H (χ a) γ {-(wt a γ)}) → (∀ g ∈ H, (U g).val = Matrix.diagonal fun a => (χ a g).val 0 0) →
-  (∀ γ, (Finset.univ.val.map fun a => wt a γ) = (Finset.Icc (-(((n : ℤ) - 1) / 2)) (((n : ℤ) - 1) / 2)).val.map (· * (κ : ℤ))) →
-  ∀ i, 0 < i → i < n → (Break H U κ i ↔ ∃ I : Finset (Fin n), I.card = i ∧ ∀ γ, ∀ a ∈ I, ∀ b ∉ I, wt a γ < wt b γ)
 end lemmas
 
 section claims
 variable {p : ℕ} [Fact p.Prime] {d1 : I1}
-def I1.Claims (d : I1) : Prop := IsTotallyComplexField d.L ∧ ¬ IsCMSubfield d.L
-def I2.Claims (d : I2 d1) : Prop := (∀ l ∈ insert 2 d.S, SplitIn d.k' l) ∧
-  LinDisj (IntermediateField.normalClosure ℚ d1.L Qb) d.k' ∧
-  ∀ P : Ideal Zb, P.IsMaximal → ∀ g ∈ Ine P ⊓ Gal d.kp, ∀ x ∈ d.k', g x = x
 def I3.Infinite (d2 : I2 d1) : Prop := ∀ M : ℕ, ∃ p > M, p.Prime ∧ 7 ≤ p ∧ UnrIn (d1.L ⊔ d2.k') p ∧
   Nat.Coprime p (Module.finrank ℚ d1.L) ∧ SplitIn (d2.E ⊔ sqrtF (-(d2.q2 : ℚ))) p ∧ InertIn (sqrtF ((d2.l1 : ℚ) * d2.l2)) p
-def I4.Claims {d2 : I2 d1} {d3 : I3 p d1 d2} (d : I4 d3) : Prop :=
-  ∀ j' : Qb →+* Ql p, Ind j' d3.v1 → ∀ i, ¬ Break (localGaloisSubgroup j' d2.k d3.v1) (pullbackToLocalGalois j' d.r) d.κ i
-def I6.Claims {d2 : I2 d1} {d3 : I3 p d1 d2} {d4 : I4 d3} {d5 : I5 d4} (d : I6 d5) : Prop :=
-  Step p d5.T d5.T' (d1.L ⊔ d2.k') (d2.kp ⊔ sqrtF (d2.l1 : ℚ)) d.Mt ∧
-  (∀ P, Over p P → ∀ g ∈ DecompositionGroupAt P ⊓ Gal d2.kp, ∀ x ∈ d.Mt, g x = x) ∧ TotReal d.Mt
 end claims
 
 end ArtinGalois.Data

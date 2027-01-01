@@ -46,12 +46,6 @@ theorem slopesLE_null_add (hN : IsNull N) (hN' : IsSmooth N) (hN0 : 0 ≤ N) (hL
   linarith [hS.deg_le_path hG G0 hD h0 lt h hX l l', e lt, hS.deg_null_add hN hN' hN0 hL hL0
     ((deg_mono hG.1.regular (hG.add hD).1.regular (le_add_of_nonneg_right h0)).trans_lt lt)]
 
-theorem slopesGE_null_add (hN : IsNull N) (hN' : IsSmooth N) (hN0 : 0 ≤ N) (hL : IsTest L) (hL0 : 0 ≤ L)
-    (hD : IsTest D) (h0 : 0 ≤ D) (lt : deg (N + L + D) < E.dim)
-    (h : ∀ t ∈ Icc (0 : ℝ) 1, ∀ u, 0 < D u → a ≤ fibreSlope E.dim (N + L + t • D) u) :
-    SlopesGE Bundle.Sub.deg (S (N + L + D)) (S (N + L)) a :=
-  hS.slopesGE_path ((NullAtEnds.of_isNull hN hN').add hL) (add_nonneg hN0 hL0) hD h0 lt h
-
 theorem deg_eq (hD : IsTest D) (h0 : 0 ≤ D) (lt : deg D < E.dim) : (S D).deg = -exactHeight E.dim D := by
   simpa using hS.deg_null_add .zero .zero le_rfl hD h0 (by simpa)
 
@@ -69,10 +63,5 @@ theorem slopesLE (hL : IsTest L) (hL0 : 0 ≤ L) (hD : IsTest D) (h0 : 0 ≤ D) 
     (h : ∀ t ∈ Icc (0 : ℝ) 1, ∀ u, 0 < D u → fibreSlope E.dim (L + t • D) u ≤ a) :
     SlopesLE Bundle.Sub.deg (S (L + D)) (S L) a := by
   simpa using hS.slopesLE_null_add .zero .zero le_rfl hL hL0 hD h0 (by simpa) (by simpa only [zero_add] using h)
-
-theorem slopesGE (hL : IsTest L) (hL0 : 0 ≤ L) (hD : IsTest D) (h0 : 0 ≤ D) (lt : deg (L + D) < E.dim)
-    (h : ∀ t ∈ Icc (0 : ℝ) 1, ∀ u, 0 < D u → a ≤ fibreSlope E.dim (L + t • D) u) :
-    SlopesGE Bundle.Sub.deg (S (L + D)) (S L) a := by
-  simpa using hS.slopesGE_null_add .zero .zero le_rfl hL hL0 hD h0 (by simpa) (by simpa only [zero_add] using h)
 
 end FontaineMazurTheory.IsBaseCurve

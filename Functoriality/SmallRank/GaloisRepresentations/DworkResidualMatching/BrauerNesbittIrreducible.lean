@@ -521,31 +521,6 @@ theorem scale (i0 : ι) {d t : F} (ht : t ≠ 0) :
     · subst h; simp [nd]; ring
     · simp [nd, h]
 
-theorem sym_fin [Fintype F] {n : ℕ} (h2 : (2 : F) ≠ 0) (hn : Odd n)
-    (J J' : Matrix (Fin n) (Fin n) F) (hJ : Jᵀ = J) (hJ' : J'ᵀ = J') (hd : J.det ≠ 0)
-    (hd' : J'.det ≠ 0) :
-    ∃ (Y : Matrix (Fin n) (Fin n) F) (μ : F), Y.det ≠ 0 ∧ μ ≠ 0 ∧ Y * J * Yᵀ = μ • J' := by
-  obtain ⟨m, rfl⟩ := hn
-  let i0 : Fin (2 * m + 1) := 0
-  set μ : F := J.det / J'.det with hμ
-  have hμ0 : μ ≠ 0 := div_ne_zero hd hd'
-  have hdet : (μ • J').det = (μ ^ m) ^ 2 * J.det := by
-    rw [det_smul, Fintype.card_fin, pow_succ, pow_mul']
-    have : μ * J'.det = J.det := by rw [hμ]; field_simp
-    rw [← this]; ring
-  have hsym : (μ • J')ᵀ = μ • J' := by rw [transpose_smul, hJ']
-  have hnz : (μ • J').det ≠ 0 := by
-    rw [hdet]; exact mul_ne_zero (pow_ne_zero _ (pow_ne_zero _ hμ0)) hd
-  obtain ⟨y₁, d₁, hy₁, e₁, c₁⟩ := nf h2 i0 J hJ hd
-  obtain ⟨y₂, d₂, hy₂, e₂, c₂⟩ := nf h2 i0 (μ • J') hsym hnz
-  have ht : y₂ * μ ^ m / y₁ ≠ 0 := div_ne_zero (mul_ne_zero hy₂ (pow_ne_zero _ hμ0)) hy₁
-  have hd₂ : d₂ = (y₂ * μ ^ m / y₁) ^ 2 * d₁ := by
-    rw [e₂, e₁, hdet]; field_simp
-  have c₃ := scale i0 (d := d₁) ht
-  rw [← hd₂] at c₃
-  obtain ⟨Y, hY, hYe⟩ := (c₁.trans c₃).trans c₂.symm
-  exact ⟨Y, μ, hY, hμ0, hYe⟩
-
 end DworkFamily.C.SymmetricFormCongruence
 end
 end
@@ -572,20 +547,11 @@ def InnerOuterActionScalars : Prop := ∀ (n : ℕ) (K : Type) [Field K] (A B J 
   (out J.val = out J'.val → ∃ c : Kˣ, J.val = (c : K) • J'.val) ∧
   ((2 : K) ≠ 0 → inn A.val ≠ out J.val) ∧
   ((2 : K) ≠ 0 → Odd n → out J.val ∘ out J.val = id → J.valᵀ = J.val)
-def NormaliserOfSpecialLinear : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [IsAlgClosed K] [CharP K p] (n f : ℕ)
-  (Y : GL (Fin n) K), 0 < f → 2 ≤ n →
-  (∀ A : GL (Fin n) K, Fix (p ^ f) A.val → A.val.det = 1 → Fix (p ^ f) (Y.val * A.val * Y⁻¹.val)) →
-  ∃ μ : Kˣ, Fix (p ^ f) ((μ : K) • Y.val)
 def ProjectiveNormaliserSL : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [IsAlgClosed K] [CharP K p] (n f : ℕ)
   (Y : GL (Fin n) K), 0 < f → 2 ≤ n → ¬ p ∣ n →
   (∀ A : GL (Fin n) K, Fix (p ^ f) A.val → A.val.det = 1 →
     ∃ μ : Kˣ, Fix (p ^ f) ((μ : K) • (Y.val * A.val * Y⁻¹.val))) →
   ∃ μ : Kˣ, Fix (p ^ f) ((μ : K) • Y.val)
-def PolarisationFormCongruence : Prop := ∀ (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [IsAlgClosed K] [CharP K p] (n f : ℕ)
-  (J J' : Matrix (Fin n) (Fin n) K), p ≠ 2 → 0 < f → Odd n → Fix (p ^ f) J → Fix (p ^ f) J' → Jᵀ = J → J'ᵀ = J' →
-  J.det ≠ 0 → J'.det ≠ 0 → ∃ (Y : Matrix (Fin n) (Fin n) K) (μ : K), Fix (p ^ f) Y ∧ Y.det ≠ 0 ∧ μ ≠ 0 ∧
-    μ ^ (p ^ f) = μ ∧ Y * J * Yᵀ = μ • J'
-
 def BrauerNesbittIrreducibleCase : Prop := ∀ (K : Type) [Field K] [IsAlgClosed K] (n : ℕ) (H : Type) [Group H] (ρ₁ ρ₂ : H →* GL (Fin n) K),
   (ringChar K = 0 ∨ n < ringChar K) → (∀ h, (ρ₁ h).val.trace = (ρ₂ h).val.trace) →
   (∀ V : Submodule K (Fin n → K), (∀ h, ∀ v ∈ V, (ρ₁ h).val *ᵥ v ∈ V) → V = ⊥ ∨ V = ⊤) →
@@ -896,66 +862,6 @@ theorem ad : AdjointExtensionIndexTwo := by
 theorem scale₃ : InnerOuterActionScalars := by
   intro n K _ A B J J' hn
   exact ⟨sc1 hn A B, sc2 hn J J', fun h2 => sc3 hn h2 A J, fun h2 ho h => sc4 hn h2 ho J h⟩
-
-end DworkFamily.C
-end
-end
-section
-open Matrix
-noncomputable section
-namespace DworkFamily.C
-
-theorem sym : PolarisationFormCongruence := by
-  intro p _ K _ _ _ n f J J' hp hf hn sJ sJ' hJ hJ' dJ dJ'
-  let k : Subfield K := (iterateFrobenius K p f).eqLocusField (RingHom.id K)
-  have hk : ∀ x : K, x ∈ k ↔ x ^ p ^ f = x := fun x => Iff.rfl
-  have hq : 1 < p ^ f := Nat.one_lt_pow hf.ne' (Fact.out : p.Prime).one_lt
-  have hfin : Finite k := by
-    have h0 := FiniteField.X_pow_card_sub_X_ne_zero K hq
-    refine Set.Finite.to_subtype ((Polynomial.finite_setOfPred_isRoot h0).subset ?_)
-    intro x hx
-    have := (hk x).1 hx
-    simp [Polynomial.IsRoot, this]
-  let _ : Fintype k := Fintype.ofFinite k
-  have h2 : (2 : k) ≠ 0 := by
-    intro h
-    have h3 : (2 : K) = 0 := by
-      have := congrArg k.subtype h
-      rwa [map_ofNat, map_zero] at this
-    have h4 : ((2 : ℕ) : K) = 0 := by exact_mod_cast h3
-    have h5 := (CharP.cast_eq_zero_iff K p 2).1 h4
-    exact hp ((Nat.prime_dvd_prime_iff_eq Fact.out Nat.prime_two).1 h5)
-  let J₀ : Matrix (Fin n) (Fin n) k := fun i j => ⟨J i j, (hk _).2 (sJ i j)⟩
-  let J₀' : Matrix (Fin n) (Fin n) k := fun i j => ⟨J' i j, (hk _).2 (sJ' i j)⟩
-  have m₀ : k.subtype.mapMatrix J₀ = J := by ext i j; rfl
-  have m₀' : k.subtype.mapMatrix J₀' = J' := by ext i j; rfl
-  have t₀ : J₀ᵀ = J₀ := by
-    ext i j
-    exact congrFun (congrFun hJ i) j
-  have t₀' : J₀'ᵀ = J₀' := by
-    ext i j
-    exact congrFun (congrFun hJ' i) j
-  have d₀ : J₀.det ≠ 0 := by
-    intro h
-    apply dJ
-    rw [← m₀, ← RingHom.map_det, h, map_zero]
-  have d₀' : J₀'.det ≠ 0 := by
-    intro h
-    apply dJ'
-    rw [← m₀', ← RingHom.map_det, h, map_zero]
-  obtain ⟨Y, μ, hY, hμ, e⟩ := SymmetricFormCongruence.sym_fin h2 hn J₀ J₀' t₀ t₀' d₀ d₀'
-  refine ⟨k.subtype.mapMatrix Y, (μ : K), fun i j => (hk _).1 (Y i j).2, ?_, ?_, (hk _).1 μ.2, ?_⟩
-  · rw [← RingHom.map_det]
-    simpa using hY
-  · simpa using hμ
-  · have e2 : k.subtype.mapMatrix Y * k.subtype.mapMatrix J₀ * k.subtype.mapMatrix Yᵀ
-        = k.subtype.mapMatrix (μ • J₀') := by rw [← map_mul, ← map_mul, e]
-    have e3 : k.subtype.mapMatrix (μ • J₀') = (μ : K) • J' := by
-      rw [← m₀']
-      ext i j
-      simp
-    rw [← e3, ← e2, m₀]
-    rfl
 
 end DworkFamily.C
 end

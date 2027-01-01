@@ -23,8 +23,6 @@ theorem term_mem (s : IsTight a) (t : IsTight b) : twice S.x a * twice S.y b ∈
 
 theorem x_mem (s : IsTight a) : twice S.x a ∈ S.polys := by simpa only [map_one, mul_one] using term_mem (S := S) s (.of_mem (one_mem _))
 
-theorem y_mem (s : IsTight a) : twice S.y a ∈ S.polys := by simpa only [map_one, one_mul] using term_mem (S := S) (.of_mem (one_mem _)) s
-
 theorem exists_sites (m : f ∈ S.polys) : ∃ A : Set 𝔽, A.Finite ∧ ∀ (γ : 𝔖) T, (∀ a ∈ A, Lies T (γ • a)) → γ • f ∈ S.polys T := by
   refine AddSubmonoid.closure_induction (forall_mem_image2.2 fun a s b t => ⟨{a, b}, toFinite _, fun γ T h => ?_⟩) ⟨∅, by simp⟩
     (fun f g _ _ ⟨A, a, h⟩ ⟨B, b, k⟩ => ⟨A ∪ B, a.union b, fun γ T l => smul_add γ f g ▸ add_mem (h γ T (l · <| .inl ·)) (k γ T (l · <| .inr ·))⟩) m

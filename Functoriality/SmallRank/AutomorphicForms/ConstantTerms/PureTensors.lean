@@ -79,11 +79,6 @@ theorem sph_update {W : LocalFunctionFamily₅ S0 n} (hW : ∀ᶠ v in cofinite,
     ∀ᶠ v' in cofinite, IsNormalizedSphericalGL (Function.update W v ξ v') := by
   filter_upwards [hW, ev_ne v] with v' h1 h2
   rwa [Function.update_of_ne h2]
-theorem Datum.Pure.update {W : LocalFunctionFamily₅ S0 n} (hW : φ.Pure ψ W) (v : Pf F S0) {ξ} (hξ : ξ ∈ φ.P ψ v) :
-    φ.Pure ψ (Function.update W v ξ) := ⟨fun v' => by
-  by_cases h : v' = v
-  · subst h; rwa [Function.update_self]
-  · rw [Function.update_of_ne h]; exact hW.1 v', sph_update hW.2 v ξ⟩
 theorem pureTensor_update₂ {W : LocalFunctionFamily₅ S0 n} (hW : ∀ᶠ v in cofinite, IsNormalizedSphericalGL (W v)) (v : Pf F S0) (ξ) (a) :
     whittakerEulerProduct (Function.update W v ξ) a =
       ξ (GeneralLinearGroup.map (finiteAdeleEval v) a) * whittakerEulerProduct (Function.update W v 1) a := by
@@ -239,25 +234,6 @@ theorem BasicIdentityHypotheses.hC : ∀ r ≠ 0, ∀ g ξ, ∀ u > 0,
   refine tsum_congr fun a => ?_
   obtain ⟨δ, hδ, h'⟩ := he a
   rw [h', h.term_unipotent_mul hδ, h.term_eq, show siegelLeviBlockMatrix (1 : GL (Fin (m + 1)) F) = 1 by simp [siegelLeviBlockMatrix], mul_one]
-theorem BasicIdentityHypotheses.hS : ∀ ξ, ∀ u > 0, ∃ S : SAdicSymplecticGroup F S0 (m + 1) → ℝ, TendstoLocallyUniformly
-    (fun (s : Finset (Cos m F (ee m F))) g => ∑ y ∈ s, ‖h.obj.term F y.1.out g ξ u‖) S atTop := by
-  intro ξ u hu
-  obtain ⟨S, hS⟩ := h.conv ξ.1 ξ.2 u hu
-  rw [show lastBasisVector (m + 1) F = ee m F from eA_succ_eq_single_last m] at hS
-  obtain ⟨e, he⟩ := exists_cosEquiv h.hRep (ee m F)
-  have ht : Tendsto (Finset.map e.symm.toEmbedding) atTop atTop :=
-    tendsto_atTop_atTop.2 fun b => ⟨b.map e.toEmbedding, fun a ha x hx => by
-      simpa using ha (Finset.mem_map_of_mem e.toEmbedding hx)⟩
-  refine ⟨S, fun U hU x => ?_⟩
-  obtain ⟨t, h1, h2⟩ := hS U hU x
-  refine ⟨t, h1, (ht.eventually h2).mono fun s hs y hy => ?_⟩
-  convert hs y hy using 2
-  beta_reduce
-  rw [Finset.sum_map]
-  refine Finset.sum_congr rfl fun c _ => ?_
-  obtain ⟨δ, hδ, h'⟩ := he (e.symm c)
-  rw [e.apply_symm_apply] at h'
-  rw [h', h.term_unipotent_mul hδ, h.term_eq]; rfl
 end SymplecticTransfer
 end
 end

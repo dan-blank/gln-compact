@@ -44,8 +44,6 @@ structure TestSpaceConditions (D : (Ad k)ˣ) (η : (Ad k)ˣ →* ℂ) (S : Finse
   lev : ∃ M, IsModulus₂ Set.univ M ∧ Lev Set.univ M φ
 def Dom (P : AdelicBoundedContinuous k (m + 1) → Prop) (b : ℕ) (Ω : ℝ) : Prop := ∀ φ A, P φ → IsSmoothVector₃ φ → IsSobolevNormLe b 0 A φ → ‖co 1 0 φ 1‖ ≤ Ω * A
 def IsSmoothCuspidalOfLevel (N t : (Ad k)ˣ) (φ : AdelicBoundedContinuous k (m + 1)) : Prop := IsCuspidalFunction₂ φ ∧ IsSmoothVector₃ φ ∧ t.val ∈ box 1 ∧ HasAnalyticLevel N t φ
-def ig (h : n ≤ m + 1) (p : ℕ) (φ : AdelicBoundedContinuous k (m + 1)) (φ' : AdelicBoundedContinuous k n) (s : ℂ) (g : G k n) : ℂ := co 1 p φ (up h g) * co (-1) p φ' g * exp (s * lnd g)
-
 variable (k)
 def St_new : Prop := ∀ m (v : Pl k) (D t : (Ad k)ˣ) (μ : Measure (v.adicCompletion k)) [μ.IsAddHaarMeasure] h φ₀ h₀ c, IsDif D → Eigen ⟨m + 1, h, φ₀, h₀⟩ →
   LocalZetaFunction.HasScalarZetaCoefficients v μ ⟨m + 1, h, φ₀, h₀⟩ c → (∃ a : ℕ, LocalLevelBound.Ord c a) ∧
@@ -92,28 +90,5 @@ structure St_count : Prop where
     hh (dg τ : G k m) ≤ C * (Real.exp (-ln M) * B) ^ b
 def St_omega : Prop := ∀ m N b (C : ℕ → ℝ), IsModulus₂ Set.univ N → ∃ (b' : ℕ) (C' : ℝ), ∀ η t Ω (w : AdelicBoundedContinuous k (m + 1)), IsChar η → (∀ z g, w (blockScalarDiagonal (m + 1) z * g) = η z * w g) →
   IsSmoothCuspidalOfLevel N t w → 1 / 2 ≤ ‖w‖ → (∀ r, IsSobolevNormLe r (pinf t.val) (C r) w) → (∀ g, ‖co 1 0 w g‖ ≤ Ω * (Real.exp (-ln t) * hh g) ^ b) → 1 ≤ C' * Real.exp (-ln t) ^ b' * Ω
-
-def St_decay : Prop := ∀ m n (h : n ≤ m) N, 0 < n → IsModulus₂ Set.univ N → ∃ N', IsModulus₂ Set.univ N' ∧ ∀ i, ∃ (r : ℕ) (C : ℝ), ∀ t A (φ : AdelicBoundedContinuous k (m + 1)), IsSmoothCuspidalOfLevel N t φ →
-  IsSobolevNormLe r (pinf t.val) A φ → ∀ g, ‖co 1 n φ (up (h.trans m.le_succ) g)‖ₑ ≤ .ofReal (C * A * Real.exp ((m - n) * lnd g)) * th i N' (g * (blockScalarDiagonal n t)⁻¹)
-def SlabMellinBound : Prop := ∀ m n (h : n ≤ m) N η M (φ' : AdelicBoundedContinuous k n) (R : ℝ), 0 < n → IsModulus₂ Set.univ N → IsChar η → (∀ z g, φ' (blockScalarDiagonal n z * g) = η z * φ' g) → IsCuspidalFunction₂ φ' → IsSmoothVector₃ φ' →
-  Lev Set.univ M φ' → ∃ (r : ℕ) (C : ℝ), ∀ t A (φ : AdelicBoundedContinuous k (m + 1)), IsSmoothCuspidalOfLevel N t φ → IsSobolevNormLe r (pinf t.val) A φ →
-    DifferentiableOn ℂ (fun s => ∫ g in {g | lnd g < 0}, ig (h.trans m.le_succ) n φ φ' s g ∂qm k n n) {s | -R < s.re} ∧ ∀ s : ℂ, |s.re| ≤ R →
-      ‖∫ g in {g | lnd g < 0}, ig (h.trans m.le_succ) n φ φ' s g ∂qm k n n‖ ≤ C * A * Real.exp (-ln t) ^ (n * (|s.re| + 1))
-
-def St_loc : Prop := ∀ m n (h : n + 1 ≤ m) (S : Finset (Pl k)) D N t' η' γ (φ' : AdelicBoundedContinuous k (n + 1)) (R : ℝ), IsDif D → IsUnramifiedCharacterOff (1 : k) S → IsModulus₂ S N → In η' S γ φ' →
-  co (-1) 0 φ' 1 = 1 → (∀ v ∈ S, IsFixedByConjugateK1 D t' v φ') → ∃ ε > 0, ∀ 𝒜, IsUnipotentBump ε 𝒜 → ∃ (N' : _) (ν : G k (m + 1) →₀ ℂ) (Z Z' : ℂ → ℂ), IsModulus₂ S N' ∧ (∀ y ∈ ν.support, IsTrivialOffPlaces S y) ∧
-    Differentiable ℂ Z ∧ Differentiable ℂ Z' ∧ (∀ s, ‖s‖ ≤ R → Z s ≠ 0) ∧ ∀ η α t (φ₁ φ : AdelicBoundedContinuous k (m + 1)), (∀ v ∉ S, (α v).prod ≠ 0) → TestSpaceConditions D η S α φ₁ → IsIntegralAdele₂ t.val → HasAnalyticLevel N t φ₁ →
-      (∀ x g, glInfiniteComponent g = 1 → co 1 0 φ₁ (jE (up (h.trans m.le_succ) x) * g) = 𝒜 x * co 1 0 φ₁ g) → ⇑φ = act ν φ₁ → HasAnalyticLevel N' t φ ∧ co 1 0 φ 1 = co 1 0 φ₁ 1 ∧ ∀ s,
-        ∫ g in {g | ∀ v ∉ S, NK v g}, ig (h.trans m.le_succ) 0 φ φ' s g ∂qm k _ 0 = co 1 0 φ 1 * Z s ∧
-        ∫ g in {g | 0 ≤ lnd g}, ig (h.trans m.le_succ) 0 φ φ' s g ∂qm k _ 0 = co 1 0 φ 1 * Z' s
-def UnfoldingEulerProduct : Prop := ∀ m n (h : n ≤ m) (S : Finset (Pl k)) η η' α γ M M' (φ : AdelicBoundedContinuous k (m + 1)) (φ' : AdelicBoundedContinuous k n) (s : ℂ), 0 < n → IsUnramifiedCharacterOff (1 : k) S → In η S α φ → In η' S γ φ' →
-  (∀ v ∉ S, (α v).prod ≠ 0 ∧ (γ v).prod ≠ 0) → IsSmoothVector₃ φ → IsModulus₂ Set.univ M → Lev Set.univ M φ → Lev Set.univ M' φ' → co 1 0 φ 1 ≠ 0 → co (-1) 0 φ' 1 ≠ 0 → n < s.re →
-  ∫ g in {g | ∀ v ∉ S, NK v g}, ig (h.trans m.le_succ) 0 φ φ' s g ∂qm k n 0 ≠ 0 →
-  HasProd (fun v : {v // v ∉ S} => (eulerFactorPolynomial (ten (α v) (γ v)) (qs v.1 (s + (m + 1 - n) / 2)))⁻¹)
-    ((∫ g in {g | lnd g < 0}, ig (h.trans m.le_succ) n φ φ' s g ∂qm k n n + ∫ g in {g | 0 ≤ lnd g}, ig (h.trans m.le_succ) 0 φ φ' s g ∂qm k n 0) /
-      ∫ g in {g | ∀ v ∉ S, NK v g}, ig (h.trans m.le_succ) 0 φ φ' s g ∂qm k n 0)
-def St_disc : Prop := ForAllRanksAndPlaceSets k fun M S => ∀ (π : Form k) γ, π.n < M → Par π S γ → (∀ v ∉ S, ∀ z ∈ γ v, ‖z‖ = 1) ∧ ∃ b : ℕ, ∀ R : ℝ, ∃ C : ℝ, ∀ (f : Form k) α a l, f.n = M → Par f S α →
-  Cond f S a l → (∀ v ∉ S, ∀ z ∈ α v, ‖z‖ = 1) ∧ ∃ H, DifferentiableOn ℂ H (Metric.ball 0 R) ∧ ∀ s : ℂ, ‖s‖ < R → ‖H s‖ ≤ C * analyticConductor S a l 0 ^ (π.n * |s.re| + b) ∧
-    (M < s.re → HasProd (fun v : {v // v ∉ S} => (eulerFactorPolynomial (ten (α v) (γ v)) (qs v.1 s))⁻¹) (H s))
 
 end GeneralLinearForms.Growth

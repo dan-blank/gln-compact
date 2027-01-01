@@ -34,11 +34,6 @@ theorem exists_digit {q : ℚ} (h : ‖(q : ℂ_[ℓ])‖ ≤ 1) : ∃ j : Fin �
   have k : ‖(q - n : ℚ_[ℓ])‖ < 1 := PadicInt.mem_nonunits.1 m
   exact ⟨⟨n, l⟩, by simpa using discrete (ℓ := ℓ) (a := q - n) (b := 1) (by rw [norm_ratCast]; push_cast; rwa [norm_one])⟩
 
-theorem norm_digit_sub {i j : Fin ℓ} (h : i ≠ j) : ‖(i - j : ℂ_[ℓ])‖ = 1 := by
-  refine (sub_le (norm_natCast_le_one _ _) (norm_natCast_le_one _ _)).eq_of_not_lt fun l => h ?_
-  have : ‖((i - j : ℤ) : ℚ_[ℓ])‖ < 1 := by rwa [← norm_algebraMap_padic, map_intCast, Int.cast_sub, Int.cast_natCast, Int.cast_natCast]
-  exact Fin.ext ((Nat.modEq_of_dvd (Padic.norm_intCast_lt_one_iff.1 this)).eq_of_lt_of_lt j.2 i.2).symm
-
 theorem norm_prod_eq_one {ι} {s : Finset ι} {f : ι → ℂ_[ℓ]} (h : ∀ i ∈ s, ‖f i‖ ≤ 1) : ‖∏ i ∈ s, f i‖ = 1 ↔ ∀ i ∈ s, ‖f i‖ = 1 := by
   have := Finset.prod_eq_one_iff_of_le_one (s := s) (f := (‖f ·‖₊)) h
   simpa [← NNReal.coe_inj] using this

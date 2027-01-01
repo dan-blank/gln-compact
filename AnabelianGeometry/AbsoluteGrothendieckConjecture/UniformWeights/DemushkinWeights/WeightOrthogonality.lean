@@ -10,19 +10,6 @@ noncomputable section
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem span_orth {M : Type*} [AddCommGroup M] [Module ℂ_[p] M] (B : M →ₗ[ℂ_[p]] M →ₗ[ℂ_[p]] ℂ_[p])
-    {S T : Set M} (h : ∀ x ∈ S, ∀ y ∈ T, B x y = 0) :
-    ∀ x ∈ Submodule.span ℂ_[p] S, ∀ y ∈ Submodule.span ℂ_[p] T, B x y = 0 := by
-  intro x hx y hy
-  have h1 : ∀ x ∈ S, Submodule.span ℂ_[p] T ≤ LinearMap.ker (B x) := fun x hx =>
-    Submodule.span_le.2 fun y hy => by rw [SetLike.mem_coe, LinearMap.mem_ker]; exact h x hx y hy
-  have h2 : Submodule.span ℂ_[p] S ≤ LinearMap.ker (B.flip y) :=
-    Submodule.span_le.2 fun x hx' => by
-      rw [SetLike.mem_coe, LinearMap.mem_ker, LinearMap.flip_apply]
-      exact h1 x hx' hy
-  have := h2 hx
-  rwa [LinearMap.mem_ker, LinearMap.flip_apply] at this
-
 section
 variable {H0 : Subgroup (padicInertiaSubgroup p)} {F : Type} [Group F] [TopologicalSpace F]
 
@@ -70,29 +57,6 @@ theorem exists_sen_eigenspace_eq_span_homsOfWeight {ρ : H0 →* MulAut F} (hG :
   · rw [Submodule.span_le]
     rintro φ ⟨H', hH', hH'H0, hK', hE⟩
     exact Module.End.mem_eigenspace_iff.2 (hspec H' k φ hH' hH'H0 hK' hE)
-
-theorem finrank_span_homsOfWeight {ρ : H0 →* MulAut F} (hG : GalHypS p H0 F ρ) {s : ℤ → ℕ} (hU : SenWeightsSurfaceGroups.Unif p ρ s)
-    (V : Subgroup F) (hV : IsOpen (V : Set F)) (k : ℤ) :
-    Module.finrank ℂ_[p] (Submodule.span ℂ_[p] (homsOfWeight ρ V k)) =
-      V.index * s k + ((if k = 0 then 1 else 0) + (if k = 1 then 1 else 0)) := by
-  obtain ⟨Th, hTh, he⟩ := exists_sen_eigenspace_eq_span_homsOfWeight hG V hV
-  have := AbsoluteGrothendieck.SenWeightsSurfaceGroups.Top.weight_multiplicity_of_open_subgroup p hG hU V hV Th hTh k
-  rw [mult, he k] at this
-  exact this
-
-theorem form_eq_zero_of_weight_add_ne_one {ρ : H0 →* MulAut F} (hp : p ≠ 2) {V : Subgroup F} (hV : IsOpen (V : Set F))
-    {g : ℕ} {a b : Fin g → V} (hS : SurfSys p V g a b) (hrel : AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.formScaledByCyclotomic p ρ V a b)
-    {k k' : ℤ} (hk : k + k' ≠ 1) :
-    ∀ x ∈ Submodule.span ℂ_[p] (homsOfWeight ρ V k), ∀ y ∈ Submodule.span ℂ_[p] (homsOfWeight ρ V k'),
-      AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.intersectionBilinCp p a b x y = 0 := by
-  obtain ⟨H, hHo, hHH0, hHK, hrel'⟩ := hrel
-  refine span_orth _ ?_
-  rintro φ ⟨H1, hH1, -, -, hE1⟩ ψ ⟨H2, hH2, -, -, hE2⟩
-  rw [AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.intersectionBilinCp_apply]
-  have hH12 : IsOpen ((H1 ⊓ H2 : Subgroup (padicInertiaSubgroup p)) : Set (padicInertiaSubgroup p)) := by
-    rw [Subgroup.coe_inf]; exact hH1.inter hH2
-  exact AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.u0_h2_eigOrth p (diffQuotientLimitZero_of_ne_two hp) ρ hV hS hHo hHH0 hHK hrel' hH12
-    (eig_mono hE1 inf_le_left) (eig_mono hE2 inf_le_right) hk
 
 end
 end

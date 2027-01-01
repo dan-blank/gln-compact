@@ -24,43 +24,6 @@ theorem push_sw_up_up (X : SumSubobject W ι) : push (sw A B W) (up A (up B X)) 
   obtain ⟨E, f, -, rfl⟩ := exists_im X
   simp only [up_im, push_im]; exact im_eq_im (sw A B E) fun _ => whiskerLeft_comp_tensorSwap ..
 
-variable (U s) in
-inductive Stands (Y : SumSubobject (word U s) ι) : ∀ l, SumSubobject (word U l) ι → Prop
-  | base {l : List J} {f X} : Canon U l s f → push f X = Y → Stands Y l X
-  | step (a : J) {l : List J} {X} : Stands Y (a :: l) (up (U a) X) → Stands Y l X
-
-namespace Stands
-variable {Y Y' : SumSubobject (word U s) ι} {X : SumSubobject (word U l) ι}
-
-theorem subperm (h : Stands U s Y l X) : l.Subperm s := by
-  induction h with
-  | base c => exact c.perm.subperm
-  | step a _ h => exact (List.sublist_cons_self ..).subperm.trans h
-
-theorem canon {f X'} (h : Stands U s Y l X) (c : Canon U l' l f) (e : push f X' = X) : Stands U s Y l' X' := by
-  induction h generalizing l' with
-  | base c' e' => exact .base (c.trans c') (by rw [← push_push, e, e'])
-  | step a _ h => exact .step a (h (c.cons a) (by rw [← e, up_push]))
-
-theorem cons (h : Stands U s Y l X) (m : a ∈ s) (n : a ∉ l) : Stands U s Y (a :: l) (up (U a) X) := by
-  induction h with
-  | base c => exact (n (c.perm.symm.subset m)).elim
-  | step b k h =>
-    obtain rfl | e := eq_or_ne a b
-    exacts [k, .step b ((h (by simp [e, n])).canon (.swap ..) (push_sw_up_up _))]
-
-theorem unique (d : s.Nodup) (h : Stands U s Y l X) (k : Stands U s Y' l X) : Y = Y' := by
-  have new {a l X Y} (h : Stands (ι := ι) U s Y (a :: l) X) : a ∈ s ∧ a ∉ l :=
-    ⟨h.subperm.subset (by simp), h.subperm.elim fun _ p => (p.1.nodup (p.2.nodup d)).notMem⟩
-  induction h with
-  | base c e =>
-    cases k with
-    | base c' e' => rw [← e, ← e', c.unique c' d]
-    | step a k => exact ((new k).2 (c.perm.symm.subset (new k).1)).elim
-  | step a h ih => exact ih (k.cons (new h).1 (new h).2)
-
-end Stands
-
 theorem exists_append (d : l.Nodup) (h : l ⊆ s) : ∃ m, (m ++ l).Perm s := by
   classical exact ⟨_, List.perm_append_comm.trans (List.subperm_append_diff_self_of_count_le fun a _ => (d.subperm h).count_le a)⟩
 

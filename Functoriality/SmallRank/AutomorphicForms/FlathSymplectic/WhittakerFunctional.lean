@@ -21,30 +21,6 @@ open AdelicSymplecticBasics EisensteinContinuation.N
 open ContinuousLinearMap (adjoint)
 namespace GlobalFlathSymplectic
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-variable (S0 n) in
-def rpG : RestrictedProductData (Pf F S0) (fun v => Sp n (Fv F v.1)) (FiniteAdelicSymplecticGroup F S0 n) where
-  Kc v m := Kvc n v.1 m
-  CompactOpenSubgroupIsOpen _ := Kvc_open
-  CompactOpenSubgroupIsCompact _ := Kvc_compact
-  CompactOpenSubgroupBasis _ _ := exists_Kvc
-  ev v := ⟨⟨spMap (finiteAdeleEval v), spMap_one _⟩, spMap_mul _⟩
-  ev_cont v := spMap_cont (continuous_finiteAdeleEval v)
-  emb := finitePlaceEmbeddingSp
-  emb_cont := continuous_finitePlaceEmbeddingSp
-  ev_emb := eval_finitePlaceEmbeddingSp_self
-  ev_ne v v' g h := eval_finitePlaceEmbeddingSp_of_ne h g
-  ext _ _ := finiteAdelicSp_ext
-  ae h := by simp only [Kvc_zero]; exact eventually_spMap_evf_mem_Kv h
-  box_cpt := isCompact_adelicCongruenceSp
-  box_open _ := isOpen_adelicCongruenceSp
-  basis _ := exists_adelicCongruenceSp_subset_of_nhds_one
-theorem sph_iff {v : Pf F S0} {W} : Sph ((rpG S0 n).Kc v 0) W ↔ IsNormalizedSphericalSp W := by
-  show Sph (Kvc n v.1 0) W ↔ _
-  rw [Kvc_zero]; rfl
-theorem pure_iff {𝒲 W} : (rpG S0 n).Pure 𝒲 W ↔ IsPureWhittakerTensorSp 𝒲 W := by simp only [RestrictedProductData.Pure, IsPureWhittakerTensorSp, sph_iff]
-theorem span_eq (𝒲) : (rpG S0 n).Span 𝒲 = Submodule.span ℂ
-    {P | ∃ W, IsPureWhittakerTensorSp 𝒲 W ∧ P = fun h : FiniteAdelicSymplecticGroup F S0 n => ∏ᶠ v, W v (spMap (finiteAdeleEval v) h)} := by
-  simp only [RestrictedProductData.Span, pure_iff]; rfl
 section abs
 variable {H G1 G2 : Type} [Group H] [TopologicalSpace H] [Group G1] [TopologicalSpace G1] [Group G2]
   [TopologicalSpace G2] [IsTopologicalGroup G2] {j1 : G1 →* H} {j2 : G2 →* H} {π : UnitaryContinuousRep H} {E : URep G1}
@@ -109,70 +85,14 @@ theorem exists_whittakerFunctional_cuspEmbedding : ∃ W : (ur (piS hσ)).E →�
 def W0 : (ur (piS hσ)).E →ₗ[ℂ] ℂ := (exists_whittakerFunctional_cuspEmbedding hσ ψ).choose
 theorem whittakerFunctional_translate_cuspEmbedding (φ g) : W0 hσ ψ ((ur (piS hσ)).ρ g (iS hσ φ)) = Wφ ψ m φ.1 g := (exists_whittakerFunctional_cuspEmbedding hσ ψ).choose_spec φ g
 attribute [irreducible] W0
-theorem whittakerFunctional_translate_mul_cuspEmbedding (φ g h) : W0 hσ ψ ((ur (piS hσ)).ρ (jR g * finiteAdelicInclusionSp h) (iS hσ φ)) = Wφ ψ m φ.1 (g, h) := by
-  rw [whittakerFunctional_translate_cuspEmbedding]; simp
 abbrev CuspEmbeddingRange : Submodule ℂ (ur (piS hσ)).E := LinearMap.range (iS hσ)
 theorem rtX : ∀ g, ∀ x ∈ CuspEmbeddingRange hσ, (ur (piS hσ)).ρ g x ∈ CuspEmbeddingRange hσ := translate_mem_range_cuspEmbedding hσ
-theorem cuspEmbedding_mem_range (φ : σ) : iS hσ φ ∈ CuspEmbeddingRange hσ := ⟨φ, rfl⟩
 theorem whittakerFunctional_unipotent_translate (hn : 1 ≤ n) {x} (hx : x ∈ CuspEmbeddingRange hσ) {a} (ha : a ∈ adelicUnipotentRadicalSp S0 (wtB n)) :
     W0 hσ ψ ((ur (piS hσ)).ρ a x) = (ψ.N a)⁻¹ * W0 hσ ψ x := by
   obtain ⟨φ, rfl⟩ := hx
   have := WhittakerL2Bounds.W_left ψ m (WhittakerFunctionals.inMeas_of m (inVol hn m)) (hσ.1.1 φ.2).2.1 ha 1
   rw [mul_one, ← whittakerFunctional_translate_cuspEmbedding hσ, ← whittakerFunctional_translate_cuspEmbedding hσ, map_one] at this
   exact this
-theorem cuspEmbedding_mem_smooth_iff_isOpen_stabilizer (φ : σ) : iS hσ φ ∈ OpenFixedVectors (ur (piS hσ)) finiteAdelicInclusionSp ↔ IsOpen {h : FiniteAdelicSymplecticGroup F S0 n | rt (1, h) φ.1 = φ.1} :=
-  ⟨fun h => (finiteAdelicStabilizer φ.1).isOpen_of_mem_nhds (Eventually.mono h fun k hk =>
-      congrArg Subtype.val (iS_inj hσ ((cuspEmbedding_rightTranslate hσ _ φ).symm.trans hk))),
-    fun h => mem_of_superset (h.mem_nhds (funext fun g => congrArg φ.1 (mul_one g))) fun k hk =>
-      (cuspEmbedding_rightTranslate hσ _ φ).trans (congrArg _ (Subtype.ext hk))⟩
-theorem lam_fn {u : E.E} (hu : Good jR finiteAdelicInclusionSp (CuspEmbeddingRange hσ) u) (y : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp) :
-    ∃ φ : σ, IsOpen {h : FiniteAdelicSymplecticGroup F S0 n | rt (1, h) φ.1 = φ.1} ∧
-      ∀ h, Lam jR finiteAdelicInclusionSp (W0 hσ ψ) u (UnitaryMultiplicityRepresentation flR.toGen2 E (ur (piS hσ)) h y) = Wφ ψ m φ.1 (1, h) := by
-  have e : ∃ φ, iS hσ φ = y.1 u := hu y
-  refine e.imp fun φ e => ⟨(cuspEmbedding_mem_smooth_iff_isOpen_stabilizer hσ φ).1 (by rw [e]; exact y.2.2.mono fun k hk => hk u), fun h => ?_⟩
-  rw [lam_ap, multiplicityRep_apply, ← e]
-  exact whittakerFunctional_translate_cuspEmbedding hσ ψ φ _
-def KFiniteSmoothSubmodule : Submodule ℂ (ur (piS hσ)).E := KFiniteSubmodule (ur (piS hσ)) (jR '' WhittakerFunctionals.SemilocalMaximalCompact S0 n) ⊓ OpenFixedVectors (ur (piS hσ)) finiteAdelicInclusionSp
-end GlobalFlathSymplectic
-open GlobalFlathSymplectic
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-end LocalHarmonicAnalysis
-end
-end
-section
-open NumberField IsDedekindDomain
-open MeasureTheory Filter Topology
-open scoped InnerProductSpace TensorProduct
-noncomputable section
-namespace LocalHarmonicAnalysis
-open SymplecticTransfer
-open AdelicSymplecticBasics EisensteinContinuation.N
-namespace GlobalFlathSymplectic
-variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
-  {m : SymplecticMeasureData F S0 n} [m.μ.IsHaarMeasure] [m.μ.IsMulRightInvariant] {σ : Submodule ℂ (GA F S0 n → ℂ)}
-  (hσ : IsCusp m σ) (ψ : GlobalAddCharacter F S0) {E : URep (SAdicSymplecticGroup F S0 n)}
-theorem lam_span {𝒲} (hc : IsComp ψ m σ 𝒲) {u : E.E} (hu : Good jR finiteAdelicInclusionSp (CuspEmbeddingRange hσ) u) (y : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp) :
-    (fun h => Lam jR finiteAdelicInclusionSp (W0 hσ ψ) u (UnitaryMultiplicityRepresentation flR.toGen2 E (ur (piS hσ)) h y)) ∈ (rpG S0 n).Span 𝒲 := by
-  refine (lam_fn hσ ψ hu y).elim fun φ e => ?_
-  have := hc.2.2 _ φ.2 e.1 1
-  rw [← span_eq, ← funext e.2] at this
-  exact this
-theorem mem_kFiniteSmoothSubmodule {x} : x ∈ KFiniteSmoothSubmodule hσ ↔ IsKFiniteAndSmooth hσ x := Iff.rfl
-theorem mem_range_cuspEmbedding_iff {x} : x ∈ CuspEmbeddingRange hσ ↔ ∃ φ, iS hσ φ = x := Iff.rfl
-theorem IsKFiniteAndSmooth.sm {x} (h : IsKFiniteAndSmooth hσ x) : x ∈ OpenFixedVectors (ur (piS hσ)) finiteAdelicInclusionSp := h.2
-theorem change {ip} (P : FlathSmoothTensorDecomposition flR.toGen2 (ur (piS hσ)) E ip) {Λ : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp →ₗ[ℂ] ℂ}
-    (l : ∀ u, Good jR finiteAdelicInclusionSp (CuspEmbeddingRange hσ) u → ∃ c : ℂ, Lam jR finiteAdelicInclusionSp (W0 hσ ψ) u = c • Λ) (j : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp)
-    (φ : σ) (kf : IsSmoothKFiniteSp φ.1) (h0) : ∃ φ' ∈ σ, IsSmoothKFiniteSp φ' ∧
-      ∀ g h, Wφ ψ m φ' (g, h) = Wφ ψ m φ.1 (g, h0) * Λ (UnitaryMultiplicityRepresentation flR.toGen2 E (ur (piS hσ)) h j) := by
-  have ks := (isKFiniteAndSmooth_cuspEmbedding_iff hσ φ).2 kf
-  have k : ∀ e : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp, j.1 (ContinuousLinearMap.adjoint e.1 (iS hσ φ)) ∈ KFiniteSmoothSubmodule hσ :=
-    fun e => (mem_kFiniteSmoothSubmodule hσ).2 (isKFiniteAndSmooth_intertwiner_apply hσ j (kf_adj hσ e ks))
-  refine (abs2 lgf P (rtX hσ) (cuspEmbedding_mem_range hσ φ) (ks.sm hσ) l j h0 (KFiniteSmoothSubmodule hσ) k).elim fun y hy => ?_
-  have k1 := Submodule.mem_inf.1 hy.1
-  refine ((mem_range_cuspEmbedding_iff hσ).1 k1.1).elim fun φ' e => ?_
-  subst e
-  exact ⟨φ', φ'.2, (isKFiniteAndSmooth_cuspEmbedding_iff hσ φ').1 ((mem_kFiniteSmoothSubmodule hσ).1 k1.2), fun g h => (whittakerFunctional_translate_mul_cuspEmbedding hσ ψ φ' g h).symm.trans
-    ((hy.2 g h).trans (congrArg (· * _) (whittakerFunctional_translate_mul_cuspEmbedding hσ ψ φ g h0)))⟩
 end GlobalFlathSymplectic
 open GlobalFlathSymplectic
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}

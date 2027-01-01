@@ -34,12 +34,6 @@ end
 
 variable (U : SubquotientModule₂ ℚ R Λ) (𝓡 : Graded ℚ R) (L Rel : ℚ → Submodule Λ U.V)
 
-variable (G) in
-structure Holds (δ : ℝ≥0∞) (a b : ℚ) (s : R) : Prop where
-  defect : G ((Rel a ⊓ U.part a).map (U.act a b s)) (Rel b) ≤ δ
-  total : G (U.part a) (Rel a ⊓ U.part a ⊔ L a) ≤ δ
-  single : G (Rel b ⊓ U.part b ⊓ L b) (U.bot b) ≤ δ
-
 variable {U 𝓡 L Rel} {a b T : ℚ} {s s' : R}
 
 end Fixed

@@ -10,8 +10,6 @@ variable {B B' B'' R R' R'' ι ι' ι'' : Type} [NRing B] [NRing R] [Fintype ι]
 
 @[irreducible] def Variety.Ω (Z : Variety B R ι) (y : Pt B) (c : Multiset (Form (Z.space y))) (φ f g : Z.space y → ℝ) : ℍ := value y (circ ⟨Z⟩ c φ f g)
 
-@[irreducible] def Pt.algebra (y : Pt B) : Subalgebra ℝ ℍ := Algebra.adjoin ℝ (range fun a : Symbol y => value y a.circ)
-
 variable {y : Pt B} {y' : Pt B'} {y'' : Pt B''} [y.IsAnchored] [y'.IsAnchored] [y''.IsAnchored]
 
 namespace Walls.Circles
@@ -76,10 +74,6 @@ end Walls.Circles
 
 namespace Variety
 variable (Z : Variety B R ι) {c : Multiset (Form (Z.space y))} {φ f g : Z.space y → ℝ} {U : Set (Z.space y)}
-
-theorem Ω_mem : Z.Ω y c φ f g ∈ y.algebra := by
-  rw [Ω_eq, Pt.algebra]
-  exact Algebra.span_le_adjoin ℝ _ (value_spec.2.2.2 _)
 
 theorem re_Ω (t : Tests (Z.coords y) φ (.mul f g ::ₘ c)) : (Z.Ω y c φ f g).re = Z.inter y φ (.mul f g ::ₘ c) := by
   rw [Ω_eq]

@@ -107,15 +107,6 @@ theorem natCast_padicInt_smul_apply (c : ℕ) (x : TateModule p M) (n : ℕ) :
   refine natCast_smul_eq_of_zmod_eq (torsion x n) ?_
   rw [← toZModPow_eq_appr, map_natCast]
 
-theorem smul_apply_eq_zero_of_mem_span {n : ℕ} {a : ℤ_[p]}
-    (ha : a ∈ Ideal.span {(p : ℤ_[p]) ^ n}) (x : TateModule p M) :
-    ((a • x : TateModule p M) : ℕ → M) n = 0 := by
-  rw [smul_apply]
-  have h : ((a.appr n : ℕ) : ZMod (p ^ n)) = ((0 : ℕ) : ZMod (p ^ n)) := by
-    rw [← toZModPow_eq_appr, Nat.cast_zero, ← RingHom.mem_ker, PadicInt.ker_toZModPow]
-    exact ha
-  rw [natCast_smul_eq_of_zmod_eq (torsion x n) h, Nat.cast_zero, zero_smul]
-
 variable (p M) in
 
 def proj (n : ℕ) : TateModule p M →+ M where
@@ -125,10 +116,6 @@ def proj (n : ℕ) : TateModule p M →+ M where
 
 omit [Fact p.Prime] in
 @[simp] theorem proj_apply (n : ℕ) (x : TateModule p M) : proj p M n x = (x : ℕ → M) n := rfl
-
-omit [Fact p.Prime] in
-theorem torsionBy_proj (n : ℕ) (x : TateModule p M) : ((p ^ n : ℕ) : ℤ) • proj p M n x = 0 :=
-  torsion x n
 
 omit [Fact p.Prime] in
 theorem proj_mem_torsionBy (n : ℕ) (x : TateModule p M) :
@@ -149,20 +136,6 @@ theorem pow_smul_shiftOfProjEqZero (n : ℕ) (x : TateModule p M) (hx : proj p M
   refine Subtype.ext (funext fun m => ?_)
   rw [← Nat.cast_pow, natCast_padicInt_smul_apply]
   exact pow_smul_apply_add_eq x m n
-
-theorem proj_eq_zero_iff (n : ℕ) (x : TateModule p M) :
-    proj p M n x = 0 ↔ x ∈ (maximalIdeal ℤ_[p] ^ n) • (⊤ : Submodule ℤ_[p] (TateModule p M)) := by
-  constructor
-  · intro hx
-    rw [← pow_smul_shiftOfProjEqZero n x hx]
-    refine Submodule.smul_mem_smul ?_ Submodule.mem_top
-    rw [PadicInt.maximalIdeal_eq_span_p, Ideal.span_singleton_pow]
-    exact Ideal.mem_span_singleton_self _
-  · intro hx
-    rw [PadicInt.maximalIdeal_eq_span_p, Ideal.span_singleton_pow] at hx
-    refine Submodule.smul_induction_on hx (fun a ha y _ => ?_) (fun y z hy hz => ?_)
-    · exact smul_apply_eq_zero_of_mem_span ha y
-    · rw [map_add, hy, hz, add_zero]
 
 section action
 
@@ -190,12 +163,6 @@ noncomputable def rep : G →* Module.End ℤ_[p] (TateModule p M) where
 
 @[simp] theorem rep_apply (g : G) (x : TateModule p M) (n : ℕ) :
     ((rep p M G g x : TateModule p M) : ℕ → M) n = g • (x : ℕ → M) n := rfl
-
-theorem rep_sub_mem_of_apply_eq (g : G) (x : TateModule p M) (n : ℕ)
-    (h : g • (x : ℕ → M) n = (x : ℕ → M) n) :
-    rep p M G g x - x ∈ (maximalIdeal ℤ_[p] ^ n) • (⊤ : Submodule ℤ_[p] (TateModule p M)) := by
-  rw [← proj_eq_zero_iff, map_sub, sub_eq_zero]
-  exact h
 
 end action
 
@@ -523,26 +490,6 @@ noncomputable def basisOfCard (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((
     (linearIndependent_pair (exists_pair hcard).choose_spec.choose_spec)
     (top_le_span_pair hcard (exists_pair hcard).choose_spec.choose_spec)
 
-theorem basisOfCard_rel_one (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2)
-    (a b : ℤ) (h : a • ((basisOfCard hcard 0 : TateModule p M) : ℕ → M) 1 +
-      b • ((basisOfCard hcard 1 : TateModule p M) : ℕ → M) 1 = 0) : (p : ℤ) ∣ a ∧ (p : ℤ) ∣ b := by
-  rw [basisOfCard, Module.Basis.coe_mk] at h
-  exact (exists_pair hcard).choose_spec.choose_spec a b h
-
-theorem dvd_of_rel_basisOfCard_apply
-    (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2) (n : ℕ) (a b : ℤ)
-    (h : a • ((basisOfCard hcard 0 : TateModule p M) : ℕ → M) n +
-      b • ((basisOfCard hcard 1 : TateModule p M) : ℕ → M) n = 0) :
-    ((p ^ n : ℕ) : ℤ) ∣ a ∧ ((p ^ n : ℕ) : ℤ) ∣ b :=
-  dvd_of_rel_apply (basisOfCard_rel_one hcard) n a b h
-
-theorem exists_eq_smul_basisOfCard_apply
-    (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2) (n : ℕ) {m : M}
-    (hm : m ∈ torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) :
-    ∃ a b : ℕ, (a : ℤ) • ((basisOfCard hcard 0 : TateModule p M) : ℕ → M) n +
-      (b : ℤ) • ((basisOfCard hcard 1 : TateModule p M) : ℕ → M) n = m :=
-  exists_eq_levelMap hcard (basisOfCard_rel_one hcard) n hm
-
 theorem free (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2) :
     Module.Free ℤ_[p] (TateModule p M) :=
   Module.Free.of_basis (basisOfCard hcard)
@@ -551,145 +498,9 @@ theorem finite (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : 
     Module.Finite ℤ_[p] (TateModule p M) :=
   Module.Finite.of_basis (basisOfCard hcard)
 
-theorem finrank_eq_two (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2) :
-    Module.finrank ℤ_[p] (TateModule p M) = 2 := by
-  rw [Module.finrank_eq_card_basis (basisOfCard hcard), Fintype.card_fin]
-
 end Free
 
 end TateModule
-
-namespace TateModule
-
-variable {p : ℕ} {M : Type} [AddCommGroup M] [Fact p.Prime]
-
-section action
-
-variable {G : Type} [Monoid G] [DistribMulAction G M]
-
-theorem rep_sub_mem_of_forall_torsionBy (g : G) (n : ℕ)
-    (h : ∀ m ∈ Submodule.torsionBy ℤ M ((p ^ n : ℕ) : ℤ), g • m = m) (x : TateModule p M) :
-    rep p M G g x - x ∈ (maximalIdeal ℤ_[p] ^ n) • (⊤ : Submodule ℤ_[p] (TateModule p M)) :=
-  rep_sub_mem_of_apply_eq g x n (h _ (proj_mem_torsionBy n x))
-
-theorem rep_eq_one_of_forall_torsionBy (g : G)
-    (h : ∀ n : ℕ, ∀ m ∈ Submodule.torsionBy ℤ M ((p ^ n : ℕ) : ℤ), g • m = m) :
-    rep p M G g = 1 := by
-  refine LinearMap.ext fun x => Subtype.ext (funext fun n => ?_)
-  rw [rep_apply, Module.End.one_apply]
-  exact h n _ (proj_mem_torsionBy n x)
-
-end action
-
-end TateModule
-
-namespace WeierstrassCurve
-
-open WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
-
-def Affine.Point.coords {F : Type} [Field F] {W : WeierstrassCurve F} : W.toAffine.Point → Set F
-  | 0 => ∅
-  | @Affine.Point.some _ _ _ x y _ => {x, y}
-
-theorem Affine.Point.coords_finite {F : Type} [Field F] {W : WeierstrassCurve F}
-    (P : W.toAffine.Point) : P.coords.Finite := by
-  rcases P with _ | ⟨x, y, h⟩
-  · exact Set.finite_empty
-  · exact (Set.finite_singleton y).insert x
-
-theorem Affine.Point.algEquiv_smul_eq_self_of_forall_coords {F S : Type} [Field F] [CommRing S]
-    [Algebra S F] [DecidableEq F] {W : WeierstrassCurve S} (σ : F ≃ₐ[S] F)
-    (P : (W.toAffine⁄F).Point) (h : ∀ z ∈ Affine.Point.coords (W := W.baseChange F) P, σ z = z) :
-    σ • P = P := by
-  rcases P with _ | ⟨x, y, hP⟩
-  · rfl
-  · have hx : σ x = x := h x (Set.mem_insert x {y})
-    have hy : σ y = y := h y (Set.mem_insert_of_mem x (Set.mem_singleton y))
-    rw [algEquiv_smul_def, map_some, Affine.Point.some.injEq]
-    exact ⟨hx, hy⟩
-
-variable (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
-
-noncomputable def torsionField (n : ℕ) : IntermediateField ℚ (AlgebraicClosure ℚ) :=
-  IntermediateField.adjoin ℚ
-    (⋃ P ∈ (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ) :
-        Set (W⁄(AlgebraicClosure ℚ)).Point),
-      Affine.Point.coords (W := W.baseChange (AlgebraicClosure ℚ)) P)
-
-omit [Fact p.Prime] in
-theorem coords_subset_torsionField (n : ℕ) {P : (W⁄(AlgebraicClosure ℚ)).Point}
-    (hP : P ∈ Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ)) :
-    Affine.Point.coords (W := W.baseChange (AlgebraicClosure ℚ)) P ⊆ (W.torsionField p n : Set _) :=
-  fun _ hz => IntermediateField.subset_adjoin ℚ _ (Set.mem_biUnion hP hz)
-
-omit [Fact p.Prime] in
-
-theorem finiteDimensional_torsionField (n : ℕ)
-    (hfin : Finite (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ))) :
-    FiniteDimensional ℚ (W.torsionField p n) := by
-  have hS : (⋃ P ∈ (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ) :
-        Set (W⁄(AlgebraicClosure ℚ)).Point),
-      Affine.Point.coords (W := W.baseChange (AlgebraicClosure ℚ)) P).Finite :=
-    Set.Finite.biUnion (Set.finite_coe_iff.mp hfin) fun P _ => Affine.Point.coords_finite P
-  have := hS.to_subtype
-
-  exact IntermediateField.finiteDimensional_adjoin fun z _ => by
-    convert ((AlgebraicClosure.isAlgebraic ℚ).isAlgebraic z).isIntegral
-
-omit [Fact p.Prime] in
-
-theorem algEquiv_smul_eq_self_of_mem_torsionBy (n : ℕ) (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (hσ : ∀ z ∈ W.torsionField p n, σ z = z) {P : (W⁄(AlgebraicClosure ℚ)).Point}
-    (hP : P ∈ Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ)) :
-    σ • P = P :=
-  Affine.Point.algEquiv_smul_eq_self_of_forall_coords σ P
-    fun z hz => hσ z (W.coords_subset_torsionField p n hP hz)
-
-theorem tateModule_isAdicContinuous
-    (hfin : ∀ n : ℕ, Finite (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ))) :
-    GaloisActionIsAdicContinuous ℤ_[p]
-      (TateModule.rep p (W⁄(AlgebraicClosure ℚ)).Point (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) :=
-  fun n => ⟨W.torsionField p n, W.finiteDimensional_torsionField p n (hfin n), fun σ hσ x =>
-    TateModule.rep_sub_mem_of_forall_torsionBy σ n
-      (fun _ hP => W.algEquiv_smul_eq_self_of_mem_torsionBy p n σ hσ hP) x⟩
-
-omit [Fact p.Prime] in
-theorem finite_torsionBy_of_card (n : ℕ)
-    (hcard : Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ))
-      = (p ^ n) ^ 2) (hp : p ≠ 0) :
-    Finite (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ)) :=
-  Nat.finite_of_card_ne_zero (by rw [hcard]; exact pow_ne_zero 2 (pow_ne_zero n hp))
-
-noncomputable def tateModuleRepOfBasis
-    (hcard : ∀ n : ℕ, Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ))
-      = (p ^ n) ^ 2)
-    (b : Module.Basis (Fin 2) ℤ_[p] (TateModule p (W⁄(AlgebraicClosure ℚ)).Point)) :
-    GaloisRepAdic ℤ_[p] where
-  V := TateModule p (W⁄(AlgebraicClosure ℚ)).Point
-  instFree := Module.Free.of_basis b
-  instFinite := Module.Finite.of_basis b
-  finrank_eq := by rw [Module.finrank_eq_card_basis b, Fintype.card_fin]
-  ρ := TateModule.rep p (W⁄(AlgebraicClosure ℚ)).Point (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-  isAdicContinuous := W.tateModule_isAdicContinuous p
-    fun n => W.finite_torsionBy_of_card p n (hcard n) (Nat.Prime.ne_zero Fact.out)
-
-@[simp] theorem tateModuleRepOfBasis_V
-    (hcard : ∀ n : ℕ, Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ))
-      = (p ^ n) ^ 2)
-    (b : Module.Basis (Fin 2) ℤ_[p] (TateModule p (W⁄(AlgebraicClosure ℚ)).Point)) :
-    (W.tateModuleRepOfBasis p hcard b).V = TateModule p (W⁄(AlgebraicClosure ℚ)).Point := rfl
-
-@[simp] theorem tateModuleRepOfBasis_ρ_apply
-    (hcard : ∀ n : ℕ, Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ))
-      = (p ^ n) ^ 2)
-    (b : Module.Basis (Fin 2) ℤ_[p] (TateModule p (W⁄(AlgebraicClosure ℚ)).Point))
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : TateModule p (W⁄(AlgebraicClosure ℚ)).Point)
-    (n : ℕ) :
-    ((show TateModule p (W⁄(AlgebraicClosure ℚ)).Point from (W.tateModuleRepOfBasis p hcard b).ρ σ x) :
-        ℕ → (W⁄(AlgebraicClosure ℚ)).Point) n
-      = σ • (x : ℕ → (W⁄(AlgebraicClosure ℚ)).Point) n := rfl
-
-end WeierstrassCurve
 
 namespace GaloisRep
 
@@ -711,28 +522,3 @@ theorem natCast_mem_maximalIdeal : (p : ℤ_[p]) ∈ maximalIdeal ℤ_[p] := by
   exact Ideal.mem_span_singleton_self _
 
 end PadicInt
-
-namespace WeierstrassCurve
-
-open WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
-
-noncomputable def tateModuleRep (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
-    (hcard : ∀ n : ℕ,
-      Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2) :
-    GaloisRepAdic ℤ_[p] :=
-  W.tateModuleRepOfBasis p hcard (TateModule.basisOfCard hcard)
-
-@[simp] theorem tateModuleRep_V (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
-    (hcard : ∀ n : ℕ,
-      Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2) :
-    (W.tateModuleRep p hcard).V = TateModule p (W⁄(AlgebraicClosure ℚ)).Point := rfl
-
-@[simp] theorem tateModuleRep_ρ_apply (W : WeierstrassCurve ℚ) (p : ℕ) [Fact p.Prime]
-    (hcard : ∀ n : ℕ,
-      Nat.card (Submodule.torsionBy ℤ (W⁄(AlgebraicClosure ℚ)).Point ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ 2)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : TateModule p (W⁄(AlgebraicClosure ℚ)).Point)
-    (n : ℕ) :
-    ((show TateModule p (W⁄(AlgebraicClosure ℚ)).Point from (W.tateModuleRep p hcard).ρ σ x) : ℕ → _) n
-      = σ • (x : ℕ → (W⁄(AlgebraicClosure ℚ)).Point) n := rfl
-
-end WeierstrassCurve

@@ -161,10 +161,6 @@ structure IsBasisLattice (D : Set L) : Prop where
   bot : ⊥ ∈ D
   top : ⊤ ∈ D
 
-protected theorem _root_.FiniteCoverTheory.Flags.Simple.inf (h : GaussianFoundations.Flag.IsFinite y) (k : GaussianFoundations.Flag.IsFinite z) : GaussianFoundations.Flag.IsFinite (y ⊓ z) :=
-  (Set.Finite.image2 (· ⊓ ·) h k).subset (range_subset_iff.2 fun t => mem_image2_of_mem (mem_range_self t) (mem_range_self t))
-protected theorem _root_.FiniteCoverTheory.Flags.Simple.sup (h : GaussianFoundations.Flag.IsFinite y) (k : GaussianFoundations.Flag.IsFinite z) : GaussianFoundations.Flag.IsFinite (y ⊔ z) :=
-  (Set.Finite.image2 (· ⊔ ·) h k).subset (range_subset_iff.2 fun t => mem_image2_of_mem (mem_range_self t) (mem_range_self t))
 protected theorem _root_.FiniteCoverTheory.Flags.Simple.isFinite_add₂ (h : GaussianFoundations.Flag.IsFinite y) (k : GaussianFoundations.Flag.IsFinite z) : GaussianFoundations.Flag.IsFinite (y + z) :=
   Lovasz.isFinite_add h k
 protected theorem _root_.FiniteCoverTheory.Flags.Simple.dil (h : GaussianFoundations.Flag.IsFinite y) (s : ℝ) : GaussianFoundations.Flag.IsFinite ((s : ℝ) • y) :=
@@ -176,13 +172,6 @@ theorem bot_mem (h : SimpleOn D y) : ⊥ ∈ D :=
   h.simple.exists_bot.elim fun t e => e ▸ h.mem t
 theorem isLat (h : SimpleOn D y) (l : IsSublattice D) : GaussianFoundations.Flag.IsLat (· ∈ D) :=
   ⟨h.bot_mem, h.top_mem, fun u v => l.infClosed u v, fun u v => l.supClosed u v⟩
-theorem mono {E : Set L} (h : SimpleOn D y) (l : D ⊆ E) : SimpleOn E y := by
-  obtain ⟨fin, m⟩ := h
-  exact ⟨fin, range_subset_iff.1 ((range_subset_iff.2 m).trans l)⟩
-protected theorem inf (h : SimpleOn D y) (k : SimpleOn D z) (l : IsSublattice D) : SimpleOn D (y ⊓ z) :=
-  ⟨FiniteCoverTheory.Flags.Simple.inf h.simple k.simple, fun t => l.infClosed (h.mem t) (k.mem t)⟩
-protected theorem sup (h : SimpleOn D y) (k : SimpleOn D z) (l : IsSublattice D) : SimpleOn D (y ⊔ z) :=
-  ⟨FiniteCoverTheory.Flags.Simple.sup h.simple k.simple, fun t => l.supClosed (h.mem t) (k.mem t)⟩
 protected theorem dil (h : SimpleOn D y) (s : ℝ) : SimpleOn D ((s : ℝ) • y) :=
   ⟨FiniteCoverTheory.Flags.Simple.dil h.simple s, fun t =>
     insert_subset h.bot_mem (insert_subset h.top_mem (range_subset_iff.2 h.mem)) (y.comp_mem _ t)⟩

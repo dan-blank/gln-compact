@@ -64,24 +64,12 @@ theorem mono {f : P → Q} (h : IsFn 𝕜 f) (l : 𝕜 ≤ 𝕜') : IsFn 𝕜' f
 
 end IsFn
 
-theorem IsWall.isFn {a : (ι → Cl) → Cl} (h : IsWall a) {f : P → ι → Cl} (k : ∀ i, IsFn 𝕜 (f · i)) : IsFn 𝕜 fun z => a (f z) := by
-  obtain ⟨c, -, e⟩ := h
-  simp only [e]; exact (isFn_algebraMap _).add (.sum fun i _ => (k i).smul _)
-
 theorem IsWall.mem {a : (ι → Cl) → Cl} (h : IsWall a) {x : ι → Cl} (k : ∀ i, x i ∈ 𝕜) : a x ∈ 𝕜 := by
   obtain ⟨c, -, e⟩ := h
   rw [e]; exact add_mem (by simp) (sum_mem fun i _ => 𝕜.field.smul_mem (k i))
 
-theorem isFn_wall {a} (h : a ∈ walls (P := P)) : IsFn 𝕜 fun z : P => a (coord z) := (Leaf.isWall a h).isFn isFn_coord
-
 @[fun_prop] theorem isFn_point {y : Q} (h : 𝕜.Has y) : IsFn 𝕜 fun _ : P => y :=
   isFn_iff.2 ⟨fun i => isFn_const (h i), fun a m => isFn_const (inv_mem ((Leaf.isWall a m).mem h))⟩
-
-theorem IsFn.apply_mem (h : IsFn 𝕜 f) {z : P} (m : 𝕜.Has z) : f z ∈ 𝕜 :=
-  h.induction (p := fun f _ => f z ∈ 𝕜) (fun _ h => h) m (fun a k => inv_mem ((Leaf.isWall a k).mem m)) (fun _ _ _ _ => add_mem)
-    fun _ _ _ _ => mul_mem
-
-theorem IsFn.has {f : P → Q} (h : IsFn 𝕜 f) {z : P} (m : 𝕜.Has z) : 𝕜.Has (f z) := fun i => ((isFn_iff.1 h).1 i).apply_mem m
 
 @[fun_prop] theorem isFn_fst : IsFn 𝕜 fun z : P × Q => z.1 :=
   isFn_iff.2 ⟨fun i => isFn_coord (P := P × Q) (Sum.inl i), fun a m => isFn_wall_inv (P := P × Q) (.inl ⟨a, m, rfl⟩)⟩

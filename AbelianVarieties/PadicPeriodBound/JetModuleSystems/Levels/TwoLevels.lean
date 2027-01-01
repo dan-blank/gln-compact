@@ -15,7 +15,6 @@ variable {m n k l : ℕ} {Δ : Fam m n k} {A : Arith} {T : Δ.Tower l} {x : Univ
 open MumfordTateTateForms.AW (VI)
 namespace Cx
 variable (c : Cx A T x)
-abbrev Tau (M : ExponentialSizeIndexSets c.b) := ∀ j (R : Type) [CommRing R], BlockAffineMaps n (c.J j) R → Matrix (M.ι j) (M.ι j) R
 variable {c}
 variable (c)
 def φ (p : ℕ) : PolynomialFractionsAmbient m n := if h : c.Cr < p ∧ p.Prime then (c.crys p h.1 h.2).φ c.C else 1

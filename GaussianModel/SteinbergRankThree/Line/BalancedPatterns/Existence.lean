@@ -103,12 +103,4 @@ theorem hasPatterns [Motives.HasReadings L] : HasPatterns L := fun d pd r ρ hρ
   rw [dist_comm] at this
   linarith [(excess_eq_rank_sub_rank_inf₂ ..).ge.trans (gain ψ v), (rk_inf_le Z _ _).trans (add_le_add le_rfl this)]
 
-theorem Balanced.exists_image {d δ ρ} {P : Pattern L (Fin d → ℝ)} (b : Balanced P δ ρ) (φ : Emb L L') (n : ∀ X : L.Sub Unit, Neutral X → Neutral (φ X)) :
-    ∃ Q : Pattern L' (Fin d → ℝ), Balanced Q δ ρ ∧ ∀ u, Q u = φ (P u) :=
-  have top (X : L.Sub Unit) : φ X = ⊤ ↔ X = ⊤ := by rw [← dist_eq_zero, ← dist_eq_zero (x := X), ← φ.dist_eq X]; simp
-  ⟨⟨fun u => φ (P u), (P.finite.image (φ ·)).subset (Set.range_comp ..).le, fun _ => n _ (P.neutral _), by simpa only [ne_eq, top] using P.bounded,
-    P.steady.mono fun _ h => h.mono fun _ => congrArg _, by simpa only [ne_eq, top] using P.pos⟩,
-    ⟨fun u h => (top _).2 (b.1 u h), fun u h => (φ.rk_eq _).trans (b.2 u h),
-    fun {_ _ C} e => b.3 (e.comp (φ.toPartialRankEmbedding (C.preimage φ.toHom)) fun _ _ _ => id)⟩, fun _ => rfl⟩
-
 end SteinbergRankThree.Line

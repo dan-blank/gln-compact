@@ -277,8 +277,6 @@ theorem left_finsetSup_inf_right {κ : Type*} (s : Finset κ) (S : κ → E.Sub)
     t.left (s.sup S) ⊓ t.right T = s.sup fun i => t.left (S i) ⊓ t.right T := by
   simp only [Finset.sup_eq_iSup, left_iSup_inf_right]
 
-def coeff (V : P.Sub) : F.Sub := ⨅ (T) (_ : V ≤ t.left S ⊔ t.right T), T
-
 theorem relVal_le_of_le_sup {S S' : E.Sub} {T : F.Sub} {V : P.Sub} (h : V ≤ t.left S)
     (h' : V ≤ t.left S' ⊔ t.right T) : relVal V (t.left S') ≤ relVal S S' * val T := by
   refine (relVal_mono ((le_inf h h').trans (t.left_inf_sup ..).le) le_rfl).trans ?_

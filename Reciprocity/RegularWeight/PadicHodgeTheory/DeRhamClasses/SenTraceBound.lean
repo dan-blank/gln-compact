@@ -1008,8 +1008,6 @@ theorem IsFrobeniusEigenPolynomial.sub {d : ℤ} {f g : B[X]} (a : IsFrobeniusEi
 theorem IsFrobeniusEigenPolynomial.mul (hR : R.Ok) {d d' : ℤ} {f g : B[X]} (a : IsFrobeniusEigenPolynomial R d f) (b : IsFrobeniusEigenPolynomial R d' g) :
     IsFrobeniusEigenPolynomial R (d + d') (f * g) := by
   rw [IsFrobeniusEigenPolynomial, map_mul, a, b, smul_mul_smul_comm, zpow_add₀ (periodUniformizer_ne_zero hR)]
-theorem IsFrobeniusEigenPolynomial.smul {d : ℤ} {f : B[X]} (a : IsFrobeniusEigenPolynomial R d f) (c : E) : IsFrobeniusEigenPolynomial R d (c • f) := by
-  rw [IsFrobeniusEigenPolynomial, alg_smul, map_mul, a, polynomialFrobenius_C, AlgHom.commutes, mul_smul_comm]
 theorem IsFrobeniusEigenPolynomial.sum {d : ℤ} {ι : Type} (s : Finset ι) (f : ι → B[X]) (h : ∀ i ∈ s, IsFrobeniusEigenPolynomial R d (f i)) :
     IsFrobeniusEigenPolynomial R d (∑ i ∈ s, f i) := by
   classical

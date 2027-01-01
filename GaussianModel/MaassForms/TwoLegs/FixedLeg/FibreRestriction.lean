@@ -1,5 +1,4 @@
 import GaussianModel.MaassForms.TwoLegs.FixedLeg.GenericTranslates
-import GaussianModel.MaassForms.TwoLegs.FixedLeg.TwoLegFunctions
 import GaussianModel.Foundations.Nullstellensatz.Shadow.Defs
 import GaussianModel.Foundations.Motives.Ramps.Means
 

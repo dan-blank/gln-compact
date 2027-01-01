@@ -53,8 +53,6 @@ variable (d : Dial Ω J)
 
 def In (P : Class Ω) : Prop := d.Q.In P ∧ ∀ j, P (d.turn j).1.graph
 
-theorem In.subset {d : Dial Ω J} (h : d.In (On S)) (l : S ⊆ A) : d.In (On A) := ⟨h.1.subset l, fun j => On.mono (h.2 j) l⟩
-
 theorem rk_event (i) : rk (d.Q i) = (Fintype.card J : ℝ)⁻¹ := by
   have e (j) : rk (d.Q j) = rk (d.Q i) := by rw [← d.smul_event i (j - i)]; simp
   exact eq_inv_of_mul_eq_one_right (by simpa [sum_congr rfl fun j _ => e j] using show ∑ j, rk (d.Q j) = 1 from d.Q.sum_rk)

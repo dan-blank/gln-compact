@@ -37,9 +37,6 @@ namespace Seeded
 variable (R : Seeded C.o ι C.𝓖 X' X turn c) {t : ℚ} (p : 0 < t) {H : (Summit.convex P).Convex} {D : I → P → ℝ} {g : Deg H} {O : P → ℝ}
   {convex : ∀ v, IsConvex (twists n D ((t : ℝ) • g) v + O)} (b : ((R.along.lowering R.seed₀ (Fibred.square R.amalgam)).lattices convex).Basis)
 
-abbrev frame : R.Φ₀.degrees.Frame fun v w => sectionsOfDegree X H (centred n g w - centred n g v) :=
-  (R.flow p).frame (rayFrame (D := D) (localFrame b.frame R.Φ₀.le_degrees)) Subquotient₃.Flow.centred_smul fun c => ⟨c, 1, fun x m => (one_mul x).symm ▸ m⟩
-
 variable (A small) in
 structure Stands where
   σ : P → C.T.P

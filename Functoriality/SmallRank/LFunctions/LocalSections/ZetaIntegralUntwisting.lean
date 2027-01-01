@@ -56,50 +56,5 @@ theorem mul_ne {f g : ℂ → ℂ} (hf : Differentiable ℂ f) (hg : Differentia
   · exact hs (a s trivial)
   · exact ht (a t trivial)
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {ψ : AddChar (Fv F v) Circle}
-theorem iwasawaIntegral_mul (c : ℂ) (f : Sp n (Fv F v) → ℂ) : iwasawaIntegral n v (fun g => c * f g) = c * iwasawaIntegral n v f := by
-  simp only [iwasawaIntegral, integral_const_mul, ← tsum_mul_left]
-  exact tsum_congr fun μ => by ring
 variable {M : Mp n v ψ}
-theorem fs_mul {W W' : Sp n (Fv F v) → ℂ} (h : FSmooth W) (h' : FSmooth W') :
-    FSmooth fun g => W g * W' g := by
-  refine smooth_of_eventually_rightTranslate_eq ?_
-  filter_upwards [IsOpen.mem_nhds h (by simp), IsOpen.mem_nhds h' (by simp)] with j a b
-  funext g
-  exact congrArg₂ (· * ·) (congrFun a g) (congrFun b g)
-theorem zeta_smul (W Φ) (c : ℂ) (f) : Zeta M W Φ (c • f) = c * Zeta M W Φ f := by
-  rw [Zeta, Zeta, ← iwasawaIntegral_mul]
-  congr 1; funext g; simp [wPhi]; ring
-theorem zeta_rightTranslate (iw : IwasawaDecompositionMeasure n v) (h21 : SectionIntegrandEquivariance M) {𝒲} (h𝒲 : IsWhittakerModel₂ ψ 𝒲) {W} (hW : W ∈ 𝒲) (Φ) {f}
-    (hf : IsSec M ⊤ 0 f) (hu : ∀ x u a, UniT u → f x (u * a) = (ψ (supA u.val) : ℂ) * f x a) (x : M.G)
-    (h : iwasawaLOneNorm n v (fun g => rt (M.pr x)⁻¹ W g * wPhi M (M.ω x⁻¹ Φ) f g) < ⊤) :
-    Zeta M W Φ (rt x f) = Zeta M (rt (M.pr x)⁻¹ W) (M.ω x⁻¹ Φ) f := by
-  have m := h𝒲.1.1 (M.pr x)⁻¹ W hW
-  have s := h21 _ _ _ (M.ω x⁻¹ Φ) hf
-  have := (iw.1 _ (fs_mul (h𝒲.1.2.2.1 _ m) s.2.1).isLocallyConstant (fun y hy g => by
-    rw [h𝒲.2 _ m y hy, s.2.2.2 hu y hy]
-    have : (ψ (genericCharacterArg 2⁻¹ y) : ℂ) ≠ 0 := Circle.coe_ne_zero _
-    field_simp) (M.pr x)).2 h
-  rw [Zeta, Zeta, ← this]
-  congr 1; funext g
-  obtain ⟨y, rfl⟩ := M.surj g
-  have e := s.1 (y * x)
-  rw [map_mul] at e
-  simp only [rt]
-  rw [e, weilWhittakerProduct_proj M Φ (f := rt x f) (fun y => by simp only [rt, mul_assoc, hf.2.1]), ← LA.ω_mul]
-  simp [rt]
-def untwistByDetPower (s : ℂ) (f : M.G → GL (Fin n) (Fv F v) → ℂ) : M.G → GL (Fin n) (Fv F v) → ℂ :=
-  fun x a => ((‖a.val.det‖ : ℝ) : ℂ) ^ (-s) * f x a
-theorem zeta_untwist (W Φ) (s : ℂ) (f) : Zeta M W Φ (untwistByDetPower s f) = Zeta M W Φ f := by
-  simp [Zeta, wPhi, untwistByDetPower]
-theorem isSection_untwist {P} {s : ℂ} {f} (hf : IsSec M ⊤ 0 f) (hP : ∀ x, untwistByDetPower s f x ∈ P) : IsSec M P s (untwistByDetPower s f) := by
-  refine ⟨hP, fun x => ?_, fun a b x => ?_, ?_⟩
-  · funext a; simp [untwistByDetPower, hf.2.1]
-  · funext g
-    simp only [untwistByDetPower, hf.2.2.1, Pi.smul_apply, rt, smul_eq_mul, LA.cpow_det_mul, zero_add,
-      Complex.cpow_add _ _ (LA.ofReal_norm_det_ne_zero a), Complex.cpow_neg]
-    have : ((‖a.val.det‖ : ℝ) : ℂ) ^ s ≠ 0 := by simp [Complex.cpow_eq_zero_iff, LA.det_ne]
-    field_simp
-  · refine LA.open_of_nhds M _ ?_
-    filter_upwards [LA.ev_f M hf.2.2.2] with k hk x
-    funext a; simp [untwistByDetPower, hk]
 end SymplecticTransfer.LF

@@ -553,11 +553,6 @@ theorem satakeHeckePolynomial_of_glob (G : BaseChangeAndInduction.Glob) : Satake
 end ArithmeticGroupCohomology
 end
 end
-namespace LocallySymmetricDeRham
-theorem midU2_of4 (G : BaseChangeAndInduction.Glob) (hL : ArithmeticGroupCohomology.LocComm) (h6 : ArithmeticGroupCohomology.FlatCoefficientCohomologyFiniteness) (hB : ArithmeticGroupCohomology.UnitaryCohomologyBaseChange) (hC : Chr) (hN : ArithmeticGroupCohomology.NoLowU) : ArithmeticGroupCohomology.SiegelMiddleDegreeResidue :=
-  ArithmeticGroupCohomology.middleDegreeUnitary2_of h6 hB hC (ArithmeticGroupCohomology.satakeHeckePolynomial_of_glob G) ArithmeticGroupCohomology.cloAlg ArithmeticGroupCohomology.subQTor hN (chrForm_of ArithmeticGroupCohomology.locStr) ptAlg_holds eigC_holds redC_holds runC_holds
-    coeffRingLocalFreeReduced_holds ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locStr hL ArithmeticGroupCohomology.locGlob (ArithmeticGroupCohomology.unitarySystemExists_of_local ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locGlob hL ArithmeticGroupCohomology.locStr) ArithmeticGroupCohomology.neatLevelUnitary₂
-end LocallySymmetricDeRham
 section
 open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField MvPolynomial Matrix
 open AutomorphyLiftingStatement hiding Pl
@@ -915,14 +910,6 @@ theorem finiteIndex_ker_shrinkLevelAtPlace {S : Type} [CommRing S] {L : Level S 
   rw [Subgroup.index_comap]
   exact (inferInstance : (L.χ.ker.subgroupOf (Subgroup.inclusion (inf_le_left : L.K ⊓ (UnitaryTraceFormula.PrincipalCongruenceSubgroup₆ v 4 1).comap (unitaryComponent v) ≤ L.K)).range).FiniteIndex).index_ne_zero
 
-theorem neat_shr_of_lrg (hN : NeatLevelUnitary) (R : UnitaryCohomologyData F E q N m) (h : R.Ok) (v : Pl F) (h2 : l ≠ 2) {C₀ : ℕ} (hL : PolarisedDeformation.Lrg C₀ l F) :
-    IsTorsionFreeLevel (unitaryRationalToAdelic F) (shrinkLevelAtPlace R.Y.L v).K := by
-  have hw : (l : 𝓞 F) ∈ R.w₀.asIdeal := h.fs.2.2
-  refine hN F _ R.w₀ l Fact.out h2 hw (TotallyRealModularity.StableLatticeIwasawa.absNorm_eq_and_notMem_sq_of_splitsCompletely hL.2 _ hw).2 fun k hk i j => ?_
-  have hk1 : k ∈ R.Y.L.K := (Subgroup.mem_inf.1 hk).1
-  rw [R.Y.hK] at hk1
-  exact h.neat _ (Subgroup.mem_iInf.1 hk1 R.w₀) i j
-
 end LocallySymmetricDeRham.NeatLevelShrinking
 end
 end
@@ -1109,91 +1096,6 @@ theorem eig_all {R : UnitaryCohomologyData F E q N m} (h : R.Ok) (v : Pl F) {M :
 
 end LocallySymmetricDeRham.HeckeEigenvalueTransfer
 
-open LocallySymmetricDeRham.HeckeEigenvalueTransfer in
-theorem LocallySymmetricDeRham.noLowU_of (hD : DiesFiniteLengthLevel) (hB : UnitaryCohomologyBaseChange) (hA : ActMk) (hS : LocStr) (hC : LocComm) (hG : LocGlob) (hY : UnitarySystemExists)
-    (hN : NeatLevelUnitary) (hR : LocallySymmetricDeRham.ComplexSystemsSatisfyHypotheses) : NoLowU := by
-  obtain ⟨C₀, hD⟩ := hD
-  refine ⟨max C₀ 2, ?_⟩
-  intro l _ F _ _ ι E q N m R σ aσ θ θ₀ hVA hU5 hUn hL fd hOk hIC hres hθ
-  have hL' : PolarisedDeformation.Lrg C₀ l F := ⟨lt_of_le_of_lt (le_max_left _ _) hL.1, hL.2⟩
-  have hl2 : l ≠ 2 := by
-    have := lt_of_le_of_lt (le_max_right C₀ 2) hL.1
-    omega
-  obtain ⟨hFL, hRd⟩ := LocallySymmetricDeRham.coeffRingLocalFreeReduced_holds l E q N m fd hOk.pos
-  obtain ⟨-, -, -, hOp, hFI, hSph⟩ := hR hA hS hC hG hY l F E q N m R σ hOk
-  intro v hv hsv
-  have hloc : IsLocalRing (Aco E q N m) := hFL.1
-  have hmf : Module.Finite (OE E) (Aco E q N m) := hFL.2.1
-  have hfr : Module.Free (OE E) (Aco E q N m) := hFL.2.2
-  have Fm := fam R hOk v
-  obtain ⟨a', ha'⟩ := Fm.act hA hG hC R.D.ϖ
-  choose b hbX hbc using fun σ' => act_map (shrinkLevelAtPlace R.Y.L v) σ' hA a'
-  obtain ⟨c, hc0, hc1, hc2⟩ := fin_unif (E := E) fd
-  have hfq : Finite (Aco E q N m ⧸ Ideal.span {algebraMap (OE E) (Aco E q N m) c}) := fin_quot c
-  have hOpen := openOff_shrinkLevelAtPlace (R := R) v hOp
-  have hreg : IsSMulRegular (Aco E q N m) (algebraMap (OE E) (Aco E q N m) c) := by
-    intro x y e
-    have e' : c • (x - y) = 0 := by
-      rw [smul_sub, Algebra.smul_def, Algebra.smul_def]
-      exact sub_eq_zero.2 e
-    exact sub_eq_zero.1 ((smul_eq_zero.1 e').resolve_left hc0)
-  have hsv' : SphVar a' (ExcludedPlaces R v) R.D.j R.D.ϖ (yy R v) := fun w hw hs => by
-    refine ⟨hOk.ok.loc w hs, hOk.ok.unif w, fun i h1 h2 => ?_⟩
-    have hx : w ∉ ExcludedPlaces R v ∧ cP (E := F) w ≠ w ∧ 1 ≤ i ∧ i ≤ 4 := ⟨hw, hs, h1, h2⟩
-    rw [yy, dif_pos hx, ha']
-    simp [oo]
-  have hdies : ∀ n < 4 * Fintype.card (AutomorphicRepresentationsGL.CP F), ∃ s, s ∉ RingHom.ker (rr hOk v) ∧
-      ∀ y : coh (b σ) ℂ (unitaryRationalToAdelic F) n, MvPolynomial.map σ s • y = 0 := by
-    intro n hn
-    have hd := hD l F E _ _ (shrinkLevelAtPlace R.Y.L v) a' (ExcludedPlaces R v) R.D.j R.D.ϖ (yy R v) (rr hOk v)
-      (Aco E q N m ⧸ Ideal.span {algebraMap (OE E) (Aco E q N m) c}) hVA hU5 hUn hL' fd hFL hOpen hsv' (gen_at hOk v)
-      (residueHom_C_algebraMap hOk v) inferInstance inferInstance n hn
-    obtain ⟨hf, Φ, hΦ, hsp, -⟩ := hB l F E _ _ (shrinkLevelAtPlace R.Y.L v) a' (ExcludedPlaces R v) ⊤ n b fd hUn hFL hRd hOpen
-      (neat_shr_of_lrg hN R hOk v hl2 hL) (finiteIndex_ker_shrinkLevelAtPlace v hFI) inferInstance hbc
-    obtain ⟨s, hs, hk⟩ := LocallySymmetricDeRham.DiesLiftCoefficients.dies_coh_top_of_dies_coh_quotient a' (unitaryRationalToAdelic F) n c hreg (RingHom.ker (rr hOk v)) (RingHom.ker_isPrime _)
-      (by
-        show rr hOk v (C (algebraMap _ _ c)) = 0
-        rw [residueHom_C_algebraMap, hc1]) hf hd
-    refine ⟨s, hs, fun y => ?_⟩
-    have hy := hsp σ y
-    induction hy using Submodule.span_induction with
-    | mem y hy =>
-      obtain ⟨z, rfl⟩ := hy
-      rw [← hΦ, hk, map_zero]
-    | zero => simp
-    | add y y' _ _ h1 h2 => rw [smul_add, h1, h2, add_zero]
-    | smul t y _ h1 => rw [smul_comm, h1, smul_zero]
-  refine ⟨(shrinkLevelAtPlace R.Y.L v).mapCharacterComplex σ, MvPolynomial (Option (HeckeVariableIndex (ExcludedPlaces R v))) ℂ, inferInstance, inferInstance, b σ,
-    fun x hx => (Subgroup.mem_inf.1 hx).1, fun x h1 h2 => Subgroup.mem_inf.2 ⟨h1, h2⟩,
-    fun x hx => (Subgroup.mem_inf.1 hx).2, fun x => rfl, HeckeVariableIndex (ExcludedPlaces R v), fun p => p.1.1, fun p => p.1.2,
-    fun p => X (iD hOk p), fun p => X (some p), fun p => ?_, fun k hk x hx => ?_⟩
-  · obtain ⟨p1, p2, p3, p4⟩ := p.2
-    obtain ⟨h1, h2, h3⟩ := notMem_excludedPlaces_iff.1 p1
-    refine ⟨fun hm => h1 (hOk.sub.1 hm), h2, h3, ?_, ?_⟩
-    · exact hSph aσ hIC (iD hOk p) fun hm => h1 (hOk.sub.1 (Finset.mem_union_left _ hm))
-    · refine ⟨p2, p4, R.D.j p.1.1, hOk.ok.loc _ p2, ?_⟩
-      have h4 := (Fm.gd _ p1 p2).dbl hG hC (hOk.ok.unif p.1.1) p.1.2
-      have h5 := map_ideal _ σ h4
-      rw [map_sub, dbl_mp σ _ _ _ (by
-        have := ModularityOverCMFields.LocalComponentsOrbitFinite.orb_fin p.1.1 (UnitaryTraceFormula.tk p.1.1 4 p.1.2)
-        rwa [UnitarySimilitudeShimura.LocalHeckeLift.kos_eq] at this)] at h5
-      rw [hbX, ha']
-      exact h5
-  · obtain ⟨s, hs, hz⟩ := hdies k hk
-    have h1 : (X none : MvPolynomial (Option (HeckeVariableIndex (ExcludedPlaces R v))) ℂ) • x = x :=
-      act_one (b σ) (unitaryRationalToAdelic F) k _ (by rw [hbX, ha']; simp [oo]) x
-    have e := eig_all hOk v θ x h1 hx (MvPolynomial.map σ s)
-    rw [hz x, gC_map, hθ] at e
-    have hne : ι (θ₀ (VariableSubstitutionFiniteQuotients.ev hOk v s)) ≠ 0 := by
-      intro e0
-      have e1 : ((θ₀ (VariableSubstitutionFiniteQuotients.ev hOk v s) : Ol l) : Ql l) = 0 := by simpa using e0
-      have e2 : θ₀ (VariableSubstitutionFiniteQuotients.ev hOk v s) = 0 := Subtype.ext e1
-      have e3 := hres (VariableSubstitutionFiniteQuotients.ev hOk v s)
-      rw [e2, map_zero] at e3
-      exact hs (RingHom.mem_ker.2 e3.symm)
-    have e4 := congrArg (fun y => algebraMap ℂ (MvPolynomial (Option (HeckeVariableIndex (ExcludedPlaces R v))) ℂ) (ι (θ₀ (VariableSubstitutionFiniteQuotients.ev hOk v s)))⁻¹ • y) e
-    simp only [smul_zero, smul_smul, ← map_mul, inv_mul_cancel₀ hne, map_one, one_smul] at e4
-    exact e4.symm
 end
 end
 section
@@ -1305,12 +1207,6 @@ theorem LocallySymmetricDeRham.noLowU3_of (hD : LocallySymmetricDeRham.LowDegree
     exact e4.symm
 end
 end
-namespace LocallySymmetricDeRham
-theorem noLowU_of_diesFiniteLengthLevel_of_baseChange (hD : ArithmeticGroupCohomology.DiesFiniteLengthLevel) (hB : ArithmeticGroupCohomology.UnitaryCohomologyBaseChange) : ArithmeticGroupCohomology.NoLowU :=
-  noLowU_of hD hB ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locStr ArithmeticGroupCohomology.locComm ArithmeticGroupCohomology.locGlob (ArithmeticGroupCohomology.unitarySystemExists_of_local ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locGlob ArithmeticGroupCohomology.locComm ArithmeticGroupCohomology.locStr) ArithmeticGroupCohomology.neatLevelUnitary₂ runC_holds
-theorem midU2_fin (G : BaseChangeAndInduction.Glob) (h6 : ArithmeticGroupCohomology.FlatCoefficientCohomologyFiniteness) (hB : ArithmeticGroupCohomology.UnitaryCohomologyBaseChange) (hD : ArithmeticGroupCohomology.DiesFiniteLengthLevel) (hC : Chr) : ArithmeticGroupCohomology.SiegelMiddleDegreeResidue :=
-  midU2_of4 G ArithmeticGroupCohomology.locComm h6 hB hC (noLowU_of_diesFiniteLengthLevel_of_baseChange hD hB)
-end LocallySymmetricDeRham
 namespace LocallySymmetricDeRham
 theorem lowDegreeVanishingCMField_fin (hK : MiddleDegreeVanishing.DiesOverFiniteField) (hD : ArithmeticGroupCohomology.CharacterDevissage) (hL : ArithmeticGroupCohomology.LevDesc) : LowDegreeVanishingCMField :=
   lowDegreeVanishingCMField_of hD hL ArithmeticGroupCohomology.actMk ArithmeticGroupCohomology.locGlob ArithmeticGroupCohomology.locComm hK

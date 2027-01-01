@@ -20,10 +20,6 @@ def Num.of (K : IntermediateField ℚ ArtinSoluble.Qb) [NumberField K] (h : F.K 
 
 theorem Datum.Small.ok [IsLocalRing A] [IsNoetherianRing A] {y : Datum N A S} (h : y.Small) (dp : S.IsDeep) (hp : ¬ IsUnit (p : A)) : y.st.Ok := FixedFieldPlaces.ok_of_small_of_isDeep h dp hp
 
-theorem Datum.Small.lift [IsLocalRing A] [IsNoetherianRing A] {x : StageRingProduct R →+* A} (l : Pat.IsLim StageUltrafilter₃ x) (st : ∀ j, IsSt p (R j)) (dp : S.IsDeep) {y : Datum N A S}
-    (h : y.Small) (tors : ∀ i a, IsOfFinOrder a → y.δ i a = 1) :
-    ∃ z : Datum N (StageRingProduct R) S, z.Ok ∧ z.map x = y ∧ (∀ i a, IsOfFinOrder a → z.δ i a = 1) ∧ (y.Numbered → z.Numbered) := FixedFieldPlaces.lift l st dp h tors
-
 namespace Num
 variable (S) in
 structure IsLimCl (r : (ℕ → (Af D.K)ˣ) →* S.LevelClassGroup) : Prop where

@@ -9,14 +9,4 @@ variable {Z Z' : Flow} {L : Lin} [World L] [Sheaves L] [Places L] {c : Curve L Z
 variable (Z) in
 def ontoSelf : Onto Z Z := ⟨.id Z, Function.surjective_id, fun _ => rfl⟩
 
-theorem IsFrob.regular {q : Onto Z Z'} {f} (h : IsFrob c q p f) {U} (m : MeasurableSet U) {t : ℝ} (n : 0 ≤ t) :
-    c.Regular ((f ⁻¹' U).indicator (t • c.ord p)) := by
-  have P := log_pos p
-  refine c.C.regularLaws.congr (regular_real c (S := q ⁻¹' U ∩ level Z (Real.log p)) ((q.hom.continuous.measurable m).inter (measurableSet_level _))
-    (measure_ne_top_of_subset inter_subset_right (c.crosses_total.radon.level P.ne')) (div_nonneg n P.le)) ?_
-  filter_upwards [h.2, ae_over c p] with v e o
-  obtain z | z := (ord_nonneg c p v).eq_or_lt
-  · rw [measureReal_mono_null inter_subset_right (by simp [← log_mul_ord, ← z]) ((c.radon_κ v).level P.ne')]; by_cases k : f v ∈ U <;> simp [k, ← z]
-  · rw [Measure.real, (o z).κ_preimage (e z)]; by_cases k : f v ∈ U <;> simp [k, P.le, z.le]; field_simp
-
 end GaussianFoundations.Crossings

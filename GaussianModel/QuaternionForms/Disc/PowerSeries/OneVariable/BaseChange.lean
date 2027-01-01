@@ -97,10 +97,6 @@ theorem firm_bot_mvPowerSeries : IsStronglyClosed (⊥ : RIdeal (MvPowerSeries �
 
 variable {J : RIdeal (MvPowerSeries σ (𝒪 E))}
 
-theorem IsStronglyClosed.isClosed [Countable σ] (h : IsStronglyClosed J) : IsClosed (J : Set (MvPowerSeries σ (𝒪 E))) :=
-  have : FirstCountableTopology (MvPowerSeries σ (𝒪 E)) := inferInstanceAs (FirstCountableTopology (_ → _))
-  IsSeqClosed.isClosed fun u z m t => h z 1 u (by simp) m (by simpa using t.const_sub z)
-
 theorem IsStronglyClosed.levelClosed (h : IsStronglyClosed J) : LevelClosed J := fun I l z m => by
   have (n : ℕ) := ((along_vector Len C m _).trans_eq (l n n)).trans_lt one_pos
   simp only [Len_top, iInf_lt_iff, RIdeal.mem_pull, RIdeal.mem_colon, sup_assoc, Submodule.mem_sup (p := J)] at this

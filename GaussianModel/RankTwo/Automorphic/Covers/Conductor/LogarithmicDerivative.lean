@@ -52,12 +52,6 @@ def Within (ψ : Hecke F) (R : ℝ) : Prop := ∀ v, |ψ.t v| ≤ R ∧ |(ψ.n v
 
 theorem Within.mono (h : Within ψ R) (le : R ≤ M) : Within ψ M := fun v => ⟨(h v).1.trans le, (h v).2.trans le⟩
 
-theorem Within.div (h : Within ψ R) (k : Within φ R) : Within (ψ * φ⁻¹) (2 * R) := fun v => by
-  simpa [two_mul, ← sub_eq_add_neg] using And.intro ((abs_sub _ _).trans (add_le_add (h v).1 (k v).1)) ((abs_sub _ _).trans (add_le_add (h v).2 (k v).2))
-
-theorem eventually_within (ψ : Hecke F) : ∀ᶠ R in .atTop, Within ψ R :=
-  Filter.eventually_all.2 fun _ => (Filter.eventually_ge_atTop _).and (Filter.eventually_ge_atTop _)
-
 theorem Within.shift_le (h : Within ψ R) (two : 2 ≤ R) {v : InfinitePlace F} {i : ℕ} (m : i ∈ Finset.range v.mult) : ‖ψ.shift v + i‖ ≤ 3 * R := by
   have hi : (i : ℝ) ≤ 2 := mod_cast (Finset.mem_range.1 m).le.trans (by unfold InfinitePlace.mult; split_ifs <;> simp)
   have ho : (ψ.order v : ℝ) ≤ |(ψ.n v : ℝ)| := by

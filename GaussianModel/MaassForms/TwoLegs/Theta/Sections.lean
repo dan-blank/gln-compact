@@ -33,58 +33,13 @@ def sample (r : ℤ) (D : Div ℓ) : F →₀ ℝ := .equivMapDomain e <| .ofSup
 @[simp] theorem sample_apply (r) (D : Div ℓ) (a) : sample e r D (e a) = if a ∈ disc ℓ r then D (addr ℓ a) else 0 := by
   simp [sample, Finsupp.ofSupportFinite_coe]
 
-theorem sample_nonneg (r) (D : Div ℓ) : 0 ≤ sample e r D := e.surjective.forall.2 fun a => by rw [sample_apply]; split <;> simp
-
-theorem of_sample {r} {D : Div ℓ} {x} (h : sample e r D x ≠ 0) : ∃ a ∈ disc ℓ r, x = e a ∧ sample e r D x = D (addr ℓ a) ∧ D (addr ℓ a) ≠ 0 := by
-  obtain ⟨a, rfl⟩ := e.surjective x; exact ⟨a, by simp_all⟩
-
-theorem tendsto_sample (j : ℤ) (D : Div ℓ) :
-    Tendsto (fun m : ℕ => (sample e (m + j) D).sum (fun _ t => t) / (ℓ : ℝ) ^ (2 * (m + j))) atTop (𝓝 D.mass) := by
-  rw [mass_div]
-  refine (tendsto_sum_sites (continuous_div D) (hasCompactSupport_div D) (tendsto_atTop_add_const_right _ j tendsto_natCast_atTop_atTop) 0).congr fun m => ?_
-  rw [Finsupp.sum, ← finsum_eq_sum_of_support_subset _ (by simp), ← finsum_comp_equiv e]
-  simp [finsum_eq_if]
-
 def AreBoxes (μ : Plane ℓ → L.Sub Unit) (j : ℤ) (X : ℕ → Marked F L) : Prop := ∀ (m : ℕ) a, X m (e a) = if a ∈ disc ℓ (m + j) then μ (addr ℓ a) else ⊤
 
 variable {e}
 
-theorem Marking.tendsto_card (h : Marking μ M δ) (b : AreBoxes e μ j X) : Tendsto (fun m : ℕ => #(X m).support / (ℓ : ℝ) ^ (2 * (m + j))) atTop (𝓝 M) := by
-  refine tendsto_order.2 ⟨fun t l => ?_, fun t l => ?_⟩ <;> obtain ⟨ε, p, l⟩ := exists_pos_mul_lt (sub_pos.2 l) M
-  · obtain ⟨I, D, a, m, -⟩ := h.inner ε p
-    have (v : Plane ℓ) : (∑ Y ∈ I, D Y) v ≤ if μ v = ⊤ then 0 else 1 := by
-      rw [Divisor.sum_apply, sum_congr rfl (g := fun Y => if μ v = Y then D Y v else 0) fun Y i => by have := (a Y i).2.2 v; grind, sum_ite_eq]
-      split_ifs with i t; exacts [((a _ i).1 t).elim, ((a _ i).2.2 v).1, le_rfl, zero_le_one]
-    refine ((tendsto_sample e j (∑ Y ∈ I, D Y)).eventually_const_lt (u := t) (by rw [Divisor.mass_sum]; linarith)).mono fun m l => l.trans_le ?_
-    have key (x) (n : sample e (m + j) (∑ Y ∈ I, D Y) x ≠ 0) : sample e (m + j) (∑ Y ∈ I, D Y) x ≤ 1 ∧ X m x ≠ ⊤ := by
-      obtain ⟨a, i, rfl, q, n⟩ := of_sample e n
-      have := this (addr ℓ a); have := Divisor.apply_pos.2 n
-      rw [q, b]; grind
-    gcongr
-    grw [Finsupp.sum, sum_le_card_nsmul _ _ 1 fun x n => (key x (Finsupp.mem_support_iff.1 n)).1, nsmul_one]
-    gcongr; exact fun x n => Marked.mem_support.2 (key x (Finsupp.mem_support_iff.1 n)).2
-  obtain ⟨D, m, one⟩ := h.outer ε p
-  refine ((tendsto_sample e j D).eventually_lt_const (u := t) (by linarith)).mono fun m l => lt_of_le_of_lt ?_ l
-  have key : ∀ x ∈ (X m).support, 1 ≤ sample e (m + j) D x := e.surjective.forall.2 fun a => by simp +contextual [b m, one]
-  gcongr
-  grw [← nsmul_one, card_nsmul_le_sum _ _ _ key]
-  exact sum_le_sum_of_subset_of_nonneg (fun x i => Finsupp.mem_support_iff.2 (by linarith [key x i])) fun x _ _ => sample_nonneg e _ D x
-
 variable (E : ExactLine 𝓜) (he : ∀ a, e a = a 0 - z * a 1) {P : ℕ → Polys 𝓜} {T : Frame k (Shift ℓ) (Plane ℓ)} {C : Curve k (Shift ℓ) (Plane ℓ)}
 
-include he in
-theorem K_eq (r : Reduces (FieldUltraproduct.ultra 𝒱 _) hat z j P T) (D) : T.K D = red hat fun m => (P m).K (sample e (m + j) D) :=
-  r.K fun m a => by rw [← he, sample_apply]
-
 include E he
-
-theorem tendsto_unit (r : Reduces (FieldUltraproduct.ultra 𝒱 _) hat z j P T) (p : 0 < T.width) {f : ℕ → ℝ}
-    (t : Tendsto (fun m : ℕ => f m / (ℓ : ℝ) ^ (2 * (m + j))) 𝒱 (𝓝 c)) : Tendsto (fun m => (P m).unit * f m) 𝒱 (𝓝 (T.unit * c)) := by
-  have h := tendsto_rk_red hat fun m => (P m).K 0
-  rw [← show T.K 0 = red hat _ from r.K (d := fun _ => 0) (by simp), rk_space T p.le] at h
-  convert (h.div r.width p.ne').mul t using 2 with m
-  · have := zpow_pos (prime_pos (ℓ := ℓ)) (2 * (m + j)); simp only [Polys.unit, Pi.div_apply]; field_simp
-  · field_simp
 
 omit E he in
 structure IsTheta (C : Curve k (Shift ℓ) (Plane ℓ)) (emb : SitedFieldEmbedding L k) (μ : Plane ℓ → L.Sub Unit) (M s c : ℝ) (R : Set Site) (O : ℝ → Set (Plane ℓ))
@@ -105,30 +60,6 @@ variable {emb : SitedFieldEmbedding L k} (le : (𝒱 : Filter ℕ) ≤ atTop) (b
   (big : ∀ᶠ m in atTop, c * (s * #(X m).support) ≤ count 𝓜 (X m) s (s * #(X m).support / 2))
 include const b o
 
-theorem red_le (r : Reduces (FieldUltraproduct.ultra 𝒱 _) hat z j P T) (d : Disjoint R T.sites) : let S := red hat fun m => (P m).sols (X m) s
-    S ≤ T.K 0 ∧ ∀ (D : Div ℓ), ∀ Y ∈ Set.range μ, (∀ v, D v ≤ s ∧ (D v ≠ 0 → μ v = Y)) → S ≤ T.K D ⊔ emb Y := by
-  refine ⟨(red_mono (.of_forall fun _ => inf_le_left)).trans (r.K (d := fun _ => 0) (by simp)).ge, ?_⟩
-  rintro D _ ⟨v, rfl⟩ l
-  rw [K_eq he r, ← const]
-  refine red_sols_le hat E r.sites (fun _ => sample_nonneg e _ _) (On.compl (o v) d.symm) fun m x n => ?_
-  obtain ⟨a, i, rfl, -, n⟩ := of_sample e n
-  simpa [b m, i, n] using l (addr ℓ a)
-
 include le br h s0 cR big
-
-theorem exists_solutions : ∃ T ∈ C.frames, T.width = s * M / 2 ∧ Disjoint R T.sites ∧ ∃ S, T.unit * (c * (s * M)) ≤ rk S ∧ S ≤ T.K 0 ∧
-    ∀ (D : Div ℓ), ∀ Y ∈ Set.range μ, (∀ v, D v ≤ s ∧ (D v ≠ 0 → μ v = Y)) → S ≤ T.K D ⊔ emb Y := by
-  have p := half_pos (mul_pos s0 h.pos)
-  obtain ⟨T, m, w, d, P, r⟩ := br j R cR _ p
-  have tM := (tendsto_unit E he r (w ▸ p) ((h.tendsto_card b).mono_left le)).const_mul s
-  refine ⟨T, m, w, d, _, le_trans (by rw [w]; grind) (le_of_tendsto_of_tendsto ((tM.const_mul c).sub
-    ((tM.div_const 2).sub (tendsto_unit E he r (w ▸ p) r.width)).abs) (tendsto_rk_red hat _) ?_), red_le (s := s) E he const b o r d⟩
-  filter_upwards [le big] with m (l : _ ≤ _)
-  have u := E.unit_pos (P m)
-  rw [E.rk_sols _ s0 (e.surjective.forall.2 fun a => by rw [b]; split <;> sites [r.sites m])]
-  refine sub_le_comm.1 ?_
-  obtain q | q := le_total (P m).width (s * #(X m).support / 2)
-  · exact le_trans (by nlinarith [(count_sub E (X := X m) s0 q).2]) (le_abs_self _)
-  · exact le_trans (by nlinarith [(count_sub E (X := X m) s0 q).1]) (abs_nonneg _)
 
 end Maass.Legs.Theta

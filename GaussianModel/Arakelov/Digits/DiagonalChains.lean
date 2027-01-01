@@ -36,7 +36,5 @@ def High (c : ℕ) (g : X.G) : Prop := 0 ≤ e.degree (g - S.leg c)
 
 variable {c : ℕ} {T : Fin (l + 1) → ℕ}
 
-theorem High.add (h : S.High c g) (p : 0 ≤ e.degree b) : S.High c (g + b) := by rw [High, add_sub_right_comm, map_add]; exact add_nonneg h p
-
 end Setup
 end Arakelov.Digit

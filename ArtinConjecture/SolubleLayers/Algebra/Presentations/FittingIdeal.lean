@@ -66,17 +66,6 @@ theorem fitt_le_iff_of_surjective {π : (ι → R) →ₗ[R] M} (hπ : Function.
   · refine eq_top_iff.2 fun m _ => (Submodule.mem_span_range_iff_exists_fun R).2 ?_
     simpa only [h] using hπ m
 
-theorem Fitting.det_mem_of_span {I : Ideal R} {L : Set (ι → R)}
-    (h : ∀ A : Matrix ι ι R, (∀ i, A i ∈ L) → A.det ∈ I) (A : Matrix ι ι R)
-    (hA : ∀ i, A i ∈ Submodule.span R L) : A.det ∈ I := by
-  choose n c v hv using fun i => Submodule.mem_span_set'.1 (hA i)
-  have : A.det = (detRowAlternating (R := R) (n := ι)).toMultilinearMap fun i => ∑ k, c i k • (v i k).1 := by
-    simp only [hv]; rfl
-  rw [this, MultilinearMap.map_sum]
-  refine I.sum_mem fun r _ => ?_
-  rw [MultilinearMap.map_smul_univ]
-  exact I.smul_mem _ (h (of fun i => (v i (r i)).1) fun i => (v i (r i)).2)
-
 theorem map_fitt_le [Module S N] {φ : R →+* S} (f : M →ₛₗ[φ] N) (hf : Submodule.span S (Set.range f) = ⊤) :
     (fitt R M).map φ ≤ fitt S N := by
   refine Ideal.map_le_iff_le_comap.2 (Ideal.span_le.2 ?_)

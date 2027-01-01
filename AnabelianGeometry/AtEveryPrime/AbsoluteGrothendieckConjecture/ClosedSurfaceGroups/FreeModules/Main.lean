@@ -10,8 +10,6 @@ theorem up_Ex_atEveryPrime : L0.MarkedGroupDataExistAtEveryPrime p := W71.freeMo
 
 theorem markedGroups_classesOfPoint_atEveryPrime : L0.ClassesOfPointAtEveryPrime p := W71.freeModule_classesOfPoint_atEveryPrime p
 
-theorem dualityThetaCompatibility_holds_atEveryPrime : L0.DualityThetaCompatibilityAtEveryPrime p := W71.freeModule_dualityThetaCompatibility_atEveryPrime p
-
 theorem up_Iso_atEveryPrime : L0.KernelClassesInvariantAtEveryPrime p :=
   W72.kernelClassesInvariant_of_classes_atEveryPrime p (up_Ex_atEveryPrime p) (discFunctionProperties_holds₃ p) (functionsDirectSumDecomposition_holds p) (restrictionToSigmaRingHom_holds p) (markedGroups_classesOfPoint_atEveryPrime p)
 

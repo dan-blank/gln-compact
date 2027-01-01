@@ -29,7 +29,6 @@ variable (t : Tilt α) {s : Tilt α}
 @[simp] theorem map_id : (t.map fun Z => Z) = t := by induction t <;> simp [*]
 theorem all (h : ∀ Z, p Z) : t.All p := by induction t <;> simp [*]
 theorem sum_add : (t.sum fun Z => f Z + g Z) = t.sum f + t.sum g := by induction t <;> grind [sum]
-theorem sum_mul (c : ℝ) : (t.sum fun Z => c * f Z) = c * t.sum f := by induction t <;> grind [sum]
 @[simp] theorem sum_const (c : ℝ) : (t.sum fun _ => c) = t.weight * c := by unfold weight; induction t <;> grind [sum]
 
 variable {t}
@@ -47,15 +46,9 @@ theorem All.sum_le (h : t.All fun Z => f Z ≤ g Z) : t.sum f ≤ t.sum g := by
 theorem All.eventually {σ : Type*} {l : Filter σ} {p : σ → α → Prop} (h : t.All fun Z => ∀ᶠ n in l, p n Z) : ∀ᶠ n in l, t.All (p n) := by
   induction t <;> simp_all
 
-theorem All.abs_sub_le {ε : ℝ} (h : t.All fun Z => |f Z - g Z| ≤ ε) : |t.sum f - t.sum g| ≤ t.weight * ε := by
-  simp only [abs_sub_le_iff, sub_le_iff_le_add, ← sum_const, ← sum_add] at *
-  exact ⟨(h.imp fun _ h => h.1).sum_le, (h.imp fun _ h => h.2).sum_le⟩
-
 end
 
 variable {L : Lin} {ι κ : Type} [Finite ι] [Finite κ] (t : Tilt (L.Sub ι)) (t' : Tilt (L.Sub κ))
-
-protected def tens : Tilt (L.Sub (ι × κ)) := (t.map (left κ)).append (t'.map (right ι))
 
 variable [Ranked L] [Degrees L] (D : ι → L.Div) (E : κ → L.Div)
 
@@ -84,25 +77,8 @@ instance [Complete L] : (t.hn D).IsComplete := HarderNarasimhanLattice.isComplet
 
 protected abbrev h0 : ℝ → ℝ := (t.hn D).h0 ⊥ ⊤
 protected abbrev step : ℝ → L.Sub ι := (t.hn D).step ⊥ ⊤
-abbrev law : Measure ℝ := (t.hn D).law ⊥ ⊤
-
-structure HasSlopes (μ : Measure ℝ) : Prop where
-  finite : IsFiniteMeasure μ
-  integrable : Integrable (fun x => x) μ
-  h0_eq (w) : t.h0 D w = ∫ x, max (x + w) 0 ∂μ
-
-protected abbrev Adds : Prop := HarderNarasimhanLattice.Adds (t.hn D) (t'.hn E) ((t.tens t').hn fun p => D p.1 + E p.2) ⊥ ⊤ ⊥ ⊤ ⊥ ⊤
-
 end Tilt
 
 variable (L : Lin) [Sited L] [Degrees L]
-
-def C4 : Prop := ∀ ⦃ι κ : Type⦄ [Finite ι] [Finite κ] (D E) ⦃S : Set Site⦄ ⦃t : Tilt (L.Sub ι)⦄ ⦃t' : Tilt (L.Sub κ)⦄,
-  t.All (On S).Mem → t'.All (On Sᶜ).Mem → ∀ ⦃X' X Y' Y⦄, On S X' → On S X → On Sᶜ Y' → On Sᶜ Y → IsSubbundlePair X' X → IsSubbundlePair Y' Y →
-    HarderNarasimhanLattice.Adds (t.hn D) (t'.hn E) ((t.tens t').hn fun p => D p.1 + E p.2) X' X Y' Y (X'.tens Y ⊔ X.tens Y') (X.tens Y)
-
-def FreeC4 : Prop := ∀ ⦃ι κ : Type⦄ [Finite ι] [Finite κ] (D E) ⦃S : Set Site⦄ ⦃t : Tilt (L.Sub ι)⦄ ⦃t' : Tilt (L.Sub κ)⦄,
-  t.All (On S).Mem → t'.All (On Sᶜ).Mem →
-    ∃ μ ν, t.HasSlopes D μ ∧ t'.HasSlopes E ν ∧ (t.tens t').HasSlopes (fun p => D p.1 + E p.2) (μ ∗ ν)
 
 end GaussianFoundations.Splitting

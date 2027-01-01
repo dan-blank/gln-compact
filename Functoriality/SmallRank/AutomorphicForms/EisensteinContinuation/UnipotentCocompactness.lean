@@ -60,20 +60,4 @@ theorem Cut.le {l : Fin n → ℤ} {c} (h : Cut l c) : adelicUnipotentRadicalGL 
   adelicRadicalGL_mono fun a b e => by
     unfold m0; split_ifs with h1 h2 <;> try simp
     exact absurd (h.2 a b h1 (not_le.1 h2)) (not_lt.2 e)
-theorem Cut.fil {l : Fin n → ℤ} {c} (h : Cut l c) {p : Sp n F} (hp : p ∈ GlobalIntertwining.RationalSiegelParabolic n F) (hr : p ∈ unipotentRadicalSp (wl l) F) :
-    Fil (wl (m1 c)) (wl (m1 c)) p.val := by
-  have r := mem_unipotentRadicalSp.1 hr
-  have k : ∀ a b, m0 c a < m0 c b → l a < l b := fun a b e => by
-    unfold m0 at e; split_ifs at e with h1 h2 h2 <;> try simp at e
-    exact h.2 b a h2 (not_le.1 h1)
-  rintro (a | a) (b | b) e <;> simp only [wl, m1, Sum.elim_inl, Sum.elim_inr] at e
-  · have := k a b (by omega)
-    rw [r _ _ (show wl l (.inl a) ≤ wl l (.inl b) from this.le), one_apply_ne]
-    rintro ⟨⟩; omega
-  · have := m0_bd c a; have := m0_bd c b; omega
-  · obtain ⟨a', b', rfl⟩ := hp
-    rw [siegelLevi_mul_siegelUnipotent_val]; simp
-  · have := k b a (by omega)
-    rw [r _ _ (show wl l (.inr a) ≤ wl l (.inr b) from neg_le_neg this.le), one_apply_ne]
-    rintro ⟨⟩; omega
 end EisensteinContinuation.L

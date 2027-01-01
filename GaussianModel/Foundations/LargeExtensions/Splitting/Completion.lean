@@ -1,5 +1,6 @@
 import GaussianModel.Foundations.LargeExtensions.Splitting.NearbyTilts
-import GaussianModel.Foundations.LargeExtensions.Splitting.Compositum
+import GaussianModel.Foundations.LargeExtensions.Splitting.CocycleSummands
+import GaussianModel.Foundations.LargeExtensions.Splitting.CauchySequences
 import GaussianModel.Foundations.Limit.Main
 
 noncomputable section

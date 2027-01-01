@@ -42,54 +42,5 @@ theorem exists_place_comap_eq₅ {K F F' : Type} [Field K] [Field F] [Field F'] 
   · rw [IsScalarTower.algebraMap_apply K F F']; exact himg _ (Q.2.1 c)
   · rw [← hcomap, h]; rfl
 
-theorem placesOverSet_placesOverSet {K F F'' F' : Type} [Field K] [Field F] [Field F''] [Field F']
-    [Algebra K F] [Algebra K F''] [Algebra K F'] [Algebra F F''] [Algebra F'' F'] [Algebra F F']
-    [IsScalarTower K F F''] [IsScalarTower F F'' F'] [Algebra.IsAlgebraic F'' F']
-    [IsScalarTower K F'' F']
-    (S : Set (HPlace K F)) :
-    PlacesOverSet (F := F'') (F' := F') (PlacesOverSet (F := F) (F' := F'') S) = PlacesOverSet (F := F) (F' := F') S := by
-  ext P
-  simp only [PlacesOverSet, Set.mem_ofPred_eq]
-  constructor
-  · rintro ⟨Q, ⟨P0, hP0, hQ⟩, hPQ⟩
-    refine ⟨P0, hP0, ?_⟩
-    rw [IsScalarTower.algebraMap_eq F F'' F', ← ValuationSubring.comap_comap, hPQ, hQ]
-  · rintro ⟨P0, hP0, hP⟩
-    refine ⟨PlaceBelowAlgebraic (F := F'') P, ⟨P0, hP0, ?_⟩, rfl⟩
-    rw [placeBelowAlgebraic_val, ValuationSubring.comap_comap, ← IsScalarTower.algebraMap_eq, hP]
-
-
-theorem isUnramifiedOffPlaces_of_tower_top {k Fb K Fb' : Type} [Field k] [Field Fb] [Field K] [Field Fb']
-    [Algebra k Fb] [Algebra k K] [Algebra k Fb'] [Algebra Fb K] [Algebra K Fb'] [Algebra Fb Fb']
-    [IsScalarTower k Fb K] [IsScalarTower Fb K Fb'] [IsScalarTower k K Fb']
-    (S : Set (HPlace k Fb)) (h : IsUnramifiedOffPlaces S Fb') : IsUnramifiedOffPlaces S K := by
-  intro W V hV hWV t ht
-  obtain ⟨W', hW'⟩ := exists_place_comap_eq₅ (F' := Fb') W
-  have hV' : V.1 = W'.1.comap (algebraMap Fb Fb') := by
-    rw [hWV, ← hW', ValuationSubring.comap_comap, ← IsScalarTower.algebraMap_eq]
-  have h1 := h W' V hV hV' t ht
-  refine unif_down W' W hW'.symm _ ?_
-  rw [← IsScalarTower.algebraMap_apply]; exact h1
-
-theorem unr_trans {K F F'' F' : Type} [Field K] [Field F] [Field F''] [Field F']
-    [Algebra K F] [Algebra K F''] [Algebra K F'] [Algebra F F''] [Algebra F'' F'] [Algebra F F']
-    [IsScalarTower K F F''] [IsScalarTower F F'' F'] [Algebra.IsAlgebraic F'' F']
-    [IsScalarTower K F'' F'] (S : Set (HPlace K F))
-    (h1 : IsUnramifiedOffPlaces S F'') (h2 : IsUnramifiedOffPlaces (PlacesOverSet (F := F) (F' := F'') S) F') :
-    IsUnramifiedOffPlaces S F' := by
-  intro W V hV hWV t ht
-  let W'' : HPlace K F'' := PlaceBelowAlgebraic (F := F'') W
-  have hV'' : V.1 = W''.1.comap (algebraMap F F'') := by
-    rw [hWV, placeBelowAlgebraic_val, ValuationSubring.comap_comap, ← IsScalarTower.algebraMap_eq]
-  have hu := h1 W'' V hV hV'' t ht
-  have hW'' : W'' ∉ PlacesOverSet (F := F) (F' := F'') S := by
-    rintro ⟨P, hP, hPW⟩
-    apply hV
-    have : P = V := Subtype.ext (by rw [← hPW, hV''])
-    exact this ▸ hP
-  have := h2 W W'' hW'' rfl _ hu
-  rw [← IsScalarTower.algebraMap_apply] at this
-  exact this
-
 end G
 end PadicSections

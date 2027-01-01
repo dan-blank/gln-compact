@@ -2,7 +2,14 @@ import ArtinConjecture.SolubleLayers.LinearMethod.Characters.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.GlobalRankOne.Measure
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.Period
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Deuring
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Values.Main
+import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.FiniteDomination
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.Main
+import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.CentralCorrespondence
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Scalars.Sharpness
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Places
+import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.FullPrincipalSeries
+import ArtinConjecture.SolubleLayers.ZetaCocycles.Weil
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Values.Choices
 noncomputable section
 namespace ArtinSoluble.L.CharacterCase
 open C C.Mix Filter

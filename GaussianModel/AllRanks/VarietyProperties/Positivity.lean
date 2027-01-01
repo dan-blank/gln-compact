@@ -43,18 +43,4 @@ theorem isPositive {Y : Numbers (Exponent n) (2 * frank n)} (places : ∃ k, ∀
   obtain ⟨o, u⟩ := under hm
   exact (l c f o).imp (le_trans (neg_le_neg (mul_le_mul k.le ((le_mul_of_one_le_left o.nonneg one).trans u) o.nonneg (z.trans k.le)))) fun b j => (b j).trans u
 
-namespace IsPositive
-variable {Y : Numbers (Exponent n) (2 * frank n)} {s : ℕ} (y : IsPositive Y s) {P H Z Z' : Val (Exponent n) → ℝ} (h : IsPolytope H)
-include y h
-
-theorem exists_le (p : IsPolytope P) : ∃ C > 0, ∀ ε ≥ 0, ∀ {D}, IsToric D → (∀ c : Chain n, c.IsFixed → HasOrder s c → -(ε * maj s c) ≤ D c.val) →
-    -(C * ε) ≤ Y.num (of P * of D * of H ^ (2 * frank n - 2)) := by
-  obtain ⟨K, one, u, v⟩ := ((eventually_ge_atTop 1).and ((eventually_abs_toric_le_mul_maj p.toric s).and (eventually_abs_toric_le_mul_maj h.toric s))).exists
-  obtain ⟨C, y⟩ := y K one
-  refine ⟨max C 1, by positivity, fun ε z D a l => ?_⟩
-  grw [← le_max_left]
-  simpa [Fin.prod_univ_succ, mul_left_comm, mul_assoc] using y (2 * frank n - 2 + 1) (by have := fieldRank_pos n; omega) ε z D (Fin.cons P fun _ => H) a
-    (Fin.cases p fun _ => h) fun c f o => ⟨l c f o, Fin.cases (u c o) fun _ => v c o⟩
-
-end IsPositive
 end Grand.Export

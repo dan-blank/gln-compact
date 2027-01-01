@@ -45,8 +45,6 @@ theorem exists_len_le {t : E} (h : len t ≠ ∞) {δ : ℝ≥0∞} (p : 0 < δ)
 
 def Above (x : Pt R) (τ : RankType R) : Prop := ∀ a, τ.rank a ≤ rks 0 (x a)
 
-theorem Above.comap {x : Pt R} {τ} (h : Above x τ) (φ : R →ᵣ R) : Above (x.comap φ) (τ.comap φ) := fun a => by simpa using h (φ a)
-
 theorem eventually_cofactor (x : Pt R) {a b : R} (l : x.len b < x.len a) :
     ∀ᶠ n in atTop, ∀ d p q, standardTensorPower default n a = d * p → standardTensorPower default n b = d * q → rks 0 (x p) < 1 / 2 := by
   obtain ⟨s, o, u, w⟩ := ENNReal.lt_iff_exists_real_btwn.1 l

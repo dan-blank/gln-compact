@@ -9,14 +9,6 @@ section
 variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive]
   [Pretriangulated D] {A B C A' B' C' : D}
 
-theorem nonempty_iso {P Q : D → Prop} (perp : ∀ {A V}, P A → Q V → Perp A V) (shift : ∀ {V}, Q V → Q (V⟦(-1 : ℤ)⟧)) (t : IsExt A B C)
-    (t' : IsExt A' B C') (a : P A) (c : Q C) (a' : P A') (c' : Q C') : Nonempty (A ≅ A') := by
-  obtain ⟨f, _, t⟩ := t
-  obtain ⟨f', _, t'⟩ := t'
-  obtain ⟨u, e⟩ := t'.lift f (perp a c' _)
-  obtain ⟨v, e'⟩ := t.lift f' (perp a' c _)
-  exact ⟨u, v, t.cancel_left (perp a (shift c)) (by simp [e, e']), t'.cancel_left (perp a' (shift c')) (by simp [e, e'])⟩
-
 variable [IsTriangulated D] (σ : Stability D)
 
 def high (E : D) : ℝ := ∫ θ in Ioi (π / 2 + 1 / 10), σ.rk θ E
@@ -72,11 +64,5 @@ def trunc : (lines r).Mod R := @Classical.epsilon _ ⟨0⟩ (IsTrunc s X)
 theorem isTrunc (t : Descent.Tame s X) : IsTrunc s X (trunc s X) :=
   have ⟨L, V, _, _, t, le, ge, _⟩ := exists_sections s t.neg t.fin
   Classical.epsilon_spec (p := IsTrunc s X) ⟨L, V, t.isExt, le, ge⟩
-
-def IsTrunc.iso (h : IsTrunc s X L) : trunc s X ≅ L := ObjectProperty.isoMk _ <| Nonempty.some <| by
-  obtain ⟨_, t, a, c⟩ := Classical.epsilon_spec (p := IsTrunc s X) ⟨L, h⟩
-  obtain ⟨_, t', a', c'⟩ := h
-  exact nonempty_iso (P := BoxCohomologyVanishesAbove s.far 0) (Q := BoxCohomologyVanishesBelow s.far 1) (fun a c => a.perp c one_pos)
-    (fun c a m n l => (cohomologyLength_shift₂ ..).trans (c a m _ (by omega))) t t' a c a' c'
 
 end FormsAsCovers.Blur.Letters

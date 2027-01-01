@@ -17,12 +17,6 @@ theorem eq_zero_of_localizedNormLe_neg (G : Rg β r) {x : LeafSeriesFractionFiel
   rw [hT, map_zero] at e
   exact (mul_eq_zero.1 e).resolve_right (pow_ne_zero _ sK_ne)
 
-theorem NLe_up (G : Rg β r) {x : LeafSeriesFractionField m CC} {C C' K : ℝ} (h0 : 0 < C) (h1 : C ≤ C') (hx : NLe β r x (C * K)) :
-    NLe β r x (C' * K) := by
-  rcases lt_or_ge K 0 with hK | hK
-  · rw [eq_zero_of_localizedNormLe_neg G (mul_neg_of_pos_of_neg h0 hK) hx]; exact NLe_zero
-  · exact NLe_mono (radius_nonneg_of_Rg G 0) hx (mul_le_mul_of_nonneg_right h1 hK)
-
 theorem exists_uniform_localizedNormLe (G : Rg β r) {ι : Type} [Fintype ι] (x : ι → LeafSeriesFractionField m CC) (hx : ∀ i, MemLocalizationAwayS β r (x i)) :
     ∃ K, 0 ≤ K ∧ ∀ i, NLe β r (x i) K := by
   choose K hK using hx
@@ -45,12 +39,6 @@ theorem localizedNormLe_sum (G : Rg β r) {ι : Type} (s : Finset ι) (F : ι �
     rw [Finset.sum_insert ha]
     simpa using NLe_add (radius_nonneg_of_Rg G) (hF a (Finset.mem_insert_self _ _))
       (ih fun i hi => hF i (Finset.mem_insert_of_mem hi))
-
-theorem localizedNormLe_add (G : Rg β r) {x y : LeafSeriesFractionField m CC} {K : ℝ} (hx : NLe β r x K) (hy : NLe β r y K) :
-    NLe β r (x + y) K := by simpa using NLe_add (radius_nonneg_of_Rg G) hx hy
-
-theorem localizedNormLe_sub (G : Rg β r) {x y : LeafSeriesFractionField m CC} {K : ℝ} (hx : NLe β r x K) (hy : NLe β r y K) :
-    NLe β r (x - y) K := by simpa using NLe_sub (radius_nonneg_of_Rg G) hx hy
 
 variable [CharZero CC]
 
@@ -88,34 +76,15 @@ def localizationAwaySSubring (G : Rg β r) : Subring (LeafSeriesFractionField m 
 theorem OS_ik_of_Le (G : Rg β r) {g : PS m CC} {K : ℝ} (hg : HasGaussNormLe r g K) : MemLocalizationAwayS β r (ik g) :=
   ⟨K, NLe_of_HLe (HLe_of_Le (additiveForm_apply_zero G.add) hg)⟩
 
-theorem OS_sK (G : Rg β r) : MemLocalizationAwayS β r (sK m CC) := OS_ik_of_Le G (gaussLe_X (radius_nonneg_of_Rg G) 0)
-
 theorem OS_sK_inv (G : Rg β r) : MemLocalizationAwayS β r (sK m CC)⁻¹ := by
   obtain ⟨K, hK⟩ := (localizationAwaySSubring G).one_mem
   exact ⟨_, by simpa using NLe_sK_inv_mul (G.gen 0).1 hK⟩
-
-theorem OS_sK_zpow (G : Rg β r) (a : ℤ) : MemLocalizationAwayS β r (sK m CC ^ a) := by
-  obtain ⟨n, rfl | rfl⟩ := a.eq_nat_or_neg
-  · rw [zpow_natCast]; exact (localizationAwaySSubring G).pow_mem (OS_sK G) n
-  · rw [zpow_neg, zpow_natCast, ← inv_pow]; exact (localizationAwaySSubring G).pow_mem (OS_sK_inv G) n
 
 theorem memLocalization_euler (G : Rg β r) (w : Fin (m + 1) → ℤ) (hw : w 0 = 1) {x : LeafSeriesFractionField m CC} (hx : MemLocalizationAwayS β r x) :
     MemLocalizationAwayS β r (EulerDerivationFractionField w x) := by
   obtain ⟨C, _, hC⟩ := exists_NLe_EK G w hw
   obtain ⟨K, hK⟩ := hx
   exact ⟨_, hC x K hK⟩
-
-theorem memLocalization_of_HO (G : Rg β r) {x : LeafSeriesFractionField m CC} {a : ℤ} (hx : MemPowerMulHolomorphic β r x a) : MemLocalizationAwayS β r x := by
-  obtain ⟨y, hy, rfl⟩ := hx
-  exact (localizationAwaySSubring G).mul_mem (OS_sK_zpow G a) (OS_ik_of_mem_Hl hy)
-
-theorem eventually_memPowerMulHolomorphic (G : Rg β r) {x : LeafSeriesFractionField m CC} (hx : MemLocalizationAwayS β r x) : ∃ n : ℕ, ∀ n' : ℕ, n ≤ n' → MemPowerMulHolomorphic β r x (-n') := by
-  obtain ⟨K, n, g, e, hg⟩ := hx
-  refine ⟨n, fun n' hn => ?_⟩
-  obtain ⟨c, rfl⟩ := Nat.exists_eq_add_of_le hn
-  obtain ⟨e1, h1⟩ := NLe_shift (radius_nonneg_of_Rg G) e hg c
-  refine ⟨_, ⟨_, h1⟩, ?_⟩
-  rw [← e1, zpow_neg, zpow_natCast, mul_comm x, inv_mul_cancel_left₀ (pow_ne_zero _ sK_ne)]
 
 end
 end AbsoluteGrothendieck.DiscClassDeformation.HasHorizontalCoordinates

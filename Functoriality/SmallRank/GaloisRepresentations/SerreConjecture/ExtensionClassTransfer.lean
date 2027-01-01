@@ -21,21 +21,6 @@ lemma fin_q {D' : Subgroup D} (op : EventuallyNearOne D fun g => ∀ h : g ∈ D
   have := WeilDeligneTheory.finiteIndex_gal_of_finiteDimensional N
   have : D'.FiniteIndex := Subgroup.finiteIndex_of_le (H := (Gal N).subgroupOf D) fun g m => h g ⟨g.2, m⟩ g.2
   exact Subgroup.finite_quotient_of_finiteIndex
-variable {k : Type} [Field k] in
-lemma eig {ρ : Rep 2 k} (h : ¬ Irr D ρ) : ∃ v : Fin 2 → k, v ≠ 0 ∧
-    ∀ g ∈ D, v 0 * ((ρ g).val *ᵥ v) 1 = v 1 * ((ρ g).val *ᵥ v) 0 := by
-  simp only [Irr, not_forall, not_or] at h
-  obtain ⟨V, st, n0, n1⟩ := h
-  obtain ⟨v, hv, v0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot n0
-  refine ⟨v, v0, fun g hg => by_contra fun n => n1 (eq_top_iff.2 fun u _ => ?_)⟩
-  have hw := st g hg v hv
-  generalize (ρ g).val *ᵥ v = w at *
-  have d := mul_inv_cancel₀ (sub_ne_zero.2 n)
-  generalize (v 0 * w 1 - v 1 * w 0)⁻¹ = x at d
-  convert V.add_mem (V.smul_mem ((u 0 * w 1 - u 1 * w 0) * x) hv) (V.smul_mem ((v 0 * u 1 - v 1 * u 0) * x) hw) using 1
-  ext i; fin_cases i <;> simp
-  · linear_combination -u 0 * d
-  · linear_combination -u 1 * d
 lemma fin_dec {K A : Type} [Field K] [AddCommGroup A] [Module K A] {S : Set A} (h : S.Finite) :
     ∃ (n : ℕ) (a : Fin n → A) (φ : Fin n → A →ₗ[K] K), ∀ x ∈ S, x = ∑ i, φ i x • a i := by
   let W := Submodule.span K S

@@ -1,4 +1,4 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.KummerCharacters.Statements
+import AnabelianGeometry.ProPGrothendieckConjecture.KummerCharacters.LogarithmMatrixZeroBlocks
 import ForMathlib.Compatibility.MemLp
 import AnabelianGeometry.ProPGrothendieckConjecture.MeasureValuedCocycles.Places.Part06
 import AnabelianGeometry.ProPGrothendieckConjecture.MeasureValuedCocycles.Reciprocity.FrobeniusExistence

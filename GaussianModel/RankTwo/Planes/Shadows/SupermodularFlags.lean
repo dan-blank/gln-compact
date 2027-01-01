@@ -12,37 +12,6 @@ variable {α : Type*} [Lattice α] [BoundedOrder α] [RankLattice α] {P : α �
 theorem integrates_Ioc {a b : ℝ} (l : a ≤ b) (c : ℝ) : Integrates ((Ioc a b).indicator fun _ => c) ((b - a) * c) :=
   ⟨(integrable_indicator_iff measurableSet_Ioc).2 (by simp), by simp [integral_indicator, l]⟩
 
-theorem integrates_gap (x y : GaussianFoundations.Flag α) :
-    Integrates (fun t => x.meanOn (x t) - y.meanOn (x t) - if t ≤ 0 then x.mean - y.mean else 0) (‖x‖ ^ 2 - pair x y) :=
-  ((integrates_pair x x).sub (integrates_pair y x)).congr (fun t => by split_ifs <;> ring) (by rw [pair_self, Flag.pair_comm])
-
-theorem sum_gap_le {B : Type*} (F : Finset B) {x y : B → GaussianFoundations.Flag α} {h : ℝ} (s : ∀ i, (x i).LawSupportedIn (Icc 0 1))
-    (l : ∀ t, ∑ i ∈ F, ((x i).meanOn (x i t) - (y i).meanOn (x i t)) ≤ h) : ∑ i ∈ F, (‖x i‖ ^ 2 - pair (x i) (y i)) ≤ h := by
-  refine ((Integrates.sum F fun i => integrates_gap (x i) (y i)).le (integrates_Ioc zero_le_one h) fun t => ?_).trans_eq (by simp)
-  rcases le_or_gt t 0 with a | a
-  · have e (i) : x i t = ⊤ := top_unique ((lawSupportedIn_Icc_iff.1 (s i)).1 ▸ (x i).antitone a)
-    simp [a, e]
-  rcases le_or_gt t 1 with b | b
-  · simpa [a.not_ge, a, b] using l t
-  · simp [a.not_ge, b, (lawSupportedIn_Icc_iff.1 (s _)).2 t b]
-
-theorem lawSupportedIn_of_le_rk (h : IsShadow P d x) (p : IsLat P) {b} (k : Supermodular d 0 b) (l : ∀ X, P X → d X ≤ rk X) : x.LawSupportedIn (Icc 0 1) := by
-  refine lawSupportedIn_Icc_iff.2 ⟨(lawSupportedIn_Icc_iff.1 (h.lawSupportedIn_of_supermodular p k)).1, fun t a => rk_eq_zero.1 (le_antisymm ?_ (rk_nonneg _))⟩
-  have := h.max t p.bot
-  rw [k.bot, rk_bot] at this; nlinarith [l _ (h.mem t)]
-
-theorem norm_sq_le (s : x.LawSupportedIn (Icc 0 1)) : ‖x‖ ^ 2 ≤ rk (⊤ : α) := by
-  rw [norm_sq]
-  exact (integral_mono_ae x.integrable_sq (integrable_const 1) (Eventually.mono s fun t m => pow_le_one₀ m.1 m.2)).trans (by simp)
-
-theorem isShadow_congr (h : IsShadow P d x) (top : P ⊤) (e : ∀ X, P X → d X = d' X) : IsShadow P d' x :=
-  ⟨h.mem, fun z => e _ z ▸ h.le z, fun t => e _ (h.mem t) ▸ h.eq t, e _ top ▸ h.mean⟩
-
-theorem lipschitz_meanOn (Z : α) : LipschitzWith 1 fun y : GaussianFoundations.Flag α => y.meanOn Z := .of_le_add fun x y => by
-  have := ((x.integrates_meanOn Z).sub (y.integrates_meanOn Z)).le (integrates_dist x y) fun t => by
-    linarith [rk_le_rk_add_excess (x t ⊓ Z) (y t ⊓ Z), excess_inf_right_le (x t) (y t) Z, excess_le_dist₂ (x t) (y t)]
-  linarith
-
 variable [CompleteSpace α]
 
 def total (X : ℕ → α) : ℕ → GaussianFoundations.Flag α

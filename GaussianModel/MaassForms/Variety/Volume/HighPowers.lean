@@ -32,13 +32,6 @@ theorem tendsto_term_hull (x : 𝓕.Over X) (p : ∀ i, 0 < a i) (l : 0 ≤ Λ) 
 
 theorem price_hullAt_le_parameter (x : 𝓕.Over X) (p : ∀ i, 0 < a i) (l : 0 ≤ Λ) : 𝓕.hullAt X a Λ ≤ Λ := (𝓕.lim_mem (term_hull_mem x p l)).2
 
-theorem exists_fraction (x : 𝓕.Rational X) (p : 0 ≤ v) (le : v ≤ 1) : ∃ Y, 𝓕.Rational Y ∧ 𝓕.cls Y = v • 𝓕.cls X ∧ ∀ i, 𝓕.deg Y i = v * 𝓕.deg X i := by
-  have y : ∀ j, 𝓕.Rational (![X, 1] j) := by simp [x]
-  obtain ⟨Y, h⟩ := Filter.skolem.1 ((eventually_all.2 fun j => (y j).over).mono fun n o =>
-    Sys.exists_isMix (p := ![v, 1 - v]) (𝓕.term n).packings (fun j => (o j).pos) (by simp [p, le]) (by simp))
-  have r := Rational.mix y h tendsto_const_nhds
-  exact ⟨Y, r.1, by simpa using cls_mix y h tendsto_const_nhds, by simpa using r.2⟩
-
 theorem le_hullAt_pow (x : 𝓕.Over X) (p : 0 < η) (l : 0 ≤ Λ) (h : ∀ᶠ k in 𝓕.slow, v < (𝓕.scale k).hull (fun n => X n ^ k n) Λ) :
     ∀ᶠ m : ℕ in atTop, v ≤ 𝓕.hullAt (X ^ m) (fun _ => η * m) (Λ * m ^ Fintype.card ι) / m ^ Fintype.card ι := by
   have := eventually_of_slow (𝒰 := 𝓕.𝒰) (p := fun m n => v ≤ (𝓕.term n).hull (X n ^ m) (fun _ => η * m * 𝓕.unit n)
@@ -90,10 +83,6 @@ theorem Lists.edge_smul {t : ℝ} (h : Lists l) (x : Nef ξ) (p : 0 ≤ t) : edg
     exact eventually_mem_nhdsWithin.mono fun η e => by simpa [mul_smul] using root_smul h.nodup h.ne (nef_ample x (le_of_lt e)) p.le
   obtain rfl | p := p.eq_or_lt
   exacts [by simpa [two_mul] using k .zero two_pos, k x p]
-
-theorem Lists.edge_add {ξ'} (h : Lists l) (x : Nef ξ) (y : Nef ξ') : edge l ξ + edge l ξ' ≤ edge l (ξ + ξ') := by
-  refine le_of_tendsto_of_tendsto ((tendsto_edge h.nodup x).add (tendsto_edge h.nodup y)) ((tendsto_edge h.nodup (x.add y)).comp (tendsto_mul_nhdsGT two_pos)) ?_
-  exact eventually_mem_nhdsWithin.mono fun η e => (root_add h.nodup h.ne (nef_ample x (le_of_lt e)) (nef_ample y (le_of_lt e))).trans_eq (congrArg (root l) (by module))
 
 theorem Lists.sum_le (h : Lists l) (u : Under (Fintype.card ι) J c L) (x : 𝓕.Rational X) : ∑ j ∈ J, c j * 𝓕.hull X (L j) ≤ edge l (𝓕.cls X) := by
   refine ge_of_tendsto (tendsto_edge h.nodup (.cls X)) (eventually_mem_nhdsWithin.mono fun η p => (sum_le_root h.nodup h.ne p (h.length ▸ u) x).trans_eq' ?_)
@@ -168,11 +157,6 @@ theorem Lists.volume_eq (h : Lists l) (n : Nef ξ) : 𝓕.volume ξ = edge l ξ 
   obtain ⟨X, x, e⟩ := n.exists_cls
   obtain ⟨Y, y, f, v⟩ := Classical.epsilon_spec (p := fun v => ∃ X, 𝓕.Rational X ∧ 𝓕.cls X = ξ ∧ 𝓕.HasVolume X v) ⟨_, X, x, e, h.hasVolume x⟩
   exact hasVolume_unique v (f ▸ h.hasVolume y)
-
-theorem Lists.edge_ample (h : Lists l) (n : Nef ξ) (p : 0 < η) : edge l (ξ + η • 𝓕.rulings) ≤ root l (ξ + η • 𝓕.rulings) :=
-  le_of_tendsto_of_tendsto (tendsto_edge h.nodup (nef_ample n p.le))
-    ((Continuous.tendsto' (f := fun δ => root l (ξ + η • 𝓕.rulings) + root l (ξ + η • 𝓕.rulings) * (η⁻¹ * δ)) (by fun_prop) 0 _ (by simp)).mono_left nhdsWithin_le_nhds)
-    (eventually_mem_nhdsWithin.mono fun _ d => root_shift h.nodup h.ne n p (le_of_lt d))
 
 end
 end Maass.Varieties.Volume

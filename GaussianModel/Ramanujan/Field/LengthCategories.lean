@@ -107,17 +107,6 @@ theorem mono (h : C.Over F') (l : F ≤ F') : C.Over F := let ⟨R, _, _, j, T�
 theorem exists_scale (h : C.Over F) (l : 0 ≤ c) : ∃ D : LenCat K, D.Over F ∧ Nonempty (LenFunctor K C D c) :=
   let ⟨_, _, _, j, ⟨T⟩⟩ := h; ⟨_, j.over, (Space.exists_scale l).map (T.comp · (one_mul c))⟩
 
-theorem comap (h : D.Over F) (T : LenFunctor K C D c) (l : 0 < c := by positivity) : C.Over F :=
-  let ⟨R, _, _, j, ⟨S⟩⟩ := h; ⟨R, _, _, j, (Space.exists_scale (inv_nonneg.2 l.le)).map ((T.trans S).comp · (mul_inv_cancel₀ l.ne'))⟩
-
-theorem restrict {k : Type} [Field k] [Algebra k K] {C' : LenCat k} (h : C.Over F) (T : C' ⥤ C) [T.Additive]
-    (r : ∀ {X Y} (f : X ⟶ Y), rank (T.map f) = rank f) (s : ∀ (a : k) X, T.map (a • 𝟙 X) = algebraMap k K a • 𝟙 _) : C'.Over F := by
-  obtain ⟨R, _, _, j, ⟨S⟩⟩ := h
-  let _ := algebraOfFixed ((algebraMap K R).comp (algebraMap k K)) (by simp)
-  obtain ⟨G, _, -, -, a, b⟩ := Space.exists_additive K k (Space.op k (R := R)).toRingHom
-  have : (T ⋙ S.toFunctor ⋙ G).Linear k := linear_of_id fun c X => by simpa [s] using b (algebraMap k K c) c ((Space.op k).commutes c) _
-  exact ⟨R, _, ‹_›, j, ⟨.ofRank (T ⋙ S.toFunctor ⋙ G) fun f => by simp [a, rank_map S.toFunctor, r]⟩⟩
-
 theorem ultra {ι : Type} (𝒰 : Ultrafilter ι) {C : ι → LenCat K} (h : ∀ i, (C i).Over F) : (LenCat.ultra 𝒰 C).Over F := by
   choose Q _ _ j T using h
   obtain ⟨R, _, _, ψ, j, t⟩ := Fld.exists_limit (K := K) 𝒰 j

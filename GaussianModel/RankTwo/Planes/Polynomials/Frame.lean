@@ -60,9 +60,6 @@ theorem taylorSize_nonneg : 0 ≤ taylorSize W c := add_nonneg le_sup_right fun 
 
 theorem degree_taylorSize_le (c : ℚ) : ddeg (taylorSize W c) ≤ Real.log (max |c.num| c.den) + Real.log 2 := by simpa [taylorSize] using W.degree_size_rat_le c
 
-theorem taylorSize_int (c : ℤ) : taylorSize W c ≤ (Real.log |c| + Real.log 2) • W.infty := by
-  rw [add_smul]; exact add_le_add_left (sup_le (W.size_int_le c) fun z => mul_nonneg (by simpa using Real.log_intCast_nonneg c) (W.infty_nonneg z)) _
-
 theorem Coeffs.X_add_C_pow {Z} (c : Qbar) (r : (Width.N τ).Ratio n t) (l : ∀ᶠ i in τ.𝒰, k i ≤ n i) :
     Coeffs (W.SizeOn Z (t • taylorSize W c)) fun i => (X + C c) ^ k i := fun j => by
   simp only [coeff_X_add_C_pow, taylorSize, smul_add, smul_smul]
@@ -91,9 +88,6 @@ theorem on_kernel : On F.sites (F.kernel κ v c ε) := Class.inf _ F.on_polys (F
 theorem bdl_hasMap_oper (h : IsOper Adm T) : Bdl.HasMap (F.oper κ κ' T) := F.bdl_hasMap_op _ _ h.block
 theorem bdl_hasMap_jet : Bdl.HasMap (F.jet κ c ε) := F.bdl_hasMap_oper (.jet (.adm c) _)
 theorem bdl_frame_kernel : Bdl (F.kernel κ v c ε) := Bdl.inf F.neutral_polys.1 (F.bdl_hasMap_jet.preimage Bdl.bot)
-
-theorem rk_polys_inf {Y : L.Sub Unit} (o : On F.sitesᶜ Y) (z : 0 ≤ v) (l : v ≤ Nat.card κ) : rk (F.polys κ v ⊓ Y.pow κ) = v * rk Y := by
-  rw [rk_inf_pow ⟨_, F.on_polys, o⟩, F.rk_polys z l]
 
 theorem mor_oper (h : IsOper Adm T) (b : ∀ j : τ → ℕ, (∀ᶠ i in τ.𝒰, j i ≤ Q.len v i) → Coeffs (W.Size D) fun i => T i (X ^ j i)) :
     ((F.oper κ κ' T).comp (F.cut κ v)).Mor 0 fun _ => D := by
@@ -138,8 +132,6 @@ variable [Fact (W.infty ⊓ V = 0)]
 
 theorem reduces_oper (h : IsOper (W.Integral V) T) : Reduction.Reduces (red V) (F.oper κ κ' T) ((F.mod V).oper κ κ' T) := F.reduces _ _ h.block
 
-theorem red_oper (h : IsOper (W.Integral V) T) : red V (F.oper κ κ' T).graph = ((F.mod V).oper κ κ' T).graph := F.red_graph _ _ h.block
-
 theorem reduces_jet (p : Powers (W.Integral V) c) : Reduction.Reduces (red V) (F.jet κ c ε) ((F.mod V).jet κ c ε) := F.reduces_oper (.jet p _)
 
 @[simp] theorem red_polys (z : 0 ≤ v) : red V (F.polys κ v) = (F.mod V).polys κ v := by
@@ -154,15 +146,6 @@ theorem red_multiples (q : IsMonic (W.Integral V) Q m t) (l : t ≤ v) (l' : v �
 
 theorem red_kernel (p : Powers (W.Integral V) c) (z : 0 ≤ ε) (l : ε ≤ v) (l' : v ≤ Nat.card κ) : red V (F.kernel κ v c ε) = (F.mod V).kernel κ v c ε := by
   rw [F.kernel_eq (.adm c) z, (F.mod V).kernel_eq p z, F.red_multiples (.root p z) l l']
-
-theorem rk_mod_polys_inf {Y : (Red V).Sub Unit} (o : RedOn V F.sitesᶜ Y) (z : 0 ≤ v) (l : v ≤ Nat.card κ) : rk ((F.mod V).polys κ v ⊓ Y.pow κ) = v * rk Y := by
-  have h := rk_tens_red o ((compl_compl F.sites).symm ▸ F.on_polys (κ := κ) (v := v))
-  rw [F.rk_polys z l, F.red_polys z, mul_comm, ← rk_reindex (.punitProd κ)] at h
-  convert h using 2; ext; simp [and_comm]
-
-theorem distAt_kernel_le (o : PosDiv V) (p : Powers (W.Integral V) c) (p' : Powers (W.Integral V) c') (z : 0 ≤ ε) (z' : 0 ≤ θ) (l : ε ≤ v) (l' : v ≤ Nat.card κ)
-    (k : (F.mod V).Kills fun i => (c' - c) ^ Q.len θ i) : distAt V (F.kernel κ v c ε) (F.kernel κ v c' ε) ≤ 2 * θ := by
-  rw [distAt_eq o, F.red_kernel p z l l', F.red_kernel p' z l l']; exact Acts.dist_kernel_le _ p p' z z' l l' k
 
 end Frame
 end RankTwoForms.Planes

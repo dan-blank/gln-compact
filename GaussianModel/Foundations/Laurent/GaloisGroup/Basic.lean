@@ -59,8 +59,6 @@ theorem push_conjHom (Y : Cover R G) (g : G) : Y.push (conjHom g) ≋ Y := let �
 
 theorem exists_group (Y : Cover R G) : ∃ Γ, Y.HasGroup Γ := let ⟨_, h⟩ := Y.exists_hom; ⟨_, h.hasGroup⟩
 
-theorem Reduces.isClosed (h : Y.Reduces Γ) : IsClosed (Γ : Set G) := h.1
-
 theorem Reduces.of_conjLE (h : Y.Reduces Γ) (l : ConjLE Γ N) (c : IsClosed (N : Set G)) : Y.Reduces N :=
   let ⟨_, _, k⟩ := Y.exists_hom; (k.reduces_iff c).2 ((k.hasGroup.2 h).trans l)
 
@@ -75,8 +73,6 @@ theorem reduces_iff : Y.Reduces N ↔ IsClosed (N : Set G) ∧ ConjLE Γ N := �
 theorem unique (k : Y.HasGroup Γ') : ∃ g, Γ.map (conjHom g : G →ₜ* G) = Γ' := (h.2 k.1).antisymm (k.2 h.1) k.isClosed
 
 theorem eq_of_le (k : Y.Reduces N) (l : N ≤ Γ) : N = Γ := (h.2 k).eq_of_le h.isClosed l
-theorem eq_of_normal [Γ.Normal] (k : Y.HasGroup Γ') : Γ' = Γ := h.eq_of_le k.1 (k.2 h.1).le
-
 theorem exists_hom : ∃ f, Y.HasHom f ∧ (f : AbsGal R →* G).range = Γ :=
   let ⟨f, k⟩ := Y.exists_hom; let ⟨g, e⟩ := k.hasGroup.unique h; ⟨_, k.conj g, (range_hom_comp _ f).trans e⟩
 
@@ -87,9 +83,6 @@ theorem push (π : G →ₜ* H) : (Y.push π).HasGroup (Γ.map π) := by
 
 theorem conj (g : G) : Y.HasGroup (Γ.map (conjHom g : G →ₜ* G)) := (h.push _).of_iso (Y.push_conjHom g)
 
-theorem exists_image (φ : R →ₒ R') : ∃ N ≤ Γ, (Y.image φ).HasGroup N := by
-  obtain ⟨f, k, rfl⟩ := h.exists_hom; refine ⟨_, ?_, (k.image φ).hasGroup⟩; exact fun _ ⟨_, e⟩ => ⟨_, e⟩
-
 end HasGroup
 
 theorem Reduces.exists_group (h : Y.Reduces N) : ∃ Γ ≤ N, Y.HasGroup Γ :=
@@ -99,56 +92,20 @@ theorem hasGroup_iff_minimal : Y.HasGroup Γ ↔ Minimal Y.Reduces Γ :=
   ⟨fun h => ⟨h.1, fun _ k l => (h.eq_of_le k l).ge⟩, fun h => let ⟨_, l, k⟩ := h.1.exists_group; h.eq_of_le k.1 l ▸ k⟩
 
 theorem Reduces.mono (h : Y.Reduces Γ) (l : Γ ≤ N) (c : IsClosed (N : Set G)) : Y.Reduces N := h.of_conjLE (.of_le l) c
-theorem Reduces.of_iso (h : Y.Reduces N) (i : Y ≋ Y') : Y'.Reduces N := let ⟨_, l, k⟩ := h.exists_group; (k.of_iso i).1.mono l h.1
 theorem Reduces.image (φ : R →ₒ R') : Y.Reduces N → (Y.image φ).Reduces N := fun ⟨c, _, h⟩ => ⟨c, _, h.image φ⟩
 @[simp] theorem reduces_top : Y.Reduces ⊤ := let ⟨_, h⟩ := Y.exists_group; h.1.mono le_top isClosed_univ
 
 theorem Reduces.push (h : Y.Reduces N) (π : G →ₜ* H) : (Y.push π).Reduces (N.map π) :=
   let ⟨_, l, k⟩ := h.exists_group; (k.push π).1.mono (Subgroup.map_mono l) (h.1.isCompact.image π.continuous).isClosed
 
-theorem Isomorphic.reduces_iff (i : Y ≋ Y') : Y.Reduces N ↔ Y'.Reduces N := ⟨(·.of_iso i), (·.of_iso i.symm)⟩
-theorem Isomorphic.hasGroup_iff (i : Y ≋ Y') : Y.HasGroup Γ ↔ Y'.HasGroup Γ := ⟨(·.of_iso i), (·.of_iso i.symm)⟩
-
 theorem hasGroup_image_iff (h : ∀ N, (Y.image φ).Reduces N → Y.Reduces N) : (Y.image φ).HasGroup Γ ↔ Y.HasGroup Γ := by
   rw [hasGroup_iff_minimal, hasGroup_iff_minimal, funext fun N => propext ⟨h N, .image φ⟩]
 
-theorem Reduces.of_surjective (h : (Y.image φ).Reduces N) (s : Surjective φ) : Y.Reduces N := by
-  obtain ⟨ψ, -, e⟩ := φ.exists_inverse s; simpa [e] using h.image ψ
-
-theorem hasGroup_image_of_surjective (s : Surjective φ) : (Y.image φ).HasGroup Γ ↔ Y.HasGroup Γ := hasGroup_image_iff fun _ h => h.of_surjective s
-
-theorem hasGroup_bot : Y.HasGroup ⊥ ↔ Y ≋ 1 := by
-  refine ⟨fun h => ?_, fun i => MonoidHom.range_one (G := AbsGal R) (N := G) ▸ (hasHom_one.of_iso i.symm).hasGroup⟩
-  obtain ⟨f, k, e⟩ := h.exists_hom
-  obtain rfl : f = 1 := ContinuousMonoidHom.ext fun d => e.le ⟨d, rfl⟩
-  exact k.iso hasHom_one
-
-theorem HasGroup.iso_one_iff (h : Y.HasGroup Γ) : Y ≋ 1 ↔ Γ = ⊥ := hasGroup_bot.symm.trans ⟨(·.eq_of_normal h), (· ▸ h)⟩
-
-theorem connected_iff : Y.Connected ↔ ∀ N, Y.Reduces N → N = ⊤ := ⟨fun h _ k => (h.2 k).eq_top, fun h => ⟨reduces_top, fun k => .of_le (h _ k).ge⟩⟩
 theorem HasGroup.connected_iff (h : Y.HasGroup Γ) : Y.Connected ↔ Γ = ⊤ := ⟨fun k => (k.2 h.1).eq_top, fun e => show Y.HasGroup ⊤ from e ▸ h⟩
-theorem HasHom.connected_iff (h : Y.HasHom f) : Y.Connected ↔ Surjective f := h.hasGroup.connected_iff.trans MonoidHom.range_eq_top
-theorem Isomorphic.connected_iff (i : Y ≋ Y') : Y.Connected ↔ Y'.Connected := i.hasGroup_iff
-
 namespace Connected
 
 theorem hasGroup (h : Y.Connected) : Y.HasGroup ⊤ := h
-theorem of_iso (h : Y.Connected) (i : Y ≋ Y') : Y'.Connected := i.connected_iff.1 h
-theorem image (h : Y.Connected) (s : Surjective φ) : (Y.image φ).Connected := (hasGroup_image_of_surjective s).2 h
 theorem push (h : Y.Connected) {π : G →ₜ* H} (s : Surjective π) : (Y.push π).Connected := (h.hasGroup.push π).connected_iff.2 (Subgroup.map_top_of_surjective _ s)
-theorem subsingleton (h : Y.Connected) (i : Y ≋ 1) : Subsingleton G := Subgroup.subsingleton_iff.1 (subsingleton_of_bot_eq_top (h.hasGroup.iso_one_iff.1 i).symm)
-
-theorem exists_central (h : Y.Connected) {m n} (i : Y.IsIso Y' m) (j : Y.IsIso Y' n) :
-    ∃ z ∈ Subgroup.center G, ∀ a b, a ⫫ b → n a b = (m a b).map (· * z) := by
-  obtain ⟨f, u', k⟩ := Y'.exists_hom
-  obtain ⟨u, i, p⟩ := k.of_isIso i
-  obtain ⟨v, j, q⟩ := k.of_isIso j
-  obtain ⟨z, rfl, e⟩ := i.exists_translate j
-  have c : ∀ g, g * z = z * g := ((HasHom.connected_iff ⟨u, i⟩).1 h).forall.2 fun d => by simpa [mul_assoc] using congr(z * $e d).symm
-  refine ⟨z, Subgroup.mem_center_iff.2 c, fun a b ab => (Label.image_inj (emb R)).1 ?_⟩
-  obtain ⟨P, x, y⟩ := (Apart.labels (by apart : u a ⫫ u' b)).exists_pair
-  rw [Label.image_map, ← Link.image_apply, ← Link.image_apply, p, q]; simp [ab, ← x, ← y, mul_assoc, c _⁻¹]
-
 end Connected
 end Cover
 end GaussianFoundations.Laurent

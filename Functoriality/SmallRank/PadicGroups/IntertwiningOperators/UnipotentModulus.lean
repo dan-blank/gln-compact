@@ -39,22 +39,6 @@ def cA {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (V : Sub
   map_mul' x y := Subtype.ext (by simp [mul_assoc])
   continuous_toFun := by fun_prop
   continuous_invFun := by fun_prop
-theorem doubledWeight_eq_of_regular_eq (hl : 𝔣.Reg l) (l' : 𝔣.Ch) {a b} (e : wtL (𝔣.up l) a = wtL (𝔣.up l) b) :
-    wtL (𝔣.up l') a = wtL (𝔣.up l') b := by
-  rcases a with a | a <;> rcases b with b | b <;>
-    simp only [wtL, Fam.up, Sum.elim_inl, Sum.elim_inr, neg_inj] at e ⊢ <;>
-    obtain ⟨h1, h2⟩ := hl (𝔣.β.blk a) (𝔣.β.blk b)
-  · rw [of_not_not (mt h2 (not_not.2 e))]
-  · omega
-  · omega
-  · rw [of_not_not (mt h2 (not_not.2 e))]
-theorem S_eq (hl : 𝔣.Reg l) : localUnipotentRadicalSp v (𝔣.up l') ⊓ parabolicSp v (-𝔣.up l) ⊓ leviSp v 0 = 𝔣.S l l' := by
-  refine le_antisymm (fun g h => ⟨h.1.1, mem_uSp.2 fun a b e => ?_⟩) fun g h =>
-    ⟨⟨h.1, uSp_le _ h.2⟩, mem_leviSp.2 fun a b e => absurd (by cases a <;> cases b <;> simp [wtL]) e⟩
-  rcases e.lt_or_eq with e | e
-  · rw [mem_parabolicSp.1 h.1.2 a b e, one_apply_ne fun c => by simp [c] at e]
-  · rw [doubledWeight_neg, doubledWeight_neg, neg_inj] at e
-    exact mem_uSp.1 h.1.1 a b (doubledWeight_eq_of_regular_eq hl l' e).le
 variable (𝔣) in
 def RR (l : 𝔣.Ch) (i : Fin 𝔣.β.r) : ℤ := ∑ a ∈ Finset.univ.filter fun a => 𝔣.β.blk a ≠ i,
     ((l i - 𝔣.up l a).sign + (l i + 𝔣.up l a).sign) + (l i).sign * (Fintype.card (𝔣.β.B i) + 1)

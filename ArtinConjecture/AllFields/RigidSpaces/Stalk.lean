@@ -87,18 +87,4 @@ theorem PEtale.isCohenMacaulay_of_pEtale_of_mem_jacobson [IsCM A] (h : PEtale p 
     exact Ideal.mem_sInf.1 hp ⟨bot_le, m⟩)
   exact c.isCohenMacaulay_iff_of_cover.1 (d.isCohenMacaulay_iff_of_cover.2 inferInstance)
 
-theorem Stalk.normalAt [CharP A p] (h : PEtale p f) (Q : Ideal B) [Q.IsPrime] (reg : IsRegularLocalRing (Localization.AtPrime (Q.comap f))) :
-    NormalAt Q := by
-  have := ((etale_local h (Q.comap f) Q rfl).regular_iff (by
-    rw [← map_natCast ((algebraMap B _).comp f), CharP.cast_eq_zero, map_zero]; exact zero_mem _)).2 reg
-  have := RegularLocalRings.ufd (Localization.AtPrime Q)
-  have := RegularLocalRings.isDomain (Localization.AtPrime Q)
-  exact ⟨this, inferInstance⟩
-
-theorem PEtale.normal [CharP A p] [IsDomain A] [IsIntegrallyClosed A] [IsLocalRing B] (h : PEtale p f) :
-    IsDomain B ∧ IsIntegrallyClosed B :=
-  let := f.toAlgebra
-  have : Module.Flat A B := h.flat (by rw [← map_natCast f, CharP.cast_eq_zero, map_zero]; exact zero_mem _)
-  Stalk.normal_of_flat (A := A) (Stalk.normalAt h)
-
 end ArtinAllFields

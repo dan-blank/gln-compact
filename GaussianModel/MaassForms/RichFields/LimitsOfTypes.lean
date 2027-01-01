@@ -49,15 +49,6 @@ theorem copy (h : Tracks l j B A Y X) (p : Perm Site) : Tracks l j B A (fun t =>
   refine ⟨e', ?_, by simpa only [v, Emb.dist_eq] using h.2⟩
   exact (congrArg _ (v (.refl k) A)).trans_lt (((perm p).dist_eq ..).trans_lt h.1)
 
-theorem finsetInf {β : Type*} {X : β → Ω.Sub ι} {Y : ∀ t, β → (E t).Sub ι} (h : ∀ a, Tracks l j B A (Y · a) (X a)) (S : Finset β) :
-    Tracks l j B A (fun t => S.inf (Y t)) (S.inf X) := by
-  induction S using Finset.cons_induction with
-  | empty => simpa using const (l := l) (j := j) (A := A) (B := B) (k.top (ι := ι))
-  | cons a S _ ih => simpa only [Finset.inf_cons] using (h a).inf ih
-
-theorem sigma {ι : α → Type} [∀ a, Finite (ι a)] {X : ∀ a, Ω.Sub (ι a)} {Y : ∀ t a, (E t).Sub (ι a)} (h : ∀ a, Tracks l j B A (Y · a) (X a)) :
-    Tracks l j B A (fun t => .sigma (Y t)) (.sigma X) := finsetInf (fun a => (h a).comap _) _
-
 theorem prod {X' : Ω.Sub κ} {Y' : ∀ t, (E t).Sub κ} (h : Tracks l j B A Y X) (h' : Tracks l j B A Y' X') :
     Tracks l j B A (fun t => (Y t).prod (Y' t)) (X.prod X') := (h.comap _).inf (h'.comap _)
 
@@ -94,13 +85,6 @@ theorem tendsto_rk (y : Tracks l j B A Y X) : Tendsto (fun t => rk (Y t)) l (�
   have b := (abs_rk_sub_le ..).trans_lt b
   simp only [Real.dist_eq, abs_lt] at a b c ⊢
   constructor <;> linarith [a.1, a.2, b.1, b.2, c.1, c.2]
-
-theorem tendsto_dist (y : Tracks l j B A Y X) (y' : Tracks l j B A Y' X') : Tendsto (fun t => dist (Y t) (Y' t)) l (𝓝 (dist X X')) := by
-  simpa only [dist_eq_rk] using (h.tendsto_rk (y.sup y')).sub (h.tendsto_rk (y.inf y'))
-
-theorem of_tracks {r : H → Type} [∀ a, Finite (r a)] {X : ∀ a, Ω.Sub (r a)} {Y : ∀ t a, (E t).Sub (r a)}
-    (y : ∀ a, Tracks l j B A (Y · a) (X a)) : TendsToType l j Y X := fun _ _ p g _ c =>
-  h.tendsto_rk ((Tracks.sigma fun a => (y (g a)).copy (p a)).inf (.const c))
 
 def field (x : ∀ t, PPoint F (E t)) : SubField Ω :=
   have key {ι : Type} [Finite ι] {X : Ω.Sub ι} {Y} (m : F X) (y : Tracks l j B A Y X) (c : ∀ t, x t X ≤ Y t ∨ Y t ≤ x t X) :
@@ -154,15 +138,6 @@ end NearValues
 namespace BecomeGeneric
 variable {x : ∀ t, PPoint F (E t)}
 
-theorem of_const (e : ∀ t, (x t).Extends (j t))
-    (h : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X K : Ω.Sub ι⦄, F X → k K → Tendsto (fun t => rk (x t X ⊓ j t K)) l (𝓝 (rk (X ⊓ K)))) : BecomeGeneric l x := by
-  obtain _ | ⟨⟨t⟩⟩ := isEmpty_or_nonempty T
-  · exact fun _ _ _ _ _ _ => tendsto_of_isEmpty
-  have m (X : F.Members) := X.2.2
-  refine TendsToType.becomeGeneric (A := fun X : F.Members => X.2.1) (fun _ _ p g K c => ?_) e
-    (by rw [SubField.adjoin, SubField.gen_members, sup_eq_right.2 (e t).le])
-  simpa only [PPoint.map_blockOf _ m] using h (blockOf_mem m p g) c
-
 variable (h : BecomeGeneric l x)
 include h
 
@@ -207,18 +182,6 @@ theorem finsetInf {β : Type*} {X : β → Ω.Sub ι} {Y : ∀ t, β → (E t).S
   | empty => simpa using NearValues.self (l := l) (x := x) (F.top (ι := ι))
   | cons a S _ ih => simpa only [Finset.inf_cons] using h.inf (y a) ih
 
-theorem finsetSup {β : Type*} {X : β → Ω.Sub ι} {Y : ∀ t, β → (E t).Sub ι} (y : ∀ a, NearValues l x (X a) (Y · a)) (S : Finset β) :
-    NearValues l x (S.sup X) fun t => S.sup (Y t) := by
-  induction S using Finset.cons_induction with
-  | empty => simpa using NearValues.self (l := l) (x := x) (F.bot (ι := ι))
-  | cons a S _ ih => simpa only [Finset.sup_cons] using h.sup (y a) ih
-
-theorem eval (c : ∀ t, (x t).Extends (j t)) (e : Expr k.toClass s ι) (m : ∀ g, F (A g)) :
-    Tendsto (fun t => dist (x t (e.eval (.id _) A)) (e.eval (j t).toPHom fun g => x t (A g))) l (𝓝 0) := by
-  obtain _ | ⟨⟨t⟩⟩ := isEmpty_or_nonempty T
-  · exact tendsto_of_isEmpty
-  simpa [Expr.eval, m, (c _).eq e.const] using (h.relImage (.self ((c t).le e.const)) (.self (F.sigma fun a => m (e.g a)))).tendsto
-
 def limits {Ω' : Lin} [Sited Ω'] {x : T → PPoint F Ω'} (h : BecomeGeneric l x) (σ : PartialFieldEmb F Ω') : SubField Ω :=
   have key {ι : Type} [Finite ι] {X : Ω.Sub ι} {Y Z} (y : NearValues l x X Y) (z : Tendsto Y l (𝓝 Z)) : Tendsto (x · X) l (𝓝 Z) :=
     z.congr_dist (by simpa only [dist_comm] using y.tendsto)
@@ -244,9 +207,5 @@ theorem PPoint.tendsto_adjoin {Ω' : Lin} [Sited Ω'] (x : T → PPoint (k.adjoi
   have h : BecomeGeneric l x := (TendsToType.of_tendsto t gen).becomeGeneric fun t => ⟨k.le_adjoin A, const t _⟩
   exact ((SubField.adjoin_le (F := h.limits σ)).2
     ⟨fun _ _ X c => ⟨SubField.adjoin_const c, by simp only [const _ X c, tendsto_const_nhds]⟩, fun g => ⟨k.adjoin_self A g, gen g⟩⟩ m).2
-
-theorem PPoint.eq_adjoin {Ω' : Lin} [Sited Ω'] (x : PPoint (k.adjoin A) Ω') (σ : PartialFieldEmb (k.adjoin A) Ω')
-    (const : ∀ {ι : Type} [Finite ι] (X : Ω.Sub ι), k X → x X = σ X) (gen : ∀ g, x (A g) = σ (A g)) (m : k.adjoin A X) : x X = σ X :=
-  tendsto_const_nhds_iff.1 (tendsto_adjoin (l := atTop) (fun _ : ℕ => x) σ (fun _ => const) (by simp [gen]) m)
 
 end Maass

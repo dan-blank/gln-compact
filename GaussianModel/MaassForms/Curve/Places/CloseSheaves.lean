@@ -35,7 +35,6 @@ theorem sup (k : Close δ F' G') : Close (ε + δ) (F ⊔ F') (G ⊔ G') :=
 protected theorem map (f : Mat ι κ) : Close ε (F.map f) (G.map f) := ⟨by simp [h.1], by linarith [h.2, len_map_le f h.1.le, len_map_le f h.1.ge]⟩
 protected theorem comap (f : Mat κ ι) : Close ε (F.comap f) (G.comap f) :=
   ⟨by simp [h.1], by linarith [h.2, len_comap_le f h.1.le, len_comap_le f h.1.ge]⟩
-protected theorem move (g) : Close ε (move g F) (move g G) := ⟨by simp [h.1], by simpa using h.2⟩
 protected theorem left (κ : Type) [Finite κ] : Close (Nat.card κ * ε) (F.left κ) (G.left κ) :=
   ⟨by simp [h.1], by rw [len_left, len_left, ← mul_add]; gcongr; exact h.2⟩
 

@@ -48,8 +48,4 @@ theorem exists_pow_smul_norm_le_one₂ {l : ℕ} [Fact l.Prime] {w : ℕ} (x : F
   choose m hm using this
   refine ⟨∑ i, m i, fun i => hm i _ ?_⟩
   exact Finset.single_le_sum (fun j _ => Nat.zero_le (m j)) (Finset.mem_univ i)
-theorem ringEquiv_pow_apply_of_fixed {F : Type} [Field F] (s : F ≃+* F) (t : F) (h : s t = t) (n : ℕ) : (s ^ n) t = t := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [pow_succ]; show (s ^ n) (s t) = t; rw [h, ih]
 end PadicSections.G.LocalCurveModels

@@ -28,14 +28,8 @@ variable {L v}
 
 namespace RamifiedExtension
 
-theorem isRamified (w : v.RamifiedExtension L) : w.1.IsRamified K := w.2.2
-
 instance : Coe (v.RamifiedExtension L) (v.Extension L) where
   coe w := ⟨w.1, w.2.1⟩
-
-theorem isComplex (w : v.RamifiedExtension L) :
-    (w.1 : InfinitePlace L).IsComplex :=
-  (isRamified_iff.1 w.isRamified).1
 
 end RamifiedExtension
 

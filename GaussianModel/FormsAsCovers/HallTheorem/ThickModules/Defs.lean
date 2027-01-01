@@ -27,10 +27,6 @@ variable {X : Pads K E} {j : K →ₒ R} {S : Set GaussianFoundations.Site} {deg
 
 def one (v : V) : R := M.act v v 1
 
-structure IsHom {C : Type*} [Category C] [Preadditive C] {Y : C} (ρ : R →+* End Y) (φ : V → End Y) : Prop where
-  wild (v) : ActsOn ρ ρ S (φ v)
-  comm {v w s} : s ∈ X.𝒜 (deg w - deg v) → φ w * ρ (M.act v w s) = ρ (M'.act v w s) * φ v
-
 end SecMod
 
 end FormsAsCovers.Hall

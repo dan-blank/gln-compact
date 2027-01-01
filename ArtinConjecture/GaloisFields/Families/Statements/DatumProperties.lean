@@ -63,48 +63,15 @@ structure F0 (D : Datum B) where
 
 namespace F0
 variable {D : Datum B} (A : F0 D)
-def TildeCompositumField : Fld := D.K ⊔ A.Mt
-def IsDisjointTotallyRealField (Ω : Fld) : Prop := D.F ≤ Ω ∧ Ω ⊓ A.TildeCompositumField = D.F ∧ TotReal Ω ∧ (∀ g ∈ Gal D.F, ∀ x ∈ Ω, g x ∈ Ω) ∧
-  ∀ n, cyc (B.p ^ n) ≤ D.K ⊔ Ω
 abbrev Wax : Type := Multiplicative (Fin A.dW → ℤ_[B.p])
 def xi (g : AbsGaloisRat) : A.Wax := Multiplicative.ofAdd (A.a g)
 def ValIn (c : Coef B) : Prop := ∀ g ∈ Gal (D.kF ⊔ A.M), (A.ψ g).val 0 0 ∈ Oof B c.Ep
-abbrev AxisIwasawaAlgebra (c : Coef B) : Type := ArtinSoluble.Iwasawa c.O A.Wax
-def psiIntegral (c : Coef B) (g : AbsGaloisRat) : c.O := if h : (A.ψ g).val 0 0 ∈ Oof B c.Ep then ⟨_, h⟩ else 0
-def InducedAxisMatrix (c : Coef B) (g : AbsGaloisRat) : Matrix (Fin B.p) (Fin B.p) (A.AxisIwasawaAlgebra c) := fun x y =>
-  if (A.t x)⁻¹ * g * A.t y ∈ Gal (D.kF ⊔ A.M) then
-    algebraMap c.O (A.AxisIwasawaAlgebra c) (A.psiIntegral c ((A.t x)⁻¹ * g * A.t y)) * ArtinSoluble.Iwasawa.of c.O (A.xi ((A.t x)⁻¹ * g * A.t y)) else 0
-def IsInducedFrobeniusPolynomial (c : Coef B) (w : ℕ → RamanujanSelberg.Pl D.K) (Q : (A.AxisIwasawaAlgebra c)[X]) : Prop :=
-  ∀ (P : ℕ → Ideal Zb) (f : ℕ → AbsGaloisRat), (∀ n, Lies (P n) (w n) ∧ IsFrob D.K (P n) (f n)) →
-    ∀ i, IsIwasawaUltralimit B.p (fun n => (A.InducedAxisMatrix c (f n)⁻¹).charpolyRev.coeff i) (Q.coeff i)
 def psiEta (η : A.Wax →* (Ql B.p)ˣ) : Rep B.p 1 := fun g =>
   A.ψ g * Units.map (Matrix.scalar (Fin 1)).toMonoidHom (η (A.xi g))
 def IsPi (η : A.Wax →* (Ql B.p)ˣ) (φ : RamanujanSelberg.G D.K D.N → ℂ) : Prop :=
   ∃ h : RamanujanSelberg.IsCuspForm φ, ArtinGalois.Aut.Belongs B.iC ⟨D.N, B.fp.out.pos, φ, h⟩ (IndRep A.t (D.kF ⊔ A.M) (A.psiEta η)) ∧
     HasWt (basic D) φ ∧ ∀ w : RamanujanSelberg.Pl D.K, (B.p : 𝓞 D.K) ∉ w.asIdeal → ArtinGalois.Aut.Unr w φ
-def IsWeightToAxisArtinMap (j : WeightGroup D →* A.Wax) : Prop := Continuous j ∧
-  ∀ ar ε r, LocalCorrespondence.IsLocalLanglandsData ar ε r → ∀ (v : D.P) (i : Qb →+* (LocalCorrespondence.lf v.1).Kb) (σ : Qb →+* Ql B.p) (P : Ideal Zb),
-    RegularReciprocity.St.Over v.1 i → RegularReciprocity.St.InduceSamePrime i σ P → LieOverSamePlace A.Gv P A.Pv →
-    ∀ (x : (v.1.adicCompletionIntegers D.F)ˣ) (u : (LocalCorrespondence.lf v.1).W) (g : AbsGaloisRat), RegularReciprocity.St.IsWeilGroupImage i u g →
-      ((ar (LocalCorrespondence.lf v.1) u : (LocalCorrespondence.lf v.1).Kˣ) : (LocalCorrespondence.lf v.1).K) = (x : v.1.adicCompletionIntegers D.F) →
-      j (QuotientGroup.mk (atv v x)) = A.xi g
-def xj (j : Fin B.p) (g : AbsGaloisRat) : Fin A.dW → ℤ_[B.p] := A.a ((A.t j)⁻¹ * g * A.t j)
 end F0
-
-def AxisWeightMapUnique : Prop := ∀ (B : Base) (D : Datum B) (A : F0 D),
-  (∃! j, A.IsWeightToAxisArtinMap j) ∧ ∀ j, A.IsWeightToAxisArtinMap j → Function.Injective j ∧ j.range.FiniteIndex
-
-def AxisGaloisImageOpen : Prop := ∀ (B : Base) (D : Datum B) (A : F0 D) (Ω : Fld), A.IsDisjointTotallyRealField Ω →
-  IsOpen ((fun g j => A.xj j g) '' (Gal (A.TildeCompositumField ⊔ Ω) : Set AbsGaloisRat)) ∧
-  ∀ (c : Coef B) (n : Fin B.p → ℤ), n ≠ 0 → ∀ Q : Ideal (A.AxisIwasawaAlgebra c), Q.IsPrime → (B.p : A.AxisIwasawaAlgebra c) ∈ Q → ¬ Q.IsMaximal →
-    (∀ m : ℕ, 0 < m → ∃ g ∈ Gal (A.TildeCompositumField ⊔ Ω),
-      (ArtinSoluble.Iwasawa.of c.O (Multiplicative.ofAdd (∑ j, n j • A.xj j g) : A.Wax) : A.AxisIwasawaAlgebra c) ^ m - 1 ∉ Q) ∧
-    ∀ m : ℕ, 0 < m → ∃ g ∈ Gal A.TildeCompositumField, (∀ k, g ∈ Gal (cyc (B.p ^ k))) ∧
-      (ArtinSoluble.Iwasawa.of c.O (Multiplicative.ofAdd (∑ j, n j • A.xj j g) : A.Wax) : A.AxisIwasawaAlgebra c) ^ m - 1 ∉ Q
-
-def AxisCharacterTheorem : Prop := ∀ (B : Base) (D : Datum B) (A : F0 D) (η : A.Wax →* (Ql B.p)ˣ), D.LevelSupportedAwayFromP → D.Neat →
-  (∀ v, v ∈ D.S0 ↔ (B.p : 𝓞 D.F) ∈ v.asIdeal) → IsOfFinOrder η →
-  ∃ φ, A.IsPi η φ ∧ IsInv φ
 
 section join
 open ArtinGalois.Data
@@ -120,9 +87,4 @@ def DatumOf (d11 : ReflectionTowerDatum d10) (D : Datum B) : Prop :=
 def ArisesFromData (D : Datum B) (d8 : I8 d7) (A : F0 D) : Prop :=
   A.ψ = d8.ψ ∧ A.ω = d2.ω ∧ A.cc = d6.c ∧ A.M = D.F ⊔ d6.M ∧ A.Mt = D.F ⊔ d6.Mt ∧ A.Gv = d7.frakKCompositumM ∧ A.Pv = d8.Pv
 end join
-def F0_join : Prop := ∀ (B : Base) (d1 : Data.I1) (d2 : Data.I2 d1) (d3 : Data.I3 B.p d1 d2) (d4 : Data.I4 d3)
-  (d5 : Data.I5 d4) (d6 : Data.I6 d5) (d7 : Data.I7 d6) (d8 : Data.I8 d7) (d9 : Data.I9 d8) (d10 : Data.AuxiliaryFieldDatum d9)
-  (d11 : Data.ReflectionTowerDatum d10), BaseOf B d4 →
-  (∀ F', Data.Ground d9.F d10.Ω F' → ∃ D : Datum B, D.F = F' ∧ DatumOf d11 D) ∧
-  ∀ D : Datum B, DatumOf d11 D → ∃ A : F0 D, ArisesFromData D d8 A ∧ A.IsDisjointTotallyRealField d10.Ω
 end ArtinGalois.Fam

@@ -131,7 +131,6 @@ def rank (x : N) : ℝ := tr (supp x)
 theorem rank_proj (h : IsStarProjection p) : rank p = tr p := by rw [rank, supp_proj h]
 theorem nrm_proj (h : IsStarProjection p) : ‖p‖₂ ^ 2 = tr p := by rw [nrm_sq, h.2, h.1]
 @[simp] theorem rank_nonneg (x : N) : 0 ≤ rank x := tr_nonneg (isProj_supp x).nonneg
-theorem rank_le (x : N) : rank x ≤ tr (1 : N) := tr_mono (isProj_supp x).le_one
 @[simp] theorem rank_zero : rank (0 : N) = 0 := by simp [rank]
 @[simp] theorem rank_one : rank (1 : N) = tr (1 : N) := by simp [rank]
 @[simp] theorem rank_neg (x : N) : rank (-x) = rank x := by simp [rank]

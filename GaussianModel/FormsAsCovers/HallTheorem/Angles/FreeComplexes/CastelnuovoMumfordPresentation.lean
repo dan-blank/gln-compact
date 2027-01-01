@@ -20,11 +20,6 @@ theorem comp_lin (s : W ⟶ A.src) : (O 𝔸 R _).map s ≫ lin 𝔸 d x A = lin
 @[reassoc] theorem lin_comm (u : A.Hom B) : (O 𝔸 R _).map u.src ≫ lin 𝔸 d x B = lin 𝔸 d x A ≫ (O 𝔸 R d).map u.tgt := by
   rw [lin_comp, comp_lin]; simp only [lin, u.comm]
 
-theorem IsGood.shift (h : IsGood d F) (l : a ≤ d + 𝔸.h) (W) : F.dim (((O 𝔸 R a).obj W)⟦(1 : ℤ)⟧) = 0 :=
-  h.low _ fun _ m _ _ => (cohomologyLength_shift_obj ..).trans (cohomologyLength_O_of_ne_zero W (le_add_ρ 𝔸 (l.trans m)) (by omega))
-
-theorem Presents.dim {p : _ ⟶ Y} (h : Presents d x B p) (g : IsGood d F) : corank d x F B = F.dim Y := (h.exact g).trans (h.onto g)
-
 variable [Split R]
 
 variable (𝔸 a) in
@@ -43,43 +38,6 @@ theorem r_desc {f : X ⟶ Y} {g : Y ⟶ Z} (z : f ≫ g = 0) (h : F.r f + F.r g 
   rw [reassoc_of% e, e, z, F.zero] at this
   linarith [F.sylvester k g]
 
-theorem Presents.gain {p : _ ⟶ Y} (h : Presents d x B p) (g : IsGood d F) (v : W ⟶ B.tgt) :
-    Pencil.gain (corank d x F) B v = F.r ((O 𝔸 R d).map v ≫ p) := by
-  have epi {W T} (e : W ⟶ T) [Epi e] : F.r ((O 𝔸 R d).map e) = F.dim ((O 𝔸 R d).obj T) :=
-    (F.le_tgt _).antisymm (by simpa using F.right (section_ ((O 𝔸 R d).map e)) ((O 𝔸 R d).map e))
-  have e := F.exact (isTri_kernel 𝔸 d (cokernel.π v))
-  rw [← F.onto_comp (epi (Abelian.factorThruImage v)), ← Functor.map_comp, Abelian.image.fac] at e
-  have z : (O 𝔸 R d).map v ≫ (O 𝔸 R d).map (cokernel.π v) = 0 := by simp [← Functor.map_comp]
-  let s := biprod.desc (lin 𝔸 d x B) ((O 𝔸 R d).map v)
-  have u := r_desc (k := s) h.zero (add_eq_of_eq_sub' (h.exact g).symm) biprod.inl (by simp [s])
-  have w := r_desc (k := s) z e biprod.inr (by simp [s])
-  have k {X Y Z : 𝔸.Mod R} (q : X ⟶ Y) [IsSplitEpi q] (f : Y ⟶ Z) : F.r (q ≫ f) = F.r f :=
-    (F.right ..).antisymm (by simpa using F.right (section_ q) (q ≫ f))
-  rw [show s ≫ p = biprod.snd ≫ (O 𝔸 R d).map v ≫ p by apply biprod.hom_ext' <;> simp [s, h.zero], k] at u
-  rw [show s ≫ _ = biprod.fst ≫ lin 𝔸 d x B ≫ (O 𝔸 R d).map (cokernel.π v) by apply biprod.hom_ext' <;> simp [s, z], k, lin_comp] at w
-  simp only [Pencil.gain, corank]
-  linarith [epi (cokernel.π v)]
-
-theorem Presents.gain_desc {p : _ ⟶ Y} (h : Presents d x B p) (g : IsGood d F) (v : κ → (W ⟶ B.tgt)) :
-    Pencil.gain (corank d x F) B (biproduct.desc v) = F.r (biproduct.desc fun l => (O 𝔸 R d).map (v l) ≫ p) := by
-  rw [h.gain g, ← F.iso_comp ((O 𝔸 R d).mapBiproduct _).inv, ← Category.assoc, biproduct.mapBiproduct_inv_map_desc]
-  exact congrArg _ (biproduct.hom_ext' _ _ fun l => (biproduct.ι_desc_assoc ..).trans (biproduct.ι_desc (fun l => (O 𝔸 R d).map (v l) ≫ p) l).symm)
-
-theorem Presents.exists_map {p : _ ⟶ Y} (h : Presents d x B p) {q : _ ⟶ X} (t : IsTri (lin 𝔸 d x A) q) (u : κ → A.Hom B) :
-    ∃ f : κ → (X ⟶ Y), (∀ l, q ≫ f l = (O 𝔸 R d).map (u l).tgt ≫ p) ∧
-      ∀ F, IsGood d F → Pencil.gain (corank d x F) B (biproduct.desc fun l => (u l).tgt) = F.r (biproduct.desc f) := by
-  choose f e using fun l => t.desc ((O 𝔸 R d).map (u l).tgt ≫ p) (by rw [← lin_comm_assoc, h.zero, comp_zero])
-  refine ⟨f, e, fun F g => ?_⟩
-  obtain ⟨δ, t⟩ := t.rot
-  obtain ⟨Z, c, s⟩ := IsTri.cone (biproduct.map fun _ : κ => q)
-  have z (l : κ) : F.r (biproduct.π (fun _ => X) l ≫ biproduct.ι (fun _ => X) l ≫ c) ≤ 0 := by
-    obtain ⟨k, w⟩ := t.desc (biproduct.ι (fun _ => X) l ≫ c) (by simpa using biproduct.ι _ l ≫= s.zero)
-    grw [← w, F.right, F.right, F.le_src, g.shift le_rfl]
-  have := (F.sum_le .univ _).trans (Finset.sum_nonpos fun l _ => z l)
-  simp only [← Category.assoc, ← Preadditive.sum_comp, biproduct.total, Category.id_comp] at this
-  rw [h.gain_desc g, ← F.onto_comp (f := biproduct.map fun _ : κ => q) (by linarith [F.exact s, F.nonneg c])]
-  simp [e]
-
 theorem Reg.cone {p : (O 𝔸 R a).obj W ⟶ Y} {q : Y ⟶ Z} (h : Reg (Cells.ρ 𝔸) a Y.obj) (t : IsTri p q) (o : hrank p.hom a 0 = Y.obj.hl a 0) :
     ∀ b, ∀ j ≥ (0 : ℤ), a ≤ b + Cells.ρ 𝔸 → a ≤ b + j • 𝔸.h → Z.obj.hl b j = 0 := by
   have k : Reg (Cells.ρ 𝔸) a Z.obj := fun b j p l m => by
@@ -94,54 +52,5 @@ theorem Reg.onto {p : (O 𝔸 R a).obj W ⟶ Y} (h : Reg (Cells.ρ 𝔸) a Y.obj
   F.onto t (g.low _ fun b m j k => h.cone t o b j k (le_add_ρ 𝔸 (l.trans m)) (le_add_of_le_of_nonneg (l.trans m) (zsmul_nonneg Cells.h_nonneg k)))
 
 theorem Connective.reg (h : Connective d Y) : Reg (Cells.ρ 𝔸) d Y.obj := fun b j p l _ => h b l j p
-
-theorem Presents.of_fibre {k : K ⟶ _} {p : _ ⟶ Y} (t : IsTri k p) (h : Reg (Cells.ρ 𝔸) d Y.obj) (z : lin 𝔸 d x B ≫ p = 0)
-    (o : hrank p.hom d 0 = Y.obj.hl d 0) {l : (O 𝔸 R (d + 𝔸.h)).obj W ⟶ K} (m) (e : l ≫ k = m ≫ lin 𝔸 d x B)
-    (o' : hrank l.hom (d + 𝔸.h) 0 = K.obj.hl (d + 𝔸.h) 0) : Presents d x B p := by
-  have le : d ≤ d + 𝔸.h := le_add_of_nonneg_right Cells.h_nonneg
-  refine ⟨z, fun {F} g => ?_, fun g => h.onto o g le⟩
-  obtain ⟨_, s⟩ := t.rot
-  have reg : Reg (Cells.ρ 𝔸) (d + 𝔸.h) K.obj := fun b j _ u v => by
-    simpa [cohomologyLength_shift_obj] using h.cone s o b (j - 1) (by omega) (le.trans u) (by rwa [sub_smul, one_smul, ← add_sub_assoc, le_sub_iff_add_le])
-  have u := F.onto_comp (reg.onto o' g le_rfl) k
-  have v := F.sylvester (lin 𝔸 d x B) p
-  rw [z, F.zero] at v
-  rw [e] at u
-  rw [corank]
-  linarith [F.exact t, F.right m (lin 𝔸 d x B)]
-
-omit [Split R] in
-theorem size_nonneg (A : Pencil ι (Val R)) : 0 ≤ A.size := add_nonneg (len_nonneg _) (len_nonneg _)
-
-variable (𝔸 d x) in
-theorem exists_presents [Spans 𝔸 x] : ∃ C : ℕ, ∀ (R : Type) [Ring R] [BigLength R] [Split R] (A : Pencil ι (Val R)) (Y) (f : _ ⟶ Y),
-    Connective d Y → lin 𝔸 d x A ≫ f = 0 →
-    ∃ (B : _) (u : A.Hom B) (p : _), Presents d x B p ∧ (O 𝔸 R d).map u.tgt ≫ p = f ∧ B.size ≤ C * (A.size + width d Y) := by
-  refine ⟨Fintype.card (Mon ω d (d + 𝔸.h)) + 1, fun R _ _ _ A Y f h z => ?_⟩
-  obtain ⟨W, c, e, o⟩ := exists_cover d Y
-  obtain ⟨p, p₁, p₂⟩ : ∃ p, (O 𝔸 R d).map biprod.inl ≫ p = f ∧ (O 𝔸 R d).map biprod.inr ≫ p = c :=
-    ⟨(O 𝔸 R d).map biprod.fst ≫ f + (O 𝔸 R d).map biprod.snd ≫ c, by simp [← Functor.map_comp_assoc]⟩
-  obtain ⟨K, k, t⟩ := IsTri.cocone p
-  obtain ⟨W', l, e', o'⟩ := exists_cover (d + 𝔸.h) K
-  obtain ⟨P, i, v, _, w, e''⟩ := exists_lin x (l ≫ k)
-  let B : Pencil ι (Val R) := ⟨A.src ⊞ P, A.tgt ⊞ W, fun i => biprod.desc (A.map i ≫ biprod.inl) (v i)⟩
-  let u : A.Hom B := ⟨biprod.inl, biprod.inl, fun _ => (biprod.inl_desc ..).symm⟩
-  have u' := lin_comm (𝔸 := 𝔸) (d := d) (x := x) (A := ⟨P, _, v⟩) (B := B) ⟨biprod.inr, 𝟙 _, by simp [B]⟩
-  rw [CategoryTheory.Functor.map_id, Category.comp_id, ← w] at u'
-  refine ⟨B, u, p, .of_fibre (B := B) t h.reg ?_ ((hrank_le_tgt ..).antisymm (o ▸ p₂ ▸ hrank_comp_le_right ..)) _ ((Category.assoc ..).trans u'.symm)
-    ((hrank_iso_comp ((isFin _).ι.map ((O 𝔸 R _).map i)) l.hom ..).trans o'), p₁, ?_⟩
-  · have a : (O 𝔸 R _).map biprod.inl ≫ lin 𝔸 d x B ≫ p = 0 := (lin_comm_assoc u p).trans ((_ ≫= p₁).trans z)
-    have b : (O 𝔸 R _).map biprod.inr ≫ lin 𝔸 d x B ≫ p = 0 := by simp [reassoc_of% u', t.zero]
-    rw [← Category.id_comp (_ ≫ p), ← CategoryTheory.Functor.map_id, ← biprod.total]
-    simp [-biprod.total, a, b]
-  · have := cohomologyLength_le_add (FinPart.isExt_iff.1 t.isExt).inv (d + 𝔸.h) 0
-    rw [cohomologyLength_shift₂, zero_add, ← e'] at this
-    replace := ENNReal.toReal_le_add this (cohomologyLength_ne_top₂ Y.2 _ _) (cohomologyLength_ne_top₂ ((O ..).obj _).2 _ _)
-    rw [cohomologyLength_O_eq_ite _ (le_add_ρ 𝔸 (le_add_of_nonneg_right Cells.h_nonneg))] at this
-    simp only [ite_true, ENNReal.toReal_mul, ← BigLength.len_eq, len_biprod, ENNReal.toReal_natCast] at this
-    simp only [Pencil.size, B, len_biprod, width, ← e, ← BigLength.len_eq, e'']
-    push_cast
-    have n := Nat.cast_nonneg (α := ℝ) (Fintype.card (Mon ω d (d + 𝔸.h)))
-    linarith [mul_nonneg n (len_nonneg A.src), mul_nonneg n (Y.obj.hl (d + 𝔸.h) (-1)).toReal_nonneg]
 
 end FormsAsCovers.Hall.Angles.Free

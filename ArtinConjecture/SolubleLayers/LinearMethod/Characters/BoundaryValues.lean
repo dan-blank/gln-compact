@@ -28,10 +28,6 @@ variable {ι} {x y : E.𝔸 Λ} {f g : Chars G ℂ_[p] → F}
 theorem Has.eq (h : Has ι x f) (k : Has ι y g) (e : x = y) : ∀ᶠ χ in E.near ℂ_[p], f χ = g χ := by
   filter_upwards [h.2, k.2] with χ a b using by rw [← a, e, b]
 
-theorem HasBoundaryChainValues.mapDomain {c : Γ →₀ E.𝔸 Λ} {f} (h : HasBoundaryChainValues ι c f) (φ : Γ → α) : HasBoundaryChainValues ι (c.mapDomain φ) fun χ => (f χ).mapDomain φ := by
-  obtain ⟨_, s, g, x, y, h, rfl, rfl⟩ := h
-  exact ⟨_, s, φ ∘ g, x, y, h, by simp [Finsupp.mapDomain_finset_sum], by simp [Finsupp.mapDomain_finset_sum]⟩
-
 variable (hι : IsPoint ι)
 include hι
 

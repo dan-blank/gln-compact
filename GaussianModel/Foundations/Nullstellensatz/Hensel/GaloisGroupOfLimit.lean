@@ -32,14 +32,6 @@ abbrev act (γ : ∀ i, (C i).Γ) : SitedFieldEmbedding Ω Ω := Λ'.fEmb Λ' fu
 
 abbrev base : SitedFieldEmbedding L Ω := Λ.fEmb Λ' fun i => (C i).j
 
-theorem act_mul (γ γ') (X : Ω.Sub ι) : act C Λ' (γ * γ') X = act C Λ' γ' (act C Λ' γ X) := by
-  obtain ⟨X, s, rfl⟩ := Λ'.surjective X
-  simp only [Λ'.fEmb_lim Λ' _ s, Λ'.fEmb_lim Λ' _ (supported_fEmb _ s), Pi.mul_apply, Action.mul_apply]
-
-theorem act_base (γ) (X : L.Sub ι) : act C Λ' γ (base C Λ Λ' X) = base C Λ Λ' X := by
-  obtain ⟨X, s, rfl⟩ := Λ.surjective X
-  simp only [Λ.fEmb_lim Λ' _ s, Λ'.fEmb_lim Λ' _ (supported_fEmb _ s), fun i => (C i).ρ.fixed_apply.1 ((C i).fixed ▸ (C i).j.range_self (X i))]
-
 theorem mem_base {X : Ω.Sub ι} (h : ∀ γ, act C Λ' γ X = X) : ∃ Y, base C Λ Λ' Y = X := by
   obtain ⟨X, s, rfl⟩ := Λ'.surjective X
   have ⟨S, c, o⟩ := s

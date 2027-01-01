@@ -137,9 +137,6 @@ theorem sup_offDiagonalBlockIdeal_le_comap : ordinaryBlockIdeal O D ⊔ offDiago
   rw [SetLike.mem_coe, Ideal.mem_comap, toLocal_univBlock_entry]
   exact Ideal.mem_sup_right (Cond.Eqn.cut v.1 g i k (FlaggedLoci.across_univ (Fin.val_ne_of_ne e))).mem
 
-theorem ne_top : ordinaryBlockIdeal O D ⊔ offDiagonalBlockIdeal O D ≠ ⊤ := fun e =>
-  ((valid (D := D)).prime_diag (O := O) D.f1).ne_top (Ideal.comap_eq_top_iff.1 (top_le_iff.1 (e.ge.trans sup_offDiagonalBlockIdeal_le_comap)))
-
 theorem toB_loc : Cond.loc O (2 * D.b) (RankInduction₂.blk D 0) ≤ (ordinaryBlockIdeal O D).comap (toB O D) := by
   have : IsCNL (𝔹 O D ⧸ ordinaryBlockIdeal O D) :=
     Smo.isCompleteNoetherianLocal_quotient_of_le (le_sup_left : blks O D ≤ ordinaryBlockIdeal O D) (le_sup_left.trans sup_offDiagonalBlockIdeal_le_comap) (((valid (D := D)).prime_diag (O := O) D.f1).comap (toL O D))

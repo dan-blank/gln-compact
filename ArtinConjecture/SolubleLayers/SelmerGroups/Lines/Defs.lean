@@ -59,9 +59,6 @@ def lineSpace : Submodule R (ι ⊕ ι → R) := (ρ.selmerCocyclesTrivialOn A (
 
 variable [Fintype ι] [DecidableEq ι]
 
-open Classical in
-def green : Matrix ι ι R := if h : ∃ G, ρ.lineSpace A S Z Q ℓ = Charts.graph ∅ G then h.choose else 0
-
 def IsGalMat (X Y : ι → R) (M : GalMat R ι) : Prop :=
   ∃ u, Presents (ρ.H1 A (S ∪ primes K Q) Z) (fromRows M.B (M.rows X Y)) u ∧ ∃ z ∈ Z, ∃ H : Matrix (ι ⊕ ι) (Fin M.n ⊕ ι) R,
     M.C = singularFiniteMatrix K Q ℓ (fun g => u (z, g • z)) + H * fromRows M.B (M.rows X Y)

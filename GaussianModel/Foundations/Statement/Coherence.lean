@@ -2,7 +2,7 @@ import GaussianModel.Foundations.Statement.Representations
 import GaussianModel.Foundations.Statement.GaloisExtensions
 import GaussianModel.Foundations.Statement.MatrixCoefficients
 import GaussianModel.Foundations.Motives.Averages.Definition
-import GaussianModel.Foundations.Motives.Digit.Flags
+import GaussianModel.Foundations.Motives.Digit.Variables
 
 noncomputable section
 namespace GaussianFoundations.SlidingFunctions

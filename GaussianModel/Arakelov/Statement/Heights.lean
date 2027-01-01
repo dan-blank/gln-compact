@@ -18,8 +18,6 @@ def zeros (k : Type) [Field k] [Algebra A k] (S : Set (MvPolynomial σ A)) : Set
 
 variable [Algebra A k]
 
-def value {m n : ℕ} {a} (M : Matrix (Fin n) (Fin m) (forms b A a)) (v : σ → k) := (M.map (aeval v ·.1)).mulVecLin
-
 variable (A)
 
 variable [Fintype ι]
@@ -47,11 +45,6 @@ abbrev Var := Σ i, (𝒳.target i).Var
 def ideal : Ideal (MvPolynomial 𝒳.Var ℤ) := ⨅ (x) (t : 𝒳.ι → Qbar), RingHom.ker (aeval fun s : 𝒳.Var => t s.1 * (𝒳.map s.1 x).1.rep s.2)
 
 def points (k : Type) [Field k] : Set (𝒳.Var → k) := zeros Sigma.fst k (𝒳.ideal : Set (MvPolynomial 𝒳.Var ℤ))
-
-def weight (a : 𝒳.ι → ℤ) (v : 𝒳.Var → ℂ) : ℝ := ∑ i, a i * Real.log (𝒳.norm i (v ⟨i, ·⟩))
-
-def small (a : 𝒳.ι → ℤ) : Set (MvPolynomial 𝒳.Var ℤ ⧸ 𝒳.ideal) :=
-  Ideal.Quotient.mk _ '' {f ∈ forms Sigma.fst ℤ a | ∀ v ∈ 𝒳.points ℂ, ‖aeval v f‖ ≤ Real.exp (𝒳.weight a v)}
 
 end Model
 end Arakelov.Statement

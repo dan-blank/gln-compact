@@ -26,7 +26,6 @@ theorem sup (h : IsSubbundlePair X' X) (h' : IsSubbundlePair Y' Y) : IsSubbundle
 theorem inf (h : IsSubbundlePair X' X) (h' : IsSubbundlePair Y' Y) : IsSubbundlePair (X' ⊓ Y') (X ⊓ Y) := (hn 0).pair_inf h h'
 theorem map (h : IsSubbundlePair Y' Y) (f : Mat ι κ) : IsSubbundlePair (Y'.map f) (Y.map f) := ⟨Bdl.map h.1, Bdl.map h.2, map_mono f h.3⟩
 theorem comap (h : IsSubbundlePair Z' Z) (f : Mat ι κ) : IsSubbundlePair (Z'.comap f) (Z.comap f) := ⟨Bdl.comap h.1, Bdl.comap h.2, comap_mono f h.3⟩
-theorem reindex (h : IsSubbundlePair Y' Y) (e : ι ≃ κ) : IsSubbundlePair (Y'.reindex e) (Y.reindex e) := h.comap _
 theorem prod (h : IsSubbundlePair Y' Y) (h' : IsSubbundlePair Z' Z) : IsSubbundlePair (Y'.prod Z') (Y.prod Z) := (h.comap _).inf (h'.comap _)
 theorem tens (h : IsSubbundlePair Y' Y) (h' : IsSubbundlePair Z' Z) : IsSubbundlePair (Y'.tens Z') (Y.tens Z) := ⟨Bdl.tens h.1 h'.1, Bdl.tens h.2 h'.2, tens_mono h.3 h'.3⟩
 theorem pow {Q' Q : L.Sub Unit} (h : IsSubbundlePair Q' Q) (ι : Type) [Finite ι] : IsSubbundlePair (Q'.pow ι) (Q.pow ι) := ⟨Bdl.pow h.1, Bdl.pow h.2, pow_mono h.3⟩

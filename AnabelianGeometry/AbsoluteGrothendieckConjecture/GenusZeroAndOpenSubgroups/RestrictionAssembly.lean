@@ -9,7 +9,4 @@ variable (p : ℕ) [Fact p.Prime]
 theorem openSubgroupTypeWithCusps_of_normalForm (h3 : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.MarkedRelatorNormalForm p) : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.OpenSubgroupTypeWithCusps p :=
   AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.OpenSubgroupMarkedType.openSubgroupTypeWithCusps_of_singleRelation p (AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspClassBasis.alpha_main p) (AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.BetaCaseModular.cuspidalFormNondegenerate_holds p) h3
 
-theorem uniformWeightsCappedGroups_of_normalForm (h3 : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.MarkedRelatorNormalForm p) : AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.UniformWeightsCappedGroups p :=
-  AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CappedGroupWeights.uniformWeightsCappedGroups_of_openSubgroupType p (openSubgroupTypeWithCusps_of_normalForm p h3)
-
 end AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.TopB

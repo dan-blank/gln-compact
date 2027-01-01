@@ -102,14 +102,6 @@ theorem add (f g) : ∀ᵐ x ∂G.μ, SmoothAt H f x → SmoothAt H g x → G.d 
 theorem sub (f g) : ∀ᵐ x ∂G.μ, SmoothAt H f x → SmoothAt H g x → G.d (f - g) x = G.d f x - G.d g x ∧ G.Δ (f - g) x = G.Δ f x - G.Δ g x := by
   simpa [sub_eq_add_neg] using chain_linear G (f - g) ![f, g] ![1, -1]
 
-theorem smul (r : ℝ) (f) : ∀ᵐ x ∂G.μ, G.d (r • f) x = r • G.d f x ∧ G.Δ (r • f) x = r * G.Δ f x := by
-  obtain rfl | n := eq_or_ne r 0
-  · simpa [Pi.zero_def] using G.const 0
-  filter_upwards [chain_linear (κ := Unit) G (r • f) (fun _ => f) fun _ => r] with x h
-  by_cases a : SmoothAt H f x
-  · simpa [a] using h
-  · simp [G.junk (not_and_of_not_right _ a), G.junk (f := r • f) (x := x) fun b => a (by simpa [n] using b.2.div_const (r := r))]
-
 theorem sum {ι : Type} (s : Finset ι) (f : ι → X → ℝ) : ∀ᵐ x ∂G.μ, (∀ i ∈ s, SmoothAt H (f i) x) →
     G.d (∑ i ∈ s, f i) x = ∑ i ∈ s, G.d (f i) x ∧ G.Δ (∑ i ∈ s, f i) x = ∑ i ∈ s, G.Δ (f i) x := by
   simpa [← Finset.sum_attach s] using chain_linear G (∑ i ∈ s, f i) (fun i : s => f i) 1

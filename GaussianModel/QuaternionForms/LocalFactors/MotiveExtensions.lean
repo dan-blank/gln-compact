@@ -1,6 +1,6 @@
 import GaussianModel.QuaternionForms.LocalFactors.ThetaCodeField
 import GaussianModel.QuaternionForms.ModularCurves.CuspForms.HeckeOnClasses
-import GaussianModel.QuaternionForms.ModularCurves.CuspForms.HeckeOnCoefficients
+import GaussianModel.QuaternionForms.ModularCurves.CuspForms.Periods
 import GaussianModel.QuaternionForms.ModularCurves.Galois.TateModule
 import GaussianModel.QuaternionForms.ModularCurves.Galois.Motive
 

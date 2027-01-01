@@ -35,15 +35,6 @@ def IsHolomorphicConjugate (Ω : Matrix (Fin g) (Fin g) ℂ) (j : RealVector (Fi
     ∀ a a', φ (j a) = j a' → periodPoint Ω a' = z → ∃ c : ℂ,
       (fun b => σ (thetaCoordinate 4 Ω a b)) = c • q z
 
-structure IsGaloisTorus (Ω : Matrix (Fin g) (Fin g) ℂ) (j : RealVector (Fin g) →+ A)
-    (φ : pointwiseFixer (e '' M) →* Module.End ℤ A) : Prop where
-  sg : IsPeriodMatrix Ω
-  ker : j.ker ≤ realLattice g ∧ ∃ m : ℕ, m ≠ 0 ∧ ∀ l ∈ realLattice g, j (m • l) = 0
-  mem : ∀ σ a, φ σ (j a) ∈ j.range
-  tor : ∀ (n : ℕ) y, n ≠ 0 → n • y = 0 → ∃ S : Finset AlgNumbers, ∀ σ : pointwiseFixer (e '' M),
-    (∀ z ∈ S, σ.1 (e z) = e z) → φ σ y = y
-  hol : ∀ σ, IsHolomorphicConjugate Ω j σ.1 (φ σ)
-
 end Abc.ThetaFunction.Conjugate
 
 end
@@ -355,4 +346,3 @@ theorem exists_conjugate_torus_graph (h : IsPeriodMatrix Ω) (σ : RingAut ℂ) 
 end Abc.ThetaFunction.Conjugate
 
 end
-

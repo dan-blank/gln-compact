@@ -15,9 +15,6 @@ variable {n : ℕ} {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : 
 variable [NeZero n]
 def sq {A : Type} [CommRing A] (x : Fin n → A) : Sym n A := ⟨of fun i j => x i * x j, by ext i j; simp [mul_comm]⟩
 variable (v : Pf F S0)
-open Classical in
-def sing (y : Fv F v.1) : AA F S0 := (0, Af.mk' (fun u => Pi.single (M := fun u : Pf F S0 => Fv F u.1) v y u)
-  ((eventually_cofinite_ne v).mono fun u hu => by simp [Pi.single_eq_of_ne hu]))
 end LocalHarmonicAnalysis.Four
 end
 end

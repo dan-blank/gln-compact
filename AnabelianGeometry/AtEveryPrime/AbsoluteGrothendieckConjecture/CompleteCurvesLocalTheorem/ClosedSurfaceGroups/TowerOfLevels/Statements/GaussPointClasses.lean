@@ -64,29 +64,6 @@ end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.TransportRankOne
 
 
 
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms
-open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
-  AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology Matrix
-
-noncomputable section
-variable (p : ℕ) [Fact p.Prime]
-
-structure InCAtEveryPrime : Prop where
-  ex : ClosedGroupDataExist₂AtEveryPrime p
-  hy : EtaExistsUnique p
-  hyn : EtaEmbeddingNaturality p
-  fld : EtaBoundByIndex p
-  fn : FunAuxiliaryStatement p
-  ind : IndependenceStatement p
-  ons : RestrictionToSigmaRingHom p
-  cl1 : ClassesOfPointAtEveryPrime p
-
-end
-
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.PointsSpecialisationsForms
-
-
-
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W77
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SenOperatorDepthTwo.Top AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0
   AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.CrossedProductTowers Filter Topology Matrix
@@ -219,18 +196,8 @@ def IsometryFixesPointAtEveryPrime : Prop := ∀ n : ℕ, ∃ la : ℝ, 0 < la �
       z'.E x' (s.ι j) (s.ι j0) / z'.E x' (s.ι j0) (s.ι j0)) →
     ∀ i, γ (z'.eta x' i (s.ι j0) / z'.E x' (s.ι j0) (s.ι j0)) = z'.eta x' i (s.ι j0) / z'.E x' (s.ι j0) (s.ι j0)
 
-def GaussPointAuxiliaryProperty₂AtEveryPrime : Prop := ClosedGroupDataExist₂AtEveryPrime p → EtaExistsUnique p → ClassesOfPointAtEveryPrime p → EtaBoundByIndex p → W71.ArithmeticFormsExistDense p → CommutingEndomorphismKillsPointAtEveryPrime p
-
-def GaussPointPairsPropertyAtEveryPrime : Prop := ClosedGroupDataExist₂AtEveryPrime p → ClassesOfPointAtEveryPrime p → TransportPreservesMultiplicityAtEveryPrime p → TransportsAndPairsExistAtEveryPrime p → StepPropertiesAtEveryPrime p → PairGroupsAndClassStabilisersAtEveryPrime p
-
-def GaussPointClosednessPropertyAtEveryPrime : Prop := ClosedGroupDataExist₂AtEveryPrime p → EtaExistsUnique p → ClassesOfPointAtEveryPrime p → ClosedFormWeightSeparationAtEveryPrime p
-
 def GaussPointSecondAuxiliaryPropertyAtEveryPrime : Prop := ClassesOfPointAtEveryPrime p → LevelEtaRankOneAtEveryPrime p → ClosedFormWeightSeparationAtEveryPrime p → IsometryFixesDerivationKernelAtEveryPrime p → IsometryFixesPointAtEveryPrime p
-
-def GaussPointVisibilityPropertyAtEveryPrime : Prop := ClosedGroupDataExist₂AtEveryPrime p → EtaExistsUnique p → ClassesOfPointAtEveryPrime p → LevelEtaRankOneAtEveryPrime p → StepPropertiesAtEveryPrime p → CommutingEndomorphismKillsPointAtEveryPrime p → PairGroupsAndClassStabilisersAtEveryPrime p →
-  I_Cut_atEveryPrime p → ClosedFormWeightSeparationAtEveryPrime p → IsometryFixesPointAtEveryPrime p → EveryPointVisibleAtEveryPrime p
 
 end
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80
-

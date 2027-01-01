@@ -3,7 +3,6 @@ import Functoriality.SmallRank.Algebra.CentralSimpleAlgebras.LocalDivisionResidu
 import Functoriality.SmallRank.PadicGroups.TameDivisionAlgebra.Main
 import Functoriality.SmallRank.Algebra.CentralSimpleAlgebras.LocalDivisionRamification
 import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.LocalDivisionAlgebra
-import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.GaloisDescentStatement
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Statement
 import Functoriality.SmallRank.Statements.CMFields.TensorSymmetricPowers
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.IdeleClassCompactness
@@ -432,60 +431,6 @@ theorem exD : ExD := by
 end NonSolubleDescent
 end
 section
-open NumberField Filter Matrix
-open scoped Classical
-noncomputable section
-namespace NonSolubleDescent
-def FrC : Prop := ∀ (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L],
-  (∀ χ : (AlgebraicClosure L ≃ₐ[K] AlgebraicClosure L) →* ℂˣ, Continuous χ → ∀ᶠ v : RamanujanSelberg.Pl K in cofinite,
-    ∀ σ σ', IsFrobeniusOverPlace₂ v σ → IsFrobeniusOverPlace₂ v σ' → χ σ = χ σ') ∧
-  (∀ (e : ℕ) (θ : (AlgebraicClosure L ≃ₐ[K] AlgebraicClosure L) →* GL (Fin e) ℂ), Continuous θ → ∀ᶠ v : RamanujanSelberg.Pl K in cofinite,
-    ∀ σ σ', IsFrobeniusOverPlace₂ v σ → IsFrobeniusOverPlace₂ v σ' → (θ σ).val.charpoly.roots = (θ σ').val.charpoly.roots) ∧
-  (∀ v : RamanujanSelberg.Pl K, IsFrobeniusOverPlace₂ v (GaloisDescentGLN.frob (AlgebraicClosure L) v)) ∧
-  ∀ (f : RamanujanSelberg.Form K) v a a', RamanujanSelberg.Sat v f.φ a → RamanujanSelberg.Sat v f.φ a' → a = a'
-end NonSolubleDescent
-end
-end
-section
-open NumberField Filter Matrix
-open scoped Classical
-noncomputable section
-namespace NonSolubleDescent
-open AutomorphicRepresentationsGL hiding WBC
-open WeilDeligneTheory hiding Mat
-open CharactersWithLocalConditions AutomorphyLiftingStatement AutomorphicTensorProduct BaseChangeAndInduction
-theorem frC (hM : SubfieldModelExists) (hF : FormsTransferToModel) (hT : FsT) (hC : FsC) : FrC := by
-  intro K L _ _ _ _ _
-  obtain ⟨ι⟩ := hM.1 L
-  obtain ⟨⟨m⟩, hm⟩ := hM.2 (AlgebraicClosure L) ι K
-  obtain ⟨-, hχ, hθ, hFr, hex⟩ := hm m
-  refine ⟨fun χ hc => ?_, fun e θ hc => ?_, fun v => ?_, fun f v a a' h h' => ?_⟩
-  · obtain ⟨z, -, hz⟩ := hC m.k m.k le_rfl _ ((hχ χ).1.1 hc)
-    filter_upwards [m.pl.injective.tendsto_cofinite.eventually hz] with v hv σ σ' hσ hσ'
-    obtain ⟨P, hP, e, f⟩ := (hFr v σ).1 hσ
-    obtain ⟨P', hP', e', f'⟩ := (hFr v σ').1 hσ'
-    have a := hv P hP (m.γ σ) e f
-    have b := hv P' hP' (m.γ σ') e' f'
-    have := a.trans b.symm
-    simpa using this
-  · obtain ⟨t, -, -, hz⟩ := hT m.k m.k le_rfl e _ ((hθ e θ).1 hc)
-    filter_upwards [m.pl.injective.tendsto_cofinite.eventually hz] with v hv σ σ' hσ hσ'
-    obtain ⟨P, hP, e, f⟩ := (hFr v σ).1 hσ
-    obtain ⟨P', hP', e', f'⟩ := (hFr v σ').1 hσ'
-    have a := hv P hP (m.γ σ) e f
-    have b := hv P' hP' (m.γ σ') e' f'
-    have := a.trans b.symm
-    simpa using this
-  · obtain ⟨σ, hσ⟩ := hex v
-    exact Classical.epsilon_spec (p := fun σ : AlgebraicClosure L ≃ₐ[K] AlgebraicClosure L => ∃ P : Ideal (𝓞 (AlgebraicClosure L)), P.IsPrime ∧
-      P.under (𝓞 K) = v.asIdeal ∧ ∀ x, σ • x - x ^ Ideal.absNorm v.asIdeal ∈ P) ⟨σ, hσ⟩
-  · obtain ⟨π, -, -, hs, -⟩ := (hF (AlgebraicClosure L) ι K m).1 f
-    exact (hs v a h).symm.trans (hs v a' h')
-
-end NonSolubleDescent
-end
-end
-section
 open NumberField Filter IsDedekindDomain
 open scoped Classical Pointwise nonZeroDivisors
 noncomputable section
@@ -564,14 +509,6 @@ theorem sum_f (v : P F) (h : ∀ w : P K, w.under (𝓞 F) = v → w.asIdeal.ram
   refine Fintype.sum_equiv (ovE v) _ _ fun w => ?_
   change _ = w.1.asIdeal.ramificationIdx (𝓞 F) * _
   rw [h _ w.2, one_mul]; rfl
-theorem eventually_forall_primes_over {p : P K → Prop} (h : ∀ᶠ w in cofinite, p w) :
-    ∀ᶠ v : P F in cofinite, ∀ w : P K, w.under (𝓞 F) = v → p w := by
-  filter_upwards [((eventually_cofinite.1 h).image fun w : P K => w.under (𝓞 F)).compl_mem_cofinite] with v hv w hw
-  by_contra c
-  exact hv ⟨w, c, hw⟩
-theorem eventually_under_of_eventually {p : P F → Prop} (h : ∀ᶠ v in cofinite, p v) : ∀ᶠ w : P K in cofinite, p (w.under (𝓞 F)) :=
-  (Filter.Tendsto.cofinite_of_finite_preimage_singleton (f := fun w : P K => w.under (𝓞 F))
-    fun v => (finite_primes_over v).to_subtype).eventually h
 end pl
 section act
 variable {F L : Type} [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L]

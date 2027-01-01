@@ -132,8 +132,6 @@ structure Anchor (K : Ctx A n) (dep : ι → ℕ) (τ : ι → ℝ≥0) where
 namespace Anchor
 variable {K : Ctx A n} {dep : ι → ℕ} {τ : ι → ℝ≥0} (a : Anchor K dep τ)
 abbrev Adm (z : ι → K.C → ℤ) : Prop := AdmissibleNumerators K a.q a.Mx 1 z
-def IsAdmissibleAtomAtScale (x : G.Atom dep (ι → K.C → ℤ)) : Prop := a.Adm x.y ∧ AdmissibleWeights x.s x.t
-def Ψ (z : ι → K.C → ℤ) (T : A.M.Sub Unit) : ℝ := A.Phi a.q (a.mv z • a.Λ) T
 structure Vals where
   x : (Blk dep → ℝ≥0) → (Blk dep → ℝ≥0) → A.M.F
   lev : (Blk dep → ℝ≥0) → (Blk dep → ℝ≥0) → ℝ → ℤ

@@ -32,7 +32,6 @@ theorem Has.cast (h : Has 𝒜 e m) (k : e = e' := by degrees) : Has 𝒜 e' m :
 theorem Has.zero : Has 𝒜 e (0 : Matrix ι κ A) := fun _ _ => zero_mem _
 theorem Has.add (h : Has 𝒜 e m) (k : Has 𝒜 e m') : Has 𝒜 e (m + m') := fun i j => add_mem (h i j) (k i j)
 theorem Has.neg (h : Has 𝒜 e m) : Has 𝒜 e (-m) := fun i j => neg_mem (h i j)
-theorem Has.sub (h : Has 𝒜 e m) (k : Has 𝒜 e m') : Has 𝒜 e (m - m') := fun i j => sub_mem (h i j) (k i j)
 theorem Has.mul [Fintype κ] (h : Has 𝒜 e m) (k : Has 𝒜 e' n) (l : e + e' = e'' := by degrees) : Has 𝒜 e'' (m * n) :=
   fun i t => sum_mem fun j _ => Graded.mul_mem (h i j) (k j t) l
 theorem Has.diagonal [DecidableEq ι] {f : A} (h : f ∈ 𝒜.deg e) : Has 𝒜 e (.diagonal fun _ : ι => f) := fun i j => by
@@ -183,14 +182,6 @@ theorem act_incl {f : A} (h : f ∈ 𝒜.deg (b - a)) (m : image K ρ T a) (i) :
   obtain ⟨k, e⟩ := m.2
   rw [H.act_eq T (H.incl_mem h) m e, H.val_incl, ← mat_mat T (maps_diff K ρ a 1) (Has.diagonal (ρ.copy_mem h)).maps, e, mat_apply,
     Fintype.sum_eq_single i] <;> simp +contextual
-
-def hom {T U : 𝒜.Mod Λ} (φ : T.Hom U) : (H.mod T).Hom (H.mod U) :=
-  .of (fun a => (LinearMap.pi fun i => φ _ ∘ₗ .proj i).restrict (p := image K ρ T a) (q := image K ρ U a) <| by
-    rintro _ ⟨k, rfl⟩; exact ⟨_, funext fun _ => (hom_mat φ ..).symm⟩) fun a b f h m => by
-    obtain ⟨k, e⟩ := m.2
-    refine Subtype.ext (.trans (funext fun i => ?_) (H.act_eq U h _ (k := fun i => φ _ (k i)) (funext fun i => ?_)).symm)
-    · exact (congrArg (φ _ <| · i) (H.act_eq T h m e)).trans (hom_mat ..)
-    · exact (hom_mat ..).symm.trans (congrArg (φ _ <| · i) e)
 
 structure IsHereditary (c n : ℕ) : Prop where
   regular : H.graded.self.Regular H.axes {a | a - c • x.unit ∈ x.cone}

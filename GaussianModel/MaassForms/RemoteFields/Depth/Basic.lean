@@ -19,9 +19,6 @@ theorem monotone_rkAt : Monotone (rkAt v · f X) := fun _ _ h => sub_le_sub_left
 @[gcongr] theorem rkAt_mono {a b : ℝ} {X X' : L.Sub ι} (h : a ≤ b) (l : X ≤ X') : rkAt v a f X ≤ rkAt v b f X' :=
   (monotone_rkAt v f X h).trans (by simpa [excess_eq_zero₂.2 l] using rkAt_le_add_excess v b f X X')
 
-theorem abs_rkAt_sub_le : |rkAt v a f X - rkAt v a f X'| ≤ dist X X' := by
-  simpa [rkAt, abs_sub_comm] using abs_tailOf_sub_le f X X' v a
-
 @[fun_prop] theorem continuous_rkAt : Continuous (rkAt v a f) := continuous_const.sub (continuous_tailOf f v a)
 
 @[fun_prop] theorem _root_.Measurable.rkAt {α : Type*} [MeasurableSpace α] {v : α → L.Place} {a : α → ℝ} (hv : Measurable v) (ha : Measurable a) :
@@ -41,13 +38,7 @@ theorem rk_le_meetAt : rk (X ⊓ Y) ≤ meetAt v a X Y := by
   have := rkAt_le_rk v a (.fst + .snd) (X.prod Y)
   rw [← Lin.Sub.sup_eq_map] at this; unfold meetAt; linarith [rk_sup_add_inf X Y]
 
-theorem meetAt_le_rk_val : meetAt v a X Y ≤ rk (val v X ⊓ val v Y) := by
-  have := rk_val_le_rkAt v a (.fst + .snd) (X.prod Y)
-  rw [Lax.map_prod, ← Lin.Sub.sup_eq_map] at this; unfold meetAt; linarith [rk_sup_add_inf (val v X) (val v Y), (val v).rk_eq X, (val v).rk_eq Y]
-
 @[simp] theorem meetAt_nonneg : 0 ≤ meetAt v a X Y := (rk_nonneg _).trans (rk_le_meetAt ..)
-theorem meetAt_le_left : meetAt v a X Y ≤ rk X := (meetAt_le_rk_val ..).trans ((rk_mono inf_le_left).trans_eq ((val v).rk_eq X))
-theorem meetAt_le_card : meetAt v a X Y ≤ Nat.card ι := (meetAt_le_left ..).trans (rk_le_card X)
 theorem antitone_meetAt : Antitone (meetAt v · X Y) := fun _ _ h => sub_le_sub_left (monotone_rkAt v _ _ h) _
 
 theorem meetAt_le_add_excess : meetAt v a X Y ≤ meetAt v a X' Y' + exc X X' + exc Y Y' := by
@@ -72,40 +63,5 @@ variable {𝒱 : Ultrafilter I} {v : I → L.Place} {a b : I → ℝ} {l : Filte
 theorem tendsto_limUnder_of_mem {u : I → ℝ} {s t : ℝ} (m : ∀ i, u i ∈ Set.Icc s t) : Tendsto u 𝒱 (𝓝 (limUnder 𝒱 u)) := by
   obtain ⟨x, -, h⟩ := isCompact_Icc.ultrafilter_le_nhds' (𝒱.map u) (univ_mem' (f := (𝒱 : Filter I)) m)
   exact tendsto_nhds_limUnder ⟨x, h⟩
-
-variable (𝒱 v a f X) in
-theorem tendsto_limUnder_rkAt : Tendsto (fun i => rkAt (v i) (a i) f (X i)) 𝒱 (𝓝 (limUnder 𝒱 fun i => rkAt (v i) (a i) f (X i))) :=
-  tendsto_limUnder_of_mem fun _ => ⟨rkAt_nonneg .., rkAt_le_card ..⟩
-
-namespace IsReduction
-variable [Sited Ω] {red : Point (FieldUltrapower 𝒱 L) Ω} (r : IsReduction v a l red) [HasLim X] [HasLim Y]
-include r
-
-variable (f X) in
-theorem tendsto_rkAt : Tendsto (fun p : ℝ × I => rkAt (v p.2) (p.1 * a p.2) f (X p.2)) (l.curry 𝒱) (𝓝 (rk ((red (ulim 𝒱 X)).map f))) :=
-  tendsto_nhds.2 fun _ o m => ((r f X).eventually (o.mem_nhds m)).mono fun _ m => (tendsto_limUnder_rkAt ..).eventually (o.mem_nhds m)
-
-variable (X Y) in
-theorem tendsto_meetAt :
-    Tendsto (fun p : ℝ × I => meetAt (v p.2) (p.1 * a p.2) (X p.2) (Y p.2)) (l.curry 𝒱) (𝓝 (rk (red (ulim 𝒱 X) ⊓ red (ulim 𝒱 Y)))) := by
-  have s : Tendsto Prod.snd (l.curry (𝒱 : Filter I)) 𝒱 := tendsto_snd.mono_left curry_le_prod
-  have := (((tendsto_rk_ultralimit 𝒱 X).add (tendsto_rk_ultralimit 𝒱 Y)).comp s).sub (r.tendsto_rkAt (.fst + .snd) fun i => (X i).prod (Y i))
-  rwa [ultralimit_prod₂, Lax.map_prod, ← Lin.Sub.sup_eq_map, ← red.rk_eq (ulim 𝒱 X), ← red.rk_eq (ulim 𝒱 Y), ← rk_sup_add_inf, add_sub_cancel_left] at this
-
-theorem lt_rkAt (k : c < rk ((red (ulim 𝒱 X)).map f)) : ∀ᶠ h in l, ∀ᶠ i in 𝒱, c < rkAt (v i) (h * a i) f (X i) :=
-  (r.tendsto_rkAt f X).eventually_const_lt k
-theorem rkAt_lt (k : rk ((red (ulim 𝒱 X)).map f) < c) : ∀ᶠ h in l, ∀ᶠ i in 𝒱, rkAt (v i) (h * a i) f (X i) < c :=
-  (r.tendsto_rkAt f X).eventually_lt_const k
-theorem lt_meetAt (k : c < rk (red (ulim 𝒱 X) ⊓ red (ulim 𝒱 Y))) : ∀ᶠ h in l, ∀ᶠ i in 𝒱, c < meetAt (v i) (h * a i) (X i) (Y i) :=
-  (r.tendsto_meetAt X Y).eventually_const_lt k
-theorem le_rk_map (k : ∃ᶠ h in l, ∀ᶠ i in 𝒱, c ≤ rkAt (v i) (h * a i) f (X i)) : c ≤ rk ((red (ulim 𝒱 X)).map f) :=
-  ge_of_tendsto_of_frequently (r.tendsto_rkAt f X) ((frequently_curry_iff _).2 (k.mono fun _ k => k.frequently))
-theorem le_rk_inf (k : ∃ᶠ h in l, ∀ᶠ i in 𝒱, c ≤ meetAt (v i) (h * a i) (X i) (Y i)) : c ≤ rk (red (ulim 𝒱 X) ⊓ red (ulim 𝒱 Y)) :=
-  ge_of_tendsto_of_frequently (r.tendsto_meetAt X Y) ((frequently_curry_iff _).2 (k.mono fun _ k => k.frequently))
-theorem rkAt_lt_of_shallow (s : ∃ᶠ h in l, ∀ᶠ i in 𝒱, b i ≤ h * a i) (k : rk ((red (ulim 𝒱 X)).map f) < c) : ∀ᶠ i in 𝒱, rkAt (v i) (b i) f (X i) < c := by
-  obtain ⟨h, s, k⟩ := (s.and_eventually (r.rkAt_lt k)).exists
-  filter_upwards [s, k] with i s using (monotone_rkAt _ _ _ s).trans_lt
-
-end IsReduction
 
 end Maass.Remote

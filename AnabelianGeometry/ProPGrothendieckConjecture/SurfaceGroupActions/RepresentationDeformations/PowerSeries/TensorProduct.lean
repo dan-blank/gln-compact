@@ -25,8 +25,6 @@ lemma continuous_matrixRepTensor (h : Continuous ρ) (h' : Continuous ρ') : Con
   continuous_matrix fun i j => (h.matrix_elem i.1 j.1).mul (h'.matrix_elem i.2 j.2)
 lemma continuous_matrixRepSum (h : Continuous ρ) (h' : Continuous ρ') : Continuous (matrixRepSum ρ ρ') :=
   h.matrix_fromBlocks continuous_const continuous_const h'
-lemma continuous_characterMatrixRep {χ : Γ →* ℤ_[p]ˣ} (h : Continuous χ) : Continuous (characterMatrixRep χ) :=
-  continuous_matrix fun _ _ => continuous_subtype_val.comp (show Continuous fun e => (χ e : ℤ_[p]) from Units.continuous_val.comp h)
 omit [DecidableEq ι] [Fintype κ] [DecidableEq κ] in
 lemma bc_mul₂ {μ : Type} (A : Matrix κ ι ℚ_[p]) (B : Matrix ι μ ℚ_[p]) : bc (A * B) = bc A * bc B := Matrix.map_mul
 omit [Fintype ι] in
@@ -65,15 +63,6 @@ lemma tensorDerivation_matrixRepSum (hρ : Continuous ρ) (hρ' : Continuous ρ'
   · simpa [mul_apply, one_apply, apply_ite] using congrFun (congrFun a i) (.inr j)
   · simpa [mul_apply, one_apply, apply_ite] using congrFun (congrFun b i) (.inl j)
   · simpa [mul_apply, one_apply, apply_ite] using congrFun (congrFun b i) (.inr j)
-lemma tensorDerivation_dual {r : Γ →* Matrix ι ι ℚ_[p]} (hρ : Continuous ρ) (hr : Continuous r) (hd : ∀ᶠ e in nhds 1, (r e)ᵀ * ρ e = 1) : ν ι r = -(ν ι ρ)ᵀ := by
-  have := mul_tensorDerivation_eq_zero_of_invariant h (continuous_matrixRepTensor hr hρ) (of fun (_ : Unit) x => (1 : Matrix ι ι ℚ_[p]) x.1 x.2) (hd.mono fun e he => by
-    ext _ ⟨i, j⟩
-    simpa [mul_apply, one_apply, matrixRepTensor, Fintype.sum_prod_type] using congrFun (congrFun he i) j)
-  rw [kronecker_tensorDerivation_matrixRepTensor h hr hρ] at this
-  ext i j
-  have := congrFun (congrFun this ()) (j, i)
-  simp [mul_apply, one_apply, apply_ite (algebraMap ℚ_[p] ℂ_[p]), Fintype.sum_prod_type, Finset.sum_add_distrib] at this
-  simpa using eq_neg_of_add_eq_zero_left this
 lemma tensorDerivation_mulVec_mem (hρ : Continuous ρ) (S : AddSubmonoid (ι → ℂ_[p])) (hl : ∀ l : ℂ_[p] →ₗ[ℚ_[p]] ℂ_[p], ∀ c ∈ S, l ∘ c ∈ S)
     (hs : ∀ e, ∀ c ∈ S, bc (ρ e) *ᵥ c ∈ S) : ∀ c ∈ S, ν ι ρ *ᵥ c ∈ S := by
   let W : Submodule ℚ_[p] (ι → ℚ_[p]) :=
@@ -116,14 +105,6 @@ lemma tensorDerivation_mulVec_mem (hρ : Continuous ρ) (S : AddSubmonoid (ι �
 end
 section
 variable {Γ : Type} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ] {ρ : Γ →* Matrix ι ι ℚ_[p]} {ρ' : Γ →* Matrix κ κ ℚ_[p]} {w : ℂ_[p]} {ν : Fam p Γ}
-omit [IsTopologicalGroup Γ] in
-lemma continuous_characterMatrixRep_inv {χ : Γ →* ℤ_[p]ˣ} (h : Continuous χ) : Continuous (characterMatrixRep χ⁻¹) := continuous_characterMatrixRep (show Continuous fun e => (χ e)⁻¹ from h.inv)
-omit [IsTopologicalGroup Γ] in
-lemma tensorDerivation_characterMatrixRep {χ : Γ →* ℤ_[p]ˣ} (h : IsNaturalTensorDerivation χ w ν) (hc : Continuous χ) : ν _ (characterMatrixRep χ) () () = w ∧ ν _ (characterMatrixRep χ⁻¹) () () = -w := by
-  have a := h.1 (characterMatrixRep χ) fun _ => rfl
-  refine ⟨a, ?_⟩
-  rw [tensorDerivation_dual h (continuous_characterMatrixRep hc) (continuous_characterMatrixRep_inv hc) (.of_forall fun e => ?_), ← a]; · rfl
-  ext; simp [characterMatrixRep, mul_apply, ← PadicInt.coe_mul]
 variable [CompactSpace Γ] {χ : Γ → ℤ_[p]ˣ} (h : IsNaturalTensorDerivation χ w ν)
 include h
 lemma tensorDerivation_mulVec_mem_of_eventually (hρ : Continuous ρ) (S : AddSubmonoid (ι → ℂ_[p])) (hl : ∀ l : ℂ_[p] →ₗ[ℚ_[p]] ℂ_[p], ∀ c ∈ S, l ∘ c ∈ S)

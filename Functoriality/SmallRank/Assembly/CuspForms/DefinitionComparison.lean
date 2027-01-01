@@ -44,28 +44,3 @@ theorem cuspFormExistsEveryRank_holds : CuspFormExistsEveryRank := fun F _ _ n h
 end RamanujanSelberg
 end
 end
-section
-open NumberField IsDedekindDomain MeasureTheory Matrix Complex Filter
-open scoped Classical
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace RamanujanSelberg
-open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
-open CharactersWithLocalConditions (Fld)
-namespace CuspFormFaithfulness
-variable {K : Type} [Field K] [NumberField K]
-theorem uniq {n : ℕ} (π π' : Cusp K (Fin n)) (n0 : 0 < n) (h : ∀ᶠ v in cofinite, satR π v = satR π' v) : π = π' := by
-  obtain ⟨e, k⟩ := RankinSelbergTheory.Main.isobaric_strong_multiplicity_one K 1 1 (fun _ => n) (fun _ => n) (fun _ => π) (fun _ => π') (fun _ => n0) (fun _ => n0) rfl (by
-    filter_upwards [h, (LocalHarmonicAnalysis.flathAll K n π).unr, (LocalHarmonicAnalysis.flathAll K n π').unr] with v e a b
-    obtain ⟨-, l, s, t⟩ := satakeLocalComponentProperties_holds K n π v
-    obtain ⟨-, l', s', t'⟩ := satakeLocalComponentProperties_holds K n π' v
-    obtain ⟨α, p⟩ := s.1 (a _ l)
-    obtain ⟨α', p'⟩ := s'.1 (b _ l')
-    exact ⟨fun _ => α, fun _ => α', fun _ => p, fun _ => p', by simp only [← t α p, ← t' α' p', e]⟩)
-  obtain ⟨_, u⟩ := k 0
-  exact LocalHarmonicAnalysis.multiplicityOne₄ K n _ _ u
-end CuspFormFaithfulness
-open CuspFormFaithfulness
-end RamanujanSelberg
-end
-end

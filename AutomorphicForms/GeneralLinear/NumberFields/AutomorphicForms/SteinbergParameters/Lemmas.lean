@@ -8,16 +8,6 @@ namespace GeneralLinearForms.JacquetLanglandsSteinberg
 open GeneralLinearForms.SymmetricFunctions GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.Steinberg
 variable {k : Type} [Field k] [NumberField k] [AdeleTopologyProperties k] {n : ℕ} {S : Finset (Pl k)}
 
-theorem Disc.countable {G Λ : Type} [Group G] [TopologicalSpace G] [MeasurableSpace G] [LocallyCompactBorelGroup G] [Group Λ] {j : Λ →* G} (h : Disc j) : Countable Λ := by
-  rw [← Set.countable_univ_iff, ← Set.preimage_univ (f := j), ← iUnion_compactCovering G, Set.preimage_iUnion]
-  exact Set.countable_iUnion fun i => (h _ (isCompact_compactCovering G i)).countable
-
-theorem Like.comp {G G' H L : Type} [Group G] [Group G'] [Group H] [Group L] {ι : H →* G} {ν : G →* G'} {φ w} (h : Like ι φ (ν.comp ι) w) (f : L →* H) :
-    Like (ι.comp f) φ (ι.comp f) (w ∘ ν) := fun B hB g => by
-  have := h (B.mapDomain f) (fun g => by rw [Finsupp.sum_mapDomain_index (by simp) fun _ _ _ => add_mul ..]; exact hB g) (ν g)
-  rw [Finsupp.sum_mapDomain_index (by simp) fun _ _ _ => add_mul ..] at this
-  simpa using this
-
 theorem scalarUnit_val_eq_smul_one {A : Type} [CommRing A] (z : Aˣ) : (blockScalarDiagonal n z : GL (Fin n) A).val = z.val • 1 := by
   ext a b; simp [blockScalarDiagonal, diagonal_apply, one_apply]
 theorem map_scalarMatrix {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (z : Aˣ) :

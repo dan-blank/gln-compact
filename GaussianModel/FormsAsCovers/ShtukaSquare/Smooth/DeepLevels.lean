@@ -46,21 +46,6 @@ theorem IsFree.self (h : 𝓛.IsFree y N Z m) : N.Below B m := by
   have this {φ : RingAut R} (k) (e : φ = 1) (b : (N.twist φ k).Below B m) : N.Below B m := by subst e; exact b
   exact this _ (map_one 𝓛.act) (h.below 1)
 
-theorem IsFree.twist (h : 𝓛.IsFree y N Z m) (g : 𝔾) : 𝓛.IsFree y (N.twist _ (𝓛.respects (g, g)).mem) Z m where
-  le := h.le
-  smul_mem {D _ s _} k := h.smul_mem ((𝓛.respects (g, g)).mem ⟨(D, s), k, rfl⟩)
-  respects c := ⟨(𝓛.respects _).mem, fun D a b => by
-    have := (h.respects (g * c * g⁻¹)).len D ((𝓛.respects (g, g)).subset a) ((𝓛.respects (g, g)).subset b)
-    simp only [Gens.map_map, ← map_mul, show onSide y (g * c * g⁻¹) * (g, g) = (g, g) * onSide y c by cases y <;> simp [onSide]] at this
-    simp only [map_mul, ← Gens.map_map] at this
-    have e (𝔞 𝔠) := congrArg₂ (fun X Y : Submodule N.Λ N.Amb => N.G (X ⊔ Y) ⊥) (N.ideal_twist (𝓛.respects (g, g)).mem N.Γ 𝔞 D)
-      (N.ideal_twist (𝓛.respects (g, g)).mem Z 𝔠 D)
-    exact (e _ _).trans (this.trans (e _ _).symm)⟩
-  below g' := by
-    have this {φ : RingAut R} (k) (e : φ = 𝓛.act (g, g) * 𝓛.act (g', g')) (b : (N.twist φ k).Below B m) :
-      ((N.twist _ (𝓛.respects (g, g)).mem).twist _ (𝓛.respects (g', g')).mem).Below B m := by subst e; exact b
-    exact this _ (map_mul 𝓛.act (g, g) (g', g')) (h.below (g * g'))
-
 end
 
 theorem IsLocal.back (h : 𝓛.IsLocal 𝔞) (le : l ≤ l') (y) (c : 𝓛.cell l) : (𝔞 l).map (𝓛.act (onSide y c.1))⁻¹ ⊆ 𝔞 l' := by

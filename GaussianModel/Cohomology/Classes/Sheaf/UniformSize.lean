@@ -40,8 +40,6 @@ theorem total_le_size (E : X.Rep R) (l : n < X.width) : E.total (n • X.pol) �
   single_le_sum (f := fun n : ℕ => E.total (n • X.pol)) (fun _ _ => E.total_nonneg _) (mem_range.2 l)
 
 theorem Like.size (e : E.Like F) : E.size = F.size := by simp only [Rep.size, total, e.dimH]
-theorem Like.chi (e : E.Like F) : E.chi g = F.chi g := by simp only [Rep.chi, e.dimH]
-
 namespace Short
 variable (s : E.Short F G)
 include s

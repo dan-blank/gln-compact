@@ -22,7 +22,4 @@ structure Bubbling (A : Finset F) (ρ : Fˣ) (p : Place F) (θ : ℤ) (n h : ℝ
 
 def points (t x : Idele F) (z : Adele F) : Finset F := box (t * x) (t.1 * z)
 
-theorem tendsto_mul (t : Idele F) : Tendsto (t * ·) (Ideles.fine F) (Ideles.fine F) :=
-  tendsto_comap_iff.2 (by simpa [Function.comp_def] using (tendsto_inorm (K := F)).const_mul (inorm t))
-
 end Maass.Legs.Box

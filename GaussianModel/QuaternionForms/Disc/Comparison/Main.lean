@@ -24,7 +24,4 @@ theorem Disc.exists_disc_agrees (Δ : Disc S) : ∃ Δ' : DiscComparison.Disc S,
   (DiscComparison.exists_matches Δ (κ := .id _) bijective_id (y := .id F) bijective_id one_pos (NHom.depth_id.trans (by simp)) fun _ _ => rfl).imp
     fun _ h => DiscComparison.Disc.Matches.agrees (inv_one (G := ℝ) ▸ h)
 
-theorem DiscComparison.Disc.Agrees.crossing {Δ : DiscComparison.Disc S} {Δ' : QuaternionForms.Disc S} (h : Δ.Agrees Δ') : Δ.crossing = Δ'.crossing := by
-  rw [DiscComparison.Disc.crossing, h] <;> simp [Point.depth, PreDisc.crossing]
-
 end QuaternionForms

@@ -164,8 +164,6 @@ namespace OpHom.IsGalois
 variable (h : φ.IsGalois)
 include h
 
-theorem constants : φ.SameConstants := let ⟨_, _, _, _, _, _, o⟩ := h; o.constants
-
 theorem exists_lift [AlgClosed F] (ψ : R →ₒ F) : ∃ τ : L →ₒ F, τ.comp φ = ψ := by
   obtain ⟨_, _, _, _, _, ρ, o⟩ := h
   obtain ⟨r, i⟩ := φ.toLin.exists_inverse

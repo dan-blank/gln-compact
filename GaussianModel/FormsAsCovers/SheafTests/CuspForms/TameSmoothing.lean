@@ -47,39 +47,4 @@ theorem IsTame.mono (t : IsTame N φ) (d : N ∣ M) : IsTame M φ := ⟨t.1, fun
 
 variable {V : Set (GA k E)} {β : GA k E → ℝ}
 
-theorem exists_kernel (m : V ∈ 𝓝 1) : ∃ N ≠ 0, ∃ β : GA k E → ℝ, Continuous β ∧ 0 ≤ β ∧ β 1 ≠ 0 ∧ (∀ g, β g ≠ 0 → g ∈ V) ∧
-    (∀ h ∈ Spectrum.principal k N E, ∀ g, β (h * g) = β g) ∧
-    ∀ g h, (∀ v, comp v g = comp v h) → |β g - β h| ≤ ‖(compArch g).1 - (compArch h).1‖ := by
-  obtain ⟨W, m, mul⟩ := exists_nhds_one_split m
-  obtain ⟨N, ne, sub⟩ := exists_principal_subset m
-  obtain ⟨ε, pos, ball⟩ := Metric.mem_nhds_iff.1 ((Units.isOpenMap_val (R := Matrix (Fin k) (Fin k) (mixedSpace E))).image_mem_nhds
-    (continuous_archGL.tendsto' 1 1 (map_one _) m))
-  let p := MonoidHom.pi fun v : Place E => comp (n := k) v
-  obtain ⟨H, mem⟩ : ∃ H : Subgroup (GA k E), ∀ g, g ∈ H ↔ ∃ h ∈ Spectrum.principal k N E, ∀ v, comp v h = comp v g :=
-    ⟨((Spectrum.principal k N E).map p).comap p, fun _ => exists_congr fun _ => and_congr_right' funext_iff⟩
-  have op : IsOpen (H : Set (GA k E)) := H.isOpen_of_mem_nhds (g := 1) ((eventually_principal ne).mono fun g m => (mem g).2 ⟨_, m, by simp⟩)
-  refine ⟨N, ne, fun g => if g ∈ H then max (ε - ‖(compArch g).1 - 1‖) 0 else 0, ?_, fun g => by dsimp; positivity, by simpa, fun g z => ?_,
-    fun h m g => ?_, fun g h e => ?_⟩
-  · exact .if (fun g m => ((IsClopen.frontier_eq ⟨H.isClosed_of_isOpen op, op⟩).subset m).elim)
-      ((continuous_const.sub ((Units.continuous_val.comp continuous_compArch).sub continuous_const).norm).max continuous_const) continuous_const
-  · obtain ⟨m, z⟩ := ite_ne_right_iff.1 z
-    obtain ⟨h, m, e⟩ := (mem g).1 m
-    obtain ⟨a, w, o⟩ := ball (mem_ball_iff_norm.2 (show ‖(compArch g).1 - 1‖ < ε by simpa using z))
-    convert mul _ w _ (sub m)
-    exact GA.ext (by simp [(Spectrum.mem_principal.1 m).1, Units.ext o]) (by simp [e])
-  · simp only [mul_mem_cancel_left ((mem h).2 ⟨h, m, fun _ => rfl⟩), map_mul, (Spectrum.mem_principal.1 m).1, one_mul]
-  · simp only [show g ∈ H ↔ h ∈ H by simp only [mem, e]]
-    split_ifs
-    · grw [abs_max_sub_max_le_abs, sub_sub_sub_cancel_left, abs_norm_sub_norm_le, sub_sub_sub_cancel_right, norm_sub_rev]
-    · simp
-
-theorem decays_conv (d : Decays φ) (c : Continuous φ) (b : IsBump V β) (v : IsCompact V) : Decays (conv β φ) := fun j => by
-  obtain ⟨C, d⟩ := d j
-  obtain ⟨B, l, p⟩ := ((height_compact v).and (eventually_ge_atTop 0)).exists
-  refine ⟨B ^ j * C, fun g => ?_⟩
-  have := height_pos g
-  rw [← le_div_iff₀' (by positivity), ← sub_zero (conv β φ g)]
-  refine b.norm_sub_le c.locallyIntegrable fun h m => ?_
-  grw [sub_zero, le_div_iff₀' (by positivity), l g h m, mul_pow, mul_assoc, d]
-
 end FormsAsCovers.Tests.Cusp

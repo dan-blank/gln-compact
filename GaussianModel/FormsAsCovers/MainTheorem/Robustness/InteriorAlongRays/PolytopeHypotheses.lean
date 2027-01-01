@@ -45,12 +45,6 @@ theorem isRay {A : ℕ → ℕ → P₀ → ℝ} (c : ∀ a b, IsConvex (A a b))
 
 include h
 
-theorem flat (parts : Parts C Q r) (i) (t : ℝ) : IsConvex (t • ((Q i).1 - π (Θ.Q χ j))) :=
-  (IsConvex.add (flat_nef (parts.theta i) t) (f.isPull.convex (.of_unit (Submodule.smul_mem _ t (h.units.unit (Θ.γ (term i) - Θ.γ 0)))))).congr fun p => by
-    change t * ((Q i).1 p - (C i).e.1 p) + _ = _
-    rw [s.e, Θ.div_eq χ j]
-    obtain ⟨_, e⟩ | e := f.isPull.apply p <;> simp only [e, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul] <;> ring
-
 end IsPolar
 
 variable [NeZero n] (Θ)

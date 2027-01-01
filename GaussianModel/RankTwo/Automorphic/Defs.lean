@@ -34,11 +34,6 @@ def sym (α β : ℂ) (k : ℕ) : ℂ := ∑ i ∈ range (k + 1), α ^ i * β ^ 
 open Classical in
 def coeff (f : Eigenform F) (S : Finset (Place F)) : Ideal (𝓞 F) → ℂ := euler fun v => if v ∈ S then sym 0 0 else sym (f.α v) (f.β v)
 
-open Classical ContDiff in
-def WiltonBound (b : Ideal (𝓞 F) → ℂ) : Prop := ∀ 𝔞 : Ideal (𝓞 F), 𝔞 ≠ ⊥ → ∀ W : mixedEmbedding.mixedSpace F → ℂ, ContDiff ℝ ∞ W →
-  HasCompactSupport W → (∀ x ∈ tsupport W, mixedEmbedding.norm x ≠ 0) → ∃ C, ∀ y ≥ (1 : ℝ), ∀ θ : AddChar (𝓞 F) Circle,
-    ‖∑ᶠ (μ : 𝓞 F) (𝔪 : Ideal (𝓞 F)) (_ : 𝔞 * 𝔪 = .span {μ}), b 𝔪 / √(𝔪.absNorm : ℝ) * W (y⁻¹ • mixedEmbedding F μ) * θ μ‖ ≤ C
-
 structure Admissible (𝔮 : Place F) (B : ℝ) (ψ : Hecke F) : Prop where
   modulus : ψ.𝔪 = 𝔮.asIdeal
   odd : ψ.n Units.dirichletUnitTheorem.w₀ = 1
@@ -100,24 +95,11 @@ structure Tempered where
   twists : RoughTwists (euler c)
   powers (m) : ∃ S, Powers S α β m
 
-def Continues (D : ℂ → ℂ) : Prop := ∃ σ < (1 : ℝ), ∃ G : ℂ → ℂ, DifferentiableOn ℂ G {s | σ < s.re} ∧ ∀ s : ℂ, 1 < s.re → G s = D s
-
-def convolution (a b : Ideal (𝓞 F) → ℂ) (s : ℂ) : ℂ := ∑' 𝔫, a 𝔫 * conj (b 𝔫) / (𝔫.absNorm : ℂ) ^ s
-
-def RankinSelbergContinues (A : Tempered F) (f : Eigenform F) : Prop := ∀ᶠ v in cofinite, ∀ᶠ S in atTop,
-  Continues (fun s => (A.α v + A.β v - (f.α v + f.β v) * (pnorm v : ℂ) ^ (s - 1)) * convolution (euler A.c) (coeff f S) s) ∧
-  Continues fun s => (A.α v * A.β v - f.α v * f.β v * ((pnorm v : ℂ) ^ (s - 1)) ^ 2) * convolution (euler A.c) (coeff f S) s
-
 variable (F) in
 def degOne : Filter (Place F) := cofinite ⊓ 𝓟 {v | (pnorm v).Prime}
 
 def primeSum {E : Type} [AddCommGroup E] [Module ℝ E] (ℓ P : ℝ) (g : Place F → E) : E :=
   ∑ v ∈ primes F (Real.exp (P + ℓ)) with (pnorm v).Prime ∧ Real.log (pnorm v) ∈ Set.Ico P (P + ℓ), (Real.log (pnorm v) / pnorm v) • g v
-
-def MeanSquare (t : Place F → ℂ) (m : ℝ) : Prop := ∀ ℓ > 0, Tendsto (fun P => primeSum ℓ P (‖t ·‖ ^ 2)) atTop (𝓝 (ℓ * m))
-
-def Tight (b : Place F → ℂ) : Prop := (∃ C, ∀ᶠ P in atTop, primeSum 1 P (‖b ·‖ ^ 2) ≤ C) ∧
-  ∃ Λ m, 4 / 9 < m ∧ ∃ᶠ P in atTop, m ≤ primeSum 1 P fun v => if ‖b v‖ ≤ Λ then ‖b v‖ ^ 2 else 0
 
 variable (F) in
 def below {E : Type} [Field E] [NumberField E] [Algebra F E] (w : Place E) : Place F :=
@@ -132,15 +114,5 @@ structure Traces where
   hecke (ψ : Hecke F) : Rep 1 fun v => ψ.χ v.asIdeal
   unit {t} : Rep 1 t → ∃ ψ : Hecke F, ∀ᶠ v in degOne F, t v = ψ.χ v.asIdeal
   tempered {t} : Rep 2 t → ∃ A : Tempered F, t =ᶠ[degOne F] A.α + A.β
-
-def Traces.CorrelatesWithTrace (T : Traces F) (b : Place F → ℂ) : Prop := ∃ d ≤ 2, ∃ t, T.Rep d t ∧ 0 < d ∧ MeanSquare t 1 ∧
-  (∃ ℓ > 0, ∃ c > 0, ∃ᶠ P in atTop, c ≤ ‖primeSum ℓ P fun v => t v * conj (b v)‖) ∧
-    (d = 2 → ∀ τ : ℝ, ¬MeanSquare (b + t * fun v => (pnorm v : ℂ) ^ (τ * I)) 0)
-
-class HasWiltonBound : Prop where
-  out {F : Type} [Field F] [NumberField F] (f : Eigenform F) : ∀ᶠ S in atTop, WiltonBound (coeff f S)
-
-class HasFamilies : Prop where
-  out {F : Type} [Field F] [NumberField F] {b : Ideal (𝓞 F) → ℂ} : WiltonBound b → Moment b 2 → Diagonal b
 
 end Automorphic

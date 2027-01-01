@@ -92,8 +92,6 @@ instance FieldUltraproduct.termwise : (FieldUltraproduct.ultra 𝒰 K).Termwise 
 variable (𝒰) in
 def ulim (X : ∀ i, (K i).Sub ι) : (FieldUltraproduct 𝒰 K).Sub ι := (FieldUltraproduct.ultra 𝒰 K).lim X
 
-theorem FieldUltraproduct.ultra_lim (X : ∀ i, (K i).Sub ι) : (FieldUltraproduct.ultra 𝒰 K).lim X = ulim 𝒰 X := rfl
-
 theorem exists_ultralimit_eq (Y : (FieldUltraproduct 𝒰 K).Sub ι) : ∃ X : ∀ i, (K i).Sub ι, HasLim X ∧ ulim 𝒰 X = Y :=
   let ⟨X, h, e⟩ := (FieldUltraproduct.ultra 𝒰 K).surjective Y; ⟨X, ⟨h⟩, e⟩
 

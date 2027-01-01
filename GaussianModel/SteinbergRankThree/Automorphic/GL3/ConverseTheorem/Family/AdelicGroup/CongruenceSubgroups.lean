@@ -106,9 +106,6 @@ theorem near_of_agree {c} (ha : a ∈ near n v c) (h : Agree b a (some v)) : b �
 
 theorem near_mono {c d} (h : c ≤ d) : near n v c ≤ near n v d := fun _ hg => ⟨hg.1, fun i j => (hg.2 i j).trans h⟩
 
-theorem mem_near_one (h : HasOrder g v 0) : g ∈ near n v 1 :=
-  ⟨h, fun i j => divides_zero.1 ((intAt v).sub_mem (h.1 i j) (one_entry_mem _ i j))⟩
-
 theorem mem_principalCongruenceAdelic {q : ℕ} : g ∈ PrincipalCongruenceAdelic k n q ↔ infPart g = 1 ∧ ∀ v, g ∈ near n v (Valued.v ((q : Adele k).2 v)) :=
   ⟨fun h => ⟨h.1, fun v => ⟨h.2.1 v, (h.2.2 · · v)⟩⟩, fun h => ⟨h.1, fun v => (h.2 v).1, fun i j v => (h.2 v).2 i j⟩⟩
 
@@ -121,13 +118,6 @@ def Cong (S : Set (Place k)) (e : Place k → ℕ) : Subgroup (G k n) where
   mul_mem' ha hb := ⟨(SubgroupAtPlaces k n _).mul_mem ha.1 hb.1, fun v => (near n v _).mul_mem (ha.2 v) (hb.2 v)⟩
   inv_mem' ha := ⟨(SubgroupAtPlaces k n _).inv_mem ha.1, fun v => (near n v _).inv_mem (ha.2 v)⟩
 
-theorem Grp.mem_Cong {S e} :
-    g ∈ Cong k n S e ↔ g ∈ SubgroupAtPlaces k n (some '' S) ∧ ∀ v ∈ S, g ∈ near n v (WithZero.exp (-e v : ℤ)) := by
-  refine ⟨fun h => ⟨h.1, fun v _ => h.2 v⟩, fun h => ⟨h.1, fun v => ?_⟩⟩
-  by_cases hv : v ∈ S
-  · exact h.2 v hv
-  · exact near_of_agree (one_mem _) (h.1 _ (by simpa using hv))
-
 theorem Cong_mono {S S' e e'} (h : S ⊆ S') (he : ∀ v ∈ S, e' v ≤ e v) : Cong k n S e ≤ Cong k n S' e' := by
   refine fun g hg => ⟨At_mono (Set.image_mono h) hg.1, fun v => ?_⟩
   by_cases hv : v ∈ S
@@ -137,10 +127,6 @@ theorem Cong_mono {S S' e e'} (h : S ⊆ S') (he : ∀ v ∈ S, e' v ≤ e v) : 
 theorem infPart_of_mem_Cong {S e} (h : g ∈ Cong k n S e) : infPart g = 1 :=
   (agree_none_iff.1 (h.1 none (by simp))).trans (map_one _)
 
-theorem mem_Cong_zero {S} : g ∈ Cong k n S 0 ↔ g ∈ SubgroupAtPlaces k n (some '' S) ∧ ∀ v ∈ S, HasOrder g v 0 :=
-  Grp.mem_Cong.trans (and_congr_right' (forall₂_congr fun _ _ => ⟨And.left, fun h => near_mono (by simp) (mem_near_one h)⟩))
-
-theorem mem_Cong_single : g ∈ Cong k n {v} 0 ↔ g ∈ SubgroupAtPlaces k n {some v} ∧ HasOrder g v 0 := by simp [mem_Cong_zero]
 theorem Grp.mem_At_some : g ∈ SubgroupAtPlaces k n (some '' .univ) ↔ infPart g = 1 := by
   rw [← mem_At_finite_iff, show some '' (.univ : Set (Place k)) = {none}ᶜ by ext (_ | _) <;> simp]
 

@@ -9,9 +9,6 @@ variable {p N M : ℕ} [Fact p.Prime] {E : ArtinSoluble.ImagQuad p} {F : Fld E} 
   {R : ℕ → Type} [∀ j, CommRing (R j)] [∀ j, Algebra ℤ_[p] (R j)]
   {Λ L ι : Type} [CommRing Λ] [Algebra ℤ_[p] Λ] [Field L]
 
-variable (S) in
-def IsFixed : Prop := ∀ v ∈ S.primes, ∃ P, v = F.prime (.ofQ p P)
-
 structure Datum.HasWt (y : Datum N Λ S) (k : F.Prime → Fin N → ℤ) : Prop where
   gap : ∀ v, Gal.Wild v → ∀ i j, i < j → if Gal.up v then k v j + 2 ≤ k v i else k v i + 2 ≤ k v j
   eq : ∀ v, Gal.Wild v → ∀ g : F.G, g.1 ∈ v.place.I → ∀ u : Λˣ, u = algebraMap ℤ_[p] Λ (F.ε g) → ∀ i, IsOfFinOrder (y.δ i (S.loc v.place g) / u ^ k v i)

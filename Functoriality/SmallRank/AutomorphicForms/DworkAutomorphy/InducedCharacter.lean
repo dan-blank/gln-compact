@@ -18,21 +18,6 @@ open PolarisedDeformation
 namespace CyclotomicCyclicStep
 variable {l N n u : ℕ} [Fact l.Prime] {K : Fld}
 
-lemma u_ne (par : Par N n u) (j : ℕ) : (u : ZMod N) ^ j ≠ 0 := fun e => by
-  have h5 : (u : ZMod N) ^ n = 1 := par.ord ▸ pow_orderOf_eq_one _
-  have h6 : ((u : ZMod N) ^ j) ^ n = 1 := by rw [← pow_mul, mul_comm, pow_mul, h5, one_pow]
-  rw [e, zero_pow par.np.ne_zero] at h6
-  have : Fact (1 < N) := ⟨by have := par.three; omega⟩
-  exact zero_ne_one h6
-
-lemma a_ne (par : Par N n u) {b : ZMod N} (hb : MemPowersMod N n u (-b)) (k : ZMod N) : lab N n u k + b ≠ 0 := fun e => by
-  obtain ⟨j, hjn, hj⟩ := hb
-  have e1 : lab N n u k = (u : ZMod N) ^ j := by rw [← hj]; exact eq_neg_of_add_eq_zero_left e
-  unfold lab at e1
-  split_ifs at e1 with h
-  · exact u_ne par j e1.symm
-  · exact h (.inr ⟨j, hjn, e1⟩)
-
 lemma hom_conj {H : Subgroup G} {A : Type} [CommGroup A] {θ : G → A} (hθ : IsHom H θ) {m y : G}
     (hm : m ∈ H) (hy : y ∈ H) : θ (m * y * m⁻¹) = θ y := by
   have h1 : θ 1 = 1 := by
@@ -413,20 +398,6 @@ lemma sig_inj (hN : 1 < N) (hu : orderOf (u : ZMod N) = n) {σ : Fin n → G}
     (by simp [hu]) h4
   exact (Fin.ext h5).symm
 
-lemma n_lt (par : Par N n u) : n + 1 ≤ N := by
-  have hN := one_lt par
-  have : NeZero N := ⟨(zero_lt_one.trans hN).ne'⟩
-  have hu : IsUnit (u : ZMod N) := by
-    have h5 : (u : ZMod N) ^ n = 1 := par.ord ▸ pow_orderOf_eq_one _
-    exact (isUnit_pow_iff par.np.ne_zero).1 (h5 ▸ isUnit_one)
-  obtain ⟨v, hv⟩ := hu
-  have h1 : orderOf v = n := by rw [← orderOf_units, hv, par.ord]
-  have h2 : orderOf v ∣ Nat.card (ZMod N)ˣ := orderOf_dvd_natCard v
-  have h3 : Nat.card (ZMod N)ˣ = N.totient := by rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
-  have h4 := Nat.le_of_dvd (Nat.totient_pos.2 (zero_lt_one.trans hN)) (h3 ▸ h2)
-  have h5 := Nat.totient_lt N hN
-  omega
-
 lemma cos_M (par : Par N n u) (hN : 1 < N) (hK0 : K0 N n u ≤ K) {σ : Fin n → G}
     (hσ : ∀ i, σ i ∈ Gal K ∧ ActsOnRootsOfUnityByPow N (σ i) ((u : ZMod N) ^ i.val)) :
     ∀ g ∈ Gal K, ∃! j, (σ j)⁻¹ * g ∈ Gal (K ⊔ cyc N) := by
@@ -501,135 +472,6 @@ theorem fd_M (par : Par N n u) (hN : 1 < N) (hK : Fd K) (hK0 : K0 N n u ≤ K) :
   · obtain ⟨m, x, a, b, c⟩ := hK.2.2
     exact ⟨m, x, a, (le_sup_left : K ≤ K ⊔ cyc N) b, c⟩
 
-theorem step_M (par : Par N n u) (hN : 1 < N) (hK : Fd K) (hK0 : K0 N n u ≤ K) {σ : Fin n → G}
-    (hσ : ∀ i, σ i ∈ Gal K ∧ ActsOnRootsOfUnityByPow N (σ i) ((u : ZMod N) ^ i.val))
-    (hram : ∀ P : Ideal Zb, P.IsMaximal → Spl K P ∨ Ine P ⊓ Gal K ≤ Gal (K ⊔ cyc N)) :
-    Step n K (K ⊔ cyc N) := by
-  have ex : ∀ g ∈ Gal K, ∃ i : ℕ, ActsOnRootsOfUnityByPow N g ((u : ZMod N) ^ i) := fun g hg => by
-    obtain ⟨i, hi⟩ := ex_i par hK0 hg
-    exact ⟨i.val, hi⟩
-  let e : G → ℕ := fun g => if h : g ∈ Gal K then (ex g h).choose else 0
-  have he : ∀ g (h : g ∈ Gal K), ActsOnRootsOfUnityByPow N g ((u : ZMod N) ^ e g) := fun g h => by
-    simp only [e, dif_pos h]
-    exact (ex g h).choose_spec
-  have mod : ∀ a b : ℕ, (u : ZMod N) ^ a = (u : ZMod N) ^ b → (a : ZMod n) = b := fun a b h => by
-    have h5 : (u : ZMod N) ^ n = 1 := par.ord ▸ pow_orderOf_eq_one _
-    obtain ⟨v, hv⟩ : IsUnit (u : ZMod N) := (isUnit_pow_iff par.np.ne_zero).1 (h5 ▸ isUnit_one)
-    have h6 : v ^ a = v ^ b := Units.ext (by simpa [hv] using h)
-    rw [pow_eq_pow_iff_modEq, ← orderOf_units, hv, par.ord] at h6
-    exact (ZMod.natCast_eq_natCast_iff _ _ _).2 h6
-  have mod' : ∀ a : ℕ, (a : ZMod n) = 0 → (u : ZMod N) ^ a = 1 := fun a h => by
-    rw [← orderOf_dvd_iff_pow_eq_one, par.ord]
-    exact (ZMod.natCast_eq_zero_iff _ _).1 h
-  refine ⟨hK, fd_M par hN hK hK0, par.np, le_sup_left,
-    ⟨fun g => Multiplicative.ofAdd ((e g : ℕ) : ZMod n), fun a ha b hb => ?_, fun g hg => ?_, ?_⟩, ?_⟩
-  · have h1 := actsOnRootsOfUnityByPow_mul₂ (zero_lt_one.trans hN) (he a ha) (he b hb)
-    rw [← pow_add] at h1
-    have h2 := actsOnRootsOfUnityByPow_unique_of_one_lt hN (he _ (mul_mem ha hb)) h1
-    beta_reduce
-    rw [← ofAdd_add, mod _ _ h2]
-    push_cast
-    rfl
-  · constructor
-    · intro h
-      have h0 : ((e g : ℕ) : ZMod n) = 0 := Multiplicative.ofAdd.injective h
-      have h1 := he g hg
-      rw [mod' _ h0] at h1
-      exact mem_Gal_sup.2 ⟨hg, mem_gal_cyclotomic_of_actsByPow_one hN h1⟩
-    · intro h
-      have h1 := actsOnRootsOfUnityByPow_unique_of_one_lt hN (he g hg) (actsByPow_one_of_mem_gal_cyclotomic hN (Gal_sup_le_right h))
-      have h2 := mod (e g) 0 (by simpa using h1)
-      simp only [Nat.cast_zero] at h2
-      beta_reduce
-      rw [h2]
-      rfl
-  · have h1 : 1 < n := par.np.one_lt
-    refine ⟨σ ⟨1, h1⟩, (hσ _).1, ?_⟩
-    have h2 := actsOnRootsOfUnityByPow_unique_of_one_lt hN (he _ (hσ ⟨1, h1⟩).1) (hσ ⟨1, h1⟩).2
-    have h3 := mod _ _ h2
-    beta_reduce
-    rw [h3]
-    simp
-  · exact hram
-
-
-lemma a_sum (par : Par N n u) (hN : 1 < N) (b : ZMod N) :
-    ∑ i : Fin N, (lab N n u (i.val : ZMod N) + b) = 0 := by
-  have : NeZero N := ⟨(zero_lt_one.trans hN).ne'⟩
-  rw [Finset.sum_add_distrib, M.TwistedCountIntegrality.sum_fin par]
-  simp
-
-lemma inducing_char_conj_dual {jl : Qb →+* Ql l} (J : Jac l jl) (par : Par N n u) (hN : 1 < N) (hlN : ¬ l ∣ N)
-    (hK0 : K0 N n u ≤ K) (fM : Fd (K ⊔ cyc N)) {t : Qb} (htK : t ∈ kp K) (t0 : t ≠ 0)
-    {θ χ : G → (Ol l)ˣ} {b e : ZMod N} (hb : MemPowersMod N n u (-b)) (hθ : IsRep (Gal (K ⊔ cyc N)) (c1 θ))
-    (hform : ∀ γ : Qb, γ ^ N = t → ∀ g ∈ Gal (K ⊔ cyc N), ((θ g : Ol l) : Ql l) =
-        ((J.th N N (fun i => lab N n u (i.val : ZMod N) + b) g : Ol l) : Ql l) * jl (g γ / γ) ^ e.val)
-    (hχd : ∀ s ∈ Gal (kp K), s ∉ Gal K → ∀ g ∈ Gal K,
-      ((χ g : Ol l) : Ql l) * ((χ (s * g * s⁻¹) : Ol l) : Ql l) = eps l g ^ (N - n - 1)) :
-    ∀ s ∈ Gal (kp (K ⊔ cyc N)), s ∉ Gal (K ⊔ cyc N) → ∀ g ∈ Gal (K ⊔ cyc N),
-      eps l g ^ (2 * hf n) * ((((θ g * χ g : (Ol l)ˣ) : Ol l) : Ql l) *
-        (((θ (s * g * s⁻¹) * χ (s * g * s⁻¹) : (Ol l)ˣ) : Ol l) : Ql l)) = 1 := by
-  intro s hs hsM g hg
-  set a : Fin N → ZMod N := fun i => lab N n u (i.val : ZMod N) + b with ha
-  have : NeZero N := ⟨(zero_lt_one.trans hN).ne'⟩
-  have hθh := hi.c1_hom hθ
-  obtain ⟨c, hc⟩ := hu.conj_ex
-  have hcM : c ∉ Gal (K ⊔ cyc N) := fM.1.cx c hc
-  have hcp : c ∈ Gal (kp (K ⊔ cyc N)) := hu.conj_mem hc
-  have hm : s * c ∈ Gal (K ⊔ cyc N) := fM.1.two s hs c hcp hsM hcM
-  have ci : c⁻¹ = c := hf.conj_inv hc
-  have hy : c * g * c⁻¹ ∈ Gal (K ⊔ cyc N) := by
-    have := hf.inv_conj_mem_gal_of_fd fM (inv_mem hcp) hg
-    simpa using this
-  have e1 : s * g * s⁻¹ = (s * c) * (c * g * c⁻¹) * (s * c)⁻¹ := by
-    have : c * c = 1 := hf.conj_sq hc
-    rw [ci]
-    simp only [mul_inv_rev, ci, mul_assoc]
-    rw [← mul_assoc c c, this, one_mul, ← mul_assoc c c, this, one_mul]
-  have hgc : g ∈ Gal (cyc N) := Gal_sup_le_right hg
-  have hgK : g ∈ Gal K := Gal_sup_le_left hg
-  have tK : t ∈ K := (inf_le_left : kp K ≤ K) htK
-  obtain ⟨γ, hγ⟩ := IsAlgClosed.exists_pow_nat_eq t (zero_lt_one.trans hN)
-  obtain ⟨k1, hz⟩ := kummerCocycle_conj_eq_inv (zero_lt_one.trans hN) hc (hf.mem_maximalRealSubfield_iff₂.1 htK).2 t0 hγ (mem_Gal.1 hgK t tK) hgc
-  have hsK : s ∉ Gal K := fun h => hsM (key_fd par hN hK0 hs h)
-  have hχ := hχd s (Gal_anti (hu.totally_real_subfield_mono le_sup_left) hs) hsK g hgK
-  have h2 : 2 ≤ N := hN
-  have d := J.dual N N a (zero_lt_one.trans hN) hlN h2 (fun i => a_ne par hb _) (a_sum par hN b) g hgc
-  have cj := J.conj N N a (zero_lt_one.trans hN) hlN h2 (fun i => a_ne par hb _) (a_sum par hN b) c hc g hgc
-  rw [cj] at d
-  have hsθ : θ (s * g * s⁻¹) = θ (c * g * c⁻¹) := by rw [e1]; exact hom_conj hθh hm hy
-  have f1 := hform γ hγ g hg
-  have f2 := hform γ hγ _ hy
-  rw [k1] at f2
-  have z0 : jl (g γ / γ) ≠ 0 := by
-    intro e0
-    have := congrArg jl hz
-    rw [map_pow, e0, zero_pow (zero_lt_one.trans hN).ne', map_one] at this
-    exact zero_ne_one this
-  have hnN : n + 1 ≤ N := n_lt par
-  have odd : Odd n := par.np.odd_of_ne_two par.n2
-  have e2 : (2 * hf n : ℤ) = ((n - 1 : ℕ) : ℤ) := by
-    obtain ⟨k, rfl⟩ := odd
-    simp [hf]
-  rw [e2, zpow_natCast, hsθ]
-  have n0 := par.np.pos
-  have e3 : N - 2 = (n - 1) + (N - n - 1) := by omega
-  rw [e3, pow_add] at d
-  have hk : (jl (g γ / γ)) ^ e.val * (jl (g γ / γ)⁻¹) ^ e.val = 1 := by
-    rw [map_inv₀, inv_pow, mul_inv_cancel₀ (pow_ne_zero _ z0)]
-  simp only [Units.val_mul, MulMemClass.coe_mul] at *
-  rw [f1, f2]
-  generalize ((J.th N N a g : Ol l) : Ql l) = T at d ⊢
-  generalize ((J.th N N a (c * g * c⁻¹) : Ol l) : Ql l) = T' at d ⊢
-  generalize jl (g γ / γ) ^ e.val = A at hk ⊢
-  generalize jl (g γ / γ)⁻¹ ^ e.val = B at hk ⊢
-  generalize ((χ g : Ol l) : Ql l) = X at hχ ⊢
-  generalize ((χ (s * g * s⁻¹) : Ol l) : Ql l) = Y at hχ ⊢
-  generalize eps l g ^ (n - 1) = E1 at d ⊢
-  generalize eps l g ^ (N - n - 1) = E2 at d hχ
-  linear_combination (E1 * T * T' * A * B) * hχ + (E1 * T * T' * E2) * hk + d
-
-
 end DworkFamily.F.RootOfUnityExponent
 end
 end
@@ -643,13 +485,6 @@ namespace DworkFamily.F.RootOfUnityExponent
 open PolarisedDeformation DworkFamily DworkFamily.CyclotomicCyclicStep
 variable {l N n u e : ℕ} [Fact l.Prime] {K : Fld}
 
-lemma pow_gen {M : Type} [Monoid M] {x : M} {n i : ℕ} (hn : n.Prime) (h5 : x ^ n = 1) (a1 : x ^ i ≠ 1) :
-    ∃ k, (x ^ i) ^ k = x := by
-  have c : Nat.Coprime i n := ((Nat.Prime.coprime_iff_not_dvd hn).2 fun ⟨m, hm⟩ =>
-    a1 (by rw [hm, pow_mul, h5, one_pow])).symm
-  obtain ⟨m, hm⟩ := Nat.exists_mul_mod_eq_one_of_coprime c hn.one_lt
-  exact ⟨m, by rw [← pow_mul, pow_eq_pow_mod _ h5, hm.2, pow_one]⟩
-
 lemma actsOnRootsOfUnityByPow_pow {g : G} {a : ZMod N} (hN : 1 < N) (hg : ActsOnRootsOfUnityByPow N g a) (k : ℕ) : ActsOnRootsOfUnityByPow N (g ^ k) (a ^ k) := by
   induction k with
   | zero => rw [pow_zero, pow_zero]; exact actsByPow_one_of_mem_gal_cyclotomic hN (one_mem _)
@@ -662,30 +497,6 @@ lemma inertia_le_gal_cyclotomic {P : Ideal Zb} (hP : P.IsMaximal) (hN : 1 < N) (
     exact congrArg (fun x : Zb => (x : Qb)) (inertia_smul_rootOfUnity₃ (z := y) hNP (NumberField.RingOfIntegers.ext hz) hg)
 
 variable {M : Fld} {σ : Fin n → G} {ϕ : G → (Ol l)ˣ} {W₁ R : Rep n (Ol l)}
-
-lemma ex_sig (par : Par N n u) (hK0 : K0 N n u ≤ K) {g₀ : G} (h₀ : g₀ ∈ Gal K) (hne : g₀ ∉ Gal (K ⊔ cyc N)) :
-    ∃ σ : Fin n → G, ∀ i, σ i ∈ Gal K ∧ ActsOnRootsOfUnityByPow N (σ i) ((u : ZMod N) ^ i.val) := by
-  have hN := one_lt par
-  have : NeZero n := ⟨par.np.ne_zero⟩
-  obtain ⟨i₀, hi₀⟩ := ex_i par hK0 h₀
-  have h5 : (u : ZMod N) ^ n = 1 := par.ord ▸ pow_orderOf_eq_one _
-  set a : ZMod N := (u : ZMod N) ^ i₀.val with ha
-  have a1 : a ≠ 1 := fun e => hne (mem_Gal_sup.2 ⟨h₀, mem_gal_cyclotomic_of_actsByPow_one hN (e ▸ hi₀)⟩)
-  obtain ⟨k, hk⟩ := pow_gen par.np h5 a1
-  refine ⟨fun i => g₀ ^ (k * i.val), fun i => ⟨pow_mem h₀ _, ?_⟩⟩
-  have e1 : a ^ (k * i.val) = (u : ZMod N) ^ i.val := by rw [pow_mul a, hk]
-  rw [← e1]
-  exact actsOnRootsOfUnityByPow_pow hN hi₀ _
-
-lemma frob_ne (par : Par N n u) (he : e.Prime) (heN : e ∣ N) {P : Ideal Zb} [P.IsPrime] (heP : (e : Zb) ∉ P) {φ : G}
-    (hφ : IsFrob K P φ) (hord : orderOf (GaloisComparison.qq K P : ZMod e) = n) : φ ∉ Gal (K ⊔ cyc N) := fun h => by
-  have h1 : ActsOnRootsOfUnityByPow e φ (GaloisComparison.qq K P : ZMod e) := FrobeniusMonomialShape.actsOnRootsOfUnityByPow_of_natCast rfl fun z hz => FrobeniusMonomialShape.frob_root heP hφ hz
-  have h2 : φ ∈ Gal (cyc e) := mem_Gal_cyc.2 fun z hz => by
-    obtain ⟨m, rfl⟩ := heN
-    exact mem_Gal_cyc.1 (Gal_sup_le_right h) z (by rw [pow_mul, hz, one_pow])
-  have h3 := actsOnRootsOfUnityByPow_unique_of_one_lt he.one_lt h1 (actsByPow_one_of_mem_gal_cyclotomic he.one_lt h2)
-  rw [h3, orderOf_one] at hord
-  exact par.np.one_lt.ne hord
 
 lemma hom_pow {H : Subgroup G} {A : Type} [Monoid A] {θ : G → A} (hθ : IsHom H θ) {x : G} (hx : x ∈ H) (k : ℕ) :
     θ (x ^ (k + 1)) = θ x ^ (k + 1) := by

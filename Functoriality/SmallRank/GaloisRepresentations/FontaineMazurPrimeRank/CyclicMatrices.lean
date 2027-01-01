@@ -23,86 +23,6 @@ def HasCyclicVectorScalarPower (M : Mat n K) : Prop := ∃ (v : Fin n → K) (a 
 
 def CyclicShiftMatrix₂ (n : ℕ) (K : Type) [Field K] : Mat n K := Matrix.of fun s t => if s.val = (t.val + 1) % n then 1 else 0
 
-lemma cyclicVectorMatrix_smul (μ : K) (M : Mat n K) (v : Fin n → K) :
-    zc (μ • M) v = zc M v * diagonal fun t : Fin n => μ ^ t.val := by
-  ext i t
-  simp [zc, Matrix.mul_diagonal, smul_pow, Matrix.smul_mulVec, mul_comm]
-
-lemma hasCyclicVectorScalarPower_smul {M : Mat n K} {μ : K} (hμ : μ ≠ 0) (h : HasCyclicVectorScalarPower M) : HasCyclicVectorScalarPower (μ • M) := by
-  obtain ⟨v, a, e, d⟩ := h
-  refine ⟨v, μ ^ n * a, ?_, ?_⟩
-  · rw [smul_pow, Matrix.smul_mulVec, e, smul_smul]
-  · rw [cyclicVectorMatrix_smul, det_mul, det_diagonal]
-    exact mul_ne_zero d (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ hμ)
-
-lemma pow_n_eq {M : Mat n K} {v : Fin n → K} {a : K} (e : (M ^ n) *ᵥ v = a • v) (d : (zc M v).det ≠ 0) :
-    M ^ n = a • 1 := by
-  have h : M ^ n * zc M v = (a • 1) * zc M v := by
-    ext i t
-    have c : (M ^ n) * (M ^ t.val) = (M ^ t.val) * (M ^ n) := by rw [← pow_add, ← pow_add, add_comm]
-    have : (M ^ n * zc M v) i t = ((M ^ n * M ^ t.val) *ᵥ v) i := by
-      rw [← Matrix.mulVec_mulVec]
-      simp [zc, Matrix.mul_apply, Matrix.mulVec, dotProduct]
-    rw [this, c, ← Matrix.mulVec_mulVec, e, Matrix.mulVec_smul]
-    simp [zc]
-  have u : IsUnit (zc M v) := (Matrix.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 d)
-  exact u.mul_right_cancel h
-
-lemma mul_zc_eq_zc_mul_cyclicShiftMatrix (hn : 0 < n) {R : Mat n K} (h1 : R ^ n = 1) (w : Fin n → K) : R * zc R w = zc R w * CyclicShiftMatrix₂ n K := by
-  ext i t
-  have l : (R * zc R w) i t = ((R ^ (t.val + 1)) *ᵥ w) i := by
-    rw [pow_succ', ← Matrix.mulVec_mulVec]
-    simp [zc, Matrix.mul_apply, Matrix.mulVec, dotProduct]
-  have r : (zc R w * CyclicShiftMatrix₂ n K) i t = ((R ^ ((t.val + 1) % n)) *ᵥ w) i := by
-    rw [Matrix.mul_apply, Finset.sum_eq_single (⟨(t.val + 1) % n, Nat.mod_lt _ hn⟩ : Fin n)]
-    · simp [zc, CyclicShiftMatrix₂]
-    · intro s _ hs
-      have : ¬ s.val = (t.val + 1) % n := fun e => hs (Fin.ext e)
-      simp [CyclicShiftMatrix₂, this]
-    · simp
-  have e : R ^ (t.val + 1) = R ^ ((t.val + 1) % n) := by
-    rcases Nat.lt_or_ge (t.val + 1) n with c | c
-    · rw [Nat.mod_eq_of_lt c]
-    · have : t.val + 1 = n := by have := t.2; omega
-      rw [this, Nat.mod_self, h1, pow_zero]
-  rw [l, r, e]
-
-def cyclicDeterminantPolynomial (R : Mat n K) : MvPolynomial (Fin n) K :=
-  (Matrix.of fun i t : Fin n => ∑ k, MvPolynomial.C ((R ^ t.val) i k) * MvPolynomial.X k).det
-
-lemma eval_zpol_eq_det (R : Mat n K) (w : Fin n → K) : MvPolynomial.eval w (cyclicDeterminantPolynomial R) = (zc R w).det := by
-  rw [cyclicDeterminantPolynomial, RingHom.map_det]
-  congr 1
-  ext i t
-  simp [zc, Matrix.mulVec, dotProduct]
-
-lemma totalDegree_zpol_le (R : Mat n K) : (cyclicDeterminantPolynomial R).totalDegree ≤ n := by
-  rw [cyclicDeterminantPolynomial, Matrix.det_apply]
-  refine (MvPolynomial.totalDegree_finsetSum _ _).trans (Finset.sup_le fun σ _ => ?_)
-  have h1 : (∏ i, (Matrix.of fun i t : Fin n => ∑ k, MvPolynomial.C ((R ^ t.val) i k) *
-      (MvPolynomial.X k : MvPolynomial (Fin n) K)) (σ i) i).totalDegree ≤ n := by
-    refine (MvPolynomial.totalDegree_finsetProd _ _).trans ?_
-    have : ∀ i : Fin n, ((Matrix.of fun i t : Fin n => ∑ k, MvPolynomial.C ((R ^ t.val) i k) *
-        (MvPolynomial.X k : MvPolynomial (Fin n) K)) (σ i) i).totalDegree ≤ 1 := fun i => by
-      simp only [Matrix.of_apply]
-      refine (MvPolynomial.totalDegree_finsetSum _ _).trans (Finset.sup_le fun k _ => ?_)
-      exact (MvPolynomial.totalDegree_mul _ _).trans (by simp [MvPolynomial.totalDegree_X])
-    calc _ ≤ ∑ i : Fin n, 1 := Finset.sum_le_sum fun i _ => this i
-      _ = n := by simp
-  rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h
-  · rw [h, one_smul]; exact h1
-  · rw [h, Units.neg_smul, one_smul, MvPolynomial.totalDegree_neg]; exact h1
-
-lemma exists_w (R : Mat n K) {v : Fin n → K} (hv : (zc R v).det ≠ 0) (S : Finset K) (hS : n < S.card) :
-    ∃ w : Fin n → K, (∀ i, w i ∈ S) ∧ (zc R w).det ≠ 0 := by
-  by_contra hc
-  push Not at hc
-  have hdeg : ∀ i, (cyclicDeterminantPolynomial R).degreeOf i < S.card := fun i =>
-    lt_of_le_of_lt ((MvPolynomial.degreeOf_le_totalDegree _ i).trans (totalDegree_zpol_le R)) hS
-  have Q0 := MvPolynomial.eq_zero_of_eval_zero_at_prod_finset _ (fun _ => S) hdeg fun x hx => by
-    rw [eval_zpol_eq_det]; exact hc x hx
-  apply hv
-  rw [← eval_zpol_eq_det, Q0, map_zero]
 end basic
 
 section fix
@@ -117,9 +37,6 @@ lemma fix_iff (M : Mat n K) : C.Fix (p ^ f) M ↔ (iterateFrobenius K p f).mapMa
 
 lemma fix_mul {A B : Mat n K} (a : C.Fix (p ^ f) A) (b : C.Fix (p ^ f) B) : C.Fix (p ^ f) (A * B) := by
   rw [fix_iff] at *; rw [map_mul, a, b]
-
-lemma fix_pow {A : Mat n K} (a : C.Fix (p ^ f) A) (t : ℕ) : C.Fix (p ^ f) (A ^ t) := by
-  rw [fix_iff] at *; rw [map_pow, a]
 
 lemma fix_one : C.Fix (p ^ f) (1 : Mat n K) := by
   rw [fix_iff, map_one]
@@ -142,31 +59,6 @@ lemma fix_inv (A : GL (Fin n) K) (a : C.Fix (p ^ f) A.val) : C.Fix (p ^ f) A⁻�
   have := D.inv_val_of A _ h2
   exact this.symm
 
-lemma fix_zc_of_fix {R : Mat n K} {w : Fin n → K} (a : C.Fix (p ^ f) R) (b : ∀ i, w i ^ (p ^ f) = w i) :
-    C.Fix (p ^ f) (zc R w) := by
-  intro i t
-  have hm := (fix_iff _).1 (fix_pow a t.val)
-  have : (((R ^ t.val) *ᵥ w) i) ^ (p ^ f) = ((R ^ t.val) *ᵥ w) i := by
-    have e : ∀ x : K, x ^ (p ^ f) = iterateFrobenius K p f x := fun x => (iterateFrobenius_def p f x).symm
-    rw [e]
-    simp only [Matrix.mulVec, dotProduct, map_sum, map_mul]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [← e, ← e, b k]
-    congr 1
-    exact (fix_pow a t.val) i k
-  simpa [zc] using this
-
-lemma exists_S [IsAlgClosed K] (hf : 0 < f) : ∃ S : Finset K, S.card = p ^ f ∧ ∀ x ∈ S, x ^ (p ^ f) = x := by
-  have hpp : p.Prime := Fact.out
-  have hq : 1 < p ^ f := Nat.one_lt_pow hf.ne' hpp.one_lt
-  have P0 := FiniteField.X_pow_card_sub_X_ne_zero K hq
-  have sep : (Polynomial.X ^ (p ^ f) - Polynomial.X : Polynomial K).Separable :=
-    galois_poly_separable p _ (dvd_pow_self p hf.ne')
-  refine ⟨(Polynomial.X ^ (p ^ f) - Polynomial.X : Polynomial K).roots.toFinset, ?_, fun x hx => ?_⟩
-  · rw [Multiset.toFinset_card_of_nodup (Polynomial.nodup_roots sep),
-      ← (IsAlgClosed.splits _).natDegree_eq_card_roots, FiniteField.X_pow_card_sub_X_natDegree_eq K hq]
-  · rw [Multiset.mem_toFinset, Polynomial.mem_roots P0] at hx
-    simpa [Polynomial.IsRoot, sub_eq_zero] using hx
 end fix
 end DworkFamily.F.Fr
 end
@@ -199,90 +91,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement Matrix
 noncomputable section
 namespace DworkFamily.F.Fr
 open DworkFamily.R
-
-section rc
-variable {n p f : ℕ} {K : Type} [Field K] [Fact p.Prime] [CharP K p]
-
-omit [Fact p.Prime] [CharP K p] in
-lemma exists_root_frobenius_pow_eq (q m : ℕ) (p1 : 1 ≤ q) (hm : Nat.Coprime m (q - 1)) (d : K) (hd : d ≠ 0) (hp : d ^ q = d) :
-    ∃ e : K, e ≠ 0 ∧ e ^ q = e ∧ e ^ m = d := by
-  have h1 : d ^ (q - 1) = 1 := by
-    have : d ^ (q - 1) * d = 1 * d := by rw [← pow_succ, Nat.sub_add_cancel p1, hp, one_mul]
-    exact mul_right_cancel₀ hd this
-  have hb := Nat.gcd_eq_gcd_ab m (q - 1)
-  rw [hm] at hb
-  refine ⟨d ^ (Nat.gcdA m (q - 1)), zpow_ne_zero _ hd, ?_, ?_⟩
-  · rw [← zpow_natCast, ← _root_.zpow_mul, mul_comm, _root_.zpow_mul, zpow_natCast, hp]
-  · rw [← zpow_natCast, ← _root_.zpow_mul]
-    have h2 : Nat.gcdA m (q - 1) * (m : ℤ) = 1 - ((q - 1 : ℕ) : ℤ) * Nat.gcdB m (q - 1) := by
-      push_cast at hb ⊢; linarith
-    rw [h2, zpow_sub₀ hd, zpow_one, _root_.zpow_mul, zpow_natCast, h1]
-    simp
-
-lemma exists_fixed_scaling_pow_eq_one_cyclic [IsAlgClosed K] (hf : 0 < f) (hn : 0 < n) (hco : Nat.Coprime n (p ^ f - 1)) (hq : n < p ^ f)
-    (M : GL (Fin n) K) (hC : HasCyclicVectorScalarPower M.val) (hr : IsProjRational (p ^ f) M) :
-    ∃ (ν : Kˣ) (R : Mat n K) (w : Fin n → K), R = (ν : K) • M.val ∧ C.Fix (p ^ f) R ∧ R ^ n = 1 ∧
-      (∀ i, w i ^ (p ^ f) = w i) ∧ (zc R w).det ≠ 0 := by
-  have hpp : p.Prime := Fact.out
-  obtain ⟨μ, hμ⟩ := hr
-  obtain ⟨v, a, e, d⟩ := hasCyclicVectorScalarPower_smul μ.ne_zero hC
-  have hp := pow_n_eq e d
-  have hMd : ((μ : K) • M.val).det ≠ 0 := by
-    rw [Matrix.det_smul]
-    exact mul_ne_zero (pow_ne_zero _ μ.ne_zero) ((Matrix.isUnit_iff_isUnit_det _).1 M.isUnit).ne_zero
-  have a0 : a ≠ 0 := by
-    rintro rfl
-    rw [zero_smul] at hp
-    have t2 := congrArg Matrix.det hp
-    have ne : Nonempty (Fin n) := ⟨⟨0, hn⟩⟩
-    rw [Matrix.det_pow, Matrix.det_zero] at t2
-    exact hMd (pow_eq_zero_iff hn.ne' |>.1 t2)
-  have aq : a ^ (p ^ f) = a := by
-    have := fix_pow hμ n ⟨0, hn⟩ ⟨0, hn⟩
-    simpa [hp] using this
-  obtain ⟨e', e0, eq', en⟩ := exists_root_frobenius_pow_eq (p ^ f) n (Nat.one_le_pow _ _ hpp.pos) hco a a0 aq
-  let ν : Kˣ := Units.mk0 e'⁻¹ (inv_ne_zero e0) * μ
-  have hR : (ν : K) • M.val = e'⁻¹ • ((μ : K) • M.val) := by
-    simp [ν, smul_smul]
-  have hF : C.Fix (p ^ f) ((ν : K) • M.val) := by
-    rw [hR]; exact fix_smul hμ (by rw [inv_pow, eq'])
-  have h1 : ((ν : K) • M.val) ^ n = 1 := by
-    rw [hR, smul_pow, hp, smul_smul, inv_pow, en, inv_mul_cancel₀ a0, one_smul]
-  have hz : (zc ((ν : K) • M.val) v).det ≠ 0 := by
-    rw [hR, cyclicVectorMatrix_smul, det_mul, det_diagonal]
-    exact mul_ne_zero d (Finset.prod_ne_zero_iff.2 fun i _ => pow_ne_zero _ (inv_ne_zero e0))
-  obtain ⟨S, S1, S2⟩ := exists_S (K := K) (p := p) hf
-  obtain ⟨w, w1, w2⟩ := exists_w _ hz S (by rw [S1]; exact hq)
-  exact ⟨ν, _, w, rfl, hF, h1, fun i => S2 _ (w1 i), w2⟩
-
-theorem rc [IsAlgClosed K] (hf : 0 < f) (hn : 0 < n) (hco : Nat.Coprime n (p ^ f - 1)) (hq : n < p ^ f)
-    (M₁ M₂ : GL (Fin n) K) (c₁ : HasCyclicVectorScalarPower M₁.val) (c₂ : HasCyclicVectorScalarPower M₂.val) (r₁ : IsProjRational (p ^ f) M₁) (r₂ : IsProjRational (p ^ f) M₂) :
-    ∃ Z : GL (Fin n) K, C.Fix (p ^ f) Z.val ∧ C.inn M₁.val ∘ C.inn Z.val = C.inn Z.val ∘ C.inn M₂.val := by
-  obtain ⟨ν₁, R₁, w₁, e₁, f₁, o₁, x₁, d₁⟩ := exists_fixed_scaling_pow_eq_one_cyclic hf hn hco hq M₁ c₁ r₁
-  obtain ⟨ν₂, R₂, w₂, e₂, f₂, o₂, x₂, d₂⟩ := exists_fixed_scaling_pow_eq_one_cyclic hf hn hco hq M₂ c₂ r₂
-  let Z₁ : GL (Fin n) K := Matrix.GeneralLinearGroup.mkOfDetNeZero _ d₁
-  let Z₂ : GL (Fin n) K := Matrix.GeneralLinearGroup.mkOfDetNeZero _ d₂
-  have m₁ : R₁ * Z₁.val = Z₁.val * CyclicShiftMatrix₂ n K := mul_zc_eq_zc_mul_cyclicShiftMatrix hn o₁ w₁
-  have m₂ : R₂ * Z₂.val = Z₂.val * CyclicShiftMatrix₂ n K := mul_zc_eq_zc_mul_cyclicShiftMatrix hn o₂ w₂
-  have i₂ : Z₂⁻¹.val * Z₂.val = 1 := by simp
-  have i₂' : Z₂.val * Z₂⁻¹.val = 1 := by simp
-  have hi : CyclicShiftMatrix₂ n K * Z₂⁻¹.val = Z₂⁻¹.val * R₂ := by
-    calc CyclicShiftMatrix₂ n K * Z₂⁻¹.val = Z₂⁻¹.val * (Z₂.val * CyclicShiftMatrix₂ n K) * Z₂⁻¹.val := by
-          rw [← Matrix.mul_assoc, i₂, Matrix.one_mul]
-      _ = Z₂⁻¹.val * R₂ := by rw [← m₂, Matrix.mul_assoc, Matrix.mul_assoc, i₂', Matrix.mul_one]
-  have key : R₁ * (Z₁ * Z₂⁻¹).val = (Z₁ * Z₂⁻¹).val * R₂ := by
-    rw [Units.val_mul, ← Matrix.mul_assoc, m₁, Matrix.mul_assoc, hi, Matrix.mul_assoc]
-  refine ⟨Z₁ * Z₂⁻¹, fix_mul (fix_zc_of_fix f₁ x₁) (fix_inv Z₂ (fix_zc_of_fix f₂ x₂)), ?_⟩
-  rw [H.inn_comp_inn, H.inn_comp_inn]
-  refine D.innerAut_units_smul _ _ (ν₁⁻¹ * ν₂) ?_
-  rw [e₁, e₂, Matrix.smul_mul, Matrix.mul_smul] at key
-  rw [Units.val_mul, Units.val_mul, Units.val_mul]
-  rw [Units.val_mul] at key
-  have : (ν₁ : K)⁻¹ • ((ν₁ : K) • (M₁.val * (Z₁.val * Z₂⁻¹.val))) =
-      (ν₁ : K)⁻¹ • ((ν₂ : K) • (Z₁.val * Z₂⁻¹.val * M₂.val)) := by rw [key]
-  rw [smul_smul, inv_mul_cancel₀ ν₁.ne_zero, one_smul, smul_smul] at this
-  simpa using this
-end rc
 
 section mono
 variable {n : ℕ} {K : Type} [Field K]

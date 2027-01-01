@@ -2,7 +2,8 @@ import GaussianModel.FormsAsCovers.GenericFibre.TestFunctions.KoszulHomology
 import GaussianModel.FormsAsCovers.GenericFibre.Descent.Defs
 import GaussianModel.FormsAsCovers.ShtukaSquare.NearlyRegularModules.Defs
 import GaussianModel.FormsAsCovers.GenericFibre.Descent.SuperadditiveLowerBound
-import GaussianModel.FormsAsCovers.ShtukaSquare.NearlyRegularModules.RoundingOnCones
+import GaussianModel.FormsAsCovers.ShtukaSquare.NearlyRegularModules.Rounding
+import GaussianModel.AllRanks.Complexes.Main
 import GaussianModel.FormsAsCovers.ShtukaSquare.NearlyRegularModules.GradedTests
 import GaussianModel.FormsAsCovers.HallTheorem.Angles.FreeComplexes.ProjectiveSpaceAndLines
 import GaussianModel.FormsAsCovers.ShtukaSquare.NearlyRegularModules.GradedTests
@@ -24,27 +25,11 @@ structure IsRowTest (L : ℝ) (t : GrMod 𝒜 C → ℝ) : Prop where
   sum (X Y : GrMod 𝒜 C) : t (X ⊞ Y) = t X + t Y
   near {X Y : GrMod 𝒜 C} (f : X ⟶ Y) : |t X - t Y| ≤ L * ∑ a ∈ Icc (-b : ℤ) b, isoError (f.app (deg 𝔸 g a))
 
-variable (C) in
-abbrev rowLength : SemiLength (GrMod 𝒜 C) where
-  len X := ∑ a ∈ Icc (-b : ℤ) b, len (X.obj (deg 𝔸 g a))
-  len_nonneg _ := sum_nonneg fun _ _ => len_nonneg _
-  len_add T h := (sum_congr rfl fun a _ => isAdditive_len.comp (GrMod.eval 𝒜 C (deg 𝔸 g a)) T h).trans sum_add_distrib
-
 variable {𝔸 g b}
-
-omit [DecidableEq G] [AddSubgroupClass S B] [GradedRing 𝒜] in
-theorem isoError_app (f : X ⟶ Y) (a) : isoError (f.app a) = len ((kernel f).obj a) + len ((cokernel f).obj a) :=
-  (congrArg₂ (· + ·) (len_congr (PreservesKernel.iso (GrMod.eval 𝒜 C a) f)) (len_congr (PreservesCokernel.iso (GrMod.eval 𝒜 C a) f))).symm
-
-theorem isoError_rows (f : X ⟶ Y) : letI := rowLength 𝔸 g C b; isoError f = ∑ a ∈ Icc (-b : ℤ) b, isoError (f.app (deg 𝔸 g a)) :=
-  sum_add_distrib.symm.trans (sum_congr rfl fun _ _ => (isoError_app f _).symm)
 
 namespace IsRowTest
 variable (h : IsRowTest 𝔸 g b L t)
 include h
-
-theorem wild : letI := rowLength 𝔸 g C b; IsWild t L :=
-  letI := rowLength 𝔸 g C b; ⟨h.1, h.super, h.sum, fun f => isoError_rows (𝔸 := 𝔸) f ▸ h.near f⟩
 
 theorem congr (f : X ⟶ Y) (i : ∀ a ∈ Icc (-b : ℤ) b, IsIso (f.app (deg 𝔸 g a))) : t X = t Y := by
   simpa [sum_eq_zero fun a m => @isoError_of_isIso _ _ _ _ _ _ _ (i a m), sub_eq_zero] using h.near f

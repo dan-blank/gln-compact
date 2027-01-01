@@ -85,11 +85,6 @@ def AnalyticIdentityTheorem : Prop := ∀ (l : ℕ) [Fact l.Prime], ∃ 𝒜 : S
   (∀ f, f ∈ 𝒜 ↔ IsUniformLimitOfPolynomials f) ∧ Closed 𝒜 ∧
   ∀ f ∈ 𝒜, f ≠ 0 → ∀ᶠ k : ℕ in Filter.atTop, f ((l : Ol l) ^ k) ≠ 0
 
-def RegAlg : Prop := ∀ (l n : ℕ) [Fact l.Prime] (H : Subgroup G) (ρb : Rep n (kl l)),
-  (∀ c : Ql l, Reg H ρb fun _ => c) ∧ (∀ f g, Reg H ρb f → Reg H ρb g → Reg H ρb (f + g)) ∧
-  (∀ f g, Reg H ρb f → Reg H ρb g → Reg H ρb (f * g)) ∧
-  (∀ g ∈ H, ∀ i j, Reg H ρb fun σ => (gen σ g).val i j) ∧
-  (Good l H → ∀ f, Reg H ρb f → ∀ σ ∈ Lifts H ρb, ∀ σ', (∀ g ∈ H, σ g = σ' g) → f σ = f σ')
 def RegIff : Prop := ∀ (l n : ℕ) [Fact l.Prime] (E : Cf l) (H : Subgroup G) (ρb : Rep n (kl l))
   (R : CompleteNoetherianLocalAlgebra E) (ρ : Rep n R.R), FiniteDimensional ℚ_[l] E → Good l H → IsUniv E H ρb R ρ →
   (∀ σ ∈ Lifts H ρb, ∃! x : R.R →ₐ[OE E] Ql l, IsPt H ρ (x : R.R →+* Ql l) σ) ∧

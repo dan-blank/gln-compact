@@ -22,14 +22,6 @@ structure Symmetry (Y : Space R) (d : ℕ) where
   mem {s : R} {a : ℝ} : hom s ∈ sec R a ↔ s ∈ sec R (c * a)
   len {ι : Type} [Fintype ι] (s : ι → R) (t : ι → ℝ) : Y.G (⨆ i, Y.im (hom (s i)) (t i)) ⊥ = .ofReal (c ^ d)⁻¹ * Y.G (⨆ i, Y.im (s i) (c * t i)) ⊥
 
-abbrev SubquotientModule₂.twist (N : SubquotientModule₂ ℚ R Λ) (e : ℚ) : SubquotientModule₂ ℚ R Λ := N.along (· - e) id
-
-theorem Graded.maps_twist (𝓡 : Graded ℚ R) (e : ℚ) : 𝓡.Maps 𝓡 (· - e) fun _ _ => id := Graded.maps_hom (RingHom.id R) (by simp)
-
-theorem SubquotientModule₂.Thick.twist (h : N.Thick 𝓡 G Y 𝒢 m) (e : ℚ) : (N.twist e).Thick 𝓡 G Y (𝒢.image (· + e)) m := ⟨h.pull (𝓡.maps_twist e), fun Ω _ Gen Rel t k => by
-  have eq (F : Set (ℚ × (Ω → R))) : (N.twist e).span F t = N.span F (t - e) := iSup_congr fun p => by dsimp only; rw [sub_right_comm]; rfl
-  rw [eq, eq, Finset.sum_image (add_left_injective e).injOn]; simp only [sub_add_eq_sub_sub_swap]; exact h.le (t - e) k⟩
-
 namespace Symmetry
 variable (σ : Symmetry Y d)
 
@@ -109,18 +101,7 @@ end Symmetry
 namespace Presentation
 variable (P : Presentation R Λ k) {a : ℚ} {θ : R} (mem : θ ∈ sec R a)
 
-abbrev cut : Presentation R Λ (k + 1) :=
-  { W := P.W, const := P.const
-    deg := Fin.cons a P.deg
-    q := Fin.cons (fun _ => θ) fun r => Fin.cons 0 (P.q r)
-    mem := Fin.cases (fun _ => mem) fun r => Fin.cases (zero_mem _) (P.mem r)
-    rel := Fin.cons ⊤ fun r => (P.rel r).map (.pi (Fin.cons 0 .proj)) }
-
 variable {P} {A : Set R} {Θ Θ' : ℝ → R} {ε ε' : ℝ}
-
-theorem IsFixed.cut (h : P.IsFixed A Θ ε) (pos : 0 ≤ ε) (zero : 0 ∈ A) (one : 1 ∈ A) (mem : Θ a ∈ sec R a) : (P.cut mem).IsFixed A Θ ε :=
-  Fin.cases ⟨0, le_rfl, by simpa, 1, (sections R).one_mem, isUnit_one, fun _ => ⟨1, one, by simpa⟩⟩ fun r =>
-    let ⟨w, p, l, σ, m, u, e⟩ := h r; ⟨w, p, l, σ, m, u, Fin.cases ⟨0, zero, by simpa⟩ e⟩
 
 theorem IsFixed.pull (h : P.IsFixed A Θ ε) (σ : Symmetry Y d) (keeps : A.MapsTo σ.inv A) (theta : ∀ t : ℚ, σ.inv (Θ t) = Θ' (σ.c * t)) (l : ε ≤ ε') (l' : σ.c * ε ≤ ε') :
     (σ.pull P).IsFixed A Θ' ε' := fun r => by

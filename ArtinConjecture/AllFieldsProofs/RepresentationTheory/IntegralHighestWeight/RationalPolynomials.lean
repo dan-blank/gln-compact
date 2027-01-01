@@ -51,32 +51,6 @@ theorem RatPol.sum {κ : Type} (s : Finset κ) {f : κ → GL (Fin N) ℂ → �
     exact ((hf a (Finset.mem_insert_self a s)).add (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))).of_eq
       fun x => by simp [Finset.sum_insert ha]
 
-def rationalToComplexGL : GL (Fin N) ℚ →* GL (Fin N) ℂ := Matrix.GeneralLinearGroup.map (algebraMap ℚ ℂ)
-
-theorem RatPol.transl {f : GL (Fin N) ℂ → ℂ} (hf : RatPol f) (h k : GL (Fin N) ℚ) :
-    RatPol (fun x => f (rationalToComplexGL h * x * rationalToComplexGL k)) := by
-  obtain ⟨D, P, hP⟩ := hf
-  let S : Fin N × Fin N → MvPolynomial (Fin N × Fin N) ℚ := fun z =>
-    (h.val.map MvPolynomial.C * (Matrix.of fun i j => MvPolynomial.X (i, j)) * k.val.map MvPolynomial.C :
-      Matrix (Fin N) (Fin N) (MvPolynomial (Fin N × Fin N) ℚ)) z.1 z.2
-  refine ⟨D, MvPolynomial.C ((h.val.det * k.val.det)⁻¹ ^ D) * MvPolynomial.bind₁ S P, fun x => ?_⟩
-  have hS : (fun z => MvPolynomial.aeval (fun z => x.val z.1 z.2) (S z)) = fun z => (rationalToComplexGL h * x * rationalToComplexGL k).val z.1 z.2 := by
-    funext z
-    simp [S, Matrix.mul_apply, rationalToComplexGL, Matrix.GeneralLinearGroup.map]
-  rw [map_mul, MvPolynomial.aeval_C, MvPolynomial.aeval_bind₁, hS, ← hP]
-  have hd : (rationalToComplexGL h * x * rationalToComplexGL k).val.det = (h.val.det : ℂ) * x.val.det * (k.val.det : ℂ) := by
-    show ((h.val.map (algebraMap ℚ ℂ)) * x.val * (k.val.map (algebraMap ℚ ℂ))).det = _
-    rw [Matrix.det_mul, Matrix.det_mul, ← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply, ← RingHom.map_det,
-      ← RingHom.map_det, eq_ratCast, eq_ratCast]
-  have h1 : (h.val.det : ℂ) ≠ 0 := by exact_mod_cast ((Matrix.isUnit_iff_isUnit_det _).1 h.isUnit).ne_zero
-  have h2 : (k.val.det : ℂ) ≠ 0 := by exact_mod_cast ((Matrix.isUnit_iff_isUnit_det _).1 k.isUnit).ne_zero
-  rw [hd, eq_ratCast]
-  generalize h.val.det = a at h1 ⊢
-  generalize k.val.det = c at h2 ⊢
-  push_cast
-  simp only [mul_pow, inv_pow]
-  field_simp
-
 def chi (c : Fin N → ℤ) (b : Matrix (Fin N) (Fin N) ℂ) : ℂ := ∏ j, b j j ^ c j
 
 def Lo (b : Matrix (Fin N) (Fin N) ℂ) : Prop := ∀ i j, i < j → b i j = 0

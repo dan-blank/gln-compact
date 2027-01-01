@@ -36,19 +36,6 @@ def pointCommGroup (G : RelativeGroupLaw R f) (hc : G.IsCommutative) {T : Scheme
     (t : T ⟶ Spec (CommRingCat.of R)) : CommGroup (SchemeHomOver t f) :=
   { G.pointGroup t with mul_comm := fun x y => hc t x y }
 
-def endAeval (G : RelativeGroupLaw R f) (hc : G.IsCommutative) (β : SchemeHomOver f f)
-    (p : Polynomial ℤ) : SchemeHomOver f f :=
-  letI := G.pointCommGroup hc f
-  ∏ i ∈ Finset.range (p.natDegree + 1), NeronModelInfra.schemeHomOverNpow β i ^ p.coeff i
-
-theorem endAeval_X (G : RelativeGroupLaw R f) (hc : G.IsCommutative) (β : SchemeHomOver f f) :
-    G.endAeval hc β Polynomial.X = β := by
-  let := G.pointCommGroup hc f
-  rw [endAeval, Polynomial.natDegree_X, Finset.prod_range_succ, Finset.prod_range_succ,
-    Finset.prod_range_zero, Polynomial.coeff_X_zero, Polynomial.coeff_X_one, zpow_zero, zpow_one,
-    _root_.one_mul, _root_.one_mul, NeronModelInfra.schemeHomOverNpow_succ,
-    NeronModelInfra.schemeHomOverNpow_zero, NeronModelInfra.schemeHomOverComp_id_left]
-
 abbrev endKer (G : RelativeGroupLaw R f) (β : SchemeHomOver f f) : Scheme.{u} :=
   pullback β.1 (G.one (𝟙 (Spec (CommRingCat.of R)))).1
 

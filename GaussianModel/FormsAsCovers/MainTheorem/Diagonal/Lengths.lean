@@ -71,12 +71,6 @@ theorem free_le {C : S.Contacts} {D j} (free : S.IsFree) (base : C.ExchangesWith
 end IsFamily
 
 variable (c H T τ m ε ω) in
-def Contacts.Bounds.{u} (C : S.Contacts) (D : P → ℝ) (J : Finset ℝ) (t₀ μ ν : ℝ) : Prop :=
-  ∀ ⦃I : Type u⦄ ⦃l : Filter I⦄ ⦃𝓢 : I → S.Scene c⦄ ⦃E⦄ (A : Finset _), Tendsto E l B.deep → (∀ Z ∈ A, IsFamily (𝓢 := 𝓢) H T τ m ω l E Z) → ∃ s : I → C.State,
-    (∀ i, (s i).Keeps (t₀ • X.first) (.ofReal μ) ν) ∧ ∀ Z ∈ A, ∀ j ∈ J, ∀ᶠ i in l,
-      (𝓢 i).G ((𝓢 i).row (D + (T * j) • (H + (E i).1)) (Z 0 i)) ((𝓢 i).T.whole (s i).p.ker) ≤ .ofReal μ * ((𝓢 i).G (Z (j, j) i) ⊥ + .ofReal ε)
-
-variable (c H T τ m ε ω) in
 def Contacts.Joins.{u} (C : S.Contacts) (D : P → ℝ) (J : Finset ℝ) (t₀ μ ν w : ℝ) (Q : C.State → Prop := (·.Keeps (t₀ • X.first) (.ofReal μ) ν)) : Prop :=
   ∀ ⦃I : Type u⦄ ⦃l : Filter I⦄ ⦃𝓢 : I → S.Scene c⦄ ⦃E⦄ (A : Finset _), Tendsto E l B.deep → (∀ Z ∈ A, IsFamily (𝓢 := 𝓢) H T τ m ω l E Z) → ∀ G : I → Finset B.cone,
     ∃ s : I → C.State, (∀ i, Q (s i)) ∧ ∀ Z ∈ A, ∀ j ∈ J, ∀ᶠ i in l, ∀ U : B.cone → _,

@@ -64,8 +64,4 @@ theorem _root_.GaussianFoundations.Curve.Arithmetic.moderate {c : Curve D Z} [Mo
   have := Zeros.riemann GaussianFoundations.Main.riemann
   (Crossings.arith h).solved.elim fun _ s => moderate_of_gives s.gives lie
 
-theorem _root_.GaussianFoundations.Integers.Realisation.moderate [HasCopies L] {Θ : Integers.Theta L} {N : Integers.Cover Θ Z} (R : Integers.Realisation N D)
-    [MovingDivisors R.curve] [Graphs R.curve] [GraphBoxes R.curve] (lie : Z.Lie) : Moderate R.curve.square.energy :=
-  (R.arithmetic lie).moderate lie
-
 end LanglandsGroupTheory

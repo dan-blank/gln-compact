@@ -15,9 +15,6 @@ def biproductOption {ι : Type} [Finite ι] (F : Option ι → V) : ⨁ F ≅ F 
 
 namespace Cond
 
-theorem below.shift {S : Cond V} {X : V} {a θ : ℝ} (h : S.below a X) (n : ℤ) (l : a ≤ θ + n * π := by angles) : S.below θ (X⟦n⟧) :=
-  below.of_iso ⟨_, h.snd.shift n l⟩ ((S.P.ι.commShiftIso n).app ⟨X, h.fst⟩)
-
 variable [IsTriangulated V] (S : Cond V)
 
 theorem sum (ι : Type) [Fintype ι] : ∀ F : ι → V, (∀ i, S.P (F i)) →

@@ -17,8 +17,6 @@ include h
 
 theorem rk_pos : 0 < rk N := (rk_nonneg N).lt_of_ne' (by simpa using h.ne_bot)
 
-theorem nonneg : 0 ≤ ε := by simpa [exc] using h.rk_le (Class.bot _) bot_le
-
 theorem mono (p : 0 ≤ w) (l : ε ≤ δ) : IsComplete w δ N A :=
   have := corank_pos h.ne_top
   ⟨h.neutral, h.ne_bot, h.bdl, h.ne_top, fun n k => by linarith [h.rk_le n k], h.h0_le.trans (by gcongr)⟩

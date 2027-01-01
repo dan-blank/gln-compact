@@ -56,9 +56,6 @@ variable {P : Type} [PairPlaces n P]
 
 variable {S : Set P} {τ : P → ℝ → ℝ} (K : Charts S (fun p => (pair p).chain) τ N) {f g : Lattices n N → ℝ}
 
-def mass (f : Lattices n N → ℝ) (l : ℕ) : ℝ := @volume P _ (fibreMeets P) S
-  (weigh (K.patch (K.net.chart l)).label (K.atlas.weight (K.net.chart l) (K.net.part l * f)) (K.patch (K.net.chart l)).e) (K.patch (K.net.chart l)).e
-
 variable (all : ∀ p, pole p = 0 → p ∈ S)
 include all
 

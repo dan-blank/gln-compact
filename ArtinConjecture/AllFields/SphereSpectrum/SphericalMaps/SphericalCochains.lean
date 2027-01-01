@@ -202,9 +202,6 @@ theorem congr (k : ∀ j s, s.length = n + 1 → ∀ a ∈ F.sub j s, c j s a = 
 theorem plus (k : F.Spherical X L n c') : F.Spherical X L n fun j s a => c j s a + c' j s a :=
   of_sph (h.sph.plus k.sph) fun j _ l _ m => congrArg₂ (fun x y : C j => x + y) (h.ev_eq l m) (k.ev_eq l m)
 
-theorem smul (r : ZMod p) : F.Spherical X L n fun j s a => r • c j s a :=
-  of_sph (h.sph.smul r) fun j _ l _ m => congrArg (fun x : C j => r • x) (h.ev_eq l m)
-
 theorem post {g : ∀ j, C j → D j} (k : Sph (𝟭 J) X.lift (L' • Y.lift) 0 g) : F.Spherical Y (L * L') n fun j s a => g j (c j s a) :=
   of_sph (g := fun j x => g j (F.ev n c j x)) (by rw [mul_smul]; exact h.sph.post (k.twist' L)) fun j _ l _ m => congrArg (g j) (h.ev_eq l m)
 

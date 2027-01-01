@@ -79,59 +79,6 @@ theorem mem_cappedHoms_iff_kills_cusps (W : Subgroup F) (hW : IsClosed (W : Set 
     refine isHom_eq_zero_of_mem_cyc p W hW (φ : W → ℂ_[p]) φ.2 (v' * y e * v'⁻¹) d ?_ hd'
     rw [CuspWeights.cpHom_map_conj p φ.2, h e]
 
-theorem finrank_homs_eq_finrank_cappedHoms_add (W : Subgroup F) (hW : IsClosed (W : Set F)) {g' m : ℕ} (α' β' : Fin g' → W)
-    (y : Fin (m + 1) → W) (hM : MarkSys p α' β' y) (hC : CuspsOf x W y)
-    [FiniteDimensional ℂ_[p] (ContinuousPadicComplexHoms p W)] :
-    Module.finrank ℂ_[p] (ContinuousPadicComplexHoms p W) = Module.finrank ℂ_[p] (HCb p x W) + m := by
-  classical
-  let L : ContinuousPadicComplexHoms p W →ₗ[ℂ_[p]] (Fin m → ℂ_[p]) :=
-    { toFun := fun f e => (f : W → ℂ_[p]) (y e.castSucc)
-      map_add' := fun f g => rfl
-      map_smul' := fun c f => rfl }
-  have hker : LinearMap.ker L = HCb p x W := by
-    ext φ
-    rw [LinearMap.mem_ker, mem_cappedHoms_iff_kills_cusps p W hW y hC]
-    constructor
-    · intro h
-      have h' : ∀ e : Fin m, (φ : W → ℂ_[p]) (y e.castSucc) = 0 := fun e => congrFun h e
-      have hs := sum_cusps_eq_zero_of_relator_eq_one p α' β' y hM.2.2.1 (φ : W → ℂ_[p]) φ.2.2
-      rw [Fin.sum_univ_castSucc, Finset.sum_eq_zero (fun e _ => h' e), zero_add] at hs
-      intro e
-      induction e using Fin.lastCases with
-      | last => exact hs
-      | cast e => exact h' e
-    · intro h
-      funext e
-      exact h e.castSucc
-  have hsingle : ∀ j, ∃ f : ContinuousPadicComplexHoms p W, L f = Pi.single j 1 := by
-    intro j
-    let t : Fin (m + 1) → ℤ_[p] := Fin.snoc (Pi.single j (1 : ℤ_[p]) : Fin m → ℤ_[p]) (-1)
-    have ht : ∑ b, t b = 0 := by
-      rw [Fin.sum_univ_castSucc]
-      simp [t]
-    obtain ⟨T, hT, -, -, hx⟩ := SurfaceGroupDouble.dbl_markLim p α' β' y hM (Multiplicative ℤ_[p])
-      (ActionOnDouble.proP_multiplicative_padicInt p) (fun _ => 1) (fun _ => 1) (fun b => Multiplicative.ofAdd (t b)) (by
-        simp only [rel, List.prod_ofFn, ← ofAdd_sum, ht]
-        simp)
-    refine ⟨⟨fun z => AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.padicIntToPadicComplex₅ p (Multiplicative.toAdd (T z)),
-      (AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.continuous_padicIntToPadicComplex p).comp (continuous_toAdd.comp hT), fun u v => ?_⟩,
-      funext fun e => ?_⟩
-    · show AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.padicIntToPadicComplex₅ p (Multiplicative.toAdd (T (u * v))) =
-        AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.padicIntToPadicComplex₅ p (Multiplicative.toAdd (T u)) +
-          AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.padicIntToPadicComplex₅ p (Multiplicative.toAdd (T v))
-      rw [map_mul, toAdd_mul, map_add]
-    · show AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.padicIntToPadicComplex₅ p (Multiplicative.toAdd (T (y e.castSucc))) = _
-      rw [hx, toAdd_ofAdd]
-      simp only [t, Fin.snoc_castSucc, Pi.single_apply]
-      split_ifs <;> simp
-  have hsurj : LinearMap.range L = ⊤ := by
-    rw [eq_top_iff, ← (Pi.basisFun ℂ_[p] (Fin m)).span_eq, Submodule.span_le]
-    rintro _ ⟨j, rfl⟩
-    obtain ⟨f, hf⟩ := hsingle j
-    exact ⟨f, by rw [hf, Pi.basisFun_apply]⟩
-  have := LinearMap.finrank_range_add_finrank_ker L
-  rw [hsurj, hker, finrank_top, Module.finrank_fintype_fun_eq_card, Fintype.card_fin] at this
-  omega
 end
 
 end

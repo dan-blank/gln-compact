@@ -10,14 +10,8 @@ import Functoriality.Statements.Assembly.LocalGlobal.Main
 namespace ArtinSoluble.X.d8
 
 theorem Chebotarev_holds : CharactersWithLocalConditions.Chebotarev := EllipticTateModule.L.cheb
-theorem PoitouTate_holds : CharactersWithLocalConditions.PoitouTate := WeilDeligneTheory.poitouTate ClassFieldsTheory.classFieldTheory_of_reciprocity.gr LocalCoefficients.wlf.hecke LocalCoefficients.wlf.rc LocalCoefficients.wlf.weil
 theorem A21_holds : CharactersWithLocalConditions.ExtensionWithPrescribedCompletions := WeilDeligneTheory.a21 (WeilDeligneTheory.solvableExtPrescribedCompletions_of_cft_of_cheb ClassFieldsTheory.classFieldTheory_of_reciprocity ClassFieldsTheory.chebotarev_holds₂)
 theorem ReciprocityC_holds : RegularReciprocity.St.ReciprocityCompatibleEverywhere := RegularReciprocity.Top.reciprocityC
-theorem localComponentsWellDefined_holds : RegularReciprocity.St.LocalComponentsWellDefined := RegularReciprocity.LocalGlobal₂.locSan
-theorem unitaryBaseChangeAscent_holds : UnitaryBaseChange.UnitaryBaseChangeAscent := AutomorphicTensorProduct.TensorProductFromCohomology.UB_unitaryBaseChangeAscent
-theorem unitaryBaseChangeDescent_holds : UnitaryBaseChange.UnitaryBaseChangeDescent := AutomorphicTensorProduct.TensorProductFromCohomology.UB_unitaryBaseChangeDescent
-theorem unitaryBasicFacts_holds : UnitaryBaseChange.UnitaryBasicFacts := AutomorphicTensorProduct.ubsoft
-theorem ExB_holds : UnitaryBaseChange.ExB := TameTaylorWilesSystems.exB
 theorem Checks_holds : WeilDeligneDictionary.Checks := WeilDeligneDictionary.checksS LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal
 theorem X2_holds : ArtinGalois.TopN2.X2 := have k := AutomorphicRepComparison.automorphicHypotheses_of_assumption ModusPonensForm.ga1
   ⟨LocalCorrespondence.local_langlands_of_supercuspidal_correspondence LocalLanglandsCorrespondence.Top.localLanglands_supercuspidal, AutomorphicRepComparison.checks, AutomorphicRepComparison.checks2G ModusPonensForm.ga1, AutomorphicRepComparison.ArtinRepresentationModel.wellDef k AutomorphicRepComparison.models (AutomorphicRepComparison.cuspidalModelLifting_holds k)⟩

@@ -34,14 +34,6 @@ theorem eventually_window [PrimeWeights] : ∀ᶠ j in atTop, ∀ P, Far j P →
   simpa only [Marks.window_eq_loads, loads_real_univ (Marks.weights_nonneg _ _), Marks.degree_weights] using
     ((PrimeWeights.tendsto_sum zero_le_one).eventually_mem (Icc_mem_nhds (a := 2⁻¹) (by norm_num) one_lt_two)).far
 
-variable (D p) in
-theorem ae_thick_pos : ∀ᵐ v ∂placesOver D p, ∀ h ξ, 0 < h → 0 < D.thick h ξ (p, v) :=
-  (ae_ord_pos D p).mono fun _ o _ _ k => mul_pos (mul_pos (mul_pos k (Integers.log_prime_pos p)) (exp_pos _)) o
-
-theorem sqrt_le_affine {x s : ℝ} (h : 0 ≤ x) (p : 0 < s) : √(4 * x) ≤ s⁻¹ * x + s := by
-  obtain ⟨y, rfl⟩ : ∃ y, x = s * y := ⟨x / s, by field_simp⟩
-  rw [sqrt_le_left (by positivity), inv_mul_cancel_left₀ p.ne']; nlinarith [sq_nonneg (y - s)]
-
 theorem exists_tiny_sq {f : ℕ → ℝ} (h : Tiny f) : ∃ s, Tiny s ∧ ∀ᶠ j in atTop, 0 < s j ∧ f j ≤ s j ^ 2 :=
   exists_tiny (P := fun j s => f j ≤ s ^ 2) fun k => (h (k * 2)).mono fun _ l => by simpa [pow_mul] using le_of_abs_le l
 

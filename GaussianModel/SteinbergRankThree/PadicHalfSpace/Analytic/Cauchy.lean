@@ -20,7 +20,6 @@ theorem sums_monomial (α : σ →₀ ℕ) (c : K) : Sums (.monomial α c) x (c 
   simpa [Sums] using hasSum_single (f := fun β => coeff β (.monomial α c) * ∏ i, x i ^ β i) α fun β n => by simp [MvPowerSeries.coeff_monomial_ne n]
 
 theorem sums_C (c : K) : Sums (.C c) x c := by simpa using sums_monomial (x := x) 0 c
-theorem sums_X (i : σ) : Sums (.X i) x (x i) := by classical simpa [Finsupp.single_apply, MvPowerSeries.X] using sums_monomial (x := x) (.single i 1) 1
 theorem Sums.add (a : Sums F x u) (b : Sums G x v) : Sums (F + G) x (u + v) := by simpa only [Sums, map_add, add_mul] using HasSum.add a b
 
 variable [IsUltrametricDist K]
@@ -55,27 +54,6 @@ end
 
 variable [Datum] {σ : Type*} [Fintype σ] {F : MvPowerSeries σ Cl} {x : σ → Cl} {v : Cl} {r s B : ℝ≥0}
 
-theorem cauchy_of_sums (h : ∀ x : σ → Cl, (∀ i, ‖x i‖₊ ≤ r) → ∃ v, Sums F x v ∧ ‖v‖₊ ≤ B) (α) : ‖coeff α F‖₊ * r ^ α.degree ≤ B := by
-  have k (t : Cl) (l : ‖t‖₊ ≤ r) : ‖coeff α F * t ^ α.degree‖₊ ≤ B := le_of_forall_gt_imp_ge_of_dense fun A p => by
-    obtain ⟨x, a, b⟩ := exists_nodes
-    obtain ⟨v, s, -⟩ := h (fun _ => t) fun _ => l
-    obtain ⟨k, u⟩ := ((eventually_cofinite.1 (s.summable.tendsto_cofinite_zero.nnnorm.eventually_le_const
-      (u := A) (by simpa using p.pos))).image Finsupp.degree).bddAbove
-    simp only [prod_pow_eq_pow_sum, ← Finsupp.degree_eq_sum] at u
-    refine (coeff_le_of_nodes (W := 1) (B := A) (k := k + α.degree + 1) (c := fun α => coeff α F * t ^ α.degree)
-      (fun i j e => by_contra fun n => by simpa [e] using b i j n) a (fun i _ => prod_le_one fun j m => by simp [b i j (ne_of_mem_erase m).symm])
-      (fun j => ?_) (fun β l => by_contra fun n => by have := u ⟨β, n, rfl⟩; omega) (by omega)).trans (by simp)
-    obtain ⟨v, s, m⟩ := h (fun i => t * x (j i)) fun i => (nnnorm_mul ..).trans_le (mul_le_of_le_of_le_one l (a _))
-    exact ⟨v, by simpa only [Sums, mul_pow, prod_mul_distrib, prod_pow_eq_pow_sum, Finsupp.degree_eq_sum, mul_assoc] using s, m.trans p.le⟩
-  simp only [nnnorm_mul, nnnorm_pow] at k
-  obtain rfl | p := eq_zero_or_pos r
-  · simpa using k 0
-  by_contra! n
-  have c : Continuous fun r : ℝ≥0 => ‖coeff α F‖₊ * r ^ α.degree := by fun_prop
-  obtain ⟨a, l, m⟩ := exists_Ioc_subset_of_mem_nhds ((c.tendsto r).eventually_const_lt n) ⟨0, p⟩
-  obtain ⟨t, a, b⟩ := exists_nnnorm_between l
-  exact (k t b.le).not_gt (m ⟨a, b.le⟩)
-
 theorem Sums.inv (a : Sums F x v) (n : F.constantCoeff ≠ 0) (m : ∀ i, ‖x i‖₊ ≤ r) (l : r < s)
     (h : ∀ α, ‖coeff α F‖₊ * s ^ α.degree ≤ ‖F.constantCoeff‖₊) : Sums F⁻¹ x v⁻¹ := by
   let ι := algebraMap Cl ℂ_[ℓ]
@@ -99,39 +77,4 @@ theorem Sums.inv (a : Sums F x v) (n : F.constantCoeff ≠ 0) (m : ∀ i, ‖x i
 
 variable {P : Type} [Leaf P] {𝕜 : Coef} {f g : P → Cl} {y z : P}
 
-theorem sums_expandAt {σ : Type} [Fintype σ] (z y : σ → Cl) (p) : Sums (expandAt z p) (fun i => y i - z i) (p.eval y) := by
-  unfold expandAt
-  induction p using MvPolynomial.induction_on with
-  | C c => simpa [MvPowerSeries.algebraMap_apply] using sums_C c
-  | add p q a b => simpa using a.add b
-  | mul_X p i a => simpa using a.mul ((sums_C (z i)).add (sums_X i))
-
-namespace IsFn
-
-theorem hasSum_taylor (a : IsFn 𝕜 f) (h : r * height z < 1) (m : y ∈ disc z r) :
-    HasSum (fun α => coeff α (taylor z f) * ∏ i, (coord y i - coord z i) ^ α i) (f y) := by
-  change Sums _ _ _
-  induction a using IsFn.induction with
-  | const c => rw [taylor_const]; exact sums_C c
-  | coord i => simpa [expandAt] using sums_expandAt (coord z) (coord y) (.X i)
-  | wall a k =>
-    obtain ⟨s, l, h⟩ := exists_between ((lt_div_iff₀ (height_pos z)).2 h)
-    rw [lt_div_iff₀ (height_pos z)] at h
-    rw [(isFn_wall (𝕜 := 𝕜) k).taylor_inv (wall_ne_zero k z)]
-    obtain ⟨p, rfl⟩ := (Leaf.isWall a k).exists_poly
-    rw [taylor_eval]
-    refine (sums_expandAt ..).inv (by simpa using wall_ne_zero k z) m l (cauchy_of_sums fun x b => ?_)
-    obtain ⟨y, m, e⟩ := exists_mem_disc h b
-    obtain rfl := funext e
-    exact ⟨_, sums_expandAt .., by simpa using (nnnorm_wall_eq h m k).le⟩
-  | add f g a b u v => rw [a.taylor_fun_add b]; exact u.add v
-  | mul f g a b u v => rw [a.taylor_fun_mul b]; exact u.mul v
-
-theorem cauchy (a : IsFn 𝕜 f) (h : r * height z < 1) : (∀ y ∈ disc z r, ‖f y‖₊ ≤ B) ↔ ∀ α, ‖coeff α (taylor z f)‖₊ * r ^ α.degree ≤ B := by
-  refine ⟨fun k => cauchy_of_sums fun x b => ?_, fun k y m => nnnorm_le_of_hasSum (a.hasSum_taylor h m) fun α => (nnnorm_monomial_le m _ α).trans (k α)⟩
-  obtain ⟨y, m, e⟩ := exists_mem_disc h b
-  obtain rfl := funext e
-  exact ⟨_, a.hasSum_taylor h m, k y m⟩
-
-end IsFn
 end SteinbergRankThree.Half

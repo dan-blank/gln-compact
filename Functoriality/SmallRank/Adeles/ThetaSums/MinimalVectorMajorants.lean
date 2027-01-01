@@ -161,14 +161,6 @@ theorem mv_rat (γ : GL ι K) (g : GA K ι) : mv (rationalToAdelicGL₄ K ι γ 
     exact ⟨_, fun e => a (by simpa using congrArg (· ᵥ* (γ⁻¹).val) e), t, b, c, rfl⟩
   refine congrArg sInf ((k γ g).antisymm ?_)
   simpa [← mul_assoc, ← map_mul] using k γ⁻¹ (rationalToAdelicGL₄ K ι γ * g)
-theorem mv_I1 {c} (hc : c ∈ I1 K) (g : GA K ι) : mv (scA c * g) = mv g := by
-  have k : ∀ c ∈ I1 K, ∀ g : GA K ι, mvS (scA c * g) ⊆ mvS g := by
-    rintro c hc g _ ⟨ξ, a, t, b, d, rfl⟩
-    rw [← mul_assoc, ← adelicScalar_mul] at d ⊢
-    exact ⟨_, a, _, mul_mem b hc, d, rfl⟩
-  refine congrArg sInf ((k c hc g).antisymm ?_)
-  have := k c⁻¹ (inv_mem hc) (scA c * g)
-  rwa [adelicScalar_inv, inv_mul_cancel_left] at this
 theorem mv_a (τ : ℝ) (g : GA K ι) : mv (scA (aI τ) * g) = Real.exp τ * mv g := by
   have e : ∀ (ξ : ι → K) t, act (rv ξ) (scA t * (scA (aI τ) * g)) = ideleToAdele (aI τ : IdeleGroup₃ K) • act (rv ξ) (scA t * g) := fun ξ t => by
     rw [← act_sc_mul, ← mul_assoc, adelicScalar_comm t, mul_assoc]

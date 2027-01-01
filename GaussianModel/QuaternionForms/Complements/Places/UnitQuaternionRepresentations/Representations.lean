@@ -119,20 +119,4 @@ theorem mean_trace (u : IsUnitaryRep π) (μ : Measure K) [IsProbabilityMeasure 
 
 variable (H : Subgroup S3) [IsClosed (H : Set S3)]
 
-abbrev spinFixed := Representation.toInvariants ((spin n).comp (Subgroup.normalizer (H : Set S3)).subtype) (H.subgroupOf (Subgroup.normalizer (H : Set S3)))
-
-def spinDim : ℕ := finrank ℂ (Representation.invariants ((spin n).comp H.subtype))
-
-theorem trace_spinFixed (q) : (spinFixed n H q).trace ℂ _ = spinCoeff H n q := by
-  have := Spin.compactSpace (H := H)
-  have : IsProbabilityMeasure (Measure.haarMeasure (G := H) ⊤) := ⟨Measure.haarMeasure_self (K₀ := ⊤)⟩
-  rw [← mean_trace (unitary_comp (unitary_spin n) continuous_subtype_val) (Measure.haarMeasure (G := H) ⊤) (j := Subgroup.inclusion H.le_normalizer)
-    (continuous_inclusion H.le_normalizer) (Subgroup.inclusion_range _), spinCoeff, haarOn_def, integral_map (by fun_prop) (Continuous.aestronglyMeasurable (by fun_prop))]
-  exact (integral_congr_ae (.of_forall fun _ => trace_spin n _)).trans integral_complex_ofReal
-
-theorem spinDim_eq : (spinDim n H : ℝ) = spinCoeff H n 1 := by
-  refine ofReal_injective (.trans ?_ (trace_spinFixed n H 1))
-  rw [map_one, LinearMap.trace_one]
-  exact congrArg (fun U : Submodule ℂ (Tensors n) => (finrank ℂ U : ℂ)) (le_antisymm (fun x m g => m ⟨g.1.1, g.2⟩) fun x m g => m ⟨⟨g.1, H.le_normalizer g.2⟩, g.2⟩)
-
 end QuaternionForms.Text.Spins

@@ -14,9 +14,6 @@ class Graded : Prop where
   finite : ∀ᶠ j in atTop, ∀ i, X.coord i j = 0
   homogeneous : X.ideal ≤ .span {f ∈ X.ideal | ∃ g, f ∈ X.forms g}
 
-variable {X} in
-theorem Smooth.graded (h : X.Smooth) : X.Graded := ⟨h.1, h.2⟩
-
 theorem reduce_surjective : Function.Surjective X.reduce := Ideal.Quotient.mk_surjective
 
 theorem reduce_eq_zero {p} : X.reduce p = 0 ↔ p ∈ X.ideal := Ideal.Quotient.eq_zero_iff_mem
@@ -116,10 +113,6 @@ theorem mem_prod_pow {g : X.Degree} (h : a ∈ X.var.deg g) (n : X.ι → ℕ) (
 
 theorem mem_irr_pow {n : ℕ} (h : a ∈ X.var.deg g) (l : n • X.ones ≤ g) : a ∈ X.var.irr ^ n :=
   (Finset.prod_pow .univ n X.vertex).le (mem_prod_pow h _ fun i => X.nsmul_ones n i ▸ l i)
-
-theorem eventually_mem {J : Ideal X.var.A} (h : X.var.irr ≤ J.radical) : ∀ᶠ g in atTop, ∀ a ∈ X.var.deg g, a ∈ J :=
-  have ⟨n, e⟩ := Ideal.exists_pow_le_of_le_radical_of_fg h X.var.irr_fg
-  (eventually_ge_atTop (n • X.ones)).mono fun _ l _ m => e (mem_irr_pow m l)
 
 theorem generated (l : 0 ≤ g) : X.var.Generated g := fun x => degree_induction l (zero_mem _) fun _ _ i h =>
   have ⟨j, n⟩ := X.isPoint_iff.2 x.relevant i

@@ -11,30 +11,11 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
 open AbsoluteGrothendieck.L0 hiding Good Ctx Arith IsMod Mod Pt Step Sym Tr GenusZeroDataExist ClassesOfPoint Lift ClassDuality DualityThetaCompatibility GenusZeroSectionGivesBlock KernelClassesInvariant
   StepsExist StepProperties Deep MultiplicityDrops FamilyContainsLevel TransportPreservesMultiplicity TransportsAndPairsExist NoUniversalUnramifiedNorm CofinalityStatement LevelEtaRankOne IsChow AbelRelationGenusZero ChowFormGenusZero OldEtaComponentsGrowthBound
 noncomputable section
+open AbsoluteGrothendieck.ClosedSurfaceGroupGalois (Up.L0.Rad)
 variable (p : ℕ) [Fact p.Prime]
 
-def CrossedGroupDataExist : Prop :=
-  isCompatibleRootsOfUnity p (eps p) ∧ (∀ g : ℕ, Nonempty (GaussField₂ p g)) ∧
-  (∀ B : Base p, ClosedSurfaceClasses.L0.HasUniformSymmetricWeights p B → ∃ X : Ctx p, X.toBase = B ∧ X.P.n = 1) ∧
-  ∀ X : Ctx p, (∀ V : Subgroup X.F, IsOpen (V : Set X.F) → ∃ M : Mod X, M.V = V ∧ M.IsFull) ∧
-    (∀ (V : Subgroup X.F) (d e R : ℕ) (b : Fin R → V.comap X.pr) (act : OpenInertiaAction p (d + 1 + e))
-      (ab : X.F → Fin (d + 1 + e) → ℤ_[p]) (c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p]))
-      (up : Fin e → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])), IsOpen (V : Set X.F) → IsFreeProPBasis p (V.comap X.pr) R b →
-      Pair p X.ρ V act ab → openActionHodgeTateData p d e act c up → 
-      ∃ D T lam, Up.L0.IsMod X.P (V.comap X.pr) d e R b (fun y => ab (X.pr y)) D T lam) ∧
-    ∀ M : Mod X, 2 ≤ M.R ∧ Nonempty (Pt M) ∧ (∀ A : Arith X.toBase, M.IsFull → ∃ z : Pt M, (ClosedSurfaceGroupGalois.L0.Pt.Alg z) A) ∧
-      (∀ (M' : Mod X), M'.V ≤ M.V → M'.IsFull →
-        ∃ π : M'.B →ₗ[ℤ_[p]] M.B, ∀ v ∈ M'.V, M.ab v = π (M'.ab v)) ∧
-      ∀ z : Pt M, (∀ c : Fin M.h → ℂ_[p], M.ClosedFormHasWeight 1 c → c ∈ Submodule.span ℂ_[p] (Set.range z.c)) ∧
-        ∃ (act : OpenInertiaAction p M.h) (c : Fin (M.d + 1) → (padicRationalSpace p M.h →+ ℂ_[p])) (up : Fin M.e → (padicRationalSpace p M.h →+ ℂ_[p]))
-          (U : padicInertiaSubgroup p → Matrix (Fin M.FreeModuleRank₂) (Fin M.FreeModuleRank₂) (padicIntMvPowerSeries p M.h)),
-          Pair p X.ρ M.V act M.ab ∧ (Pair p X.P.ρ M.up.V act M.up.ab ∧
-            IsFoxDerivationMatrix (R := M.FreeModuleRank₂) (m := 0) p X.P.ρ M.up.V M.up.V act M.up.ab M.up.b Fin.elim0 M.D U) ∧
-          ClosedSurfaceClasses.IsFreeSenModuleWithJetCondition p M.d M.e M.FreeModuleRank₂ act c up U M.T M.δ (M.D '' (Up.L0.Rad X.P.x : Set X.P.F)) M.lam ∧
-          (∀ j a, c j (toV p a) = form (z.c j) a) ∧ z.Grp act.G
-
 open Classical in
-def ClassesOfPoint : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M),
+def ClassesOfPoint : Prop := ∀ (X : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Ctx p) (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) (z : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Pt M),
     (∃ x w i0, EigBasis p z.β z.T x w ∧ x i0 = 0 ∧ dd z.β M.δ (w i0) = PowerSeries.X ∧
       ∀ i, i ≠ i0 → dd z.β M.δ (w i) = 0) ∧
     (∃ c : ℝ, 0 < c ∧ ∀ a, c * ‖a‖ ≤ ‖z.β a‖) ∧
@@ -54,7 +35,7 @@ def ClassesOfPoint : Prop := ∀ (X : Ctx p) (M : Mod X) (z : Pt M),
         F.natDegree < M.R ∧ (∀ σ : z.G.De, (∀ a ∈ L, σ.1 a = a) ↔ Eqv z.β x (σ.1 x)) ∧ ∀ i k, z.eta x i k ∈ L
 
 open Classical in
-def CuspStatement : Prop := ∀ (X : Ctx p) (M : Mod X),
+def CuspStatement : Prop := ∀ (X : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Ctx p) (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X),
     (∃ (g n : ℕ) (α β : Fin g → M.up.V) (y : Fin n → M.up.V), MarkSys p α β y ∧ AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspsOf X.P.x M.up.V y) ∧
     ∀ (g n : ℕ) (α β : Fin g → M.up.V) (y : Fin n → M.up.V), MarkSys p α β y → AbsoluteGrothendieck.GenusZeroAndOpenSubgroups.CuspsOf X.P.x M.up.V y →
       2 * g = M.R + 1 ∧ M.FreeModuleRank₂ = M.R + n ∧ n = M.V.index * X.P.n ∧
@@ -62,7 +43,7 @@ def CuspStatement : Prop := ∀ (X : Ctx p) (M : Mod X),
       (∀ f, (y f : X.P.F) ∈ Up.L0.Rad X.P.x) ∧
       M.C = Submodule.span (padicIntMvPowerSeries p M.h) (Set.range fun f => M.D (y f)) ∧
       LinearIndependent (padicIntMvPowerSeries p M.h) (fun f => M.D (y f)) ∧
-      ∀ z : Pt M, ∃ (a : Fin n → Fin (M.d + 1) → ℂ_[p]) (t : Fin n → padicInertiaSubgroup p → X.P.F) (H : Subgroup (padicInertiaSubgroup p))
+      ∀ z : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Pt M, ∃ (a : Fin n → Fin (M.d + 1) → ℂ_[p]) (t : Fin n → padicInertiaSubgroup p → X.P.F) (H : Subgroup (padicInertiaSubgroup p))
         (xc : Fin n → z.G.CC) (w : Fin n → Fin M.FreeModuleRank₂ → PowerSeries z.G.CC), IsOpen (H : Set (padicInertiaSubgroup p)) ∧
         (∀ f, xc f = ∑ j, z.G.θ j * z.G.io (a f j)) ∧ (∀ f r, w f r = onZ z.G.io z.β (M.D (y f) r)) ∧
         (∀ f, ∀ σ : X.P.H0, (σ : padicInertiaSubgroup p) ∈ H → t f σ ∈ M.up.V ∧
@@ -83,7 +64,7 @@ def CuspStatement : Prop := ∀ (X : Ctx p) (M : Mod X),
               c • (ThetaConnection z.T v - (1 + PowerSeries.C x * PowerSeries.X) • v) ∈ z.C) →
             ∃ v0 ∈ z.K x, ∃ c : PowerSeries z.G.CC, c ≠ 0 ∧ c • (v - v0) ∈ z.C
 
-def KernelClassesInvariant : Prop := ∀ (X : Ctx p) (M M' : Mod X) (z : Pt M) (k : ℕ) (π : M'.B →ₗ[ℤ_[p]] M.B),
+def KernelClassesInvariant : Prop := ∀ (X : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Ctx p) (M M' : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) (z : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Pt M) (k : ℕ) (π : M'.B →ₗ[ℤ_[p]] M.B),
     M.IsModPowerKernel k M'.V → (∀ v ∈ M'.V, M.ab v = π (M'.ab v)) → ∀ (y : z.G.CC)
       (K C : Submodule z.G.CC (Fin M'.FreeModuleRank₂ → PowerSeries z.G.CC)),
     K = KK (fun a => z.β (π a)) (M'.up.LineGradedSenMatrix z.G fun a => z.β (π a)) M'.δ y →
@@ -92,31 +73,10 @@ def KernelClassesInvariant : Prop := ∀ (X : Ctx p) (M M' : Mod X) (z : Pt M) (
     Module.finrank z.G.CC K = Module.finrank z.G.CC (z.K y) ∧
       Module.finrank z.G.CC ↥(K ⊓ C) = Module.finrank z.G.CC (z.CuspSections₂ y)
 
-def StepsExist : Prop := ∀ (X : Ctx p) (A : Arith X.toBase) (M : Mod X) (z : Pt M), (ClosedSurfaceGroupGalois.L0.Pt.Alg z) A → ∀ k : ℕ,
-    ∃ (M' : Mod X) (z' : Pt M') (s : Step z z'), s.k = k ∧ M'.IsFull ∧ (ClosedSurfaceGroupGalois.L0.Pt.Alg z') A ∧ (M.IsFull → s.Stab M.V)
-
-def TransportPreservesMultiplicity : Prop := ∀ (X X1 : Ctx p) (M : Mod X) (M1 : Mod X1) (z : Pt M) (z1 : Pt M1) (t : Tr z z1)
+def TransportPreservesMultiplicity : Prop := ∀ (X X1 : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Ctx p) (M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X) (M1 : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X1) (z : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Pt M) (z1 : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Pt M1) (t : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Tr z z1)
     (x : z.G.CC), z1.m (t.map x) = z.m x ∧ (z.Cl x → ∀ i l,
       z1.G.io (chi p t.y.σ) * z1.eta (t.map x) i l =
         ∑ i0, ∑ k, z1.G.zp (t.y.q (Pi.single i0 1) i) * t.γ (z.eta x i0 k) * z1.G.io (t.N l k))
-
-def TransportsAndPairsExist : Prop :=
-  (∀ (X X1 : Ctx p) (M : Mod X) (M1 : Mod X1) (z : Pt M) (z1 : Pt M1) (y : Sym M M1) N, y.Lat z z1 N →
-    ∃ t : Tr z z1, t.y = y ∧ t.N = N) ∧
-  ∀ (X : Ctx p) (M : Mod X),
-    (∀ v : X.F, M.IsFull → (∀ w, w ∈ M.V ↔ v * w * v⁻¹ ∈ M.V) → ∃ y : Sym M M, y.Conj v) ∧
-    (∀ (A : Arith X.toBase) (v : X.F) (σ : A.G1), M.IsFull → (∀ w, w ∈ M.V ↔ v * A.ρ1 σ w * v⁻¹ ∈ M.V) →
-      ∃ y : Sym M M, y.σ = σ ∧ ∀ w ∈ M.V, y.φ w = v * A.ρ1 σ w * v⁻¹) ∧
-    ∀ z : Pt M,
-      (∀ v ∈ M.V, ∀ δ : z.G.De, ∃ t : Tr z z, t.y.Conj v ∧ t.N = 1 ∧ (∀ x, t.γ x = δ.1 x) ∧
-        ∀ x, t.map x = δ.1 x + z.β (M.ab v)) ∧
-      ∀ (M' M1 M1' : Mod X) (z' : Pt M') (z1 : Pt M1) (z1' : Pt M1') (s : Step z z') (s1 : Step z1 z1'),
-        (∀ (t : Tr z z1) (y' : Sym M' M1') N', y'.σ = t.y.σ → (∀ v ∈ M'.V, y'.φ v = t.y.φ v) →
-          y'.Lat z' z1' N' → s.Blk s1 N' → ∃ t' : Tr z' z1', t'.y = y' ∧ t'.N = N' ∧ s.Compat s1 t t') ∧
-        (∀ (y' : Sym M' M1') N' (n : ℕ), y'.Lat z' z1' N' → s.Blk s1 N' → y'.Lat (s.pt n) (s1.pt n) N') ∧
-        ∀ᶠ n in atTop, ∀ (t : Tr z z1) (t' : Tr (s.pt n) (s1.pt n)) (v : X.F), t'.y.Conj v →
-          (s.scale n).Compat (s1.scale n) t t' → ∀ x' κ, (s.pt n).Cl x' → (s.scale n).Clu x' κ →
-            (s1.scale n).Clu (t'.map x') (t.map κ)
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.X.ClosedSurfaceGroupGalois.L0

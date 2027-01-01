@@ -45,41 +45,6 @@ theorem units (h : PlaceOf t v) (d : ℕ) (c : IC E) : (∃ u : (v.adicCompletio
 
 def dg (t : E →+* PadicAlgCl p) : CompletionLanglandsSubgroup t →* Multiplicative ℤ := MonoidHom.mk' (fun g => g.1.1.1.2) fun _ _ => rfl
 
-theorem image (h2 : St_hecke) (M : Model) (h : PlaceOf t v) (b : CompletionLanglandsSubgroup t →ₜ* IC E) (hb : ∀ (χ : IC E →ₜ* Circle) g, (χ (b g) : ℂ) = M.fam t (heckeCharacterSystem χ) g) (d : ℕ) (c : IC E) :
-    (∃ g : CompletionLanglandsSubgroup t, WeilGroup.deg g.1.1 = d ∧ b g = c) ↔ ∃ k, d = primeDegreeK v * k ∧ c / primeClass v ^ k ∈ O v := by
-  have f := liftingCondition M
-  obtain ⟨dv, g₁, m₁, d₁⟩ := (((f.named E).2 p t).2 v h).1
-  lift g₁ to CompletionLanglandsSubgroup t using m₁
-  have pw (k : ℕ) : WeilGroup.deg (g₁ ^ k).1.1 = primeDegreeK v * k := by
-    rw [← d₁, mul_comm]
-    exact (congrArg Multiplicative.toAdd (map_pow (dg t) g₁ k)).trans (by rw [toAdd_pow, nsmul_eq_mul]; rfl)
-  have A (g : CompletionLanglandsSubgroup t) (k : ℕ) (hg : WeilGroup.deg g.1.1 = primeDegreeK v * k) : b g / primeClass v ^ k ∈ O v := CharacterSeparation₂.mem h2 isClosed_O fun χ a => by
-    obtain ⟨Y, hY, s⟩ := ((h2.2 E).2 χ).2.1
-    have := f.good E Y _ hY p t v _ h (s v fun x hx => a _ ⟨x, hx, rfl⟩) g g.2 k hg
-    rw [map_div, div_eq_one, map_pow]
-    exact Circle.ext (by rw [hb, this]; simp [FunctorialLifts₂.ps, heckeCharacterSystem, ch])
-  have cB : IsCompact ((dg t).ker : Set (CompletionLanglandsSubgroup t)) :=
-    (Subgroup.isClosed_of_isOpen _ (((f.rules E).2.2.2 p).1.isOpen t).1).isClosedEmbedding_subtypeVal.isCompact_preimage (QuaternionForms.Local.Fields.isCompact_inertia.prod isCompact_univ) |> cast
-      (congrArg _ (Set.ext fun g => and_iff_left trivial))
-  have B : O v ≤ (dg t).ker.map b.toMonoidHom := by
-    rintro _ ⟨x, hx, rfl⟩
-    refine CharacterSeparation₂.mem h2 (cB.image b.continuous).isClosed fun χ a => ?_
-    obtain ⟨Y, hY, s⟩ := f.sph E _ (CharacterSeparation₂.wa h2 M χ)
-    refine ((h2.2 E).2 χ).2.2 Y v {(χ (b g₁) : ℂ)} hY ((s p t v h _).2 fun g hg j e => ?_) x hx
-    lift g to CompletionLanglandsSubgroup t using hg
-    have := a _ ⟨g / g₁ ^ j, (MonoidHom.div_mem_ker_iff _).2 (Multiplicative.toAdd.injective (e.trans (pw j).symm)), rfl⟩
-    refine (hb χ g).symm.trans ?_
-    simp only [ContinuousMonoidHom.coe_toMonoidHom, MonoidHom.coe_coe, map_div, map_pow, div_eq_one] at this
-    simp [this, FunctorialLifts₂.ps]
-  constructor
-  · rintro ⟨g, hg, rfl⟩
-    obtain ⟨k, rfl⟩ : primeDegreeK v ∣ d := Int.natCast_dvd_natCast.1 (hg ▸ dv g g.2)
-    exact ⟨k, rfl, A g k (by rw [hg, Nat.cast_mul])⟩
-  · rintro ⟨k, rfl, hc⟩
-    obtain ⟨g, hg, e⟩ := B (div_mem hc (A _ k (pw k)))
-    refine ⟨g * g₁ ^ k, ?_, by rw [map_mul, ← eq_div_iff_mul_eq']; exact e.trans (div_div_div_cancel_right ..)⟩
-    rw [Nat.cast_mul, ← pw]
-    exact congrArg Multiplicative.toAdd ((map_mul (dg t) _ _).trans (by rw [MonoidHom.mem_ker.1 hg, one_mul]; rfl))
 end Loc
 
 end GeneralLinearForms.WeilForms

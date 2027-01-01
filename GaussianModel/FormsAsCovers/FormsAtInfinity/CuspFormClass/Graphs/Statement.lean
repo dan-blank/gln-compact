@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.NearClass.Archimedean.PolynomialLimit
+import GaussianModel.FormsAsCovers.NearClass.Archimedean.NormBound
+import GaussianModel.FormsAsCovers.SheafTests.Main
 
 namespace FormsAsCovers.Infinity.True.Single
 
@@ -8,10 +9,6 @@ open MvPolynomial (X)
 noncomputable section
 
 variable {P : Type} {Y : Space P}
-
-def inner (z υ : P → ℝ) : P → ℝ := (2 : ℝ) • z - (3 : ℝ) • υ
-
-def outer (z υ : P → ℝ) : P → ℝ := (3 : ℝ) • υ - z
 
 structure Data (Y : Space P) where
   (z υ : P → ℝ)
@@ -27,8 +24,6 @@ namespace Data
 variable (d : Data Y)
 
 def D : P → ℝ := (d.υ ⊓ d.E) ⊔ 0
-
-def Holds (Q : ∀ T : Sheaves P, ℝ → (T.Ob → ℝ) → Prop) : Prop := ∀ᶠ x in d.theories, ∀ χ, x.1.IsTest (fun _ => True) 1 χ → Q x.1 x.2 χ
 
 end Data
 

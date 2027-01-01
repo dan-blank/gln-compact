@@ -144,7 +144,6 @@ protected theorem map_add (f g : M →ₗ[R] M') : map n (f + g) = map n f + map
 protected theorem map_neg (f : M →ₗ[R] M') : map n (-f) = -map n f := hom_ext fun _ => rfl
 protected theorem map_sub (f g : M →ₗ[R] M') : map n (f - g) = map n f - map n g := hom_ext fun _ => rfl
 protected theorem map_zsmul (m : ℤ) (f : M →ₗ[R] M') : map n (m • f) = m • map n f := hom_ext fun _ => rfl
-protected theorem map_nsmul (m : ℕ) (f : M →ₗ[R] M') : map n (m • f) = m • map n f := hom_ext fun _ => rfl
 protected theorem map_smul (r : R) (f : M →ₗ[R] M') : map n (r • f) = r • map n f := hom_ext fun _ => rfl
 protected theorem map_sum {κ : Type*} (s : Finset κ) (f : κ → M →ₗ[R] M') : map n (∑ k ∈ s, f k) = ∑ k ∈ s, map n (f k) :=
   map_sum (AddMonoidHom.mk' (map n) Res.map_add) f s

@@ -52,19 +52,9 @@ variable (N : K.Sub ι) (A : P → K.Sub ι)
   grw [d, (h N).2] at c
   simpa using c
 
-variable {w N A} in
-theorem IsMinimiser.emb {J} (h : w.IsMinimiser Λ N A J) (σ : SitedFieldEmbedding K K') (l : 0 ≤ Λ := by positivity) : w.IsMinimiser Λ (σ N) (fun z => σ (A z)) (σ J) :=
-  ⟨σ.mono h.le, by simp [l, h.eq]⟩
-
 @[simp] theorem deficit_emb (l : 0 ≤ Λ := by positivity) : w.deficit Λ (σ N) (fun z => σ (A z)) = w.deficit Λ N A := by simp [deficit, l]
 
 end Weight
 end
-
-variable [Tensor K] [Tensor K'] [Complete K] [Complete K'] (X : Samp K P) (σ : SitedFieldEmbedding K K')
-
-@[simp] theorem Samp.hull_map (l : 0 ≤ Λ := by positivity) : (X.map σ.toPoint).hull w Λ = X.hull w Λ := (hull_sampled _ _ w).trans (w.hull_emb σ _ _)
-
-@[simp] theorem Samp.deficit_map (l : 0 ≤ Λ := by positivity) : (X.map σ.toPoint).deficit w Λ = X.deficit w Λ := by simp [deficit, l]
 
 end RankTwoForms

@@ -4,7 +4,8 @@ import GaussianModel.QuaternionForms.Specialisation.Subfield.Main
 import GaussianModel.Foundations.Laurent.GaloisGroup.OperatorGaloisTheory
 import GaussianModel.Foundations.Laurent.OperatorCorrespondence.RationalFunctions
 import GaussianModel.Foundations.Laurent.OperatorCorrespondence.Ultrapower
-import GaussianModel.Foundations.Main
+import GaussianModel.Foundations.RiemannHypothesisAndCodes
+import GaussianModel.Foundations.LargeExtensions.Splitting.Completion
 import GaussianModel.Foundations.Laurent.RichFields.Basic
 
 noncomputable section

@@ -49,14 +49,6 @@ variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {ψ : AddChar
   (M : Mp n v ψ)
 namespace LA
 def θ (Φ : SchwartzBruhatSpace n v) (x : M.G) : ℂ := starRingEnd ℂ ((M.ω x Φ).1 0)
-section cell
-variable {Y : Type} [AddCommGroup Y] [Module ℂ Y] (du : Bool) (s : ℂ) (ξ : GL (Fin n) (Fv F v) → Y)
-  (S : Set (Sp n (Fv F v))) (J : Subgroup (GL (Fin n) (Fv F v)))
-theorem cpow_det_mul (a a' : GL (Fin n) (Fv F v)) : ((‖(a * a').val.det‖ : ℝ) : ℂ) ^ s =
-    ((‖a.val.det‖ : ℝ) : ℂ) ^ s * ((‖a'.val.det‖ : ℝ) : ℂ) ^ s := by
-  rw [Units.val_mul, det_mul, norm_mul, Complex.ofReal_mul,
-    Complex.mul_cpow_ofReal_nonneg (norm_nonneg _) (norm_nonneg _)]
-end cell
 end LA
 end SymplecticTransfer
 end

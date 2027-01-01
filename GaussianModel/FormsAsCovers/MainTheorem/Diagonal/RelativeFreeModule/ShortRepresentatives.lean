@@ -141,19 +141,6 @@ theorem of_span (h : C.Exact ε N) (f' : N'.Finite) (l : N' ⊆ span 𝔽ᵐᵒ�
   exact ⟨_, f'.image z, forall_mem_image.2 a, fun x i => ⟨_, ⟨x, i, rfl⟩, b x i⟩, fun δ l => (h δ l).mono fun q =>
     C.of_span ((f'.image _).image _) (image_subset_iff.2 (image_subset_iff.2 (c · · q)))⟩
 
-theorem times (h : C.Exact ε N) {M : Set 𝔽} (g : M.Finite) : C.Exact ε (tens N (twice S.x '' M)) := by
-  obtain ⟨Z, f, s, m, h⟩ := h
-  choose a e using mk₂_surjective (R := X.F)
-  refine ⟨_, f.image2 (fun z b q => S.x (od (a b q)) * ev (z q)) g, forall_mem_image2.2 fun z i b _ => ?_, (tens_mono m le_rfl).trans (tens_subset.2 ?_),
-    fun δ l => (h δ l).mono fun q h => C.mono le_rfl ?_ (C.times (f.image _) (g.image (a · q)) h)⟩
-  · obtain ⟨γ, k⟩ := exists_move_on TestsBoundedBy.even (countable_range z)
-    simpa only [← k _ (mem_range_self _)] using! (s z i).map (od <| a b ·) γ
-  · rintro _ ⟨z, i, rfl⟩ _ ⟨b, j, rfl⟩
-    exact ⟨_, ⟨z, i, b, j, rfl⟩, by conv_rhs => rw [(commute_evenEmbedding_oddEmbedding ..).eq, ← e b, twice_mk, show od (mk₂ _) = _ from move_mk₂ .., show ev (mk₂ _) = _ from move_mk₂ .., ← map_mul]
-                                    simp only [map_oddEmbedding]; rfl⟩
-  · rintro _ ⟨_, ⟨z, i, b, j, rfl⟩, rfl⟩
-    exact mem_tens.2 ⟨_, ⟨z, i, rfl⟩, _, ⟨_, ⟨b, j, rfl⟩, rfl⟩, by simp only [map_oddEmbedding]; exact commute_evenEmbedding_oddEmbedding ..⟩
-
 variable (C) in
 theorem left {M : Set 𝔽} (f : M.Finite) {w : 𝔽} (h : ∀ a ∈ M, w ∣ a) : C.Exact ‖w‖ (twice S.x '' M) := by
   obtain ⟨w, rfl⟩ := mk₂_surjective w

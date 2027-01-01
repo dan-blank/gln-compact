@@ -27,8 +27,6 @@ variable {σ : Type} [Fintype σ] [DecidableEq σ] {r : ℕ} (𝓛 : Locus σ r)
 
 def Size (g : ℕ) : Prop := card 𝓛.γ ≤ g ∧ (∀ i, Bounded g (𝓛.R i)) ∧ ∀ i, Bounded g (𝓛.ρ i)
 
-def height : ℝ := 1 + ∑ k, ht (𝓛.c k)
-
 def TangentTo (x v : σ ⊕ Fin r → ℚ) : Prop := ∀ i, ∑ l, evalAt 𝓛.c x (pderiv (.inr l) (𝓛.ρ i)) * v l = 0
 
 structure At (x : σ ⊕ Fin r → ℚ) (V : Matrix σ (σ ⊕ Fin r) ℚ) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ) : Prop where
@@ -49,16 +47,8 @@ def Normal {r' : ℕ} (x : σ ⊕ Fin r → ℚ) (A : Matrix (Fin 𝓛.s) (σ �
       (A.submatrix id B).det ≠ 0 ∧ ∀ b y, (∀ j, (ν b + Matrix.vecMul y A) (B j) = 0) →
         ∀ l, absAt w (m₀ * ((ν b + Matrix.vecMul y A) l / x l)) ≤ w.elim (m₀ * m₁ : ℝ) fun _ => 1
 
-def HasNormalFields (x : σ ⊕ Fin r → ℚ) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ) (g : ℕ) (Λ : ℝ) : Prop :=
-  ∃ (γ' : Type) (_ : Fintype γ') (c' : γ' → ℚ) (r' : ℕ) (ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ), card γ' ≤ g ∧
-    (∀ k, ht (c' k) ≤ Λ) ∧ r' ≤ card σ ∧ (∀ b l, QuotOfSize g (Sum.elim c' x) (ν b l)) ∧ 𝓛.Normal x A ν Λ
 end Locus
 
 variable (a : ℕ) (G : ℕ → ℕ)
-
-def NormalFields (Y : ℕ → ℕ) : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r : ℕ) (𝓛 : Locus σ r) (g : ℕ)
-  (x : σ ⊕ Fin r → ℚ) V A, (card σ + r + 1) ^ (card σ + 1) ≤ a → (∀ i, ∃ f, 𝓛.ρ i = rename .inr f) → 𝓛.Size g →
-  𝓛.At x V A → Exceptional (Y g) (x ∘ .inl) ∨ (HasRelation (G g) (Y g * 𝓛.height) fun i => x (.inl (𝓛.e i))) ∨
-    𝓛.HasNormalFields x A (G g) (Y g * 𝓛.height)
 
 end AbcNumberFields.V.Four

@@ -16,5 +16,4 @@ def InfPar' : Prop := ∀ (F : Type) [Field F] [NumberField F] (n : ℕ) (φ : R
 def X2 : Prop := LocalCorrespondence.LLC ∧ AutomorphicRepresentation.Checks ∧ AutomorphicRepresentation.ParameterConsistency ∧ ∀ a ε rec, LocalCorrespondence.IsLocalLanglandsData a ε rec → AutomorphicRepresentation.WellDefined rec
 def LocalComponentsUniqueOf : Prop := X2 → LocUnique
 def NParEx : Prop := X2 → ParExists
-def NInfPar : Prop := X2 → InfPar'
 end ArtinGalois.TopN2

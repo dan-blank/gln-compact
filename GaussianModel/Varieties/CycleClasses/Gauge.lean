@@ -22,8 +22,6 @@ def Order.span (a : ℕ → J → ℝ) (p : ∀ j x, 0 ≤ a j x) : Order J wher
 theorem Order.span_mem {a : ℕ → J → ℝ} (p j) : span a p (a j) :=
   ⟨j + 1, 1, zero_le_one, fun x => by simpa using single_le_sum (f := (a · x)) (fun _ _ => p ..) (self_mem_range_succ j)⟩
 
-theorem Order.span_le {a : ℕ → J → ℝ} {p h} (l : ∀ j, o (a j)) : span a p h → o h := fun ⟨_, _, C0, k⟩ => o.le (o.mul C0 (o.sum _ fun j _ => l j)) k
-
 def Order.inter {T : Sort*} (o : T → Order J) : Order J :=
   ⟨fun h => ∀ t, o t h, fun t => (o t).zero, fun a b t => (o t).add (a t) (b t), fun p a t => (o t).mul p (a t), fun a l t => (o t).le (a t) l⟩
 
@@ -120,18 +118,6 @@ theorem twist (l : 0 ≤ g) : Gauge γ fun i M => μ i (M.twist (g • (axesAt X
   ⟨fun _ a => h.small (M := ⟨Case.B⟩) fun j k => a j (by omega), fun o _ p a c s =>
     ⟨h.add (A := ⟨Case.A⟩) (B := ⟨Case.B⟩) (C := ⟨Case.C⟩) p Case.seq (fun j k => a j (by omega)) (fun j k => c j (by omega)) fun j k => s j (by omega),
       h.pow (M := ⟨Case.B⟩) p (fun j k => o.le (o.add (c j (by omega)) (a j (by omega))) fun x => (x.seq.defect ..).2.1) (fun j k => s j (by omega)) Case.ι⟩⟩
-
-omit h in
-theorem eventually {μ : ℤ → ℕ → X.Rep R → ℝ} (bounded : ∀ o : Order (Case R X), Small o (axesAt X γ Case.stage) ⟨Case.B⟩ → ∀ᶠ g in atTop, o fun c => |μ g c.stage c.B|)
-    (additive : ∀ o b : Order (Case R X), Absorbs γ o b Case.stage → Regular o (axesAt X γ Case.stage) ⟨Case.A⟩ → Regular o (axesAt X γ Case.stage) ⟨Case.C⟩ →
-      Small b (axesAt X γ Case.stage) ⟨Case.B⟩ → ∀ᶠ g in atTop, (o fun c => |μ g c.stage c.B - (μ g c.stage c.A + μ g c.stage c.C)|) ∧
-        o.times (card ·.ι) fun c => |μ g c.stage (.pi fun _ : c.ι => c.B) - card c.ι * μ g c.stage c.B|) : ∀ᶠ g in atTop, Gauge γ (μ g) := by
-  let z := axesAt X γ (Case.stage (R := R) (X := X))
-  let T := {p : Order (Case R X) × Order (Case R X) // Absorbs γ p.1 p.2 Case.stage ∧ RegularFrom p.1 0 z ⟨Case.A⟩ ∧ RegularFrom p.1 0 z ⟨Case.C⟩ ∧ SmallFrom p.2 0 z ⟨Case.B⟩}
-  filter_upwards [bounded (.inter fun o : {o // SmallFrom o 0 z ⟨Case.B⟩} => o.1) (eventually_atTop.2 ⟨0, fun j l o => o.2 j l⟩),
-    additive (.inter fun t : T => t.1.1) (.inter fun t : T => t.1.2) (fun _ _ a b c t => t.2.1 a b (c t)) (eventually_atTop.2 ⟨0, fun j l t => t.2.2.1 j l⟩)
-      (eventually_atTop.2 ⟨0, fun j l t => t.2.2.2.1 j l⟩) (eventually_atTop.2 ⟨0, fun j l t => t.2.2.2.2 j l⟩)] with g p ⟨q, _, r, l⟩
-  exact ⟨fun o h => p ⟨o, h⟩, fun o b k a c s => ⟨q ⟨(o, b), k, a, c, s⟩, _, r ⟨(o, b), k, a, c, s⟩, l⟩⟩
 
 end Gauge
 

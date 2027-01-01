@@ -38,9 +38,6 @@ end
 
 variable {η η' : Height α} {θ : Height β} {U U' U'' X X' Y Y' : α} {V V' Z : β} {c ε : ℝ} {f : α → β} {g : β → α}
 
-theorem Part.bot : η.Part U ⊥ := ⟨η.bot, bot_le⟩
-theorem Part.sup (h : η.Part U X) (k : η.Part U Y) : η.Part U (X ⊔ Y) := ⟨η.sup h.1 k.1, sup_le h.2 k.2⟩
-theorem Part.inf (h : η.Part U X) (k : η.Coherent Y) : η.Part U (X ⊓ Y) := ⟨η.inf h.1 k, inf_le_of_left_le h.2⟩
 theorem Part.mono (h : η.Part U' X) (l : U' ≤ U) : η.Part U X := ⟨h.1, h.2.trans l⟩
 
 @[simp] theorem h0_self : η.h0 U U = 0 := by simp [h0]

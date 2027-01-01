@@ -522,9 +522,7 @@ variable {K : Type} [Field K] [NumberField K] [IsTotallyComplex K] {N j : ℕ}
 def LC (t : ℂˣ) : ℝ := ‖t.val‖ ^ 2
 def LR (r : ℝ≥0ˣ) : ℝ := (r.val : ℝ) ^ 2
 theorem zero_lt_LC (t) : 0 < LC t := pow_pos (norm_pos_iff.2 t.ne_zero) 2
-theorem LR_pos (r) : 0 < LR r := pow_pos (NNReal.coe_pos.2 r.ne_zero.bot_lt) 2
 theorem continuous_LC : Continuous LC := by unfold LC; fun_prop
-theorem LR_cont : Continuous LR := by unfold LR; fun_prop
 def ηC : Measure ℂˣ := Measure.haar
 def ηR : Measure ℝ≥0ˣ := Measure.haar
 instance : ηC.IsHaarMeasure := inferInstanceAs (Measure.haar : Measure ℂˣ).IsHaarMeasure
@@ -576,100 +574,6 @@ theorem differentiable_mellin_mul_and_ne_zero {z Ω f} (a : Nar z Ω) (b : Bump 
   simp only [MellinIntegral, mul_assoc]
   refine int_ne (x₀ := 1) c (by simpa only [MellinIntegrable, mul_assoc] using i z) (by simp [sc, b.2.1]) fun t y => ⟨(b.2.2 _ y).2, ?_⟩
   rw [Complex.re_ofReal_mul]; exact mul_pos (p t).1 (by simpa only [det_sc] using a.2 _ (b.2.2 _ y).1)
-def Nrm (h : G2) : Prop := h.val = sM (tt h) (h.val 1)
-theorem exists_eq_unipotent_mul_nrm (g : ArchimedeanGL₃ K 2) : ∃ u g0, IsArchimedeanUnitriangular u ∧ (∀ v, Nrm (g0.2 v)) ∧ g = u * g0 := by
-  choose y hy using fun v => dec (g.2 v)
-  refine ⟨(eN y).1, (eN y).1⁻¹ * g, L1.mem_archimedeanUnipotent_iff.1 (eN y).2, fun v => ?_, by simp⟩
-  have e : ((eN y).1⁻¹ * g).2 v = uy (-y v) * g.2 v := congrArg (· * g.2 v) (Units.ext rfl)
-  rw [Nrm, e, (tt_N (uniT_uy _) _).1, lastRow_unipotent_mul₂]
-  exact (Units.inv_mul_eq_iff_eq_mul (uy (y v))).2 (hy v)
-theorem cb_mul_of_InN (b) {n} {u u' : ArchimedeanGL₃ K n} (h : IsArchimedeanUnitriangular u) (h' : IsArchimedeanUnitriangular u') : cb b (u * u') = cb b u * cb b u' := by
-  have : genericUnipotentCharacter (u * u') = genericUnipotentCharacter u * genericUnipotentCharacter u' := by
-    simp only [genericUnipotentCharacter, Prod.snd_mul, Pi.mul_apply, SymplecticTransfer.superdiagonalSum_mul (h.2 _) (h'.2 _), Finset.univ_eq_empty, Finset.sum_empty,
-      zero_add, Complex.add_re, mul_add, Finset.sum_add_distrib, Circle.exp_add, Circle.coe_mul]
-  cases b <;> simp [cb, this]
-theorem sM_mul_conjTranspose (t x) : sM t x * (sM t x)ᴴ = diagonal ![((‖t‖ ^ 2 * r2 x : ℝ) : ℂ), (r2 x : ℂ)] := by
-  have e : ((‖t‖ ^ 2 : ℝ) : ℂ) = t * conj t := by rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
-  ext i k
-  fin_cases i <;> fin_cases k <;> simp only [Complex.ofReal_mul, e, r2_c] <;> simp [sM, mul_apply, Fin.sum_univ_two] <;> ring
-def NormMulScaledBesselK (μ : ℂ) (t : ℂˣ) : ℂ := (‖t.val‖ : ℂ) * ScaledBesselK μ ‖t.val‖
-theorem sphericalWhittaker_unipotent_mul_eq_prod_Bf {u₁ u₂ : ℂ} {w : ArchimedeanGL₃ K 2 → ℂ} (h : IsSphericalWhittakerComplex u₁ u₂ w) (e : u₁ + u₂ = 0) {u g : ArchimedeanGL₃ K 2} (hu : IsArchimedeanUnitriangular u)
-    (hg : ∀ v, Nrm (g.2 v)) : w (u * g) = cb false u * ∏ v, NormMulScaledBesselK (u₁ - u₂) (tt (g.2 v)) := by
-  let y : CP K → Fin 2 → ℝ := fun v => ![‖(tt (g.2 v)).val‖ * √(r2 ((g.2 v).val 1)), √(r2 ((g.2 v).val 1))]
-  have s0 : ∀ v, 0 < √(r2 ((g.2 v).val 1)) := fun v => Real.sqrt_pos.2 (r2_pos _)
-  have y0 : ∀ v i, 0 < y v i := fun v i => by
-    fin_cases i
-    exacts [mul_pos (norm_pos_iff.2 (tt _).ne_zero) (s0 v), s0 v]
-  let t : ArchimedeanGL₃ K 2 := jA fun v => SymplecticTransfer.dg fun i => Units.mk0 (y v i : ℂ) (Complex.ofReal_ne_zero.2 (y0 v i).ne')
-  have := h.2 u t (t⁻¹ * g) y hu y0 (fun v => rfl) fun v => Loc.mem_unitaryMaximalCompact.2 (mul_eq_one_comm.1 (by
-    have a : ((t⁻¹ * g).2 v).val = diagonal (fun i => (y v i : ℂ)⁻¹) * (g.2 v).val := by
-      simp [t, jA, ← SymplecticTransfer.diagonalGL_inv₃, SymplecticTransfer.diagonalGL_val]
-    have b := sM_mul_conjTranspose (tt (g.2 v)) ((g.2 v).val 1)
-    rw [← hg v] at b
-    rw [a, conjTranspose_mul, Matrix.mul_assoc, ← Matrix.mul_assoc (g.2 v).val, b, diagonal_conjTranspose,
-      diagonal_mul_diagonal, diagonal_mul_diagonal, ← diagonal_one]
-    congr 1; funext i
-    have r := Real.mul_self_sqrt (r2_nn ((g.2 v).val 1))
-    have := s0 v
-    have := norm_pos_iff.2 (tt (g.2 v)).ne_zero
-    fin_cases i <;> simp only [y, Fin.zero_eta, Fin.mk_one, cons_val_zero, cons_val_one, Pi.star_apply,
-      ← Complex.ofReal_inv, Complex.star_def, Complex.conj_ofReal, ← Complex.ofReal_mul, Complex.ofReal_eq_one] <;>
-      generalize √(r2 _) = q at * <;> rw [← r] <;> field_simp))
-  rw [mul_assoc, mul_inv_cancel_left] at this
-  rw [this, e]
-  refine congrArg _ (Finset.prod_congr rfl fun v _ => ?_)
-  simp [y, NormMulScaledBesselK, (s0 v).ne']
-theorem sphericalWhittaker_unipotent_mul {u₁ u₂ : ℂ} {w : ArchimedeanGL₃ K 2 → ℂ} (h : IsSphericalWhittakerComplex u₁ u₂ w) (e : u₁ + u₂ = 0) (u) (hu : IsArchimedeanUnitriangular u) (g) :
-    w (u * g) = cb false u * w g := by
-  obtain ⟨u', g, a, b, rfl⟩ := exists_eq_unipotent_mul_nrm g
-  rw [← mul_assoc, sphericalWhittaker_unipotent_mul_eq_prod_Bf h e (L1.mem_archimedeanUnipotent_iff.1 (mul_mem (L1.mem_archimedeanUnipotent_iff.2 hu) (L1.mem_archimedeanUnipotent_iff.2 a))) b, sphericalWhittaker_unipotent_mul_eq_prod_Bf h e a b, cb_mul_of_InN _ hu a, mul_assoc]
-theorem nrm_div {h : G2} (n : Nrm h) (l : ℂˣ) :
-    h * (toGL (sM l (SymplecticTransfer.eA 2 ℂ ᵥ* h.val)))⁻¹ = emb one_le_two (sc (tt h * l⁻¹)) := by
-  have r : SymplecticTransfer.eA 2 ℂ ᵥ* h.val = h.val 1 := funext fun b => LocalHarmonicAnalysis.MirabolicRankinSelberg.lastBasisVector_vecMul₂ (k := 1) h.val b
-  rw [mul_inv_eq_iff_eq_mul, r]
-  refine Units.ext (n.trans ?_)
-  rw [Units.val_mul, Ld.tv ((Matrix.isUnit_iff_isUnit_det _).2 (by
-    rw [det_auxMatrix]; exact (mul_ne_zero l.ne_zero (r2_ne h)).isUnit))]
-  generalize hq : tt h * l⁻¹ = q
-  rw [show tt h = q * l by simp [← hq]]
-  ext i k
-  fin_cases i <;> fin_cases k <;> simp [sM, mul_apply, Fin.sum_univ_two, LocalHarmonicAnalysis.MirabolicRankinSelberg.emb_val, LocalHarmonicAnalysis.MirabolicRankinSelberg.upperLeftEmbedMatrix_apply, sc, mul_assoc]
-theorem contDiff_sM (l : ℂ) : ContDiff ℝ (⊤ : ℕ∞) (sM l) :=
-  (IsLinearMap.mk' (R := ℝ) (sM l) ⟨fun x y => by ext i k; fin_cases i <;> fin_cases k <;> simp [sM] <;> ring,
-    fun c x => by ext i k; fin_cases i <;> fin_cases k <;> simp [sM] <;> ring⟩).toContinuousLinearMap.contDiff
-theorem ex_phi (z : ℂ) : ∃ φ : ℝ → ℝ, ContDiff ℝ (⊤ : ℕ∞) (fun x => (φ (r2 x) : ℂ)) ∧ HasCompactSupport (fun x => (φ (r2 x) : ℂ)) ∧
-    (∀ x ∈ tsupport fun x => (φ (r2 x) : ℂ), r2 x ≠ 0) ∧ Continuous φ ∧ Differentiable ℂ (MellinIntegral ηR LR fun r => φ r.val) ∧
-    MellinIntegral ηR LR (fun r => φ r.val) z ≠ 0 := by
-  have c : ContinuousAt (fun r : ℝ => (((r ^ 2 : ℝ) : ℂ) ^ z).re) 1 := Complex.continuous_re.continuousAt.comp
-    (ContinuousAt.cpow (by fun_prop) continuousAt_const (by simp))
-  obtain ⟨δ, d0, hd⟩ := Metric.eventually_nhds_iff.1 (c.eventually (lt_mem_nhds (show (0 : ℝ) < _ by simp)))
-  have m0 : 0 < min δ (1 / 2) := lt_min d0 (by norm_num)
-  let φ : ContDiffBump (1 : ℝ) := ⟨min δ (1 / 2) / 2, min δ (1 / 2), half_pos m0, half_lt_self m0⟩
-  have sp : ∀ r, φ r ≠ 0 → dist r 1 < δ ∧ r ∈ Icc (1 / 2 : ℝ) 2 := fun r h => by
-    have : dist r 1 < min δ (1 / 2) := φ.support_eq.le h
-    have a := abs_lt.1 (this.trans_le (min_le_right _ _))
-    exact ⟨this.trans_le (min_le_left _ _), by linarith [a.1], by linarith [a.2]⟩
-  have rc : ContDiff ℝ (⊤ : ℕ∞) r2 := by
-    simp only [show r2 = fun x => ‖x 0‖ ^ 2 + ‖x 1‖ ^ 2 from funext fun x => by simp [r2, Complex.normSq_eq_norm_sq]]
-    exact ((contDiff_apply ℝ ℂ 0).norm_sq ℝ).add ((contDiff_apply ℝ ℂ 1).norm_sq ℝ)
-  have cr : Continuous fun r : ℝ≥0ˣ => ((φ r.val : ℝ) : ℂ) := Complex.continuous_ofReal.comp (φ.continuous.comp (by fun_prop))
-  have kr : HasCompactSupport fun r : ℝ≥0ˣ => ((φ r.val : ℝ) : ℂ) := HasCompactSupport.intro
-    ((NNReal.isEmbedding_coe.comp Units.isEmbedding_val₀).isInducing.isCompact_preimage' (isCompact_Icc (a := 1 / 2) (b := 2))
-      fun r hr => ⟨Units.mk0 ⟨r, by linarith [hr.1]⟩ fun e => by
-        have : r = 0 := congrArg NNReal.toReal e
-        linarith [hr.1], rfl⟩)
-    fun r hr => by_contra fun e => hr (sp _ (by simpa using e)).2
-  refine ⟨φ, Complex.ofRealCLM.contDiff.comp (φ.contDiff.comp rc), HasCompactSupport.intro (isCompact_closedBall 0 2)
-    fun x hx => by_contra fun e => hx ?_, fun x hx => ?_, φ.continuous, differentiable_mellin_of_hasCompactSupport LR_cont LR_pos cr kr,
-    int_ne (x₀ := 1) cr (mellinIntegrable_of_hasCompactSupport LR_cont LR_pos cr kr z) (by simp [φ.one_of_mem_closedBall (Metric.mem_closedBall_self φ.rIn_pos.le)])
-      fun r e => ⟨by exact_mod_cast φ.nonneg, hd (sp _ (by simpa using e)).1⟩⟩
-  · have := (sp _ (by simpa using e)).2.2
-    simp only [r2, Complex.normSq_eq_norm_sq] at this
-    refine mem_closedBall_zero_iff.2 ((pi_norm_le_iff_of_nonneg two_pos.le).2 fun i => ?_)
-    fin_cases i <;> simp only [Fin.zero_eta, Fin.mk_one] <;> nlinarith [sq_nonneg (‖x 0‖ - 1), sq_nonneg (‖x 1‖ - 1)]
-  · have : x ∈ {x | 1 / 2 ≤ r2 x} := closure_minimal (fun x e => (sp _ (by simpa using e)).2.1)
-      (isClosed_le continuous_const r2_cont) hx
-    exact (lt_of_lt_of_le (by norm_num) this).ne'
 end RankinSelbergTheory.ArchimedeanUnfolding₂
 end
 end

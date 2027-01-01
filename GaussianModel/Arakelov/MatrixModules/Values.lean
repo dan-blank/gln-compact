@@ -34,7 +34,6 @@ variable (Q : Value O K) {Q' : Value O K} (μ : Gauge K)
 
 abbrev pi (Q : ν → Value O K) : Value O K := ⟨∀ j, Q j, rules (fun x => .pi fun j => (Q j).op x ∘ₗ .proj j) (by simp [funext_iff]) (by simp [funext_iff]) (by simp [funext_iff])⟩
 def Stable (X : Submodule K Q) : Prop := ∀ x, ∀ m ∈ X, Q.op x m ∈ X
-abbrev sub {X} (h : Q.Stable X) : Value O K := ⟨X, rules (fun x => (Q.op x).restrict (h x)) (by simp [Subtype.ext_iff]) (by simp [Subtype.ext_iff]) (by simp [Subtype.ext_iff])⟩
 variable (O) in
 abbrev self : Value O O := ⟨O, (RingEquiv.moduleEndSelf O).toRingHom⟩
 
@@ -46,11 +45,8 @@ def mat : Matrix ι ν O →+ (ι → Q) →ₗ[K] ν → Q :=
 variable {f : Matrix ι κ O} {g : Matrix κ ν O}
 theorem mat_apply (m k) : Q.mat g m k = ∑ j, Q.op (.op (g j k)) (m j) := by simp [mat]
 @[simp] theorem mat_one [DecidableEq ι] (m) : Q.mat (1 : Matrix ι ι O) m = m := funext fun k => by rw [mat_apply, Fintype.sum_eq_single k] <;> simp +contextual
-theorem mat_mat (m) : Q.mat g (Q.mat f m) = Q.mat (f * g) m := funext fun _ => by simpa [mat_apply, Matrix.mul_apply] using Finset.sum_comm
 @[simp] theorem self_mat : (self O).mat g = g.vecMulLinear := LinearMap.ext fun _ => funext fun _ => mat_apply ..
 
-variable {Q} in
-theorem Linear.mat {φ} (h : Q.Linear Q' φ) (m) : φ ∘ Q.mat g m = Q'.mat g (φ ∘ m) := funext (by simp [mat_apply, h _ _])
 variable {Q} in
 theorem Linear.range {φ} (h : Q.Linear Q' φ) : Q'.Stable φ.range := fun _ _ ⟨_, e⟩ => ⟨_, e ▸ h ..⟩
 

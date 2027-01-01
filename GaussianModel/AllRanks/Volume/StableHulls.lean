@@ -44,8 +44,6 @@ namespace Apt
 
 theorem one : Apt 1 N := ⟨by simp [Sep]⟩
 
-theorem bot : Apt ⊥ N := ⟨by simp [Sep]⟩
-
 theorem mono (h : Apt M N) (l : M' ≤ M) : Apt M' N := ⟨fun n s m => h.1 n s (l n m)⟩
 
 theorem sup (h : Apt M N) (k : Apt M' N) : Apt (M ⊔ M') N := separatedFamilies_sup_left.2 ⟨h, k⟩

@@ -14,7 +14,6 @@ import GaussianModel.SteinbergRankThree.Automorphic.GL3.ConverseTheorem.Family.H
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.WeilGroupCharacters.AnalyticContinuation
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.WeilGroupCharacters.LocalTerms
 import GaussianModel.SteinbergRankThree.Automorphic.GL3.WeilGroupCharacters.StandardLFunction
-import GaussianModel.SteinbergRankThree.Automorphic.GL3.CaseAnalysis.CubicInduction
 import GaussianModel.SteinbergRankThree.Automorphic.GodementJacquet.Main
 import GaussianModel.SteinbergRankThree.Automorphic.Twists
 import GaussianModel.RankTwo.Automorphic.HeckeCharacters.Main

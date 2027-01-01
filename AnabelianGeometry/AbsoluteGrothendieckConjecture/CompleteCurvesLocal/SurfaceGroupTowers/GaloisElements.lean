@@ -28,9 +28,6 @@ theorem conjOnKernel_one (v : X.F) : conjOnKernel (1 : ArithSemidirectProduct A)
 theorem conjOnKernel_inv_conjOnKernel (f : ArithSemidirectProduct A) (v : X.F) : conjOnKernel f⁻¹ (conjOnKernel f v) = v := by
   rw [← conjOnKernel_mul, inv_mul_cancel, conjOnKernel_one]
 
-theorem conjOnKernel_conjOnKernel_inv (f : ArithSemidirectProduct A) (v : X.F) : conjOnKernel f (conjOnKernel f⁻¹ v) = v := by
-  rw [← conjOnKernel_mul, mul_inv_cancel, conjOnKernel_one]
-
 def semidirectConjOnKernel (f : ArithSemidirectProduct A) : X.F →* X.F where
   toFun := conjOnKernel f
   map_one' := by
@@ -94,17 +91,6 @@ theorem e3_res (hGal : GaloisTheoryStatement p) (hOm : DifferentialOfCharacter p
   have := e3_fd hGal T.toPre0 hV
   have h := (((hOm X A T V hV).1 w hw).2 _ (isForm_characterForm hGal hOm T hV hw)).2.2.1 V' hV' hle
   exact ⟨h.1, characterForm_eq_of_isForm hGal hOm T hV' h.1 h.2⟩
-
-theorem isForm_congr_eqOn (T : Pre0 A) {V : Subgroup X.F} {w w' : X.F → ℂ_[p]} (h : Set.EqOn w w' V)
-    (g : T.KK) : T.IsDifferentialFormOf V w g ↔ T.IsDifferentialFormOf V w' g := by
-  constructor
-  · rintro ⟨m, c, P, h1, h2, h3⟩; exact ⟨m, c, P, h1, fun v hv => (h hv).symm.trans (h2 v hv), h3⟩
-  · rintro ⟨m, c, P, h1, h2, h3⟩; exact ⟨m, c, P, h1, fun v hv => (h hv).trans (h2 v hv), h3⟩
-
-theorem characterForm_congr_eqOn (T : Pre0 A) {V : Subgroup X.F} {w w' : X.F → ℂ_[p]} (h : Set.EqOn w w' V) :
-    characterForm T V w = characterForm T V w' := by
-  have hh : T.IsDifferentialFormOf V w = T.IsDifferentialFormOf V w' := funext fun g => propext (isForm_congr_eqOn T h g)
-  rw [characterForm, characterForm, hh]
 
 def e3_S (T : Pre0 A) (V : Subgroup X.F) : Set T.KK :=
   {z | ∃ w ∈ SurfaceWeightOneHoms A V, ∃ w' ∈ SurfaceWeightOneHoms A V, z = characterFormRatio T V w w'}
@@ -212,9 +198,6 @@ variable {p : ℕ} [Fact p.Prime] {X : Base p} {A : Arith X}
 theorem semidirectGaloisElement_mul (f g : ArithSemidirectProduct A) : semidirectGaloisElement (f * g) = semidirectGaloisElement f * semidirectGaloisElement g := by
   simp [semidirectGaloisElement]
 
-theorem semidirectGaloisElement_inv (f : ArithSemidirectProduct A) : semidirectGaloisElement f⁻¹ = (semidirectGaloisElement f)⁻¹ := by
-  simp [semidirectGaloisElement]
-
 theorem semidirectGaloisElement_one : semidirectGaloisElement (1 : ArithSemidirectProduct A) = 1 := by
   simp [semidirectGaloisElement]
 
@@ -240,11 +223,6 @@ namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Base p} {A : Arith X}
-def e3_Good (T : Pre0 A) (f : ArithSemidirectProduct A) (ψ : T.KK →+* T.KK) : Prop :=
-  (∀ s : Qb p, ψ (algebraMap (Qb p) T.KK s) = algebraMap (Qb p) T.KK (semidirectGaloisElement f s)) ∧
-  ∀ V : Subgroup X.F, IsOpen (V : Set X.F) → ∀ w ∈ SurfaceWeightOneHoms A V, ∀ w' ∈ SurfaceWeightOneHoms A V,
-    ψ (characterFormRatio T V w w') = characterFormRatio T (conjKernelSubgroup f V) (e3_tr f w) (e3_tr f w')
-
 theorem e3_S_le (hGal : GaloisTheoryStatement p) (hOm : DifferentialOfCharacter p) (T : Pre A) {V : Subgroup X.F}
     (hV : IsOpen (V : Set X.F)) :
     e3_S T.toPre0 V ⊆ IntermediateField.adjoin (Qb p) (Set.range (e3_ι T.toPre0 T.toPre0)) := by
@@ -287,29 +265,6 @@ theorem isOpen_conj_and_conj_form_mem (hConj : ConjugationStatement p) (T : Pre 
   have h := hφOm V (conjKernelSubgroup f V) w (e3_tr f w) hV (fun v v' hv => e3_tr_cond f V w v v' hv)
   exact ⟨h.1, h.2.1.2 hw⟩
 
-theorem e3_ex (hGal : GaloisTheoryStatement p) (hOm : DifferentialOfCharacter p) (hConj : ConjugationStatement p) (T : Pre A) (hT : T.Tower)
-    (hB : T.HasOpenGroup) (h82 : OpenTowersSameCurves A) (f : ArithSemidirectProduct A) : ∃ ψ : T.KK →+* T.KK, e3_Good T.toPre0 f ψ := by
-  obtain ⟨T', φ, hφs, -, -, -, hφOm, hT', hB'⟩ := hConj X A T f⁻¹
-  obtain ⟨θ, hθs, hθ⟩ := e3_theta hGal hOm T T' hT (h82 T T' hT hB (hT' hT) (hB' hB))
-  have key : ∀ {V : Subgroup X.F}, IsOpen (V : Set X.F) → ∀ u ∈ SurfaceWeightOneHoms A V,
-      characterForm T'.toPre0 V u = φ (characterForm T.toPre0 (conjKernelSubgroup f V) (e3_tr f u)) := by
-    intro V hV u hu
-    obtain ⟨hV0, hu0⟩ := isOpen_conj_and_conj_form_mem hConj T f hV hu
-    have h := hφOm (conjKernelSubgroup f V) V (e3_tr f u) u hV0 (fun v v' hv => by
-      have k := e3_tr_cond f⁻¹ (conjKernelSubgroup f V) (e3_tr f u) v v' hv
-      rwa [conjKernelSubgroup_inv_conjKernelSubgroup, e3_tr_inv] at k)
-    exact characterForm_eq_of_isForm hGal hOm T' hV hu ((h.2.2 _).2 (isForm_characterForm hGal hOm T hV0 hu0))
-  refine ⟨φ.symm.toRingHom.comp θ, fun s => ?_, fun V hV w hw w' hw' => ?_⟩
-  · simp only [RingHom.comp_apply, hθs, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
-    rw [RingEquiv.symm_apply_eq, hφs]
-    show _ = algebraMap (Qb p) T'.KK (semidirectGaloisElement f⁻¹ (semidirectGaloisElement f s))
-    rw [semidirectGaloisElement_inv]
-    congr 1
-    rw [AlgEquiv.aut_inv, AlgEquiv.symm_apply_apply]
-  · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
-    rw [hθ V hV w hw w' hw', characterFormRatio, key hV w hw, key hV w' hw', ← map_div₀, RingEquiv.symm_apply_apply]
-    rfl
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
@@ -317,12 +272,6 @@ namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {X : Base p} {A : Arith X}
-structure e3_Hyp (X : Base p) (A : Arith X) : Prop where
-  gal : GaloisTheoryStatement p
-  om : DifferentialOfCharacter p
-  conj : ConjugationStatement p
-  s82 : OpenTowersSameCurves A
-
 theorem e3_uniq (hGal : GaloisTheoryStatement p) (hOm : DifferentialOfCharacter p) (T : Pre A) (hT : T.Tower) (ψ1 ψ2 : T.KK →+* T.KK)
     (h0 : ∀ s : Qb p, ψ1 (algebraMap (Qb p) T.KK s) = ψ2 (algebraMap (Qb p) T.KK s))
     (h1 : ∀ V : Subgroup X.F, IsOpen (V : Set X.F) → ∀ w ∈ SurfaceWeightOneHoms A V, ∀ w' ∈ SurfaceWeightOneHoms A V,
@@ -336,49 +285,6 @@ theorem e3_uniq (hGal : GaloisTheoryStatement p) (hOm : DifferentialOfCharacter 
   ext z
   exact hS IntermediateField.mem_top
 
-section
-variable (H : e3_Hyp X A) (T : Pre A) (hT : T.Tower) (hB : T.HasOpenGroup)
-def e3_ψ (f : ArithSemidirectProduct A) : T.KK →+* T.KK := (e3_ex H.gal H.om H.conj T hT hB H.s82 f).choose
-
-theorem e3_ψ_good (f : ArithSemidirectProduct A) : e3_Good T.toPre0 f (e3_ψ H T hT hB f) :=
-  (e3_ex H.gal H.om H.conj T hT hB H.s82 f).choose_spec
-
-theorem e3_ψ_mul (f g : ArithSemidirectProduct A) : e3_ψ H T hT hB (f * g) = (e3_ψ H T hT hB f).comp (e3_ψ H T hT hB g) := by
-  apply e3_uniq H.gal H.om T hT
-  · intro s
-    rw [RingHom.comp_apply, (e3_ψ_good H T hT hB g).1, (e3_ψ_good H T hT hB f).1, (e3_ψ_good H T hT hB _).1,
-      semidirectGaloisElement_mul, AlgEquiv.mul_apply]
-  · intro V hV w hw w' hw'
-    obtain ⟨hV1, hw1⟩ := isOpen_conj_and_conj_form_mem H.conj T g hV hw
-    obtain ⟨-, hw1'⟩ := isOpen_conj_and_conj_form_mem H.conj T g hV hw'
-    rw [RingHom.comp_apply, (e3_ψ_good H T hT hB g).2 V hV w hw w' hw',
-      (e3_ψ_good H T hT hB f).2 _ hV1 _ hw1 _ hw1', (e3_ψ_good H T hT hB _).2 V hV w hw w' hw',
-      conjKernelSubgroup_mul, e3_tr_mul, e3_tr_mul]
-
-theorem e3_ψ_one : e3_ψ H T hT hB 1 = RingHom.id T.KK := by
-  apply e3_uniq H.gal H.om T hT
-  · intro s
-    rw [(e3_ψ_good H T hT hB 1).1, semidirectGaloisElement_one]; rfl
-  · intro V hV w hw w' hw'
-    rw [(e3_ψ_good H T hT hB 1).2 V hV w hw w' hw', conjKernelSubgroup_one, e3_tr_one, e3_tr_one]; rfl
-
-def e3_aut (f : ArithSemidirectProduct A) : RingAut T.KK :=
-  RingEquiv.ofRingHom (e3_ψ H T hT hB f) (e3_ψ H T hT hB f⁻¹)
-    (by rw [← e3_ψ_mul, mul_inv_cancel, e3_ψ_one]) (by rw [← e3_ψ_mul, inv_mul_cancel, e3_ψ_one])
-
-theorem e3_aut_apply (f : ArithSemidirectProduct A) (z : T.KK) : e3_aut H T hT hB f z = e3_ψ H T hT hB f z := rfl
-
-def e3_act : ArithSemidirectProduct A →* RingAut T.KK where
-  toFun := e3_aut H T hT hB
-  map_one' := by
-    ext z; rw [e3_aut_apply, e3_ψ_one]; rfl
-  map_mul' f g := by
-    ext z
-    rw [e3_aut_apply, e3_ψ_mul]; rfl
-
-theorem e3_act_apply (f : ArithSemidirectProduct A) (z : T.KK) : e3_act H T hT hB f z = e3_ψ H T hT hB f z := rfl
-
-end
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
@@ -396,33 +302,6 @@ theorem characterForm_conjKernelSubgroup_transport (hGal : GaloisTheoryStatement
     (e3_tr (e : ArithSemidirectProduct A) w) Dx hDx (fun v v' hv => e3_tr_cond (e : ArithSemidirectProduct A) V w v v' hv)
   exact characterForm_eq_of_isForm hGal hOm T hV' h.1 h.2
 
-theorem e3_nat (H : e3_Hyp X A) (T : Pre A) (hT : T.Tower) (hB : T.HasOpenGroup) (e : T.E) :
-    e3_ψ H T hT hB (e : ArithSemidirectProduct A) = (T.act e : T.KK →+* T.KK) := by
-  have htop : IsOpen ((⊤ : Subgroup X.F) : Set X.F) := isOpen_univ
-  have := e3_fd H.gal T.toPre0 htop
-  obtain ⟨Dx, hDx, -⟩ := (H.om X A T ⊤ htop).2
-  apply e3_uniq H.gal H.om T hT
-  · intro s
-    rw [(e3_ψ_good H T hT hB _).1]
-    exact (T.semi e s).symm
-  · intro V hV w hw w' hw'
-    obtain ⟨hV', hwt⟩ := isOpen_conj_and_conj_form_mem H.conj T (e : ArithSemidirectProduct A) hV hw
-    obtain ⟨-, hwt'⟩ := isOpen_conj_and_conj_form_mem H.conj T (e : ArithSemidirectProduct A) hV hw'
-    rw [(e3_ψ_good H T hT hB _).2 V hV w hw w' hw']
-    show _ = T.act e _
-    rw [characterFormRatio, characterFormRatio, characterForm_conjKernelSubgroup_transport H.gal H.om T e Dx hDx hV hw hV', characterForm_conjKernelSubgroup_transport H.gal H.om T e Dx hDx hV hw' hV']
-    by_cases hb : characterForm T.toPre0 V w' = 0
-    · rw [hb, div_zero, map_zero, zero_mul, div_zero]
-    · have hc : Dx (T.act e T.x) ≠ 0 := by
-        intro hc
-        apply hb
-        have k := characterForm_conjKernelSubgroup_transport H.gal H.om T e⁻¹ Dx hDx hV' hwt' (by
-          rw [InvMemClass.coe_inv, conjKernelSubgroup_inv_conjKernelSubgroup]; exact hV)
-        rw [InvMemClass.coe_inv, conjKernelSubgroup_inv_conjKernelSubgroup, e3_tr_inv, characterForm_conjKernelSubgroup_transport H.gal H.om T e Dx hDx hV hw' hV', hc,
-          mul_zero, map_zero, zero_mul] at k
-        exact k
-      rw [mul_div_mul_right _ _ hc, map_div₀]
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
 
@@ -436,148 +315,6 @@ theorem eq_one_of_pow_eq_one_surface (hGi : AbsoluteGrothendieck.DeterminantFact
     y = 1 := by
   by_contra hy
   exact (hGi X.F (isSurfaceGroup_geometric X) y hy).1 k hk h
-
-theorem e3_faith (H : e3_Hyp X A) (hGi : AbsoluteGrothendieck.DeterminantFactorization.SurfaceSubgroupFirstProperty p) (T : Pre A) (hT : T.Tower)
-    (hB : T.HasOpenGroup) : Function.Injective (e3_act H T hT hB) := by
-  rw [injective_iff_map_eq_one]
-  intro f hf
-  have hid : ∀ z, e3_ψ H T hT hB f z = z := fun z => by
-    rw [← e3_act_apply, hf]; rfl
-  have hσ : ∀ s : Qb p, semidirectGaloisElement f s = s := fun s => by
-    apply (algebraMap (Qb p) T.KK).injective
-    rw [← (e3_ψ_good H T hT hB f).1, hid]
-  have hr : f.right = 1 := by
-    apply Subtype.ext
-    exact AlgEquiv.ext hσ
-  have hf' : f = SemidirectProduct.inl f.left := by
-    conv_lhs => rw [← SemidirectProduct.inl_left_mul_inr_right f, hr, map_one, mul_one]
-  set d := f.left
-  obtain ⟨n, hn, hdn⟩ := e3_pow_mem hB d
-  have hE : SemidirectProduct.inl (d ^ n) ∈ T.E := hdn
-  have h1 : T.act ⟨_, hE⟩ = 1 := by
-    ext z
-    have k := congrArg (fun φ : T.KK →+* T.KK => φ z) (e3_nat H T hT hB ⟨_, hE⟩)
-    simp only at k
-    change T.act ⟨_, hE⟩ z = z
-    have k' : T.act ⟨_, hE⟩ z = e3_ψ H T hT hB (SemidirectProduct.inl (d ^ n)) z := k.symm
-    rw [k', ← e3_act_apply, map_pow, ← hf', map_pow, hf, one_pow]; rfl
-  have h2 : (⟨_, hE⟩ : T.E) = 1 := T.faith (h1.trans (map_one _).symm)
-  have h3 : d ^ n = 1 := e3_inl_inj (by
-    have := congrArg Subtype.val h2
-    simpa using this)
-  rw [hf', eq_one_of_pow_eq_one_surface hGi X hn h3, map_one]
-
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
-noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Base p} {A : Arith X}
-structure e3_Ext (T : Pre A) (ac : ArithSemidirectProduct A →* RingAut T.KK) : Prop where
-  inj : Function.Injective ac
-  semi : ∀ (f : ArithSemidirectProduct A) (s : Qb p), ac f (algebraMap (Qb p) T.KK s) = algebraMap (Qb p) T.KK (semidirectGaloisElement f s)
-  cont : ∀ z : T.KK, ∃ (N : Subgroup X.F) (U : Subgroup (padicAbsGaloisGroup p)), IsOpen (N : Set X.F) ∧
-    IsOpen (U : Set (padicAbsGaloisGroup p)) ∧ ∀ f : ArithSemidirectProduct A, f.left ∈ N → semidirectGaloisElement f ∈ U → ac f z = z
-  nat : ∀ (e : T.E) (z : T.KK), ac (e : ArithSemidirectProduct A) z = T.act e z
-  opn : IsOpen (T.D : Set X.F)
-
-def e3_Mv (T : Pre A) (ac : ArithSemidirectProduct A →* RingAut T.KK) (d : X.F) (O O' : Place (Qb p) T.KK) : Prop :=
-  ∀ z : T.KK, z ∈ O.1 ↔ ac (SemidirectProduct.inl d) z ∈ O'.1
-
-variable {T : Pre A} {ac : ArithSemidirectProduct A →* RingAut T.KK}
-theorem e3_ac_mul (d d' : X.F) (z : T.KK) :
-    ac (SemidirectProduct.inl (d * d')) z = ac (SemidirectProduct.inl d) (ac (SemidirectProduct.inl d') z) := by
-  rw [map_mul, map_mul]; rfl
-
-theorem e3_ac_one (z : T.KK) : ac (SemidirectProduct.inl (1 : X.F)) z = z := by
-  rw [map_one, map_one]; rfl
-
-theorem e3_ac_const (h : e3_Ext T ac) (d : X.F) (s : Qb p) :
-    ac (SemidirectProduct.inl d) (algebraMap (Qb p) T.KK s) = algebraMap (Qb p) T.KK s := by
-  rw [h.semi]; rfl
-
-theorem deckAction_eq_extendedAction_inl (h : e3_Ext T ac) {d : X.F} (hd : d ∈ T.D) (z : T.KK) :
-    T.a d z = ac (SemidirectProduct.inl d) z := by
-  have hE : SemidirectProduct.inl d ∈ T.E := hd
-  rw [Pre0.a, dif_pos hE]
-  exact (h.nat ⟨_, hE⟩ z).symm
-
-theorem e3_mv_mul {d d' : X.F} {O O' O'' : Place (Qb p) T.KK} (h1 : e3_Mv T ac d O' O'')
-    (h2 : e3_Mv T ac d' O O') : e3_Mv T ac (d * d') O O'' := fun z => by
-  rw [e3_ac_mul]; exact (h2 z).trans (h1 _)
-
-theorem e3_mv_pow {d : X.F} {O : Place (Qb p) T.KK} (h1 : e3_Mv T ac d O O) (n : ℕ) :
-    e3_Mv T ac (d ^ n) O O := by
-  induction n with
-  | zero => intro z; rw [pow_zero, e3_ac_one]
-  | succ n ih => rw [pow_succ]; exact e3_mv_mul ih h1
-
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
-noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Base p} {A : Arith X}
-structure e3_Crd (T : Pre A) (ac : ArithSemidirectProduct A →* RingAut T.KK) (φ : RatFunc (Qb p) →ₐ[Qb p] T.KK) : Prop where
-  fix : ∀ (d : X.F) (r : RatFunc (Qb p)), ac (SemidirectProduct.inl d) (φ r) = φ r
-  fin : ∃ B : Finset T.KK, ∀ P : T.KK → Prop, (∀ b ∈ B, P b) → P 0 →
-      (∀ a b, P a → P b → P (a + b)) → (∀ r z, P z → P (φ r * z)) → ∀ z ∈ T.M ⊤, P z
-
-variable {T : Pre A} {ac : ArithSemidirectProduct A →* RingAut T.KK} {φ : RatFunc (Qb p) →ₐ[Qb p] T.KK}
-theorem e3_eq_inl {e : ArithSemidirectProduct A} (he : e.right = 1) : e = SemidirectProduct.inl e.left :=
-  SemidirectProduct.ext rfl he
-
-@[reducible] def extendedBarePretower (h : e3_Ext T ac) (hφ : e3_Crd T ac φ) : Pre0 A where
-  KK := T.KK
-  iF := T.iF
-  iR := (φ : RatFunc (Qb p) →+* T.KK).toAlgebra
-  iK := T.iK
-  iT := by
-    letI : Algebra (RatFunc (Qb p)) T.KK := (φ : RatFunc (Qb p) →+* T.KK).toAlgebra
-    exact IsScalarTower.of_algebraMap_eq fun s => (φ.commutes s).symm
-  E := ⊤
-  act := ac.comp (⊤ : Subgroup (ArithSemidirectProduct A)).subtype
-  faith := h.inj.comp Subtype.val_injective
-  semi := fun e s => h.semi e s
-  cont := fun z => by
-    obtain ⟨N, U, h1, h2, h3⟩ := h.cont z
-    exact ⟨N, U, h1, h2, fun e => h3 e⟩
-  img := fun N _ => ⟨A.G1, A.G1_open, fun σ hσ =>
-    ⟨⟨SemidirectProduct.inr ⟨σ, hσ⟩, trivial⟩, N.one_mem, rfl⟩⟩
-  D_closed := isClosed_univ
-  fixX := fun e he r => by
-    show ac e (φ r) = φ r
-    rw [e3_eq_inl he]; exact hφ.fix _ r
-  fin := by
-    letI : Algebra (RatFunc (Qb p)) T.KK := (φ : RatFunc (Qb p) →+* T.KK).toAlgebra
-    obtain ⟨B, hB⟩ := hφ.fin
-    refine ⟨B, fun z hz => hB (fun u => u ∈ Submodule.span (RatFunc (Qb p)) (B : Set T.KK))
-      (fun b hb => Submodule.subset_span hb) (Submodule.zero_mem _) (fun a b => Submodule.add_mem _)
-      (fun r u hu => Submodule.smul_mem _ r hu) z fun d hd => ?_⟩
-    rw [deckAction_eq_extendedAction_inl h hd.1]
-    exact hz ⟨SemidirectProduct.inl d, trivial⟩ rfl
-
-theorem e3_new_a (h : e3_Ext T ac) (hφ : e3_Crd T ac φ) (d : X.F) (z : T.KK) :
-    (extendedBarePretower h hφ).a d z = ac (SemidirectProduct.inl d) z := by
-  have hE : SemidirectProduct.inl d ∈ (extendedBarePretower h hφ).E := trivial
-  rw [Pre0.a, dif_pos hE]; rfl
-
-theorem e3_free (hGi : AbsoluteGrothendieck.DeterminantFactorization.SurfaceSubgroupFirstProperty p) (h : e3_Ext T ac) (hφ : e3_Crd T ac φ) (O : Place (Qb p) T.KK)
-    (e : (⊤ : Subgroup (ArithSemidirectProduct A))) (he : (e : ArithSemidirectProduct A).right = 1) (hO : ∀ z, z ∈ O.1 ↔ ac e z ∈ O.1) : e = 1 := by
-  have hd : e3_Mv T ac (e : ArithSemidirectProduct A).left O O := fun z => by rw [← e3_eq_inl he]; exact hO z
-  obtain ⟨m, hm, hmD⟩ := e3_pow_mem h.opn (e : ArithSemidirectProduct A).left
-  have hE : SemidirectProduct.inl ((e : ArithSemidirectProduct A).left ^ m) ∈ T.E := hmD
-  have h1 := T.cusp O ⟨_, hE⟩ rfl fun z => by
-    rw [← h.nat]; exact e3_mv_pow hd m z
-  have h2 : (e : ArithSemidirectProduct A).left ^ m = 1 := e3_inl_inj ((congrArg Subtype.val h1).trans (map_one _).symm)
-  exact Subtype.ext ((e3_eq_inl he).trans (by rw [eq_one_of_pow_eq_one_surface hGi X hm h2, map_one]; rfl))
-
-@[reducible] def e3_new (hGi : AbsoluteGrothendieck.DeterminantFactorization.SurfaceSubgroupFirstProperty p) (h : e3_Ext T ac) (hφ : e3_Crd T ac φ) : Pre A where
-  toPre0 := extendedBarePretower h hφ
-  ram := ⟨∅, fun O e he he1 hO => absurd (e3_free hGi h hφ O e he hO) he1⟩
-  cusp := e3_free hGi h hφ
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
@@ -622,196 +359,5 @@ theorem point_mem_constants_of_coordinate_mem (hGal : GaloisTheoryStatement p) (
   rw [← ha]; exact a.2
 
 variable {T : Pre A} {ac : ArithSemidirectProduct A →* RingAut T.KK} {φ : RatFunc (Qb p) →ₐ[Qb p] T.KK}
-theorem isForm_mul_derivation_of_extendedBarePretower (hGal : GaloisTheoryStatement p) (hPnt : Pnt_Cut p) (h : e3_Ext T ac) (hφ : e3_Crd T ac φ)
-    (Dx : Derivation (Qb p) T.KK T.KK) (hDx : Dx T.x = 1) {V : Subgroup X.F} {w : X.F → ℂ_[p]} {g : T.KK}
-    (hg : (extendedBarePretower h hφ).IsDifferentialFormOf V w g) : T.IsDifferentialFormOf V w (g * Dx (φ RatFunc.X)) := by
-  classical
-  obtain ⟨m, c, P, h1, h2, h3⟩ := hg
-  refine ⟨m, c, P, h1, h2, ?_⟩
-  intro n G io q L x0 F hL D hio hxC hxL hD hEv
-  obtain ⟨-, hext, -, -⟩ := ((hPnt X A T.toPre0).2 n G io hio hxC).2 L x0 F hL D hxL hD
-  obtain ⟨L', x1, F', hL', D', hle, hB, hD', hag⟩ := hext {φ RatFunc.X}
-  have hyL : io (φ RatFunc.X) ∈ L' := hB _ (Finset.mem_singleton_self _)
-  obtain ⟨-, -, -, hder⟩ := ((hPnt X A T.toPre0).2 n G io hio hxC).2 L' x1 F' hL' D' (hle hxL) hD'
-  have hyC : io (φ RatFunc.X) ∉ G.C' := fun k => hxC (point_mem_constants_of_coordinate_mem hGal (extendedBarePretower h hφ) G io hio k T.x)
-  obtain ⟨S, hS, hS2⟩ := hEv
-  obtain ⟨k1, k2⟩ := h3 n G io q L' x1 F' hL' D' hio hyC hyL hD' ⟨S, hS, fun σ hσ => by
-    obtain ⟨a1, a2⟩ := hS2 σ hσ
-    refine ⟨⟨trivial, a1.2⟩, fun z => ?_⟩
-    rw [e3_new_a, ← deckAction_eq_extendedAction_inl h a1.1]; exact a2 z⟩
-  refine ⟨k1, fun k => (k2 k).trans ?_⟩
-  have e : D' k (io (φ RatFunc.X)) = io (Dx (φ RatFunc.X)) * D k (io T.x) := by
-    rw [hder Dx hDx _ hyL k, hag k _ hxL]
-  show _ * D' k (io (φ RatFunc.X)) = _
-  rw [e]
-  simp only [Finset.univ_unique, Finset.sum_singleton, Matrix.cons_val_fin_one, map_mul]
-  ring
-
-theorem e3_tower (hGal : GaloisTheoryStatement p) (hOm : DifferentialOfCharacter p) (hPnt : Pnt_Cut p) (hGi : AbsoluteGrothendieck.DeterminantFactorization.SurfaceSubgroupFirstProperty p)
-    (h : e3_Ext T ac) (hφ : e3_Crd T ac φ) (hT : T.Tower) :
-    (e3_new hGi h hφ).Tower := by
-  intro z
-  obtain ⟨V, hV, hz⟩ := hT z
-  refine ⟨V, hV, ?_⟩
-  have := e3_fd hGal T.toPre0 hV
-  obtain ⟨Dx, hDx, -⟩ := (hOm X A T V hV).2
-  have key : ∀ g ∈ T.Frm V, ∃ g0 : T.KK, g0 ∈ (extendedBarePretower h hφ).Frm V ∧ g = g0 * Dx (φ RatFunc.X) := by
-    rintro g ⟨w, hw, hg⟩
-    have k := isForm_characterForm hGal hOm (e3_new hGi h hφ) hV hw
-    refine ⟨_, ⟨w, hw, k⟩, ?_⟩
-    rw [← characterForm_eq_of_isForm hGal hOm T hV hw hg]
-    exact characterForm_eq_of_isForm hGal hOm T hV hw (isForm_mul_derivation_of_extendedBarePretower hGal hPnt h hφ Dx hDx k)
-  have hle : T.KY V ≤ (extendedBarePretower h hφ).KY V := by
-    refine IntermediateField.adjoin_le_iff.2 ?_
-    rintro _ ⟨g, hg, g', hg', rfl⟩
-    obtain ⟨a, ha, rfl⟩ := key g hg
-    obtain ⟨b, hb', rfl⟩ := key g' hg'
-    by_cases hc : Dx (φ RatFunc.X) = 0
-    · rw [hc, mul_zero, zero_div]; exact zero_mem _
-    · rw [mul_div_mul_right _ _ hc]
-      exact IntermediateField.subset_adjoin _ _ ⟨a, ha, b, hb', rfl⟩
-  exact hle hz
-
 end
 end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
-noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Base p} {A : Arith X}
-theorem conjOnKernel_eq (f : ArithSemidirectProduct A) (v : X.F) : conjOnKernel f v = f.left * A.ρ1 f.right v * f.left⁻¹ := by
-  simp [conjOnKernel]
-
-def openFixedSubfield {K : Type*} [Field K] (ψ : ArithSemidirectProduct A → K →+* K) : Subfield K where
-  carrier := {z | ∃ (N : Subgroup X.F) (U : Subgroup (padicAbsGaloisGroup p)), IsOpen (N : Set X.F) ∧
-    IsOpen (U : Set (padicAbsGaloisGroup p)) ∧ ∀ f : ArithSemidirectProduct A, f.left ∈ N → semidirectGaloisElement f ∈ U → ψ f z = z}
-  zero_mem' := ⟨⊤, ⊤, isOpen_univ, isOpen_univ, fun f _ _ => map_zero _⟩
-  one_mem' := ⟨⊤, ⊤, isOpen_univ, isOpen_univ, fun f _ _ => map_one _⟩
-  add_mem' := by
-    rintro a b ⟨N1, U1, hN1, hU1, h1⟩ ⟨N2, U2, hN2, hU2, h2⟩
-    refine ⟨N1 ⊓ N2, U1 ⊓ U2, hN1.inter hN2, hU1.inter hU2, fun f hf hu => ?_⟩
-    rw [map_add, h1 f hf.1 hu.1, h2 f hf.2 hu.2]
-  mul_mem' := by
-    rintro a b ⟨N1, U1, hN1, hU1, h1⟩ ⟨N2, U2, hN2, hU2, h2⟩
-    refine ⟨N1 ⊓ N2, U1 ⊓ U2, hN1.inter hN2, hU1.inter hU2, fun f hf hu => ?_⟩
-    rw [map_mul, h1 f hf.1 hu.1, h2 f hf.2 hu.2]
-  neg_mem' := by
-    rintro a ⟨N1, U1, hN1, hU1, h1⟩
-    exact ⟨N1, U1, hN1, hU1, fun f hf hu => by rw [map_neg, h1 f hf hu]⟩
-  inv_mem' := by
-    rintro a ⟨N1, U1, hN1, hU1, h1⟩
-    exact ⟨N1, U1, hN1, hU1, fun f hf hu => by rw [map_inv₀, h1 f hf hu]⟩
-
-theorem e3_w_one {V : Subgroup X.F} {w : X.F → ℂ_[p]} (hw : w ∈ SurfaceWeightOneHoms A V) : w 1 = 0 := by
-  have h := hw.2.1 1 V.one_mem 1 V.one_mem
-  rw [mul_one] at h
-  exact left_eq_add.1 h
-
-theorem exists_open_conjKernelSubgroup_eq_and_transport_eqOn {V : Subgroup X.F} {w : X.F → ℂ_[p]} (hw : w ∈ SurfaceWeightOneHoms A V) :
-    ∃ U : Subgroup (padicAbsGaloisGroup p), IsOpen (U : Set (padicAbsGaloisGroup p)) ∧ ∀ f : ArithSemidirectProduct A, f.left ∈ V → semidirectGaloisElement f ∈ U →
-      conjKernelSubgroup f V = V ∧ Set.EqOn (e3_tr f w) w V := by
-  obtain ⟨_, hadd, U, hU, hUw⟩ := hw
-  refine ⟨U, hU, fun f hf hσ => ?_⟩
-  have hgood : ∀ g : ArithSemidirectProduct A, g.left ∈ V → semidirectGaloisElement g ∈ U → ∀ v ∈ V, conjOnKernel g v ∈ V := by
-    intro g hg hgσ v hv
-    rw [conjOnKernel_eq]
-    exact V.mul_mem (V.mul_mem hg (hUw g.right hgσ v hv).1) (V.inv_mem hg)
-  have hσ' : semidirectGaloisElement f⁻¹ ∈ U := by rw [semidirectGaloisElement_inv]; exact U.inv_mem hσ
-  have hf' : (f⁻¹).left ∈ V := by
-    rw [SemidirectProduct.inv_left]
-    exact (hUw (f.right)⁻¹ (by simpa [semidirectGaloisElement] using hσ') _ (V.inv_mem hf)).1
-  have hcV : conjKernelSubgroup f V = V := by
-    ext v
-    rw [mem_conjKernelSubgroup]
-    constructor
-    · intro h
-      have := hgood f hf hσ _ h
-      rwa [conjOnKernel_conjOnKernel_inv] at this
-    · exact hgood f⁻¹ hf' hσ' v
-  refine ⟨hcV, fun v hv => ?_⟩
-  have hy : conjOnKernel f⁻¹ v ∈ V := hgood f⁻¹ hf' hσ' v hv
-  set y := conjOnKernel f⁻¹ v
-  have hv' : v = conjOnKernel f y := (conjOnKernel_conjOnKernel_inv f v).symm
-  have hρ := hUw f.right hσ y hy
-  have h0 : w 1 = 0 := e3_w_one ⟨‹_›, hadd, U, hU, hUw⟩
-  have hsplit : w (f.left * A.ρ1 f.right y * f.left⁻¹) = w (A.ρ1 f.right y) := by
-    rw [hadd _ (V.mul_mem hf hρ.1) _ (V.inv_mem hf), hadd _ hf _ hρ.1]
-    have : w f.left + w f.left⁻¹ = 0 := by rw [← hadd _ hf _ (V.inv_mem hf), mul_inv_cancel, h0]
-    linear_combination this
-  show chi p (semidirectGaloisElement f) * semidirectGaloisElement f • w y = w v
-  rw [hv', conjOnKernel_eq, hsplit, hρ.2]
-
-theorem e3_cont (H : e3_Hyp X A) (T : Pre A) (hT : T.Tower) (hB : T.HasOpenGroup) (z : T.KK) :
-    z ∈ openFixedSubfield (fun f => e3_ψ H T hT hB f) := by
-  obtain ⟨V, hV, hz⟩ := hT z
-  rw [ratioField_eq_adjoin₂ H.gal H.om T hV] at hz
-  let S := openFixedSubfield (fun f => e3_ψ H T hT hB f)
-  have halg : ∀ s : Qb p, algebraMap (Qb p) T.KK s ∈ S := by
-    intro s
-    refine ⟨⊤, MulAction.stabilizer (padicAbsGaloisGroup p) s, isOpen_univ, stabilizer_isOpen_of_isIntegral s,
-      fun f _ hf => ?_⟩
-    rw [(e3_ψ_good H T hT hB f).1]
-    congr 1
-  have hle : IntermediateField.adjoin (Qb p) (e3_S T.toPre0 V) ≤ S.toIntermediateField halg := by
-    rw [IntermediateField.adjoin_le_iff]
-    rintro _ ⟨w, hw, w', hw', rfl⟩
-    obtain ⟨U1, hU1, h1⟩ := exists_open_conjKernelSubgroup_eq_and_transport_eqOn hw
-    obtain ⟨U2, hU2, h2⟩ := exists_open_conjKernelSubgroup_eq_and_transport_eqOn hw'
-    refine ⟨V, U1 ⊓ U2, hV, hU1.inter hU2, fun f hf hσ => ?_⟩
-    rw [(e3_ψ_good H T hT hB f).2 V hV w hw w' hw', (h1 f hf hσ.1).1, characterFormRatio, characterFormRatio,
-      characterForm_congr_eqOn T.toPre0 (h1 f hf hσ.1).2, characterForm_congr_eqOn T.toPre0 (h2 f hf hσ.2).2]
-  exact hle hz
-
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-
-namespace AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.L0
-noncomputable section
-variable {p : ℕ} [Fact p.Prime] {X : Base p} {A : Arith X}
-theorem exists_coordinate_of_extendedAction (hGal : GaloisTheoryStatement p) {T : Pre A} {ac : ArithSemidirectProduct A →* RingAut T.KK} (h : e3_Ext T ac) :
-    ∃ φ, e3_Crd T ac φ := by
-  have hfd := e3_fd hGal T.toPre0 (V := ⊤) isOpen_univ
-  have hx : Transcendental (Qb p) T.x :=
-    (transcendental_algebraMap_iff (algebraMap (RatFunc (Qb p)) T.KK).injective).2 RatFunc.transcendental_X
-  have hq := Subgroup.quotient_finite_of_isOpen T.D h.opn
-  have hfin : (Set.range fun d : X.F => (ac.comp SemidirectProduct.inl) d T.x).Finite := by
-    refine (Set.finite_range fun c : X.F ⧸ T.D => ac (SemidirectProduct.inl c.out) T.x).subset ?_
-    rintro _ ⟨d, rfl⟩
-    obtain ⟨u, hu⟩ := QuotientGroup.mk_out_eq_mul T.D d
-    refine ⟨(d : X.F ⧸ T.D), ?_⟩
-    show ac (SemidirectProduct.inl (d : X.F ⧸ T.D).out) T.x = ac (SemidirectProduct.inl d) T.x
-    rw [hu, e3_ac_mul, ← deckAction_eq_extendedAction_inl h u.2]
-    congr 1
-    exact (T.M ⊤).algebraMap_mem RatFunc.X u ⟨u.2, trivial⟩
-  obtain ⟨y, hy, hyf⟩ := e3_fixed_tr (K := Qb p) (ac.comp SemidirectProduct.inl) T.x hx hfin
-  have hyM : y ∈ T.M ⊤ := fun d hd => by rw [deckAction_eq_extendedAction_inl h hd.1]; exact hyf d
-  obtain ⟨φ, hφ, hB⟩ := e3_coord (T.M ⊤) y hyM hy
-  refine ⟨φ, fun d r => ?_, hB⟩
-  have e := ratFunc_ringHom_ext_const_X ((ac (SemidirectProduct.inl d) : T.KK →+* T.KK).comp (φ : RatFunc (Qb p) →+* T.KK))
-    (φ : RatFunc (Qb p) →+* T.KK)
-    (fun c => by
-      show ac (SemidirectProduct.inl d) (φ _) = φ _
-      rw [φ.commutes]; exact e3_ac_const h d c)
-    (by
-      show ac (SemidirectProduct.inl d) (φ _) = φ _
-      rw [hφ]; exact hyf d)
-  exact congrArg (fun ψ : RatFunc (Qb p) →+* T.KK => ψ r) e
-
-variable (p) in
-theorem existsFullTower_of_conjugationStatement (hGi : AbsoluteGrothendieck.DeterminantFactorization.SurfaceSubgroupFirstProperty p) (hPnt : Pnt_Cut p) (hGal : GaloisTheoryStatement p)
-    (hOm : DifferentialOfCharacter p) (hConj : ConjugationStatement p) : ExistsFullTower p := by
-  rintro X A ⟨T, hT, hB⟩ h82
-  have H : e3_Hyp X A := ⟨hGal, hOm, hConj, h82⟩
-  have h : e3_Ext T (e3_act H T hT hB) :=
-    ⟨e3_faith H hGi T hT hB, fun f => (e3_ψ_good H T hT hB f).1, e3_cont H T hT hB,
-      fun e z => congrArg (fun ψ : T.KK →+* T.KK => ψ z) (e3_nat H T hT hB e), hB⟩
-  obtain ⟨φ, hφ⟩ := exists_coordinate_of_extendedAction hGal h
-  exact ⟨e3_new hGi h hφ, rfl, e3_tower hGal hOm hPnt hGi h hφ hT⟩
-
-end
-end AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3
-
-theorem AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.closedSurfaceTowers_E83 (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.ExistsFullTower p :=
-  AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.E3.existsFullTower_of_conjugationStatement p (AbsoluteGrothendieck.DeterminantFactorization.surfaceSubgroupFirstProperty_holds p) (AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.closedSurfaceTowers_Pnt p) (AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.closedSurfaceTowers_Gal p)
-    (AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.closedSurfaceTowers_Om p) (AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.closedSurfaceTowers_Conj p)

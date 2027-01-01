@@ -24,9 +24,6 @@ structure HasDegrees (a b : ℝ) (G : P → ℝ) : Prop where
 theorem HasDegrees.add : HasDegrees fast slow a b A → HasDegrees fast slow a' b' B → HasDegrees fast slow (a + a') (b + b') (A + B) :=
   fun ⟨c, p, _, m, l⟩ ⟨c', p', _, m', l'⟩ => ⟨c.add c', add_nonneg p p', _, add_mem m m', (add_le_add l l').trans_eq (by module)⟩
 
-theorem HasDegrees.smul {t : ℝ} (z : 0 ≤ t) : HasDegrees fast slow a b A → HasDegrees fast slow (t * a) (t * b) (t • A) :=
-  fun ⟨c, p, _, m, l⟩ => ⟨Divisors.smul_mem z c, smul_nonneg z p, _, Submodule.smul_mem _ t m, (smul_le_smul_of_nonneg_left l z).trans_eq (by module)⟩
-
 variable (fast slow) in
 structure HasNumbers (a b : ℝ) (G : P → ℝ) : Prop where
   convex : IsConvex G

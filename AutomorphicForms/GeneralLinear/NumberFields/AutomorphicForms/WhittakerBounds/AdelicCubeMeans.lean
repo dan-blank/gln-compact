@@ -64,14 +64,6 @@ theorem split {F : (μ → Ad k) → ℂ} (hF : Continuous F) (hP : Per F) {f : 
   congr 1; funext x
   rw [add_comm (g y)]; exact i1 _ _
 
-theorem four {F : (ι → Ad k) → ℂ} (hF : Continuous F) (hP : Per F) : ‖F 0‖ₑ ≤ ∑' ξ, ‖cf F ξ‖ₑ := by
-  rcases eq_or_ne (∑' ξ, ‖cf F ξ‖ₑ) ⊤ with h | h
-  · rw [h]; exact le_top
-  · have := adelic_analysis_fourier_statement k ι F hF hP (by simpa using ENNReal.summable_toReal h) 0
-    rw [← this.tsum_eq]
-    refine enorm_tsum_le_tsum_enorm.trans (ENNReal.tsum_le_tsum fun ξ => ?_)
-    rw [enorm_mul, ← ofReal_norm (psi _), (adelic_analysis_additive_character k).2.1]; simp
-
 theorem unfold {f : (ι → Ad k) → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ z in Set.univ.pi fun _ => D0 k, ∑' ξ : ι → k, f (-ra ξ + z) ∂muP k ι = ∫⁻ z, f z ∂muP k ι := by
   have A := adelicAnalysis_average_holds k ι

@@ -169,17 +169,6 @@ theorem eval_mapCoeff (f : A →+* B) (f' : B →+* C) (J : Ideal C) [IsAdicComp
   | single g a => rw [MonoidAlgebra.mapRingHom_single, evalMod_single, evalMod_single]; rfl
   | add x y hx hy => simp only [map_add, hx, hy]
 
-theorem map_eval (f : A →+* B) (f' : B →+* C) (J : Ideal B) (J' : Ideal C) [IsAdicComplete J B] [IsAdicComplete J' C]
-    (hf : J.map f' ≤ J') (χ : G →* Bˣ) (hχ : AdicCont J χ) (x : Iwasawa A G) :
-    f' (eval f J χ hχ x) = eval (f'.comp f) J' _ (hχ.map f' hf) x := eq_of_forall_mk_eq J' fun n => by
-  obtain ⟨U, hU⟩ := hχ n
-  have h : ∀ g ∈ U, ((Units.map f'.toMonoidHom).comp χ g : C) - 1 ∈ J' ^ n := fun g hg => by
-    simpa using pow_le_comap hf n (hU g hg)
-  rw [← Ideal.quotientMap_mk (H := pow_le_comap hf n), mk_eval _ _ _ _ n U hU, mk_eval _ _ _ _ n U h]
-  induction proj U x using Level.induction with
-  | single g a => rw [evalMod_single, evalMod_single]; simp
-  | add x y hx hy => simp only [map_add, hx, hy]
-
 theorem eval_eq_evalLevel (f : A →+* B) (J : Ideal B) [IsAdicComplete J B] (χ : G →* Bˣ) (hχ : AdicCont J χ)
     (U : OpenSubgroup G) (h : ∀ g ∈ U, χ g = 1) (x : Iwasawa A G) :
     eval f J χ hχ x = evalLevel f χ U h (proj U x) := eq_of_forall_mk_eq J fun n => by
@@ -295,12 +284,6 @@ theorem mapAdd_mapCoeff_mul (f : A →+* B) (ℓ : B →+ A) (hℓ : ∀ a b, �
 
 @[simp] theorem mapAdd_algebraMap (ℓ : B →+ C) (b : B) : mapAdd G ℓ (algebraMap B _ b) = algebraMap C _ (ℓ b) :=
   ext fun U => by simp [proj_mapAdd]
-
-theorem push_mapAdd (φ : G →ₜ* H) (ℓ : B →+ C) (x : Iwasawa B G) :
-    push C φ (mapAdd G ℓ x) = mapAdd H ℓ (push B φ x) := ext fun V => by
-  obtain ⟨U, h⟩ := exists_level φ V
-  simp only [proj_push φ U V h, proj_mapAdd]
-  induction proj U x using Level.induction <;> simp_all
 
 theorem eq_zero_of_forall_mapAdd (ℓ : ι → B →+ C) (hℓ : ∀ b, (∀ i, ℓ i b = 0) → b = 0) {x : Iwasawa B G}
     (h : ∀ i, mapAdd G (ℓ i) x = 0) : x = 0 :=

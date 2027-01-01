@@ -1,4 +1,5 @@
-import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.CyclicAutomorphicInduction
+import Functoriality.SmallRank.AutomorphicForms.AutomorphicInduction.Main
+import Functoriality.SmallRank.GaloisRepresentations.AttachedRepresentations.TowerBaseChange
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurPrimeRank.LiftingStatement
 import Functoriality.SmallRank.AutomorphicForms.DworkAutomorphy.InducedCharacter
 import Functoriality.SmallRank.AutomorphicForms.DworkAutomorphy.DataBelowTower
@@ -65,20 +66,6 @@ lemma om_pow_of_one_lt (hN : 1 < N) {g : G} {a : ZMod N} (hg : ActsOnRootsOfUnit
   induction k with
   | zero => simpa using RootOfUnityExponent.actsByPow_one_of_mem_gal_cyclotomic hN (one_mem _)
   | succ k ih => rw [pow_succ, pow_succ]; exact CyclotomicCyclicStep.actsOnRootsOfUnityByPow_mul₂ (by omega) ih hg
-
-lemma sig_ex {K : Fld} (par : Par N n u) (hK0 : K0 N n u ≤ K) {g : G} (hg : g ∈ Gal K) (hne : g ∉ Gal (cyc N)) :
-    ∃ σ : Fin n → G, (∀ i, σ i ∈ Gal K ∧ ActsOnRootsOfUnityByPow N (σ i) ((u : ZMod N) ^ i.val)) ∧ σ ⟨0, par.np.pos⟩ = 1 := by
-  have hN := RootOfUnityExponent.one_lt par
-  obtain ⟨i, hi⟩ := RootOfUnityExponent.ex_i par hK0 hg
-  have i0 : i.val ≠ 0 := fun e => hne (RootOfUnityExponent.mem_gal_cyclotomic_of_actsByPow_one hN (by simpa [e] using hi))
-  have cop : Nat.Coprime i.val n := ((Nat.Prime.coprime_iff_not_dvd par.np).2 fun d =>
-    i0 (Nat.eq_zero_of_dvd_of_lt d i.2)).symm
-  obtain ⟨k, hk⟩ := Nat.exists_mul_mod_eq_one_of_coprime cop par.np.one_lt
-  have e1 : ((u : ZMod N) ^ i.val) ^ k = u := by
-    rw [← pow_mul, ← pow_mod_orderOf, par.ord, hk.2, pow_one]
-  refine ⟨fun j => (g ^ k) ^ j.val, fun j => ⟨pow_mem (pow_mem hg k) _, ?_⟩, by simp⟩
-  have := om_pow_of_one_lt hN (om_pow_of_one_lt hN hi k) j.val
-  rwa [e1] at this
 
 end gen
 
@@ -151,103 +138,17 @@ lemma isCharacter_chi₂ : TensorProductLifting.IsCh (Gal k) (chi ψl η') := We
 
 lemma rW : IsRep (Gal k) (TensorProductLifting.tw (Fl.R c 0) fun g => (ψl g)⁻¹) := AutomorphicRepresentationsGL.rep_tw (b.r0 fk lk) (b.isCharacter_inv₂ fk lk)
 lemma rR : IsRep (Gal k) (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) := AutomorphicRepresentationsGL.rep_tw (b.r0 fk lk) (b.isCharacter_chi₂ fk lk)
-lemma out_L {s : G} (hs : s ∈ Gal (kp k)) (sn : s ∉ Gal k) : s ∈ Gal (kp L) ∧ s ∉ Gal L :=
-  ⟨Gal_anti (mh1.maximalReal_mono (le_sup_right.trans lk)) hs, fun z => sn (BrauerDescentCMFields.cm_key b.sw.fd fk (le_sup_right.trans lk) ⟨hs, z⟩)⟩
-
 end B1
 
 namespace B1
 variable (b : B1 ιp ιl Fp Fl C L c r ψp ψl Lp τ η η' D₀ e m c₁ τ₁ B)
 include b
 
-lemma modulus_cast_ne_zero : (m : Qb) ≠ 0 := by exact_mod_cast b.m0.ne'
-lemma c₁ne : (c₁ : Qb) ≠ 0 := by
-  rw [b.hc]
-  exact mul_ne_zero b.sw.c0 (pow_ne_zero _ b.modulus_cast_ne_zero)
-lemma e₁ : (((τ₁ ^ N - c₁ : Zb)) : Qb) = (τ ^ N - c) * (((m : Zb) ^ N : Zb) : Qb) := by
-  show algebraMap Zb Qb _ = _ * algebraMap Zb Qb _
-  have h1 : algebraMap Zb Qb τ₁ = τ * m := b.hτ
-  have h2 : algebraMap Zb Qb c₁ = c * (m : Qb) ^ N := b.hc
-  simp only [map_sub, map_pow, map_natCast, h1, h2]
-  ring
-lemma atl {P : Ideal Zb} (hP : P.IsMaximal) (hl : (l : Zb) ∈ P) : c₁ ∉ P ∧ τ₁ ^ N - c₁ ∉ P := by
-  have mP := not_mem_nat hP b.lp hl b.ml
-  have wP : (m : Zb) ^ N ∉ P := fun z => mP (hP.isPrime.mem_of_pow_mem _ z)
-  have := hP.isPrime
-  refine ⟨not_mem_mul (b.sw.cl P hP hl) ?_ wP, not_mem_mul (b.rs.good P hP hl).2 b.e₁ wP⟩
-  show _ = c * algebraMap Zb Qb _
-  rw [map_pow, map_natCast]
-  exact b.hc
-
-lemma neg_c {P : Ideal Zb} (h : c₁ ∉ P) : (0 : Zb) ^ N - c₁ ∉ P := by
-  rw [zero_pow b.N0.ne', zero_sub]
-  exact fun z => h (by simpa using P.neg_mem z)
-lemma hz : (((0 : Zb)) : Qb) = 0 * (m : Qb) := by simp
-
 lemma fK : FiniteDimensional ℚ (Lp ⊔ L : Fld) := b.fL.1.fd
-lemma omD {P : Ideal Zb} (hP : P.IsMaximal) (h : (l : Zb) ∈ P) {g : G} (hg : g ∈ loc (Lp ⊔ L) P) :
-    CharacterTwistImage.teichmullerUnitLift l (η' g) = 1 := by
-  rw [b.rs.trivL P hP (.inr h) g hg, map_one]
-
-lemma o_l {P : Ideal Zb} (o : Off B P) : (l : Zb) ∉ P := o l b.lB b.lp
-lemma o_N {P : Ideal Zb} (hP : P.IsMaximal) (o : Off B P) : (N : Zb) ∉ P := fun z => by
-  obtain ⟨q, hq, hqP⟩ := CyclotomicCyclicStep.prime_in hP
-  by_cases d : q ∣ N
-  · exact o q (b.PrimeDivisorsMem₂ q hq d) hq hqP
-  · exact not_mem_nat hP hq hqP d z
-
-lemma uR {P : Ideal Zb} (hP : P.IsMaximal) (o : Off B P) : Unram (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) := fun g hg => by
-  obtain ⟨h0, -, -, u2, -, u3⟩ := b.off P hP o
-  have fk := b.fL
-  have e : chi ψl η' g = 1 := by simp [chi, c1_one (u2 g ⟨hg.1, Gal_anti le_sup_right hg.2⟩), u3 g hg]
-  rw [CharacterTwistImage.tw_one e]
-  exact unr_sc Fl (τ := 0) (τ₁ := 0) (b.fd fk le_rfl) (b.k0 fk le_rfl) (b.ck fk le_rfl) (zero_mem _) b.m0 b.hc b.hz hP (b.o_l o) (b.o_N hP o) h0 (b.neg_c h0) g hg
-
-
 variable (hLw : LocalLiftingRing.Laws PadicHodge.D) {P : Ideal Zb} (hP : P.IsMaximal) (hl : (l : Zb) ∈ P)
 include hLw hP hl
 
-lemma NP : (N : Zb) ∉ P := not_mem_nat hP b.lp hl b.sw.lN
 lemma tK : LocalLiftingRing.At l (Lp ⊔ L) P := ⟨b.fK, hP, hl⟩
-lemma localCondition_at_prime : LocalLiftingRing.At l L P := ⟨inferInstance, hP, hl⟩
-
-lemma box0 : TameTaylorWilesSystems.Box n (N - 2) (Lp ⊔ L) P (Fl.R c 0) := by
-  have a := b.atl hP hl
-  have fd := b.fL
-  have lk : Lp ⊔ L ≤ Lp ⊔ L := le_rfl
-  exact box_sc Fl (τ := 0) (τ₁ := 0) hLw (b.fd fd lk) (b.k0 fd lk) (b.ck fd lk) (zero_mem _) b.m0 b.hc b.hz hP hl (b.NP hLw hP hl) a.1
-    (b.neg_c a.1) (b.r0 fd lk) (Fl.rep (Lp ⊔ L) c₁ _ (b.fd fd lk) (b.k0 fd lk) (mem_c (b.ck fd lk) b.hc) (zero_mem _) b.c₁ne (by
-      show (algebraMap Zb Qb 0) ^ N ≠ _
-      rw [map_zero, zero_pow b.N0.ne']
-      exact b.c₁ne.symm))
-
-lemma dη : PadicHodge.D.dR n l (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c 0) fun g => (ψl g)⁻¹) (eta l n) := by
-  have r0 : IsRep (Gal L) (TensorProductLifting.tw (Fl.R c 0) fun g => (ψl g)⁻¹) :=
-    AutomorphicRepresentationsGL.rep_tw (Fl.rep L c 0 inferInstance b.sw.k0 ((inf_le_left : kp L ≤ L) b.sw.const_mem_plusField) (zero_mem _) b.sw.c0
-      (by rw [zero_pow b.N0.ne']; exact b.sw.c0.symm)) (WeilDeligneTheory.A.isWeilCharacter_inv (hf.isCharacter_of_isRep₂ b.sw.ψrl))
-  exact (hLw.res n l L (Lp ⊔ L) P _ _ (b.localCondition_at_prime hLw hP hl) (b.tK hLw hP hl) (inf_le_inf_left _ (Gal_anti (le_sup_right : L ≤ Lp ⊔ L))) (r0.mono loc_le)
-    ((b.rW b.fL (le_rfl : Lp ⊔ L ≤ Lp ⊔ L)).mono loc_le) ⟨1, fun g _ => by simp⟩).2 _ (b.sw.wtW P hP hl)
-
-lemma crisψ (hS : PolarisedDeformation.K.Sim) : PadicHodge.D.cris 1 l (Lp ⊔ L) P (c1 fun g => (ψl g)⁻¹) := by
-  have i1 : IsRep (loc (Lp ⊔ L) P) (c1 ψl) := hu.isRep_mono loc_le (b.sw.ψrl.mono (Gal_anti (le_sup_right : L ≤ Lp ⊔ L)))
-  have c := (hLw.res 1 l L (Lp ⊔ L) P (c1 ψl) (c1 ψl) (b.localCondition_at_prime hLw hP hl) (b.tK hLw hP hl) (inf_le_inf_left _ (Gal_anti (le_sup_right : L ≤ Lp ⊔ L)))
-    (b.sw.ψrl.mono loc_le) i1 ⟨1, fun g _ => by simp⟩).1 (b.sw.ψl1 P hP hl)
-  exact cris_inv hS (b.tK hLw hP hl) i1 (hu.isRep_mono loc_le (hf.rep_of (b.isCharacter_inv₂ b.fL (le_rfl : Lp ⊔ L ≤ Lp ⊔ L)))) c
-
-lemma crystalline_deRham_zeroFibre_twist (hS : PolarisedDeformation.K.Sim) : PadicHodge.D.cris n l (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) ∧
-    PadicHodge.D.dR n l (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) (eta l n) := by
-  have fd := b.fL
-  have lk : Lp ⊔ L ≤ Lp ⊔ L := le_rfl
-  have t' := b.tK hLw hP hl
-  have iw := (b.rW fd lk).mono (loc_le (P := P))
-  have h := hLw.res n l (Lp ⊔ L) (Lp ⊔ L) P (TensorProductLifting.tw (Fl.R c 0) fun g => (ψl g)⁻¹) (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) t' t' le_rfl iw
-    ((b.rR fd lk).mono loc_le) ⟨1, fun g hg => by
-      have e := CharacterTwistImage.tw_congr (H := loc (Lp ⊔ L) P) (Fl.R c 0) (a := chi ψl η') (b := fun g => (ψl g)⁻¹) (fun g hg => by
-        simp [chi, b.omD hP hl (g := g) ⟨hg.1, Gal_anti lk hg.2⟩]) g hg
-      simp [gen, e]⟩
-  exact ⟨h.1 (cris_tw hS t' ((b.r0 fd lk).mono loc_le) (hu.isRep_mono loc_le (hf.rep_of (b.isCharacter_inv₂ fd lk)))
-    (b.box0 hLw hP hl).1 (b.crisψ hLw hP hl hS)), h.2 _ (b.dη hLw hP hl)⟩
-
 end B1
 end DworkFamily.F.CyclotomicInductionSwitch
 end
@@ -285,83 +186,6 @@ theorem ram_M [NumberField K] (Fl : Fam N n u l jl Jl) {c : Qb} {χ : G → (Ol 
   have iso : Iso (Gal K) W₁ (TensorProductLifting.tw (Fl.R c 0) χ) := CyclotomicCyclicStep.iso_tw hχh hMK hσK hI I1 hX
   exact (CyclotomicCyclicStep.one_ind par.np.pos hσ0 I1 hg (CyclotomicCyclicStep.one_iso iso hg e1)).1
 
-theorem zeroFibre_twist_automorphic_induction [NumberField K] (S : da.Sp) (hD : BaseChangeAndInduction.Desc) (hAt : PolarisedDeformation.K.At) (hCh : PolarisedDeformation.K.Ch) (hLo : PolarisedDeformation.K.Lo) (hL : PadicHodge.T.HodgeTateDeRhamProperties l)
-    (hT : PadicHodge.T.Trans l) (Fl : Fam N n u l jl Jl) {c : Qb} {χ : G → (Ol l)ˣ} (par : Par N n u) (hlN : ¬ l ∣ N) (fd : Fd K)
-    (hK0 : K0 N n u ≤ K) (hc : c ∈ kp K) (hc0 : c ≠ 0) (hχ : IsRep (Gal K) (c1 χ))
-    (hχd : ∀ s ∈ Gal (kp K), s ∉ Gal K → ∀ g ∈ Gal K,
-      ((χ g : Ol l) : Ql l) * ((χ (s * g * s⁻¹) : Ol l) : Ql l) = eps l g ^ (N - n - 1))
-    (hloc : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris n l K P (TensorProductLifting.tw (Fl.R c 0) χ) ∧
-      PadicHodge.D.dR n l K P (TensorProductLifting.tw (Fl.R c 0) χ) (eta l n))
-    {σ : Fin n → G} (hσ : ∀ i, σ i ∈ Gal K ∧ ActsOnRootsOfUnityByPow N (σ i) ((u : ZMod N) ^ i.val)) (hσ0 : σ ⟨0, par.np.pos⟩ = 1)
-    (hram : ∀ P : Ideal Zb, P.IsMaximal → Spl K P ∨ Ine P ⊓ Gal K ≤ Gal (K ⊔ cyc N))
-    (hae : ∃ B : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off B P → Unram K P (TensorProductLifting.tw (Fl.R c 0) χ))
-    (irr : Irr (Gal K) (gen (TensorProductLifting.tw (Fl.R c 0) χ))) :
-    ∃ π : Cusp K (Fin n), W0 π ∧ IsAttachedIntegerExponent π ιl (hf n) (TensorProductLifting.tw (Fl.R c 0) χ) ∧
-      ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P := by
-  have n0 : 0 < n := par.np.pos
-  have hN : 1 < N := RootOfUnityExponent.one_lt par
-  have hcK : c ∈ K := (show kp K ≤ K from inf_le_left) hc
-  have fdK : FiniteDimensional ℚ K := inferInstance
-  have hσK : ∀ i, σ i ∈ Gal K := fun i => (hσ i).1
-  obtain ⟨θ, b, e, hb, -, hθ, hform, hind⟩ := Fl.fer K c fdK hK0 hcK hc0
-  obtain ⟨W0, hI, X, hX⟩ := hind σ hσ
-  have fM : Fd (K ⊔ cyc N) := RootOfUnityExponent.fd_M par hN fd hK0
-  have : NumberField (K ⊔ cyc N : Fld) := hu.nf fM
-  have fdM : FiniteDimensional ℚ (K ⊔ cyc N : Fld) := inferInstance
-  have hMK : Gal (K ⊔ cyc N) ≤ Gal K := Gal_sup_le_left
-  have hcn : Gal (K ⊔ cyc N) ≤ Gal (cyc N) := Gal_sup_le_right
-  set ϕ : G → (Ol l)ˣ := fun g => θ g * χ g with hϕd
-  have hϕ : IsRep (Gal (K ⊔ cyc N)) (c1 ϕ) := CyclotomicCyclicStep.rep_mul hMK hθ hχ
-  have hϕh := hi.c1_hom hϕ
-  have hχh := hi.c1_hom hχ
-  have cos := RootOfUnityExponent.cos_M par hN hK0 hσ
-  obtain ⟨W₁, I1, hW₁⟩ := hi.ind_ex hσK cos hϕ
-  have iso : Iso (Gal K) W₁ (TensorProductLifting.tw (Fl.R c 0) χ) := CyclotomicCyclicStep.iso_tw hχh hMK hσK hI I1 hX
-  have st : Step n K (K ⊔ cyc N) := RootOfUnityExponent.step_M par hN fd hK0 hσ hram
-  have nor := hi.step_normal st
-  have hinj : ∀ i j : Fin n, (σ i)⁻¹ * σ j ∈ Gal (cyc N) → i = j := fun i j h =>
-    RootOfUnityExponent.sig_inj hN par.ord (fun i => (hσ i).2) h
-  have hdiag : ∀ g ∈ Gal (K ⊔ cyc N), W₁ g = TensorProductLifting.dg (CyclotomicCyclicStep.tch σ ϕ) g := fun g hg =>
-    CyclotomicCyclicStep.W_diag hMK hcn hσK nor hinj I1 hg
-  obtain ⟨w, hw1, hw2⟩ := CyclotomicCyclicStep.ht_data hL hT fdK fdM hMK n0 hσK hσ0 nor hϕ iso hdiag hloc
-  obtain ⟨κ, κc, κa, κi, κl, -⟩ := hCh l (K ⊔ cyc N) ιl (hf n) ϕ w fM hϕ
-    (RootOfUnityExponent.inducing_char_conj_dual Jl par hN hlN hK0 fM hc hc0 hb hθ hform hχd) fun P hP hl => (hw1 P hP hl).2
-  have irr₁ : Irr (Gal K) (gen W₁) := irr_iso (iso_gen (iso_symm iso)) irr
-  have hr : IsRep (Gal K) (TensorProductLifting.tw (Fl.R c 0) χ) :=
-    AutomorphicRepresentationsGL.rep_tw (Fl.rep K c 0 fdK hK0 hcK (zero_mem _) hc0 (by rw [zero_pow (by omega)]; exact hc0.symm)) (TensorProductLifting.isRep_diagonalCharacters_iff.1 hχ 0)
-  have hW₁ : IsRep (Gal K) W₁ := hW₁
-  obtain ⟨π, pu, pc, pa, pinf, psph⟩ := automorphic_induction_of_character S hD ιl st par.np.one_lt hσK cos hϕh κc κa I1 hW₁ irr₁
-  have hcp : ∀ g ∈ Gal K, (gen W₁ g).val.charpoly = (gen (TensorProductLifting.tw (Fl.R c 0) χ) g).val.charpoly := fun g hg => by
-    obtain ⟨Y, hY⟩ := iso
-    have e1 : gen (TensorProductLifting.tw (Fl.R c 0) χ) g = gn Y * gen W₁ g * (gn Y)⁻¹ := by
-      simp only [gen, gn, hY g hg, map_mul, map_inv]
-    rw [e1, Units.val_mul, Units.val_mul, Matrix.coe_units_inv, Matrix.charpoly_units_conj]
-  have att : IsAttachedIntegerExponent π ιl (hf n) (TensorProductLifting.tw (Fl.R c 0) χ) :=
-    (hAt l n K ιl π (hf n) W₁ n0 pu pa).2.2.2.2.1 _ hr hcp hae
-  refine ⟨π, ⟨pc, ?_⟩, att, fun P hP hl => psph P hP (fun g hg => mem_Gal_sup.2 ⟨hg.2,
-    RootOfUnityExponent.inertia_le_gal_cyclotomic hP hN (RootOfUnityExponent.nat_notin hP hl hlN) hg.1⟩) fun g hg => ?_⟩
-  · refine (kb.weight_zero_iff_arith_progression_one π).2 fun ψ => ?_
-    obtain ⟨Φ, hΦ⟩ := AutomorphicRepresentationsGL.La.ext_emb ψ
-    have e1 : rsC K Φ = ψ := RingHom.ext hΦ
-    have hκi : ∀ φ : Qb →+* ℂ, κ.inf (rsC (K ⊔ cyc N) φ) = {((hf n - w (ιl.symm.toRingHom.comp φ) : ℤ) : ℂ)} :=
-      fun φ => by have := κi (ιl.symm.toRingHom.comp φ); rwa [hi.ring_symm] at this
-    rw [← e1, pinf Φ]
-    simp_rw [hκi]
-    rw [hi.sum_single']
-    have h2 := hw2 (ιl.symm.toRingHom.comp Φ)
-    have h3 := congrArg (Multiset.map fun x : ℤ => ((hf n - x : ℤ) : ℂ)) h2
-    simp only [Multiset.map_map, Function.comp_def] at h3
-    rw [← mh1.map_neg_eq_arithProgression (par.np.odd_of_ne_two par.n2) 1]
-    refine Eq.trans ?_ (h3.trans ?_)
-    · refine Multiset.map_congr rfl fun i _ => ?_
-      rw [RingHom.comp_assoc]
-    · refine Multiset.map_congr rfl fun i _ => ?_
-      push_cast
-      ring
-  · have hQ : (g • P).IsMaximal := WeilDeligneTheory.max_smul g hP
-    have hl' : (l : Zb) ∈ g • P := (hi.nat_smul_mem g l).2 hl
-    exact ((κl _ hQ).2 hl').2 (hw1 _ hQ hl').1
-
 end seed
 end DworkFamily.F.CyclotomicInductionSwitch
 end
@@ -393,106 +217,6 @@ variable {N n u p l : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {j
   {r : Rep n (Ol p)} {ψp : G → (Ol p)ˣ} {ψl : G → (Ol l)ˣ} {Lp : Fld} {τ : Qb}
   {η : G → (kl p)ˣ} {η' : G → (kl l)ˣ} {D₀ : Set (Ideal Zb)} {e m : ℕ} {c₁ τ₁ : Zb} {B : Finset ℕ}
 
-namespace B1
-variable (b : B1 ιp ιl Fp Fl C L c r ψp ψl Lp τ η η' D₀ e m c₁ τ₁ B)
-include b
-
-lemma redR : red (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) = TensorProductLifting.tw (red (TensorProductLifting.tw (Fl.R c 0) fun g => (ψl g)⁻¹)) η' := by
-  rw [CharacterTwistImage.red_tw, CharacterTwistImage.red_tw, CharacterTwistImage.tw_tw]
-  congr 1
-  funext g
-  simp only [chi, map_mul, CharacterTwistImage.residueUnit_teichmullerUnitLift]
-
-lemma big_red_zeroFibre_twist : Big (Lp ⊔ L) (red (TensorProductLifting.tw (Fl.R c 0) (chi ψl η'))) := by
-  rw [b.redR]; exact b.bo.bigW
-lemma char_mul_conj_eq_cyclotomic_pow {s : G} (hs : s ∈ Gal (kp (Lp ⊔ L))) (sn : s ∉ Gal (Lp ⊔ L)) {g : G} (hg : g ∈ Gal (Lp ⊔ L)) :
-    ((chi ψl η' g : Ol l) : Ql l) * ((chi ψl η' (s * g * s⁻¹) : Ol l) : Ql l) = eps l g ^ (N - n - 1) := by
-  obtain ⟨o1, o2⟩ := b.out_L b.fL le_rfl hs sn
-  have H := b.sw.ψcd s o1 o2 g (Gal_anti le_sup_right hg)
-  have cd := (b.isConjDualFiniteOrderChar_teichmuller b.fL le_rfl).cd s hs sn g hg
-  have e : chi ψl η' g * chi ψl η' (s * g * s⁻¹) = (ψl g * ψl (s * g * s⁻¹))⁻¹ := by
-    simp only [chi]
-    rw [mul_mul_mul_comm, mul_comm (CharacterTwistImage.teichmullerUnitLift l (η' g)), cd, mul_one, mul_inv]
-  rw [← coe_mul', e]
-  have h := coe_inv' (ψl g * ψl (s * g * s⁻¹))
-  rw [coe_mul' (ψl g)] at h
-  generalize ((((ψl g * ψl (s * g * s⁻¹))⁻¹ : (Ol l)ˣ) : Ol l) : Ql l) = y at h ⊢
-  generalize ((ψl g : Ol l) : Ql l) * ((ψl (s * g * s⁻¹) : Ol l) : Ql l) = a at h H
-  linear_combination (-y) * H + (eps l g ^ (N - n - 1)) * h
-
-lemma ex_g : ∃ g ∈ Gal (Lp ⊔ L), g ∉ Gal (cyc N) := by
-  by_contra! H
-  have sw := b.sw
-  have par := sw.par
-  have hN := RootOfUnityExponent.one_lt par
-  have lL : Gal (Lp ⊔ L) ≤ Gal L := Gal_anti le_sup_right
-  have fdL : FiniteDimensional ℚ L := inferInstance
-  obtain ⟨P₀, h₀, -⟩ := sw.two0
-  obtain ⟨-, -, -, hP₀, -, ϑ₀, T₀, tc₀, hto₀, -⟩ := sw.tyW P₀ h₀
-  have := hP₀.isPrime
-  have := hP₀
-  have heP : (e : Zb) ∉ P₀ := fun h => sw.ep.one_lt.ne' (Nat.Coprime.eq_one_of_dvd tc₀ (ha.prime_dvd_residue_card fdL hP₀ sw.ep h))
-  obtain ⟨φ, hφ⟩ := WeilDeligneTheory.ex_frob L P₀
-  obtain ⟨σ, hσ⟩ := RootOfUnityExponent.ex_sig par sw.k0 hφ.1 (RootOfUnityExponent.frob_ne par sw.ep sw.eN heP hφ hto₀)
-  have hσK : ∀ i, σ i ∈ Gal L := fun i => (hσ i).1
-  have cL : c ∈ L := (inf_le_left : kp L ≤ L) sw.const_mem_plusField
-  obtain ⟨θ, -, -, -, -, hθ, -, hind⟩ := Fl.fer L c fdL sw.k0 cL sw.c0
-  obtain ⟨W0, hI, X, hX⟩ := hind σ hσ
-  have : NumberField (L ⊔ cyc N : Fld) := hu.nf (RootOfUnityExponent.fd_M par hN sw.fd sw.k0)
-  have Nr : da.Nor L (L ⊔ cyc N) := fun g hg h hh =>
-    mem_Gal_sup.2 ⟨mul_mem (mul_mem hg (Gal_sup_le_left hh)) (inv_mem hg), conj_mem_gal_cyclotomic g h (Gal_sup_le_right hh)⟩
-  have ir : Irr (Gal (Lp ⊔ L)) (gen (Fl.R c 0)) := by
-    have i1 := b.big_red_zeroFibre_twist.1
-    rw [CharacterTwistImage.red_tw] at i1
-    have i2 := CharacterTwistImage.irr_tw (fun g => (CharacterTwistImage.residueUnit₃ l (chi ψl η' g))⁻¹) i1
-    rw [CharacterTwistImage.tw_inv] at i2
-    exact TensorProductLifting.irr_gen (mm1.irr_mono inf_le_left i2)
-  have r0 := b.r0 b.fL le_rfl
-  refine no_comm par.np.one_lt r0.1.gen ir fun g hg x hx => ?_
-  have inM : ∀ {g}, g ∈ Gal (Lp ⊔ L) → g ∈ Gal (L ⊔ cyc N) := fun hg => mem_Gal_sup.2 ⟨lL hg, H _ hg⟩
-  have dg := fun {g} (hg : g ∈ Gal (Lp ⊔ L)) =>
-    da.ind_diag Nr le_sup_left hσK (RootOfUnityExponent.cos_M par hN sw.k0 hσ) hI (inM hg)
-  have cW : Commute (gen W0 g) (gen W0 x) := by
-    apply Units.ext
-    show (gen W0 g).val * (gen W0 x).val = (gen W0 x).val * (gen W0 g).val
-    rw [dg hg, dg hx, Matrix.diagonal_mul_diagonal, Matrix.diagonal_mul_diagonal]
-    congr 1
-    funext i
-    exact mul_comm _ _
-  have e1 : ∀ {g}, g ∈ Gal (Lp ⊔ L) → gen (Fl.R c 0) g = gn X * gen W0 g * (gn X)⁻¹ := fun {g} hg => by
-    simp only [gen, gn, hX g (lL hg), map_mul, map_inv]
-  rw [e1 hg, e1 hx]
-  exact ((Commute.conj_iff _).2 cW).units_val
-
-lemma sig : ∃ σ : Fin n → G, (∀ i, σ i ∈ Gal (Lp ⊔ L) ∧ ActsOnRootsOfUnityByPow N (σ i) ((u : ZMod N) ^ i.val)) ∧ σ ⟨0, b.sw.par.np.pos⟩ = 1 := by
-  obtain ⟨g, hg, hn⟩ := b.ex_g
-  exact sig_ex b.sw.par (b.k0 b.fL le_rfl) hg hn
-
-lemma split_or_unramified_in_cyclotomic {σ : Fin n → G} (hσ : ∀ i, σ i ∈ Gal (Lp ⊔ L) ∧ ActsOnRootsOfUnityByPow N (σ i) ((u : ZMod N) ^ i.val)) (hσ0 : σ ⟨0, b.sw.par.np.pos⟩ = 1)
-    [NumberField (Lp ⊔ L : Fld)] (P : Ideal Zb) (hP : P.IsMaximal) :
-    Spl (Lp ⊔ L) P ∨ Ine P ⊓ Gal (Lp ⊔ L) ≤ Gal ((Lp ⊔ L) ⊔ cyc N) := by
-  have sw := b.sw
-  by_cases hD : P ∈ D₀
-  · exact .inl (mh1.spl_mono sw.fd.1 b.fL.1 le_sup_right (sw.dv0.spl P hD))
-  refine .inr fun g hg => ?_
-  by_cases hl : (l : Zb) ∈ P
-  · exact mem_Gal_sup.2 ⟨hg.2, RootOfUnityExponent.inertia_le_gal_cyclotomic hP (RootOfUnityExponent.one_lt sw.par) (RootOfUnityExponent.nat_notin hP hl sw.lN) hg.1⟩
-  · exact ram_M Fl sw.par b.fL (b.k0 b.fL le_rfl) (b.ck b.fL le_rfl) sw.c0 (hf.rep_of (b.isCharacter_inv₂ b.fL le_rfl)) hσ hσ0 hg.2
-      (sw.unrW P hP hD hl g ⟨hg.1, Gal_anti le_sup_right hg.2⟩)
-
-theorem seed [NumberField (Lp ⊔ L : Fld)] (S : da.Sp) (hD : BaseChangeAndInduction.Desc) (hAt : PolarisedDeformation.K.At) (hCh : PolarisedDeformation.K.Ch) (hLo : PolarisedDeformation.K.Lo)
-    (hL : PadicHodge.T.HodgeTateDeRhamProperties l) (hT : PadicHodge.T.Trans l) (hLw : LocalLiftingRing.Laws PadicHodge.D) (hS : PolarisedDeformation.K.Sim) :
-    ∃ π : Cusp (Lp ⊔ L : Fld) (Fin n), W0 π ∧ IsAttachedIntegerExponent π ιl (hf n) (TensorProductLifting.tw (Fl.R c 0) (chi ψl η')) ∧
-      ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P := by
-  obtain ⟨σ, hσ, hσ0⟩ := b.sig
-  have sw := b.sw
-  have fL := b.fL
-  exact zeroFibre_twist_automorphic_induction S hD hAt hCh hLo hL hT Fl sw.par sw.lN fL (b.k0 fL le_rfl) (b.const_mem_plusField fL le_rfl) sw.c0
-    (hf.rep_of (b.isCharacter_chi₂ fL le_rfl)) (fun s hs sn g hg => b.char_mul_conj_eq_cyclotomic_pow hs sn hg) (fun P hP hl => b.crystalline_deRham_zeroFibre_twist hLw hP hl hS)
-    hσ hσ0 (fun P hP => b.split_or_unramified_in_cyclotomic hσ hσ0 P hP) ⟨B, fun P hP o => b.uR hP o⟩
-    (TensorProductLifting.irr_gen (mm1.irr_mono inf_le_left b.big_red_zeroFibre_twist.1))
-
-end B1
 end DworkFamily.F.CyclotomicInductionSwitch
 end
 end

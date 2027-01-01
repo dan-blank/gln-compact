@@ -8,10 +8,8 @@ import Mathlib.LinearAlgebra.SymmetricAlgebra.Basic
 import Mathlib.Algebra.Algebra.Pi
 import Mathlib.Algebra.Algebra.Operations
 import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
-import GaussianModel.TensorProducts.CutsAndConvexity.Rules
 import Mathlib.Combinatorics.Enumerative.IncidenceAlgebra
 import GaussianModel.AllRanks.Zeros.AdelicLatticeMatrix
-import GaussianModel.TensorProducts.Cycles.Rules
 import GaussianModel.FormsAsCovers.Boundary.GoodPrimes.BoundedLatticeDuration
 import Mathlib.GroupTheory.Archimedean
 import Mathlib.Geometry.Manifold.PartitionOfUnity

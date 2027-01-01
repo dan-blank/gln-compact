@@ -14,11 +14,6 @@ theorem sum_mul (f : G → M) (h : ∀ x u, f (x * φ u) = f x) (g : G) : ∑ q 
   Fintype.sum_bijective _ (MulAction.bijective g) _ _ fun q => (exists_out φ (g * q.out)).elim fun u e => by
     rw [← h _ u, ← e]; exact congrArg (f ·.out) (MulAction.Quotient.mk_smul_out _ g q)
 
-theorem sum_one (f : G → M) (h : ∀ x ∉ φ.range, f x = 0) {m} (e : ∀ u, f (φ u) = m) : ∑ q : G ⧸ φ.range, f q.out = m := by
-  obtain ⟨u, k⟩ := exists_out φ 1
-  rw [Fintype.sum_eq_single ((1 : G) : G ⧸ φ.range) fun q n => h _ fun m => n (q.out_eq'.symm.trans (QuotientGroup.eq.2 (by rwa [mul_one, inv_mem_iff]))),
-    k, one_mul, e]
-
 theorem trace_cob (e : M →+ M) (eq : ∀ u m, e (a (φ u) m) = a (φ u) (e m)) {z : G → M} (hz : ∀ g h, z (g * h) = z g + a g (z h)) (m : M)
     (hm : ∀ u, e (z (φ u)) = a (φ u) m - m) : ∃ y, ∀ g, a g y - y = ∑ q : G ⧸ φ.range, a q.out (e (a q.out⁻¹ (z g))) := by
   refine ⟨∑ q : G ⧸ φ.range, a q.out (e (z q.out⁻¹) + m), fun g => ?_⟩
@@ -30,31 +25,5 @@ theorem trace_cob (e : M →+ M) (eq : ∀ u m, e (a (φ u) m) = a (φ u) (e m))
 variable [TopologicalSpace G] [IsTopologicalGroup G] [TopologicalSpace U] [TopologicalSpace M] [IsTopologicalAddGroup M] [TopologicalSpace N]
   (o : IsOpenEmbedding φ) (ct : ∀ g, Continuous (a g))
 include o ct
-
-theorem exists_cor {c : U → M} (cc : Continuous c) (hc : ∀ u v, c (u * v) = c u + a (φ u) (c v)) : ∃ (r : G → U) (z : G → M),
-    (Continuous z ∧ ∀ g h, z (g * h) = z g + a g (z h)) ∧ (∀ u g, r (φ u * g) = u * r g) ∧
-      ∀ g, z g = ∑ q : G ⧸ φ.range, a q.out (c (r (q.out⁻¹ * g)) - c (r q.out⁻¹)) := by
-  choose r e using fun g : G => exists_out φ g⁻¹
-  have e := fun g => (eq_inv_mul_iff_mul_eq.1 (e g)).symm
-  have := QuotientGroup.discreteTopology (N := φ.range) o.isOpen_range
-  have cr : Continuous r := o.continuous_iff.2 ((continuous_id.mul ((continuous_of_discreteTopology (f := fun q : G ⧸ φ.range => q.out)).comp
-    (continuous_quot_mk.comp continuous_inv))).congr fun g => (e g).symm)
-  have mul : ∀ u g, r (φ u * g) = u * r g := fun u g => o.injective (by
-    rw [map_mul, e, e, mul_inv_rev, QuotientGroup.mk_mul_of_mem _ (φ.range.inv_mem ⟨u, rfl⟩), mul_assoc])
-  refine ⟨r, fun g => ∑ q : G ⧸ φ.range, a q.out (c (r (q.out⁻¹ * g)) - c (r q.out⁻¹)),
-    ⟨continuous_finsetSum _ fun q _ => (ct _).comp (by fun_prop), fun g h => ?_⟩, mul, fun _ => rfl⟩
-  dsimp only
-  rw [← sum_mul φ (fun x => a x (c (r (x⁻¹ * h)) - c (r x⁻¹))) (fun x u => by
-    rw [mul_inv_rev, ← map_inv, mul_assoc, mul, mul]; simp [hc]) g⁻¹, map_sum, ← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun q _ => by simp [mul_assoc]
-
-theorem res_cor {c : U → M} (cc : Continuous c) (hc : ∀ u v, c (u * v) = c u + a (φ u) (c v)) (k : G → U → U)
-    (hk : ∀ x u, x⁻¹ * φ u = φ (k x u) * x⁻¹) : ∃ (z : G → M) (m : M), (Continuous z ∧ ∀ g h, z (g * h) = z g + a g (z h)) ∧
-      ∀ u, a (φ u) m - m = z (φ u) - ∑ q : G ⧸ φ.range, a q.out (c (k q.out u)) := by
-  obtain ⟨r, z, h, mul, e⟩ := exists_cor a φ o ct cc hc
-  refine ⟨z, ∑ q : G ⧸ φ.range, a q.out (c (r q.out⁻¹)), h, fun u => ?_⟩
-  rw [e, map_sum, ← Finset.sum_sub_distrib, ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl fun q _ => ?_
-  rw [hk, mul, hc, ← eq_mul_inv_iff_mul_eq.1 (hk _ _)]; simp; abel
 
 end ArtinSoluble.L.Blk.Corestriction₃

@@ -32,9 +32,6 @@ theorem hasWt_zero_iff (o : IsOpen (G : Set GQ)) : HasWt B G χ 0 ↔ Z.IsChar G
   ⟨fun h => ⟨h.isChar, Z.PartialLFunctionIdentity.finite_of_zero (B := B.toZ) h⟩, fun ⟨c, _, n, e⟩ => C.IsAlg.of_finite (B := B.toZ) o c n e⟩
 end
 
-theorem twist_congr (e : Set.EqOn ψ χ π.G) : twist B π ψ = twist B π χ := 
-  congrArg (@Classical.epsilon _ ⟨π⟩) (funext fun _ => propext ⟨(Z.PartialLFunctionIdentity.congr · e), (Z.PartialLFunctionIdentity.congr · e.symm)⟩)
-
 theorem Aut.tc (hG : π.G ≤ B.E) : ArtinGalois.Z.IsOverTotallyComplexField π := fun g h =>
   B.imaginary (by simpa using (Subgroup.normal_of_index_eq_two B.index).mem_comm (hG h))
 
@@ -53,23 +50,7 @@ theorem Aut.wt_mul (h : HasWt B G χ k) (g a) (m : a ∈ G) : k (g * a) = k g :=
   obtain ⟨α, rfl, -, w⟩ := h
   simpa [w] using Z.PartialLFunctionIdentity.wt_mul g m
 
-section
-variable (hG : π.G ≤ B.E) (h : HasWt B π.G χ k)
-include hG h
-theorem isTwist_twist : π.IsTwist B.ι χ (twist B π χ) := Aut.isTwist h
-theorem twist_twist (h' : HasWt B π.G ψ l) : (twist B π χ).IsTwist B.ι ψ (twist B π (χ * ψ)) := 
-  Z.PartialLFunctionIdentity.cancel (Aut.isTwist h) (Aut.isTwist (h.mul hG h')) (h'.imp fun _ a => ⟨a.1, a.2.1⟩)
-end
-
 variable (hπ : IsBasic B W π)
 include hπ
-
-theorem IsBasic.exists_cc : ∃ ω, IsCC B π ω ∧ HasWt B π.G ω 0 := by
-  obtain ⟨α, ω, c, f, a, w⟩ := (Partner.twEx p B.toZ IsIso.out π hπ.le_E).2.2.2.1
-  refine ⟨ω, c, α, f, a, fun g => ?_⟩
-  rw [w, hπ.wt]
-  refine congrArg _ (Finset.sum_involution (fun k _ => -k) (by simp) (fun _ _ _ => by omega) (Finset.forall_mem_image.2 fun j _ => ?_) (by simp))
-  have : ((j.rev : ℕ) : ℤ) = 2 * W.b - (j : ℕ) := by have : W.N = 2 * W.b + 1 := rfl; rw [Fin.val_rev]; omega
-  exact Finset.mem_image.2 ⟨j.rev, Finset.mem_univ _, by simp only [Basic.wt, this, Basic.top]; push_cast; ring⟩
 
 end ArtinSoluble.L.Fam

@@ -40,15 +40,6 @@ end AlgebraicGeometry.Scheme.Modules
 
 end
 
-open _root_.AlgebraicGeometry _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection.AlgebraicGeometry _root_.AlgebraicGeometry.Scheme.Modules _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection.AlgebraicGeometry.Scheme.Modules in
-
-theorem _root_.AlgebraicGeometry.Scheme.Modules.pullbackTensorObjIso_hom_app_pullbackLocalSection {X Y : AlgebraicGeometry.Scheme.{u}} (φ : X ⟶ Y) {L M : Y.Modules} {U : Y.Opens}
-    (s : Γ(L, U)) (t : Γ(M, U)) :
-    (AlgebraicGeometry.Scheme.Modules.pullbackTensorObjIso φ L M).hom.app (φ ⁻¹ᵁ U)
-        (AlgebraicGeometry.Scheme.Modules.pullbackLocalSection φ (AlgebraicGeometry.Scheme.Modules.tensorSections s t)) =
-      AlgebraicGeometry.Scheme.Modules.tensorSections (AlgebraicGeometry.Scheme.Modules.pullbackLocalSection φ s)
-        (AlgebraicGeometry.Scheme.Modules.pullbackLocalSection φ t) :=
-  FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_zeroSchemeIdeal_tensorHom_monoidalV2.AlgebraicGeometry.Scheme.Modules.pullbackTensorObjIso_hom_app_pullbackLocalSection φ s t
 end S_AlgebraicGeometry_Scheme_Modules_pullbackTensorObjIso_hom_app_pullbackLocalSection
 end FermatProofs
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_zeroSchemeIdeal_tensorHom
@@ -58,19 +49,6 @@ set_option backward.isDefEq.respectTransparency false
 universe u
 
 p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory AlgebraicGeometry Opposite TopologicalSpace"
-
-namespace ZeroSchemeIdealTensor
-
-open AlgebraicGeometry.Scheme.Modules
-
-variable {X : Scheme.{u}}
-
-theorem _root_.AlgebraicGeometry.Scheme.Modules.IsInvertible.zeroSchemeIdeal_tensorHom {L M : X.Modules} (hL : IsInvertible L) (hM : IsInvertible M)
-    (s : 𝟙_ X.Modules ⟶ L) (s' : 𝟙_ X.Modules ⟶ M) :
-    zeroSchemeIdeal ((λ_ (𝟙_ X.Modules)).inv ≫ (s ⊗ₘ s')) = zeroSchemeIdeal s * zeroSchemeIdeal s' :=
-  _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_zeroSchemeIdeal_tensorHom_monoidalV2.solution hL hM s s'
-
-end ZeroSchemeIdealTensor
 
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_zeroSchemeIdeal_tensorHom
 end FermatProofs

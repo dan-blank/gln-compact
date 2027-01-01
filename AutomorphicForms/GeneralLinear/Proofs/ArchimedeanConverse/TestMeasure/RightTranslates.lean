@@ -18,16 +18,6 @@ theorem near_mk {n : ℕ} (S : Set (Pl k)) (N : (Ad k)ˣ) (z : G k n) (h1 : glIn
   ⟨by rw [h1]; simp, fun v hv => (h v).resolve_right fun h' => hv h'.1, fun v => (h v).elim
     (fun e => by rw [e]; exact ⟨one_mem _, fun a b => by simp⟩) fun h' => h'.2⟩
 
-theorem level_singleton_one {n : ℕ} {u₀ : Pl k} {M : (Ad k)ˣ} (nM : ‖pv u₀ M.val‖ = 1) (T : Set (Pl k)) (hu : u₀ ∈ T) {Λ : G k n → ℂ}
-    (h : Lev T M Λ) : Lev (({u₀} : Finset (Pl k)) : Set (Pl k)) 1 Λ := by
-  intro y g hy
-  refine h y g (near_mk T M y (archComponent_eq_one_of_near_zero₃ hy) fun v => ?_)
-  by_cases hv : v = u₀
-  · subst hv
-    refine Or.inr ⟨hu, (hy.2.2 v).1, fun a b => ?_⟩
-    rw [nM]; simpa using (hy.2.2 v).2 a b
-  · exact Or.inl (hy.2.1 v (by simpa using hv))
-
 variable [AdeleTopologyProperties k]
 
 theorem z00 (B : ConverseTheoremPreliminaries.St_base) (hC : EisensteinSums.MirabolicCoefficientProperties) (hL : RecurrencesAndSeparation.CoefficientTranslationLinearity) {c : k} {S : Finset (Pl k)} {M₀ : (Ad k)ˣ}

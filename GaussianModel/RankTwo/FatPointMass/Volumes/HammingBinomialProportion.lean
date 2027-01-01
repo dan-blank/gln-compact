@@ -26,16 +26,4 @@ theorem excess_atLeast_eq_binTail (e : exc Z A = σ * (1 - rk A)) (s : Finset �
       binTail_succ]
     ring
 
-theorem tendsto_share (r : rk A < 1) (p : 0 ≤ β) (l : β * (1 - rk A) < exc Z A) : Tendsto (fun n : ℕ =>
-    exc (atLeast (range n) (fun i => perm (g i) Z) ⌈β * n⌉₊) ((range n).sup fun i => perm (g i) A) / (1 - rk ((range n).sup fun i => perm (g i) A)))
-      atTop (𝓝 1) := by
-  have q := sub_pos.2 r
-  have h := excess_atLeast_eq_binTail c z a (div_mul_cancel₀ _ q.ne').symm
-  have top (X : Ω.Sub Unit) : 1 - rk X = exc ⊤ X := by simp [exc]
-  refine (tendsto_binTail_one (div_nonneg (exc_nonneg ..) q.le) (div_le_one_of_le₀ (sub_le_sub_right (rk_le_one _) _) q.le) ((lt_div_iff₀ q).2 l)
-    (k := fun n => ⌈β * n⌉₊) (.of_forall fun n => (Nat.ceil_lt_add_one (by positivity)).le)).congr fun n => ?_
-  have := h (range n) 0
-  rw [atLeast_zero, ← top] at this
-  simp [h, this, q.ne']
-
 end RankTwoForms.Mass.Volumes

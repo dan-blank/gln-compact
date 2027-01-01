@@ -22,8 +22,6 @@ theorem of_dist (le : ε + (M.integral s fun p v => dist (z' p v) (z p v)) + dis
     exact M.integral_mono fun p _ v => (le_abs_self _).trans (Points.Pairing.abs_pair_sub_le_right ..)
   linarith [h hy, inner_sub_inner_le y m' m, mul_le_mul_of_nonneg_left le (EuclideanCone.norm_nonneg y)]
 
-theorem mono (le : ε ≤ ε') : M.Opposes s B z m ε' := h.of_dist (by simpa)
-
 theorem relabel (σ : Ω ≃ Ω') :
     M.Opposes s B (fun p v => M.relabel σ (z p v)) (M.relabel σ m) ε := fun y c hy => by
   obtain ⟨y, rfl⟩ := M.relabel_surjective σ y
@@ -79,14 +77,6 @@ include h
 
 theorem opposes_one (pos : 0 < B) : M.Opposes (window 1 X) B z m ε := by
   simpa using h.opposes le_rfl pos
-
-theorem mono {r' : ℝ} (hε : ε ≤ ε') (hr : r ≤ r') (le : ε' ≤ r') : M.IsBoxData z m ε' r' X := by
-  obtain ⟨a, mean, bound⟩ := h.exists_bound
-  have := h.nonneg
-  have := h.le
-  refine ⟨h.pos, by linarith, le, h.norm_le.trans hr, fun hw pos => (h.opposes hw pos).mono hε, a,
-    fun w h₀ h₁ => (mean w h₀ h₁).trans (by nlinarith), fun {B η} hη p hp v => (bound hη p hp v).trans ?_⟩
-  nlinarith [EuclideanCone.norm_nonneg (η ∔ m)]
 
 include hη
 

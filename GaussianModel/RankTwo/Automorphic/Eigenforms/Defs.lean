@@ -23,12 +23,4 @@ def point (f : Eigenform F) : GL (Fin 2) (Adele F) := (Function.ne_iff.1 f.ne_ze
 
 theorem point_ne (f : Eigenform F) : f.φ (point f) ≠ 0 := (Function.ne_iff.1 f.ne_zero).choose_spec
 
-theorem exists_denom (g : GL (Fin 2) (Adele F)) : ∃ d : ℕ, d ≠ 0 ∧ ∀ v : Place F,
-    Within ‖(d : v.adicCompletion F)‖⁻¹ (map (ev v) g).1 ∧ Within ‖(d : v.adicCompletion F)‖⁻¹ (map (ev v) g)⁻¹.1 := by
-  choose n z h using fun x : Fin 2 × Fin 2 × Fin 2 => exists_nat_mul_integral ((![g, g⁻¹] x.1).1 x.2.1 x.2.2)
-  have z : ∏ x, n x ≠ 0 := Finset.prod_ne_zero_iff.2 fun x _ => z x
-  refine ⟨_, z, fun v => (Fin.forall_fin_two (p := fun k => Within _ (map (ev v) (![g, g⁻¹] k)).1)).1 fun k i j => ?_⟩
-  grw [← one_div ‖_‖, le_div_iff₀' (norm_pos_iff.2 (Nat.cast_ne_zero.2 z)), norm_nat_le_of_dvd v (Finset.dvd_prod_of_mem n (Finset.mem_univ (k, i, j)))]
-  simpa using h (k, i, j) v
-
 end Automorphic.Forms

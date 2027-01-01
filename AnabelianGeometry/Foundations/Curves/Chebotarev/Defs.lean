@@ -21,25 +21,6 @@ def PowerClassCounts (X : Type) (τ : Equiv.Perm X) (Q g : ℕ) (h : ℕ → ℕ
 def FinFix (X : Type) (τ : Equiv.Perm X) : Prop :=
   ∀ m : ℕ, 1 ≤ m → {x : X | (τ ^ m) x = x}.Finite
 
-def ClassCountsForceFixedPoints : Prop :=
-  ∀ (X : Type) (τ : Equiv.Perm X) (Q g : ℕ) (h : ℕ → ℕ), 2 ≤ Q → FinFix X τ → PowerClassCounts X τ Q g h →
-    ∃ s₀ : ℕ, ∀ s : ℕ, s₀ ≤ s → Q ^ s ≤ 2 * {x : X | (τ ^ s) x = x}.ncard
-
-def TwistedFrobeniusCounts : Prop :=
-  ∀ (ka E E₁ : Type) [Field ka] [Finite ka] [Field E] [Algebra ka E] [Field E₁] [Algebra E E₁],
-    B.IsFunField ka E → FiniteDimensional E E₁ → IsGalois E E₁ → ∀ σ : E₁ ≃ₐ[E] E₁,
-    ∃ (o a : ℕ) (X : Type) (τ : Equiv.Perm X) (g : ℕ) (h : ℕ → ℕ) (C : ℕ), 1 ≤ o ∧ 1 ≤ a ∧
-      FinFix X τ ∧ PowerClassCounts X τ (Nat.card ka ^ a) g h ∧
-      ∀ s : ℕ, 1 ≤ s → s % o = 1 % o →
-        {x : X | (τ ^ s) x = x ∧ ¬ ∃ v ∈ ChebSet (ka := ka) σ,
-          Nat.card (IsLocalRing.ResidueField v) = Nat.card ka ^ (a * s)}.ncard ≤
-          C * (a * s) * (Nat.card ka ^ ((a * s) / 2) + 1)
-
-
-def ExpDominatesLinearMulSqrt : Prop :=
-  ∀ q C : ℕ, 2 ≤ q → ∃ N : ℕ, ∀ n : ℕ, N ≤ n → 2 * C * n * (q ^ (n / 2) + 1) < q ^ n
-
-
 structure ConstantExtensionTwist (ka E E₁ : Type) [Field ka] [Field E] [Algebra ka E] [Field E₁] [Algebra E E₁]
     (σ : E₁ ≃ₐ[E] E₁) where
   k : Type
@@ -61,34 +42,6 @@ structure ConstantExtensionTwist (ka E E₁ : Type) [Field ka] [Field E] [Algebr
   res : ∀ s : ℕ, s % o = 1 % o → ∀ x : E₁, (⇑ps.σ)^[s] (algebraMap E₁ L x) = algebraMap E₁ L (σ x)
 
 attribute [instance] ConstantExtensionTwist.fk ConstantExtensionTwist.fL ConstantExtensionTwist.akL ConstantExtensionTwist.aEL
-
-def ConstantTwistExists : Prop :=
-  ∀ (ka E E₁ : Type) [Field ka] [Finite ka] [Field E] [Algebra ka E] [Field E₁] [Algebra E E₁],
-    B.IsFunField ka E → FiniteDimensional E E₁ → IsGalois E E₁ → ∀ σ : E₁ ≃ₐ[E] E₁,
-    Nonempty (ConstantExtensionTwist ka E E₁ σ)
-
-def ConstantTwistClassCounts : Prop :=
-  ∀ (ka E E₁ : Type) [Field ka] [Finite ka] [Field E] [Algebra ka E] [Field E₁] [Algebra E E₁],
-    B.IsFunField ka E → FiniteDimensional E E₁ → IsGalois E E₁ → ∀ σ : E₁ ≃ₐ[E] E₁,
-    ∀ T : ConstantExtensionTwist ka E E₁ σ, ∃ (g : ℕ) (h : ℕ → ℕ), PowerClassCounts (B.HPlace T.k T.L) (K.PlacePermOfAut T.ps) (Nat.card ka ^ T.a) g h
-
-def ConstantTwistFixedPlaces : Prop :=
-  ∀ (ka E E₁ : Type) [Field ka] [Finite ka] [Field E] [Algebra ka E] [Field E₁] [Algebra E E₁],
-    B.IsFunField ka E → FiniteDimensional E E₁ → IsGalois E E₁ → ∀ σ : E₁ ≃ₐ[E] E₁,
-    ∀ T : ConstantExtensionTwist ka E E₁ σ, FinFix (B.HPlace T.k T.L) (K.PlacePermOfAut T.ps) ∧ ∃ C : ℕ, ∀ s : ℕ, 1 ≤ s → s % T.o = 1 % T.o →
-      {x : B.HPlace T.k T.L | (K.PlacePermOfAut T.ps ^ s) x = x ∧ ¬ ∃ v ∈ ChebSet (ka := ka) σ,
-          Nat.card (IsLocalRing.ResidueField v) = Nat.card ka ^ (T.a * s)}.ncard ≤
-        C * (T.a * s) * (Nat.card ka ^ ((T.a * s) / 2) + 1)
-
-def FixedPointPowerSumFormula : Prop :=
-  ∀ (X : Type) (τ : Equiv.Perm X) (Q g : ℕ) (h : ℕ → ℕ), 2 ≤ Q → FinFix X τ → PowerClassCounts X τ Q g h →
-    ∃ s : Multiset ℂ, (∀ b ∈ s, b ≠ (Q : ℂ) ∧ b ≠ -(Q : ℂ)) ∧ ∀ m : ℕ, 1 ≤ m →
-      (({x : X | (τ ^ m) x = x}.ncard : ℕ) : ℂ) = (Q : ℂ) ^ m + 1 - (s.map fun b => b ^ m).sum
-
-def PowerSumCountGrowth : Prop :=
-  ∀ (Q : ℕ) (s : Multiset ℂ) (N : ℕ → ℕ), 2 ≤ Q → (∀ b ∈ s, b ≠ (Q : ℂ) ∧ b ≠ -(Q : ℂ)) →
-    (∀ m : ℕ, 1 ≤ m → ((N m : ℕ) : ℂ) = (Q : ℂ) ^ m + 1 - (s.map fun b => b ^ m).sum) →
-    ∃ s₀ : ℕ, ∀ m : ℕ, s₀ ≤ m → Q ^ m ≤ 2 * N m
 
 end FunctionFieldChebotarev
 end G

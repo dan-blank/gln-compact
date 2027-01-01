@@ -52,10 +52,4 @@ theorem Takes.range_field (h : Takes σ τ τ') (p : F.HasPackings) (l : k ≤ F
   · rintro ι _ r ⟨K, m, (e : σ K = _)⟩ s
     exact ⟨_, shadow_mem ⟨r.p, K, r.S, r.countable⟩ m s, (h.shadow p ⟨r.p, K, r.S, r.countable⟩ (l m) s).2.trans (by simp only [InvariantExpression.map, e])⟩
 
-theorem Takes.agree (h : Takes σ τ τ') (h' : Takes σ' τ τ') (p : F.HasPackings) (l : k ≤ agree σ σ') : τ.field k ≤ agree σ σ' :=
-  field_le l fun _ _ r m s =>
-    have ⟨⟨m, _⟩, e⟩ := agree_apply.1 (l m)
-    have a := h.shadow p r m s
-    agree_apply.2 ⟨⟨a.1, a.1⟩, by rw [a.2, (h'.shadow p r m s).2, InvariantExpression.map, e]⟩
-
 end GaussianFoundations.Moduli.TripodRankType

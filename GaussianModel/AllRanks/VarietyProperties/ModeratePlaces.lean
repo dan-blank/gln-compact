@@ -9,25 +9,6 @@ variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n] [NeZero n]
 
 namespace Setting
 
-theorem exists_places (𝓖 : Setting L n) : ∃ (S : ModeratePlaces (listed (heights 𝓖.sights)) (hyperfilter ℕ)) (ψ : _), ∃ᵐ x ∂S.μ, S.order (𝓖.u ψ) x ≠ 0 := by
-  by_contra! no
-  obtain ⟨d, dim⟩ : ∃ d, 2 * frank n = d + 1 := ⟨2 * frank n - 1, by have := fieldRank_pos n; omega⟩
-  have pos : 0 < Volume.vol 𝓖.numbers (cube 𝓖.edge) := 𝓖.vol_cube ▸ one_pos
-  obtain ⟨M, p, h⟩ := hasPlaces_units 𝓖.isUnits 𝓖.stable dim (isPolytope_cube _) (cube_nonneg _) pos (val := fun _ : Unit => 0) fun S s c =>
-    ((ae_ball_iff c).2 fun ψ _ => no S ψ).mono fun x h => ⟨(), fun ψ m => by simp [h ψ m]⟩
-  have all : ∀ ψ : Exponent n, ∃ b ≥ (0 : ℝ), ∀ j, (listed (heights 𝓖.sights) j).matrixSizes.Within (hyperfilter ℕ) (𝓖.u ψ) b := fun ψ => by
-    choose b h using fun j => 𝓖.isUnits.bounded (listed_mem j) ψ
-    obtain ⟨B, l⟩ := Finite.exists_le b
-    exact ⟨max B 0, le_max_right .., fun j => (h j).mono ((l j).trans (le_max_left ..))⟩
-  choose b z w using all
-  obtain ⟨X, _, μ, G, -, -, le, ae⟩ := (h (b · * M) (fun ψ => mul_nonneg (z ψ) p.le) (by simpa [p.ne'] using w)).out (isPolytope_cube _) (cube_nonneg _) le_rfl
-  let j : Fin (2 * frank n) := ⟨0, by omega⟩
-  have split : cube 𝓖.edge = Toric.seg (𝓖.edge j) + cube fun i : {i // i ≠ j} => 𝓖.edge i := Fintype.sum_eq_add_sum_subtype_ne _ j
-  have k := (edge_pos _ dim pos j).trans_le (le _ (by rw [split]; exact fun G => le_add_of_le_of_nonneg (le_max_left ..) (cube_nonneg _ G))
-    (by rw [split, add_sub_cancel_left]; exact isPolytope_cube _))
-  rw [integral_eq_zero_of_ae ((ae {𝓖.edge j} (by simp)).mono fun x ⟨_, e⟩ => by simp [Toric.seg, Toric.lin, ← e _ rfl])] at k
-  exact k.false
-
 theorem scalarlike (𝓖 : Setting L n) (ψ) : IsBoundedSelfAgreeing (listed (heights 𝓖.sights)) (hyperfilter ℕ) (𝓖.u ψ) := by
   refine ⟨fun i => InvertibleMatrixClass.over_top, ?_, fun b => ?_⟩
   · choose b h using fun j => 𝓖.isUnits.bounded (listed_mem j) ψ

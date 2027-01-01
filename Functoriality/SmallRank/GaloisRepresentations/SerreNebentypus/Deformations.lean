@@ -41,15 +41,6 @@ structure NebentypusResidualData (w : G → ℤ_[l]ˣ) (F : Fld) (T : Finset (Id
   unr : ∀ P : Ideal Zb, P.IsMaximal → PolarisedDeformation.GreenbergWilesCohomology.Out F T P → Unram F P ρb
   irr : Irr (Gal F ⊓ Gal (cyc l)) ρb
 variable {E : Cf l}
-structure IsNebentypusGlobalLift (w : G → ℤ_[l]ˣ) (F : Fld) (T : Finset (Ideal Zb)) (ρb : Rep 2 (kl l)) (A : CompleteNoetherianLocalAlgebra E) (r : Rep 2 A.R) : Prop where
-  lift : IsLift E (Gal F) ρb (maximalIdeal A.R) r
-  det : Det w E (Gal F) r
-  unr : ∀ P : Ideal Zb, P.IsMaximal → PolarisedDeformation.GreenbergWilesCohomology.Out F T P → Unram F P r
-def IsFr (w : G → ℤ_[l]ˣ) (F : Fld) (T : Finset (Ideal Zb)) (ρb : Rep 2 (kl l)) (C : CompleteNoetherianLocalAlgebra E) (r : Rep 2 C.R)
-    (γ : T → GL (Fin 2) C.R) : Prop :=
-  IsNebentypusGlobalLift w F T ρb C r ∧ (∀ P, One C (γ P)) ∧ ∀ (A : CompleteNoetherianLocalAlgebra E) (σ : Rep 2 A.R) (γ' : T → GL (Fin 2) A.R), IsNebentypusGlobalLift w F T ρb A σ →
-    (∀ P, One A (γ' P)) → ∃! f : C.R →ₐ[OE E] A.R, (∀ g ∈ Gal F, push (f : C.R →+* A.R) r g = σ g) ∧
-      ∀ P, Matrix.GeneralLinearGroup.map (f : C.R →+* A.R) (γ P) = γ' P
 structure Res (w : G → ℤ_[l]ˣ) (F : Fld) (r : Rep 2 (ZMod l)) : Prop where
   fz : IsOpenKernelHom (Gal F) r
   det : ∀ g ∈ Gal F, (r g).val.det = eZ w g
@@ -61,7 +52,6 @@ structure IsEvenUnramifiedNebentypus (w : G → ℤ_[l]ˣ) (F : Fld) : Prop wher
 namespace T
 def All (p : ∀ (l : ℕ) [Fact l.Prime] (w : G → ℤ_[l]ˣ) (E : Cf l), Fld → Finset (Ideal Zb) → Rep 2 (kl l) → Prop) : Prop :=
   ∀ (l : ℕ) [Fact l.Prime] (w : G → ℤ_[l]ˣ) (E : Cf l) F T ρb, NebentypusResidualData w F T E ρb → p l w E F T ρb
-def Glob : Prop := All fun _ _ w E F T ρb => ∃ (C : CompleteNoetherianLocalAlgebra E) (r : _) (γ : _), IsFr w F T ρb C r γ
 def Retr : Prop := ∀ (l : ℕ) [Fact l.Prime] (w : G → ℤ_[l]ˣ) (E : Cf l) (F : Fld) (P : Ideal Zb) (ρb : Rep 2 (kl l)) (R : CompleteNoetherianLocalAlgebra E) (ρ : Rep 2 R.R)
   (Z : Set (Pt R)) (e : ℕ), l ≠ 2 → IsTeichmullerCharacter (loc F P) w → FiniteDimensional ℚ F → P.IsMaximal → FiniteDimensional ℚ_[l] E →
   IsUniv E (loc F P) ρb R ρ → (∀ g ∈ loc F P, rs E (eO w E g) * (ρb g).val.det = 1) → IsGeometricallyIrreducibleSet R Z → (e + 2 : ℕ) ≤ quotientKrullDim R (van R Z) →

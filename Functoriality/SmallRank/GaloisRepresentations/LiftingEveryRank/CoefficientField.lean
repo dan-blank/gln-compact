@@ -1,5 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryEveryRank.Defs
-import Functoriality.SmallRank.GaloisRepresentations.LiftingTheorems.FrobeniusRatioPlaces
+import Functoriality.SmallRank.PadicGroups.ParahoricTypes.SphericalHeckeOperators
+import Functoriality.SmallRank.AutomorphicForms.LocalComponents.SupportTransport
 import Functoriality.SmallRank.GaloisRepresentations.Patching.PowerSeriesQuotients
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.SmoothPoints
 section
@@ -12,7 +13,7 @@ noncomputable section
 namespace AutomorphyLifting.E
 namespace LiftingCoefficientField
 open PolarisedDeformation hiding IsAttachedIntegerExponent hp hf Rg Known Out Res
-open PolarisedDeformation.th2 AutomorphyLifting.AuxiliaryPlaceCoefficients
+open PolarisedDeformation.th2
 variable {l : ℕ} [Fact l.Prime] {a : ℕ}
 
 theorem isAttachedHalfExponent_congr_iso {K : Fld} [NumberField K] {n : ℕ} {π : Cusp K (Fin n)} {ι : Ql l ≃+* ℂ} {e : ℤ}

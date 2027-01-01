@@ -45,8 +45,6 @@ class Hermitian (N : Type) extends Moves N where
   symmetric {S : Set Site} (g : Perm Site) : S.Countable → (∀ s ∉ S, g s = s) → ∃ u ∈ unitary N, u ∈ alg S ∧ ∀ x, move g x = u * x * star u
   not_scalar : ∃ x : N, x ≠ τ x • 1
 
-def blocks [Moves N] (p : Site → α) : Set N := {x | ∀ ε > 0, ∃ y ∈ ⨆ a, alg (p ⁻¹' {a}), ‖x - y‖₂ < ε}
-
 def _root_.GaussianFoundations.Mat.over (f : Mat ι κ) (N : Type) [Ring N] : Matrix κ ι N := .of fun k i => f.row k i
 
 class Constants (N : Type) [Hermitian N] where

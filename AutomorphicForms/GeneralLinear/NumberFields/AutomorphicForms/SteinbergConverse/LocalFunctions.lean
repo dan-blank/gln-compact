@@ -93,33 +93,6 @@ structure LF (J : Set (AdicGeneralLinear v m)) (f : AdicGeneralLinear v m → �
   cen : ∀ z, ‖z.val‖ = 1 → f (blockScalarDiagonal m z) = 1
   cpt : IsCompact J
   det : ∀ x ∈ J, ‖x.val.det‖ = 1
-namespace LF
-variable {J : Set (AdicGeneralLinear v m)} {f : AdicGeneralLinear v m → ℂ} (h : LF v J f)
-include h
-lemma cont : Continuous f := continuous_iff_continuousAt.2 fun g => by
-  obtain ⟨U, hU, e⟩ := h.nb
-  have : (g⁻¹ * ·) ⁻¹' U ∈ 𝓝 g := (continuous_const_mul _).continuousAt.preimage_mem_nhds (by rwa [inv_mul_cancel])
-  exact (continuousAt_const (y := f g)).congr (mem_of_superset this fun x hx => by simpa using (e _ hx g).symm)
-lemma det_one {g} (e : f g ≠ 0) : ‖g.val.det‖ = 1 := by
-  obtain ⟨y, hy, c⟩ := h.supp g e
-  have := h.det _ c
-  rwa [Units.val_mul, det_mul, det_uni (uni_inv hy), one_mul] at this
-lemma apply_scalarMatrix_eq_ite (hm : m ≠ 0) (z) : f (blockScalarDiagonal m z) = if ‖z.val‖ = 1 then 1 else 0 := by
-  split_ifs with c
-  · exact h.cen z c
-  · by_contra e
-    exact c ((pow_eq_one_iff_of_nonneg (norm_nonneg _) hm).1 (norm_det_scalarMatrix z ▸ h.det_one e))
-end LF
-lemma exists_norm_lastRow_le_of_isCompact {J : Set (AdicGeneralLinear v m)} (h : IsCompact J) : ∃ C ≥ (0 : ℝ), ∀ f, LF v J f → ∀ g, f g ≠ 0 → ‖lastRow₄ g‖ ≤ C := by
-  have c : Continuous (lastRow₄ : AdicGeneralLinear v m → _) := by
-    unfold lastRow₄ lastEntry
-    refine continuous_finsetSum _ fun a _ => ?_
-    split_ifs; exacts [continuous_pi fun b => Units.continuous_val.matrix_elem a b, continuous_const]
-  obtain ⟨C, hC⟩ := h.exists_bound_of_continuousOn c.continuousOn
-  refine ⟨max C 0, le_max_right _ _, fun f hf g e => ?_⟩
-  obtain ⟨y, hy, d⟩ := hf.supp g e
-  exact lastRow_unipotent_mul₅ (uni_inv hy) g ▸ (hC _ d).trans (le_max_left _ _)
-
 lemma localFactor_of_compact_subgroup {J : Subgroup (AdicGeneralLinear v m)} {J' : Set (AdicGeneralLinear v m)} {χ} (c : CompatibleCharacterPair (N _ m) J (localUnipotentCharacter₂ v) χ) (hn : ∀ x ∈ J, ‖χ x‖ = 1) (ho : {x | x ∈ J ∧ χ x = 1} ∈ 𝓝 1)
     (hz : ∀ z, ‖z.val‖ = 1 → blockScalarDiagonal m z ∈ J ∧ χ (blockScalarDiagonal m z) = 1) (le : ↑J ⊆ J') (hc : IsCompact J') (hd : ∀ x ∈ J', ‖x.val.det‖ = 1) :
     LF v J' (loc (N _ m) J (localUnipotentCharacter₂ v) χ) where

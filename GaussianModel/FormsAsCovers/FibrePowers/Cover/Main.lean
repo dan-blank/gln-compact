@@ -34,9 +34,6 @@ theorem Cover.Cells.IsTame.sharp {Ω : Lin} [Tensor Ω] [Complete Ω] {k : SubFi
 namespace CoverField
 variable {L : Lin} [World L] [Arith L] {F : CoverField L} {Z : GaussianFoundations.Flow} (n : ℕ) [HasField n]
 
-theorem Moderate.isSharp (𝓜 : F.Moderate) (𝓣 : F.Two) : (𝓜.factor 𝓣).IsSharp :=
-  ⟨.one, .flow (𝓜.rough 𝓣).scales, (·.size), fun p => ⟨_, fun _ x _ => x.sharp p⟩⟩
-
 theorem Moderate.isSharp_sq (𝓜 : F.Moderate) (𝓣 : F.Two) : (𝓜.sqFactor 𝓣).IsSharp :=
   ⟨.one, .flow F.sqScales, (·.size), fun p => ⟨_, fun _ x _ => x.sharp p⟩⟩
 

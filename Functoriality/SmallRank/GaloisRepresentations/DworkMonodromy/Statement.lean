@@ -542,43 +542,7 @@ theorem val_root {y f : Ω} {m : ℕ} (hm : 0 < m) (h : y ^ m = f) (hf : O.valua
   · exact absurd h1 (pow_lt_one₀ zero_le' h2 hm.ne').ne
   · exact h2
   · exact absurd h1 (one_lt_pow₀ h2 hm.ne').ne'
-theorem root_nonunit {y f : Ω} {m : ℕ} (hm : 0 < m) (h : y ^ m = f) (hf : f ∈ O.nonunits) :
-    y ∈ O.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff] at hf ⊢
-  by_contra h2
-  have h3 := one_le_pow₀ (n := m) (not_lt.1 h2)
-  rw [← map_pow, h] at h3
-  exact absurd hf (not_lt.2 h3)
 end val
-
-section plc
-variable {a : Qb} (p : MoretBaillyTheory.PlaceOverPoint₂ a)
-theorem constEmbed_mem_valuationRing (x : Qb) : kc x ∈ p.O := (p.pol (C x)).1
-theorem alg_mem (x : Qb) : algebraMap Qb Kb x ∈ p.O := (p.pol (C x)).1
-theorem residue_constEmbed (x : Qb) : p.π (kc x) = x := (p.pol (C x)).2.trans (eval_C)
-theorem tt_mem : tt ∈ p.O := (p.pol X).1
-theorem pi_tt : p.π tt = a := (p.pol X).2.trans (eval_X)
-theorem le_one {z : Kb} (hz : z ∈ p.O) : p.O.valuation z ≤ 1 := (p.O.valuation_le_one_iff _).2 hz
-theorem pi_mul {x y : Kb} (hx : x ∈ p.O) (hy : y ∈ p.O) : p.π (x * y) = p.π x * p.π y :=
-  p.rd.mul _ _ (le_one p hx) (le_one p hy)
-theorem pi_pow {x : Kb} (hx : x ∈ p.O) (m : ℕ) : p.π (x ^ m) = p.π x ^ m := by
-  induction m with
-  | zero => simpa using p.rd.one
-  | succ m ih => rw [pow_succ, pow_succ, pi_mul p (pow_mem hx m) hx, ih]
-theorem val_pol (q : Qb[X]) (h : q.eval a ≠ 0) : p.O.valuation (algebraMap Qb[X] Kb q) = 1 := by
-  have h1 := le_one p (p.pol q).1
-  refine le_antisymm h1 (not_lt.1 fun h2 => h ?_)
-  rw [← (p.pol q).2]
-  exact (p.rd.ker _ h1).2 h2
-theorem sub_nonunit : tt - algebraMap Qb Kb a ∈ p.O.nonunits := by
-  have h0 := (p.pol (X - C a))
-  rw [ValuationSubring.mem_nonunits_iff]
-  have h1 : algebraMap Qb[X] Kb (X - C a) = tt - algebraMap Qb Kb a := by
-    rw [map_sub]; rfl
-  rw [← h1]
-  refine (p.rd.ker _ (le_one p h0.1)).1 ?_
-  rw [h0.2]; simp
-end plc
 
 theorem exists_place_of_isPlaceOver₃ {a : Qb} {O : ValuationSubring Kb} (h : IsPlaceOver Qb Kb tt a O) : ∃ p : MoretBaillyTheory.PlaceOverPoint₂ a, p.O = O := by
   refine MoretBaillyTheory.FunctionFieldPlaceExtension.exists_place_of_valuationSubring a O (fun q => ?_) ?_

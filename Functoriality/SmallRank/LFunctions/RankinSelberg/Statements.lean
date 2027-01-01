@@ -106,8 +106,6 @@ def Pole' : Prop := ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] 
   (MaassInf π e ν (-ν) ∨ MaassInf π e (-ν) ν) → 0 < ν → ν < 1 / 2 →
   SgnInf χ (fun _ => e) → Gam ρ χ a₁ b₁ → 0 < meromorphicOrderAt (a₁ / b₁) x → 0 < x.re → 1 / 2 < x.re + 2 * ν →
   AreFiniteLocalFactors ρ π P Pd ε → Differentiable ℂ f → HasEulerProductFarRight P 1 f → f (x + ν) = 0
-theorem Pole'.pole (h : Pole') : Pole := fun k _ _ n ρ π χ e ν x a b P Pd ε f h1 h2 h3 h4 h5 =>
-  h k n ρ π χ e ν x a b P Pd ε f h1 h2 h3 h4 (.inl h5)
 end RankinSelbergTheory
 end
 end

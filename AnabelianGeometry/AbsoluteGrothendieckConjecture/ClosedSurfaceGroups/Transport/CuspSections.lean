@@ -100,9 +100,6 @@ theorem tr_k_psh (hCL : ClassesOfPoint p) (f : padicIntMvPowerSeries p M.h) :
 theorem tr_k_th (hCL : ClassesOfPoint p) (z : Pt M) (a : M.B) : tr_k z.G.io z.β (th p a - 1) = es (z.β a) - 1 := by
   rw [map_sub, map_one, tr_k_eq, tr_th hCL]
 
-theorem tr_tors (hCL : ClassesOfPoint p) (z : Pt M) {ψ : AddChar M.B z.G.CC} (h : ∃ n : ℕ, ∀ a, ψ a ^ p ^ n = 1) :
-    Tors z.β ψ := ⟨h, fun a ha => by rw [tr_inj z hCL ha, AddChar.map_zero_eq_one]⟩
-
 theorem tr_del_ne (hCL : ClassesOfPoint p) (z : Pt M) : ∃ r, es (z.β (M.δ r)) - 1 ≠ 0 := by
   obtain ⟨_, w, i0, -, -, h, -⟩ := (hCL X M z).1
   by_contra hn

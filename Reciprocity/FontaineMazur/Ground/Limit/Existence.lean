@@ -138,12 +138,6 @@ def bundleLimit : c.BundleLimit D E (D.bundle E) := (c.exists_bundleLimit D E).c
 
 instance [∀ i, (E i).IsNeutral] : (D.bundle E).IsNeutral := (D.bundleLimit E).isNeutral
 
-abbrev embedding (e : ∀ i, Embedding (E i) (F i)) : Embedding (D.bundle E) (D.bundle F) :=
-  (D.bundleLimit E).embedding (D.bundleLimit F) e
-
-abbrev tensor (t : ∀ i, Tensor (E i) (F i) (P i)) : Tensor (D.bundle E) (D.bundle F) (D.bundle P) :=
-  (D.bundleLimit E).product (D.bundleLimit F) (D.bundleLimit P) t
-
 def ground (G : ∀ i, Ground (Λ i)) : Ground Λ' := (D.bundleLimit fun i => (G i).toBundle).ground
 
 def groundLimit (G : ∀ i, Ground (Λ i)) : c.GroundLimit D G (D.ground G) := BundleLimit.groundLimit _

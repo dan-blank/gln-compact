@@ -27,9 +27,6 @@ theorem comp (d : Decays f) {u : GA n E → GA n E} {B : ℝ} {m : ℕ} (l : ∀
     gcongr
     exacts [(height_pos g).le.trans (l g), le_abs_self B]⟩
 
-theorem translate (d : Decays f) (h : GA n E) : Decays fun g => f (g * h) :=
-  (height_compact (isCompact_singleton (x := h))).exists.elim fun B b => d.comp (B := B) (m := 1) fun g => by simpa using b g h rfl
-
 protected theorem dual (d : Decays f) : Decays fun g => f (dual g) := (height_dual n E).elim fun _ b => d.comp fun g => b (dual g)
 end Decays
 

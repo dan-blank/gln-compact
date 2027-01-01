@@ -102,12 +102,6 @@ structure Request (V α β : Type) where
 
 variable {α β : Type}
 
-structure Request.Within (r : Request V α β) (A : Set V) (H : ℝ) : Prop where
-  vars (a) : r.vars a ⊆ A
-  joint (b) : r.joint b ⊆ A
-  coeff_Λ (a v w) : |coeff (r.Λ a) v w| ≤ H
-  coeff_P (b v w) : |coeff (r.P b) v w| ≤ H
-
 namespace Geometry
 variable (𝔊 : Geometry Ω kind)
 

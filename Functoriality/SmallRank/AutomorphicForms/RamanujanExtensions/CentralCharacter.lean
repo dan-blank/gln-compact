@@ -414,44 +414,6 @@ end
 end
 section
 open NumberField Filter
-namespace CyclicBaseChange
-open SelfTwistTempered
-theorem ramTwist (h : ∀ (K : CharactersWithLocalConditions.Fld) [NumberField K], SolubleTowers.Adm K → ∀ π : AutomorphicRepresentationsGL.UC K, π.1.1 ≤ 6 → TotallyRealAndCMFunctoriality.Tempered π) : RamTwist := by
-  intro F K L _ _ _ _ _ _ _ _ _ _ _ _ hs f hn ⟨η, hη, nt, tw⟩
-  obtain ⟨π, hπn, hsπ, -, -, ht⟩ := RamanujanSelberg.dnF K f
-  obtain ⟨ω, hωn, hsω, -, -, -⟩ := RamanujanSelberg.dnF K η
-  obtain ⟨f₀, k, l, _, _, _, ⟨σ⟩, a, b, st⟩ := RamanujanSelberg.mod.2 F K L hs
-  obtain ⟨pl, hq, hd, hu⟩ := RamanujanSelberg.ClauseTransportFieldIso.setup RamanujanSelberg.tr σ
-  obtain ⟨x, r⟩ := hd π
-  obtain ⟨y, r'⟩ := hd ω
-  have bT : ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] (π : AutomorphicRepresentationsGL.UC k), TotallyRealAndCMFunctoriality.Tempered π → RamanujanSelberg.TpR π := (RamanujanSelberg.b3 RamanujanSelberg.parU RamanujanSelberg.jacB).1
-  have pk := A.plK'
-  have ad : SolubleTowers.Adm k := ⟨f₀, l, inferInstance, inferInstance, a, b, st⟩
-  have sa_x : ∀ v a, RamanujanSelberg.Sat v f.φ a → ArtinSatoTate.sa x (pl v) = a := fun v a s => by
-    obtain ⟨s1, s2⟩ := hsπ v a s
-    rw [((pk k).2.2 x).2 _ ((r.hsph v).2 s1) |>.1, r.hsat v s1, s2]
-  have sa_y : ∀ v a, RamanujanSelberg.Sat v η.φ a → ArtinSatoTate.sa y (pl v) = a := fun v a s => by
-    obtain ⟨s1, s2⟩ := hsω v a s
-    rw [((pk k).2.2 y).2 _ ((r'.hsph v).2 s1) |>.1, r'.hsat v s1, s2]
-  refine ht (RamanujanSelberg.ClauseTransportFieldIso.temperedCondition_of_rel r (bT k x (core SolubleTowers.M.I SolubleTowers.twF SolubleTowers.M.ac SolubleTowers.art A.dual_cusp_form_properties pk bT CyclicBaseChange.t4A h ad x y ?_ ?_ ?_ ?_)))
-  · rw [r.hn, hπn]; exact hn
-  · rw [r'.hn, hωn]; exact hη
-  · filter_upwards [pl.symm.injective.tendsto_cofinite.eventually tw] with u ⟨a', c, s1, s2, e⟩
-    have e1 := sa_x _ _ s1
-    have e2 := sa_y _ _ s2
-    simp only [Equiv.apply_symm_apply] at e1 e2
-    exact ⟨c, e2, by rw [e1]; exact e⟩
-  · intro H
-    apply nt
-    filter_upwards [pl.injective.tendsto_cofinite.eventually H, tw] with v e ⟨a', c, s1, s2, _⟩
-    have e2 := sa_y _ _ s2
-    rw [e] at e2
-    rw [Multiset.singleton_inj.1 e2]
-    exact s2
-end CyclicBaseChange
-end
-section
-open NumberField Filter
 open scoped Classical
 noncomputable section
 namespace CyclicBaseChange
@@ -460,71 +422,10 @@ open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement 
 open TotallyRealFunctoriality (IsTotallyRealOrCM₂ ofUnitaryCusp)
 namespace EvenRankFormsCMField
 open RamanujanGL6.TemperedGLSixSeven
-theorem asP2 : A.FlickerIntegralPole := A.asP (A.globP A.dominatedFamilyContinuation_holds) (A.dist A.hkE)
-theorem asF2 (I : AutomorphicTensorProduct.In) : A.AsF := A.asF I asP2 (A.unramifiedHeckeExtension_of_extension (SolubleTowers.extC SolubleTowers.extA)) (A.splitStrongMultiplicityOne_of_split (SolubleTowers.splitC I))
 theorem mA : RamanujanGL6.MeanA := RamanujanGL6.meanA RamanujanGL6.ordC (RamanujanGL6.ordI RamanujanGL6.ordC) RamanujanGL6.jM
 theorem mB : RamanujanGL6.MeanB := RamanujanGL6.meanB RamanujanGL6.ordC (RamanujanGL6.ordI RamanujanGL6.ordC) RamanujanGL6.jM
 theorem tR : RamanujanGL6.TopR := RamanujanGL6.topR RamanujanGL6.meanC mA RamanujanGL6.p7
-theorem c6 : RamanujanGL6.AbstractTemperednessRankSix := RamanujanGL6.abstractTemperednessRankSix_of (RamanujanGL6.shape tR)
-  (RamanujanGL6.noPure RamanujanGL6.meanC mA mB RamanujanGL6.div3 (RamanujanGL6.p4 RamanujanGL6.z4) (RamanujanGL6.p5 RamanujanGL6.z4) (RamanujanGL6.str6 RamanujanGL6.ordC RamanujanGL6.meanC mA tR))
-theorem bcw : TotallyRealFunctoriality.WeakBaseChangeRealOrCM := (LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh).bcW
-theorem sys : RamanujanGL6.SysEx := RamanujanGL6.sysEx Top.inn TotallyRealFunctoriality.v4 (RamanujanGL6.rankinSelbergRegularity_holds Top.inn) (RamanujanGL6.asaiRegularity_of_weakBaseChange Top.inn AutomorphicTensorProduct.fl bcw (asF2 Top.inn)) Top.tGx
-  Top.sh0 Top.sh Top.exE
-theorem mono {k : Fld} [NumberField k] {σ : CF k} {a b : ℝ} (h : a ≤ b) (m : ExponentBoundAE {σ} a) : ExponentBoundAE {σ} b :=
-  m.mono fun v g x hx => (g x hx).trans (Real.rpow_le_rpow_of_exponent_le (SymplecticTransfer.one_lt_residueCard₇ v).le h)
-theorem top {k : Fld} [NumberField k] [IsCMField k] {σ : CF k} (u : σ.f.Unitary) (r : ℕ) (r3 : 3 ≤ r)
-    (hk : σ.rk = 2 * (r + 1)) : ExponentBoundAE {σ} (1 / 2 - 1 / (2 * (r : ℝ))) := by
-  obtain ⟨c, hc, -⟩ := Top.tGx k (Or.inr inferInstance)
-  rcases newton_bound_or_lt_card_top_modulus Top.inn Top.delT Top.exE k c hc σ u r (by omega) with h | ⟨δ, d0, h⟩
-  · exact h
-  obtain ⟨A, i, a, -, hq, ra, ha, -⟩ := sys k σ σ u u
-  obtain ⟨lt, b⟩ : δ < 1 / 4 ∧ RamanujanGL6.Bd A.q (A.sa a) δ := by
-    refine pure_lt RamanujanGL6.ordC A d0 (ra.trans hk) ?_
-    filter_upwards [i.injective.tendsto_cofinite.eventually h] with v g
-    rw [ha, hq]
-    exact g
-  have rR : (3 : ℝ) ≤ r := by exact_mod_cast r3
-  have e1 : 1 / (2 * (r : ℝ)) ≤ 1 / 4 := one_div_le_one_div_of_le (by norm_num) (by linarith)
-  refine mono (a := δ) (by linarith) ?_
-  have e' : ∀ᶠ w in cofinite, ∀ x ∈ A.sa a (i.symm w), ‖x‖ ≤ A.q (i.symm w) ^ δ :=
-    i.symm.injective.tendsto_cofinite.eventually b
-  filter_upwards [e'] with w g x m
-  have := g x (by rw [ha, Equiv.apply_symm_apply]; exact m)
-  rwa [hq, Equiv.apply_symm_apply] at this
-theorem mem_bd {k : Fld} [NumberField k] [IsCMField k] {ρ : CF k} (u : ρ.f.Unitary) {n : ℕ} (h8 : 8 ≤ n) (he : Even n)
-    (hr : ρ.rk ≤ n) : ExponentBoundAE {ρ} (1 / 2 - 1 / ((n : ℝ) - 2)) := by
-  obtain ⟨m, rfl⟩ := he
-  obtain ⟨r, rfl⟩ : ∃ r, m = r + 1 := ⟨m - 1, by omega⟩
-  have e1 : (((r + 1 + (r + 1) : ℕ) : ℝ) - 2) = 2 * (r : ℝ) := by push_cast; ring
-  rw [e1]
-  have r3 : 3 ≤ r := by omega
-  have rR : (3 : ℝ) ≤ r := by exact_mod_cast r3
-  have p : 0 < ρ.rk := ρ.2
-  by_cases h1 : ρ.rk = 1
-  · refine mono ?_ (bd6 sys c6 u (by omega))
-    have : 1 / (2 * (r : ℝ)) ≤ 1 / 2 := one_div_le_one_div_of_le (by norm_num) (by linarith)
-    linarith
-  by_cases h2 : ρ.rk = 2 * (r + 1)
-  · exact top u r r3 h2
-  obtain ⟨c, hc, -⟩ := Top.tGx k (Or.inr inferInstance)
-  have b := ramanujanBoundAE_of_inputs Top.inn Top.delT Top.exE k c hc ρ u (by omega)
-  refine mono ?_ b
-  have a1 : 1 ≤ ρ.rk / 2 := by omega
-  have a2 : ρ.rk / 2 ≤ r := by omega
-  have a1' : (1 : ℝ) ≤ (ρ.rk / 2 : ℕ) := by exact_mod_cast a1
-  have a2' : ((ρ.rk / 2 : ℕ) : ℝ) ≤ r := by exact_mod_cast a2
-  have : 1 / (2 * (r : ℝ)) ≤ 1 / (2 * ((ρ.rk / 2 : ℕ) : ℝ)) :=
-    one_div_le_one_div_of_le (by linarith) (by linarith)
-  linarith
 end EvenRankFormsCMField
-open EvenRankFormsCMField in
-theorem boundEven : BoundEven := by
-  rintro F _ _ h f h8 he
-  obtain ⟨k, _, σ, pl, tr, -, hq, m⟩ := model F h
-  obtain ⟨π, M⟩ := m f
-  have e : (ofUnitaryCusp π).rk = f.n := M.rk
-  refine bd_of M Top.upgradeStatement_holds tr hq (Top.bdDn k tr (ofUnitaryCusp π) _ π.2.2 fun Q A' _ _ uA rA ρ mem => ?_)
-  exact mem_bd (uA ρ mem) h8 he ((RamanujanGL6.TemperedGLSixSeven.rk_le mem).trans (rA.le.trans e.le))
 end CyclicBaseChange
 end
 end

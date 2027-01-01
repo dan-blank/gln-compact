@@ -206,14 +206,8 @@ def Inv (l : ℕ) : Prop := ∃ (𝒜 : SubSigmaAlgebra (Sp n R)) (O : Set (Sp n
   s (wSp n R) = wSp n R ∧ (∀ i g, Van 𝒜.m (μ.restrict O) fun x => a i x * W (x * g)) ∧
   ∀ x ∈ O, ∃ (b : Sym n R) (u h : GL (Fin n) R) (ε : Rˣ), UniT u ∧ ε * ε = 1 ∧ Blk l h.val ∧
     x = nS b * mS (u * sc n ε * h) * s x
-theorem sec_meas {X : Type} [MeasurableSpace X] {θ : X → Fin n → R} {s : X → Sp n R} (p : Fin n)
-    (hθ : Measurable θ) (hs : Measurable s) : Measurable fun x => mS (gam p (θ x)) * s x :=
-  (continuous_siegelLevi₂.measurable.comp ((toGL_meas (gam_mat_cont p)).comp hθ)).mul hs
 theorem conj_meas {X : Type} [MeasurableSpace X] {s : X → Sp n R} (t : Sp n R)
     (hs : Measurable s) : Measurable fun x => (s x)⁻¹ * t * s x := (hs.inv.mul_const t).mul hs
-theorem SubSigmaAlgebra.sec (𝒜 : SubSigmaAlgebra (Sp n R)) {θ : Sp n R → Fin n → R} {s : Sp n R → Sp n R} (p : Fin n)
-    (hθ : Measurable[𝒜.m] θ) (hs : Measurable[𝒜.m] s) : Measurable[𝒜.m] fun x => mS (gam p (θ x)) * s x :=
-  @sec_meas R _ _ _ _ _ n _ 𝒜.m _ _ p hθ hs
 theorem SubSigmaAlgebra.conj (𝒜 : SubSigmaAlgebra (Sp n R)) {s : Sp n R → Sp n R} (t : Sp n R)
     (hs : Measurable[𝒜.m] s) : Measurable[𝒜.m] fun x => (s x)⁻¹ * t * s x :=
   @conj_meas R _ _ _ _ _ n _ 𝒜.m _ t hs
@@ -231,10 +225,6 @@ variable {R : Type} [NormedCommRing R] [CompleteSpace R] [SecondCountableTopolog
   [BorelSpace R] {n : ℕ} {ψ : Chr R} {W : Sp n R → ℂ} {μ : Measure (Sp n R)} {ι : Type} {a : ι → Sp n R → ℂ}
 theorem unit_nhds {X : Type} [TopologicalSpace X] {f : X → R} {w : X} (h : ContinuousAt f w) (hu : IsUnit (f w)) :
     {x | IsUnit (f x)} ∈ 𝓝 w := h.preimage_mem_nhds (Units.isOpen.mem_nhds hu)
-def cellCoordinates₃ (x : Sp n R) : Fin n × Fin n → R := fun p => piC x p.1 p.2
-def symmetrization (c : R) (y : Fin n × Fin n → R) : Sym n R := ⟨of fun i j => c * (y (i, j) + y (j, i)), by
-  ext i j; simp [add_comm]⟩
-def s0 (ψ : Chr R) (x : Sp n R) : Sp n R := wSp n R * nS (symmetrization ψ.hf (cellCoordinates₃ x))
 theorem eA_eq_single_last {z : Fin n} (hz : (z : ℕ) + 1 = n) : eA n R = Pi.single z 1 := by
   funext i
   by_cases e : i = z

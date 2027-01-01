@@ -57,13 +57,6 @@ lemma isPullback_mapOnProd {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of k))
     (mapOnProd_snd c φ rfl) (IsPullback.of_hasPullback c csym)
   simpa using IsPullback.of_hasPullback c (φ ≫ csym)
 
-def PullsBack {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of k)} {r : ℕ}
-    {SymmetricPowerScheme : Scheme.{u}} {csym : SymmetricPowerScheme ⟶ Spec (CommRingCat.of k)}
-    (UniversalDivisor : RelEffDivisor C c r SymmetricPowerScheme csym)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (φ : T ⟶ SymmetricPowerScheme)
-    (hφ : φ ≫ csym = t) (D' : RelEffDivisor C c r T t) : Prop :=
-  UniversalDivisor.I.comap (mapOnProd c φ hφ) = D'.I
-
 section transport
 
 variable {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of k)}
@@ -110,16 +103,5 @@ noncomputable def RelEffDivisor.pullbackAlong {C : Scheme.{u}}
     have := UniversalDivisor.flat
     rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ (isPullback_comap_snd UniversalDivisor.I φ hφ) s]
     exact UniversalDivisor.finrank_eq (φ s)
-
-structure UnivDivisorPack (C : Scheme.{u}) (c : C ⟶ Spec (CommRingCat.of k)) (r : ℕ)
-    (SymmetricPowerScheme : Scheme.{u}) (csym : SymmetricPowerScheme ⟶ Spec (CommRingCat.of k)) where
-  UniversalDivisor : RelEffDivisor C c r SymmetricPowerScheme csym
-  exists_pullsBack : ∀ (T : Scheme.{u}) (t : T ⟶ Spec (CommRingCat.of k)) [IsIntegral T]
-    [LocallyOfFiniteType t] [QuasiCompact t] (D' : RelEffDivisor C c r T t),
-    ∃ (φ : T ⟶ SymmetricPowerScheme) (hφ : φ ≫ csym = t), PullsBack UniversalDivisor φ hφ D'
-  eq_of_pullsBack : ∀ (T : Scheme.{u}) (t : T ⟶ Spec (CommRingCat.of k)) [IsReduced T]
-    [LocallyOfFiniteType t] [QuasiCompact t] (D' : RelEffDivisor C c r T t)
-    (φ₁ φ₂ : T ⟶ SymmetricPowerScheme) (hφ₁ : φ₁ ≫ csym = t) (hφ₂ : φ₂ ≫ csym = t),
-    PullsBack UniversalDivisor φ₁ hφ₁ D' → PullsBack UniversalDivisor φ₂ hφ₂ D' → φ₁ = φ₂
 
 end AlgebraicCurve

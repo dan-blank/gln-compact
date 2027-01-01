@@ -54,17 +54,7 @@ structure Shadows (W : Set Site) (P : L.Sub Unit) (Y : k.Sub Unit) : Prop where
   tilt_eq : M.tilt j (j Y) = M.tilt j P
   le {C} : Definable (off M.ring W) C → rk (P ⊓ j C) ≤ rk (Y ⊓ C)
 
-structure Tight (P : L.Sub Unit) (ρ : ℝ) (X : L.Sub Unit) : Prop where
-  near : ∃ D, Definable (off (M.naturalOrOffSiteOperators j) M.spare) D ∧ dist X (P ⊓ D) ≤ ρ
-  keeps {a} : a ∈ own M.toMod → exc (img (up j a) X) X ≤ ρ
-  tilt : M.tilt j X ≤ ρ
-
 variable {Γ : Type*} [Preorder Γ]
-
-def Rounds (κ : Γ → L.Sub Unit) (𝒮 : Set Γ) (X : L.Sub Unit) : Prop :=
-  ∀ ⦃ρ ρ' : ℝ⦄, (∀ a ∈ own M.toMod, exc (img (up j a) X) X ≤ ρ) → ρ < ρ' → ∀ C ∈ 𝒮, ∃ B ∈ 𝒮, B ≤ C ∧
-    exc (img (up j M.p) X) (img (up j M.p) (κ B)) ≤ exc (img (up j M.p) X) (img (up j M.p) (κ C)) + ρ' ∧
-    exc (img (up j M.q) (κ B)) (img (up j M.q) X) ≤ ρ'
 
 end Kron
 end FormsAsCovers.Labels

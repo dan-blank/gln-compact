@@ -18,19 +18,6 @@ structure Sections where
   narrow {a b s} {η : ℝ} : s ∈ sec a b → 0 < η →
     s ∈ AddSubgroup.closure {x | ∃ c ≤ b, c ≤ a + η ∧ ∃ n ∈ sec a c, ∃ y : P.T c ⟶ P.T b, x = n ≫ y.app M}
 
-theorem Sections.eq_zero (S : P.Sections M) {f : A ⟶ M} {g : M ⟶ Q} {η : ℝ} (p : 0 < η)
-    (h : ∀ c ≤ b, c ≤ a + η → ∀ n ∈ S.sec a c, (P.T a).map f ≫ n ≫ (P.T c).map g = 0) {s} (m : s ∈ S.sec a b) :
-    (P.T a).map f ≫ s ≫ (P.T b).map g = 0 := by
-  have k := S.narrow m p
-  clear m
-  induction k using AddSubgroup.closure_induction with
-  | mem _ m =>
-    obtain ⟨c, u, v, n, k, y, rfl⟩ := m
-    rw [Category.assoc, ← y.naturality, reassoc_of% h c u v n k, zero_comp]
-  | zero => simp
-  | add _ _ _ _ x y => simp [x, y]
-  | neg _ _ x => simp [x]
-
 variable (fit : P.Fits σ β steps)
 include fit
 

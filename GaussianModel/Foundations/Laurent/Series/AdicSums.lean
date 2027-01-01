@@ -82,16 +82,11 @@ theorem Converges.sandwich {Y} (c : Converges f) (h : X ∈ Ser.series F) (k : Y
   let ⟨m, p⟩ := Ser.exists_val h; let ⟨n, q⟩ := Ser.exists_val k
   c.map ((AddMonoidHom.mulRight Y).comp (.mulLeft X)) (fun _ m => mul_mem (mul_mem h m) k) fun a => ⟨a - m - n, fun _ r => Val.mul_le (Val.mul p r) q⟩
 
-theorem Converges.mul_left (c : Converges f) (h : X ∈ Ser.series F) : Converges fun i => X * f i := by simpa using (c.sandwich h (one_mem _)).1
 theorem Converges.mul_right (c : Converges f) (h : X ∈ Ser.series F) : Converges fun i => f i * X := by simpa using (c.sandwich (one_mem _) h).1
 theorem mul_adicSum (c : Converges f) (h : X ∈ series F) : X * adicSum f = ∑ₜ i, X * f i := by simpa using (c.sandwich h (one_mem _)).2.symm
 theorem adicSum_mul (c : Converges f) (h : X ∈ series F) : adicSum f * X = ∑ₜ i, f i * X := by simpa using (c.sandwich (one_mem _) h).2.symm
-theorem Converges.smul (c : Converges f) (s : Scalar (Ser F)) : Converges fun i => s • f i := by simpa only [Algebra.smul_def] using c.mul_left scalar_mem_series
 theorem Converges.add (c : Converges f) (d : Converges f') : Converges fun i => f i + f' i :=
   ⟨fun i => add_mem (c.series i) (d.series i), fun a => ((c.small a).and (d.small a)).mono fun _ h => add_mem h.1 h.2⟩
-
-theorem Converges.sub (c : Converges f) (d : Converges f') : Converges fun i => f i - f' i :=
-  ⟨fun i => sub_mem (c.series i) (d.series i), fun a => ((c.small a).and (d.small a)).mono fun _ h => sub_mem h.1 h.2⟩
 
 theorem adicSum_add (c : Converges f) (d : Converges f') : ∑ₜ i, (f i + f' i) = adicSum f + adicSum f' :=
   ext (by simp) (by is_series) fun n => by simp [coeff_adicSum, c, d, c.add d, finsum_add_distrib (c.finite n) (d.finite n)]
@@ -135,10 +130,6 @@ theorem Converges.mul {f' : κ → Ser F} (c : Converges f) (d : Converges f') :
 
 theorem adicSum_mul_adicSum {f' : κ → Ser F} (c : Converges f) (d : Converges f') : adicSum f * adicSum f' = ∑ₜ p : ι × κ, f p.1 * f' p.2 := by
   rw [← (c.mul d).rows.2, adicSum_mul c adicSum_mem_series]; simp only [mul_adicSum d (c.series _)]
-
-theorem Converges.cauchy {f f' : ℕ → Ser F} (c : Converges f) (d : Converges f') : (Converges fun n => ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, f p.1 * f' p.2) ∧
-    ∑ₜ n, ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n, f p.1 * f' p.2 = adicSum f * adicSum f' :=
-  adicSum_mul_adicSum c d ▸ (c.mul d).group (fun p => p.1 + p.2) _ (by simp)
 
 variable {A : Type*} [Ring A]
 

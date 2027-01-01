@@ -28,27 +28,10 @@ end
 
 noncomputable section
 
-open Polynomial IntermediateField
-
-namespace ModularCurve.PlaceOrderAuxFirst
-
-universe u v
-
-end ModularCurve.PlaceOrderAuxFirst
-
-end
-
-
-noncomputable section
-
 open IsDedekindDomain WithZero IsLocalRing
 open scoped Polynomial
 
 namespace AlgebraicCurve
-
-namespace Place
-
-end Place
 
 namespace Place
 
@@ -221,37 +204,6 @@ namespace Place
 
 variable (v : Place K F)
 
-end Place
-
-namespace Place
-
-variable (v : Place K F)
-
-end Place
-
-end AlgebraicCurve
-
-end
-
-
-noncomputable section
-
-open IsDedekindDomain WithZero Module IsLocalRing
-
-namespace AlgebraicCurve
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-namespace Place
-
-variable (v : Place K F)
-
-end Place
-
-namespace Place
-
-variable (v : Place K F)
-
 theorem CanonicalLocalResidueDataK.res_laurentRecK (R : v.CanonicalLocalResidueDataK)
     {n : ℕ} (hn : 1 ≤ n) (f : F) (c : K) :
     R.res (f - (algebraMap K F c) * (v.uniformizer ^ (n + 1))⁻¹) = R.res f := by
@@ -271,15 +223,6 @@ open IsDedekindDomain WithZero Module IsLocalRing
 namespace AlgebraicCurve
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-namespace Place
-
-variable (v : Place K F)
-
-end Place
-
-instance instHasCanonicalLocalResidueK : HasCanonicalLocalResidueK K F where
-  exists_data v := ⟨v.canonicalLocalResidueDataKOfExtend⟩
 
 namespace Place
 
@@ -323,99 +266,9 @@ noncomputable section
 
 open IsDedekindDomain WithZero Module IsLocalRing
 
-namespace AlgebraicCurve
-
-variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-namespace Place
-
-variable (v : Place K F)
-
-structure CoefficientFieldSection where
-
-  lift : v.ResidueField →ₐ[K] v.toValuationSubring
-
-  residue_lift : ∀ a, IsLocalRing.residue _ (lift a) = a
-
-structure CanonicalLocalResidueDataS (σ : v.CoefficientFieldSection)
-    extends v.LocalResidueData where
-
-  res_higherPoleSectionMonomial : ∀ (n : ℕ), 1 ≤ n → ∀ a : v.ResidueField,
-    res ((σ.lift a : F) * (v.uniformizer ^ (n + 1))⁻¹) = 0
-
-end Place
-
-end AlgebraicCurve
-
-end
-
-
-noncomputable section
-
-open IsDedekindDomain WithZero IsLocalRing Polynomial
-
-namespace ModularCurve.OrderAtPlace₂
-
-open AlgebraicCurve
-
-end ModularCurve.OrderAtPlace₂
-
-end
-
-
-noncomputable section
-
-open IsDedekindDomain WithZero Module IsLocalRing
-
-namespace ModularCurve.Ldgr35Cs
-
-open AlgebraicCurve
-
-end ModularCurve.Ldgr35Cs
-
-end
-
-
-
-noncomputable section
-
-open IsDedekindDomain WithZero IsLocalRing Polynomial
-
-namespace ModularCurve.Ldgr36Si
-
-open AlgebraicCurve
-
-end ModularCurve.Ldgr36Si
-
-end
-
-
-noncomputable section
-
-open IsDedekindDomain WithZero Module IsLocalRing
-
-namespace ModularCurve.Ldgr36Rc
-
-open AlgebraicCurve
-open ModularCurve.Ldgr35Cs
-open ModularCurve.OrderAtPlace₂
-
-end ModularCurve.Ldgr36Rc
-
-end
-
-
-
-noncomputable section
-
-open IsDedekindDomain WithZero Module IsLocalRing
-
 namespace ModularCurve.PlaceCompletion₃
 
 open AlgebraicCurve
-open ModularCurve.Ldgr36Si
-open ModularCurve.Ldgr36Rc
-open ModularCurve.Ldgr35Cs
 
 section CompletionCarrier
 
@@ -431,24 +284,6 @@ structure CompletionResidueSection (v : Place K F) where
 end CompletionCarrier
 
 end ModularCurve.PlaceCompletion₃
-
-end
-
-
-noncomputable section
-
-open IsDedekindDomain WithZero Module IsLocalRing Polynomial
-
-namespace AlgebraicCurveBasic
-
-open AlgebraicCurve
-open ModularCurve.PlaceCompletion₃ ModularCurve.PlaceOrderAuxFirst
-
-open scoped Polynomial
-
-attribute [local instance 2000] RatFunc.instAlgebraOfPolynomial
-
-end AlgebraicCurveBasic
 
 end
 
@@ -544,23 +379,7 @@ end ModularCurve.CompletionEvaluation
 end
 
 
-noncomputable section
-
-open IsDedekindDomain WithZero Module IsLocalRing Polynomial
-
-namespace AlgebraicCurveNotions
-
-open AlgebraicCurve
-open ModularCurve.PlaceCompletion₃ ModularCurve.Ldgr35Cs
-
-open scoped Polynomial
-
-end AlgebraicCurveNotions
-
-end
-
-
-open AlgebraicCurve ModularCurve.PlaceCompletion₃ Polynomial IntermediateField AlgebraicCurveBasic AlgebraicCurveNotions
+open AlgebraicCurve ModularCurve.PlaceCompletion₃ Polynomial IntermediateField
 
 namespace ModularCurve.ResidueFieldSection
 
@@ -614,7 +433,6 @@ namespace AlgebraicCurveConstructions
 
 open AlgebraicCurve
 open ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation
-open AlgebraicCurveNotions
 
 section Calculus
 
@@ -706,7 +524,7 @@ end
 
 
 open Polynomial IsLocalRing AlgebraicCurve
-open ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation AlgebraicCurveConstructions AlgebraicCurveBasic
+open ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation AlgebraicCurveConstructions
 open ModularCurve.ResidueFieldSection
 
 namespace ModularCurve.CanonicalLocalResidue
@@ -902,7 +720,7 @@ end ModularCurve.CanonicalLocalResidue
 
 
 open Polynomial IsLocalRing AlgebraicCurve
-open ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation AlgebraicCurveConstructions AlgebraicCurveBasic
+open ModularCurve.PlaceCompletion₃ ModularCurve.CompletionEvaluation AlgebraicCurveConstructions
 open ModularCurve.ResidueFieldSection
 
 namespace ModularCurve.CanonicalLocalResidue
@@ -1285,7 +1103,6 @@ end ModularCurve.CanonicalLocalResidue
 
 open Polynomial IsLocalRing AlgebraicCurve
 open ModularCurve.PlaceCompletion₃ ModularCurve.ResidueFieldSection ModularCurve.CanonicalLocalResidue
-open AlgebraicCurveBasic
 
 namespace AlgebraicCurve
 

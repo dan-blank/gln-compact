@@ -52,7 +52,6 @@ theorem val_comap (h : Neutral Y) : val v (Y.comap f) = (val v Y).comap f := by
   refine eq_of_le_of_rk_le ((val v).comap_le ..) ?_
   rw [Spec.rk_eq, rk_comap, rk_comap, ← (val v).map_top, ← val_map v f Neutral.top, exc, exc, ← val_sup v (Neutral.map Neutral.top) h]; simp
 
-theorem share_nonneg (F : L.Sheaf ι) (v) : 0 ≤ share F v := sub_nonneg.2 (rk_le_card _)
 @[simp] theorem share_move (g) (F : L.Sheaf ι) : share (move g F) = share F := by ext; simp [share, image_move]
 theorem cork_le_share_apply (F : L.Sheaf ι) (v) : sheafCorank F ≤ share F v := sub_le_sub_left (by simpa using rk_mono (image_le_val v F)) _
 theorem share_map (h : Bdl X) : share ((sheaf X).map f) v = Nat.card κ - rk ((val v X).map f) := by simp [share, h]

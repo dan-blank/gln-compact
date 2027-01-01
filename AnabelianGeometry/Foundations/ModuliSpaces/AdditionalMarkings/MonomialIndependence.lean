@@ -6,7 +6,7 @@ import AnabelianGeometry.Foundations.Curves.Curves.RiemannRoch.AlgebraicallyClos
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.PlaceExtension
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.LinearDisjointness
 import AnabelianGeometry.Foundations.Curves.ConstantExtension.RiemannRochDimension
-import AnabelianGeometry.Foundations.ModuliSpaces.LabelledCurves.CanonicalBasis
+import AnabelianGeometry.Foundations.ModuliSpaces.LabelledCurves.Defs
 import ForMathlib.Compatibility.MemLp
 
 namespace PadicSections

@@ -10,8 +10,6 @@ namespace FontaineMazurTheory.Format
 variable {F : Type} [Field F] [NumberField F] {α β γ : ℝ → Type} [∀ h, Fintype (α h)] [∀ h, Fintype (β h)]
   [∀ h, Fintype (γ h)] {U U' : ∀ h, Submodule F (α h → F)} {c c' : ℝ}
 
-theorem HeightLE.mono (hU : HeightLE U c) (le : c ≤ c') : HeightLE U c' := fun b lt => hU b (le.trans_lt lt)
-
 theorem HeightLE.congr (hU : HeightLE U c) (eq : ∀ᶠ h in atTop, U h = U' h) : HeightLE U' c := fun b lt =>
   ((hU b lt).and eq).mono fun _ h => h.2 ▸ h.1
 

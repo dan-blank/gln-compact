@@ -68,31 +68,4 @@ theorem exists_full_tower_of_unramified_quotient₂ (π : GaM M →* Q) (hc : Co
       (IntermediateField.mem_fixingSubgroup_iff _ _).2 fun z hz => (h γ ⟨z, hz⟩).symm.trans (by rw [hd]; rfl)
     rwa [InfiniteGalois.fixingSubgroup_fixedField ⟨π.ker, hk⟩] at this
 end
-theorem nonempty_ringHom_padicAlgClosure {p : ℕ} [Fact p.Prime] (X : ClosedCurveField p) : Nonempty (X.Ω →+* Qb p) := by
-  have h1 : #ℚ_[p] ≤ #(Qb p) := Cardinal.mk_le_of_injective (algebraMap ℚ_[p] (Qb p)).injective
-  have h0 : ℵ₀ < #(Qb p) := Cardinal.aleph0_lt_continuum.trans_le ((continuum_le_cardinal_of_nontriviallyNormedField ℚ_[p]).trans h1)
-  obtain ⟨s, hs⟩ := exists_isTranscendenceBasis (Qb p) X.Ω
-  have h2 := IsAlgClosed.cardinal_le_max_transcendence_basis' _ hs
-  rw [hs.cardinalMk_eq_trdeg, X.dim] at h2
-  obtain ⟨φ, -⟩ := emb_card ℚ X.Ω (Qb p) Cardinal.mk_le_aleph0 h0
-    (h2.trans (max_le (max_le le_rfl (Cardinal.one_le_aleph0.trans h0.le)) h0.le))
-  exact ⟨φ⟩
-theorem fullTowerExistence_holds : ProPGrothendieck.SurfaceActionWeightCriterion.FullTowerExistence := by
-  intro p _ X
-  refine ⟨nonempty_ringHom_padicAlgClosure X, fun M _ _ g hp hg ⟨_, _, _, h⟩ => ?_⟩
-  subst h
-  obtain ⟨-, ⟨Q, _, _, _, _, _, _, π, hπ⟩, h3⟩ := CurveSurfaceGroup.curveGroupExists_holds p X.Ω M (AlgebraicClosure M) ∅
-  obtain ⟨a, b, x, h⟩ := pk p X.Ω M (AlgebraicClosure M) Q π ∅ (nonempty_ringHom_padicAlgClosure X) hπ
-  change Fin 0 → Q at x
-  obtain ⟨T, hT⟩ := exists_full_tower_of_unramified_quotient₂ (k := X.Ω) π hπ.1 hπ.2.1 fun V O δ h =>
-    (hπ.2.2 δ).2 fun N _ _ _ hN => hN V O δ (Finset.notMem_empty V) h
-  refine ⟨{ Q := Q, g := _, a := a, b := b, odd := hp, pro := fun U => ?_, sf := ⟨hg, (ClosedSurfaceTowers.Cv.rel_nil_eq_prod_commutators a b x).symm.trans h.1, fun P _ _ hP α β hr => ?_⟩ }, T, rfl, hT⟩
-  · have := U.toSubgroup.quotient_finite_of_isOpen U.isOpen
-    have : U.toSubgroup.FiniteIndex := Subgroup.finiteIndex_of_finite_quotient
-    obtain ⟨n, hn⟩ := (h3 Q π hπ).1 U.toSubgroup.normalCore
-      (Subgroup.isOpen_of_isClosed_of_finiteIndex _ (U.toSubgroup.normalCore_isClosed U.isClosed)) inferInstance
-    obtain ⟨m, -, hm⟩ := (Nat.dvd_prime_pow (Fact.out : p.Prime)).1 (hn ▸ Subgroup.index_dvd_of_le U.toSubgroup.normalCore_le)
-    exact ⟨m, hm⟩
-  · obtain ⟨t, ⟨h0, ha, hb, -⟩, hu⟩ := h.2 P hP α β Fin.elim0 ((ClosedSurfaceTowers.Cv.rel_nil_eq_prod_commutators α β _).trans hr)
-    exact ⟨t, ⟨h0, funext ha, funext hb⟩, fun s ⟨k0, ka, kb⟩ => hu s ⟨k0, congrFun ka, congrFun kb, fun c => Fin.elim0 c⟩⟩
 end ProPGrothendieck.SurfaceActionWeightCriterion

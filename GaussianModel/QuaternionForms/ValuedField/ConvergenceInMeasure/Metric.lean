@@ -148,11 +148,6 @@ theorem mul (h : TendstoM f l a) (k : TendstoM g l b) : TendstoM (fun i => f i *
   have y := tendstoM_mul_zero (f := fun _ => b) (fun _ p => (exists_rks_lt b p).imp fun _ q => .of_forall fun _ => q.le) (tendstoM_sub_zero.2 h)
   exact tendstoM_sub_zero.1 (by simpa [mul_sub, sub_mul] using x.1.add y.2)
 
-theorem pow (h : TendstoM f l a) (n : ℕ) : TendstoM (fun i => f i ^ n) l (a ^ n) := by
-  induction n with
-  | zero => simpa using tendstoM_const
-  | succ n k => simpa only [pow_succ] using k.mul h
-
 theorem inverse (h : TendstoM f l a) (u : IsUnit a) (k : ∀ᶠ i in l, IsUnit (f i)) : TendstoM (fun i => Ring.inverse (f i)) l (Ring.inverse a) := by
   have t (ε) (p : ε > 0) : ∃ s, ∀ᶠ i in l, QuaternionForms.rks s (Ring.inverse (f i)) ≤ ε := by
     obtain ⟨s, q⟩ := ((tendsto_rks_atTop a).eventually_const_lt (sub_lt_self _ p)).exists

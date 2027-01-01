@@ -56,8 +56,6 @@ def Torus.lift {G : Type} [CommGroup G] [TopologicalSpace G] [T1Space G] [IsMulT
 @[simp] theorem Torus.lift_toTorus {G : Type} [CommGroup G] [TopologicalSpace G] [T1Space G] [IsMulTorsionFree G]
     (f : Cl L S →ₜ* G) (g : L) : Torus.lift f (toTorus L S g) = f (toCl L S g) := rfl
 theorem Torus.ofCl_surjective : Function.Surjective (Torus.ofCl L S) := Quot.mk_surjective
-theorem toTorus_surjective : Function.Surjective (toTorus L S) := Torus.ofCl_surjective.comp Quot.mk_surjective
-
 variable {G : Type} [CommGroup G] [TopologicalSpace G]
 
 def unitsIn (π : L →ₜ* G) (Z : Set (Place p)) : Subgroup G := ⨆ w ∈ Z, (w.I.subgroupOf L).map π.toMonoidHom
@@ -113,9 +111,6 @@ theorem fixingSubgroup_fld : (B.fld L g).fixingSubgroup = L.toSubgroup.comap (B.
 instance : FiniteDimensional ℚ_[p] (B.fld L g) :=
   (InfiniteGalois.isOpen_iff_finite _).1 (by rw [fixingSubgroup_fld]; exact L.isOpen.preimage (B.dec g).continuous)
 
-theorem fld_mono {L L' : LimitField p} (h : L' ≤ L) (g : 𝔾 p) : B.fld L g ≤ B.fld L' g :=
-  IntermediateField.fixedField_le (Subgroup.comap_mono h)
-
 def loc : (B.fld L g).fixingSubgroup →ₜ* L.toSubgroup where
   toFun s := ⟨B.dec g s, (B.fixingSubgroup_fld L g).le s.2⟩
   map_one' := Subtype.ext (map_one _)
@@ -149,11 +144,6 @@ def comp (π : L.toSubgroup →ₜ* G) : (B.fld L g)ˣ →ₜ* G := onUnits (π.
 theorem comp_apply (π : L.toSubgroup →ₜ* G) (u) : B.comp g π u = π (B.loc L g (art _ u)) := rfl
 
 variable [CommRing A] [TopologicalSpace A] [T2Space A] [Algebra (PadicAlgCl p) A]
-
-def wt (χ : L.toSubgroup →ₜ* Aˣ) (g : 𝔾 p) : A := ArtinSoluble.L.wt (B.comp g χ) (B.fld L g).val
-
-def PosOn (W : Basic) (t : Bool) (χ : L.toSubgroup →ₜ* Aˣ) (w : 𝔾 p → ℤ) : Prop :=
-  ∀ g, B.side g = t → B.wt χ g = w g ∧ W.top < w g
 
 open Filter Topology in
 structure IsEll (l : B.LimitFieldOfE.toSubgroup →ₜ* Multiplicative ℚ_[p]) : Prop where

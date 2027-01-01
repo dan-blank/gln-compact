@@ -78,20 +78,7 @@ theorem cl_cnt_atEveryPrime (hI : ClassesOfPointAtEveryPrime p) {μ C : ℝ} (hF
   simp only [key]
 
 end St
-variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} (Φ : FamAtEveryPrime A)
-
-theorem sum_multiplicity_children_in_cluster_atEveryPrime (hI : ClassesOfPointAtEveryPrime p) (l : ℕ) (x : Φ.I l) (b : (Φ.M l).B) :
-    ∑ x' ∈ Finset.univ.filter (fun x' => Φ.par l x' = x ∧ Φ.CongruentModLevel₂ l (Φ.clu l x') b), Φ.m (l + 1) x' = Φ.m l x := by
-  refine cl_ev_const ((((Φ.reps l).and (Φ.reps (l + 1))).and (((eventually_multiplicity_rep_eq₇_atEveryPrime Φ l).and (eventually_multiplicity_rep_eq₇_atEveryPrime Φ (l + 1))).and
-    (Filter.eventually_all.mpr (Φ.limitVector_eventually l)))).mono fun t h => ?_)
-  obtain ⟨μ, C, -, hF⟩ := Φ.fine t l
-  have h1 := cl_cnt_atEveryPrime (Φ.st t l) hI hF (fun x => Φ.rep l x t) (fun x => Φ.rep (l + 1) x t) h.1.1.1 h.1.1.2
-    h.1.2.1 h.1.2.2 (Φ.par l) (Φ.clu l) (fun x' => h.2.2 x') x b
-  calc ∑ x' ∈ Finset.univ.filter (fun x' => Φ.par l x' = x ∧ Φ.CongruentModLevel₂ l (Φ.clu l x') b), Φ.m (l + 1) x'
-      = ∑ x' ∈ Finset.univ.filter (fun x' => Φ.par l x' = x ∧ Φ.CongruentModLevel₂ l (Φ.clu l x') b),
-          (Φ.zt t (l + 1)).m (Φ.rep (l + 1) x' t) := Finset.sum_congr rfl fun x' _ => (h.2.1.2 x').symm
-    _ = (Φ.zt t l).m (Φ.rep l x t) := by convert h1; exact Iff.rfl
-    _ = Φ.m l x := h.2.1.1 x
+variable {X : CtxAtEveryPrime p} {A : ArithAtEveryPrime X} 
 
 end
 

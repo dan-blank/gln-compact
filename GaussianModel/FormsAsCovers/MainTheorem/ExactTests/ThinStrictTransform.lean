@@ -35,26 +35,6 @@ def Leans (θ : Tests.Poly Y) : Prop := ∃ μ, NormLocal T C (θ - μ) a e ∧ 
 theorem Leans.single {θ χ} (t : T.IsTest (fun _ => True) 1 χ) : Leans C U T a b e θ → Slopes C U T (a + e) b (T.op θ χ)
   | ⟨μ, x, _, y⟩ => y.mono fun _ y M on => by grw [← sub_add_cancel θ μ, map_add, LinearMap.add_apply, Pi.add_apply, abs_add_le, x t (t.mono (by simp)) on, y χ M t, mul_one, mul_one]
 
-theorem Leans.square {θ θ' χ n K} (h : Leans C U T a b e θ) (k : Leans C U' T a' b' e' θ') (rules : Rules T n K) (u : T.Eff U) (u' : T.Eff U') (N : NormOn T (fun _ => True) θ g)
-    (N' : NormOn T (fun _ => True) θ' g') (pb : 0 ≤ b) (pb' : 0 ≤ b') (pg : 0 < g) (pg' : 0 < g') (pa : 0 ≤ a' + e') (t : T.IsTest (fun _ => True) 1 χ) :
-    Slopes C (U + U') T (a * (a' + e') + e * (g' + b')) (2 * (1 + T.cost 1) * (b * g' + b' * (g + b))) (T.op (θ * θ') χ) := by
-  obtain ⟨⟨μ, x, y, z⟩, μ', x', y', z'⟩ := And.intro h k
-  have test {θ g} (h : NormOn T (fun _ => True) θ g) (p : 0 < g) : T.IsTest (fun _ => True) g (T.op θ χ) := ⟨thick_top.additive_op t.1 θ, p.le, fun m => mul_one g ▸ h t m⟩
-  have one := test (normOn_sub N y zero_le_one) (by positivity); have two := test (normOn_sub N' y' zero_le_one) (by positivity)
-  rw [one_smul, one_mul] at one two
-  obtain ⟨R, pR, dom, dom'⟩ := ((eventually_gt_atTop 0).and ((Sheaves.eventually_dom u.1).and (Sheaves.eventually_dom u'.1))).exists
-  filter_upwards [eventually_scale one_half_pos z, eventually_scale one_half_pos z', Ioc_mem_nhdsGT (inv_pos.2 pR)] with δ z z' ⟨pδ, small⟩ M on
-  have slope {v μ b c ψ} (eff : T.Eff v) (dom : T.Dom R v) (le : v ≤ U + U') (pb : 0 ≤ b) (p : 0 < c) (t : T.IsTest (fun _ => True) c ψ)
-      (h : ∀ χ M, T.IsTest (fun _ => True) 1 χ → |T.op μ χ M| ≤ b * Near.slope T (δ * (1 / 2)) M v) : |T.op μ ψ M| ≤ c * (b * (2 * (1 + T.cost 1) * Near.slope T δ M (U + U'))) := by
-    have := h _ M ((t.smul c⁻¹).of_le (by simp [abs_of_pos p, p.ne']))
-    rw [map_smul, Pi.smul_apply, smul_eq_mul, abs_mul, abs_of_pos (inv_pos.2 p), inv_mul_le_iff₀ p] at this
-    have d := (dom.smul (show |δ * (1 / 2)| ≤ R⁻¹ by rw [abs_of_pos (by positivity)]; linarith)).mono (inv_mul_le_one (a := R))
-    grw [this, Near.slope, rules.mass_cone (eff_smul eff (by positivity)) (eff_smul ⟨add_mem u.1 u'.1, add_nonneg u.2 u'.2⟩ pδ.le) (fun p => by have := le p; dsimp at this ⊢; nlinarith),
-      T.mass_twist le_rfl d.neg.1 d.neg.2 rfl, mass_cone_eq pδ, abs_of_pos (by positivity)]; apply le_of_eq; field_simp
-  rw [show θ * θ' = (θ - μ) * (θ' - μ') + (μ * θ' + μ' * (θ - μ)) by ring, map_add, map_add, map_mul, map_mul, map_mul]
-  exact (norm_add_le_of_le (E := ℝ) (x two ⟨two.1.mono (by simp), pa, fun on => by simpa only [mul_one] using x' t (t.mono (by simp)) on⟩ on)
-    (norm_add_le_of_le (E := ℝ) (slope u dom (le_add_of_nonneg_right u'.2) pb pg' (test N' pg') z) (slope u' dom' (le_add_of_nonneg_left u.2) pb' (by positivity) one z'))).trans_eq (by ring)
-
 variable [Divisors P] {F : Setup (whole (Up P))} {Z : (whole (Up P)).Convex} {τ Z' V' : Up P → ℝ} {π : Patches (Up P)}
 
 set_option maxHeartbeats 800000 in

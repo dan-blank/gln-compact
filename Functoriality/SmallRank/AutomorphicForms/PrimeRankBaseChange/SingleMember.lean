@@ -562,22 +562,6 @@ noncomputable section
 namespace HilbertGaloisRepresentation.A
 variable {l : ℕ} [Fact l.Prime]
 
-lemma hp_prod (ι : Ql l ≃+* ℂ) (q : ℕ) (t : ℕ → Ol l) (v : Fin 2 → ℂ) (h0 : t 0 = 1)
-    (h1 : ι (t 1) = v 0 + v 1) (h2 : (q : ℂ) * ι (t 2) = v 0 * v 1) :
-    UnitarySimilitudeShimura.hpoly 2 q (fun i => ι (t i)) = ∏ a, (X - Polynomial.C (v a)) := by
-  simp only [UnitarySimilitudeShimura.hpoly, Finset.sum_range_succ, Finset.sum_range_zero, Fin.prod_univ_two, h0, h1]
-  simp only [← C_mul_X_pow_eq_monomial]
-  have e : (Polynomial.C (v 0) * Polynomial.C (v 1) : ℂ[X]) = Polynomial.C ((q : ℂ) * ι (t 2)) := by
-    rw [h2, Polynomial.C_mul]
-  norm_num
-  simp only [Polynomial.C_mul, map_natCast] at *
-  linear_combination -e
-
-lemma mem_cPl {K : Fld} [NumberField K] [IsCMField K] {s : Pl K} {p : ℕ} (h : (p : 𝓞 K) ∈ s.asIdeal) :
-    (p : 𝓞 K) ∈ (conjPlace K s).asIdeal := by
-  show (IsCMField.ringOfIntegersComplexConj K) (p : 𝓞 K) ∈ s.asIdeal
-  rwa [map_natCast]
-
 section
 variable {K E₀ : Fld} [NumberField K] [IsCMField K] (R : Finset (Pl K))
 
@@ -591,91 +575,8 @@ def ex (a : Pl K × Fin 2 → Ol l) : Pl K × ℕ → Ol l := fun p =>
 
 variable {R} {a : Pl K × Fin 2 → Ol l} {w : Pl K}
 
-lemma ex0 (hw : w ∉ R) (hs : SplitE E₀ w) : ex (E₀ := E₀) R a (w, 0) = 1 := by
-  simp [ex, sub, hw, hs]
-lemma ex1 (hw : w ∉ R) (hs : SplitE E₀ w) : ex (E₀ := E₀) R a (w, 1) = a (w, 0) := by
-  simp [ex, sub, hw, hs]
-lemma ex2 (hw : w ∉ R) (hs : SplitE E₀ w) : ex (E₀ := E₀) R a (w, 2) = a (w, 1) := by
-  simp [ex, sub, hw, hs]
-
-lemma ex_eval (Q : MvPolynomial (Pl K × ℕ) (Ol l)) : MvPolynomial.eval (ex (E₀ := E₀) R a) Q =
-    MvPolynomial.eval (fun q : {p : Pl K × Fin 2 // p.1 ∉ R ∧ SplitE E₀ p.1} => a q.1)
-      (MvPolynomial.bind₁ (sub (E₀ := E₀) R) Q) :=
-  (MvPolynomial.eval₂Hom_bind₁ _ _ _ _).symm
 end
 
-lemma hp_ex (d : CMQuaternionData) (ι : Ql l ≃+* ℂ) {R : Finset (Pl d.K)} {β : Pl d.K → Fin 2 → ℂ}
-    {c : Pl d.K × Fin 2 → Ol l} (h : Vals d ι R β c) {w : Pl d.K} (hw : w ∉ R) (hs : SplitE d.E₀ w) :
-    UnitarySimilitudeShimura.hpoly 2 (qw w) (fun i => ι (ex (E₀ := d.E₀) R c (w, i))) = ∏ a, (X - Polynomial.C (β w a)) :=
-  hp_prod ι _ _ _ (ex0 hw hs) (by rw [ex1 hw hs]; exact (h w hw hs).1)
-    (by rw [ex2 hw hs]; exact (h w hw hs).2)
-
-theorem gu0 : UnitarySimilitudeShimura.Lim → AllAdelicUnitaryGroupFacts → SatakeRatioForcesDetOneInvariance → EigenvalueIntegrality₂ → SupercuspidalCongruence₂ → GaloisRepSupercuspidalPlace → EigenformGaloisRepresentation := by
-  intro _ kit gl it fs g1 d l _ ι U f α hE hD ⟨s, hs, hls⟩
-  have K := kit d
-  have hfin := Filter.eventually_cofinite.1 (K.good U hE.oc)
-  obtain ⟨i, hi, -⟩ := K.inc s (UnitarySimilitudeShimura.Cg.splitE_ne hs)
-  set R : Finset (Pl d.K) := hfin.toFinset ∪ {s, conjPlace d.K s} with hR
-  have hO : Out d U R := fun w hw i' hsw hi' => by
-    by_contra hn
-    exact hw (Finset.mem_union_left _ (hfin.mem_toFinset.2 fun h => hn (h i' (UnitarySimilitudeShimura.Cg.splitE_ne hsw) hi')))
-  obtain ⟨a, hV, M, fM, hM⟩ := it d l ι U f α R K hE hO
-  have hfs := fun m => fs d l ι U f α R a s i m K hE hO hV hs hi hls (by simp [hR]) (by simp [hR])
-  choose U' J fJ x g β hO' hC hj using hfs
-  have hC' : ∀ m, ∃ b : J m → Pl d.K × Fin 2 → Ol l, (∀ j, Vals d ι R (β m j) (b j)) ∧
-      ∀ Q : MvPolynomial {p : Pl d.K × Fin 2 // p.1 ∉ R ∧ SplitE d.E₀ p.1} (Ol l),
-        (∀ j, MvPolynomial.eval (fun p => b j p.1) Q = 0) →
-        (l : Ol l) ^ m ∣ MvPolynomial.eval (fun p => a p.1) Q := hC
-  choose b hbV hbQ using hC'
-  have hr : ∀ m j, ∃ r : Rep 2 (Ol l), d.IsAttachedAtGoodPlaces ι (U' m) (β m j) (Far {s}) r := fun m j => by
-    obtain ⟨c1, c2, c3, c4, σ, c5, c6, c7⟩ := hj m j
-    obtain ⟨r, h, -⟩ := g1 d l ι (x m j) s i σ (U' m) (g m j) (β m j) c1 hs hi c5 c6 c7 c2 c3
-      (gl d _ _ _ K c3 c4)
-    exact ⟨r, h⟩
-  choose r hr using hr
-  let Good : Pl d.K → Ideal Zb → Prop := fun w P => w ∉ R ∧ SplitE d.E₀ w ∧ Far {s} w ∧ (l : Zb) ∉ P
-  have hd : (Gal d.K : Set G) ⊆ closure {g | ∃ (w : Pl d.K) (v : UnitarySimilitudeShimura.Over d.K w) (φ : G), Good w v.P ∧
-      IsFrob d.K v.P φ ∧ g = φ⁻¹} := by
-    obtain ⟨B', hB'⟩ := UnitarySimilitudeShimura.Cg.good_of d.base {s} (by simp) R l
-    refine (UnitarySimilitudeShimura.Cg.dense_set (WeilDeligneTheory.chebotarev ClassFieldsTheory.chebotarev_holds₂) B').trans (closure_mono ?_)
-    rintro g ⟨P, hP, o, dec, φ, hφ, rfl⟩
-    exact ⟨_, ⟨P, hP, rfl⟩, φ, hB' P hP o dec, hφ, rfl⟩
-  have hf : ∀ m j (w : Pl d.K) (v : UnitarySimilitudeShimura.Over d.K w), Good w v.P → UnitarySimilitudeShimura.HasFrobeniusCharpoly ι d.K v.P (r m j)
-      (UnitarySimilitudeShimura.hpoly 2 (qw w) fun i => ι (ex (E₀ := d.E₀) R (b m j) (w, i))) := by
-    rintro m j w v ⟨x1, x2, x3, x4⟩
-    obtain ⟨i', hi', -⟩ := K.inc w (UnitarySimilitudeShimura.Cg.splitE_ne x2)
-    rw [hp_ex d ι (hbV m j) x1 x2]
-    exact (hr m j).2.2 w i' v x2 (hO' m w x1 i' x2 hi') x3 x4
-  have hc : ∀ m Q, (∀ j, MvPolynomial.eval (ex (E₀ := d.E₀) R (b m j)) Q = 0) →
-      (l : Ol l) ^ m ∣ MvPolynomial.eval (ex (E₀ := d.E₀) R a) Q := fun m Q hQ => by
-    rw [ex_eval]
-    exact hbQ m _ fun j => by rw [← ex_eval]; exact hQ j
-  obtain ⟨E', fE, hE'⟩ := UnitarySimilitudeShimura.Cg.fin_E ι M fM
-  have hEE : ∀ (w : Pl d.K) (v : UnitarySimilitudeShimura.Over d.K w), Good w v.P →
-      ((ex (E₀ := d.E₀) R a (w, 1) : Ol l) : Ql l) ∈ E' := by
-    rintro w v ⟨x1, x2, -, -⟩
-    rw [ex1 x1 x2]
-    exact hE' _ (hM w x1 x2 0)
-  have := fJ
-  obtain ⟨Rr, h1, h2, -, h4⟩ := UnitarySimilitudeShimura.Cg.lim_app (N := 2) ι (by norm_num) Good (ex (E₀ := d.E₀) R a) J
-    (fun m j => ex (E₀ := d.E₀) R (b m j)) r hd (fun m j => (hr m j).1) hf hc E' fE hEE
-  refine ⟨Rr, h1, h2, fun w i' v hsw hAt _ hl => ?_⟩
-  have hlw : (l : 𝓞 d.K) ∉ w.asIdeal := fun h => hl ((UnitarySimilitudeShimura.Cg.nat_over v l).1 h)
-  have hw : w ∉ R := fun hmem => by
-    rcases Finset.mem_union.1 hmem with h | h
-    · refine hfin.mem_toFinset.1 h fun i'' _ hi'' => ?_
-      obtain ⟨i0, -, -, -, -, u, -⟩ := K.inc w (UnitarySimilitudeShimura.Cg.splitE_ne hsw)
-      rw [u i'' hi'', ← u i' hAt.1]
-      exact hAt
-    · rcases Finset.mem_insert.1 h with rfl | h
-      · exact hlw hls
-      · rw [Finset.mem_singleton.1 h] at hlw
-        exact hlw (mem_cPl hls)
-  have far : Far {s} w := ⟨s, by simp, fun p hp hpw hps => by
-    rw [UnitarySimilitudeShimura.FromSplitPrimes.prime_uniq hp Fact.out hps hls] at hpw
-    exact hlw hpw⟩
-  have := h4 w v ⟨hw, hsw, far, hl⟩
-  rwa [hp_ex d ι hV hw hsw] at this
 end HilbertGaloisRepresentation.A
 end
 end
@@ -725,21 +626,6 @@ theorem fix_of {w : Pl d.K} {i : GLw w 2 →* d.Γ} (h : f ∈ FormsOfLevel₃ d
 theorem eigenvector_of_isSplitHeckeParameter (hα : IsSplitHeckeParameter x α) (oc : d.IsOpenCompactLevel U) (hf : f ∈ FormsOfLevel₃ d.Δ ℂ U) (hx : f ∈ x) (h0 : f ≠ 0) : d.IsHeckeEigenform U f α :=
   ⟨oc, hf, h0, fun w i hs hA => hα w i (spl hs) hA.1 f hx (fix_of hf hA)⟩
 
-theorem s_ex (hl : d.SplitsInQuadraticField l) : ∃ s : Pl d.K, SplitE d.E₀ s ∧ (l : 𝓞 d.K) ∈ s.asIdeal := by
-  obtain ⟨P, hP, h⟩ := TotallyRealFunctoriality.V4.ex_P (Fact.out : l.Prime)
-  refine ⟨d.placeUnder₈ P hP, UnitarySimilitudeShimura.FromSplitPrimes.split_of_dec d.base.iq d.base.le hP (hl P hP h), ?_⟩
-  rw [CMQuaternionData.placeUnder₈, ← (PolarisedDeformation.pt d.K P hP).ov]
-  exact CharactersWithLocalConditions.nat_mem_under _ P _ |>.2 h
-
-theorem iso_of (kit : AdelicUnitaryGroupFacts d) {ι : Ql l ≃+* ℂ} (oc : d.IsOpenCompactLevel U) (oc' : d.IsOpenCompactLevel U') {r r' : Rep 2 (Ol l)}
-    (A : d.IsAttachedAtGoodPlaces ι U α (fun _ => True) r) (A' : d.IsAttachedAtGoodPlaces ι U' α (fun _ => True) r') : Iso (Gal d.K) (gen r) (gen r') := by
-  have e := (kit.good U oc).and (kit.good U' oc')
-  rw [Filter.Eventually, Filter.mem_cofinite] at e
-  refine UnitarySimilitudeShimura.E.eIso d.K d.E₀ 2 l ι r r' d.base A.1 A'.1 A.2.1 A'.2.1 ⟨e.toFinset, fun w hw hs v hl => ?_⟩
-  obtain ⟨g1, g2⟩ := not_not.1 fun h => hw (e.mem_toFinset.2 h)
-  obtain ⟨i, hi, -⟩ := kit.inc w (spl hs)
-  exact ⟨_, A.2.2 w i v hs (g1 i (spl hs) hi) trivial hl, A'.2.2 w i v hs (g2 i (spl hs) hi) trivial hl⟩
-
 theorem hs_eq {P : Ideal Zb} {hP : P.IsMaximal} {τ : Rp (GLv (Fin 2) (d.placeUnder₈ P hP))} {a : Fin 2 → ℂ}
     (h : Finset.univ.val.map a = (AutomorphicTensorProduct.sat τ).map fun z : ℂ => ((√(qw (d.placeUnder₈ P hP)) : ℝ) : ℂ) * z) :
     ∏ i, (X - C (a i)) = d.hs τ := by
@@ -749,38 +635,6 @@ theorem hs_eq {P : Ideal Zb} {hP : P.IsMaximal} {τ : Rp (GLv (Fin 2) (d.placeUn
     rw [Multiset.map_map]; rfl
   rw [e, h, Multiset.map_map, CMQuaternionData.hs, q]
   rfl
-
-theorem frob_at (hR : QuaternionJacquetLanglands.RestrictionToUnitaryGroup) (kit : AdelicUnitaryGroupFacts d) (hnd : NotDet) (gu : EigenformGaloisRepresentation) (ES : EigSat) (c : Const d.Q.Γ σ)
-    (p : Pair σ χ) (nd : ¬ FactorsThroughDet σ) (hl : d.SplitsInQuadraticField l) (ι : Ql l ≃+* ℂ) (hα : IsSplitHeckeParameter (Res d.C σ χ) α) (oc₀ : d.IsOpenCompactLevel U')
-    {r₀ : Rep 2 (Ol l)} (A₀ : d.IsAttachedAtGoodPlaces ι U' α (fun _ => True) r₀) {P : Ideal Zb} {hP : P.IsMaximal} (hlP : (l : Zb) ∉ P)
-    (hD : Dec P ≤ Gal d.E₀) {τ} (hτ : IsSplitPlaceComponent d.F σ χ (d.placeUnder₈ P hP) τ) (hs : τ.Sph) : PolarisedDeformation.UnramifiedWithFrobeniusCharpoly ι d.K P r₀ (d.hs τ) := by
-  have hS : SplitE d.E₀ (d.placeUnder₈ P hP) := UnitarySimilitudeShimura.FromSplitPrimes.split_of_dec d.base.iq d.base.le hP hD
-  have hw := spl hS
-  obtain ⟨i, hi, c1, c2, hc, -⟩ := kit.inc _ hw
-  obtain ⟨-, -, -, -, hSF, -, -, -, hsp, -⟩ := hR d.F d.K d.C d.Q (UnitaryGroupElements.coe d) d.two σ χ c p
-  obtain ⟨good, ⟨j, j0, jm, je⟩, -⟩ := (hsp _ hw).2 τ i hτ hi
-  obtain ⟨y, y0, hy⟩ := hs
-  have f0 : j y ≠ 0 := fun e => by
-    rcases good.2.2 (LinearMap.ker j) (fun g z hz => by
-      rw [LinearMap.mem_ker] at hz ⊢
-      rw [je, hz]; rfl) with h | h
-    · exact y0 ((Submodule.mem_bot ℂ).1 (h ▸ LinearMap.mem_ker.2 e))
-    · exact j0 (LinearMap.ker_eq_top.1 h)
-  have fx : ∀ k ∈ KOs _ 2, ∀ x, j y (x * i k) = j y x := fun k hk x => by
-    have := je k y
-    rw [hy k (by rwa [UnitarySimilitudeShimura.LocalHeckeLift.kos_eq] at hk)] at this
-    exact (congrFun this x).symm
-  obtain ⟨U₁, oc₁, hf₁⟩ := kit.lev _ (hSF (jm y))
-  have oc := lvl_isOpenCompact hc hi kit c1 c2 oc₁
-  have hf := lvl_sk hc hi hf₁ fx
-  have hA := lvl_at hc hi (U₁ := U₁)
-  obtain ⟨r, A⟩ := gu d l ι _ _ α (eigenvector_of_isSplitHeckeParameter hα oc hf (jm y) f0) (hnd d σ χ c p nd _ (jm y) f0) (s_ex hl)
-  have E := hα _ i hw hi _ (jm y) (fix_of hf hA)
-  obtain ⟨-, ems⟩ := ES d.K _ (d.Γ → ℂ) (d.ρ i) τ _ _ good f0
-    (Submodule.subset_span ⟨j, fun g z => je g z, y, rfl⟩) E
-  have F := A.2.2 _ i ⟨P, hP, (PolarisedDeformation.pt d.K P hP).ov.symm⟩ hS hA trivial hlP
-  rw [hs_eq ems] at F
-  exact PolarisedDeformation.hu.frobeniusPolynomial_of_iso₂ (iso_of kit oc oc₀ A A₀) F
 
 theorem conjSelfDual₂ (hS : QuaternionJacquetLanglands.UnitaryGroupLatticeProperties) (kit : AdelicUnitaryGroupFacts d) (hα : IsSplitHeckeParameter x α) (oc : d.IsOpenCompactLevel U) (hf : f ∈ FormsOfLevel₃ d.Δ ℂ U) (hx : f ∈ x) (f0 : f ≠ 0)
     {ι : Ql l ≃+* ℂ} {r : Rep 2 (Ol l)} (A : d.IsAttachedAtGoodPlaces ι U α (fun _ => True) r) : UnitarySimilitudeShimura.IsConjugateSelfDual d.K r := by
@@ -837,20 +691,6 @@ theorem pol {r : Rep 2 (Ol l)} (ir : IsRep (Gal d.K) r) (hc : UnitarySimilitudeS
   rw [t]
   exact UnitarySimilitudeShimura.Cg.trace_conj_of_conjugateSelfDual ir hc cx hg
 end HilbertGaloisRepresentation.SplitPlaceHeckeParameters
-namespace HilbertGaloisRepresentation.A
-theorem eigSat : EigSat := SplitPlaceHeckeParameters.eigSat
-
-theorem g0 : QuaternionJacquetLanglands.RestrictionToUnitaryGroup → AllAdelicUnitaryGroupFacts → NotDet → EigenformGaloisRepresentation → EigSat → AeS → QuaternionJacquetLanglands.UnitaryGroupLatticeProperties → G0 :=
-  fun hR K hnd gu ES _ hS d l _ ι σ χ c p nd hl => by
-    have kit := K d
-    obtain ⟨α, hα⟩ := SplitPlaceHeckeParameters.par_ex kit (SplitPlaceHeckeParameters.pc hR c p)
-    obtain ⟨-, -, -, -, hSF, hne, -⟩ := hR d.F d.K d.C d.Q (UnitaryGroupElements.coe d) d.two σ χ c p
-    obtain ⟨f, hf, f0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
-    obtain ⟨U, oc, hfU⟩ := kit.lev f (hSF hf)
-    obtain ⟨r, A⟩ := gu d l ι U f α (SplitPlaceHeckeParameters.eigenvector_of_isSplitHeckeParameter hα oc hfU hf f0) (hnd d σ χ c p nd f hf f0) (SplitPlaceHeckeParameters.s_ex hl)
-    exact ⟨r, ⟨A.1, A.2.1, fun P hP hlP hD τ hτ hs => SplitPlaceHeckeParameters.frob_at hR kit hnd gu ES c p nd hl ι hα oc A hlP hD hτ hs⟩,
-      SplitPlaceHeckeParameters.pol A.1 (SplitPlaceHeckeParameters.conjSelfDual₂ hS kit hα oc hfU hf f0 A)⟩
-end HilbertGaloisRepresentation.A
 end
 end
 section
@@ -862,9 +702,6 @@ open RamanujanSelberg
 open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
 namespace PartialLFunctionPoleOrder
 variable {K : Type} [Field K] [NumberField K]
-theorem sat_uniq (f : Form K) {v : Pl K} {a b : Multiset ℂ} (h : Sat v f.φ a) (h' : Sat v f.φ b) : a = b := by
-  obtain ⟨π, -, s, -⟩ := RamanujanSelberg.dnF K f
-  rw [← (s v a h).2, (s v b h').2]
 theorem norm_sq_satake_lt (π : UC K) (v : Pl K) (hs : sph π v) : ∀ z ∈ sat π v, ‖z‖ ^ 2 < q v := by
   have ae : ∀ᶠ v in cofinite, sph π v :=
     (LocalHarmonicAnalysis.flathAll K π.1.1 π.1.2).unr.mono fun v hv => hv _ (satakeLocalComponentProperties_holds K π.1.1 π.1.2 v).2.1
@@ -898,10 +735,6 @@ namespace CyclicBaseChange
 open RamanujanSelberg CuspFormTheorems
 namespace UnitaryStrongMultiplicityOne
 variable {F : Type} [Field F] [NumberField F]
-theorem neBot : (cofinite : Filter (RamanujanSelberg.Pl F)).NeBot := by
-  have : Infinite (AdelicSymplecticBasics.Pl F) := inferInstance
-  have : Infinite (RamanujanSelberg.Pl F) := this
-  infer_instance
 theorem strong_multiplicity_one_unitaryCusp (π π' : AutomorphicRepresentationsGL.UC F) (hn : π.1.1 = π'.1.1)
     (h : ∀ᶠ v in cofinite, RamanujanSelberg.sat π v = RamanujanSelberg.sat π' v) : π = π' := by
   obtain ⟨⟨n, p⟩, n0, u⟩ := π
@@ -919,22 +752,6 @@ theorem strong_multiplicity_one_unitaryCusp (π π' : AutomorphicRepresentations
   obtain rfl : p = p' := LocalHarmonicAnalysis.multiplicityOne₄ F n _ _ w
   rfl
 end UnitaryStrongMultiplicityOne
-theorem inf_same {F : Type} [Field F] [NumberField F] {f g f' : Form F} {τ : F →+* ℂ} {l l' : Multiset ℂ}
-    (h : Same f g) (hl : HasInfinitesimalCharacter τ g.φ l) (h' : Same f f') (hl' : HasInfinitesimalCharacter τ f'.φ l') : l = l' := by
-  have := UnitaryStrongMultiplicityOne.neBot (F := F)
-  obtain ⟨π₀, -, s₀, -⟩ := dnF F f
-  obtain ⟨π₁, n₁, s₁, i₁, -⟩ := dnF F g
-  obtain ⟨π₂, n₂, s₂, i₂, -⟩ := dnF F f'
-  have e : ∀ᶠ v in cofinite, RamanujanSelberg.sat π₁ v = RamanujanSelberg.sat π₂ v ∧ ∃ a : Multiset ℂ, a.card = g.n ∧ a.card = f'.n := by
-    filter_upwards [h, h'] with v ⟨a, p, q⟩ ⟨a', p', q'⟩
-    have : a = a' := (s₀ v a p).2.symm.trans (s₀ v a' p').2
-    subst this
-    exact ⟨(s₁ v a q).2.trans (s₂ v a q').2.symm, a, q.1, q'.1⟩
-  obtain ⟨v, -, a, c, c'⟩ := e.exists
-  have hn : π₁.1.1 = π₂.1.1 := by rw [n₁, n₂, ← c, c']
-  have := UnitaryStrongMultiplicityOne.strong_multiplicity_one_unitaryCusp π₁ π₂ hn (e.mono fun _ x => x.1)
-  subst this
-  rw [← i₁ τ l hl, ← i₂ τ l' hl']
 end CyclicBaseChange
 end
 end
@@ -1013,7 +830,6 @@ end T
 open T
 theorem tb0 : ExactCuspidalBaseChange := tB0 op.op4.op3.supercuspidalCorrespondenceExists_holds op.op4.op3.recT TotallyRealFunctoriality.dict op.op4.op3.op2.smF op.op4.op3.recS op.bcW op.op4.op3.X2' reRes
   (bcF op.core.gl) one
-theorem cuspBC : BaseChangeCuspidalPrimeRank := cuspidalBaseChangeConclusion_holds RamanujanSelberg.tr RamanujanSelberg.mod RamanujanSelberg.dnF RamanujanSelberg.up (brC RamanujanSelberg.parU RamanujanSelberg.parS RamanujanSelberg.unramifiedParameterRestriction_holds tb0)
 end CyclicBaseChange
 section
 open NumberField MeasureTheory Matrix Filter
@@ -1068,10 +884,6 @@ noncomputable section
 namespace CyclicBaseChange.InertEulerFactor
 open RamanujanSelberg
 variable {K K' : Type} [Field K] [NumberField K] [Field K'] [NumberField K'] [Algebra K K']
-theorem sat_uniq {F : Type} [Field F] [NumberField F] (f : Form F) {v : Pl F} {a b : Multiset ℂ} (ha : Sat v f.φ a) (hb : Sat v f.φ b) :
-    a = b := by
-  obtain ⟨π, -, s, -⟩ := dnF F f
-  exact (s v a ha).2.symm.trans (s v b hb).2
 section gal
 variable [IsGalois K K']
 instance instSMulCommClassAlgEquivRingOfIntegers : SMulCommClass (K' ≃ₐ[K] K') (𝓞 K) (𝓞 K') where
@@ -1115,10 +927,7 @@ end QuaternionJacquetLanglands.U
 namespace HilbertGaloisRepresentation.A.M
 theorem auxiliaryStatements_hold : AllAdelicUnitaryGroupFacts := HilbertGaloisRepresentation.A.adelicUnitaryGroupFacts_of_strongApproximation QuaternionJacquetLanglands.U.hil QuaternionJacquetLanglands.U.uSoft QuaternionJacquetLanglands.U.uRes QuaternionJacquetLanglands.U.uSpan QuaternionJacquetLanglands.U.sa
 theorem notDet : NotDet := HilbertGaloisRepresentation.A.notDet QuaternionJacquetLanglands.U.uSoft QuaternionJacquetLanglands.U.uRes QuaternionJacquetLanglands.U.one
-theorem crisU (h : GaloisRepSteinbergPlace) : UnitaryGaloisRepCrystalline := HilbertGaloisRepresentation.A.crystalline_unitary_of_crystallineLimit auxiliaryStatements_hold genL int (levelRaising_of_satakeRatio genL) h (crLim' PerfectRingCohomology.boxCrystallineQuotientExists_holds)
-theorem gu0 (h : GaloisRepSupercuspidalPlace) : EigenformGaloisRepresentation := HilbertGaloisRepresentation.A.gu0 UnitarySimilitudeShimura.lim auxiliaryStatements_hold genL int (fs scLoc) h
 theorem aeS : AeS := HilbertGaloisRepresentation.A.aeS QuaternionJacquetLanglands.U.quaternion_fixed_vector_globalization QuaternionJacquetLanglands.U.uRes
-theorem g0 (h : GaloisRepSupercuspidalPlace) : G0 := HilbertGaloisRepresentation.A.g0 QuaternionJacquetLanglands.U.uRes auxiliaryStatements_hold notDet (gu0 h) eigSat aeS QuaternionJacquetLanglands.U.uSoft
 open CyclicBaseChange.T in
 theorem locT : SplitPlaceLocalDictionary := HilbertGaloisRepresentation.A.splitPlaceLocalDictionary_holds op.core.gl op.op4.op3.supercuspidalCorrespondenceExists_holds op.op4.op3.recS op.op4.op3.recT QuaternionJacquetLanglands.U.quaternion_fixed_vector_globalization QuaternionJacquetLanglands.U.uRes
 open CyclicBaseChange.T in
@@ -1126,6 +935,4 @@ theorem inT : InT := HilbertGaloisRepresentation.A.inT op.core.gl op.op4.op3.sup
 theorem fld : ClassFieldCompletionExtension := HilbertGaloisRepresentation.A.fld AutomorphicTensorProduct.fl UnitarySimilitudeShimura.stQ QuaternionJacquetLanglands.U.exQ
 open CyclicBaseChange.T in
 theorem upT (ji : QuaternionJacquetLanglands.GL2ToQuaternionTransfer) : UpT := HilbertGaloisRepresentation.A.upT op.core.gl op.op4.op3.X2' QuaternionJacquetLanglands.U.totallyRealBaseChangeCuspidal_holds ji QuaternionJacquetLanglands.U.ss QuaternionJacquetLanglands.U.uRes QuaternionJacquetLanglands.U.quaternion_fixed_vector_globalization
-theorem key (ji : QuaternionJacquetLanglands.GL2ToQuaternionTransfer) (h : GaloisRepSupercuspidalPlace) : Key := HilbertGaloisRepresentation.A.key QuaternionJacquetLanglands.U.uRes (g0 h) locT aeS fld (upT ji)
-theorem galU (gj : QuaternionJacquetLanglands.QuaternionToGL2Transfer) (ji : QuaternionJacquetLanglands.GL2ToQuaternionTransfer) (h : GaloisRepSupercuspidalPlace) : UnitaryGaloisCompatibilityAwayFromL := HilbertGaloisRepresentation.A.galoisRep_unitary_of_split_inert_dictionaries gj (g0 h) locT inT (key ji h)
 end HilbertGaloisRepresentation.A.M

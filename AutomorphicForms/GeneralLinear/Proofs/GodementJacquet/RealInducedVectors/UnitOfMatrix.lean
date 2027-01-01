@@ -32,40 +32,14 @@ theorem smooth_smul_function {f : GL (Fin n) ℝ → ℂ} (hf : IsSmoothOnRealGr
   have := ((h1 n f hf).2.2.1 0 c smooth_zero_function).1
   rwa [add_zero] at this
 
-theorem smooth_smul_add₂ {f f' : GL (Fin n) ℝ → ℂ} (hf : IsSmoothOnRealGroup f) (hf' : IsSmoothOnRealGroup f') (c : ℂ) : IsSmoothOnRealGroup (c • f + f') :=
-  ((h1 n f hf).2.2.1 f' c hf').1
-
-theorem wd_add {f f' : GL (Fin n) ℝ → ℂ} (hf : IsSmoothOnRealGroup f) (hf' : IsSmoothOnRealGroup f') (c : ℂ) (w : List (Fin n × Fin n)) :
-    wd w (c • f + f') = c • wd w f + wd w f' :=
-  ((h1 n f hf).2.2.1 f' c hf').2 w
-
 theorem smooth_wordDeriv_forall {f : GL (Fin n) ℝ → ℂ} (hf : IsSmoothOnRealGroup f) : ∀ w : List (Fin n × Fin n), IsSmoothOnRealGroup (wd w f)
   | [] => hf
   | p :: w => by rw [wd_cons]; exact ((h1 n _ (smooth_wordDeriv_forall hf w)).2.2.2.1 p).1
 
-theorem ind_wd {f : GL (Fin n) ℝ → ℂ} (hf : IsSmoothOnRealGroup f) {χ : ℕ → ℝˣ → ℂ} (hi : Ind χ f) :
-    ∀ w : List (Fin n × Fin n), Ind χ (wd w f)
-  | [] => hi
-  | p :: w => by rw [wd_cons]; exact ((h1 n _ (smooth_wordDeriv_forall h1 hf w)).2.2.2.1 p).2.1 χ (ind_wd hf hi w)
-
 theorem cont_wd {f : GL (Fin n) ℝ → ℂ} (hf : IsSmoothOnRealGroup f) (w : List (Fin n × Fin n)) : Continuous (wd w f) :=
   (h1 n _ (smooth_wordDeriv_forall h1 hf w)).1
 
-theorem smooth_rightTranslate₃ {f : GL (Fin n) ℝ → ℂ} (hf : IsSmoothOnRealGroup f) (g : GL (Fin n) ℝ) : IsSmoothOnRealGroup fun x => f (x * g) :=
-  (h1 n f hf).2.1 g
-
 end r1
-
-theorem ind_R {χ : ℕ → ℝˣ → ℂ} {f : GL (Fin n) ℝ → ℂ} (hi : Ind χ f) (g : GL (Fin n) ℝ) :
-    Ind χ fun x => f (x * g) := by
-  intro y t h hy
-  show f (y * dg t * h * g) = _ * f (h * g)
-  rw [mul_assoc (y * dg t) h g]; exact hi y t (h * g) hy
-
-theorem ind_lin {χ : ℕ → ℝˣ → ℂ} {f f' : GL (Fin n) ℝ → ℂ} (hi : Ind χ f) (hi' : Ind χ f') (c : ℂ) :
-    Ind χ (c • f + f') := by
-  intro y t g hy
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, hi y t g hy, hi' y t g hy]; ring
 
 theorem rp {a e : ℝ} (ha : 0 < a) (N : ℕ) (he : |e| ≤ N) : a ^ e ≤ max a a⁻¹ ^ N := by
   have h0 : 0 ≤ max a a⁻¹ := ha.le.trans (le_max_left _ _)

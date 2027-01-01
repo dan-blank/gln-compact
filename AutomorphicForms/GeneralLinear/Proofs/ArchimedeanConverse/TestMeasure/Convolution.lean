@@ -70,14 +70,4 @@ theorem cS_spec (hc : AdelicGLComponentProperties k n) (S : Finset (Pl k)) (h : 
   rw [dif_pos ex]
   exact ex.choose_spec
 
-theorem cS_j (hc : AdelicGLComponentProperties k n) {S : Finset (Pl k)} {u₀ : Pl k} (hu : u₀ ∈ S) (g : G k n) (x : GL (Fin n) (u₀.adicCompletion k)) :
-    EisensteinSums.cS S (g * finitePlaceEmbedding u₀ x) = EisensteinSums.cS S g * finitePlaceEmbedding u₀ x := by
-  refine hc.ext _ _ ?_ fun v => ?_
-  · rw [map_mul, (cS_spec hc S _).1, (cS_spec hc S _).1, (hc.jF u₀ x).1, one_mul]
-  · rw [map_mul, (cS_spec hc S _).2, (cS_spec hc S _).2, map_mul]
-    split_ifs with h
-    · rfl
-    · have : v ≠ u₀ := fun e => h (e ▸ hu)
-      rw [(hc.jF u₀ x).2.2 v this, one_mul]
-
 end GeneralLinearForms.Proofs₂.ConverseTestMeasure

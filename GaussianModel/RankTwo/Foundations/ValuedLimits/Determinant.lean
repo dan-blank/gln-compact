@@ -44,11 +44,6 @@ theorem LiesIn.mono (h : ϖ.LiesIn τ s t) (a : s' ≤ s) (b : t ≤ t') : ϖ.Li
 theorem LiesIn.mul (h : ϖ.LiesIn τ s t) (h' : ϖ.LiesIn τ' s' t') : ϖ.LiesIn (τ * τ') (s + s') (t + t') :=
   ⟨(ϖ.r_comp ..).trans (add_nonpos h.1 h'.1), neg_add_rev t t' ▸ (ϖ.r_comp ..).trans (add_nonpos h'.2 h.2)⟩
 
-theorem LiesIn.pow (h : ϖ.LiesIn τ s t) (n : ℕ) : ϖ.LiesIn (τ ^ n) (n * s) (n * t) := by
-  induction n with
-  | zero => simpa using .one
-  | succ n ih => simpa [pow_succ, add_mul] using ih.mul h
-
 theorem LiesIn.one_le (h : ϖ.LiesIn τ s t) (l : t < t') : 1 ≤ ϖ.r t' τ.1 := by linarith [h.2, ϖ.le_r_add_inv τ (s := t') (t := -t) (by linarith)]
 
 variable (ϖ) in

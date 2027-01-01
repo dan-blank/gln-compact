@@ -11,8 +11,6 @@ open scoped FourierTransform Real ContDiff
 
 variable {w x x' K C η : ℝ} {f : ℝ → ℝ} {g D D' : ℝ → ℂ}
 
-def smear (f : ℝ → ℝ) (x : ℝ) (g : ℝ → ℂ) : ℂ := ∫ ξ, f ξ * (expMulI₂ (ξ * x) * g ξ)
-
 namespace Window
 
 variable (W : Window w f)

@@ -69,17 +69,6 @@ def im (w : ℝ) (s : R) (t : ℝ) : Submodule M.Λ M.V := (M.deg (t - w)).map (
 
 def row (w : ℝ) (F : Set R) (t : ℝ) : Submodule M.Λ M.V := ⨆ f ∈ F, M.im w f t
 
-theorem im_le (h : s ∈ sec R w) (t) : M.im w s t ≤ M.deg t := map_le_iff_le_comap.2 fun _ m => by simpa using M.act_mem h m
-theorem ne_top (h : X ≤ M.deg t) : M.G X Z ≠ ∞ := ne_top_of_le_ne_top (M.finite t) (M.G.mono h bot_le)
-
-theorem im_mul (h : s ∈ sec R a) (k : s' ∈ sec R b) (t) : M.im (a + b) (s * s') t = (M.im b s' (t - a)).map (M.act a s) := by
-  rw [im, M.act_mul h k, Module.End.mul_eq_comp, map_comp, im, sub_sub]
-
-theorem im_mul_le (h : s ∈ sec R a) (k : s' ∈ sec R b) (t) : M.im (a + b) (s * s') t ≤ M.im a s t := (M.im_mul h k t).trans_le (map_mono (M.im_le k _))
-
-theorem im_add_le (h : s ∈ sec R w) (k : s' ∈ sec R w) (t) : M.im w (s + s') t ≤ M.im w s t ⊔ M.im w s' t := by
-  rw [im, M.act_add h k]; exact map_add_le ..
-
 theorem len_const (h : c ∈ consts R) (t) : M.len (M.im 0 c t) ⊥ = ‖c‖ * M.len (M.deg t) ⊥ := by
   let ρ : QuaternionForms.Const R →+* Module.End M.Λ (M.deg t) := .mk' {
     toFun c := (M.act 0 c).restrict fun _ m => by simpa using M.act_mem (const_mem c.mem) m
@@ -90,34 +79,10 @@ theorem len_const (h : c ∈ consts R) (t) : M.len (M.im 0 c t) ⊥ = ‖c‖ * 
   rw [M.G.top_bot_subtype, ← M.G.map_eq (M.deg t).injective_subtype, Submodule.map_bot, ← LinearMap.range_comp] at this
   rw [len, im, sub_zero]; nth_rw 1 [← (M.deg t).range_subtype]; rw [← LinearMap.range_comp]; exact this
 
-theorem len_small (h : s ∈ sec R w) (k : c ∈ consts R) (e : s * c = s) (t) : M.G (M.im w s t) ⊥ ≤ .ofReal (‖c‖ * M.len (M.deg (t - w)) ⊥) := by
-  rw [← M.len_const k, len, ENNReal.ofReal_toReal (M.ne_top (M.im_le (const_mem k) _))]
-  simpa [← M.im_mul h (const_mem k), e] using M.G.map_le (M.act w s) (M.im 0 c (t - w)) ⊥
-
 def Generated (T t : ℝ) : Prop := M.G (M.deg t) (M.row T (sec R T) t) = 0
 
 end Mod
 
 variable {𝔾 : Type} [Group 𝔾] [MulSemiringAction 𝔾 R] {Y : Geometry R} {𝓜 𝔤 : AddSubgroup R} {T C r : ℝ}
-
-theorem Geometry.flat (sym : Y.Symmetric 𝔾) (hom : Y.Homogeneous 𝔾 C) (S : Y.IsSystem w 𝓜) (N : Y.IsColumns w 𝔤) (equi : Equivariant 𝔾 (𝓜 : Set R) 𝔤)
-    (lo : 0 ≤ r) (hi : r ≤ 1) (pos : 0 < t) (le : C * t ≤ T) {f₀ : R} (x₀ : f₀ ∈ 𝓜)
-    (count : ∀ f ∈ 𝓜, ∀ u ∈ 𝔤, Y.len (Y.row f u t) < Y.len (Y.im f₀ t) + r * Y.len (Y.Γ t)) :
-    ∃ f ∈ 𝓜, ∀ (M : Mod R) (a : ℝ), M.Generated T (a - w) → M.len (M.row w 𝔤 a) (M.im w f a) ≤ r * M.len (M.deg (a - w)) ⊥ := by
-  obtain ⟨e, i, rfl⟩ := exists_idempotent (QuaternionForms.Const R) lo hi
-  have eq : Y.len (Y.im e t) = ‖e‖ * Y.len (Y.Γ t) := by
-    have := Y.toMod.len_const e.mem t
-    rwa [Mod.im, sub_zero] at this
-  obtain ⟨f, x, u, y, k, h⟩ := Geometry.exists_row sym hom S N equi e.mem (congrArg Const.val i) pos le x₀ (eq ▸ count)
-  refine ⟨f, x, fun M a gen => ENNReal.toReal_le_of_le_ofReal (mul_nonneg lo ENNReal.toReal_nonneg) ?_⟩
-  have : M.G (M.row w 𝔤 a) (M.im w f a ⊔ M.im w u a) = 0 := by
-    simp only [Mod.row, Gauge.iSup_eq_zero]
-    refine fun m z => M.G.zero_trans (nonpos_iff_eq_zero.1 ((M.G.map_le (M.act w m) ..).trans gen.le)) (M.G.eq_zero ?_)
-    simp only [Mod.row, Submodule.map_iSup, iSup_le_iff]
-    intro s k
-    obtain ⟨b, p, b', q, e⟩ := h m z s k
-    grw [← M.im_mul (N.le z) k, e, M.im_add_le (mul_mem_sec (S.le x) p) (mul_mem_sec (N.le y) q), M.im_mul_le (S.le x) p, M.im_mul_le (N.le y) q]
-  grw [M.G.triangle _ (M.im w f a ⊔ M.im w u a), this, zero_add, M.G.self_sup, M.G.anti_right bot_le]
-  exact M.len_small (N.le y) e.mem k a
 
 end FormsAsCovers.Blur

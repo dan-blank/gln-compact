@@ -39,30 +39,10 @@ def JacquetIntegralConvergenceBound : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [M
   ∃ C : ℝ, ∀ f ∈ NormalisedPrincipalSeries (𝕜 := 𝕜) (n := n) L, ∀ B : ℝ, (∀ o, IsUnitaryGL o → ‖f o‖ ≤ B) →
     Integrable (fun x => f (wl n * nN x)) (Measure.pi fun _ => μ) ∧ ∫ x, ‖f (wl n * nN x)‖ ∂(Measure.pi fun _ => μ) ≤ C * B
 def characterSignPow (𝕜 : Type) [RCLike 𝕜] (n : ℕ) (X : List CharacterEntry) : ℂ := ((X.map fun x => ch x (-1 : 𝕜ˣ)).prod) ^ (n - 1)
-def TranslatedEquationJointlyContinuous : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜), IsSelfDualMeasure μ → ∀ (n r : ℕ) (hr : r < n) (ν : Measure (GL (Fin r) 𝕜)), NuK ν → ∀ (β X : List CharacterEntry) (W : GL (Fin n) 𝕜 → ℂ),
-  β.length = n → X.length = r → IsWhittakerTypeWithGauges 1 W → GG μ (MonoidHom.id _) β W → ∀ f ∈ NormalisedPrincipalSeries (𝕜 := 𝕜) (n := r) X, ∃ (E : GL (Fin n) 𝕜 → GL (Fin r) 𝕜 → ℂ → ℂ) (σ : ℝ),
-    Continuous (fun p : GL (Fin n) 𝕜 × GL (Fin r) 𝕜 × ℂ => E p.1 p.2.1 p.2.2) ∧ (∀ y z, IsEntireBoundedInStrips (E y z)) ∧ ∀ y z (s : ℂ), σ < s.re →
-    INi μ ν (archZetaIntegrand hr.le (fun g => W (g * y)) (fun h => Wf μ (-1) X f (h * z)) s) ∧
-    ze μ ν hr.le (fun g => W (g * y)) (fun h => Wf μ (-1) X f (h * z)) s * GaussianGammaProductLeft 𝕜 (entrySums β X) s = E y z s ∧
-    (∀ x, Integrable (fun Y => W (sg n ^ r * hY x Y * y)) (muM μ r (n - r - 1))) ∧ INi μ ν (archDualZetaIntegrand μ (fun g => W (g * y)) (fun h => Wf μ (-1) X f (h * z)) (-s)) ∧
-    zd μ ν (fun g => W (g * y)) (fun h => Wf μ (-1) X f (h * z)) (-s) * characterSignPow 𝕜 n X * GaussianGammaProductRight 𝕜 (entrySums β X) (-s) = E y z (-s)
 def St_P5 : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜), IsSelfDualMeasure μ → ∀ (n r : ℕ) (hr : r < n) (ν : Measure (GL (Fin r) 𝕜)), NuK ν → ∀ (β X : List CharacterEntry) (W : GL (Fin n) 𝕜 → ℂ),
   β.length = n → X.length = r → IsWhittakerTypeWithGauges 1 W → GG μ (MonoidHom.id _) β W → ∀ f ∈ NormalisedPrincipalSeries (𝕜 := 𝕜) (n := r) X, ∃ (E : ℂ → ℂ) (σ : ℝ), IsEntireBoundedInStrips E ∧ ∀ s : ℂ, σ < s.re →
     INi μ ν (archZetaIntegrand hr.le W (Wf μ (-1) X f) s) ∧ ze μ ν hr.le W (Wf μ (-1) X f) s * GaussianGammaProductLeft 𝕜 (entrySums β X) s = E s ∧
     (∀ x, Integrable (fun Y => W (sg n ^ r * hY x Y)) (muM μ r (n - r - 1))) ∧ INi μ ν (archDualZetaIntegrand μ W (Wf μ (-1) X f) (-s)) ∧
     zd μ ν W (Wf μ (-1) X f) (-s) * characterSignPow 𝕜 n X * GaussianGammaProductRight 𝕜 (entrySums β X) (-s) = E (-s)
-def GodementJacquetConvergence₂ : Prop := ∀ (𝕜 : Type) [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜] (μ : Measure 𝕜), IsSelfDualMeasure μ → ∀ (n : ℕ) (ν : Measure (GL (Fin n) 𝕜)), NuK ν → ∀ W : GL (Fin n) 𝕜 → ℂ, IsWhittakerTypeWithGauges 1 W → IsWeightedSquareIntegrable μ ν W →
-  ∃ ε : ℝ, 0 < ε ∧ ∀ (Ψ : 𝓢(Mx n 𝕜, ℂ)) (s : ℂ), 1 / 2 - ε / 2 < s.re → IGc μ fun x => Ψ x.val * W x * mp x.val.det (s + ((n : ℂ) - 1) / 2)
 def pr (x : ℤ × ℂ) : List CharacterEntry := [((x.1.natAbs : ℤ) + 1, x.2 - (x.1.natAbs : ℂ) / 2), (0, x.2 + (x.1.natAbs : ℂ) / 2)]
-def bL (L : List (ℤ × ℂ)) : List CharacterEntry := L.flatMap pr
-def dualParameter (a : Multiset (ℤ × ℂ)) : Multiset (ℤ × ℂ) := a.map fun x => (-x.1, -x.2)
-def St_gam : Prop := ∀ (L : List (ℤ × ℂ)) (X : List CharacterEntry) (p : Multiset (ℤ × ℂ)), pR p = (X : Multiset CharacterEntry).map Prod.snd → p.map (fun x => (-x.1, x.2)) = p →
-  ∃ u : ℂ → ℂ, IsEntireFiniteOrderInStrips u ∧ IsEntireFiniteOrderInStrips (fun s => (u s)⁻¹) ∧ (∀ s, u s ≠ 0) ∧ ∀ s, GaussianGammaProductRight ℝ (entrySums (bL L) X) s * rg (lR (tR L p)) s = u s * GaussianGammaProductLeft ℝ (entrySums (bL L) X) s * rg (lR (dualParameter (tR L p))) (1 - s)
-def RealBlockRankinSelbergContinuation : Prop := ∀ μ : Measure ℝ, IsSelfDualMeasure μ → ∀ (r : ℕ) (ν : Measure (GL (Fin r) ℝ)), NuK ν → ∀ L : List (ℤ × ℂ), 2 * L.length = r + 1 → ∀ f₀ ∈ NormalisedPrincipalSeries (𝕜 := ℝ) (n := r + 1) (bL L),
-  ∀ X : List CharacterEntry, X.length = r → (∀ f ∈ NormalisedPrincipalSeries (𝕜 := ℝ) (n := r) X, IsWeightedSquareIntegrable μ ν (Wf μ (-1) X f) ∧ IsWeightedSquareIntegrable μ ν fun g => Wf μ (-1) X f (wl r * transposeInverse₃ g)) →
-  ∀ p : Multiset (ℤ × ℂ), pR p = (X : Multiset CharacterEntry).map Prod.snd → p.map (fun x => (-x.1, x.2)) = p → (∀ x ∈ p, |x.2.re| < 1 / 2) →
-  ∀ f ∈ NormalisedPrincipalSeries (𝕜 := ℝ) (n := r) X, ∃ (E : ℂ → ℂ) (σ : ℝ), IsEntireFiniteOrderInStrips E ∧ ∀ s : ℂ, σ < s.re →
-    ze μ ν r.le_succ (Wf μ 1 (bL L) f₀) (Wf μ (-1) X f) s * rg (lR (tR L p)) s = E s ∧
-    zd μ ν (Wf μ 1 (bL L) f₀) (Wf μ (-1) X f) (-s) * characterSignPow ℝ (r + 1) X * GaussianGammaProductRight ℝ (entrySums (bL L) X) (-s) * rg (lR (tR L p)) (-s) = E (-s) * GaussianGammaProductLeft ℝ (entrySums (bL L) X) (-s)
-
 end GeneralLinearForms.ArchimedeanRankinSelberg

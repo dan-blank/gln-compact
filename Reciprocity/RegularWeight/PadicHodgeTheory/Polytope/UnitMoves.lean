@@ -698,15 +698,6 @@ theorem crystalline_character_sums_potentially_connected : PDp p :=
   PermutationAlignment.pdp pol_thm letters column_swap_via_frobenius vert (endpointWithWeights₂ (bas p) fl1 ai fs (coeffAinfFacts_holds p) zlift (mov' p)) (cyc_thm p) (same p)
 
 variable {p} {n : ℕ}
-theorem chr_of_crys {H : Subgroup (Γ p)} {χ : Fin n → Γ p → (Qp p)ˣ} (h : Crys H (dgL χ)) :
-    ∃ a, Chr H χ a ∧ ∀ γ, HasHT H (dgL χ) γ (Finset.univ.val.map (a γ)) := by
-  have L := local_admissibility_laws p
-  have c := (L.diag n H χ h.1.1).1.1 h
-  have t := fun l => L.hodgeTateOfDeRham _ _ _ (L.cris_dR _ _ _ (c l))
-  choose M m1 m2 using fun l => (t l).2
-  choose a ha using fun γ l => Multiset.card_eq_one.1 (m1 l γ)
-  exact ⟨a, fun l => ⟨c l, fun γ => ha γ l ▸ m2 l γ⟩,
-    fun γ => (L.diag n H χ h.1.1).2.2 γ _ fun l => ⟨t l, ha γ l ▸ m2 l γ⟩⟩
 theorem rel_ht {ρ ρ' : LRep p n} (r : Rel ρ ρ') {H : Subgroup (Γ p)} (h : Crys H ρ) :
     ∃ H', Crys H' ρ' ∧ ∀ γ M, HasHT H ρ γ M ↔ HasHT H' ρ' γ M := by
   have L := local_admissibility_laws p

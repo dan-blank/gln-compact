@@ -46,14 +46,8 @@ theorem e3_tr_one (w : X.F → ℂ_[p]) : e3_tr (1 : ArithSemidirectProduct₂ A
 theorem e3_tr_inv (f : ArithSemidirectProduct₂ A) (w : X.F → ℂ_[p]) : e3_tr f⁻¹ (e3_tr f w) = w := by
   rw [← e3_tr_mul, inv_mul_cancel, e3_tr_one]
 
-theorem transport_transport_inv (f : ArithSemidirectProduct₂ A) (w : X.F → ℂ_[p]) : e3_tr f (e3_tr f⁻¹ w) = w := by
-  rw [← e3_tr_mul, mul_inv_cancel, e3_tr_one]
-
 theorem conjugateSubgroup_inv_conjugateSubgroup₂ (f : ArithSemidirectProduct₂ A) (V : Subgroup X.F) : conjugateSubgroup₄ f⁻¹ (conjugateSubgroup₄ f V) = V := by
   rw [← conjugateSubgroup_mul₂, inv_mul_cancel, conjugateSubgroup_one₂]
-
-theorem conjugateSubgroup_conjugateSubgroup_inv₂ (f : ArithSemidirectProduct₂ A) (V : Subgroup X.F) : conjugateSubgroup₄ f (conjugateSubgroup₄ f⁻¹ V) = V := by
-  rw [← conjugateSubgroup_mul₂, mul_inv_cancel, conjugateSubgroup_one₂]
 
 end
 end AbsoluteGrothendieck.CrossedProductTowers.E3

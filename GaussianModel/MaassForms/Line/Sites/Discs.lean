@@ -61,14 +61,6 @@ theorem exists_centre (r) (h : a ∈ disc ℓ R) : ∃ c ∈ centres ℓ r R, a 
   rw [Pi.sub_apply, sub_div' (zpow_ne_zero _ (NeZero.ne _)), norm_div_le, mul_comm, Rat.cast_sub]
   exact ((PadicInt.norm_le_pow_iff_mem_span_pow _ _).2 ((x i).appr_spec (R - r).toNat)).trans (zpow_le_zpow_right₀ one_lt_prime.le (by omega))
 
-open Classical in
-theorem sum_filter_centres {M : Type*} [AddCommMonoid M] (r) {n : (Fin 2 → ℚ) →₀ M} (h : ∀ a, n a ≠ 0 → a ∈ disc ℓ R) :
-    ∑ c ∈ centres ℓ r R, n.filter (· - c ∈ disc ℓ r) = n := by
-  ext a; simp only [Finsupp.finsetSum_apply, Finsupp.filter_apply]
-  by_cases z : n a = 0; · simp [z]
-  obtain ⟨c, m, e⟩ := exists_centre r (h a z)
-  rw [Finset.sum_eq_single_of_mem c m fun b k ne => ite_eq_right fun d => ne (centre_unique k m (by simpa using sub_mem e d)), ite_eq_left e]
-
 variable {K : Set (Plane ℓ)}
 
 theorem eventually_rat_eq_zero {K : Set (𝔸 ℓ)} (h : IsCompact K) :

@@ -136,9 +136,6 @@ protected theorem neg (h : S.Principal f) : S.Principal (-f) := ⟨h.1.neg, by s
 protected theorem sub (h : S.Principal f) (k : S.Principal g) : S.Principal (f - g) := h.add k.neg
 protected theorem smul (h : S.Principal f) (c : ℝ) : S.Principal (c • f) := ⟨h.1.smul c, by simp [h.2]⟩
 
-protected theorem sum {s : Finset α} (h : ∀ i ∈ s, S.Principal (F i)) : S.Principal (∑ i ∈ s, F i) :=
-  Finset.sum_induction F S.Principal (fun _ _ => .add) .zero h
-
 protected theorem shift (h : S.Principal f) (z) : S.Principal (Z.shift z f) := ⟨h.1.shift z, by simp [cls_shift h.1, h.2]⟩
 protected theorem adj (h : S.Principal f) : S.Principal (Z.adj f) := ⟨h.1.adj, by simp [h.2]⟩
 protected theorem energy (h : S.Principal f) : S.energy f = 0 := by simp [energy, pair, h.2]
@@ -174,7 +171,6 @@ theorem profile (h : S.Divisor ψ) : Profile ψ := h.smooth.profile
 @[simp] protected theorem zero : S.Divisor 0 := ⟨.zero, le_rfl⟩
 protected theorem add (h : S.Divisor φ) (k : S.Divisor ψ) : S.Divisor (φ + ψ) := ⟨h.1.add k.1, add_nonneg h.2 k.2⟩
 protected theorem smul (h : S.Divisor ψ) {c : ℝ} (p : 0 ≤ c) : S.Divisor (c • ψ) := ⟨h.1.smul c, smul_nonneg p h.2⟩
-protected theorem sum {s : Finset α} (h : ∀ i ∈ s, S.Divisor (F i)) : S.Divisor (∑ i ∈ s, F i) := Finset.sum_induction F S.Divisor (fun _ _ => .add) .zero h
 protected theorem shift (h : S.Divisor ψ) (z) : S.Divisor (Z.shift z ψ) := ⟨h.1.shift z, fun x => h.2 (x * z⁻¹)⟩
 protected theorem adj (h : S.Divisor ψ) : S.Divisor (Z.adj ψ) := ⟨h.1.adj, h.smooth.adj.2⟩
 end Divisor

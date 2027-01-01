@@ -38,9 +38,4 @@ def invariants (k : SubField Ω) (A : Flags Ω) : SubField Ω :=
   sInf {M | k ≤ M ∧ ∀ t > 0, ∀ F, exc ((truncate A F).A t) (truncate A F).zero = A.unit * t →
     ∀ (ι : Type) [Finite ι] (E : Flag (Ω.Sub ι)), (truncate A F).IsInvariant k.toClass t E → E.In (M ·)}
 
-structure SmoothCurve.IsModuli (c : SmoothCurve L) (M : SubField L) : Prop where
-  le : M ≤ c.field
-  eq {Ω : Lin} [Tensor Ω] [Complete Ω] {σ : PartialFieldEmb c.field Ω} {A : Flags Ω} : c.IsTangent (c.embed σ) A →
-    (σ.restrict le).range = invariants (σ.restrict (F := c.consts) fun _ _ _ => c.alg_of_const).range A
-
 end GaussianFoundations.Moduli

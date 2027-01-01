@@ -11,15 +11,6 @@ import Mathlib.Data.ENat.Lattice
 
 open IsLocalRing
 
-class Algebra.TopologicallyFG (R S : Type*) [CommRing R] [Ring S] [Algebra R S]
-    [TopologicalSpace S] [IsTopologicalRing S] : Prop where
-  out : ∃ s : Finset S, Dense (Algebra.adjoin R (s : Set S) : Set S)
-
-instance (priority := 100) instTopologicallyFGOfFiniteType {R S : Type*} [CommRing R] [Ring S] [Algebra R S]
-    [TopologicalSpace S] [IsTopologicalRing S] [Algebra.FiniteType R S] :
-    Algebra.TopologicallyFG R S where
-  out := have ⟨s, hs⟩ := Algebra.FiniteType.out (R := R) (A := S); ⟨s, by simp [hs]⟩
-
 open RingTheory in
 
 noncomputable def Module.depth (R M : Type*) [CommRing R] [IsLocalRing R]

@@ -17,8 +17,6 @@ variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n]
 def act (g : GA (frank n) (Fld n)) : Graph.Joint n →+ Graph.Joint n := (DistribSMul.toAddMonoidHom _ (resGL n g)).prodMap (DistribSMul.toAddMonoidHom _ (detGL n g))
 
 @[simp] theorem act_apply (g) (ψ : Graph.Joint n) : act g ψ = (resGL n g • ψ.1, detGL n g • ψ.2) := rfl
-theorem act_mul (g h : GA (frank n) (Fld n)) : act (g * h) = (act g).comp (act h) := AddMonoidHom.ext (by simp [mul_smul])
-
 variable [NeZero n] {𝓖 𝓖' : Setting L n}
 
 theorem maps_id (le : 𝓖.sights ⊆ 𝓖'.sights) : 𝓖'.factor.Maps 𝓖.factor (.id _) id where

@@ -81,9 +81,6 @@ def OnePrime : Prop := Always fun _ N ι => ∀ (F : Type) [Field F] [NumberFiel
 def Motivic : Prop := Always fun _ N ι => ∀ (F : Type) [Field F] [NumberField F] (Λ : Labels N F) (d a : ℕ) ρ α (ℓ : ℕ) [Fact ℓ.Prime] (j : ℚ_[ℓ] →+* ℂ),
   HasEigenvalues (d := d) Λ ρ α → (SlidingFunctions.IsIrreducible fun x => (ρ x).1) → (HasWeight ι ρ a ↔ IsMotiveAt j α a)
 
-def Central : Prop := Always fun Z _ ι => ∀ (d : ℕ) (ρ : (⊤ : Subgroup Z) →ₜ* Matrix.unitaryGroup (Fin d) ℂ), (SlidingFunctions.IsIrreducible fun x => (ρ x).1) →
-  (∀ t x, x.1 = Z.real t → ρ x = 1) → ((∃ a, HasWeight ι ρ a) ↔ ∀ (u : ℂˣ) x y, u.1.im = 0 → x.1 = ι (toWeil u) → Commute (ρ x) (ρ y))
-
 def Conjugates : Prop := Always fun _ N ι => ∀ (F : Type) [Field F] [NumberField F] (Λ : Labels N F) (d a : ℕ) ρ α (σ : ℂ →+* ℂ),
   HasWeight (d := d) ι ρ a → HasEigenvalues Λ ρ α →
     ∃ ρ' α', HasWeight (d := d) ι ρ' a ∧ HasEigenvalues Λ ρ' α' ∧ ∀ᶠ v in cofinite, polynomial α' a v = (polynomial α a v).map σ

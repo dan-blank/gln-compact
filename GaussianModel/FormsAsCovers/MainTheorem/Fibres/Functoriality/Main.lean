@@ -64,16 +64,4 @@ theorem Extends.single : ∀ᶠ T in theories P d, ∀ ⦃b χ M⦄, T.IsTest (T
     class_congr (h.exists_sum node).1 node.div trim.1 trim.2 fun _ _ m p q e => trim.eq p (h.isFinite z m (node.mem p q) e)] with T k eq b χ M t o
   exact (k t (t.mono fun _ m => m.mono fun _ _ => inf_le_left) M o).congr fun j => (eq j t o).symm
 
-theorem Extends.square (fam' : IsFamily pr') {φ'} (tame' : IsTame N φ') (h' : Extends pr' W ξ (weightOf N φ' ρ) (-s))
-    (same : sharp pr = sharp pr') (legs : special pr' 𝔭 = special pr 𝔭) :
-    ∀ᶠ T in theories P d, ∀ ⦃b χ M⦄, T.IsTest (T.LiesOn (leg pr 𝔭)) b χ → T.LiesOn (leg pr 𝔭) M →
-      Tendsto (fun j => T.op ((ζ * ξ).poly D j) χ M) atTop (𝓝 (T.res U (test pr T (weightOf N φ ρ) (special pr 𝔭) (test pr' T (weightOf N φ' ρ) (special pr 𝔭) χ)) M)) := by
-  have z := isSpecial fam rank good; have node := isNode_leg fam 𝔭
-  filter_upwards [h.tendsto_mul z (cut.isShort tame) node trim.right.1 trim.right.2 (trim.below 𝔭) le h' (legs ▸ isSpecial fam' rank good) (cut.isShort tame') le same,
-    class_congr ((h.exists_sum node).1.mul (h'.exists_sum (same ▸ node)).1) node.div trim.1 trim.2 fun _ _ m p q e => by
-      simp only [Exact.Class.mul_terms, Multiset.mem_bind, Multiset.mem_map] at m
-      obtain ⟨_, m, _, -, rfl⟩ := m
-      exact trim.eq p (h.isFinite z m (node.mem p q) (lt_min_iff.1 e).1)] with T k eq b χ M t o
-  exact (k t (t.mono fun _ m => m.mono fun _ _ => inf_le_left) M o).congr fun j => (eq j t o).symm
-
 end FormsAsCovers.Summit.Fibres

@@ -77,16 +77,6 @@ theorem exists_eq_const_of_isDivOf_zero (hL : Module.finrank k (LSp (0 : HDiv k 
   simp only [SetLike.val_smul, Algebra.smul_def, mul_one] at this
   exact this.symm
 
-def CPDesc_comp (x y : ConstantPreservingAut₃ k F) : ConstantPreservingAut₃ k F :=
-  ⟨y.σ.trans x.σ, fun c => by
-      obtain ⟨c1, h1⟩ := y.keep c
-      obtain ⟨c2, h2⟩ := x.keep c1
-      exact ⟨c2, by simp only [RingEquiv.trans_apply, h1, h2]⟩,
-    fun c => by
-      obtain ⟨c1, h1⟩ := x.keep_symm c
-      obtain ⟨c2, h2⟩ := y.keep_symm c1
-      exact ⟨c2, by rw [RingEquiv.symm_trans_apply, h1, h2]⟩⟩
-
 end DescA
 
 section DescC

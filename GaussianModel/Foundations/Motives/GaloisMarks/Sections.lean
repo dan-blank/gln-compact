@@ -22,15 +22,6 @@ variable (A : Setup D G) (w)
 def Zeros (U : Set Nat.Primes) (Ω ξ a : ℝ) (R : L.Sub Unit) : Prop :=
   ∀ g, Vanishes D U ((a - ((w : ℝ) ^ 7)⁻¹ / 2) * exp (ξ - A.t)) R (A.StripKernel w Ω ξ g)
 
-structure IsBand (Q : ℝ → L.Sub Unit) : Prop where
-  anti : Antitone Q
-  bdl (a : ℝ) : Bdl (Q a)
-  ht_le (a : ℝ) : ht (Q a) ≤ w * exp (-A.t)
-  on (a : ℝ) : On A.C.sites (Q a)
-  band : ∃ ϑ, IsOpenProfile ϑ ∧ mass ϑ = 1 ∧ (∀ z, 0 < ϑ z → A.Z.pos z < -(A.t + 1)) ∧ ∀ a ∈ Ioo (0 : ℝ) w, Q a = A.C.K w (a • ϑ)
-  le_rk : ∀ a ∈ Icc (0 : ℝ) w, w - a ≤ w * rk (Q a)
-  zeros {Ω ξ : ℝ} : w ^ 5 ≤ Ω → Beyond Ω ξ → ∀ a ∈ Icc (0 : ℝ) w, A.Zeros w {p | ξ + 1 < log p} Ω ξ a (Q a)
-
 structure Below (ξ₀ τ e : ℝ) (X : L.Sub Unit) : Prop where
   trimmed : Trimmed (w ^ 9 * exp (-A.t)) X
   le {Ω ξ : ℝ} : w ^ 5 ≤ Ω → Beyond Ω ξ → ξ₀ < ξ → 𝔼 g, exc X (A.StripKernel w Ω ξ g ⊔ A.Y ξ g τ) ≤ e * co G w (Ω ^ 2)⁻¹ (Ω ^ 5)⁻¹

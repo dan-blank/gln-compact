@@ -179,47 +179,12 @@ end HilbertGaloisRepresentation
 end
 end
 section
-open NumberField IsDedekindDomain Polynomial CharactersWithLocalConditions AutomorphyLiftingStatement
-open AutomorphicRepresentationsGL (Cusp)
-noncomputable section
-namespace HilbertGaloisRepresentation
-namespace ContragredientRepresentation
-
-section
-variable {F : Type} [Field F] [NumberField F] {L : Fld} [NumberField L] (e : F ≃+* L)
-  (E : AlgebraicClosure F ≃+* Qb)
-  (h : ∀ a, E (algebraMap F (AlgebraicClosure F) a) = algebraMap L Qb (e a))
-  {l : ℕ} [Fact l.Prime] (R : Rep 2 (Ol l))
-
-def rho (hR : IsHom (CharactersWithLocalConditions.Gal L) R) : Gal(AlgebraicClosure F/F) →* GL (Fin 2) (Ql l) :=
-  MonoidHom.mk' (fun τ => gen R (T e E h τ)) fun a b => by
-    simp only [gen, map_mul, hR _ (T_mem e E h a) _ (T_mem e E h b)]
-
-theorem rho_cont (hR : IsRep (CharactersWithLocalConditions.Gal L) R) : Continuous fun τ => (rho e E h R hR.1 τ).val :=
-  hR.2.comp_continuous (T_cont e E h) (T_mem e E h)
-
-end
-end ContragredientRepresentation
-
-end HilbertGaloisRepresentation
-end
-end
-section
 open scoped NumberField Classical
 open NumberField CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial
 noncomputable section
 namespace HilbertGaloisRepresentation.HilbertFormLemmas
 section
 variable {k k' : Fld} [NumberField k] [NumberField k']
-
-theorem iso_dec (h : k ≤ k') (P : Ideal Zb) (hP : P.IsMaximal) (hD : Dec P ⊓ Gal k ≤ Gal k') :
-    ∃ e : (PolarisedDeformation.pt k P hP).K ≃+* (PolarisedDeformation.pt k' P hP).K, WeilDeligneTheory.F.Ex (AutomorphicRepresentationsGL.incl h) e.toRingHom := by
-  obtain ⟨f, hf, -⟩ := WeilDeligneTheory.F.ext (PolarisedDeformation.pt k P hP) (PolarisedDeformation.pt k' P hP) ⟨h, rfl⟩
-  have d := WeilDeligneTheory.locDeg (x := PolarisedDeformation.pt k P hP) (y := PolarisedDeformation.pt k' P hP) ⟨h, rfl⟩ hf
-  have r : (PolarisedDeformation.pt k' P hP).D.relIndex (PolarisedDeformation.pt k P hP).D = 1 :=
-    Subgroup.relIndex_eq_one.2 fun g hg => ⟨hg.1, hD hg⟩
-  rw [r] at d
-  exact ⟨RingEquiv.ofBijective f ⟨f.injective, AutomorphicTensorProduct.surj_of_finrank_one f d⟩, ((WeilDeligneTheory.F.isExt_iff h).1 hf)⟩
 
 theorem split (d : HilbertGaloisRepresentation.A.CMQuaternionData) {F : Fld} [NumberField F] [IsTotallyReal F] (hF : F ≤ d.F) (P : Ideal Zb)
     (hP : P.IsMaximal) (hD : Dec P ⊓ Gal F ≤ Gal d.K) : conjPlace d.K (d.placeUnder₈ P hP) ≠ d.placeUnder₈ P hP := by
@@ -232,173 +197,11 @@ end
 section
 variable {l : ℕ} [Fact l.Prime] (ι : Ql l ≃+* ℂ) {K : Fld} [NumberField K]
 
-theorem exists_unit_eq_symm_rootOfUnity {z : ℂˣ} {m : ℕ} (hm : 0 < m) (hz : z ^ m = 1) : ∃ u : (Ol l)ˣ, ((u : Ol l) : Ql l) = ι.symm z := by
-  have hy : (ι.symm z) ^ m = 1 := by
-    rw [← map_pow, ← Units.val_pow_eq_pow_val, hz, Units.val_one, map_one]
-  have hn : ‖ι.symm z‖ = 1 := by
-    have := congrArg norm hy
-    rw [norm_pow, norm_one] at this
-    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hm.ne').1 this
-  let y : Ol l := ⟨ι.symm z, UnitarySimilitudeShimura.Cl.mem_Ol.2 hn.le⟩
-  have : y ^ m = 1 := Subtype.ext (by simp [y, hy])
-  exact ⟨(IsUnit.of_pow_eq_one this hm.ne').unit, rfl⟩
-
 def th (ψ : Gal K →* ℂˣ) (g : G) : (Ol l)ˣ :=
   if h : g ∈ Gal K then Classical.epsilon fun u : (Ol l)ˣ => ((u : Ol l) : Ql l) = ι.symm ((ψ ⟨g, h⟩)⁻¹ : ℂˣ) else 1
 
-theorem th_val {ψ : Gal K →* ℂˣ} {m : ℕ} (hm : 0 < m) (hψ : ∀ g, ψ g ^ m = 1) {g : G} (h : g ∈ Gal K) :
-    ((th ι ψ g : Ol l) : Ql l) = ι.symm ((ψ ⟨g, h⟩)⁻¹ : ℂˣ) := by
-  rw [th, dif_pos h]
-  exact Classical.epsilon_spec (exists_unit_eq_symm_rootOfUnity ι hm (by rw [inv_pow, hψ, inv_one]))
-
-theorem isCh_th {ψ : Gal K →* ℂˣ} {m : ℕ} (hm : 0 < m) (hψ : ∀ g, ψ g ^ m = 1) {N : Fld}
-    [FiniteDimensional ℚ N] (hN : ∀ g : Gal K, (g : G) ∈ Gal N → ψ g = 1) : TensorProductLifting.IsCh (Gal K) (th ι ψ) := by
-  refine ⟨fun a ha b hb => Units.ext (Subtype.ext ?_), fun g hg => ?_⟩
-  · change ((th ι ψ (a * b) : Ol l) : Ql l) = ((th ι ψ a : Ol l) : Ql l) * ((th ι ψ b : Ol l) : Ql l)
-    rw [th_val ι hm hψ (mul_mem ha hb), th_val ι hm hψ ha, th_val ι hm hψ hb, ← map_mul]
-    congr 1
-    rw [← Units.val_mul, ← mul_inv, ← map_mul]
-    rfl
-  · refine (continuousWithinAt_const : ContinuousWithinAt (fun _ : G => ((th ι ψ g : Ol l) : Ql l)) _ _).congr_of_eventuallyEq
-      ?_ rfl
-    have o : IsOpen ((fun h : G => g⁻¹ * h) ⁻¹' (Gal N : Set G)) :=
-      (isOpen_Gal N).preimage (continuous_const.mul continuous_id)
-    filter_upwards [nhdsWithin_le_nhds (o.mem_nhds (by simp [one_mem])), self_mem_nhdsWithin] with h h1 h2
-    rw [th_val ι hm hψ h2, th_val ι hm hψ hg]
-    have e : (⟨h, h2⟩ : Gal K) = ⟨g, hg⟩ * ⟨g⁻¹ * h, mul_mem (inv_mem hg) h2⟩ := by ext; simp
-    rw [e, map_mul, hN ⟨g⁻¹ * h, mul_mem (inv_mem hg) h2⟩ h1, mul_one]
-
-theorem th_ex (χ : AutomorphicRepresentationsGL.Hecke K) (hχ : IsOfFinOrder χ.χ) : ∃ θ : G → (Ol l)ˣ, TensorProductLifting.IsCh (Gal K) θ ∧
-    (∃ m, 0 < m ∧ ∀ g, θ g ^ m = 1) ∧ ∀ (P : Ideal Zb) (hP : P.IsMaximal) (w : (PolarisedDeformation.pt K P hP).W),
-      ι ((θ w : Ol l) : Ql l) = ((χ.loc (PolarisedDeformation.pt K P hP).v (WeilDeligneTheory.weilReciprocityMap (PolarisedDeformation.pt K P hP) w))⁻¹ : ℂˣ) := by
-  obtain ⟨r, r0, hr⟩ := isOfFinOrder_iff_pow_eq_one.1 hχ
-  obtain ⟨ψ, N, hN, hψN, a⟩ := AutomorphicRepresentationsGL.PotentialAutomorphyCyclicTowers.exists_artinCharacter_of_finite_order LocalCoefficients.wlf χ r0 fun x => by
-    simpa using DFunLike.congr_fun hr x
-  obtain ⟨m, hm, hψ⟩ := AutomorphicRepresentationsGL.finOrd hN hψN
-  refine ⟨th ι ψ, isCh_th ι hm hψ hψN, ⟨m, hm, fun g => Units.ext (Subtype.ext ?_)⟩, fun P hP w => ?_⟩
-  · by_cases h : g ∈ Gal K
-    · change ((th ι ψ g : Ol l) : Ql l) ^ m = 1
-      rw [th_val ι hm hψ h, ← map_pow, ← Units.val_pow_eq_pow_val, inv_pow, hψ, inv_one, Units.val_one, map_one]
-    · simp [th, h]
-  · have hw := PolarisedDeformation.hv.W_gal hP w.2
-    rw [th_val ι hm hψ hw, RingEquiv.apply_symm_apply, PolarisedDeformation.hv.artin_local_reciprocity_apply (AutomorphicRepresentationsGL.cont_fin hN hψN) a hP w hw]
 end
 variable {l : ℕ} [Fact l.Prime] (ι : Ql l ≃+* ℂ) {K : Fld} [NumberField K] {P : Ideal Zb}
-
-theorem semi_tw {R : Rep 2 (Ol l)} (θ : G → (Ol l)ˣ) (h : AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen R)) :
-    AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal K) (gen (TensorProductLifting.tw R θ)) := fun V hV => by
-  obtain ⟨V', h1, h2⟩ := h V fun g hg v hv => by
-    have := hV g hg v hv
-    rw [AutomorphicRepresentationsGL.gen_tw, Matrix.smul_mulVec] at this
-    exact (V.smul_mem_iff (by simp)).1 this
-  refine ⟨V', fun g hg v hv => ?_, h2⟩
-  rw [AutomorphicRepresentationsGL.gen_tw, Matrix.smul_mulVec]
-  exact V'.smul_mem _ (h1 g hg v hv)
-
-theorem gen_pow {R : Rep 2 (Ol l)} (hR : IsRep (Gal K) R) {g : G} (hg : g ∈ Gal K) (k : ℕ) :
-    gen R (g ^ k) = gen R g ^ k := by
-  have one : R 1 = 1 := by
-    have := hR.1 1 (one_mem _) 1 (one_mem _)
-    rw [mul_one] at this
-    exact mul_eq_left.1 this.symm
-  induction k with
-  | zero => simp [gen, one]
-  | succ k ih =>
-    rw [pow_succ, pow_succ, ← ih]
-    simp only [gen, hR.1 _ (pow_mem hg k) _ hg, map_mul]
-
-theorem tr_map (M : Matrix (Fin 2) (Fin 2) (Ql l)) : (M.map ι).trace = ι M.trace := by
-  simp [Matrix.trace_fin_two]
-
-theorem charpoly_weil_eq_polyOf {R : Rep 2 (Ol l)} (hR : IsRep (Gal K) R) {hP : P.IsMaximal} (β : Fin 2 → (PolarisedDeformation.pt K P hP).Kˣ →* ℂˣ)
-    (hT : ∀ g : (PolarisedDeformation.pt K P hP).W, ι (gen R g).val.trace = ∑ a, (β a (WeilDeligneTheory.weilReciprocityMap _ g) : ℂ)) (g : (PolarisedDeformation.pt K P hP).W)
-    (b : Fin 2 → ℂ) (hb : ∀ a, (β a (WeilDeligneTheory.weilReciprocityMap _ g) : ℂ) = b a) :
-    ((gen R g).val.map ι).charpoly = AutomorphicRepresentationsGL.polyOf (Finset.univ.val.map b) := by
-  have hg : (g : G) ∈ Gal K := PolarisedDeformation.hv.W_gal hP g.2
-  set A := (gen R g).val.map ι with hA
-  have tr : ∀ k : ℕ, (A ^ k).trace = ∑ a, b a ^ k := fun k => by
-    have e1 : A ^ k = ((gen R (g ^ k : (PolarisedDeformation.pt K P hP).W)).val).map ι := by
-      have : ((g ^ k : (PolarisedDeformation.pt K P hP).W) : G) = (g : G) ^ k := by simp
-      rw [this, gen_pow hR hg k, Units.val_pow_eq_pow_val, hA]
-      exact (map_pow (ι.toRingHom.mapMatrix) _ k).symm
-    rw [e1, tr_map, hT, map_pow]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    rw [map_pow, Units.val_pow_eq_pow_val, hb]
-  have roots : A.charpoly.roots = Finset.univ.val.map b := AutomorphicRepresentationsGL.psum_inj fun k => by
-    rw [← AutomorphicRepresentationsGL.tr_pow, tr, Multiset.map_map]
-    rfl
-  rw [AutomorphicRepresentationsGL.charpoly_eq_polyOf_roots A, roots]
-
-theorem unip {A : Matrix (Fin 2) (Fin 2) ℂ} (h2 : (A - 1) ^ 2 = 0) {e : ℕ} (he : 0 < e) (h : A ^ e = 1) : A = 1 := by
-  set N := A - 1 with hN
-  have hA : A = 1 + N := by simp [hN]
-  have nn : N * N = 0 := by rwa [sq] at h2
-  have pw : ∀ k : ℕ, A ^ k = 1 + (k : ℂ) • N := fun k => by
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      rw [pow_succ, ih, hA]
-      simp only [mul_add, add_mul, mul_one, one_mul, Matrix.smul_mul, nn, smul_zero, add_zero, Nat.cast_succ, add_smul,
-        one_smul]
-      abel
-  have := pw e
-  rw [h] at this
-  have z : (e : ℂ) • N = 0 := by simpa using this.symm
-  have n0 : N = 0 := (smul_eq_zero.1 z).resolve_left (by exact_mod_cast he.ne')
-  rw [hA, n0, add_zero]
-
-theorem frob_tr {R : Rep 2 (Ol l)} (hR : IsRep (Gal K) R) {hP : P.IsMaximal} (β : Fin 2 → (PolarisedDeformation.pt K P hP).Kˣ →* ℂˣ)
-    (hT : ∀ g : (PolarisedDeformation.pt K P hP).W, ι (gen R g).val.trace = ∑ a, (β a (WeilDeligneTheory.weilReciprocityMap _ g) : ℂ))
-    (hu : ∀ a (u : (PolarisedDeformation.pt K P hP).Kˣ), ‖(u : (PolarisedDeformation.pt K P hP).K)‖ = 1 → β a u = 1)
-    (hf : ∀ g ∈ Ine P ⊓ Gal K, ∃ e, 0 < e ∧ gen R g ^ e = 1) :
-    PolarisedDeformation.UnramifiedWithFrobeniusCharpoly ι K P R (AutomorphicRepresentationsGL.polyOf (Finset.univ.val.map fun a => (β a (SymplecticTransfer.unif (PolarisedDeformation.pt K P hP).v) : ℂ))) := by
-  have := hP
-  have Rc := WeilDeligneTheory.rec' ClassFieldsTheory.classFieldTheory_of_reciprocity WeilDeligneTheory.weil
-  refine ⟨fun g hg => ?_, fun φ hφ => ?_⟩
-  · have hW : g ∈ (PolarisedDeformation.pt K P hP).W := WeilDeligneTheory.localInertiaGroup_le_weilGroup hg
-    have d0 : WeilDeligneTheory.deg K P g = 0 := (WeilDeligneTheory.deg_eq_zero hW).2 hg
-    have n1 : ‖((WeilDeligneTheory.weilReciprocityMap (PolarisedDeformation.pt K P hP) ⟨g, hW⟩ : (PolarisedDeformation.pt K P hP).Kˣ) : (PolarisedDeformation.pt K P hP).K)‖ = 1 := by
-      have := SymplecticTransfer.norm_of_val (PolarisedDeformation.pt K P hP).v ((Rc.val (PolarisedDeformation.pt K P hP) ⟨g, hW⟩).trans (congrArg _ d0))
-      simpa using this
-    have cp := charpoly_weil_eq_polyOf ι hR β hT ⟨g, hW⟩ (fun _ => 1) fun a => by rw [hu a _ n1, Units.val_one]
-    obtain ⟨e, he, hge⟩ := hf g hg
-    set A := (gen R g).val.map ι with hA
-    have ch : A.charpoly = (X - C 1) ^ 2 := by
-      refine cp.trans ?_
-      simp [AutomorphicRepresentationsGL.polyOf, sq]
-    have h2 : (A - 1) ^ 2 = 0 := by
-      have := Matrix.aeval_self_charpoly A
-      rw [ch] at this
-      simpa using this
-    have hAe : A ^ e = 1 := by
-      have : (gen R g).val ^ e = 1 := by rw [← Units.val_pow_eq_pow_val, hge, Units.val_one]
-      rw [hA]
-      have e2 := map_pow (ι.toRingHom.mapMatrix) (gen R g).val e
-      rw [this, map_one] at e2
-      exact e2.symm
-    have A1 := unip h2 he hAe
-    refine Units.ext (Matrix.ext fun i j => Subtype.ext ?_)
-    have := congrFun (congrFun A1 i) j
-    rw [hA] at this
-    have e3 : ι ((gen R g).val i j) = ι ((1 : Matrix (Fin 2) (Fin 2) (Ql l)) i j) := by
-      rw [Matrix.map_apply] at this
-      rw [this]
-      by_cases c : i = j <;> simp [Matrix.one_apply, c]
-    have e4 := ι.injective e3
-    by_cases c : i = j <;> simpa [gen, Matrix.one_apply, c] using e4
-  · have hW : φ ∈ (PolarisedDeformation.pt K P hP).W := WeilDeligneTheory.mem_weilGroup_of_isFrob hφ
-    let w₀ : (PolarisedDeformation.pt K P hP).W := ⟨φ, hW⟩
-    have n0 : ‖((WeilDeligneTheory.weilReciprocityMap (PolarisedDeformation.pt K P hP) w₀ : (PolarisedDeformation.pt K P hP).Kˣ) : (PolarisedDeformation.pt K P hP).K)‖ = SymplecticTransfer.qv (PolarisedDeformation.pt K P hP).v ^ (1 : ℤ) :=
-      SymplecticTransfer.norm_of_val (PolarisedDeformation.pt K P hP).v ((Rc.val _ w₀).trans (congrArg _ (WeilDeligneTheory.deg_frob hφ)))
-    have n1 : ‖((WeilDeligneTheory.weilReciprocityMap (PolarisedDeformation.pt K P hP) w₀ * SymplecticTransfer.unif (PolarisedDeformation.pt K P hP).v : (PolarisedDeformation.pt K P hP).Kˣ) : (PolarisedDeformation.pt K P hP).K)‖ = 1 := by
-      rw [Units.val_mul, norm_mul, n0, SymplecticTransfer.norm_unif, zpow_one, mul_inv_cancel₀ (SymplecticTransfer.residueCard_ne_zero₄ _)]
-    have hb : ∀ a, (β a (WeilDeligneTheory.weilReciprocityMap _ w₀⁻¹) : ℂ) = (β a (SymplecticTransfer.unif (PolarisedDeformation.pt K P hP).v) : ℂ) := fun a => by
-      have e1 := hu a _ n1
-      rw [map_mul] at e1
-      rw [map_inv, map_inv, eq_inv_of_mul_eq_one_right e1]
-    have := charpoly_weil_eq_polyOf ι hR β hT w₀⁻¹ _ hb
-    rw [← this, ← Matrix.charpoly_map]
-    rfl
 
 end HilbertGaloisRepresentation.HilbertFormLemmas
 end
@@ -412,14 +215,6 @@ open AutomorphicComparison (Rp GLv)
 noncomputable section
 namespace HilbertGaloisRepresentation.HilbertFormLemmas
 section
-theorem univ_val_map_fin_two {α : Type*} (f : Fin 2 → α) : Finset.univ.val.map f = ({f 0, f 1} : Multiset α) := by
-  simp [Fin.univ_val_map, List.ofFn_succ]
-  rfl
-
-theorem completionEquiv_property_symm {K L : Type} [Field K] [NumberField K] [Field L] [NumberField L] {v : AdelicSymplecticBasics.Pl K} {w : AdelicSymplecticBasics.Pl L}
-    {c : AdelicSymplecticBasics.Fv K v ≃+* AdelicSymplecticBasics.Fv L w} (h : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso c) : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso c.symm :=
-  ⟨fun a => by rw [← h.nrm (c.symm a), RingEquiv.apply_symm_apply], h.q.symm⟩
-
 theorem order_eq_of_norm_eq_zpow (x : WeilDeligneTheory.Pt) (u : x.Kˣ) (n : ℤ) (h : ‖(u : x.K)‖ = SymplecticTransfer.qv x.v ^ (-n)) : WeilDeligneTheory.E.F.od u = n := by
   have e := SymplecticTransfer.norm_of_val x.v (WeilDeligneTheory.E.F.valued_eq_exp_neg_ord₂ u)
   rw [h] at e
@@ -430,148 +225,10 @@ theorem nu_unit (x : WeilDeligneTheory.Pt) (s : ℂ) (u : x.Kˣ) (h : ‖(u : x.
   have := order_eq_of_norm_eq_zpow x u 0 (by simpa using h)
   exact Units.ext (by rw [PolarisedDeformation.kb.normPowerChar_apply_eq_cpow, this]; simp)
 
-theorem nu_unif (x : WeilDeligneTheory.Pt) (s : ℂ) : ((BaseChangeAndInduction.nu x s (SymplecticTransfer.unif x.v) : ℂˣ) : ℂ) = (SymplecticTransfer.qv x.v : ℂ) ^ (-s) := by
-  have := order_eq_of_norm_eq_zpow x (SymplecticTransfer.unif x.v) 1 (by rw [SymplecticTransfer.norm_unif, zpow_neg, zpow_one])
-  rw [PolarisedDeformation.kb.normPowerChar_apply_eq_cpow, this]
-  simp
-
 variable (d : HilbertGaloisRepresentation.A.CMQuaternionData)
 
-abbrev cw (χ : Hecke d.K) (P : Ideal Zb) (hP : P.IsMaximal) : BaseChangeAndInduction.Chr (PolarisedDeformation.pt d.K P hP) := χ.loc (d.placeUnder₈ P hP)
-
-theorem loc_data (hG : BaseChangeAndInduction.Glob) (hE : BaseChangeAndInduction.LocalExponentBounds) {π' : Cusp d.F (Fin 2)} (hu : π'.Unitary) (χ : Hecke d.K)
-    {P : Ideal Zb} {hP : P.IsMaximal} (e : (PolarisedDeformation.pt d.F P hP).K ≃+* (PolarisedDeformation.pt d.K P hP).K) (tp : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso e)
-    (hs : (π'.loc (PolarisedDeformation.pt d.F P hP).v).Sph) : ∃ z : Fin 2 → ℂ, (∀ a, |(z a).re| < 1 / 2) ∧
-      AutomorphicTensorProduct.sat (π'.loc (PolarisedDeformation.pt d.F P hP).v) = Finset.univ.val.map (fun a => (SymplecticTransfer.qv (PolarisedDeformation.pt d.F P hP).v : ℂ) ^ (-(z a))) ∧
-      supp (cl (x := PolarisedDeformation.pt d.K P hP) (QuaternionJacquetLanglands.locU χ e (π'.loc (PolarisedDeformation.pt d.F P hP).v))) =
-        Finset.univ.val.map fun a => BaseChangeAndInduction.ch (cw d χ P hP * BaseChangeAndInduction.nu (PolarisedDeformation.pt d.K P hP) (z a)) := by
-  obtain ⟨Z, hZ, hb, hsat⟩ := BaseChangeAndInduction.QuadraticBaseChangeDatum.sph_supp hG hE hu hs
-  have dm2 : dm (AutomorphicTensorProduct.localComponentClass π' (PolarisedDeformation.pt d.F P hP).v) = 2 := BaseChangeAndInduction.CuspFormLocalComponents₂.rank_localComponent π' _
-  have pos : 0 < dm (AutomorphicTensorProduct.localComponentClass π' (PolarisedDeformation.pt d.F P hP).v) := by rw [dm2]; exact two_pos
-  have card := PolarisedDeformation.kb.card_of_supp pos Z hZ
-  rw [dm2] at card
-  obtain ⟨a, b, rfl⟩ := Multiset.card_eq_two.1 card
-  refine ⟨![a, b], fun i => hb _ ?_, ?_, ?_⟩
-  · fin_cases i <;> simp
-  · rw [hsat, univ_val_map_fin_two]
-    simp
-    rfl
-  · let x := WeilDeligneTheory.ptV d.F (PolarisedDeformation.pt d.F P hP).v
-    let y := PolarisedDeformation.pt d.K P hP
-    let c : y.K ≃+* x.K := e.symm
-    have tc : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso c := completionEquiv_property_symm tp
-    have e1 : cl (x := y) (QuaternionJacquetLanglands.locU χ e (π'.loc (PolarisedDeformation.pt d.F P hP).v)) =
-        BaseChangeAndInduction.tw (x := y) (cw d χ P hP) (BaseChangeAndInduction.pull c.toRingHom (AutomorphicTensorProduct.localComponentClass π' (PolarisedDeformation.pt d.F P hP).v)) := by
-      have p := BaseChangeAndInduction.pull_cl (x := x) (y := y) c.toRingHom (π'.loc (PolarisedDeformation.pt d.F P hP).v)
-      have t := BaseChangeAndInduction.tw_cl (x := y) (cw d χ P hP) (BaseChangeAndInduction.pR c.toRingHom (π'.loc (PolarisedDeformation.pt d.F P hP).v))
-      exact t.symm.trans (congrArg (BaseChangeAndInduction.tw _) p.symm)
-    have dmp : 0 < dm (BaseChangeAndInduction.pull c.toRingHom (AutomorphicTensorProduct.localComponentClass π' (PolarisedDeformation.pt d.F P hP).v)) := by rw [BaseChangeAndInduction.rank_pull_class tc]; exact pos
-    rw [e1, BaseChangeAndInduction.supp_tw (x := y) (χ := cw d χ P hP) (AutomorphicRepresentationsGL.Hecke.loc_cont χ _) dmp, BaseChangeAndInduction.supp_pull tc pos, hZ]
-    simp only [Multiset.map_map, Function.comp_apply]
-    have f : ∀ t : ℂ, BaseChangeAndInduction.tw (x := y) (cw d χ P hP) (BaseChangeAndInduction.pull c.toRingHom (BaseChangeAndInduction.ch (BaseChangeAndInduction.nu x t))) =
-        BaseChangeAndInduction.ch (cw d χ P hP * BaseChangeAndInduction.nu y t) := fun t => by
-      rw [BaseChangeAndInduction.pull_character_class, BaseChangeAndInduction.nu_pull tc, BaseChangeAndInduction.twist_charClass]
-    refine (Multiset.map_congr rfl fun t _ => f t).trans ?_
-    rw [univ_val_map_fin_two]
-    rfl
 end
 end HilbertGaloisRepresentation.HilbertFormLemmas
 
-namespace HilbertGaloisRepresentation
-namespace HilbertFormLemmas
-variable {l : ℕ} [Fact l.Prime] (ι : Ql l ≃+* ℂ)
-
-theorem pow_fin {r₀ : Rep 2 (Ol l)} {θ : G → (Ol l)ˣ} {g : G} {e m : ℕ} (h1 : r₀ g ^ e = 1) (h2 : θ g ^ m = 1) :
-    gen (TensorProductLifting.tw r₀ θ) g ^ (e * m) = 1 := by
-  have c1 : ((θ g : Ol l) : Ql l) ^ m = 1 := by
-    have := congrArg (fun u : (Ol l)ˣ => ((u : Ol l) : Ql l)) h2
-    simpa using this
-  have g1 : (gen r₀ g).val ^ e = 1 := by
-    have : gen r₀ g ^ e = 1 := by simp only [gen, ← map_pow, h1, map_one]
-    rw [← Units.val_pow_eq_pow_val, this, Units.val_one]
-  refine Units.ext ?_
-  have c2 : ((θ g : Ol l) : Ql l) ^ (e * m) = 1 := by rw [mul_comm, pow_mul, c1, one_pow]
-  rw [Units.val_pow_eq_pow_val, AutomorphicRepresentationsGL.gen_tw, _root_.smul_pow, c2, pow_mul, g1, one_pow, one_smul, Units.val_one]
-
-theorem frob_at (d : A.CMQuaternionData) (hG : BaseChangeAndInduction.Glob) (hE : BaseChangeAndInduction.LocalExponentBounds) {F : Fld} [NumberField F] [IsTotallyReal F] (hF : F ≤ d.F)
-    {π : Cusp F (Fin 2)} {π' : Cusp d.F (Fin 2)} (hu : π'.Unitary)
-    (hs : ∀ w, (π.loc (AutomorphicTensorProduct.und hF w)).Sph → (π'.loc w).Sph ∧
-      AutomorphicTensorProduct.sat (π'.loc w) = (AutomorphicTensorProduct.sat (π.loc (AutomorphicTensorProduct.und hF w))).map (· ^ AutomorphicTensorProduct.fd hF w))
-    {σ : Submodule ℂ (QuaternionJacquetLanglands.FiniteAdelicGL2 d.F → ℂ)} (hL : ∀ v, QuaternionJacquetLanglands.Loc σ v (π'.loc v)) (χ : Hecke d.K)
-    {r₀ : Rep 2 (Ol l)} (hr : IsRep (Gal d.K) r₀) {θ : G → (Ol l)ˣ} (hθ : TensorProductLifting.IsCh (Gal d.K) θ) {m : ℕ} (hm : 0 < m)
-    (hθm : ∀ g, θ g ^ m = 1)
-    (hθ2 : ∀ (P : Ideal Zb) (hP : P.IsMaximal) (w : (PolarisedDeformation.pt d.K P hP).W),
-      ι ((θ w : Ol l) : Ql l) = ((χ.loc (PolarisedDeformation.pt d.K P hP).v (WeilDeligneTheory.weilReciprocityMap (PolarisedDeformation.pt d.K P hP) w))⁻¹ : ℂˣ))
-    (hl : ∀ (P : Ideal Zb) (hP : P.IsMaximal), (l : Zb) ∉ P → ∀ τ : Rp (GLv (Fin 2) (d.placeUnder₈ P hP)),
-      conjPlace d.K (d.placeUnder₈ P hP) ≠ d.placeUnder₈ P hP → QuaternionJacquetLanglands.IsSplitPlaceComponent d.F σ χ (d.placeUnder₈ P hP) τ →
-      ∀ ξ : Fin 2 → BaseChangeAndInduction.Chr (PolarisedDeformation.pt d.K P hP), (∀ a, Continuous (ξ a)) →
-        supp (cl (x := PolarisedDeformation.pt d.K P hP) τ) = Finset.univ.val.map (fun a => BaseChangeAndInduction.ch (ξ a)) →
-        (∀ a b, ξ a ≠ ξ b * BaseChangeAndInduction.nu _ 1) → (∃ e, 0 < e ∧ ∀ g ∈ Ine P ⊓ Gal d.K, r₀ g ^ e = 1) ∧
-          ∀ g : (PolarisedDeformation.pt d.K P hP).W, ι (gen r₀ g).val.trace = ∑ a, WeilDeligneTheory.chQ _ (ξ a * BaseChangeAndInduction.nu _ (-1 / 2)) g)
-    (P : Ideal Zb) (hP : P.IsMaximal) (nl : (l : Zb) ∉ P) (hD : Dec P ⊓ Gal F ≤ Gal d.K)
-    (hS : (π.loc (PolarisedDeformation.pt F P hP).v).Sph) : PolarisedDeformation.UnramifiedWithFrobeniusCharpoly ι d.K P (TensorProductLifting.tw r₀ θ) (unitaryFrobeniusPolynomial π P hP) := by
-  have hD1 : Dec P ⊓ Gal F ≤ Gal d.F := hD.trans (Gal_anti d.le)
-  have hD2 : Dec P ⊓ Gal d.F ≤ Gal d.K := fun g hg => hD ⟨hg.1, Gal_anti hF hg.2⟩
-  obtain ⟨e₂, he₂⟩ := iso_dec hF P hP hD1
-  obtain ⟨e₁, he₁⟩ := iso_dec d.le P hP hD2
-  have s₂ : BaseChangeAndInduction.IsSplitCompletionIso (AutomorphicRepresentationsGL.incl hF) (PolarisedDeformation.pt F P hP).v (PolarisedDeformation.pt d.F P hP).v e₂ := he₂
-  have s₁ : BaseChangeAndInduction.IsSplitCompletionIso (AutomorphicRepresentationsGL.incl d.le) (PolarisedDeformation.pt d.F P hP).v (PolarisedDeformation.pt d.K P hP).v e₁ := he₁
-  have f₂ := BaseChangeAndInduction.SupportCharacterSeparation.residueDegree_of_localIso s₂
-  have u₂ := BaseChangeAndInduction.placeUnder_eq_of_splE s₂
-  have tp₁ : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso e₁ := BaseChangeAndInduction.splE_incl s₁ (BaseChangeAndInduction.SupportCharacterSeparation.residueDegree_of_localIso s₁)
-  have tp₂ : AutomorphicRepresentationsGL.Ld.IsNormPreservingLocalIso e₂ := BaseChangeAndInduction.splE_incl s₂ f₂
-  obtain ⟨ps, es⟩ := hs (PolarisedDeformation.pt d.F P hP).v (by rw [u₂]; exact hS)
-  rw [u₂, f₂] at es
-  simp only [pow_one, Multiset.map_id'] at es
-  obtain ⟨z, hz, hsz, hsupp⟩ := loc_data d hG hE hu χ e₁ tp₁ ps
-  have lu : QuaternionJacquetLanglands.IsSplitPlaceComponent d.F σ χ (d.placeUnder₈ P hP) (QuaternionJacquetLanglands.locU χ e₁ (π'.loc (PolarisedDeformation.pt d.F P hP).v)) :=
-    ⟨_, e₁, _, he₁, hL _, rfl⟩
-  obtain ⟨⟨e, he, hp⟩, ht⟩ := hl P hP nl _ (split d hF P hP hD) lu (fun a => cw d χ P hP * BaseChangeAndInduction.nu _ (z a))
-    (fun a => (AutomorphicRepresentationsGL.Hecke.loc_cont χ _).mul (WeilDeligneTheory.E.continuous_normQuasicharacter (z a))) hsupp fun a b h =>
-    PolarisedDeformation.kc.no_link (x := PolarisedDeformation.pt d.K P hP) (a := BaseChangeAndInduction.nu _ (z a)) (b := BaseChangeAndInduction.nu _ (z b)) (hz a) (hz b) (fun _ => rfl) (fun _ => rfl)
-      (mul_left_cancel (a := cw d χ P hP) (h.trans (mul_assoc (cw d χ P hP) _ _)))
-  have fr := frob_tr ι (AutomorphicRepresentationsGL.rep_tw hr hθ) (hP := hP) (fun a => BaseChangeAndInduction.nu _ (z a) * BaseChangeAndInduction.nu _ (-1 / 2)) (fun g => by
-      rw [AutomorphicRepresentationsGL.gen_tw, Matrix.trace_smul, smul_eq_mul, map_mul, hθ2 P hP g, ht g, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun a _ => ?_
-      rw [WeilDeligneTheory.chQ, WeilDeligneTheory.subgroupExtendByZero_coe]
-      simp only [MonoidHom.mul_apply, Units.val_mul, Units.val_inv_eq_inv_val]
-      have := (cw d χ P hP (WeilDeligneTheory.weilReciprocityMap _ g)).ne_zero
-      field_simp
-      rfl)
-    (fun a u hn => by simp only [MonoidHom.mul_apply, nu_unit _ _ u hn, mul_one])
-    fun g hg => ⟨e * m, mul_pos he hm, pow_fin (hp g hg) (hθm g)⟩
-  have q1 : SymplecticTransfer.qv (PolarisedDeformation.pt d.F P hP).v = SymplecticTransfer.qv (PolarisedDeformation.pt d.K P hP).v := tp₁.q
-  have q2 : (GaloisComparison.qq F P : ℝ) = SymplecticTransfer.qv (PolarisedDeformation.pt d.K P hP).v := by
-    rw [← q1, ← tp₂.q, SymplecticTransfer.qv, PolarisedDeformation.ka.absNorm_pt]
-  have q0 : 0 ≤ SymplecticTransfer.qv (PolarisedDeformation.pt d.K P hP).v := (SymplecticTransfer.residueCard_pos₃ _).le
-  have sq : ((√(GaloisComparison.qq F P : ℝ) : ℝ) : ℂ) = (SymplecticTransfer.qv (PolarisedDeformation.pt d.K P hP).v : ℂ) ^ (-(-1 / 2 : ℂ)) := by
-    rw [q2, Real.sqrt_eq_rpow, Complex.ofReal_cpow q0]
-    norm_num
-  have poly : unitaryFrobeniusPolynomial π P hP = AutomorphicRepresentationsGL.polyOf (Finset.univ.val.map fun a =>
-      (((BaseChangeAndInduction.nu (PolarisedDeformation.pt d.K P hP) (z a) * BaseChangeAndInduction.nu (PolarisedDeformation.pt d.K P hP) (-1 / 2)) (SymplecticTransfer.unif (PolarisedDeformation.pt d.K P hP).v) : ℂˣ) : ℂ)) := by
-    rw [unitaryFrobeniusPolynomial, ← es, hsz, AutomorphicRepresentationsGL.polyOf, Multiset.map_map, Multiset.map_map]
-    refine congrArg _ (Multiset.map_congr rfl fun a _ => ?_)
-    simp only [Function.comp_apply, MonoidHom.mul_apply, Units.val_mul]
-    rw [nu_unif, nu_unif, q1, sq, mul_comm]
-  rw [poly]
-  exact fr
-
-end HilbertFormLemmas
-
-theorem locK (gu : A.UnitaryGaloisCompatibilityAwayFromL) (bc : QuaternionJacquetLanglands.WeightTwoTotallyRealBaseChangeCuspidal) (ji : QuaternionJacquetLanglands.GL2ToQuaternionTransfer) (ue : QuaternionJacquetLanglands.UnitaryCharacterExtension) (ur : QuaternionJacquetLanglands.RestrictionToUnitaryGroup) (hG : BaseChangeAndInduction.Glob) (hE : BaseChangeAndInduction.LocalExponentBounds) :
-    GaloisRepOverSplitCMField := by
-  intro F _ _ d π l _ ι hF hπ hl
-  obtain ⟨π', hπ', -, -, hs, -⟩ := bc F d.F hF π hπ
-  obtain ⟨σ, hc, h1, hj⟩ := ji d.F d.Q d.one_lt π' hπ'
-  have co : ∀ a : d.F, ((algebraMap d.F d.K a : d.K) : Qb) = a := fun _ => rfl
-  obtain ⟨χ, hp⟩ := (ue d.F d.K d.C d.Q co d.two).2 σ hc
-  have fo : IsOfFinOrder χ.χ := (ur d.F d.K d.C d.Q co d.two σ χ hc hp).2.2.2.2.2.2.2.1
-  obtain ⟨θ, hθ, ⟨m, hm, hθm⟩, hθ2⟩ := HilbertFormLemmas.th_ex ι χ fo
-  obtain ⟨r₀, hr, hss, -, hl0⟩ := gu d l ι σ χ hc hp h1 hl
-  exact ⟨TensorProductLifting.tw r₀ θ, AutomorphicRepresentationsGL.rep_tw hr hθ, HilbertFormLemmas.semi_tw θ hss, fun P hP nl hD hS =>
-    HilbertFormLemmas.frob_at ι d hG hE hF hπ'.1 hs hj.2 χ hr hθ hm hθm hθ2
-      (fun P hP nl τ c lu => ((hl0 P hP nl).2 τ c lu).2) P hP nl hD hS⟩
-
-end HilbertGaloisRepresentation
 end
 end

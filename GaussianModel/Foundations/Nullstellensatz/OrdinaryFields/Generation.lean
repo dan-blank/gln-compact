@@ -23,21 +23,6 @@ theorem isPacking_basis (s) : IsPacking (basis (F := F) (B := B) s) :=
 
 theorem on_basis (s) : On {s} (basis (F := F) (B := B) s) := by simpa using! (within_update (B := B) s).on (K := F)
 
-def scalarMod (a : F) : Submodule F (Lines.Example.Vec F B (Unit ⊕ Unit)) := (a • LinearMap.proj (.inl ())).eqLocus (LinearMap.proj (.inr ()))
-
-omit [Finite B] in
-theorem local_scalar (a : F) : Local ∅ (scalarMod (B := B) a) := fun x => by simp [scalarMod, funext_iff]
-
-def scalarOp (a : F) : Op (lin F B) :=
-  ⟨DistribSMul.toAddMonoidHom _ a, (local_scalar a).sub, fun v w => (Laurent.unit_fun_eq (v := fun i => a • v i)).symm⟩
-
-variable (F B) in
-def scalar : F →+* numbers (lin F B) :=
-  .codRestrict (.mk' ⟨⟨scalarOp, Op.ext (one_smul F)⟩, fun a b => Op.ext (mul_smul a b)⟩ fun a b => Op.ext (add_smul a b)) _ fun a => mem_numbers.2 <| by
-    convert Local.on (X := (local_scalar (B := B) a).sub) (local_scalar a)
-    · simp
-    · exact Lin.Sub.ext fun v => Sum.elim_comp_inl_inr v ▸ Op.rel_graph
-
 variable {e : SitedFieldEmbedding (lin F B) K}
 
 variable [Complete K] [Complete L]

@@ -28,29 +28,12 @@ theorem holds_graph (ρ : Realisation ι U V) (ρ' : Realisation ι U' V) (s : I
   obtain ⟨G, g, e, e'⟩ := exists_graph ρ ρ' s
   rw [Holds, rep_top, rep_top, e, e']; exact σ.constant w g ρ.spec
 
-theorem holds_strict (ρ : Realisation ι U V) (g : Q ⟶ U) (w) : Holds σ w ρ.n (subobjectImage (ι.map g) ⊤) (subobjectImage (ι.map (_ ◁ g)) ⊤) := by
-  simpa only [Holds, rep_img, rep_top, sim, whisker_map, whiskerLeft_comp, ι.map_comp] using σ.constant w (g ≫ ρ.m ·) ρ.spec
-
-theorem holds_top (ρ : Realisation ι U V) (w) : Holds σ w ρ.n ⊤ ⊤ := by simpa using holds_strict σ ρ (𝟙 U) w
-
-theorem push_width (ρ : Realisation ι U V) (h : w ⟶ w') (X) :
-    push (ι.map (σ.T.map h ▷ V)) (rep (fun i => whisker ι _ (ρ.n i)) (preimg (ι.map (σ.T.map h ▷ U)) X)) =
-      rep (fun i => whisker ι _ (ρ.n i)) X ⊓ push (ι.map (σ.T.map h ▷ V)) ⊤ := by
-  have k Y : push (ι.map (σ.T.map h ▷ V)) (rep (fun i => whisker ι _ (ρ.n i)) Y) = rep (fun i => whisker ι _ (ρ.n i)) (subobjectImage (ι.map (σ.T.map h ▷ U)) Y) := by
-    simp only [push_rep, rep_img, Realisation.n, whisker_map, ← ι.map_comp, whisker_exchange]
-  obtain ⟨Y, y, e⟩ := σ.width h (holds_top σ ρ w')
-  obtain rfl := (σ.mono y (holds_top σ ρ w) le_rfl).antisymm (σ.mono (holds_top σ ρ w) y le_rfl)
-  rw [k, subobjectImage_preimg, rep_inf (inj_whisker ρ.inj _), ← k, e, inf_right_comm, ← rep_inf (inj_whisker ρ.inj _), top_inf_eq]
-
 variable {σ} {F G : Subobject (ι.obj U)} {X Y : Subobject (ι.obj (σ.T.obj w ⊗ U))}
 
 theorem Holds.preimg {m : κ → (ι.obj U' ⟶ ι.obj V)} {n : ν → _} {F X} (h : Holds σ w m F X) (i : Injective (ev m)) (t : Holds σ w n ⊤ ⊤) (e : κ → ν)
     (k : ∀ i, n (e i) = f ≫ m i) : Holds σ w n (preimg f F) (preimg (whisker ι _ f) X) := by
   rw [Holds, rep_top, rep_top] at t
   rw [Holds, rep_preimg i e k, rep_preimg (inj_whisker i _) e fun i => by rw [k, whisker_comp]]; exact σ.inf t (σ.comap _ h)
-
-theorem Holds.graph {ρ : Realisation ι U V} (h : Holds σ w ρ.n F X) (ρ' : Realisation ι U' V) (s : IsStrictMap ι f) : Holds σ w (graph ρ f ρ') F X := by
-  simpa [whisker] using h.preimg (f := 𝟙 _) ρ.inj (holds_graph σ ρ ρ' s w) .inl (by simp)
 
 namespace Good
 
@@ -78,22 +61,9 @@ theorem frame (h : Good σ V w F X) (e : V ≅ V') : Good σ V' w F X := h.elim 
   have := σ.iso e h
   simp only [push_rep, ← whisker_map, ← whisker_comp, ← ι.map_comp] at this; exact this⟩
 
-theorem good_tensorSubobject (h : Good σ V w F X) (ρ' : Realisation ι Q V') : Good σ (V ⊗ V') w (tensorSubobject ι F Q) (sectionsTensorRight X Q) := h.elim fun ρ h => ⟨ρ.prod ρ', by
-  have := σ.product ρ'.m ρ'.spec h
-  simpa only [Holds, Realisation.n, whisker_map, ← rep_tensor_cylinder, push_rep, sectionsTensorRight, rep_img, ← ι.map_comp, ← id_tensorHom, associator_naturality] using this⟩
-
-theorem inf (h : Good σ V w F X) (k : Good σ V w G Y) : Good σ V w (F ⊓ G) (X ⊓ Y) :=
-  h.imp fun ρ h => by rw [Holds, rep_inf ρ.inj, rep_inf (inj_whisker ρ.inj _)]; exact σ.inf h (k.out ρ)
-
 theorem mono (h : Good σ V w F X) (k : Good σ V w G Y) (l : F ≤ G) : X ≤ Y := h.elim fun ρ h => le_iff_elems.2 fun a m =>
   have ⟨_, b, e⟩ := mem_rep.1 (σ.mono h (k.out ρ) (by rw [← inf_eq_left, ← rep_inf ρ.inj, inf_eq_left.2 l]) (mem_rep.2 ⟨a, m, rfl⟩))
   inj_whisker ρ.inj _ e ▸ b
-
-theorem width {X} (h : Good σ V w' F X) (l : w ⟶ w') : Good σ V w F (Cat.preimg (ι.map (σ.T.map l ▷ U)) X) := h.imp fun ρ h => by
-  obtain ⟨Y, y, e⟩ := σ.width l h
-  rw [← push_width] at e
-  obtain rfl : Y = rep _ _ := SetLike.coe_injective ((el_injective₂ (ι.map (σ.T.map l ▷ V))).comp_left.image_injective (congrArg SetLike.coe e))
-  exact y
 
 end Good
 

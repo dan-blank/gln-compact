@@ -116,9 +116,6 @@ end Bends
 variable (f r) in
 def HasSlope : Prop := ∀ R : ℕ, ∀ ε > 0, ∀ᶠ s : ℝ in atTop, ∀ w ∈ Set.Icc 0 (R * s), ∀ᶠ p : ℝ in atTop, |f (w, p, s + 1) - f (w, p, s) - r * p| ≤ ε * p
 
-theorem HasSlope.sub (x : HasSlope f r) (y : HasSlope g s) : HasSlope (f - g) (r - s) := fun R _ pos => ((x R _ (half_pos pos)).and (y R _ (half_pos pos))).mono fun _ h w m =>
-  ((h.1 w m).and (h.2 w m)).mono fun _ h => le_of_eq_of_le (congrArg _ (by dsimp; ring)) ((abs_sub ..).trans ((add_le_add h.1 h.2).trans_eq (by ring)))
-
 theorem IsArea.hasSlope (h : IsArea f e r) (k : Bends f (0, 0, 1)) : HasSlope f r := fun R ε pos => by
   filter_upwards [h (2 * R + 2) (ε / 8) (by positivity), eventually_ge_atTop 4] with s h large w m
   filter_upwards [h, eventually_ge_atTop 0] with p h p0

@@ -19,19 +19,12 @@ theorem snd : Mat.snd.Integral (Sum.elim D E) E := pull fun _ => le_rfl
 theorem zero : (0 : Mat ι κ).Integral D E := fun _ _ _ => by simp
 theorem add (h : f.Integral D E) (h' : f'.Integral D E) : (f + f').Integral D E := fun k x hx => by simp [h k x hx, h' k x hx]
 theorem sub (h : f.Integral D E) (h' : f'.Integral D E) : (f - f').Integral D E := fun k x hx => by simp [h k x hx, h' k x hx]
-theorem neg (h : f.Integral D E) : (-f).Integral D E := fun k x hx => by simp [h k x hx]
 theorem comp {g : Mat κ μ} (hg : g.Integral E F) (h : f.Integral D E) : (g.comp f).Integral D F := fun m x hx => by
   rw [comp_app]; exact hg m _ fun k hk => h k x fun i hi => hx i (hi.trans hk)
 theorem pair {g : Mat ι μ} (h : f.Integral D E) (hg : g.Integral D F) : (f.pair g).Integral D (Sum.elim E F) := by
   rintro (k | k) x hx; exacts [h k x hx, hg k x hx]
 theorem mono (h : f.Integral D E) (hD : ∀ i, D' i ≤ D i) (hE : ∀ k, E k ≤ E' k) : f.Integral D' E' :=
   fun k x hx => h k x fun i hi => hx i ((hD i).trans (hi.trans (hE k)))
-theorem extend {e : ι → κ} (h : ∀ i, D i ≤ E (e i)) : (Mat.extend e).Integral D E := fun k x hx => by
-  classical
-  rw [extend_app, Function.extend_def]; split
-  next p => exact hx _ ((h _).trans (by rw [p.choose_spec]))
-  · rfl
-
 end Mat.Integral
 
 variable [Finite ι] [Finite κ]

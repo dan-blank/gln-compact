@@ -199,9 +199,6 @@ instance : Scales (𝟭 C) 1 := ⟨fun _ => (one_mul _).symm⟩
 theorem Scales.comp (F : C ⥤ D) (G : D ⥤ E) {c d : ℝ} [Scales F c] [Scales G d] : Scales (F ⋙ G) (c * d) :=
   ⟨fun X => by rw [Functor.comp_obj, RamanujanBound.len_obj G, RamanujanBound.len_obj F]; ring⟩
 
-theorem Scales.of_iso {F G : C ⥤ D} (e : F ≅ G) {c : ℝ} [Scales F c] : Scales G c :=
-  ⟨fun X => by rw [← len_congr (e.app X), RamanujanBound.len_obj F]⟩
-
 omit [SemiLength C] in
 theorem rank_map_eq_len (F : C ⥤ D) [F.PreservesMonomorphisms] [F.PreservesEpimorphisms] (f : X ⟶ Y) :
     rank (F.map f) = len (F.obj (image f)) :=

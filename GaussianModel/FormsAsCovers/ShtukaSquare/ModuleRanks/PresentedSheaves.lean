@@ -30,8 +30,6 @@ def relations (t : ℚ) : Submodule Λ P.W := ⨆ (r) (c : consts R) (_ : Lies (
 
 abbrev sheaf : SubquotientModule₂ ℚ R Λ := ⟨P.W, fun a b s => P.const (π a b (ev s)), ⊤, P.relations π⟩
 
-def needs (𝓡 : Graded ℚ R) : Set (ℚ × R) := Prod.map id ev '' 𝓡.all ∪ .range fun p : Fin k × Fin k => (P.deg p.1, od (P.q p.1 p.2))
-
 def IsFixed (A : Set R) (Θ : ℝ → R) (ε : ℝ) : Prop := ∀ r, ∃ w : ℚ, 0 ≤ w ∧ w ≤ ε ∧ ∃ σ ∈ sec R w, IsUnit σ ∧
   ∀ i, ∃ a ∈ A, ‖Θ (P.deg r - w) * ev a * od σ - P.q r i‖ ≤ ε
 

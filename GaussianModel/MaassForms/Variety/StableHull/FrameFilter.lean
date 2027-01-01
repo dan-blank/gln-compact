@@ -17,10 +17,6 @@ theorem Incl.bounded (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.Bounded Y) 
 theorem Bounded.mul (x : 𝓕.Bounded X) (y : 𝓕.Bounded Y) : 𝓕.Bounded (X * Y) :=
   let ⟨o, _, _, e, i⟩ := x; let ⟨o', _, _, e', i'⟩ := y; ⟨o.mul o', _, _, e.mul e', i.mul i'⟩
 
-theorem Bounded.prod {α : Type*} {t : Finset α} {X : α → ∀ n, Sys (Ω n)} (x : ∀ j ∈ t, 𝓕.Bounded (X j)) : 𝓕.Bounded (∏ j ∈ t, X j) :=
-  Finset.prod_induction _ 𝓕.Bounded (fun _ _ => .mul) .one x
-
-theorem Bounded.pow (x : 𝓕.Bounded X) (m : ℕ) : 𝓕.Bounded (X ^ m) := by simpa using Bounded.prod (t := .range m) fun _ _ => x
 theorem Pad.box (T : 𝓕.Pad) : 𝓕.Box T.sys T.width := T.isPad.box
 theorem Pad.even (T : 𝓕.Pad) : 𝓕.Even T.sys T.width := T.box.even
 theorem Pad.bounded (T : 𝓕.Pad) : 𝓕.Bounded T.sys := T.box.bounded

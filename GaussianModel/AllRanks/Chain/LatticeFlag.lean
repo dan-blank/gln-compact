@@ -1,4 +1,5 @@
-import GaussianModel.AllRanks.Chain.Defs
+import GaussianModel.AllRanks.Chain.Action
+import GaussianModel.AllRanks.Chain.FullBallTransform
 import GaussianModel.AllRanks.Chain.Blocks.LatticeFlag
 
 noncomputable section

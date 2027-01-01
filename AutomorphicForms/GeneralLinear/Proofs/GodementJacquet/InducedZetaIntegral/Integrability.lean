@@ -25,13 +25,6 @@ theorem localGodementJacquetZeta_eq_embeddedMatrixConvolution (j : GL (Fin n) K 
   refine integral_congr_ae (Eventually.of_forall fun x => ?_)
   simp only; ring
 
-theorem matrixConvolution_eq_embeddedMatrixConvolution (f : GL (Fin n) K → ℂ) (φ : Mx n K → ℂ) : MatrixConvolution₂ μ f φ = EmbeddedMatrixConvolution μ (MonoidHom.id _) f φ := rfl
-
-theorem ew_mul_left_of_norm_det_eq_one (κ : GL (Fin n) K) (hdet : ‖κ.val.det‖ = 1) (s : ℂ) (x : Mx n K) :
-    ew n s (κ.val * of x) = ew n s x := by
-  unfold ew
-  rw [show (of (κ.val * of x : Matrix (Fin n) (Fin n) K)).det = (κ.val * of x).det from rfl, Matrix.det_mul, norm_mul, hdet, one_mul]
-
 theorem norm_ew_eq_exp (s : ℂ) (x : Mx n K) : ‖ew n s x‖ = Real.exp ((s.re - (n + 1) / 2) * Real.log ‖(of x).det‖) := by
   unfold ew
   rw [Complex.norm_exp]
@@ -43,13 +36,6 @@ theorem cont_det : Continuous fun x : Mx n K => (of x).det := Continuous.matrix_
 theorem measurable_ew (s : ℂ) : Measurable (ew n s : Mx n K → ℂ) :=
   Complex.measurable_exp.comp (measurable_const.mul (Complex.measurable_ofReal.comp
     (Real.measurable_log.comp (cont_det.norm.measurable))))
-
-theorem exists_continuous_and_norm_le_sz_pow_of_lg (j : GL (Fin n) K →* H) (Φ : H → ℂ) (h : LG j Φ) :
-    ∃ r : ℕ, ∀ g, Continuous (fun x => Φ (g * j x)) ∧ ∃ B, ∀ x, ‖Φ (g * j x)‖ ≤ B * sz x ^ r := by
-  obtain ⟨r, hr⟩ := h
-  refine ⟨r, fun g => ⟨(hr g).1, ?_⟩⟩
-  obtain ⟨B, hB⟩ := (hr g).2
-  exact ⟨B, fun x => hB x (sz x) (one_le_sz x) (bounded_by_size x)⟩
 
 theorem int_main (hzi : ZetaIntegrandIntegrable) (hL : Lc μ Kp Ts) (r : ℕ) : ∃ σ₀ : ℝ, ∀ (Φ : GL (Fin n) K → ℂ) (B : ℝ), Continuous Φ →
     (∀ x, ‖Φ x‖ ≤ B * sz x ^ r) → ∀ Ψ' ∈ Ts n, ∀ b : Mx n K → ℂ, Measurable b → (∀ x, ‖b x‖ ≤ 1) →

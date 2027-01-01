@@ -11,18 +11,9 @@ variable {p : ℕ} [hp : Fact p.Prime] {α G H C C' : Type} [CommGroup G] [Topol
 theorem IsHom.comp {K : Type} [CommGroup K] [TopologicalSpace K] {E'' : Edge p K} {ψ : H →ₜ* K} (k : E'.IsHom E'' ψ)
     (h : E.IsHom E' φ) : E.IsHom E'' (ψ.comp φ) :=
   ⟨fun d hd => k.mem _ (h.mem d hd), fun d hd => (k.ker _ (h.mem d hd)).trans (h.ker d hd)⟩
-theorem IsHom.of_mul (h : ∀ d ∈ E.D, φ d ∈ E'.D) {a : ℚ_[p]} (ha : a ≠ 0)
-    (k : ∀ d ∈ E.D, (E'.ℓ (φ d)).toAdd = a * (E.ℓ d).toAdd) : E.IsHom E' φ :=
-  ⟨h, fun d hd => by rw [← toAdd_eq_zero, k d hd]; simp [ha]⟩
-theorem θ_comp (h : ∀ g, E'.ℓ (φ g) = E.ℓ g) (z : Roots p C) (n : ℕ) : (E'.θ z n).comp φ = E.θ z n :=
-  ext_val fun g => by simp [θ_apply, h]
 theorem Far.of_forall {P : ℕ → Chars G C → Prop} (h : ∀ n δ, Even n → P n δ) : E.Far P := fun _ _ => .of_forall fun n e δ _ => h n δ e
 theorem Far.all [Finite α] {P : α → ℕ → Chars G C → Prop} (h : ∀ i, E.Far (P i)) : E.Far fun n δ => ∀ i, P i n δ :=
   E.far_iff.2 (eventually_all.2 fun i => E.far_iff.1 (h i))
-theorem Far.shift {P : ℕ → Chars G C → Prop} {k : ℕ} (hk : Even k) : (E.Far fun n δ => P (n + k) δ) ↔ E.Far P :=
-  forall₂_congr fun r _ => by
-    conv_rhs => rw [← map_add_atTop_eq_nat k]
-    simp only [eventually_map, Nat.even_add, hk, iff_true]
 theorem Far.comp {P : ℕ → Chars G C → Prop} (h : E.Far P) (hφ : ∀ d ∈ E.D, φ d ∈ E'.D) : E'.Far fun n δ => P n (δ.comp φ) :=
   fun r hr => (h r hr).mono fun _ h e _ k => h e _ (comp_mem_ball hφ k)
 
@@ -35,7 +26,6 @@ theorem θ_eventually (z : Roots p C) (n : ℕ) : ∀ᶠ g in 𝓝 1, E.θ z n g
     (by simp)).eventually z.eventually_eq_one
 theorem isOfFinOrder_θ [IsTopologicalGroup G] [CompactSpace G] (z : Roots p C) (n : ℕ) : IsOfFinOrder (E.θ z n) :=
   isOfFinOrder_of_eventually (E.θ_eventually z n)
-theorem map_θ (f : C →+* C') (hf) (z : Roots p C) (n : ℕ) : Chars.map f hf (E.θ z n) = E.θ (z.map f) n := ext_val fun _ => rfl
 @[simp] theorem t_map (f : C →+* C') (hf) (χ : Chars G C) : E.t (Chars.map f hf χ) = f (E.t χ) := by simp [t]
 @[simp] theorem map_mem_nearSet (f : C →+* C') (hf) : Chars.map f hf χ ∈ E.nearSet C' c ↔ χ ∈ E.nearSet C c :=
   and_congr (by rw [t_map, hf]) (by simp only [t_map, hf, norm_map_sub_one])
@@ -178,16 +168,4 @@ theorem Far.at (h : E.Far P) (δ : Chars G C) : ∀ᶠ n in atTop, Even n → P 
   (h.affinoid (.singleton δ)).mono fun _ h e => h e δ rfl
 theorem Far.frequently (h : E.Far P) (δ : Chars G C) : ∃ᶠ n in atTop, Even n ∧ P n δ :=
   (Nat.frequently_even.and_eventually (h.at δ)).mono fun _ h => ⟨h.1, h.2 h.1⟩
-theorem Far.translate (h : E.Far P) (χ₀ : Chars G C) : E.Far fun n δ => P n (χ₀ * δ) := fun r hr =>
-  let ⟨s, _, a, b⟩ := exists_ball_on χ₀ E.D
-  (h _ (max_lt hr a)).mono fun _ h e _ k =>
-    h e _ (mul_mem_ball (max_lt hr a) (ball_mono (le_max_right r s) b) (ball_mono (le_max_left r s) k))
-theorem Far.affine (h : E.Far P) (χ₀ : Chars G C) (hφ : ∀ d ∈ E.D, φ d ∈ E'.D) : E'.Far fun n δ => P n (χ₀ * δ.comp φ) := by
-  exact (h.translate χ₀).comp hφ
-theorem Far.affine_θ {z : Roots p C} (h : E.Far fun n δ => P n (E.θ z n * δ)) (χ₀ : Chars G C) (hφ : ∀ d ∈ E.D, φ d ∈ E'.D)
-    (hℓ : ∀ d ∈ E.D, E'.ℓ (φ d) = E.ℓ d) : E'.Far fun n δ => P n (χ₀ * (E'.θ z n * δ).comp φ) := fun r hr =>
-  (h.translate χ₀ r hr).mono fun n h e δ k => by
-    have := h e ((E'.θ z n * δ).comp φ / E.θ z n) fun d hd => by simpa [θ_apply, hℓ d hd] using k _ (hφ d hd)
-    beta_reduce at this
-    rwa [mul_left_comm, mul_div_cancel] at this
 end ArtinSoluble.L.Edge

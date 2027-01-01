@@ -62,17 +62,4 @@ theorem generates {G τ} (hG : IsFieldSeq L.toSubgroup G) (h : (Place.ofSeq p v)
   exact hr (Eq.trans ((Ideal.mul_unit_mem_iff_mem _ (IsLocalRing.isUnit_one_sub_self_of_mem_nonunits _ (mul_mem_nonunits_left PadicInt.p_nonunit))).1 this)
     (RingHom.map_zero _).symm)
 
-variable (L) in
-theorem exists_tau : ∃ τ : ℕ → GQ, (∀ m, τ m ∈ (v m).I) ∧ (Place.ofSeq p v).IsTau L (ofSeq p τ) := by
-  obtain ⟨τ, h⟩ := Cheb.exists_isTau L (Place.ofSeq p v)
-  have ne := norm_ne_zero_iff.2 (h.tame_ne_zero np)
-  have I : τ ∈ (Place.ofSeq p v).I := h.1.1
-  rw [Place.I_ofSeq] at I
-  refine by_contra fun n => limSub_subset (L.isOpen.inter ((IsUltrametricDist.isOpen_sphere 0 ne).preimage (Place.ofSeq p v).continuous_tame)).isClosed_compl
-    (fun s hs m => n ⟨s, hs, ⟨ofSeq_mem_I (.of_forall hs), m.1⟩, fun σ k => .trans ?_ (h.2 σ k)⟩) I ⟨h.1.2, by simp⟩
-  refine (ValuationRing.dvd_total _ _).elim id fun ⟨u, e⟩ => ?_
-  have := mem_sphere_zero_iff_norm.1 m.2
-  rw [e, norm_mul, mul_eq_left₀ ne, ← PadicInt.isUnit_iff] at this
-  rw [e, this.mul_right_dvd]
-
 end ArtinSoluble.L.Fam.FamilyFunctionalEquation

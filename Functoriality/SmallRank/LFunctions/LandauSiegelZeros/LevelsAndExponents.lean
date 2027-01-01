@@ -45,8 +45,4 @@ def CuspidalPairExponentBound : Prop := ∀ N : ℕ, ∃ C : ℕ, ∀ (x : Pt) �
   rk T ≤ N → AllHaveCongruenceFixedVector S l → AllHaveCongruenceFixedVector T l → HasGammaExponent x (multisetGammaFactor S T ψ) f → f ≤ (C * (l + cψ ψ + 1) : ℕ)
 def GenericFixedVectorLevelBound : Prop := ∀ n : ℕ, 0 < n → ∃ C : ℕ, ∀ (x : Pt) ψ (ρ : Rp (GLv (Fin n) x.v)) (l : ℕ), GoodPsi x ψ → ρ.Good → Generic ρ ψ →
   HasCongruenceFixedVector ρ l → AllHaveCongruenceFixedVector (supp (cl ρ)) (C * (l + cψ ψ + 1))
-def CuspidalTripleLevelBound : Prop := ∀ N : ℕ, ∃ C : ℕ, ∀ (x : Pt) ψ (S T U : Multiset (Cl x)) (l : ℕ) (c : ℂ), GoodPsi x ψ → AllCuspidal S → AllCuspidal T → AllCuspidal U →
-  rk S ≤ N → rk T ≤ N → rk U ≤ N → AllHaveCongruenceFixedVector S l → AllHaveCongruenceFixedVector T l → c ≠ 0 →
-  (∀ χ : Chr x, Continuous χ → MeromorphicEq (multisetGammaFactor (U.map (tw χ)) {ch 1} ψ) fun s => c * multisetGammaFactor (S.map (tw χ)) T ψ s) →
-  AllHaveCongruenceFixedVector U (C * (l + cψ ψ + 1))
 end CyclicBaseChange.L

@@ -68,27 +68,6 @@ theorem Factors.sum_logb (h : Factors D div) : ∀ᶠ p : Nat.Primes in cofinite
     simp only [map_neg, map_sub, map_sum, map_smul, D.divisorDegree_div, h.divisorDegree_div, smul_eq_mul, ← Finset.sum_mul] at a b
     exact (mul_inv_eq_one₀ (Nat.cast_ne_zero.2 Module.finrank_pos.ne')).1 (by linarith)
 
-theorem Factors.split_or_inert (h : Factors D div) (two : Module.finrank ℚ F = 2) : ∀ᶠ p : Nat.Primes in cofinite,
-    (Splits F p ∧ ∃ 𝔭 𝔮, 𝔭 ≠ 𝔮 ∧ pnorm 𝔭 = p ∧ pnorm 𝔮 = p ∧ primesAbove F p = {𝔭, 𝔮}) ∨
-      ¬Splits F p ∧ ∃ 𝔭, pnorm 𝔭 = p.1 ^ 2 ∧ primesAbove F p = {𝔭} := h.sum_logb.mono fun p e => by
-  have one : Real.logb p p = 1 := Real.logb_self_eq_one (mod_cast p.2.one_lt)
-  have norm {𝔭 : Place F} (f : ℕ) (k : Real.logb p (pnorm 𝔭) = f) : pnorm 𝔭 = p.1 ^ f := by
-    rw [Real.logb_eq_iff_rpow_eq (prime_pos p) (mod_cast p.2.ne_one) (Ideles.pnorm_pos _)] at k; exact_mod_cast k.symm
-  have c := (primesAbove F p).card_nsmul_le_sum _ _ fun _ m => (logb_pnorm_mem m).1
-  rw [two] at e; rw [e, nsmul_one, Nat.cast_le] at c
-  interval_cases k : (primesAbove F p).card
-  · simp [Finset.card_eq_zero.1 k] at e
-  · obtain ⟨𝔭, k⟩ := Finset.card_eq_one.1 k
-    refine .inr ⟨fun ⟨a, b, n, x, y⟩ => ?_, 𝔭, norm 2 (by simpa [k] using e), k⟩
-    have := mem_primesAbove_of_eq x; have := mem_primesAbove_of_eq y; grind
-  · obtain ⟨𝔭, 𝔮, n, k⟩ := Finset.card_eq_two.1 k
-    rw [k, Finset.sum_pair n] at e
-    have a := (logb_pnorm_mem (p := p) (𝔭 := 𝔭) (by rw [k]; simp)).1
-    have b := (logb_pnorm_mem (p := p) (𝔭 := 𝔮) (by rw [k]; simp)).1
-    have x := (norm (𝔭 := 𝔭) 1 (by push_cast at *; linarith)).trans (pow_one _)
-    have y := (norm (𝔭 := 𝔮) 1 (by push_cast at *; linarith)).trans (pow_one _)
-    exact .inl ⟨⟨𝔭, 𝔮, n, x, y⟩, 𝔭, 𝔮, n, x, y, k⟩
-
 variable [Sheaves L] [Places L] {v : L.Place}
 
 theorem ae_order_eq {U V : L.Div} (u : 0 ≤ U) (w : 0 ≤ V) (h : ddeg |U - V| = 0) : ∀ᵐ v : L.Place, order U v = order V v := by

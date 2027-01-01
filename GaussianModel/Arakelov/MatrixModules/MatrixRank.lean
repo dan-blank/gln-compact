@@ -26,7 +26,6 @@ variable {τ : Scale} {A G K Λ Λ' : Type} [CommRing A] [AddCommGroup G] [Ring 
 theorem Place.maps {l} (P : Place Λ V) (Q : Place Λ W) (h : Entries (C.deg (b - a)) f) : C.graded.Maps a b (mat l P Q f) := (mat_mem P Q h · ·)
 
 def Fits.place (h : Fits V n) : Place (Fin n) V := (Fits.nonempty (by simpa)).some
-theorem Fits.prod (h : Fits V n) (k : Fits W s) : Fits (fun i => V i × W i) (n + s) := by simpa using (h.place.prod k.place).fits
 theorem Fits.sum (h : Fits V n) (k : Fits W n) : Fits (fun i => V i ⊕ W i) n := by simpa using (h.place.sum k.place).fits
 theorem exists_fresh_legs (Λ : Type) [Countable Λ] {S : Set Site} (h : S.Countable) : ∃ l : Λ ↪ Site, ∀ j, l j ∉ S :=
   have ⟨u, i, k⟩ := Site.exists_new Λ h; ⟨⟨u, i⟩, k⟩

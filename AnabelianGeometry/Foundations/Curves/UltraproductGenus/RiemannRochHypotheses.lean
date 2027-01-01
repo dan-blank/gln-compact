@@ -12,17 +12,6 @@ namespace G
 namespace UltralimitFunctionField
 open PadicSections.B
 
-theorem placeDegreeOne_holds : PlaceDegreeOne := by
-  intro K F _ _ _ hK hF P
-  haveI := hK
-  exact (PadicSections.V.CBaseT_base K F hF).2.2.2.2.2.1 P
-
-theorem funFieldHasPlace_holds₂ : FunFieldHasPlace₂ := by
-  intro K F _ _ _ hK hF
-  haveI := hK
-  haveI := (PadicSections.V.CBaseT_base K F hF).2.2.2.2.1
-  infer_instance
-
 theorem isGenus_unique₁₀ {K F : Type} [Field K] [Field F] [Algebra K F] {g g' : ℤ}
     (hg : IsGenus K F g) (hg' : IsGenus K F g') : g = g' := by
   obtain ⟨D, hD⟩ := hg.2
@@ -30,17 +19,6 @@ theorem isGenus_unique₁₀ {K F : Type} [Field K] [Field F] [Algebra K F] {g g
   have h1 := (hg'.1 D).2
   have h2 := (hg.1 D').2
   omega
-
-theorem riemannRochUpperBound_holds : RiemannRochUpperBound := by
-  intro K F _ _ _ hK hF D
-  haveI := hK
-  obtain ⟨⟨g, hg⟩, -, -, hL0, -, -, -⟩ := PadicSections.V.CBaseT_base K F hF
-  obtain ⟨Kc, hKc⟩ := PadicSections.K.riemannRoch_by_repartitions K F hF g hg
-  by_cases hb : LSp D = ⊥
-  · rw [hb, finrank_bot]; simp
-  · obtain ⟨f, hf, hf0⟩ := (Submodule.ne_bot_iff _).1 hb
-    exact (PadicSections.Y.finrank_riemannRochSpace_le_deg_add_one (g : ℤ) Kc (fun E => (hg.1 E).1) hKc hL0 D hf0
-      ((PadicSections.V.CPMove_mem D f).1 hf)).trans (le_max_right _ _)
 
 theorem riemannRochLargeDegree_holds : RiemannRochDegreeGeTwoGenusSubOne := by
   intro K F _ _ _ hK hF g hg D hD

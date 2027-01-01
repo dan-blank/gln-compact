@@ -455,13 +455,6 @@ theorem hull_le_cc {n : ℕ} {f g : ℕ → ℝ} (hc : IsConcaveUpTo n g) (h : �
 theorem IsConcaveUpTo.mono {n r : ℕ} {g : ℕ → ℝ} (hc : IsConcaveUpTo n g) (hr : r ≤ n) : IsConcaveUpTo r g :=
   fun k h0 hk => hc k h0 (by omega)
 
-theorem IsConcaveUpTo.shift {n r : ℕ} {g : ℕ → ℝ} (hc : IsConcaveUpTo n g) (c : ℝ) {m : ℕ} (hr : r + m ≤ n) :
-    IsConcaveUpTo m (fun j => g (r + j) - c) := by
-  intro k h0 hk
-  have := hc (r + k) (by omega) (by omega)
-  simp only [show r + k - 1 = r + (k - 1) by omega, show r + k + 1 = r + (k + 1) by omega] at this
-  linarith
-
 theorem incr {n : ℕ} {g : ℕ → ℝ} (hc : IsConcaveUpTo n g) {i j b : ℕ} (hij : i ≤ j) (hb : j + b ≤ n) :
     g (j + b) - g j ≤ g (i + b) - g i := by
   induction b with

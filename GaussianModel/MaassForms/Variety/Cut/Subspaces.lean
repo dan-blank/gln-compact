@@ -60,11 +60,6 @@ theorem exists_glue [Finite α] {κ : Type} [Finite κ] {X Y : α → Ω.Sub κ}
   obtain ⟨f, p⟩ := Site.exists_glue c g (fun l m n => (d n).mono (w l) (w m)) fun l m n => (d' n).mono (v l) (v m)
   exact ⟨f, fun l => (On.congr (o l) (p l)).trans (e l)⟩
 
-theorem exists_rep [Finite α] (X : Sys Ω) (Z : α → Ω.Sub Unit) : ∃ N A, sys N A = X ∧ (∀ a, Indep N (Z a)) ∧ ∀ a, Indep A (Z a) := by
-  obtain ⟨S, c, z⟩ := exists_on_family Z
-  obtain ⟨N, A, T, -, d, n, a, e⟩ := X.exists_off c
-  exact ⟨N, A, e, fun l => On.indep n (z l) d.symm, fun l => On.indep a (z l) d.symm⟩
-
 theorem inf_fill (c : IsCompl N Z) : N ⊓ (N ⊓ A ⊔ Z) = N ⊓ A := by
   have := RankLattice.isModular (α := Ω.Sub Unit)
   rw [inf_comm, sup_inf_assoc_of_le _ inf_le_left, c.symm.inf_eq_bot, sup_bot_eq]
@@ -125,8 +120,6 @@ end Knife
 
 namespace IsCut
 variable [Fintype α] [Fintype β]
-
-theorem nonneg (h : IsCut k J η C N A) : 0 ≤ η := h.rel.elim fun _ p => (sum_nonneg (by simp)).trans p.2.2.2
 
 theorem mono (h : IsCut k J η C N A) (l : η ≤ η') : IsCut k J η' C N A :=
   { h with rel := h.rel.imp fun _ p => ⟨p.1, p.2.1, p.2.2.1, p.2.2.2.trans l⟩ }
@@ -195,37 +188,6 @@ theorem quot (h : IsCut k J η C N A) (n : k N) (l : N ⊓ A ≤ B) (b : ∀ l, 
   rw [excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂]
   gcongr _ - rk ?_
   order
-
-theorem append {J' : β → Ω.Sub Unit} (h : IsCut k J η C N A) (h' : IsCut k J' η' C' N' A') (n : k N) (n' : k N') {S : Set Site}
-    (o : On S C ∧ On S N ∧ On S A ∧ ∀ l, On S (J l)) (o' : On Sᶜ C' ∧ On Sᶜ N' ∧ On Sᶜ A' ∧ ∀ l, On Sᶜ (J' l)) :
-    IsCut k (Sum.elim J J') (η * exc N' A' + exc N A * η') (C ⊓ C') (N ⊓ N') (A ⊔ A') := by
-  obtain ⟨oc, os, oa, oj⟩ := o
-  obtain ⟨oc', os', oa', oj'⟩ := o'
-  have f {X : Ω.Sub Unit} (x : On S X) (z) : Indep X (Sum.elim ![N', A'] J' z) := On.indep_compl x (by revert z; simp [Fin.forall_fin_succ, *])
-  have f' {X : Ω.Sub Unit} (x : On Sᶜ X) (z) : Indep X (Sum.elim ![N, A] J z) := .symm (On.indep_compl (by revert z; simp [Fin.forall_fin_succ, *]) x)
-  obtain ⟨K, c, le, -, i, z, e⟩ := h.exists_rel n _ (f oc) (f os) (f oa) fun l => f (oj l)
-  obtain ⟨K', c', le', -, i', z', e'⟩ := h'.exists_rel n' _ (f' oc') (f' os') (f' oa') fun l => f' (oj' l)
-  clear f f'
-  refine ⟨k.inf h.const h'.const, inf_le_inf h.le h'.le, ?_, ?_, Sum.elim (K · ⊓ N') (N ⊓ K' ·), ?_, ?_, ?_, ?_⟩
-  · rintro (l | l)
-    exacts [(h.source l).inf_left (On.indep_compl (oj l) os').symm, (On.indep_compl os (oj' l)).inf_left (h'.source l)]
-  · rintro (l | l)
-    exacts [(h.kernel l).sup_left (On.indep_compl (oj l) oa').symm, (On.indep_compl oa (oj' l)).sup_left (h'.kernel l)]
-  · rintro (l | l)
-    exacts [k.inf (c l) n', k.inf n (c' l)]
-  · rintro (l | l)
-    exacts [inf_le_inf (le l) h'.le, inf_le_inf h.le (le' l)]
-  · rintro (l | l) (m | m) p
-    exacts [(i l m (by simpa using p)).inf_left (On.indep_compl (oj m) os').symm, (z l (.inr m)).inf_left (h'.source m),
-      (h.source m).inf_left (z' l (.inr m)), (On.indep_compl os (oj' m)).inf_left (i' l m (by simpa using p))]
-  · have := exc_nonneg N A
-    have := exc_nonneg N' A'
-    grw [← e, ← e', Fintype.sum_sum_type, sum_mul, mul_sum]
-    gcongr with l _ l _ <;> simp only [Sum.elim_inl, Sum.elim_inr]
-    · have : Indep (K l) N' ∧ Indep (K l) A' := ⟨z l (.inl 0), z l (.inl 1)⟩
-      rw [sup_right_comm, Cut.excess_inf_sup_of_indep (by sites [oj l])]
-    · have : Indep (K' l) N ∧ Indep (K' l) A := ⟨z' l (.inl 0), z' l (.inl 1)⟩
-      rw [sup_assoc, Cut.excess_inf_sup_of_indep (by sites [oj' l])]
 
 theorem excess_le_of_isCut (h : IsCut k J η C N A) : exc C (A ⊔ univ.inf J) ≤ η := by
   obtain ⟨K, -, le, -, e⟩ := h.rel

@@ -100,13 +100,6 @@ theorem FlatAt.curve [Finite ι] : (F.fibre a).RegularSeq (F.fibre a).A [algebra
   obtain ⟨b, hb, l⟩ := regAt_ring.1 this m (Ideal.Quotient.eq_zero_iff_mem.1 hm)
   exact ⟨Ideal.Quotient.mk _ b, fun m => hb (E.ge m), Ideal.Quotient.eq_zero_iff_mem.2 l⟩
 
-theorem FlatAt.extend_local [IsLocalRing K] : (F.extend K).FlatAt (P.extend K).A a := by
-  refine fun l n all => regularSeq_iff_seqAt.2 fun x hx => ?_
-  obtain ⟨z, hz, m⟩ := x.exists_special
-  rw [ofList_form _ all] at hx
-  exact (seqAt_append.1 (seqAt_arc h φ e ker reg n all ((F.extend K).mem_zeros.1 (mem_zeros_of_le hx hz))
-    (m t fun u => (u.map φ).ne_zero ((ker t).2 dvd_rfl)))).1.mono fun _ n m => n (hz m)
-
 end
 
 private def constant : PowerSeries k →ₐ[k] k := ⟨PowerSeries.constantCoeff, by simp⟩
@@ -114,9 +107,5 @@ private def constant : PowerSeries k →ₐ[k] k := ⟨PowerSeries.constantCoeff
 theorem FlatAt.arc [Finite ι] (h : F.FlatAt P.A c) {a : ι → PowerSeries k} (e : ∀ i, (a i).constantCoeff = c i) :
     (F.fibre a).RegularSeq (F.fibre a).A [algebraMap (PowerSeries k) _ .X] :=
   h.curve constant e (fun _ => PowerSeries.X_dvd_iff.symm) (mul_right_injective₀ PowerSeries.X_ne_zero)
-
-theorem FlatAt.extend (h : F.FlatAt P.A c) {a : ι → PowerSeries k} (e : ∀ i, (a i).constantCoeff = c i) :
-    (F.extend (PowerSeries k)).FlatAt (P.extend (PowerSeries k)).A a :=
-  h.extend_local constant e (fun _ => PowerSeries.X_dvd_iff.symm) (mul_right_injective₀ PowerSeries.X_ne_zero)
 
 end RamanujanBound.Variety.Family

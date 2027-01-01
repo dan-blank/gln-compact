@@ -47,8 +47,6 @@ theorem level_of_root_chart (w : W0) (hp : p ≠ 2) {c' : AnnulusChart X} {e k :
     obtain ⟨f, hf, rfl⟩ := hx
     rw [Rb_eq_of_Y_eq_of_Om_eq y o] at hf
     exact ⟨f, hf, fun g => boundedUnramifiedMap_inj M w.gm hp (boundedUnramifiedSubring_smul (i g).2 hf) hf ((smul_j_eq_j_apply M (i g) hf).symm.trans (fx g trivial)), by rw [← dist_eq_norm]; exact b.le⟩
-theorem level_empty_zero (w : W0) (hp : p ≠ 2) : HasLevelActionData M ∅ 0 :=
-  level_of_root_chart M w hp (e := 1) (Fact.out : p.Prime).not_dvd_one (fun _ => pow_one _) rfl rfl (w.ti p X hp c _).1 fun s hs => by simp [hs]
 theorem eventually_exists_finite_level (w : W0) (hp : p ≠ 2) {S : Set X.Ω} (o : S ⊆ c.UnramifiedElements) (f : S.Finite) : ∀ᶠ k in atTop, ∃ T ⊇ S, T.Finite ∧ T ⊆ c.UnramifiedElements ∧ HasLevelActionData M T k := by
   obtain ⟨U, s, st, u⟩ := ((w.ku p X hp c).2.1 S f).1
   obtain ⟨e, c', he, h, y, -, O, ab, -, t⟩ := w.ab p X hp c U (u o) st

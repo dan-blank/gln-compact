@@ -84,8 +84,6 @@ theorem comp (hD : IsStep D) (F : ℝ → ℝ) (h : F 0 = 0) : IsStep fun u => F
 
 theorem add (hD : IsStep D) (hE : IsStep E) : IsStep (D + E) := hD.comp₂ hE (· + ·) (by simp)
 
-theorem sub (hD : IsStep D) (hE : IsStep E) : IsStep (D - E) := hD.comp₂ hE (· - ·) (by simp)
-
 theorem mul (hD : IsStep D) (hE : IsStep E) : IsStep (D * E) := hD.comp₂ hE (· * ·) (by simp)
 
 theorem sup (hD : IsStep D) (hE : IsStep E) : IsStep (D ⊔ E) := hD.comp₂ hE max (by simp)

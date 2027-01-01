@@ -113,10 +113,6 @@ instance (c : ι → k) : P.Homog (F.ideal c) := inferInstanceAs (P.Homog (.span
 theorem mem_zeros {c : ι → k} {x : P.Point} : x ∈ P.zeros (F.ideal c) ↔ ∀ i, F.num i - c i • F.den i ∈ x.ideal :=
   Ideal.span_le.trans Set.range_subset_iff
 
-theorem den_notMem {c : ι → k} {x : P.Point} (h : x ∈ P.zeros (F.ideal c)) (i : ι) : F.den i ∉ x.ideal := fun m => by
-  obtain ⟨j, e, n⟩ := F.free i x m
-  exact n (by simpa [e] using add_mem (F.mem_zeros.1 h j) (x.ideal.smul_of_tower_mem (c j) m))
-
 theorem ideal_le_ker {E : Type} [CommRing E] (g : P.A →+* E) {c : ι → k} (h : ∀ i, g (F.num i) = g (algebraMap k _ (c i)) * g (F.den i)) :
     F.ideal c ≤ RingHom.ker g := Ideal.span_le.2 (Set.range_subset_iff.2 fun i => by simp [Algebra.smul_def, h])
 

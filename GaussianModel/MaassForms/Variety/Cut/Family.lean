@@ -31,16 +31,6 @@ theorem Even.thin (v : 𝓕.Even V a) (n : a ≠ 0) : Tendsto (fun n => (V n).ra
   linear_combination e + f + m + s.2.symm + 2 * h0_nonneg ⟨b, s.1, l⟩ (-(a i * 𝓕.unit n)) + a i * 𝓕.unit n * (q - r) + 𝓕.unit n * lt +
     δ * 𝓕.unit n * (rk_le_one B + (1 + a i) * (V n).rank_le_size.trans (V n).size_le_one)
 
-theorem exists_thin (𝓕 : Varieties Ω ι) : ∃ Z, 𝓕.Even Z 0 ∧ ∀ V : ∀ n, Sys (Ω n), Tendsto (fun n => ((V * Z) n).rank) 𝓕.𝒰 (𝓝 0) := by
-  obtain ⟨ε, p, t, -⟩ := exists_slow_pos (l := (𝓕.𝒰 : Filter I)) (p := fun _ _ => True) (by simp)
-  choose Q q _ e using fun n => (𝓕.term n).rich.ample.exists_rk Set.countable_empty (le_min (p n).le zero_le_one) (min_le_right ..)
-  have o : 𝓕.Over fun n => sys (Q n) ⊥ := .of_forall fun n => Sys.over_sys.2 ⟨q n, Class.bot _, by simp [e, p]⟩
-  have r := o.rational (a := 0) fun i Λ => o.tilt_le Λ.cast_nonneg <| .of_forall fun n => by
-    simp [Height.tilt_const _ (q n) (Class.bot _) (𝓕.mul_unit_nonneg_for_price Λ.cast_nonneg n)]
-  refine ⟨_, r.1.even_zero fun i => (r.2 i).antisymm (deg_nonneg ..), fun V => squeeze_zero (fun _ => Sys.rank_nonneg _) (fun n => ?_) t⟩
-  rw [Pi.mul_apply, Sys.rank_mul]
-  exact (mul_le_of_le_one_left (Sys.rank_nonneg _) ((V n).rank_le_size.trans (V n).size_le_one)).trans (by simp [e])
-
 theorem exists_timed (v : 𝓕.Over V) (h : Tendsto (fun n => (V n).rank) 𝓕.𝒰 (𝓝 0)) (l : 0 ≤ τ) : ∃ j, 𝓕.Timed V j τ := by
   refine ⟨fun n => ⌊τ / (V n).rank⌋₊, v, h, .squeeze' (by simpa using h.const_sub τ) tendsto_const_nhds ?_ ?_⟩ <;> filter_upwards [v] with n v
   · linarith [(div_lt_iff₀ v.pos).1 (Nat.lt_floor_add_one (τ / (V n).rank))]
@@ -86,13 +76,6 @@ theorem IsCut.sub (h : 𝓕.IsCut V j σ C X) (s : ∀ᶠ n in 𝓕.𝒰, (C' n)
   · filter_upwards [s, h.cut η e] with n s ⟨J, K, N, A, b, c, e, f⟩
     obtain ⟨D, d, l, e⟩ := Sys.isSub_sys_iff.1 (e ▸ s.1)
     exact ⟨J, D, N, A, b, c.sub d l, e, f⟩
-
-theorem IsCut.sup (h : 𝓕.IsCut V j σ C X) (h' : 𝓕.IsCut V j σ' C' X) : ∃ s D, 𝓕.IsCut V j s D X ∧ σ ≤ s ∧ σ' ≤ s ∧
-    ∀ᶠ n in 𝓕.𝒰, (C n).IsSub (𝓕.const n) (D n) ∧ (C' n).IsSub (𝓕.const n) (D n) := by
-  obtain ⟨η, -, e, c⟩ := exists_slow_pos fun η e => (h.cut η e).and (h'.cut η e)
-  obtain ⟨s, D, d, p⟩ := h.over.exists_isCut (c.mono fun _ c => c.1.sup c.2) (by simpa using e.add e)
-  exact ⟨s, D, d, le_of_tendsto_of_tendsto h.share d.share (p.mono fun n p => div_le_div_of_nonneg_right p.1.rank_le (X n).rank_nonneg),
-    le_of_tendsto_of_tendsto h'.share d.share (p.mono fun n p => div_le_div_of_nonneg_right p.2.rank_le (X n).rank_nonneg), p⟩
 
 theorem IsCut.mul_right (h : 𝓕.IsCut V j σ C X) (y : 𝓕.Over Y) : 𝓕.IsCut V j σ (C * Y) (X * Y) := by
   refine ⟨h.over.mul y, fun η e => ?_, h.share.congr' ?_⟩

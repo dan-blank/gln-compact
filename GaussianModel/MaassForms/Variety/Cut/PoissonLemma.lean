@@ -73,41 +73,6 @@ theorem IsCut.poisson_const (h : 𝓕.IsCut V j σ C X) (t : 𝓕.Timed V j τ) 
   (h.poisson t m e).mono fun _ h M y Λ l =>
     h M y (fun _ => Λ) Λ Λ l (by simp [l]) (by grw [← sum_mul, sum_le_exp_of_nonneg t.nonneg, ← mul_assoc, ← exp_add]; simp)
 
-theorem IsCut.covers {m : ℕ} (h : 𝓕.IsCut V j σ C X) (t : 𝓕.Timed V j τ) (s : 0 < σ) (l : m < τ) (e : 1 - σ * exp τ + τ / (τ - m) ^ 2 < ε) :
-    ∀ᶠ n in 𝓕.𝒰, Sys.Covers (𝓕.const n) ε (X n) (C n * V n ^ m) := by
-  have := t.nonneg
-  have d := sub_pos.2 l
-  have o : σ * exp τ ≤ 1 := by grw [h.share_le t, ← exp_add]; simp
-  obtain ⟨N, lt⟩ := (((Cut.hasSum_poly τ 1 0 (-1 / (τ - m) ^ 2) 0).tendsto_sum_nat.const_mul σ).eventually_const_lt (u := 1 - ε)
-    (by linear_combination e + τ / (τ - m) ^ 2 * o)).exists
-  filter_upwards [h.poisson_const t N _ (sub_pos.2 lt), h.over_left s, t.over] with n h c v M y Λ l0
-  have w := (c.mul (v.pow m)).top.mul y
-  have h0 := Sys.hull_nonneg (X := C n * V n ^ m * M) (k := 𝓕.const n) l0
-  have q (r : ℕ) : (1 + 0 * (r - τ) + -1 / (τ - m) ^ 2 * (r - τ) ^ 2 + 0 * (r - τ) ^ 4) * (C n * V n ^ m * M).hull (𝓕.const n) Λ ≤
-      (C n * V n ^ r * M).hull (𝓕.const n) Λ := by
-    obtain i | i := le_total r m
-    · have : 1 ≤ (τ - r) ^ 2 / (τ - m) ^ 2 := (one_le_div (by positivity)).2 (by gcongr)
-      exact (mul_nonpos_of_nonpos_of_nonneg (by linear_combination this) h0).trans (Sys.hull_nonneg l0)
-    · refine (mul_le_of_le_one_left h0 (by linear_combination div_nonneg (sq_nonneg (r - τ)) (sq_nonneg (τ - m)))).trans ?_
-      obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le i
-      rw [pow_add, ← mul_assoc, mul_right_comm _ (V n ^ r)]
-      exact Sys.hull_le_mul (𝓕.term n).rich w.source (v.pow r) l0
-  have a := h M y Λ l0
-  have b := sum_le_sum (s := range N) fun r _ => mul_le_mul_of_nonneg_left (q r) (by positivity : 0 ≤ τ ^ r / r !)
-  simp only [← mul_assoc (τ ^ _ / _), ← sum_mul] at b
-  have f : σ * ∑ r ∈ range N, τ ^ r / r ! * (1 + 0 * (r - τ) + -1 / (τ - m) ^ 2 * (r - τ) ^ 2 + 0 * (r - τ) ^ 4) ≤ 1 := by
-    refine (mul_le_mul_of_nonneg_left ((sum_le_sum fun r _ => ?_).trans (sum_le_exp_of_nonneg this N)) s.le).trans o
-    exact mul_le_of_le_one_right (by positivity) (by linear_combination div_nonneg (sq_nonneg (r - τ)) (sq_nonneg (τ - m)))
-  linear_combination a + σ * b + mul_nonneg (sub_nonneg.2 f) (sub_nonneg.2 (w.hull_le l0))
-
-theorem HasCut.covers {m : ℕ} (h : 𝓕.HasCut V j ((1 - θ) * exp (-τ)) X) (t : 𝓕.Timed V j τ) (o : θ < 1) (l : m < τ) (e : θ + τ / (τ - m) ^ 2 < ε) :
-    ∀ᶠ n in 𝓕.𝒰, Sys.Covers (𝓕.const n) ε (X n) (V n ^ m) := by
-  obtain ⟨σ, C, le, h⟩ := h
-  have s := (mul_pos (sub_pos.2 o) (exp_pos _)).trans_le le
-  rw [exp_neg, mul_inv_le_iff₀ (exp_pos _)] at le
-  filter_upwards [h.covers t s l (ε := ε) (by linarith), h.over_left s, t.over] with n h c v
-  exact (h.trans (mul_comm (C n) _ ▸ Sys.covers_mul (𝓕.term n).rich (v.pow m) c)).mono (add_zero ε).le
-
 theorem cls_le_of_poisson (t0 : 0 ≤ τ) (c : 𝓕.Rational C) (x : 𝓕.Rational X) (v : 𝓕.Rational V)
     (h : ∀ m, ∀ ε > 0, ∀ᶠ n in 𝓕.𝒰, ∀ M : Sys (Ω n), M.Over (𝓕.const n) ⊤ → ∀ Λ, 0 ≤ Λ →
       exp (-τ) * ∑ r ∈ range m, τ ^ r / r ! * (C n * V n ^ r * M).hull (𝓕.const n) Λ ≤ (X n * M).hull (𝓕.const n) Λ + ε * Λ) :

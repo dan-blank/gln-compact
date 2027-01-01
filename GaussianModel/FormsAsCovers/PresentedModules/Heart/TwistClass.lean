@@ -20,20 +20,4 @@ theorem hl_apply_twist_eq (V : Ordinary 𝒜) (X : 𝔸.Mod R) (a j) : (V.apply 
 
 def along (t : 𝔸.Mod R → ℝ) (X : 𝔸.Mod R) (a : ℚ≥0) : ℝ := t ((tw 𝔸 R (d.deg a)).obj X)
 
-namespace Angles
-variable {d} (Λ : Angles d) {θ : ℝ} (m : |θ| < π / 2)
-
-variable [Module ℝ G]
-
-theorem regular {A : Rich 𝔸} (Λ : Angles A.divisible) (b : ℕ) : ∀ᶠ q : ℚ in 𝓝 0, ∀ (p : (0 : ℝ) < q) c X, (Λ.τ c).Between (θ - 1) (θ + 1) X →
-    ∀ a : ℤ, |a| ≤ b → koszulHomologyLength (A.axes p) 0 ((Λ.explicit c m).limit.obj X) a = 0 := by
-  have small (n : ℤ) : ∀ᶠ q : ℚ in 𝓝 0, speed r (idealBound r) * |((n * q : ℚ) : ℝ)| < 1 / 2 :=
-    (Continuous.tendsto' (by fun_prop) 0 0 (by simp)).eventually_lt_const one_half_pos
-  filter_upwards [(Icc (-(b + r + 5) : ℤ) (b + r + 5)).eventually_all.2 fun n _ => small n] with q small p c X h a l
-  refine limit_regular_of_inHeart (A.noZero p) _ fun n k => ?_
-  have small := small n (by grind); have h := (Λ.turns c (n * q)).between h; have := pi_gt_three
-  rw [show deg (A.axes p) 0 n = A.divisible.deg (n * q) by simp only [deg, Rich.axes_h, Rich.deg_eq]; push_cast; module]
-  exact ⟨h.1.mono (by linarith), h.2.mono (by linarith)⟩
-
-end Angles
 end FormsAsCovers.Language

@@ -83,23 +83,4 @@ theorem group_spec : IsOpen (group N m : Set Z) ∧
   rw [ρ.one_apply (a y), one_mul, ← eq (a y)] at l'
   linarith
 
-omit m in
-theorem exists_lie (lie : Z.Lie) (lie' : Y.Lie) (sep : Faithful A) : ∃ (Z' : Flow) (N' : Cover Θ Z'), Z'.Lie ∧ N.field ≤ N'.field ∧ ∀ y, N'.field (A y) := by
-  obtain ⟨⟨Z₁, M⟩, le, m⟩ := ((eventually_le_covers N).and (eventually_fieldOf_le h)).exists
-  replace m y : M.field (A y) := m (fieldOf_self A y)
-  obtain ⟨f, r⟩ := exists_restricts M N le
-  obtain ⟨a, act⟩ := exists_hom M m h.uniformContinuous.continuous sep
-  obtain ⟨V, v, small⟩ := lie
-  obtain ⟨V', v', small'⟩ := lie'
-  obtain ⟨Z', g, lie, ker⟩ := exists_lie_hom (inter_mem (mem_map.1 ((map_continuous f).tendsto' 1 1 (map_one f) v))
-    ((group_spec M m h).1.isOpenMap_subtype_val.image_mem_nhds ((map_continuous a).tendsto' 1 1 (map_one a) v')))
-  obtain ⟨N', mem, -⟩ := M.exists_quotient g
-  let K := (g : Z₁ →* Z').ker
-  refine ⟨Z', N', lie, fun _ _ X x => mem.2 ⟨le x, fun u k => ?_⟩, fun y => mem.2 ⟨m y, fun u k => ?_⟩⟩
-  · rw [← r.act_eq u x, Subgroup.mem_bot.1 ((small (K.map (f : Z₁ →* Z)) (by rintro _ ⟨w, k, rfl⟩; exact (ker w k).1)).le (x := f u) ⟨u, k, rfl⟩), N.act.one_apply x]
-  obtain ⟨u, -, rfl⟩ := (ker u k).2
-  have : a u = 1 := (small' ((K.subgroupOf _).map (a : group M m →* Y)) (by
-    rintro _ ⟨w, k, rfl⟩; exact Subtype.val_injective.mem_set_image.1 (ker w k).2)).le ⟨u, k, rfl⟩
-  rw [(act u).2, this, mul_one]
-
 end RayClassTheory

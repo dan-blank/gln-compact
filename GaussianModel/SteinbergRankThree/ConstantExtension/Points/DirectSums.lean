@@ -89,9 +89,6 @@ theorem of_near {δ : ℝ} (o : ∀ a, On Tᶜ (B a)) (d : ∀ a, dist (A a) (B 
   rw [card_univ, nsmul_eq_mul] at this
   rw [h.dist_glue h.off o]; linear_combination this + h.near + δ * h.card
 
-theorem emb (φ : Emb Ω Ω) (k : ∀ a, φ (K a) = K a) (o : ∀ a, On Tᶜ (φ (A a))) : Presents T m ε (φ Γ) K fun a => φ (A a) :=
-  ⟨h.toCells, o, by simpa [glue, k] using (φ.dist_eq ..).trans_le h.near⟩
-
 theorem abs_sum_le [Nonempty α] (o : On Tᶜ X) : |∑ a, (rk (A a ⊓ X) - rk (Γ ⊓ X.right κ) / Nat.card κ)| ≤ Fintype.card α * ε := by
   have d := (abs_rk_sub_le ..).trans (dist_inf_inf (glue K A) (glue K fun _ => X) Γ (X.right κ))
   rw [h.glue_inf h.off fun _ => o, h.rk_glue fun a => (On _).inf (h.off a) o, h.glue_const o, dist_self, add_zero, dist_comm] at d
@@ -100,12 +97,6 @@ theorem abs_sum_le [Nonempty α] (o : On Tᶜ X) : |∑ a, (rk (A a ⊓ X) - rk 
   convert d.trans h.near using 1 <;> rw [← h.card]
   · nth_rw 1 [← abs_of_pos p]; rw [← abs_mul, sum_sub_distrib, sum_const, card_univ, nsmul_eq_mul]; congr 1; field_simp
   · ring
-
-theorem exists_dist_le [Nonempty α] (h' : Presents T m ε Γ' K B) (d : dist Γ Γ' ≤ ε * Nat.card κ) : ∃ a, dist (A a) (B a) ≤ 3 * ε := by
-  have := dist_triangle4 (glue K A) Γ Γ' (glue K B)
-  rw [h.dist_glue h.off h'.off, dist_comm _ Γ] at this
-  simpa using exists_le_of_sum_le (f := fun a => dist (A a) (B a)) (g := fun _ => 3 * ε) univ_nonempty <| le_of_mul_le_mul_left (by
-    rw [sum_const, card_univ, nsmul_eq_mul]; linear_combination this + h.near + h'.near + d - 3 * ε * h.card) h.pos
 
 end Presents
 

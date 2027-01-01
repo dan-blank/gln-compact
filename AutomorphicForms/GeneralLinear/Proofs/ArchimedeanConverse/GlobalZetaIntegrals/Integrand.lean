@@ -46,11 +46,6 @@ theorem H_inv (hb : St_base) (c : k) (A B : G k m → ℂ) (s : ℂ) (hN : IsUni
   rw [hN y g hy', hB y g hy', (hb.om k m).lnd.2.1, logNormDet_unipotent hb.mat hb.ln y hy', zero_add]
   linear_combination (A g * B g * exp (s * lnd g)) * psi_cancel hb.psi c (sup 0 y)
 
-theorem continuous_of_dfin {z : ℂ → ℂ} (h : IsFiniteExponentialSum z) : Continuous z := by
-  obtain ⟨N, c, d, h⟩ := h
-  rw [funext h]
-  fun_prop
-
 theorem tensor_card (a b : Multiset ℂ) : (ten a b).card = a.card * b.card := by
   simp [ten, Multiset.card_bind, Function.comp_def, Multiset.map_const', Multiset.sum_replicate]
 

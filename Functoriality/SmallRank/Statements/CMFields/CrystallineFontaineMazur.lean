@@ -16,12 +16,4 @@ structure IsCrystallineWeightsZeroOne (F : Fld) (r : AbsGaloisRat → GL (Fin 2)
   det : ∀ g ∈ Gal F, (gen r g).val.det * eps p g = 1
   cr : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → ∀ j, Ind j P →
     IsCrystallineRep (localGaloisSubgroup j F P) (pullbackToLocalGalois j (gen r)) ∧ HasHodgeTateWeightMultiset (localGaloisSubgroup j F P) (pullbackToLocalGalois j (gen r)) 1 {0, 1}
-def FontaineMazurCrystallineCMSplit : Prop := ∃ C : ℕ, ∀ (p : ℕ) [Fact p.Prime] (F : Fld) [NumberField F] [IsCMField F] (ι : Ql p ≃+* ℂ)
-  (r : AbsGaloisRat → GL (Fin 2) (LadicAlgClValuationRing p)), C < p → SplitIn p F → IsCrystallineWeightsZeroOne F r → TotallyRealModularity.G.FontaineMazurStatements.HasLargeImageOverPrimeField F (red r) → Generic F (red r) →
-  TotallyRealModularity.G.FontaineMazurStatements.Modular 1 F ι (gen r)
-def FontaineMazurOfRamanujanBound : Prop := ∃ C : ℕ, ∀ (p : ℕ) [Fact p.Prime] (F : Fld) [NumberField F] [IsCMField F] (ι : Ql p ≃+* ℂ)
-  (r : AbsGaloisRat → GL (Fin 2) (LadicAlgClValuationRing p)), C < p → SplitIn p F → IsCrystallineWeightsZeroOne F r → TotallyRealModularity.G.FontaineMazurStatements.HasLargeImageOverPrimeField F (red r) → Generic F (red r) →
-  (∀ B : Finset ℕ, ∃ P : Ideal Zb, P.IsMaximal ∧ Off B P ∧ ∀ s, IsFrob F P s →
-    ∃ t : ℝ, ι (gen r s⁻¹).val.trace = t ∧ t ^ 2 ≤ 4 * (qN F P : ℝ)) →
-  TotallyRealModularity.G.FontaineMazurStatements.Modular 1 F ι (gen r)
 end ModularityOverCMFields.WithoutGenericity

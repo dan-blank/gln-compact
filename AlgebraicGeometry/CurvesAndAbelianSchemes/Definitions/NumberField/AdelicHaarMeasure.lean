@@ -177,20 +177,11 @@ instance t2Space_gl_adeleRing : T2Space (Matrix.GeneralLinearGroup n (AdeleRing 
 @[reducible] def glBorel : MeasurableSpace (Matrix.GeneralLinearGroup n (AdeleRing R K)) :=
   borel _
 
-theorem borelSpace_glBorel :
-    @BorelSpace (Matrix.GeneralLinearGroup n (AdeleRing R K)) _ (glBorel n R K) :=
-  @BorelSpace.mk _ _ (glBorel n R K) rfl
-
 variable [Module.Free ℤ R] [Module.Finite ℤ R] [NumberField K]
 
 instance locallyCompactSpace_gl_adeleRing :
     LocallyCompactSpace (Matrix.GeneralLinearGroup n (AdeleRing R K)) :=
   inferInstance
-
-def adelicGLHaar : @Measure (Matrix.GeneralLinearGroup n (AdeleRing R K)) (glBorel n R K) := by
-  letI := glBorel n R K
-  haveI := borelSpace_glBorel n R K
-  exact Measure.haar
 
 end GeneralLinear
 

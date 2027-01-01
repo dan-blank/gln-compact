@@ -29,7 +29,6 @@ def semidirectKernelEquiv : F ≃* (galoisSemidirectRight ρ).ker :=
       rw [← h]
       rfl }
 
-theorem semidirectKernelEquiv_apply (f : F) : semidirectKernelEquiv ρ f = tw_j ρ f := rfl
 theorem semidirect_conj_mk_one (γ : F ⋊[ρ] H) (f : F) :
     γ * (⟨f, 1⟩ : F ⋊[ρ] H) * γ⁻¹ = ⟨γ.left * ρ γ.right f * γ.left⁻¹, 1⟩ := by
   apply SemidirectProduct.ext

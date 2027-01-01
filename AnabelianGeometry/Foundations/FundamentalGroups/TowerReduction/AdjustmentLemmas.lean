@@ -23,17 +23,5 @@ theorem valuation_comap_ringHom_lt_one_iff {E E' : Type} [Field E] [Field E'] (f
     refine ⟨hx, fun y hy hxy => hne (f y) hy ?_⟩
     rw [← map_mul, hxy, map_one]
 
-theorem valuationSubring_comap_ne_top_of_isAlgebraic {F M : Type} [Field F] [Field M] [Algebra F M] (halg : Algebra.IsAlgebraic F M)
-    (W : ValuationSubring M) (hW : W ≠ ⊤) : W.comap (algebraMap F M) ≠ ⊤ := by
-  intro h
-  apply hW
-  rw [eq_top_iff]
-  intro x _
-  have hg : ∀ a : F, (RingHom.id M).comp (algebraMap F M) a ∈ W := fun a => by
-    have : a ∈ W.comap (algebraMap F M) := by rw [h]; trivial
-    exact this
-  exact map_mem_valuationSubring_of_isIntegral (T := M) W ((RingHom.id M).comp (algebraMap F M)) hg (RingHom.id M)
-    (fun a => rfl) x ((halg.isAlgebraic x).isIntegral)
-
 end G
 end PadicSections

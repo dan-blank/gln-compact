@@ -74,8 +74,6 @@ def IsConvex (f : B.Cell 𝒰 → ℝ) (e : ℝ) : Prop := ∃ R : Set Site, R.C
 namespace IsConvex
 variable {f f' : B.Cell 𝒰 → ℝ}
 
-theorem zero : IsConvex (0 : B.Cell 𝒰 → ℝ) 0 := ⟨∅, by simp, fun _ => ⟨0, ⟨0, by simp [IsShort]⟩, by simp, by simp, by simp⟩⟩
-
 theorem mono (l : e ≤ e') : IsConvex f e → IsConvex f e'
   | ⟨R, k, h⟩ => ⟨R, k, fun c => (h c).imp fun _ x => { x with
     near p d := (x.near p d).trans (mul_le_mul_of_nonneg_right l (sub_nonneg.2 (rk_mono (ultralimit_mono₄ (.of_forall p.le))))) }⟩

@@ -123,9 +123,6 @@ theorem pad (p : Pad ι V V') (u : p.P ⊗ τ.T.obj w ⊗ V ⟶ τ.T.obj w ⊗ V
     simp only [Widths.n, Category.assoc, reassoc_of% a, whiskerLeft_comp, ← whisker_exchange, associator_inv_naturality_right_assoc]
   rw [key (Γ.strict ⟨Y, h, e⟩), ← (Pad.mk p.spec u).hom.map_top, key (Class.top _), (e k l).spread, spread_top, Hom.map_inf]
 
-theorem iso (e : V ≅ V') : 𝒜.Γ τ w (push (ι.map e.hom) F) (push (ι.map (_ ◁ e.hom)) X) := by
-  rw [← Pad.of_apply, ← Pad.of_apply]; exact h.pad (.of e.hom) _ (by simp)
-
 theorem product (m : ν → (U ⟶ V')) (s : Spectator (ι.obj V')) :
     𝒜.Γ τ w (subobjectTensor ι F (sim ι m)) (push (ι.map (α_ _ V V').hom) (subobjectTensor ι X (sim ι m))) := by
   rw [subobjectTensor_sim s, subobjectTensor_sim s]

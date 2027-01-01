@@ -25,8 +25,6 @@ def sum (f : Z → ℝ) : ℝ := ∑ i, P.vol i * f (P.pt i)
 
 def Fine (δ : ℝ) : Prop := volume.real Ω - δ < ∑ i, P.vol i ∧ ∀ i, P.set i ⊆ ball (P.pt i) δ
 
-theorem vol_nonneg (i) : 0 ≤ P.vol i := measureReal_nonneg
-
 theorem sum_vol : ∑ i, P.vol i = volume.real (⋃ i, P.set i) :=
   (measureReal_iUnion_fintype P.disjoint (fun i => (P.compact i).measurableSet) fun i => (P.compact i).measure_ne_top).symm
 

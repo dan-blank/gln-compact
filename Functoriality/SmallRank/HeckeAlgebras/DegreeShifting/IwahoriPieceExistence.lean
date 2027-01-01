@@ -362,16 +362,5 @@ theorem lft (hR : RunEx2) (hM : SiegelMiddleDegreeResidue) (hS : LargePrimeSplit
     rw [e1, e2] at h
     exact h
 end ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
-namespace LocallySymmetricDeRham
-open ArithmeticGroupCohomology ArithmeticGroupCohomology.IwahoriHeckeIsoLemmas
-theorem pieceEx_of (hR : ArithmeticGroupCohomology.RunEx2) (hM : ArithmeticGroupCohomology.SiegelMiddleDegreeResidue) (hT : ArithmeticGroupCohomology.LocalHeckeRingExists) (hS : ArithmeticGroupCohomology.LargePrimeSplits) (hRm : ArithmeticGroupCohomology.ResMap) : ArithmeticGroupCohomology.PieceEx := by
-  refine ⟨hM.choose, ?_⟩
-  intro l _ F _ _ ι E E' q N m Y Yu B X c ϖ a u ρb w₀ C J Z' ψ cyc n b Js b1 b2 hL h5 hspl hok haw hle hfd hm hC hw0 hxs hlev hj0 hj1
-    hpv hcv hcu hcl hpu hpx hpl hb hcard hjs hfin hne
-  let P : PieceExistenceData l F := ⟨E, E', q, N, m, Y, Yu, B, X, Js, c, ϖ, a, u, ρb, w₀, C, J, Z', ψ, cyc, n, b⟩
-  have hP : P.Ok := ⟨h5, hspl, hok, haw, hle, hfd, hm, hC, hw0, hxs, hlev, hj0, hj1, hpv, hcu, hcl, hpu, hpx, hpl, hjs, hfin, hne⟩
-  obtain ⟨Q, hQ⟩ := exists_heckeQuotient_ok hT hP
-  exact ⟨Q.pc, piece_ok_of_ok hP hQ, fun θ R hA => lft hR hM hS hRm ι b1 b2 hL hP hQ hb hcard θ R hA, fun f hf x hx => smul_eq_zero_of_piece_ev_eq_zero hQ f hf x hx⟩
-end LocallySymmetricDeRham
 end
 end

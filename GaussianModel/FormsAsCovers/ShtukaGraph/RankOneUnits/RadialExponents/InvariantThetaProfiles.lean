@@ -11,10 +11,6 @@ variable (C) in
 structure IsQuick (θ : Z → ℝ) : Prop extends IsTheta C θ where
   decay (c) : ∃ M, Bound c M θ
 
-theorem IsQuick.slide (h : IsQuick C θ) (x) : IsQuick C (slide x θ) := ⟨h.1.slide x, fun c => (h.2 c).elim fun _ b => ⟨_, b.slide x⟩⟩
-
-theorem IsQuick.smul (h : IsQuick C θ) (p : 0 ≤ M) : IsQuick C (M • θ) := ⟨h.1.smul p, fun c => (h.2 c).elim fun _ b => ⟨_, b.smul M⟩⟩
-
 theorem IsQuick.add (h : IsQuick C θ) (k : IsQuick C θ') : IsQuick C (θ + θ') := ⟨h.1.add k.1, fun c => ⟨_, (h.2 c).choose_spec.add (k.2 c).choose_spec⟩⟩
 
 noncomputable def smear (Φ q : ℝ → ℝ) (θ : Z → ℝ) (z : Z) : ℝ := ∫ t, Φ t * θ (z * Z.real (q t))

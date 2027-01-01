@@ -27,7 +27,6 @@ def refl : unitary F →* Uni F (V × F) := block.comp (.inr _ _)
 @[simp] lemma refl_apply (t : unitary F) (x : V × F) : (refl V t).1 x = (x.1, t.1 * x.2) := rfl
 
 namespace Heis
-def fst (K : Heis (E × W) Ω ψ) : Heis E Ω ψ := ⟨fun x => K.ρ (x, 0), K.zero, fun x y => by simp [K.mul]⟩
 def snd (K : Heis (E × W) Ω ψ) : Heis W Ω ψ := ⟨fun x => K.ρ (0, x), K.zero, fun x y => by simp [K.mul]⟩
 variable (H : Heis E Ω ψ) (H' : Heis W Ω' ψ)
 def tensor : Heis (E × W) (Ω ⊗[R] Ω') ψ := ⟨fun x => TensorProduct.map (H.ρ x.1) (H'.ρ x.2), by simp, fun x y => by

@@ -112,9 +112,4 @@ theorem Lives.mem (h : Lives E S) (g : Graded α β A) {v} (m : IsHomogeneousVec
   | add _ _ p q => simpa using add_mem p q
   | single c e => rw [rmul_single]; exact monomial_smul_mem_deg (h.spect_mem _ (m s)) (by omega)
 
-omit [Fintype ι] in
-theorem IsHomogeneousVector.lift {u : E ⟶ F} {v} (h : IsHomogeneousVector F α v) (r : ∀ s, ∃ x, u x = v s) : ∃ x, IsHomogeneousVector E α x ∧ (fun s => u (x s)) = v := by
-  choose x m e using fun s => Mod.exists_preimage u.mod (h s) (r s)
-  exact ⟨x, m, funext e⟩
-
 end GaussianCohomology.Family.Smooth

@@ -99,20 +99,14 @@ instance : Complete (K.Red θ) := ⟨Metric.complete_of_cauchySeq_tendsto fun V 
 end Red
 
 @[simp] theorem raiseMod_perm (g) : raiseMod (perm g V) = move g (raiseMod V) := raise_move V g
-theorem raiseMod_comap (f : Mat κ ι) : raiseMod (V.comap f) = (raiseMod V).comap f ⊓ ball 0 := raise_comap V f
 @[simp] theorem fibMod_move (g) (Y : K.Mod ι) : fibMod θ (move g Y) = perm g (fibMod θ Y) := by rw [← raiseMod_inj]; simp [raise_fib]
 @[simp] theorem fibMod_inf_ball (Y : K.Mod ι) : fibMod θ (Y ⊓ ball 0) = fibMod θ Y := by rw [← raiseMod_inj]; simp [raise_fib]
 
 @[simp] theorem lies_raiseMod {S} : Lies S (raiseMod V) ↔ On S V :=
   exists_congr fun _ => by simp only [← raiseMod_perm, raiseMod_inj]
 
-protected theorem Lies.fibMod {S} : Lies S Y → On S (fibMod θ Y) := fun ⟨T, l, c, h⟩ => ⟨T, l, c, fun g f => by rw [← fibMod_move, h g f]⟩
-
 theorem fibMod_map (f : Mat ι κ) (l : Y ≤ ball 0) : fibMod θ (Y.map f) = (fibMod θ Y).map f := by
   rw [← raiseMod_inj]; simp [raise_fib, raise_map, l, map_le_ball f l, Lin.Sub.map_sup, sup_assoc]
-
-theorem fibMod_sup (l : Y ≤ ball 0) (Z : K.Mod ι) : fibMod θ (Y ⊔ Z) = fibMod θ Y ⊔ fibMod θ Z := by
-  rw [← raiseMod_inj]; simp only [raiseMod_sup, raise_fib, sup_inf_assoc_of_le _ l, inf_eq_left.2 l, ← sup_sup_distrib_right]
 
 def redMod (θ : ℝ) : Galois.Point K (K.Red θ) where
   toLax := (fibMod θ).comp sub.toLax
@@ -123,38 +117,15 @@ def redMod (θ : ℝ) : Galois.Point K (K.Red θ) where
 @[simp] theorem fibMod_sub (X : K.Sub ι) : fibMod θ (sub X) = redMod θ X := rfl
 @[simp] theorem fibMod_lat (X : K.Sub ι) : fibMod θ (lat X) = redMod θ X := fibMod_inf_ball _
 
-theorem raiseMod_bot (h : 0 < θ := by positivity) : raiseMod (⊥ : (K.Red θ).Sub ι) = ball θ := by rw [raise_bot, depth_eq h]
 theorem ball_le_raiseMod (h : 0 < θ := by positivity) : ball θ ≤ raiseMod V := by simpa [depth_eq h] using le_raise V
 
 theorem raiseMod_fibMod (Y : K.Mod ι) (h : 0 < θ := by positivity) : raiseMod (fibMod θ Y) = Y ⊓ ball 0 ⊔ ball θ := by rw [raise_fib, depth_eq h]
 
-theorem raiseMod_redMod (X : K.Sub ι) (h : 0 < θ := by positivity) : raiseMod (redMod θ X) = lat X ⊔ ball θ := raiseMod_fibMod _
-
-theorem raiseMod_map (f : Mat ι κ) (h : 0 < θ := by positivity) : raiseMod (V.map f) = (raiseMod V).map f ⊔ ball θ := by rw [raise_map, depth_eq h]
-
 theorem rk_eq_len (h : 0 < θ := by positivity) : rk V = len (raiseMod V) (ball θ) / θ := by rw [Red.rk_eq, depth_eq h]
 theorem excess_eq_len (h : 0 < θ := by positivity) : exc V W = len (raiseMod V) (raiseMod W) / θ := by rw [Red.exc_eq_len_div_depth, depth_eq h]
 
-theorem fibMod_le_iff {V : (K.Red θ).Sub ι} : fibMod θ Y ≤ V ↔ Y ⊓ ball 0 ≤ raiseMod V := by rw [← raiseMod_le_iff, raise_fib]; simp [le_raise]
-
 theorem raiseMod_fibMod' (Y : K.Mod ι) (h : 0 < θ := by positivity) : raiseMod (fibMod θ Y) = (Y ⊔ ball θ) ⊓ ball 0 := by
   rw [raiseMod_fibMod _, sup_comm, sup_comm Y, sup_inf_assoc_of_le _ (ball_le_ball h.le)]
-
-theorem fibMod_le_fibMod_iff (h : 0 < θ := by positivity) : fibMod θ Y ≤ fibMod θ Z ↔ Y ⊓ ball 0 ≤ Z ⊔ ball θ := by
-  simp [fibMod_le_iff, raiseMod_fibMod' Z h]
-
-theorem redMod_le_redMod_iff {A B : K.Sub ι} (h : 0 < θ := by positivity) : redMod θ A ≤ redMod θ B ↔ lat A ≤ sub B ⊔ ball θ := fibMod_le_fibMod_iff
-
-theorem fibMod_eq_bot (h : 0 < θ := by positivity) : fibMod θ Y = ⊥ ↔ Y ⊓ ball 0 ≤ ball θ := by rw [← le_bot_iff, fibMod_le_iff, raiseMod_bot]
-
-theorem fibMod_sup_ball (Y : K.Mod ι) (h : 0 < θ := by positivity) : fibMod θ (Y ⊔ ball θ) = fibMod θ Y :=
-  le_antisymm ((fibMod_le_fibMod_iff h).2 inf_le_left) (Lax.mono _ le_sup_left)
-
-theorem fibMod_inf (l : ball θ ≤ Y) (Z : K.Mod ι) (h : 0 < θ := by positivity) : fibMod θ (Y ⊓ Z) = fibMod θ Y ⊓ fibMod θ Z := by
-  rw [← raiseMod_inj]; simp only [raiseMod_inf, raiseMod_fibMod' _ h, inf_sup_assoc_of_le _ l, sup_eq_left.2 l, ← inf_inf_distrib_right]
-
-theorem fibMod_comap (f : Mat κ ι) (l : ball θ ≤ Y) (h : 0 < θ := by positivity) : fibMod θ (Y.comap f) = (fibMod θ Y).comap f := by
-  rw [← raiseMod_inj]; simp [raiseMod_fibMod' _ h, raise_comap, l, (ball_le_comap f θ).trans (comap_mono f l), Lin.Sub.comap_inf, inf_assoc]
 
 theorem rk_fibMod (Y : K.Mod ι) (h : 0 < θ := by positivity) : rk (fibMod θ Y) = rkMod θ Y := by rw [rk_eq_len _, raiseMod_fibMod _, len_sup, rkMod]
 

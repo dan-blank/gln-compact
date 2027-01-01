@@ -278,5 +278,4 @@ theorem modularity_of_weightZeroAssembly (c : Core) (o : WeightZeroAssemblyHypot
   (modFOf cmCriterionAlgClosure_holds EllipticTateModule.UnitaryHeckeCharacterCM.asm' o.bigC (mod2 c.lift o) (o.loc4 c.localGlobalPower))
 end ModularityAssembly
 theorem final_of (o : WeightZeroAssemblyHypotheses) (c : Core) : Main := (mainOf (ModularityAssembly.modularity_of_weightZeroAssembly c o) ModularityAssembly.cmFieldAuxiliaryStatement_holds).1
-theorem finalEnd_of (o : WeightZeroAssemblyHypotheses) (h : TwoCharactersForceCM) (c : Core) : ModularityOverCMViaEndomorphismRing := (mainOf (ModularityAssembly.modularity_of_weightZeroAssembly c o) ModularityAssembly.cmFieldAuxiliaryStatement_holds).2 TotallyRealModularity.cmCrit h
 end ModularityOverCMFields

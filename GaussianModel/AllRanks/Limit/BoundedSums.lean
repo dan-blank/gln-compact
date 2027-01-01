@@ -38,10 +38,6 @@ theorem Negligible.tendsto {f : ι → E} (h : Negligible R f) {l : Filter ι} (
   Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun _ hε =>
     let ⟨T, hT⟩ := h.exists_scale hε; (hR.eventually_ge_atTop T).mono fun i hi => mem_closedBall_zero_iff.2 (hT i (hi.trans (le_big _)))
 
-theorem Negligible.eq_zero {F : Type*} [NormedAddCommGroup F] {x : F} (h : Negligible R fun _ => x) (hR : ∀ T, ∃ i, T ≤ R i) : x = 0 :=
-  norm_le_zero_iff.1 <| le_of_forall_gt_imp_ge_of_dense fun _ hε =>
-    let ⟨T, hT⟩ := h.exists_scale hε; let ⟨i, hi⟩ := hR T; hT i (hi.trans (le_big _))
-
 theorem Bounded.negligible_of_large {f : ι → E} (hf : Bounded R f) (h : ∀ K : ℕ, ∃ M T, ∀ i, T ≤ big (R i) → big (R i) ^ K * ‖f i‖ ≤ M) :
     Negligible R f := fun K => by
   obtain ⟨M, T, hM⟩ := h K
@@ -136,10 +132,6 @@ theorem Negligible.summable [CompleteSpace E] {f : J → E} (hf : Negligible S f
 private theorem norm_tsum_le_mul {f : J → E} {C : ℕ} {M : ℝ} (hC : Summable fun j => (big (S j) ^ C)⁻¹) (h : ∀ j, ‖big (S j) ^ C * ‖f j‖‖ ≤ M) :
     ‖∑' j, f j‖ ≤ M * ∑' j, (big (S j) ^ C)⁻¹ :=
   tsum_of_norm_bounded (hC.hasSum.mul_left M) fun j => (le_div_iff₀' (pow_pos (big_pos _) C)).2 ((le_abs_self _).trans (h j))
-
-theorem Bounded.tsum {f : ι → J → E} (h : Counted S) (hf : ∀ K : ℕ, Bounded (fun x : ι × J => R x.1) fun x => big (S x.2) ^ K * ‖f x.1 x.2‖) :
-    Bounded R fun i => ∑' j, f i j :=
-  let ⟨C, hC⟩ := h; let ⟨_, a, _, c⟩ := (hf C).exists_uniform Prod.fst; (a.mul (.const _)).of_le fun i => norm_tsum_le_mul hC fun j => c (i, j)
 
 theorem Negligible.tsum {f : ι → J → E} {T : ι × J → ℝ} (h : Counted S) (hf : Negligible T fun x => f x.1 x.2) (hR : Bounded T fun x => R x.1)
     (hS : Bounded T fun x => S x.2) : Negligible R fun i => ∑' j, f i j :=

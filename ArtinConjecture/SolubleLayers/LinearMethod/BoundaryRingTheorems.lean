@@ -1,2 +1,3 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Lemmas
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.IdentityTheorem
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Domain
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.WeightDivisor

@@ -400,18 +400,6 @@ theorem root : T.Root := by
     exact ⟨c, by_contra fun n => pow_ne_zero a (sub_ne_zero.2 n) h2⟩
   · simpa using lift' (c := 1) hτ hR hr (by simpa using h) hg
 
-theorem uni : AutomaticUnipotence := by
-  intro a l _ K _ P R l2 hP hl hR hb g hg
-  have l3 : 2 < l := lt_of_le_of_ne (Fact.out : l.Prime).two_le (Ne.symm l2)
-  have hr : ∀ g ∈ loc K P, red R g = 1 := fun g hg => Units.ext (by
-    refine Matrix.ext fun i j => ?_
-    have e : residue (Ol l) ((R g).val i j - (1 : GL (Fin a) (Ol l)).val i j) = 0 :=
-      res_iff.2 ((congrArg norm (map_sub_one_apply₂ (R g) i j)).symm.le.trans_lt ((hb g hg i j).trans_lt norm_l))
-    rw [map_sub, sub_eq_zero] at e
-    simpa [AutomorphyLiftingStatement.red, Matrix.one_apply, apply_ite] using e)
-  refine (nil l a a (fun _ => 1) _ (fun _ => rfl) (by simp)).2.1 fun α hα => ?_
-  obtain ⟨m, hm⟩ := (root a l K P R hP hl hR hr).1 g hg α hα
-  exact root_of_unity_eq_one_of_norm_sub_one_pow_le (a := 1) hm (by omega) (by simpa using eig_le (norm_nonneg _) (hb g (LocalLiftingRing.B.mem_loc_of_mem_inertia hg)) hα)
 end RankTwoModularityLifting
 
 end

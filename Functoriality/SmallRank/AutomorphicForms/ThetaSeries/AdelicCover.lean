@@ -9,7 +9,6 @@ namespace SymplecticTransfer.AdelicThetaCover
 open AdelicSymplecticBasics GlobalWeilRepresentation
 section re
 variable {n : ℕ} {α : ℝ} (N : MpR n α)
-theorem realMetaplectic_proj_center_eq_one : N.pr N.zz = 1 := (N.ker _).2 (Or.inr rfl)
 theorem realMetaplectic_eq_or_eq_center_mul {x y : N.G} (h : N.pr x = N.pr y) : x = y ∨ x = N.zz * y := by
   rcases (N.ker (x * y⁻¹)).1 (by rw [map_mul, map_inv, h, mul_inv_cancel]) with e | e
   · exact .inl (mul_inv_eq_one.1 e)
@@ -31,7 +30,6 @@ theorem mem_Ghf {x : FiniteAdelicSymplecticGroup F S0 n × ∀ v, (M v).G} : x �
 theorem proj_finite_component_eq (x : AdelicMetaplecticGroup C M) (v) : (M v).pr (x.2.1.2 v) = spMap (finiteAdeleEval v) (prH C M x).2 := (mem_Ghf.1 x.2.2).1 v
 theorem proj_real_component_eq (x : AdelicMetaplecticGroup C M) (w) : (C.re w).pr (x.1.1 w) = (prH C M x).1.1 w := rfl
 theorem pr_fin_eq_prH_component (x : AdelicMetaplecticGroup C M) (v) : (C.fin v).pr (x.1.2 v) = (prH C M x).1.2 v := rfl
-theorem ae_s (x : AdelicMetaplecticGroup C M) : ∀ᶠ v in cofinite, ∃ k, x.2.1.2 v = (M v).s k := (mem_Ghf.1 x.2.2).2
 variable (C M) in
 def adelicCoverProjectionHom : AdelicMetaplecticGroup C M →* GA F S0 n where
   toFun := prH C M
@@ -99,18 +97,6 @@ theorem nH_exists_components {u : GA F S0 n} (hu : u ∈ adelicUnipotentRadicalS
     · rw [h1, ← (C.re w).proj_unipotentLift]; rfl
     · rw [h2, ← (C.fin v).proj_unipotentLift]; rfl
 theorem metaplecticProjection_unipotentLift {u : GA F S0 n} (hu : u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) : prH C M (nH C M u) = u := (nH_exists_components hu).1
-theorem nH_component_eq_nt {u : GA F S0 n} (hu : u ∈ adelicUnipotentRadicalSp S0 (maximalParabolicWeight n n)) :
-    (∀ w b, u.1.1 w = nS b → (nH C M u).1.1 w = (C.re w).nt b) ∧
-    (∀ v b, u.1.2 v = nS b → (nH C M u).1.2 v = (C.fin v).nt b) ∧
-    ∀ v b, spMap (finiteAdeleEval v) u.2 = nS b → (nH C M u).2.1.2 v = (M v).nt b := by
-  obtain ⟨h0, h1, h2, h3⟩ := nH_exists_components (C := C) (M := M) hu
-  refine ⟨fun w b e => ?_, fun w b e => ?_, fun w b e => ?_⟩
-  · obtain ⟨b', h⟩ := h1 w
-    rw [← h0, ← proj_real_component_eq, h, MpR.proj_unipotentLift] at e; rw [h, siegelUnipotent_injective e]
-  · obtain ⟨b', h⟩ := h2 w
-    rw [← h0, ← pr_fin_eq_prH_component, h, Mp.proj_unipotentLift] at e; rw [h, siegelUnipotent_injective e]
-  · obtain ⟨b', h⟩ := h3 w
-    rw [← h0, ← proj_finite_component_eq, h, Mp.proj_unipotentLift] at e; rw [h, siegelUnipotent_injective e]
 def adelicSiegelLeviHom : AdelicGL F S0 (Fin n) →* GA F S0 n where
   toFun := mA
   map_one' := Prod.ext (Prod.ext (funext fun _ => by simp [mA]) (funext fun _ => by simp [mA])) (by simp [mA])

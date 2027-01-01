@@ -22,10 +22,4 @@ structure IsCompactInvariant (τ : TypeOverField K V) (D : TypeOverField K (SumI
   bounded : ∀ ε > 0, ∃ N, ∀ (E : Extension K) (n) (B : Fin n → Family V E.Ω), (∀ a, typeOver E.j (B a) = τ) →
     (Pairwise fun a b => ε < onPair D E.j (B a) (B b)) → n ≤ N
 
-inductive SingletonIndex (m : ℕ) : ℕ → Type
-  | mk : SingletonIndex m m
-
-def Family.only {m : ℕ} (X : Ω.Sub (Fin m)) : Family (SingletonIndex m) Ω
-  | _, .mk => X
-
 end GaussianFoundations.Nullstellensatz

@@ -34,10 +34,6 @@ theorem mem_snd (h : P.IsProd Q R) {E : Y → Submodule k (ι → k)} (b : Subbu
   rw [R.tensor_eq (.const ⊤) (b.comp Prod.snd)] at this
   rw [← and_iff_left_of_imp R.mem_base]; simpa [and_comm] using SetLike.ext_iff.1 this fun i => x i.2
 
-theorem unique (h : P.IsProd Q R) (h' : P.IsProd Q R') : R = R' := ext_line (h.base.trans h'.base.symm) fun
-  | Sum.inl j => have b := (Morphism.proj j).pull .line; SetLike.ext fun _ => (h.mem_fst b).trans (h'.mem_fst b).symm
-  | Sum.inr j => have b := (Morphism.proj j).pull .line; SetLike.ext fun _ => (h.mem_snd b).trans (h'.mem_snd b).symm
-
 theorem mem_pres (h : P.IsProd Q R) {E : X × Y → Submodule k (ι → k)} (b : Subbundle E) (e : Pres E) {x} :
     x ∈ R E ↔ (∀ i, x i ∈ R.base) ∧ act e.f x ∈ tensor (P e.E₁) (Q fun _ => ⊤) ⊔ tensor (P fun _ => ⊤) (Q e.E₂) := by
   have b₁ := (e.bundle₁.comp (Y := X × Y) Prod.fst).tensor (.const (⊤ : Submodule k (e.κ → k)))

@@ -54,8 +54,6 @@ theorem closed_regular : (C.regular A).Closed := Class.closed_stepClosure _
 theorem regular_step (s : IsSubbundlePair Y' Y) (h' : C.regular A Y') (h : C.regular A Y) (a) : C.regular A (step Y' Y a) :=
   Class.hasSteps_stepClosure _ s h' h a
 
-theorem isBundle_of_expr (b : ∀ i, Bdl (A i)) (h : C.expr A X) : Bdl X := expr_le.2 ⟨fun _ _ _ => C.bundle_of_constant, by simpa using b⟩ h
-
 theorem expr_perm (g) (h : C.expr A X) : C.expr A (perm g X) :=
   (expr_le (P := (C.expr A).preimage (perm g).toHom)).2 ⟨fun _ _ _ h => expr_const (C.perm g h), fun g' i => by
     simpa only [perm_mul, Class.preimage_apply] using expr_copy (C := C) (A := A) (g * g') i⟩ h

@@ -91,24 +91,6 @@ theorem quot (l : τ.below (θ - π / 2) X) (q : X ⟶ Q) : b * (σ.rankFn θ).r
       ← σ.rk_eq_proj wP.mono]
     simpa [σ.rk_of_below (θ := θ + π) (h.back c.2)] using σ.rk_le₃ T θ
 
-theorem grows {μ : s.D → ℝ} (le : ∀ X, σ.mass X ≤ μ X) (θ) : Grows (σ.rankFn θ) μ (s.T η) := fun δ pos => by
-  obtain ⟨S, S0, speed⟩ := h.speed
-  obtain ⟨e, e0, small⟩ := exists_pos_mul_lt pos S
-  obtain ⟨d, d0, d1⟩ := exists_pos_rat_lt e0
-  obtain ⟨k, x, span⟩ := s.span η h.pos.1 d d0
-  refine ⟨k, fun N X g => ⟨fun i => (x i).app X, _, σ.loι (θ + π / 2 - δ) N ≫ g, ?_, ?_⟩⟩
-  · have := rk_le_of_above σ (θ := θ) (σ.above_hi (θ + π / 2 - δ) N) pos.le
-    grw [σ.mass_hi_le, le, ← dim_rankFn] at this
-    linarith [(σ.rankFn θ).sylvester (σ.loι (θ + π / 2 - δ) N) g, (σ.rankFn θ).exact (σ.isTri (θ + π / 2 - δ) N), (σ.rankFn θ).le_tgt (σ.hiπ (θ + π / 2 - δ) N)]
-  obtain ⟨Q, q, t⟩ := IsTri.cone (biproduct.desc fun i => g ≫ (x i).app X)
-  have := (σ.rankFn θ).add_le_dim <| span ((s.T η).map (σ.loι (θ + π / 2 - δ) N ≫ g) ≫ q ≫ σ.hiπ (θ - π / 2) Q)
-    (fun i => by rw [← (x i).naturality_assoc]; simpa using σ.loι _ N ≫= biproduct.ι _ i ≫= t.zero =≫ σ.hiπ _ Q) fun b m j p =>
-      ((speed.below S0 ((speed (-d)).below (σ.below_lo ..)) m.1).shift (θ := θ - π / 2) j (by
-        have : (1 : ℝ) ≤ j := mod_cast p
-        rw [Rat.cast_neg, abs_neg, abs_of_pos (mod_cast d0)]; grw [d1, small, ← this]; angles)).perp (σ.above_hi ..)
-  rw [rank_comp_hi q] at this
-  linarith [(σ.rankFn θ).exact t]
-
 theorem low (g : N ⟶ X) : a * (σ.rankFn θ).r g ≤ b * (σ.rankFn θ).r ((s.T η).map g) + a * σ.mass (τ.lo (θ - π / 2) X) := by
   have h₁ := h.sub (τ.above_hi (θ - π / 2) X) (g ≫ τ.hiπ _ X)
   rw [Functor.map_comp] at h₁; grw [(σ.rankFn θ).left ((s.T η).map g)] at h₁
@@ -147,13 +129,6 @@ theorem rk_high : σ.rk θ Q ≤ b * σ.rk θ ((s.T η).obj X) - (σ.rankFn θ).
   simp only [dim_rankFn, σ.rk_shift, rk_pow, Int.cast_one, one_mul] at h₁ h₂ h₃
   grw [σ.rk_le₂ (τ.isExt (θ - π / 2) X), σ.rk_of_below (θ := θ + π) (E := τ.lo (θ - π / 2) X) (h.upper (τ.below_lo ..)), σ.rk_le_mass] at h₃
   linarith
-
-theorem cone
-    (generic : ∀ v, (∀ ⦃N⦄ (g : N ⟶ X), a * (σ.rankFn θ).r g ≤ b * (σ.rankFn θ).r ((s.T η).map g) + v) → a * (σ.rankFn θ).dim X - (σ.rankFn θ).r x ≤ v + ε) :
-    σ.rk (θ - π) Q ≤ (a + 2 * b) * σ.mass (τ.lo (θ - π / 2) X) + ε ∧ σ.rk θ Q ≤ (a + 2 * b) * σ.mass (τ.hi (θ - π / 2) X) + ε := by
-  have rk (θ X n) : σ.rk θ (pow X n) = n * σ.rk θ X := by simpa using dim_pow (σ.rankFn θ) X n
-  rw [dim_rankFn] at generic
-  exact ⟨by linarith [h.rk_low (θ := θ) t, generic _ fun _ => h.low], by linarith [h.rk_high (θ := θ) t, generic _ fun _ => h.high]⟩
 
 end RealStep
 

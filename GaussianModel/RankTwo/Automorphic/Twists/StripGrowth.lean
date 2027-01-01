@@ -52,11 +52,6 @@ theorem mul (h : Tame f a b) (k : Tame g a b) : Tame (fun s => f s * g s) a b :=
   obtain ⟨d, M, e⟩ := h; obtain ⟨d', N, e'⟩ := k
   exact ⟨d.mul d', M + N, fun s m => (norm_mul_le_of_le (e s m) (e' s m)).trans_eq (by rw [add_mul, Real.exp_add])⟩
 
-theorem prod {ι} (S : Finset ι) {f : ι → ℂ → ℂ} (h : ∀ i, Tame (f i) a b) : Tame (fun s => ∏ i ∈ S, f i s) a b := by
-  induction S using Finset.cons_induction with
-  | empty => exact ⟨by simp, 0, by simp⟩
-  | cons i S _ ih => simpa only [Finset.prod_cons] using (h i).mul ih
-
 theorem of_le (d : DifferentiableOn ℂ f (re ⁻¹' Icc a b)) (M C : ℝ) (h : ∀ s : ℂ, s.re ∈ Icc a b → ‖f s‖ ≤ M * Real.exp (C * (1 + ‖s‖) ^ 2)) : Tame f a b := by
   refine ⟨d, |M| + |C| * (1 + (|a| + |b|)) ^ 2, fun s m => (h s m).trans ?_⟩
   rw [add_mul |M|, Real.exp_add, mul_assoc, ← mul_pow]
@@ -93,9 +88,6 @@ theorem phragmen (h : Tame f a b) (lt : a < b) {M : ℝ} {k : ℕ} (p : 0 ≤ M)
   rw [le_div_iff₀ (by positivity)] at u
   grw [norm_div, norm_pow, ← one m.1.le, one_pow, div_one, c s (Ioo_subset_Icc_self m), ← Real.le_norm_self, one_mul, ← u, mul_assoc, ← mul_pow]
   gcongr; exacts [le_abs_self C, by linarith]
-
-theorem slow (h : Tame f a b) (lt : a < b) {M : ℝ} {k : ℕ} (p : 0 ≤ M) (e : ∀ s : ℂ, s.re = a ∨ s.re = b → ‖f s‖ ≤ M * (1 + |s.im|) ^ k) : Slow f a b :=
-  ⟨h.differentiable, _, by have := sub_pos.2 lt; positivity, k, h.phragmen lt p e⟩
 
 end Tame
 end Automorphic.Twists

@@ -24,12 +24,6 @@ def RankinSelbergRegularity : Prop := AllK fun k _ => PlaceNormCondition (qq k) 
 def AsaiRegularity : Prop := ∀ (k k' : Fld) [NumberField k] [NumberField k'] [IsCMField k] [IsCMField k'] s σ η (_ : CycExt k k' 2 s σ η),
   (∀ᶠ v in cofinite, A.cx η v = 1 ∨ A.cx η v = -1) ∧ ∀ ρ : CF k, ρ.f.Unitary → twI η {ρ} ≠ {ρ} →
     ∃ a ≤ 1, Reg (qq k) (fun v => s2 (A.cx η v) (satI {ρ} v)) a ∧ (a = 1 → dualI {ρ} = {ρ} ∨ dualI {ρ} = twI η {ρ})
-def SysEx : Prop := ∀ (k : Fld) [NumberField k] [IsCMField k] (π κ : CF k), π.f.Unitary → κ.f.Unitary →
-  ∃ (A : Sys) (i : A.P ≃ AutomorphicTensorProduct.Pl k) (a b : A.C), (∀ v, A.q v = SymplecticTransfer.qv (i v)) ∧ A.rk a = π.rk ∧
-    (∀ v, A.sa a v = satI {π} (i v)) ∧ ∀ v, A.sa b v = satI {κ} (i v)
-def K6 : Prop := AllK fun k _ => IsTotallyRealOrCM₂ k → ∀ π : UC k, π.1.1 ≤ 6 → TotallyRealAndCMFunctoriality.Tempered π
-def K7 : Prop := AllK fun k _ => IsTotallyRealOrCM₂ k → ∀ π χ : UC k, π.1.1 = 7 → χ.1.1 = 1 →
-  (∀ᶠ v in cofinite, ∃ c, satI {ofUnitaryCusp χ} v = {c} ∧ (satI {ofUnitaryCusp π} v).map (fun z => c * z⁻¹) = satI {ofUnitaryCusp π} v) → TotallyRealAndCMFunctoriality.Tempered π
 end CyclicBaseChange.RamanujanGL6
 end
 end
@@ -106,55 +100,6 @@ theorem self_dual (I : AutomorphicTensorProduct.In) (C : CycExt k k' 2 s σ η) 
   exact (BaseChangeAndInduction.UnitarityOfLifts.sat_dual I.glob I.exp ρ'.f ρ'.2 u w sp).2
 end TensorSquareSelfDual
 open TensorSquareSelfDual
-theorem asaiRegularity_of_weakBaseChange (I : AutomorphicTensorProduct.In) (F : AutomorphicTensorProduct.Fl) (hb : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (h : CyclicBaseChange.A.AsF) : AsaiRegularity := by
-  intro k k' _ _ ck ck' s σ η C
-  refine ⟨(sign F.places C).mono fun v hv => hv.imp (·.1) (·.1), fun ρ u ne => ?_⟩
-  have U : AutomorphicTensorProduct.Unit ({ρ} : Isob k) := fun π m => by rw [Multiset.mem_singleton.1 m]; exact u
-  obtain ⟨X, uX, W⟩ := hb k k' C.le (.inr ck) (.inr ck') {ρ} U
-  obtain ⟨c, -, ip, -⟩ := (I.p1 k k' 2 s σ η C Nat.prime_two {ρ} {ρ} X X U U uX uX).1 W
-  have i1 := ip W
-  have : ipI {ρ} (twistOrbitSum η 2 {ρ}) = 1 := by
-    rw [twistOrbit_two, twI, Multiset.map_singleton] at *
-    rw [ipI, Multiset.map_singleton, Multiset.sum_singleton, Multiset.count_add, Multiset.count_singleton_self,
-      Multiset.count_singleton, if_neg fun e => ne (by rw [← e])]
-  rw [this] at i1
-  obtain ⟨ρ', rfl⟩ := single X (by convert i1 using 1; rw [ipI])
-  have u' : ρ'.f.Unitary := uX _ (Multiset.mem_singleton_self _)
-  obtain ⟨S₀, hS⟩ := h k k' s σ η C ck ρ' (Hecke.one k) u' unitary_hecke_one₃
-  have L := lq_of F.places C W
-  have E := (eventually_ge_atTop S₀).and L
-  by_cases cd : ∃ t, A.IsConjugateSelfDualTwist₂ (fun _ => True) C.le σ ρ' (A.cx (Hecke.one k)) t
-  swap
-  · exact ⟨0, zero_le_one, reg_const (E.mono fun S ⟨a, b⟩ => b _ ((hS S a).1 (not_exists.1 cd)).1), fun e => by omega⟩
-  obtain ⟨t, cd⟩ := cd
-  have sd : t = 0 → dualI {ρ} = {ρ} ∨ dualI {ρ} = twI η {ρ} := by
-    rintro rfl
-    have W' := ((I.wops k k' C.le {ρ} {ρ} {ρ'} {ρ'}).2 W).2.2.1
-    rw [self_dual I C u' c cd] at W'
-    have uD : AutomorphicTensorProduct.Unit (dualI {ρ}) := fun π m => by
-      obtain ⟨b, hb, rfl⟩ := Multiset.mem_map.1 m
-      exact (U b hb).dual
-    have o := ((I.p1 k k' 2 s σ η C Nat.prime_two {ρ} (dualI {ρ}) {ρ'} {ρ'} U uD uX uX).1 W).2.2.2.1 W'
-    rw [twistOrbit_two, twistOrbit_two] at o
-    have m : cf ρ.f.dual ρ.2 ∈ ({ρ} : Isob k) + twI η {ρ} := by
-      rw [o]; exact Multiset.mem_add.2 (.inl (by simp [dualI]))
-    simp only [dualI, twI, Multiset.map_singleton, Multiset.singleton_inj]
-    simpa only [twI, Multiset.map_singleton, Multiset.mem_add, Multiset.mem_singleton] using m
-  have D : ∀ᶠ S in atTop, IsEntireNonvanishingPartialL (qq k) (fun v => s2 (A.cx η v) (satI {ρ} v)) S (fun s => s - 1 - t * Complex.I) ∨
-      IsEntireNonvanishingPartialL (qq k) (fun v => s2 (A.cx η v) (satI {ρ} v)) S 1 :=
-    E.mono fun S ⟨a, b⟩ => ((hS S a).2 t cd).imp (fun x => b _ x.1) fun x => b _ x.1
-  have b : ∀ᶠ v in cofinite, ∀ a ∈ s2 (A.cx η v) (satI {ρ} v), ‖a‖ < qq k v := by
-    filter_upwards [sign F.places C, BaseChangeAndInduction.UnitarityOfLifts.glob_sph I.glob ρ] with v hv sp
-    refine s2_lt (hv.imp (·.1) (·.1)) fun a m => ?_
-    rw [satI, Multiset.singleton_bind] at m
-    exact (((I.exp k _ ρ.f v ρ.2 u).1 sp).1 a m).1
-  rcases lq_or D (fun v => (BaseChangeAndInduction.UnitarityOfLifts.one_lt_residueCard₁₁ v).le) b with x | x
-  · refine ⟨_, ?_, reg_pole t x, fun e => sd ?_⟩
-    · split_ifs <;> omega
-    · by_contra c'
-      rw [if_neg c'] at e
-      omega
-  · exact ⟨0, zero_le_one, reg_const x, fun e => by omega⟩
 end CyclicBaseChange.RamanujanGL6
 end
 end
@@ -210,13 +155,6 @@ theorem dualForm_dualForm (ρ : CF k) : dF (dF ρ) = ρ := by
 theorem unitary_dualForm {ρ : CF k} (u : ρ.f.Unitary) : (dF ρ).f.Unitary := Cusp.Unitary.dual u
 theorem spherical_dualForm (I : AutomorphicTensorProduct.In) {ρ : CF k} (u : ρ.f.Unitary) {v : AutomorphicTensorProduct.Pl k} (s : (ρ.f.loc v).Sph) : ((dF ρ).f.loc v).Sph :=
   (BaseChangeAndInduction.UnitarityOfLifts.sat_dual I.glob I.exp ρ.f ρ.2 u v s).1
-theorem dF_gc (I : AutomorphicTensorProduct.In) {c : AutomorphicTensorProduct.Pl k → AutomorphicTensorProduct.Pl k} {ρ : CF k} (u : ρ.f.Unitary) {v : AutomorphicTensorProduct.Pl k} (g : SphericalAtConjugatePair c {ρ} v) : SphericalAtConjugatePair c {dF ρ} v :=
-  ⟨spherical_singleton_iff₃.2 (spherical_dualForm I u (spherical_singleton_iff₃.1 g.1)), spherical_singleton_iff₃.2 (spherical_dualForm I u (spherical_singleton_iff₃.1 g.2))⟩
-theorem gc_ev (I : AutomorphicTensorProduct.In) {c : AutomorphicTensorProduct.Pl k → AutomorphicTensorProduct.Pl k} (ic : Function.Involutive c) (ρ : CF k) : ∀ᶠ v in cofinite, SphericalAtConjugatePair c {ρ} v := by
-  have a := BaseChangeAndInduction.UnitarityOfLifts.glob_sph I.glob ρ
-  have b : ∀ᶠ v in cofinite, (ρ.f.loc (c v)).Sph := ic.injective.tendsto_cofinite.eventually a
-  filter_upwards [a, b] with v x y
-  exact ⟨spherical_singleton_iff₃.2 x, spherical_singleton_iff₃.2 y⟩
 theorem loc_ev (I : AutomorphicTensorProduct.In) (ρ : CF k) (u : ρ.f.Unitary) : ∀ᶠ v in cofinite, (satI {ρ} v).card = ρ.rk ∧
     (∀ a ∈ satI {ρ} v, a ≠ 0 ∧ ‖a‖ ^ 2 < SymplecticTransfer.qv v) ∧ cj (satI {ρ} v) = (satI {ρ} v).map (·⁻¹) ∧ satI {dF ρ} v = cj (satI {ρ} v) := by
   filter_upwards [BaseChangeAndInduction.UnitarityOfLifts.glob_sph I.glob ρ] with v s
@@ -245,17 +183,6 @@ theorem eventually_tensor_satake_twist_dual (I : AutomorphicTensorProduct.In) (�
   rw [twist_singleton] at a
   rw [a, b.2.2.2, conjMultiset_conjMultiset₂]
   exact tens_sc _ _ _
-theorem ex_ev (I : AutomorphicTensorProduct.In) {c : AutomorphicTensorProduct.Pl k → AutomorphicTensorProduct.Pl k} (tc : HasTensorProductsForInvolution c) (ex : CyclicBaseChange.ExE) {ρ : CF k} (u : ρ.f.Unitary) {p : AutomorphicTensorProduct.Pl k} (g : SphericalAtConjugatePair c {ρ} p) :
-    ∃ X : Multiset ℝ, ∀ᶠ v in cofinite, (satI {ρ} v).map (‖·‖) = X.map (qq k v ^ ·) := by
-  have uX : AutomorphicTensorProduct.Unit ({ρ} : Isob k) := fun x m => by rw [Multiset.mem_singleton.1 m]; exact u
-  refine ⟨lg {ρ} p, ?_⟩
-  filter_upwards [gc_ev I tc.1 ρ] with v gv
-  rw [← ex k c tc {ρ} uX v p gv g, lg, Multiset.map_map]
-  refine Multiset.map_congr rfl fun a m => ?_
-  have q1 := BaseChangeAndInduction.UnitarityOfLifts.one_lt_residueCard₁₁ v
-  rw [satake_singleton₄] at m
-  have a0 := BaseChangeAndInduction.SupportCharacterSeparation.sat_ne I.glob ρ.f ρ.2 (spherical_singleton_iff₃.1 gv.1) a m
-  exact (Real.rpow_logb (by linarith) (by linarith) (norm_pos_iff.2 a0)).symm
 end CuspFormSystem
 end CyclicBaseChange.RamanujanGL6
 end
@@ -271,9 +198,6 @@ open TotallyRealFunctoriality (IsTotallyRealOrCM₂ ofUnitaryCusp)
 open BaseChangeAndInduction.UnitarityOfLifts (uu yy U)
 namespace CuspFormSystem
 variable {k : Fld} [NumberField k]
-abbrev UnitaryConjugateGoodForms (c : AutomorphicTensorProduct.Pl k → AutomorphicTensorProduct.Pl k) (p : AutomorphicTensorProduct.Pl k) : Type := {ρ : CF k // ρ.f.Unitary ∧ SphericalAtConjugatePair c {ρ} p}
-theorem sph_add {X Z : Isob k} {v : AutomorphicTensorProduct.Pl k} (a : SphI X v) (b : SphI Z v) : SphI (X + Z) v := fun x m =>
-  (Multiset.mem_add.1 m).elim (a x) (b x)
 theorem sat_U (I : AutomorphicTensorProduct.In) (σ : CF k) {v : AutomorphicTensorProduct.Pl k} (s : (σ.f.loc v).Sph) (y : ℝ) (e : y = -yy σ) :
     sc ((qq k v ^ y : ℝ) : ℂ) (satI {U σ} v) = sat (σ.f.loc v) := by
   have hs : ((uu σ).loc v).Sph := CMBaseChange.sph_U s
@@ -281,105 +205,7 @@ theorem sat_U (I : AutomorphicTensorProduct.In) (σ : CF k) {v : AutomorphicTens
   rw [(BaseChangeAndInduction.UnitarityOfLifts.satake_eq_map_unitaryNormalisation I.glob I.exp σ v hs).2, satake_singleton₄, sc]
   refine Multiset.map_congr rfl fun a _ => ?_
   rw [mul_comm, e, Complex.ofReal_cpow (by linarith), Complex.ofReal_neg]
-theorem exists_tensor_shift_bound (I : AutomorphicTensorProduct.In) {c : AutomorphicTensorProduct.Pl k → AutomorphicTensorProduct.Pl k} (tc : HasTensorProductsForInvolution c) (s0 : CyclicBaseChange.ExtremalShiftBound) (sh : CyclicBaseChange.Sh) {p : AutomorphicTensorProduct.Pl k} (ρ : UnitaryConjugateGoodForms c p) :
-    ∃ Y : Multiset (UnitaryConjugateGoodForms c p × ℝ),
-    (∀ᶠ v in cofinite, (Y.bind fun x => sc (qq k v ^ x.2 : ℝ) (satI {x.1.1} v)) = tens (satI {ρ.1} v) (cj (satI {ρ.1} v))) ∧ ∀ f, 0 ≤ f →
-      (Bd (qq k) (satI {ρ.1}) f → ∀ x ∈ Y, |x.2| ≤ f) ∧ ∀ x ∈ Y, (∀ x' ∈ Y, x'.2 ≤ x.2) → Bd (qq k) (satI {x.1.1}) f → x.2 ≤ f := by
-  obtain ⟨r, u, gp⟩ := ρ
-  have uX : AutomorphicTensorProduct.Unit ({r} : Isob k) := fun x m => by rw [Multiset.mem_singleton.1 m]; exact u
-  have uZ : AutomorphicTensorProduct.Unit (dualI ({r} : Isob k)) := fun x m => by
-    rw [dualI1, Multiset.mem_singleton] at m; rw [m]; exact unitary_dualForm u
-  obtain ⟨B, -, hB, -⟩ := tc.2 {r} (dualI {r}) uX uZ
-  have key : ∀ v, SphericalAtConjugatePair c {r} v → SphI B v ∧ SphI B (c v) ∧ satI B v = tens (satI {r} v) (satI {dF r} v) := fun v g => by
-    have g' := dF_gc I u g
-    rw [dualI1] at hB
-    have a := hB v (sph_add g.2 g'.2) g.1 g'.1
-    have b := hB (c v) (by show SphI _ (c (c v)); rw [tc.1 v]; exact sph_add g.1 g'.1) g.2 g'.2
-    exact ⟨a.1, b.1, a.2⟩
-  have kp := key p gp
-  have gU : ∀ σ, σ ∈ B → SphericalAtConjugatePair c {U σ} p := fun σ m => ⟨spherical_singleton_iff₃.2 (CMBaseChange.sph_U (kp.1 σ m)), spherical_singleton_iff₃.2 (CMBaseChange.sph_U (kp.2.1 σ m))⟩
-  have wt : IsWeakTensorProduct₂ {r} (dualI {r}) B := by
-    rw [dualI1]; exact (gc_ev I tc.1 r).mono fun v g => (key v g).2.2
-  refine ⟨B.attach.map fun σ : {x // x ∈ B} => ((⟨U σ.1, BaseChangeAndInduction.UnitarityOfLifts.unitaryNormalisation_unitary σ.1, gU σ.1 σ.2⟩ : UnitaryConjugateGoodForms c p), -yy σ.1), ?_,
-    fun f hf => ⟨fun hb x hx => ?_, fun x hx hm hb => ?_⟩⟩
-  · filter_upwards [gc_ev I tc.1 r, loc_ev I r u] with v g l
-    rw [← l.2.2.2, ← (key v g).2.2, Multiset.bind_map]
-    calc _ = B.attach.bind (fun σ => sat (σ.1.f.loc v)) :=
-          Multiset.bind_congr fun σ _ => sat_U I σ.1 ((key v g).1 σ.1 σ.2) _ rfl
-      _ = B.bind (fun σ => sat (σ.f.loc v)) := Multiset.attach_bind_coe _ (fun σ : CF k => sat (σ.f.loc v))
-      _ = satI B v := rfl
-  · obtain ⟨σ, -, rfl⟩ := Multiset.mem_map.1 hx
-    show |-yy σ.1| ≤ f
-    rw [abs_neg]
-    exact sh k {r} (dualI {r}) B f uX uZ wt hf hb σ.1 σ.2
-  · obtain ⟨σ, -, rfl⟩ := Multiset.mem_map.1 hx
-    exact s0 k {r} (dualI {r}) B f uX uZ wt hf σ.1 σ.2
-      (fun σ' m' => neg_le_neg_iff.1 (hm _ (Multiset.mem_map_of_mem _ (Multiset.mem_attach _ ⟨σ', m'⟩)))) (Or.inr (Or.inr hb))
-def mkSys [IsCMField k] (I : AutomorphicTensorProduct.In) (r : RankinSelbergRegularity) (a : AsaiRegularity) (s0 : CyclicBaseChange.ExtremalShiftBound) (sh : CyclicBaseChange.Sh) (ex : CyclicBaseChange.ExE) {c : AutomorphicTensorProduct.Pl k → AutomorphicTensorProduct.Pl k} (tc : HasTensorProductsForInvolution c)
-    {k' : Fld} [NumberField k'] [IsCMField k'] {s σ} {η : Hecke k} (C : CycExt k k' 2 s σ η) (hη : UH η) {p : AutomorphicTensorProduct.Pl k} (hr : ¬ η.Unr p) : Sys where
-  P := AutomorphicTensorProduct.Pl k
-  C := UnitaryConjugateGoodForms c p
-  q := qq k
-  η := CyclicBaseChange.A.cx η
-  sa ρ := satI {ρ.1}
-  rk ρ := ρ.1.rk
-  du ρ := ⟨dF ρ.1, unitary_dualForm ρ.2.1, dF_gc I ρ.2.1 ρ.2.2⟩
-  o := ⟨BaseChangeAndInduction.LocalBaseChange₃.trivialCuspForm k, BaseChangeAndInduction.LocalBaseChange₃.unitary_trivialCuspForm _ (Multiset.mem_singleton_self _), spherical_singleton_iff₃.2 (sph_one I _), spherical_singleton_iff₃.2 (sph_one I _)⟩
-  plc := (r k).1
-  eta := (a k k' s σ η C).1
-  pos ρ := ρ.1.2
-  loc ρ := loc_ev I ρ.1 ρ.2.1
-  dd ρ := Subtype.ext (dualForm_dualForm ρ.1)
-  one := Eventually.of_forall fun v => BaseChangeAndInduction.LocalBaseChange₃.isobaricSatake_trivialCuspForm v
-  rs ρ ρ' := by
-    have h := ((r k).2 ρ.1 ρ'.1 ρ.2.1 ρ'.2.1).1
-    by_cases e : ρ = ρ'
-    · rw [if_pos e]; rw [if_pos (congrArg Subtype.val e)] at h; exact h
-    · rw [if_neg e]; rw [if_neg (fun h' => e (Subtype.ext h'))] at h; exact h
-  twistedRankinSelbergRegular ρ ρ' := by
-    have h := ((r k).2 (tF η ρ.1) (dF ρ'.1) (tw_unit I hη ρ.2.1 p) (unitary_dualForm ρ'.2.1)).1
-    rw [if_neg (tw_ne I hr (spherical_singleton_iff₃.1 ρ.2.2.1) (spherical_dualForm I ρ'.2.1 (spherical_singleton_iff₃.1 ρ'.2.2.1)))] at h
-    exact reg_congr h (eventually_tensor_satake_twist_dual I η ρ.1 ρ'.1 ρ'.2.1)
-  twistedSquareRegular ρ := by
-    have ne : twI η {ρ.1} ≠ {ρ.1} := fun e => by
-      rw [twist_singleton] at e
-      exact tw_ne I hr (spherical_singleton_iff₃.1 ρ.2.2.1) (spherical_singleton_iff₃.1 ρ.2.2.1) (Multiset.singleton_inj.1 e)
-    obtain ⟨b, hb, R, t⟩ := (a k k' s σ η C).2 ρ.1 ρ.2.1 ne
-    refine ⟨b, hb, R, fun h => ?_⟩
-    rcases t h with e | e
-    · rw [dualI1] at e
-      exact Subtype.ext (Multiset.singleton_inj.1 e)
-    · rw [dualI1, twist_singleton] at e
-      exact absurd (Multiset.singleton_inj.1 e).symm (tw_ne I hr (spherical_singleton_iff₃.1 ρ.2.2.1) (spherical_dualForm I ρ.2.1 (spherical_singleton_iff₃.1 ρ.2.2.1)))
-  ent ρ h := ((r k).2 ρ.1 ρ.1 ρ.2.1 ρ.2.1).2 h
-  ex ρ := ex_ev I tc ex ρ.2.1 ρ.2.2
-  ten ρ := exists_tensor_shift_bound I tc s0 sh ρ
 end CuspFormSystem
-end CyclicBaseChange.RamanujanGL6
-end
-end
-section
-open NumberField IsDedekindDomain Filter
-open scoped Classical
-noncomputable section
-namespace CyclicBaseChange.RamanujanGL6
-open AutomorphicRepresentationsGL hiding WBC
-open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction AutomorphicTensorProduct
-open CuspFormSystem
-theorem sysEx (I : AutomorphicTensorProduct.In) (v4 : TotallyRealFunctoriality.V4) (r : RankinSelbergRegularity) (a : AsaiRegularity) (tg : CyclicBaseChange.TGx) (s0 : CyclicBaseChange.ExtremalShiftBound) (sh : CyclicBaseChange.Sh) (ex : CyclicBaseChange.ExE) : SysEx := by
-  intro k _ _ π κ uπ uκ
-  obtain ⟨c, tc, -⟩ := tg k (Or.inr ‹_›)
-  have fin : {v | ¬ (SphericalAtConjugatePair c {π} v ∧ SphericalAtConjugatePair c {κ} v)}.Finite := (gc_ev I tc.1 π).and (gc_ev I tc.1 κ)
-  obtain ⟨Q, -, hP⟩ := v4 k fin.toFinset (Or.inr ‹_›)
-  obtain ⟨hq, -, p, hp, -, -, hr, -, -, -⟩ := hP
-  have gp : SphericalAtConjugatePair c {π} p ∧ SphericalAtConjugatePair c {κ} p := by
-    by_contra n
-    exact hp (fin.mem_toFinset.2 n)
-  have hη : UH Q.χ₁ := fun x => by
-    have h := congrArg (fun y : ℂˣ => ‖(y : ℂ)‖) (hq x).1
-    have h' : ‖(Q.χ₁.χ x : ℂ)‖ = 1 ∨ ‖(Q.χ₁.χ x : ℂ)‖ = -1 := by simpa using h
-    exact h'.resolve_right fun e => by linarith [norm_nonneg (Q.χ₁.χ x : ℂ)]
-  exact ⟨mkSys I r a s0 sh ex tc Q.C₁ hη hr, Equiv.refl _, ⟨π, uπ, gp.1⟩, ⟨κ, uκ, gp.2⟩, fun _ => rfl, rfl, fun _ => rfl, fun _ => rfl⟩
 end CyclicBaseChange.RamanujanGL6
 end
 end

@@ -56,7 +56,6 @@ def perp (S : Submodule F V) : Submodule F V where
   add_mem' a b y hy := by simp [a y hy, b y hy]
   smul_mem' c x a y hy := by simp [a y hy]
 variable {S S' A B : Submodule F V}
-lemma mem_perp {x : V} : x ∈ perp S ↔ ∀ y ∈ S, ⟪x, y⟫ = 0 := Iff.rfl
 lemma mem_perp_iff_le {x : V} : x ∈ perp S ↔ S ≤ LinearMap.ker (hermitianFormLinearLeft x) :=
   ⟨fun h y hy => orth_symm (h y hy), fun h _ hy => orth_symm (h hy)⟩
 lemma le_perp_symm (h : S ≤ perp S') : S' ≤ perp S := fun x hx _ hy => orth_symm (h hy x hx)
@@ -126,8 +125,6 @@ lemma NoPlane.finrank_le (h : NoPlane S) : finrank F S ≤ finrank F ↥(S ⊓ p
   refine (finrank_mono this).trans ((finrank_add_le_finrank_add_finrank _ _).trans ?_)
   simpa using finrank_span_le_card (R := F) ({y} : Set V)
 lemma MaxIso.noPlane (h : MaxIso A) : NoPlane (perp A) := fun _ hx y hy _ k => hx y (h.max y hy k)
-lemma MaxIso.exists_gen (h : MaxIso A) : ∃ y ∈ perp A, ∀ x ∈ perp A, ∃ c : F, x - c • y ∈ A := by
-  simpa using h.noPlane.exists_gen
 lemma MaxIso.finrank (h : MaxIso A) : finrank F A = finrank F V / 2 := by
   have h1 := h.noPlane.finrank_le
   rw [perp_perp, inf_eq_right.2 h.iso] at h1

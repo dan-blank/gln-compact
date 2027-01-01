@@ -64,19 +64,6 @@ def DicksonTrichotomy : Prop := ∀ (l : ℕ) [Fact l.Prime] (i : ZMod l →+* k
     (¬ l ∣ Nat.card H ∧ ∃ H₀ ≤ H, H₀.relIndex H = 2 ∧ (∀ h ∈ H, h ∉ H₀ → h.val.trace = 0) ∧
       ∀ h ∈ H, h.val.trace ≠ 0 → h ∈ H₀)
 def repOverIntegralClosure {l : ℕ} [Fact l.Prime] (ρ : Rep 2 ℤ_[l]) : Rep 2 (Ol l) := fun g => Matrix.GeneralLinearGroup.map (zO l) (ρ g)
-def CrystallineInertiaParallelWeight : Prop := ∀ u m₀ : ℕ, 0 < u → ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (P : Ideal Zb) (ρ : Rep 2 ℤ_[l]), C < l →
-  FiniteDimensional ℚ k → P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal k → IsRep (loc k P) (repOverIntegralClosure ρ) → PadicHodge.D.cris 2 l k P (repOverIntegralClosure ρ) →
-  PadicHodge.D.dR 2 l k P (repOverIntegralClosure ρ) (fun _ => {0, (u : ℤ)}) →
-  (∃ g ∈ Ine P, EigenvalueRatioOrderGt m₀ (md ρ g) ∧ (¬ l ∣ Nat.card (md ρ '' (Ine P : Set G)) → ∀ x ∈ Ine P, ∃ m : ℕ, md ρ x = md ρ g ^ m)) ∧
-  ∀ X : GL (Fin 2) (kl l), (∀ g ∈ loc k P, (X * red (repOverIntegralClosure ρ) g * X⁻¹).val 1 0 = 0) → ∀ g ∈ Ine P,
-    (md ρ g).val.charpoly = (Polynomial.X - 1) * (Polynomial.X - Polynomial.C (((um l (ez l g))⁻¹ ^ u : (ZMod l)ˣ) : ZMod l))
-structure CrystallineSystemMemberOddWeight {l : ℕ} [Fact l.Prime] (u : ℕ) (k M : Fld) (a : Ideal Zb → M) (B : Finset ℕ) (lam : M →+* ℚ_[l])
-    (ρ : Rep 2 ℤ_[l]) : Prop where
-  rep : IsRep (Gal k) (repOverIntegralClosure ρ)
-  det : ∀ g ∈ Gal k, (ρ g).val.det * (ez l g : ℤ_[l]) ^ u = 1
-  frob : ∀ P : Ideal Zb, P.IsMaximal → Off B P → (l : Zb) ∉ P → Unram k P ρ ∧
-    ∀ φ, IsFrob k P φ → (((ρ φ⁻¹).val.trace : ℤ_[l]) : ℚ_[l]) = lam (a P)
-  cr : ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris 2 l k P (repOverIntegralClosure ρ) ∧ PadicHodge.D.dR 2 l k P (repOverIntegralClosure ρ) fun _ => {0, (u : ℤ)}
 end TotallyRealModularity.G
 end
 end

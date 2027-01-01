@@ -25,9 +25,6 @@ theorem divisor_sup (D E) : (W.wide e).divisor (D ⊔ E) = (W.wide e).divisor D 
 theorem divisor_eq (D) : (W.wide e).divisor D = D none • (W.wide e).div none + ∑ 𝔭 ∈ D.some.support, D (some 𝔭) • (W.wide e).div (some 𝔭) :=
   Finsupp.linearCombination_option ..
 
-theorem meet_eq (a : K) : meet W (e a) ζ = (W.wide e).divisor (-logs (ζ - a) ⊔ 0) := by
-  simp [meet, divisor_sup, ← W.size_eq]
-
 theorem finrank_mul_degree_size {y : K} (n : y ≠ 0) : finrank ℚ K * ddeg (W.size (e y)) = ∑ σ : K →+* ℂ, (log (house y) - log ‖σ y‖) := by
   have h := FinitePlace.prod_eq_inv_abs_norm n
   rw [← finprod_comp_equiv FinitePlace.equivHeightOneSpectrum.symm] at h
@@ -104,78 +101,8 @@ theorem abs_degree_meet_sub_log_le (z) : ∃ C, ∀ᶠ ζ in atTop, |ddeg (meet 
   simp only [map_add, map_sub, map_smul, W.degree_size_nat, W.degree_infty, smul_eq_mul, posPart_def, negPart_def] at hi lo this
   rw [meet]; grind
 
-theorem modulus_meet (z) : ∀ᶠ ζ in atTop, Modulus W (meet W z ζ) := by
-  obtain ⟨C, h⟩ := abs_degree_meet_sub_log_le W z
-  obtain ⟨K, _, _, e, a, -, rfl, -⟩ := exists_field z z
-  filter_upwards [eventually_conj a, h, tendsto_log.eventually_gt_atTop C] with ζ ⟨_, p, _⟩ h l
-  have o : 0 < ddeg (meet W (e a) ζ) := by grind
-  rw [meet_eq, divisor_eq, show (-logs (ζ - a) ⊔ 0) none = 0 by simpa using p, zero_smul, zero_add] at o ⊢
-  refine modulus_ideals e (by simp) (pos_of_mul_pos_left ?_ (W.wide e).unit_pos.le)
-  simpa only [map_sum, map_smul, Wide.divisorDegree_div, sum_mul, smul_eq_mul] using o
-
 def part (z : Qbar) (U : L.Div) (ζ : ℕ) : L.Div := (meet W z ζ - U) ⊔ 0
 
-theorem part_nonneg : 0 ≤ part W z U ζ := le_sup_right
-
-theorem part_le (p : 0 ≤ U) : part W z U ζ ≤ meet W z ζ := sup_le (sub_le_self _ p) le_sup_right
-
-theorem le_divisorDegree_part : ddeg (meet W z ζ) - ddeg U ≤ ddeg (part W z U ζ) := map_sub ddeg (meet W z ζ) U ▸ divisor_degree_mono le_sup_left
-
-theorem tendsto_part (z) (p : 0 ≤ U) : Tendsto (fun ζ => ddeg (part W z U ζ) / log ζ) atTop (𝓝 1) := by
-  obtain ⟨C, h⟩ := abs_degree_meet_sub_log_le W z
-  refine tendsto_sub_nhds_zero_iff.1 (squeeze_zero_norm' ?_ (tendsto_log.const_div_atTop (C + ddeg U)))
-  filter_upwards [h, tendsto_log.eventually_gt_atTop 0] with ζ h l
-  rw [div_sub_one l.ne', norm_div, norm_of_nonneg l.le, norm_eq_abs]; gcongr
-  have := divisor_degree_mono (part_le W (z := z) (ζ := ζ) p)
-  have := le_divisorDegree_part W (z := z) (ζ := ζ) (U := U)
-  have := divisor_degree_nonneg p
-  grind
-
-theorem tendsto_divisorDegree_part (z) (U : L.Div) : Tendsto (fun ζ => ddeg (part W z U ζ)) atTop atTop := by
-  obtain ⟨C, h⟩ := abs_degree_meet_sub_log_le W z
-  refine tendsto_atTop_mono' _ (h.mono fun ζ h => ?_) (tendsto_log.atTop_add (tendsto_const_nhds (x := -(C + ddeg U))))
-  have := le_divisorDegree_part W (z := z) (ζ := ζ) (U := U)
-  grind
-
 @[simp] theorem part_zero : part W z 0 ζ = meet W z ζ := by simp [part, meet_nonneg]
-
-theorem modulus_part (z) (p : 0 ≤ U) : ∀ᶠ ζ in atTop, Modulus W (part W z U ζ) := by
-  filter_upwards [modulus_meet W z, (tendsto_divisorDegree_part W z U).eventually_gt_atTop 0] with ζ m o using m.of_le ⟨le_sup_right, o⟩ (part_le W p)
-
-theorem part_inf (n : z ≠ z') : ∀ᶠ U in atTop, ∀ᶠ ζ in atTop, part W z U ζ ⊓ part W z' U ζ = 0 := by
-  obtain ⟨K, _, _, e, a, b, rfl, rfl⟩ := exists_field z z'
-  filter_upwards [eventually_ge_atTop ((W.wide e).divisor (-logs (b - a) ⊔ 0))] with U u
-  filter_upwards [eventually_conj a] with ζ ⟨_, p, _⟩
-  have : meet W (e a) ζ ⊓ meet W (e b) ζ ≤ U := by
-    rw [meet_eq, meet_eq, ← Wide.divisor_inf]
-    refine (Wide.divisor_mono _ ?_).trans u
-    rintro (_ | 𝔭) <;> simp only [Finsupp.inf_apply, Finsupp.sup_apply, Finsupp.neg_apply, Finsupp.zero_apply]
-    · grind
-    have := logs_sub_le (x := ζ - a) (y := ζ - b) 𝔭 (by grind)
-    rw [sub_sub_sub_cancel_left] at this; grind
-  ext x
-  have h : min ((meet W (e a) ζ).1 x) ((meet W (e b) ζ).1 x) ≤ U.1 x := this x
-  change min (max ((meet W (e a) ζ).1 x - U.1 x) 0) (max ((meet W (e b) ζ).1 x - U.1 x) 0) = 0
-  grind
-
-theorem pairwise_part {α : Type} {S : Finset α} {c : α → Qbar} (i : Set.InjOn c S) :
-    ∀ᶠ U in atTop, ∀ᶠ ζ in atTop, (S : Set α).Pairwise fun j k => part W (c j) U ζ ⊓ part W (c k) U ζ = 0 := by
-  simp only [Set.Pairwise, mem_coe, eventually_all_finset, eventually_imp_distrib_left]
-  exact fun j m k m' n => part_inf W (i.ne m m' n)
-
-theorem congruent_part (z) {s w : Leg} {h : ℝ} (l : (w : ℝ) ≤ s) (k : 0 ≤ h) (B) :
-    ∀ᶠ U in atTop, ∀ᶠ ζ : ℕ in atTop, Congruent W ((h * w) • part W z U ζ) h ⟨B, s, w, z⟩ ⟨B, s, w, ζ⟩ := by
-  obtain ⟨K, _, _, e, a, -, rfl, -⟩ := exists_field z z
-  filter_upwards [eventually_ge_atTop ((W.wide e).divisor (-logs (⌊(s : ℝ) / w⌋₊.factorial : K) ⊔ 0))] with U u
-  filter_upwards [eventually_conj a] with ζ ⟨o, p, _⟩
-  set D := ((-logs (ζ - a) ⊔ 0) - (-logs (⌊(s : ℝ) / w⌋₊.factorial : K) ⊔ 0)) ⊔ 0
-  have d (v) : D v = max (max (-logs (ζ - a) v) 0 - max (-logs (⌊(s : ℝ) / w⌋₊.factorial : K) v) 0) 0 := rfl
-  have le : part W (e a) U ζ ≤ (W.wide e).divisor D := by rw [divisor_sup, map_sub, ← meet_eq, map_zero, part]; gcongr
-  rw [← map_natCast e]
-  refine (Exact.of_close e D.some.support (D <| some ·) l k fun 𝔭 m => ⟨le_max_right .., fun k _ => by simpa using abs_choose_int (𝔭 := 𝔭) ζ k, ?_⟩).congruent.symm.of_le ?_
-  · rw [← exp_log (abs_pos _ o), ← exp_log (abs_pos (some 𝔭) (Nat.cast_ne_zero.2 ⌊(s : ℝ) / w⌋₊.factorial_ne_zero)), ← exp_add, exp_le_exp]
-    simp only [Finsupp.mem_support_iff, Finsupp.some_apply, d, logs_apply] at m ⊢; grind
-  · refine (smul_le_smul_of_nonneg_left le (by positivity)).trans_eq ?_
-    simp [divisor_eq, show D none = 0 by grind, smul_sum, smul_smul]
 
 end RankTwoForms.Points.Line

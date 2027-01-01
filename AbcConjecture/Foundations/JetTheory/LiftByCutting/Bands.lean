@@ -66,21 +66,6 @@ theorem indicator_mul_windowIndicator (S : Set ℝ) (γ : ℝ → ℝ≥0) :
   constructor <;> funext μ <;> by_cases h₁ : μ ∈ S <;> by_cases h₂ : μ ∈ win η l <;> simp [windowIndicator, h₁, h₂]
 
 variable {γp γm : ℝ → ℝ≥0} {S : Set ℝ}
-theorem CurveProfiles.pos (hb : CurveProfiles p η l γp γm) (h : Par p η l) (hA : win η l ⊆ S) {i : ℕ} (hi : i < j + 1) {μ : ℝ}
-    (hμ : μ ∈ Set.Ico (1 : ℝ) p) :
-    levelDigitProfile η l j (three p l) (S.indicator γp) i μ - theta η l = levelDigitProfile η l j (WindowUpperEndNNReal η l) (psi η l) i μ ∧
-      levelDigitProfile η l j (three p l) (S.indicator γm) i μ - theta η l = levelDigitProfile η l j (WindowUpperEndNNReal η l) 0 i μ := by
-  obtain ⟨v₁, v₂⟩ := hb.val μ hμ
-  have v₃ := tsub_eq_zero_of_le v₁
-  rw [three_eq h]
-  by_cases hw : μ ∈ win η l
-  · rcases (Nat.lt_succ_iff.1 hi).eq_or_lt with rfl | lt
-    · simp [levelDigitProfile, windowIndicator, ite_apply, hw, hA hw, v₂, v₃]
-    · simp [levelDigitProfile, windowIndicator, ite_apply, hw, lt, lt.ne]
-  · have z : psi η l μ = 0 := by simpa [hw] using (h.psi_le μ).2
-    rw [z] at v₂
-    by_cases hS : μ ∈ S <;> by_cases i₀ : i = 0 <;> simp [levelDigitProfile, windowIndicator, ite_apply, hw, hS, i₀, z, v₂, v₃]
-
 theorem CurveProfiles.mul_psi (hb : CurveProfiles p η l γp γm) (h : Par p η l) (hA : win η l ⊆ S) {μ : ℝ}
     (hμ : μ ∈ Set.Ico (1 : ℝ) p) :
     (S.indicator γp μ * psi η l μ : ℝ) = psi η l μ * psi η l μ + theta η l * psi η l μ := by
@@ -111,55 +96,5 @@ theorem CurveProfiles.curve_six_eq_band_box_band (hb : CurveProfiles p η l γp 
   have := hb.curve _ B' _ _ (indep_single zero_ne_one) S hS
   simp only [line _ ((IsBoundedBorelProfile.const _).indicator hS), line _ (hb.hp.indicator hS), line _ (hb.hm.indicator hS)] at this
   simpa [planeLine] using this
-
-theorem CurveProfiles.digits (hb : CurveProfiles p η l γp γm) (h : Par p η l) (hS : MeasurableSet S) (c : ℝ≥0)
-    {X Y : NameSampleSpace → ZMod (p ^ (j + 1))} (hE : Unif (pair X Y)) :
-    c • DigitModelSum D η l j X Y ⊞₂ digitModelCurve D η l j (S.indicator fun _ => l.toNNReal) (NodesZeroTwoThree p) X Y (6 : ZMod p) =
-      dg D η l j c (S.indicator γp) (pl 1 6 X Y) ⊞₂ dg D η l j c (S.indicator γm) (pl 1 2 X Y) := by
-  have hw : MeasurableSet (win η l) := measurableSet_Ioo
-  have uA := uniform_carryFreeForm one_ne_zero 6 hE
-  have e : pl (-4) 1 Y (pl 1 6 X Y) = pl 1 2 X Y := funext fun ω => by
-    simp only [pl, Equiv.apply_symm_apply]
-    congr 1
-    module
-  have uA' := uniform_carryFreeForm (neg_ne_zero.2 (four_ne h)) 1 (unif_swap uA)
-  rw [e] at uA'
-  have uB := unif_swap uA'
-  obtain ⟨u, u', -⟩ := unif_pair_iff.1 uB
-  let ω : ℕ → ℝ → ℝ≥0 := fun i => if i < j then windowIndicator η l else 0
-  have hω : ∀ i, IsBoundedBorelProfile p (ω i) := fun i => by
-    dsimp only [ω]
-    split_ifs
-    exacts [isBoundedBorelProfile_windowIndicator η l, IsBoundedBorelProfile.const 0]
-  have one : ∀ {m : ℕ} {a : ℝ → ℝ≥0}, IsBoundedBorelProfile p a → ∀ i, IsBoundedBorelProfile p (if i = m then a else 0) := fun ha i => by
-    split_ifs
-    exacts [ha, IsBoundedBorelProfile.const 0]
-  have prof : ∀ a : ℝ → ℝ≥0, levelDigitProfile η l j c a = c • ω +
-      ((fun i => if i = 0 then a * (1 - windowIndicator η l) else 0) + fun i => if i = j then a * windowIndicator η l else 0) := fun a => by
-    funext i
-    rw [levelDigitProfile, add_assoc]
-    simp [ω]
-  have V : DigitModelSum D η l j X Y = digitSum D (j + 1) ω (pl 1 6 X Y) ⊞₂ digitSum D (j + 1) ω (pl 1 2 X Y) := by
-    rw [DigitModelSum, LevelAuxiliaryPoint, digitSum_up j.le_succ (fun _ => isBoundedBorelProfile_windowIndicator η l) (unif_pair_iff.1 hE).1,
-      digitSum_up j.le_succ (fun _ => isBoundedBorelProfile_windowIndicator η l) (unif_pair_iff.1 hE).2.1,
-      ← digitSum_shear D hω hω (fun _ _ _ => le_rfl) hE one_ne_zero 6, box_comm, box_comm (digitSum D _ ω (pl 1 6 X Y)),
-      ← e, digitSum_shear D hω hω (fun _ _ _ => le_rfl) (unif_swap uA) (neg_ne_zero.2 (four_ne h)) 1]
-  have p₁ := hb.hp.indicator (hS.diff hw)
-  have p₂ := hb.hm.indicator (hS.diff hw)
-  have p₃ := hb.hp.indicator (hS.inter hw)
-  have p₄ := hb.hm.indicator (hS.inter hw)
-  have hc : ∀ i, IsBoundedBorelProfile p ((c • ω) i) := fun i => (hω i).smul c
-  have add : ∀ {γ δ : ℕ → ℝ → ℝ≥0}, (∀ i, IsBoundedBorelProfile p (γ i)) → (∀ i, IsBoundedBorelProfile p (δ i)) → ∀ i, IsBoundedBorelProfile p ((γ + δ) i) :=
-    fun hγ hδ i => (hγ i).add (hδ i)
-  rw [dg, dg, prof, prof]
-  simp only [indicator_mul_windowIndicator]
-  rw [(two_add D hc hc (add (one p₁) (one p₃)) (add (one p₂) (one p₄)) uB).1,
-    (two_add D (one p₁) (one p₂) (one p₃) (one p₄) uB).1,
-    (digitSum_add hω hω c u).2.1, (digitSum_add hω hω c u').2.1, ← smul_box, ← V,
-    digitSum_single₂ D j.succ_pos _ u, digitSum_single₂ D j.succ_pos _ u', digitSum_single₂ D j.lt_succ_self _ u,
-    digitSum_single₂ D j.lt_succ_self _ u', digitModelCurve, (indicator_mul_windowIndicator _ _).1, (indicator_mul_windowIndicator _ _).2,
-    hb.curve_six_eq_band_box_band D (hS.diff hw) (uniform_digit_pair hE j.succ_pos), hb.curve_six_eq_band_box_band D (hS.inter hw) (uniform_digit_pair hE j.lt_succ_self),
-    digit_comp_pl _ _ _ _ j.succ_pos, digit_comp_pl _ _ _ _ j.succ_pos, digit_comp_pl _ _ _ _ j.lt_succ_self, digit_comp_pl _ _ _ _ j.lt_succ_self]
-  rfl
 
 end AbcFoundations.JetTheory.CutLift

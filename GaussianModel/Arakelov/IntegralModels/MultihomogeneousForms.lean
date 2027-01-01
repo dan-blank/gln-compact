@@ -51,9 +51,6 @@ theorem hom_mem {F : Type} [FunLike F (MvPolynomial σ A) (MvPolynomial σ' B)] 
   induction h (fun _ => map_zero φ ▸ zero_mem _) (e.map_zero ▸ const) (fun _ _ _ => map_add φ .. ▸ add_mem) fun _ s _ _ h => by
     rw [map_add, map_mul]; exact mul_mem h (var s)
 
-theorem aeval_mem [Algebra A B] (h : f ∈ forms b A a) {u : σ → MvPolynomial σ' B} (e : (ι → ℤ) →+ ι' → ℤ) (var : ∀ s, u s ∈ forms b' B (e (hyper (b s)))) :
-    aeval u f ∈ forms b' B (e a) := hom_mem h (aeval u) e (fun t => aeval_C u t ▸ C_mem _) fun s => aeval_X (R := A) u s ▸ var s
-
 theorem map_mem (h : f ∈ forms b A a) (φ : A →+* B) : MvPolynomial.map φ f ∈ forms b B a :=
   hom_mem h (MvPolynomial.map φ) (.id _) (fun _ => map_C φ _ ▸ C_mem _) fun s => map_X φ s ▸ X_mem s
 

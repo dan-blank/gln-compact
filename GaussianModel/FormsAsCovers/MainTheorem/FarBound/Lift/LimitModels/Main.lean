@@ -56,12 +56,6 @@ theorem abs_le (n : P.D.Near Z.e F η) : |P.family.limit.c V Z - P.expectedLengt
 theorem below {μ} (eq : P'.D = P.D) (pos : 0 ≤ μ) (le : ∀ V Y, P.D.Has Y → P.t V Y + huge r * μ * lean P.D.h Y ≤ P'.t V Y + μ * Transport.size P.D.h Y) :
     P.family.Below P'.family := fun V _ _ u => by simpa only [family, eq] using (P.test V).rank_le (eq ▸ P'.test V) pos (le V) u
 
-variable (Z η) in
-structure Holds (β : Bridge A) (T : ∀ V : Values, 𝔸.Mod V.R → ℝ) (w : ℝ) : Prop where
-  eq : P.D.h = β.h
-  close (V : Values) {Y} : P.D.Has Y → Inv β.charts Y → β.far.Has Y → |P.t V Y - T V Y| ≤ w * Transport.size P.D.h Y
-  near : ∃ F, Nonempty ((β.joint P.D eq).Near Z.e F η) ∧ β.far.Has F ∧ w * Transport.size P.D.h F ≤ η
-
 end Part
 
 variable (P P' : K → Part A) (w : K → Λ → ℤ) {F : K → 𝔸.Mod V.R} {Z : Words.Ops (Sym A) V} {Z' : Words.Ops (Sym A) V'}

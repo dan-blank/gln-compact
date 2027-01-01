@@ -14,9 +14,6 @@ theorem le_hull (h : ∀ J, c ≤ exc N J + Λ * w.share A J) : c ≤ w.hull Λ 
 theorem le_hull_of_le (h : ∀ J ≤ N, c ≤ exc N J + Λ * w.share A J) (l : 0 ≤ Λ := by positivity) : c ≤ w.hull Λ N A :=
   w.le_hull fun J => (h (N ⊓ J) inf_le_left).trans (by rw [excess_self_inf₃]; gcongr; exact inf_le_right)
 
-theorem exists_lt_of_hull_lt (h : w.hull Λ N A < c) (l : 0 ≤ Λ := by positivity) : ∃ J ≤ N, exc N J + Λ * w.share A J < c := by
-  contrapose! h; exact w.le_hull_of_le h
-
 theorem hull_le_hull_add {w' : Weight Q} {B : Q → K.Sub ι} (h : ∀ J ≤ N, Λ * w.share A J ≤ Λ' * w'.share B J + ε) (l : 0 ≤ Λ' := by positivity) :
     w.hull Λ N A ≤ w'.hull Λ' N B + ε := sub_le_iff_le_add.1 <| w'.le_hull_of_le fun J i => by linarith [w.hull_le Λ N A J, h J i]
 
@@ -69,23 +66,6 @@ theorem hull_spec_le (x : Spec K K') (N : K.Sub ι) (A : P → K.Sub ι) (l : 0 
 @[simp] theorem hull_perm {K : Lin} [Sited K] (g) (Λ : ℝ) (N : K.Sub ι) (A : P → K.Sub ι) : w.hull Λ (perm g N) (fun z => perm g (A z)) = w.hull Λ N A :=
   (Function.Surjective.iInf_congr (fun J => perm g J) (fun J => ⟨perm g⁻¹ J, by simp⟩) (by simp)).symm
 
-theorem sum_mul_hull_le {α : Type*} {s : Finset α} {p L : α → ℝ} (p0 : ∀ a ∈ s, 0 ≤ p a) (p1 : ∑ a ∈ s, p a ≤ 1) (h : ∑ a ∈ s, p a * L a ≤ Λ) :
-    ∑ a ∈ s, p a * w.hull (L a) N A ≤ w.hull Λ N A := w.le_hull fun J => by
-  refine (sum_le_sum fun a i => mul_le_mul_of_nonneg_left (w.hull_le _ _ _ J) (p0 a i)).trans ?_
-  simp only [mul_add, sum_add_distrib, ← mul_assoc, ← sum_mul]
-  exact add_le_add (mul_le_of_le_one_left (exc_nonneg ..) p1) (mul_le_mul_of_nonneg_right h (w.share_nonneg ..))
-
-theorem concaveOn_hull (N : K.Sub ι) (A : P → K.Sub ι) : ConcaveOn ℝ Set.univ (w.hull · N A) := ⟨convex_univ, fun x _ y _ a b r s e => by
-  simpa using w.sum_mul_hull_le (N := N) (A := A) (s := univ) (p := ![a, b]) (L := ![x, y]) (by simp [r, s]) (by simp [e]) le_rfl⟩
-
-theorem mul_hull_le (Λ : ℝ) (N : K.Sub ι) (A : P → K.Sub ι) (t1 : t ≤ 1) (t0 : 0 ≤ t := by positivity) : t * w.hull Λ N A ≤ w.hull (t * Λ) N A := by
-  simpa using w.sum_mul_hull_le (N := N) (A := A) (s := {()}) (L := fun _ => Λ) (fun _ _ => t0) (by simpa) le_rfl
-
-theorem hull_mul_le (Λ : ℝ) (N : K.Sub ι) (A : P → K.Sub ι) (t1 : 1 ≤ t) : w.hull (t * Λ) N A ≤ t * w.hull Λ N A := by
-  have p : 0 < t := by linarith
-  rw [← inv_mul_le_iff₀ p]
-  exact (w.mul_hull_le _ N A (inv_le_one_of_one_le₀ t1)).trans (by rw [inv_mul_cancel_left₀ p.ne'])
-
 theorem price_hull_le_hull_add_of_le (N : K.Sub ι) (A : P → K.Sub ι) (h : Λ ≤ Λ') (l : 0 ≤ Λ := by positivity) :
     w.hull Λ' N A ≤ w.hull Λ N A + (Λ' - Λ) * w.share A N := w.hull_le_hull_add fun J i => by nlinarith [w.share_le_share A i]
 
@@ -97,14 +77,8 @@ theorem price_abs_hull_sub_le_share_mul (Λ Λ' : ℝ) (N : K.Sub ι) (A : P →
 @[fun_prop] theorem continuous_hull (N : K.Sub ι) (A : P → K.Sub ι) : Continuous (w.hull · N A) :=
   (LipschitzWith.of_dist_le_mul (K := ⟨_, w.share_nonneg A ⊤⟩) (w.price_abs_hull_sub_le_share_mul · · N A)).continuous
 
-theorem hull_le_add_excess (Λ : ℝ) (N X : K.Sub ι) (A : P → K.Sub ι) : w.hull Λ N A ≤ w.hull Λ X A + exc N X :=
-  sub_le_iff_le_add.1 <| w.le_hull fun J => by linarith [w.hull_le Λ N A J, excess_triangle₄ N X J]
-
 @[simp] theorem hull_inf_kernel (N : K.Sub ι) (A : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) : w.hull Λ N (fun z => N ⊓ A z) = w.hull Λ N A := by
   apply le_antisymm <;> exact w.hull_le_hull fun J i => by rw [w.share_inf_kernel i]
-
-theorem hull_congr (e : ∀ z, N ⊓ A z = N ⊓ A' z) (l : 0 ≤ Λ := by positivity) : w.hull Λ N A = w.hull Λ N A' := by
-  rw [← w.hull_inf_kernel N A, funext e, w.hull_inf_kernel N A']
 
 theorem hull_le_add_kernel (N : K.Sub ι) (A A' : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) :
     w.hull Λ N A ≤ w.hull Λ N A' + Λ * w fun z => exc (A' z) (A z) := w.hull_le_hull_add fun J _ => by grw [w.share_le_add_kernel A A', mul_add]
@@ -112,45 +86,9 @@ theorem hull_le_add_kernel (N : K.Sub ι) (A A' : P → K.Sub ι) (l : 0 ≤ Λ 
 theorem hull_le_add_inf (N : K.Sub ι) (A A' : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) :
     w.hull Λ N A ≤ w.hull Λ N A' + Λ * w fun z => exc (N ⊓ A' z) (A z) := w.hull_inf_kernel N A' l ▸ w.hull_le_add_kernel N A _
 
-theorem abs_hull_sub_le (N N' : K.Sub ι) (A A' : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) :
-    |w.hull Λ N A - w.hull Λ N' A'| ≤ dist N N' + Λ * w fun z => dist (A z) (A' z) := by
-  have h (N N' : K.Sub ι) (A A' : P → K.Sub ι) : w.hull Λ N A - w.hull Λ N' A' ≤ dist N N' + Λ * w fun z => dist (A z) (A' z) := by
-    nlinarith [w.hull_le_add_excess Λ N N' A, w.hull_le_add_kernel N' A A' l, excess_le_dist₂ N N', w.mono fun z => dist_comm (A z) (A' z) ▸ excess_le_dist₂ (A' z) (A z)]
-  exact abs_sub_le_iff.2 ⟨h .., by simpa only [dist_comm] using h N' N A' A⟩
-
-theorem abs_hull_sub_le_inf (N : K.Sub ι) (A A' : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) :
-    |w.hull Λ N A - w.hull Λ N A'| ≤ Λ * w fun z => dist (N ⊓ A z) (N ⊓ A' z) := by
-  simpa [l] using w.abs_hull_sub_le N N (N ⊓ A ·) (N ⊓ A' ·) l
-
-theorem hull_le_quot_add (N X : K.Sub ι) (A : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) :
-    w.hull Λ N A ≤ w.hull Λ N (fun z => A z ⊔ X) + Λ * w.share A X := (w.hull_le_add_kernel N A (A · ⊔ X)).trans 
-  (by simp only [share, exc, sup_right_comm _ X, sup_idem, sup_comm X, le_rfl])
-
 @[gcongr] theorem deficit_mono (p : Λ' ≤ Λ) (h : ∀ z, A z ≤ A' z) (l : 0 ≤ Λ' := by positivity) : w.deficit Λ' N A' ≤ w.deficit Λ N A := by
   have e : w.share A N = w.share A' N + w fun z => exc (N ⊓ A' z) (A z) := by simp only [share, ← map_add, ← excess_inf_eq_add₂, inf_eq_right.2 (h _)]
   unfold deficit
   nlinarith [w.hull_le_add_inf N A A' l, w.price_hull_le_hull_add_of_le N A p]
-
-theorem mul_share_quot_le (N X : K.Sub ι) (A : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) :
-    Λ * w.share (fun z => A z ⊔ X) N ≤ exc N X + w.deficit Λ N A := by
-  grw [← w.deficit_mono (A' := (A · ⊔ X)) le_rfl (fun _ => le_sup_left), deficit, w.hull_le _ _ _ X]; simp
-
-theorem hull_submodular (N N' : K.Sub ι) (A A' : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) :
-    w.hull Λ (N ⊔ N') (fun z => A z ⊔ A' z) + w.hull Λ (N ⊓ N') (fun z => A z ⊓ A' z) ≤ w.hull Λ N A + w.hull Λ N' A' :=
-  sub_le_iff_le_add.1 <| w.le_hull fun J => sub_le_comm.1 <| w.le_hull fun J' => by
-    grw [w.hull_le _ _ _ (J ⊔ J'), w.hull_le _ (N ⊓ N') _ (J ⊓ J')]
-    nlinarith [excess_submodular₄ N J N' J', w.share_submodular₂ A A' J J']
-
-theorem hull_sup_le (N N' : K.Sub ι) (A : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) : w.hull Λ (N ⊔ N') A ≤ w.hull Λ N A + w.hull Λ N' A := by
-  simpa using (le_add_of_nonneg_right (w.hull_nonneg _ _ l)).trans (w.hull_submodular N N' A A l)
-
-theorem hull_inf_add_quot (N X : K.Sub ι) (A : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) :
-    w.hull Λ (N ⊓ X) A + w.hull Λ N (fun z => A z ⊔ X) ≤ w.hull Λ N A := by
-  have := w.hull_submodular N X A (fun _ => X) l
-  rw [w.hull_const X X, excess_self₃, mul_zero, add_zero, add_comm] at this
-  exact le_trans (by gcongr <;> simp) this
-
-theorem hull_add_quot (h : X ≤ N) (A : P → K.Sub ι) (l : 0 ≤ Λ := by positivity) : w.hull Λ X A + w.hull Λ N (fun z => A z ⊔ X) ≤ w.hull Λ N A := by
-  simpa only [inf_eq_right.2 h] using w.hull_inf_add_quot N X A l
 
 end RankTwoForms.Weight

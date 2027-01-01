@@ -145,79 +145,8 @@ theorem smul_add_act (s : Λ) (m n : Φ.Kan 𝒢 (X.twist a)) : ∀ b, ∀ f ∈
   filter_upwards [W.act_cls p u k, W.act_cls p u l, W.act_cls p u (s • k + l)] with _ x y z b e f h
   simpa [x b e f h, y b e f h] using z b e f h
 
-theorem act_one (m : Φ.Kan 𝒢 (X.twist a)) : W.act m a 1 = m := by
-  obtain ⟨P, p, u, k, rfl⟩ := Φ.exists_cls m
-  have o : 1 ∈ 𝒜.deg (a - a) := Graded.cast 𝒜.one_mem
-  let v : P.twist (a - a) ⟶ P := homMk 1 (Maps.one (a := P.src)).cast (by simpa using null_twist (c := P.tgt) (d := a - a) P.rel_mem)
-  rw [W.narrow.zero (W.act_cls p u k) a (sub_self a) 1 o, times, LinearMap.comp_apply, show move u a = v ≫ u from hom_ext (Matrix.one_mul _).symm,
-    Φ.cls_comp (sub_self a ▸ W.narrow.zero (W.opens p)) p]
-  congr 1; ext j
-  rw [W.map_mul o, Fintype.sum_eq_single j] <;> simp +contextual [v]
-
-theorem act_toric (m : Φ.Kan 𝒢 (X.twist a)) {t} (h : t ∈ 𝒞.deg (b - a)) : W.act m b (W.φ t) = Φ.push 𝒢 (X.scalar a b _ (η.mem h)) m := by
-  simpa [h, act_one] using (W.isLinear_act m).mul (b := a) trivial trivial (Graded.cast 𝒜.one_mem) h
-
-theorem isLinear_mul (m : Φ.Kan 𝒢 (X.twist a)) (h : f ∈ 𝒜.deg (b - a)) : W.φ.IsLinear (Φ.toric 𝒢 X η) b .univ fun c g => W.act m c (f * g) :=
-  ⟨fun u p q => by rw [mul_add]; exact (W.isLinear_act m).add u (Graded.mul_mem h p) (Graded.mul_mem h q),
-    fun u v p q => by rw [← mul_assoc]; exact (W.isLinear_act m).mul u v (Graded.mul_mem h p) q⟩
-
-theorem toric_act (m : Φ.Kan 𝒢 (X.twist a)) {t} (h : t ∈ 𝒞.deg (b - a)) :
-    ∀ c, ∀ f ∈ 𝒜.deg (c - b), W.act ((Φ.toric 𝒢 X η).act a b t m) c f = W.act m c (W.φ t * f) := by
-  refine W.narrow.ext (W.isLinear_act _) (W.isLinear_mul m (W.φ.mem h)) ?_
-  obtain ⟨P, p, u, k, rfl⟩ := Φ.exists_cls m
-  filter_upwards [W.act_cls p u k, W.act_cls p (u ≫ X.scalar a b _ (η.mem h)) k]
-  rintro _ x y c rfl f n
-  have l : t ∈ 𝒞.deg (c - (c - b + a)) := Graded.cast h
-  rw [W.narrow.central, (W.isLinear_act _).mul trivial trivial (Graded.cast n) l, x _ (by simp) _ (Graded.cast n)]
-  simp only [dite_eq_left h, dite_eq_left l, push_cls, y c rfl f n, times, LinearMap.comp_apply]
-  have key {d e} (w : d = e) (u : P.twist d ⟶ X.twist c) (v : P.twist e ⟶ X.twist c) (z : (val u :) = (val v :)) :
-      Φ.cls 𝒢 u (W.mul d P f k) = Φ.cls 𝒢 v (W.mul e P f k) := by subst w; rw [hom_ext z]
-  exact key (by simp) _ _ rfl
-
-theorem act_act (m : Φ.Kan 𝒢 (X.twist a)) : ∀ b, ∀ f ∈ 𝒜.deg (b - a), ∀ c, ∀ g ∈ 𝒜.deg (c - b), W.act (W.act m b f) c g = W.act m c (f * g) := by
-  refine W.narrow.induction ?_ (fun b f f' p q x y c g n => ?_) fun b b' f t p q x c g n => ?_
-  · obtain ⟨P, p, u, k, rfl⟩ := Φ.exists_cls m
-    filter_upwards [W.act_cls p u k, W.opens p, (W.narrow.add.eventually (W.act_cls p u k)).curry]
-    rintro _ x q y b rfl f h
-    refine W.narrow.ext (W.isLinear_act _) (W.isLinear_mul _ h) ?_
-    filter_upwards [y, W.act_cls q (move u b) (W.mul _ P f k)]
-    rintro _ y z c rfl g n
-    rw [x b rfl f h, y c (by abel) _ (Graded.mul_mem h n)]
-    simp only [times, LinearMap.comp_apply] at z ⊢
-    rw [z c rfl g n]
-    have key {s s' t t'} (hs : s = s') (ht : t = t') (p p') (u : Pres.mk s t P.rel p ⟶ X.twist c) (v : Pres.mk s' t' P.rel p' ⟶ X.twist c)
-        (z : (val u :) = (val v :)) (l : Φ.obj (.mk s t P.rel p)) (l' : Φ.obj (.mk s' t' P.rel p'))
-        (e : ∀ i, l.1 i = E.act _ _ (W.ψ (f * g)) (k.1 i)) (e' : ∀ i, l'.1 i = E.act _ _ (W.ψ (f * g)) (k.1 i)) :
-        Φ.cls 𝒢 u l = Φ.cls 𝒢 v l' := by subst hs ht; rw [hom_ext z]; congr 1; ext; rw [e, e']
-    refine key (s := (c - b + (b - a + P.src ·) ·)) (s' := (c - a + P.src ·)) (t := (c - b + (b - a + P.tgt ·) ·)) (t' := (c - a + P.tgt ·)) (by ext; dsimp; abel)
-      (by ext; dsimp; abel) _ _ (move (move u b) c) (move u c) rfl (W.mul _ _ g (W.mul _ P f k)) (W.mul _ P (f * g) k) (fun i => ?_) (W.mul_apply (Graded.mul_mem h n) k)
-    rw [W.mul_apply n, W.mul_apply h, E.act_act (Graded.cast (W.ψ.mem h)) (Graded.cast (W.ψ.mem n)), _root_.map_mul]
-  · rw [(W.isLinear_act m).add trivial p q, add_mul, (W.isLinear_act m).add trivial (Graded.mul_mem p n) (Graded.mul_mem q n), ← x c g n, ← y c g n]
-    simpa using W.smul_add_act 1 _ _ c g n
-  · rw [(W.isLinear_act m).mul trivial trivial p q, W.toric_act _ q c g n, x _ _ (Graded.mul_mem (W.φ.mem q) n), mul_assoc]
-
 theorem add_act (h : f ∈ 𝒜.deg (b - a)) (m n : Φ.Kan 𝒢 (X.twist a)) : W.act (m + n) b f = W.act m b f + W.act n b f := by
   simpa using W.smul_add_act 1 m n b f h
-
-variable (X) in
-abbrev mod : 𝒜.Mod Λ := .of (Φ.Kan 𝒢 <| X.twist ·)
-  (fun _ b f h => ⟨⟨(W.act · b f), W.add_act h⟩, fun s m => add_right_cancel ((W.add_act h _ 0).symm.trans (W.smul_add_act s m 0 b f h))⟩)
-  (fun _ _ => W.act_one) (fun _ _ _ _ p q m => (W.isLinear_act m).add trivial p q) fun _ _ _ _ _ p q _ m => W.act_act m _ _ p _ _ q
-
-theorem mod_act (h : f ∈ 𝒜.deg (b - a)) (m) : (W.mod X).act a b f m = W.act m b f := by simp [h]
-
-theorem comm {N : 𝒜.Mod Λ} (L : ∀ a, Φ.Kan 𝒢 (X.twist a) →ₗ[Λ] N a)
-    (toric : ∀ a b t (h : t ∈ 𝒞.deg (b - a)) m, L b (Φ.push 𝒢 (X.scalar a b _ (η.mem h)) m) = N.act a b (W.φ t) (L a m))
-    (narrow : ∀ a P, 𝒢.good P → ∀ (u : P ⟶ X.twist a) k, ∀ᶠ d in W.𝓕, ∀ b, b - a = d → ∀ f ∈ 𝒜.deg (b - a),
-      L b (W.times u b f k) = N.act a b f (L a (Φ.cls 𝒢 u k))) (a b) : ∀ f ∈ 𝒜.deg (b - a), ∀ m, L b ((W.mod X).act a b f m) = N.act a b f (L a m) := by
-  intro f h m
-  rw [W.mod_act h]
-  refine W.narrow.induction (p := fun b f => L b (W.act m b f) = N.act a b f (L a m)) ?_ (fun _ _ _ p q x y => ?_) (fun _ _ _ _ p q x => ?_) b f h
-  · obtain ⟨P, p, u, k, rfl⟩ := Φ.exists_cls m
-    filter_upwards [W.act_cls p u k, narrow a P p u k] with _ x y b e f h
-    rw [x b e f h, y b e f h]
-  · rw [(W.isLinear_act m).add trivial p q, _root_.map_add, x, y, N.act_add p q]
-  · rw [(W.isLinear_act m).mul trivial trivial p q, ← N.act_act p (W.φ.mem q), ← x, ← toric _ _ _ q]; simp [q]
 
 end Whole
 end Steps

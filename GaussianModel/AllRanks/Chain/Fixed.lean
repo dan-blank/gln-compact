@@ -1,4 +1,5 @@
-import GaussianModel.AllRanks.Chain.Defs
+import GaussianModel.AllRanks.Chain.Action
+import GaussianModel.AllRanks.Chain.FullBallTransform
 import GaussianModel.AllRanks.RestrictionOfScalars.Defs
 
 noncomputable section

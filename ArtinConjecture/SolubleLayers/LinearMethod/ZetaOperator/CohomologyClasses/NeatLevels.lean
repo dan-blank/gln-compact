@@ -132,35 +132,6 @@ theorem exists_ne : ∃ x : H, x ≠ 0 := by
 variable (sm : ∀ x, IsOpen (stab ρ x : Set (FiniteAdelicGeneralLinear₂ K N)))
 include sm
 
-theorem exists_sph : ∃ x ≠ 0, ∀ w, (∃ y ≠ 0, ∀ g ∈ RamanujanSelberg.KO w N, ρ (finitePlaceInclusion₂ w g) y = y) → ∀ g ∈ RamanujanSelberg.KO w N, ρ (finitePlaceInclusion₂ w g) x = x := by
-  suffices ∀ T : Set (RamanujanSelberg.Pl K), T.Finite → ∀ x ≠ 0,
-      (∀ w ∉ T, (∃ y ≠ 0, ∀ g ∈ RamanujanSelberg.KO w N, ρ (finitePlaceInclusion₂ w g) y = y) → ∀ g ∈ RamanujanSelberg.KO w N, ρ (finitePlaceInclusion₂ w g) x = x) → _ from (exists_ne irr).elim fun x x0 =>
-    this _ (eventually_cofinite.1 (eventually_jF_mem ((sm x).mem_nhds (one_mem _)))) x x0 fun _ h _ => not_not.1 h
-  intro T fin
-  induction T, fin using Set.Finite.induction_on with
-  | empty => exact fun x x0 h => ⟨x, x0, fun w => h w id⟩
-  | @insert w T _ _ ih =>
-  intro x x0 h
-  obtain n | ⟨y, y0, hy⟩ := em' (∃ y ≠ 0, ∀ g ∈ RamanujanSelberg.KO w N, ρ (finitePlaceInclusion₂ w g) y = y)
-  · exact ih x x0 fun v a b => h v (by rintro (rfl | k); exacts [n b, a k]) b
-  obtain ⟨c, hc⟩ := Finsupp.mem_span_range_iff_exists_finsupp.1 (mem_of_irr irr (.span ℂ (.range (ρ · x)))
-    (fun a => (Submodule.span_le (p := .comap (ρ a) (.span ℂ (.range (ρ · x))))).2 (Set.range_subset_iff.2 fun b => Submodule.subset_span ⟨a * b, by simp⟩))
-    (Submodule.subset_span ⟨1, by simp⟩) x0 y)
-  obtain ⟨I, _, _, g, hg⟩ := exists_mean (V := (⨅ a : c.support, stab ρ (ρ (finitePlaceInclusion₂ w (cpt w a.1)) x)).comap (jH w)) isCompact_maximalCompact₁₂
-    (by rw [Subgroup.coe_comap, Subgroup.coe_iInf]; exact (isOpen_iInter_of_finite fun _ => sm _).preimage (AdelicRules.continuous_localEmbedding₅ w))
-  have : (∑ i, ρ (finitePlaceInclusion₂ w (g i).1)) y ≠ 0 := by simp [hy, ← Nat.cast_smul_eq_nsmul ℂ, y0]
-  rw [← hc, Finsupp.sum, map_sum] at this
-  obtain ⟨a, ha, ne⟩ := Finset.exists_ne_zero_of_sum_ne_zero this
-  refine ih (∑ i, ρ (finitePlaceInclusion₂ w (g i).1) (ρ (finitePlaceInclusion₂ w (cpt w a)) x)) (fun e => ne ?_) fun v m b k hk => ?_
-  · have := congrArg (ρ (a * (finitePlaceInclusion₂ w (cpt w a))⁻¹)) e
-    simp only [map_sum, apply_comm ρ (commute_localEmbedding₃ (a := a * (finitePlaceInclusion₂ w (cpt w a))⁻¹) (w := w) (by simp) (g _).1)] at this
-    rw [map_smul]
-    exact smul_eq_zero_of_right _ (by simpa using this)
-  obtain rfl | n := eq_or_ne w v
-  · simpa [AdelicRules.localEmbedding_mul₅] using hg (fun k => ρ (finitePlaceInclusion₂ w k.1) (ρ (finitePlaceInclusion₂ w (cpt w a)) x))
-      (fun k b m => by rw [Subgroup.coe_mul, AdelicRules.localEmbedding_mul₅, map_mul]; exact congrArg (ρ _) (Subgroup.mem_iInf.1 m ⟨a, ha⟩)) ⟨k, hk⟩
-  · simp only [map_sum, apply_comm ρ (commute_localEmbedding₃ (AdelicRules.cpt_jF_of_ne n k) _), h v (by simp [m, n.symm]) b k hk]
-
 theorem exists_omega (v : RamanujanSelberg.Pl K) (adm : ∀ U, IsNeat U → FiniteDimensional ℂ (Representation.invariants (ρ.comp U.subtype))) :
     ∃ ω : (FiniteAdeles₈ K)ˣ →* ℂ, (∀ᶠ y in 𝓝 1, ω y = 1) ∧ ∀ y x, ρ (GeneralLinearGroup.scalar _ y) x = ω y • x := by
   obtain ⟨x, x0⟩ := exists_ne irr

@@ -36,26 +36,6 @@ theorem finiteCentre_span_cj_atEveryPrime {V : Subgroup X.F} (hV : IsOpen (V : S
   | add f g _ _ hf hg => exact add_mem hf hg
   | smul s f _ hf => exact Submodule.smul_mem _ s hf
 
-theorem conj_mem_level_of_mem_base_atEveryPrime (S : ScAtEveryPrime A) (l : ℕ) : ∀ g ∈ S.V 0, ∀ v ∈ S.V l, g * v * g⁻¹ ∈ S.V l := fun g hg v hv => by
-  have := (S.N_eq l _ ((inl_mem_E0_iff_mem_levelSubgroup_zero₂_atEveryPrime S g).2 hg) v hv).1
-  rwa [cj_inl_eq_conj₂_atEveryPrime] at this
-
-theorem isConjInvariantFunctional_lift_atEveryPrime (hI : InAtEveryPrime p) (S : ScAtEveryPrime A) (l : ℕ) {d : X.F} (hd : d ∈ S.V 0) {y : S.J l → ℂ_[p]}
-    (hy : ∀ i, ∑ j, S.N l (SemidirectProduct.inl d) i j * y j = y i) {𝒴 : ContinuousPadicComplexHoms p (S.V l) →ₗ[ℂ_[p]] ℂ_[p]}
-    (h𝒴 : IsEvAtEveryPrime (S.z l) y 𝒴) : isConjInvariantFunctionalAtEveryPrime (S.V l) 𝒴 d := fun φ ψ h => by
-  obtain ⟨la, hla⟩ := ((weightZeroOneDecomposition_holds₁₁_atEveryPrime hI).1 X _ (S.z l) (S.full l)).1 φ φ.2
-  have h1 := finiteCentre_span_cj_atEveryPrime (S.M l).ex.1 d (conj_mem_level_of_mem_base_atEveryPrime S l d hd) hla
-  rw [weight_one_lift_apply_eq_atEveryPrime h𝒴 φ la hla, weight_one_lift_apply_eq_atEveryPrime h𝒴 ψ (fun j => ∑ i, la i * S.N l (SemidirectProduct.inl d) i j) ?_]
-  · simp only [ap, Algebra.algebraMap_self, RingHom.id_apply, Finset.sum_mul]
-    rw [Finset.sum_comm]
-    simp only [mul_assoc, ← Finset.mul_sum, hy]
-  · convert h1 using 2 with v
-    rw [h v ⟨_, conj_mem_level_of_mem_base_atEveryPrime S l d hd v v.2⟩ rfl]
-    have h2 := (S.N_eq l _ ((inl_mem_E0_iff_mem_levelSubgroup_zero₂_atEveryPrime S d).2 hd) v v.2).2
-    simp only [cj_inl_eq_conj₂_atEveryPrime, gl_inl_eq_one₃_atEveryPrime, chi_one_eq_one, padicAbsGalois_one_smul, one_mul] at h2
-    simp only [h2, Finset.sum_mul, Finset.mul_sum, mul_assoc (la _)]
-    rw [Finset.sum_comm]
-
 theorem finiteCentre_est_atEveryPrime {V V' St : Subgroup X.F} (hV' : IsOpen (V' : Set X.F)) (h1 : V' ≤ V) (h2 : V' ≤ St)
     (hn : ∀ g ∈ V, ∀ v ∈ V', g * v * g⁻¹ ∈ V') (hc : ∀ a ∈ V, ∀ b ∈ V, (a * b)⁻¹ * (b * a) ∈ V')
     (𝒴 : ContinuousPadicComplexHoms p V' →ₗ[ℂ_[p]] ℂ_[p]) (hI : ∀ g ∈ St, isConjInvariantFunctionalAtEveryPrime V' 𝒴 g) {C : ℝ}

@@ -43,6 +43,4 @@ theorem eq_times {m : Matrix (Fin 2) (Fin 2) R} (h : Commute m (Q.matrix R)) : t
 
 end AutomorphicFormDictionary
 
-def Generates : Prop := ∀ (a b : ℚ) (m n : ℤ), 2 * a - Q.tr * b = m → a ^ 2 - Q.tr * a * b + Q.nm * b ^ 2 = n → ∃ i j : ℤ, a = i ∧ b = j
-
 end Maass.Legs

@@ -19,17 +19,6 @@ open ArtinGaloisProofs.DegreeOneTowerBaseChange (rho_one inv_top im_deg0)
 
 variable {x y : LocalCorrespondence.LF} {n : ℕ}
 
-theorem unr_of_res (e : LocalCorrespondence.Ext x y) (hlift : ∀ w : x.W, LocalCorrespondence.LF.deg w = 0 → ∃ w' : y.W, LocalCorrespondence.LF.deg w' = 0 ∧ e.Im w' w)
-    {V : WD x n} {U : WD y n} (hr : WD.IsRes e V U) (hU : U.Unr) : V.Unr := by
-  obtain ⟨X, hN, hρ⟩ := hr
-  refine ⟨?_, inv_top fun w hw => ?_⟩
-  · rw [hU.1, zero_mul] at hN
-    exact X.isUnit.mul_right_eq_zero.1 hN.symm
-  · obtain ⟨w', hw', hi⟩ := hlift w hw
-    have h1 := hρ w' w hi
-    rw [rho_one hU.2 hw', one_mul] at h1
-    exact X.isUnit.mul_eq_left.1 h1.symm
-
 theorem deg_lin (hL : LocalCorrespondence.LLC) (e : LocalCorrespondence.Ext x y) {Φ : y.W} (hΦ : LocalCorrespondence.LF.deg Φ = -1) {w0 : x.W} (hi0 : e.Im Φ w0)
     (w' : y.W) (w : x.W) (hi : e.Im w' w) : LocalCorrespondence.LF.deg w = -LocalCorrespondence.LF.deg w' * LocalCorrespondence.LF.deg w0 := by
   have hmul : ∀ a b c d, e.Im a b → e.Im c d → e.Im (a * c) (b * d) := fun a b c d h1 h2 z => by
@@ -56,31 +45,6 @@ theorem deg_lin (hL : LocalCorrespondence.LLC) (e : LocalCorrespondence.Ext x y)
   rw [hdm, hdz] at h0
   linarith
 
-theorem deg_ne (e : LocalCorrespondence.Ext x y) {k : ℕ} (hq : y.q = x.q ^ k) (hk : 0 < k) {Φ : y.W} (hΦ : LocalCorrespondence.LF.deg Φ = -1)
-    {w0 : x.W} (hi : e.Im Φ w0) : LocalCorrespondence.LF.deg w0 ≠ 0 := by
-  intro h0
-  have h1 : 1 < y.q := NumberField.HeightOneSpectrum.one_lt_absNorm y.v
-  have hN : 0 < y.q ^ 2 - 1 := Nat.sub_pos_of_lt (Nat.one_lt_pow two_ne_zero h1)
-  haveI : CharZero y.Kb := charZero_of_injective_algebraMap (algebraMap y.K y.Kb).injective
-  haveI : NeZero ((y.q ^ 2 - 1 : ℕ) : y.Kb) := ⟨Nat.cast_ne_zero.2 hN.ne'⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot y.Kb (y.q ^ 2 - 1)
-  have hz : ζ ^ y.q ^ 2 = ζ := by
-    conv_lhs => rw [← Nat.sub_add_cancel (Nat.one_le_pow 2 y.q (by omega)), pow_succ, hζ.pow_eq_one, one_mul]
-  have hz' : e.b.symm ζ ^ x.q ^ (k * 2) = e.b.symm ζ := by rw [← map_pow, pow_mul, ← hq, hz]
-  have hfix : Φ.1.1 ζ = ζ := by
-    have := hi (e.b.symm ζ)
-    rw [(AlgebraicClosurePlaces.weilGroup_apply_of_pow_q_pow_eq_self w0 (Nat.mul_pos hk two_pos) hz').1 h0, e.b.apply_symm_apply] at this
-    exact this.symm
-  have hmv := (AlgebraicClosurePlaces.weilGroup_apply_of_pow_q_pow_eq_self Φ two_pos hz).2 hΦ
-  rw [map_pow, hfix] at hmv
-  have h2 : ζ ^ (y.q - 1) = 1 := by
-    have hne : ζ ≠ 0 := hζ.ne_zero hN.ne'
-    apply mul_right_cancel₀ hne
-    rw [one_mul, ← pow_succ, Nat.sub_add_cancel h1.le, hmv]
-  have h3 := Nat.le_of_dvd (by omega) (hζ.dvd_of_pow_eq_one _ h2)
-  have : y.q < y.q ^ 2 := by nlinarith
-  omega
-
 def uW (z : ℂˣ) : WD x 1 where
   ρ := { toFun := fun w => (BaseChangeFibres.unramifiedCharacter z w : ℂ) • (1 : LocalCorrespondence.Mat 1)
          map_one' := by simp
@@ -105,31 +69,6 @@ def uW (z : ℂˣ) : WD x 1 where
       (p := Polynomial.X - Polynomial.C (BaseChangeFibres.unramifiedCharacter z w : ℂ)) (Polynomial.irreducible_X_sub_C _).squarefree ?_
     rw [map_sub, Polynomial.aeval_X, Polynomial.aeval_C, Algebra.algebraMap_eq_smul_one]
     exact sub_self _
-
-theorem uW_unramified (z : ℂˣ) : (uW z : WD x 1).Unr :=
-  ⟨rfl, inv_top fun w hw => by
-    show (BaseChangeFibres.unramifiedCharacter z w : ℂ) • (1 : LocalCorrespondence.Mat 1) = 1
-    rw [BaseChangeFibres.unramifiedCharacter_zero z w hw, Units.val_one, one_smul]⟩
-
-theorem char_ext (hL : LocalCorrespondence.LLC) (e : LocalCorrespondence.Ext x y) {k : ℕ} (hq : y.q = x.q ^ k) (hk : 0 < k) (z : ℂˣ) :
-    ∃ χ : WD x 1, WD.IsRes e χ (uW z) := by
-  obtain ⟨Φ, hΦ⟩ := (hL.2.1.1 y).2.2
-  obtain ⟨w0, hi0, -⟩ := hL.2.1.2.1 x y e Φ
-  set c := LocalCorrespondence.LF.deg w0 with hc
-  have hc0 : c ≠ 0 := deg_ne e hq hk hΦ hi0
-  obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq ((z : ℂˣ) : ℂ) (Int.natAbs_pos.2 hc0)
-  have hr0 : r ≠ 0 := fun h => z.ne_zero (by rw [← hr, h, zero_pow (Int.natAbs_ne_zero.2 hc0)])
-  obtain ⟨s, hs⟩ : ∃ s : ℂˣ, s ^ (-c) = z := by
-    have hu : Units.mk0 r hr0 ^ c.natAbs = z := Units.ext (by simpa using hr)
-    rcases Int.natAbs_eq c with h | h
-    · exact ⟨(Units.mk0 r hr0)⁻¹, by rw [h, zpow_neg, zpow_natCast, inv_pow, inv_inv, hu]⟩
-    · exact ⟨Units.mk0 r hr0, by rw [h, neg_neg, zpow_natCast, hu]⟩
-  refine ⟨uW s, 1, by simp [uW], fun w' w hi => ?_⟩
-  rw [Units.val_one, mul_one, one_mul]
-  show ((z ^ (-LocalCorrespondence.LF.deg w') : ℂˣ) : ℂ) • (1 : LocalCorrespondence.Mat 1) = ((s ^ (-LocalCorrespondence.LF.deg w) : ℂˣ) : ℂ) • (1 : LocalCorrespondence.Mat 1)
-  rw [deg_lin hL e hΦ hi0 w' w hi, ← hs, ← hc, ← zpow_mul]
-  congr 3
-  ring
 
 theorem sum_of_unr (hL : LocalCorrespondence.LLC) (V : WD x n) (hV : V.Unr) : ∃ z : Fin n → ℂˣ, WD.IsSum (fun i => uW (z i)) 0 V := by
   obtain ⟨Φ, hΦ⟩ := (hL.2.1.1 x).2.2
@@ -198,21 +137,6 @@ theorem sum_of_unr (hL : LocalCorrespondence.LLC) (V : WD x n) (hV : V.Unr) : �
     simp only [LocalCorrespondence.LF.nrm, uW, MonoidHom.coe_mk, OneHom.coe_mk, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_apply,
       Matrix.of_apply, Pi.zero_apply, mul_zero, Complex.cpow_zero, one_smul, one_mul, smul_eq_mul]
     rfl
-
-theorem unr_of_sum {U : Fin n → WD x 1} {V : WD x n} (h : WD.IsSum U 0 V) (hU : ∀ i, (U i).Unr) : V.Unr := by
-  obtain ⟨-, j, hj, hc⟩ := h
-  have key : ∀ A : LocalCorrespondence.Mat n, (∀ i, A * j i = 0) → A = 0 := fun A hA => by
-    refine Matrix.ext_of_mulVec_single fun a => ?_
-    rw [Matrix.zero_mulVec]
-    have : (Pi.single a 1 : Fin n → ℂ) ∈ LinearMap.ker A.mulVecLin := by
-      have hle : (⨆ i, LinearMap.range (j i).mulVecLin) ≤ LinearMap.ker A.mulVecLin := iSup_le fun i => by
-        rintro _ ⟨b, rfl⟩
-        simp [Matrix.mulVec_mulVec, hA i]
-      exact hle (hj ▸ Submodule.mem_top)
-    exact this
-  refine ⟨key _ fun i => by rw [(hc i).1, (hU i).1, Matrix.mul_zero], inv_top fun w hw => sub_eq_zero.1 (key _ fun i => ?_)⟩
-  rw [Matrix.sub_mul, Matrix.one_mul, (hc i).2 w, rho_one (hU i).2 hw, Matrix.mul_one]
-  simp [LocalCorrespondence.LF.nrm, hw]
 
 end ArtinGaloisProofs.QuadraticDescentOffP
 end

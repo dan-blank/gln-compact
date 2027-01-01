@@ -357,15 +357,6 @@ def DifferentialCombination (o : S →+* F) (i : F →+* S) (t : Fin n → S) (a
 
 variable {o : S →+* F} {i : F →+* S} {t : Fin n → S} {a b x : S} {d d' : F}
 
-theorem DifferentialCombination.add (h : DifferentialCombination o i t a x d)
-    (h' : DifferentialCombination o i t b x d') :
-    DifferentialCombination o i t (a + b) x (d + d') := by
-  obtain ⟨c, h⟩ := h
-  obtain ⟨c', h'⟩ := h'
-  refine ⟨c + c', fun e M _ _ D hD => ?_⟩
-  simp only [map_add, h e M D hD, h' e M D hD, Pi.add_apply, add_smul, Finset.sum_add_distrib]
-  abel
-
 theorem DifferentialCombination.mul (h : DifferentialCombination o i t a x d)
     (h' : DifferentialCombination o i t b x d') :
     DifferentialCombination o i t (a * b) x (o a * d' + o b * d) := by
@@ -377,110 +368,8 @@ theorem DifferentialCombination.mul (h : DifferentialCombination o i t a x d)
     Finset.sum_add_distrib, smul_add, Finset.smul_sum, RingHom.comp_apply]
   abel
 
-theorem DifferentialCombination.const (r : F) : DifferentialCombination o i t (i r) x 0 :=
-  ⟨0, fun e M _ _ D hD => by simp [hD.const]⟩
-
-theorem DifferentialCombination.of_mul (h : DifferentialCombination o i t (a * b) x 0)
-    (h' : DifferentialCombination o i t b x 0) (hb : o b ≠ 0) :
-    DifferentialCombination o i t a x 0 := by
-  obtain ⟨c, h⟩ := h
-  obtain ⟨c', h'⟩ := h'
-  refine ⟨(o b)⁻¹ • (c - o a • c'), fun e M _ _ D hD => ?_⟩
-  have := h e M D hD
-  rw [hD.mul, h' e M D hD, map_zero, zero_smul, zero_add, zero_add, ← eq_sub_iff_add_eq',
-    RingHom.comp_apply, ← eq_inv_smul_iff₀ ((map_ne_zero e).2 hb)] at this
-  rw [this]
-  simp only [map_zero, zero_smul, zero_add, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, map_mul,
-    map_inv₀, map_sub, mul_smul, sub_smul, smul_sub, Finset.sum_sub_distrib, Finset.smul_sum,
-    RingHom.comp_apply]
-
-open Polynomial in
-theorem differential_combination_of_isStandardEtale [Algebra F S]
-    [Algebra (MvPolynomial (Fin n) F) S]
-    [IsScalarTower F (MvPolynomial (Fin n) F) S]
-    [Algebra.IsStandardEtale (MvPolynomial (Fin n) F) S] (o : S →+* F) (a y : S) :
-    DifferentialCombination o (algebraMap F S) (fun l =>
-      algebraMap (MvPolynomial (Fin n) F) S (.X l)) a y 0 := by
-  obtain ⟨P⟩ : Nonempty (StandardEtalePresentation (MvPolynomial (Fin n) F) S) := inferInstance
-  have h1 : ∀ (x : S) (r : MvPolynomial (Fin n) F), DifferentialCombination o (algebraMap F S)
-      (fun l => algebraMap (MvPolynomial (Fin n) F) S (.X l)) (algebraMap _ S r) x 0 :=
-        fun x r => by
-    induction r using MvPolynomial.induction_on with
-    | C r =>
-      exact IsScalarTower.algebraMap_apply F (MvPolynomial (Fin n) F) S r ▸
-        DifferentialCombination.const r
-    | add p q hp hq => simpa using hp.add hq
-    | mul_X p l hp =>
-      simpa using hp.mul (b := algebraMap (MvPolynomial (Fin n) F) S (.X l)) (d' := 0)
-        ⟨Pi.single l 1, fun e M _ _ D _ => by simp [Pi.single_apply, apply_ite e, ite_smul]⟩
-  have h2 : ∀ q : (MvPolynomial (Fin n) F)[X], DifferentialCombination o (algebraMap F S)
-      (fun l => algebraMap (MvPolynomial (Fin n) F) S (.X l)) (aeval P.x q) P.x
-      (o (aeval P.x (derivative q))) := fun q => by
-    induction q using Polynomial.induction_on with
-    | C r => simpa using h1 P.x r
-    | add p q hp hq => simpa using hp.add hq
-    | monomial k r h =>
-      have := h.mul (b := P.x) (d' := 1) ⟨0, fun e M _ _ D _ => by simp⟩
-      rw [pow_succ, ← mul_assoc, derivative_mul, derivative_X]
-      simpa only [map_mul, map_add, aeval_X, mul_one, add_comm, mul_comm (o P.x)] using this
-  have h3 : ∀ q : (MvPolynomial (Fin n) F)[X], DifferentialCombination o (algebraMap F S)
-      (fun l => algebraMap (MvPolynomial (Fin n) F) S (.X l)) (aeval P.x q) y 0 := fun q => by
-    obtain ⟨c, hc⟩ := h2 P.f
-    obtain ⟨c', hc'⟩ := h2 q
-    have u := (P.hasMap.isUnit_derivative_f.map o).ne_zero
-    refine ⟨c' - (o (aeval P.x (derivative q)) * (o (aeval P.x (derivative P.f)))⁻¹) • c,
-      fun e M _ _ D hD => ?_⟩
-    have := hc e M D hD
-    rw [P.hasMap.1, map_zero, eq_comm, add_eq_zero_iff_eq_neg,
-      ← eq_inv_smul_iff₀ ((map_ne_zero e).2 u)] at this
-    rw [hc' e M D hD, this]
-    simp only [map_zero, zero_smul, zero_add, Pi.smul_apply, Pi.sub_apply, smul_eq_mul, map_mul,
-      map_inv₀, map_sub, mul_smul, sub_smul, Finset.sum_sub_distrib, Finset.smul_sum, smul_neg]
-    abel
-  obtain ⟨p, k, hp⟩ := P.exists_mul_aeval_x_g_pow_eq_aeval_x a
-  rw [← map_pow] at hp
-  exact DifferentialCombination.of_mul (hp ▸ h3 p) (h3 _) (by
-    rw [map_pow]; exact ((P.hasMap.2.pow k).map o).ne_zero)
-
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-theorem exists_derivation_eq_fderiv {Z : E → S →+* ℂ} {e : F →+* ℂ} (h1 : ∀ x q, Z x (i q) = e q)
-    (h2 : ∀ a, DifferentiableAt ℂ (fun x => Z x a) 0) : ∃ D : S →+ (E →L[ℂ] ℂ),
-      IsDerivationAt (Z 0) i D ∧ ∀ a, D a = fderiv ℂ (fun x => Z x a) 0 :=
-  ⟨AddMonoidHom.mk' (fun a => fderiv ℂ (fun x => Z x a) 0) fun a b => by
-    simp only [map_add]; exact fderiv_fun_add (h2 a) (h2 b),
-    ⟨fun a b => by simpa only [map_mul, AddMonoidHom.mk'_apply] using fderiv_fun_mul (h2 a) (h2 b),
-      fun r => by simp [h1]⟩, fun _ => rfl⟩
-
 end
-
-theorem height_maximal_mvPolynomial (K : Type) [Field K] :
-    ∀ (s : ℕ) (m : Ideal (MvPolynomial (Fin s) K))
-    [m.IsMaximal], m.height = s
-  | 0, m, _ => by
-    have h := Ideal.height_le_ringKrullDim_of_ne_top (Ideal.IsMaximal.ne_top ‹m.IsMaximal›)
-    rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field] at h
-    exact nonpos_iff_eq_zero.mp (WithBot.coe_le_coe.mp (h.trans_eq (by simp)))
-  | s + 1, m, _ => by
-    let e := (MvPolynomial.finSuccEquiv K s).toRingEquiv
-    have : (m.map e).IsMaximal := Ideal.map_isMaximal_of_equiv e
-    have : ((m.map e).under (MvPolynomial (Fin s) K)).IsMaximal :=
-      Polynomial.isMaximal_comap_C_of_isJacobsonRing _
-    have : (m.map e).LiesOver ((m.map e).under (MvPolynomial (Fin s) K)) := ⟨rfl⟩
-    rw [← e.height_map m, Polynomial.height_eq_height_add_one ((m.map e).under _),
-      height_maximal_mvPolynomial K s]
-    rfl
-
-theorem ringKrullDim_le_of_trdeg_le {K R : Type} [Field K] [CommRing R] [IsDomain R] [Algebra K R]
-    [Algebra.FiniteType K R] {n : ℕ} (h : Algebra.trdeg K R ≤ n) : ringKrullDim R ≤ n := by
-  obtain ⟨s, g, hg, hi⟩ := exists_integral_inj_algHom_of_fg K R
-  have h1 := (trdeg_le_of_injective g hg).trans h
-  rw [MvPolynomial.trdeg_of_isDomain] at h1
-  let _ := g.toRingHom.toAlgebra
-  have : Algebra.IsIntegral (MvPolynomial (Fin s) K) R := ⟨hi⟩
-  refine (Order.krullDim_le_of_strictMono (PrimeSpectrum.comap g.toRingHom) fun p q hpq =>
-    Ideal.IsIntegral.under_lt_under (R := MvPolynomial (Fin s) K) hpq).trans ?_
-  rw [← ringKrullDim, MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field]
-  simpa using h1
 
 end Abc.AbelianVariety

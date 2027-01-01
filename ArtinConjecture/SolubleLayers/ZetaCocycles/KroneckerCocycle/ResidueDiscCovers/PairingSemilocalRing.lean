@@ -26,16 +26,8 @@ theorem sub_conn : x - y ∈ zeroAt X.connᶜ ↔ et X x = et X y := by
   refine forall₂_congr fun i w => ?_
   rw [show (x - y) i w = x i w - y i w from rfl, sub_eq_zero]
   by_cases h : w ∈ X.conn <;> simp [h]
-theorem et_fin (hZ : X.IsFin Z) : et X x ∈ Z ↔ x ∈ Z := by
-  obtain ⟨Z, -, -, rfl⟩ := hZ; simp only [mem_setOf_eq, sub_conn, et_eq et_mem]
 theorem et_tube (h : X.IsTube U) (hx : x ∈ U) : et X x ∈ U ∩ zeroAt X.conn :=
   ⟨by simpa using h.add_mem hx (sub_conn.2 (et_eq (et_mem (x := x)))), et_mem⟩
-theorem compact_et (hZ : X.IsFin Z) : IsCompact (Z ∩ zeroAt X.conn) := by
-  obtain ⟨Z, h, -, rfl⟩ := hZ
-  convert h.image (f := et X) (continuous_const_smul _) using 1
-  exact Set.ext fun x => ⟨fun ⟨⟨z, hz, e⟩, h⟩ => ⟨z, hz, (sub_conn.1 e).symm.trans (et_eq h)⟩,
-    fun ⟨z, hz, e⟩ => e ▸ ⟨⟨z, hz, sub_conn.2 (et_eq et_mem)⟩, et_mem⟩⟩
-
 def nb (hZ : X.IsFin Z) : Filter (n → Af k) where
   sets := {s | X.Near Z (· ∈ s)}
   univ_sets := let ⟨U, h, le, _⟩ := CMTypeData.exists_tube (Z' := ∅) hZ ⟨∅, isCompact_empty, isOpen_empty, by simp⟩ (by simp)

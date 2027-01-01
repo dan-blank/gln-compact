@@ -46,15 +46,4 @@ theorem Lim.compact {R V : Type} [CommRing R] [AddCommGroup V] [Module R V] (I :
   obtain ⟨m, x, y, -⟩ := sat (hc a k) (le (h k)) (hc a k)
   exact x.symm.trans y
 
-theorem exists_limit (R : Type) [CommRing R] [IsLocalRing R] [IsNoetherianRing R] [IsAdicComplete (maximalIdeal R) R] :
-    ∃ l : (ℕ → R) →ₗ[R] R, l 1 = 1 ∧ ∀ a, (∀ n, a n ∈ maximalIdeal R ^ n) → l a = 0 := by
-  have art (k : ℕ) : IsArtinian R (R ⧸ maximalIdeal R ^ k) :=
-    have : IsArtinianRing (R ⧸ maximalIdeal R ^ k) := isArtinianRing_iff_krullDimLE_zero.2 (Ideal.krullDimLE_zero_quotient_iff_forall_minimalPrimes_isMaximal.2
-      fun J ⟨⟨pr, le⟩, _⟩ => (maximalIdeal.isMaximal R).eq_of_le pr.ne_top (pr.le_of_pow_le le) ▸ inferInstance)
-    isArtinian_of_surjective_algebraMap (R := R ⧸ maximalIdeal R ^ k) Ideal.Quotient.mk_surjective
-  obtain ⟨l, h⟩ := Lim.compact (V := ℕ → R) _ art {x | ∀ᶠ n in .atTop, x.1 n ≡ x.2.1 [SMOD maximalIdeal R ^ x.2.2]}
-    fun F s f => (f.eventually_all.2 fun _ m => s m).exists.elim fun n h => ⟨.proj n, h⟩
-  exact ⟨l, h _ _ fun _ => .of_forall fun _ => .rfl, fun a m => h _ _ fun k =>
-    (Filter.eventually_ge_atTop k).mono fun n le => SModEq.zero.2 (Ideal.pow_le_pow_right le (m n))⟩
-
 end ArtinSoluble.L.Rep

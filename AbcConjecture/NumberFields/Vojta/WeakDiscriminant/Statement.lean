@@ -8,9 +8,6 @@ noncomputable section
 namespace AbcNumberFields.V
 open NumberField Height Module AbcVojtaHyperbolicity
 
-def logJac {K ι : Type} [Field K] [CharZero K] [Fintype ι] [DecidableEq ι] (d : ι → Derivation ℚ K K) (u : ι → K) :
-    K := (Matrix.of fun a i => d a (u i) / u i).det
-
 structure Point (K F : Type) [Field K] [Field F] where
   A : Subring K
   φ : A →+* F
@@ -40,15 +37,5 @@ structure Fibration : Type 1 where
   dual : ∀ i j, D i (T j) = if i = j then 1 else 0
 
 attribute [instance] Fibration.field Fibration.charZero
-
-def Gate (𝒟 : Set ℕ) : Prop := ∀ (X : Fibration), 0 < X.s → ∀ (B : Type) [Fintype B] (ξ : B → Fin X.s → X.K),
-  (∀ β i, ξ β i ≠ 0) → (∀ β, logJac X.D (ξ β) ≠ 0) →
-    ∃ S G : Finset X.K, (∀ c ∈ S, c ∈ X.κ) ∧ S ⊆ G ∧ (∀ i, X.T i ∈ G) ∧ ∀ δ > (0 : ℝ), ∀ C : ℝ, ∃ e : ℕ,
-      ∀ d ∈ 𝒟, ∀ c > (0 : ℝ), ∃ ρ > (0 : ℝ), ∀ (F : Type) [Field F] [NumberField F], finrank ℚ F = d →
-        ∀ (z : Point X.K F) (J : ℝ), (∀ g ∈ G, g ∈ z.A) → 1 + Real.log |(discr F : ℝ)| ≤ ρ * J →
-          (∀ y ∈ S, ht (z.val y) ≤ ρ * J) → (∀ g ∈ G, ht (z.val g) ≤ C * J) → ∀ a b,
-          δ * d * J ≤ frameSum (fun β => z.val (logJac X.D (ξ β))) (fun β i => z.val (ξ β i)) a b →
-          ∃ H : MvPolynomial (Fin X.s) F, H ≠ 0 ∧ H.totalDegree ≤ e ∧ (∀ α, ht (H.coeff α) ≤ c * J) ∧
-            MvPolynomial.eval (fun i => z.val (X.T i)) H = 0
 
 end AbcNumberFields.V

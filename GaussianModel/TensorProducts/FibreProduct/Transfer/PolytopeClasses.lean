@@ -67,10 +67,6 @@ protected theorem add : NestedPolytopeClasses x y → NestedPolytopeClasses x' y
   rintro ⟨_, _, p, q, l, rfl, rfl⟩ ⟨_, _, p', q', l', rfl, rfl⟩
   exact ⟨_, _, p.add p', q.add q', add_le_add l l', Chow.of_add p.toric p'.toric, Chow.of_add q.toric q'.toric⟩
 
-theorem nat (t : ℕ) : NestedPolytopeClasses x y → NestedPolytopeClasses ((t : ℝ) • x) ((t : ℝ) • y) := by
-  rintro ⟨_, _, p, q, l, rfl, rfl⟩
-  exact ⟨_, _, p.natCast_smul t, q.natCast_smul t, smul_le_smul_of_nonneg_left l (by simp), Chow.of_natCast_smul p.toric t, Chow.of_natCast_smul q.toric t⟩
-
 protected theorem map (f : E →+ E') : NestedPolytopeClasses x y → NestedPolytopeClasses (Chow.map f x) (Chow.map f y) := by
   rintro ⟨_, _, p, q, l, rfl, rfl⟩
   exact ⟨_, _, p.comp f, q.comp f, fun _ => l _, (Chow.map_of f p.toric).symm, (Chow.map_of f q.toric).symm⟩
@@ -103,11 +99,6 @@ end NestedPolytopeClasses
 theorem IsFree.le_top (a : IsFree x) (b : IsFree y) (Y : Numbers E (d + 1)) : Y.num (x * y ^ d) ≤ top Y (x + y) := by
   have := a.zero_le.le_top_sub Y b
   rw [sub_zero, zero_add] at this; linarith [b.top_nonneg Y]
-
-theorem NestedPolytopeClasses.top_sub_le_mul (h : NestedPolytopeClasses x y) (k : NestedPolytopeClasses y w) (f : IsFree q) (Y : Numbers E (d + 1)) {M : ℝ} (z : 0 ≤ M)
-    (small : ∀ H, IsFree H → Y.num ((y - x) * H ^ d) ≤ M * Y.num (q * H ^ d)) : top Y y - top Y x ≤ M * ((d + 1) * 2 ^ d * top Y (q + w)) := by
-  grw [h.top_sub_le, small _ (h.left.add h.right), (h.add h.right.le).mul_pow_le f, (k.add k).mul_pow_le f, ← f.le_top k.right]
-  rw [← two_smul ℝ w, smul_pow, mul_smul_comm, map_smul, smul_eq_mul]; linarith
 
 theorem tendsto_pow (Λ : Chow E →ₗ[ℝ] ℝ) (x y : Chow E) (k : ℕ) : Tendsto (fun t : ℕ => Λ (((t : ℝ) • x + y) ^ k) / t ^ k) atTop (𝓝 (Λ (x ^ k))) := by
   have c : Continuous fun t : ℝ => Λ ((x + t • y) ^ k) := by

@@ -162,9 +162,4 @@ theorem step_inf_pow (h : IsSubbundlePair X' X) (n : Neutral Q) (a : ℝ) (i' : 
     step (X' ⊓ Q.pow ι) (X ⊓ Q.pow ι) a = step X' X a ⊓ Q.pow ι := by
   simp only [← tens_unit, step_reindex (h.tens (.refl n.1)), step_tens h n a]
 
-theorem step_right (h : IsSubbundlePair X' X) (a : ℝ) : step (X'.right κ) (X.right κ) a = (step X' X a).right κ :=
-  have := Fintype.ofFinite κ; step_pi (fun _ => h) a
-theorem step_pow (h : IsSubbundlePair Q' Q) (a : ℝ) : step (Q'.pow κ) (Q.pow κ) a = (step Q' Q a).pow κ := by
-  simp only [pow_eq_right, step_reindex (alike_right κ h).target, step_right h]
-
 end GaussianFoundations

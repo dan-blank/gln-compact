@@ -1,7 +1,6 @@
 import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.PerfectValuedField
 import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.CyclicTuples
 import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.AdmissibleData
-import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.DenseProducts
 import AnabelianGeometry.Foundations.Valuations.OrderBounds.AtPoint
 import AnabelianGeometry.Foundations.Statements.ProLReconstruction.AbsoluteGaloisGroup
 import AnabelianGeometry.Foundations.FundamentalGroups.GenericTower.Defs
@@ -17,7 +16,6 @@ import AnabelianGeometry.Foundations.FundamentalGroups.GenericPointLifts.Stateme
 import AnabelianGeometry.Foundations.FundamentalGroups.Descent.FiniteData
 import AnabelianGeometry.Foundations.Assembly.FiniteClasses.AbstractFrame
 import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.Statement
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.Representations
 import AnabelianGeometry.Foundations.Curves.Curves.PicardTorsionFiniteField.Statement
 import AnabelianGeometry.Foundations.Curves.Curves.FiniteFieldCounts.CanonicalDegreeCount

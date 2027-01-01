@@ -120,10 +120,6 @@ namespace IsHarmonic
 variable (h : IsHarmonic f)
 include h
 
-theorem mul_left (t) : IsHarmonic fun s => f (t * s) := by
-  constructor <;> intro s <;> simp only [← mul_assoc]
-  exacts [h.iwahori _, h.rotation _, h.sum _]
-
 theorem map (l : V →+ W) : IsHarmonic fun s => l (f s) :=
   ⟨fun s k m => congrArg l (h.iwahori s k m), fun s => congrArg l (h.rotation s), fun s => by rw [← map_sum, ← map_add, h.sum, map_zero]⟩
 

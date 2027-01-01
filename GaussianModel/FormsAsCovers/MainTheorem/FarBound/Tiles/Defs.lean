@@ -108,14 +108,4 @@ end Box
 def Grid.IsTame (Γ : Grid K F) (A : Set F) : Prop :=
   1 ∈ A ∧ ∀ e > (1 : ℝ≥0∞), ∃ c, ∀ (𝔸 : Space F) (Z), 𝔸.G (𝔸.mul A Z) ⊥ ≤ e * 𝔸.G (𝔸.mul (Γ.sec c c) Z) ⊥
 
-structure IsGauge {I : Type*} (B : I → Box 𝔹) (A : Set F) (η : ℝ) (q : ∀ i, (B i).Sub → (B i).Sub → ℝ) : Prop where
-  self {i Z} : (B i).Lat Z → q i Z Z = 0
-  sub {i Z Z' Z''} : (B i).Lat Z → (B i).Lat Z' → (B i).Lat Z'' → Z' ≤ Z → Z'' ≤ Z' → q i Z Z'' ≤ q i Z Z' + q i Z' Z''
-  onto : ∃ C : NNReal, ∀ ⦃i Y Y' Z Z' c⦄, (B i).Lat Y → (B i).Lat Y' → (B i).Lat Z → (B i).Lat Z' → (∀ a, Commute c ((B i).φ a)) →
-    Y.map c ≤ Z → Y'.map c ≤ Z' → Z ≤ Y.map c ⊔ Z' →
-      q i Y Y' - q i Z Z' ∈ Set.Icc 0 (C * ((B i).G.real ((B i).mul A Y) ((B i).mul A Y') - (B i).G.real ((B i).mul A Z) ((B i).mul A Z')))
-  steady (s : ℕ) : ∃ δ > 0, ∃ C, ∀ᶠ k : ℕ in atTop, ∀ T ≥ 𝔹.reach * k, ∃ n, ∃ r ∈ Set.Icc 0 C, ∀ ⦃i u e⦄ ⦃ι : Type⦄ [Fintype ι] ⦃Z Z' : ι → _⦄,
-    (B i).Tiled A δ k T n u Z Z' → n ≤ e * (B i).m → (∀ j, (B i).lo k e ≤ Z' j) → Fintype.card ι * (e * (B i).m * (B i).u) ≤ s * u →
-      |∑ j, q i (Z j) (Z' j) - r * (k * u)| ≤ η * (k * u)
-
 end FormsAsCovers.Summit.Far.Tiles

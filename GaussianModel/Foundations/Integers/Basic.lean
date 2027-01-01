@@ -124,8 +124,6 @@ def flow : Acts .line ρ.fixed := (ρ.comp Z.ofLine).restrict (fun _ _ _ n => ρ
     obtain ⟨m, e⟩ := ρ.fixed_apply.1 h
     exact ρ.fixed_apply.2 ⟨ρ.mem _ m, fun g p => by simp only [comp_apply, Z.ofLine_apply]; rw [ρ.apply_apply _ _ m, Z.real_comm, ρ.mul_apply _ _ m, e g p]⟩
 
-theorem flow_apply (t) : ρ.flow t X = ρ (Z.real (Flow.line.pos t)) X := rfl
-
 theorem apply_of_fixed (u) (h : ρ.fixed X) : ρ u X = ρ (Z.real (Z.pos u)) X := by
   obtain ⟨m, e⟩ := ρ.fixed_apply.1 h
   conv_lhs => rw [← Z.real_mul_phase u, Z.real_comm, ρ.mul_apply _ _ m, e _ (by simp)]

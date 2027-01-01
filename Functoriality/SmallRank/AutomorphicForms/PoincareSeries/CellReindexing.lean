@@ -10,11 +10,6 @@ theorem UpperUni.det {ν : Matrix (Fin n) (Fin n) F} (h : UpperUni ν) : ν.det 
   rw [det_of_upperTriangular (fun i j hij => h.2 i j hij)]; simp [h.1]
 theorem upperUni_one : UpperUni (1 : Matrix (Fin n) (Fin n) F) :=
   ⟨fun i => by simp, fun i j h => one_apply_ne h.ne'⟩
-theorem superdiagSum_one₄ : superdiagSum (1 : Matrix (Fin n) (Fin n) F) = 0 := by
-  refine Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun j _ => ?_
-  split_ifs with h
-  · exact one_apply_ne (by rintro rfl; omega)
-  · rfl
 theorem UpperUni.mul {ν μ : Matrix (Fin n) (Fin n) F} (h : UpperUni ν) (h' : UpperUni μ) :
     UpperUni (ν * μ) := by
   refine ⟨fun i => ?_, fun i j hij => BlockTriangular.mul (b := id) (fun i j => h.2 i j)
@@ -61,18 +56,6 @@ theorem IsWhittakerEquivariant.left (hw : IsWhittakerEquivariant ψ wre wS) (ν 
     (hν : UpperUni ν.val) (hb : b.IsSymm) {h : Mat n F} (hh : h ∈ Sp n F) (x : SAdicSymplecticGroup F S0 n) :
     wR wre wS (siegelLeviBlockMatrix ν * siegelUnipotentMatrix b * h) x = ψ.R (superdiagSum ν.val + qf b (lastBasisVector n F)) * wR wre wS h x := by
   rw [wR_mul_eq_wR_actR _ _ hh, hw ν b _ hν hb, ← wR_mul_eq_wR_actR _ _ hh, Matrix.one_mul]
-theorem IsWhittakerEquivariant.mid (hw : IsWhittakerEquivariant ψ wre wS) (a : GL (Fin n) F) {b : Matrix (Fin n) (Fin n) F}
-    (hb : b.IsSymm) {h : Mat n F} (hh : h ∈ Sp n F) (x : SAdicSymplecticGroup F S0 n) :
-    wR wre wS (siegelLeviBlockMatrix a * siegelUnipotentMatrix b * h) x = ψ.R (qf b (lastBasisVector n F ᵥ* a.val)) * wR wre wS (siegelLeviBlockMatrix a * h) x := by
-  have e : siegelLeviBlockMatrix a * siegelUnipotentMatrix b = siegelLeviBlockMatrix 1 * siegelUnipotentMatrix (a.val * b * a.valᵀ) * siegelLeviBlockMatrix a := by
-    rw [siegelLeviMatrix_one, Matrix.one_mul, nM_mul_mM_eq_mM_mul_nM]
-    simp [Matrix.mul_assoc, ← transpose_mul]
-  rw [e, Matrix.mul_assoc, hw.left 1 upperUni_one
-    (by simp [IsSymm, transpose_mul, hb.eq, Matrix.mul_assoc]) (mul_mem (mM_mem_symplectic a) hh)]
-  congr 2
-  rw [Units.val_one, superdiagSum_one₄, zero_add, qf, qf, ← vecMul_vecMul, ← vecMul_vecMul,
-    vecMul_transpose, dotProduct_comm, dotProduct_mulVec, dotProduct_comm]
-
 end AdelicSymplecticBasics
 end
 end
@@ -96,11 +79,6 @@ theorem Cover.cover_proj_one : C.pr 1 = 1 := by
   simpa [mul_nonsing_inv_cancel_right _ _ (C.isUnit_det_proj 1), mul_nonsing_inv _ (C.isUnit_det_proj 1)] using this.symm
 theorem Cover.ker {x x' : C.G} (h : C.pr x = C.pr x') : C.pr (x * x'⁻¹) = 1 := by
   rw [C.coverProjection_map_mul, h, ← C.coverProjection_map_mul, mul_inv_cancel, C.cover_proj_one]
-theorem Sec.W_left (σ : Sec ψ C sg ς) (x : C.G) (τ : ℝ) (ν a : GL (Fin n) F) (hν : UpperUni ν.val) :
-    σ.W x τ (ν * a) = ψ.f (superdiagSum ν.val) * σ.W x τ a := by
-  rw [Sec.W, map_mul, Module.End.mul_apply, σ.whittakerEquivariant ν _ hν]; rfl
-theorem rows_eq (g : Mat n F) : g.toRows₂ = fromCols g.toBlocks₂₁ g.toBlocks₂₂ := by
-  ext i (j | j) <;> rfl
 end AdelicSymplecticBasics
 end
 end
@@ -120,15 +98,6 @@ theorem Rel.trans {a a' : GL (Fin n) F} {h k l : Mat n F} (h1 : Rel a h k) (h2 :
 theorem Rel.symm {a : GL (Fin n) F} {h k : Mat n F} (h1 : Rel a h k) : Rel a⁻¹ k h := by
   unfold Rel at *
   rw [h1, ← Matrix.mul_assoc, ← transpose_mul]; simp
-theorem Rel.eq_one {a : GL (Fin n) F} {k : Mat n F} (hk : k ∈ Sp n F) (h : Rel a k k) : a = 1 := by
-  have hu := SymplecticGroup.symplectic_det hk
-  unfold Rel at h
-  have e := congrArg (fun M : Matrix (Fin n) (Fin n ⊕ Fin n) F => M * k⁻¹) h
-  simp only [Matrix.mul_assoc, ← toRows₂_mul', mul_nonsing_inv _ hu] at e
-  rw [rows_eq, mul_fromCols, fromCols_ext_iff, ← fromBlocks_one, toBlocks_fromBlocks₂₂] at e
-  have e2 : (a⁻¹).valᵀ = 1 := by simpa using e.2.symm
-  have e3 : (a⁻¹).val = 1 := by simpa using congrArg transpose e2
-  exact inv_eq_one.1 (Units.ext e3)
 end AdelicSymplecticBasics
 end
 end

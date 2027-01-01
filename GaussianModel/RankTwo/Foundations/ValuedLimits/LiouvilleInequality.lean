@@ -14,9 +14,6 @@ def lossAt (V : L.Div) (v : L.Place) (f : Mat ι κ) (X : L.Sub ι) : ℝ := loc
 
 @[fun_prop] theorem measurable_lossAt (V) (X : L.Sub ι) : Measurable fun v => lossAt V v f X := (measurable_locLen _).div (measurable_order V)
 
-theorem loss_testAt_le_add (V v θ) (X B : L.Sub ι) : rk (X.map f) - testAt V v θ f X ≤ rk (B.map f) - testAt V v θ f B + dist X B := by
-  linarith [testAt_le_add_excess V v θ f B X, excess_map_le₃ f X B, rk_le_rk_add_excess (X.map f) (B.map f), dist_eq_excess_add_excess X B]
-
 private theorem order_mul_lossAt (V v) (X : L.Sub ι) :
     order V v * lossAt V v f X = if order V v = 0 then 0 else locLen ((sheaf X).map f) v := by
   split_ifs with z; exacts [by simp [z], mul_div_cancel₀ _ z]
@@ -61,26 +58,6 @@ theorem ae_mul_loss_le (x : Bdl X) : ∀ᵐ v ∂m, ∀ θ, θ * (rk (X.map f) -
   rw [← mul_sheafTest (by positivity), ← testAt_eq_sheafTest _ _ _ _ x, show sat ((sheaf X).map f) = X.map f by simp [x]] at k
   rw [lossAt, ← e, le_div_iff₀ o]; linarith
 
-theorem mul_integral_loss_le (x : Bdl X) (θ) : θ * ∫ v, rk (X.map f) - testAt V v θ f X ∂m ≤ ∫ v, lossAt V v f X ∂m := by
-  have := h.isProbability
-  rw [← integral_const_mul]
-  exact integral_mono_ae (((integrable_const _).sub (integrable_testAt ..)).const_mul _) (h.integrable_lossAt f X)
-    ((h.ae_mul_loss_le f x).mono fun _ k => k θ)
-
 end PlaceLaw
-
-theorem ae_tendsto_testAt_zero (V) (X : L.Sub ι) : ∀ᵐ v, Tendsto (testAt V v · f X) (𝓝[>] 0) (𝓝 (rk ((val v X).map f))) := by
-  filter_upwards [ae_rkAt_zero f X] with v e
-  have t : Tendsto (ord V v * ·) (𝓝[>] 0) (𝓝[≥] 0) := tendsto_nhdsWithin_iff.2
-    ⟨((continuous_const_mul _).tendsto' _ _ (by simp)).mono_left nhdsWithin_le_nhds, eventually_nhdsWithin_of_forall fun _ p => mul_nonneg (ord_place_nonneg V v) (le_of_lt p)⟩
-  exact tendsto_of_tendsto_of_tendsto_of_le_of_le' tendsto_const_nhds (e ▸ ((continuousWithinAt_tailOf f X v 0).tendsto.comp t).const_sub _)
-    (by simp) (eventually_nhdsWithin_of_forall fun _ p => testAt_le_rkAt V v f X p.le)
-
-theorem sum_integral_loss_le (D : PrimeDivisors L RayPrime) (S : Finset RayPrime) (θ : RayPrime → ℝ) (x : Bdl X) :
-    ∑ p ∈ S, θ p * ∫ v, rk (X.map f) - testAt (D.div p) v (θ p) f X ∂placesOver D p ≤ ht X := by
-  have := sum_integral_lossAt_le f (S := S) (fun p _ => placeLaw D p) (fun _ _ _ _ => D.div_inf) x
-  simp only [D.divisorDegree_div, one_mul] at this
-  refine (Finset.sum_le_sum fun p _ => (placeLaw D p).mul_integral_loss_le f x _).trans ?_
-  linarith [ht_nonneg (Bdl.map (f := f) x), ht_nonneg (show Bdl (X ⊓ ker f) by in_class)]
 
 end RankTwoForms

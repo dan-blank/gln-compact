@@ -29,26 +29,11 @@ def AdjoinSimpleMapAlgEquiv (e : F ≃ₐ[K] F') (x : F) :
   map_zero' := by ext; simp
   map_add' a b := by ext; simp
 
-theorem adjoinSimpleMapAlgEquiv_surj (e : F ≃ₐ[K] F') (x : F) :
-    Function.Surjective (AdjoinSimpleMapAlgEquiv e x) := by
-  intro b
-  have hb := algEquiv_mem_adjoin_simple e.symm (e x) b.2
-  rw [AlgEquiv.symm_apply_apply] at hb
-  exact ⟨⟨e.symm b, hb⟩, by ext; simp [AdjoinSimpleMapAlgEquiv]⟩
-
 theorem algebraMap_comp_adjoinSimpleMapAlgEquiv (e : F ≃ₐ[K] F') (x : F) :
     (algebraMap (IntermediateField.adjoin K ({e x} : Set F')) F').comp (AdjoinSimpleMapAlgEquiv e x) =
       (e.toRingEquiv : F →+* F').comp
         (algebraMap (IntermediateField.adjoin K ({x} : Set F)) F) := by
   ext a; rfl
-
-theorem finrank_adjoin_simple_algEquiv (e : F ≃ₐ[K] F') (x : F) :
-    Module.finrank (IntermediateField.adjoin K ({x} : Set F)) F =
-      Module.finrank (IntermediateField.adjoin K ({e x} : Set F')) F' :=
-  Algebra.finrank_eq_of_equiv_equiv
-    (RingEquiv.ofBijective (AdjoinSimpleMapAlgEquiv e x)
-      ⟨(AdjoinSimpleMapAlgEquiv e x).injective, adjoinSimpleMapAlgEquiv_surj e x⟩)
-    e.toRingEquiv (algebraMap_comp_adjoinSimpleMapAlgEquiv e x)
 
 theorem isFunField_of_algEquiv (e : F ≃ₐ[K] F') (h : IsFunField K F) : IsFunField K F' := by
   obtain ⟨h1, ⟨x, hx, halg⟩, h3⟩ := h

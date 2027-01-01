@@ -10,10 +10,6 @@ open AdelicSymplecticBasics
 variable {F : Type} [Field F] [NumberField F] {n : ℕ} {v : Pl F} {ψ : AddChar (Fv F v) Circle}
   (M : Mp n v ψ)
 namespace LA
-theorem det_ne (a : GL (Fin n) (Fv F v)) : a.val.det ≠ 0 := a.det_ne_zero
-theorem norm_det_pos₂ (a : GL (Fin n) (Fv F v)) : 0 < ‖a.val.det‖ := norm_pos_iff.2 (det_ne a)
-theorem ofReal_norm_det_ne_zero (a : GL (Fin n) (Fv F v)) : ((‖a.val.det‖ : ℝ) : ℂ) ≠ 0 := by
-  exact_mod_cast (norm_det_pos₂ a).ne'
 open Classical in
 def closedBallIndicator (c : Fin n → Fv F v) (r : ℝ) (hr : 0 < r) : SchwartzBruhatSpace n v :=
   ⟨fun x => if ‖x - c‖ ≤ r then 1 else 0, by
@@ -46,21 +42,10 @@ theorem eq_of_ω {x y : M.G} (h : M.pr x = M.pr y) {Φ : SchwartzBruhatSpace n v
     exact absurd (by
       have : (2 : ℂ) • M.ω y Φ = 0 := by rw [two_smul]; nth_rewrite 1 [← e]; simp
       simpa using this) h0
-theorem exists_lev {U : Set M.K'} (hU : IsOpen U) (h1 : 1 ∈ U) :
-    ∃ m, ∀ k ∈ Kvc n v m, ∃ h : k ∈ M.K', (⟨k, h⟩ : M.K') ∈ U := by
-  obtain ⟨m, hm⟩ := exists_Kvc ((M.K'_open.isOpenMap_subtype_val U hU).mem_nhds ⟨1, h1, rfl⟩)
-  exact ⟨m, fun k hk => by obtain ⟨k', h, rfl⟩ := hm k hk; exact ⟨k'.2, h⟩⟩
-theorem open_of_nhds {X : Type} (f : M.G → X) (h : ∀ᶠ k : M.K' in 𝓝 1, ∀ x, f (x * M.s k) = f x) :
-    IsOpen {k : M.K' | ∀ x, f (x * M.s k) = f x} := by
-  rw [← M.coe_compactStabilizer]
-  refine Subgroup.isOpen_of_mem_nhds _ (g := 1) ?_
-  rw [M.coe_compactStabilizer]; exact h
 theorem ev_K {U : Set (Sp n (Fv F v))} (h : U ∈ 𝓝 1) : ∀ᶠ k : M.K' in 𝓝 1, k.1 ∈ U :=
   continuous_subtype_val.continuousAt.preimage_mem_nhds h
 theorem ev_ω (Φ : SchwartzBruhatSpace n v) : ∀ᶠ k : M.K' in 𝓝 1, M.ω (M.s k) Φ = Φ :=
   (M.ω_smooth Φ).mem_nhds (by simp)
-theorem ev_f {X : Type} {f : M.G → X} (h : IsOpen {k : M.K' | ∀ x, f (x * M.s k) = f x}) :
-    ∀ᶠ k : M.K' in 𝓝 1, ∀ x, f (x * M.s k) = f x := h.mem_nhds (by simp)
 theorem ev_conj (y : M.G) {p : M.K' → Prop} (hp : ∀ᶠ k in 𝓝 1, p k) :
     ∀ᶠ k : M.K' in 𝓝 1, ∃ k', p k' ∧ y * M.s k = M.s k' * y := by
   obtain ⟨U, hU, ho, h1⟩ := mem_nhds_iff.1 (hp.and (ev_ω M (M.ω y (oS n v))))

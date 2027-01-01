@@ -7,21 +7,6 @@ open Complex Filter Set
 open Nat (Primes)
 variable {a b : Primes → ℕ → ℂ} {s : ℂ}
 
-def term (a : Primes → ℕ → ℂ) (s : ℂ) (q : Primes × ℕ) : ℂ := a q.1 q.2 * ((((q.1 : ℕ) : ℂ) ^ (-s)) ^ (q.2 + 1) / (q.2 + 1))
-
-def obey : AddSubgroup (Primes → ℕ → ℂ) where
-  carrier := {a | ∃ f : ℂ → ℂ, MeromorphicOn f {s | 0 < s.re} ∧ (∀ s : ℂ, 1 < s.re → ∃ l, HasSum (term a s) l ∧ f s = exp l) ∧
-    ∀ s : ℂ, 0 < s.re → s.re ≠ 1 / 2 → s ≠ 1 → AnalyticAt ℂ f s ∧ f s ≠ 0}
-  zero_mem' := ⟨fun _ => 1, .const _, fun _ _ => ⟨0, by unfold term; simp⟩, by simp [analyticAt_const]⟩
-  add_mem' := fun ⟨f, m, e, r⟩ ⟨f', m', e', r'⟩ => ⟨f * f', m.mul m', fun s h =>
-    have ⟨l, a, b⟩ := e s h
-    have ⟨l', a', b'⟩ := e' s h
-    ⟨_, (a.add a').congr_fun fun _ => add_mul .., by simp [b, b', exp_add]⟩,
-    fun s a b c => ⟨(r s a b c).1.mul (r' s a b c).1, mul_ne_zero (r s a b c).2 (r' s a b c).2⟩⟩
-  neg_mem' := fun ⟨f, m, e, r⟩ => ⟨f⁻¹, m.inv, fun s h =>
-    have ⟨l, a, b⟩ := e s h
-    ⟨_, a.neg.congr_fun fun _ => neg_mul .., by simp [b, exp_neg]⟩, fun s a b c => ⟨(r s a b c).1.inv (r s a b c).2, inv_ne_zero (r s a b c).2⟩⟩
-
 variable {A : Primes → Multiset ℂ} {n : ℕ}
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [CompactSpace G] {N : ℕ} {g : ℕ → G} {φ : G → ℂ}
@@ -36,8 +21,6 @@ theorem norm_root (π : G →ₜ* Matrix (Fin n) (Fin n) ℂ) (g) : ∀ z ∈ (�
   have := spectrum.norm_le_norm_mul_of_mem (spectrum.pow_mem_pow _ k (Matrix.mem_spectrum_iff_isRoot_charpoly.2 (Polynomial.isRoot_of_mem_roots m)))
   rw [norm_pow, ← map_pow] at this
   exact h.not_ge (this.trans (by gcongr; exact le _))
-
-def Obeys (g : ℕ → G) : Prop := ∀ (n : ℕ) (π : G →ₜ* Matrix (Fin n) (Fin n) ℂ), (fun (p : Primes) k => (π (g p ^ (k + 1))).trace) ∈ obey
 
 end Induction
 

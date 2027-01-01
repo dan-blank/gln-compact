@@ -82,9 +82,6 @@ theorem rk_eq (B g B' g') : rk (X B g) = rk (X B' g') := eq_of_forall_dist_le fu
     rwa [(B.shift g).rk_eq y.1, Lin.Map.rk_image_eq _ _ (c g).bijective_each.1] at this
   grw [dist_triangle_right _ _ (rk Y), key, key, add_halves]
 
-theorem dist_eq (k : Descends F X') (B g B' g') : dist (X B g) (X' B g) = dist (X B' g') (X' B' g') := by
-  simp only [dist_eq_excess_add_excess, exc, h.rk_eq B g B' g', k.rk_eq B g B' g', (h.sup k).rk_eq B g B' g', (k.sup h).rk_eq B g B' g']
-
 theorem rk_smoothing_le (b w : ℝ) (B g B' g') :
     rk (Rules.smoothing (B.M.scale * b) (X B g) (B.M.scale * w)) ≤ rk (Rules.smoothing (B'.M.scale * b) (X B' g') (B'.M.scale * w)) := by
   have key B g v w : (v - w) * rk (Rules.smoothing (B.M.scale * b) (X B g) (B.M.scale * w)) ≤

@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.Statements.MaassForms.RealPlace
-import Functoriality.SmallRank.AutomorphicForms.MaassForms.LaplacianInvariance
+import Functoriality.SmallRank.AutomorphicForms.MaassForms.LaplacianCalculus
 import Functoriality.SmallRank.Adeles.AdelicGroups.StrongApproximation
 import Functoriality.SmallRank.Adeles.AdelicGroups.ProductMeasures
 set_option synthInstance.maxHeartbeats 80000

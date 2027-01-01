@@ -14,13 +14,6 @@ theorem IsEnd.tendsto {l} (h : IsEnd l) {f : ℝ → ℝ} (m : Monotone f) {a b}
 
 variable {L : Lin} [World L] [Sheaves L] [Places L] {ι κ μ : Type} [Finite ι] [Finite κ] [Finite μ] {l : Filter ℝ} {𝒰 : Ultrafilter ℕ}
 
-theorem Powers.Smith.r_inv_le {v : L.Place} {ϖ : Powers v} {s} {a : L.Map ι κ} {c} (h : ϖ.Smith s a c) (t) : ϖ.r (-t) c ≤ ϖ.r s a - ϖ.r (min t s) a := by
-  have p : (ϖ t • c).comp ((ϖ t)⁻¹ • a.comp (c.comp a)) = c.comp a := by ext1; simp [h.inv]
-  have q : ((ϖ t)⁻¹ • a.comp (c.comp a)).comp (ϖ t • c) = a.comp c := by ext1; simp [h.inv]
-  have := pol_add_inv (p ▸ h.source) (q ▸ h.target) (fun u => (congrArg _ congr($p u)).trans (by simp [smul_def, h.inv]))
-    fun u => (congrArg _ congr($q u)).trans (by simp [smul_def, h.inv])
-  rw [p, h.rk_source, ← Powers.r, h.r_low, ← ϖ.r_at_zero, ϖ.r_smul, zero_sub] at this; linarith
-
 variable (L) in
 structure Depths where
   v : ℕ → L.Place
@@ -57,100 +50,16 @@ theorem tendsto_r (a : ℕ → L.Map ι κ) : Tendsto (fun n => (D.ϖ n).r (η *
   refine squeeze_zero (by simp) (fun n => abs_sub_le_iff.2 ?_) (add_zero (0 : ℝ) ▸ (this a b e.symm).add (this b a e))
   constructor <;> linarith [(D.ϖ n).r_le_add_rk (η * D.Δ n) (a n) (b n), (D.ϖ n).r_le_add_rk (η * D.Δ n) (b n) (a n), rk_nonneg (a n - b n).range, rk_nonneg (b n - a n).range]
 
-theorem ρ_mem : D.ρ η a ∈ Set.Icc 0 (rk a.range) := by
-  obtain ⟨a, rfl⟩ := exists_terms a
-  exact ⟨ge_of_tendsto' (D.tendsto_r ..) (by simp), le_of_tendsto_of_tendsto' (D.tendsto_r ..) (by simpa using tendsto_rk_ultralimit 𝒰 fun n => (a n).range) fun _ => Powers.r_le_rk ..⟩
-
-theorem monotone_ρ : Monotone (D.ρ · a) := fun _ _ l => by
-  obtain ⟨a, rfl⟩ := exists_terms a
-  exact le_of_tendsto_of_tendsto' (D.tendsto_r ..) (D.tendsto_r ..) fun n => by have := D.pos n; gcongr
-
-theorem ρ_add : D.ρ η (a + a') ≤ D.ρ η a + D.ρ η a' := by
-  obtain ⟨a, rfl⟩ := exists_terms a; obtain ⟨b, rfl⟩ := exists_terms a'
-  rw [show ultralimitMap 𝒰 a + ultralimitMap 𝒰 b = ultralimitMap 𝒰 fun n => a n + b n by rw [← eq_sub_iff_add_eq, ← ultralimitMap_sub]; simp]
-  exact le_of_tendsto_of_tendsto' (D.tendsto_r ..) ((D.tendsto_r ..).add (D.tendsto_r ..)) fun _ => Powers.r_add ..
-
-theorem ρ_comp : D.ρ (η + θ) (b.comp a) ≤ D.ρ η b + D.ρ θ a := by
-  obtain ⟨a, rfl⟩ := exists_terms a; obtain ⟨b, rfl⟩ := exists_terms b
-  rw [← ultralimitMap_comp]
-  exact le_of_tendsto_of_tendsto' (D.tendsto_r ..) ((D.tendsto_r ..).add (D.tendsto_r ..)) fun _ => add_mul η θ _ ▸ Powers.r_comp ..
-
 @[simp] theorem ρ_perm (g) : D.ρ η ((perm g).onMap a) = D.ρ η a := by
   obtain ⟨a, rfl⟩ := exists_terms a
   rw [show (perm g).onMap (ultralimitMap 𝒰 a) = ultralimitMap 𝒰 fun n => (perm g).onMap (a n) from Lin.Map.graph_injective (by
     simp only [← ultralimit_graph, ← Hom.map_graph, ultralimit_perm])]
   exact tendsto_nhds_unique (D.tendsto_r ..) (by simpa using D.tendsto_r 𝒰 η a)
 
-theorem ρ_one {η} (p : 0 < η) : D.ρ η (1 : (FieldUltrapower 𝒰 L).Map ι ι) = Nat.card ι := by
-  simpa [Powers.r_one _ (mul_pos p (D.pos _)), eq_comm] using D.tendsto_r 𝒰 η fun _ => (1 : L.Map ι ι)
-
 variable (e : IsEnd l)
 include e
 
-theorem tendsto_ρ : Tendsto (D.ρ · a) l (𝓝 (limUnder l (D.ρ · a))) := e.tendsto (D.monotone_ρ a) (D.ρ_mem · a)
-
-theorem tendsto_of_pol {a : ℕ → L.Map ι κ} (h : ∀ n, pol (val (D.v n)) (a n) ≤ 0) : Tendsto (fun η => D.ρ (-η) (ultralimitMap 𝒰 a)) l (𝓝 0) :=
-  tendsto_nhds_of_eventually_eq <| e.pos.mono fun η p => tendsto_nhds_unique (D.tendsto_r ..) <| tendsto_nhds_of_eventually_eq <|
-    .of_forall fun n => Powers.r_of_nonpos _ (h n) (by nlinarith [D.pos n])
-
-variable (𝒰) in
-def category : Category (FieldUltrapower 𝒰 L) := have := e.neBot
-  { Has a := Tendsto (fun η => D.ρ (-η) a) l (𝓝 0)
-    rank a := limUnder l (D.ρ · a)
-    ofMat m := by simpa using D.tendsto_of_pol (𝒰 := 𝒰) e fun _ => (pol_ofMat m).le
-    add h h' := squeeze_zero (fun _ => (D.ρ_mem ..).1) (fun _ => D.ρ_add ..) (by simpa using h.add h')
-    comp h h' := squeeze_zero (fun _ => (D.ρ_mem ..).1) (fun η => le_of_eq_of_le (by congr 1; ring) (D.ρ_comp ..))
-      ((add_zero (0 : ℝ) ▸ h.add h').comp (e.mul one_half_pos))
-    copy := by simp
-    nonneg a := ge_of_tendsto' (D.tendsto_ρ a e) fun _ => (D.ρ_mem ..).1
-    rank_add a b := le_of_tendsto_of_tendsto' (D.tendsto_ρ _ e) ((D.tendsto_ρ a e).add (D.tendsto_ρ b e)) fun _ => D.ρ_add ..
-    rank_left h := (le_of_tendsto_of_tendsto' (D.tendsto_ρ _ e) (h.add ((D.tendsto_ρ _ e).comp (e.mul two_pos)))
-      fun _ => le_of_eq_of_le (by congr 1; ring) (D.ρ_comp ..)).trans_eq (zero_add _)
-    rank_right h := (le_of_tendsto_of_tendsto' (D.tendsto_ρ _ e) (((D.tendsto_ρ _ e).comp (e.mul two_pos)).add h)
-      fun _ => le_of_eq_of_le (by congr 1; ring) (D.ρ_comp ..)).trans_eq (add_zero _)
-    rank_copy := by simp
-    rank_proj {ι _ p} _ i := tendsto_nhds_unique (D.tendsto_ρ p e) <| tendsto_nhds_of_eventually_eq <| e.pos.mono fun η z => by
-      have := D.ρ_add η p (1 - p); rw [add_sub_cancel, D.ρ_one z] at this
-      linarith [(D.ρ_mem η p).2, (D.ρ_mem η (1 - p)).2, p.rk_ker_add_range, rk_mono (show (1 - p).range ≤ p.ker by simp [SetLike.le_def, i])] }
-
-theorem splits (u : ↑𝒰 ≤ (atTop : Filter ℕ)) {E : ℕ → SubField L} (const : ∀ n, constants L ≤ E n) : (D.category 𝒰 e).Splits (SubField.uprod 𝒰 E).toClass where
-  proj := by
-    rintro ι _ _ ⟨A, _, m, rfl⟩
-    choose p m k using fun n => exists_proj (D.v n) (.of_le (const n)) (m n)
-    refine ⟨ultralimitMap 𝒰 p, ⟨_, inferInstance, m, ultralimit_graph _⟩, D.tendsto_of_pol e (k · |>.pol), ?_, ?_⟩
-    · simpa [SetLike.le_def] using ultralimit_mono₄ (𝒰 := 𝒰) (X := fun n => (p n).range) (Y := A) (.of_forall (k · |>.range.le))
-    · simpa [SetLike.le_def, ultralimitMap_sub, sub_eq_zero] using ultralimit_mono₄ (𝒰 := 𝒰) (X := A) (Y := fun n => (p n - 1).ker) (.of_forall fun n _ m => by simp [(k n).fix m])
-  split {ι κ _ _ a} h _ := by
-    have := e.neBot
-    obtain ⟨a, _, m, rfl⟩ := exists_ultralimitMap (fun n => Integers.rich (const n)) h
-    obtain ⟨R, t⟩ : ∃ R, Tendsto (D.ρ · (ultralimitMap 𝒰 a)) l (𝓝 R) := ⟨_, D.tendsto_ρ _ e⟩
-    obtain ⟨s, slow⟩ : ∃ s : ℕ → ℝ, Tendsto (fun n => (D.ϖ n).r (s n) (a n)) 𝒰 (𝓝 R) := by
-      choose s h using fun n : ℕ => exists_lt_of_ciInf_lt (lt_add_of_pos_right (⨅ s, dist ((D.ϖ n).r s (a n)) R) (Nat.one_div_pos_of_nat (n := n)))
-      refine ⟨s, Metric.tendsto_nhds.2 fun ε p => ?_⟩
-      obtain ⟨η, k⟩ := (Metric.tendsto_nhds.1 t ε p).exists
-      filter_upwards [(((D.tendsto_r 𝒰 η a).dist (tendsto_const_nhds (x := R))).add
-        (tendsto_one_div_add_atTop_nhds_zero_nat.mono_left u)).eventually_lt_const (u := ε) (by simpa)] with n k
-      grw [h n, ciInf_le ⟨0, Set.forall_mem_range.2 (by simp)⟩ (η * D.Δ n)]; exact k.le
-    choose c mc k using fun n => (D.ϖ n).exists_smith (.of_le (const n)) (m n) (s n)
-    have low (η) : Tendsto (fun n => (D.ϖ n).r (min (η * D.Δ n) (s n)) (a n)) 𝒰 (𝓝 (min (D.ρ η (ultralimitMap 𝒰 a)) R)) :=
-      ((D.tendsto_r 𝒰 η a).min slow).congr fun n => ((D.ϖ n).monotone_r _).map_min.symm
-    have lim := t.min (tendsto_const_nhds (x := R))
-    refine ⟨ultralimitMap 𝒰 c, ⟨_, inferInstance, mc, ultralimit_graph _⟩, squeeze_zero (fun _ => (D.ρ_mem ..).1) (fun η => le_of_tendsto_of_tendsto' (D.tendsto_r ..)
-      (slow.sub (low η)) fun n => neg_mul η _ ▸ (k n).r_inv_le _) (by simpa using lim.const_sub R), fun w => ?_, ?_⟩
-    · simpa using congrArg (ultralimitMap 𝒰 · w) (show (fun n => (c n).comp ((a n).comp (c n))) = c from funext fun n => Lin.Map.ext (k n).inv)
-    · refine le_of_tendsto_of_tendsto' (D.tendsto_ρ _ e) (by simpa using t.sub lim) fun η => ?_
-      rw [← ultralimitMap_comp, ← ultralimitMap_comp, ← ultralimitMap_sub]
-      exact le_of_tendsto_of_tendsto' (D.tendsto_r ..) ((D.tendsto_r ..).sub (low η)) fun n => by simp [← (k n).r_high, Lin.Map.comp_sub]
-
 omit e
-
-variable {k : Lin} [Tensor k] (l) in
-structure IsReduction (x : Galois.Point (FieldUltrapower 𝒰 L) k) : Prop where
-  isEnd : IsEnd l
-  onto : Onto x
-  acts {ι κ : Type} [Finite ι] [Finite κ] {a : (FieldUltrapower 𝒰 L).Map ι κ} : Tendsto (fun η => D.ρ (-η) a) l (𝓝 0) →
-    ∃ a', HasValue x.toSpec a a' ∧ Tendsto (D.ρ · a) l (𝓝 (rk a'.range))
-  values {E : ℕ → SubField L} : (∀ n, constants L ≤ E n) → ∃ Q : Class k, ∀ {ι : Type} [Finite ι] (X : k.Sub ι), Q X ↔ ∃ A, SubField.uprod 𝒰 E A ∧ x A = X
 
 variable {D} {k : Lin} [Tensor k] {x : Galois.Point (FieldUltrapower 𝒰 L) k}
 

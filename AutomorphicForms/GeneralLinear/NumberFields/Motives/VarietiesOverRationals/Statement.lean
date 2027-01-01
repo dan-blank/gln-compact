@@ -26,11 +26,4 @@ def IsAutomorphic {K : Type} [Field K] [NumberField K] (a : Pl K → Multiset �
 def VarietiesOver (K : Type) [Field K] [NumberField K] : Prop :=
   AllVarieties fun a => IsAutomorphic fun w : Pl K => (a (Ideal.absNorm (w.under (𝓞 ℚ)).asIdeal)).map (· ^ w.asIdeal.inertiaDeg (𝓞 ℚ))
 
-def JoinVarieties : Prop := AllVarieties HasCompletion ∧
-  (FormsAsCovers.Summit.Tempered.KnownAtInfinity → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-    FormsAsCovers.Statement.Complete Q → FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ) →
-      AllVarieties (fun a => IsAutomorphic fun v : Pl ℚ => a (Ideal.absNorm v.asIdeal)) ∧ VarietiesOver GaussianRationalField ∧
-      (∀ (K : Type) [Field K] [NumberField K] [IsGalois ℚ K], WeakInduction ℚ K → WeakBaseChange ℚ K → VarietiesOver K) ∧
-      (PrimeSteps → ∀ (K : Type) [Field K] [NumberField K], Tower K → VarietiesOver K))
-
 end GeneralLinearForms.Link

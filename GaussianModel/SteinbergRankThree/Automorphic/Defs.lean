@@ -37,9 +37,6 @@ structure InFamily (S : Finset (Place F)) (B Q : ℝ) (ψ : Hecke F) : Prop wher
 open Classical in
 def chars (S : Finset (Place F)) (B Q : ℝ) : Finset (Hecke F) := if h : {ψ | InFamily S B Q ψ}.Finite then h.toFinset else ∅
 
-theorem inFamily_of_mem {B Q ψ} (h : ψ ∈ chars S B Q) : InFamily S B Q ψ := by
-  unfold chars at h; split at h <;> simp_all
-
 def IsUnitary (α : Fin 3 → ℂ) : Prop := ‖∏ i, α i‖ = 1 ∧ conj (∑ i, α i) = ∑ i, (α i)⁻¹
 
 structure Series (S : Finset (Place F)) where
@@ -71,9 +68,6 @@ def coeff : Ideal (𝓞 F) → ℂ := euler fun v => sym₃ (A.α v)
 
 def trace (v : Place F) : ℂ := ∑ i, A.α v i
 
-def log (Z : ℝ) (ψ : Hecke F) (t : ℝ) : ℂ := ∑ v ∈ primes F Z, ∑ k ∈ Icc 1 ⌊Z⌋₊ with (pnorm v : ℝ) ^ k ≤ Z,
-  (∑ i, A.α v i ^ k) / k * (ψ.χ v.asIdeal / (pnorm v : ℂ) ^ (1 / 2 + t * I)) ^ k
-
 structure IsCover : Prop where
   tempered : ∀ v ∉ S, ∀ i, ‖A.α v i‖ = 1
   mean : HasMean (‖A.trace ·‖ ^ 2) 1
@@ -82,8 +76,6 @@ structure IsCover : Prop where
 
 def Near {S' : Finset (Place F)} (A' : Series S') : Prop := HasMean (fun v => ‖A.trace v - A'.trace v‖ ^ 2) 0
 
-def phase (Z : ℝ) (ψ : Hecke F) (t : ℝ) : Circle := A.ε ψ * Circle.exp (-(A.κ ψ * t)) * A.γ ψ t * Circle.exp (-(2 * (A.log Z ψ t).im))
-
 end Series
 
 variable (F)
@@ -91,10 +83,6 @@ variable (F)
 class HasSieve : Prop where
   finite (S : Finset (Place F)) (B Q) : {ψ | InFamily S B Q ψ}.Finite
   sieve (B) : ∃ C : ℝ, ∀ (S : Finset (Place F)), ∀ Q ≥ (1 : ℝ), ∀ c t, ∑ ψ ∈ chars S B Q, ‖poly (Q ^ 2) c ψ t‖ ^ 2 ≤ C * Q ^ 2 * mass (Q ^ 2) c
-
-class HasSecond : Prop where
-  out {S : Finset (Place F)} (A : Series S) (B) : ∃ (C : ℝ) (N : ℕ), ∀ Q ≥ (1 : ℝ), ∀ T : ℝ,
-    ∑ ψ ∈ chars S B Q, ∫ t in T..T + 1, ‖A.L ψ (1 / 2 + t * I)‖ ^ 2 ≤ C * (1 + |T|) ^ N * Q ^ 2 * mass (Q ^ 2) A.coeff
 
 class HasRankin : Prop where
   mass_le {S : Finset (Place F)} (A : Series S) : ∀ δ > (0 : ℝ), ∀ᶠ Z in atTop, mass Z A.coeff ≤ Real.log Z ^ (1 + δ)

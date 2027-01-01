@@ -27,21 +27,6 @@ theorem padicInt_continuousMonoidHom_ext {H : Type} [Monoid H] [TopologicalSpace
 
 variable [IsUltrametricDist C] [IsAlgClosed C]
 
-theorem glue {P : (ℤ → C) → Prop} (h0 : x ≠ 0) (hρ : ρ ≤ ‖x‖) (h1 : ‖x‖ < 1)
-    (h : ∀ r < 1, ‖x‖ ≤ r → ∃ a, P a ∧ ∀ y : C, ρ ≤ ‖y‖ ∧ ‖y‖ ≤ r → HasSum (fun m => a m * y ^ m) (F y)) :
-    ∃ a, P a ∧ ∀ y : C, ρ ≤ ‖y‖ → ‖y‖ < 1 → HasSum (fun m => a m * y ^ m) (F y) := by
-  obtain ⟨a, hP, ha⟩ := h _ h1 le_rfl
-  refine ⟨a, hP, fun y y0 y1 => ?_⟩
-  obtain ⟨b, -, hb⟩ := h _ (max_lt h1 y1) (le_max_left _ _)
-  rw [(round fun s => ρ ≤ s ∧ s ≤ ‖x‖).rot.unique (fun m => ⟨x, ⟨hρ, le_rfl⟩, zpow_ne_zero _ h0⟩) ha
-    fun z h => hb z ⟨h.1, le_max_of_le_left h.2⟩]
-  exact hb y ⟨y0, le_max_right _ _⟩
-
-theorem Ann.exists_series [CompleteSpace C] (h : Ann ‖x‖ F) (h0 : x ≠ 0) (h1 : ‖x‖ < 1) :
-    ∃ a : ℤ → C, ∀ y : C, ‖x‖ ≤ ‖y‖ → ‖y‖ < 1 → HasSum (fun m => a m * y ^ m) (F y) :=
-  (glue (P := fun _ => True) h0 le_rfl h1 fun r hr _ =>
-    ((round fun s => ‖x‖ ≤ s ∧ s ≤ r).exists_laurent (by simp [h0]) (h r hr)).imp fun _ h => ⟨trivial, h⟩).imp fun _ h => h.2
-
 end Laurent
 
 namespace Edge
@@ -50,8 +35,6 @@ variable (E : Edge p G) {χ δ : Chars G C} {f : Chars G C → C} {c : ℕ}
 def line (x : C) : Chars G C := Classical.epsilon fun χ => E.t χ = x ∧ ∀ g, E.ℓ g = 1 → χ g = 1
 
 def centre (χ : Chars G C) : Chars G C := χ / E.line (E.t χ)
-
-theorem centre_mul_line (χ : Chars G C) : E.centre χ * E.line (E.t χ) = χ := div_mul_cancel _ _
 
 variable [IsFiniteZpModule p G]
 
@@ -126,28 +109,6 @@ theorem mem_ball_top (h1 : r < 1) (h : ‖E.t χ‖ ≤ r) (k : ∀ g, E.ℓ g =
 theorem line_mem_ball (h1 : r < 1) (h : ‖x‖ ≤ r) : E.line x ∈ ball C .univ r :=
   mem_ball_top hD h1 (by rwa [E.t_line (h.trans_lt h1)]) fun g e => by simpa [E.line_ker (h.trans_lt h1) e] using (norm_nonneg _).trans h
 
-theorem line_t (h : ∀ g, E.ℓ g = 1 → χ g = 1) : E.line (E.t χ) = χ :=
-  (eq_of_div_eq_one (show E.centre χ = 1 from ext_val fun g => sub_eq_zero.1 (norm_le_zero_iff.1
-    (mem_ball_top (χ := E.centre χ) hD one_pos (by simp [t, centre_γ]) (fun g e => by simp [E.centre_ker χ e, h g e]) g trivial)))).symm
-
-theorem eventually_along {P : Chars G C → Prop} : (∀ᶠ χ in E.along δ, P χ) ↔ ∀ᶠ x in normFromBelowFilter C 1, P (δ * E.line x) := by
-  rw [along, eventually_inf_principal]
-  constructor <;> intro h
-  · filter_upwards [((E.tendsto_mul δ).comp (E.tendsto_line C)).eventually h, eventually_rim_lt_norm C one_pos] with x h k
-    exact h fun g e => by simp [E.line_ker k.2 e]
-  · filter_upwards [((E.tendsto_t_near_rim C).comp (E.tendsto_mul δ⁻¹)).eventually h] with χ h k
-    rwa [Function.comp, line_t hD fun g e => by simp [k g e], mul_inv_cancel_left] at h
-
-theorem hol_centre (g : G) : Hol fun χ : Chars G C => (E.centre χ g : C) := by
-  obtain ⟨s, s1, hs⟩ := E.exists_γ_pow
-  let a : ℤ_[p] := ⟨(E.ℓ g).toAdd / (E.ℓ E.γ).toAdd, by
-    rw [norm_div]; exact div_le_one_of_le₀ (E.norm_le g (hD ▸ Subgroup.mem_top g)) (norm_nonneg _)⟩
-  have e : E.ℓ (s (.ofAdd a)) = E.ℓ g := Multiplicative.toAdd.injective ((hs a).trans (div_mul_cancel₀ _ (by simpa using E.ℓ_γ)))
-  have key (χ : Chars G C) : E.centre χ g = χ (g / s (.ofAdd a)) := by
-    rw [← E.centre_ker χ (by simp [e]), map_div, show E.centre χ (s (.ofAdd a)) = 1 from
-      padicInt_continuousMonoidHom_ext ((E.centre χ).comp s) 1 (by simp [s1, centre_γ]) a, div_one]
-  simp only [key]; exact .apply _
-
 theorem unif_line {N : Submonoid (C → C)} {S : Set C} (hB : UnifLim.Bdd N S) (hN : UnifLim N S fun x => x) (h1 : r < 1)
     (hS : ∀ x ∈ S, ‖x‖ ≤ r) (hf : Hol f) : UnifLim N S fun x => f (E.line x) := by
   refine (hf _ (affinoid_ball h1)).unif.comp hB _ (fun x h => line_mem_ball hD h1 (hS x h)) ?_
@@ -169,11 +130,6 @@ theorem unif_line {N : Submonoid (C → C)} {S : Set C} (hB : UnifLim.Bdd N S) (
 
 theorem ann_line (h0 : 0 < ρ) (hf : Hol f) : Ann ρ fun x => f (E.line x) := fun _ h1 =>
   unif_line hD (bdd_laurentMonomials h0 fun _ h => h) (by simpa using unif_zpow (C := C) 1) h1 (fun _ h => h.2) hf
-
-theorem exists_taylor (hf : Hol f) : ∃ a : ℤ → C, (∀ m < 0, a m = 0) ∧ ∀ x : C, ‖x‖ < 1 → HasSum (fun m => a m * x ^ m) (f (E.line x)) := by
-  obtain ⟨x, x0, -, x1⟩ := exists_norm_btwn p C one_pos one_pos
-  simpa using glue x0 (norm_nonneg x) x1 fun r h1 h => (round fun s => 0 ≤ s ∧ s ≤ r).exists_taylor ⟨norm_nonneg x, h⟩ x0
-    (unif_line hD (bdd_pows fun _ h => h.2) unif_id h1 (fun _ h => h.2) hf)
 
 theorem HolAt.ann' [NeZero c] {E' : Edge p G} (hf : E'.HolAt c f) (h0 : 0 < ρ)
     (h : ∀ x : C, ρ ≤ ‖x‖ → ‖x‖ < 1 → δ * E.line x ∈ E'.nearSet C c) (k : Ann ρ fun x => (E'.t (δ * E.line x))⁻¹) :

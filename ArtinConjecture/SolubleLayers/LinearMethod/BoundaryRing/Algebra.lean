@@ -115,10 +115,6 @@ def coord (hD : E.D = ⊤) : Bdry.Coord (E.I Λ) (E.T Λ) (push Λ E.incl₀).to
 def red : Iwasawa Λ G →+* Iwasawa (ResidueField Λ) (G ⧸ E.D₀) :=
   (push _ ⟨QuotientGroup.mk' E.D₀, QuotientGroup.continuous_mk⟩).toRingHom.comp (mapCoeff G (residue Λ))
 
-theorem red_surjective : Function.Surjective (E.red Λ) :=
-  have := charP_residueField Λ (Fact.out : p.Prime)
-  (push_surjective (p := p) QuotientGroup.mk_surjective).comp (mapCoeff_surjective (p := p) residue_surjective)
-
 theorem ker_red : RingHom.ker (E.red Λ) = E.I Λ := by
   have := charP_residueField Λ (Fact.out : p.Prime)
   have h := Ideal.comap_map_of_surjective' _ (mapCoeff_surjective (p := p) (G := G) (residue_surjective (R := Λ)))
@@ -161,9 +157,6 @@ theorem primitive_of_isUnit {x : E.𝔸 Λ} (h : IsUnit x) : x.Primitive := Idea
 
 instance nontrivial : Nontrivial (E.𝔸 Λ) := ⟨1, 0, fun h => E.primitive_of_isUnit isUnit_one (h ▸ zero_mem _)⟩
 
-theorem primitive_mul {x y : E.𝔸 Λ} : (x * y).Primitive ↔ x.Primitive ∧ y.Primitive :=
-  (E.isPrime_radical (Λ := Λ)).mul_mem_iff_mem_or_mem.not.trans not_or
-
 theorem mem_of_primitive_mul' (J : Ideal (Iwasawa Λ E.D₀)) {x y : E.𝔸 Λ} (h : x.Primitive)
     (k : x * y ∈ J.map ((algebraMap _ (E.𝔸 Λ)).comp (push Λ E.incl₀).toRingHom)) :
     y ∈ J.map ((algebraMap _ (E.𝔸 Λ)).comp (push Λ E.incl₀).toRingHom) := by
@@ -186,12 +179,6 @@ theorem mem_of_primitive_mul (J : Ideal Λ) {x y : E.𝔸 Λ} (h : x.Primitive) 
 
 theorem mem_nonZeroDivisors {x : E.𝔸 Λ} (h : x.Primitive) : x ∈ nonZeroDivisors _ :=
   mem_nonZeroDivisors_iff_left.2 fun y => by simpa using E.mem_of_primitive_mul ⊥ (y := y) h
-
-theorem isUnit_of_orderZero {a : Iwasawa Λ G} (h : (algebraMap _ (E.𝔸 Λ) a).OrderZero) : IsUnit a := by
-  obtain ⟨u, hu⟩ := h
-  rw [← map_sub, Bdry.algebraMap_mem_ideal] at hu
-  by_contra k
-  exact (Submodule.sub_mem_iff_right (maximalIdeal (Iwasawa Λ G)) (x := a) k).1 (le_maximalIdeal (E.isPrimary_I Λ).ne_top hu) u.isUnit
 
 theorem exists_order (hD : E.D = ⊤) {x : E.𝔸 Λ} (h : x ∉ E.𝕀 Λ) :
     ∃ (k : ℤ) (u : E.𝔸 Λ), u.OrderZero ∧ x = ↑((Bdry.isUnit_T (E.I Λ) (E.T Λ)).unit ^ k) * u := (E.coord Λ hD).exists_order h

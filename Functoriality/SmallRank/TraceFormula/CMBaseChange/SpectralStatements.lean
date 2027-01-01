@@ -67,7 +67,6 @@ def QuadraticCharacterProperties : Prop := BaseChangeAndInduction.Cyc fun k k' _
   (∀ (u : AutomorphicTensorProduct.Pl k) (w : AutomorphicTensorProduct.Pl k'), (∃ ι : Fv k u →+* Fv k' w, IsExt ι) ↔ und C.le w = u) ∧
   (∀ u, SplitIn C.le u ↔ Splits k' u) ∧ (∀ w, SymplecticTransfer.qv w = SymplecticTransfer.qv (und C.le w) ^ fd C.le w) ∧
   ∀ u x, Splits k' u → η.χ (AutomorphicRepresentationsGL.localIdeleEmbedding₂ u x) = 1
-def TTri : Prop := CMGeometricComparison → CMPlaceDictionary → SmoothTestFunctionsAdmissible → CMTraceIdentity
 end UnitaryWhittaker.R
 end
 end
@@ -100,7 +99,6 @@ def BaseChangeStep : Prop := ForallCMExtensions₃ fun F L _ _ _ _ _ σ m n wI =
       HasSum (fun P => if P ∈ gL then aL P * ∏ k, lL P k ^ κ k else 0) (C * y) ∧
       HasSum (fun τ' => if τ' ∈ gF then aF τ' * lF τ' ^ ∑ k, κ k else 0) y
 def SphericalPropertiesOfSpectralInputs : Prop := BaseChangeAndInduction.Glob → BaseChangeAndInduction.LocalExponentBounds → ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k], SphericalComponentProperties k
-def TStepG : Prop := TotallyRealFunctoriality.Atom → LF → CMDescentAtOne → SmoothTestFunctionsAdmissible → SmoothSpectralSide → PositivitySmallSupport → TraceCuspidalExpansion → CMPlaceDictionary → CMTraceIdentity → CMSeparationExpansion → BaseChangeStep
 end UnitaryWhittaker.R
 end
 end

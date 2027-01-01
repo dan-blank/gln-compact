@@ -37,54 +37,6 @@ theorem phi_inv : IsInvariantRationalUnipotentFromRow n Φ := by
   obtain ⟨γ', h'⟩ := ((hw k n T M).2.2 (rat γ * g)).1
   rw [hΦ _ γ' h', hΦ g (γ' * γ) (by rw [map_mul, mul_assoc]; exact h'), map_mul, mul_assoc]
 
-theorem phi_cont (hu : Continuous u) : Continuous Φ := by
-  rw [continuous_iff_continuousAt]
-  intro g
-  obtain ⟨γ, hγ⟩ := ((hw k n T M).2.2 g).1
-  have hc : Continuous fun x : G k n => rat γ * x := continuous_const.mul continuous_id
-  have ho : IsOpen {x : G k n | Cong T M (rat γ * x)} := (hw k n T M).1.isOpen.preimage hc
-  have : Φ =ᶠ[𝓝 g] fun x => u (rat γ * x) := by
-    filter_upwards [ho.mem_nhds hγ] with x hx using hΦ x γ hx
-  exact (hu.comp hc).continuousAt.congr this.symm
-
-theorem exists_polynomial_growth_extension (hb : St_base) (hu : ∀ x : G k n, ∃ (C : ℝ) (r : ℕ), ∀ y : GL (Fin n) (EE k), ‖u (jE y * x)‖ ≤ C * nm y ^ r)
-    (x : G k n) : ∃ (C : ℝ) (r : ℕ), ∀ y : GL (Fin n) (EE k), ‖Φ (jE y * x)‖ ≤ C * (‖y.val‖ + ‖y.inv‖) ^ r := by
-  have A := hb.cmp k n
-  obtain ⟨γ, hγ⟩ := ((hw k n T M).2.2 x).1
-  obtain ⟨C, r, h⟩ := hu (rat γ * x)
-  set c : GL (Fin n) (EE k) := glInfiniteComponent (rat γ : G k n)
-  refine ⟨|C| * (‖c.val‖ * ‖c.inv‖) ^ r, r, fun y => ?_⟩
-  have e : (rat γ : G k n) * (jE y * x) = jE (c * y * c⁻¹) * (rat γ * x) := by
-    apply A.ext
-    · simp only [map_mul, (A.jE _).1]
-      show c * (y * glInfiniteComponent x) = c * y * c⁻¹ * (c * glInfiniteComponent x)
-      group
-    · intro v; simp only [map_mul, (A.jE _).2 v, one_mul]
-  have h2 : Cong T M (rat γ * (jE y * x)) := by
-    refine congruent_of_localComponent_eq (fun v _ => ?_) hγ
-    simp only [map_mul, (A.jE _).2 v, one_mul]
-  rw [hΦ _ γ h2, e]
-  have n1 : ‖(c * y * c⁻¹).val‖ ≤ ‖c.val‖ * ‖c.inv‖ * ‖y.val‖ := by
-    have : (c * y * c⁻¹).val = c.val * y.val * c.inv := rfl
-    rw [this]
-    calc _ ≤ ‖c.val * y.val‖ * ‖c.inv‖ := norm_mul_le _ _
-      _ ≤ ‖c.val‖ * ‖y.val‖ * ‖c.inv‖ := by gcongr; exact norm_mul_le _ _
-      _ = _ := by ring
-  have n2 : ‖(c * y * c⁻¹).inv‖ ≤ ‖c.val‖ * ‖c.inv‖ * ‖y.inv‖ := by
-    have : (c * y * c⁻¹).inv = c.val * y.inv * c.inv := by
-      have : (c * y * c⁻¹)⁻¹ = c * y⁻¹ * c⁻¹ := by group
-      exact congrArg Units.val this
-    rw [this]
-    calc _ ≤ ‖c.val * y.inv‖ * ‖c.inv‖ := norm_mul_le _ _
-      _ ≤ ‖c.val‖ * ‖y.inv‖ * ‖c.inv‖ := by gcongr; exact norm_mul_le _ _
-      _ = _ := by ring
-  have n3 : nm (c * y * c⁻¹) ≤ ‖c.val‖ * ‖c.inv‖ * (‖y.val‖ + ‖y.inv‖) := by
-    unfold nm; linarith
-  have n0 : 0 ≤ nm (c * y * c⁻¹) := by unfold nm; positivity
-  calc _ ≤ C * nm (c * y * c⁻¹) ^ r := h _
-    _ ≤ |C| * nm (c * y * c⁻¹) ^ r := by gcongr; exact le_abs_self C
-    _ ≤ |C| * (‖c.val‖ * ‖c.inv‖ * (‖y.val‖ + ‖y.inv‖)) ^ r := by gcongr
-    _ = _ := by rw [mul_pow]; ring
 end
 
 end GeneralLinearForms.Proofs₂.PoincareSumExpansion

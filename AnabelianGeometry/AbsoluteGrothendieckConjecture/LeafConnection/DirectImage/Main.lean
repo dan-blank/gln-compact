@@ -130,8 +130,5 @@ theorem m1_conn (W : Z.M0) (hW : W.Conn Z.B.wt Z.τK Z.v) : (directImageModule Z
       rw [sm_zero_sub, sm_zero_smul, hV, m1_link_J, sm_directImageModule_nabla, sm_directImageModule_nabla, m1_link_J, m1_link_e]
       exact sub_eq_zero.mpr (hW.2 σ _ (m1_idem Z W 0 _))
 
-theorem m1_main' : DirectImageExists p := fun _ Z W hW =>
-  ⟨directImageModule Z W, m1_conn Z W hW.1, fun a x => ⟨m1_link_e Z W a x, sm_directImageModule_nabla Z W a x⟩⟩
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent.M1

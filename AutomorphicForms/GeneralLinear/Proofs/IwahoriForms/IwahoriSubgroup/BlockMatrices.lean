@@ -54,14 +54,6 @@ theorem col_val (b : Fin m → R) : (RankinSelbergDefinitions.col m b : GL (Fin 
   · simp [RankinSelbergDefinitions.col, uni, blk, Matrix.one_apply, Fin.ext_iff, (b.2).ne']
   · simp [RankinSelbergDefinitions.col, uni, blk]
 
-theorem up_val (hm : MatApi R (m + 1)) (a : GL (Fin m) R) : (up m.le_succ a).val = mk a.val 0 0 1 := by
-  have h := (hm.up m m.le_succ a).2.2.2.2
-  refine ext2 (fun a b => ?_) (fun a => ?_) (fun b => ?_) ?_
-  · rw [h]; simp
-  · rw [h]; simp [Fin.ext_iff, (a.2).ne]
-  · rw [h]; simp [Fin.ext_iff, (b.2).ne']
-  · rw [h]; simp
-
 def low (r : Fin m → R) (u : Rˣ) : GL (Fin (m + 1)) R :=
   ⟨mk 1 0 r u, mk 1 0 (-(u⁻¹ : Rˣ).val • r) (u⁻¹ : Rˣ).val, by
     rw [mk_mul, mk_one]; congr 1 <;> simp [smul_smul], by

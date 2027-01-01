@@ -14,11 +14,6 @@ theorem HasChar.iso (h : IsIsomorphicRep σ σ') {g a} (c : HasChar σ g a) : Ha
   obtain ⟨e, h⟩ := h
   simpa using c.tr (.refl _) (.refl ℂ) e.toAddEquiv (fun z y => e.map_smul z y)
     (.of_forall fun k y => (h k y).symm) (c := 1) (g' := g) fun y => by rw [one_smul]; exact (h g y).symm
-theorem HasChar.tw {g a} (c : HasChar σ g a) (z : ℂ) : HasChar (σ.tw z) g ((‖g.val.det‖ : ℂ) ^ z * a) := by
-  refine c.tr (σ' := σ.tw z) (.refl _) (.refl ℂ) (.refl σ.Y) (fun _ _ => rfl) ?_ fun _ => rfl
-  filter_upwards [SymplecticTransfer.integralGLSubgroup_open.mem_nhds (one_mem _)] with k hk y
-  change (‖k.val.det‖ : ℂ) ^ z • σ.π k y = σ.π k y
-  rw [SymplecticTransfer.norm_det_integralGLSubgroup hk]; simp
 theorem HasChar.aut {s} (h : IsConjugateRep s σ σ') {g a} (c : HasChar σ g a) : HasChar σ' g (s a) := by
   obtain ⟨e, h1, h⟩ := h
   simpa using c.tr (.refl _) s e h1 (.of_forall fun k y => (h k y).symm) (c := 1) (g' := g)

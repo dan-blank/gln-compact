@@ -43,13 +43,6 @@ theorem Sec.act (h : M.Sec D X) (φ : E) : M.Sec (D + lin φ) (M.act φ X) :=
   have ⟨s, a, b⟩ := h
   ⟨s.map (addRightEmbedding (lin φ)), forall_mem_map.2 fun P m => ⟨(a P m).1.add (by simp), ((M.act φ).monotone (a P m).2).trans (M.act_eq φ (a P m).1).le⟩, by simpa⟩
 
-theorem Sec.inf (h : M.Sec D X) (k : M.Sec D' Y) (l : ∀ G, D G ≤ A G ∨ D' G ≤ A G) : M.Sec A (X ⊓ Y) := by
-  classical
-  obtain ⟨s, a, b⟩ := h
-  obtain ⟨t, c, e⟩ := k
-  exact ⟨s ∪ t, forall_mem_union.2 ⟨fun P m => (a P m).imp_right inf_le_of_left_le, fun P m => (c P m).imp_right inf_le_of_right_le⟩, fun G =>
-    (l G).elim (fun l => (b G).imp fun _ h => ⟨mem_union_left _ h.1, h.2.trans l⟩) fun l => (e G).imp fun _ h => ⟨mem_union_right _ h.1, h.2.trans l⟩⟩
-
 variable (M) [Module ℚ E]
 
 theorem span (p : IsPolytope P) (φ : E) : M.Γ (P + seg φ + seg φ) = M.Γ (P + seg φ) ⊔ M.Γ (P + seg φ + lin φ) := by

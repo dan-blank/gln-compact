@@ -31,9 +31,6 @@ theorem exists_unmove (d b : ℕ) [NeZero d] : ∃ C : ℕ, ∀ {P R V : Type} [
 
 namespace Pairing
 
-theorem Contacts.State.off {P : Type} [Divisors P] {d} {X : Model P d} {S : Pairing X} {C : S.Contacts} (s : C.State) : S.Off (.range even) s.p.ker :=
-  .of_lies fun f m => (s.on.rel f m).mono (disjoint_halves.mono_right s.subset).subset_compl_left
-
 theorem Product.Starts.zone {P R N : Type} [Divisors P] {d} {X : Model P d} {H} [Ring R] [BigLength R] [AddCommGroup N] [Module R N] {S : Pairing X} [Module S.Φ N]
     [SMulCommClass S.Φ R N] {Q : S.Product R N} {A i} {φ : X.self.Fn →ₒ X.self.Fn} {mem : ∀ {D s}, s ∈ secs X D → φ s ∈ allDegreeSections X} {j : Zone X A} {δ core η ℓ W W' r f}
     {M : Deg H → _} (s : Q.Starts (.of even φ mem) δ core η ℓ W W' r f M) (e : ∀ a, j.hom a = QuaternionForms.move (.trans i even) (φ a)) : Q.Starts j δ core η ℓ W W' r f M :=

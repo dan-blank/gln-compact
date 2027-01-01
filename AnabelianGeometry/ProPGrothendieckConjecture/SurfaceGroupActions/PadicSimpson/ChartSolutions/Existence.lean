@@ -19,9 +19,6 @@ theorem exists_finite_norm_smul_sub_le (a : M.A) {ε : ℝ} (h : 0 < ε) : ∃ U
   exact (h1_sub _ _).trans (by rwa [norm_G_smul_eq, max_self])
 variable (w : W0) (hp : p ≠ 2)
 include w hp
-theorem exists_rational_approx_of_gf (a : M.A) (δ : ℝ) (d : 0 < δ) (h : ModelElementCondition c M a) : ∃ f ∈ (Qb p)⟮c.τ 0⟯, f ∈ c.Rb ∧ ‖a - M.j f‖ ≤ δ := by
-  obtain ⟨f, hf, fx, b⟩ := (level_empty_zero M w hp).near (a := a) (by simpa [ModelElementCondition] using h) d
-  exact ⟨f, (mem_adjoin_iff_fixed c.tr).2 fun s hs => fx s (mem_fx_insert_tau_iff.1 hs).1 (by simpa using (mem_fx_insert_tau_iff.1 hs).2), hf, b⟩
 theorem exists_level_fixer_iff_mem_inf {J : Subgroup X.Au} (o : IsOpenUnramifiedOnChart J c) {S : Set X.Ω} (s : S ⊆ c.UnramifiedElements) (f : S.Finite) :
     ∃ k, ∃ T ⊇ S, T.Finite ∧ T ⊆ c.UnramifiedElements ∧ HasLevelActionData M T k ∧ ∀ g : c.G, g.1 ∈ X.PointwiseFixingSubgroup (T ∪ X.ConstantField₃) ↔ g.1 ∈ J ⊓ X.PointwiseFixingSubgroup T := by
   obtain ⟨le, U, u, fU, le'⟩ := o

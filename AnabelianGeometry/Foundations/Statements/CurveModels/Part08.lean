@@ -138,16 +138,4 @@ def LA : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω F F' : Type) [Field Ω] [Field
 def SourceDataMember : Prop := ∀ (l : ℕ) [Fact l.Prime] (Ω κ F : Type) [Field Ω] [Field κ] [Field F] [Algebra Ω F] (b : ConstantFieldWithResidueMap l Ω κ) (k₀ : FinitePadicSubfield l) τ (T : PicardTorsionBasis l Ω F) φ θ, ArtinSchreierPicard.Lo b.j k₀ τ T φ θ → ArtinSchreierPicard.IsTwistedFamilyMember k₀ τ φ θ → Vp T φ θ ≠ ⊥ → ∃ (t : F) (ζ ζ' : ConstantPreservingAut₃ Ω F) (J : Finset F) (k₁ : FinitePadicSubfield l),
   Transcendental Ω t ∧ ζ.σ t = t ∧ (∀ σ, IsIsometryFixingField k₀ σ → (τ σ).σ t = t) ∧
   (∀ s : ConstantPreservingAut₃ Ω F, Fx J s → s.σ * ζ.σ = ζ.σ * s.σ) ∧ ∀ (M : GaussModel b F) (k : FinitePadicSubfield l), ζ.σ M.t = M.t → k₁.1 ≤ k.1 → IsSourceData T M k₀ k τ φ θ ζ ζ'
-def EquivariantMapCountStatement₂ : Prop := ∀ (l f r : ℕ) [Fact l.Prime] (k : FinitePadicSubfield l) (ρ : ℝ) (R Ω κ F B : Type) [NormedCommRing R] [Field Ω] [Field κ] [Field F] [Algebra Ω F] [NormedField B] [Algebra κ B]
-    (P : HeightTwoPeriodRing k ρ f R) (b : ConstantFieldWithResidueMap l Ω κ) (a : κ) (ε : ℤˣ) (E : El P b a ε) (Y : TiltedEllipticCover E B) (M : GaussModel b F) τ (S : Sv P r) (X : ModelInDiscsAtInfinity M τ S.C) (k₀ : FinitePadicSubfield l) (T : PicardTorsionBasis l Ω F) φ θ ζ ζ' g, GoodChartCondition M k₀ k τ a → IsSourceData T M k₀ k τ φ θ ζ ζ' → IsActionFamily T k₀ τ φ θ g → ∃ ι : Vp T φ θ →ₗ[ℚ_[l]] S.Z, CoverInclusionCondition X T ι ∧
-  ActionFamilyCondition k₀ g (minpoly ℚ_[l] θ).natDegree ∧ Vp T φ θ = LinearMap.range (mq T (Pic.push ζ') - 1) ∧
-  Module.finrank ℚ_[l] (Submodule.span ℚ_[l] (MapSubgroupAlongEmbedding X E ι : Set (Vp T φ θ →ₗ[ℚ_[l]] E.toSv.Z))) = 4 * (minpoly ℚ_[l] θ).natDegree ∧
-  ∀ (F' : Type) [Field F'] [Algebra Ω F'] (M' : GaussModel b F') τ' (r' : ℕ) (S' : Sv P r') (X' : ModelInDiscsAtInfinity M' τ' S'.C) (T' : PicardTorsionBasis l Ω F') φ' (N n : ℕ) g'
-    (ψ : Fin n → Vp T φ θ →ₗ[ℚ_[l]] Vp T' φ' (N * θ)), GoodChartCondition M' k₀ k τ' a → N ≠ 0 → IsActionFamily T' k₀ τ' φ' (N * θ) g' → Vp T' φ' (N * θ) ≠ ⊥ →
-    Disjoint (Vp T' φ' (N * θ)) (LinearMap.range (Polynomial.aeval (mq T' φ') (minpoly ℚ_[l] (N * θ)))) → (∀ σ, IsIsometryFixingField k₀ σ → Commute (mq T' (Pic.push (τ' σ))) (mq T' φ')) →
-    ⨆ i, LinearMap.range (ψ i) = ⊤ → (∀ i, N • (ψ i ∘ₗ g none) = g' none ∘ₗ ψ i ∧ ∀ σ, IsIsometryFixingField k₀ σ → ψ i ∘ₗ g (some σ) = g' (some σ) ∘ₗ ψ i) →
-    (∀ j ∈ InducedHomLattice X' E, ∃ j' ∈ InducedHomLattice X' E, ∃ N' ≠ (0 : ℤ), ∀ y z z', X'.PicardSequenceMapsTo y z → X'.PicardSequenceMapsTo (φ' ∘ y) z' → j' z = N' • j z') →
-    ∃ (ι' : Vp T' φ' (N * θ) →ₗ[ℚ_[l]] S'.Z) (c : Fin n → Polynomial ℚ_[l]), CoverInclusionCondition X' T' ι' ∧ (∀ v, S'.V.π (ι' v) = ((ε : ℤ) * l) ^ f • ι' v) ∧
-      ∑ q, ψ q ∘ₗ Polynomial.aeval (g none) (c q) ≠ 0 ∧ ∀ j ∈ InducedHomLattice X' E, IsInSaturation (MapSubgroupAlongEmbedding X E ι) (j ∘ₗ ι' ∘ₗ ∑ q, ψ q ∘ₗ Polynomial.aeval (g none) (c q))
-def CoverMainStatement : Prop := NoDefect₂ → SR → ArtinSchreierPicard.LocalMapsFromCorrespondences
 end PadicSections.G.LocalCurveModels

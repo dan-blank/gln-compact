@@ -93,9 +93,6 @@ protected theorem smul [E.IsNeutral] (hx : StepHtLE x h) (c : ℝ≥0) : StepHtL
     setLIntegral_map hs (measurable_height_step _) (by fun_prop), ENNReal.ofReal_mul c.coe_nonneg, mul_smul, NNReal.abs_eq]
   exact mul_le_mul_right (by simpa [step_smul ne, ne, heightMeasure_apply] using hx.2 ((fun a : ℝ => c * a) ⁻¹' s)) _
 
-protected theorem filt (hx : StepHtLE x h) (e : Embedding E F) : StepHtLE (e.filt x) h :=
-  ⟨hx.1, e.law_filt x ▸ (withDensity_mono (.of_forall fun _ => e.height_sub_le _)).trans hx.2⟩
-
 end StepHtLE
 
 namespace Tensor

@@ -32,9 +32,6 @@ attribute [instance] Rep.finP Rep.finQ
 
 variable {ι κ : Type} [Fintype ι] [Fintype κ] {C : Type*} [Category C] [Abelian C] [Linear ℚ C] [SemiLength C]
 
-def kron {P Q : Type} [Fintype P] [Fintype Q] (y : ι → Matrix P Q ℚ) {A B : C} (f : ι → (A ⟶ B)) : (⨁ fun _ : P => A) ⟶ ⨁ fun _ : Q => B :=
-  biproduct.matrix fun p q => ∑ i, y i p q • f i
-
 namespace Pencil
 
 structure Hom (A B : Pencil ι C) where
@@ -60,14 +57,6 @@ def Cut.value {A A' : Pencil ι C} {s : κ → A.Hom A'} {m : ℕ} (c : Cut s m)
   gain g' c.B' (biproduct.desc fun l => (c.u' l).tgt) - gain g c.B (biproduct.desc fun l => (c.u l).tgt)
 
 end Pencil
-
-namespace Rep
-
-def size (y : Rep ι) : ℕ := Fintype.card y.P + Fintype.card y.Q
-
-def corank (y : Rep ι) (A : Pencil ι C) : ℝ := len (cokernel (kron y.mat A.map))
-
-end Rep
 
 abbrev Pencil.join (A : Pencil ι C) {B : C} (s : κ → (B ⟶ A.tgt)) : Pencil (ι ⊕ κ) C :=
   ⟨A.src ⊞ B, A.tgt, Sum.elim (biprod.fst ≫ A.map ·) (biprod.snd ≫ s ·)⟩

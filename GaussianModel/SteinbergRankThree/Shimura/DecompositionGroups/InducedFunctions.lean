@@ -68,12 +68,6 @@ theorem ind_conj (g : Z) : ind A P (g * z * g⁻¹) = ind A P z := by
   rw [ind_eq A (fun c : Z ⧸ A.group => g * c.out) (by simpa only [← smul_eq_mul, MulAction.Quotient.mk_smul_out] using MulAction.bijective g)]
   exact finsum_congr fun c => congrArg (value A P) (by group)
 
-theorem ind_comap {Z' : Flow} (f : Z' →ₜ* Z) (onto pos z) : ind (A.comap f onto pos) P z = ind A P (f z) := by
-  have eq (a b : Z') : (f a : Z ⧸ A.group) = f b ↔ (a : Z' ⧸ (A.comap f onto pos).group) = b := by simp [QuotientGroup.eq, Artin.mem_group]
-  rw [ind_eq A (fun c : Z' ⧸ (A.comap f onto pos).group => f c.out) ⟨fun a b => by simp [eq],
-    QuotientGroup.mk_surjective.forall.2 (onto.forall.2 fun a => ⟨a, by simp [eq]⟩)⟩]
-  exact finsum_congr fun c => value_congr (A.comap f onto pos) (by simp)
-
 theorem continuous_ind (h : Continuous P) : Continuous (ind A P) := by
   classical
   have := finite_cosets A.isOpen_group

@@ -44,10 +44,6 @@ theorem sum_eq (r : 0 < X.rank) : ∑ a, p a = 1 := by
   simp only [sum_mul, ← w, ← e]
   simp [Q.excess_mix₂ n o]
 
-theorem nonneg (r : 0 < X.rank) (a) : 0 ≤ p a := by
-  obtain ⟨Q, N, A, -, -, h⟩ := h
-  exact nonneg_of_mul_nonneg_left ((h a).2.2.2 ▸ mul_nonneg (rk_nonneg _) (rank_nonneg _)) r
-
 theorem «over» (l : k ≤ F) (y : ∀ a, (Y a).Over k F) : X.Over k F := by
   obtain ⟨Q, N, A, q, rfl, h⟩ := h
   choose n o e w using h

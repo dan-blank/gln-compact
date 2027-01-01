@@ -77,22 +77,10 @@ section
 
 variable {N} {U U' : Submodule K V} {s t : ℝ} {x : V} {β : Place K → ℝ}
 
-theorem IsShort.mono (hx : N.IsShort s x) (hst : s ≤ t) : N.IsShort t x :=
-  fun w ↦ (hx w).trans (by gcongr)
-
-theorem IsShortForm.mono {φ : Dual K V} (short : N.IsShortForm U' s φ) (le : U ≤ U')
-    (hst : s ≤ t := by rfl) : N.IsShortForm U t φ :=
-  have ⟨β, finite, average, bounded⟩ := short
-  ⟨β, finite, average.trans hst, fun w x hx ↦ bounded w x (le hx)⟩
-
 namespace MeanLogDistLE
 
 variable (h : N.MeanLogDistLE U s x)
 include h
-
-theorem mono (hst : s ≤ t) (le : U ≤ U' := by rfl) : N.MeanLogDistLE U' t x :=
-  h.imp fun _ ⟨finite, average, near⟩ ↦ ⟨finite, average.trans hst,
-    fun w ↦ (near w).imp fun _ ↦ .imp_left (@le _)⟩
 
 theorem map {κ : Type*} {N' : AdelicNorm K W κ} {φ : V →ₗ[K] W} {T : Submodule K W}
     (le : U ≤ T.comap φ) (hβ : HasFiniteSupport β)

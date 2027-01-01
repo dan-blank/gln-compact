@@ -32,15 +32,8 @@ def PrimesOverFinset₂ (k : Fld) [NumberField k] (B : Finset ℕ) : Finset (Hei
         rw [Ne, Ideal.zero_eq_bot, Ideal.span_singleton_eq_bot, Nat.cast_eq_zero]
         exact (Finset.mem_filter.1 hp).2.ne_zero)).subset fun v ⟨p, a, b, c⟩ =>
       Set.mem_biUnion (Finset.mem_filter.2 ⟨a, b⟩) (Ideal.dvd_span_singleton.2 c))
-theorem off_pt {B P hP} : pv k P hP ∉ PrimesOverFinset₂ k B ↔ Off B P := by
-  simp [PrimesOverFinset₂, Off, mem_pt]
 theorem not_mem_badPlaces_iff {B v} : v ∉ PrimesOverFinset₂ k B ↔ Off B (ptV k v).P := by
   simp [PrimesOverFinset₂, Off, natCast_mem_point_iff]
-theorem ex_l (P : Ideal Zb) (hP : P.IsMaximal) : ∃ l : ℕ, l.Prime ∧ (l : Zb) ∉ P := by
-  by_contra! h
-  have := sub_mem (h 3 Nat.prime_three) (h 2 Nat.prime_two)
-  norm_num at this
-  exact hP.ne_top ((Ideal.eq_top_iff_one P).2 this)
 instance instNumberFieldSubtypeComplexMemIntermediateFieldRatOfFiniteDimensional (M : IntermediateField ℚ ℂ) [FiniteDimensional ℚ M] : NumberField M :=
   { to_finiteDimensional := inferInstance }
 def Body (k : Fld) (R : ∀ (l : ℕ) [Fact l.Prime], (Ql l ≃+* ℂ) → Rep n (Ol l))
@@ -55,19 +48,6 @@ def Body (k : Fld) (R : ∀ (l : ℕ) [Fact l.Prime], (Ql l ≃+* ℂ) → Rep n
 variable {R : ∀ (l : ℕ) [Fact l.Prime], (Ql l ≃+* ℂ) → Rep n (Ol l)} {H : (k →+* ℂ) → Multiset ℤ}
   {B : Finset ℕ} {q : Ideal Zb → ℂ[X]} (h : Body k R H B q)
 include h
-theorem Body.charpoly_frobenius_inv_eq₂ {l : ℕ} [Fact l.Prime] (ι) {P} (hP) (o : Off B P) (nl : (l : Zb) ∉ P) {φ} (hφ : IsFrob k P φ) :
-    (gen (R l ι) φ⁻¹).val.charpoly.map ι.toRingHom = q (ptV k (pv k P hP)).P := by
-  let x := ptV k (pv k P hP)
-  obtain ⟨s, s1, s2⟩ : ∃ s ∈ Gal k, P = s • x.P := ⟨_, weil.mv x (ptk k P hP) le_rfl (ptk k P hP).ov⟩
-  have t : GaloisRepresentationBasics.Tr s k k := fun g => by
-    rw [mul_mem_cancel_right (inv_mem s1), mul_mem_cancel_left s1]
-  have := x.max
-  have f : IsFrob k x.P (s⁻¹ * φ * s) := t.frob.1 (by rw [← s2]; exact hφ)
-  have r := (isRep_genericFibre (h l ι).1).1
-  rw [← (((h l ι).2.2 _ x.max).1 (fun c => nl (mem_pt.1 (natCast_mem_point_iff.1 c))) (not_mem_badPlaces_iff.1 (off_pt.2 o))).2 _ f,
-    show (s⁻¹ * φ * s)⁻¹ = s⁻¹ * φ⁻¹ * s by group, r _ (mul_mem (inv_mem s1) (inv_mem hφ.1)) _ s1,
-    r _ (inv_mem s1) _ (inv_mem hφ.1), r.inv s1, Units.val_mul, Units.val_mul, coe_units_inv,
-    charpoly_units_conj']
 theorem Body.fr {l : ℕ} [Fact l.Prime] (ι) : HasFr k ι (gen (R l ι)) fun P => (q P).roots :=
   (ForAlmostAllPrimes₂.and ⟨B, fun _ _ o => o⟩ (ae_off l Fact.out)).mono fun P hP o => by
     obtain ⟨u, c⟩ := ((h l ι).2.2 P hP).1 o.2 o.1
@@ -98,35 +78,4 @@ theorem Body.inv {σ : ℂ ≃+* ℂ} (e : ∀ a ∈ M, σ a = a) (τ) : H (σ.t
   convert this using 2 <;> ext <;> simp
 omit h hq K Q in
 def uM (M : IntermediateField ℚ ℂ) : AlgebraicClosure M →ₐ[M] ℂ := IsAlgClosed.lift
-theorem Body.sys (c : ∀ τ, (H τ).card = n) (ι : ∀ (l : ℕ) [Fact l.Prime], HeightOneSpectrum (𝓞 M) → Ql l ≃+* ℂ)
-    (E : Emb M) (hE : ∀ (l : ℕ) [Fact l.Prime] lam, (ι l lam).symm.toRingHom.comp M.val.toRingHom = E.e l lam) :
-    ∃ Qv : HeightOneSpectrum (𝓞 k) → M[X], (∀ v, (Qv v).map M.val.toRingHom = q (ptV k v).P) ∧
-      Sys.IsWeaklyCompatibleSystem E ⟨PrimesOverFinset₂ k B, Qv, fun l _ lam => R l (ι l lam), fun τ => H ((uM M).toRingHom.comp τ)⟩ := by
-  choose Qv hQ using fun v : HeightOneSpectrum (𝓞 k) => (mem_lifts (f := M.val.toRingHom) (q (ptV k v).P)).1
-    ((lifts_iff_coeff_lifts _).2 fun i => ⟨⟨_, hq _ i⟩, rfl⟩)
-  refine ⟨Qv, hQ, fun v hv => ?_, fun l _ lam _ => ⟨(h l _).1, (h l _).2.1⟩, fun l _ lam _ P hP o nl => ?_,
-    fun l _ lam _ P hP hl => ⟨⟨_, (((h l _).2.2 P hP).2 hl).1⟩,
-      fun o => (((h l _).2.2 P hP).2 hl).2 (off_pt.1 o)⟩, fun τ => c _, fun l _ lam _ j hj τ => ?_⟩
-  · obtain ⟨l, hl, nl⟩ := ex_l _ (ptV k v).max
-    have : Fact l.Prime := ⟨hl⟩
-    have := (ptV k v).max
-    obtain ⟨φ, hφ⟩ := ex_frob k (ptV k v).P
-    obtain ⟨ι₀⟩ := CellEstimates.HeckeCongruences.exists_iota l
-    have e := ((((h l ι₀).2.2 _ this).1 nl (not_mem_badPlaces_iff.1 hv)).2 φ hφ).trans (hQ v).symm
-    have m : ((Qv v).map M.val.toRingHom).Monic := e ▸ (charpoly_monic _).map _
-    refine ⟨monic_of_injective M.val.toRingHom.injective m, ?_⟩
-    rw [← natDegree_map_eq_of_injective M.val.toRingHom.injective, ← e,
-      natDegree_map_eq_of_injective ι₀.toRingHom.injective, charpoly_natDegree_eq_dim, Fintype.card_fin]
-  · refine ⟨(((h l _).2.2 P hP).1 nl (off_pt.1 o)).1, fun φ hφ => ?_⟩
-    have := congrArg (Polynomial.map (ι l lam).symm.toRingHom) ((h.charpoly_frobenius_inv_eq₂ (ι l lam) hP (off_pt.1 o) nl hφ).trans (hQ _).symm)
-    rw [Polynomial.map_map, Polynomial.map_map, hE] at this
-    simpa using this
-  · have := Algebra.IsAlgebraic.trans ℚ M (AlgebraicClosure M)
-    obtain ⟨σ, hσ⟩ := aut_ext (uM M).toRingHom ((ι l lam).toRingHom.comp j)
-    refine (h.ht Q _ (.refl _ _) _).trans (Eq.trans ?_ (h.inv hq K Q (σ := σ) (fun a ha => ?_) _))
-    · congr 1; ext a; simpa using (hσ (τ a)).symm
-    · have := hσ (algebraMap M _ ⟨a, ha⟩)
-      have e := DFunLike.congr_fun (hj.trans (hE l lam).symm) ⟨a, ha⟩
-      simp at this e
-      rw [this, e]; simp
 end AutomorphicRepresentationsGL.LB

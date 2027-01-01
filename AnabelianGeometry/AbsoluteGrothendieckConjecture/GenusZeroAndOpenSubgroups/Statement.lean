@@ -10,15 +10,6 @@ def GenusZeroStatement : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F
     (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x →
     g = 0 → OnlyWeightsZeroOne p ρ
 
-def GenusZeroSupportStructure : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x →
-    g = 0 → ∀ b0 : Fin n, ∃ (k : ℕ) (c : Fin k → F) (I : Fin k → Finset (Fin n)) (u : Fin k → ℤ_[p]ˣ),
-      k + 3 ≤ n ∧ GaloisEigenclassElements p ρ ⊆ Cusp x ∪ Cusp c ∧ (∀ j, MaxCyc (c j) ∧ c j ∉ Cusp x ∧ WtC p ρ (c j) 1 ∧
-        b0 ∉ I j ∧ 2 ≤ (I j).card ∧ (I j).card + 2 ≤ n ∧
-        ∀ l, IsHom p ⊤ l → l (c j) = (u j : ℤ_[p]) * ∑ b ∈ I j, l (x b)) ∧
-      Function.Injective I ∧ ∀ j j', I j ⊆ I j' ∨ I j' ⊆ I j ∨ Disjoint (I j) (I j')
-
 def CuspsOf {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] {n n' : ℕ}
     (x : Fin n → F) (V : Subgroup F) (y : Fin n' → V) : Prop :=
   (∀ e, ∃ c, IsLift V (x c) (y e)) ∧
@@ -40,14 +31,6 @@ def HCb {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] {n : �
 def cappedWeightMultiplicity {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] {n : ℕ} (x : Fin n → F)
     (N : Subgroup F) (Th : Module.End ℂ_[p] (ContinuousPadicComplexHoms p N)) (k : ℤ) : ℕ :=
   Module.finrank ℂ_[p] (Module.End.eigenspace Th (k : ℂ_[p]) ⊓ HCb p x N : Submodule ℂ_[p] (ContinuousPadicComplexHoms p N))
-
-def UniformWeightsCappedGroups : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x →
-    GaloisEigenclassElements p ρ ⊆ Cusp x → ∀ V N : Subgroup F, IsOpen (V : Set F) → IsOpen (N : Set F) → N ≤ V →
-    (∀ d ∈ Cusp x, d ∈ V → d ∈ N) → ∀ ThV ThN, ThSpec p ρ V ThV → ThSpec p ρ N ThN → ∀ k : ℤ,
-      cappedWeightMultiplicity p x N ThN k + N.relIndex V * ((if k = 0 then 1 else 0) + (if k = 1 then 1 else 0)) =
-        N.relIndex V * cappedWeightMultiplicity p x V ThV k + ((if k = 0 then 1 else 0) + (if k = 1 then 1 else 0))
 
 def TwistN (H0 : Subgroup (padicInertiaSubgroup p)) (V : Type) [Group V] [TopologicalSpace V]
     (ρ : H0 →* MulAut V) {n : ℕ} (x : Fin n → V) (R : ℕ) : Prop :=

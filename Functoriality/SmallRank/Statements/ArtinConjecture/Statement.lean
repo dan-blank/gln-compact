@@ -26,15 +26,6 @@ def IsArtinLFunction (ρ : Gal(L/F) →* GL (Fin N) ℂ) (Λ : ℂ → ℂ) : Pr
   ∀ (Φ : ∀ v : HeightOneSpectrum (𝓞 F), FrobAt L v) (s : ℂ), 1 < s.re →
     HasProd (fun v => ((Φ v).euler ρ ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹) (Λ s)
 
-def Artin : Prop := ∀ (F L : Type) [Field F] [NumberField F] [IsTotallyReal F] [Field L] [Algebra F L]
-  [IsGalois F L] (N : ℕ) (ρ : Gal(L/F) →* GL (Fin N) ℂ), Continuous ρ → (rep ρ).IsIrreducible → ρ ≠ 1 →
-  (∀ (φ : L →+* ℂ) (c : Gal(L/F)), ComplexEmbedding.IsConj φ c → ∃ a : ℂ, rep ρ c = a • 1) →
-  ∃ Λ : ℂ → ℂ, Differentiable ℂ Λ ∧ IsArtinLFunction ρ Λ
-
-def Dedekind : Prop := ∀ (F K : Type) [Field F] [NumberField F] [IsTotallyReal F] [Field K]
-  [NumberField K] [Algebra F K], IsTotallyReal K ∨ IsCMField K →
-  ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ ∀ s : ℂ, 1 < s.re → dedekindZeta K s = g s * dedekindZeta F s
-
 def FrobeniusExistsAtEveryPlace : Prop := ∀ (F L : Type) [Field F] [NumberField F] [Field L] [Algebra F L] [IsGalois F L]
   (v : HeightOneSpectrum (𝓞 F)), Nonempty (FrobAt L v)
 def ArtinLIsDirichletL : Prop := ∀ (L : Type) [Field L] [Algebra ℚ L] [IsGalois ℚ L] (m : ℕ) [NeZero m] (ζ : L)

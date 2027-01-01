@@ -90,11 +90,6 @@ include H
 theorem exists_notMem (y : Y.Point) : ∃ i, (t i).val ∉ y.ideal :=
   (irr_le_radical_span t).1 (Ideal.le_radical.trans (H.irr.le.trans (Ideal.radical_mono (Ideal.mul_le_inf.trans inf_le_right)))) y
 
-theorem generated (hg : ∀ i, ∃ (n : ℕ) (h : X.G), X.Generated h ∧ g = n • (t i).deg + f.deg h) : Y.Generated g := fun y => by
-  obtain ⟨i, hi⟩ := H.exists_notMem y
-  obtain ⟨n, h, hh, rfl⟩ := hg i
-  exact add_mem (y.cone.nsmul_mem ⟨_, (t i).mem, hi⟩ n) (hh.comap f y)
-
 theorem ample (hg : ∀ i, ∃ (n : ℕ) (h : X.G), n ≠ 0 ∧ X.Ample h ∧ g = n • (t i).deg + f.deg h) : Y.Ample g := fun y l => by
   obtain ⟨i, hi⟩ := H.exists_notMem y
   obtain ⟨n, h, pos, hh, rfl⟩ := hg i

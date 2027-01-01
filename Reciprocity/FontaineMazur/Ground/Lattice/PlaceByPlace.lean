@@ -49,9 +49,6 @@ theorem symm (h : Within δ Y Z) : Within δ Z Y := ⟨h.2, h.1⟩
 theorem mono (h : Within δ Y Z) (le : δ ≤ η) : Within η Y Z :=
   ⟨le_vadd_of_depth_le h.1 le, le_vadd_of_depth_le h.2 le⟩
 
-theorem trans (h : Within δ X Y) (h' : Within η Y Z) : Within (δ + η) X Z :=
-  ⟨le_vadd_trans h.1 h'.1, add_comm η δ ▸ le_vadd_trans h'.2 h.2⟩
-
 theorem depth_inf (h : Within δ Y Z) (h' : Within η Y Z) : Within (δ ⊓ η) Y Z := by
   constructor <;> rw [inf_vadd]
   exacts [le_inf h.1 h'.1, le_inf h.2 h'.2]
@@ -94,9 +91,6 @@ theorem exists_common (h : LEOn δ Y Z) (h' : LEOn δ V W) : ∃ η, δ ⊓ η =
 
 theorem trans (h : LEOn δ X Y) (h' : LEOn δ Y Z) : LEOn δ X Z :=
   let ⟨_, disj, h, h'⟩ := h.exists_common h'; ⟨_, Depth.inf_add_eq_zero disj disj, le_vadd_trans h h'⟩
-
-theorem mono (h : LEOn δ Y Z) (hY : Y' ≤ Y) (hZ : Z ≤ Z') : LEOn δ Y' Z' :=
-  ((leOn_of_le h.nonneg hY).trans h).trans (leOn_of_le h.nonneg hZ)
 
 theorem sup (h : LEOn δ Y Z) (h' : LEOn δ Y' Z') : LEOn δ (Y ⊔ Y') (Z ⊔ Z') :=
   let ⟨_, disj, h, h'⟩ := h.exists_common h'; ⟨_, disj, sup_le_vadd_sup h h'⟩

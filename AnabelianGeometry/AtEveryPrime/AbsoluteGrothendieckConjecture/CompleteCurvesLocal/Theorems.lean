@@ -31,10 +31,6 @@ theorem closedSurfaceTowers_Same_atEveryPrime : CurveUniquenessAtEveryPrime p :=
 
 theorem closedSurfaceTowers_RH_atEveryPrime : RiemannHurwitzFormulaAtEveryPrime p := RatioFieldCharacters.riemannHurwitzFormula_of_galoisTheory_atEveryPrime (p := p) (closedSurfaceTowers_Gal_atEveryPrime p)
 
-theorem closedSurfaceTowers_Last_atEveryPrime : FullTowerIsCurveTowerAtEveryPrime p := CompleteCurveRecognition.as_last_atEveryPrime (closedSurfaceTowers_Gal_atEveryPrime p) (unramifiedQuotientGenusBound_holds₂_atEveryPrime p)
-
-theorem closedSurfaceTowers_End_atEveryPrime : CurveOfOpenAndPointsAtEveryPrime p := CompleteCurveRecognition.as_end_atEveryPrime (closedSurfaceTowers_Same_atEveryPrime p) (closedSurfaceTowers_Fix_atEveryPrime p) (closedSurfaceTowers_Lev_atEveryPrime p) (closedSurfaceTowers_RH_atEveryPrime p) (closedSurfaceTowers_Last_atEveryPrime p)
-
 theorem localTheoremConverse_holds_atEveryPrime : LocalTheoremConverseAtEveryPrime p := Cv.localTheoremConverse_holds₅_atEveryPrime p
 
 theorem towerPointsAtClasses_classPointsOfHypotheses_atEveryPrime : Pt.ClassPointsOfHypothesesAtEveryPrime p := Pt.pt_main_atEveryPrime

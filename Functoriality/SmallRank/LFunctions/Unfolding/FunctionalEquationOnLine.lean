@@ -86,36 +86,6 @@ open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 noncomputable section
 namespace SymplecticTransfer.E8
 open AdelicSymplecticBasics LocalZetaIntegrals LocalFactorsTheory
-theorem exists_const_of_prod_eq_on_lines {ι : Type} [Fintype ι] {σ : ι → Type} [∀ v, Fintype (σ v)] {q : ι → ℝ} (hq : ∀ v, 1 < q v)
-    {A B : ∀ v, (σ v → ℂ) → ℂ} (hA : ∀ v, Laurent (q v) (A v)) (hB : ∀ v, Laurent (q v) (B v))
-    (h0 : ∀ v, NonzeroOnDiagonalLines (B v)) {Y : Set (∀ v, σ v → ℂ)} (hY : ∀ P : MvPolynomial (Σ v, σ v) ℂ,
-      (∀ y ∈ Y, ∀ s : ℂ, MvPolynomial.eval (fun j => (q j.1 : ℂ) ^ (y j.1 j.2 + s)) P = 0) → P = 0)
-    (h : ∀ y ∈ Y, ∀ s : ℂ, ∏ v, A v (fun i => y v i + s) = ∏ v, B v fun i => y v i + s) :
-    ∃ c : ι → ℂ, (∀ v z, A v z = c v * B v z) ∧ ∏ v, c v = 1 := by
-  choose P N hP using hA
-  have hB' := hB
-  choose Q N' hQ using hB'
-  let π : ∀ v, MvPolynomial (σ v) ℂ := fun v => ∏ i, MvPolynomial.X i
-  let u : ∀ v, (σ v → ℂ) → ℂ := fun v z => (∏ i, powerPoint (q v) z i) ^ N v * (∏ i, powerPoint (q v) z i) ^ N' v
-  have u0 : ∀ v z, u v z ≠ 0 := fun v z => mul_ne_zero (prod_ne (hq v) z _) (prod_ne (hq v) z _)
-  have hπ : ∀ v z, MvPolynomial.eval (powerPoint (q v) z) (π v) = ∏ i, powerPoint (q v) z i := fun v z => by simp [π]
-  have ea : ∀ v z, MvPolynomial.eval (powerPoint (q v) z) (P v * π v ^ N' v) = A v z * u v z := fun v z => by
-    rw [map_mul, map_pow, hπ, ← hP]; ring
-  have eb : ∀ v z, MvPolynomial.eval (powerPoint (q v) z) (Q v * π v ^ N v) = B v z * u v z := fun v z => by
-    rw [map_mul, map_pow, hπ, ← hQ]; ring
-  obtain ⟨c, h1, h2⟩ := sepConst ι σ q hq (fun v => P v * π v ^ N' v) (fun v => Q v * π v ^ N v)
-    (fun v e => by
-      obtain ⟨s, hs⟩ := h0 v 0
-      exact mul_ne_zero hs (u0 v _) (by rw [← eb, e, map_zero])) Y hY fun y hy =>
-    (Set.countable_iUnion fun v => GlobalIntertwining.zeros_count (ldiff (hq v) (hB v) (y v))
-      (Function.ne_iff.2 (h0 v (y v)))).mono fun s hs => by_contra fun hc => hs (by
-        simp only [Set.mem_iUnion, not_exists, Set.mem_ofPred_eq] at hc
-        refine ⟨fun v => A v (fun i => y v i + s) / B v fun i => y v i + s, fun v => ⟨_, _, rfl, ?_, ?_⟩, ?_⟩
-        · rw [eb]; exact mul_ne_zero (hc v) (u0 v _)
-        · rw [ea, eb, mul_div_mul_right _ _ (u0 v _)]
-        · rw [Finset.prod_div_distrib, h y hy, div_self (Finset.prod_ne_zero_iff.2 fun v _ => hc v)])
-  refine ⟨c, fun v z => mul_right_cancel₀ (u0 v z) ?_, h2⟩
-  rw [← ea, h1 v, map_mul, MvPolynomial.eval_C, eb, mul_assoc]
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ} {κ : ℝ}
   {ψ : GlobalAddCharacter F S0} {m : SymplecticMeasureData F S0 n} {σ0 : Sigma0 F S0 n κ} {ℒ : LT S0 n} {M : Mps ψ n} {C : SemilocalMetaplecticCovers ψ n}
   {l : LeviMeasureData F S0 n} {ε : AdelicMetaplecticGroup C M → ℂ} {σ σ' : Submodule ℂ (GA F S0 n → ℂ)} {𝒲 𝒲' : WMs S0 n}
@@ -171,38 +141,6 @@ theorem uniq {v : Pf F S0} {d e : Dat n v} (hd : d.Ok M 𝒲 𝒲') (he : e.Ok M
     (h' : ∀ z, d.A ℒ 𝒲 𝒲' z = c' * d.B ℒ 𝒲 𝒲' z) : c = c' := by
   obtain ⟨s, hs⟩ := hd.nB P h1 h2 h1' h2' z
   exact mul_right_cancel₀ hs ((transfer P I hL h1 h2 h1' h2' hd he h0 h s).symm.trans (h' _))
-include I in
-theorem sep (h31 : CuspidalParameterDensity ψ l) (h32 : GammaRatioProductOne ψ m σ0 ℒ M l) (S : Finset (Pf F S0))
-    (hS : ∀ v ∉ S, OddUnram v.1 (ψ.loc v) ∧ (∃ W ∈ 𝒲 v, IsNormalizedSphericalSp W) ∧ ∃ W ∈ 𝒲' v, IsNormalizedSphericalSp W)
-    (d : ∀ v, Dat n v) (hd : ∀ v, (d v).Ok M 𝒲 𝒲' ∧ (d v).f.IsSupercuspidalFamily₂) (hu : ∃ u ∈ S, (d u).f.β.r = 1) :
-    ∃ c : Pf F S0 → ℂ, (∀ v ∈ S, ∀ z, (d v).A ℒ 𝒲 𝒲' z = c v * (d v).B ℒ 𝒲 𝒲' z) ∧ ∏ v ∈ S, c v = 1 := by
-  classical
-  obtain ⟨u, hu, hu'⟩ := hu
-  obtain ⟨c, e1, e2⟩ := exists_const_of_prod_eq_on_lines (ι := S) (fun v => one_lt_residueCard₇ v.1.1) (fun v => (hd v).1.lA (ℒ := ℒ))
-    (fun v => (hd v).1.lB (ℒ := ℒ)) (fun v => (hd v).1.nB P h1 h2 h1' h2')
-    (h31 S (fun v => (d v).f) (fun v hv => (hS v hv).1) (fun v => (hd v).2) ⟨⟨u, hu⟩, hu'⟩) (by
-      rintro y ⟨ρ, 𝒰, hρ, h𝒰, hy, hs⟩ s
-      have : ∀ v, ∃ t : Σ e : Dat n v, e.f.Z, 𝒰 v ≤ t.1.f.FamilyWhittakerModel (ψ.loc v) t.2 ∧
-          (∀ h : v ∈ S, t = ⟨d v, y ⟨v, h⟩⟩) ∧ (v ∉ S → t.1.f.Unr) := fun v => by
-        by_cases hv : v ∈ S
-        · exact ⟨⟨d v, y ⟨v, hv⟩⟩, hy ⟨v, hv⟩, fun _ => rfl, fun h => absurd hv h⟩
-        · obtain ⟨W, hW, w1, w2⟩ := hs v hv
-          obtain ⟨𝔤, g, z, hz⟩ := (I.loc v).2.2.2.1.2.1 _ (h𝒰.1 v).1
-            ⟨W, hW, fun e => by simp [e] at w1, w2⟩
-          exact ⟨⟨⟨𝔤, 0, 0, 0, 0, 0⟩, z⟩, (I.loc v).2.2.1 _ _ _ (h𝒰.1 v).1 (h𝒰.1 v).2 hz,
-            fun h => absurd h hv, fun _ => g⟩
-      choose t t1 t2 t3 using this
-      have ok : ∀ v ∈ S, (t v).1.Ok M 𝒲 𝒲' := fun v hv => by rw [t2 v hv]; exact (hd v).1
-      have : ∏ v ∈ S, (t v).1.A ℒ 𝒲 𝒲' (fun i => (t v).2 i + s) = ∏ v ∈ S, (t v).1.B ℒ 𝒲 𝒲' (fun i => (t v).2 i + s) :=
-        h32 σ 𝒲 σ' 𝒲' ρ 𝒰 h1 h2 h1' h2' hρ h𝒰 ⟨fun v => (t v).1.f, fun v => (t v).2, t1⟩ S
-          (fun v hv => ⟨⟨(hS v hv).1, t3 v hv⟩, hs v hv, (hS v hv).2.1⟩)
-          (fun v hv => ⟨⟨(hS v hv).1, t3 v hv⟩, hs v hv, (hS v hv).2.2⟩) (fun v => (t v).1.Λ) (fun v => (t v).1.a)
-          (fun v => (t v).1.b) (fun v => (t v).1.a') (fun v => (t v).1.b') ok s
-      rw [← Finset.prod_coe_sort, ← Finset.prod_coe_sort S] at this
-      convert this using 2 with v _ v <;> rw [t2 v v.2])
-  refine ⟨fun v => if h : v ∈ S then c ⟨v, h⟩ else 1, fun v hv z => ?_, ?_⟩
-  · simp only [dif_pos hv]; exact e1 ⟨v, hv⟩ z
-  · rw [← Finset.prod_coe_sort, ← e2]; exact Finset.prod_congr rfl fun v _ => dif_pos v.2
 end
 end SymplecticTransfer.E8
 end

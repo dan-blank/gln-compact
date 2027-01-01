@@ -121,24 +121,11 @@ theorem Lifts.of_form {f} {g : Map W V} [g.Linear] (h : ∀ i j, n.form (f i) j 
 
 namespace Lifts
 
-theorem refl (f : X.ι → Y.ι) (h) : Lifts (.refl X) (.refl Y) f (hom f h) := ⟨h, rfl⟩
 protected theorem id : Lifts m m id (.id V) := of_form fun _ _ => rfl
-theorem fst : Lifts m (m.prod n) Sum.inl (V.fst W) := of_form (m.form_inl n)
-theorem snd : Lifts n (m.prod n) Sum.inr (V.snd W) := of_form (m.form_inr n)
-
 variable {m n}
 
 theorem comp {f f'} {g : Map W V} {g' : Map U W} [g.Linear] [g'.Linear] (a : Lifts m n f g) (b : Lifts n p f' g') : Lifts m p (f' ∘ f) (g.comp g') :=
   of_form fun i j => (b.form _ j).trans (congrArg g'.form (a.form i j))
-
-theorem pair {f f'} {g : Map U V} {g' : Map U W} [g.Linear] [g'.Linear] (a : Lifts m p f g) (b : Lifts n p f' g') :
-    Lifts (m.prod n) p (Sum.elim f f') (g.pair g') := of_form <| by
-  rintro (i | i) j
-  · rw [Model.form_inl, ← form_comp, Map.fst_pair]; exact a.form i j
-  · rw [Model.form_inr, ← form_comp, Map.snd_pair]; exact b.form i j
-
-theorem prodMap {f f'} {g : Map U V} {g' : Map S W} [g.Linear] [g'.Linear] (a : Lifts m p f g) (b : Lifts n q f' g') :
-    Lifts (m.prod n) (p.prod q) (Sum.map f f') (g.prodMap g') := (a.comp (fst p q)).pair (b.comp (snd p q))
 
 end Lifts
 end GaussianCohomology.Statement.Variety

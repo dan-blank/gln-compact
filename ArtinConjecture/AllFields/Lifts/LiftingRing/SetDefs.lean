@@ -20,7 +20,6 @@ structure Fam where
 namespace Fam
 variable (X : Fam n R b)
 @[simps] def map (f : R → R') : Fam n R' b := ⟨f ∘ X.t, X.φ, X.frob, fun v => (X.Φ v).map f, fun v => (X.T v).map f, fun v => (X.Z v).map f⟩
-def Ok : Prop := ∀ v : b.ram, IsTame b X.t v (X.φ v) (X.Φ v) (X.T v) (X.Z v)
 end Fam
 
 end ArtinAllFields.GaloisLifts.LiftingRing

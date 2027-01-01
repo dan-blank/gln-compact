@@ -52,7 +52,6 @@ theorem coneAdd_self : cadd x x = dil 2 x := by
   exact e.symm
 theorem inv_dil_dil (h : 0 < s) (x : X) : dil s⁻¹ (dil s x) = x := by
   rw [Cone.dil_dil (inv_nonneg.2 h.le) h.le, inv_mul_cancel₀ h.ne', Cone.dil_one]
-theorem pair_eq : pair x y = (size x ^ 2 + size y ^ 2 - dist x y ^ 2) / 2 := rfl
 theorem pair_comm : pair x y = pair y x := by
   unfold U.pair
   rw [dist_comm y x]

@@ -23,8 +23,6 @@ namespace Family
 attribute [instance] category abelian monoidal symmetric numbers rules
 variable (F : Family Z)
 
-abbrev copies : ConstSeq fun _ => F.C := ⟨fun _ => F.W, fun _ => F.constant, _, .of_forall fun _ => le_rfl⟩
-
 end Family
 
 end GaussianFoundations.Cat

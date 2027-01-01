@@ -103,16 +103,6 @@ theorem exists_tame : ∃ A : F.lin.Sub Unit, 𝓜.Tame F.scaling {F.height} A �
   have n : Neutral (F.field.incl A) := closure_minimal (t := {A | Neutral (F.incl A)}) h ((closed_neutral _).preimage F.incl.continuous) (Cells.dense_tame 𝓜.dense A)
   exact ne (((closedFlow L).neutral (t - s) (e ▸ n)).symm.trans (((closedFlow L).theta ..).trans (by rw [add_sub_cancel])))
 
-theorem upLow : Count.Sizes.UpLow {F.height} 1 𝓜.IsTame := by
-  have sc : ∀ h ∈ ({F.height} : Count.Sizes _), F.scaling.Scales h := by simpa only [mem_singleton, forall_eq] using F.scales
-  obtain ⟨A, a, n⟩ := 𝓜.exists_tame
-  have x : 𝓜.IsTame (sys ⊤ A) := ⟨A, by rintro rfl; simp at n, a, rfl⟩
-  obtain ⟨s, size⟩ := x.size
-  obtain ⟨C, h⟩ := Scaling.Leg.gains ⟨F.scales, x.size, fun h => n h.ht_eq_zero⟩ 𝓜.rich
-  refine Cells.upLow 𝓜.dense sc ⟨C + ⌈s⌉₊, ((eventually_ge_atTop 1).mono fun t one => ?_).frequently⟩
-  obtain ⟨y, y0, p, rfl, g⟩ := h t one
-  exact ⟨_, (x.flow sc y0).pow p, ((size.flow sc y0).pow p).mono (by push_cast; nlinarith [Nat.le_ceil s, C.cast_nonneg (α := ℝ)]), g.mono subset_rfl (by simp)⟩
-
 @[simps] def square : Cells F.sqConsts 2 := ⟨Exact.rich _, 𝓜.e, fun q w => sysMap F.leg₁ (𝓜.E q w) * sysMap F.leg₂ (𝓜.E q w), fun q w => by
   obtain ⟨K, e, bot⟩ := 𝓜.kernel q w
   have size := (𝓜.isCell q w).size

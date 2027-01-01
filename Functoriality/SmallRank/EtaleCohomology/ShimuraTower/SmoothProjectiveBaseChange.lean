@@ -324,7 +324,6 @@ instance instPreorderLv : Preorder (SmallLevel₂ T) where
   le a b := b.K ≤ a.K
   le_refl a := le_refl a.K
   le_trans _ _ _ h h' := le_trans h' h
-theorem SmallLevel₂.le_def {a b : SmallLevel₂ T} : a ≤ b ↔ b.K ≤ a.K := Iff.rfl
 instance instIsDirectedOrderLv : IsDirectedOrder (SmallLevel₂ T) := ⟨fun a b => by
   obtain ⟨K', hK', hs, -⟩ := T.small_cofinal a.K b.K a.sm (T.small_isOpen_isCompact b.K b.sm).1
   exact ⟨⟨K', hs⟩, fun x hx => (hK' hx).1, fun x hx => (hK' hx).2⟩⟩

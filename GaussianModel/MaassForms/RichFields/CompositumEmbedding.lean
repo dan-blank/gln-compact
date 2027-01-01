@@ -8,9 +8,6 @@ variable {K Ω Ω' : Lin} {ι : Type} [Finite ι] {G Γ : Type*} {s : G → Type
 section
 variable [Sited K] [Sited Ω] [Sited Ω'] {k F : SubField Ω} {j : PartialFieldEmb k Ω'} {A : ∀ g, Ω.Sub (s g)} {A' : ∀ g, Ω'.Sub (s g)}
 
-theorem PPoint.Over.extends [Complete K] {x : PPoint F Ω'} {i : SitedFieldEmbedding K Ω} {i' : SitedFieldEmbedding K Ω'} (e : x.Over i i') : x.Extends (i.transfer i') :=
-  ⟨i.range_le.2 fun _ _ => e.mem, by rintro _ _ _ ⟨C, -, rfl⟩; simpa using e.eq C⟩
-
 theorem _root_.GaussianFoundations.Galois.PartialFieldEmb.exists_sup [Complete Ω'] (j : PartialFieldEmb k Ω') (σ : PartialFieldEmb F Ω')
     (h : ∀ ⦃ι : Type⦄ [Finite ι] ⦃X C : Ω.Sub ι⦄, F X → k C → rk (σ X ⊓ j C) = rk (X ⊓ C)) :
     ∃ τ : PartialFieldEmb (k ⊔ F) Ω', (∀ {ι : Type} [Finite ι] {X : Ω.Sub ι}, k X → τ X = j X) ∧ ∀ {ι : Type} [Finite ι] {X : Ω.Sub ι}, F X → τ X = σ X := by
@@ -76,16 +73,6 @@ variable (ρ : PAction Γ k)
 def fixedBy (S : Set Γ) : SubField Ω := k ⊓ ⨅ g ∈ S, (ρ g).equalizer (.refl k)
 
 @[simp] theorem fixedBy_apply {S : Set Γ} : ρ.fixedBy S X ↔ k X ∧ ∀ g ∈ S, ρ g X = X := by simp +contextual [fixedBy]
-
-theorem exists_adjoin [Complete Ω] {A : G → Ω.Sub ι} (a : Γ → G → G) (one : ∀ x, A (a 1 x) = A x)
-    (mul : ∀ g h x, A (a (g * h) x) = A (a h (a g x))) (c : ∀ x, Continuous fun g => A (a g x)) (t : ∀ g, SameType (ρ g) A fun x => A (a g x)) :
-    ∃ τ : PAction Γ (k.adjoin A), (∀ {ι : Type} [Finite ι] (g) {X : Ω.Sub ι}, k X → τ g X = ρ g X) ∧ ∀ g x, τ g (A x) = A (a g x) := by
-  have e g x : (t g).extend (A x) = A (a g x) := (t g).extend_gen x
-  have m g ⦃κ : Type⦄ [Finite κ] ⦃X : Ω.Sub κ⦄ : k.adjoin A X → k.adjoin A ((t g).extend X) :=
-    PartialFieldEmb.mem_of_adjoin _ (fun X x => (t g).extend_const x ▸ SubField.adjoin_const (ρ.mem g x)) fun x => e g x ▸ k.adjoin_self A _
-  refine ⟨⟨fun g => (t g).extend, fun g _ x => m g x, PartialFieldEmb.ext_adjoin _ (.refl _) (fun X x => by simp [x, ρ.one_apply]) (by simp [e, one]),
-    fun g h _ => PartialFieldEmb.ext_adjoin _ ((t h).extend.comp _ (m g)) (fun X x => by simp [x, ρ.mem, ρ.mul_apply]) (by simp [e, mul]),
-    PartialFieldEmb.continuous_adjoin _ (fun X x => by simp [x, ρ.continuous]) (by simpa [e])⟩, fun g _ => (t g).extend_const, e⟩
 
 end PAction
 end

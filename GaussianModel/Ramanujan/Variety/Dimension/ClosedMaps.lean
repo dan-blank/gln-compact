@@ -117,21 +117,6 @@ end
 
 variable {k : Type} [CommRing k] {X Y : Variety k} [X.Projective] [Y.Projective] {x : X.Point} {y : Y.Point}
 
-theorem Point.exists_ge_over (p : Ideal k) [p.IsPrime] (h : x.ideal.comap (algebraMap k X.A) ≤ p) :
-    ∃ z, x ≤ z ∧ z.ideal.comap (algebraMap k X.A) = p := by
-  have : SetLike.GradedMonoid fun _ : ℕ => (⊤ : Submodule k k) := { one_mem := trivial, mul_mem := by simp }
-  obtain ⟨V, H⟩ := Dim.exists_valuation (fun _ : ℕ => (⊤ : Submodule k k)) ((algebraMap X.A x.ideal.ResidueField).comp (algebraMap k _)) p
-    fun _ _ _ z => h (x.ideal.algebraMap_residueField_eq_zero.1 z)
-  replace H (a b) := @H 0 a b trivial trivial
-  obtain ⟨z, l, c⟩ := x.exists_centre V.valuation fun c => by simpa using (H c 1 p.one_notMem).1
-  replace c (a b : k) := c (SetLike.algebraMap_mem_graded X.deg a) (SetLike.algebraMap_mem_graded X.deg b)
-  refine ⟨z, l, le_antisymm (fun a m => by_contra fun n => ?_) fun a m => by_contra fun n => ?_⟩
-  · exact (H 1 a n).1.not_gt ((c a 1 (by simpa using z.ideal.one_notMem)).2 m)
-  · exact (c 1 a n).1.not_gt ((H a 1 p.one_notMem).2 m)
-
-theorem Point.exists_special [IsLocalRing k] (x : X.Point) : ∃ z, x ≤ z ∧ ∀ c ∈ IsLocalRing.maximalIdeal k, algebraMap k X.A c ∈ z.ideal :=
-  (exists_ge_over _ (IsLocalRing.le_maximalIdeal_of_isPrime _)).imp fun _ h => ⟨h.1, h.2.ge⟩
-
 namespace Map
 variable (f : Map Y X) [f.Linear]
 

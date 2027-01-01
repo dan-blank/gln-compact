@@ -113,9 +113,6 @@ def twist (φ : R ≃+* R) (h : (all 𝒮).map φ ⊆ all 𝒮) : Space₂ 𝒮 
     comm := letI := N.left; @SMulCommClass.mk R N.Λ N.Amb ⟨fun s ξ => φ s • ξ⟩ _ fun s => N.comm.smul_comm (φ s)
     smul_mem := fun {D _ s _} m => N.smul_mem (h ⟨(D, s), m, rfl⟩) }
 
-theorem ideal_twist (h X 𝔞 D) : (N.twist φ h).ideal X 𝔞 D = N.ideal X (𝔞.map φ) D := (iSup_image (f := Prod.map id φ)
-  (g := fun p : (ℝ × ℝ) × R => Submodule.map (DistribSMul.toLinearMap N.Λ N.Amb p.2) (X (D - p.1)))).symm
-
 def gap (𝔞 : Gens R) (𝔞' 𝔫' : ι → Gens R) (D : ℝ × ℝ) : ℝ≥0∞ :=
   N.G (.pi .univ fun i => N.ideal N.Γ (𝔞' i) D) ((N.ideal N.Γ 𝔞 D).map (.pi fun _ => .id) ⊔ .pi .univ fun i => N.ideal N.Γ (𝔫' i) D)
 
@@ -136,10 +133,6 @@ theorem Below.gap {B m} (h : N.Below B m) (a : 𝔞 ⊆ all 𝒮) (b : ∀ i, A 
   classical
   simpa only [spanOf_union, spanOf_singles, spanOf_equal, Space₂.gap] using
     h (Rel := 𝔞.equal ι ∪ Gens.singles C) D (Gens.singles_mem b) fun p k => k.elim (Gens.equal_mem a p) (Gens.singles_mem c p)
-
-variable {N} in
-theorem Below.excess {B m} (h : N.Below B m) (a : 𝔞 ⊆ all 𝒮) (b : 𝔟 ⊆ all 𝒮) (D) : N.excess 𝔞 𝔟 D ≤ m * B.excess 𝔞 𝔟 D := by
-  simpa [Space₂.gap, Space₂.excess] using h.gap (ι := Unit) (Set.empty_subset _) (fun _ => a) (fun _ => b) D
 
 theorem gap_add (a : ∀ i, 𝔞 ⊆ A i) (C : ι → Gens R) (D) : N.gap 𝔞 A C D + N.G (N.ideal N.Γ 𝔞 D) (⨅ i, N.ideal N.Γ (C i) D) = ∑ i, N.excess (A i) (C i) D := by
   have : (N.ideal N.Γ 𝔞 D).map (.pi fun _ => .id) ≤ .pi .univ fun i => N.ideal N.Γ (A i) D := map_le_iff_le_comap.2 fun _ m i _ => N.ideal_mono (a i) m

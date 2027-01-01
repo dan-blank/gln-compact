@@ -17,8 +17,6 @@ section top
 open AdelicSymplecticBasics (Pl)
 variable {K : Type} [Field K] [NumberField K] {k : ℕ}
 abbrev YL (v : Pl K) (k : ℕ) := Y (GLv (Fin k) v) (Fin k → Fv K v)
-def lift {v : Pl K} (g : X (Fv K v) k → ℂ) (x : YL v k) : ℂ :=
-  if x.2.1 ∈ SymplecticTransfer.IntegralGLSubgroup v (Fin k) then g (mk (x.1 * x.2.1⁻¹).val x.2.2.1 (x.2.1.val *ᵥ x.2.2.2)) else 0
 def splitCentreAverage₂ (ν : Measure (ArchimedeanGL₃ K k)) (h h' : ArchimedeanGL₃ K k → ℂ) (κ : ℝ → ℂ) (g : ArchimedeanGL₃ K k) : ℂ :=
   (∫ r : ℝ, SimpleTraceFormula.cv ν h (SimpleTraceFormula.adj h') ((scA (aI r) : G K k).1 * g)) * κ (Real.log (adI g))
 structure Top (K : Type) [Field K] [NumberField K] (k : ℕ) where

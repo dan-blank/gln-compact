@@ -17,8 +17,6 @@ theorem rank_additive (σ : Stability D) : TriAdditive (rank σ) := rank_eq_proj
 theorem isTest_proj (σ : Stability D) (θ : ℝ) : IsTest σ (σ.proj θ) 1 :=
   ⟨σ.proj_additive θ, fun E => by simpa using (σ.abs_proj_le θ E).trans (σ.norm_Z_le E)⟩
 
-theorem isTest_rank (σ : Stability D) : IsTest σ (rank σ) 1 := rank_eq_proj σ ▸ isTest_proj σ 0
-
 theorem proj_le_mass (σ : Stability D) (θ : ℝ) (E : D) : σ.proj θ E ≤ σ.mass E := (σ.proj_le θ E).trans (σ.norm_Z_le E)
 
 namespace IsTest
@@ -31,12 +29,6 @@ theorem mono (h : IsTest σ t a) (l : a ≤ b) : IsTest σ t b := ⟨h.1, fun E 
 
 theorem add (h : IsTest σ t a) (k : IsTest σ t' b) : IsTest σ (fun E => t E + t' E) (a + b) :=
   ⟨h.1.add k.1, fun E => (abs_add_le ..).trans (by linarith [h.2 E, k.2 E])⟩
-
-theorem sub (h : IsTest σ t a) (k : IsTest σ t' b) : IsTest σ (fun E => t E - t' E) (a + b) :=
-  ⟨h.1.sub k.1, fun E => (abs_sub ..).trans (by linarith [h.2 E, k.2 E])⟩
-
-theorem const_mul (h : IsTest σ t a) (c : ℝ) : IsTest σ (fun E => c * t E) (|c| * a) :=
-  ⟨h.1.const_mul c, fun E => by rw [abs_mul, mul_assoc]; exact mul_le_mul_of_nonneg_left (h.2 E) (abs_nonneg c)⟩
 
 end IsTest
 

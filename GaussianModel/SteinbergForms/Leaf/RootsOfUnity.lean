@@ -49,9 +49,6 @@ def log : Roots K →ₗ[ℚ_[ℓ]] K where
 theorem tendsto_log (x : Roots K) : Tendsto (fun k : ℕ => (x (ℓ ^ k) - 1) / ℓ ^ k) atTop (𝓝 (log x)) := x.tendsto_slope_lg
 attribute [irreducible] log
 
-theorem log_mem {S : Subalgebra ℚ_[ℓ] K} (m : x 1 ∈ S) (c : IsComplete (S : Set K)) : log x ∈ S :=
-  let ⟨_, m, t⟩ := x.exists_slope m c; tendsto_nhds_unique t x.tendsto_log ▸ m
-
 theorem norm_log_sub_le (h : ‖x 1 - 1‖ < (ℓ : ℝ)⁻¹) : ‖log x - (x 1 - 1)‖ ≤ ℓ * ‖x 1 - 1‖ ^ 2 := by
   refine le_of_tendsto' (x.tendsto_log.sub_const _).norm fun k => ?_
   induction k with
@@ -66,39 +63,6 @@ theorem norm_log (h : ‖x 1 - 1‖ < (ℓ : ℝ)⁻¹) : ‖log x‖ = ‖x 1 -
   obtain e | e := eq_or_ne (x 1 - 1) 0; · simpa [e] using this
   refine norm_eq_of_lt (this.trans_lt ?_)
   rw [sq, ← mul_assoc]; exact mul_lt_of_lt_one_left (norm_pos_iff.2 e) (by rwa [← lt_div_iff₀' ell_gt_zero, one_div])
-
-theorem exists_log_mem {c : K} (h : ‖c‖ < (ℓ : ℝ)⁻¹) {S : Subalgebra ℚ_[ℓ] K} (m : c ∈ S) (C : IsComplete (S : Set K)) :
-    ∃ x : Roots K, log x = c ∧ ‖x 1 - 1‖ = ‖c‖ ∧ x 1 ∈ S := by
-  have q : ℓ * ‖c‖ < 1 := by rwa [← lt_div_iff₀' ell_gt_zero, one_div]
-  have l (k) : ‖c‖ * (ℓ * ‖c‖) ^ (k : ℕ) ≤ ‖c‖ := mul_le_of_le_one_right (norm_nonneg _) (pow_le_one₀ (by positivity) q.le)
-  choose! w e using fun (d : K) (h : ‖d‖ < (ℓ : ℝ)⁻¹) => exists_apply_one (c := d + 1) (by simpa using h.trans ell_inv_lt)
-  obtain ⟨x, o, s⟩ : ∃ x : ℕ → Roots K, x 0 = 0 ∧ ∀ k, x (k + 1) = x k + w (c - log (x k)) := ⟨Nat.rec 0 fun _ x => x + w (c - log x), rfl, fun _ => rfl⟩
-  have I (k) : x k 1 ∈ S ∧ ‖x k 1 - 1‖ ≤ ‖c‖ ∧ ‖c - log (x k)‖ ≤ ‖c‖ * (ℓ * ‖c‖) ^ k := by
-    induction k with
-    | zero => simp [o]
-    | succ k i =>
-      obtain ⟨a, b, d⟩ := i
-      have f := d.trans (l k); have e := e _ (f.trans_lt h)
-      rw [s, add_apply, e]
-      refine ⟨mul_mem a (add_mem (sub_mem m (log_mem a C)) (one_mem _)), ?_, ?_⟩
-      · rw [mul_add, mul_one, add_sub_assoc]; exact norm_add_le' (by simpa) b
-      · have := norm_log_sub_le (x := w (c - log (x k)))
-        rw [e, add_sub_cancel_right] at this
-        grw [map_add, ← sub_sub, norm_sub_rev, this (f.trans_lt h), pow_succ _ k, ← mul_assoc, ← d, ← f]; apply le_of_eq; ring
-  obtain ⟨d, n, t⟩ := cauchySeq_tendsto_of_isComplete C (fun k => (I k).1) <| cauchySeq_of_le_geometric _ ‖c‖ q fun k => by
-    rw [dist_eq_norm', ← norm_sub_apply, s, add_sub_cancel_left, e _ (((I k).2.2.trans (l k)).trans_lt h), add_sub_cancel_right]; exact (I k).2.2
-  have b := (le_of_tendsto' (t.sub_const 1).norm fun k => (I k).2.1).trans_lt h
-  obtain ⟨y, rfl⟩ := exists_apply_one (b.trans ell_inv_lt)
-  suffices log y = c from ⟨y, this, this ▸ (norm_log b).symm, n⟩
-  rw [tendsto_iff_norm_sub_tendsto_zero] at t
-  refine tendsto_nhds_unique (l := atTop) (f := fun k => log (x k)) ?_ ?_ <;> rw [tendsto_iff_norm_sub_tendsto_zero]
-  · refine t.congr' ((t.eventually_lt_const (inv_pos.2 ell_gt_zero)).mono fun k h => ?_)
-    simp only [← norm_sub_apply, ← map_sub] at h ⊢; exact (norm_log h).symm
-  · exact squeeze_zero (fun _ => norm_nonneg _) (fun k => (norm_sub_rev ..).trans_le (I k).2.2)
-      (by simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one (by positivity) q).const_mul ‖c‖)
-
-theorem exists_log {c : K} (h : ‖c‖ < (ℓ : ℝ)⁻¹) : ∃ x : Roots K, log x = c ∧ ‖x 1 - 1‖ = ‖c‖ :=
-  let ⟨_, m, C⟩ := InC.complete c; (exists_log_mem h m C).imp fun _ h => ⟨h.1, h.2.1⟩
 
 def up : Roots K →ₗ[ℚ_[ℓ]] Roots ℂ_[ℓ] where
   toFun x := ⟨(toC (K := K)).toMonoidHom.compAddChar x.char, (AddMonoidHomClass.isometry_of_norm _ (norm_toC (K := K))).continuous.comp x.cont⟩

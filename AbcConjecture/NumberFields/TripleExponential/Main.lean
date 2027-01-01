@@ -1,22 +1,13 @@
-import AbcConjecture.NumberFields.TowerBound.Statements
+import AbcConjecture.NumberFields.Plan.Part01
+import AbcConjecture.NumberFields.Statement.Explicit
+import AbcConjecture.NumberFields.TowerBound.Bounds
 import AbcConjecture.NumberFields.Effective.PolynomialLifts.Statement
 import AbcConjecture.NumberFields.Elimination.Bounds
 
 namespace AbcNumberFields.Three
 open E UniformInequality Elimination
 def lengthBound (n m : ℕ) : ℕ := (100 * m ^ 3) ^ (200 * LiftsP.scaleOrder n)
-def machineBound (a k : ℕ) : ℕ := lengthBound a (2 * k * EffectiveCorrespondence.dictionaryNatBound (a ^ 2) a (20 * k ^ 4))
 def templateSize (a k : ℕ) : ℕ := (2 * k + 2) ^ (20 * (a + 1) ^ 4)
-def localBound (F : ℕ → ℕ → ℕ) (a k : ℕ) : ℕ := (F (5 * a ^ 2) (templateSize a k) + 1) * templateSize a k
-def calcBound : ℕ → ℕ → ℕ := Tower.homogBound (localBound machineBound)
-def size (d t : ℕ) : ℕ := integralCoordDegreeBound (kOf Cert.s0 Cert.mOf certificateDegree d t)
-def fieldBound (B : ℕ → ℕ → ℕ) (d t : ℕ) : ℕ :=
-  aN F.fieldStageConst d t (B (Tower.shape d t) (size d t)) ((B (Tower.shape d t) (size d t) + 1) * size d t)
 end AbcNumberFields.Three
 
 noncomputable section
-namespace AbcNumberFields.Three
-open E UniformInequality AbcFoundations Tower Elimination E.LiftsP
-
-def TowerBound : Prop := ∀ d t : ℕ, Three.fieldBound Three.calcBound d t < AbcVojtaHyperbolicity.tower 2 (5 * 10 ^ 5 * 2 ^ d * (t + 2) - 1)
-end AbcNumberFields.Three

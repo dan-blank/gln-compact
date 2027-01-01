@@ -148,9 +148,6 @@ theorem add (hD : IsNull D) (hE : IsNull E) : IsNull (D + E) := ⟨hD.1.add hE.1
 
 theorem smul (hD : IsNull D) (c : ℝ) : IsNull (c • D) := ⟨hD.1.smul c, by simp [hD.2]⟩
 
-theorem sub (hD : IsNull D) (hE : IsNull E) : IsNull (D - E) := by
-  simpa [sub_eq_add_neg] using hD.add (hE.smul (-1))
-
 theorem sum {ι : Type*} (s : Finset ι) {D : ι → ℝ → ℝ} (h : ∀ i ∈ s, IsNull (D i)) : IsNull (∑ i ∈ s, D i) :=
   Finset.sum_induction _ IsNull (fun _ _ => add) zero h
 

@@ -449,7 +449,6 @@ theorem gal_aux : GaloisFrobeniusCombinationOnTorsion := by
 end TotallyRealModularity.X.G
 
 namespace TotallyRealModularity.X
-theorem sq : SquareOfLocallySquare := G.sq_aux
 theorem gal : GaloisFrobeniusCombinationOnTorsion := G.gal_aux
 end TotallyRealModularity.X
 

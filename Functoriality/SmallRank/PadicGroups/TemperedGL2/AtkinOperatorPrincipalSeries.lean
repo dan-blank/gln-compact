@@ -15,8 +15,6 @@ abbrev Rt (k : Type) [NormedField k] : Rp (G2 k) where
          map_mul' := fun g h => LinearMap.ext fun f => funext fun x => by
            show f (x * (g * h)) = f (x * g * h); rw [mul_assoc] }
 
-theorem rightRegular_apply₃ (h : G2 k) (f : G2 k → ℂ) : (Rt k).π h f = rt h f := rfl
-
 abbrev AtkinOperatorOnFunctions (ϖ : kˣ) (b : ι → k) : Module.End ℂ (G2 k → ℂ) := AtkinOperator (Rt k) ϖ b
 
 theorem Uf_apply_eq_sum (ϖ : kˣ) (b : ι → k) (f : G2 k → ℂ) (g : G2 k) :
@@ -363,109 +361,6 @@ theorem principalSeries_heckeU_eigenvalue_cases (hu : IsUltrametricField k) {ρ 
     · exact absurd h (pow_ne_zero _ ha)
   · exact Or.inr (sub_eq_zero.1 h)
 end PrincipalSeriesHeckeU
-end GT
-end
-end
-section
-open Matrix
-noncomputable section
-namespace GT
-namespace TemperedRankTwoDichotomy
-open PrincipalSeriesHeckeU
-open SymplecticTransfer (rt)
-open AutomorphicComparison (Rp)
-variable {k : Type} [NormedField k] {ι : Type} [Fintype ι]
-variable {χ₁ χ₂ : kˣ →* ℂˣ} {ϖ : kˣ} {b : ι → k} {f : G2 k → ℂ}
-
-theorem e_eq (ϖ : kˣ) : (diag ϖ 1)⁻¹ = n 0 * diag ϖ⁻¹ (1 : kˣ) * 1 := by
-  rw [n_zero, one_mul, mul_one, inv_eq_iff_mul_eq_one]
-  apply Units.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [diag, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem ne_e (hf : Law χ₁ χ₂ f) (h : f 1 ≠ 0) (N : ℕ) : f (((diag ϖ 1)⁻¹) ^ N) ≠ 0 := by
-  induction N with
-  | zero => simpa using h
-  | succ N ih =>
-    have e : ((diag ϖ 1)⁻¹) ^ (N + 1) = n 0 * diag ϖ⁻¹ (1 : kˣ) * ((diag ϖ 1)⁻¹) ^ N := by
-      rw [pow_succ', e_eq, mul_one]
-    rw [e, hf]
-    have h0 : ‖((ϖ⁻¹ : kˣ) : k)‖ ≠ 0 := norm_ne_zero_iff.2 (ϖ⁻¹).ne_zero
-    refine mul_ne_zero (mul_ne_zero (mul_ne_zero (Units.ne_zero _) (Units.ne_zero _)) ?_) ih
-    have : 0 < √(‖((ϖ⁻¹ : kˣ) : k)‖ / ‖((1 : kˣ) : k)‖) := Real.sqrt_pos.2 (by simp [h0.symm.lt_of_le (norm_nonneg _)] )
-    exact_mod_cast this.ne'
-
-theorem one_pow' (hf : Law χ₁ χ₂ f) (hq : ‖(ϖ : k)‖ = (Fintype.card ι : ℝ)⁻¹) (hc : (Fintype.card ι : ℝ) ≠ 0) (m : ℕ) :
-    (AtkinOperatorOnFunctions ϖ b ^ m) f 1 = (((√(Fintype.card ι) : ℝ) : ℂ) * χ₁ ϖ) ^ m * f 1 := by
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    rw [pow_succ', Module.End.mul_apply, U_one (law_pow hf m) hq hc, ih, pow_succ']
-    ring
-
-theorem eig_gen (hu : IsUltrametricField k) (hb : Reps b) (hϖ : Unif ϖ) (hq : ‖(ϖ : k)‖ = (Fintype.card ι : ℝ)⁻¹)
-    {ρ : Rp (G2 k)} {T : ρ.Y →ₗ[ℂ] (G2 k → ℂ)} (hi : Function.Injective T) (hm : ∀ y, T y ∈ PS χ₁ χ₂)
-    (he : ∀ g y, T (ρ.π g y) = rt g (T y)) {y₀ : ρ.Y} (h0 : y₀ ≠ 0) (hne : χ₁ ϖ ≠ χ₂ ϖ) :
-    UEig ρ ϖ b (√(Fintype.card ι) * χ₁ ϖ) := by
-  have hne' := nonempty_of_reps hb
-  have hc0 : Fintype.card ι ≠ 0 := Fintype.card_ne_zero
-  have hc : (Fintype.card ι : ℝ) ≠ 0 := by exact_mod_cast hc0
-  have hs : ((√(Fintype.card ι) : ℝ) : ℂ) ≠ 0 := by
-    have : 0 < √(Fintype.card ι : ℝ) := Real.sqrt_pos.2 (lt_of_le_of_ne (by positivity) hc.symm)
-    exact_mod_cast this.ne'
-  set α₁ : ℂ := ((√(Fintype.card ι) : ℝ) : ℂ) * χ₁ ϖ with hα₁
-  set α₂ : ℂ := ((√(Fintype.card ι) : ℝ) : ℂ) * χ₂ ϖ with hα₂
-  have a0 : α₁ ≠ 0 := mul_ne_zero hs (Units.ne_zero _)
-  have a12 : α₁ - α₂ ≠ 0 := fun h => hne (Units.ext (mul_left_cancel₀ hs (sub_eq_zero.1 h)))
-  have hU : ∀ y, T (AtkinOperator ρ ϖ b y) = AtkinOperatorOnFunctions ϖ b (T y) := fun y => by
-    have e : AtkinOperatorOnFunctions ϖ b (T y) = ∑ i, rt (n (b i) * diag ϖ 1) (T y) := atkinOperator_apply (Rt k) ϖ b (T y)
-    rw [e, atkinOperator_apply, map_sum]
-    exact Finset.sum_congr rfl fun i _ => he _ _
-  have hUp : ∀ (m : ℕ) y, T ((AtkinOperator ρ ϖ b ^ m) y) = (AtkinOperatorOnFunctions ϖ b ^ m) (T y) := fun m => by
-    induction m with
-    | zero => intro y; rfl
-    | succ m ih =>
-      intro y
-      rw [pow_succ', pow_succ', Module.End.mul_apply, Module.End.mul_apply, hU, ih]
-  have hT0 : T y₀ ≠ 0 := fun h => h0 (hi (by simpa using h))
-  obtain ⟨g, hg⟩ := Function.ne_iff.1 hT0
-  set y₁ := ρ.π g y₀ with hy₁
-  have h1 : T y₁ 1 ≠ 0 := by
-    rw [hy₁, he]
-    simpa [rt] using hg
-  obtain ⟨ε, hε, hsm⟩ := smooth_of_mem_principalSeries (hm y₁)
-  obtain ⟨N, hN⟩ := pow_small hϖ hε
-  set y₂ := ρ.π (((diag ϖ 1)⁻¹) ^ N) y₁ with hy₂
-  have n₂ : NFix ρ y₂ := nfix_diag_inv_pow_of_fixed_ball hϖ fun t ht => hi (by rw [he]; exact (hsm t (ht.trans_lt (hN N le_rfl))).1)
-  have h2 : T y₂ 1 ≠ 0 := by
-    rw [hy₂, he]
-    simpa [rt] using ne_e (ϖ := ϖ) (transformation_law_of_mem_principalSeries (hm y₁)) h1 N
-  have nsub : ∀ (c : ℂ), NFix ρ (AtkinOperator ρ ϖ b y₂ - c • y₂) := fun c x hx => by
-    rw [map_sub, map_smul, n₂ x hx, nfix_Ul_of_nfix hu hb hϖ n₂ x hx]
-  have law₂ := transformation_law_of_mem_principalSeries (hm y₂)
-  set y₃ := AtkinOperator ρ ϖ b y₂ - α₁ • y₂ with hy₃
-  have v₃ : T y₃ 1 = 0 := by
-    rw [hy₃, map_sub, map_smul, hU]
-    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-    rw [U_one law₂ hq hc, sub_self]
-  have f₃ : NFix (Rt k) (T y₃) := fun x hx => by
-    rw [rightRegular_apply₃, ← he, nsub α₁ x hx]
-  obtain ⟨m, hm'⟩ := lem2 hu hb hϖ hq hc (transformation_law_of_mem_principalSeries (hm y₃)) (smooth_of_mem_principalSeries (hm y₃)) f₃ v₃
-  have hk : AtkinOperator ρ ϖ b ((AtkinOperator ρ ϖ b ^ m) y₃) = α₂ • (AtkinOperator ρ ϖ b ^ m) y₃ := hi (by
-    rw [hU, hUp, map_smul, hUp]; exact hm')
-  set z := (AtkinOperator ρ ϖ b ^ m) (AtkinOperator ρ ϖ b y₂ - α₂ • y₂) with hz
-  have hz1 : T z 1 ≠ 0 := by
-    rw [hz, hUp, one_pow' (transformation_law_of_mem_principalSeries (hm _)) hq hc, map_sub, map_smul, hU]
-    simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul]
-    rw [U_one law₂ hq hc, ← sub_mul]
-    exact mul_ne_zero (pow_ne_zero _ a0) (mul_ne_zero a12 h2)
-  refine ⟨z, fun h => hz1 (by simp [h]), nfix_Ul_pow_of_nfix hu hb hϖ (nsub α₂) m, ?_⟩
-  rw [UOp_eq_Ul]
-  have c : ∀ w, AtkinOperator ρ ϖ b ((AtkinOperator ρ ϖ b ^ m) w) = (AtkinOperator ρ ϖ b ^ m) (AtkinOperator ρ ϖ b w) := fun w => by
-    rw [← Module.End.mul_apply, ← Module.End.mul_apply, ← pow_succ', ← pow_succ]
-  simp only [hy₃, hz, map_sub, map_smul, c] at hk ⊢
-  linear_combination (norm := module) hk
-end TemperedRankTwoDichotomy
 end GT
 end
 end

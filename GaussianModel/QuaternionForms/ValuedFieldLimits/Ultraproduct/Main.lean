@@ -123,19 +123,6 @@ theorem exists_fraction (x : 𝒪 (Ultra U E)) :
       (z.eventually_le_const (half_pos q)).mono fun i _ => (w i).mono (by linarith [p i]) (by linarith)),
     𝒪.ext ((Lim.map_mul _ u o).trans (by rw [f, e]; rfl)).symm⟩
 
-theorem exists_unit (h : IsUnit x) :
-    ∃ a : ∀ i, E i, Tight U a ∧ Tight U (fun i => Ring.inverse (a i)) ∧ (∀ i, IsUnit (a i)) ∧ ulim U a = x := by
-  obtain ⟨a, t, rfl⟩ := x.exists_eq
-  obtain ⟨b, l, k⟩ := Family.choice t.lies (P := fun i b => IsUnit b ∧ ‖a i - b‖ = 1 - ‖a i‖)
-    (fun i => by
-      obtain ⟨_, ⟨u, rfl⟩, e⟩ := exists_unit_regular (a i)
-      refine ⟨(u⁻¹).1, by simp, ?_⟩
-      rw [norm_sub_rev, ← rank_mul_unit u.isUnit, sub_mul, u.inv_mul, rank_one_sub (by rw [← mul_assoc, e]), rank_mul_quasi e])
-    fun g i x e h => ⟨by simp [h], by rw [← h.2, ← rank_smul g (a i - x), smul_sub, e]⟩
-  obtain ⟨u, e⟩ := of_near t l <| tendsto_order.2 ⟨fun _ p => .of_forall fun _ => p.trans_le (norm_nonneg _), fun ε p =>
-    (((ulim U).lawTo t).eventually_lt_rank (sub_lt_self _ p)).mono fun i _ => by linarith [(k i).2, isUnit_iff_rank.1 h]⟩
-  exact ⟨b, u, ((ulim U).tight_of_isUnit (e ▸ h)).2, fun i => (k i).1, e⟩
-
 theorem hom_ext {φ ψ : Ultra U E →ᵥ F} (h : ∀ a, Tight U a → φ (ulim U a) = ψ (ulim U a)) : φ = ψ :=
   ValuedFieldHom.ext fun x => let ⟨a, t, e⟩ := x.exists_eq; e ▸ h a t
 

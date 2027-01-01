@@ -25,13 +25,4 @@ theorem holds_one (hK : Ground B K) (hz : IsStd B z) : ∃ (E : PField p) (_ : F
 
 end Places
 
-theorem mainConj (hz : IsStd B z) : CharacterMainConjecture B z := by
-  intro K hK P t ω hω
-  obtain ⟨K', P', hK', r⟩ := P.exists_branch hK hω
-  obtain ⟨E, _, u, h⟩ := P.holds_one t hK hz
-  obtain ⟨E', _, u', h'⟩ := P'.holds_one t hK' hz
-  refine ⟨E ⊔ E', inferInstance, u, fun W _ _ _ _ _ _ _ hW sm S hS un => ?_⟩
-  obtain ⟨hF, h⟩ := h W (hW.mono le_sup_left) sm
-  exact hF.descend hK hω hS (fun T hT _ un pr => r W z t u u' T hF hT un pr (h T hT.level) ((h' W (hW.mono le_sup_right) sm).2 T)) hS un
-
 end ArtinSoluble.L.CharacterCase

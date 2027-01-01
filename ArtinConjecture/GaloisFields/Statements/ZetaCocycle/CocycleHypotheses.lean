@@ -7,5 +7,4 @@ def P4C : Prop := ArtinGalois.Z.P4
 def CocycleFormHypotheses : Prop := ArtinGalois.Z.DifferentialFormLemmas ∧ ArtinGalois.Z.StY ∧ ArtinGalois.Z.S1 ∧ ArtinGalois.Z.PullbackHasSum
 def DualCycleIntegralHypothesis : Prop := ArtinGalois.Z.DualCycleIntegral
 def LinearConeReplacementHypothesis : Prop := ArtinGalois.Z.LinearConeReplacement
-def GodementJacquetGenericOfLLCChecks : Prop := LocalCorrespondence.LLC → LocalCorrespondence.Checks → ArtinGalois.Z.GodementJacquetGeneric
 end ArtinGalois.ZA

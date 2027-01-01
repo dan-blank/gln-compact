@@ -61,44 +61,6 @@ theorem IsTestValue.of_near {r N} {l : Stage r} {a η t σ M Q} (w : IsTestValue
   linarith [abs_sub_le (σ M) (σ Z) (t Q), abs_sub_le (σ Z) (σ (coh 0 Q)) (t Q), abs_sub_comm (σ M) (σ Z), w.near u fun j m => (b j m).1,
     w.near v fun j m => (b j m).2.1, w.rows q fun j m => (b j m).2.2]
 
-theorem exists_near (r K : ℕ) [NeZero r] : ∃ N : ℕ, ∀ (l : Stage r) (𝔸) [Same l.𝔸 𝔸] (M : l.Mod) {m η}, 𝔸.h = l.h →
-    (∀ c, Dom l.A ((N : ℝ) • l.h) c → len (M.obj c) ≤ m ∧ koszulHomologyLength₃ 𝔸 M c ≤ η) → ∃ Q : l.Cx, IsNear M Q ((K : ℝ) • l.h) (N * η) l.A ∧
-      (∀ y : Form l.𝒜, Dom l.A l.h ((N : ℝ) • y.g) → (∀ a b, M.act a b y.x = 0) → Grand.GradedComplexes.Kills y (𝟙 Q.obj)) ∧
-      ∀ θ ∈ Set.Icc (0 : ℝ) 1, ∀ s ε, (∀ c, Dom l.A ((N : ℝ) • l.h) c → isoError (M.act c (c + θ • l.h) s) ≤ ε) → loss l.h (θ • l.h) s Q ≤ cost r K * (N * (ε + θ * m)) := by
-  obtain ⟨N, pos, bare⟩ := ((eventually_gt_atTop 0).and (exists_bare r (2 * K))).exists
-  refine ⟨N + K, fun l 𝔸 _ M m η e bound => ?_⟩
-  have nef := l.ample.nef
-  have mid : Dom l.A ((K : ℝ) • l.h) ((K : ℝ) • l.h) := .of_abs nef K.abs_cast.le
-  have dom {c j} (d : Dom l.A ((K : ℝ) • l.h) c) (le : j ≤ N) : Dom l.A (((N + K : ℕ) : ℝ) • l.h) (c + j • l.h) :=
-    (d.add (.of_abs nef (j.abs_cast.trans_le (Nat.cast_le.2 le)))).congr
-  have win {c} (w : c ∈ l.window N) : Dom l.A (((N + K : ℕ) : ℝ) • l.h) (c + -((K : ℝ) • l.h)) :=
-    (Dom.sub (h := N • l.h) (g := c) ⟨add_mem (nsmul_mem nef N) (by simpa using add_mem w.1 nef), w.2⟩ mid).congr
-  obtain ⟨Q, q⟩ := bare l 𝔸 e (M.twist (-((K : ℝ) • l.h)))
-  have m0 := (len_nonneg _).trans (bound _ (dom mid le_rfl)).1
-  have η0 := koszulHomologyLength_nonneg₂.trans (bound _ (dom mid le_rfl)).2
-  refine ⟨(tw _ _ ((K : ℝ) • l.h)).obj Q, ?_, fun y d z => ?_, fun θ mem s ε thick => ?_⟩
-  · obtain ⟨Z, u, v, k⟩ := q.near
-    obtain ⟨i⟩ := Rate.Fast.rows_tw 0 ((K : ℝ) • l.h) Q
-    let T := GrMod.twistF l.𝒜 (Spaces l.c.R) ((K : ℝ) • l.h)
-    refine IsNear.of_iso ⟨_, T.map u, T.map v ≫ i.inv, fun c d => ?_⟩
-      (Hom.isoMk' (fun c => castIso M (add_neg_cancel_right c _)) fun c d _ _ => Hom.cast_comm M (add_neg_cancel_right c _) (add_neg_cancel_right d _) rfl rfl rfl)
-    obtain ⟨iso, k⟩ := k (c + (K : ℝ) • l.h) (add_comm _ c ▸ d.1) (by convert d.2 using 1; module)
-    have twist {a g b} (e : a + g = b) : koszulHomologyLength₃ 𝔸 (M.twist g) a = koszulHomologyLength₃ 𝔸 M b := e ▸ Robustness.Hodge.koszulHomologyLength_twist
-    have : IsIso (i.inv.app c) := ((GrMod.eval _ _ c).mapIso i).isIso_inv
-    change isoError (u.app _) + isoError (v.app _ ≫ i.inv.app c) + _ ≤ _
-    grw [isoError_comp_le, isoError_of_isIso (u.app _), isoError_of_isIso (i.inv.app c), Frame.irreg_tw, zero_add, add_zero,
-      k η fun n lt => ⟨(twist (add_comm ..)).trans_le (bound _ (dom mid.neg lt)).2, (twist (by module)).trans_le (bound _ (dom d lt.le)).2⟩, ← N.le_add_right]
-  · have p : (0 : ℝ) < (N + K : ℕ) := by positivity
-    exact Tests.Mods.kills_twist_obj.2 ((Category.id_comp _).trans (congrArg (·.hom) (q.kill y
-      (((d.smul (inv_pos.2 p).le).congr rfl (inv_smul_smul₀ p.ne' _)).of_le nef (by gcongr; simp)) fun _ _ => z ..)))
-  have ε0 := (isoError_nonneg _).trans (thick _ (dom mid le_rfl))
-  have := cost_twist_constant_pos r K; have := mem.1
-  grw [loss_tw nef mid, q.loss (η := ε) s mem.1 mem.2 (.of_abs nef (abs_of_nonneg mem.1).le) (fun c w => (bound _ (win w)).1) fun c w _ => ?_, ← N.le_add_right]
-  have k := thick _ (win w)
-  rw [add_right_comm, isoError_eq] at k
-  change len (M.obj _) ≤ rank (M.act _ _ s) + ε
-  linarith [rank_le_src (M.act (c + -((K : ℝ) • l.h)) (c + θ • l.h + -((K : ℝ) • l.h)) s)]
-
 variable {P R : Type} [Divisors P] {d : ℕ} [NeZero d] {X : Summit.Model P d} {H : (convex P).Convex} [Ring R] [BigLength R]
 
 instance self_wide_isWhole : X.self.wide.IsWhole := ⟨rfl⟩

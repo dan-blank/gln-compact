@@ -20,8 +20,6 @@ def units (p : ℕ) : Subgroup (Cl F) := .map (QuotientGroup.mk' _)
     mul_mem' := fun a b => ⟨mul_mem a.1 b.1, fun v m => by simp [a.2 v m, b.2 v m]⟩
     inv_mem' := fun a => ⟨inv_mem a.1, fun v m => by simp [a.2 v m]⟩ }
 
-theorem mem_units {c : Cl F} : c ∈ units F p ↔ c ∈ unitsAt F p := .rfl
-
 theorem units_le : units F p ≤ U F 1 := Subgroup.map_mono fun _ h => h.1
 
 theorem isCompact_units : IsCompact (units F p : Set (Cl F)) := by

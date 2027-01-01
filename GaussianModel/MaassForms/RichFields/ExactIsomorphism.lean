@@ -32,8 +32,6 @@ theorem symm : GraphIso R.relSymm F' F E' E := by
 theorem hom (φ : Hom Ω Ω') : GraphIso (φ R) (φ E') (φ E) (φ F') (φ F) := by obtain ⟨rfl, rfl, rfl, rfl⟩ := h; constructor <;> simp
 
 theorem relImage_le : R.relImage X ≤ F := fun _ m => h.mem_target.2 ((mem_relImage.1 m).imp fun _ => And.right)
-theorem le_relImage : F' ≤ R.relImage X := fun _ m => mem_relImage.2 ⟨0, zero_mem _, h.mem_slack.1 m⟩
-
 theorem relPreimage_relImage (X) : R.relPreimage (R.relImage X) = X ⊓ E ⊔ E' := by
   ext x; simp only [mem_relPreimage, mem_relImage, Lin.Sub.mem_sup, Lin.Sub.mem_inf, h.mem_source, h.mem_kernel]
   constructor
@@ -69,9 +67,6 @@ theorem excess_relImage (l : X ≤ E) (l' : E' ≤ Y) : exc (R.relImage X) (R.re
   have := h.le
   rw [excess_eq_rank_sub_rank_inf₂, inf_comm, ← h.relImage_inf l', h.rk_relImage, h.rk_relImage]
   simp only [excess_eq_rank_sub_rank_inf₂, inf_eq_left.2 l, show Y ⊓ X ⊓ E = X ⊓ Y by order, show X ⊓ Y ⊓ E' = X ⊓ E' by order]; ring
-
-theorem dist_relImage (x : X ∈ Set.Icc E' E) (y : Y ∈ Set.Icc E' E) : dist (R.relImage X) (R.relImage Y) = dist X Y := by
-  rw [dist_eq_excess_add_excess, h.excess_relImage x.2 y.1, h.excess_relImage y.2 x.1, dist_eq_excess_add_excess]
 
 end GraphIso
 

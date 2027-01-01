@@ -47,8 +47,4 @@ theorem measurable_archZetaIntegrand₂ (w : GL (Fin (m + 1)) ℝ → ℂ) (W' :
   unfold archZetaIntegrand
   exact ((hw.comp (GeneralLinearForms.Proofs₂.RankinSelbergBaseFubini.cont_up ℝ m.le_succ)).measurable.mul hW.measurable).mul (GeneralLinearForms.Proofs₂.LogDeterminantNearIdentity.mp_meas _)
 
-theorem dfin_sum_mul_exp {N : ℕ} (b : Fin N → ℂ) (l : Fin N → ℝ) : IsFiniteExponentialSum fun s => ∑ j, b j * exp ((s - 1 / 2) * l j) :=
-  ⟨N, fun j => b j * exp (-(1 / 2) * l j), l, fun s => Finset.sum_congr rfl fun j _ => by
-    rw [mul_assoc, ← Complex.exp_add]; congr 2; ring⟩
-
 end GeneralLinearForms.Proofs₂.ZetaIntegralClassDecomposition

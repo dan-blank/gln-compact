@@ -47,8 +47,6 @@ structure Short (w : ℕ) (δ e : ℝ) : Prop where
   thin : 2 * e ≤ w
   deep : (w : ℝ)⁻¹ ≤ e
 
-theorem Short.fits (s : Short w δ e) : Fits w (δ * (1 + δ)) (e * (1 + δ)) := by obtain ⟨⟩ := s; constructor <;> nlinarith
-
 abbrev Strips.Kb (A : Strips D G) (w : ℕ) (δ e ξ : ℝ) (g : G) := A.K w ξ (δ * (1 + δ)) (e * (1 + δ)) g
 
 end GaussianFoundations.Motives.Marks

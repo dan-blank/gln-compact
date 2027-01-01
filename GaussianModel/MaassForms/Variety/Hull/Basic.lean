@@ -100,11 +100,6 @@ theorem unnormalizedHull_mul_congr (n : k N) (m : k M.source) (l : 0 ≤ Λ) (e 
 theorem hull_mul_congr (n : k N) (m : k M.source) (l : 0 ≤ Λ) (e : N ⊓ A = N ⊓ A') : (sys N A * M).hull k Λ = (sys N A' * M).hull k Λ := by
   simp only [hull_eq_div, unnormalizedHull_mul_congr n m l e, rank_mul, rank_sys, excess_eq_rank_sub_rank_inf₂, e]
 
-theorem mul_le_quot_add (l : 0 ≤ Λ) (n : k N) (m : k M.source) (A C : Ω.Sub Unit) :
-    (sys N A * M).raw k Λ ≤ (sys N (A ⊔ C) * M).raw k Λ + Λ * (exc C A * M.rank) := by
-  have := M.rank_nonneg
-  grw [mul_le_add_inf n m l A (A ⊔ C), excess_mono₃ (inf_le_right : N ⊓ (A ⊔ C) ≤ _) (le_refl A), excess_sup_le₂, excess_self₃, zero_add]
-
 theorem mul_add_quot (kc : k C) (l : 0 ≤ Λ) (h : C ≤ N) (A : Ω.Sub Unit) (M : Sys Ω) :
     (sys C A * M).raw k Λ + (sys N (A ⊔ C) * M).raw k Λ ≤ (sys N A * M).raw k Λ := by
   obtain ⟨P, B, S, n, a, c, -, p, b, rfl⟩ := M.exists_apart₄ N A C A

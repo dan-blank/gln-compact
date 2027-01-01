@@ -421,19 +421,6 @@ end
 end
 section
 open NumberField Matrix MeasureTheory Filter Topology Set
-open scoped Matrix.Norms.Operator NNReal ComplexConjugate
-noncomputable section
-namespace ArchimedeanWhittakerTheory.Jac
-open AutomorphicRepresentationsGL RankinSelbergTheory
-open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (IsArchimedeanUnitriangular genericUnipotentCharacter)
-variable {K : Type} [Field K] [NumberField K] {m : ℕ}
-def Dec : Prop := ∀ (K : Type) [Field K] [NumberField K] (m M : ℕ), ∃ c : ℝ, ∀ e l μ f, Cone c μ → Sect e l μ f →
-  ∃ (C : ℝ) (r : ℕ), ∀ u, IsArchimedeanUnitriangular u → ∀ g, ‖f (ArchimedeanAntidiagonal K m * u * g)‖ ≤ C * ht g ^ r * (1 + ‖rI u‖) ^ (-(M : ℝ))
-end ArchimedeanWhittakerTheory.Jac
-end
-end
-section
-open NumberField Matrix MeasureTheory Filter Topology Set
 open scoped Matrix.Norms.Operator ComplexConjugate NNReal
 noncomputable section
 namespace ArchimedeanWhittakerTheory.JacquetIntegralInjectivity

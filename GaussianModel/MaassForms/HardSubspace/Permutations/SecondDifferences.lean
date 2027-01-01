@@ -95,21 +95,6 @@ theorem overlap_sub_le {σ} (c : Commute Δ σ) (low : ∀ (n : ℤ) t, act (Δ 
   have : a 1 ≤ 2 * ‖Δ.1 - 1‖ := by linarith [le_ciSup b 1]
   simpa only [a, pow_one] using this
 
-theorem dist_prod_le {l : List (Op K)ˣ} (c : l.Pairwise Commute) (off : s.P.Off l.prod.1.graph)
-    (h : ∀ Δ ∈ l, ‖Δ.1 - 1‖ ≤ δ ∧ ∀ (n : ℤ) t, act (Δ ^ n) (s.F (t + 1)) ≤ s.F t) :
-    dist (act l.prod s.U) s.U ≤ (4 * √(2 * l.length * δ) + 2) / T := by
-  have : s.overlap 1 - s.overlap l.prod ≤ 2 * l.length * δ := by
-    clear off
-    induction c with
-    | nil => simp
-    | cons c _ ih =>
-      rw [List.forall_mem_cons] at h; rw [List.prod_cons, List.length_cons, Nat.cast_succ]
-      linarith [ih h.2, s.overlap_sub_le (Commute.list_prod_right _ _ c) h.1.2, h.1.1]
-  simp only [overlap, map_one, RelIso.one_apply] at this
-  rw [act_apply, U, img_mix _ off (s.off ·), s.dist_mix (fun t => img_mem off (s.off t)) s.off]; gcongr
-  simp only [total, ← act_apply, dist_eq_two_mul_excess, rk_act, add_sub_cancel_right, ← mul_sum]
-  linarith [sum_excess_le_sqrt T s.anti (fun _ => rk_act ..) rk_le_one this]
-
 end Stack
 
 end Maass.HardSubspace₂.Permutations

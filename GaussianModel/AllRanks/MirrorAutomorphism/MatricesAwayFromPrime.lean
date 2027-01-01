@@ -69,9 +69,6 @@ theorem symm : Agree p g' g := ⟨a.2, a.1, a.3.symm⟩
 
 theorem trans (b : Agree p g' k) : Agree p g k := ⟨a.1, b.2, a.3.trans b.3⟩
 
-theorem mul_left (h : finiteGL k ∈ integralGL _) : Agree p (k * g) (k * g') :=
-  ⟨map_mul finiteGL k g ▸ mul_mem h a.1, map_mul finiteGL k g' ▸ mul_mem h a.2, by rw [map_mul, map_mul, a.3]⟩
-
 theorem div : Agree p (g * g'⁻¹) 1 := ⟨by simpa using mul_mem a.1 (inv_mem a.2), by simp, by rw [map_mul, map_inv, a.3, mul_inv_cancel, _root_.map_one]⟩
 
 theorem entry (i j) : forget p (g.1 i j - g'.1 i j) = 0 := (map_sub ..).trans (sub_eq_zero.2 congr($(a.3).1 i j))

@@ -16,8 +16,6 @@ local notation "I" => ℕ × ℕ × ℕ
 variable {P α β : Type} [Fintype α] [Fintype β] [Divisors P] {d : ℕ} {X : Model P d} {Y : X.Over} {H : (convex P).Convex} {𝕋 : EvenSiteBaseChange Y} {n : Deg H → ℕ}
   {R : Matrices Y.all 𝕋.base.C n} (S : GrMod (Y.all.deg H) (Spaces 𝕋.base.Cᵐᵒᵖ)) {a b h u o : Deg H} {r η ρ : ℝ} {pos : 0 < r} {𝒞 : Set (Deg H)}
 
-def Bijects (u : Deg H) (ρ η : ℝ) (a : Deg H) : Prop := ∀ ⦃s⦄, s ∈ Y.all.sec u → 1 - ρ ≤ ‖Y.fn s‖ → isoError (S.act a (a + u) (Y.all.of u s)) ≤ η
-
 def IsScalar (x : 𝕋.base.flat.Ring) (y : ℕ → Subring.center Y.Ring) : Prop :=
   ∃ D Q, X.Near D Q ∧ 𝕋.IsSlow Q (fun q => 𝕋.change.hom (Y.fn (y q.1))) ∧ mk₃ (fun q => 𝕋.change.hom (Y.fn (y q.1))) = 𝕋.base.flat.fn x
 
@@ -42,23 +40,5 @@ theorem hasRows : Rate.Fast.HasRows (Free.module 𝕋.base pos H) := fun a => (F
 
 variable (𝕋 pos u) in
 abbrev free := (toSpaces.obj ⟨_, hasRows (H := H) 𝕋 pos⟩).twist u
-
-namespace Maps
-variable (F : Maps R h u o pos 𝒞 (2 * η))
-
-abbrev hom (c : Deg H) : (free 𝕋 u pos).obj c ⟶ sp (free_ne_top (Fin (n (c + o))) _) := spMap (hasRows 𝕋 pos (c + u)) _ (F.φ c)
-
-variable (k : Shows R S) (big : X.IsBig u) (ρ0 : 0 < ρ) (η0 : 0 < η) (first : Bijects S u ρ η h) (rest : ∀ c ∈ 𝒞, Bijects S u ρ η (c + o) ∧ Bijects S u ρ η (c + o + u))
-  (ma : a ∈ 𝒞) (mb : b ∈ 𝒞) {τ : I → Y.Ring} {s : 𝕋.base.flat.Ring}
-include k rest
-
-include big ρ0 η0 first
-
-include ma mb
-
-variable (large : X.IsBig H) (wide : ∃ δ > (0 : ℝ), δ • H.1 ≤ u)
-include large wide
-
-end Maps
 
 end FormsAsCovers.Summit.Far.Tame

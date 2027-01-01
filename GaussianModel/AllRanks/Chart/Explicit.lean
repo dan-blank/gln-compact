@@ -114,13 +114,6 @@ theorem bounded (h : IsPoly d R X) : Bounded R X := by
   | smul _ b a => exact b.smul a
   | @sum ι R A _ X _ b a => exact .sum_many (f := fun i a => X ⟨i, a⟩) b a
 
-theorem star (h : IsPoly d R X) : IsPoly d R fun i => star (X i) := by
-  induction h with
-  | term a b c e => simpa using term a b c e
-  | add _ _ a b => simpa using a.add b
-  | @smul _ _ _ c _ b a => simpa using a.smul (c := fun i => Star.star (c i)) (b.mono (by simp))
-  | sum _ b a => simpa using a.sum b
-
 theorem negligible_mul {𝕜 : Type} [RCLike 𝕜] (h : IsPoly d R X) (N₀ : Window) : ∃ C : ℕ, ∀ (κ : Type) (S : κ → ℝ) (f : κ → ι) (u : κ → P → 𝕜),
     (Bounded S fun k => R (f k)) → BoundedTame S u → NegligibleOn S (fun k => chain ⁻¹' Omega N₀ (big (R (f k)) ^ C)) u →
     Negligible S fun k => cls (u k) * X (f k) := by
@@ -172,8 +165,6 @@ theorem smul (h : Explicit d ξ) (c : ℂ) : Explicit d (c • ξ) :=
   let ⟨_, a, b⟩ := h; ⟨_, a.smul (.const c), ((Bounded.const c).smul_negligible b).congr fun _ => smul_sub ..⟩
 
 theorem neg (h : Explicit d ξ) : Explicit d (-ξ) := by simpa using h.smul (-1)
-
-theorem star : Explicit d ξ → Explicit d (star ξ) := fun ⟨_, a, b⟩ => ⟨_, a.star, b.mono fun _ => by rw [← star_sub, norm_star]⟩
 
 theorem exists_slow (h : Explicit d ξ) (R : ι → ℝ) : ∃ (S : ι → ℝ) (X : ι → Class P), IsPoly d S X ∧
     (∀ l : ℕ, ∃ M, ∀ i, big (S i) ^ l ≤ M * big (R i)) ∧ Negligible R fun i => ξ - X i := by

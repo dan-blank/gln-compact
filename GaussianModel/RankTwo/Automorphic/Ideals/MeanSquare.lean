@@ -106,7 +106,4 @@ theorem mean_eigenvalue : Mean (fun v => (‖f.α v + f.β v‖ ^ 2 : ℝ)) 1 :=
   convert E.residue (A := (· - 1)) (by fun_prop) (by rw [o]; split <;> simp) u fun s l => (e s l).2
   rw [analyticOrderNatAt, analyticOrderNatAt, o, u.analyticOrderAt_eq_zero.2 n]; split <;> simp
 
-theorem meanSquare_eigenvalue : MeanSquare (f.α + f.β) 1 := fun ℓ l =>
-  mul_comm 1 ℓ ▸ Mean.tendsto (r := 1) (mean_eigenvalue f) (fun _ => sq_nonneg _) l
-
 end Automorphic

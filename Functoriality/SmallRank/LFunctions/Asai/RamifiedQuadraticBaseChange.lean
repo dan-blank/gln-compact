@@ -63,41 +63,4 @@ theorem per (hb : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (P : Tempered
   obtain ⟨ρ', e'⟩ := bc1 hb P M Pk hF Q.C₁ h h1
   exact ⟨ρ', e', sd_iff P M Pk Q.C₁ h hR hD tX eR eD eX ne2 h1 e'⟩
 end QuadraticCMBaseChange
-open QuadraticCMBaseChange in
-theorem bCq (_I : AutomorphicTensorProduct.In) (hb : TotallyRealFunctoriality.WeakBaseChangeRealOrCM) (P : TemperedTraceOrthogonality) (D : Dua) (M : DirichletMeanRules₂) (Pk : PlK) : BCq := by
-  intro F _ hF ρ χ h uχ
-  obtain ⟨R, tR, eR⟩ := tw D h uχ
-  obtain ⟨Dd, tD, eD⟩ := QuadraticCMBaseChange.dual D Pk h
-  let H : Set (Hecke F) := {η | ∃ Q : TotallyRealFunctoriality.QuadraticTowerSquare F, Q.χ₁ = η ∧ ∀ a, η.χ a ^ 2 = 1}
-  have uh : ∀ η ∈ H, UH η := fun η ⟨_, _, hq⟩ a => by
-    have : ‖((η.χ a : ℂˣ) : ℂ)‖ ^ 2 = 1 := by
-      rw [← norm_pow, ← Units.val_pow_eq_pow_val, hq a]; simp
-    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 this
-  have sn : ∀ η ∈ H, ∀ᶠ v in cofinite, cx η v = 1 ∨ cx η v = -1 := fun η ⟨Q, e, _⟩ => e ▸ sign' Q.C₁
-  have inf : H.Infinite := by
-    intro hfin
-    let B : Finset (AutomorphicTensorProduct.Pl F) := hfin.toFinset.biUnion fun η => (Filter.eventually_cofinite.1 (LocalCoefficients.BaseChangeRankOne.unr_ae η)).toFinset
-    obtain ⟨Q, -, hq, -, p₁, hp, p₂, -, hr, -⟩ := TotallyRealFunctoriality.v4 F B hF
-    refine hp (Finset.mem_biUnion.2 ⟨Q.χ₁, hfin.mem_toFinset.2 ⟨Q, rfl, fun a => (hq a).1⟩, (Set.Finite.mem_toFinset _).2 hr⟩)
-  have i1 := ip2 P h h
-  rw [if_pos rfl] at i1
-  have i2 := ip2 P tD tD
-  rw [if_pos rfl] at i2
-  have f1 := bad_fin M Pk P D H uh sn (tr {ρ}) (tr {ρ}) _ (tr_bd Pk h) i1
-  have f2 := bad_fin M Pk P D H uh sn (tr {R}) (tr {Dd}) _ (tr_bd Pk tD) i2
-  have inf' := (inf.sdiff f1).sdiff f2
-  let e := inf'.natEmbedding
-  have hH : ∀ i, (e i).1 ∈ H := fun i => (e i).2.1.1
-  have ex : ∀ i, ∃ Q : TotallyRealFunctoriality.QuadraticTowerSquare F, Q.χ₁ = (e i).1 := fun i => (hH i).imp fun Q x => x.1
-  choose Q hQ using ex
-  have u : ∀ i, UH (Q i).χ₁ := fun i => by rw [hQ]; exact uh _ (hH i)
-  have ex2 := fun i => per hb P D M Pk hF h tR tD eR eD (Q i) (u i)
-    (fun c => (e i).2.1.2 ⟨hH i, by rw [← hQ]; exact c⟩) (fun c => (e i).2.2 ⟨hH i, by rw [← hQ]; exact c⟩)
-  choose ρ' hρ using ex2
-  refine ⟨Q, ρ', fun i j => ?_, hρ⟩
-  have := orth P D M Pk (u i) (u j)
-  have c : ((Q i).χ₁ = (Q j).χ₁) ↔ i = j := by
-    rw [hQ, hQ]
-    exact Subtype.val_injective.eq_iff.trans e.injective.eq_iff
-  simpa only [c] using this
 end CyclicBaseChange.A

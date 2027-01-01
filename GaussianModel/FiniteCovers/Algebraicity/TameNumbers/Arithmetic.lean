@@ -36,9 +36,6 @@ theorem Tiny.of_le (t : I.Tiny g) (le : ∀ᶠ i in I.𝒰, |f i| ≤ g i) : I.T
   t.mono (le.mono fun _ h => h.trans (le_abs_self _))
 
 theorem Tiny.abs (s : I.Tiny f) : I.Tiny fun i => |f i| := s.mono (by simp)
-theorem Tiny.neg (s : I.Tiny f) : I.Tiny fun i => -f i := s.mono (by simp)
-theorem Tiny.sub (s : I.Tiny f) (t : I.Tiny g) : I.Tiny fun i => f i - g i := s.add t.neg
-
 theorem Tiny.mul_tame (s : I.Tiny f) (t : I.Tame g) : I.Tiny fun i => f i * g i := by
   simpa only [mul_comm] using t.mul_tiny s
 

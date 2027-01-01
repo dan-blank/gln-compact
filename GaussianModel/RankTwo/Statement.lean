@@ -56,6 +56,4 @@ def Powers : Prop := ∀ m, ∃ (L : ℂ → ℂ) (poles : Multiset ℝ), Differ
 
 end Eigenform
 
-def Claims : Prop := ∀ (F : Type) [Field F] [NumberField F] (f : Eigenform F), f.Riemann ∧ f.Ramanujan ∧ f.Powers
-
 end RankTwoForms.Statement

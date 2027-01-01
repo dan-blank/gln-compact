@@ -1,7 +1,15 @@
-import Functoriality.SmallRank.Statements.MaassForms.ModerateGrowth
+import Functoriality.SmallRank.Statements.MaassForms.Classical
 import Functoriality.SmallRank.Assembly.TensorProduct.Main
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
-import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.PrincipalSeriesExponent
+import Functoriality.SmallRank.PadicGroups.TemperedGL2.AtkinOperatorPrincipalSeries
+import Functoriality.SmallRank.PadicGroups.TemperedGL2.Dichotomy
+import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Converse
+import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.Computation
+import Functoriality.SmallRank.AutomorphicForms.RamanujanSelbergGL2.LocalVector
+import Functoriality.SmallRank.AutomorphicForms.AdelicDefinitionsGL2.Main
+import Functoriality.SmallRank.Assembly.RamanujanSelbergGL2.Main
+import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.BoundedAndSmooth
+import Functoriality.SmallRank.AutomorphicForms.ModerateGrowthGL2.LatticeCuspMeans
 import Functoriality.SmallRank.LFunctions.ArtinConjecture.ArtinDedekind
 import Functoriality.SmallRank.LFunctions.SatoTate.RankTwoProducts
 import Functoriality.SmallRank.LFunctions.SatoTate.HeckeCharacterSatake

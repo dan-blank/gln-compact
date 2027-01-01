@@ -142,8 +142,6 @@ theorem mono (h : PS f D B) (hD : D ≤ D') (hB : B ≤ B') : PS f D' B' :=
   fun t ρ h1 h2 => bd_mono (norm_nonneg _) (h t ρ h1 h2) h1 hD hB
 theorem nonneg (h : PS f D B) : 0 ≤ B := by
   have := (norm_nonneg _).trans (h 0 1 le_rfl (by simp)); simpa using this
-theorem add (h : PS f D B) (h' : PS g D B') : PS (f + g) D (B + B') := fun t ρ h1 h2 => by
-  rw [map_add, add_mul]; exact (norm_add_le _ _).trans (add_le_add (h t ρ h1 h2) (h' t ρ h1 h2))
 theorem sub (h : PS f D B) (h' : PS g D B') : PS (f - g) D (B + B') := fun t ρ h1 h2 => by
   rw [map_sub, add_mul]; exact (norm_sub_le _ _).trans (add_le_add (h t ρ h1 h2) (h' t ρ h1 h2))
 theorem mul (h : PS f D B) (h' : PS g D' B') : PS (f * g) (D + D') (B * B') := fun t ρ h1 h2 => by

@@ -13,7 +13,6 @@ import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.TraceCong
 
 namespace AutomorphyLifting.X
 open AutomorphicTensorProduct.TensorProductFromCohomology
-theorem inW : AbelianAutomorphicInductionAnyWeight := indW_of_inS lifting_first_hypotheses_hold E.at' lifting_auxiliary_third_holds
 variable (s : UnitaryTraceFormula.TwistedSpectralExpansion)
 include s
 theorem udX : E.UnitaryFormsExistEveryRank := E.ud (E.inp s)

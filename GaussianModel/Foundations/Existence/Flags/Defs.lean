@@ -65,8 +65,6 @@ def fprod (s : Finset I) (y : I → Flag α) : Flag α := (s.toList.map y).foldr
 section
 variable [Sited L] [Complete L]
 
-def total (π : I → Perm Site) (s : Finset I) (z : RankOneConstantFlag L) : RankOneConstantFlag L := fsum s fun i => img (perm (π i)) z
-
 def power (π : I → Perm Site) (s : Finset I) (ζ : RankOneConstantFlag L) : RankOneConstantFlag L := fprod s fun i => img (perm (π i)) ζ
 
 end
@@ -79,13 +77,7 @@ structure Gain (P : α → Prop) (θ : α → ℝ) (a b : ℝ) : Prop where
   le {A} : P A → θ A ≤ b * rk A
   ge {A} : P A → a * (rk (⊤ : α) - rk A) ≤ θ ⊤ - θ A
 
-def layer (H : α → ℝ≥0∞) (y : Flag α) : ℝ≥0∞ := ∫⁻ s in Ioi 0, H (y s)
-
 variable [MeasurableSpace Ω]
-
-structure Random (y : Ω → Flag α) (a b : ℝ) : Prop where
-  measurable : StronglyMeasurable y
-  lawSupportedIn₂ (ω) : (y ω).LawSupportedIn (Icc a b)
 
 variable [Tensor L] {ι : Type} [Finite ι]
 
@@ -94,7 +86,5 @@ structure Integral (u : Label L Ω) (S : Set Site) (y : Ω → Flag (L.Sub ι)) 
   «on» (ω s) : On Sᶜ (y ω s)
   bounded : ∃ a b, ∀ ω, (y ω).LawSupportedIn (Icc a b)
   step (s) : u.HasIntegral (y · s) (Y s)
-
-def flagIntegral (u : Label L Ω) (y : Ω → Flag (L.Sub ι)) : Flag (L.Sub ι) := Classical.epsilon fun Y => ∀ s, u.integral (y · s) = Y s
 
 end GaussianFoundations.Existence.Flags

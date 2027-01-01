@@ -115,16 +115,6 @@ theorem tendsto_isoError (f : X ⟶ Y) : Tendsto (fun i => isoError (f.hom i)) �
 theorem isIso_iff {f : X ⟶ Y} : IsIso ((Q _).map f) ↔ Tendsto (fun i => isoError (f.hom i)) 𝒰 (𝓝 0) :=
   isoError_eq_zero_iff.symm.trans ⟨fun h => h ▸ tendsto_isoError f, tendsto_nhds_unique (tendsto_isoError f)⟩
 
-theorem tendsto_homology (S : ShortComplex (BddFamily 𝒰 C)) :
-    Tendsto (fun i => len (S.map (BddFamily.eval 𝒰 C i)).homology) 𝒰 (𝓝 (len (S.map (Q _)).homology)) := by
-  rw [len_homology_map, one_mul]
-  exact (BddFamily.tendsto_len S.homology).congr fun i => (len_congr (S.mapHomologyIso (BddFamily.eval 𝒰 C i))).symm
-
-theorem exact_iff (S : ShortComplex (BddFamily 𝒰 C)) :
-    (S.map (Q _)).Exact ↔ Tendsto (fun i => len (S.map (BddFamily.eval 𝒰 C i)).homology) 𝒰 (𝓝 0) := by
-  rw [ShortComplex.exact_iff_isZero_homology, ← len_eq_zero_iff]
-  exact ⟨fun h => h ▸ tendsto_homology S, tendsto_nhds_unique (tendsto_homology S)⟩
-
 section
 variable (𝒰) (G : ∀ i, A ⥤ C i) (h : ∀ X, isBdd 𝒰 C fun i => (G i).obj X) {X Y : A}
 
@@ -161,9 +151,6 @@ abbrev toFamily (G : ∀ i, LenFunctor K A (C i) (c i)) (t : Tendsto c 𝒰 (�
 abbrev ulim (G : ∀ i, LenFunctor K A (C i) (c i)) (t : Tendsto c 𝒰 (𝓝 d)) : LenFunctor K A (Ultra 𝒰 C) d :=
   (toFamily 𝒰 G t).trans (NullSerreQuotient.functor K (BddFamily 𝒰 C))
 
-abbrev const (K : Type*) [Ring K] (A : Type*) [Category A] [Abelian A] [SemiLength A] [Linear K A] :
-    LenFunctor K A (Ultra 𝒰 fun _ => A) 1 := ulim 𝒰 (fun _ => .id K A) tendsto_const_nhds
-
 abbrev family (F : ∀ i, LenFunctor K (C i) (D i) (c i)) (t : Tendsto c 𝒰 (𝓝 d)) : LenFunctor K (BddFamily 𝒰 C) (BddFamily 𝒰 D) d :=
   haveI l (X : BddFamily 𝒰 C) : Tendsto (fun i => len ((F i).obj (X.obj i))) 𝒰 (𝓝 (d * len X)) :=
     (t.mul X.tendsto_len).congr fun i => (len_obj (F i).toFunctor _).symm
@@ -171,9 +158,6 @@ abbrev family (F : ∀ i, LenFunctor K (C i) (D i) (c i)) (t : Tendsto c 𝒰 (�
   haveI _r (i : ι) := comp_preservesFiniteColimits (BddFamily.eval 𝒰 C i) (F i).toFunctor
   { toFunctor := BddFamily.lift 𝒰 (fun i => BddFamily.eval 𝒰 C i ⋙ (F i).toFunctor) fun X => isBdd_of_tendsto (l X)
     scales := ⟨fun X => (l X).limUnder_eq⟩ }
-
-abbrev ultra (F : ∀ i, LenFunctor K (C i) (D i) (c i)) (t : Tendsto c 𝒰 (𝓝 d)) : LenFunctor K (Ultra 𝒰 C) (Ultra 𝒰 D) d :=
-  (family 𝒰 F t).neglect
 
 end LenFunctor
 

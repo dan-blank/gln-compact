@@ -32,8 +32,6 @@ include h
 theorem exists_pair : ∃ (R : LPoint (M k × M k) L) (_ : R.Full), P = R.point (·.1) ∧ Q = R.point (·.2) :=
   ⟨(pi ![P, Q]).map fun p => (p 0, p 1), inferInstance, by rw [LPoint.point_map _ _]; exact (h 0).symm, by rw [LPoint.point_map _ _]; exact (h 1).symm⟩
 
-theorem symm : Joint ![Q, P] := by obtain ⟨R, _, rfl, rfl⟩ := h.exists_pair; exact R.joint_pair
-
 theorem smul (a b : GaussianInt) : Joint ![a • P, b • Q] := by
   obtain ⟨R, _, rfl, rfl⟩ := h.exists_pair; rw [R.smul_point a, R.smul_point b]; exact R.joint_pair
 
@@ -52,8 +50,6 @@ theorem add_mem (p : K (P line)) (q : K (Q line)) : K ((P + Q) E) :=
   mem (h.add_apply (E := line) (Classical.arbitrary _) ▸ K.kcomap (K.sup (K.left (mem p _)) (K.right (mem q _)))) E
 
 end Joint
-
-theorem Joint.pair {P : σ → Point k L} (h : Joint P) (j l) : Joint ![P j, P l] := by obtain ⟨R, _, rfl⟩ := h.exists; exact R.joint_pair
 
 theorem Joint.pi_smul {P : σ → Point k L} (h : Joint P) (a : σ → GaussianInt) : pi (fun j => a j • P j) = (pi P).map fun p j => a j • p j := by
   rw [← (pi P).pi_point (φ := fun j p => a j • p j) (by fun_prop)]; congr; funext j; rw [← h j, LPoint.smul_point _ _]

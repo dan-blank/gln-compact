@@ -21,12 +21,6 @@ namespace Big
 
 def Has (Q : 𝔸.Large R → Prop) (E : Big 𝔸 R) : Prop := ∀ X, mk X = E → Q X
 
-theorem has_mk {Q} (q : IsTriClass Q) (h : Q X) : (mk X).Has Q := fun _ e => q.iso (mk_eq.1 e).some.symm h
-
-theorem Has.cone {Q} (q : IsTriClass Q) (tw : ∀ X g, Q X → Q ((𝔸.twist R g).obj X)) (h : E.Has Q) (y) : (E.cone y).Has Q := by
-  obtain ⟨X, rfl⟩ := E.exists_mk
-  exact has_mk q (tw _ _ (q.ext₃ (Descent.ext_cone _) (h _ rfl) (tw _ _ (h _ rfl))))
-
 end Big
 open Big
 

@@ -11,7 +11,6 @@ import GaussianModel.MaassForms.RichFields.CountableSaturation
 import GaussianModel.RankTwo.Foundations.ValuedLimits.ReducedTests
 import GaussianModel.RankTwo.Foundations.ValuedLimits.TensorElementaryDivisors
 import GaussianModel.MaassForms.AdicConstants.BoundedMatrices
-import GaussianModel.SteinbergRankThree.Labels.CutAxioms
 import GaussianModel.Ramanujan.Labels.Defs
 import GaussianModel.SteinbergRankThree.Adic.OperatorCalculus
 import GaussianModel.SteinbergRankThree.Adic.Lattice.ColumnModules
@@ -38,7 +37,6 @@ noncomputable section
 namespace SteinbergForms.Filling.Stokes
 open GaussianFoundations hiding deg
 open Maass RankTwoForms ValuedField Filter Topology MeasureTheory MulOpposite Set
-open SteinbergRankThree (Bop AdicField)
 open SteinbergRankThree.Datum (ℓ)
 open scoped Pointwise NNReal MatrixGroups
 variable {m : ℕ} [m.AtLeastTwo]

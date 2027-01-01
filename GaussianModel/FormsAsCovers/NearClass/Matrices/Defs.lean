@@ -30,13 +30,6 @@ variable {K F G : Type} [OpField K] [OpField F] [Consts K F] [AddCommGroup G] [P
 
 def Small (η : ℝ) (x : C.ι → F) : Prop := ∃ z : K, ‖z‖ ≤ η ∧ ∀ᶠ i in C.thin, ∃ y, ‖x i - y * emb K F z‖ ≤ η * ‖C.p i‖
 
-structure Acts (η : ℝ) (s : F) (γ : K) (d : G) : Prop where
-  nonneg : 0 ≤ d
-  lies : Lies (C.S ∪ C.g '' C.S)ᶜ s
-  lies' : Lies (C.g '' C.S)ᶜ γ
-  deg {w} : 0 ≤ w → w + d ≤ C.top → ‖(1 - C.V (w + d)) * γ * C.V w‖ ≤ η
-  near {w} : 0 ≤ w → w + d ≤ C.top → C.Small η fun i => (C.e i * emb K F γ - s * C.e i) * emb K F (C.V w)
-
 def pairs (v w : G) : K := C.g • C.V v * C.V w
 
 structure Swaps (i : C.ι) (η : ℝ) (m θ : K) (v w : G) : Prop where

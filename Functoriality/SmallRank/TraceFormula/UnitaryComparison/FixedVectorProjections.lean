@@ -17,11 +17,6 @@ def eU (L : G →* (E →L[ℂ] E)) (U : Subgroup G) : E →L[ℂ] E := pj fun k
 section
 variable {L : G →* (E →L[ℂ] E)} {U : Subgroup G}
 theorem Uni.comp (h : Uni L) (i : H →* G) : Uni (L.comp i) := fun g => by simp [h (i g)]
-theorem Uni.norm (h : Uni L) (g) : ‖L g‖ ≤ 1 := by
-  have := CStarRing.norm_star_mul_self (x := L g)
-  rw [h, ← map_mul, inv_mul_cancel, map_one] at this
-  have h1 : ‖(1 : E →L[ℂ] E)‖ ≤ 1 := ContinuousLinearMap.norm_id_le
-  nlinarith [norm_nonneg (L g)]
 theorem e_fixed {k} (hk : k ∈ U) (v) : L k (eU L U v) = eU L U v :=
   sub_eq_zero.1 (apply_kernelProjection (S := fun k : U => L k - 1) v ⟨k, hk⟩)
 theorem L_e {k} (hk : k ∈ U) : L k * eU L U = eU L U := ContinuousLinearMap.ext (e_fixed hk)
@@ -442,31 +437,6 @@ theorem step (hu : Uni L) (hi : Irr L) (l : Loc H) {J : Subgroup l.G} {U U' : Su
 variable {ι : Type} (l : ι → Loc H) (H₀ : Subgroup H)
 def fam (J : ∀ u, Subgroup (l u).G) : Subgroup H := H₀ ⊓ ⨅ u, (J u).comap (l u).p
 variable {l H₀}
-def Reps {G Y : Type} [Group G] (K J : Subgroup G) (a : Y → G) : Prop :=
-  (∀ y, a y ∈ K) ∧ ∀ k ∈ K, ∃! y, (a y)⁻¹ * k ∈ J
-theorem cut (hu : Uni L) {U : Subgroup H} {T : E →L[ℂ] E} {v} (hv : ∀ u ∈ U, L u v = v) (T0 : T v ≠ 0) :
-    ∃ Z : Submodule ℂ E, IsClosed (Z : Set E) ∧ (∃ w ∈ Z, w ≠ 0) ∧ (∀ w ∈ Z, ∀ u ∈ U, L u w = w) ∧
-      (∀ w ∈ Z, T w = 0 → w = 0) ∧ ∀ a, Commute (L a⁻¹) (T * eU L U) → ∀ w ∈ Z, L a w ∈ Z := by
-  let N := kerS fun _ : Unit => T * eU L U
-  have mN : ∀ y, y ∈ N ↔ T (eU L U y) = 0 := fun y => mem_kerS.trans ⟨fun h => h (), fun h _ => h⟩
-  have ee : ∀ y, eU L U (eU L U y) = eU L U y := fun y => congrArg (· y) e_e
-  have fx : ∀ w ∈ Nᗮ, eU L U w = w := fun w hw => by
-    have a := (Submodule.mem_orthogonal _ _).1 hw (w - eU L U w) ((mN _).2 (by rw [map_sub, ee, sub_self, map_zero]))
-    have b : ⟪w - eU L U w, eU L U w⟫_ℂ = 0 := by
-      rw [← ContinuousLinearMap.adjoint_inner_left, ← ContinuousLinearMap.star_eq_adjoint, e_star, map_sub, ee,
-        sub_self, inner_zero_left]
-    rw [eq_comm, ← sub_eq_zero, ← inner_self_eq_zero (𝕜 := ℂ), inner_sub_right, a, b, sub_zero]
-  have : CompleteSpace N := (kerS_closed _).completeSpace_coe
-  refine ⟨Nᗮ, N.isClosed_orthogonal, ?_, fun w hw u h => by rw [← fx w hw]; exact e_fixed h w,
-    fun w hw h => inner_self_eq_zero.1 ((Submodule.mem_orthogonal _ _).1 hw w ((mN _).2 (by rwa [fx w hw]))),
-    fun a ha w hw => (Submodule.mem_orthogonal _ _).2 fun y hy => ?_⟩
-  · refine (Submodule.ne_bot_iff _).1 fun e => T0 ?_
-    have := (mN v).1 ((Submodule.orthogonal_eq_bot_iff.1 e) ▸ trivial)
-    rwa [e_fix hv] at this
-  · rw [← ContinuousLinearMap.adjoint_inner_left, ← ContinuousLinearMap.star_eq_adjoint, hu]
-    refine (Submodule.mem_orthogonal _ _).1 hw _ ((mN _).2 ((congrArg (· y) ha.eq).symm.trans ?_))
-    exact (congrArg (L a⁻¹) ((mN y).1 hy)).trans (map_zero _)
-
 end UnitaryTraceComparison.Vec
 end
 end

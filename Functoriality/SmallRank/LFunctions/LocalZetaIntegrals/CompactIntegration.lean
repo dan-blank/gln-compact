@@ -91,20 +91,6 @@ theorem δ_all (μ : Fin n → ℤ) :
   rw [δBh_eq, δnh_eq, ← Real.rpow_add (residueCard_pos₃ v), ← Real.rpow_add (residueCard_pos₃ v), ex,
     ← Finset.sum_neg_distrib, ← Finset.sum_add_distrib, ← Finset.sum_add_distrib, Finset.mul_sum]
   exact congrArg _ (Finset.sum_congr rfl fun i _ => by ring)
-theorem term {M : Mp n v ψ} (h : SectionIntegrandEquivariance M) {P f} (hf : IsSec M P 0 f) (Φ : SchwartzBruhatSpace n v)
-    (W : Sp n (Fv F v) → ℂ) (μ) (x : M.G) :
-    (δinv n v μ : ℂ) * (W (mS (tμ n v μ) * M.pr x) * wPhi M Φ f (mS (tμ n v μ) * M.pr x)) =
-      (qv v ^ ex n μ : ℝ) * W (mS (tμ n v μ) * M.pr x) *
-        (M.ω x Φ).1 (eA n _ ᵥ* (tμ n v μ).val) * f x (tμ n v μ) := by
-  rw [(h P 0 f Φ hf).2.2.1, norm_det_tμ]
-  have : ((qv v ^ ex n μ : ℝ) : ℂ) = δinv n v μ * ((qv v ^ (-∑ i, μ i) : ℝ) : ℂ) ^ ((0 : ℂ) + 1 + n / 2) := by
-    have e : ((0 : ℂ) + 1 + n / 2) = ((1 + n / 2 : ℝ) : ℂ) := by push_cast; ring
-    rw [e, ← Complex.ofReal_cpow (zpow_pos (residueCard_pos₃ v) _).le, ← Complex.ofReal_mul, δinv_eq,
-      ← Real.rpow_intCast, ← Real.rpow_mul (residueCard_pos₃ v).le, ← Real.rpow_add (residueCard_pos₃ v), ex]
-    push_cast
-    rw [← Finset.sum_neg_distrib, Finset.sum_mul, ← Finset.sum_add_distrib]
-    exact congrArg _ (congrArg _ (Finset.sum_congr rfl fun i _ => by ring))
-  rw [this]; ring
 theorem eA_vecMul_torus_eq_single (m : ℕ) (μ : Fin (m + 1) → ℤ) : eA (m + 1) (Fv F v) ᵥ* (tμ (m + 1) v μ).val =
     Pi.single (Fin.last m) (unif v ^ μ (Fin.last m)).val := by
   rw [eA_succ_eq_single_last, tμ, diagonalGL_val]

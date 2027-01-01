@@ -40,23 +40,4 @@ def CrystallineWeightZeroOddRank : Prop := ∀ (l n : ℕ) [Fact l.Prime] (K : F
   Rg π → π.Wt 0 → IsDefiniteUnitaryBaseField l n K → IsAttachedIntegerExponent π ι (hf n) R → Irr (Gal K) (red R) →
   ∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P → TameTaylorWilesSystems.Box n (n - 1) K P R
 
-def MinimalLiftingOddRank : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι (π' : Cusp K (Fin a)) R'
-  (T₁ : Finset (Ideal Zb)), Known K ι π' R' ∅ → IsDefiniteUnitaryBaseField l a K → Big K (red R') → GreenbergWilesCohomology.Reps (kp K) T₁ →
-  (∀ P ∈ T₁, (l : Zb) ∈ P) → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → ∃ P' ∈ T₁, Same (kp K) P' P) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → PadicHodge.D.cris a l K P R' ∧ PadicHodge.D.dR a l K P R' (eta l a)) ∧
-  ∀ R, Tgt K R R' ∅ → (∀ P ∈ T₁, simB PadicHodge.D a l K P R R') → ∃ π, Out ι π' π R ∅ ∅ ∅
-def IharaAvoidanceParahoricOddRank : Prop := ∀ a : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι
-  (π' : Cusp K (Fin a)) R' (Y : TameTypeData l a), Known K ι π' R' ∅ → IsDefiniteUnitaryBaseField l a K → Lrg C l K →
-  Y.Ok K ∅ (red R') → Big K (red R') →
-  (∀ (b : Bool) R, Tgt K R R' (Y.U K) → (∀ P : Ideal Zb, P.IsMaximal → Y.S K b P R) →
-    (b → ∀ P ∈ Y.T, TameTaylorWilesSystems.Exact (Y.n P) (gen R (Y.τ P)).val) →
-    ∃ π, Out ι π' π R ∅ (Y.U K) ∅ ∧ Y.Lev ι b π) ∧
-  ∃ E₀ : Cf l, FiniteDimensional ℚ_[l] E₀ ∧ ∀ E, E₀ ≤ E → FiniteDimensional ℚ_[l] E →
-    ∀ (A : CompleteNoetherianLocalAlgebra E) (r : Rep a A.R), IsLift E (Gal K) (red R') (maximalIdeal A.R) r →
-      Pol (kp K) K (fun g => algebraMap _ A.R (integralCyclotomicChar E g)) r →
-      (∀ P : Ideal Zb, P.IsMaximal → P ∉ Y.U K → (l : Zb) ∉ P → Unram K P r) →
-      (∀ P : Ideal Zb, P.IsMaximal → ((l : Zb) ∈ P ∨ P ∈ Y.T) →
-        Lim (loc K P) (red R') A r (Y.S K false P)) →
-      ∀ g ∈ Gal K, ∀ i, IsIntegral (OE E) ((r g).val.charpoly.coeff i)
-
 end AutomorphyLifting

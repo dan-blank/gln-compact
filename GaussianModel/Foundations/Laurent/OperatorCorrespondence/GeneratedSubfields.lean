@@ -96,11 +96,4 @@ theorem Generates.substitute {k : F →ₒ E} {t : Scalar E} (h : Generates (Sum
     (i.evalAt s) C k i (by simp) r fun g p => ⟨_, k.smul_evalAt .., i.smul_evalAt ..⟩
   exact ⟨φ, OpHom.ext fun x => by simpa using e (C x), (algebraMap _ R).injective (by simpa using e X)⟩
 
-theorem exists_rational (i : F →ₒ R) (i' : F →ₒ R') (s : Scalar R) (s' : Scalar R') (r : ∀ p, ‖i'.evalAt s' p‖ = ‖i.evalAt s p‖) :
-    ∃ (E : Type) (_ : OpField E) (k : F →ₒ E) (t : Scalar E) (j : E →ₒ R) (j' : E →ₒ R'),
-      j.comp k = i ∧ j.scalar t = s ∧ j'.comp k = i' ∧ j'.scalar t = s' := by
-  obtain ⟨E, _, k, t, j, g, e, q⟩ := exists_adjoin i fun _ : Unit => s
-  obtain ⟨j', h⟩ := Generates.substitute (t := t ()) g i' s' fun p => by rw [← j.rank_map, j.map_evalAt, e, q, r]
-  exact ⟨E, _, k, t (), j, j', e, q _, h⟩
-
 end GaussianFoundations.Laurent

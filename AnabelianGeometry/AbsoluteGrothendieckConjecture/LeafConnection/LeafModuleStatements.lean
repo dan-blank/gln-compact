@@ -135,18 +135,6 @@ def PolynomialActsOnSpecialisation (a : Fin m → ℕ∞) (n : ℕ) (Γ : Finset
 end LeafData₂
 variable (p)
 
-def LineLatticeStatement : Prop := ∀ (M : Dat p) (CC : Type) [NontriviallyNormedField CC] [IsUltrametricDist CC]
-    [CompleteSpace CC] [IsAlgClosed CC] (io : ℂ_[p] →+* CC) (β : Fin 1 → (Fin M.h → ℤ_[p]) → CC) (w : Fin 1 → ℤ)
-    (L : LeafModule₂ p CC 0 M.h M.R M.f) (r : Fin 1 → ℝ), L = M.lf io β w → M.L1 → M.Tan io β w → Gen β r →
-    ∃ (a : ℕ) (v : Fin M.n → Fin M.R → PS 0 CC) (B : Matrix (Fin M.n) (Fin M.n) (PS 0 CC))
-      (x : Fin M.n → Fin M.R → LeafSeriesFractionField 0 CC), (∀ k i, v k i ∈ HolomorphicFunctions β r ∧ sK 0 CC ^ a * x k i = ik (v k i)) ∧
-      (∀ k l, B k l ∈ HolomorphicFunctions β r) ∧ (∀ k, x k ∈ L.W1) ∧
-      LinearIndependent (LeafSeriesFractionField 0 CC) (Fin.cons L.dK x : Fin (M.n + 1) → Fin M.R → LeafSeriesFractionField 0 CC) ∧
-      (∀ k, L.na (x k) - ∑ l, (ik (B l k) : LeafSeriesFractionField 0 CC) • x l ∈ L.W0) ∧
-      ∀ ψ : Fin M.R → PS 0 CC, (∀ i, ψ i ∈ HolomorphicFunctions β r) → (fun i => (ik (ψ i) : LeafSeriesFractionField 0 CC)) ∈ L.W1 →
-        ∃ y : Fin M.n → PS 0 CC, (∀ k, y k ∈ HolomorphicFunctions β r) ∧
-          (sK 0 CC ^ a • fun i => (ik (ψ i) : LeafSeriesFractionField 0 CC)) - ∑ k, (ik (y k) : LeafSeriesFractionField 0 CC) • x k ∈ L.W0
-
 def ExtensionStatement : Prop := ∀ (M : Dat p) (g m : ℕ) (G : GaussField₂ p g) (c : Fin g → Fin M.h → ℂ_[p])
     (b : Fin m → Fin M.h → ℂ_[p]) (w : Fin m → ℤ), M.IsPt c b w →
     ∃ (m2 : ℕ) (b2 : Fin m2 → Fin M.h → ℂ_[p]) (w2 : Fin m2 → ℤ),
@@ -164,21 +152,8 @@ def ComparisonStatement : Prop := ∀ (m : ℕ) (Z : LeafData₂ p m) (n : ℕ) 
     ∃ C : ℝ, ∀ f ∈ HolomorphicFunctions Z.β (rd p Z.R Z.δ n a), sp a f = f → ∃ u : Fin Z.Nx → PS m Z.G.CC,
       f = ∑ i, br (zb a Z.β) (Z.ξ i) * u i ∧ ∀ i, u i ∈ HolomorphicFunctions (lev Z.j Z.β) (rd p Z.R Z.δ n a) ∧ sp a (u i) = u i ∧
         Z.Q1.nu (rd p Z.R Z.δ n a) (u i) ≤ C * Z.Q0.nu (rd p Z.R Z.δ n a) f
-def LevelZeroModuleExists₂ : Prop := ∀ (m : ℕ) (Z : LeafData₂ p m), ∃ W : Z.M0, Z.IsLevelZeroQuotientModule₂ W
-def DirectImageExists : Prop := ∀ (m : ℕ) (Z : LeafData₂ p m) (W : Z.M0), Z.IsLevelZeroQuotientModule₂ W → ∃ W' : Z.M1, Z.IsDirectImageModule W W'
-def DirectImageBound₂ : Prop := ∀ (m : ℕ) (Z : LeafData₂ p m) (W : Z.M0) (W' : Z.M1), Z.IsLevelZeroQuotientModule₂ W → Z.IsDirectImageModule W W' → Z.HasBoundedDirectImageGrowth W'
-def LatticeStatement : Prop := ∀ (m : ℕ) (Z : LeafData₂ p m) (W : Z.M0) (W' : Z.M1), Z.M.L1 → Z.IsLevelZeroQuotientModule₂ W → Z.IsDirectImageModule W W' → Z.Lat W'
 def LeafAlmostInvariantFromLowLevel : Prop := ∀ (m : ℕ) (Z : LeafData₂ p m), Z.LeafAlmostInvariantLowLevel
 def CoordinateChangeSplitting : Prop := ProductGroupConnectionSplitting p → ∀ (m : ℕ) (Z : LeafData₂ p m) (W' : Z.M1) (μ0 μ : ℝ), 0 < μ0 → μ0 < μ → Z.Small μ0 →
     W'.Conn Z.B.wt Z.τK Z.v → Z.HasBoundedDirectImageGrowth W' → Z.Lat W' → Z.LeafAlmostInvariantLowLevel → Z.Splits W' μ
-def SpecialCaseStatement : Prop := ∀ (m : ℕ) (Z : LeafData₂ p m) (W : Z.M0) (W' : Z.M1) (μ : ℝ), Z.IsLevelZeroQuotientModule₂ W → Z.IsDirectImageModule W W' →
-    Z.Splits W' μ → ∃ (Γ : Finset Z.G.CC) (a0 : Fin m → ℕ) (n2 : ℕ), ∀ (n : ℕ) (a : Fin m → ℕ∞),
-      FiniteEntriesLe n a → (∀ i, (a0 i : ℕ∞) ≤ a i) → n2 ≤ n → Z.PolynomialActsOnSpecialisation a n Γ μ
-def AssemblyStatement : Prop := ProductCoordinatesExist p → GaloisTheoryStatement p → ExtensionStatement p →
-    (∀ (m : ℕ) (Z : LeafData₂ p m) (μ0 μ : ℝ), Z.M.L1 → 0 < μ0 → μ0 < μ → Z.Small μ0 →
-      ∃ (Γ : Finset Z.G.CC) (a0 : Fin m → ℕ) (n2 : ℕ), ∀ (n : ℕ) (a : Fin m → ℕ∞),
-        FiniteEntriesLe n a → (∀ i, (a0 i : ℕ∞) ≤ a i) → n2 ≤ n → Z.PolynomialActsOnSpecialisation a n Γ μ) → ThickLeafTheorem p
-def ThickLeafTheoremOfSplitting : Prop := ProductGroupConnectionSplitting p → ThickLeafTheorem p
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent

@@ -8,9 +8,6 @@ open Integers (PrimePlace placesOver window log_prime_pos prime_pos weight_pos)
 open Rules (IsOpenProfile mass comass)
 variable {L : Lin} [World L] [Sheaves L] [Places L] {D : PrimeDivisors L Nat.Primes} {G : Type} [Group G] {M Ω ξ ℓ e δ ε : ℝ} {w : ℕ}
 
-theorem Strips.profiles (A : Strips D G) (ξ f) (k : Fits w ℓ e) : A.C.Profiles fun g => A.strip ξ ℓ e (g * f) :=
-  ⟨fun _ => A.isOpenProfile _ _ _ k.thick.le, fun _ => A.energy_ne_top _ _ k, fun a b => mul_right_cancel ((mem_of_constIndicatorProfile_pos a).2.symm.trans (mem_of_constIndicatorProfile_pos b).2)⟩
-
 abbrev Strips.StripKernel (A : Strips D G) (w : ℕ) (Ω ξ : ℝ) (g : G) := A.K w ξ (Ω ^ 2)⁻¹ (Ω ^ 5)⁻¹ g
 
 abbrev cop (G : Type) [Fintype G] (w : ℕ) : ℝ := co G w (((w : ℝ) ^ 5) ^ 2)⁻¹ (((w : ℝ) ^ 5) ^ 5)⁻¹

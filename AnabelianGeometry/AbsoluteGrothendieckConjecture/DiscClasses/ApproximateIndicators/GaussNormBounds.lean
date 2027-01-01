@@ -28,27 +28,6 @@ theorem polyBoundOnDiscs_iff_forall_discGaussNorm_le (hμ : 0 < μ) (Γ : Finset
   · intro h γ hγ
     exact (polyBoundOnDiscs_singleton_iff hμ γ P B).2 (h γ hγ) γ (Finset.mem_singleton_self γ)
 
-theorem ultrametric_norm_natCast_le_one₃ (n : ℕ) : ‖(n : CC)‖ ≤ 1 :=
-  (isUltrametricDist_iff_forall_norm_natCast_le_one.mp inferInstance) n
-
-theorem discGaussNorm_derivative_le (hμ : 0 < μ) (c : CC) (P : CC[X]) :
-    discGaussNorm c μ (derivative P) ≤ discGaussNorm c μ P / μ := by
-  rw [← polyBoundOnDiscs_singleton_iff hμ]
-  intro g hg k
-  rw [Finset.mem_singleton] at hg; subst hg
-  have ht : taylor g (derivative P) = derivative (taylor g P) := by
-    rw [taylor_apply, taylor_apply, derivative_comp]
-    simp
-  rw [ht, coeff_derivative, norm_mul]
-  have h1 := (polyBoundOnDiscs_singleton_iff hμ g P _).2 le_rfl g (Finset.mem_singleton_self g) (k + 1)
-  rw [le_div_iff₀ hμ]
-  calc ‖(taylor g P).coeff (k + 1)‖ * ‖((k : CC) + 1)‖ * μ ^ k * μ
-      ≤ ‖(taylor g P).coeff (k + 1)‖ * 1 * μ ^ k * μ := by
-        gcongr
-        exact_mod_cast ultrametric_norm_natCast_le_one₃ (k + 1)
-    _ = ‖(taylor g P).coeff (k + 1)‖ * μ ^ (k + 1) := by ring
-    _ ≤ _ := h1
-
 theorem discGaussNorm_le_of_norm_sub_le (hμ : 0 < μ) (c c' : CC) (hcc : ‖c - c'‖ ≤ μ) (P : CC[X]) {B : ℝ}
     (hB : 0 ≤ B) (h : discGaussNorm c' μ P ≤ B) : discGaussNorm c μ P ≤ B := by
   have hP : P = taylor (-c') (taylor c' P) := by rw [taylor_taylor, neg_add_cancel, taylor_zero]

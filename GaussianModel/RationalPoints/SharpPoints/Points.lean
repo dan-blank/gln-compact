@@ -78,7 +78,6 @@ theorem naive_eq (h : P.Sharp) : P.naive = ‖P.cls‖ ^ 2 := sub_eq_zero.1 h.2
 theorem slack_eq (h : P.Sharp) : P.slack = 0 := ((slack_le_blur h.1).trans_eq h.2).antisymm (slack_nonneg h.1)
 theorem variance_eq (h : P.Sharp) : P.variance = 0 := ((variance_le_blur h.1).trans_eq h.2).antisymm (variance_nonneg h.1)
 theorem canonical_eq (h : P.Sharp) : P.canonical = ‖P.cls‖ ^ 2 := (sub_eq_zero.1 h.slack_eq).symm.trans h.naive_eq
-theorem exact (h : P.Sharp) : P.toL.Exact := exact_of_slack h.1 h.slack_eq
 protected theorem copy (h : P.Sharp) (g) : (P.copy g).Sharp := ⟨bundle_copy_line h.1 g, (blur_copy h.1 g).trans h.2⟩
 
 protected theorem push (h : P.Sharp) (d : ScalesHeights φ r) (m : K (P line)) : (P.push φ).Sharp := ⟨d.bundle_push_line m h.1, by simp [d.blur h.1 m, h.2]⟩

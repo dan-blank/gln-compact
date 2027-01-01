@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.Boundary.NearlyFlatSheaves.StrictTransform
+import GaussianModel.FormsAsCovers.Boundary.NearlyFlatSheaves.FormalLimit
 import GaussianModel.FormsAsCovers.SheafTests.HeckeRecurrence.Defs
 
 noncomputable section
@@ -34,13 +34,9 @@ variable {G B S : Type} [AddCommGroup G] [DecidableEq G] [Ring B] [SetLike S B] 
 
 def eqn (u : P → ℝ) : Form 𝒜 := K.form (K.deg u)
 
-def Acts (u : P → ℝ) : Prop := ∃ g, 0 ≤ K.ord g ∧ K.ord g = u
-
 variable {K}
 
 @[simp] theorem eqn_ord (g) : eqn K (K.ord g) = K.form g := by simp [eqn]
-
-theorem Acts.add : Acts K u → Acts K v → Acts K (u + v) | ⟨g, p, e⟩, ⟨h, q, f⟩ => ⟨g + h, by simpa using add_nonneg p q, by simp [e, f]⟩
 
 variable [NeZero r] {n₀ : ℕ} (reg : RegularFrom 𝔸 n₀)
 

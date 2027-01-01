@@ -30,12 +30,6 @@ theorem binTail_sub (p m k) : binTail p m k - binTail p m (k + 1) = m.choose k *
     rw [binTail_succ, binTail_succ, Nat.choose_succ_succ', Nat.add_sub_add_right]; push_cast
     linear_combination (1 - p) * ih (k + 1) + p * ih k - p ^ (k + 1) * this
 
-theorem binTail_eq_sum (p m k) : binTail p m k = ∑ i ∈ Icc k m, m.choose i * p ^ i * (1 - p) ^ (m - i) := by
-  obtain l | l := lt_or_ge m k
-  · simp [binTail_eq_zero, l]
-  have := sum_Icc_sub l (-binTail p m ·)
-  simp only [neg_sub_neg, binTail_sub] at this; simp [this, binTail_eq_zero]
-
 theorem one_sub_binTail (p m k) : 1 - binTail p m k = binTail (1 - p) m (m + 1 - k) := by
   fun_induction binTail p m k with
   | case1 | case2 => simp [binTail_eq_zero]

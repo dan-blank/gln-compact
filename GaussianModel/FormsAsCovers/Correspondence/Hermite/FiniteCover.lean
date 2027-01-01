@@ -3,7 +3,10 @@ import Mathlib.Analysis.Calculus.FDeriv.Pow
 import Mathlib.Analysis.CStarAlgebra.Classes
 import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.GroupTheory.Index
-import GaussianModel.Foundations.Main
+import GaussianModel.Foundations.RiemannHypothesisAndCodes
+import GaussianModel.Foundations.Galois.Main
+import GaussianModel.Foundations.Integers.Main
+import GaussianModel.Foundations.LargeExtensions.Splitting.Completion
 import Mathlib.GroupTheory.FiniteAbelian.Basic
 import Mathlib.Analysis.CStarAlgebra.Matrix
 

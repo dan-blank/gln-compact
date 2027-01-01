@@ -55,8 +55,5 @@ abbrev joint (D : Support A) (eq : D.h = β.h) : Support A := { D with
     exacts [D.small _ (.inl ⟨c, m, rfl⟩), eq ▸ β.small c m, D.small _ (.inr m)]
   concave := fun y m => (D.concave y m).imp fun _ => .imp_left (Submonoid.closure_mono (Set.image_mono Set.subset_union_left) ·) }
 
-def ApproximatingLocalClass.Holds {β : Bridge A} {T : 𝔸.Mod R → ℝ} {w : ℝ} (b : β.ApproximatingLocalClass T w) {X : Spaces R} (ω : Sym A → (X ⟶ X)) (γ : ℝ) : Prop :=
-  ∃ F, Nonempty ((β.joint b.D b.eq).Near ω F γ) ∧ β.far.Has F ∧ w * size b.D.h F ≤ γ
-
 end Bridge
 end FormsAsCovers.Summit.Far.Lift

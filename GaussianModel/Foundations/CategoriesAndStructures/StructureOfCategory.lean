@@ -115,19 +115,5 @@ theorem split {S : Set Site} {X : L.Sub ι} {Y : L.Sub κ} (hX : letI := K.sited
     obtain ⟨W, W', c, c', d, -, -, -, p, ⟨X, rfl⟩, Y, rfl⟩ := K.split h k
     rw [p]; simp [subobjectRank_tensor c.spec.bundle c'.spec.bundle]
 
-theorem atlasDegree_move (g) (D : ι → DivisorGroup P) (Y) : K.atlas.chartDegree τ D (K.move g Y) = K.atlas.chartDegree τ D Y := by
-  obtain ⟨N, h⟩ := exists_bound D
-  obtain ⟨W, c, m, X, s, rfl⟩ := K.atlas.cover_sat τ Y h
-  rw [K.atlas.atlasDegree_chart_of_sat τ m h s]
-  obtain ⟨l, d, f, _, rfl⟩ := m
-  rw [Chart.pull_apply, move_apply, push_push, ← Chart.pull_apply]
-  exact K.atlas.atlasDegree_chart_of_sat τ ⟨_, _, _, _, rfl⟩ h s
-
-def chart (s : Site) (h : Spectator W) : Chart L W := (K.φ [(s, ⟨W, h⟩)] (by simp)).pull (ρ_ W).inv
-
-theorem invariant : @Invariant L K.sited (K.atlas.degrees τ) :=
-  letI := K.sited; letI := K.atlas.degrees τ
-  ⟨fun _ _ h => h, fun g _ _ => congrArg (-·) (K.atlasDegree_move τ g _ _), fun g D _ => congrArg₂ (· - ·) (K.atlasDegree_move τ g D _) (K.atlasDegree_move τ g _ _)⟩
-
 end Colimit
 end GaussianFoundations.Bridge

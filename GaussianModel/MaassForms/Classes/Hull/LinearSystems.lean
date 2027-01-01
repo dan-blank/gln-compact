@@ -62,10 +62,6 @@ theorem one : V.Linear 1 0 := of_const (Class.top _)
 theorem congr {B'} (x : V.Linear (sys K B) t) (b : V.field B') (e : K ⊓ B' = K ⊓ B) : V.Linear (sys K B') t := by
   rw [linear_iff] at x ⊢; exact ⟨x.1, b, e ▸ x.2.2⟩
 
-theorem sub (x : V.Linear (sys K B) t) (k : V.const K') (l : K' ≤ K) : V.Linear (sys K' B) t := by
-  obtain ⟨-, y, A, h, e⟩ := linear_iff.1 x
-  exact linear_iff.2 ⟨k, y, A, h, by order⟩
-
 theorem mul (x : V.Linear X t) (y : V.Linear Y t') : V.Linear (X * Y) (t + t') := by
   obtain ⟨K, B, K', B', S, c, o, o', r, r', rfl, rfl⟩ := X.exists_pair Y
   obtain ⟨A', h', e', a'⟩ := y.exists_split c r r'
@@ -81,16 +77,6 @@ theorem mul (x : V.Linear X t) (y : V.Linear Y t') : V.Linear (X * Y) (t + t') :
   refine linear_iff.2 ⟨by inside, by inside, A ⊔ A', ⟨fun i j n => ((h.indep n).sup_right (d j i).symm).sup_left ((d i j).sup_right (h'.indep n)),
     fun i => Class.sup _ (h.mem i) (h'.mem i), fun i => (h.low i).sup (h'.low i) (d i i).symm⟩, ?_⟩
   rw [Finset.sup_sup, kernel_inf_sup o o' r r', kernel_inf_sup (S := Rᶜ) (by apart) this (by simpa) (by rwa [compl_compl]), e, e']
-
-theorem pow (x : V.Linear X t) (n : ℕ) : V.Linear (X ^ n) ((n : ℝ) • t) := by
-  induction n with
-  | zero => simpa using one
-  | succ n ih => simpa [pow_succ, add_smul] using ih.mul x
-
-theorem prod {α : Type*} {s : Finset α} {X : α → Sys Ω} {t : α → ι → ℝ} (h : ∀ j ∈ s, V.Linear (X j) (t j)) : V.Linear (∏ j ∈ s, X j) (∑ j ∈ s, t j) := by
-  induction s using Finset.cons_induction with
-  | empty => exact one
-  | cons j s k ih => rw [Finset.forall_mem_cons] at h; simpa using h.1.mul (ih h.2)
 
 theorem push [DecidableEq ι] (x : V.Linear X t) (m : T ∈ V.frames i) : V.Linear ((V.var i).push T X) (update t i 0) := by
   obtain ⟨K, B, o, o', rfl⟩ := exists_off X T

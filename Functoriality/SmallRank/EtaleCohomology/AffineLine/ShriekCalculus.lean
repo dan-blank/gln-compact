@@ -48,9 +48,6 @@ def ProjLineCartesianSquare.Map (d : ProjLineCartesianSquare Q' Q g) {C : D Λ Q
   ∃ v' : DerivedArrowOver d.G m x.B' y.B', x.e.comp v' d.ja m d.h₁ = v.comp y.e d.ja m d.h₂ ∧
     x.φ.comp w d.pg m d.h₄ = v'.comp y.φ d.pg m d.h₃
 
-theorem ProjLineCartesianSquare.map_id {B C : D Λ Q.A} (x : ShriekPushforward Q C) (y : ShriekPushforward Q B) {m : ℤ} (v : DerivedArrowOver (𝟙 Q.A) m C B)
-    (w : DerivedArrowOver (𝟙 S) m x.L y.L) : (ProjLineCartesianSquare.id Q).Map x y v w ↔ x.Map y v w := Iff.rfl
-
 theorem ProjLineCartesianSquare.ext_unique (d : ProjLineCartesianSquare Q' Q g) {C : D Λ Q'.A} {B : D Λ Q.A} (x : ShriekPushforward Q' C) (y : ShriekPushforward Q B) {m : ℤ}
     (v : DerivedArrowOver d.a m C B) : ∃! v' : DerivedArrowOver d.G m x.B' y.B', x.e.comp v' d.ja m d.h₁ = v.comp y.e d.ja m d.h₂ :=
   ext0_bij y.he d.sq x.e x.he.1 m v d.ja d.h₁ d.h₂

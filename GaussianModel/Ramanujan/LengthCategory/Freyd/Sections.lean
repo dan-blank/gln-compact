@@ -28,10 +28,6 @@ theorem len_of_positive (h : IsSections ν F Φ) (p : NuPositive ν (F.obj X)) :
 theorem mono (h : IsSections ν F Ψ) (f : X ⟶ Y) [Mono (F.map f)] : Mono (Ψ.map f) := by
   rw [mono_iff_rank, h.rank_map, h.len_obj, h.euler.plus_of_isZero (isZero_kernel_of_mono _), sub_zero]
 
-theorem isIso (h : IsSections ν F Ψ) (f : X ⟶ Y) [IsIso (F.map f)] : IsIso (Ψ.map f) :=
-  have := h.mono f
-  isIso_of_mono_of_len_le _ (by rw [h.len_obj, h.len_obj, h.euler.plus_congr (asIso (F.map f))])
-
 variable [HasZeroMorphisms P] [F.PreservesZeroMorphisms] [Φ.PreservesZeroMorphisms] [Ψ.PreservesZeroMorphisms]
 
 theorem exact (h : IsSections ν F Ψ) {S : ShortComplex P} (e : (S.map F).Exact) [m : Mono (F.map S.f)] : (S.map Ψ).Exact := by

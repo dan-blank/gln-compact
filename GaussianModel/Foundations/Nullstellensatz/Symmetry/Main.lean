@@ -2,7 +2,6 @@ import GaussianModel.Foundations.Nullstellensatz.Symmetry.Classical
 import GaussianModel.Foundations.Nullstellensatz.Symmetry.Grading
 import GaussianModel.Foundations.Nullstellensatz.Shadow.Defs
 import GaussianModel.Foundations.Statement.Nullstellensatz.GaloisSymmetry
-import GaussianModel.Foundations.Galois.CompactGaloisGroups.Main
 
 noncomputable section
 namespace GaussianFoundations.Nullstellensatz

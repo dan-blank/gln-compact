@@ -207,7 +207,6 @@ def RamanujanOverBaseField : Prop := BaseM fun _ _ _ π _ _ => ∀ v, (π.loc v)
 def NonVan : Prop := ForallUnramifiedCM fun k _ _ => ∀ (n : ℕ) (T : Types k (2 * n + 1)) (Y : Isob k), 1 ≤ n → (2 * n + 1).Prime → Unit Y →
   rank Y ≤ n → (∀ v ∉ T.S, SphI Y v ∧ ∀ α ∈ satI Y v, ‖α‖ = 1) → ∃ κ0 : ℕ, ∀ l : ArithProgressionWeights k, (∀ φ, κ0 ≤ l.st φ) →
   ∃ χ τ, Fin0 χ ∧ Tw T l τ ∧ ∀ ρ ∈ Y, ∀ P Pd ε f, RankinSelbergTheory.AreFiniteLocalFactors τ (ρ.f.tw χ) P Pd ε → Differentiable ℂ f → RankinSelbergTheory.HasEulerProductFarRight P 1 f → f (1 / 2) ≠ 0
-def SelbergOverBaseField : Prop := BaseM fun _ _ _ _ u₁ u₂ => (u₁ + u₂).re = 0 → (u₁ - u₂).im = 0 → u₁ = u₂
 end AutomorphicTensorProduct
 end
 end
@@ -642,7 +641,6 @@ end
 end
 namespace AutomorphicTensorProduct
 theorem lemGN_of_lemGN (h : BaseChangeAndInduction.GammaComparisonNonunitary) : WeakProductFinitePlacesNonunitary := fun k => h k
-theorem rankinSelbergPoleEitherOrder_of_pole (h : RankinSelbergTheory.Pole') : RankinSelbergPoleEitherOrder := h
 theorem local_baseChange_of_variant (h : BaseChangeAndInduction.LocBC2) : BaseChangeAndInduction.LocalBaseChangeOfSupports := fun k k' _ _ d s σ η C p _ _ a b v w e =>
   (h k k' d s σ η C p a b v w e).imp fun _ h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1⟩
 end AutomorphicTensorProduct

@@ -67,10 +67,6 @@ theorem smul (a : ℝ≥0) : β.Opposed (a • m) (a • m') :=
   ⟨h.1.smul a, fun x => by
     simpa [← mul_add] using mul_nonpos_of_nonneg_of_nonpos a.coe_nonneg (h.2 x)⟩
 
-theorem relabel {A : Type} [Finite A] [Nonempty A] (e : Ω ≃ A) :
-    β.Opposed (P.relabel e m) (P.relabel e m') :=
-  ⟨(P.isConeEmbedding_relabel e).isOpposite h.1, (P.relabel_surjective e).forall.2 (by simpa using h.2)⟩
-
 theorem pair_le_neg_inner (x) : β.pair m x ≤ -⟪m', x⟫ := by linarith [h.2 x, β.inner_le_pair m' x]
 
 theorem pair_eq (hx : Splits m m' x) : β.pair m x = ⟪m, x⟫ :=

@@ -26,12 +26,4 @@ def lattice (f : P → ι → ℝ) : AddSubgroup (P → ℝ) := .ofSub (.range f
 
 variable [Divisors P] {X : Summit.Model P d} {B : (convex P).Convex} {c : P → Chain n} {υ f Z A : P → ℝ} {L : List (P → ℝ)}
 
-variable (X B c υ f L) in
-structure Ready [NeZero d] (S : Set (Exponent n)) (v : Exponent n) : Prop where
-  spare : Transport.IsSpare X
-  lines : ∀ v ∈ υ :: L, v ∈ units P ∧ |v| ∈ Deg B
-  fibre : f ∈ Deg B ∧ IsConvex f
-  charts : ∀ φ ∈ S, ∃ k ψ, (X.val k · ψ) = fun p => (c p).val φ
-  pencil : ∀ φ ∈ S, ∀ᶠ ε : ℝ in 𝓝[>] 0, ∀ᶠ H in polars P, X.IsBig H.1 → IsPencil X H (slow (fun p => (c p).val φ - ε * (c p).val v) υ L) f
-
 end FormsAsCovers.Summit.Hecke

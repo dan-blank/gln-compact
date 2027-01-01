@@ -1,5 +1,6 @@
 import GaussianModel.AllRanks.Chain.Blocks.BallsAndGaps
-import GaussianModel.AllRanks.Chain.Defs
+import GaussianModel.AllRanks.Chain.Action
+import GaussianModel.AllRanks.Chain.FullBallTransform
 
 noncomputable section
 namespace FormsAsCovers.Boundary.Bars
@@ -40,13 +41,5 @@ def Long (c : Chain n) (ε : ℝ) (N : ℕ) (ρ : ℝ) : Prop := ∃ t y d, HasB
 
 def trace (c : Chain n) (s : ℝ) : AddSubgroup (Euc (Fin n)) :=
   (c.fwd.stab s ⊓ (lattice (Fin n) 1).comap finite.toAddMonoidHom).map real.toAddMonoidHom
-
-structure IsTriangular (c : Chain n) (b : Module.Basis (Fin n) ℝ (Euc (Fin n))) (y d : Fin n → ℝ) : Prop where
-  ball (s) : IsBall c.fwd.1 s
-  born (i) : b i ∈ trace c (y i)
-  alive {i j u} : u ∈ trace c (d i) → i ≤ j → (∀ l > j, b.repr u l = 0) → ∃ m : ℤ, b.repr u j = m
-
-variable (n) in
-def slack : ℝ := (100 * (n + 1) * (4 * (n + 1)) ^ n : ℝ)⁻¹
 
 end FormsAsCovers.Boundary.Bars

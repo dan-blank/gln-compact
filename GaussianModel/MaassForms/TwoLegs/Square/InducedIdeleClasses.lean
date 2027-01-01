@@ -41,10 +41,6 @@ def rel : Subgroup (Z × Cl F) where
   mul_mem' a b := ⟨by simp [a.1, b.1], fun i c => by rw [Prod.fst_mul, N.act.mul_apply _ _ (C.mem ..), a.2, b.2, mul_assoc]; rfl⟩
   inv_mem' {p} a := ⟨by simp [a.1], fun i c => by simpa [C.mem, N.act.one_apply] using congrArg (N.act p.1⁻¹ ·) (a.2 i (c * p.2⁻¹)).symm⟩
 
-theorem mem_rel : (z, c) ∈ C.rel ↔ Z.pos z = Ideles.pos c ∧ ∀ i d, N.act z (C.A i d) = C.A i (d * c) := .rfl
-
-theorem act_one {p} (h : p ∈ C.rel) (i) : N.act p.1 (C.A i 1) = C.A i p.2 := by rw [h.2, one_mul]
-
 theorem closed : IsClosed (C.rel : Set (Z × Cl F)) := by
   change IsClosed ({p : Z × Cl F | Z.pos p.1 = Ideles.pos p.2} ∩ {p | ∀ i c, N.act p.1 (C.A i c) = C.A i (c * p.2)})
   simp only [Set.ofPred_forall]
@@ -94,27 +90,12 @@ theorem surjective (c) : ∃ z, (z, c) ∈ C.rel := by
     fun I => (C.exists_finite I c).imp fun z h => by simpa using h
   exact ⟨z, p, by simpa using h⟩
 
-theorem rk_eq (i c) : rk (C.A i c) = rk (C.A i 1) := (C.surjective c).elim fun z h => by rw [← C.act_one h, PartialRankEmbedding.rk_eq _ (C.mem ..)]
-
 theorem dist_period (i d) (e : 0 < ε) : ∀ᶠ x in likely Θ.primes, ∀ u ∈ N.act.periods x.2, ∀ c, Z.pos u = Ideles.pos c →
     dist (N.act u (C.A i d)) (C.A i (d * c)) < dist (val x.2 (C.A i (d * c))) (val x.2 (C.A i d)) + ε := by
   filter_upwards [N.dist_period (C.mem i d) e] with x k u m c p
   obtain ⟨z, q, h⟩ := C.surjective c
   have := k u⁻¹ ((periodGroup N x.2).inv_mem m) z (by simp only at q; simp [p, q])
   rwa [← (N.act u).dist_eq (C.mem ..) (N.act.mem _ (C.mem ..)), N.act.apply_apply _ _ (C.mem ..), inv_mul_cancel_right, h, dist_comm (val _ _)] at this
-
-theorem near_frobenius (p : 0 < r) : ∀ᶠ x in likely Θ.primes, ∀ u ∈ N.act.periods x.2, Z.pos u = Real.log x.1 → ∀ 𝔭, x ∈ selecting Θ.primes div 𝔭 →
-    ∃ z, (z, primeClass 𝔭) ∈ C.rel ∧ dist u z < r := by
-  obtain ⟨I, ε, e, h⟩ := exists_finset_forall_le_imp_mem Z.isCompact_ker (Metric.isOpen_thickening (δ := r) (E := {g | (g, 1) ∈ C.rel}))
-    (fun (a : ι × Cl F) g => dist (N.act g (C.A a.1 a.2)) (C.A a.1 a.2)) (fun a => (N.act.continuous (C.mem ..)).dist continuous_const)
-    fun g z k => Metric.self_subset_thickening p _ (C.mem_rel.2 ⟨by simpa using z, by simpa using k⟩)
-  filter_upwards [I.eventually_all.2 fun a _ => (C.dist_period a.1 a.2 (half_pos e)).and ((C.code a.1).likely C.factors a.2 (half_pos e))] with x k u m pos 𝔭 o
-  obtain ⟨z, mz⟩ := C.surjective (primeClass 𝔭)
-  obtain ⟨q, act⟩ := C.mem_rel.1 mz
-  obtain ⟨g, mg, d⟩ := Metric.mem_thickening_iff.1 <| h (u * z⁻¹) (by simp [pos, q, o.1]) fun a i => by
-    rw [← (N.act z).dist_eq (N.act.mem _ (C.mem ..)) (C.mem ..), N.act.apply_apply _ _ (C.mem ..), inv_mul_cancel_right, act]
-    linarith [(k a i).1 u m (primeClass 𝔭) (by simp [pos, o.1]), (k a i).2 𝔭 o.2]
-  exact ⟨g * z, by simpa using mul_mem mg mz, by rwa [← dist_mul_right _ _ z⁻¹, mul_inv_cancel_right]⟩
 
 end Family
 end Maass.Legs.Square

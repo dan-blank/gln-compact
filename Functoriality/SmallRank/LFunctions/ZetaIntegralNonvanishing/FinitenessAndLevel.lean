@@ -30,9 +30,6 @@ theorem FinOn.rt {S : Set H} {f : H → ℂ} (hf : FinOn S f) {y : H} (h : ∀ k
     FinOn S (rt y f) := by
   have : FiniteDimensional ℂ (Submodule.span ℂ ((fun k => SymplecticTransfer.rt k f) '' S)) := hf
   exact FinOn.of_le (Submodule.span ℂ ((fun k => SymplecticTransfer.rt k f) '' S)) fun k hk => by rw [rightTranslate_rightTranslate]; exact Submodule.subset_span ⟨_, h k hk, rfl⟩
-theorem finOn_range {K : Type} {j : K → H} {f : H → ℂ} :
-    FinOn (Set.range j) f ↔ FiniteDimensional ℂ (Submodule.span ℂ (Set.range fun k => rt (j k) f)) := by
-  rw [FinOn, ← Set.range_comp]; rfl
 end
 section
 variable {n : ℕ} {α : ℝ} (N : MpR n α)
@@ -82,9 +79,6 @@ instance compactSpace_coverMaximalCompact : CompactSpace (RealCoverCompact C) :=
   convert this using 1
   ext g; simp only [Set.mem_pi, Set.mem_univ, true_imp_iff]; rfl)
 variable (C M) in
-def realCoverEmbedding : (∀ w, (C.re w).G) →* AdelicMetaplecticGroup C M := (MonoidHom.inl _ _).comp (MonoidHom.inl _ _)
-theorem realCoverEmbedding_eq (y) : realCoverEmbedding C M y = ((y, 1), 1) := rfl
-variable (C M) in
 def Lev (f : AdelicMetaplecticGroup C M → ℂ) : Prop :=
   ∃ (J0 : ∀ v : S0, Subgroup (C.fin v).K') (J : ∀ v, Subgroup (M v).K'),
     (∀ v, IsOpen (J0 v : Set (C.fin v).K')) ∧ (∀ v, IsOpen (J v : Set (M v).K')) ∧ (∀ᶠ v in cofinite, J v = ⊤) ∧
@@ -99,9 +93,6 @@ theorem Lev.mul {f g : AdelicMetaplecticGroup C M → ℂ} (hf : Lev C M f) (hg 
   have e' := h4' k k1 (fun v => (k2 v).imp fun _ h => ⟨h.1.2, h.2⟩) fun v => (k3 v).imp fun _ h => ⟨h.1.2, h.2⟩
   show rt k f * rt k g = f * g
   rw [e, e']
-theorem good_ae : ∀ᶠ v : Pf F S0 in cofinite, OddUnram v.1 (ψ.loc v) := by
-  filter_upwards [ψ.unram, eventually_norm_finiteAdeleEval_unit_eq_one (Units.map (toFiniteAdelesAway F S0).toMonoidHom (Units.mk0 (2 : F) two_ne_zero))] with v a b
-  exact ⟨by simpa [map_ofNat] using b, a⟩
 theorem Lev.rt {f : AdelicMetaplecticGroup C M → ℂ} (hf : Lev C M f) (y : C.G) : Lev C M (rt (y, 1) f) := by
   obtain ⟨a, b, h1, h2, h3, h4⟩ := hf
   have := fun v => exists_congruenceSubgroup_of_eventually (C.fin v) (LA.ev_conj (C.fin v) (y.2 v)⁻¹ (p := (· ∈ a v)) ((h1 v).mem_nhds (one_mem _)))
@@ -126,8 +117,6 @@ open AdelicSymplecticBasics AdelicThetaCover E4
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {S0 : Finset (Pl F)} {n : ℕ}
   {ψ : GlobalAddCharacter F S0} {C : SemilocalMetaplecticCovers ψ n} {M : Mps ψ n}
 variable {l : LeviMeasureData F S0 n} {ρ : Submodule ℂ (NormOneAdelicGL F S0 n → ℂ)} {f : AdelicMetaplecticGroup C M → ℂ} {FR : C.G → ℂ}
-variable (C) in
-def uR (ΦR : C.S) (FR : C.G → ℂ) (g : SAdicSymplecticGroup F S0 n) : ℂ := ωR C ΦR (C.lift g) (eA n F) * FR (C.lift g)
 def one (M : Mps ψ n) : ∀ v : Pf F S0, SchwartzBruhatSpace n v.1 := fun v => integralIndicatorSchwartz n v.1
 def AA (l : LeviMeasureData F S0 n) (ΦR : C.S) (f : AdelicMetaplecticGroup C M → ℂ) (x0 : Ghf M) (x : AdelicMetaplecticGroup C M) : ℂ :=
   ωA C M ΦR (one M) x (eA n _) 0 * Wh C M l f (x * (1, x0))

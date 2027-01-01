@@ -4,9 +4,6 @@ import Functoriality.SmallRank.AutomorphicForms.DefiniteUnitaryGroups.MainTheore
 import Functoriality.SmallRank.HeckeAlgebras.CongruenceInterpolation.Main
 
 namespace AutomorphyLifting
-theorem LR.sysTMain : LR.T.TaylorWilesSystemExists :=
-  LR.taylorWiles_systems _root_.TameTaylorWilesSystems.T.formsFreeBaseChange_holds _root_.TameTaylorWilesSystems.T.localisationIdempotentBaseChange₂ _root_.TameTaylorWilesSystems.h1 _root_.TameTaylorWilesSystems.h2 _root_.TameTaylorWilesSystems.tW _root_.TameTaylorWilesSystems.T.rc
-    _root_.PolarisedDeformation.D.hMext
 theorem LR.interpolation_holds : LR.T.InterpolationModPower :=
   LR.interpolationModPower_of_heckeOperatorsExtend _root_.TameTaylorWilesSystems.T.formsFreeBaseChange_holds _root_.TameTaylorWilesSystems.T.localisationIdempotentBaseChange₂ _root_.TameTaylorWilesSystems.h1 _root_.TameTaylorWilesSystems.T.rc _root_.PolarisedDeformation.D.hMext
 end AutomorphyLifting

@@ -32,21 +32,6 @@ variable (h : Gauge Ω) {X Y : Ω.Sub ι}
 
 @[simp] theorem map_bot : h (⊥ : Ω.Sub ι) = 0 := h.const (Class.bot _)
 
-theorem map_le (f : Mat ι κ) (x : h.Dom X) : h (X.map f) ≤ h X := by
-  linarith [h.exact f x, h.nonneg (X := X ⊓ ker f) (by in_class)]
-
-theorem comap_le (f : Mat κ ι) (x : h.Dom X) : h (X.comap f) ≤ h X := by
-  let Z := (⊤ : Ω.Sub κ).prod X; let g : Mat (κ ⊕ ι) ι := f.comp .fst - .snd
-  have z : h.Dom Z := Class.prod _ (Class.top _) x
-  have e : X.comap f = (Z ⊓ ker g).map .fst := by
-    ext y; rw [mem_map_fst]; change _ ↔ ∃ z, ((⊤ : Ω.Sub κ).prod X ⊓ relOfMat f).Rel y z; simp
-  have := h.prod (Class.top (ι := κ) _) x
-  rw [e]; linarith [h.map_le .fst (X := Z ⊓ ker g) (by in_class), h.exact g z, h.nonneg (X := Z.map g) (by in_class), h.map_top (ι := κ)]
-
-theorem reindex (e : ι ≃ κ) (x : h.Dom X) : h (X.reindex e) = h X := by
-  refine (h.comap_le _ x).antisymm ?_
-  refine le_of_eq_of_le (congrArg _ ?_) (h.comap_le (.pull e.symm) (Class.reindex _ (e := e) x)); ext; simp
-
 variable {f : Ω.Map ι κ}
 
 end Gauge

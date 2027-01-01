@@ -52,15 +52,6 @@ variable {𝕜 : Coef} {c : Cl}
 @[simp] theorem mem_field : c ∈ 𝕜.field ↔ c ∈ 𝕜 := .rfl
 @[simp] theorem algebraMap_mem (𝕜 : Coef) (a : ℚ_[ℓ]) : algebraMap ℚ_[ℓ] Cl a ∈ 𝕜 := 𝕜.field.algebraMap_mem a
 
-theorem exists_subset {s : Set Cl} (h : s.Finite) : ∃ 𝕜 : Coef, s ⊆ 𝕜 :=
-  have := h.to_subtype
-  ⟨@mk _ (.adjoin _ s) (IntermediateField.finiteDimensional_adjoin fun x _ => Algebra.IsIntegral.isIntegral x),
-    IntermediateField.subset_adjoin _ s⟩
-
-theorem eventually_mem (c : Cl) : ∀ᶠ 𝕜 : Coef in Filter.atTop, c ∈ 𝕜 :=
-  let ⟨𝕜, h⟩ := exists_subset (Set.finite_singleton c)
-  (Filter.eventually_ge_atTop 𝕜).mono fun _ l => l (h rfl)
-
 def int (𝕜 : Coef) : Subring Cl where
   carrier := {c | c ∈ 𝕜 ∧ ‖c‖₊ ≤ 1}
   mul_mem' a b := ⟨mul_mem a.1 b.1, by rw [nnnorm_mul]; exact mul_le_one' a.2 b.2⟩

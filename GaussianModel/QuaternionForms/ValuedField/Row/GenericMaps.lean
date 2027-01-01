@@ -21,8 +21,6 @@ theorem ofConst {A γ} (h : IsGeneric (Const.incl E).toNHom A γ) : IsGeneric (�
 section
 variable {γ : 𝒪 E} {a b e : E}
 
-theorem within {A} (h : IsGeneric (𝒪.incl E) A γ) : Within 0 0 (γ : E) := 𝒪.isUnit_iff_within.1 (isUnit_red.1 (h.isUnit_map red))
-
 theorem isRow (h : IsGeneric (𝒪.incl E) {a, b} γ) : IsRow a b (a + b * γ) := by
   obtain ⟨w, i, e⟩ : a + b * γ ∣ᵥ b := by
     obtain k | ⟨x, m, i, e⟩ := across_int (steady_pencil (d := 1) fun p m => ⟨_, _, by simp, (m.2 a (by simp)).symm, (m.2 b (by simp)).symm⟩) h

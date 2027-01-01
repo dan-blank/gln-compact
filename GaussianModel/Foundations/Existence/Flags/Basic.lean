@@ -29,18 +29,10 @@ theorem ext_pos (h : 0 ≤ y) (k : 0 ≤ z) (e : ∀ t > 0, y t = z t) : y = z :
 
 @[simp] theorem fsmul_const (h : 0 ≤ c) : c • (const a : Flag α) = const (c * a) := by rw [smul_eq _ h, const_comp]
 
-theorem fsmul_nonneg (c : ℝ) (h : 0 ≤ y) : 0 ≤ c • y := by simpa using fsmul_mono c h
-
 theorem lawSupportedIn_const : (const a : Flag α).LawSupportedIn (Icc a a) := lawSupportedIn_Icc_iff₃.2 ⟨le_rfl, le_rfl⟩
 
 theorem lawSupportedIn_Icc_smul (h : y.LawSupportedIn (Icc a b)) (p : 0 ≤ c) : (c • y).LawSupportedIn (Icc (c * a) (c * b)) := by
   simp only [lawSupportedIn_Icc_iff₃, ← fsmul_const p] at *; exact ⟨fsmul_mono _ h.1, fsmul_mono _ h.2⟩
-
-theorem lawSupportedIn_inf (h : y.LawSupportedIn (Icc a b)) (k : z.LawSupportedIn (Icc a b)) : (y ⊓ z).LawSupportedIn (Icc a b) := by
-  rw [lawSupportedIn_Icc_iff₃] at *; exact ⟨le_inf h.1 k.1, inf_le_of_left_le h.2⟩
-
-theorem lawSupportedIn_sup (h : y.LawSupportedIn (Icc a b)) (k : z.LawSupportedIn (Icc a b)) : (y ⊔ z).LawSupportedIn (Icc a b) := by
-  rw [lawSupportedIn_Icc_iff₃] at *; exact ⟨le_sup_of_le_left h.1, sup_le h.2 k.2⟩
 
 theorem lawSupportedIn_Icc_add [CompleteSpace α] (h : y.LawSupportedIn (Icc a b)) (k : z.LawSupportedIn (Icc a' b')) : (y + z).LawSupportedIn (Icc (a + a') (b + b')) := by
   rw [lawSupportedIn_Icc_iff₃] at *; exact ⟨by simpa using add_le_add h.1 k.1, by simpa using add_le_add h.2 k.2⟩
@@ -55,25 +47,11 @@ protected theorem zero : Bdd (0 : Flag α) := .const 0
 protected theorem ind (A : α) : Bdd (ind A) := ⟨_, Nullstellensatz.IsWeight.ind A⟩
 protected theorem map (h : Bdd y) (f : Map α β) : Bdd (y.map f) := let ⟨_, _, h⟩ := h; ⟨_, _, h.map f⟩
 protected theorem comp (h : Bdd y) {φ} (k : Score φ) : Bdd (y.comp φ k) := let ⟨_, _, h⟩ := h; ⟨_, _, h.comp k measurableSet_Icc k.mono.mapsTo_Icc⟩
-protected theorem smul (h : Bdd y) (c : ℝ) : Bdd (c • y) := h.comp _
-protected theorem shift (h : Bdd y) (c : ℝ) : Bdd (y.shift c) := h.comp _
-protected theorem inf (h : Bdd y) (k : Bdd z) : Bdd (y ⊓ z) := let ⟨_, h, k⟩ := h.common k; ⟨_, _, lawSupportedIn_inf h k⟩
-protected theorem sup (h : Bdd y) (k : Bdd z) : Bdd (y ⊔ z) := let ⟨_, h, k⟩ := h.common k; ⟨_, _, lawSupportedIn_sup h k⟩
 protected theorem add [CompleteSpace α] (h : Bdd y) (k : Bdd z) : Bdd (y + z) := let ⟨_, h, k⟩ := h.common k; ⟨_, _, lawSupportedIn_Icc_add h k⟩
 
-theorem integrable (h : Bdd y) {f : ℝ → ℝ} (c : Continuous f := by fun_prop) : Integrable f y.law := let ⟨_, _, h⟩ := h; h.integrable c
-
-theorem isWeight (h : Bdd y) (p : 0 ≤ y) : IsWeight y := let ⟨_, b, h⟩ := h; ⟨b, lawSupportedIn_Icc_iff₃.2 ⟨p, (lawSupportedIn_Icc_iff₃.1 h).2⟩⟩
 end Bdd
 
-theorem weight_bdd (h : IsWeight y) : Bdd y := ⟨0, h⟩
 theorem weight_nonneg (h : IsWeight y) : 0 ≤ y := (lawSupportedIn_Icc_iff₃.1 h.choose_spec).1
-theorem weight_smul (h : IsWeight y) (c : ℝ) : IsWeight (c • y) := ((weight_bdd h).smul c).isWeight (fsmul_nonneg c (weight_nonneg h))
-theorem dist_eq_mean (y z : Flag α) : dist y z = (y ⊔ z).mean - (y ⊓ z).mean := (y.integrates_dist z).unique (integrates_rk_sub ..) fun _ => dist_eq_rk ..
-
-theorem dist_le_of_between (h : v ≤ y) (h' : v ≤ z) (k : y ≤ w) (k' : z ≤ w) : dist y z ≤ w.mean - v.mean := by
-  rw [dist_eq_mean]; gcongr; exacts [sup_le k k', le_inf h h']
-
 theorem dist_add_add [CompleteSpace α] (y z y' z' : Flag α) : dist (y + z) (y' + z') ≤ dist y y' + dist z z' :=
   (dist_triangle _ (y' + z) _).trans (add_le_add (dist_add_le ..) (by simpa only [add_comm y'] using dist_add_le z z' y'))
 
@@ -102,14 +80,6 @@ instance : ContinuousSMul ℝ (Flag α) := ⟨continuous_iff_continuousAt.2 fun 
   refine squeeze_zero (fun _ => dist_nonneg) (fun q => dist_triangle _ (q.1 • p.2) _) ?_
   have (c : ℝ) (y z : Flag α) : dist (c • y) (c • z) = max c 0 * dist y z := by rw [← y.dist_smul z (le_max_right ..)]; simp [Flag.smul_def]
   simp only [this, dist_fsmul_fsmul]; exact Continuous.tendsto' (by fun_prop) _ _ (by simp)⟩
-
-theorem times_smul [CompleteSpace α] (h : IsWeight y) (k : IsWeight z) (p : 0 < c) : times (c • y) z = c • times y z :=
-  Nullstellensatz.times_eq (weight_smul h c) k (fun a a0 b b0 => by
-    rw [Flag.smul_apply _ p, Flag.smul_apply _ p]; exact Nullstellensatz.inf_le_times h k (by positivity) b0 (le_of_eq (by ring)))
-    (by rw [mean_smul _ p.le, pair_smul_left _ _ p.le, Nullstellensatz.mean_times h k])
-
-theorem smul_times_smul [CompleteSpace α] (h : IsWeight y) (k : IsWeight z) (p : 0 < c) (q : 0 < c') : times (c • y) (c' • z) = (c * c') • times y z := by
-  rw [times_smul h (weight_smul k _) p, Nullstellensatz.times_comm h (weight_smul k _), times_smul k h q, Nullstellensatz.times_comm k h, Flag.smul_smul _ p.le q.le]
 
 open Real Nullstellensatz.Shadow
 

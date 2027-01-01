@@ -14,8 +14,6 @@ def powerSum (t : Multiset ℂ) (j : ℕ) : ℂ := (t.map (· ^ j)).sum
 @[simp] theorem powerSum_cons (z : ℂ) (t : Multiset ℂ) (j : ℕ) : powerSum (z ::ₘ t) j = z ^ j + powerSum t j := by
   simp [powerSum]
 
-def pairing (α β : ℕ → Multiset ℂ) (p j : ℕ) : ℝ := (powerSum (α p) j * conj (powerSum (β p) j)).re
-
 variable {Q : RationalCuspForms}
 
 @[simp] theorem params_zero (p : ℕ) : Q.params 0 p = 0 := rfl

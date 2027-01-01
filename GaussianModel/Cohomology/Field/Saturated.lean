@@ -73,10 +73,8 @@ variable (U) (x y : ι → R)
 
 theorem term (h : IsTerm t) (x : ι → V → R) : ∀ᶠ L in limits R U, (L fun i => t (x i)) = t fun v => L (x · v) :=
   eq_of_eventually (.of_forall fun _ => rfl) (.var _) (h.comp fun _ => .var _)
-theorem tendsto : ∀ᶠ L in limits R U, Tendsto (‖x ·‖) U (𝓝 ‖L x‖) := tendsto_term U (.var ()) fun i _ => x i
 theorem const (a : R) : ∀ᶠ L in limits R U, (L fun _ => a) = a := eq_of_eventually (.of_forall fun _ => rfl)
 theorem add : ∀ᶠ L in limits R U, (L fun i => x i + y i) = L x + L y := eq_of_eventually (.of_forall fun _ => rfl)
-theorem sub : ∀ᶠ L in limits R U, (L fun i => x i - y i) = L x - L y := eq_of_eventually (.of_forall fun _ => rfl)
 theorem mul : ∀ᶠ L in limits R U, (L fun i => x i * y i) = L x * L y := eq_of_eventually (.of_forall fun _ => rfl)
 theorem copy (g : GaussianFoundations.Laurent.Sym) : ∀ᶠ L in limits R U, (L fun i => g • x i) = g • L x := eq_of_eventually (.of_forall fun _ => rfl)
 

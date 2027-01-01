@@ -162,9 +162,6 @@ def incl : A.Point →+* (A.map j).Point := (A.exists_incl j).choose
 
 theorem incl_apply (z) : A.incl j z = z.map j := congrFun (A.exists_incl j).choose_spec z
 
-variable (A) in
-abbrev extension (rich : (⊤ : SubField Ω).Rich → (⊤ : SubField Ω').Rich) : A.Extension := ⟨Ω', j, rich, A.incl j, fun _ _ => by rw [incl_apply]; rfl⟩
-
 end Flags
 
 theorem Line.Models.exists_ringEquiv {N : Type} [Finite N] [Nonempty N] {E : N × Fin 8 → Space Ω} [∀ i, Nontrivial (E i).Sub] {r : N}

@@ -83,11 +83,6 @@ def cf : E.𝔸 A →ₗ[A] A where
 
 theorem laurentCoeff_apply (x) : cf A E i x = (proj i.U (co A E i.n x)).coeff i.g := rfl
 
-theorem laurentCoeff_univ_mul (x) {g} (h : g ∈ i.U) (e : E.ℓ g = 1) : cf A E i ((E.univ A g).1 * x) = cf A E i x := by
-  have := co_mul E i.n (of A ⟨g, trivial, e⟩) x
-  rw [push_of, Edge.incl₀_apply] at this
-  rw [laurentCoeff_apply, E.coe_univ A, this, map_mul, proj_of, (QuotientGroup.eq_one_iff _).2 h, ← MonoidAlgebra.one_def, one_mul, laurentCoeff_apply]
-
 theorem laurentCoeff_specialisation (f : A →+* R) [IsLocalHom f] (x) : cf R E i (E.spec f x) = f (cf A E i x) := by
   simp only [laurentCoeff_apply, co, AddMonoidHom.mk'_apply]
   rw [← Edge.spec_map, (E.top.coord A rfl).coeff_map (E.top.coord R rfl) (E.top.extends_spec f) (mapCoeff _ f) (by simp) (by simp [push_mapCoeff])]
@@ -99,15 +94,6 @@ theorem ext_of_laurentCoeff {x y : E.𝔸 A} (h : ∀ i, cf A E i x = cf A E i y
   refine push_injective (p := p) (φ := E.top.incl₀) Subtype.val_injective (Iwasawa.ext fun U => ?_)
   ext g
   exact h ⟨n, U, g⟩
-
-theorem mem_iff {J : Ideal A} {x : E.𝔸 A} : x ∈ J.map (algebraMap A _) ↔ ∀ i, cf A E i x ∈ J := by
-  obtain rfl | ne := eq_or_ne J ⊤
-  · simp [Ideal.map_top]
-  have := Ideal.Quotient.nontrivial_iff.2 ne
-  obtain ⟨S, _, _, _, _, _, π, _, g, _, inj, e⟩ := Edge.exists_image p (Ideal.Quotient.mk J)
-  have : RingHom.ker π = J := by rw [← RingHom.ker_comp_of_injective π inj, ← e, Ideal.mk_ker]
-  simp only [← this, ← E.ker_spec, RingHom.mem_ker, ← laurentCoeff_specialisation]
-  exact ⟨fun h => by simp [h], fun h => ext_of_laurentCoeff E (by simp [h])⟩
 
 variable (A)
 
@@ -138,29 +124,5 @@ theorem cf_sub_riemannSum_mem (y : E.𝔸 A) (k : ℕ) : ∀ᶠ U : OpenSubgroup
     (by ext g; simp [Finsupp.single_apply])
 
 variable {A} (l : (ℕ → A) →+* R) [IsLocalHom (l.comp (Pi.constRingHom ℕ A))] [IsPrincipalIdealRing A]
-
-theorem lim_mem {k : ℕ} {a b : ℕ → A} (h : ∀ j, a j - b j ∈ maximalIdeal A ^ k) : l a - l b ∈ maximalIdeal R ^ k := by
-  have := Submodule.IsPrincipal.generator_mem (maximalIdeal A ^ k)
-  rw [← map_sub]
-  exact Ideal.mem_of_dvd _ (map_dvd l (pi_dvd_iff.2 fun j => (Submodule.IsPrincipal.mem_iff_generator_dvd _).1 (h j)))
-    (Ideal.le_comap_pow (l.comp (Pi.constRingHom ℕ A)) k (Ideal.pow_right_mono (map_nonunit _) k this))
-
-theorem laurentCoeff_limit {a : ℕ → Iwasawa A G} {b : Iwasawa R G} (h : ∀ U g, (proj U b).coeff g = l fun j => (proj U (a j)).coeff g) (n : ℕ) :
-    cf R E i (algebraMap _ _ b * Bdry.inv _ _ ^ n) = l fun j => cf A E i (algebraMap _ _ (a j) * Bdry.inv _ _ ^ n) := eq_of_pow fun k => by
-  obtain ⟨U, hA, hR⟩ := ((cf_sub_riemannSum_mem A E i (Bdry.inv _ _ ^ n) k).and (cf_sub_riemannSum_mem R E i (Bdry.inv _ _ ^ n) k)).exists
-  have := hG.2; have := hG.3
-  let _ := Fintype.ofFinite (G ⧸ U.toSubgroup)
-  rw [← Ideal.Quotient.eq, Ideal.Quotient.eq.2 (hR b), Ideal.Quotient.eq.2 (lim_mem l fun j => hA (a j)), ← Finset.sum_fn, map_sum l]
-  refine congrArg _ (Finset.sum_congr rfl fun g _ => ?_)
-  rw [h, ← mapCoeff_of (l.comp (Pi.constRingHom ℕ A)), ← E.spec_term, laurentCoeff_specialisation]
-  exact (map_mul l _ _).symm
-
-theorem laurentCoeff_limit₂ {c m : ℕ} {x : ℕ → E.𝔸 A} {y : E.𝔸 R} {a : ℕ → ℕ → Iwasawa A G} {b} (hx : ∀ j, Bdry.HasExp c m (x j) (a j)) (hy : Bdry.HasExp c m y b)
-    (h : ∀ k U g, (proj U (b k)).coeff g = l fun j => (proj U (a j k)).coeff g) : cf R E i y = l fun j => cf A E i (x j) := eq_of_pow fun k => by
-  obtain ⟨N, hA, hR⟩ := ((eventually_cf_mem_maximalIdeal_pow A E i k).and (eventually_cf_mem_maximalIdeal_pow R E i k)).exists
-  have hA := fun j => hA _ ((hx j).2 N)
-  have hR := hR _ (hy.2 N)
-  simp only [map_sub, map_sum, laurentCoeff_limit E i l (h _)] at hA hR
-  rw [← Ideal.Quotient.eq, Ideal.Quotient.eq.2 hR, Ideal.Quotient.eq.2 (lim_mem l hA), ← Finset.sum_fn, map_sum l]
 
 end ArtinSoluble.L.Fam.LaurentCoefficients

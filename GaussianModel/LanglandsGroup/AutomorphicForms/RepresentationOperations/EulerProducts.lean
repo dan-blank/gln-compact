@@ -27,24 +27,4 @@ theorem Obeys.congr (h : Obeys F) (u : ∀ p, F' p ∈ units) (e : ∀ᶠ p in a
     (e.mono fun p e s l => by simp [← e, (h.unit p s l).2]))
   exact ⟨u, L, P, d, fun s l => (p s l).congr_fun fun n => by simp [(h.unit n s (one_pos.trans l)).2], r⟩
 
-theorem Obeys.riemann {E : Type} [Field E] [NumberField E] {α : HeightOneSpectrum (𝓞 E) → Multiset ℂ} {d : ℕ} (h : Obeys F)
-    (b : ∀ᶠ v in cofinite, (α v).card ≤ d ∧ ∀ z ∈ α v, ‖z‖ ≤ 1)
-    (e : ∀ᶠ p : ℕ in atTop, p.Prime → ∀ s, F p s = factorsOver .univ α p s) (one : ∀ p, ¬p.Prime → ∀ s, F p s = 1) : Statement.Riemann α := by
-  filter_upwards [eventually_ge_atTop (eventually_cofinite.1 b).toFinset] with S le
-  have b v (m : v ∈ {v | v ∉ S}) : (α v).card ≤ d ∧ ∀ z ∈ α v, ‖z‖ ≤ 1 := by_contra fun n => m (le ((Set.Finite.mem_toFinset _).2 n))
-  obtain ⟨-, L, P, d, p, r⟩ : Obeys fun p s => if p.Prime then factorsOver {v | v ∉ S} α p s else 1 := by
-    refine h.congr (fun p => ?_) ?_
-    · split_ifs with k
-      exacts [factorsOver_mem (fun v m => (b v m).2) k, one_mem _]
-    filter_upwards [e, eventually_over.1 S.eventually_cofinite_notMem] with p e out s
-    split_ifs with k
-    · rw [e k, factorsOver, factorsOver]
-      congr! 4 with v
-      ext w; simpa using out k w
-    · exact one p k s
-  refine ⟨L, P, d, fun s l => ?_, r⟩
-  obtain ⟨x, k⟩ := multipliable_euler b l
-  rw [(p s l).unique (hasProd_factorsOver k)]
-  exact k.congr_fun fun v => Multiset.prod_map_inv
-
 end LanglandsGroupTheory.Forms

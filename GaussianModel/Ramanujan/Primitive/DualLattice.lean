@@ -57,9 +57,4 @@ theorem dual_mem_down {j : ℕ} : B.dual ∈ down j A.dual ↔ B ∈ up j A := b
   rw [mem_down, mem_up, mem_up, scale_le_iff (A := A.dual), ← dual_scale]
   simp only [dual_le_dual, level_dual]; grind
 
-theorem IsEigen.dual {V : Type*} [AddCommGroup V] [Module ℂ V] {f : Lat O K n → V} {α : Fin n → ℂ} (h : IsEigen α f) :
-    IsEigen α⁻¹ fun A : Lat O K n => f A.dual := fun j A => by
-  rw [← h.down]
-  exact Finset.sum_equiv dualEquiv (fun B => dual_mem_down.symm) fun _ _ => rfl
-
 end RamanujanBound.Lat

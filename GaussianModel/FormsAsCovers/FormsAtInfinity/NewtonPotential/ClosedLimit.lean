@@ -23,6 +23,4 @@ lemma ops_le_local : ops n ≤ localOps n := Algebra.adjoin_le fun B b => by
   | wedge => exact sum_mem fun _ _ => mul_mem (m _) (Algebra.subset_adjoin (.inr (.inl ⟨_, .inl rfl⟩)))
   | contract => exact sum_mem fun _ _ => mul_mem (m _) (Algebra.subset_adjoin (.inr (.inl ⟨_, .inr rfl⟩)))
 
-def closure (W : Forms n) (x : Point n) : ExteriorFockSpace (Idx n) := Z 0 W x + ∑' j, (Z (j + 1) W - Z j W) x
-
 end FormsAsCovers.Infinity.Newton

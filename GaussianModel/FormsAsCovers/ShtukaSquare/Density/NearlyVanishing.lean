@@ -53,9 +53,6 @@ variable {A A' B B' C : I → Set F} {s t : I → F} {S S' : Set Site}
 
 def only (s : I → F) : I → Set F := fun q => {s q}
 
-theorem only_one : only (1 : I → F) = 1 := rfl
-theorem mul_union (A B C : I → Set F) : A * (B ⊔ C) = A * B ⊔ A * C := funext fun _ => Set.mul_union
-
 def HasBoundedCard (A : I → Set F) : Prop := ∃ k : ℕ, ∀ q, (A q).encard ≤ k
 
 omit [OpField F] in
@@ -71,8 +68,6 @@ theorem Stays.mul (h : Stays S A) (k : Stays S B) : Stays S (A * B) := by rintro
 
 theorem mul_comm_of_lies {A B : Set F} (h : ∀ a ∈ A, Lies S a) (k : ∀ b ∈ B, Lies Sᶜ b) : A * B = B * A :=
   (image2_congr fun a m b n => (Apart.commute ⟨S, h a m, k b n⟩).eq).trans (image2_swap ..)
-
-theorem Stays.comm (h : Stays S A) (k : Stays Sᶜ B) : A * B = B * A := funext fun q => mul_comm_of_lies (h q) (k q)
 
 theorem exists_stays [Countable I] (f : ∀ q, (A q).Finite) (c : S.Countable) : ∃ T ⊇ S, T.Countable ∧ Stays T A :=
   let ⟨T, t, h⟩ := exists_lies_all (countable_iUnion fun q => (f q).countable)
@@ -161,10 +156,6 @@ theorem mul_faint (h : 𝓩.Low θ ε s) (k : 𝓩.Faint θ' ε' A) : 𝓩.Faint
   simpa using h.faint.mul_card k (n := 1) (by simp [only])
 
 theorem mul (h : 𝓩.Low θ ε s) (k : 𝓩.Low θ' ε' t) : 𝓩.Low (θ + θ') (ε + ε') (s * t) := (h.mul_faint k.faint).low fun _ => mul_mem_mul rfl rfl
-
-theorem add (h : 𝓩.Low θ ε s) (k : 𝓩.Low θ ε' t) : 𝓩.Low θ (ε + ε') (s + t) := fun δ d => by
-  filter_upwards [h _ (half_pos d), k _ (half_pos d)] with p a b
-  grw [Pi.add_apply, map_add, show θ - δ ≤ θ - δ / 2 by linarith, rks_add_le]; linarith
 
 end Low
 

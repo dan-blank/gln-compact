@@ -48,8 +48,6 @@ end Source
 
 variable {L : Lin} [World L] [Arith L] {n u N : ℕ} [HasField n] [NeZero n] {ι : Type} [Finite ι]
 
-def Total.Ground.cast {G G' : Total.Ground L n} (e : G = G') : SitedFieldEmbedding (host G.x G.y).lin (host G'.x G'.y).lin := e ▸ .id _
-
 def Total.Ground.castPower {G G' : Total.Ground L n} (e : G = G') (u : ℕ) : SitedFieldEmbedding (Square.fibrePowerHost G u).lin (Square.fibrePowerHost G' u).lin := e ▸ .id _
 
 namespace Total.Surface.Hom
@@ -61,21 +59,6 @@ theorem onFactor_injective : ∀ j, Function.Injective (f.onFactor 𝓖 𝓗 j)
   | none => Function.injective_id.prodMap (Finsupp.mapDomain_injective f.index.injective)
 
 theorem back_exp (ψ) : Total.back 𝓖 𝓗 S (f.exp 𝓖 𝓗 ψ) = f.wide (Total.back 𝓖 𝓗 S₀ ψ) := (map_neg f.wide (_, (Total.parts 𝓖 𝓗 S₀ ψ).2.2.2)).symm
-
-def source (same : T₀.ground = T.ground) : T₀.source.Hom T.source := .ofMaps (σ := Ground.cast same) (e := f.exp 𝓖 𝓗) (by
-    obtain ⟨_, _, G, C₀⟩ := T₀
-    obtain ⟨_, _, _, C⟩ := T
-    cases same
-    refine ⟨id, fun _ _ => rfl, fun
-      | some true => ⟨some true, _, _, maps_id _, fun _ => rfl, f.exp_single (𝓖 := 𝓖) (𝓗 := 𝓗) (some true)⟩
-      | some false => ⟨some false, _, _, maps_id _, fun _ => rfl, f.exp_single (𝓖 := 𝓖) (𝓗 := 𝓗) (some false)⟩
-      | none => ⟨none, _, _, f.maps, fun A => Host.ext _ ?_, f.exp_single (𝓖 := 𝓖) (𝓗 := 𝓗) none⟩⟩
-    exact ((has 𝓖 𝓗 S₀.moderate S₀.imitates G.x G.y S₀.isUnits S₀.cauchy).incl_emb none A).trans ((toField_sqMap f.le G.B A).symm.trans
-      ((has 𝓖 𝓗 S.moderate S.imitates G.x G.y S.isUnits S.cauchy).incl_emb none (sqMap f.le A)).symm))
-  (.piMap f.onFactor_injective) <| by
-    obtain ⟨_, _, G, C₀⟩ := T₀
-    obtain ⟨_, _, _, C⟩ := T
-    cases same; exact fun A m => ⟨A, m, rfl⟩
 
 variable (𝓖 𝓗) in
 def expPower (u : ℕ) : (∀ j, (kinds 𝓖 𝓗 S₀ u j).E) →+ ∀ j, (kinds 𝓖 𝓗 S u j).E := .mk' (fun v j => f.onFactor 𝓖 𝓗 j.1 (v j)) fun _ _ => funext fun _ => map_add ..

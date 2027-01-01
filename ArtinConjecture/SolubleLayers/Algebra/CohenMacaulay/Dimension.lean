@@ -107,20 +107,6 @@ theorem dim_le_card {ι : Type} [Fintype ι] {y : ι → R} (hy : ∀ i, y i ∈
 
 variable {ι κ : Type} [Fintype ι] [Fintype κ] {x : ι → R}
 
-theorem isParam_of_height (hm : ∀ i, x i ∈ maximalIdeal R)
-    (h : ∀ P : Ideal R, P.IsPrime → (∀ i, x i ∈ P) → Fintype.card ι ≤ P.height) : IsParam x := by
-  refine ⟨hm, ?_⟩
-  obtain ⟨n, -, hn, -⟩ := exists_system_of_parameters (span_range_le.2 hm)
-  rw [hn]
-  rw [ringKrullDim_quotient] at hn
-  obtain ⟨l, rfl⟩ := Order.le_krullDim_iff.1 hn.ge
-  have h1 := h l.head.1.asIdeal inferInstance fun i => l.head.2 (Ideal.subset_span ⟨i, rfl⟩)
-  rw [PrimeSpectrum.height_eq_orderHeight] at h1
-  have h2 : (l.length : ℕ∞) ≤ Order.coheight l.head.1 :=
-    Order.length_le_coheight (p := l.map Subtype.val fun _ _ h => h) le_rfl
-  rw [ringKrullDim, Order.krullDim_eq_iSup_height_add_coheight_of_nonempty, add_comm]
-  exact WithBot.coe_le_coe.2 (le_iSup_of_le l.head.1 (add_le_add h1 h2))
-
 theorem IsParam.comp (h : IsParam x) {e : κ → ι} (he : Function.Injective e) : IsParam (x ∘ e) := by
   classical
   obtain ⟨n, y, hn, hy, hr⟩ := exists_system_of_parameters (span_range_le.2 h.mem)
@@ -135,19 +121,6 @@ theorem IsParam.comp (h : IsParam x) {e : κ → ι} (he : Function.Injective e)
     have := Fintype.card_le_of_injective e he
     norm_cast; omega
 
-theorem IsParam.pow (h : IsParam x) {n : ι → ℕ} (hn : ∀ i, n i ≠ 0) : IsParam fun i => x i ^ n i := 
-  ⟨fun i => Ideal.pow_mem_of_mem _ (h.mem i) _ (Nat.pos_of_ne_zero (hn i)),
-    (add_le_add (dim_quot_anti (span_range_le.2 fun i => ⟨n i, Ideal.subset_span (by exact ⟨i, rfl⟩)⟩)) le_rfl).trans h.dim⟩
-
-theorem isParam_cons [IsLocalRing S] (π : R →+* S) (hπ : Function.Surjective π) {u : R}
-    (hu : u ∈ nonZeroDivisors R) (hk : RingHom.ker π = Ideal.span {u}) {n : ℕ} {x : Fin n → R}
-    (h : IsParam fun i => π (x i)) : IsParam (Fin.cons u x : Fin (n + 1) → R) := by
-  have h0 : π u = 0 := hk.ge (Ideal.mem_span_singleton_self u)
-  refine ⟨Fin.cases (fun h => (h.map π).ne_zero h0) fun i hi => h.mem i (hi.map π), ?_⟩
-  refine le_trans ?_ ((add_le_add h.dim le_rfl).trans (ringKrullDim_succ_le_of_surjective π hπ hu h0))
-  rw [Fintype.card_fin, Fintype.card_fin, Nat.cast_succ, ← add_assoc, dim_quot_of_surjective π hπ, hk,
-    Fin.range_cons, Ideal.span_insert]
-
 theorem IsParam.map [IsLocalRing S] (h : IsParam x) (f : R →+* S) (hf : f.IsIntegral)
     (hi : Function.Injective f) : IsParam fun i => f (x i) := by
   have := hf.isLocalHom hi
@@ -157,8 +130,5 @@ theorem IsParam.map [IsLocalRing S] (h : IsParam x) (f : R →+* S) (hf : f.IsIn
   exact ringKrullDim_le_of_isIntegral (Ideal.quotientMap _ f (span_range_le.2 fun i => Ideal.subset_span (by exact ⟨i, rfl⟩)))
     (.tower_top (Ideal.Quotient.mk _) _ (hf.trans f (Ideal.Quotient.mk _)
       (RingHom.isIntegral_of_surjective _ Ideal.Quotient.mk_surjective)))
-
-theorem isParam_X (σ : Type) [Fintype σ] : IsParam (MvPowerSeries.X : σ → MvPowerSeries σ R) := 
-  ⟨by simp [MvPowerSeries.isUnit_iff_constantCoeff], by rw [dim_quot_X, ringKrullDim_mvPowerSeries]⟩
 
 end ArtinSoluble.CA

@@ -148,9 +148,6 @@ protected theorem transpose : IsBdd (transpose A) :=
 theorem mono (m : Measurable B) (h : ∀ z, |B z| ≤ A z) : IsBdd B :=
   ⟨m, a.bdd.imp fun _ k z => (h z).trans ((le_abs_self _).trans (k z)), a.compact.mono fun z n => ((abs_pos.2 n).trans_le (h z)).ne'⟩
 
-protected theorem indicator {s : Set Z} (m : MeasurableSet s) : IsBdd (s.indicator A) :=
-  a.abs.mono (a.measurable.indicator m) (norm_indicator_le_norm_self A)
-
 include b
 
 protected theorem add : IsBdd (A + B) :=

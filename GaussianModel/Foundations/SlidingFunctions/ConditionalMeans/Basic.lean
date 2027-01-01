@@ -81,13 +81,6 @@ theorem const_mul (a : ℝ) : T.HasMean ξ (fun i θ => a * ψ i θ) fun ζ => a
 
 theorem neg : T.HasMean ξ (fun i θ => -ψ i θ) fun ζ => -φ ζ := by simpa using h.const_mul (-1)
 
-theorem translate (a : ℝ) : T.HasMean (fun i => ξ i + a) ψ fun ζ => φ (ζ * Z.real a) := by
-  refine ⟨h.1.atTop_add tendsto_const_nhds, h.2, fun B => (h.3 (B + |a|)).imp fun C u => u.mono fun i u => u.mono fun ω u l => u (by grind),
-    h.4.comp (measurable_mul_const _), fun B => (h.5 (B + |a|)).imp fun C u ζ l => u _ (by rw [Z.pos_mul, Z.pos_real]; grind), fun g c k => ?_⟩
-  convert h.6 (fun ζ => g (ζ * (Z.real a)⁻¹)) (by fun_prop) (k.comp_homeomorph (.mulRight _)) using 2
-  · simp only [add_comm _ a, Z.real_add, mul_inv_rev, mul_assoc]
-  · simpa using integral_mul_right_eq_self (μ := volume) (fun ζ => φ ζ * g (ζ * (Z.real a)⁻¹)) (Z.real a)
-
 theorem congr_mean (m : Measurable φ') (b : IsLocallyBounded φ') (e : φ =ᵐ[volume] φ') : T.HasMean ξ ψ φ' :=
   ⟨h.1, h.2, h.3, m, b, fun g c k => (integral_congr_ae (e.mono fun ζ e => congrArg (· * g ζ) e) : ∫ ζ, φ ζ * g ζ = ∫ ζ, φ' ζ * g ζ) ▸ h.6 g c k⟩
 

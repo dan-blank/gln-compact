@@ -34,20 +34,6 @@ def GJa (ι : K →ₙ+* Ad k) (L : Form k → ℂ → ℂ) : Prop := (∀ f, Di
 def Out (L : Form k → ℂ → ℂ) (a : Sys k) (s₀ : ℂ) (m : ℕ) (h : ℂ → ℂ) : Prop := ∃ (x : Multiset (ℝ × Form k × Sys k)) (S : Finset (Pl k)),
   (∀ p ∈ x, Par p.2.1 S p.2.2) ∧ (∀ v ∉ S, a v = x.bind fun p => (p.2.2 v).map (· * ((q v ^ p.1 : ℝ) : ℂ))) ∧
   (m : ℕ∞) ≤ analyticOrderAt (fun s => h s * (x.map fun p => L p.2.1 (s - p.1)).prod) s₀
-structure WeightedInvariantFamily (T : Finset (Pl k)) (a : G k m → ℂ) (𝒲 : Set (G k (m + 1) → ℂ)) : Prop where
-  wt : IsWhittakerTypeWeight T 1 a ∧ a 1 ≠ 0
-  aut : Aut T a 𝒲
-  mem : ∀ W ∈ 𝒲, Fam T 1 W ∧ Continuous W ∧ (∀ y, (fun g => W (g * y)) ∈ 𝒲) ∧ (∃ M, IsModulus₂ Set.univ M ∧ Lev Set.univ M W) ∧
-    (∀ C : Set (G k (m + 1)), IsCompact C → ∃ b : RationalUnipotentCosets k m → ℝ, Summable b ∧ ∀ g ∈ C, ∀ γ,
-      ‖W (up m.le_succ (rat γ.out) * g) * a (rat γ.out)‖ ≤ b γ) ∧
-    ∀ x : G k (m + 1), ∃ (C : ℝ) (r : ℕ), ∀ y : GL (Fin (m + 1)) (EE k), ‖uw a W (jE y * x)‖ ≤ C * nm y ^ r
-structure Ph (T : Finset (Pl k)) (𝒲 : Set (G k n → ℂ)) (Θ : (G k n → ℂ) → G k n → ℂ) : Prop where
-  aut : ∀ W ∈ 𝒲, (∃ r, HasModerateGrowthOfOrder r (Θ W)) ∧ IsInvariantRationalUnipotentFromRow n (Θ W) ∧ (W ≠ 0 → Θ W ≠ 0)
-  rt : ∀ W y, (∀ v ∈ T, gv v y = 1) → W ∈ 𝒲 → (fun g => W (g * y)) ∈ 𝒲 ∧ Θ (fun g => W (g * y)) = fun g => Θ W (g * y)
-  lin : ∀ (ι : Type) (s : Finset ι) (c : ι → ℂ) (W : ι → G k n → ℂ), (∀ r ∈ s, W r ∈ 𝒲) → Θ (∑ r ∈ s, c r • W r) = ∑ r ∈ s, c r • Θ (W r)
-  int : ∀ (X : Type) [MeasurableSpace X] (ν : Measure X) (y : X → G k n) (β : X → ℂ) (C : Set (G k n)), IsCompact C → Integrable β ν →
-    (∀ F : G k n → ℂ, Continuous F → AEStronglyMeasurable (fun x => F (y x)) ν) → (∀ x, y x ∈ C ∧ ∀ v ∈ T, gv v (y x) = 1) → ∀ W ∈ 𝒲,
-      Θ (fun g => ∫ x, W (g * y x) * β x ∂ν) = fun g => ∫ x, Θ W (g * y x) * β x ∂ν
 end
 
 def RealPlaceAdelicEmbedding : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] (τ : k →+* ℂ), ∃ (e : (InfinitePlace.mk τ).Completion ≃+* ℝ) (ι : ℝ →ₙ+* Ad k),
@@ -103,14 +89,4 @@ def St_end : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] 
   (μ : Measure K) Kp Ts (ι : K →ₙ+* Ad k) π S, Lc μ Kp Ts → Gl Kp Ts ι π S →
   ∀ L, GJa μ Ts ι L → ∀ n S' a s₀ m h (𝒜 : Submodule ℂ (G k n → ℂ)), S ⊆ S' → Differentiable ℂ h → ModerateFormSpace μ Kp Ts (emb ι) S' a s₀ m h 𝒜 →
     (∀ Φ ∈ 𝒜, IsInvariantRationalUnipotentFromRow n Φ) → Out L a s₀ m h
-def ExistsMapOfFamily : Prop := ∀ (k : Type) [Field k] [NumberField k] [AdeleTopologyProperties k] (T : Finset (Pl k)) (m : ℕ) (a : G k m → ℂ) 𝒲, WeightedInvariantFamily T a 𝒲 → ∃ Θ, Ph T 𝒲 Θ
-def St_a0 : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] [AdeleTopologyProperties k] (K : Type) [NormedField K] [ProperSpace K] [MeasurableSpace K] [BorelSpace K]
-  (μ : Measure K) Kp Ts (ι : K →ₙ+* Ad k) π S, Lc μ Kp Ts → Gl Kp Ts ι π S →
-  ∀ n (T S' : Finset (Pl k)) 𝒲 Θ χ 𝒬 (l : (GL (Fin n) K → ℂ) →ₗ[ℂ] ℂ) (W' : G k n → ℂ) (W : (GL (Fin n) K → ℂ) → G k n → ℂ) a s₀ m,
-    Ph T 𝒲 Θ → Disjoint T S → S ⊆ S' → T ⊆ S' → Src Kp Ts χ 𝒬 → (∀ g x, W' (g * emb ι x) = W' g) → (∀ v ∉ S', Sat v W' (a v)) →
-    (∀ f g, W f g = l (fun x => f (x * GeneralLinearGroup.map π g)) * W' g) → (∃ f ∈ 𝒬, W f ≠ 0) →
-    (∀ f ∈ 𝒬, W f ∈ 𝒲 ∧ IsZetaLeadingTerm μ Kp Ts χ s₀ m f ∧ ∀ f' β, Cpt β → Cnv μ (MonoidHom.id _) β f f' →
-      Cnv μ (MonoidHom.id _) β (fun g => l fun x => f (x * g)) fun g => l fun x => f' (x * g)) →
-    ∃ 𝒜 : Submodule ℂ (G k n → ℂ), ModerateFormSpace μ Kp Ts (emb ι) S' a s₀ m (fun _ => 1) 𝒜 ∧ ∀ Φ ∈ 𝒜, IsInvariantRationalUnipotentFromRow n Φ
-
 end GeneralLinearForms.GodementJacquet

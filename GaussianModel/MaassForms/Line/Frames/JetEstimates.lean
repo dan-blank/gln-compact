@@ -47,12 +47,6 @@ section
 variable {I : Type} [Fintype I] {c : I ↪ (Fin 2 → ℚ) × ℕ} (hc : ∀ {a j}, (a, j) ∈ Set.range c ↔ j < n a) {x : I → E}
 include hc
 
-theorem gauss_numer_le {j : ℤ} (p : 0 ≤ j) (b x) : F.gauss b j (F.numer n c x) ≤ ‖x‖ * F.gauss b j (F.zeros n) := by
-  rw [numer, Fintype.linearCombination_apply]
-  refine F.gauss_sum_le (by positivity) fun u _ => ?_
-  grw [gauss_smul, norm_le_pi_norm, ← F.zeros_sub_mul (n := n) (a := (c u).1) (j := (c u).2 + 1) (hc.1 ⟨u, rfl⟩), map_mul, map_pow, gauss_X_sub_C,
-    ← one_le_pow₀ (le_max_of_le_left (one_le_zpow₀ one_lt_prime.le p)), mul_one]
-
 theorem coeff_expand_le (sep : ∀ a, n a ≠ 0 → a - b ∈ disc ℓ (-e) → a = b) (l : zerosIn ℓ b 0 n + s ≤ d)
     (h : ∀ v ≤ s, ‖(taylor (F.pos b) (F.numer n c x)).coeff v‖ ≤ t * F.gauss b 0 (F.zeros n)) : ‖(F.expand n c b x).coeff s‖ ≤ ℓ ^ (e * d) * t := by
   have t0 : 0 ≤ t := nonneg_of_mul_nonneg_left ((norm_nonneg _).trans (h s le_rfl)) (by simp)
@@ -75,46 +69,8 @@ theorem norm_le_of_small (sep : Separated ℓ e n) (l : ∀ b, zerosIn ℓ b 0 n
     exact F.coeff_expand_le hc (sep _ (by omega)) (by omega) fun v _ => h _ v (by omega)
 end
 
-theorem hermite (sep : Separated ℓ e n) (l : ∀ b, zerosIn ℓ b 0 n ≤ d) (p : 0 ≤ t) (deg : h.degree < (n.degree : ℕ)) (s : F.Small n n t h) (b) :
-    F.gauss b 0 h ≤ ℓ ^ (e * (2 * d)) * t * F.gauss b 0 (F.zeros n) := by
-  have hc {a j} : (a, j) ∈ Set.range (.subtype _ : Slots n ↪ _) ↔ j < n a := by simp
-  obtain ⟨x, rfl⟩ := (F.range_numer hc).ge (mem_degreeLT.2 deg)
-  grw [F.gauss_numer_le hc le_rfl, F.norm_le_of_small hc sep l p s]
-
-theorem exists_same_gauss {r j : ℤ} (q : m₀ ≤ m) (s : ∀ a, m a ≠ 0 → a ∈ disc ℓ r) (s' : ∀ a, n a ≠ 0 → a ∈ disc ℓ r)
-    (l : ∀ b ∈ disc ℓ r, zerosIn ℓ b j m₀ ≤ zerosIn ℓ b j n ∧ zerosIn ℓ b j n ≤ zerosIn ℓ b j m) :
-    ∃ z ≥ m₀, z ≤ m ∧ z.degree = n.degree ∧ ∀ b, F.gauss b j (F.zeros z) = F.gauss b j (F.zeros n) := by
-  classical
-  have (c) (h : c ∈ centres ℓ j r) : ∃ z ≥ m₀.filter (· - c ∈ disc ℓ j), z ≤ m.filter (· - c ∈ disc ℓ j) ∧ z.degree = zerosIn ℓ c j n := by
-    obtain ⟨m, rfl⟩ := exists_add_of_le q
-    obtain ⟨x, y⟩ := l c (mem_disc_of_centre h)
-    rw [zerosIn_add] at y
-    obtain ⟨z, le, e⟩ := Finsupp.exists_le_degree_eq _ _ (Nat.sub_le_iff_le_add'.2 y)
-    exact ⟨_ + z, le_self_add, by grw [Finsupp.filter_add, le], by rw [map_add, e]; exact Nat.add_sub_cancel' x⟩
-  choose! z ge le deg using this
-  refine ⟨∑ c ∈ centres ℓ j r, z c, (sum_filter_centres j fun a _ => s a (by have := q a; omega)).ge.trans (sum_le_sum ge),
-    (sum_le_sum le).trans_eq (sum_filter_centres j s), ?_, fun b => ?_⟩ <;> rw [← sum_filter_centres j s']
-  · rw [map_sum, map_sum]; exact sum_congr rfl deg
-  rw [zeros_sum, zeros_sum, map_prod, map_prod]
-  refine prod_congr rfl fun c h => ?_
-  rw [F.gauss_zeros_of_disc (c := c) fun a x => by_contra fun y => x (by simpa [y] using le c h a), F.gauss_zeros_of_disc (c := c), deg c h, zerosIn]
-  simp +contextual [Finsupp.filter_apply]
-
 def Determines (r : ℤ) (n z : (Fin 2 → ℚ) →₀ ℕ) (C : ℝ) : Prop := z.degree = n.degree ∧ ∀ h : E[X], h.degree < (n.degree : ℕ) →
   ∀ t ≥ 0, F.Small n z t h → ∀ b ∈ disc ℓ r, F.gauss b 0 h ≤ C * t * F.gauss b 0 (F.zeros n)
-
-theorem exists_determines {r : ℤ} {j : ℕ} (sep : Separated ℓ e m) (q : m₀ ≤ m) (s : ∀ a, m a ≠ 0 → a ∈ disc ℓ r) (s' : ∀ a, n a ≠ 0 → a ∈ disc ℓ r)
-    (l : ∀ b ∈ disc ℓ r, zerosIn ℓ b j m₀ ≤ zerosIn ℓ b j n ∧ zerosIn ℓ b j n ≤ zerosIn ℓ b j m) (l' : ∀ b, zerosIn ℓ b j m ≤ d) :
-    ∃ z ≥ m₀, z ≤ m ∧ F.Determines r n z (ℓ ^ (2 * (e + j) * d)) := by
-  obtain ⟨z, ge, le, dz, q⟩ := F.exists_same_gauss q s s' l
-  refine ⟨z, ge, le, dz, fun h deg t p small b hb => ?_⟩
-  have key {n z b} (q : F.gauss b j (F.zeros n) = F.gauss b j (F.zeros z)) (l : zerosIn ℓ b j z ≤ zerosIn ℓ b j m) :
-      F.gauss b 0 (F.zeros n) ≤ (ℓ ^ j) ^ d * F.gauss b 0 (F.zeros z) := by
-    refine (F.gauss_mono (r := j) (c := b) (by simp) (by simp)).trans ?_
-    grw [q, F.gauss_zeros_le j (zero_add _), pow_le_pow_right₀ (one_le_pow₀ one_lt_prime.le) (l.trans (l' b))]
-  refine (F.hermite (t := t * (ℓ ^ j) ^ d) (sep.mono le) (fun b => (zerosIn_mono (by simp) le).trans (l' b)) (by positivity) (dz ▸ deg) (fun a s x => ?_) b).trans ?_
-  · grw [small a s x, key (q a).symm (zerosIn_mono le_rfl le), mul_assoc]
-  · grw [key (q b) (l b hb).2]; apply le_of_eq; ring
 
 end Quadratic
 
@@ -130,37 +86,7 @@ theorem exists_le_orders (A : Div ℓ) : ∃ D ≥ A, ∀ᶠ i in σ.𝒰, P.ord
   obtain ⟨x, y, l⟩ := h a z
   rwa [orders_of_mem x, Divisor.nsmul_apply, e _ y, mul_one, ← Nat.cast_mul, Nat.floor_natCast]
 
-theorem mem_disc : ∀ᶠ i in σ.𝒰, ∀ a, P.order i a ≠ 0 → a ∈ disc ℓ (r i) := let ⟨_, _, _, h⟩ := P.bounded; h.mono fun _ h a z => (h a z).1
-
-theorem compare (top : Tendsto r σ.𝒰 atTop) (D : Div ℓ) (l : D.mass ≠ w) : ∀ᶠ j : ℕ in atTop, ∀ᶠ i in σ.𝒰, ∀ g : Shift ℓ, ∀ b ∈ disc ℓ (r i),
-    (zerosIn ℓ b j (orders (r i) (σ.N i) (g • D)) ≤ zerosIn ℓ b j (P.order i) ↔ D.mass ≤ w) := by
-  have p : 0 < |D.mass - w| / 3 := by simpa [sub_eq_zero]
-  obtain ⟨n, x⟩ := exists_degree_filter_orders D p
-  filter_upwards [P.even _ p, eventually_ge_atTop n] with j y hj
-  filter_upwards [y, top.eventually_ge_atTop j, σ.tendsto_N.eventually_ge_atTop n] with i y hr hN g b m
-  rw [← Nat.cast_le (α := ℝ), ← div_le_div_iff_of_pos_right (mul_pos (pow_pos (prime_pos (ℓ := ℓ)) (2 * j)) (Nat.cast_pos.2 (σ.N_pos i)))]
-  have {a b c : ℝ} (_ : c ≠ w) (_ : |a - c| ≤ |c - w| / 3) (_ : |b - w| ≤ |c - w| / 3) : a ≤ b ↔ c ≤ w := by clear x y p; grind
-  exact this l (x j hj _ hN _ hr g b m) (y b m)
-
-theorem exists_determines (top : Tendsto r σ.𝒰 atTop) {A D : Div ℓ} (le : A ≤ D) (z : A = 0 ∨ A.mass < w) (l : w < D.mass) :
-    ∃ C : ℝ, ∀ᶠ i in σ.𝒰, ∀ g : Shift ℓ, ∃ z ≥ orders (r i) (σ.N i) (g • A), z ≤ orders (r i) (σ.N i) (g • D) ∧
-      F.Determines (r i) (P.order i) z (Real.exp (C * σ.N i)) := by
-  have : ∀ᶠ j : ℕ in atTop, ∀ᶠ i in σ.𝒰, ∀ g : Shift ℓ, ∀ b ∈ disc ℓ (r i), zerosIn ℓ b j (orders (r i) (σ.N i) (g • A)) ≤ zerosIn ℓ b j (P.order i) := by
-    obtain rfl | z := z
-    · simp [zerosIn, Finsupp.filter_zero]
-    · simpa only [z.le, iff_true] using P.compare top A z.ne
-  obtain ⟨j, x, y⟩ := (this.and (P.compare top D l.ne')).exists
-  obtain ⟨e, sep⟩ := exists_separated_orders D
-  obtain ⟨C, c⟩ := exists_zerosIn_le D j
-  refine ⟨(2 * (e + j) * C : ℕ) * Real.log ℓ, ?_⟩
-  filter_upwards [x, y, P.mem_disc] with i x y s g
-  rw [← prime_pow_eq_exp, mul_assoc _ C]
-  exact F.exists_determines (sep _ _ g) (orders_mono le_rfl fun _ => le _) (fun _ z => (of_orders_ne_zero z).1) s
-    (fun b m => ⟨x g b m, le_of_not_ge (mt (y g b m).1 l.not_ge)⟩) (c _ _ g)
-
 variable [∀ i, Fintype (ι i)]
-
-theorem gauss_numerator_le (i b x) : F.gauss b 0 (P.numerator F i x) ≤ ‖x‖ * F.gauss b 0 (F.zeros (P.order i)) := F.gauss_numer_le P.mem_range le_rfl b x
 
 theorem norm_le : ∃ C : ℝ, ∀ᶠ i in σ.𝒰, ∀ x, ∀ t ≥ 0, (∀ b ∈ disc ℓ (r i), F.gauss b 0 (P.numerator F i x) ≤ t * F.gauss b 0 (F.zeros (P.order i))) →
     ‖x‖ ≤ Real.exp (C * σ.N i) * t := by
@@ -172,23 +98,6 @@ theorem norm_le : ∃ C : ℝ, ∀ᶠ i in σ.𝒰, ∀ x, ∀ t ≥ 0, (∀ b �
   rw [← prime_pow_eq_exp, mul_assoc e, mul_assoc 2]
   exact F.norm_le_of_small P.mem_range ((sep _ _ _).mono l) (fun b => (zerosIn_mono le_rfl l).trans (c ..)) p fun b s q =>
     (F.coeff_le_gauss ..).trans (h b (of_orders_ne_zero (Nat.ne_zero_of_lt (q.trans_le (l b)))).1)
-
-theorem jets_le (A) : ∃ C : ℝ, ∀ᶠ i in σ.𝒰, ∀ x t, F.Small (P.order i) (orders (r i) (σ.N i) A) t (P.numerator F i x) →
-    ∀ p, ‖(P.jets F A i *ᵥ x) p‖ ≤ Real.exp (C * σ.N i) * t := by
-  obtain ⟨D, le, l⟩ := P.exists_le_orders A
-  obtain ⟨e, sep⟩ := exists_separated_orders D
-  obtain ⟨C, c⟩ := exists_zerosIn_le D 0
-  refine ⟨(e * (2 * C) : ℕ) * Real.log ℓ, l.mono fun i l x t h p => ?_⟩
-  rw [← one_smul (Shift ℓ) D] at l le
-  have q := p.2.trans_le (orders_mono le_rfl le _)
-  rw [← prime_pow_eq_exp, mul_assoc e, mul_assoc 2, two_mul, jets_mulVec]
-  exact F.coeff_expand_le P.mem_range (fun a z => sep _ _ _ _ (Nat.ne_zero_of_lt q) a (by have := l a; omega))
-    (add_le_add ((zerosIn_mono le_rfl l).trans (c ..)) (q.le.trans (le_zerosIn.trans (c ..)))) fun v l => h _ v (l.trans_lt p.2)
-
-theorem bounded_jets (D) : Bounded (P.jets F D) := by
-  classical
-  exact (P.jets_le F D).imp fun C h => h.mono fun i h p u => by
-    simpa [Pi.norm_single] using h (Pi.single u 1) _ (fun b s _ => (F.coeff_le_gauss ..).trans (P.gauss_numerator_le F i b _)) p
 
 end Poles
 end Maass.Line

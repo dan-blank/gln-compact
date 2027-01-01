@@ -55,17 +55,6 @@ theorem exists_vol [NeZero d] (p : 0 ≤ H.1) : ∃ V : PolyFun (Space.under H),
 namespace Embedded
 variable (X : Embedded T H)
 
-abbrev ambient : Ambient (frame T H) X.L where
-  σ := X.σ
-  S := X.S
-  countable := X.thick.countable
-  subset := X.thick.subset
-  lies a := (X.thick.lies_even a).mono (union_subset_union_right _ disjoint_halves.subset_compl_right)
-  across := X.across
-  scalar i := by
-    obtain ⟨_, x, _, _, e⟩ := exists_chart_eq T H
-    simpa [e] using X.thick.lies (Z := ∅) (s := Tower.scalar (x · i)) fun n => .of_fixed (fixed_of_central (x n i).2)
-
 theorem sees_Γ (g : (frame T H).nef) : ∃ k, X.f.Sees k (T.Γ id g) := g.2.elim fun _ u => Tower.Γ_eq u ▸ X.sees u g.1.2.choose_spec.2
 
 def source [NeZero d] (p : 0 ≤ H.1) : Source (frame T H) X.σ X.S where

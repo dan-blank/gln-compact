@@ -24,27 +24,9 @@ theorem fieldOn (a : V.fieldOn R A) : V'.fieldOn (e '' R) (f.emb A) :=
     fun i m _ _ _ a => ⟨V.fieldOn_le _ a, V'.fieldOn_mono (by simpa) (f.mem a)⟩⟩ a).2
 theorem field (a : V.field A) : V'.field (f.emb A) := V'.fieldOn_le _ (f.fieldOn a)
 
-theorem defect (i) (a : V.field A) (w) :
-    c i * w * rk (f.emb A) - (V'.var (e i)).h0 (f.emb A) (c i * w) = c i * (w * rk A - (V.var i).h0 A w) := by rw [f.h0 i w a, f.emb.rk_eq a]; ring
-
-theorem var_finiteHeight_emb_iff (i) (a : V.field A) : (V'.var (e i)).Subbundle₃ (f.emb A) ↔ (V.var i).Subbundle₃ A := by
-  have s := mul_left_surjective₀ (f.pos i).ne'
-  simp only [Curve.Var.subbundle_iff₂, var_field, a, f.field a, true_and]
-  rw [s.exists]; refine exists_congr fun h => ?_
-  rw [s.forall]; simp only [f.defect i a, mul_le_mul_iff_right₀ (f.pos i)]
-theorem finiteHeight_emb_iff (a : V.field A) : V'.FiniteHeight₂ (f.emb A) ↔ V.FiniteHeight₂ A := by
-  rw [V'.bdl_iff_forall_var_of_fieldOn (f.fieldOn a), V.finiteHeight_iff₂]; simp [a, f.var_finiteHeight_emb_iff]
 theorem sys_sys {N A : Ω.Sub Unit} (n : V.field N) (a : V.field A) : f.sys (Maass.sys N A) = Maass.sys (f.emb N) (f.emb A) := Sys.map_sys _ n a
 
 @[simp] theorem sys_one : f.sys 1 = 1 := by rw [Sys.one_def, f.sys_sys (Class.top _) (Class.bot _)]; simp [Sys.one_def]
-theorem overOn (x : X.Over V.const (V.fieldOn R)) : (f.sys X).Over V'.const (V'.fieldOn (e '' R)) :=
-  Sys.over_sys.2 ⟨f.const x.1, f.fieldOn x.2, x.3.trans_eq (f.emb.exc_apply_apply (V.const_le x.1) (V.fieldOn_le _ x.2)).symm⟩
-theorem over_sys (x : X.Over V.const V.field) : (f.sys X).Over V'.const V'.field := (f.overOn x).mono le_rfl (V'.fieldOn_le _)
-theorem fixed_iff (x : X.Over V.const V.field) : V'.Fixed (f.sys X) ↔ V.Fixed X := by
-  have o := Sys.over_sys.1 (f.over_sys x)
-  have b := f.emb.map_inf (V.const_le x.1) x.2 ▸ f.finiteHeight_emb_iff (Class.inf _ (V.const_le x.1) x.2)
-  exact V'.fixed_sys.trans ⟨fun h => ⟨x, b.1 h.2.2.2⟩, fun h => ⟨o.1, o.2.1, o.2.2, b.2 h.2⟩⟩
-theorem fixed (x : V.Fixed X) : V'.Fixed (f.sys X) := (f.fixed_iff x.1).2 x
 @[simps] def copy (d : ι ↪ ι') (s : ι → ℝ) (hd : ∀ i, e i = d i) (hs : ∀ i, c i = s i) : V.Hom V' d s :=
   ⟨f.emb, fun i => hs i ▸ f.pos i, f.const, fun {_ _ _ i} a => hd i ▸ f.mem a, fun i w a => by rw [← hd, ← hs]; exact f.h0 i w a⟩
 
@@ -76,9 +58,6 @@ def part {U : Product Ω κ} {U' : Product Ω' κ'} {t : κ ↪ ι} {t' : κ' �
 @[simp] theorem part_sys {U : Product Ω κ} {U' : Product Ω' κ'} {t t'} (h : U.IsSubproduct V t) (h' : U'.IsSubproduct V' t') (d hd l l' m) :
     (f.part h h' d hd l l' m).sys X = f.sys X := rfl
 
-abbrev restrict (t : κ ↪ ι) (t' : κ' ↪ ι') (d : κ ↪ κ') (hd : ∀ a, t' (d a) = e (t a)) : (V.restrict t).Hom (V'.restrict t') d fun a => c (t a) :=
-  f.part (V.restrict_le t) (V'.restrict_le t') d hd le_rfl le_rfl fun _ _ _ => f.const
-
 end Hom
 
 def IsSubproduct.hom {W : Product Ω ι'} (h : V.IsSubproduct W e) (l : V.const ≤ W.const) : V.Hom W e 1 :=
@@ -91,8 +70,5 @@ def IsSubproduct.hom {W : Product Ω ι'} (h : V.IsSubproduct W e) (l : V.const 
 abbrev Hom.id (V : Product Ω ι) : V.Hom V (.refl ι) 1 := (IsSubproduct.of_const (W := V) (e := .refl ι) (fun _ => rfl) le_rfl).hom le_rfl
 
 end Product
-
-abbrev Surface.In.hom {C C' : AnyCurve Ω} {S : Surface C C'} {V : Product Ω ι} {i j} (h : S.In V i j) : S.toProduct.Hom V h.idx 1 :=
-  h.le.hom h.const_eq.le
 
 end Maass

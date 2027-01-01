@@ -30,13 +30,6 @@ def cover (w : ℕ) : low K ξ w ⟶ system K ξ c := homMk (.of fun i j => ξ.f
     ext i j
     simpa [Matrix.mul_apply, Finset.mul_sum, mul_assoc] using congr(ξ.form i.1 ^ w * $(c.diff_mul K ξ 0) i.2 j).symm
 
-structure Probes.Rounds {ξ : 𝒯.Axes r} (𝒢 : Probes ξ) (X : Pres ξ) (𝓕 : Filter G) (k n : ℕ) : Prop where
-  opens {P} : 𝒢.good P → ∀ᶠ d in 𝓕, 𝒢.good (P.twist d)
-  free {P : Pres ξ} : P.rel = 0 → (∀ i, -(k • ξ.unit) - P.src i ∈ ξ.cone) → 𝒢.good P
-  regular {C D Λ : Type} [Ring C] [Ring D] [Ring Λ] {𝒞 : Graded G C} {𝒟 : Graded G D} {θ : 𝒯 →ᵍ 𝒟} {E : 𝒟.Mod Λ} (Φ : Steps ξ θ E)
-    (η : Monomials 𝒯 𝒞) (y : Fin (r + 1) → C) : (∀ j, y j ∈ 𝒞.deg ξ.unit ∧ η.ring (y j) = ξ.form j) →
-      ∀ a ∈ ξ.window 0 n, (Φ.toric 𝒢 X η).KoszulExact y (ξ.from a)
-
 variable {A C D Λ : Type} [Ring A] [CommRing C] [Ring D] [Ring Λ] {𝒜 : Graded G A} (𝒞 : Graded G C) {𝒟 : Graded G D}
 
 variable (R) in
@@ -49,15 +42,5 @@ def tensorMonomials : Monomials (𝒞.tensor R) 𝒞 where
   mem h := Graded.tmul_mem h 1
 
 @[simp] theorem tensorMonomials_apply (t) : ((tensorMonomials R 𝒞).ring t).1 = t ⊗ₜ 1 := rfl
-
-variable {ξ 𝒞} in
-theorem Steps.Whole.regular {θ : 𝒯 →ᵍ 𝒟} {E : 𝒟.Mod Λ} {Φ : Steps ξ θ E} {𝒢 : Probes ξ} {η : Monomials 𝒯 𝒞} (W : Φ.Whole 𝒜 𝒢 η) {X 𝓕 k n}
-    (h : 𝒢.Rounds X 𝓕 k n) {y : Fin (r + 1) → C} (e : ∀ j, y j ∈ 𝒞.deg ξ.unit ∧ η.ring (y j) = ξ.form j) {a} (m : a ∈ ξ.window 0 n) :
-    (W.mod X).KoszulExact (W.φ <| y ·) (ξ.from a) := by
-  have : (W.mod X).koszul (W.φ <| y ·) (ξ.from a) = (Φ.toric 𝒢 X η).koszul y (ξ.from a) := LinearMap.ext fun v => funext fun U => by
-    refine (Graded.Mod.koszul_apply ..).trans (.trans (Finset.sum_congr rfl fun j k => ?_) (Graded.Mod.koszul_apply (Φ.toric 𝒢 X η) ..).symm)
-    have : y j ∈ 𝒞.deg (ξ.from a U - ξ.from a (U.erase j)) := Graded.cast (e j).1 (by simp only [Graded.Axes.from, ← Finset.card_erase_add_one k]; module)
-    rw [W.mod_act (W.φ.mem this), W.act_toric _ this]; simp only [dite_eq_left this]
-  exact (congrArg (fun d : Module.End Λ _ => d.ker ≤ d.range) this).mpr (h.regular Φ η y e a m)
 
 end Arakelov.Theta

@@ -12,7 +12,6 @@ import Functoriality.Statements.AutomorphicForms.ConstantTerm.Descent
 import Functoriality.Statements.AutomorphicForms.ConstantTerm.FrobeniusReciprocity
 import Functoriality.Statements.AutomorphicForms.ConstantTerm.MonicPolynomialFactors
 import Functoriality.Statements.ArchimedeanParameters.ContinuousCharacters
-import Functoriality.TensorProducts.Statements.TensorProducts
 open NumberField Filter Complex
 open scoped Classical
 noncomputable section

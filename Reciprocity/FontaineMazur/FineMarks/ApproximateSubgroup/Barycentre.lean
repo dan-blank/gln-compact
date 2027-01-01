@@ -235,17 +235,6 @@ end IsLower
 
 namespace IsUpper
 
-theorem short : m.IsUpper Z K → m.IsUpper Z' K → S.Short fun i => dist (Z i) (Z' i)
-  | ⟨x, s, h⟩, ⟨x', s', h'⟩ => (s.dist_trans (by
-    simpa using m.short_centre (x := x) (x' := x') fun c => by simpa using (h c).short (h' c))).dist_trans s'.dist_symm
-
-theorem image (h : m.IsUpper Z K) {e : ∀ i, A i ≃ B i} (he : S.IsAlmostHom fun i => e i) :
-    m.IsUpper (fun i => (M i).relabel (e i) (Z i)) fun i p v => e i '' K i p v :=
-  let ⟨x, s, h⟩ := h
-  ⟨fun i p v => (M i).relabel (e i) (x i p v), s.of_dist_le fun i => by
-    rw [← relabel_centre, ← (M i).relabel_neg (e i), ← Points.relabel_coneAdd, Points.dist_relabel],
-    fun c => by simpa [Points.relabel_coneAdd] using (h c).image he⟩
-
 theorem arrow (h : m.IsUpper Z K) (k : m.IsUpper W L) (hθ : S.IsAlmostHom θ)
     (maps : ∀ c : m.Choice, S.Maps θ (fun i => K i _ (c.v i)) fun i => L i _ (c.v i)) : S.Arrow θ Z W :=
   let ⟨_, s, h⟩ := h

@@ -17,26 +17,6 @@ def Generic : Prop := ∀ {ι : Type} [Countable ι] {A : ι → K} {X Y : ι �
 def Closed : Prop := ∀ {A : K} {Y : C} (j : Y ⟶ E.obj A) {θ : ℝ}, (∀ f, exc j (j ≫ (act f).app A) ≤ θ) →
   ∃ (A' : K) (a : A ⟶ A'), rank (j ≫ E.map a) ≤ θ ∧ len (E.obj A) ≤ rank (E.map a) + rank j + θ
 
-theorem eventually_rank (z : Fibre.CharZero C) {X Y : C} (f g : X ⟶ Y) (pos : 0 < ε) : ∀ᶠ c : ℤ in cofinite, rank f ≤ rank (c • f + g) + ε := by
-  by_contra h
-  obtain ⟨n, l⟩ := exists_lt_nsmul pos (rank f)
-  obtain ⟨s, sub, rfl⟩ := Set.Infinite.exists_subset_card_eq h n
-  exact (l.trans_le (Finset.card_nsmul_le_sum _ _ _ fun c m => by linarith [not_le.1 (show ¬rank f ≤ rank (c • f + g) + ε from sub m)])).not_ge (sum_drop_le z s f g)
-
-theorem exists_generic (z : Fibre.CharZero C) [AddCommGroup S] {ι : Type*} {X Y : ι → C} (φ : ∀ k, S →+ (X k ⟶ Y k)) (f : ι → S) (s : Finset ι)
-    (pos : 0 < ε) : ∃ g, ∀ k ∈ s, rank (φ k (f k)) ≤ 2 * rank (φ k g) + ε := by
-  induction s using Finset.cons_induction generalizing ε with
-  | empty => exact ⟨0, by simp⟩
-  | cons i s n ih =>
-    obtain ⟨g, h⟩ := ih (half_pos pos)
-    obtain ⟨c, l⟩ := ((s.cons i n).eventually_all.2 fun k _ => eventually_rank z (φ k g) (φ k (f i)) (ε := ε / 4) (by positivity)).exists
-    refine ⟨c • g + f i, fun k m => ?_⟩
-    rw [map_add, map_zsmul]
-    obtain rfl | o := Finset.mem_cons.1 m
-    · have := rank_sub_le (c • φ k g + φ k (f k)) (c • φ k g)
-      rw [add_sub_cancel_left] at this; linarith [l k m, rank_smul_le c (φ k g)]
-    · linarith [l k m, h k o]
-
 theorem exists_ends {A : C} {X Y : NullSerreQuotient C} (u : X ⟶ (Q C).obj A) (v : (Q C).obj A ⟶ Y) :
     ∃ (X' Y' : C) (u' : X' ⟶ A) (v' : A ⟶ Y'), ∀ f : A ⟶ A, rank (u ≫ (Q C).map f ≫ v) = rank (u' ≫ f ≫ v') := by
   obtain ⟨X, rfl⟩ := NullSerreQuotient.obj_surjective X
@@ -63,26 +43,7 @@ end
 
 variable {P : Type*} [Category P] [Preadditive P] [HasFiniteBiproducts P] [Length C] {L : Line P} {W : P ⥤ C} [W.Additive] (B : Band L W) (thick : L.Thick W)
 
-omit [Length C] [W.Additive] in
-theorem times_add (f g A) : B.times (f + g) A = B.times f A + B.times g A := by
-  rw [← NatTrans.app_add, ← liftNat_add, Band.times]
-  congr 2; ext; simp [Band.ratio]
-
 include thick
-
-theorem generic : Generic (B.act (hyperfilter ℕ)) := fun {ι} _ A X Y u v f => by
-  classical
-  choose X' Y' u' v' e using fun k => exists_ends (A := B.terms (A k).out) (u k) (v k)
-  obtain ⟨s, late⟩ := exists_seq_tendsto (atTop : Filter (Finset ι))
-  choose g h using fun n : ℕ => exists_generic thick.charZero
-    (fun k => .mk' (fun f => (u' k).hom n ≫ B.times f ((A k).out.obj n) ≫ (v' k).hom n) fun _ _ => by rw [times_add]; simp) (f · n) (s n)
-    (Nat.one_div_pos_of_nat (n := n))
-  have lim (k) (g : ℕ → L.S) : Tendsto (fun n => rank ((u' k).hom n ≫ B.times (g n) ((A k).out.obj n) ≫ (v' k).hom n)) (hyperfilter ℕ)
-      (𝓝 (rank (u k ≫ (B.act _ g).app ((Q _).obj (A k).out) ≫ v k))) := by
-    rw [Values.evalNat_app, e]; exact BddFamily.tendsto_rank _
-  refine ⟨g, fun k => (le_of_tendsto_of_tendsto (lim k (f k)) (((lim k g).const_mul 2).add
-    (tendsto_one_div_add_atTop_nhds_zero_nat.mono_left Nat.hyperfilter_le_atTop)) ?_).trans_eq (add_zero _)⟩
-  exact Nat.hyperfilter_le_atTop ((late.eventually_ge_atTop {k}).mono fun n m => h n k (by simpa using m))
 
 theorem closed_family (wide : ∀ V, Epi (B.π.app (L.τ.obj V))) {X} {Z : BddFamily (hyperfilter ℕ) fun _ => C} (i : Z ⟶ B.terms X) [Mono i] {θ : ℝ} {t : ℕ → ℝ}
     (lim : Tendsto t (hyperfilter ℕ) (𝓝 θ)) (le : ∀ n f, exc (i.hom n) (i.hom n ≫ B.times f (X.obj n)) ≤ t n) : ∃ (X' : _) (a : X ⟶ X'),

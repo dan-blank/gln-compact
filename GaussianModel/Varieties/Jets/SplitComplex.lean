@@ -108,33 +108,8 @@ abbrev Total (V : P) := ⨁ a, M.obj V a
 
 def incl (V : P) (a : ℤ) : M.obj V a →ₗ[Λ] M.Total V := lof Λ ℤ (M.obj V ·) a
 
-def total (V W : P) (e : ℤ) (f : ∀ i, Matrix (V.1 i) (W.1 i) A) : M.Total V →ₗ[Λ] M.Total W :=
-  toModule Λ ℤ _ fun a => M.incl W (a + e) ∘ₗ M.map V W a _ f
-
-theorem total_incl {e} (h : a + e = b) (f m) : M.total V W e f (M.incl V a m) = M.incl W b (M.map V W a b f m) := by
-  subst h; exact toModule_lof ..
-
-@[elab_as_elim] theorem total_induction {C : M.Total V → Prop} (incl : ∀ a m, C (M.incl V a m)) (add : ∀ m n, C m → C n → C (m + n)) (m) : C m :=
-  DirectSum.induction_on m (by simpa using incl 0 0) incl add
-
-theorem total_mul {f : ∀ i, Matrix (U.1 i) (V.1 i) A} {g : ∀ i, Matrix (V.1 i) (W.1 i) A} (hf : ∀ i, (s i).Maps 0 a (f i)) (hg : ∀ i, (s i).Maps 0 b (g i)) (e : a + b = c) (m) :
-    M.total V W b g (M.total U V a f m) = M.total U W c (fun i => f i * g i) m := by
-  refine M.total_induction (fun d m => ?_) (by simp +contextual) m
-  rw [M.total_incl rfl, M.total_incl rfl, M.total_incl (b := d + a + b) (by omega), ← M.map_mul (b := d + a) (fun i => (hf i).cast) fun i => (hg i).cast]; rfl
-
 theorem map_zero : M.map V W a b (fun _ => 0) = 0 := by
   simpa using M.map_add (V := V) (W := W) (a := a) (b := b) (fun _ => Scale.maps_zero) fun _ => Scale.maps_zero
-
-theorem total_comm {f : ∀ i, Matrix (V.1 i) (W.1 i) A} (hf : ∀ i, (s i).Maps 0 a (f i)) (j m) :
-    M.total V W a f (M.total V V 1 (fun i => (s i).pow _ j 1) m) = M.total W W 1 (fun i => (s i).pow _ j 1) (M.total V W a f m) := by
-  rw [M.total_mul (a := 1) (fun i => (s i).maps_pow j (c := 1) rfl) hf (add_comm ..), M.total_mul (b := 1) hf (fun i => (s i).maps_pow j (c := 1) rfl) rfl]
-  simp only [Scale.pow_comm]
-
-def axial (V : P) (a : ℤ) : Axial σ Λ (M.Total V) where
-  deg g := (M.incl V (a + g)).range
-  axis j := M.total V V 1 fun i => (s i).pow _ j 1
-  axis_mem _ _ _ := fun ⟨_, e⟩ => ⟨_, e ▸ (M.total_incl (add_assoc ..) ..).symm⟩
-  comm i j := LinearMap.ext fun m => M.total_comm (a := 1) (f := fun l => (s l).pow _ i 1) (fun l => (s l).maps_pow i rfl) j m
 
 variable [Fintype σ] [LinearOrder σ]
 

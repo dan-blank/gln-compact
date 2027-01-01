@@ -18,8 +18,6 @@ instance (φ : Emb L L') : (𝒜.map φ.toHom).Faithful where
 
 theorem ratio_rank (h : Entries R a) : Q.Ratio (fun i => (a i).rank) (rk (𝒜.op A B a).range) := Faithful.ratio_rank A B h
 
-theorem rk_range (h : Entries R a) (r : Q.Ratio (fun i => (a i).rank) t) : rk (𝒜.op A B a).range = t := tendsto_nhds_unique (𝒜.ratio_rank A B h) r
-
 theorem ratio_ker (h : Entries R a) : Q.Ratio (fun i => finrank Qbar (LinearMap.ker (a i).mulVecLin)) (rk (𝒜.sub A ⊓ (𝒜.op A B a).ker)) := by
   rw [eq_sub_of_add_eq ((𝒜.op A B a).rk_exact (𝒜.sub A)), 𝒜.image_sub A B h]
   refine ((𝒜.ratio_sub A).sub (𝒜.ratio_rank A B h)).congr fun i => ?_

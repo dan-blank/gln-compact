@@ -1354,7 +1354,6 @@ theorem final1 (h : ModularityLiftingOnePlaceBound) (g : LGp) : Main := final �
 theorem finalB (h : ModularityLiftingOnePlaceBound) (g : LGp) : EllipticModularityCMField.Main := ellipticModularityCMField_of_main TotallyRealModularity.dn TotallyRealModularity.gm (final1 h g)
 theorem modularity_of_liftingOnePlaceBound (h : ModularityLiftingOnePlaceBound) (g : LGp) : IsobaricModularityOverCMFields :=
   modFOf ModularityAssembly.cmCriterionAlgClosure_holds EllipticTateModule.UnitaryHeckeCharacterCM.asm' bigImageTrichotomyCM_holds (ModularityAssembly.mod2 (lift1Of h) (ModularityAssembly.own bigImageTrichotomyCM_holds)) (ModularityAssembly.loc4 g)
-theorem finalEnd (c : TwoCharactersForceCM) (h : ModularityLiftingOnePlaceBound) (g : LGp) : ModularityOverCMViaEndomorphismRing := finalEnd_of (ModularityAssembly.own bigImageTrichotomyCM_holds) c ⟨lift1Of h, g⟩
 end ModularityOverCMFields
 section
 open scoped Matrix Pointwise Classical
@@ -1575,9 +1574,6 @@ open CyclicBaseChange.T (op)
 theorem finalZ (h : ModularityLiftingOnePlaceBound) (g : LGp) : HasseWeilCMField :=
   mainZOf₂ RamanujanSelberg.parU LocalLanglandsCorrespondence.Top.coh op.core.gl op.op4.op3.supercuspidalCorrespondenceExists_holds LocalLanglandsCorrespondence.Top.theoremC op.bcW op.op4.op3.X2' TotallyRealModularity.baseChangeInductionTraces_holds ModularityAssembly.w0 ModularityAssembly.wt ModularityAssembly.ex
     TotallyRealModularity.totallyRealFieldWithFrobeniusPower_holds op.op4.op3.recT op.op4.op3.op2.smF TotallyRealModularity.potentiallyGoodReduction_holds TotallyRealModularity.neronOggShafarevichPotentiallyGood_holds (modularity_of_liftingOnePlaceBound h g) g bigImageTrichotomyCM_holds
-end ModularityOverCMFields
-namespace ModularityOverCMFields
-theorem finalE (h : ModularityLiftingOnePlaceBound) (g : LGp) : ModularityOverCMViaEndomorphismRing := finalEnd (crit2 TotallyRealModularity.dn) h g
 end ModularityOverCMFields
 section
 open scoped Classical

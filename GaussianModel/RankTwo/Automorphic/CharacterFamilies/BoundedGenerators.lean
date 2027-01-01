@@ -41,18 +41,6 @@ theorem card_ball (h : 1 ≤ R) : #(ball F R) ≤ (3 * R) ^ finrank ℚ F := by
 theorem prod_place (μ : 𝓞 F) : ∏ w : InfinitePlace F, w μ ^ w.mult = (Ideal.span {μ}).absNorm := by
   rw [InfinitePlace.prod_eq_abs_norm, ← GaussianFoundations.Statement.Hecke.absNorm_span, Rat.cast_natCast]
 
-theorem card_factors {Q : ℝ} (p : 0 ≤ Q) (n : μ ≠ 0) (h : μ ∈ ball F R) (le : R ^ finrank ℚ F ≤ 2 ^ m * Q ^ 2) :
-    #{𝔮 ∈ moduli F Q | μ ∈ 𝔮.asIdeal} ≤ m + 2 := by
-  set s := {𝔮 ∈ moduli F Q | μ ∈ 𝔮.asIdeal}
-  have d : ∏ 𝔮 ∈ s, 𝔮.asIdeal ∣ .span {μ} := prod_dvd_of_coprime (fun v _ w _ n => isCoprime_place.2 (by simpa))
-    fun v h => Ideal.dvd_span_singleton.2 (mem_filter.1 h).2
-  refine (pow_le_pow_iff_right₀ (a := max 2 Q) (by simp)).1 ?_
-  calc _ ≤ ∏ 𝔮 ∈ s, (pnorm 𝔮 : ℝ) := by
-        rw [← prod_const]; gcongr with v h; exact max_le (two_le_pnorm v) (mem_moduli.1 (mem_filter.1 h).1).2.1
-    _ ≤ _ := by simpa only [map_prod, Nat.cast_prod, ← prod_place] using absNorm_le_of_dvd (by simpa) d
-    ∏ w : InfinitePlace F, w μ ^ w.mult ≤ ∏ w : InfinitePlace F, R ^ w.mult := by gcongr with w; exact mem_ball.1 h w
-    _ ≤ _ := by rw [prod_pow_eq_pow_sum, InfinitePlace.sum_mult_eq, pow_add]; grw [le]; gcongr <;> simp
-
 variable (F) in
 def box (C t : ℝ) : Finset (𝓞 F) := {μ ∈ ball F (exp (C + t)) | μ ≠ 0 ∧ ∀ w : InfinitePlace F, |log (w μ) - t| ≤ C}
 
@@ -65,8 +53,6 @@ theorem mem_box' : μ ∈ box F C t ↔ ∀ w : InfinitePlace F, (exp t)⁻¹ * 
   refine mem_box.trans ((and_iff_right n).trans (forall_congr' fun w => ?_))
   conv_rhs => rw [← Real.exp_log (x := w μ) (w.pos_iff.2 (by simpa)), inv_mul_eq_div, ← Real.exp_sub]
   simp only [abs_le, Set.mem_Icc, Real.exp_le_exp]
-
-theorem box_mono (h : C ≤ D) : box F C t ⊆ box F D t := fun _ m => mem_box.2 ((mem_box.1 m).imp_right fun k w => (k w).trans h)
 
 theorem sub_mem_ball (a : μ ∈ ball F R) (b : ν ∈ ball F R) : μ - ν ∈ ball F (2 * R) := mem_ball.2 fun w =>
   (w.1.sub_le_add (μ : F) ν).trans (show w μ + w ν ≤ _ by linarith [mem_ball.1 a w, mem_ball.1 b w])

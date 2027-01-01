@@ -8,13 +8,6 @@ noncomputable section
 variable {p : ℕ} [hp : Fact p.Prime] {CC : Type} [NontriviallyNormedField CC] [IsUltrametricDist CC]
   [CharZero CC] {m h : ℕ}
 
-theorem normLe_exp_and_exp_sub_one (np : ‖(p : CC)‖ = (p : ℝ)⁻¹) {r : Fin (m + 1) → ℝ} (hr : ∀ i, 0 ≤ r i)
-    (y : Fin (m + 1) → CC) (κ : ℝ) (h0 : 0 ≤ κ) (h1 : κ < 1) (hy : ∀ i, r i * ‖y i‖ ≤ κ * expConvergenceRadius p) :
-    HasGaussNormLe r (ex y) 1 ∧ HasGaussNormLe r (ex y - 1) κ := by
-  have hom : 0 < expConvergenceRadius p := padicExpRadius_pos
-  refine ⟨gaussLe_expSeries_one (extendsPadicNorm_of_norm_prime_eq_inv np) hr fun i => (hy i).trans_lt ?_, Le_ex_sub_one (extendsPadicNorm_of_norm_prime_eq_inv np) hr h0 h1 hy⟩
-  nlinarith
-
 theorem mul_norm_sub_lt_expConvergenceRadius_trans {R : ℝ} (hR : 0 ≤ R) {x y z : CC} (h1 : R * ‖x - y‖ < expConvergenceRadius p)
     (h2 : R * ‖y - z‖ < expConvergenceRadius p) : R * ‖x - z‖ < expConvergenceRadius p := by
   have := IsUltrametricDist.norm_add_le_max (x - y) (y - z)

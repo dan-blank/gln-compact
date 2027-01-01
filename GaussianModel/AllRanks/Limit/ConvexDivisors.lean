@@ -20,8 +20,6 @@ theorem SizeLE.add (h : SizeLE u M) (h' : SizeLE v M') : SizeLE (fun p => u p + 
   (norm_add_le _ _).trans (by linarith [h p, h' p])
 theorem SizeLE.sub (h : SizeLE u M) (h' : SizeLE v M') : SizeLE (fun p => u p - v p) (M + M') := by simpa only [sub_eq_add_neg] using h.add h'.neg
 theorem SizeLE.symm (h : SizeLE (fun p => u p - v p) M) : SizeLE (fun p => v p - u p) M := by simpa using h.neg
-theorem SizeLE.triangle {w : P → V} (h : SizeLE (fun p => u p - v p) M) (h' : SizeLE (fun p => v p - w p) M') :
-    SizeLE (fun p => u p - w p) (M + M') := by simpa using h.add h'
 theorem SizeLE.sum {s : Finset T} {u : T → P → V} {M : T → ℝ} (h : ∀ t ∈ s, SizeLE (u t) (M t)) :
     SizeLE (fun p => ∑ t ∈ s, u t p) (∑ t ∈ s, M t) := fun p => by
   rw [Finset.sum_mul]; exact norm_sum_le_of_le _ fun t ht => h t ht p
@@ -136,8 +134,6 @@ theorem Dominates.mul (h : Dominates H u) (hc : |c| ≤ M) : Dominates (fun p =>
 
 theorem Dominates.const_mul (h : Dominates H u) (hc : 0 ≤ c) : Dominates (fun p => c * H p) fun p => c * u p := h.mul (abs_of_nonneg hc).le
 theorem Dominates.shrink (h : Dominates H u) (hc : |c| ≤ 1) : Dominates H fun p => c * u p := by simpa using h.mul hc
-theorem Dominates.enlarge (h : Dominates H u) (hM : 1 ≤ M) : Dominates (fun p => M * H p) u := by simpa using h.mul (c := 1) (by simpa)
-
 theorem Dominates.sum {s : Finset T} {H u : T → P → ℝ} (h : ∀ t ∈ s, Dominates (H t) (u t)) :
     Dominates (fun p => ∑ t ∈ s, H t p) fun p => ∑ t ∈ s, u t p :=
   ⟨(IsConvex.sum fun t ht => (h t ht).1).congr fun _ => Finset.sum_add_distrib, (IsConvex.sum fun t ht => (h t ht).2).congr fun _ => by simp⟩

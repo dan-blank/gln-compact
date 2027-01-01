@@ -26,9 +26,5 @@ theorem weightZeroOneDecomposition_holds₂ : WeightZeroOneDecomposition p := De
 theorem almostInvariantLowLevelBound_holds : AlmostInvariantLowLevelBound p := by apply AlmostInvariantOrder.almostInvariantLowLevelBound_of_norm_properties; exacts [constantIndependentOfOpenSubgroup_holds₂ p, isNormProperties_holds p, functionsDirectSumDecomposition_holds₂ p, fractionFieldNormCompletion_holds]
 theorem almostInvariantFromLowLevel_holds : AlmostInvariantFromLowLevel p := by apply AxLemma₃.almostInvariantFromLowLevel_of_bound; exacts [isNormProperties_holds p, weightZeroOneDecomposition_holds₂ p, almostInvariantLowLevelBound_holds p, fractionFieldNormCompletion_holds]
 theorem leafAlmostInvariantFromLowLevel_holds₂ : LeafAlmostInvariantFromLowLevel p := DiscBasis.leafAlmostInvariantFromLowLevel_holds p (almostInvariantFromLowLevel_holds p) (coordinateNormProperties_holds p) (isNormProperties_holds p) (functionsDirectSumDecomposition_holds₂ p)
-theorem lineLatticeStatement_holds : LineLatticeStatement p := by apply LineLattice.nn_N
-theorem extensionStatement_holds₃ : ExtensionStatement p := FormCompletion.ex_Ext p
 theorem comparisonStatement_holds₂ : ComparisonStatement p := by apply M1.m1_cmp'
-theorem directImageExists_holds : DirectImageExists p := by apply M1.m1_main'
-
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent

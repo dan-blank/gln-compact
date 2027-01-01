@@ -22,7 +22,6 @@ include a
 
 theorem symm : t.Apart s := t.val_eq_zero.2 ((mul_comm ..).trans (s.val_eq_zero.1 a))
 theorem mat_single (m) : s.mat (t.single m) = 0 := by rw [← t.mat_single m, single_mat, mat_smul, a, zero_smul]
-theorem single_mul (m n) : s.single m * t.single n = 0 := by rw [s.single_mul, a.mat_single]; simp
 end Apart
 
 end

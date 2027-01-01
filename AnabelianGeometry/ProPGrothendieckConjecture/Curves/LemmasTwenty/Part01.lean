@@ -28,7 +28,6 @@ def Lw.CuspPowerSubgroup (e a : ℕ) : Subgroup Y.Q := Kx l.x (Fin.cons 0 (Fin.c
 abbrev Lw.K := l.CuspPowerSubgroup 0 l.a
 abbrev Lw.N := l.CuspPowerSubgroup (p ^ l.k) l.a
 def Lw.GenusOneAuxiliaryNumber : ℕ := p ^ l.a + (p ^ l.a - 1) * l.𝓜.card
-def Lw.Cv (𝓨 : Finset (Fin (r + 1) × Y.Q)) : Prop := ∀ y ∈ 𝓨, CuspRelationOverLayer l.U.toSubgroup y (l.G 0) ∨ ∃ m ∈ l.𝓜, CuspRelationOverLayer l.U.toSubgroup y (l.G m.succ)
 def Lw.GenusOneLayerCondition (H : OpenSubgroup Y.Q) : Prop := l.N ≤ H ∧ (l.x 1).1 ∈ H ∧ H ≤ l.U
 def IsClassKillingSubgroup (K H : Subgroup Y.Q) (E : Y.Q → ℤ_[p]) : Prop := K ≤ H ∧ OrdinarySubgroupMapCondition H E ∧ ∀ d ∈ K, E d = 0
 structure FreeLayerGenusOne where

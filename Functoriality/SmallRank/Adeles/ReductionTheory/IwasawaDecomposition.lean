@@ -313,15 +313,6 @@ theorem IsNondegenerateAdeleCharacter₂.ch_neg_eq_conj (h : IsNondegenerateAdel
 theorem IsNondegenerateAdeleCharacter₂.ch_toA_eq_one (h : IsNondegenerateAdeleCharacter₂ χ) (ξ q : κ → F) : ch χ ξ (fun i => toA F S0 (q i)) = 1 := by
   simp only [ch, ← map_mul, ← map_sum, h.rat]
 theorem IsNondegenerateAdeleCharacter₂.continuous_ch₄ (h : IsNondegenerateAdeleCharacter₂ χ) (ξ : κ → F) : Continuous (ch χ ξ) := h.cont.comp (by fun_prop)
-theorem IsNondegenerateAdeleCharacter₂.norm_ch₂ (h : IsNondegenerateAdeleCharacter₂ χ) (ξ : κ → F) (x) : ‖ch χ ξ x‖ = 1 := h.nrm _
-theorem IsNondegenerateAdeleCharacter₂.exists_ch_ne_one (h : IsNondegenerateAdeleCharacter₂ χ) {ξ : κ → F} (h0 : ξ ≠ 0) : ∃ x, ch χ ξ x ≠ 1 := by
-  obtain ⟨i, hi⟩ := Function.ne_iff.1 h0
-  by_contra! e
-  have := h.nd (toA F S0 (ξ i)) fun y => by
-    have := e (Pi.single i y)
-    rwa [ch, Finset.sum_eq_single i (fun j _ hj => by simp [Pi.single_eq_of_ne hj]) (by simp), Pi.single_eq_same,
-      mul_comm] at this
-  exact hi ((map_eq_zero_iff _ (fun a b e => toSemilocalRing_injective (congrArg Prod.fst e))).1 this)
 theorem IsNondegenerateAdeleCharacter₂.complete (h : IsNondegenerateAdeleCharacter₂ χ) {X : Type} [MeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
     {p : X → κ → AA F S0} (hp : ∀ g : (κ → AA F S0) → ℂ, Continuous g → AEStronglyMeasurable (fun u => g (p u)) μ)
     {f : (κ → AA F S0) → ℂ} (fc : Continuous f) (fp : ∀ (q : κ → F) x, f ((fun i => toA F S0 (q i)) + x) = f x)
@@ -505,16 +496,6 @@ theorem IsRationalAdditiveSurjection₂.inv (P : IsRationalAdditiveSurjection₂
   obtain ⟨q, e⟩ := P.rat γ h
   rw [P.add, e, hf.2]
 theorem IsNondegenerateAdeleCharacter₂.per (h : IsNondegenerateAdeleCharacter₂ χ) (ξ : κ → F) : Per (ch χ ξ) := ⟨h.continuous_ch₄ ξ, fun q x => by rw [ch_add_right, h.ch_toA_eq_one, one_mul]⟩
-open Classical in
-theorem orth (h : IsNondegenerateAdeleCharacter₂ χ) (q : IsQ Γ U ν E) (P : IsRationalAdditiveSurjection₂ Γ U p) (ξ η : κ → F) :
-    ∫ u in E, conj (ch χ ξ (p u)) * ch χ η (p u) ∂ν = if ξ = η then 1 else 0 := by
-  have := q.prob
-  simp only [← h.ch_neg_eq_conj, ← ch_add_left]
-  split_ifs with e
-  · simp [e, ch_zero_left]
-  · obtain ⟨x, hx⟩ := h.exists_ch_ne_one (ξ := -ξ + η) fun k => e (neg_add_eq_zero.1 k)
-    obtain ⟨y, rfl⟩ := P.surj x
-    exact q.integral_eq_zero (P.inv (h.per _)) hx fun u => by rw [P.add, ch_add_right, mul_comm]
 theorem inj (h : IsNondegenerateAdeleCharacter₂ χ) (q : IsQ Γ U ν E) (P : IsRationalAdditiveSurjection₂ Γ U p) (hf : Per f)
     (h0 : ∀ ξ, ∫ u in E, conj (ch χ ξ (p u)) * f (p u) ∂ν = 0) (x) : f x = 0 := by
   have := q.prob; have := q.1; have := q.isRight
@@ -527,13 +508,6 @@ theorem inj (h : IsNondegenerateAdeleCharacter₂ χ) (q : IsQ Γ U ν E) (P : I
   rw [integral_eq_zero_iff_of_nonneg (fun _ => sq_nonneg _) (q.integrableOn (f := fun x => ‖f (p x)‖ ^ 2) (c.norm.pow 2))] at k
   refine (lintegral_congr_ae (k.mono fun u hu => ?_)).trans lintegral_zero
   simpa using hu
-theorem bessel' (h : IsNondegenerateAdeleCharacter₂ χ) (q : IsQ Γ U ν E) (P : IsRationalAdditiveSurjection₂ Γ U p) (hf : Continuous f) (s : Finset (κ → F)) :
-    ∑ ξ ∈ s, ‖∫ u in E, conj (ch χ ξ (p u)) * f (p u) ∂ν‖ ^ 2 ≤ ∫ u in E, ‖f (p u)‖ ^ 2 ∂ν := by
-  classical
-  have k : ∀ g : (κ → AA F S0) → ℂ, Continuous g → MemLp (fun u => g (p u)) 2 (ν.restrict E) := fun g hg =>
-    (memLp_two_iff_integrable_sq_norm (hg.comp P.cont).aestronglyMeasurable).2
-      (q.integrableOn ((hg.comp P.cont).norm.pow 2))
-  convert bessel (fun ξ => k _ (h.continuous_ch₄ ξ)) (fun a b => by convert orth h q P a b) (k f hf) s
 end LocalHarmonicAnalysis.Four
 end
 end

@@ -35,10 +35,6 @@ def enlarge (c : T.Countable) (c' : B.Countable) (d : Disjoint (M.sites ∪ T) (
     p_mem := o M.p_mem
     q_mem := o M.q_mem }
 
-theorem Rational.moved (h : M.Rational Y) (f : ∀ s ∈ M.sites ∪ M.spare, g s = s) : M.Rational (perm g Y) :=
-  ⟨definable_copy h.1 fun _ m => ⟨shared_ring _ (fun s m => f s (.inl m)) _ m.1, lies_copy_compl m.2 fun s m => f s (.inr m)⟩,
-    fun m => Lies.fixed m.2 (fun s m => f s (.inl m)) ▸ (h.2 m).smul g⟩
-
 theorem growth_moved (f : ∀ s ∈ M.sites ∪ M.spare, g s = s) (X) : M.growth j (perm g X) = M.growth j X := by
   have e {a} (m : a ∈ own M.toMod) : rk (img (a.map j.toHom) (perm g X)) = rk (img (a.map j.toHom) X) := by
     rw [← (perm g).rk_eq (img _ X), ← img_smul, smul_map, Lies.fixed m.2 fun s m => f s (.inl m)]

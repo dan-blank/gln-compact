@@ -19,10 +19,5 @@ def GoodRed.NoDefectBy {E : Type u} [Field E] {O : ValuationSubring E} {F : Type
       Module.finrank
         (IntermediateField.adjoin (IsLocalRing.ResidueField O) ({G.red x} : Set Fb)) Fb
 
-theorem noDefect_of_by {E : Type u} [Field E] {O : ValuationSubring E} {F : Type u}
-    [Field F] [Algebra E F] {Fb : Type u} [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb]
-    (G : GoodRed E O F Fb) {x : F} (h : G.NoDefectBy x) : G.NoDefect :=
-  ⟨x, h⟩
-
 end V
 end PadicSections

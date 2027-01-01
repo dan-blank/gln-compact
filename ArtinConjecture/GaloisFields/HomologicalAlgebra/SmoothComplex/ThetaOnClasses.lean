@@ -24,8 +24,6 @@ def Base.prod : Base (S × S') where
   dim x := 𝔹.dim x.1 + 𝔹'.dim x.2
   bd x := (𝔹.bd x.1).mapDomain (·, x.2) + (-1 : ℤ) ^ 𝔹.dim x.1 • (𝔹'.bd x.2).mapDomain (x.1, ·)
 
-def Base.δ {A : Type} [AddCommGroup A] (η : S → A) (σ : S) : A := (𝔹.bd σ).sum fun τ e => e • η τ
-
 abbrev VertexList (V : Type) : Type := List V
 
 instance mulAction_vertexList {V : Type} [MulAction G V] : MulAction G (VertexList V) where
@@ -58,16 +56,6 @@ def br : W.ω →ₗ[O X] ω W := Classical.epsilon (RespectsMatch W)
 
 def toXω (l : ℕ) (𝕏 : Submodule k (n → k)) : W.ω →ₗ[O X] ωX W l 𝕏 := toX W l 𝕏 ∘ₗ br W
 
-def trD (W' : Herm n' X) (l : ℕ) (M : Matrix n n' k) (𝕏 : Submodule k (n → k)) (𝕏' : Submodule k (n' → k)) (b : ℕ) :
-    (D W l 𝕏).X b →ₗ[O X] (D W' l 𝕏').X b := (D W l 𝕏).map (D W' l 𝕏') (pullbackOnPairs X M) b
-
-def evO (l : ℕ) (𝕏 : Submodule k (n → k)) : (D W l 𝕏).X 0 →ₗ[O X] O X :=
-  Classical.epsilon fun m => ∀ a : (D W l 𝕏).T 0, (m (Submodule.Quotient.mk a) : ℂ) = evD n X a
-
-abbrev IsotropicCocycles (l : ℕ) (𝕏 : Submodule k (n → k)) : Type := Subquotient₄ ((D W l 𝕏).Z W.index) ((D W l 𝕏).B W.index)
-def IsotropicCocycles.inc (l : ℕ) (𝕏 : Submodule k (n → k)) : IsotropicCocycles W l 𝕏 →ₗ[O X] (D W l 𝕏).X W.index := Subquotient₄.map LinearMap.id _ _ _ _
-def IsotropicCocycles.cls (l : ℕ) (𝕏 : Submodule k (n → k)) : IsotropicCocycles W l 𝕏 →ₗ[O X] ωX W l 𝕏 := Subquotient₄.map (LinearMap.fst _ _ _) _ _ _ _
-
 variable {S G A : Type} [Group G] [MulAction G S] [AddCommGroup A] [Module (O X) A]
 
 variable (S G A) in
@@ -78,18 +66,5 @@ structure Setup where
   l : ℕ
   𝕏 : S → Submodule k (n → k)
   Off : Set S
-
-namespace Setup
-variable {W} (E : Setup W S G A)
-
-abbrev TensorCochains : Type := ∀ (σ : S) (b : ℕ), (D W E.l (E.𝕏 σ)).X b ⊗[O X] A
-
-def δD (t : E.TensorCochains) (σ : S) (b : ℕ) : (D W E.l (E.𝕏 σ)).X b ⊗[O X] A :=
-  (E.𝔹.bd σ).sum fun τ e => e • (trD W W E.l 1 (E.𝕏 τ) (E.𝕏 σ) b).rTensor A (t τ b)
-def tensorCochainDifferential (t : E.TensorCochains) (σ : S) : ∀ b : ℕ, (D W E.l (E.𝕏 σ)).X b ⊗[O X] A
-  | 0 => 0
-  | b + 1 => ((D W E.l (E.𝕏 σ)).d b).rTensor A (t σ b)
-
-end Setup
 
 end ArtinGalois.SmoothComplexQuotients

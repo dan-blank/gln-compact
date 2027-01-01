@@ -1,5 +1,5 @@
 import GaussianModel.FormsAsCovers.Boundary.NearlyFlatSheaves.KernelFiltration
-import GaussianModel.FormsAsCovers.Boundary.NearlyFlatSheaves.Convergence
+import GaussianModel.FormsAsCovers.SheafTests.Complexes.Limit.FarTestNaturality
 import GaussianModel.FormsAsCovers.Boundary.FormalLimit.TelescopeCone
 import GaussianModel.FormsAsCovers.Boundary.FormalLimit.LimitTransfer
 import GaussianModel.FormsAsCovers.Bounds.BandSheaves.MeanRank
@@ -20,12 +20,6 @@ def Level (y : Form 𝒜) : Prop := y.g ∈ K.nef ∧ -y.g ∈ K.nef
 omit [NeZero r] in
 variable {K} in
 theorem Level.mul (h : Level K y) (k : Level K z) : Level K (y * z) := ⟨add_mem h.1 k.1, by simpa using add_mem k.2 h.2⟩
-
-omit [NeZero r] in
-variable {K} in
-theorem Level.pow (h : Level K y) (n : ℕ) : Level K (y ^ n) := ⟨by simpa using nsmul_mem h.1 n, by simpa using nsmul_mem h.2 n⟩
-
-def Stable (𝔸 : Axes 𝒜 r) (v : Form 𝒜) : Prop := ∀ (R : Type) [Ring R] [BigLength R] (σ : Stability (𝔸.Mod R)), IsMild σ → Respects σ v ∅
 
 variable (t : ∀ (R : Type) [Ring R] [Algebra ℚ R] [BigLength R], 𝔸.Mod R → ℝ)
 

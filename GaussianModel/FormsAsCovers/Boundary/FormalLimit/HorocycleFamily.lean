@@ -10,7 +10,7 @@ import GaussianModel.FormsAsCovers.Boundary.Basic
 import GaussianModel.FormsAsCovers.Boundary.WhittakerInduction.Defs
 import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.AdelicInvariance
 import GaussianModel.FormsAsCovers.FormsAtInfinity.Patch.Main
-import GaussianModel.FormsAsCovers.Boundary.UnitHalves.WeightTransfer
+import GaussianModel.FormsAsCovers.Boundary.WhittakerInduction.RadonMeasures
 import GaussianModel.FormsAsCovers.Boundary.FormalSheaves.Main
 
 noncomputable section

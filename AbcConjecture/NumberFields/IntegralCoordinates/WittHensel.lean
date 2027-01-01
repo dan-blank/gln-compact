@@ -1,5 +1,5 @@
 module
-public import AbcConjecture.NumberFields.IntegralCoordinates.Defs
+public import AbcConjecture.NumberFields.Foundations.NumberFieldDefs
 
 @[expose] public section
 

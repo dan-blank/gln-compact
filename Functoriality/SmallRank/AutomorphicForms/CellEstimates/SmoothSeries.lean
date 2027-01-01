@@ -110,30 +110,6 @@ theorem norm_iteratedFDeriv_lin (p : E →L[ℝ] ℝ) (hp : ‖p‖ ≤ 1) (x : 
 theorem DerivativesBoundedAt.lin (K : ℕ) (x : E) (p : E →L[ℝ] ℝ) (hp : ‖p‖ ≤ 1) : DerivativesBoundedAt K x p 1 :=
   ⟨p.contDiff, fun _ hi _ => norm_iteratedFDeriv_lin p hp x hi⟩
 
-theorem DerivativesBoundedAt.quad (K : ℕ) {x : E} {Λ : ℝ} (hΛ : 1 ≤ Λ) (hx : ‖x‖ ≤ Λ) (p q : E →L[ℝ] ℝ)
-    (hp : ‖p‖ ≤ 1) (hq : ‖q‖ ≤ 1) : DerivativesBoundedAt K x (fun y => p y * q y) (2 ^ K * Λ) := by
-  refine ⟨p.contDiff.mul q.contDiff, fun i hi hK => ?_⟩
-  have h0 : ∀ p : E →L[ℝ] ℝ, ‖p‖ ≤ 1 → ∀ j, ‖iteratedFDeriv ℝ j p x‖ ≤ Λ := fun p hp j => by
-    rcases Nat.eq_zero_or_pos j with rfl | hj
-    · rw [norm_iteratedFDeriv_zero]
-      exact (p.le_opNorm x).trans ((mul_le_of_le_one_left (norm_nonneg _) hp).trans hx)
-    · exact (norm_iteratedFDeriv_lin p hp x hj).trans hΛ
-  refine (norm_iteratedFDeriv_mul_le (N := i) p.contDiff q.contDiff x le_rfl).trans ?_
-  have : ∀ j ∈ Finset.range (i + 1), (i.choose j : ℝ) * ‖iteratedFDeriv ℝ j p x‖ *
-      ‖iteratedFDeriv ℝ (i - j) q x‖ ≤ (i.choose j : ℝ) * Λ := fun j _ => by
-    rw [mul_assoc]
-    refine mul_le_mul_of_nonneg_left ?_ (Nat.cast_nonneg _)
-    rcases Nat.eq_zero_or_pos j with rfl | hj
-    · exact (mul_le_of_le_one_right (norm_nonneg _) (norm_iteratedFDeriv_lin q hq x hi)).trans
-        (h0 p hp _)
-    · exact (mul_le_of_le_one_left (norm_nonneg _) (norm_iteratedFDeriv_lin p hp x hj)).trans
-        (h0 q hq _)
-  refine (Finset.sum_le_sum this).trans ?_
-  rw [← Finset.sum_mul, ← Nat.cast_sum, Nat.sum_range_choose]
-  push_cast
-  gcongr
-  norm_num
-
 theorem DerivativesBoundedAt.mono {K : ℕ} {x : E} {f : E → ℝ} {M M' : ℝ} (h : DerivativesBoundedAt K x f M) (hM : M ≤ M') :
     DerivativesBoundedAt K x f M' := ⟨h.1, fun i h1 h2 => (h.2 i h1 h2).trans hM⟩
 

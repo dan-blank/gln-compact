@@ -301,11 +301,8 @@ theorem q1 : SymplecticTransfer.IsQ (principalIdele₂ K).range (I1 K) (ν1 K) (
 variable (K) in
 def νA : Measure (IdeleGroup₃ K) := ((volume : Measure ℝ).prod (ν1 K)).map fun p => aI p.1 * p.2.1
 def splitCentreExponent (ω : Hecke K) : ℂ := ω.exp.choose
-theorem hecke_splitCentre_eq_exp (ω : Hecke K) (t : ℝ) : (ω.χ (aI t) : ℂ) = Complex.exp (splitCentreExponent ω * t) := ω.exp.choose_spec t
 def hinv (ω : Hecke K) : Hecke K := ⟨ω.χ⁻¹, ω.cont.inv, fun a => by simp [ω.triv]⟩
 def dl (ω : Hecke K) : ℂ := if ∀ c ∈ I1 K, ω.χ c = 1 then 1 else 0
-def Eis (Φ : AdelicRowVector K ι → ℂ) (ω : Hecke K) (s : ℂ) (g : GA K ι) : ℂ := (ad g : ℂ) ^ s *
-  ∫ c in D1 K, (ω.χ c.1 : ℂ) * E0 Φ (nd K ι * s + splitCentreExponent ω) (scA c.1 * g) ∂ν1 K
 def E1 (Φ : AdelicRowVector K ι → ℂ) (ω : Hecke K) (s : ℂ) (g : GA K ι) : ℂ := Complex.exp (-splitCentreExponent ω * tG g) *
   ∫ c in D1 K, (ω.χ c.1 : ℂ) * Ep Φ (nd K ι * s + splitCentreExponent ω) (scA c.1 * (pj g).1) ∂ν1 K
 def EisensteinContinuation₄ (Φ : AdelicRowVector K ι → ℂ) (ω : Hecke K) (s : ℂ) (g : GA K ι) : ℂ :=

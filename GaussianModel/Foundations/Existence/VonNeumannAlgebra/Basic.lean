@@ -98,17 +98,12 @@ theorem dist_toL2 (x y : N) : dist (toL2 x) (toL2 y) = ‖x - y‖₂ := by rw [
 @[simp] theorem nrm_neg (x : N) : ‖-x‖₂ = ‖x‖₂ := by simp [tracialL2Norm]
 @[simp] theorem nrm_smul (a : ℂ) (x : N) : ‖a • x‖₂ = ‖a‖ * ‖x‖₂ := by simp [← norm_toL2, norm_smul]
 @[simp] theorem nrm_real_smul (a : ℝ) (x : N) : ‖a • x‖₂ = |a| * ‖x‖₂ := by simpa using nrm_smul a x
-theorem nrm_sub_rev (x y : N) : ‖x - y‖₂ = ‖y - x‖₂ := by rw [← nrm_neg, neg_sub]
-theorem nrm_add_le (x y : N) : ‖x + y‖₂ ≤ ‖x‖₂ + ‖y‖₂ := by simp [← norm_toL2, norm_add_le]
-theorem nrm_sub_le (x y : N) : ‖x - y‖₂ ≤ ‖x‖₂ + ‖y‖₂ := by simp [← norm_toL2, norm_sub_le]
 @[fun_prop] theorem continuous_nrm : Continuous (tracialL2Norm : N → ℝ) := by unfold tracialL2Norm; fun_prop
 
 theorem toL2_injective : Function.Injective (toL2 : N → L2 N) := fun x y h => by simpa [dist_toL2, sub_eq_zero] using dist_eq_zero.2 h
 
 theorem norm_τ_mul_le (x y : N) : ‖τ (x * y)‖ ≤ ‖x‖₂ * ‖y‖₂ := by
   simpa [inner_toL2, norm_toL2] using norm_inner_le_norm (𝕜 := ℂ) (toL2 (star x)) (toL2 y)
-
-theorem abs_tr_mul_le (x y : N) : |tr (x * y)| ≤ ‖x‖₂ * ‖y‖₂ := (Complex.abs_re_le_norm _).trans (norm_τ_mul_le x y)
 
 theorem exists_extend {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E] (f : N →ₗ[ℂ] E) (h : ∀ x, ‖f x‖ ≤ c * ‖x‖₂) :
     ∃ F : L2 N →L[ℂ] E, ∀ x, F (toL2 x) = f x :=
@@ -167,7 +162,6 @@ theorem unique [l.NeBot] (h : Conv l a x) (k : Conv l a y) : x = y := toL2_injec
 theorem congr (h : Conv l a x) (e : ∀ᶠ i in l, a i = b i) : Conv l b x := Tendsto.congr' (e.mono fun _ => congrArg _) h
 theorem add (h : Conv l a x) (k : Conv l b y) : Conv l (fun i => a i + b i) (x + y) := by simpa [Conv] using Tendsto.add h k
 theorem sub (h : Conv l a x) (k : Conv l b y) : Conv l (fun i => a i - b i) (x - y) := by simpa [Conv] using Tendsto.sub h k
-theorem smul (h : Conv l a x) (r : ℂ) : Conv l (fun i => r • a i) (r • x) := by simpa [Conv] using Tendsto.const_smul h r
 protected theorem star (h : Conv l a x) : Conv l (fun i => star (a i)) (star x) := by simpa [conv_iff, ← star_sub] using h
 theorem const_mul (h : Conv l a x) (y) : Conv l (fun i => y * a i) (y * x) := by
   simpa [Conv, Function.comp_def] using ((lmul y).continuous.tendsto _).comp h

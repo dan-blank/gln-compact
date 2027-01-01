@@ -71,11 +71,6 @@ theorem add (k : IsKernel κ) (k' : IsKernel κ') : IsKernel fun x => κ x + κ'
   simp only [integral_add_measure (Baire.integrable (μ := κ _) c) (Baire.integrable (μ := κ' _) c)]
   exact Measurable.add (b c) (b' c)
 
-theorem smul (k : IsKernel κ) {c : ℝ≥0∞} (n : c ≠ ∞) : IsKernel fun x => c • κ x := by
-  obtain ⟨_, ⟨C, h⟩, b⟩ := k
-  refine ⟨fun _ => .smul n, ⟨c.toNNReal * C, fun x => by simpa [n] using mul_le_mul' le_rfl (h x)⟩, fun d => ?_⟩
-  simp only [integral_smul_measure]; exact (b d).const_mul _
-
 section
 variable [MeasurableSpace X] [OpensMeasurableSpace X] (μ : Measure X) [IsFiniteMeasure μ]
 

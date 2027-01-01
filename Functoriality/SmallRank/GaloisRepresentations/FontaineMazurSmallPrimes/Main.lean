@@ -295,7 +295,7 @@ noncomputable section
 
 namespace DworkFamily.FontaineMazurCoprimeCase.MonodromyPolarisationSmallPrime
 open DworkFamily DworkFamily.Q DworkFamily.Q.R DworkFamily.ResidualMatchingAllRanks.DworkCurvePolarisationInputs
-open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.R DworkFamily.F.Fr DworkFamily.R.P DworkFamily.M.MonodromyDecompositionGroup
+open PolarisedDeformation DworkFamily DworkFamily.F DworkFamily.R DworkFamily.F.Fr DworkFamily.M.MonodromyDecompositionGroup
 open DworkFamily.M.DworkMonodromyPermutation (tt_ne root_const)
 
 theorem dwork_goursat_class_smallPrime {N n u p l f : ℕ} [Fact p.Prime] [Fact l.Prime] {jp : Qb →+* Ql p} {jl : Qb →+* Ql l}

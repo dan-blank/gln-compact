@@ -79,36 +79,9 @@ end IsFull
 
 namespace Degrees
 
-abbrev moved (g : 𝔖) (A : Subring Ψ) : Subring Ψ := A.map (MulSemiringAction.toRingHom 𝔖 Ψ g)
-
 theorem even_or_odd (t : Site) : t ∈ range even ∨ t ∈ range odd := by
   obtain ⟨s | s, rfl⟩ := TestsBoundedBy.halves.surjective t
   exacts [.inl ⟨s, rfl⟩, .inr ⟨s, rfl⟩]
-
-theorem IsRing.moved (h : B.IsRing S A) {g : 𝔖} (fix : ∀ t, g (even t) = even t) : B.IsRing (g '' S) (moved g A) := by
-  have keep (t) : g (odd t) ∈ range odd := (even_or_odd _).resolve_left fun ⟨s, e⟩ =>
-    disjoint_left.1 disjoint_halves ⟨s, g.injective ((fix s).trans e)⟩ ⟨t, rfl⟩
-  refine ⟨h.countable.image _, image_subset_iff.2 (h.subset.trans (range_subset_iff.2 keep)), ?_, ?_, fun e p => (h.tame e p).imp fun c k R N _ _ _ G φ Z => ?_⟩
-  · rintro _ ⟨x, m, rfl⟩
-    exact lies_smul_iff.2 ((h.lies m).mono (union_subset_union (subset_preimage_image ..) (range_subset_iff.2 fun t => ⟨t, (fix t).symm⟩)))
-  · rintro k _ ⟨x, m, rfl⟩
-    refine ⟨_, h.copy k m, (smul_smul g ..).trans (.trans (congrArg (· • x) (Equiv.ext fun t => ?_)) (mul_smul _ g x))⟩
-    obtain ⟨t, rfl⟩ | ⟨t, rfl⟩ := even_or_odd t
-    · simp [fix]
-    · obtain ⟨s, e⟩ := keep t; simp [← e]
-  · let ψ := φ.comp (MulSemiringAction.toRingHom 𝔖 Ψ g)
-    refine (G.mono_left (times_le.2 ?_)).trans ((k G ψ Z).trans ?_)
-    · rintro _ ⟨x, m, rfl⟩ v; exact mem_times (φ := ψ) m
-    · gcongr e * G ?_ ⊥
-      exact times_le.2 fun x m v => mem_times (φ := φ) (B.copy g m)
-
-theorem IsRing.copies [Serves K Ψ] (h : B.IsRing S A) {g : ℕ → 𝔖} (fix : ∀ n t, g n (even t) = even t) (d : Pairwise (Disjoint on (g · '' S))) (n : ℕ) :
-    B.IsRing (⋃ j ≤ n, g j '' S) (⨆ j ≤ n, Degrees.moved (g j) A) := by
-  induction n with
-  | zero => simpa using h.moved (fix 0)
-  | succ n k =>
-    rw [Nat.iSup_le_succ, biUnion_le_succ]
-    exact k.sup (h.moved (fix _)) (disjoint_iUnion₂_left.2 fun j l => d (by omega))
 
 variable {I : Type*} {R N : I → Type} [∀ i, Ring (R i)] [∀ i, AddCommGroup (N i)] [∀ i, Module (R i) (N i)] {l : Filter I} {G : ∀ i, Gauge (R i)}
   {φ : ∀ i, Ψ →+* Module.End (R i) (N i)} {Z Z' : ∀ i, Submodule (R i) (N i)}

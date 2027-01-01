@@ -28,12 +28,6 @@ theorem of_apply (outside : ∀ ω, ∀ n ∉ I, f ω n = ω n)
   · simpa [hn] using inside _ _ (fun n hn => I.piecewise_eq_of_mem ω ω' hn) n hn
   · simp [hn, outside]
 
-theorem mono (h : ActsOn I f) (le : I ⊆ J) : ActsOn J f := by
-  refine .of_apply (fun ω n hn => h.apply_of_notMem ω fun mem => hn (le mem)) fun ω ω' eq n hn => ?_
-  by_cases mem : n ∈ I
-  · exact h.congr (fun n hn => eq n (le hn)) mem
-  · rw [h.apply_of_notMem _ mem, h.apply_of_notMem _ mem, eq n hn]
-
 theorem comp (h : ActsOn I f) (h' : ActsOn I f') : ActsOn I (f ∘ f') := fun ω ω' => by
   simp only [comp_apply, h' _ _, h _ _]
 

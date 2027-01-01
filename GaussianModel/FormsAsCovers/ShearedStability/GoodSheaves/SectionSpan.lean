@@ -14,11 +14,6 @@ structure IsCentral (up : D ⥤ D) (x : ∀ E, E ⟶ up.obj E) : Prop where
   map (E : D) : up.map (x E) = x (up.obj E)
   shift (E : D) : ∃ e, (x E)⟦(1 : ℤ)⟧' ≫ e = x (E⟦(1 : ℤ)⟧)
 
-structure IsPencil (up : D ⥤ D) (x y : ∀ E, E ⟶ up.obj E) : Prop where
-  left : IsCentral up x
-  right : IsCentral up y
-  tri (E : D) : IsTri (biprod.lift (x E) (y E)) (biprod.desc (y (up.obj E)) (-x (up.obj E)))
-
 variable [IsTriangulated D]
 
 end FormsAsCovers.Shear

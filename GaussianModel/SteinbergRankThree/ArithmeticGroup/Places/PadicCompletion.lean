@@ -20,18 +20,6 @@ instance properSpace : ProperSpace (v.adicCompletion K) :=
     (mem_of_superset (Metric.closedBall_mem_nhds 0 one_pos) fun _ m => mem_integers.2 (mem_closedBall_zero_iff.1 m))
   .of_nontriviallyNormedField_of_weaklyLocallyCompactSpace _
 
-variable (K) in
-theorem eventually_unramified : ∀ᶠ v : Place K in cofinite, (pnorm v).Prime → ‖(pnorm v : v.adicCompletion K)‖ = (pnorm v : ℝ)⁻¹ := by
-  filter_upwards [(Ideal.finite_factors (differentIdeal_ne_bot (A := ℤ) (B := 𝓞 K))).compl_mem_cofinite] with v d p
-  have := Fact.mk p
-  have k := norm_le_pow_iff v (pnorm v)
-  obtain ⟨n, e⟩ := exists_norm_eq_zpow (Nat.cast_ne_zero (R := v.adicCompletion K).2 p.ne_zero)
-  simp only [map_natCast, e, ← zpow_natCast, inv_zpow', zpow_le_zpow_iff_right₀ (one_lt_pnorm' v)] at k
-  have a := (k 1).2 (by simpa using Ideal.absNorm_mem _)
-  have b := mt (k 2).1 fun m => d <| by
-    simpa using pow_sub_one_dvd_differentIdeal ℤ (p := .span {(pnorm v : ℤ)}) v.asIdeal 2 (by simpa using p.ne_zero) (by simpa [Ideal.map_span])
-  rw [e, show n = -1 by omega, zpow_neg_one]
-
 theorem exists_int_near_of_prime (p : (pnorm v).Prime) {y : v.adicCompletion K} (h : ‖y‖ ≤ 1) : ∃ m : ℤ, ‖y - m‖ < 1 := by
   have := Fact.mk p
   obtain ⟨a, l⟩ := exists_int_near v h one_pos

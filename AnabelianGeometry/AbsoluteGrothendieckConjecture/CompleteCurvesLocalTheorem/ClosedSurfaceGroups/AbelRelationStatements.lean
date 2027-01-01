@@ -29,12 +29,5 @@ structure ClassHypotheses₂ : Prop where
 def AbelRelation : Prop := ∀ X : Ctx p, NoStableNoncuspidalClass p X.ρ X.x → ∀ (M : Mod X) (z : Pt M), M.IsFull → ∀ XX, z.Reps XX →
     ∀ (i : Fin M.h) (k : Fin (M.d + 1)), ∑ x ∈ XX, (z.m x : z.G.CC) * z.eta x i k = 0
 
-def I_Of : Prop := ClassHypotheses₂ p → NoUniversalUnramifiedNorm p → W80.I_Cut p
-def AbelRelationOfClassHypotheses₂ : Prop := ClassHypotheses₂ p → AbelRelation p
-def S0_Of : Prop := ClassHypotheses₂ p → NoUniversalUnramifiedNorm p
-def Cof_Of : Prop := ClassHypotheses₂ p → NoUniversalUnramifiedNorm p → CofinalityStatement p
-def R1_Of : Prop := ClassHypotheses₂ p → NoUniversalUnramifiedNorm p → LevelEtaRankOne p
-def Pt_Of : Prop := ClassHypotheses₂ p → SectionGivesBlock₂ p
-
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q

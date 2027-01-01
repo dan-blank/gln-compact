@@ -118,33 +118,4 @@ theorem Mean.smooth (h : Mean (g ·) r) (p : ∀ n, 0 ≤ g n) {f : ℝ → ℝ}
           (e.mono fun s e => by simpa [z] using e)⟩)
     (fun s l => by rw [extendFrom_extends c s l, laplace_halfLine l]) d k
 
-theorem primeSum_eq_weight (ℓ P : ℝ) (g : Place F → ℝ) : primeSum ℓ P g = ∑ n ∈ primeWindow F ℓ P, primeWeight n * g n :=
-  Finset.sum_congr rfl fun n i => by simp [primeWeight, (mem_primeWindow.1 i).1]
-
-theorem Mean.tendsto (h : Mean (g ·) r) (p : ∀ n, 0 ≤ g n) {ℓ : ℝ} (l : 0 < ℓ) : Tendsto (primeSum ℓ · g) atTop (𝓝 (r * ℓ)) := by
-  have z : 0 ≤ r := by simpa using (h 0).nonneg p
-  have w (n) := mul_nonneg (primeWeight_nonneg n) (p n)
-  have t (f : ContDiffBump (ℓ / 2)) : Tendsto (fun y => ∑ n ∈ primeWindow F (2 * f.rOut) (y + ℓ / 2 - f.rOut), primeWeight n * g n * f (Real.log (pnorm n) - y)) atTop _ :=
-    (h.smooth p f.continuous f.hasCompactSupport).congr fun y => tsum_eq_sum fun n i => by
-      by_cases P : (pnorm n).Prime
-      · rw [f.zero_of_le_dist (by rw [mem_primeWindow] at i; rw [Real.dist_eq]; grind), mul_zero]
-      · simp [primeWeight, P]
-  have c := (by fun_prop : Continuous fun x => r * (2 * x)).tendsto' (ℓ / 2) (r * ℓ) (by ring)
-  simp only [primeSum_eq_weight]
-  refine tendsto_order.2 ⟨fun a k => ?_, fun a k => ?_⟩
-  · obtain ⟨x, u, v, k⟩ := ((lt_mem_nhds (half_pos l)).and (c.eventually_const_lt k)).exists_lt
-    let f : ContDiffBump (ℓ / 2) := ⟨x, _, v, u⟩
-    have m := Real.volume_real_closedBall f.rIn_pos.le ▸ f.measure_closedBall_le_integral volume
-    refine ((t f).eventually_const_lt (k.trans_le (mul_le_mul_of_nonneg_left m z))).mono fun y k => k.trans_le ?_
-    rw [show f.rOut = ℓ / 2 from rfl, add_sub_cancel_right, mul_div_cancel₀ _ two_ne_zero]
-    exact Finset.sum_le_sum fun n _ => mul_le_of_le_one_right (w n) f.le_one
-  obtain ⟨x, u, k⟩ := (c.eventually_lt_const k).exists_gt
-  let f : ContDiffBump (ℓ / 2) := ⟨_, x, half_pos l, u⟩
-  have m := Real.volume_real_closedBall f.rOut_pos.le ▸ f.integral_le_measure_closedBall volume
-  refine ((t f).eventually_lt_const ((mul_le_mul_of_nonneg_left m z).trans_lt k)).mono fun y => lt_of_le_of_lt ?_
-  refine (Finset.sum_le_sum fun n i => ?_).trans (Finset.sum_le_sum_of_subset_of_nonneg (fun n i => ?_) fun n _ _ => mul_nonneg (w n) f.nonneg)
-  all_goals rw [mem_primeWindow] at i
-  · rw [f.one_of_mem_closedBall (by change |_ - _| ≤ ℓ / 2; grind), mul_one]
-  · rw [mem_primeWindow, show f.rOut = x from rfl]; grind
-
 end Automorphic

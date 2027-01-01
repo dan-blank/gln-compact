@@ -11,7 +11,6 @@ variable {ℓ : ℕ} [Fact ℓ.Prime] {M M' B C p : ℕ}
 def IsCls (g : G ℓ) (r : Matrix (Fin 2) (Fin 2) ℝ) (m : Matrix (Fin 2) (Fin 2) (Af ℓ)) : Prop := ∃ x : AdelicGLRationalDet ℓ, x.1.1 = pairMat (r, m) ∧ cls x = g
 
 theorem isCls_one : IsCls (1 : G ℓ) 1 1 := ⟨1, pairMat.map_one.symm, map_one _⟩
-theorem isCls_real (r) : IsCls (real (ℓ := ℓ) r) r.1 1 := ⟨slToAdelicGL (pairSL (r, 1)), rfl, rfl⟩
 theorem isCls_fin (u : SL(2, Af ℓ)) : IsCls (fin u) 1 u.1 := ⟨slToAdelicGL (pairSL (1, u)), rfl, rfl⟩
 theorem isCls_real_mul_fin (r) (u : SL(2, Af ℓ)) : IsCls (real r * fin u) r.1 u.1 := ⟨slToAdelicGL (pairSL (r, u)), rfl, (real_mul_fin r u).symm⟩
 theorem isCls_rat (γ : RationalGLUnitDet ℓ) : IsCls (rat γ) (γ.1.1.map (↑)) (γ.1.1.map (algebraMap ℚ _)) := ⟨rationalToAdelicGL γ, rfl, rfl⟩
@@ -28,29 +27,11 @@ theorem IsCls.eq_iff {g g' : G ℓ} {r r' m m'} : IsCls g r m → IsCls g' r' m'
 theorem IsCls.eq {g g' : G ℓ} {r r' m m'} (h : IsCls g r m) (k : IsCls g' r' m') (a : r = r') (b : m = m') : g = g' :=
   (h.eq_iff k).2 ⟨⟨1, by simp [a]⟩, 1, by simp [b]⟩
 
-theorem IsCls.conj {g : G ℓ} {r m} (h : GL (Fin 2) (Af ℓ)) : IsCls g r m → IsCls (conj (finiteAdelicGL h) g) r (h.1 * m * h⁻¹.1) := by
-  rintro ⟨x, a, rfl⟩
-  refine ⟨_, ?_, (conj_cls ..).symm⟩
-  rw [MulAut.conjNormal_apply, ← map_inv]
-  simp only [Units.val_mul, coe_finiteAdelicGL, a, ← pairMat.map_mul, Prod.mk_mul_mk, one_mul, mul_one]
-
 theorem sq_eq_one_of_SL {R : Type} [CommRing R] {g h : SL(2, R)} {z : R} (e : g.1 = z • h.1) : z ^ 2 = 1 := by simpa using (congrArg det e).symm
 theorem mem_Zhat_of_sq {z : Af ℓ} (h : z ^ 2 = 1) : z ∈ Zhat ℓ :=
   mem_box_one.2 fun p => (sq_le_one_iff₀ (norm_nonneg _)).1 (by rw [← norm_pow, ← map_pow, h, map_one, norm_one])
 
 theorem exists_real_fin (s : SL(2, 𝔸 ℓ)) : ∃ r u, ofSL s = real r * fin u := ⟨_, _, by rw [real_mul_fin, pairSL_map s]⟩
-
-theorem real_eq_one {r} : real (ℓ := ℓ) r = 1 ↔ r = 1 ∨ r = -1 := by
-  rw [eq_comm, isCls_one.eq_iff (isCls_real r), and_iff_left ⟨1, by simp⟩]
-  constructor
-  · rintro ⟨c, e⟩
-    refine (sq_eq_one_iff.1 (sq_eq_one_of_SL (h := 1) e)).imp ?_ ?_ <;> exact fun h => Subtype.ext (by simp [e, h])
-  · rintro (rfl | rfl)
-    exacts [⟨1, by simp⟩, ⟨-1, by simp⟩]
-
-theorem real_mul_fin_eq_one {r} {u : SL(2, Af ℓ)} : real r * fin u = 1 ↔ real (ℓ := ℓ) r = 1 ∧ fin u = 1 := by
-  rw [(isCls_real_mul_fin r u).eq_iff isCls_one, (isCls_real r).eq_iff isCls_one, (isCls_fin u).eq_iff isCls_one]
-  exact ⟨fun h => ⟨⟨h.1, 1, by simp⟩, ⟨1, by simp⟩, h.2⟩, fun h => ⟨h.1.1, h.2.2⟩⟩
 
 theorem rat_eq_one {γ : RationalGLUnitDet ℓ} : rat γ = 1 ↔ ∃ q : ℚ, γ.1.1 = q • 1 := by
   rw [eq_comm, isCls_one.eq_iff (isCls_rat γ)]
@@ -110,12 +91,6 @@ theorem isOpenMap_real_mul_fin : IsOpenMap fun g : SL(2, ℝ) × SL(2, Af ℓ) =
   simp only [real_mul_fin]
   exact isOpenMap_ofSpecialLinear.comp (.of_inverse (f' := fun g : SL(2, 𝔸 ℓ) => (g.map (RingHom.fst _ _), g.map (RingHom.snd _ _)))
     (.prodMk (.specialLinearGroup_map continuous_fst) (.specialLinearGroup_map continuous_snd)) (fun _ => rfl) fun _ => rfl)
-
-theorem exists_compact_lift {K : Set (G ℓ)} (h : IsCompact K) : ∃ K', IsCompact K' ∧ K ⊆ cls '' K' := by
-  refine h.induction_on ⟨∅, by simp⟩ (fun _ _ l ⟨s, a, b⟩ => ⟨s, a, l.trans b⟩)
-    (fun _ _ ⟨s, a, b⟩ ⟨t, c, d⟩ => ⟨_, a.union c, image_union .. ▸ union_subset_union b d⟩) (cls_surjective.forall.2 fun x _ => ?_)
-  obtain ⟨s, a, b⟩ := exists_compact_mem_nhds x
-  exact ⟨_, mem_nhdsWithin_of_mem_nhds (isOpenQuotientMap_cls.isOpenMap.image_mem_nhds b), s, a, le_rfl⟩
 
 @[instance] theorem noncompact : NoncompactSpace (G ℓ) := ⟨fun h => ((isProperMap_real.isCompact_preimage h).image
   (continuous_subtype_val.matrix_elem 0 1)).ne_univ (eq_univ_of_forall fun x => ⟨upper x, trivial, rfl⟩)⟩

@@ -36,8 +36,6 @@ theorem existsUnique_psi (ψ : AddChar K ℂ_[p]) (h : ∀ᶠ a in 𝓝 0, ψ a 
 theorem isSchwartz_onUnits {χ : K →*₀ ℂ_[p]} (h : HasIntegerWeights χ k) : IsSchwartz (onUnits (smooth χ k)) := LF.isSchwartz_onUnits₂ fun _ => LF.smooth_eventually h
 theorem IsSchwartz.exists_sum (h : IsSchwartz Ψ) : ∀ᶠ r in 𝓝[>] (0 : ℝ), ∃ s : Finset K,
     (s : Set K).Pairwise (r < ‖· - ·‖) ∧ Ψ = ∑ b ∈ s, Ψ b • Set.indicator {a | ‖a - b‖ ≤ r} 1 := LF.exists_sum h
-theorem haar_ball (U : Unif p K) (b : K) (j : ℤ) :
-    haar p K (Set.indicator {a | ‖a - b‖ ≤ ‖U.π‖ ^ j} 1) = ((p : ℂ_[p]) ^ U.f) ^ (-j) := LF.haar_ball U b j
 theorem IsSchwartz.haar_affine (h : IsSchwartz Ψ) (U : Unif p K) {c : K} {j : ℤ} (hc : ‖c‖ = ‖U.π‖ ^ j) (b : K) :
     haar p K (fun a => Ψ (c * a + b)) = ((p : ℂ_[p]) ^ U.f) ^ j * haar p K Ψ := LF.haar_affine U h hc b
 theorem IsSchwartz.fourier (h : IsSchwartz Ψ) : IsSchwartz (fourier z Ψ) := LF.isSchwartz_fourier z h

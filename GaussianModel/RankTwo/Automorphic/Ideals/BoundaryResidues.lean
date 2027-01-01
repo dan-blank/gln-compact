@@ -27,12 +27,6 @@ theorem star : Residue g (-t) r → Residue (conj <| g ·) t (conj r)
   | ⟨_, _, a, b⟩ => ⟨_, _, (a.comp (f := conj) ((continuous_conj.tendsto' (t * I) _ (by simp)).inf (by simp))).star,
     fun s l => by simpa [← exp_conj, -natCast_log, sub_eq_add_neg] using (b (conj s) l).star⟩
 
-theorem twist : Residue g t r → Residue (fun p => exp ((-t * Real.log (pnorm p) : ℝ) * I) * g p) 0 r
-  | ⟨_, _, a, b⟩ => ⟨_, _, a.comp (((continuous_add_const (t * I)).tendsto' ((0 : ℝ) * I) _ (by simp)).inf (by simp)), fun s l => by
-    convert b (s + t * I) (by simpa) using 2
-    · rw [← mul_assoc, mul_assoc _ (exp _) (exp _), ← exp_add]; congr 3; simp [-natCast_log]; ring
-    all_goals simp⟩
-
 theorem nonneg (k : Residue g 0 r) (p : ∀ p, 0 ≤ (g p).re) : 0 ≤ r.re := by
   obtain ⟨B, l, a, b⟩ := k
   have t := continuous_ofReal.tendsto' 0 ((0 : ℝ) * I) (by simp)
@@ -95,32 +89,6 @@ theorem eventually_re {σ : ℝ} {ρ : ℂ} (h : σ < ρ.re) : ∀ᶠ s in 𝓝 
 
 theorem frequently_re (ρ : ℂ) : ∃ᶠ s in 𝓝 ρ, ρ.re < s.re :=
   mem_closure_iff_frequently.1 (show ρ ∈ closure {s | ρ.re < s.re} by simp)
-
-theorem Euler.of_factors {D : ℂ → ℂ} {E : Place F → ℂ → ℂ} {σ : ℝ} {y : Place F → ℝ} (pos : 0 < σ) (l : σ < 1)
-    (S : ∀ σ > (1 : ℝ), Summable fun v => ‖onPrimes g v‖ / (pnorm v : ℝ) ^ σ) (Y : Summable y) (d : ∀ p s, σ < s.re → DifferentiableAt ℂ (E p) s ∧ E p s ≠ 0)
-    (b : ∀ᶠ p : Place F in cofinite, ∀ s : ℂ, σ < s.re → ‖E p s - 1 - onPrimes g p / pnorm p ^ s‖ ≤ y p ∧ ‖onPrimes g p / pnorm p ^ s‖ ^ 2 ≤ y p)
-    (e : ∀ s, 1 < s.re → HasProd (E · s) (D s)) : Euler g D := by
-  let u (p s) := E p s * exp (-(onPrimes g p / pnorm p ^ s)) - 1
-  have k : ∀ᶠ p in cofinite, ∀ s ∈ {s : ℂ | σ < s.re}, ‖u p s‖ ≤ (y p + y p) * Real.exp 1 := by
-    filter_upwards [b, Y.tendsto_cofinite_zero.eventually_le_const one_pos] with p b o s m
-    obtain ⟨v, w⟩ := b s m
-    unfold u
-    generalize onPrimes g p / pnorm p ^ s = z at *
-    have o := (sq_le_one_iff₀ (norm_nonneg z)).1 (w.trans o)
-    convert norm_mul_le_of_le (norm_sub_le_of_le v ((norm_exp_sub_one_sub_id_le o).trans w))
-      ((norm_exp_le_exp_norm (-z)).trans (Real.exp_le_exp.2 (norm_neg z ▸ o))) using 2
-    simp [sub_mul, ← exp_add]
-  have o := isOpen_lt (continuous_const (y := σ)) continuous_re
-  have c (p) : DifferentiableOn ℂ (u p) {s | σ < s.re} := fun s m =>
-    (((d p s m).1.mul (hasDerivAt_div_cpow (pos.trans m) ..).differentiableAt.neg.cexp).sub_const 1).differentiableWithinAt
-  have Y := (Y.add Y).mul_right (Real.exp 1)
-  have t := Y.hasProdLocallyUniformlyOn_one_add o k fun p => (c p).continuousOn
-  refine ⟨S, fun s => ∏' p, (1 + u p s), fun s m => ?_, fun s m => (e s m).unique ?_⟩
-  · replace m := l.trans_le m
-    exact ⟨(TendstoLocallyUniformlyOn.differentiableOn t (.of_forall fun _ => .fun_finsetProd fun p _ => (c p).const_add 1) o).analyticAt (o.mem_nhds m),
-      tprod_one_add_ne_zero_of_summable (fun p => by simp [u, (d p s m).2]) (Y.of_norm_bounded_eventually (k.mono fun _ k => by simpa using k s m))⟩
-  have x := Summable.of_norm ((S _ m).congr fun v => (norm_div_cpow (one_pos.trans m).ne' ..).symm)
-  exact ((t.hasProd (l.trans m)).mul x.hasSum.cexp).congr_fun fun p => by simp [u, mul_assoc, ← exp_add]
 
 theorem Euler.residue {D A G : ℂ → ℂ} (k : Euler g D) (a : AnalyticAt ℂ A (1 + t * I)) (n : analyticOrderAt A (1 + t * I) ≠ ⊤)
     (f : AnalyticAt ℂ G (1 + t * I)) (e : ∀ s : ℂ, 1 < s.re → G s = A s * D s) :

@@ -37,9 +37,6 @@ theorem right (h : Sim R f g) {F : P →ₗ[R] M} (hF : IsHom e F) : Sim R (fun 
 theorem smul (h : Sim R f g) (hM : IsDifferentialGraded R N) (a : R) : Sim R (fun x => a • f x) fun x => a • g x :=
   h.left (F := a • .id) (IsHom.id.smul hM a)
 
-theorem flip {f : M →ₗ[R] N} {g : N →ₗ[R] M} {a : M →ₗ[R] M} {b : N →ₗ[R] N} {e₁ e₂ : ℤ} (h : Sim R (fun x => f (a x)) fun x => b (f x))
-    (hg : IsHom e g) (ha : IsHom e₁ a) (hb : IsHom e₂ b) (l : Sim R (g ∘ f) id) (r : Sim R (f ∘ g) id) : Sim R (fun x => a (g x)) fun x => g (b x) :=
-  (((l.right ha).symm.trans (h.left hg)).right hg).trans ((r.left hb).left hg)
 end Sim
 
 theorem hom_comp {e₁ e₂ : ℤ} {f : M →ₗ[R] N} {g : N →ₗ[R] P} (hg : IsHom e₂ g) (hf : IsHom e₁ f) (h : e₁ + e₂ = e := by omega) : IsHom e (g ∘ₗ f) :=

@@ -185,10 +185,6 @@ abbrev counit (a : G) : GrMod.eval (Deg ω) C a ⋙ (poly ω a).functor C ⟶ �
     obtain ⟨n, rfl, e⟩ := has_poly.1 h
     simp [ι_value _ e, ι_value_assoc _ e, f.comm]
 
-variable (C) in
-abbrev unit (a : G) : 𝟭 C ⟶ (poly ω a).functor C ⋙ GrMod.eval (Deg ω) C a where
-  app W := (poly ω a).ι W a 0
-
 @[reassoc (attr := simp)] theorem unit_counit (M : GrMod (Deg ω) C) : ι _ _ a 0 ≫ value M a a = 𝟙 _ := by
   simpa [M.act_one] using ι_value M (m := 0) (a := a) (b := a) (by simp)
 

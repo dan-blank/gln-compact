@@ -46,8 +46,6 @@ protected structure Splits (s : ℝ) (a : Matrix ι κ E) (b : Matrix κ ι E) :
 structure Like (a : Matrix ι κ E) (c : E) : Prop where
   protected rks (s : ℝ) : Mx.rks s a = Fintype.card ι * QuaternionForms.rks s c
 
-protected def mean (a : Matrix ι κ E) : ℝ := (Mx.len a).toReal - (Mx.pole a).toReal
-
 structure SameImg (c : k →ᵣ R) (a : Matrix ι κ R) (b : Matrix ι μ R) : Prop where
   valued {E : Type} [VField E] (x : R →ᵣ E) : (∀ θ, 0 ≤ v (x (c θ))) → lat (a.map x) = lat (b.map x)
   field {F : Type} [OpField F] (x : R →ᵣ F) : Mx.img (a.map x) = Mx.img (b.map x)

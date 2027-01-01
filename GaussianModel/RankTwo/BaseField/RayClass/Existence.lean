@@ -109,8 +109,4 @@ theorem IdeleCode.exists_lieCode {n} (C : IdeleCode div n) : ∃ (Y : Flow) (q :
     by_contra! h; simpa using Ideles.pos_of_U (C.faithful (Ideles.real F 1) fun _ => h ..)
   exact ⟨Y, q, _, C.lieCode lie c.uniformContinuous f e, e⟩
 
-theorem LieCode.exists_cover {q : Onto F Y} {A} (C : LieCode div q A) (f : Factors Θ.primes div) (N : Cover Θ Z) (lie : Z.Lie) :
-    ∃ (Z' : Flow) (N' : Cover Θ Z'), Z'.Lie ∧ N.field ≤ N'.field ∧ ∀ y, N'.field (A y) :=
-  (C.exists_isCode f).elim fun _ h => exists_lie N h.2 lie C.lie C.faithful
-
 end RayClassTheory

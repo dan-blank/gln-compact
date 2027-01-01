@@ -47,8 +47,6 @@ def ofEntries [Finite ι] (c : κ → ι → ℤ) : Mat ι κ := ⟨fun k => Fin
 @[simp] theorem ofEntries_app [Fintype ι] (c : κ → ι → ℤ) (x : ι → M) : (ofEntries c).app x = fun k => ∑ i, c k i • x i := by
   ext; simp [app_eq_sum, ofEntries]
 
-abbrev swap : Mat (ι ⊕ κ) (κ ⊕ ι) := pull .swap
-
 abbrev copair (f : Mat ι μ) (g : Mat κ μ) : Mat (ι ⊕ κ) μ := f.comp fst + g.comp snd
 
 def prod (f : Mat ι ι') (g : Mat κ κ') : Mat (ι ⊕ κ) (ι' ⊕ κ') := pair (f.comp fst) (g.comp snd)

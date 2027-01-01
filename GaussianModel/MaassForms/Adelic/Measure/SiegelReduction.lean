@@ -140,11 +140,4 @@ theorem AdelicHaarMeasure.exists_layer (c : ℝ) : ∃ K : Set (G ℓ), IsCompac
   dsimp only
   rw [eq_mul_inv_iff_mul_eq, mul_assoc, ← map_mul, ← dilation_mul (div_pos (alt_gt g) p).ne' p.ne', div_mul_cancel₀ _ p.ne', eq_mul_inv_iff_mul_eq, ← e]
 
-theorem exists_compact_alt (t : ℝ) : ∃ K, IsCompact K ∧ ∀ g, alt g ≤ t → ∃ γ ∈ Γe ℓ, g * γ ∈ K := by
-  obtain ⟨K, k, h⟩ := exists_layer (ℓ := ℓ) t
-  refine ⟨K * range fun i => real (dilation 1) * rat (slToRationalGL (adjacentEdgeMatrix ℓ false i)), k.mul (finite_range _).isCompact, fun g l => ?_⟩
-  obtain ⟨γ, a, b⟩ := h 1 one_pos g (one_le_alt g) (by simpa)
-  obtain ⟨i, c, -⟩ := existsUnique_adjacentEdgeMatrix (odd := false) (inv_mem a)
-  exact ⟨_, inv_mem c, _, b, _, ⟨i, rfl⟩, by simp [mul_assoc]⟩
-
 end Maass.Adelic

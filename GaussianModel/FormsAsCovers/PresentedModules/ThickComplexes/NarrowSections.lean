@@ -1,6 +1,7 @@
 import GaussianModel.FormsAsCovers.PresentedModules.ThickComplexes.Complex
 import GaussianModel.FormsAsCovers.PresentedModules.Heart.StructureSheaf
-import GaussianModel.FormsAsCovers.RankModules.Koszul.SmallAlgebra
+import GaussianModel.FormsAsCovers.RankModules.Koszul.NarrowSections
+import GaussianModel.FormsAsCovers.SheavesAsTuples.FlatSubspaces.Main
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section

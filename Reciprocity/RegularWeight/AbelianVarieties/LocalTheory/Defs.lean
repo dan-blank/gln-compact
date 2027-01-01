@@ -82,7 +82,6 @@ def HasHeightAndDimension (X : AbelianSchemeWithAction O R g) : Prop := ∀ w, L
 section field
 variable {κ : Type} [Field κ]
 def IsOrdinaryAtPlace₂ (w : W) (X : AbelianSchemeWithAction O κ g) : Prop := Nat.card {x : X.X.P κ // L.KernelAtPlace w (L.mul X 1) κ x} = L.l ^ Rank.r
-def SSp (w : W) (X : AbelianSchemeWithAction O κ g) : Prop := ∃ X', ∃ τ : L.FrobeniusTwistData₃ 2 X X', L.DividesAtPlace w (L.mul X 1) τ.F
 def LieAlgebraPart (w : W) (X : AbelianSchemeWithAction O κ g) (d : X.X.Lie) : Submodule κ d.V :=
   ⨆ (D : d.V →ₗ[κ] d.V) (_ : Lie.IsDifferentialOf d d (End.h (X.i (L.e w))) D), LinearMap.range D
 def TangentKernelAt (w : W) (X : AbelianSchemeWithAction O κ g) (d : X.X.Lie) {Y : AbS κ g} (h : Hom X.X Y) : Submodule κ d.V :=
@@ -164,7 +163,6 @@ variable {k : Type} [Field k] [NumberField k]
 namespace Dat
 variable (D : Dat k)
 abbrev Z : Type := Subring.center D.O
-def a' : D.Z := D.t₀ - D.a
 def dis : 𝓞 k := (D.dZ : 𝓞 k) * ∏ j, ∏ j' ∈ Finset.univ.erase j, (D.τ j D.α - D.τ j' D.α)
 def Sim (δ : D.G) (c : ℚ) : Prop := ∃ u : RatModInt ≃+ RatModInt, ∀ y y', D.ψ (δ • y) (δ • y') = u (D.ψ (c • y) y')
 end Dat

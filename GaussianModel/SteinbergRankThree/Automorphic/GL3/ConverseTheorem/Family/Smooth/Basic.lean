@@ -43,22 +43,6 @@ theorem isSmooth_of_hasDerivAt (Φ : List (Lie n) → G k n → ℂ) (level : �
     | cons X L ih => ext g; rw [derivs, ih]; exact (der L X g).deriv
   exact ⟨⟨level, fun L => e L ▸ cont L, fun L X g => e L ▸ (der L X g).differentiableAt⟩, e⟩
 
-theorem isSmooth_of_fixed {e} (level : HasLevel e φ) (h : ∀ g a, φ (g * atInfinity a) = φ g) : IsSmooth φ := by
-  refine isSmooth_of_class (fun φ => Continuous φ ∧ ∀ g a, φ (g * atInfinity a) = φ g) (fun φ p =>
-    ⟨p.1, fun X => ⟨0, ⟨continuous_const, fun _ _ => rfl⟩, fun g => ?_⟩⟩) ⟨?_, h⟩ ⟨e, level⟩
-  · simpa [flow, p.2] using hasDerivAt_const (0 : ℝ) (φ g)
-  obtain ⟨q, hq, fix⟩ := exists_hasLevel_iff.1 ⟨e, level⟩
-  refine continuous_iff_continuousAt.2 fun g => continuousAt_const (y := φ g).congr ?_
-  filter_upwards [((isOpen_principalCongruenceAdelic hq).preimage (continuous_const_mul g⁻¹)).mem_nhds (x := g) (by simp)] with x hx
-  rw [← h g (infPart (g⁻¹ * x)), ← part_none, ← fix _ hx, mul_assoc, part_mul_part_compl, mul_inv_cancel_left]
-
-theorem isSmooth_const (c : ℂ) : IsSmooth fun _ : G k n => c := isSmooth_of_fixed (e := 0) (fun _ _ _ => rfl) fun _ _ => rfl
-theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.hasDerivAt (h : IsSmooth φ) (X g) (t : ℝ) :
-    HasDerivAt (fun t => φ (g * flow X t)) (derivs [X] φ (g * flow X t)) t := by
-  have := der_zero h [] X (g * flow X t)
-  rw [← sub_self t] at this
-  simpa only [mul_assoc, ← flow_add, add_sub_cancel, derivs_nil] using this.comp_sub_const t t
-
 theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.derivs (h : IsSmooth φ) (L) : IsSmooth (derivs L φ) :=
   ⟨h.level.imp fun _ e => e.derivs L, fun L' => derivs_append L' L φ ▸ h.continuous _,
     fun L' => derivs_append L' L φ ▸ h.differentiable _⟩
@@ -85,20 +69,11 @@ theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.mul (h : IsSmooth φ) (h
     obtain ⟨b, hb, db⟩ := ih'.2 X
     exact ⟨a + b, add_mem ha hb, fun g => (da g).add (db g)⟩
 
-theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.smul (h : IsSmooth φ) (c : ℂ) : IsSmooth (c • φ) := (isSmooth_const c).mul h
-
-theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.sub (h : IsSmooth φ) (h' : IsSmooth φ') : IsSmooth (φ - φ') := by
-  simpa [sub_eq_add_neg] using h.add (h'.smul (-1))
-
 theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.comp (hφ : IsSmooth φ) {p : G k r → G k n} {θ : Lie r → Lie n} (hp : Continuous p)
     (h : ∀ g X t, p (g * flow X t) = p g * flow (θ X) t) (level : ∃ e, HasLevel e fun g => φ (p g)) :
     IsSmooth fun g => φ (p g) :=
   (isSmooth_of_hasDerivAt (fun L g => Adelic.derivs (L.map θ) φ (p g)) level (fun _ => (hφ.continuous _).comp hp)
     fun L X g => by simpa only [h, List.map_cons] using der_zero hφ (L.map θ) (θ X) (p g)).1
-
-theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.left (h : IsSmooth φ) (a) : IsSmooth fun g => φ (a * g) :=
-  h.comp (θ := id) (continuous_const_mul a) (fun _ _ _ => (mul_assoc _ _ _).symm)
-    (h.level.imp fun _ e b hb g => by simpa only [mul_assoc] using e b hb (a * g))
 
 theorem _root_.AutomorphicGLn.Statement.Adelic.IsSmooth.right (h : IsSmooth φ) (a) : IsSmooth (right a φ) := by
   refine h.comp (θ := conjLie a) (continuous_mul_const a) (fun g X t => by rw [mul_assoc, flow_mul, mul_assoc]) ?_

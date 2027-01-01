@@ -41,9 +41,6 @@ theorem BoundedSlopes.hasDeg [CompleteSpace α] (h : V.BoundedSlopes) (pos : P.P
     ⟨fun l => ⟨k.mem u, fun v => ?_⟩, fun m => by simpa [along] using m.2 x⟩⟩
   rw [Function.update_apply]; split_ifs with e; exacts [e ▸ l, p v u]
 
-theorem Cools.mono (h : V.Cools χ) (l : ∀ x v, χ' x v ≤ χ x v) : V.Cools χ' :=
-  ⟨h.bounded, fun p x _ _ f m k c s => le_trans (by gcongr; exact l ..) (h.le p x f m k c s)⟩
-
 variable (V) in
 structure Tends (y : ι → Chain V.Fin) (l : Filter ι) (c : Chain V.Fin) : Prop where
   n (i) : (y i).n = c.n

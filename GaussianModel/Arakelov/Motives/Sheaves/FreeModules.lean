@@ -22,11 +22,6 @@ theorem lies_legs : Lies S l ↔ ∀ j, l j ∈ S := by
 
 instance instNominalEmbeddingSite : Nominal (Λ ↪ Site) := ⟨fun _ => lies_legs.2 fun _ => trivial⟩
 
-theorem legs_apart : l ⫫ z ↔ Lies (Set.range l)ᶜ z :=
-  ⟨fun ⟨_, a, b⟩ => b.mono (Set.compl_subset_compl.2 (Set.range_subset_iff.2 (lies_legs.1 a))), fun h => ⟨_, lies_legs.2 Set.mem_range_self, h⟩⟩
-
-theorem legs_ne {Λ' : Type} [Countable Λ'] {l' : Λ' ↪ Site} (h : l ⫫ l') (j j') : l j ≠ l' j' := fun e => lies_legs.1 (legs_apart.1 h) j' ⟨j, e⟩
-
 end
 
 variable [Ground]
@@ -108,13 +103,6 @@ def mat (a b : 𝓧.G) (x : Legs τ 𝓧.X.A) : Matrix (I a) (I b) Tame := .of f
   if (P.index a i).1 = (P.index b j).1 then 𝓧.act P.legs _ _ x (P.index a i).2 (P.index b j).2 else 0
 
 @[simp] theorem mat_zero : P.mat a b 0 = 0 := by ext : 1; simp [mat, Based.act]
-
-def prod (h : P.legs ⫫ Q.legs) : Port (𝓧.prod 𝓨) fun a => I a.1 × J a.2 where
-  ι := .of (P.ι × Q.ι)
-  legs := ⟨_, P.legs.injective.sumElim Q.legs.injective (legs_ne h)⟩
-  deg a := (P.deg a.1, Q.deg a.2)
-  deg_sub _ _ := Prod.ext (P.deg_sub ..) (Q.deg_sub ..)
-  index _ := ((P.index _).prodCongr (Q.index _)).trans (.prodProdProdComm ..)
 
 variable {P Q} (h : P.legs ⫫ Q.legs) {a b : 𝓧.G × 𝓨.G} {x : Legs τ (𝓧.X.prod 𝓨.X).A}
 

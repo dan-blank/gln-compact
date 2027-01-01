@@ -43,8 +43,6 @@ theorem inf_ker : c.MovingIn P F → ∀ g : Mat ι κ, c.MovingIn P fun y => F 
 
 variable [i : c.IsSubfield P]
 
-theorem alg (h : c.MovingIn P F) : c.MovingIn c.Alg F := h.mono i.alg
-
 theorem prod : c.MovingIn P F → c.MovingIn P G → c.MovingIn P fun y => (F y).prod (G y) := by
   rintro ⟨μ, _, f, Y, B, r, b, p, e⟩ ⟨μ', _, f', Y', B', r', b', p', e'⟩
   refine ⟨_, inferInstance, f.prod f', Y.prod Y', B.prod B', by in_class, by in_class, by in_class, ?_⟩
@@ -65,18 +63,11 @@ theorem comap (h : c.MovingIn P F) (g : Mat κ ι) : c.MovingIn P fun y => (F y)
 theorem finsetInf {s : Finset β} {F : β → c.Point → L.Sheaf ι} (h : ∀ b ∈ s, c.MovingIn P (F b)) : c.MovingIn P fun y => s.inf (F · y) :=
   (Finset.inf_induction (p := c.MovingIn P) (const c.CurveSheaves.top) (fun _ h _ h' => h.inf h') h).of_eq fun _ => (Finset.inf_apply ..).symm
 
-theorem finsetSup {s : Finset β} {F : β → c.Point → L.Sheaf ι} (h : ∀ b ∈ s, c.MovingIn P (F b)) : c.MovingIn P fun y => s.sup (F · y) :=
-  (Finset.sup_induction (p := c.MovingIn P) (const c.CurveSheaves.bot) (fun _ h _ h' => h.sup h') h).of_eq fun _ => (Finset.sup_apply ..).symm
-
 theorem inter {F : α → c.Point → L.Sheaf ι} (h : ∀ a, c.MovingIn P (F a)) : c.MovingIn P fun y => Lin.Sub.inter (F · y) :=
   finsetInf fun a _ => h a
 theorem pi {F : α → c.Point → L.Sheaf ι} (h : ∀ a, c.MovingIn P (F a)) : c.MovingIn P fun y => Lin.Sub.pi (F · y) := inter fun a => (h a).comap _
 theorem reindex (h : c.MovingIn P F) (e : ι ≃ κ) : c.MovingIn P fun y => (F y).reindex e := h.comap _
-theorem left (h : c.MovingIn P F) : c.MovingIn P fun y => (F y).left κ := inter fun _ => h.comap _
 theorem right (h : c.MovingIn P F) : c.MovingIn P fun y => (F y).right κ := inter fun _ => h.comap _
-theorem pow {I : c.Point → L.Sheaf Unit} (h : c.MovingIn P I) : c.MovingIn P fun y => (I y).pow κ := inter fun _ => h.comap _
-theorem tens (h : c.MovingIn P F) (h' : c.MovingIn P G) : c.MovingIn P fun y => (F y).tens (G y) := h.left.inf h'.right
-
 protected theorem sorted {F : ℕ → c.Point → L.Sheaf ι} (h : ∀ n, c.MovingIn P (F n)) (m k) : c.MovingIn P fun y => sorted (F · y) m k :=
   (sorted_induction (c.MovingIn P) (const c.CurveSheaves.top) (const c.CurveSheaves.bot) sup inf (fun n _ => h n) k).of_eq fun y =>
     (map_sorted (fun F : c.Point → L.Sheaf ι => F y) rfl rfl (fun _ _ => rfl) (fun _ _ => rfl) F m k).symm

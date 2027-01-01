@@ -23,7 +23,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2 StablePlaceSetExists LargePrimeSplits
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU StablePlaceSetExists LargePrimeSplits
 namespace UnramifiedResidueDegree
 open _root_.ArithmeticGroupCohomology.LargeDecompositionPlaces (p0 p0_max p0_ne p0_norm lies e_iff conjPlace_mem_placesOver₇)
 variable {C l : ℕ} {F : Fld} [NumberField F]
@@ -197,7 +197,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 namespace LocalNormTransport
 variable {F : Type} [Field F] [NumberField F] {l : ℕ} {w : Pl F}
 
@@ -357,7 +357,7 @@ open WeilDeligneTheory.F (FinitePlaceCompletion PlacesOverHom exT isContinuousEx
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 namespace UnramifiedPlaceCount
 open _root_.ArithmeticGroupCohomology.DegreeOneReductionModPower (vOf mem_vOf ov_iff_mem_asIdeal)
 open _root_.ArithmeticGroupCohomology.LargeDecompositionPlaces (p0 p0_max p0_ne p0_norm)
@@ -522,7 +522,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 open _root_.ArithmeticGroupCohomology.SiegelIntegralityBlocks
 namespace MatrixCocycleComponents
 variable {F : Type} [Field F] [NumberField F] {l m : ℕ} [NeZero (l ^ m)] {Λ : Type} [CommRing Λ]
@@ -595,7 +595,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 open _root_.ArithmeticGroupCohomology.SiegelIntegralityBlocks
 namespace FrameBasisCoordinates
 section basis
@@ -705,7 +705,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 open _root_.ArithmeticGroupCohomology.SiegelIntegralityBlocks
 namespace SiegelCocycleLattice
 open UnramifiedIntegralLevel MatrixCocycleComponents FrameBasisCoordinates
@@ -835,7 +835,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 open _root_.ArithmeticGroupCohomology.SiegelIntegralityBlocks
 namespace UnramifiedEmbeddingCore
 open UnramifiedIntegralLevel MatrixCocycleComponents FrameBasisCoordinates SiegelCocycleLattice
@@ -1050,7 +1050,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU
 open _root_.ArithmeticGroupCohomology.SiegelIntegralityBlocks
 open UnramifiedIntegralLevel MatrixCocycleComponents FrameBasisCoordinates in
 theorem unramifiedUnitaryEmbedding_of_lattice (h1 : Emb) (h3 : SiegEx) (hR : ResMap) (hN : NrmGl) (hL : BasePlaceCoordinatesExist) (hB : BlocksU) (hBk : BocksteinDataExists)
@@ -1100,7 +1100,7 @@ open TameTaylorWilesSystems (Fv)
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2 StablePlaceSetExists LargePrimeSplits
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU StablePlaceSetExists LargePrimeSplits
 open _root_.ArithmeticGroupCohomology.FintzenShinCharacter
 namespace CuspidalityReduction
 variable {F : Type} [Field F] [NumberField F] {w : Pl F} {l m : ℕ}
@@ -1244,7 +1244,7 @@ open scoped Classical
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2 StablePlaceSetExists LargePrimeSplits psiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU StablePlaceSetExists LargePrimeSplits
 open _root_.ArithmeticGroupCohomology.DegreeOneReductionModPower
 namespace LocalCyclotomicNormData
 
@@ -1383,7 +1383,7 @@ open scoped Classical
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2 StablePlaceSetExists LargePrimeSplits psiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU StablePlaceSetExists LargePrimeSplits
 open _root_.ArithmeticGroupCohomology.DegreeOneReductionModPower
 open LocalCyclotomicNormData
 namespace CyclotomicIdeleCharacterTriviality
@@ -1560,7 +1560,7 @@ open scoped Classical
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2 StablePlaceSetExists LargePrimeSplits psiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU StablePlaceSetExists LargePrimeSplits
 open _root_.ArithmeticGroupCohomology.DegreeOneReductionModPower
 open LocalCyclotomicNormData CyclotomicIdeleCharacterTriviality
 namespace CyclotomicIdeleCharacterExtension
@@ -1695,7 +1695,7 @@ open scoped Classical
 noncomputable section
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU PsiEx2 StablePlaceSetExists LargePrimeSplits psiEx2
+open _root_.ArithmeticGroupCohomology hiding DegOne FintzenShinPair FintzenShinPairExists₂ ResMap SiegelStratumEmbedding₂ ParabolicLocalCoordinates BlocksU StablePlaceSetExists LargePrimeSplits
 open _root_.ArithmeticGroupCohomology.DegreeOneReductionModPower
 open LocalCyclotomicNormData CyclotomicIdeleCharacterTriviality CyclotomicIdeleCharacterExtension
 namespace CyclotomicCharacterClauses
@@ -1805,8 +1805,8 @@ end
 end
 namespace MiddleDegreeVanishing
 namespace VH
-open _root_.ArithmeticGroupCohomology hiding SiegelStratumEmbedding₂ RunEx2 PGLCohomologyFinite PGLLevelDescent siegelStratumEmbedding_of_embedding parabolicLocalCoordinates_of_residueMap blocksU psiEx2 fsEx stablePlaceSetExists_holds lrgSplit runEx2_of shapeEx_of opsEx'_of subEx_of
-  satAlg pglDescent_of_levelDescent degreeShiftingUniform_of
+open _root_.ArithmeticGroupCohomology hiding SiegelStratumEmbedding₂ RunEx2 PGLCohomologyFinite PGLLevelDescent siegelStratumEmbedding_of_embedding parabolicLocalCoordinates_of_residueMap blocksU fsEx stablePlaceSetExists_holds lrgSplit runEx2_of shapeEx_of opsEx'_of subEx_of
+  satAlg pglDescent_of_levelDescent
 theorem unramifiedUnitaryEmbedding_holds : UnramifiedUnitaryEmbedding :=
   unramifiedUnitaryEmbedding_of_lattice emb_holds siegEx resMap (nrmGl resMap) (basePlaceCoordinatesExist_of_resMap resMap) blocksU bocksteinDataExists_holds latticeBasisLift_holds (lattSkewU resMap additiveStrongApproximation_holds fractional_finitelyGenerated_holds)
 theorem runEx2_unr : RunEx2 :=

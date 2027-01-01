@@ -24,31 +24,6 @@ end
 section
 
 open scoped Classical Pointwise
-open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField Filter Polynomial
-open AutomorphicRepresentationsGL (Cusp Hecke CycExt incl)
-open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm)
-open AutomorphicTensorProduct (Isob WBC IsWeakAutomorphicInduction isobaricSupport satI SphI und fd cf localComponentClass eulerPolynomial₂)
-open BaseChangeAndInduction (cjI orb pull tw IsSplitCompletionIso nu ov isobaricInfinitesimalCharacter ch lch cN)
-open WeilDeligneTheory (ptV chQ)
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace AutomorphyLifting.CommutingMatrixReducibility
-open PolarisedDeformation PolarisedDeformation.da
-open AutomorphicRepresentationsGL.PotentialAutomorphyCyclicTowers (hcj)
-variable {K K' : Fld} [NumberField K] [NumberField K'] {n : ℕ}
-
-lemma one_of {B : Isob K} (h : B.card = 1) {N : ℕ} (r : AutomorphicTensorProduct.rank B = N) :
-    ∃ (hN : 0 < N) (π : Cusp K (Fin N)), B = {cf π hN} := by
-  obtain ⟨π, rfl⟩ := Multiset.card_eq_one.1 h
-  obtain rfl : π.rk = N := by simpa [AutomorphicTensorProduct.rank] using r
-  exact ⟨π.2, π.f, rfl⟩
-
-end AutomorphyLifting.CommutingMatrixReducibility
-end
-end
-section
-
-open scoped Classical Pointwise
 open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 open AutomorphicRepresentationsGL (Cusp Hecke CycExt incl)
 open AutomorphicTensorProduct (Isob IsWeakAutomorphicInduction)

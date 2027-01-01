@@ -52,10 +52,6 @@ theorem torsionKernel_inf_cuspSpan_eq_atEveryPrime (hCu : CuspStatementAtEveryPr
   le_antisymm (fun w h => ⟨((tr_J_mem_atEveryPrime hCL z hΨ x w).1 h.1).1, h.2⟩) fun w h =>
     ⟨Submodule.subset_span ⟨h.1, fun ψ hψ => (tr_pt_atEveryPrime z hCL hCu).2.2.2 ψ (hΨ ψ hψ) w h.2 (tr_K_hol_atEveryPrime hCL z h.1)⟩, h.2⟩
 
-theorem kernelY_eq_trivial_character_atEveryPrime (x : z.G.CC) : z.ConstantCoeffKernelModCusps x = tr_J_atEveryPrime z (· = 1) x := by
-  refine congrArg _ (Set.ext fun w => and_congr_right fun hw => ?_)
-  simp only [forall_eq, tr_val_one_atEveryPrime z hCL (tr_K_hol_atEveryPrime hCL z hw _)]
-
 theorem tr_K_atEveryPrime (x : z.G.CC) : z.K x = tr_J_atEveryPrime z (fun _ => False) x := by
   ext w
   rw [tr_J_mem_atEveryPrime hCL z (fun _ h => h.elim)]
@@ -101,23 +97,6 @@ theorem closedTransport_preserves_multiplicity_atEveryPrime : TransportPreserves
   have := tr_J_dim_atEveryPrime hEx hCL hCu t (Ψ := fun _ => False) (Ψ1 := fun _ => False) (fun _ h => h.elim)
     (fun _ h => h.elim) (fun _ _ _ => Iff.rfl) x
   rwa [← tr_K_atEveryPrime hCL, ← tr_K_atEveryPrime hCL] at this
-
-theorem transportMatrixModCusps_holds₂_atEveryPrime : TransportMatrixModCuspsAtEveryPrime p := fun X X1 M M1 z z1 t => by
-  have hp : ∀ (k : ℕ) (ψ : AddChar M.B z.G.CC) (ψ1 : AddChar M1.B z1.G.CC), (∀ a, ψ1 (t.y.q a) = t.γ (ψ a)) →
-      ((∀ a, ψ a ^ k = 1) ↔ ∀ a, ψ1 a ^ k = 1) := fun k ψ ψ1 e => by
-    rw [t.y.q.surjective.forall]
-    simp only [e, ← map_pow, map_eq_one_iff t.γ t.γ.injective]
-  refine ⟨fun x => ⟨?_, fun k => tr_J_dim_atEveryPrime hEx hCL hCu t (fun ψ h => tr_tors_atEveryPrime hCL z ⟨k, h⟩)
-    (fun ψ h => tr_tors_atEveryPrime hCL z1 ⟨k, h⟩) (hp _) x⟩, ?_⟩
-  · have := tr_J_dim_atEveryPrime hEx hCL hCu t (Ψ := (· = 1)) (Ψ1 := (· = 1))
-      (fun ψ h => tr_tors_atEveryPrime hCL z ⟨0, by simp [h]⟩) (fun ψ h => tr_tors_atEveryPrime hCL z1 ⟨0, by simp [h]⟩)
-      (fun ψ ψ1 e => by simpa only [pow_one, DFunLike.ext_iff, AddChar.one_apply] using hp 1 ψ ψ1 e) x
-    rwa [← kernelY_eq_trivial_character_atEveryPrime hCL, ← kernelY_eq_trivial_character_atEveryPrime hCL] at this
-  · obtain ⟨Φ, Φ', -, i2, i3, -, i5⟩ := tr_rel_atEveryPrime t hEx hCL hCu
-    refine ⟨Φ, tr_S_atEveryPrime t Φ, i2, fun w => by rw [← tr_k_eq]; rfl, fun x => ⟨fun w hw => ?_, (i5 x).2⟩⟩
-    obtain ⟨w1, h1, h2⟩ := (i5 x).1 w hw
-    exact ⟨w1, h1, h2, fun h => ⟨hw, (i3 w).1 ((Submodule.sub_mem_iff_left _ h.2).1 h2)⟩,
-      fun h => ⟨h1, (Submodule.sub_mem_iff_right _ ((i3 w).2 h.2)).1 h2⟩⟩
 
 end
 

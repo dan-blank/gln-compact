@@ -128,8 +128,6 @@ protected theorem comp {φ : ℝ → ℝ} (s : Score φ) (c : Continuous φ) : �
 
 protected theorem smul (c : ℝ) : Λ.FlagLim (fun i => c • y i) (c • v) := h.comp _ (by fun_prop)
 
-protected theorem shift (c : ℝ) : Λ.FlagLim (fun i => (y i).shift c) (v.shift c) := h.comp _ (by fun_prop)
-
 variable [∀ i, Complete (K i)]
 
 protected theorem add (k : Λ.FlagLim z w) : Λ.FlagLim (fun i => y i + z i) (v + w) := by

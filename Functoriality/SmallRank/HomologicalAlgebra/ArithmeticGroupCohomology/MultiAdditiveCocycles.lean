@@ -1308,11 +1308,3 @@ theorem transpU (hS : ArithmeticGroupCohomology.LocStr) (hC : ArithmeticGroupCoh
 end ArithmeticGroupCohomology
 end
 end
-namespace ArithmeticGroupCohomology
-theorem diesLow_of (hV : MiddleDegreeVanishing.Van) : DiesFiniteLengthLevel := diesLow hV MiddleDegreeVanishing.genNe devChi levDesc actMk locGlob locComm MiddleDegreeVanishing.coefCh
-theorem flatCoefficientCohomologyFiniteness_of_chase (hV : MiddleDegreeVanishing.Van) (hB : TopBd) (hF : TopFin) (hS : IntegralDiagramChase) : FlatCoefficientCohomologyFiniteness :=
-  s6int_of (diesLow_of hV) hS steinF steinDv (strDies l4) (transpU locStr locComm actMk locGlob) hB topSt geoU'
-    shapiroLemma_holds neatLevelUnitary₂ hF levDesc devChi actMk locStr locGlob locComm lrgSplit LocallySymmetricDeRham.coeffRingLocalFreeReduced_holds
-theorem midU2_top (G : BaseChangeAndInduction.Glob) (hV : MiddleDegreeVanishing.Van) (hC : LocallySymmetricDeRham.Chr) (hB : TopBd) (hF : TopFin) (hS : IntegralDiagramChase) (hU : UnitaryCohomologyBaseChange) : SiegelMiddleDegreeResidue :=
-  LocallySymmetricDeRham.midU2_fin G (flatCoefficientCohomologyFiniteness_of_chase hV hB hF hS) hU (diesLow_of hV) hC
-end ArithmeticGroupCohomology

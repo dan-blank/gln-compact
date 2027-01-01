@@ -18,8 +18,6 @@ instance : Preorder (Cube s) where
   le_refl _ _ _ := id
   le_trans _ _ _ h k i b e := k i b (h i b e)
 
-theorem le_def {u v : Cube s} : u ≤ v ↔ ∀ i b, u.side i = some b → v.side i = some b := .rfl
-
 def corner : Cube s := ⟨fun _ => some true⟩
 
 structure Step (i : Fin s) (u v : Cube s) : Prop where

@@ -146,7 +146,6 @@ end Bound
 namespace Decays
 
 theorem nonneg' (d : Decays k M g) : 0 ≤ M := by simpa using Bound.nonneg d 0
-theorem weaken (d : Decays k M g) (h : M ≤ A) : Decays k A g := Bound.mono d fun u => by gcongr
 theorem bound (d : Decays k M g) : Bound k (fun _ => M) g := Bound.mono d fun u => div_le_self d.nonneg' (one_le_pow₀ (by simp))
 
 theorem affine (d : Decays k M g) (L : W →L[ℝ] V) (a : V) (o : 1 ≤ B) (h : ‖L‖ ≤ B) (l : ∀ u, 1 + ‖u‖ ≤ A * (1 + ‖L u + a‖)) :

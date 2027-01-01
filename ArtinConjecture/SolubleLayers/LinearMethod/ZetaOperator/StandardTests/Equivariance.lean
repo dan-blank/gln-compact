@@ -59,8 +59,6 @@ end
 
 variable {p : ℕ} [hp : Fact p.Prime] {K : IntermediateField ℚ Qb} [NumberField K] {N : ℕ} {S : Set (RamanujanSelberg.Pl K)} {v w : RamanujanSelberg.Pl K}
 
-theorem map_single_map_eval_self (z : Matrix (Fin N) (Fin N) _) : (z.map (sg w)).map (ev w) = z := Matrix.ext fun _ _ => ev_adeleSingle_self _
-theorem map_single_map_eval_of_ne (h : v ≠ w) (z : Matrix (Fin N) (Fin N) _) : (z.map (sg w)).map (ev v) = 0 := Matrix.ext fun _ _ => ev_adeleSingle_of_ne h _
 theorem ev_add (x y : AdelicMatrix K N) : (x + y).map (ev w) = x.map (ev w) + y.map (ev w) := rfl
 
 theorem tendsto_proj_of_finite (h : S.Finite) : Tendsto (pr (A := AdelicMatrix K N) S) (𝓝 1) ((𝓝 1).map Units.val) := by

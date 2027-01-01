@@ -8,9 +8,6 @@ open GaussianFoundations.Fibres (corank sec)
 
 variable {L : Lin} [World L] [Sheaves L] [Places L] {Z : GaussianFoundations.Flow} {c : GaussianFoundations.Curve L Z} {ι : Type} [Finite ι] {S X : L.Sub ι} {δ ε : ℝ}
 
-variable (Z) in
-def cell (n : ℕ) : Z → ℝ := (Rules.exists_thin (Z := Z) (Nat.one_div_pos_of_nat (n := n))).choose
-
 structure Part (c : GaussianFoundations.Curve L Z) (P : Class L) where
   y : c.Point
   fine : y.Fine
@@ -19,8 +16,5 @@ structure Part (c : GaussianFoundations.Curve L Z) (P : Class L) where
 
 variable (c) in
 abbrev field : SubField L := ⟨c.Alg, c.closed_alg, fun _ _ => c.alg_perm.2⟩
-
-variable (c) in
-def shift (u : Z) : PartialFieldEmb (field c) L := ⟨c.tr u, fun _ _ _ => c.tr_perm ..⟩
 
 end Maass.Legs.ReciprocityClassField.Fibres

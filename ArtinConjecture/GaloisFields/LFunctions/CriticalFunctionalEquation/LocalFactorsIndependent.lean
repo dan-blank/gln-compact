@@ -80,24 +80,6 @@ theorem eps_phi (ε : EpsilonFactorFunction) (V : WD x n) (ψ : AddChar x.K Circ
   · simp only [Matrix.mulVecLin_apply, Matrix.smul_mulVec, frob_inv V h h' a ha]
   · simp only [Matrix.mulVecLin_apply, Matrix.smul_mulVec, frob_inv V h h' a ha.1]
 
-theorem iso_symm {V U : WD x n} (h : V.Iso U) : U.Iso V := by
-  obtain ⟨X, hN, hρ⟩ := h
-  refine ⟨X⁻¹, ?_, fun w => ?_⟩
-  · have e := congrArg (fun M => (X⁻¹).val * M * (X⁻¹).val) hN
-    simp only [mul_assoc, Units.mul_inv, Units.inv_mul_cancel_left, mul_one] at e
-    exact e.symm
-  · have e := congrArg (fun M => (X⁻¹).val * M * (X⁻¹).val) (hρ w)
-    simp only [mul_assoc, Units.mul_inv, Units.inv_mul_cancel_left, mul_one] at e
-    exact e.symm
-
-theorem iso_refl (V : WD x n) : V.Iso V := ⟨1, by simp, fun w => by simp⟩
-
-theorem iso_trans {U V W : WD x n} (h : U.Iso V) (g : V.Iso W) : U.Iso W := by
-  obtain ⟨X, hN, hρ⟩ := h
-  obtain ⟨Y, gN, gρ⟩ := g
-  exact ⟨Y * X, by rw [Units.val_mul, ← mul_assoc, gN, mul_assoc, hN, mul_assoc],
-    fun w => by rw [Units.val_mul, ← mul_assoc, gρ, mul_assoc, hρ, mul_assoc]⟩
-
 theorem inverse_LFactor_eq_of_iso_of_deg {V U : WD x n} (hi : V.Iso U) {Φ Φ' : x.W} (h : deg Φ = -1) (h' : deg Φ' = -1) (s : ℂ) :
     V.WeilDeligneLFactorInv Φ s = U.WeilDeligneLFactorInv Φ' s := ((ArtinGaloisProofs.LEpsilonFactorComparison₂.iso_facts hi Φ).1 s).trans (Linv_eq_of_deg_eq_neg_one U h h' s)
 
@@ -114,9 +96,5 @@ theorem eps_std (hL : LocalCorrespondence.LLC) {a a' : ArtinMapFamily} {ε ε' :
   obtain rfl := stdPsi_unique hψ hψ'
   obtain ⟨D, hD⟩ := (hL.2.1.1 (LocalCorrespondence.lf w)).2.1 ψ hψ.1 (stdPsi_ne hψ)
   rw [← hD, (ArtinGaloisProofs.LEpsilonFactorComparison₂.iso_facts hi Φ).2, eps_uniq hL h h', eps_phi ε U D.ψ hΦ hΦ']
-
-theorem dual_unique (hG : WeilDeligneDictionary.Operations) {V U U' : WD x n} (h : V.IsDual U) (h' : V.IsDual U') : U.Iso U' := by
-  obtain ⟨U₀, h0⟩ := (hG x).2.2.2.1 n V
-  exact iso_trans (iso_symm ((h0 U).1 h)) ((h0 U').1 h')
 
 end ArtinGaloisProofs.CriticalFormFunctionalEquation₂

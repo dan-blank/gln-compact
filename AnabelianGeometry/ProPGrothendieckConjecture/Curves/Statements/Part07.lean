@@ -9,7 +9,6 @@ section
 variable {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p} (T : BranchedGaloisCover (Qb p) Y.Q) (v : AbsoluteValue T.KK ℝ) (D : Derivation (Qb p) T.KK T.KK) (N : Subfield T.KK)
 def IsNormalFormOfCurve : Prop := (∃ B : Finset T.KK, N = Subfield.closure (B ∪ Set.range fun c : ℚ_[p] => algebraMap (Qb p) _ (algebraMap _ _ c))) ∧ adjoin (Qb p) (N : Set T.KK) = fx _ T.af ⊤ ∧ Normal N T.KK
 variable {K κ E : Type} [Field K] [Field κ] [Algebra K κ] [Group E] [TopologicalSpace E] (ι : κ →+* Qb p) (j : Y.Q →* E) (π : E →* (κ ≃ₐ[K] κ))
-def Lc : Prop := ∀ τ : T.KK ≃ₐ[N] T.KK, ∃ e, (∀ y, algebraMap _ T.KK (ι (π e y)) = τ (algebraMap _ _ (ι y))) ∧ ∀ d d', j d' = e * j d * e⁻¹ → ∀ a, τ (T.af d a) = T.af d' (τ a)
 def CyclicLayersMotivic : Prop := ∀ (O : OpenSubgroup Y.Q) (ψ : O →* ℂ_[p]) (Γ : Subgroup E) (H : Submodule ℂ_[p] (ψ.ker → ℂ_[p])) (η : Γ →* End ℂ_[p] H), IsLocallyConstant ψ → (∀ e, e ∈ Γ ↔ ∀ x : O, ∃ y : O, j y = e * j x * e⁻¹ ∧ ψ y = ψ x) →
   (∀ l, l ∈ H ↔ l ∈ AbsoluteGenusZero.PadicComplexHoms p ∅ ∧ ∀ (d : O) x, l (MulAut.conjNormal d x) = ψ d * l x) → (∀ (e : Γ) (l : H) (x y : ψ.ker), j y.1 = e.1 * j x.1 * e.1⁻¹ → (η e l).1 y = l.1 x) → H ≠ ⊥ →
   Algebra.adjoin ℂ_[p] (Set.range η) = ⊤ → AbsoluteGenusZero.IsCutOutOfCurves (fun e : Γ => π e) η (Subfield.closure (Set.range ψ))

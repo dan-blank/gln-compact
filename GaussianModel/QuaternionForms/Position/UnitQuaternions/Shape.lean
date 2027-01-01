@@ -5,10 +5,6 @@ namespace QuaternionForms
 open MeasureTheory Quaternion Set Filter Topology Function Spin
 open Subgroup (normalizer)
 
-abbrev Spin.units (H : Subgroup S3) : Subgroup ℍˣ := H.map (unitSphereToUnits ℍ)
-
-abbrev Spin.Nor (H : Subgroup S3) : Subgroup ℍˣ := normalizer (Spin.units H)
-
 namespace Shape
 variable {D D' : Type*} [Group D] [TopologicalSpace D] [Group D'] [TopologicalSpace D'] (S : Shape D) {σ τ : D} {g p q : S3} {N M : Subgroup D}
 
@@ -119,32 +115,6 @@ theorem newton_map (σ : D) (a b : ℍ) :
     newton (S.map π c s).H a (b * ((S.map π c s).rot (π σ)).1⁻¹) = newton (S.image π.ker) a (b * (S.rot σ).1⁻¹) := by
   rw [newton_rot _ ((S.mem_map π c s).2 ⟨σ, rfl, S.rot_mem σ⟩), map_H]
 end
-
-theorem exists_hom (ξ : D →* Multiplicative ℝ) (c : Continuous ξ) :
-    ∃ u : D →* Nor S.H ⧸ (Spin.units S.H).subgroupOf (Nor S.H), Continuous u ∧
-      (∀ σ, ∃ n : Nor S.H, n = u σ ∧ n.1.1 = Real.exp ((ξ σ).toAdd / 2) • (S.rot σ).1) ∧
-      ∀ σ (n : Nor S.H), n = u σ ↔ ∃ q, (σ, q) ∈ S.graph ∧ n.1.1 = Real.exp ((ξ σ).toAdd / 2) • q.1 := by
-  obtain ⟨w, e⟩ : ∃ w : D × S3 →* ℍˣ, ∀ x, (w x).1 = Real.exp ((ξ x.1).toAdd / 2) • x.2.1 :=
-    ⟨MonoidHom.toHomUnits ⟨⟨fun x : D × S3 => Real.exp ((ξ x.1).toAdd / 2) • x.2.1, by simp⟩, fun x y => by
-      simp [add_div, Real.exp_add, smul_smul, mul_comm]⟩, fun _ => rfl⟩
-  have one q : unitSphereToUnits ℍ q = w (1, q) := Units.ext (by simp [e])
-  have k {x h} (m : x ∈ S.graph) : h ∈ Spin.units S.H → w x * h * (w x)⁻¹ ∈ Spin.units S.H := by
-    rintro ⟨h, n, rfl⟩
-    refine ⟨_, (Subgroup.mem_normalizer_iff.1 (S.mem_normalizer m) h).1 n, ?_⟩
-    rw [one, one, ← map_inv, ← map_mul, ← map_mul]; exact congrArg w (Prod.ext (by simp) rfl)
-  let v : S.graph →* Nor S.H := (w.comp S.graph.subtype).codRestrict _ fun x =>
-    Subgroup.mem_normalizer_iff.2 fun _ => ⟨k x.2, fun h => by simpa [mul_assoc] using k (inv_mem x.2) h⟩
-  let u σ : Nor S.H ⧸ (Spin.units S.H).subgroupOf (Nor S.H) := v ⟨_, S.rot_mem σ⟩
-  have key σ (n : Nor S.H) : n = u σ ↔ ∃ q, (σ, q) ∈ S.graph ∧ n.1 = w (σ, q) := by
-    refine (eq_comm.trans QuotientGroup.eq).trans ((Equiv.mulLeft (S.rot σ)).exists_congr fun h => and_congr (by rw [mem_graph]; simp) ?_)
-    change _ = (w (σ, S.rot σ))⁻¹ * n.1 ↔ _
-    rw [eq_inv_mul_iff_mul_eq, one, ← map_mul, eq_comm]; simp
-  have val (x : S.graph) : v x = u x.1.1 := (key _ _).2 ⟨_, x.2, rfl⟩
-  have cw : Continuous w := Units.isEmbedding_val₀.continuous_iff.2 (by simp only [comp_def, e]; have := continuous_toAdd.comp c; fun_prop)
-  refine ⟨.mk' u fun σ τ => (val (⟨_, S.rot_mem σ⟩ * ⟨_, S.rot_mem τ⟩)).symm.trans (by rw [map_mul]; rfl), ?_, fun σ => ⟨_, rfl, e _⟩,
-    fun σ n => (key σ n).trans (by simp only [Units.ext_iff, e])⟩
-  exact ((isClosedMap_fst_of_compactSpace.comp S.closed.isClosedMap_subtype_val).isQuotientMap (by fun_prop)
-    fun σ => ⟨⟨_, S.rot_mem σ⟩, rfl⟩).continuous_iff.2 ((QuotientGroup.continuous_mk.comp ((cw.comp continuous_subtype_val).subtype_mk _)).congr val)
 
 end Shape
 end QuaternionForms

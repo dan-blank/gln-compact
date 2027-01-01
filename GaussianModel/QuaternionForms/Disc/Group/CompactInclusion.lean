@@ -42,15 +42,12 @@ theorem Inside.sup (h : P ⋐ Q) (k : P' ⋐ Q) : P ⊔ P' ⋐ Q := fun _ m =>
   have p := (tsupport_sup.le m).elim h.pos k.pos
   max_lt (h.lt p) (k.lt p)
 
-theorem Inside.inf (h : P ⋐ Q) (k : P ⋐ Q') : P ⋐ Q ⊓ Q' := fun σ m => lt_min (h σ m) (k σ m)
-
 theorem Inside.smul (h : P ⋐ Q) (c : ℝ) : c • P ⋐ c • Q := by
   obtain p | p := le_or_gt c 0
   exacts [by simp [smul_of_nonpos p], fun σ m => by simpa [p, p.le] using h σ (tsupport_smul_subset m)]
 
 theorem Inside.adj (h : P ⋐ Q) : P.adj ⋐ Q.adj := fun σ m => by simpa using h _ (tsupport_adj.le m)
 theorem Inside.shift (h : P ⋐ Q) (τ : D) : P.shift τ ⋐ Q.shift τ := fun _ m => h _ (tsupport_shift.le m)
-theorem Inside.sharp (h : P ⋐ Q) (τ : D) : P.sharp τ ⋐ Q.sharp τ := fun σ m => by simpa using h _ (tsupport_sharp.le m)
 theorem Inside.comap (h : P ⋐ Q) (π : ScaledHom D' D) : P.comap π ⋐ Q.comap π := fun _ m => h _ (tsupport_comap π m)
 
 theorem le_on_tsupport {f g : D × D → ℝ} (c : Continuous f) (d : Continuous g) (h : ∀ σ τ, 0 < B σ → 0 < C τ → f (σ, τ) ≤ g (σ, τ))
@@ -67,8 +64,6 @@ theorem Fits.mem (h : Fits B C P) (m : σ ∈ tsupport B) (n : τ ∈ tsupport C
   map_mem_closure₂ continuous_mul m n fun σ m τ n =>
     ((add_pos (pos_iff.2 m) (div_pos (pos_iff.2 n) (by simp))).trans_le (h σ τ (pos_iff.2 m) (pos_iff.2 n))).ne'
 
-theorem Fits.inside (h : Fits B C P) (k : P ⋐ Q) : FitsInside B C Q := fun _ m _ n => (h.le m n).trans_lt (k _ (h.mem m n))
-
 theorem Fits.inside_left (h : Fits B C P) (k : B' ⋐ B) : FitsInside B' C P := fun σ m _ n =>
   lt_of_lt_of_le (by simpa using k σ m) (h.le (tsupport_mono k.le m) n)
 
@@ -80,10 +75,6 @@ theorem Fits.mono (h : Fits B C P) (b : B' ≤ B) (c : C' ≤ C) (p : P ≤ P') 
 
 theorem FitsInside.mono (h : FitsInside B C P) (b : B' ≤ B) (c : C' ≤ C) (p : P ≤ P') : FitsInside B' C' P' := fun σ m τ n =>
   (add_le_add (b σ) (div_le_div_of_nonneg_right (c τ) (by simp))).trans_lt ((h σ (tsupport_mono b m) τ (tsupport_mono c n)).trans_le (p _))
-
-theorem Fits.adj (h : Fits B C P) : Fits C.adj B.adj P.adj := fun σ τ m n => by
-  convert mul_le_mul_of_nonneg_left (h τ⁻¹ σ⁻¹ (by simpa using n) (by simpa using m)) (expPosition_nonneg (σ * τ)⁻¹) using 1 <;> simp
-  field [discExp_ne_zero τ]
 
 theorem FitsInside.adj (h : FitsInside B C P) : FitsInside C.adj B.adj P.adj := fun σ m τ n => by
   convert mul_lt_mul_of_pos_left (h τ⁻¹ (tsupport_adj.le n) σ⁻¹ (tsupport_adj.le m)) (expPosition_pos (σ * τ)⁻¹) using 1 <;> simp
@@ -112,12 +103,6 @@ theorem FitsInside.sharp (h : FitsInside B C P) (τ : D) : FitsInside (B.sharp �
 
 theorem Fits.middle (h : Fits B C P) (τ : D) : Fits (B.shift τ) (C.sharp τ) P := fun σ ρ m n => by
   convert h (σ * τ⁻¹) (τ * ρ) m (by simpa using n) using 1 <;> simp [mul_assoc, field]
-
-theorem FitsInside.middle (h : FitsInside B C P) (τ : D) : FitsInside (B.shift τ) (C.sharp τ) P := fun σ m ρ n => by
-  convert h (σ * τ⁻¹) (tsupport_shift.le m) (τ * ρ) (tsupport_sharp.le n) using 1 <;> simp [mul_assoc, field]
-
-theorem Fits.comap (h : Fits B C P) (π : ScaledHom D' D) : Fits (B.comap π) (C.comap π) (P.comap π) := fun σ τ m n => by
-  simpa using h _ _ m n
 
 theorem FitsInside.comap (h : FitsInside B C P) (π : ScaledHom D' D) : FitsInside (B.comap π) (C.comap π) (P.comap π) :=
   fun σ m τ n => by simpa using h _ (tsupport_comap π m) _ (tsupport_comap π n)

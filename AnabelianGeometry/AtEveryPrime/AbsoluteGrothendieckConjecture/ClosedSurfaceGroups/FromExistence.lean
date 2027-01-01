@@ -30,8 +30,6 @@ theorem cuspStatement_holds₂_atEveryPrime : CuspStatementAtEveryPrime p := Cus
 
 theorem closedSurface_classesOfPoint_atEveryPrime : ClassesOfPointAtEveryPrime p := CuspSections.classesOfPoint_closed_surface_atEveryPrime
 
-theorem closedSurface_classDuality_atEveryPrime : ClassDualityAtEveryPrime p := Du.classDuality_of_cuspStatement_atEveryPrime p (cuspStatement_holds₂_atEveryPrime p)
-
 theorem closedSurface_kernelClassesInvariant_atEveryPrime : KernelClassesInvariantAtEveryPrime p := SublatticeModule.is_Iso_atEveryPrime p (cuspStatement_holds₂_atEveryPrime p)
 
 theorem closedSurface_etaComponentsGrowthBound_atEveryPrime : OldEtaComponentsGrowthBoundAtEveryPrime p := ClosedGroupSteps.sc_HI_top_atEveryPrime p
@@ -43,18 +41,11 @@ include hN
 
 theorem th_Ex_atEveryPrime : ClosedGroupDataExistAtEveryPrime p := Ey.groups_modules_points_exist_atEveryPrime (OneCuspCover.exists_one_cusp_marked_group_atEveryPrime p) (CycleJets.open_subgroup_closed_surface_group_atEveryPrime p) (CycleJets.cycleJetsHodgeTate_holds_atEveryPrime p) hN (OneCuspCover.goodOfJetsHodgeTate_holds_atEveryPrime p)
 
-theorem th_One_atEveryPrime : OneCaseStatementAtEveryPrime p := CycleJets.oneCuspOpenSubgroup_of_moduleJets_atEveryPrime p hN
-
 theorem transportPreservesMultiplicity_of_existence_atEveryPrime : TransportPreservesMultiplicityAtEveryPrime p := Tr.closedTransport_preserves_multiplicity_atEveryPrime (th_Ex_atEveryPrime p hN) (closedSurface_classesOfPoint_atEveryPrime p) (cuspStatement_holds₂_atEveryPrime p)
-
-theorem transportMatrixModCusps_of_existence_atEveryPrime : TransportMatrixModCuspsAtEveryPrime p := Tr.transportMatrixModCusps_holds₂_atEveryPrime (th_Ex_atEveryPrime p hN) (closedSurface_classesOfPoint_atEveryPrime p) (cuspStatement_holds₂_atEveryPrime p)
 
 theorem th_Pair_atEveryPrime : TransportsAndPairsExistAtEveryPrime p :=
   TransportRankOne.Pair.transports_and_pairs_exist_of_inputs_atEveryPrime p (th_Ex_atEveryPrime p hN) (AbsoluteGrothendieck.W71.gaussFieldIsometricEmbeddings_holds₂ p) (closedSurface_classesOfPoint_atEveryPrime p) (closedSurface_stepProperties_atEveryPrime p) AbsoluteGrothendieck.GaussFieldAbelConverse.tateTwistH1VanishingCp_holds₂_atEveryPrime (transportPreservesMultiplicity_of_existence_atEveryPrime p hN)
 
 theorem th_StepEx_atEveryPrime : StepsExistAtEveryPrime p := W72.stepsExist_of_existence_atEveryPrime p (th_Ex_atEveryPrime p hN) (AbsoluteGrothendieck.W71.gaussFieldIsometricEmbeddings_holds₂ p) (th_Pair_atEveryPrime p hN)
-
-theorem closedSurface_familyContainsLevel_atEveryPrime : FamilyContainsLevelAtEveryPrime p := Ce.familyContainsLevel_of_stepProperties_atEveryPrime p (th_Ex_atEveryPrime p hN) (closedSurface_classesOfPoint_atEveryPrime p) (cuspStatement_holds₂_atEveryPrime p) (closedSurface_classDuality_atEveryPrime p) (th_One_atEveryPrime p hN)
-  (th_Pair_atEveryPrime p hN) (transportPreservesMultiplicity_of_existence_atEveryPrime p hN) (transportMatrixModCusps_of_existence_atEveryPrime p hN) (closedSurface_stepProperties_atEveryPrime p)
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois

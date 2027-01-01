@@ -5,60 +5,6 @@ import Functoriality.SmallRank.Statements.CMFields.EllipticCurveModularity
 import Functoriality.SmallRank.Statements.CMFields.EllipticCurveModularityClassical
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.IntermediateStatements
 section
-open scoped Classical
-open NumberField IsDedekindDomain
-open AutomorphicRepresentationsGL (Cusp Hecke)
-noncomputable section
-namespace ModularityOverCMFields.U
-namespace LevelPreservingTransfer
-
-def UpL : Prop := ∀ (K : Type) [Field K] [NumberField K] (π : AutomorphicRepresentationsGL.UC K), π.1.1 = 2 → ∃ f : RamanujanSelberg.Form K, f.n = π.1.1 ∧
-  (∀ v, (π.1.2.loc v).Sph → RamanujanSelberg.Sat v f.φ (RamanujanSelberg.satR π.1.2 v)) ∧ (∀ τ, RamanujanSelberg.HasInfinitesimalCharacter τ f.φ (π.1.2.inf τ)) ∧
-  ∀ v : HeightOneSpectrum (𝓞 K), IsOpen {k | ∀ g, f.φ (g * RamanujanSelberg.finitePlaceEmbedding v k) = f.φ g}
-
-theorem upL : UpL := by
-  intro K _ _ π h2
-  obtain ⟨⟨n, p⟩, hn, hU⟩ := π
-  obtain rfl : n = 2 := h2
-  obtain ⟨ψ, hψ, h0, hk⟩ := RamanujanSelberg.upV K 2 p
-  have hcb := RamanujanSelberg.bdd K 2 p hn hU ψ hψ h0
-  obtain ⟨e, he⟩ := RamanujanSelberg.exists_adelicModelComparison K 2
-  obtain ⟨-, hjF, -⟩ := RamanujanSelberg.isoB K 2 e he
-  refine ⟨⟨2, hn, fun g => ψ (e g), RamanujanSelberg.isoD RamanujanSelberg.isoB RamanujanSelberg.sanDom K 2 e ψ he hcb⟩, rfl, ?_, ?_, ?_⟩
-  · intro v hs
-    obtain ⟨hK, -, -, -⟩ := RamanujanSelberg.hkL K 2 v
-    obtain ⟨-, -, hsph, hsat⟩ := RamanujanSelberg.satakeLocalComponentProperties_holds K 2 p v
-    obtain ⟨α, hα⟩ := hsph.1 hs
-    have : RamanujanSelberg.Sat v (fun g => ψ (e g)) (RamanujanSelberg.satR p v) := by
-      refine And.intro ?_ (And.intro ?_ ?_)
-      · rw [hsat α hα]; simp
-      · intro k hk' g
-        show ψ (e (g * RamanujanSelberg.finitePlaceEmbedding v k)) = ψ (e g)
-        rw [map_mul, hjF]
-        exact congrFun (hk v hs k (hK ▸ hk')) (e g)
-      · intro ϖ hϖ i hi g
-        have h := RamanujanSelberg.upH RamanujanSelberg.hkL RamanujanSelberg.satakeLocalComponentProperties_holds K 2 p v α hα ψ hψ (hk v hs) ϖ hϖ i hi (e g)
-        rw [hsat α hα]
-        simp only [RamanujanSelberg.hecke, map_mul, hjF]
-        exact h
-    exact this
-  · intro τ
-    exact (RamanujanSelberg.infE RamanujanSelberg.isoB K 2 e ψ τ _ he).2 (RamanujanSelberg.fin_inf K 2 p ψ hψ τ)
-  · intro v
-    have hE : GT.IsE e := he
-    have hl := (TotallyRealModularity.Up.lev_open hE hψ).preimage (TotallyRealModularity.ModularityStatementComparison.continuous_kk v)
-    have hs : {k : GL (Fin 2) (v.adicCompletion K) | ∀ g, ψ (e (g * RamanujanSelberg.finitePlaceEmbedding v k)) = ψ (e g)} =
-        TotallyRealModularity.ModularityStatementComparison.kk v ⁻¹' {k | ∀ g, (fun g => ψ (e g)) (g * GT.jAf k) = (fun g => ψ (e g)) g} := by
-      ext k
-      show (∀ g, ψ (e (g * GT.jFin v k)) = ψ (e g)) ↔ ∀ g, ψ (e (g * TotallyRealEllipticStatement.jAf (TotallyRealModularity.ModularityStatementComparison.kk v k))) = ψ (e g)
-      rw [TotallyRealModularity.ModularityStatementComparison.jFin_eq]
-    show IsOpen {k : GL (Fin 2) (v.adicCompletion K) | ∀ g, ψ (e (g * RamanujanSelberg.finitePlaceEmbedding v k)) = ψ (e g)}
-    rw [hs]; exact hl
-end LevelPreservingTransfer
-end ModularityOverCMFields.U
-end
-end
-section
 open NumberField IsDedekindDomain Filter Topology
 open scoped Classical
 noncomputable section

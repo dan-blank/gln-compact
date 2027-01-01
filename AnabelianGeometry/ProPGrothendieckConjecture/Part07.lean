@@ -8,7 +8,6 @@ section
 variable {F Ω : Type} [Field F] [Field Ω] [Algebra F Ω]
 def In (V : ValuationSubring Ω) (g : Ω → Ω) : Prop := ∀ x ∈ V, V.valuation (g x - x) < 1
 end
-def IsFinitelyGeneratedField (K : Type) [Field K] : Prop := ∃ s : Finset K, Subfield.closure (s : Set K) = ⊤
 def ForallFieldExtensions₂ (T : ∀ (F Ω : Type) [Field F] [Field Ω] [Algebra F Ω], Prop) : Prop := ∀ (F Ω : Type) [Field F] [CharZero F] [Field Ω] [Algebra F Ω] [IsAlgClosure F Ω], T F Ω
 def PlaceExtensionsConjugate : Prop := ForallFieldExtensions₂ fun F Ω _ _ _ => ∀ V W : ValuationSubring Ω, (V.comap (algebraMap F Ω) = W.comap (algebraMap F Ω) → ∃ g : Ω ≃ₐ[F] Ω, ∀ x, g x ∈ W ↔ x ∈ V) ∧
   ∀ g : Ω ≃ₐ[F] Ω, (∀ x, g x ∈ V ↔ x ∈ V) → ∀ x, V.valuation (g x) = V.valuation x

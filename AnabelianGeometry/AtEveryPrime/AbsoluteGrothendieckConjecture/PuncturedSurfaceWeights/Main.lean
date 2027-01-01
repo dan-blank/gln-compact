@@ -43,10 +43,6 @@ theorem supportFinitelyManyProcyclic_of_sharpCount_atEveryPrime (hDBL : ExistsSu
     (hFIN : AuxiliaryFinalStatementAtEveryPrime p) (hKR3 : OrthogonalProcyclicSharpCount p) : SupportFinitelyManyProcyclicAtEveryPrime p :=
   OrthogonalWeightsDouble.z1fin_of_atEveryPrime p hDBL hGRP (ActionOnDouble.phi_main_of_atEveryPrime p hLOC) hSC hFIN hKR3
 
-theorem cuspSupportTripod_of_sharpCount_atEveryPrime (hDBL : ExistsSurfaceDouble p) (hGRP : MaximalityPassesToDouble p) (hCuspFormOfCuspidalRep : CuspPropertiesAtEveryPrime p) (hLOC : LocalPropertyAtEveryPrime p)
-    (hSC : SC_Cut_atEveryPrime p) (hORC : CuspLiftsOrthogonal p) (hKR3 : OrthogonalProcyclicSharpCount p) : CuspSupportTripodAtEveryPrime p :=
-  OrthogonalWeightsDouble.z03_of_atEveryPrime p hDBL hGRP hCuspFormOfCuspidalRep (ActionOnDouble.phi_main_of_atEveryPrime p hLOC) hSC hORC hKR3
-
 theorem cuspDifferenceLowersWeight_holds₂_atEveryPrime : CuspPropertiesAtEveryPrime p := CuspGroups₂.cusp_main_of_atEveryPrime p (SurfaceGroupDouble.dbl_main p)
 
 theorem cuspSupportOfNoStableClass_of_localVanishing_atEveryPrime (hLOC : LocalPropertyAtEveryPrime p) : CuspSupportOfNoStableClassAtEveryPrime p :=
@@ -55,10 +51,6 @@ theorem cuspSupportOfNoStableClass_of_localVanishing_atEveryPrime (hLOC : LocalP
 theorem supportFinitelyManyProcyclic_of_localVanishing_atEveryPrime (hLOC : LocalPropertyAtEveryPrime p) : SupportFinitelyManyProcyclicAtEveryPrime p :=
   supportFinitelyManyProcyclic_of_sharpCount_atEveryPrime p (SurfaceGroupDouble.dbl_main p) (CuspGroups₂.grp_main p) hLOC (WeightOfLifts.sc_main_atEveryPrime p) (CuspGroups₂.fin_main_atEveryPrime p)
     (orthogonal_procyclic_sharp_count p)
-
-theorem cuspSupportTripod_of_localVanishing_atEveryPrime (hLOC : LocalPropertyAtEveryPrime p) : CuspSupportTripodAtEveryPrime p :=
-  cuspSupportTripod_of_sharpCount_atEveryPrime p (SurfaceGroupDouble.dbl_main p) (CuspGroups₂.grp_main p) (cuspDifferenceLowersWeight_holds₂_atEveryPrime p) hLOC (WeightOfLifts.sc_main_atEveryPrime p)
-    (ORC.cusp_lifts_orthogonal p) (orthogonal_procyclic_sharp_count p)
 
 theorem genusZeroWeightsOfCuspSupport_of_localVanishing_atEveryPrime (hLOC : LocalPropertyAtEveryPrime p) (hKAP : CuspDistributionOnClassFunctionsAtEveryPrime p) (hLNK : MomentEqIndexMulDistributionAtEveryPrime p) : genusZeroWeightsOfCuspSupportAtEveryPrime p := by
   intro H0 F _ _ _ _ _ _ ρ g n α β x hM hZ
@@ -78,8 +70,6 @@ theorem vanishingOfLocalVanishing_holds₂_atEveryPrime : LocalPropertyAtEveryPr
 theorem cuspSupportOfNoStableClass_holds_atEveryPrime : CuspSupportOfNoStableClassAtEveryPrime p := cuspSupportOfNoStableClass_of_localVanishing_atEveryPrime p (vanishingOfLocalVanishing_holds₂_atEveryPrime p)
 
 theorem supportFinitelyManyProcyclic_holds_atEveryPrime : SupportFinitelyManyProcyclicAtEveryPrime p := supportFinitelyManyProcyclic_of_localVanishing_atEveryPrime p (vanishingOfLocalVanishing_holds₂_atEveryPrime p)
-
-theorem cuspSupportTripod_holds_atEveryPrime : CuspSupportTripodAtEveryPrime p := cuspSupportTripod_of_localVanishing_atEveryPrime p (vanishingOfLocalVanishing_holds₂_atEveryPrime p)
 
 theorem distributionPerCuspOfCuspSupport_of_cuspDistribution_atEveryPrime (hKAP : CuspDistributionOnClassFunctionsAtEveryPrime p) : distributionPerCuspOfCuspSupportAtEveryPrime p := CuspDistributionFormula.oneDistributionPerCusp_of_cuspDistribution_atEveryPrime p (cuspDifferenceLowersWeight_holds₂_atEveryPrime p) hKAP (CharacterAverageTrace.momentEqIndexMulDistribution_holds_atEveryPrime p)
 

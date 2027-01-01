@@ -604,7 +604,6 @@ def CommutingSubset.val (c : CommutingSubset B R) : c.A →+* R where
   map_zero' := rfl
   map_add' _ _ := rfl
 def CommutingSubset.mkA (c : CommutingSubset B R) (x : R) (hx : x ∈ Algebra.adjoin B c.s) : c.A := ⟨x, hx⟩
-theorem CommutingSubset.val_mk (c : CommutingSubset B R) (x : R) (hx : x ∈ Algebra.adjoin B c.s) : c.val (c.mkA x hx) = x := rfl
 theorem CommutingSubset.val_inj (c : CommutingSubset B R) : Function.Injective c.val := fun _ _ h => Subtype.ext h
 end
 

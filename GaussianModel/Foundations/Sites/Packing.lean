@@ -75,7 +75,6 @@ theorem pack_inf_base (X) : pack Ψ (X ⊓ Q.pow ι) = pack Ψ X := by rw [← h
 theorem gc : GaloisConnection (unpack Ψ) (pack Ψ) :=
   .monotone_intro (fun _ _ => pack_mono) (fun _ _ => unpack_mono) (fun Y => (h.pack_unpack Y).ge) (by simp [h.unpack_pack])
 
-theorem unpack_bot : unpack Ψ ⊥ = ⊥ := h.gc.l_bot
 theorem unpack_sup (Y Y') : unpack Ψ (Y ⊔ Y') = unpack Ψ Y ⊔ unpack Ψ Y' := h.gc.l_sup
 theorem unpack_le_iff : unpack Ψ Y ≤ unpack Ψ Y' ↔ Y ≤ Y' := by rw [h.gc, h.pack_unpack]
 

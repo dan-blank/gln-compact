@@ -56,9 +56,6 @@ theorem mul_deg {f'} {a b a' b' : X.G} (m : f ∈ (X.prod X).deg (a, b)) (n : f'
 @[elab_as_elim] theorem pair_induction {C : (X.prod X).A → Prop} (mul : ∀ a b, C (left a * right b)) (add : ∀ r s, C r → C s → C (r + s)) (r) : C r :=
   box_induction (fun a b => mul_comm (left a) _ ▸ mul a b) add r
 
-@[elab_as_elim] theorem pair_deg_induction {C : (X.prod X).A → Prop} (h : f ∈ (X.prod X).deg (g, g')) (mul : ∀ a ∈ X.deg g, ∀ b ∈ X.deg g', C (left a * right b))
-    (add : ∀ r s, C r → C s → C (r + s)) : C f := box_deg_induction h (fun a p b q => mul_comm (left a) _ ▸ mul a p b q) add
-
 @[simp] theorem turn_left : turn (left a) = right a := GaussianVarieties.Jets.pair_fst ..
 @[simp] theorem turn_right : turn (right a) = left a := GaussianVarieties.Jets.pair_snd ..
 @[simp] theorem turn_turn : turn (turn f) = f := by induction f using pair_induction <;> simp [*]
@@ -83,19 +80,6 @@ namespace Frame
 variable (F : Frame X d)
 
 def coords (g) (f : (X.prod X).A) (p : F.V g) : X.A := evalFst (F.cov g p) f
-
-theorem gather_eq (v : F.V g → X.A) : F.gather v = ∑ p, left (F.vec g p) * right (v p) := rfl
-
-theorem gather_coords (m : f ∈ (X.prod X).deg (g, g')) : F.gather (F.coords g f) = f := by
-  simp only [gather_eq, coords]
-  refine pair_deg_induction m (fun a m b _ => ?_) fun _ _ a b => by simp only [map_add, mul_add, sum_add_distrib, a, b]
-  conv_rhs => rw [← F.sum m]
-  simp [sum_mul, ← Algebra.smul_def]
-
-theorem coords_digits {g : I → X.G} {f} (p : ∀ i, F.V (g i)) (s : ShortDeg u g) (h : Digits u f) : Digits u fun i => F.coords _ (f i) (p i) := by
-  obtain ⟨V, x, y, few, hx, hy, e⟩ := h.tensor (k := k) (A := X.A) (B := X.A)
-  exact (Digits.univ_sum (f := fun i v => F.cov _ (p i) (x i v) • y i v)
-    ((F.cov_digits (fun i : Σ i, V i => p i.1) (s.comp _) (digits₁_iff.1 hx)).smul (digits₁_iff.1 hy)) few).congr fun i => by rw [coords, e, map_sum]; rfl
 
 theorem cardHasFewDigits_of_shortDeg {g : I → X.G} (s : ShortDeg u g) : CardHasFewDigits u (F.V <| g ·) := have ⟨C, l⟩ := F.card_le s; ⟨((HasFewDigits.const C).mul (Short.succ.hasFewDigits_of_short.pow d)).mono l⟩
 

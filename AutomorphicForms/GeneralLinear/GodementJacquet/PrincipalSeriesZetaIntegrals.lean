@@ -19,8 +19,6 @@ def bl (a : GL (Fin i) R) (d : GL (Fin l) R) : GL (Fin (i + l)) R :=
 abbrev Tri (n : ℕ) : Type := {p : Fin n × Fin n // p.1 ≤ p.2}
 def tri (b : Tri n → R) : Matrix (Fin n) (Fin n) R := of fun a c => if h : a ≤ c then b ⟨(a, c), h⟩ else 0
 def dgT (i : Fin n) : Tri n := ⟨(i, i), le_rfl⟩
-def skewDiagonalEntry (p : ℕ) (b : Matrix (Fin n) (Fin n) R) (i : Fin n) : R :=
-  if i.val < p then b i i else if h : i.val + 1 < n then b i ⟨i.val + 1, h⟩ else 1
 end
 instance instMeasurableSpaceGeneralLinearGroupFin {K : Type} [NormedField K] {n : ℕ} : MeasurableSpace (GL (Fin n) K) := borel _
 instance instBorelSpaceGeneralLinearGroupFin {K : Type} [NormedField K] {n : ℕ} : BorelSpace (GL (Fin n) K) := ⟨rfl⟩
@@ -50,25 +48,11 @@ def Cpt (β : Mx n K → ℂ) : Prop := Continuous β ∧ HasCompactSupport β �
 def Cnv (j : GL (Fin n) K →* H) (β : Mx n K → ℂ) (f f' : H → ℂ) : Prop := ∀ g, f' g = ∫ x, ex0 (fun y => f (g * j y)) x * β x ∂muM μ n n
 def LG (j : GL (Fin n) K →* H) (Φ : H → ℂ) : Prop := ∃ r : ℕ, ∀ g, Continuous (fun x => Φ (g * j x)) ∧
   ∃ B, ∀ x (C : ℝ), 1 ≤ C → HasEntriesBoundedBy C x → ‖Φ (g * j x)‖ ≤ B * C ^ r
-def ZB (χ : ℕ → Kˣ → ℂ) (Ψ : Mx n K → ℂ) (s : ℂ) : ℂ := ∫ b : Tri n → K, Ψ (tri b) * ∏ i : Fin n,
-  (if h : b (dgT i) = 0 then 0 else χ i (Units.mk0 _ h)) * exp ((s - 1) * Real.log ‖b (dgT i)‖) ∂Measure.pi fun _ => μ
 def Rel (j : GL (Fin n) K →* H) (𝒜 : Submodule ℂ (H → ℂ)) (s₀ : ℂ) (m : ℕ) (h : ℂ → ℂ) (Φ₀ : H → ℂ) : Prop :=
   ∃ (ι ι' : Type) (_ : Fintype ι) (_ : Fintype ι') (a : ι → ℂ → ℂ) (Ψ : ι → Mx n K → ℂ) (Φ : ι → H → ℂ) (t : ι' → ℂ → ℂ) (Φ' : ι' → H → ℂ)
     (σ : ℝ), (∀ r, Differentiable ℂ (a r) ∧ Ψ r ∈ Ts n ∧ Φ r ∈ 𝒜) ∧ (∀ r, Differentiable ℂ (t r) ∧ Φ' r ∈ 𝒜) ∧
     ∑ r, t r s₀ • Φ' r = Φ₀ ∧ ∀ s : ℂ, σ < s.re → ∀ g, (s - s₀) ^ m * ∑ r, a r s * LocalGodementJacquetZeta μ j (Ψ r) (Φ r) s g = h s * ∑ r, t r s * Φ' r g
 def IsModerateCharacterFamily (χ : ℕ → Kˣ → ℂ) : Prop := Mod χ ∧ ∀ i, Continuous (χ i) ∧ χ i 1 = 1 ∧ ∀ t t', χ i (t * t') = χ i t * χ i t'
-def IsZetaLeadingTerm (χ : ℕ → Kˣ → ℂ) (s₀ : ℂ) (m : ℕ) (p : GL (Fin n) K → ℂ) : Prop := ∃ (N : ℕ) (Ψ : Fin N → Mx n K → ℂ) (a : Fin N → ℂ → ℂ) (σ : ℝ),
-  (∀ r, Ψ r ∈ Ts n ∧ Differentiable ℂ (a r)) ∧ ∀ κ ∈ Kp n, ∃ E, Differentiable ℂ E ∧ E s₀ = p κ ∧
-    ∀ s : ℂ, σ < s.re → (s - s₀) ^ m * ∑ r, a r s * ZB μ χ (lt κ⁻¹ (Ψ r)) s = E s
-def CompactMeanIsBorelSum (χ : ℕ → Kˣ → ℂ) (ν : Measure (GL (Fin n) K)) (Ψ : Mx n K → ℂ) (f : GL (Fin n) K → ℂ) : Prop :=
-  ∃ (N : ℕ) (y : Fin N → GL (Fin n) K) (t : Fin N → Fin n → Kˣ) (c : ℂ), 0 < N ∧ c ≠ 0 ∧ (∀ r, Uni (y r) ∧ ∀ i, ‖(t r i).val‖ = 1) ∧
-    ∀ x : Matrix (Fin n) (Fin n) K, ∫ κ, f κ * Ψ (x * κ.val) ∂ν = c * ∑ r, (∏ i : Fin n, χ i (t r i)) * Ψ (x * (y r * dg (t r)).val)
-structure Src (χ : ℕ → Kˣ → ℂ) (𝒬 : Submodule ℂ (GL (Fin n) K → ℂ)) : Prop where
-  isModerateCharacterFamily₂ : IsModerateCharacterFamily χ
-  ind : ∀ f ∈ 𝒬, Ind χ f ∧ Continuous f ∧ (∀ κ ∈ Kp n, (fun g => f (g * κ)) ∈ 𝒬) ∧
-    FiniteDimensional ℂ (Submodule.span ℂ {f' | ∃ κ ∈ Kp n, f' = fun g => f (g * κ)})
-  mem : ∀ Ψ ∈ Ts n, ∀ F, Ind χ F → (fun κ : Kp n => F κ) ∈ Submodule.span ℂ {u | ∃ x, u = fun κ : Kp n => lt κ.1⁻¹ Ψ x} → F ∈ 𝒬
-  rk : ∀ ν, IsHaarProbabilityOn (Kp n) ν → ∀ Ψ ∈ Ts n, ∃ f ∈ 𝒬, CompactMeanIsBorelSum χ ν Ψ f
 end
 
 def St_fin1 : Prop := ∀ (X Y : Type) (F : X → Y → ℂ), FiniteDimensional ℂ (Submodule.span ℂ (Set.range F)) →

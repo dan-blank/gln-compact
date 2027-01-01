@@ -48,11 +48,5 @@ theorem placesDiscreteImplication_holds (q : ℕ) : PlacesDiscreteImplication.{u
   have hfin := hA k F hq hF a hat
   exact hB k F hq hF V a _ ha0 ha1 (fun m y hy hd => hC k F hq hF V a ha0 ha1 hfin m y hy hd)
 
-theorem formPullbackInjCoprimeDegImplication_holds (q : ℕ) : FormPullbackInjCoprimeDegImplication.{u} q := by
-  intro hS hP k F E _ _ _ _ _ _ _ _ _ hq hF hE l hl hcop hrank
-  have : CharP F q := charP_of_injective_algebraMap (algebraMap k F).injective q
-  have : FiniteDimensional F E := Module.finite_of_finrank_pos (hrank ▸ hl)
-  exact hP k F E inferInstance (hS F E hq l hl hcop hrank)
-
 end Z
 end PadicSections

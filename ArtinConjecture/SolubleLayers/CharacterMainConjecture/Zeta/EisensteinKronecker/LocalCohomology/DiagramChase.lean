@@ -18,7 +18,6 @@ theorem IsListOfLengthIn.face (h : IsListOfLengthIn S (r + 1) s) (ht : t ⊆ s) 
   ⟨by have := h.1; omega, fun x hx => h.2 x (ht hx)⟩
 theorem IsListOfLengthIn.cons (h : IsListOfLengthIn S r s) (hx : x ∈ S) : IsListOfLengthIn S (r + 1) (x :: s) := ⟨by simp [h.1], by simpa [hx] using h.2⟩
 @[simp] theorem in_zero : IsListOfLengthIn S 0 s ↔ s = [] := by simp +contextual [IsListOfLengthIn]
-theorem IsListOfLengthIn.exists (h : IsListOfLengthIn S (r + 1) s) : ∃ x ∈ s, x ∈ S := (List.exists_mem_of_length_eq_add_one h.1).imp fun x e => ⟨e, h.2 x e⟩
 theorem finite_in (h : T.Finite) (r : ℕ) : {s | IsListOfLengthIn T r s}.Finite := by
   have := h.to_subtype
   refine ((List.finite_length_eq T r).image (List.map Subtype.val)).subset fun s ⟨h1, h2⟩ => ?_

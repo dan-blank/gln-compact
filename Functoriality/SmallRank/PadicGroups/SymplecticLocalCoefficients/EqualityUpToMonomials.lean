@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.PadicGroups.SymplecticLocalCoefficients.SimpleReflection
 import Functoriality.SmallRank.PadicGroups.LocalLanglandsRankOne.OneDimensionalAlgebra
 import Functoriality.SmallRank.PadicGroups.SymplecticLocalCoefficients.SL2Embedding
-import Functoriality.SmallRank.AutomorphicForms.SymplecticTransfer.GenericTransfer
 section
 open NumberField Matrix Filter Topology
 noncomputable section

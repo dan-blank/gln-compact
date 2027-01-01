@@ -59,27 +59,6 @@ theorem exists_linearIndependent_mem_of_rank_span {K H : Type} [Field K] [AddCom
     obtain ⟨eqv⟩ := Cardinal.eq.mp hr
     exact ⟨fun q => (eqv.symm q : H), fun q => hbs (eqv.symm q).2, hbli.comp _ eqv.symm.injective⟩
 
-theorem LtL_existsEquivariantCorrespondence_ind_pick (hG3 : G3) (hY0 : Y0) (hU0 : U0) (hE2 : E2) (X : ModelInDiscsAtInfinity M τ S.C) (E : El P b a ε)
-    {V : Type} [AddCommGroup V] [Module ℚ_[l] V] (ι : V →ₗ[ℚ_[l]] S.Z) (m : ℕ)
-    (hr : Module.finrank ℚ_[l] (Submodule.span ℚ_[l] (MapSubgroupAlongEmbedding X E ι : Set (V →ₗ[ℚ_[l]] E.toSv.Z))) = m) :
-    ∃ w : Fin m → ∀ i, PtL a (M.Fb i), ∀ Jw : Fin m → Fin M.n → CoverHom E S, (∀ q i, IsInducedByPoint X E i (w q i) (Jw q i)) →
-      LinearIndependent ℚ_[l] fun q => (∑ i, Jw q i) ∘ₗ ι := by
-  obtain ⟨x, hx, hli⟩ := exists_linearIndependent_mem_of_rank_span _ m hr
-  have dec : ∀ q, ∃ (wq : ∀ i, PtL a (M.Fb i)) (Jw : Fin M.n → CoverHom E S),
-      (∀ i, IsInducedByPoint X E i (wq i) (Jw i)) ∧ x q = (∑ i, Jw i) ∘ₗ ι := by
-    intro q
-    obtain ⟨j', hj', hjeq⟩ := exists_La_comp_of_mem_Lv X E ι (hx q)
-    obtain ⟨wq, Jw, hw, rfl⟩ := exists_sum_Uc_of_mem_La hG3 hY0 hU0 hE2 X E hj'
-    exact ⟨wq, Jw, hw, hjeq⟩
-  choose wq Jw hJw hxeq using dec
-  refine ⟨wq, fun Jw' hJw' => ?_⟩
-  have hfun : (fun q => (∑ i, Jw' q i) ∘ₗ ι) = x := by
-    funext q
-    rw [hxeq]
-    congr 1
-    exact Finset.sum_congr rfl fun i _ => Uc_unique hG3 hY0 hU0 X E i (hJw' q i) (hJw q i)
-  rw [hfun]; exact hli
-
 theorem LtL_existsEquivariantCorrespondence_rel_pick (hG3 : G3) (hY0 : Y0) (hU0 : U0) (hE2 : E2) {F' : Type} [Field F'] [Algebra Ω F']
     {M' : GaussModel b F'} {τ' : Au l → ConstantPreservingAut₃ Ω F'} {r' : ℕ} {S' : Sv P r'} (X : ModelInDiscsAtInfinity M τ S.C) (X' : ModelInDiscsAtInfinity M' τ' S'.C)
     (E : El P b a ε) {V W : Type} [AddCommGroup V] [Module ℚ_[l] V] [AddCommGroup W] [Module ℚ_[l] W]
@@ -111,19 +90,5 @@ theorem choose_fst_eq_of_Co {K : Type} [Field K] {a : K} {p : Pt a} {c y : K} (h
   have e := e2.symm.trans e1
   simp only [WeierstrassCurve.Affine.Point.some.injEq] at e
   exact e.1.symm
-
-theorem LtL_existsEquivariantCorrespondence_H2_holds (hG3 : G3) (hY0 : Y0) (hU0 : U0) (hE2 : E2) : ExistsLevelPoints := by
-  intro l _ Ω κ F F' _ _ _ _ _ _ b e ε M M' k τ τ' T T' φ φ' θ N ζ ζ' L g ps hl hSs hrank hSa n u u' N0 hBl
-  choose v Ns hNs hRel using fun s : (Σ i, Fin (n i)) =>
-    LtL_existsEquivariantCorrespondence_rel_pick hG3 hY0 hU0 hE2 L.X L.X' L.E L.io L.io' ps s.1 (u' s.1 s.2) hSa
-  obtain ⟨w, hw⟩ := LtL_existsEquivariantCorrespondence_ind_pick hG3 hY0 hU0 hE2 L.X L.E L.io (4 * g) hrank
-  let T0 : Set M'.SpecialFibrePlace := {p | M'.red p.1 M'.t ∉ p.2.1}
-  have hT0 : T0.Finite := (Set.finite_range L.X'.w).subset fun p hp => (L.X'.pl.2.2.2.1 p).mp hp
-  have := hT0.to_subtype
-  let G : (Σ p : T0, Fin (n p.1.1)) → κ := fun q =>
-    if h : ∃ c : κ × κ, HasAffineCoordinates₂ (vp e (u q.1.1.1 q.2) q.1.1.2) c.1 c.2 then h.choose.1 else 0
-  refine ⟨v, w, Ns, insert 0 (Set.range G), hNs, fun s J Jv h1 h2 => hRel s J Jv h1 h2, hw,
-    (Set.finite_range G).insert 0, Set.mem_insert _ _, fun s W c y' hred hCo => ?_⟩
-  exact Set.mem_insert_of_mem _ ⟨⟨⟨⟨s.1, W⟩, hred⟩, s.2⟩, choose_fst_eq_of_Co hCo⟩
 
 end PadicSections.G.LocalCurveModels

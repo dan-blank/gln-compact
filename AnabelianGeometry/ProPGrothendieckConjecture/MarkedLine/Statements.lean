@@ -8,22 +8,6 @@ def ForallProPGroups (p : ℕ) (T : ∀ (Q : Type) [Group Q] [TopologicalSpace Q
   ∀ (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], (∀ U : OpenSubgroup Q, ∃ e, U.toSubgroup.index = p ^ e) → T Q
 def PW : Prop := ∀ (p : ℕ) [Fact p.Prime], ForallProPGroups p fun Q _ _ _ => ∃ pw : Q → ℤ_[p] → Q, Continuous (Function.uncurry pw) ∧ (∀ y u w, IsPadicPower₅ p y u w ↔ w = pw y u) ∧
   ∀ y, Set.range (pw y) = (Subgroup.zpowers y).topologicalClosure ∧ (∀ m : ℤ, pw y m = y ^ m) ∧ ∀ a b, pw y (a + b) = pw y a * pw y b ∧ pw y (a * b) = pw (pw y a) b
-def MarksGenerate : Prop := ForallMarkedGroups fun p _ Q _ _ _ n x => (Subgroup.closure (Set.range x)).topologicalClosure = ⊤ ∧
-  ForallProPGroups p fun G _ _ _ => ∀ ξ : Fin n → G, (List.ofFn ξ).prod = 1 → ∃! t : Q →* G, Continuous t ∧ t ∘ x = ξ
-def NoncommPowerSeriesSubstitution : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ), (∀ g : Fin n → NoncommPowerSeries p n, (∀ i, g i ∈ J p n 1) → ∃ S : NoncommPowerSeries p n →ₐ[ℤ_[p]] NoncommPowerSeries p n, Continuous S ∧ (∀ i, S (X i) = g i) ∧
-    (∀ j, ∀ f ∈ J p n j, S f ∈ J p n j) ∧ ∀ la : ℤ_[p], (∀ i, g i - la • X i ∈ J p n 2) → ∀ j, ∀ f ∈ J p n j, S f - la ^ j • f ∈ J p n (j + 1)) ∧
-  (∀ (B : Type) [Ring B] [Algebra ℤ_[p] B] (b : Fin n → B) (N : ℕ), (∀ w : List (Fin n), w.length = N → (w.map b).prod = 0) →
-    ∃ ev : NoncommPowerSeries p n →ₐ[ℤ_[p]] B, (∀ i, ev (X i) = b i) ∧ ∀ f ∈ J p n N, ev f = 0) ∧ ∀ f : NoncommPowerSeries p n, f [] = 1 → IsUnit f
-def CommutatorWithGenerator : Prop := ∀ (p : ℕ) [Fact p.Prime] (n : ℕ) (i : Fin n) (j : ℕ), (∀ f ∈ J p n j, f * X i - X i * f ∈ J p n (j + 2) → ∃ c : ℤ_[p], f - c • X i ^ j ∈ J p n (j + 1)) ∧
-  ∀ c : ℤ_[p], c ≠ 0 → ∀ w ∈ J p n (j + 1), ∀ f ∈ J p n j, c • w - (f * X i - X i * f) ∈ J p n (j + 2) → ∃ g ∈ J p n j, w - (g * X i - X i * g) ∈ J p n (j + 2)
-def IsMagnusEmbeddingFamily (p : ℕ) [Fact p.Prime] {Q : Type} [Group Q] [TopologicalSpace Q] {n : ℕ} (x : Fin n → Q) (μ : Fin n → Q →* NoncommPowerSeries p n) : Prop := ∀ o, Continuous (μ o) ∧ Function.Injective (μ o) ∧
-  (∀ q, μ o q [] = 1) ∧ (∀ i ≠ o, μ o (x i) = 1 + X i) ∧ (∀ q w, o ∈ w → μ o q w = 0) ∧ (∀ i, ∃ l, IsMarkDifferenceCharacter p x i o l ∧ ∀ q, μ o q [i] = (l q).toAdd) ∧
-  (∀ o' (c : Q →* Q), Continuous c → ∃ S : NoncommPowerSeries p n →ₐ[ℤ_[p]] NoncommPowerSeries p n, Continuous S ∧ (∀ q, S (μ o q) = μ o' (c q)) ∧ ∀ j, ∀ f ∈ J p n j, S f ∈ J p n j) ∧
-  (∀ c la, PreservesMarks p x c la → ∃ S : NoncommPowerSeries p n →ₐ[ℤ_[p]] NoncommPowerSeries p n, Continuous S ∧ (∀ q, S (μ o q) = μ o (c q)) ∧ ∀ j, ∀ f ∈ J p n j, S f - la ^ j • f ∈ J p n (j + 1)) ∧
-  ∀ (P : Type) [Group P] [Finite P], IsPGroup p P → ∀ t : Q →* P, IsLocallyConstant t →
-    ∃ (ev : NoncommPowerSeries p n →+* MonoidAlgebra (ZMod p) P) (N : ℕ), (∀ q, ev (μ o q) = MonoidAlgebra.single (t q) 1) ∧ ∀ f ∈ J p n N, ev f = 0
-def MagnusEmbeddingsExist : Prop := ForallMarkedGroups fun p _ _ _ _ _ _ x => ∃ μ, IsMagnusEmbeddingFamily p x μ
-def MarkCentralizersAndCentre : Prop := ForallMarkedGroups fun p _ Q _ _ _ _ x => (∀ i la w z, la ≠ 0 → IsPadicPower₅ p (x i) la w → z * w = w * z → ∃ t, IsPadicPower₅ p (x i) t z) ∧ ∀ z : Q, (∀ y, z * y = y * z) → z = 1
 def MovesRootsByKummerValue (p : ℕ) [Fact p.Prime] {Ω : Type} [Field Ω] (ζ : ℕ → Ω) (t : ℤ_[p]) (s : Ω → Ω) (f : Ω) : Prop := ∀ m r, r ^ p ^ m = f → s r = ζ m ^ (PadicInt.toZModPow m t).val * r
 def CompatibleRootsOfUnityExist₃ : Prop := ∀ (p : ℕ) [Fact p.Prime] (κ : Type) [Field κ] [CharZero κ] [IsAlgClosed κ], (∃ ζ : ℕ → κ, IsCompatiblePrimitiveRootSystem₄ p ζ) ∧ ∀ ζ : ℕ → κ, IsCompatiblePrimitiveRootSystem₄ p ζ →
   (∀ m, ζ m ^ (PadicInt.toZModPow m (1 : ℤ_[p])).val = ζ m) ∧

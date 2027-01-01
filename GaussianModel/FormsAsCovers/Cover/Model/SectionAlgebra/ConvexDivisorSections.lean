@@ -110,14 +110,6 @@ theorem Seq.mem_sec {X X' : 𝒜.Seq o} {γ : Λ →+* Λ} {f F} (b : Bounded F)
 theorem Seq.mono {X X' : 𝒜.Seq o} (l : ∀ᶠ n in late, X.1 n ≤ X'.1 n) : X.iso s ∈ X.tower.sec D → X'.iso s ∈ X'.tower.sec D :=
   Seq.mem_sec (γ := .id Λ) (f := id) .id (fun _ _ => rfl) l
 
-variable (o 𝒜) in
-def sec (D : P → ℝ) : AddSubgroup (ℕ → Λ) := .ofSub {s | ∀ᶠ X : 𝒜.Seq o in atTop, X.iso s ∈ X.tower.sec D} ⟨0, .of_forall (by simp)⟩ fun s a t b =>
-  (Eventually.and a b).mono fun X m => by rw [← sub_eq_add_neg, map_sub]; exact sub_mem m.1 m.2
-
-theorem mem_sec : s ∈ sec o 𝒜 D ↔ ∀ᶠ X : 𝒜.Seq o in atTop, X.iso s ∈ X.tower.sec D := .rfl
-
-theorem Seq.mem (X : 𝒜.Seq o) (m : X.iso s ∈ X.tower.sec D) : s ∈ sec o 𝒜 D := (eventually_ge_atTop X).mono fun _ l => Seq.mono (.of_forall l) m
-
 variable (o 𝒜)
 
 def IsChart (U : P → ℝ) (y : Fin (d + 1 + 1) → Subring.center (ℕ → Λ)) : Prop := ∀ᶠ X : 𝒜.Seq o in atTop,

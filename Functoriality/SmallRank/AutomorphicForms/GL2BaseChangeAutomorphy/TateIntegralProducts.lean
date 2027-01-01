@@ -20,7 +20,7 @@ open AdelicSymplecticBasics (Fv Pl)
 open LocalHarmonicAnalysis.FlathNumberField (ArchimedeanCompletionProduct AdeleRingProduct φK ideleToAdele)
 open LocalHarmonicAnalysis.StrongMultiplicityOne₂ (χK finiteAdeleAddChar trI psi)
 open RankinSelbergTheory (AdelicRowVector ArchimedeanRowVector μV inf fin pureTensor₃ ArchimedeanFourierTransform₂ Ff μR μF μI μf)
-open RankinSelbergTheory.EisensteinWhittakerGL2 (ArchimedeanIdele)
+
 open WeilDeligneTheory (ptV Pt)
 open WeilDeligneTheory.F (od)
 instance emp {K : Type} [Field K] [NumberField K] [IsTotallyComplex K] : IsEmpty (RP K) :=

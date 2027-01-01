@@ -22,28 +22,3 @@ attribute [instance] PlaceAbove.prime
 end Abc.AbelianVariety
 
 end
-
-section
-open Abc.Galois
-namespace Abc.AbelianVariety
-
-open NumberField CategoryTheory AlgebraicGeometry Limits MonObj
-variable {K F M : AlgNumberField}
-
-theorem IsGeometricHom.comp {A : Variety K} {B : Variety F} {C : Variety M}
-    {ψ : GeometricPoint B →+ GeometricPoint C}
-    {φ : GeometricPoint A →+ GeometricPoint B} (hψ : IsGeometricHom ψ) (hφ : IsGeometricHom φ) :
-      IsGeometricHom (ψ.comp φ) := by
-  obtain ⟨f, hf, hφ⟩ := hφ
-  obtain ⟨f', hf', hψ⟩ := hψ
-  refine ⟨pullback.lift f (pullback.snd _ _) hf ≫ f', ?_, fun P s h₁ h₂ => ?_⟩
-  · rw [Category.assoc, hf', pullback.lift_snd_assoc]
-  · rw [← Category.assoc]
-    refine hψ (φ P) _ ?_ ?_
-    · rw [Category.assoc, pullback.lift_fst, hφ P s h₁ h₂]
-    · rw [Category.assoc, pullback.lift_snd, h₂]
-
-end Abc.AbelianVariety
-
-end
-

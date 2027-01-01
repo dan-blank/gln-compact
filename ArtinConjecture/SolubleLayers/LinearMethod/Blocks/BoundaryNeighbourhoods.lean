@@ -36,36 +36,6 @@ theorem Near.avoids [NormedCommRing R] [NormedAlgebra (PadicAlgCl p) R] [NormOne
   rw [eq_add_of_sub_eq hy, map_add, map_one, map_mul, map_natCast]
   linear_combination -StrictBoundaryNorm.tOf_eq δ + p * algebraMap _ R y * (τ * tOf δ + 1) * e
 
-theorem Bd₀.pull_h [HasQuad K] [HasQuad K'] (hp : p ≠ 2) {F : Frame K} {F' : Frame K'} (B : Bd₀ F) (B' : Bd₀ F') (s : Weil p) :
-    ∃ c, ∀ (R : Type) [NormedCommRing R] [Algebra (Unr p) R] [Coef p R] (δ : Kˣ →ₜ* Rˣ) (δ' : K'ˣ →ₜ* Rˣ) (k : Conj s (ofChar δ) (ofChar δ')),
-      Near c δ → Near B'.c δ' ∧ ∀ σ, k.pull (B.h δ σ) ∈ Submodule.span R (B'.h δ' '' cmType K' (side σ ^^ (deg s).bodd)) := by
-  have key {K : PField p} [FiniteDimensional ℚ_[p] K] {F : Frame K} (B : Bd₀ F) : ∃ c, ∀ {R : Type} [NormedCommRing R] [Algebra (Unr p) R]
-      [Coef p R] [Nontrivial R] {δ : Kˣ →ₜ* Rˣ}, Strict c δ →
-      Near B.c δ ∧ ∀ t, Submodule.span R (B.h δ '' cmType K t) = pos (ofChar δ) (StrictBoundaryNorm.ctr δ) t := by
-    obtain ⟨U, h⟩ := StrictBoundaryNorm.near_and_centre_eq_of_strict K hp
-    obtain ⟨c, k⟩ := B.span_h U
-    obtain ⟨c, h⟩ := h c
-    exact ⟨c, fun s => (h s).2 ▸ k (h s).1⟩
-  obtain ⟨⟨c, h⟩, c', h'⟩ := And.intro (key B) (key B')
-  obtain ⟨d, hd⟩ := StrictBoundaryNorm.strict_conj K K' s c'
-  refine ⟨max c d + 1, fun R _ _ _ δ δ' k n => ?_⟩
-  cases subsingleton_or_nontrivial R
-  · exact ⟨⟨isUnit_of_subsingleton _, (Set.toFinite _).isBounded⟩, fun σ => (Module.subsingleton R (H δ')).elim 0 (k.pull _) ▸ zero_mem _⟩
-  obtain ⟨S, _, _, _, e, η, a, b, st, -⟩ := StrictBoundaryNorm.exists_strict n
-  have := e.injective.nontrivial
-  obtain ⟨η', b'⟩ : ∃ η', Spec e.symm.toRingHom η' δ' := ⟨push _ a.hom.cont δ', b.hom, fun _ => e.symm_apply_apply _⟩
-  have q : Conj s (ofChar η) (ofChar η') := ⟨k.conj_mem, fun w => Matrix.ext fun i j => e.symm.injective
-    ((b.eq _).trans ((congrFun₂ (k.eq w) i j).trans (b'.eq _).symm))⟩
-  obtain ⟨st', ct⟩ := hd q (st.mono (le_max_right ..))
-  replace h := h (st.mono (le_max_left ..))
-  replace h' := h' st'
-  refine ⟨h'.1.map b'.hom.cont fun u _ => b'.eq u, fun σ => ?_⟩
-  have := q.pull_pos ((h.2 (side σ)).le (Submodule.subset_span ⟨σ, by simp [cmType], rfl⟩))
-  rw [← ct, ← h'.2] at this
-  have _ : RingHomSurjective e.symm.toRingHom := ⟨e.symm.surjective⟩
-  have mp (x) : b'.map (q.pull x) = k.pull (b.map x) := b.over.map_pull b'.over q k x
-  simpa only [Set.image_image, mp, B.map_h b h.1, B'.map_h b' h'.1] using Submodule.apply_mem_span_image_of_mem_span b'.map this
-
 variable [CommGroup G] [TopologicalSpace G]
 
 def IsLocal (E : Edge p G) (φ : Kˣ →ₜ* G) : Prop :=

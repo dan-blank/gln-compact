@@ -1,5 +1,7 @@
 import GaussianModel.FormsAsCovers.MainTheorem.PiecesTheorem.Legs.Defs
-import GaussianModel.FormsAsCovers.Cover.ClassField.Main
+import GaussianModel.FormsAsCovers.Cover.ClassField.FiniteDimension
+import GaussianModel.FormsAsCovers.FibrePowers.Points.Fibration
+import GaussianModel.MaassForms.TwoLegs.Reciprocity.ClassField.Conjugation
 import GaussianModel.FormsAsCovers.FibrePowers.Canonical.Shtukas
 import GaussianModel.FormsAsCovers.ShtukaSquare.Density.Square
 import GaussianModel.RankTwo.HybridCorrelationCriterion.ProductOfSurfaces.FlatSystems.Flat

@@ -10,6 +10,4 @@ theorem closedSurface_existence : ClosedGroupDataExist p := th_Ex p (closedSurfa
 theorem closedSurface_transportPreservesMultiplicity : TransportPreservesMultiplicity p := transportPreservesMultiplicity_of_existence p (closedSurface_JN_holds p)
 theorem closedSurface_transportsAndPairsExist : TransportsAndPairsExist p := th_Pair p (closedSurface_JN_holds p)
 theorem closedSurface_stepsExist : StepsExist p := th_StepEx p (closedSurface_JN_holds p)
-theorem familyContainsLevel_holds₂ : FamilyContainsLevel p := closedSurface_familyContainsLevel p (closedSurface_JN_holds p)
-
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois

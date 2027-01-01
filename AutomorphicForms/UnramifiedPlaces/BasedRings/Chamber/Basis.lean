@@ -28,18 +28,6 @@ theorem act_bar (w : y.W) (f : WeightLaurentPolynomials n) : y.act w (bar f) = b
 theorem act_r (w : y.W) (r : y.R0) : y.act w r.1 = r.1 := y.mem_invariants_iff.1 r.2 w
 theorem eq_sum_coeff_smul_monomial₂ (f : WeightLaurentPolynomials n) : f = ∑ a ∈ f.coeff.support, f.coeff a • tm a := by
   ext η; simp only [co_sum, coeff_zsmul_laurent, coeff_monomial_weight]; simp +contextual [eq_comm]
-theorem ChamberGroup.Dom.add {a b : WeightLattice n} (p : y.Dom a) (q : y.Dom b) : y.Dom (a + b) := fun j w => by simpa using add_le_add (p j w) (q j w)
-theorem dom_zero : y.Dom 0 := fun j w => by simp
-theorem deep (r : ℕ) : ∃ ρ : WeightLattice n, ∀ ν : WeightLattice n, (∀ i, |ν i| ≤ r) → y.Dom (ρ + ν) := by
-  obtain ⟨ρ, h⟩ := y.rho
-  induction r with
-  | zero => exact ⟨0, fun ν p => by rw [show ν = 0 from funext fun i => by simpa using p i]; simpa using dom_zero⟩
-  | succ r c =>
-    obtain ⟨σ, c⟩ := c
-    refine ⟨σ + ρ, fun ν p => ?_⟩
-    have := (c (ν - fun i => (ν i).sign) fun i => ?_).add (b := ρ + fun i => (ν i).sign) (h _ fun i => ?_)
-    · convert this using 1; abel
-    all_goals have := p i; rcases lt_trichotomy (ν i) 0 with q | q | q <;> simp [q, Int.sign_eq_one_of_pos, Int.sign_eq_neg_one_of_neg, abs_le] at this ⊢ <;> omega
 theorem bdd (s : Finset (WeightLattice n)) : ∃ r : ℕ, ∀ a ∈ s, ∀ i, |a i| ≤ r :=
   ⟨(s ×ˢ Finset.univ).sup fun p => (p.1 p.2).natAbs, fun a m i => by rw [Int.abs_eq_natAbs]; exact_mod_cast Finset.le_sup (f := fun p : WeightLattice n × Fin n => (p.1 p.2).natAbs) (b := (a, i)) (by simpa using m)⟩
 namespace Dat

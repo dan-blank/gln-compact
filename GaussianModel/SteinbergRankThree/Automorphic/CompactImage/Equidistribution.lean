@@ -1,4 +1,5 @@
-import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.Karamata
+import GaussianModel.SteinbergRankThree.Automorphic.PrimeMeans
+import GaussianModel.RankTwo.Automorphic.Primes.HeckeResidues
 import GaussianModel.SteinbergRankThree.Automorphic.CompactImage.PeterWeyl
 import GaussianModel.SteinbergRankThree.Automorphic.Covers.EulerFactors
 import GaussianModel.RankTwo.Automorphic.Covers.Conductor.Basic
@@ -27,12 +28,6 @@ instance : BorelSpace (Bohr G) := ⟨rfl⟩
 variable (G) in
 abbrev haar : Measure (Bohr G) := .haarMeasure ⊤
 instance : IsProbabilityMeasure (haar G) := ⟨Measure.haarMeasure_self⟩
-
-def bohr : G →ₜ* Bohr G := ⟨(allReps G).codRestrict (allReps G).range.topologicalClosure fun g => subset_closure ⟨g, rfl⟩,
-  Continuous.subtype_mk (continuous_pi fun ρ => ρ.2.continuous) _⟩
-
-theorem exists_extend (ρ : G →ₜ* unitaryGroup (Fin d) ℂ) : ∃ σ : Bohr G →ₜ* unitaryGroup (Fin d) ℂ, ∀ g, σ (bohr g) = ρ g :=
-  ⟨⟨.mk' (fun x => x.1 ⟨d, ρ⟩) fun _ _ => rfl, continuous_pi_iff.1 continuous_subtype_val (⟨d, ρ⟩ : Σ d, G →ₜ* unitaryGroup (Fin d) ℂ)⟩, fun _ => rfl⟩
 
 variable [MeasurableSpace G] [OpensMeasurableSpace G] (W : Weil F G)
 

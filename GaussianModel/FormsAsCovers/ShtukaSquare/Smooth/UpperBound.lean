@@ -16,11 +16,6 @@ structure IsMap (q : N.Amb →ₗ[N.Λ] N.Amb) (E : ℝ × ℝ) : Prop where
   smul (s : R) (ξ : N.Amb) : q (s • ξ) = s • q ξ
   le (D : ℝ × ℝ) : (N.Γ (D - E)).map q ≤ N.Γ D
 
-variable {N} in
-theorem IsMap.ideal (h : N.IsMap q E) (X 𝔞 D) : N.ideal (fun D => (X (D - E)).map q) 𝔞 D = (N.ideal X 𝔞 (D - E)).map q := by
-  simp only [Space₂.ideal, Submodule.map_iSup, ← Submodule.map_comp, sub_right_comm D E]
-  refine iSup_congr fun p => iSup_congr fun _ => ?_; congr 1; ext; simp [h.smul]
-
 theorem ideal_one (h : 𝔞 ⊆ all 𝒮) (m : (0, 1) ∈ 𝔞) : N.ideal N.Γ 𝔞 D = N.Γ D :=
   (N.isSub_Γ.ideal_le h).antisymm fun ξ k => by simpa using N.smul_mem_ideal (X := N.Γ) (D := D) (ξ := ξ) m (by simpa)
 

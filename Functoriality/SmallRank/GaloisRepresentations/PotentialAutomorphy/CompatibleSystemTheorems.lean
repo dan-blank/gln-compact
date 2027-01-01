@@ -20,14 +20,4 @@ theorem cyclotomicPowRep_crystalline_deRham (Q : PadicHodgeFacts) {k : Fld} (fd 
   refine ⟨by simpa [cyclotomicPowRep] using A.cris_tw (PadicHodge.trans l) (PadicHodge.local_admissibility_laws l) c a, ?_⟩
   simpa using Q.deRhamRestrict 1 l k k P _ (cyclotomicPowRep l a) _ a le_rfl fd (A.isRep_rankOne_iff_isWeilCharacter.2 (A.isWeilCharacter_zpow A.isWeilCharacter_integralCyclotomicCharacter a))
     (PadicHodge.iso_of_eq fun g _ => Units.ext (by ext i j; rw [cyclotomicPowRep_val, cyclotomicTwist_val₃]; simp [gen, TensorProductLifting.diagonalCharacters_val₂, Subsingleton.elim i j])) d
-theorem frob_res {k k' : Fld} [FiniteDimensional ℚ k] [FiniteDimensional ℚ k'] (le : k ≤ k') {l : ℕ} [Fact l.Prime]
-    {R : Rep n (Ql l)} (hR : IsHom (Gal k) R) {P : Ideal Zb} [P.IsMaximal] (u : Unram k P R) {φ}
-    (hφ : IsFrob k' P φ) : ∃ ψ, IsFrob k P ψ ∧ R φ⁻¹ = R ψ⁻¹ ^ relativeResidueDegree₂ k k' P := by
-  obtain ⟨ψ, hψ⟩ := ex_frob k P
-  obtain ⟨f, -, hq⟩ := WeilDeligneTheory.exists_residueCard_eq_pow₃ le P
-  have h1 := frob_dec hψ (weilGroup_le_of_le le (mem_weilGroup_of_isFrob hφ))
-  rw [deg_sub le hq (mem_weilGroup_of_isFrob hφ), deg_frob hφ, mul_one, zpow_natCast] at h1
-  have := hR _ (pow_mem hψ.1 f) _ (mem_gal_of_mem_localInertiaGroup h1)
-  rw [mul_inv_cancel_left, u _ h1, mul_one, hR.pow hψ.1] at this
-  exact ⟨ψ, hψ, by rw [hR.inv (Gal_anti le hφ.1), hR.inv hψ.1, this, inv_pow, GaloisRepresentationBasics.relativeResidueDegree_eq_of_pow hq]⟩
 end AutomorphicRepresentationsGL.LB

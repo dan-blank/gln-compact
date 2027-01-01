@@ -87,17 +87,6 @@ end Series
 
 variable [Fintype σ]
 
-theorem MvDivision.regular {C : B →+* Z} {a : σ → Z} {e : κ → B} {ι : κ → Z} (h : MvDivision C a e ι) {i : σ} {f : Z}
-    (m : a i * f ∈ ⨆ j ≠ i, img (a j)) : f ∈ ⨆ j ≠ i, img (a j) := by
-  classical
-  obtain ⟨x, k⟩ := (mem_iSup_img (a := fun j => if j = i then 0 else a j)).1 (iSup_mono (f := fun j => ⨆ _ : j ≠ i, img (a j)) (by simp +contextual) m)
-  obtain ⟨y, l⟩ := h.koszul (fun j => (if j = i then f else 0) - if j = i then 0 else x j) (by simp [mul_sub, k])
-  replace l := l i
-  simp only [ite_true, sub_zero] at l
-  refine l ▸ sum_mem fun j _ => ?_
-  by_cases n : j = i
-  exacts [by simp [n], Submodule.mem_iSup_of_mem j (Submodule.mem_iSup_of_mem n (mul_mem_img _ _))]
-
 theorem Series.koszul_of_regular {a : σ → Z} (c : ∀ i j, Commute (a i) (a j)) (Q : σ → Z →+ Z) (d : ∀ i f, Q i (a i * f) = f)
     (o : ∀ i j f, j ≠ i → Q i (a j * f) = a j * Q i f) (s : Finset σ) (q : σ → Z) (z : ∑ i ∈ s, a i * q i = 0) :
     ∃ h : σ → σ → Z, ∀ i ∈ s, q i = ∑ j ∈ s, a j * (h i j - h j i) := by

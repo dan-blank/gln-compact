@@ -59,16 +59,6 @@ theorem coeffEmb_coeff (x : LaurentSeries ℚ) (k : ℤ) :
 
 end Constants
 
-section BaseChange
-
-variable (L : Type*) [Field L] [Algebra ℚ L]
-variable (F₀ : IntermediateField ℚ (LaurentSeries ℚ))
-
-def laurentBaseChange : IntermediateField L (LaurentSeries L) :=
-  IntermediateField.adjoin L (⇑(coeffEmb L) '' (F₀ : Set (LaurentSeries ℚ)))
-
-end BaseChange
-
 end ModularCurve
 
 end

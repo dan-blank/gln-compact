@@ -120,8 +120,6 @@ def hullAt (a : ι → ℝ) (Λ : ℝ) : ℝ :=
 
 def hull (Λ : ℝ) : ℝ := ⨅ a : {a : ι → ℝ // ∀ i, 0 < a i}, 𝓕.hullAt X a Λ
 
-def dim : ℝ := ⨆ Λ : ℕ, 𝓕.hull X Λ
-
 def Absorbed (κ : I → ℝ) : Prop := ∀ ε > 0, ∀ᶠ n in 𝓕.𝒰, ∃ (V : _) (t : ι → ℝ), (∀ i, 0 < t i) ∧
   Height.IsBox (𝓕.term n).height V (fun i => t i * 𝓕.unit n) (ε * 𝓕.unit n) ε ∧
     (X n * ∏ i, V i).hull (𝓕.const n) (2 * (κ n * ∏ i, t i)) ≤ (X n * ∏ i, V i).hull (𝓕.const n) (κ n * ∏ i, t i) + ε * (κ n * ∏ i, t i)

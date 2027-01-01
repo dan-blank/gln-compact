@@ -33,10 +33,6 @@ structure Special (v : C.Var) (x : P) (Q : Set P) : Prop where
   actual {F : Lin} [Tensor F] (p : PPoint v.field F) {σ : PartialFieldEmb v.const F} {f : G} : p.Extends σ → ¬IsOfFinOrder f → Stabilises v f p →
     (∀ g, Stabilises v g p → g • x = x) → ∃ y ∈ Q, v.Rational y ∧ IsAt v p y
 
-def Distinguishes (v : C.Var) (x : P) (Q : Set P) (ℬ : Set (Ω.Sub Unit)) : Prop :=
-  ∀ y ≠ x, (y ∈ MulAction.orbit G x ∨ y ∈ Q ∧ ∃ f : G, ¬IsOfFinOrder f ∧ f • x = x ∧ f • y = y) →
-    ∃ B ∈ ℬ, ¬Tendsto (fun g => dist (v.val (g • y) B) (v.val (g • x) B)) (farAt G x) (𝓝 0)
-
 def Separates (v : C.Var) (x : P) (ℬ : Set (Ω.Sub Unit)) : Prop :=
   ∀ (F : Lin) [Tensor F] (p : PPoint v.field F) (σ : PartialFieldEmb v.const F), p.Extends σ →
     (∀ B ∈ ℬ, Tendsto (fun g => dist (p (v.tr g B)) (p (v.val (g • x) B))) (farAt G x) (𝓝 0)) → IsAt v p x

@@ -10,20 +10,7 @@ variable {p : ℕ} [Fact p.Prime] {B : Base p} {t : Typ B} {star : Bool} {G : Su
 section
 open Classical
 def om (P : Prop) : Rec.Char p L.𝒢 := if P then L.A.eps else 1
-def sg (P : Prop) : L.𝒢 →ₜ* L.𝒢 := if P then .inv _ else .id _
-def tw (P : Prop) (ψ : Rec.Char p L.𝒢) : Rec.Char p L.𝒢 := om L P * ψ.comp (sg L P)
-def kk (P : Prop) (l : Emb p L.K → ℤ) : Emb p L.K → ℤ := if P then 1 - l else l
 end
-
-theorem tw_pos {P} (h : P) : tw L P = (L.A.eps / ·) := funext fun ψ => by
-  rw [tw, om, sg, if_pos h, if_pos h, div_eq_mul_inv]; exact congrArg _ (DFunLike.ext _ _ (map_inv ψ))
-theorem tw_neg {P} (h : ¬ P) : tw L P = id := funext fun ψ => by rw [tw, om, sg, if_neg h, if_neg h]; exact one_mul ψ
-
-theorem char_toC_div (χ ψ : Rec.Char p L.𝒢) (a) : Rec.Char.toC (χ / ψ) a = χ.toC a / ψ.toC a :=
-  (congrArg (algebraMap (Qp p) ℂ_[p]) (Units.val_div_eq_div_val (χ a) (ψ a))).trans (map_div₀ ..)
-
-theorem on_eq (ψ : Rec.Char p L.𝒢) {a : L.K} (h : a ≠ 0) : ψ.on L.A.art a = ψ.toC (L.A.art (.mk0 a h)) := by
-  simp [Rec.Char.on, h]
 
 variable (B g) in
 def localWeights₂ (k : GQ → ℤ) (τ : Emb p L.K) : ℤ := k (g * B.loc g (Function.invFun (Rec.emb L.K) τ))
@@ -36,17 +23,6 @@ structure Has (ψ : Rec.Char p L.𝒢) (k : GQ → ℤ) : Prop where
 
 variable {L} (hL : L.IsAt t star G g) {ψ : Rec.Char p L.𝒢} {k : GQ → ℤ}
 include hL
-
-theorem Has.crit (h : Has B g L ψ k) (c : t.Crit k) : L.Crit (tw L (B.inducedPlace g ∈ B.P star) ψ) (kk L (B.inducedPlace g ∈ B.P star) (localWeights₂ B g L k)) := by
-  refine ⟨?_, (Rec.emb_surjective L.K).forall.2 fun s => ?_⟩ <;> rw [kk] <;> split_ifs with hP
-  · rw [tw_pos L hP]
-    filter_upwards [h.wt, L.A.hasIntegerWeights_eps, eventually_ne_nhds one_ne_zero] with a x y n
-    rw [on_eq L _ n] at x y ⊢
-    rw [char_toC_div, x, y, algChar, algChar, ← Finset.prod_div_distrib]
-    exact Finset.prod_congr rfl fun τ _ => (zpow_sub₀ ((map_ne_zero τ).2 n) _ _).symm
-  · rw [tw_neg L hP]; exact h.wt
-  · rw [hL.type, ← c, Pi.sub_apply, h.eq]; simp [hP]; omega
-  · rw [hL.type, ← c, h.eq]; simp [hP]
 
 omit hL in
 theorem prod_steps {ι : Type} [Fintype ι] {v : ι → QPlace} (hv : ∀ i, (v i).char = p) (inj : ∀ i j, v j ∈ primeOf G (v i) → i = j) {I₀ S}

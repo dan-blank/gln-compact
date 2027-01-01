@@ -1,6 +1,7 @@
 import GaussianModel.Foundations.Statement.GaloisExtensions
 import GaussianModel.Foundations.Integers.Main
-import GaussianModel.Foundations.Motives.ArtinInduction.Artin
+import GaussianModel.Foundations.Motives.ArtinInduction.WeylMeasure
+import GaussianModel.Foundations.Motives.ArtinInduction.Characters
 import GaussianModel.Foundations.Motives.ArtinInduction.EulerProduct
 import GaussianModel.Foundations.Motives.Arithmetic.Angles
 import GaussianModel.Foundations.Motives.Arithmetic.FrobeniusInertia

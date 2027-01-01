@@ -94,19 +94,4 @@ theorem Plenty.ne_zero (h : Plenty Λ) {ρ : ℂ} (right : 1 / 2 < ρ.re) : riem
   exact ne_zero_of_re_pos (re_integral_pos c t.compact t.nonneg (fun e => t.pos.ne' (congrFun e 0)) (by fun_prop)
     fun τ n => (small (by simpa using t.near n)).2)
 
-theorem Plenty.riemann {P : Set ℕ} (h : Plenty (P.indicator fun n => Real.log n)) (sub : P ⊆ {p | p.Prime}) : _root_.RiemannHypothesis := by
-  replace h : Plenty Λ := h.mono (e := 0) ⟨0, by simp⟩ (by simp) fun n => by
-    simpa using indicator_apply_le' (fun m => (vonMangoldt_apply_prime (sub m)).ge) (f := fun n : ℕ => Real.log n) fun _ => vonMangoldt_nonneg
-  have right (s : ℂ) (n : s ≠ 1) (z : riemannZeta s = 0) : s.re ≤ 1 / 2 :=
-    not_lt.1 fun l => by simp [riemannZeta_eq_inv_sub_mul n, h.ne_zero l, sub_eq_zero, n] at z
-  refine fun s z trivial n => (right s n z).antisymm ?_
-  have s₀ : s ≠ 0 := by rintro rfl; simp [riemannZeta_zero] at z
-  rw [riemannZeta_def_of_ne_zero s₀, div_eq_zero_iff, Gammaℝ_eq_zero_iff] at z
-  obtain z | ⟨_ | k, rfl⟩ := z
-  · have := right (1 - s) (by simpa) (by rw [riemannZeta_def_of_ne_zero (sub_ne_zero.2 n.symm), completedRiemannZeta_one_sub, z, zero_div])
-    rw [sub_re, one_re] at this
-    linarith
-  · simp at s₀
-  · exact (trivial ⟨k, by simp⟩).elim
-
 end GaussianFoundations.Moduli.Crossings

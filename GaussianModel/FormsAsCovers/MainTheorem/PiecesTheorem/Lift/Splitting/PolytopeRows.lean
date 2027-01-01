@@ -16,9 +16,6 @@ variable {P K : Type} [Divisors P] [OpField K] {d k : ℕ} {X : Summit.Model P d
 
 def IsLinear (u : Deg H) : Prop := IsConvex u.1 ∧ IsConvex (-u).1
 
-theorem IsLinear.smul (l : IsLinear u) (r : ℝ) : IsLinear (r • u) := (le_total 0 r).elim (fun p => ⟨convex_smul l.1 p, convex_of (convex_smul l.2 p)⟩)
-  fun p => ⟨convex_of (convex_smul l.2 (neg_nonneg.2 p)), convex_of (convex_smul l.1 (neg_nonneg.2 p))⟩
-
 theorem Splits.mono (s : Splits U z w x δ) (l : δ ≤ η) : Splits U z w x η := ⟨s.1, s.2, by grw [s.3, l], by grw [s.4, l]⟩
 
 end FormsAsCovers.Summit.Prime.Split

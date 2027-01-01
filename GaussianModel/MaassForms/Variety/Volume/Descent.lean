@@ -37,21 +37,6 @@ theorem w_nonneg (l) (ξ : 𝓕.Cl) : 0 ≤ w l ξ := by
 theorem w_le (h : ∀ m g, Gains (w t) (i :: t).toFinset i m ξ g → g ≤ c) : w (i :: t) ξ ≤ c :=
   csSup_le ⟨0, 0, le_refl (0 : ℝ)⟩ fun g ⟨m, k⟩ => h m g k
 
-theorem w_le_of_bounds {f} (b : 𝓕.BoundsDescents l f) (u : t <:+ l) (h : Nef ξ) : w t ξ ≤ f t ξ := by
-  induction t generalizing ξ with
-  | nil => exact b.nil h
-  | cons i t e =>
-    refine w_le fun m => ?_
-    induction m generalizing ξ with
-    | zero => exact fun g k => le_trans k (b.nonneg u h)
-    | succ m k =>
-      rintro g ⟨η, δ, n, d, le, r⟩
-      obtain rfl | d := d.eq_or_lt
-      · exact k h g (by simpa using r.mono (η := ξ) (by simpa using le))
-      obtain ⟨a, p, z, le⟩ := le
-      have := b.step u h n d p (fun j m => z j (List.mem_toFinset.2 m)) le
-      nlinarith [k n _ r, e ((List.suffix_cons ..).trans u) n]
-
 theorem Below.slow (h : Below s (𝓕.cls Y) (𝓕.cls X)) (x : 𝓕.Rational X) (y : 𝓕.Rational Y) :
     ∀ᶠ k in 𝓕.slow, ∀ Λ, 0 ≤ Λ → (𝓕.scale k).hullOver s (fun n => Y n ^ k n) Λ ≤ (𝓕.scale k).hullOver s (fun n => X n ^ k n) Λ := by
   obtain ⟨a, p, z, h⟩ := h

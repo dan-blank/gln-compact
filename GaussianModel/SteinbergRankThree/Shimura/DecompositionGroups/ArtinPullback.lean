@@ -29,12 +29,4 @@ variable {f : Z' →ₜ* Z} {onto : Surjective f} {pos : ∀ z, Z.pos (f z) = Z'
 @[simp] theorem Weil.comap_artin (i : F →+* Qbar) : (W.comap f onto pos).artin i = (W.artin i).comap f onto pos := rfl
 @[simp] theorem Weil.comap_gal (z) : (W.comap f onto pos).gal z = W.gal (f z) := rfl
 
-def Weil.Local.comap (𝒟 : W.Local p H) (f : Z' →ₜ* Z) (onto : Surjective f) (pos : ∀ z, Z.pos (f z) = Z'.pos z) (e : H'.map f.1 = H) :
-    (W.comap f onto pos).Local p H' where
-  emb := 𝒟.emb
-  val := 𝒟.val.comp ⟨(f.1.comp H'.subtype).codRestrict H fun z => e.le ⟨z, z.2, rfl⟩, ((map_continuous f).comp continuous_subtype_val).subtype_mk _⟩
-  surjective := 𝒟.surjective.comp fun z => let ⟨w, m, k⟩ := e.ge z.2; ⟨⟨w, m⟩, Subtype.ext k⟩
-  norm_val z := (𝒟.norm_val _).trans (congrArg (fun t => (Real.exp t)⁻¹) (pos z))
-  artin h z := 𝒟.artin h ⟨f z, e.le ⟨z, z.2, rfl⟩⟩
-
 end SteinbergRankThree

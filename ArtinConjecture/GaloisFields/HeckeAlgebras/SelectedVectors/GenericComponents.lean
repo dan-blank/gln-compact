@@ -57,16 +57,4 @@ theorem genIn : ArtinGalois.CuspidalCohomologyInputs.GenIn :=
 
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 
-theorem roots_charpoly_of_isSum {U : Fin n → WD x 1} {V : WD x n} (h : WD.IsSum U 0 V) (g : x.W) :
-    (V.ρ g).charpoly.roots = (Finset.univ : Finset (Fin n)).val.map (fun k => weilCharacterValue (U k) g) := by
-  obtain ⟨J, hJ, h1, -⟩ := ArtinGaloisProofs.f42.sum_mat h
-  obtain ⟨u, rfl⟩ := hJ
-  have e : V.ρ g = u.val * Matrix.diagonal (fun k => weilCharacterValue (U k) g) * u⁻¹.val := by
-    show _ = _ * Matrix.diagonal (fun k => (U k).ρ g 0 0) * _
-    rw [← h1 g, mul_assoc, Units.mul_inv, mul_one]
-  rw [e, Matrix.coe_units_inv, Matrix.charpoly_units_conj, Matrix.charpoly_diagonal, Finset.prod_eq_multiset_prod]
-  rw [← Polynomial.roots_multiset_prod_X_sub_C
-    ((Finset.univ : Finset (Fin n)).val.map (fun k => weilCharacterValue (U k) g)), Multiset.map_map]
-  rfl
-
 end ArtinGaloisProofs.LocalFrobeniusRoots

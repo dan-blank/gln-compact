@@ -37,31 +37,6 @@ theorem map_mem_cocycleFam_map {H : Type} [Group H] [TopologicalSpace H] {ρ : M
   have : IsLocalHom (algebraMap A R) := l
   exact (h.cont.map ((Algebra.linearMap A R).compLeft Unit)).extend (IsCont.jacobson_le _)
 
-theorem exists_spec {Fr : Blk.Frame (B.fld K g)} {D : Blk.Bd Fr} {E : Edge p G} {π} {j : Blk.Unr p →+* A} (H : Halves D E π j) (f : A →+* R)
-    [IsLocalHom f] : ∃ H' : Halves D E π (f.comp j), ∀ σ, H'.c σ = (H.c σ).mapRange (E.spec f) (map_zero _) := by
-  classical
-  have : CA.IsCNL (Iwasawa A G) := {}
-  have : CA.IsCNL (Iwasawa R G) := {}
-  have un : (locUniv A π).map (mapCoeff G f) = locUniv R π := MonoidHom.ext fun _ => Matrix.ext fun _ _ => by simp [locUniv]
-  have X := (E.extends_spec f).eq
-  obtain ⟨d, loc, e, he⟩ := H.det
-  have c : IsCont (Iwasawa A G) fun g => (univChar A G g).1 := isCont_char_iff.2 fun n => by
-    obtain ⟨U, hU⟩ := adicCont_univChar G _ (PComplete.mem_maximalIdeal p A) n
-    rw [Iwasawa.maximalIdeal_eq]; exact mem_of_superset U.mem_nhds_one hU
-  refine ⟨⟨H.n, fun l g => mapCoeff G f (H.z l g), fun σ l => E.spec f (H.m σ l),
-    fun σ => (H.c σ).mapRange (E.spec f) (map_zero _), fun l => un ▸ map_mem_cocycleFam_map (H.memCocycleFam l) _,
-    fun σ l => Edge.isOver_map _ _ (H.over_m σ l), fun σ g => ?_, fun σ g m => ?_, fun σ τ => ?_,
-    ⟨mapCoeff G f ∘ d, un ▸ locDet_map (fun _ _ => (c.comp π.continuous).congr fun g => by simp [locUniv]) loc _,
-      Units.map (mapCoeff G f).toMonoidHom e, fun g => ?_⟩, fun F _ _ _ _ ι pt hj => ?_⟩, fun _ => rfl⟩
-  · rw [Finsupp.mapRange_apply]; exact Edge.isOver_map _ _ (H.over_c σ g)
-  · exact H.comm σ g (Finsupp.support_mapRange m)
-  · simpa [Finsupp.linearCombination_apply, Finsupp.sum_mapRange_index, map_finsuppSum] using congrArg (E.spec f) (H.dual σ τ)
-  · refine Eq.trans ?_ ((congrArg (E.spec f) (he g)).trans (by simp))
-    rw [Gal.map_app]; exact congrArg₂ _ (funext fun _ => (X _).symm) (funext fun a => by cases a <;> simp)
-  let _ := NormedAlgebra.restrictScalars ℚ_[p] (PadicAlgCl p) F
-  filter_upwards [H.val F _ (pt.comp f) hj, eventually_all.2 fun σ => eventually_all.2 fun l => E.val_spec (C := F) pt f (H.over_m σ l)] with χ a b
-  simpa only [b, ev_mapCoeff (p := p)] using a
-
 theorem isGal_map {S : Set (Place p)} (hS : IsLevel K.toSubgroup S) {ω : K.toSubgroup →ₜ* ℤ_[p]ˣ} (un : Z.UnrOut S ω) {s : K.toSubgroup →* ℤˣ}
     (e : ∀ g, (ω g : ℤ_[p]) = (s g : ℤ)) {ι : Type} [Fintype ι] [DecidableEq ι] {w} {Δ : (ι → 𝔾 p) → Iwasawa A (Cl K.toSubgroup S)}
     (h : Gal.IsGal (Iwasawa A (Cl K.toSubgroup S)) (.ofChar ((Units.map (Int.castRingHom _).toMonoidHom).comp s * universalChar A K.toSubgroup S)) S (S \ pPlaces p) w Δ)
@@ -80,11 +55,5 @@ theorem isGal_map {S : Set (Place p)} (hS : IsLevel K.toSubgroup S) {ω : K.toSu
     (by convert r using 1; exact MonoidHom.ext fun _ => Matrix.ext fun _ _ => by simp)
     (mapCoeff _ f) (mapCoeff _ f) fun _ => rfl using 1
   exact MonoidHom.ext fun _ => Matrix.ext fun _ _ => by simp [universalChar]
-
-theorem app_spec {ι H : Type} [Fintype ι] [DecidableEq ι] (E : Edge p G) (f : A →+* R) [IsLocalHom f] (Δ : (ι → H) → Iwasawa A G) {J : ι → Type}
-    (e : ∀ i, J i → H) (c : ∀ i, J i →₀ E.𝔸 A) :
-    Gal.app (algebraMap _ _ ∘ mapCoeff G f ∘ Δ) (fun i => ((c i).mapRange (E.spec f) (map_zero _)).mapDomain (e i)) =
-      E.spec f (Gal.app (algebraMap _ _ ∘ Δ) fun i => (c i).mapDomain (e i)) := by
-  simp only [Gal.map_app, Function.comp_def, (E.extends_spec f).eq, Finsupp.mapDomain_mapRange _ _ _ _ (E.spec f).map_add]
 
 end ArtinSoluble.L.CharacterCase.HalfMap

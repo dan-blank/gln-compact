@@ -59,13 +59,6 @@ theorem flI : Fl (archimedeanInclusionSp (S0 := S0) (n := n) (F := F)) nonarchim
   lg := LGrp.prod lgS lgf
   nb J Jo := mem_of_superset ((Jo.preimage (f := fun h : GA F S0 n => (h.1.2, h.2)) (by fun_prop)).mem_nhds J.one_mem)
     fun h hh => ⟨h.1.1, _, hh, by simp [archimedeanInclusionSp, nonarchimedeanInclusionSp]⟩
-theorem flR : Fl (jR (S0 := S0) (n := n) (F := F)) finiteAdelicInclusionSp where
-  c1 := Continuous.prodMk_left 1
-  c2 := Continuous.prodMk_right 1
-  comm a b := by simp
-  surj h := ⟨h.1, h.2, by simp⟩
-  lg := lgf
-  nb J Jo := mem_of_superset ((Jo.preimage continuous_snd).mem_nhds J.one_mem) fun h hh => ⟨h.1, _, hh, by simp⟩
 variable {m : SymplecticMeasureData F S0 n} [m.μ.IsHaarMeasure] [m.μ.IsMulRightInvariant] {σ : Submodule ℂ (GA F S0 n → ℂ)}
 def piS (hσ : IsCusp m σ) : URep (GA F S0 n) := hsURep hσ m.fd fun _ => ΓG_inter
 def iS (hσ : IsCusp m σ) : σ →ₗ[ℂ] (piS hσ).E := jH hσ.1
@@ -104,39 +97,6 @@ theorem smooth_of (hn : 1 ≤ n) (hσ : IsCusp m σ) {x : (piS hσ).E} (hK : IsK
   obtain ⟨α, a1, a2, a3⟩ := exists_testFunction_fixing_kFinite_smooth hn hσ hK sm
   obtain ⟨φ, e, h⟩ := ev_S hσ a2 a1.1 x
   exact ⟨φ, e.trans a3, α, a1, h φ (e.trans a3)⟩
-def IsKFiniteAndSmooth (hσ : IsCusp m σ) (x : (piS hσ).E) : Prop := IsKFiniteVector₂ (ur (piS hσ)) (jR '' WhittakerFunctionals.SemilocalMaximalCompact S0 n) x ∧ x ∈ OpenFixedVectors (ur (piS hσ)) finiteAdelicInclusionSp
-theorem isKFiniteAndSmooth_cuspEmbedding_iff (hσ : IsCusp m σ) (φ : σ) : IsKFiniteAndSmooth hσ (iS hσ φ) ↔ IsSmoothKFiniteSp φ.1 := by
-  have e : {k ∈ AdelicMaximalCompactSp S0 n | k.2 = 1} = jR '' WhittakerFunctionals.SemilocalMaximalCompact (F := F) S0 n := Set.ext fun k =>
-    ⟨fun h => ⟨k.1, show (k.1, 1) ∈ AdelicMaximalCompactSp S0 n from h.2 ▸ h.1, Prod.ext rfl h.2.symm⟩, by
-      rintro ⟨k, hk, rfl⟩; exact ⟨hk, rfl⟩⟩
-  have i := iS_inj hσ
-  have r : ∀ g, (piS hσ).ρ g (iS hσ φ) = iS hσ (rtL hσ.1 g φ) := fun g => cuspEmbedding_rightTranslate hσ g φ
-  rw [IsKFiniteAndSmooth, IsSmoothKFiniteSp, and_comm, e]
-  refine and_congr ?_ ?_
-  · let S : Subgroup (FiniteAdelicSymplecticGroup F S0 n) :=
-      { carrier := {h | rt (1, h) φ.1 = φ.1}
-        one_mem' := funext fun g => congrArg φ.1 (mul_one g)
-        mul_mem' := fun {a b} ha hb => funext fun g => by
-          have := congrFun hb (g * (1, a))
-          simp only [rt, mul_assoc, Prod.mk_mul_mk, mul_one] at this ⊢
-          exact this.trans (congrFun ha g)
-        inv_mem' := fun {a} ha => funext fun g => by
-          have := congrFun ha (g * (1, a⁻¹))
-          simp only [rt, mul_assoc, Prod.mk_mul_mk, mul_one, inv_mul_cancel, Prod.mk_one_one] at this ⊢
-          exact this.symm }
-    exact ⟨fun h => S.isOpen_of_mem_nhds (Eventually.mono h fun k hk => congrArg Subtype.val (i ((r _).symm.trans hk))),
-      fun h => mem_of_superset (h.mem_nhds S.one_mem) fun k hk => (r _).trans (congrArg _ (Subtype.ext hk))⟩
-  · set W := Submodule.span ℂ ((fun k => rtL hσ.1 k φ) '' (jR '' WhittakerFunctionals.SemilocalMaximalCompact S0 n))
-    have e1 : Submodule.span ℂ ((fun k => (piS hσ).ρ k (iS hσ φ)) '' (jR '' WhittakerFunctionals.SemilocalMaximalCompact S0 n)) = W.map (iS hσ) := by
-      rw [Submodule.map_span, Set.image_image (iS hσ)]; simp only [r]
-    have e2 : Submodule.span ℂ ((fun k => rt k φ.1) '' (jR '' WhittakerFunctionals.SemilocalMaximalCompact S0 n)) = W.map σ.subtype := by
-      rw [Submodule.map_span, Set.image_image σ.subtype]; rfl
-    rw [IsKFiniteVector₂, e1, e2]
-    refine ⟨fun _ => ?_, fun _ => ?_⟩
-    · have : FiniteDimensional ℂ W := Module.Finite.equiv (Submodule.equivMapOfInjective _ i W).symm
-      infer_instance
-    · have : FiniteDimensional ℂ W := Module.Finite.equiv (Submodule.equivMapOfInjective _ σ.injective_subtype W).symm
-      infer_instance
 end GlobalFlathSymplectic
 end LocalHarmonicAnalysis
 end
@@ -163,25 +123,11 @@ instance : ∀ i, TopologicalSpace (GG (F := F) S0 n i)
   | .inl _ => inferInstanceAs (TopologicalSpace (Sp n ℝ))
   | .inr v => inferInstanceAs (TopologicalSpace (Sp n (Fv F v.1)))
 variable {m : SymplecticMeasureData F S0 n} [m.μ.IsHaarMeasure] [m.μ.IsMulRightInvariant] {σ : Submodule ℂ (GA F S0 n → ℂ)}
-theorem exR (hn : 1 ≤ n) (hσ : IsCusp m σ) : (∃ E : URep (SAdicSymplecticGroup F S0 n), JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp ≠ ⊥) ∧
-    ∀ E : URep (SAdicSymplecticGroup F S0 n), BoundedIntertwiners E (ur (piS hσ)) jR ≠ ⊥ → ∃ ip, FlathSmoothTensorDecomposition flR.toGen2 (ur (piS hσ)) E ip :=
-  unitaryFlathProperty_holds _ _ _ _ flR (piS hσ) m.μ (compactApproximateIdentity₂ hn hσ)
 def rep (hσ : IsCusp m σ) : (piS hσ).E →ₗ[ℂ] σ :=
   ((iS hσ).exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 (iS_inj hσ))).choose
 theorem rep_j (hσ : IsCusp m σ) (φ) : rep hσ (iS hσ φ) = φ := DFunLike.congr_fun
   ((iS hσ).exists_leftInverse_of_injective (LinearMap.ker_eq_bot.2 (iS_inj hσ))).choose_spec φ
 attribute [irreducible] rep
-def finiteAdelicStabilizer (φ : GA F S0 n → ℂ) : Subgroup (FiniteAdelicSymplecticGroup F S0 n) where
-  carrier := {h | rt (1, h) φ = φ}
-  one_mem' := funext fun g => congrArg φ (mul_one g)
-  mul_mem' := fun {a b} ha hb => funext fun g => by
-    have := congrFun hb (g * (1, a))
-    simp only [rt, mul_assoc, Prod.mk_mul_mk, mul_one] at this ⊢
-    exact this.trans (congrFun ha g)
-  inv_mem' := fun {a} ha => funext fun g => by
-    have := congrFun ha (g * (1, a⁻¹))
-    simp only [rt, mul_assoc, Prod.mk_mul_mk, mul_one, inv_mul_cancel, Prod.mk_one_one] at this ⊢
-    exact this.symm
 def KFiniteSubmodule {H : Type} [Group H] [TopologicalSpace H] (π : UnitaryContinuousRep H) (K : Set H) : Submodule ℂ π.E where
   carrier := {x | IsKFiniteVector₂ π K x}
   zero_mem' := Submodule.finiteDimensional_of_le (S₂ := ⊥) (Submodule.span_le.2 (by rintro _ ⟨k, -, rfl⟩; simp))
@@ -200,12 +146,6 @@ def KFiniteSubmodule {H : Type} [Group H] [TopologicalSpace H] (π : UnitaryCont
     simp only [map_smul]
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨k, hk, rfl⟩)
 variable {E : URep (SAdicSymplecticGroup F S0 n)}
-theorem isKFiniteAndSmooth_intertwiner_apply (hσ : IsCusp m σ) (j : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp) {u} (hu : E.IsKFiniteVector (WhittakerFunctionals.SemilocalMaximalCompact S0 n) u) : IsKFiniteAndSmooth hσ (j.1 u) :=
-  ⟨IsKFiniteVector₂.map (π := ur E) (π' := ur (piS hσ)) hu j.1.toLinearMap (by
-    rintro _ ⟨k, hk, rfl⟩; exact ⟨k, hk, (j.2.1 k u).symm⟩), j.2.2.mono fun _ h => h u⟩
-theorem kf_adj (hσ : IsCusp m σ) (j : JSp E (ur (piS hσ)) jR finiteAdelicInclusionSp) {x} (h : IsKFiniteAndSmooth hσ x) :
-    E.IsKFiniteVector (WhittakerFunctionals.SemilocalMaximalCompact S0 n) (adjoint j.1 x) :=
-  h.1.map (π' := ur E) (adjoint j.1).toLinearMap fun k hk => ⟨_, ⟨k, hk, rfl⟩, (adj_tw _ _ _ (j.2.1 k) _).symm⟩
 theorem translate_mem_range_cuspEmbedding (hσ : IsCusp m σ) (g) : ∀ x ∈ LinearMap.range (iS hσ), (piS hσ).ρ g x ∈ LinearMap.range (iS hσ) := by
   rintro _ ⟨φ, rfl⟩; exact ⟨_, (cuspEmbedding_rightTranslate hσ g φ).symm⟩
 end GlobalFlathSymplectic

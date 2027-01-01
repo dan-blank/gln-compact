@@ -10,8 +10,6 @@ abbrev FldInt : Type := 𝓞 Fld
 abbrev fldDeg : ℕ := Module.finrank ℚ Fld
 theorem fldDeg_pos : 0 < fldDeg := Module.finrank_pos
 
-def intEmb : FldInt →+* Qbar := datum.emb.comp (algebraMap _ _)
-
 abbrev Arch : Type := ArchOf Fld
 
 def ModN : Type := FldInt ⧸ datum.N
@@ -24,8 +22,6 @@ instance : Finite ModN := Ideal.finiteQuotientOfFreeOfNeBot _ datum.N_ne_bot
 
 def toModN : FldInt →+* ModN := Ideal.Quotient.mk _
 def toArch : Fld →+* Arch := ArchOf.ofField
-theorem toArch_apply (x v) : toArch x v = v.embedding x := rfl
-
 irreducible_def intBasis : Module.Basis (Fin fldDeg) ℤ FldInt := Module.finBasisOfFinrankEq _ _ (RingOfIntegers.rank Fld)
 irreducible_def ModN.mass : NNReal := ((volume (parallelepiped fun i => toArch (intBasis i))).toNNReal * Nat.card ModN)⁻¹
 instance : MeasureSpace ModN := letI : MeasurableSpace ModN := ⊤; ⟨ModN.mass • .count⟩
@@ -53,9 +49,6 @@ def auxMu : FldInt := datum.mu
   Finset.prod_ne_zero_iff.2 (fun i _ => (datum.aux i).ne_bot) (datum.span_mu.symm.trans (Ideal.span_singleton_eq_bot.2 e))
 
 abbrev Cls : Type := Fin datum.k → ℤ
-def auxPow (c : Cls) : FractionalIdeal (nonZeroDivisors FldInt) Fld := ∏ i, ((datum.aux (some i)).asIdeal : FractionalIdeal _ Fld) ^ c i
-def auxNorm (c : Cls) : ℝ := Real.exp (∑ i, c i * Real.log (datum.aux (some i)).asIdeal.absNorm)
-
 def AuxInt : Subalgebra FldInt Fld := Localization.subalgebra.ofField Fld (.powers auxMu) (powers_le_nonZeroDivisors_of_noZeroDivisors auxMu_ne_zero)
 instance : IsLocalization.Away auxMu AuxInt := Localization.subalgebra.isLocalization_ofField ..
 def auxAdele : AuxInt →+* Adele := (toArch.comp AuxInt.val.toRingHom).prod (IsLocalization.Away.lift auxMu (g := toModN) (by simp))

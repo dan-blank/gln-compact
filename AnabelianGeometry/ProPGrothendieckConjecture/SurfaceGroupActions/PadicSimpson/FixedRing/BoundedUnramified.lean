@@ -81,7 +81,6 @@ theorem boundedUnramifiedMap_zero : M.j 0 = 0 := map_zero (boundedUnramifiedMap 
 theorem boundedUnramifiedMap_add (h : f ∈ c.Rb) (k : g ∈ c.Rb) : M.j (f + g) = M.j f + M.j g := map_add (boundedUnramifiedMap M) ⟨f, h⟩ ⟨g, k⟩
 theorem boundedUnramifiedMap_sub (h : f ∈ c.Rb) (k : g ∈ c.Rb) : M.j (f - g) = M.j f - M.j g := map_sub (boundedUnramifiedMap M) ⟨f, h⟩ ⟨g, k⟩
 theorem boundedUnramifiedMap_mul (h : f ∈ c.Rb) (k : g ∈ c.Rb) : M.j (f * g) = M.j f * M.j g := map_mul (boundedUnramifiedMap M) ⟨f, h⟩ ⟨g, k⟩
-theorem boundedUnramifiedMap_neg (h : f ∈ c.Rb) : M.j (-f) = -M.j f := map_neg (boundedUnramifiedMap M) ⟨f, h⟩
 theorem boundedUnramifiedMap_pow (h : f ∈ c.Rb) (n : ℕ) : M.j (f ^ n) = M.j f ^ n := map_pow (boundedUnramifiedMap M) ⟨f, h⟩ n
 theorem boundedUnramifiedMap_sum {ι : Type*} (s : Finset ι) (u : ι → X.Ω) (h : ∀ i ∈ s, u i ∈ c.Rb) : M.j (∑ i ∈ s, u i) = ∑ i ∈ s, M.j (u i) := by
   induction s using Finset.cons_induction with

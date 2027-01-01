@@ -29,9 +29,6 @@ structure IsRoot (S : Set X.Point) (g : X.G) (a : X.Coords k → k) : Prop where
 theorem IsSection.isRoot (h : IsSection S g a) : IsRoot S g a :=
   ⟨h.1, fun R _ _ _ _ u p q => ⟨1, one_ne_zero, by simpa using h.2 R u p q⟩⟩
 
-theorem IsSection.mono (h : IsSection S g a) (l : T ⊆ S) : IsSection T g a :=
-  ⟨fun χ m => h.1 χ (l m), fun R _ _ _ _ u p q => h.2 R u p (q.imp fun _ => And.imp_left (@l _))⟩
-
 theorem isSection_form (S) (s : X.Form) : IsSection S s.deg (·.eval s.val) :=
   ⟨fun _ _ h => h _ _ s.mem, fun _ _ _ _ _ u _ _ => ⟨u s.val, by simp +contextual⟩⟩
 

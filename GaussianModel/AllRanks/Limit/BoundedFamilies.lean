@@ -65,13 +65,6 @@ theorem Bounded.of_le_const (M : ℝ) (h : ∀ i, ‖f i‖ ≤ M) : Bounded R f
 
 @[fun_prop] theorem Bounded.self : Bounded R fun i => R i := ⟨1, fun i => by simpa using abs_le_big (R i)⟩
 
-theorem bounded_iff_two_le (hR : ∀ i, 2 ≤ R i) : Bounded R f ↔ ∃ C : ℕ, ∀ i, ‖f i‖ ≤ R i ^ C := by
-  simp only [Bounded, big_eq (hR _)]
-
-theorem bounded_iff (hR : ∀ i, 1 ≤ R i) : Bounded R f ↔ ∃ (M : ℝ) (C : ℕ), 0 < M ∧ ∀ i, ‖f i‖ ≤ M * R i ^ C :=
-  ⟨fun ⟨C, h⟩ => ⟨2 ^ C, C, by positivity, fun i => (h i).trans <| by rw [← mul_pow]; exact pow_le_pow_left₀ (big_pos _).le (big_le (hR i)) C⟩,
-    fun ⟨M, C, _, h⟩ => .of_le_mul_pow M C h⟩
-
 theorem Bounded.exists_le (hb : Bounded R b) : ∃ C : ℕ, ∀ i, b i ≤ big (R i) ^ C :=
   let ⟨C, hC⟩ := hb; ⟨C, fun i => (le_abs_self _).trans (hC i)⟩
 
@@ -158,9 +151,6 @@ theorem negligible_iff (hR : ∀ i, 1 ≤ R i) : Negligible R f ↔ ∀ K : ℕ,
   simpa only [sub_eq_add_neg] using hf.add hf'.neg
 
 theorem Negligible.symm (h : Negligible R fun i => f i - f' i) : Negligible R fun i => f' i - f i := by simpa using h.neg
-
-theorem Negligible.triangle {f'' : ι → E} (h : Negligible R fun i => f i - f' i) (h' : Negligible R fun i => f' i - f'' i) :
-    Negligible R fun i => f i - f'' i := by simpa using h.add h'
 
 theorem Bounded.of_le_mul {G : Type*} [Norm G] {x : ι → G} (hf : Bounded R f) (hg : Bounded R g) (h : ∀ i, ‖x i‖ ≤ ‖f i‖ * ‖g i‖) :
     Bounded R x := by

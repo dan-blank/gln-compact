@@ -8,9 +8,6 @@ theorem mono_eq_prod (X Y : ι → R) (J : Finset ι) :
     mono X Y J = ∏ i, if i ∈ J then X i else Y i := by
   rw [mono, Finset.prod_ite]; congr 2 <;> ext <;> simp
 
-theorem map_mono (g : R →+* R') (X Y : ι → R) (J : Finset ι) :
-    g (mono X Y J) = mono (fun i => g (X i)) (fun i => g (Y i)) J := by simp [mono]
-
 theorem map_form (g : R →+* R') (c : Finset ι → R) (X Y : ι → R) :
     g (form c X Y) = form (fun J => g (c J)) (fun i => g (X i)) (fun i => g (Y i)) := by
   simp [form, mono]
@@ -25,10 +22,6 @@ theorem mono_const (t : R) (J : Finset ι) : mono (fun _ => t) (fun _ => t) J = 
 theorem mul_form (a : R) (c : Finset ι → R) (X Y : ι → R) :
     a * form c X Y = form (fun J => a * c J) X Y := by
   simp [form, mul_sum, mul_assoc]
-
-theorem form_mul (c : Finset ι → R) (X Y a b : ι → R) :
-    form c (fun i => X i * a i) (fun i => Y i * b i) = form (fun J => c J * mono a b J) X Y := by
-  simp only [form, mono_mul]; exact sum_congr rfl fun _ _ => by ring
 
 theorem form_smul (c : Finset ι → R) (t : R) (x y : ι → R) :
     form c (fun i => t * x i) (fun i => t * y i) = t ^ Fintype.card ι * form c x y := by
@@ -53,13 +46,6 @@ theorem form_indicator (c : Finset ι → R) (J : Finset ι) :
 theorem form_injective {c c' : Finset ι → R} (h : ∀ x y, form c x y = form c' x y) : c = c' :=
   funext fun J => by rw [← form_indicator c, h, form_indicator]
 
-theorem form_equiv (e : κ ≃ ι) (c : Finset ι → R) (X Y : ι → R) :
-    form (fun J => c (J.map e.toEmbedding)) (fun k => X (e k)) (fun k => Y (e k)) = form c X Y := by
-  refine Fintype.sum_equiv e.finsetCongr _ _ fun J => ?_
-  simp only [Equiv.finsetCongr_apply, mono_eq_prod]
-  congr 1
-  exact Fintype.prod_equiv e _ _ fun k => by simp
-
 namespace HasExpansion
 variable {f : R →+* B} {θ : R} {X Y : ι → R} {D : Finset ι → B}
 
@@ -80,21 +66,6 @@ theorem mul_left (h : HasExpansion f θ X Y D) (a : R) :
     HasExpansion f (a * θ) X Y fun J => f a * D J := by
   obtain ⟨s, c, hs, h1, h2⟩ := h
   exact ⟨s, fun J => a * c J, hs, by rw [← mul_form, ← h1]; ring, fun J => by simp [h2]; ring⟩
-
-theorem of_mul_left {a : R} (ha : IsUnit (f a)) (h : HasExpansion f (a * θ) X Y fun J => f a * D J) :
-    HasExpansion f θ X Y D := by
-  obtain ⟨s, c, hs, h1, h2⟩ := h
-  exact ⟨s * a, c, by simpa using ⟨hs, ha⟩, by rw [← h1]; ring, fun J => by simp [h2]; ring⟩
-
-theorem factor {a b : ι → R} (h : HasExpansion f θ (fun i => X i * a i) (fun i => Y i * b i) D) :
-    HasExpansion f θ X Y fun J => D J * f (mono a b J) := by
-  obtain ⟨s, c, hs, h1, h2⟩ := h
-  exact ⟨s, _, hs, h1.trans (form_mul ..), fun J => by simp [h2]; ring⟩
-
-theorem reindex (h : HasExpansion f θ X Y D) (e : κ ≃ ι) :
-    HasExpansion f θ (fun k => X (e k)) (fun k => Y (e k)) fun J => D (J.map e.toEmbedding) := by
-  obtain ⟨s, c, hs, h1, h2⟩ := h
-  exact ⟨s, _, hs, h1.trans (form_equiv e ..).symm, fun J => h2 _⟩
 
 theorem exists_eq (h : HasExpansion f θ X Y D) (hf : ∀ r, IsUnit (f r) → IsUnit r) :
     ∃ c, θ = form c X Y ∧ ∀ J, f (c J) = D J := by
@@ -141,15 +112,6 @@ theorem prod {α : Type*} (s : Finset α) {n : α → ℕ} {a : α → PowerSeri
     rw [sum_insert hi, prod_insert hi, prod_insert hi]
     exact (h i (by simp)).mul (ih fun j hj => h j (by simp [hj]))
 
-theorem eval₂ (H : Polynomial B) {z : B} (hz : H.eval z = 0) (h : Lead 1 (a - PowerSeries.C z) c) :
-    Lead 1 (H.eval₂ PowerSeries.C a) (c * H.derivative.eval z) := by
-  obtain ⟨G, rfl⟩ := Polynomial.dvd_iff_isRoot.2 hz
-  have h0 : PowerSeries.constantCoeff a = z := by
-    obtain ⟨b, hb, -⟩ := h
-    simpa [sub_eq_zero] using congrArg PowerSeries.constantCoeff hb
-  have := h.mul (zero (G.eval₂ PowerSeries.C a))
-  simpa [Polynomial.hom_eval₂, h0] using this
-
 end Lead
 
 theorem HasExpansion.lead {f : R →+* B} {θ : R} {X Y : ι → R} {D : Finset ι → B}
@@ -161,49 +123,5 @@ theorem HasExpansion.lead {f : R →+* B} {θ : R} {X Y : ι → R} {D : Finset 
   choose b hb hb0 using hy
   refine ⟨form c a b, ?_, by simp only [map_form, h2, ha0, hb0]⟩
   simp only [h1, ha, hb, pow_one, form_smul]
-
-theorem exists_form (θ : R) (X Y : ι → R) (e : ι → R →+* R)
-    (he : ∀ i r, X i ∣ r - e i r) (hX : ∀ i j, j ≠ i → e i (X j) = X j)
-    (hY : ∀ i j, j ≠ i → e i (Y j) = Y j) (hc : ∀ i j r, e i (e j r) = e j (e i r))
-    (Θ : Finset ι → R) (h0 : Θ ∅ = θ) (hΘ : ∀ I, ∀ i ∉ I, e i (Θ I) = Y i * Θ (insert i I)) :
-    ∃ c, θ = form c X Y := by
-  have key : ∀ s : Finset ι, ∃ t : Finset ι → Finset ι → R, θ = ∑ J ∈ s.powerset, t J ∅ ∧
-      (∀ J I, Disjoint s I → (∏ i ∈ s, if i ∈ J then X i else Y i) ∣ t J I) ∧
-      ∀ J I, ∀ i ∉ I, i ∉ s → e i (t J I) = Y i * t J (insert i I) := by
-    intro s
-    induction s using Finset.induction_on with
-    | empty => exact ⟨fun _ => Θ, by simp [h0], by simp, fun _ I i hi _ => hΘ I i hi⟩
-    | insert a s ha ih =>
-      obtain ⟨t, h1, h2, h3⟩ := ih
-      refine ⟨fun J I => if a ∈ J then t (J.erase a) I - e a (t (J.erase a) I) else e a (t J I), ?_, ?_, ?_⟩
-      · rw [sum_powerset_insert ha, ← sum_add_distrib]
-        refine h1.trans (sum_congr rfl fun J hJ => ?_)
-        have : a ∉ J := fun h => ha (mem_powerset.1 hJ h)
-        simp [this]
-      · intro J I hI
-        rw [disjoint_insert_left] at hI
-        rw [prod_insert ha]
-        by_cases hJ : a ∈ J <;> simp only [hJ, if_true, if_false]
-        · obtain ⟨r, hr⟩ := h2 (J.erase a) I hI.2
-          have e1 : (∏ i ∈ s, if i ∈ J.erase a then X i else Y i) = ∏ i ∈ s, if i ∈ J then X i else Y i :=
-            prod_congr rfl fun i hi => by simp [ne_of_mem_of_not_mem hi ha]
-          have e2 : e a (∏ i ∈ s, if i ∈ J then X i else Y i) = ∏ i ∈ s, if i ∈ J then X i else Y i := by
-            rw [map_prod]
-            refine prod_congr rfl fun i hi => ?_
-            split_ifs
-            exacts [hX _ _ (ne_of_mem_of_not_mem hi ha), hY _ _ (ne_of_mem_of_not_mem hi ha)]
-          rw [hr, e1, map_mul, e2, ← mul_sub, mul_comm]
-          exact mul_dvd_mul_left _ (he a r)
-        · rw [h3 J I a hI.1 ha]
-          exact mul_dvd_mul_left _ (h2 _ _ (disjoint_insert_right.2 ⟨ha, hI.2⟩))
-      · intro J I i hi his
-        rw [mem_insert, not_or] at his
-        by_cases hJ : a ∈ J <;>
-          simp only [hJ, if_true, if_false, map_sub, hc i a, h3 _ I i hi his.2, map_mul, hY a i his.1, mul_sub]
-  obtain ⟨t, h1, h2, -⟩ := key univ
-  choose c hc using fun J => h2 J ∅ (by simp)
-  refine ⟨c, h1.trans ?_⟩
-  rw [powerset_univ]
-  exact sum_congr rfl fun J _ => by rw [hc, mono_eq_prod, mul_comm]
 
 end ArtinSoluble.Expansion

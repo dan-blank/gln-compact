@@ -83,25 +83,5 @@ theorem as_radii [CompleteSpace CC] [IsAlgClosed CC] (hL : Lin io β) (j : ℕ) 
     rw [e]
     exact hr1 i _ (as_gen_lev hL j i (hs i) n) ((hN1 i).trans (hmono i n hn))
 
-theorem as_level (hL : Lin io β) {μ : ℝ} (hμ : 0 < μ) : ∃ (j : ℕ) (B : ℝ), 0 < B ∧ (∀ i a, ‖β i a‖ ≤ B) ∧
-    ∀ Q : DiscCoordinates (lev j β), (p : ℝ) ^ (1 / 2 : ℝ) * ‖PowerSeries.coeff 1 (Q.l 0)‖⁻¹ ≤ μ ∧
-      ∀ i : Fin m, (p : ℝ) ^ (1 / 2 : ℝ) * ‖PowerSeries.coeff 1 (Q.l i.succ)‖⁻¹ ≤ B := by
-  have hp1 := c1_p_one (p := p)
-  have hp : (0 : ℝ) < p := zero_lt_one.trans hp1
-  obtain ⟨B, hB0, hB⟩ := exists_norm_linearForm_le (β := β) hL.1 fun i => (hL.2 i).2
-  have hq : 1 ≤ (p : ℝ) ^ (1 / 2 : ℝ) := Real.one_le_rpow hp1.le (by norm_num)
-  obtain ⟨j, hj⟩ := (eventually_le_prime_pow_mul (p := p) ((p : ℝ) ^ (1 / 2 : ℝ) * (p * B)) μ hμ).exists
-  have h1 : B ≤ (p : ℝ) ^ (1 / 2 : ℝ) * (p * B) :=
-    (le_mul_of_one_le_left hB0 hp1.le).trans (le_mul_of_one_le_left (by positivity) hq)
-  refine ⟨j, (p : ℝ) ^ (1 / 2 : ℝ) * (p * B) + 1, by positivity, fun i a => by linarith [hB i a], fun Q => ⟨?_, fun i => ?_⟩⟩
-  · have := Q.l_big 0 (((p : ℝ) ^ j)⁻¹ * B) fun a => by
-      simp only [lev, Fin.cons_zero, norm_mul, norm_pow, as_norm_p hL, inv_pow]
-      exact mul_le_mul_of_nonneg_left (hB 0 a) (by positivity)
-    refine (mul_le_mul_of_nonneg_left this (by positivity)).trans ?_
-    rw [← div_le_iff₀' (by positivity)] at hj
-    exact le_of_eq_of_le (by field_simp) hj
-  · have := Q.l_big i.succ B fun a => hB i.succ a
-    exact (mul_le_mul_of_nonneg_left this (by positivity)).trans (by linarith)
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent.LeafConnectionAssembly

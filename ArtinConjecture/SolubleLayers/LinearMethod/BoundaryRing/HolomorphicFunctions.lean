@@ -240,7 +240,6 @@ end Approx
 namespace Hol
 theorem const (v : V) : Hol fun _ : Chars G C => v := fun _ _ => .const v
 theorem apply (g : G) : Hol fun χ : Chars G C => (χ g : C) := fun _ _ => .apply g
-theorem poly (a : G →₀ V) : Hol (poly (C := C) a) := fun _ _ _ hε => ⟨a, fun _ _ => by simpa using hε.le⟩
 theorem add (h : Hol f) (k : Hol g) : Hol fun χ => f χ + g χ := fun U hU => (h U hU).add (k U hU)
 theorem sub (h : Hol f) (k : Hol g) : Hol fun χ => f χ - g χ := fun U hU => (h U hU).sub (k U hU)
 theorem smul {f : Chars G C → C} (h : Hol f) (k : Hol g) : Hol fun χ => f χ • g χ := fun U hU => (h U hU).smul hU (k U hU)
@@ -258,9 +257,6 @@ theorem det [Fintype α] [DecidableEq α] {f : Chars G C → Matrix α α A} (h 
     Hol fun χ => (f χ).det := by
   simp only [Matrix.det_apply']; exact sum _ fun _ _ => (const _).mul (prod _ fun _ _ => h _ _)
 theorem bdd (h : Hol f) (hU : Affinoid U) : ∃ B : ℝ, ∀ χ ∈ U, ‖f χ‖ ≤ B := (h U hU).unif.bdd hU.unif
-theorem tsum [CompleteSpace V] [IsUltrametricDist V] {F : α → Chars G C → V} (h : ∀ i, Hol (F i))
-    (k : ∀ U, Affinoid U → ∀ ε : ℝ, 0 < ε → ∀ᶠ i in cofinite, ∀ χ ∈ U, ‖F i χ‖ ≤ ε) : Hol fun χ => ∑' i, F i χ :=
-  fun U hU => (UnifLim.tsum (fun i => (h i U hU).unif) (k U hU)).approx
 theorem affine (h : Hol f) (χ₀ : Chars G C) (φ : G →ₜ* H) : Hol fun χ : Chars H C => f (χ₀ * χ.comp φ) :=
   fun _ hU => (h _ (hU.affine χ₀ φ)).affine hU χ₀ φ fun χ h => ⟨χ, h, rfl⟩
 theorem comp (h : Hol f) (φ : G →ₜ* H) : Hol fun χ : Chars H C => f (χ.comp φ) := by simpa using h.affine 1 φ

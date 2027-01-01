@@ -52,30 +52,4 @@ theorem times_mateO {x y} (h : ∀ E, J.app E ≫ (T.obj E).act a' b' y = E.act 
 
 end
 
-variable (𝔸 R) in
-theorem exists_twist (n) {a' b'} (h : a + n = a') (k : b + n = b') : ∃ (e : O 𝔸 R a ⟶ O 𝔸 R a' ⋙ FinPart.map (𝔸.twist R n))
-    (e' : O 𝔸 R b ⟶ O 𝔸 R b' ⋙ FinPart.map (𝔸.twist R n)), (∀ W, IsIso (e.app W)) ∧ (∀ W, IsIso (e'.app W)) ∧
-    ∀ x W, (timesO 𝔸 R x _ _).app W ≫ e.app W = e'.app W ≫ (FinPart.map (𝔸.twist R n)).map ((timesO 𝔸 R x _ _).app W) := by
-  subst h k
-  let J (a) : GrMod.eval (Deg ω) (ModuleCat.{0} R) (a + n) ⟶ GrMod.twistF _ _ n ⋙ GrMod.eval _ _ a := 𝟙 _
-  have i (a W) : IsIso ((mateO (J a) (𝔸.twistOf R n)).app W) := by
-    have : IsIso ((mate (J a)).app W.obj) := (GrMod.isIso_iff _).2 fun b => by
-      have has (d) : (Signs.poly ω (a + n)).Has (b + n) d ↔ (Signs.poly ω a).Has b d := and_congr .rfl (by simp [← add_assoc])
-      have e (d) (h : (Signs.poly ω a).Has b d) : Signs.ι _ _ b d ≫ ((mate (J a)).app W.obj).app b = (Signs.poly ω (a + n)).ι W.obj (b + n) d := by
-        obtain ⟨m, rfl, -⟩ := Signs.has_poly.1 h
-        rw [← gen_act, ← gen_act, Category.assoc, ((mate (J a)).app W.obj).comm]
-        exact gen_lift_assoc ..
-      refine ⟨Signs.desc _ _ (Signs.ι _ _ b), Signs.hom_ext fun d h => ?_, Signs.hom_ext fun d h => ?_⟩
-      · rw [← Category.assoc, e d h]; exact Signs.ι_desc ((has d).2 h) _
-      · exact (Signs.ι_desc_assoc h ..).trans (e d ((has d).1 h))
-    exact (isIso_iff_of_reflects_iso _ (isFin _).ι).1 (IsIso.comp_isIso' ((𝔸.of R).map_isIso ((mate (J a)).app W.obj)) inferInstance)
-  exact ⟨_, _, i a, i b, fun x => times_mateO (J a) (J b) _ fun _ => rfl⟩
-
-theorem Fits.twist (h : Fits F) {n} (p : 0 ≤ n) : Fits (F.comap (FinPart.map (𝔸.twist R n))) := by
-  refine ⟨fun Y z => (F.comap_dim ..).trans (h.low _ fun b l j m => (cohomologyLength_twist₂ ..).trans (z _ (add_nonneg l p) j m)), fun a W l j m => ?_⟩
-  obtain ⟨e, -, _, -⟩ := exists_twist 𝔸 R n (sub_add_cancel a n) (sub_add_cancel a n)
-  rw [F.comap_dim]
-  exact (F.dim_iso (((FinPart.map (𝔸.twist R n)).commShiftIso j).app _ ≪≫ (shiftFunctor _ j).mapIso (asIso (e.app W)).symm)).trans
-    (h.free _ W (sub_nonpos.2 (l.trans p)) j m)
-
 end FormsAsCovers.Hall.Angles.Free

@@ -52,65 +52,13 @@ namespace AreDense
 variable (h : AreDense j w)
 include h
 
-theorem pulls ⦃u : P → ℝ⦄ (c : IsConvex u) : IsConvex (u ∘ j) := (h.convex_iff _).2 ⟨u, c, rfl⟩
-
 theorem le (a : IsConvex u) (b : IsConvex v) {ε : ℝ} (z : 0 ≤ ε) (l : ∀ q, u (j q) ≤ v (j q) + ε * w (j q)) (p) : u p ≤ v p + ε * (2 * w p) :=
   let ⟨s, t, k⟩ := h.approach p
   le_of_tendsto_of_tendsto (t a) ((t b).add_const _) (k.mono fun i k => (l (s i)).trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left k z)))
 
-theorem le_iff (a : IsConvex u) (b : IsConvex v) : u ∘ j ≤ v ∘ j ↔ u ≤ v :=
-  ⟨fun l p => by simpa using h.le a b le_rfl (fun q => by simpa using l q) p, fun l _ => l _⟩
-
 open Classical in
 def ext (u : Q → ℝ) : P → ℝ := if c : IsConvex u then ((h.convex_iff u).1 c).choose else 0
 
-theorem ext_comp (c : IsConvex u) : h.ext (u ∘ j) = u := by
-  obtain ⟨a, e⟩ := ((h.convex_iff _).1 (h.pulls c)).choose_spec
-  rw [ext, dite_eq_left (h.pulls c)]
-  exact ((h.le_iff a c).1 e.le).antisymm ((h.le_iff c a).1 e.ge)
-
 end AreDense
 
-namespace Model
-variable (X : Model P d) {X₀ : Model P₀ d₀} (h : AreDense j X.weak)
-
-abbrev restrict : Model Q d where
-  k := X.k
-  F := X.F
-  E := X.E
-  chart := X.chart
-  val n q := X.val n (j q)
-  unit n φ := (h.mem_units _).2 ⟨_, X.unit n φ, rfl⟩
-  mono l := (X.mono l).imp fun _ => .imp_right fun e q => e (j q)
-  weak q := X.weak (j q)
-  le_weak q := (h.majorant_eq q).trans_le (X.le_weak _)
-  dense c ε z := by
-    obtain ⟨v, a, rfl⟩ := (h.convex_iff _).1 c
-    exact let ⟨n, Δ, q, l⟩ := X.dense a ε z; ⟨n, Δ, q, fun _ => l _⟩
-  vol u := X.vol (h.ext u)
-  vol_eq q := (X.vol_eq q).trans (congrArg X.vol (h.ext_comp (X.isConvex q)).symm)
-  vol_near c ε z := by
-    obtain ⟨u, a, rfl⟩ := (h.convex_iff _).1 c
-    obtain ⟨δ, o, near⟩ := X.vol_near a ε z
-    refine ⟨_, half_pos o, fun _ k l => ?_⟩
-    obtain ⟨v, b, rfl⟩ := (h.convex_iff _).1 k
-    rw [h.ext_comp a, h.ext_comp b]
-    exact near v b fun p => abs_le.2 ⟨by linarith [h.le a b (half_pos o).le (fun q => neg_le_sub_iff_le_add.1 (abs_le.1 (l q)).1) p],
-      by linarith [h.le b a (half_pos o).le (fun q => sub_le_iff_le_add'.1 (abs_le.1 (l q)).2) p]⟩
-
-variable {X}
-
-theorem NearlyContainsPolytopes.restrict (k : X.NearlyContainsPolytopes) : (X.restrict h).NearlyContainsPolytopes := fun _ c ε z => by
-  obtain ⟨v, a, rfl⟩ := (h.convex_iff _).1 c
-  exact let ⟨n, Δ, p, l⟩ := k a ε z; ⟨n, Δ, p, fun q => h.majorant_eq q ▸ l (j q)⟩
-
-abbrev Hom.restrict {pull} (f : X₀.Hom X pull) {ρ : Q → P₀} (e : ∀ u q, pull u (j q) = u (ρ q)) : X₀.Hom (X.restrict h) (· ∘ ρ) where
-  isPull := ⟨fun q => .inl ⟨ρ q, fun _ => rfl⟩, fun {u} c => (h.convex_iff _).2 ⟨_, f.isPull.convex c, funext (e u)⟩⟩
-  change := f.change
-  exp := f.exp
-  maps := f.maps
-  val n φ := funext fun q => (congrFun (f.val n φ) (j q)).trans (e ..)
-  weak := f.weak.imp fun _ => .imp_right fun l q => (e X₀.weak q).ge.trans (l (j q))
-
-end Model
 end FormsAsCovers.Summit

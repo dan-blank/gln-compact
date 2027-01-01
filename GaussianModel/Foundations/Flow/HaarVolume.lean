@@ -89,7 +89,5 @@ theorem isOpenMap : IsOpenMap f := MonoidHom.isOpenMap_of_sigmaCompact f.toMonoi
 
 theorem isOpenQuotientMap : IsOpenQuotientMap f := ⟨f.surjective, map_continuous f, f.isOpenMap⟩
 
-theorem uniformContinuous : UniformContinuous f := uniformContinuous_of_continuousAt_one f (map_continuous f).continuousAt
-
 end Hom
 end GaussianFoundations.Flow

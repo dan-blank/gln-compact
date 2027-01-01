@@ -7,10 +7,6 @@ variable {p : ℕ} [Fact p.Prime] {α G Λ Λ' : Type} [CommGroup G] [Topologica
   [CommRing Λ] [IsLocalRing Λ] [IsNoetherianRing Λ] [PComplete p Λ]
   [CommRing Λ'] [IsLocalRing Λ'] [IsNoetherianRing Λ'] [PComplete p Λ'] (E : Edge p G)
 
-variable (Λ) in
-theorem extends_ofD : Bdry.Extends (E.ofD Λ) (push Λ E.incl).toRingHom :=
-  ⟨by simp, fun a ha => by simpa using E.isHom_incl.I_le (.id Λ) ha⟩
-
 structure TameBasis where
   ι : Type
   r : C(G, E.D)
@@ -30,11 +26,6 @@ variable {E} (B : E.TameBasis) (i : B.ι) {x : E.𝔸 Λ}
 
 theorem mem_iff {k : ℕ} {a : Iwasawa Λ G} : a ∈ E.I Λ ^ k ↔ ∀ i, B.e Λ a i ∈ E.units.I Λ ^ k := by
   rw [E.I_eq_map_units Λ, ← Ideal.map_pow, Bdry.mem_map_iff_of_pi (push Λ E.incl).toRingHom (B.e Λ) (B.e_mul Λ)]
-
-theorem e_mapCoeff (f : Λ →+* Λ') (a) : B.e Λ' (mapCoeff G f a) i = mapCoeff _ f (B.e Λ a i) :=
-  integral_bijective.1 <| AddMonoidHom.ext fun ψ => by
-    rw [B.integral_e Λ', integral_map f.toAddMonoidHom (x := a) (y := mapCoeff G f a) (by simp),
-      integral_map f.toAddMonoidHom (x := B.e Λ a i) (y := mapCoeff _ f (B.e Λ a i)) (by simp), B.integral_e Λ]
 
 variable (Λ) in
 theorem exists_coeff : ∃ L : E.𝔸 Λ →+ E.units.𝔸 Λ, (∀ (a : Iwasawa Λ G) (n : ℕ), L (algebraMap _ _ a * Bdry.inv _ _ ^ n) =
@@ -61,34 +52,6 @@ theorem mem_of_coeff {k : ℕ} (h : ∀ i, B.coeff Λ i x ∈ E.units.𝕀 Λ ^ 
 
 theorem ext {y : E.𝔸 Λ} (h : ∀ i, B.coeff Λ i x = B.coeff Λ i y) : x = y :=
   sub_eq_zero.1 (Adic.eq_zero (E.𝕀 Λ) fun _ => B.mem_of_coeff (by simp [h]))
-
-theorem exists_isUnit (h : x ∉ E.𝕀 Λ) : ∃ i, IsUnit (B.coeff Λ i x) := by
-  contrapose! h
-  simpa using B.mem_of_coeff (x := x) (k := 1) (by simpa [E.units.isUnit_iff rfl] using h)
-
-theorem hasExp {c m b} (h : x.HasExp c m b) : (B.coeff Λ i x).HasExp c m fun k => B.e Λ (b k) i :=
-  ⟨fun k => B.mem_iff.1 (h.mem k) i, fun K => by simpa only [map_sub, map_sum, coeff_term] using B.coeff_mem i (h.sub_mem K)⟩
-
-theorem isOver (h : x.IsOver) : (B.coeff Λ i x).IsOver := by obtain ⟨c, m, b, h⟩ := h; exact ⟨c, m, _, B.hasExp i h⟩
-
-theorem coeff_ofD_mul (b : E.units.𝔸 Λ) (x) : B.coeff Λ i (E.ofD Λ b * x) = b * B.coeff Λ i x := by
-  refine Bdry.eq_of_terms (E.units.𝕀 Λ) (fun b => B.coeff Λ i (E.ofD Λ b * x)) (· * B.coeff Λ i x) (fun k a b h => ?_)
-    (fun k a b h => by rw [← sub_mul]; exact Ideal.mul_mem_right _ _ h) (fun a n => ?_) b
-  · simpa only [map_sub, sub_mul] using B.coeff_mem i (Ideal.mul_mem_right x _ ((E.extends_ofD Λ).mem_pow h))
-  generalize e : algebraMap _ (E.units.𝔸 Λ) a * Bdry.inv _ _ ^ n = b
-  refine Bdry.eq_of_terms (E.units.𝕀 Λ) (fun x => B.coeff Λ i (E.ofD Λ b * x)) (b * B.coeff Λ i ·) (fun k x y h => ?_)
-    (fun k x y h => ?_) (fun c m => ?_) x
-  · simpa only [map_sub, mul_sub] using B.coeff_mem i (Ideal.mul_mem_left _ (E.ofD Λ b) h)
-  · simpa only [map_sub, mul_sub] using Ideal.mul_mem_left _ b (B.coeff_mem i h)
-  rw [← e, (E.extends_ofD Λ).term (E.push_T Λ), mul_mul_mul_comm, ← RingHom.map_mul, ← pow_add, coeff_term, coeff_term,
-    AlgHom.toRingHom_eq_coe, RingHom.coe_coe, B.e_mul Λ, RingHom.map_mul]
-  ring
-
-theorem coeff_spec (f : Λ →+* Λ') [IsLocalHom f] (x) : B.coeff Λ' i (E.spec f x) = E.units.spec f (B.coeff Λ i x) :=
-  Bdry.eq_of_terms (E.units.𝕀 Λ') (fun x => B.coeff Λ' i (E.spec f x)) (fun x => E.units.spec f (B.coeff Λ i x))
-    (fun k x y h => by simpa only [map_sub] using B.coeff_mem i ((E.extends_spec f).mem_pow h))
-    (fun k x y h => by simpa only [map_sub] using (E.units.extends_spec f).mem_pow (B.coeff_mem i h))
-    (fun a n => by rw [spec_term, coeff_term, coeff_term, spec_term, e_mapCoeff]) x
 
 end TameBasis
 
@@ -123,22 +86,6 @@ theorem eq_zero_of_spec {x : E.𝔸 Λ} (h : ∀ i, E.spec (f i) x = 0) : x = 0 
   refine (map_eq_zero_iff _ (map_id_injective Λ k)).1 ((E'.coord Λ hD).eq_zero fun n => eq_zero_of_mapCoeff f hf fun i => ?_)
   rw [E.mapCoeff_coeff hD k (f i) (b := 0) (by rw [h, map_zero]), map_zero]
 
-theorem exists_measure_of_spec {x : E.𝔸 Λ} (h : ∀ i, ∃ a : Iwasawa (Λi i) G, E.spec (f i) x = algebraMap _ _ a) :
-    ∃ a : Iwasawa Λ G, x = algebraMap _ _ a := by
-  obtain ⟨E', hD, k⟩ := E.exists_top
-  refine ((E'.coord Λ hD).exists_eq_algebraMap (x := map k (.id Λ) x) fun n hn => eq_zero_of_mapCoeff f hf fun i => ?_).imp
-    fun a ha => map_id_injective Λ k (by simp [ha])
-  rw [E.mapCoeff_coeff hD k (f i) (h i).choose_spec, Bdry.Coord.co_neg _ hn]
-
-theorem exists_eq_ofD_mul_of_spec {x y : E.𝔸 Λ} (hx : x.Primitive) (b : ∀ i, E.units.𝔸 (Λi i))
-    (h : ∀ i, E.spec (f i) y = E.ofD _ (b i) * E.spec (f i) x) :
-    ∃ b₀ : E.units.𝔸 Λ, y = E.ofD Λ b₀ * x ∧ ∀ i, E.units.spec (f i) b₀ = b i := by
-  obtain ⟨B⟩ := E.nonempty_tameBasis
-  obtain ⟨j, hj⟩ := B.exists_isUnit fun h => hx (Ideal.le_radical h)
-  obtain ⟨b₀, e⟩ := hj.dvd (a := B.coeff Λ j y)
-  have k i : E.units.spec (f i) b₀ = b i := (hj.map (E.units.spec (f i))).mul_left_cancel <| by
-    rw [← map_mul, ← e, ← B.coeff_spec, h, B.coeff_ofD_mul, B.coeff_spec, mul_comm]
-  exact ⟨b₀, sub_eq_zero.1 (E.eq_zero_of_spec f hf fun i => by rw [map_sub, map_mul, spec_map, k, h, sub_self]), k⟩
 end
 
 variable (p) in

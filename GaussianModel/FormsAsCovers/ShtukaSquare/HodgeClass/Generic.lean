@@ -116,11 +116,6 @@ include h
 
 theorem proper : IsProper c := ⟨by simp [Chain.z, h.anomaly], by simp [Chain.z, h.anomaly'], h.outside⟩
 
-theorem G_shrink {k : ℚ} (φ) : c.G (shrink k φ) = c.G φ := by
-  obtain rfl | z := eq_or_ne k 0
-  · simp [shrink]
-  simp [c.G_shrink z, h.anomaly, h.anomaly']
-
 omit [HasField n] h in
 theorem _root_.FormsAsCovers.Blur.Hodge.anomaly_mirror_smul (c : Chain n) (g : GL (Fin n) 𝔸) {k : ℚ} (z : k ≠ 0) :
     (g • c).mirror.anomaly k = (absDet g)⁻¹ * c.mirror.anomaly k := by
@@ -135,10 +130,6 @@ protected theorem smul {g} (m : g ∈ linearGL n) : IsGeneric (g • c) := ⟨h.
   simp [anomaly_mirror_smul c g z, h.anomaly'], (h.proper.smul g).outside⟩
 
 protected theorem isGeneric_fmirror : IsGeneric c.fieldMirror := ⟨h.fixed.isFixed_fieldMirror, by simp [h.anomaly'], by simp [h.anomaly], h.proper.isProper_fmirror.outside⟩
-
-theorem same {c' : Chain n} (e : c'.val = c.val) : IsGeneric c' :=
-  have s : Same c c' := ⟨G_eq_of_val e.symm⟩
-  ⟨h.fixed.of_val e, s.anomaly ▸ h.anomaly, s.mirror.anomaly ▸ h.anomaly', (h.proper.same s).outside⟩
 
 theorem G_eq (φ : Test (Fin n) ℝ) : c.G φ = omega c * φ 0 + omega c.mirror * (∫ x, φ x) + divisor c φ := by
   rw [h.proper.G_eq, h.proper.period_eq (h.anomaly _), h.proper.mirror.period_eq (h.anomaly' _), Test.mirror_apply_zero]

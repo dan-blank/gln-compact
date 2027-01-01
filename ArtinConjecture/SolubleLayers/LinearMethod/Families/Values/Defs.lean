@@ -35,16 +35,5 @@ def roots : Roots p ℂ_[p] where
   e := .comp ⟨Units.map (algebraMap (PadicAlgCl p) ℂ_[p]).toMonoidHom, (continuous_algebraMap _ _).units_map _⟩ 𝔰.𝔈.e
   ker x := (map_eq_one_iff _ (Units.map_injective (algebraMap (PadicAlgCl p) ℂ_[p]).injective)).trans (𝔰.𝔈.ker x)
 
-def values (W : Basic) : Values B W where
-  per := 𝔰.per
-  per_ne t k := by
-    have := (𝔰.𝔭.isEis t).ne
-    unfold per; split_ifs
-    exacts [mul_ne_zero (Nat.cast_ne_zero.2 (Nat.factorial_ne_zero _)) (zpow_ne_zero _ this),
-      zpow_ne_zero _ (div_ne_zero ((map_ne_zero _).2 (neg_ne_zero.2 Complex.two_pi_I_ne_zero)) this)]
-  z := 𝔰.roots
-  u K _ _ t ϰ n χ := (𝔰.vec W K).u t (ϰ.toMonoidHom.comp (Units.map (Vec.ofUnramifiedQuadraticIntegers (𝔰.F K)).toMonoidHom)) n χ *
-    ((ϰ * χ ^ W.N) (Values.pUnit K) : ℂ_[p]) ^ (n / 2)
-
 end Source
 end ArtinSoluble.L.Fam

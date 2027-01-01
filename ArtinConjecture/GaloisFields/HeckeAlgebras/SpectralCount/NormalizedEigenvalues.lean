@@ -49,35 +49,4 @@ theorem esymm_big (s : Multiset ℂ) (N i : ℕ) (hs : Multiset.card s = N) (hi 
   simp
 
 open AutomorphyLiftingStatement (Ql)
-theorem norm_normalizedEigenvalue_off_p {k : CharactersWithLocalConditions.Fld} [NumberField k] [IsCMField k] {N : ℕ} (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ)
-    (κ f : ℕ) (w₀ : AdelicSymplecticBasics.Pl k) (b : AdelicSymplecticBasics.Pl k × ℕ) (hb : b.1 ≠ w₀) (hp : (p : 𝓞 k) ∉ b.1.asIdeal)
-    (hN : Odd N) (s₁ s₂ : Multiset ℂ) :
-    ‖ArtinGalois.DC.nv (N := N) p ι κ f w₀ b (UnitaryTraceFormula.ev b.1 N b.2 s₁) - ArtinGalois.DC.nv (N := N) p ι κ f w₀ b (UnitaryTraceFormula.ev b.1 N b.2 s₂)‖ =
-      ‖ι.symm (s₁.esymm b.2 - s₂.esymm b.2)‖ := by
-  obtain ⟨m, hm⟩ := even_iN (i := b.2) hN
-  unfold ArtinGalois.DC.nv
-  rw [if_neg hb, if_neg hb, ev_eq _ _ _ _ m hm, ev_eq _ _ _ _ m hm, ← map_sub, ← mul_sub, map_mul, map_pow,
-    map_natCast, norm_mul, norm_pow, norm_absNorm _ p hp, one_pow, one_mul]
-
-theorem normalizedEigenvalue_at_w0 {k : CharactersWithLocalConditions.Fld} [NumberField k] [IsCMField k] {N : ℕ} (p : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ)
-    (κ f : ℕ) (w₀ : AdelicSymplecticBasics.Pl k) (b : AdelicSymplecticBasics.Pl k × ℕ) (hb : b.1 = w₀) (hq : (SymplecticTransfer.qv w₀ : ℝ) = p ^ f)
-    (hκ : 0 < κ) (hN : Odd N) (s₁ s₂ : Multiset ℂ) :
-    ArtinGalois.DC.nv (N := N) p ι κ f w₀ b (UnitaryTraceFormula.ev b.1 N b.2 s₁) - ArtinGalois.DC.nv (N := N) p ι κ f w₀ b (UnitaryTraceFormula.ev b.1 N b.2 s₂) =
-      (p : Ql p) ^ (f * (κ * b.2 * (N - b.2) / 2)) * ι.symm (s₁.esymm b.2 - s₂.esymm b.2) := by
-  obtain ⟨m, hm⟩ := even_iN (i := b.2) hN
-  have hA : Ideal.absNorm b.1.asIdeal = p ^ f := by
-    rw [hb]; unfold SymplecticTransfer.qv at hq; exact_mod_cast hq
-  have e1 : (κ - 1) * b.2 * (N - b.2) / 2 = (κ - 1) * m := by
-    rw [mul_assoc, hm, show (κ - 1) * (m + m) = 2 * ((κ - 1) * m) by ring]
-    exact Nat.mul_div_cancel_left _ two_pos
-  have e2 : κ * b.2 * (N - b.2) / 2 = κ * m := by
-    rw [mul_assoc, hm, show κ * (m + m) = 2 * (κ * m) by ring]
-    exact Nat.mul_div_cancel_left _ two_pos
-  have e3 : f * ((κ - 1) * m) + f * m = f * (κ * m) := by
-    obtain ⟨j, rfl⟩ : ∃ j, κ = j + 1 := ⟨κ - 1, by omega⟩
-    simp only [Nat.add_sub_cancel]; ring
-  unfold ArtinGalois.DC.nv
-  rw [if_pos hb, if_pos hb, ev_eq _ _ _ _ m hm, ev_eq _ _ _ _ m hm, hA, ← mul_sub, ← map_sub, ← mul_sub, map_mul, map_pow,
-    map_natCast, ← mul_assoc, e1, e2, Nat.cast_pow, ← pow_mul, ← pow_add, e3]
-
 end ArtinGaloisProofs.B3spec

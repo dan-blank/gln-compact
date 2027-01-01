@@ -29,13 +29,6 @@ def Spans (M : C.Mod) (Q : C.Cx) (S : Set (Deg C.H)) (ε : ℝ) : Prop :=
 
 variable {C}
 
-theorem Spans.twist {M Q S} (h : C.Spans M Q S ε) (g) : C.Spans (M.twist g) ((Shear.tw _ _ g).obj Q) {c | c + g ∈ S} ε := by
-  obtain ⟨T, u, v, k⟩ := h
-  obtain ⟨e⟩ : Nonempty (coh 0 ((Shear.tw _ _ g).obj Q) ≅ (coh 0 Q).twist g) := Rate.Fast.rows_tw 0 g Q
-  refine ⟨T.twist g, (GrMod.twistF _ _ g).map u, (GrMod.twistF _ _ g).map v ≫ e.inv, fun c m => le_of_eq_of_le ?_ (k _ m)⟩
-  rw [Frame.irreg_tw]
-  exact congrArg (_ + · + _) (isoError_comp_iso (v.app (c + g)) ((GrMod.eval _ _ c).mapIso e).inv)
-
 end Cover
 
 variable {C : ι → Cover X} {Z : ∀ i, Set (Form ((C i).Y.all.deg (C i).H))} {h : ∀ i, Deg (C i).H} {am : ∀ i, IsAmple (C i).A (h i)} {M M' : ∀ i, (C i).Mod}

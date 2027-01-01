@@ -42,13 +42,6 @@ theorem Bd.pow {a : ℝ} {M : Matrix (Fin 2) (Fin 2) k} (ha : 0 ≤ a) (a1 : a �
   induction n with
   | zero => simpa using h
   | succ n ih => rw [pow_succ M, pow_succ a]; exact ih.mul (pow_nonneg ha _) ha h
-theorem natCast_matrix_mul_apply (c : ℕ) (M : Matrix (Fin 2) (Fin 2) k) (i j) :
-    ((c : Matrix (Fin 2) (Fin 2) k) * M) i j = (c : k) * M i j := by
-  rw [← nsmul_eq_mul, Matrix.smul_apply, nsmul_eq_mul]
-theorem Bd.nat {a : ℝ} {M : Matrix (Fin 2) (Fin 2) k} (h : Bd a M) (c : ℕ) : Bd a ((c : Matrix (Fin 2) (Fin 2) k) * M) := by
-  intro i j
-  rw [natCast_matrix_mul_apply, norm_mul]
-  exact (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_natCast_le_one k c)).trans (h i j)
 theorem Bd.sum {a : ℝ} (ha : 0 ≤ a) {s : Finset ℕ} {f : ℕ → Matrix (Fin 2) (Fin 2) k} (h : ∀ x ∈ s, Bd a (f x)) :
     Bd a (∑ x ∈ s, f x) := by
   classical
@@ -57,179 +50,6 @@ theorem Bd.sum {a : ℝ} (ha : 0 ≤ a) {s : Finset ℕ} {f : ℕ → Matrix (Fi
   | insert x s hx ih =>
     rw [Finset.sum_insert hx]
     exact (h x (by simp)).add (ih fun y hy => h y (by simp [hy]))
-theorem le_prime {l p : ℕ} (hl : l.Prime) (hp : p.Prime) (h1 : ‖(l : k)‖ < 1) : ‖(l : k)‖ ≤ ‖(p : k)‖ := by
-  by_cases e : p = l
-  · rw [e]
-  have c : IsCoprime (p : ℤ) (l : ℤ) := Nat.isCoprime_iff_coprime.2 ((Nat.coprime_primes hp hl).2 e)
-  obtain ⟨a, b, h⟩ := c
-  have h' : (a : k) * p + b * l = 1 := by exact_mod_cast congrArg (Int.cast : ℤ → k) h
-  have hi : ∀ z : ℤ, ‖(z : k)‖ ≤ 1 := IsUltrametricDist.norm_intCast_le_one k
-  have : (1 : ℝ) ≤ max ‖(p : k)‖ ‖(l : k)‖ := by
-    have := IsUltrametricDist.norm_add_le_max ((a : k) * p) (b * l)
-    rw [h', norm_one, norm_mul, norm_mul] at this
-    exact this.trans (max_le_max (mul_le_of_le_one_left (norm_nonneg _) (hi a))
-      (mul_le_of_le_one_left (norm_nonneg _) (hi b)))
-  rcases le_max_iff.1 this with h | h
-  · exact h1.le.trans h
-  · linarith
-theorem no_tors {g : GL (Fin 2) k} {l p : ℕ} (hl : l.Prime) (hp : p.Prime) (h0 : (l : k) ≠ 0)
-    (h1 : ‖(l : k)‖ < 1) (hg : Bd (‖(l : k)‖ ^ 2) (g.val - 1)) (e : g ^ p = 1) : g = 1 := by
-  by_contra hne
-  set y : Matrix (Fin 2) (Fin 2) k := g.val - 1 with hy
-  have y0 : y ≠ 0 := fun h => hne (Units.ext (sub_eq_zero.1 h))
-  set ρ := ‖(l : k)‖ with hρ
-  have ρ0 : 0 < ρ := norm_pos_iff.2 h0
-  obtain ⟨⟨i, j⟩, -, hm⟩ := Finset.exists_max_image (Finset.univ : Finset (Fin 2 × Fin 2))
-    (fun q => ‖y q.1 q.2‖) ⟨(0, 0), by simp⟩
-  set δ := ‖y i j‖ with hδ
-  have yd : Bd δ y := fun a b => hm (a, b) (by simp)
-  have δ0 : 0 < δ := by
-    refine lt_of_le_of_ne (norm_nonneg _) fun h => y0 ?_
-    ext a b
-    exact norm_le_zero_iff.1 (h ▸ yd a b)
-  have δρ : δ ≤ ρ ^ 2 := hg i j
-  have δ1 : δ < 1 := by nlinarith
-  have p2 := hp.two_le
-  have key : (y + 1) ^ p = y ^ p + 1 + (p : Matrix (Fin 2) (Fin 2) k) * y *
-      ∑ c ∈ Finset.Ioo 0 p, y ^ (c - 1) * ((p.choose c / p : ℕ) : Matrix (Fin 2) (Fin 2) k) := by
-    simpa using (Commute.one_right y).add_pow_prime_eq hp
-  have gp : (y + 1) ^ p = 1 := by
-    have : (g ^ p).val = 1 := by rw [e]; rfl
-    simpa [hy] using this
-  have split : Finset.Ioo 0 p = insert 1 (Finset.Ioo 1 p) := by
-    ext x; simp only [Finset.mem_Ioo, Finset.mem_insert]; omega
-  rw [gp, split, Finset.sum_insert (by simp)] at key
-  have c1 : (p.choose 1 / p : ℕ) = 1 := by simp [hp.pos]
-  rw [c1] at key
-  set S := ∑ c ∈ Finset.Ioo 1 p, y ^ (c - 1) * ((p.choose c / p : ℕ) : Matrix (Fin 2) (Fin 2) k) with hS
-  have Sd : Bd δ S := by
-    refine Bd.sum δ0.le fun c hc => ?_
-    obtain ⟨c', rfl⟩ : ∃ c', c = c' + 2 := ⟨c - 2, by have := (Finset.mem_Ioo.1 hc).1; omega⟩
-    rw [← Nat.cast_comm, show c' + 2 - 1 = c' + 1 by omega]
-    exact ((yd.pow δ0.le δ1.le c').mono (by simpa using pow_le_of_le_one δ0.le δ1.le (Nat.succ_ne_zero c'))).nat _
-  have yS : Bd (δ * δ) (y * S) := yd.mul δ0.le δ0.le Sd
-  have yp : Bd (δ ^ p) (y ^ p) := by
-    obtain ⟨p', hp'⟩ : ∃ p', p = p' + 1 := ⟨p - 1, by omega⟩
-    rw [hp']; exact yd.pow δ0.le δ1.le p'
-  have eqM : (p : Matrix (Fin 2) (Fin 2) k) * y = - y ^ p - (p : Matrix (Fin 2) (Fin 2) k) * (y * S) := by
-    have h := key
-    simp only [pow_zero, Nat.sub_self, Nat.cast_one, mul_one, mul_add, mul_assoc] at h
-    have h2 : (p : Matrix (Fin 2) (Fin 2) k) * y - (- y ^ p - (p : Matrix (Fin 2) (Fin 2) k) * (y * S)) =
-        (y ^ p + 1 + ((p : Matrix (Fin 2) (Fin 2) k) * y + (p : Matrix (Fin 2) (Fin 2) k) * (y * S))) - 1 := by abel
-    rw [← h, sub_self] at h2
-    exact sub_eq_zero.1 h2
-  have eq : ((p : k)) * y i j = - (y ^ p) i j - (p : k) * (y * S) i j := by
-    have := congrFun (congrFun eqM i) j
-    simpa only [natCast_matrix_mul_apply, Matrix.sub_apply, Matrix.neg_apply] using this
-  have pρ : ρ ≤ ‖(p : k)‖ := le_prime hl hp h1
-  have pp : 0 < ‖(p : k)‖ := ρ0.trans_le pρ
-  have b := IsUltrametricDist.norm_add_le_max (- (y ^ p) i j) (-((p : k) * (y * S) i j))
-  rw [← sub_eq_add_neg, ← eq, norm_mul, norm_neg, norm_neg, norm_mul] at b
-  rcases le_max_iff.1 b with h | h
-  · have : ‖(p : k)‖ * δ ≤ δ ^ p := h.trans (yp i j)
-    have d2 : δ ^ p ≤ δ ^ 2 := pow_le_pow_of_le_one δ0.le δ1.le p2
-    have : ‖(p : k)‖ ≤ δ := by nlinarith
-    nlinarith
-  · have : δ ≤ ‖(y * S) i j‖ := le_of_mul_le_mul_left h pp
-    have := this.trans (yS i j)
-    nlinarith
-theorem fin_tors (J : Subgroup (GL (Fin 2) k)) {l : ℕ} (hl : l.Prime) (h0 : (l : k) ≠ 0) (h1 : ‖(l : k)‖ < 1)
-    (hJ : ∀ g ∈ J, Bd (‖(l : k)‖ ^ 2) (g.val - 1)) {g : GL (Fin 2) k} (hg : g ∈ J) (hf : IsOfFinOrder g) : g = 1 := by
-  by_contra hne
-  have n0 := hf.orderOf_pos
-  have n1 : orderOf g ≠ 1 := fun h => hne (orderOf_eq_one_iff.1 h)
-  obtain ⟨p, hp, d⟩ := Nat.exists_prime_and_dvd n1
-  have e : (g ^ (orderOf g / p)) ^ p = 1 := by
-    rw [← pow_mul, Nat.div_mul_cancel d, pow_orderOf_eq_one]
-  have := no_tors hl hp h0 h1 (hJ _ (pow_mem hg _)) e
-  exact pow_ne_one_of_lt_orderOf (Nat.div_pos (Nat.le_of_dvd n0 d) hp.pos).ne'
-    (Nat.div_lt_self n0 hp.one_lt) this
-variable (k) in
-def IntegerAddSubgroup : AddSubgroup k where
-  carrier := {x | ‖x‖ ≤ 1}
-  add_mem' := fun ha hb => norm_add_le_of_le_ultrametric₂ ha hb
-  zero_mem' := by simp
-  neg_mem' := fun h => by simpa using h
-theorem zmod_tors {N : ℕ} (hN : 1 < N) : ∃ f : ZMod N →+ AddCircle (1 : ℚ), Function.Injective f ∧
-    ∀ x : AddCircle (1 : ℚ), N • x = 0 → x ∈ f.range := by
-  have : NeZero N := ⟨by omega⟩
-  set g : AddCircle (1 : ℚ) := (((1 : ℚ) / (N : ℚ) : ℚ) : AddCircle (1 : ℚ)) with hg
-  have og : addOrderOf g = N := AddCircle.addOrderOf_period_div (by omega)
-  have Ng : N • g = 0 := og ▸ addOrderOf_nsmul_eq_zero g
-  let f : ZMod N →+ AddCircle (1 : ℚ) := ZMod.lift N ⟨zmultiplesHom _ g, by simpa using Ng⟩
-  have fz : ∀ i : ℤ, f (i : ZMod N) = i • g := fun i => by simp [f, ZMod.lift_coe]
-  refine ⟨f, (injective_iff_map_eq_zero f).2 fun z hz => ?_, fun x hx => ?_⟩
-  · have h := fz (z.val : ℤ)
-    simp only [Int.cast_natCast, ZMod.natCast_zmod_val, hz, natCast_zsmul] at h
-    have := addOrderOf_dvd_of_nsmul_eq_zero h.symm
-    rw [og] at this
-    rw [← ZMod.natCast_zmod_val z]
-    exact (ZMod.natCast_eq_zero_iff _ _).2 this
-  · obtain ⟨r, rfl⟩ := QuotientAddGroup.mk_surjective x
-    have h : (((N • r : ℚ)) : AddCircle (1 : ℚ)) = 0 := hx
-    obtain ⟨z, hz⟩ := (AddCircle.coe_eq_zero_iff _).1 h
-    refine ⟨(z : ZMod N), ?_⟩
-    rw [fz, hg]
-    have N0 : (N : ℚ) ≠ 0 := by exact_mod_cast (by omega : N ≠ 0)
-    have : z • ((1 : ℚ) / (N : ℚ)) = r := by
-      simp only [zsmul_eq_mul, mul_one, nsmul_eq_mul] at hz ⊢
-      rw [hz]; field_simp
-    rw [← this]; rfl
-theorem ex_tau {l : ℕ} (m : ℕ) (hl : l.Prime) (h0 : (l : k) ≠ 0) (h1 : ‖(l : k)‖ < 1) :
-    ∃ τ : IntegerAddSubgroup k →+ ZMod (l ^ m), Function.Surjective τ ∧ ∀ x : IntegerAddSubgroup k, ‖x.1‖ ≤ ‖(l : k)‖ ^ m → τ x = 0 := by
-  cases m with
-  | zero =>
-    have : Subsingleton (ZMod (l ^ 0)) := by rw [pow_zero]; infer_instance
-    exact ⟨0, fun _ => ⟨0, Subsingleton.elim _ _⟩, fun _ _ => Subsingleton.elim _ _⟩
-  | succ m =>
-    have := Fact.mk hl
-    set ρ := ‖(l : k)‖ with hρ
-    have ρ0 : 0 < ρ := norm_pos_iff.2 h0
-    have hN : 1 < l ^ (m + 1) := Nat.one_lt_pow (by omega) hl.one_lt
-    let P : AddSubgroup (IntegerAddSubgroup k) :=
-      { carrier := {x | ‖x.1‖ ≤ ρ ^ (m + 1)}
-        add_mem' := fun ha hb => norm_add_le_of_le_ultrametric₂ ha hb
-        zero_mem' := by simp; positivity
-        neg_mem' := fun h => by simpa using h }
-    have ln : ∀ n : ℕ, ‖((l : k) ^ n)‖ ≤ 1 := fun n => by
-      rw [norm_pow]; exact pow_le_one₀ ρ0.le h1.le
-    let e0 : IntegerAddSubgroup k := ⟨(l : k) ^ m, ln m⟩
-    let one : IntegerAddSubgroup k := ⟨1, by simp [IntegerAddSubgroup]⟩
-    have a0 : (QuotientAddGroup.mk e0 : IntegerAddSubgroup k ⧸ P) ≠ 0 := fun h => by
-      have h' : e0 ∈ P := (QuotientAddGroup.eq_zero_iff _).1 h
-      have : ρ ^ m ≤ ρ ^ (m + 1) := by simpa [P, e0, norm_pow] using h'
-      rw [pow_succ] at this
-      nlinarith [pow_pos ρ0 m]
-    obtain ⟨c, hc⟩ := CharacterModule.exists_character_apply_ne_zero_of_ne_zero a0
-    let cc : IntegerAddSubgroup k →+ AddCircle (1 : ℚ) := AddMonoidHom.comp (show (IntegerAddSubgroup k ⧸ P) →+ AddCircle (1 : ℚ) from c) (QuotientAddGroup.mk' P)
-    have Pk : ∀ x ∈ P, cc x = 0 := fun x hx => by
-      have : (QuotientAddGroup.mk x : IntegerAddSubgroup k ⧸ P) = 0 := (QuotientAddGroup.eq_zero_iff _).2 hx
-      show c (QuotientAddGroup.mk x) = 0
-      rw [this]; exact map_zero (show (IntegerAddSubgroup k ⧸ P) →+ AddCircle (1 : ℚ) from c)
-    have Nk : ∀ x, l ^ (m + 1) • cc x = 0 := fun x => by
-      rw [← map_nsmul]
-      refine Pk _ ?_
-      show ‖((l ^ (m + 1) • x : IntegerAddSubgroup k) : k)‖ ≤ ρ ^ (m + 1)
-      have : ((l ^ (m + 1) • x : IntegerAddSubgroup k) : k) = (l : k) ^ (m + 1) * x.1 := by simp
-      rw [this, norm_mul, norm_pow]
-      exact mul_le_of_le_one_right (by positivity) x.2
-    obtain ⟨f, fi, fr⟩ := zmod_tors hN
-    let τ : IntegerAddSubgroup k →+ ZMod (l ^ (m + 1)) := (AddMonoidHom.ofInjective fi).symm.toAddMonoidHom.comp
-      (cc.codRestrict f.range fun x => fr _ (Nk x))
-    have fτ : ∀ x, f (τ x) = cc x := fun x => by
-      simp [τ]
-    refine ⟨τ, fun z => ?_, fun x hx => fi (by rw [fτ, map_zero]; exact Pk x hx)⟩
-    have oθ : addOrderOf (τ one) = l ^ (m + 1) := by
-      rw [← addOrderOf_injective f fi, fτ]
-      refine addOrderOf_eq_prime_pow (fun h => hc ?_) (Nk one)
-      rw [← map_nsmul] at h
-      have : l ^ m • one = e0 := by ext; simp [e0, one]
-      rw [this] at h
-      exact h
-    have top : AddSubgroup.zmultiples (τ one) = ⊤ := AddSubgroup.eq_top_of_card_eq _ (by
-      rw [Nat.card_zmultiples, oθ, Nat.card_zmod])
-    obtain ⟨i, hi⟩ := AddSubgroup.mem_zmultiples_iff.1 (top ▸ AddSubgroup.mem_top z)
-    exact ⟨i • one, by rw [map_zsmul, hi]⟩
 end HilbertGaloisRepresentation.A.UltrametricIntegers
 end
 end
@@ -239,66 +59,9 @@ open scoped Classical
 noncomputable section
 namespace HilbertGaloisRepresentation.A.UltrametricIntegers
 variable {k : Type} [NormedField k] [IsUltrametricDist k] {N : ℕ}
-def ZeroExtensionOffIntegers (τ : IntegerAddSubgroup k →+ ZMod N) (x : k) : ZMod N := if h : ‖x‖ ≤ 1 then τ ⟨x, h⟩ else 0
-theorem Tz_coe₂ (τ : IntegerAddSubgroup k →+ ZMod N) (x : IntegerAddSubgroup k) : ZeroExtensionOffIntegers τ x.1 = τ x := dif_pos x.2
-theorem zeroExtensionOffIntegers_eq_zero {τ : IntegerAddSubgroup k →+ ZMod N} {ε : ℝ} (e1 : ε ≤ 1) (hτ : ∀ x : IntegerAddSubgroup k, ‖x.1‖ ≤ ε → τ x = 0) {x : k}
-    (hx : ‖x‖ ≤ ε) : ZeroExtensionOffIntegers τ x = 0 := (Tz_coe₂ τ ⟨x, hx.trans e1⟩).trans (hτ ⟨x, hx.trans e1⟩ hx)
-theorem zeroExtensionOffIntegers_add (τ : IntegerAddSubgroup k →+ ZMod N) {x y : k} (hx : ‖x‖ ≤ 1) (hy : ‖y‖ ≤ 1) : ZeroExtensionOffIntegers τ (x + y) = ZeroExtensionOffIntegers τ x + ZeroExtensionOffIntegers τ y := by
-  have c := Tz_coe₂ τ (⟨x, hx⟩ + ⟨y, hy⟩)
-  rw [map_add] at c
-  exact c.trans (congrArg₂ (· + ·) (Tz_coe₂ τ ⟨x, hx⟩).symm (Tz_coe₂ τ ⟨y, hy⟩).symm)
 theorem Bd.trace {d : ℝ} {M : Matrix (Fin 2) (Fin 2) k} (h : Bd d M) : ‖M.trace‖ ≤ d := by
   rw [Matrix.trace_fin_two]; exact norm_add_le_of_le_ultrametric₂ (h 0 0) (h 1 1)
-theorem Bd.smul {a : ℝ} {M : Matrix (Fin 2) (Fin 2) k} (c : k) (h : Bd a M) : Bd (‖c‖ * a) (c • M) := fun i j => by
-  rw [Matrix.smul_apply, smul_eq_mul, norm_mul]; exact mul_le_mul_of_nonneg_left (h i j) (norm_nonneg _)
-theorem ex_a (J : Subgroup (GL (Fin 2) k)) {w : k} {ε : ℝ} (w0 : w ≠ 0) (hw : ‖w‖ ≤ ε) (e1 : ε ≤ 1)
-    (hJ : ∀ g ∈ J, Bd ‖w‖ (g.val - 1)) (τ : IntegerAddSubgroup k →+ ZMod N) (hτ : ∀ x : IntegerAddSubgroup k, ‖x.1‖ ≤ ε → τ x = 0)
-    {ξ : Matrix (Fin 2) (Fin 2) k} (hξ : Bd 1 ξ) : ∃ a : J →* Multiplicative (ZMod N),
-      ∀ (g : J) (x : Matrix (Fin 2) (Fin 2) k), Bd 1 x → g.1.val = 1 + w • x →
-        a g = Multiplicative.ofAdd (ZeroExtensionOffIntegers τ (ξ * x).trace) := by
-  have wp : 0 < ‖w‖ := norm_pos_iff.2 w0
-  let X : J → Matrix (Fin 2) (Fin 2) k := fun g => w⁻¹ • (g.1.val - 1)
-  have Xb : ∀ g, Bd 1 (X g) := fun g => by
-    have := (hJ g.1 g.2).smul w⁻¹
-    rwa [norm_inv, inv_mul_cancel₀ wp.ne'] at this
-  have Xe : ∀ g : J, g.1.val = 1 + w • X g := fun g => by simp [X, smul_smul, mul_inv_cancel₀ w0]
-  have Xu : ∀ (g : J) x, g.1.val = 1 + w • x → X g = x := fun g x h => by simp [X, h, smul_smul, inv_mul_cancel₀ w0]
-  have tb : ∀ {x}, Bd 1 x → ‖(ξ * x).trace‖ ≤ 1 := fun {x} h => Bd.trace (by simpa using hξ.mul zero_le_one zero_le_one h)
-  have T0 : ZeroExtensionOffIntegers τ (0 : k) = 0 := by
-    have := Tz_coe₂ τ 0
-    simpa using this
-  refine ⟨{ toFun := fun g => Multiplicative.ofAdd (ZeroExtensionOffIntegers τ (ξ * X g).trace)
-            map_one' := by simp [X, T0]
-            map_mul' := fun g h => ?_ }, fun g x _ e => by simp [Xu g x e]⟩
-  have e : X (g * h) = X g + X h + w • (X g * X h) := by
-    apply Xu
-    rw [Subgroup.coe_mul, Units.val_mul, Xe g, Xe h]
-    simp only [mul_add, add_mul, one_mul, mul_one, smul_add, smul_smul, smul_mul_smul_comm, add_assoc]
-  have gen : ∀ A B C : Matrix (Fin 2) (Fin 2) k, (ξ * (A + B + w • C)).trace =
-      (ξ * A).trace + ((ξ * B).trace + w * (ξ * C).trace) := fun A B C => by
-    rw [Matrix.mul_add, Matrix.mul_add, Matrix.trace_add, Matrix.trace_add, Matrix.mul_smul, Matrix.trace_smul,
-      smul_eq_mul, add_assoc]
-  have s : ‖w * (ξ * (X g * X h)).trace‖ ≤ ε := by
-    rw [norm_mul]
-    have : Bd 1 (X g * X h) := by simpa using (Xb g).mul zero_le_one zero_le_one (Xb h)
-    exact (mul_le_of_le_one_right wp.le (tb this)).trans hw
-  have s1 := s.trans e1
-  have z : ZeroExtensionOffIntegers τ (w * (ξ * (X g * X h)).trace) = 0 := zeroExtensionOffIntegers_eq_zero e1 hτ s
-  rw [e, gen, zeroExtensionOffIntegers_add τ (tb (Xb g)) (norm_add_le_of_le_ultrametric₂ (tb (Xb h)) s1), zeroExtensionOffIntegers_add τ (tb (Xb h)) s1, z, add_zero]
-  rfl
 def un (x : k) : GL (Fin 2) k := ⟨!![1, x; 0, 1], !![1, -x; 0, 1], by simp [Matrix.one_fin_two], by simp [Matrix.one_fin_two]⟩
-def cm (c : k) : Matrix (Fin 2) (Fin 2) k := !![0, c; 1, 1]
-theorem cm_bd {c : k} (hc : ‖c‖ ≤ 1) : Bd 1 (cm c) := fun i j => by
-  fin_cases i <;> fin_cases j <;> simp [cm, hc]
-theorem tr_conj (c t : k) (κ : GL (Fin 2) k) : (cm c * (t • ((κ⁻¹).val * !![0, 1; 0, 0] * κ.val))).trace =
-    t * (κ.val.det⁻¹ * (κ.val 1 1 ^ 2 - κ.val 1 0 * κ.val 1 1 - c * κ.val 1 0 ^ 2)) := by
-  have d : IsUnit κ.val.det := (Matrix.isUnit_iff_isUnit_det _).1 κ.isUnit
-  rw [Matrix.coe_units_inv, Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv']
-  simp only [cm, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul]
-  simp
-  ring
-theorem upperUnipotent_val₄ (x : k) : (un x).val = 1 + x • (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) k) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [un]
 theorem norm_sub_one {a b : k} (ha : ‖a‖ = 1) (hb : ‖b‖ < 1) : ‖a - b‖ = 1 := by
   refine le_antisymm ?_ ?_
   · rw [sub_eq_add_neg]; exact norm_add_le_of_le_ultrametric₂ ha.le (by simpa using hb.le)
@@ -322,82 +85,6 @@ theorem nf {c r s : k} (hc : ‖c‖ ≤ 1) (h : ∀ x : k, ‖x‖ ≤ 1 → �
     · rw [norm_mul, norm_pow]
       have : ‖r‖ ^ 2 < 1 := pow_lt_one₀ (norm_nonneg _) r1 two_ne_zero
       exact (mul_le_of_le_one_left (by positivity) hc).trans_lt this
-theorem norm_elliptic_value_eq_one {c : k} (hc : ‖c‖ ≤ 1) (h : ∀ x : k, ‖x‖ ≤ 1 → ‖x ^ 2 - x - c‖ = 1) {κ : GL (Fin 2) k}
-    (hb : Bd 1 κ.val) (hd : ‖κ.val.det‖ = 1) :
-    ‖κ.val.det⁻¹ * (κ.val 1 1 ^ 2 - κ.val 1 0 * κ.val 1 1 - c * κ.val 1 0 ^ 2)‖ = 1 := by
-  rw [norm_mul, norm_inv, hd, inv_one, one_mul]
-  refine nf hc h (hb 1 0) (hb 1 1) ?_
-  by_contra hn
-  push Not at hn
-  have r1 := lt_of_le_of_ne (hb 1 0) hn.1
-  have s1 := lt_of_le_of_ne (hb 1 1) hn.2
-  have : ‖κ.val.det‖ < 1 := by
-    rw [Matrix.det_fin_two, sub_eq_add_neg]
-    refine lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ?_ ?_)
-    · rw [norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hb 0 0)).trans_lt s1
-    · rw [norm_neg, norm_mul]; exact (mul_le_of_le_one_left (norm_nonneg _) (hb 0 1)).trans_lt r1
-  linarith
-section rep
-variable {V : Type} [AddCommGroup V] [Module ℂ V] (π : Representation ℂ (GL (Fin 2) k) V)
-  (Nn : Subgroup (GL (Fin 2) k))
-def CoinvariantRelationSpan : Submodule ℂ V := Submodule.span ℂ {x | ∃ u ∈ Nn, ∃ y', x = π u y' - y'}
-variable {π Nn}
-theorem apply_mem_Wn_of_normalizes {b : GL (Fin 2) k} (hb : ∀ u ∈ Nn, b * u * b⁻¹ ∈ Nn) {x : V} (hx : x ∈ CoinvariantRelationSpan π Nn) :
-    π b x ∈ CoinvariantRelationSpan π Nn := by
-  refine Submodule.span_induction (p := fun x _ => π b x ∈ CoinvariantRelationSpan π Nn) ?_ (by simp) ?_ ?_ hx
-  · rintro _ ⟨u, hu, y', rfl⟩
-    refine Submodule.subset_span ⟨_, hb u hu, π b y', ?_⟩
-    have : π (b * u * b⁻¹) (π b y') = π b (π u y') := by
-      rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel_right, map_mul, Module.End.mul_apply]
-    rw [this, map_sub]
-  · intro x y _ _ hx hy; rw [map_add]; exact add_mem hx hy
-  · intro a x _ hx; rw [map_smul]; exact Submodule.smul_mem _ _ hx
-theorem vec_mem (hN : ∀ x, un x ∈ Nn) {J : Subgroup (GL (Fin 2) k)} {w c : k} {τ : IntegerAddSubgroup k →+ ZMod N}
-    (a : J →* Multiplicative (ZMod N)) (hτ : Function.Surjective τ) (hc : ‖c‖ ≤ 1)
-    (h : ∀ x : k, ‖x‖ ≤ 1 → ‖x ^ 2 - x - c‖ = 1) (w0 : w ≠ 0)
-    (ha : ∀ (g : J) (x : Matrix (Fin 2) (Fin 2) k), Bd 1 x → g.1.val = 1 + w • x →
-      a g = Multiplicative.ofAdd (ZeroExtensionOffIntegers τ (cm c * x).trace))
-    {κ : GL (Fin 2) k} (hb : Bd 1 κ.val) (hb' : Bd 1 (κ⁻¹).val) (hd : ‖κ.val.det‖ = 1)
-    (hJ : ∀ t : k, ‖t‖ ≤ 1 → κ⁻¹ * un (w * t) * κ ∈ J)
-    {χ : Multiplicative (ZMod N) →* ℂˣ} (hχ : χ ≠ 1) {y : V} (hy : ∀ g : J, π g.1 y = (χ (a g) : ℂ) • y) :
-    π κ y ∈ CoinvariantRelationSpan π Nn := by
-  obtain ⟨e, he⟩ : ∃ e, χ e ≠ 1 := by
-    by_contra hn
-    push Not at hn
-    exact hχ (MonoidHom.ext hn)
-  set W := κ.val.det⁻¹ * (κ.val 1 1 ^ 2 - κ.val 1 0 * κ.val 1 1 - c * κ.val 1 0 ^ 2) with hW
-  have Wn1 : ‖W‖ = 1 := norm_elliptic_value_eq_one hc h hb hd
-  have W0 : W ≠ 0 := by intro h; simp [h] at Wn1
-  obtain ⟨z, hz⟩ := hτ (Multiplicative.toAdd e)
-  set t := W⁻¹ * z.1 with ht
-  have t1 : ‖t‖ ≤ 1 := by rw [ht, norm_mul, norm_inv, Wn1, inv_one, one_mul]; exact z.2
-  set E : Matrix (Fin 2) (Fin 2) k := (κ⁻¹).val * !![0, 1; 0, 0] * κ.val with hE
-  have Eb : Bd 1 E := by
-    have e0 : Bd 1 (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) k) := fun i j => by
-      fin_cases i <;> fin_cases j <;> simp
-    have h2 := (hb'.mul zero_le_one zero_le_one e0).mul (by norm_num) zero_le_one hb
-    rwa [mul_one, mul_one] at h2
-  have xb : Bd 1 (t • E) := (Eb.smul t).mono (by rw [mul_one]; exact t1)
-  let g : J := ⟨_, hJ t t1⟩
-  have gv : g.1.val = 1 + w • (t • E) := by
-    have i1 : (κ⁻¹).val * κ.val = 1 := by simp
-    show ((κ⁻¹).val * (un (w * t)).val * κ.val) = _
-    rw [upperUnipotent_val₄, Matrix.mul_add, Matrix.add_mul, mul_one, i1, smul_smul, hE, Matrix.mul_smul, Matrix.smul_mul]
-  have ag : a g = e := by
-    have tw : t * W = z.1 := by rw [ht, mul_comm, ← mul_assoc, mul_inv_cancel₀ W0, one_mul]
-    rw [ha g _ xb gv, hE, tr_conj, ← hW, tw, Tz_coe₂, hz]; rfl
-  have act : π (un (w * t)) (π κ y) = (χ e : ℂ) • π κ y := by
-    have : un (w * t) * κ = κ * g.1 := by simp [g, mul_assoc]
-    rw [← Module.End.mul_apply, ← map_mul, this, map_mul, Module.End.mul_apply, hy g, ag, map_smul]
-  have ne : (χ e : ℂ) - 1 ≠ 0 := by
-    rw [sub_ne_zero]; exact fun h => he (Units.ext h)
-  have mem : π (un (w * t)) (π κ y) - π κ y ∈ CoinvariantRelationSpan π Nn := Submodule.subset_span ⟨_, hN _, _, rfl⟩
-  have : π κ y = ((χ e : ℂ) - 1)⁻¹ • (π (un (w * t)) (π κ y) - π κ y) := by
-    rw [act, show (χ e : ℂ) • π κ y - π κ y = ((χ e : ℂ) - 1) • π κ y by rw [sub_smul, one_smul],
-      smul_smul, inv_mul_cancel₀ ne, one_smul]
-  rw [this]
-  exact Submodule.smul_mem _ _ mem
-end rep
 end HilbertGaloisRepresentation.A.UltrametricIntegers
 end
 end
@@ -448,20 +135,12 @@ variable {l : ℕ} [Fact l.Prime]
 def IsAttachedAtGoodPlaces (ι : Ql l ≃+* ℂ) (U : Subgroup d.Γ) (α : Pl d.K → Fin 2 → ℂ) (good : Pl d.K → Prop) (r : Rep 2 (Ol l)) : Prop :=
   IsRep (Gal d.K) r ∧ AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal d.K) (gen r) ∧ ∀ w i (v : Over d.K w), SplitE d.E₀ w → d.At U i (KOs w 2) →
     good w → (l : Zb) ∉ v.P → UnitarySimilitudeShimura.HasFrobeniusCharpoly ι d.K v.P r (∏ a, (X - Polynomial.C (α w a)))
-def IsCrystallineAtGoodPlaces (U : Subgroup d.Γ) (good : Pl d.K → Prop) (r : Rep 2 (Ol l)) : Prop :=
-  ∀ w i (v : Over d.K w), SplitE d.E₀ w → d.At U i (KOs w 2) → good w → (l : Zb) ∈ v.P → CrisBox 1 d.K v.P r
 def trI {s : Pl d.K} (i : GLw s 2 →* d.Γ) (f : d.Γ → ℂ) : d.Γ → ℂ :=
   ∑ᶠ k : KOs s 2 ⧸ (AutomorphicRepresentationsGL.Iw s 2).subgroupOf (KOs s 2), SymplecticTransfer.rt (i k.out.1) f
 def New {s : Pl d.K} (i : GLw s 2 →* d.Γ) (f : d.Γ → ℂ) : Prop := d.trI i f = 0 ∧ ∀ η : GLw s 2,
   η.val = !![0, 1; (SymplecticTransfer.unif s : DefiniteUnitaryGroup.Ew d.K s), 0] → d.trI i (SymplecticTransfer.rt (i η) f) = 0
 def placeUnder₈ (P : Ideal Zb) (hP : P.IsMaximal) : Pl d.K := (PolarisedDeformation.pt d.K P hP).v
 end CMQuaternionData
-def GaloisRepSupercuspidalPlace : Prop := ∀ (d : CMQuaternionData) (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) (x : Submodule ℂ (d.Γ → ℂ)) (s : Pl d.K)
-  (i : GLw s 2 →* d.Γ) (σ : Rp (GLv (Fin 2) s)) U f α, d.IsIsotypicPiece x → SplitE d.E₀ s → IsSplitPlaceEmbedding d.C s i → AutomorphicRepresentationsGL.SC σ →
-  Has i x σ → IsIsotypic₂ i x σ → f ∈ x → d.IsHeckeEigenform U f α → d.Gen U α → ∃ r, d.IsAttachedAtGoodPlaces ι U α (Far {s}) r ∧ d.IsCrystallineAtGoodPlaces U (Far {s}) r
-def GaloisRepSteinbergPlace : Prop := ∀ (d : CMQuaternionData) (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) (s : Pl d.K) (i : GLw s 2 →* d.Γ) U f α,
-  SplitE d.E₀ s → d.At U i (AutomorphicRepresentationsGL.Iw s 2) → d.New i f → d.IsHeckeEigenform U f α → d.Gen U α →
-  ∃ r, d.IsAttachedAtGoodPlaces ι U α (Far {s}) r ∧ d.IsCrystallineAtGoodPlaces U (Far {s}) r
 structure AdelicUnitaryGroupFacts (d : CMQuaternionData) : Prop where
   top : IsTopologicalGroup d.Γ
   inc : ∀ w, conjPlace d.K w ≠ w → ∃ i : GLw w 2 →* d.Γ, IsSplitPlaceEmbedding d.C w i ∧ Continuous i ∧ Continuous (pw d.C w) ∧
@@ -500,20 +179,12 @@ def SupercuspidalCongruence₂ : Prop := ∀ (d : CMQuaternionData) (l : ℕ) [F
   s ∈ R → conjPlace d.K s ∈ R → ∃ (U' : Subgroup d.Γ) (J : Type) (_ : Fintype J) (x : J → Submodule ℂ (d.Γ → ℂ))
     (g : J → d.Γ → ℂ) (β : J → Pl d.K → Fin 2 → ℂ), Out d U' R ∧ Cong d ι m R a β ∧ ∀ j, d.IsIsotypicPiece (x j) ∧ g j ∈ x j ∧
       d.IsHeckeEigenform U' (g j) (β j) ∧ ¬ d.Det (g j) ∧ ∃ σ : Rp (GLv (Fin 2) s), AutomorphicRepresentationsGL.SC σ ∧ Has i (x j) σ ∧ IsIsotypic₂ i (x j) σ
-def LRz : Prop := ∀ (d : CMQuaternionData) (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) U f α R a, AdelicUnitaryGroupFacts d → d.IsHeckeEigenform U f α → ¬ d.Det f →
-  Out d U R → Vals d ι R α a → ∃ c : ℕ, ∀ (s : Pl d.K) (i : GLw s 2 →* d.Γ) (m : ℕ), s ∉ R → conjPlace d.K s ∉ R →
-    SplitE d.E₀ s → IsSplitPlaceEmbedding d.C s i → (l : Ol l) ^ (m + c) ∣ a (s, 0) → l ^ (m + c) ∣ qw s + 1 →
-    ∃ (J : Type) (_ : Fintype J) (g : J → d.Γ → ℂ) (β : J → Pl d.K → Fin 2 → ℂ),
-      Cong d ι m (insert s (insert (conjPlace d.K s) R)) a β ∧ ∀ j, d.New i (g j) ∧ ¬ d.Det (g j) ∧
-        d.IsHeckeEigenform (U ⊓ (AutomorphicRepresentationsGL.Iw s 2).comap (pw d.C s)) (g j) (β j)
 def CrystallineLimit : Prop := ∀ (l : ℕ) [Fact l.Prime] (N b : ℕ) (k : Fld) [NumberField k] (P : Ideal Zb) (r : Rep N (Ol l)),
   P.IsMaximal → (l : Zb) ∈ P → IsRep (Gal k) r → Irr (Gal k) (red r) →
   (∀ m : ℕ, ∃ (J : Type) (_ : Fintype J) (ρ : J → Rep N (Ol l)) (D : Set G), D ⊆ Gal k ∧ (Gal k : Set G) ⊆ closure D ∧
     (∀ j, IsRep (Gal k) (ρ j) ∧ TameTaylorWilesSystems.Box N b k P (ρ j)) ∧ ∀ Q : MvPolynomial D (Ol l),
       (∀ j, MvPolynomial.eval (fun g : D => (ρ j g).val.trace) Q = 0) →
       (l : Ol l) ^ m ∣ MvPolynomial.eval (fun g : D => (r g).val.trace) Q) → TameTaylorWilesSystems.Box N b k P r
-def EigenformGaloisRepresentation : Prop := ∀ (d : CMQuaternionData) (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) U f α, d.IsHeckeEigenform U f α → ¬ d.Det f →
-  (∃ s : Pl d.K, SplitE d.E₀ s ∧ (l : 𝓞 d.K) ∈ s.asIdeal) → ∃ r, d.IsAttachedAtGoodPlaces ι U α (fun _ => True) r
 def UnitaryGaloisRepCrystalline : Prop := ∀ (d : CMQuaternionData) (l : ℕ) [Fact l.Prime] (ι : Ql l ≃+* ℂ) U f α (R : Finset (Pl d.K)) (r : Rep 2 (Ol l)),
   l ≠ 2 → d.IsHeckeEigenform U f α → ¬ d.Det f → IsRep (Gal d.K) r → Irr (Gal d.K) (red r) →
   (∀ w i (v : Over d.K w), w ∉ R → SplitE d.E₀ w → d.At U i (KOs w 2) → (l : Zb) ∉ v.P → ∀ φ, IsFrob d.K v.P φ →
@@ -1258,172 +929,6 @@ end HilbertGaloisRepresentation.A
 end
 end
 section
-open NumberField IsDedekindDomain Matrix
-open scoped Classical
-noncomputable section
-namespace HilbertGaloisRepresentation.A.UltrametricIntegers
-open AdelicSymplecticBasics (Pl Fv)
-variable {K : Type} [Field K] [NumberField K]
-theorem ex_c (v : Pl K) : ∃ c : Fv K v, ‖c‖ ≤ 1 ∧ ∀ x : Fv K v, ‖x‖ ≤ 1 → ‖x ^ 2 - x - c‖ = 1 := by
-  let O := v.adicCompletionIntegers K
-  have hf : Finite (IsLocalRing.ResidueField O) :=
-    Nat.finite_of_card_ne_zero (by rw [AutomorphyLiftingStatement.card_res]; exact Ideal.absNorm_eq_zero_iff.not.2 v.ne_bot)
-  let f : IsLocalRing.ResidueField O → IsLocalRing.ResidueField O := fun x => x ^ 2 - x
-  have ni : ¬ Function.Injective f := fun h => zero_ne_one (h (by simp [f]))
-  obtain ⟨c', hc'⟩ : ∃ c', ∀ x, f x ≠ c' := by
-    by_contra hn
-    push Not at hn
-    exact ni (Finite.injective_iff_surjective.2 fun c => hn c)
-  obtain ⟨c, rfl⟩ := IsLocalRing.residue_surjective c'
-  have nI : ∀ x : O, ‖(x : Fv K v)‖ ≤ 1 := fun x =>
-    Valued.toNormedField.norm_le_one_iff.2 ((HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).1 x.2)
-  refine ⟨c, nI c, fun x hx => ?_⟩
-  let X : O := ⟨x, (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).2 (Valued.toNormedField.norm_le_one_iff.1 hx)⟩
-  have u : IsUnit (X ^ 2 - X - c) := by
-    by_contra hn
-    have : IsLocalRing.residue O (X ^ 2 - X - c) = 0 :=
-      (IsLocalRing.residue_eq_zero_iff _).2 ((IsLocalRing.mem_maximalIdeal _).2 hn)
-    apply hc' (IsLocalRing.residue O X)
-    simp only [f, map_sub, map_pow] at this ⊢
-    exact sub_eq_zero.1 this
-  obtain ⟨U, hU⟩ := u
-  have e : ((U : O) : Fv K v) * ((U⁻¹ : Oˣ) : Fv K v) = 1 := by
-    have h : ((U : O) * ((U⁻¹ : Oˣ) : O) : O) = 1 := U.mul_inv
-    exact congrArg Subtype.val h
-  have e2 : ((U : O) : Fv K v) = x ^ 2 - x - c := by rw [hU]; rfl
-  have n1 := congrArg norm e
-  rw [norm_mul, norm_one] at n1
-  have a1 := nI U
-  have a2 := nI (U⁻¹ : Oˣ)
-  rw [← e2]
-  nlinarith [norm_nonneg ((U : O) : Fv K v), norm_nonneg ((U⁻¹ : Oˣ) : Fv K v)]
-abbrev wt : Fin 2 → ℤ := fun a => if a ≤ 0 then 1 else 0
-theorem un_mem_radGL {v : Pl K} (x : Fv K v) : un x ∈ SymplecticTransfer.unipotentRadicalGL wt (Fv K v) :=
-  Subgroup.subset_closure fun a b h => by fin_cases a <;> fin_cases b <;> simp [un, wt] at h ⊢
-theorem rad_conj {v : Pl K} {b : GL (Fin 2) (Fv K v)} (hb : b.val 1 0 = 0) :
-    ∀ u ∈ SymplecticTransfer.unipotentRadicalGL wt (Fv K v), b * u * b⁻¹ ∈ SymplecticTransfer.unipotentRadicalGL wt (Fv K v) := by
-  intro u hu
-  refine Subgroup.closure_induction (p := fun u _ => b * u * b⁻¹ ∈ SymplecticTransfer.unipotentRadicalGL wt (Fv K v)) ?_ (by simp)
-    (fun x y _ _ hx hy => by simpa [mul_assoc] using mul_mem hx hy)
-    (fun x _ hx => by simpa [mul_assoc] using inv_mem hx) hu
-  intro u hu
-  have r := fun i j => congrFun (congrFun b.mul_inv i) j
-  have e10 := r 1 0
-  have e00 := r 0 0
-  have e11 := r 1 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, hb, zero_mul, zero_add, Matrix.one_apply] at e10 e00 e11
-  simp at e10 e00 e11
-  have b11 : b.val 1 1 ≠ 0 := left_ne_zero_of_mul_eq_one e11
-  have c10 : (b.val)⁻¹ 1 0 = 0 := e10.resolve_left b11
-  have u00 : u.val 0 0 = 1 := by simpa using hu 0 0 le_rfl
-  have u11 : u.val 1 1 = 1 := by simpa using hu 1 1 le_rfl
-  have u10 : u.val 1 0 = 0 := by simpa using hu 1 0 (by simp [wt])
-  refine Subgroup.subset_closure fun i j h => ?_
-  fin_cases i <;> fin_cases j <;> simp [wt] at h ⊢ <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hb, c10, u00, u11, u10] 
-  · simpa [c10] using e00
-  · exact e11
-theorem unipotent_mul_torus_lowerLeft_eq_zero {v : Pl K} {u : GL (Fin 2) (Fv K v)} (hu : SymplecticTransfer.UniT u) (μ : Fin 2 → ℤ) : (u * SymplecticTransfer.tμ 2 v μ).val 1 0 = 0 := by
-  have u10 : u.val 1 0 = 0 := by simpa using hu 1 0 (by decide)
-  simp [SymplecticTransfer.tμ, SymplecticTransfer.dg, Matrix.mul_apply, Fin.sum_univ_two, u10]
-end HilbertGaloisRepresentation.A.UltrametricIntegers
-namespace HilbertGaloisRepresentation.A
-open UltrametricIntegers
-open AdelicSymplecticBasics (Pl Fv)
-theorem scLoc : ScLoc := by
-  intro K _ _ s l hl hls m V hV
-  set ρ := ‖(l : Fv K s)‖ with hρ
-  have h0 : (l : Fv K s) ≠ 0 := by
-    have : (AdelicSymplecticBasics.toV s) ((l : 𝓞 K) : K) ≠ 0 := (map_ne_zero _).2 (by simpa using hl.ne_zero)
-    simpa using this
-  have h1 : ρ < 1 := by
-    have := (SymplecticTransfer.norm_toCompletion_lt_one_iff₂ (v := s) (l : 𝓞 K)).2 hls
-    rwa [show (((l : 𝓞 K)) : K) = (l : K) by norm_cast, map_natCast] at this
-  have ρ0 : 0 < ρ := norm_pos_iff.2 h0
-  obtain ⟨n₀, hn₀⟩ := SymplecticTransfer.exists_principalCongruenceSubgroupGL (hV.mem_nhds V.one_mem)
-  obtain ⟨n₁, hn₁⟩ := exists_pow_lt_of_lt_one (pow_pos ρ0 (m + 2)) (SymplecticTransfer.inv_residueCard_lt_one₂ s)
-  set q := (SymplecticTransfer.qv s)⁻¹ with hq
-  have q0 : 0 < q := SymplecticTransfer.inv_residueCard_pos₂ s
-  have q1 : q < 1 := SymplecticTransfer.inv_residueCard_lt_one₂ s
-  set n := n₀ + n₁ + 1 with hn
-  set w : Fv K s := (SymplecticTransfer.unif s).val ^ n with hw
-  have wn : ‖w‖ = q ^ n := by rw [hw, norm_pow, SymplecticTransfer.norm_unif]
-  have w0 : w ≠ 0 := pow_ne_zero _ (SymplecticTransfer.unif s).ne_zero
-  have wρ : ‖w‖ ≤ ρ ^ (m + 2) := wn ▸ (pow_le_pow_of_le_one q0.le q1.le (by omega)).trans hn₁.le
-  have ρm : ρ ^ (m + 2) ≤ ρ ^ m := pow_le_pow_of_le_one ρ0.le h1.le (by omega)
-  have e1 : ρ ^ m ≤ 1 := pow_le_one₀ ρ0.le h1.le
-  have hJ : ∀ g ∈ SymplecticTransfer.PrincipalCongruenceSubgroupGL s (Fin 2) n, Bd ‖w‖ (g.val - 1) := fun g hg i j => wn ▸ hg.1 i j
-  obtain ⟨τ, hτs, hτ0⟩ := ex_tau m hl h0 h1
-  obtain ⟨c, hc, hcu⟩ := ex_c s
-  obtain ⟨a, ha⟩ := ex_a (SymplecticTransfer.PrincipalCongruenceSubgroupGL s (Fin 2) n) w0 (wρ.trans ρm) e1 hJ τ hτ0 (cm_bd hc)
-  have E0 : Bd 1 (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) (Fv K s)) := fun i j => by
-    fin_cases i <;> fin_cases j <;> simp
-  have unJ : ∀ t : Fv K s, ‖t‖ ≤ 1 → un (w * t) ∈ SymplecticTransfer.PrincipalCongruenceSubgroupGL s (Fin 2) n := fun t ht =>
-    (SymplecticTransfer.mem_principalCongruenceSubgroupGL_pos (by omega)).2 fun i j => by
-      rw [upperUnipotent_val₄, add_sub_cancel_left]
-      refine ((E0.smul (w * t)) i j).trans ?_
-      rw [mul_one, norm_mul, wn]; exact mul_le_of_le_one_right (pow_nonneg q0.le _) ht
-  refine ⟨SymplecticTransfer.PrincipalCongruenceSubgroupGL s (Fin 2) n, a, fun g hg => hn₀ g (SymplecticTransfer.principalCongruenceSubgroupGL_anti (by omega) hg), SymplecticTransfer.principalCongruenceSubgroupGL_open n,
-    SymplecticTransfer.principalCongruenceSubgroupGL_compact n, fun g hg hf => fin_tors _ hl h0 h1 (fun g hg => (hJ g hg).mono (wρ.trans
-      (pow_le_pow_of_le_one ρ0.le h1.le (by omega)))) hg hf, fun e => ?_, ?_, ?_⟩
-  · obtain ⟨z, hz⟩ := hτs (Multiplicative.toAdd e)
-    refine ⟨⟨_, unJ z.1 z.2⟩, ?_⟩
-    have xb : Bd 1 (z.1 • (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) (Fv K s))) := (E0.smul z.1).mono (by rw [mul_one]; exact z.2)
-    rw [ha _ _ xb (by rw [upperUnipotent_val₄, smul_smul])]
-    have : (cm c * (z.1 • (!![0, 1; 0, 0] : Matrix (Fin 2) (Fin 2) (Fv K s)))).trace = z.1 := by
-      simp [cm, Matrix.trace_fin_two]
-    rw [this, Tz_coe₂, hz]; rfl
-  · refine Subgroup.isOpen_mono (H₁ := SymplecticTransfer.PrincipalCongruenceSubgroupGL s (Fin 2) (n + n₁)) (fun g hg => ?_) (SymplecticTransfer.principalCongruenceSubgroupGL_open _)
-    have gJ : g ∈ SymplecticTransfer.PrincipalCongruenceSubgroupGL s (Fin 2) n := SymplecticTransfer.principalCongruenceSubgroupGL_anti (by omega) hg
-    refine Subgroup.mem_map.2 ⟨⟨g, gJ⟩, MonoidHom.mem_ker.2 ?_, rfl⟩
-    have xb : Bd (q ^ n₁) (w⁻¹ • (g.val - 1)) := by
-      have := (show Bd (q ^ (n + n₁)) (g.val - 1) from hg.1).smul w⁻¹
-      have hw' : ‖w⁻¹‖ * q ^ (n + n₁) = q ^ n₁ := by
-        rw [norm_inv, wn, pow_add q n n₁, ← mul_assoc, inv_mul_cancel₀ (pow_pos q0 n).ne', one_mul]
-      exact this.mono hw'.le
-    have xe : g.val = 1 + w • (w⁻¹ • (g.val - 1)) := by rw [smul_smul, mul_inv_cancel₀ w0, one_smul]; abel
-    have xs : q ^ n₁ ≤ ρ ^ m := hn₁.le.trans ρm
-    rw [ha ⟨g, gJ⟩ _ (xb.mono (xs.trans e1)) xe]
-    have tb := ((cm_bd hc).mul zero_le_one (pow_nonneg q0.le _) xb).trace
-    rw [one_mul] at tb
-    rw [zeroExtensionOffIntegers_eq_zero e1 hτ0 (tb.trans xs)]; rfl
-  · intro χ σ y hχ hσ y0 hy
-    refine ⟨two_pos, hσ, ?_⟩
-    intro c' ⟨b', hb'⟩ y'
-    have c0 : c' = 0 := Fin.ext (by omega)
-    subst c0
-    show y' ∈ CoinvariantRelationSpan σ.π (SymplecticTransfer.unipotentRadicalGL wt (Fv K s))
-    have all : ∀ g, σ.π g y ∈ CoinvariantRelationSpan σ.π (SymplecticTransfer.unipotentRadicalGL wt (Fv K s)) := fun g => by
-      obtain ⟨u, μ, κ, hκ, hu, rfl⟩ := SymplecticTransfer.iwasawa_GL g
-      have e : σ.π (u * SymplecticTransfer.tμ 2 s μ * κ) y = σ.π (u * SymplecticTransfer.tμ 2 s μ) (σ.π κ y) := by
-        rw [MonoidHom.map_mul σ.π]; rfl
-      rw [e]
-      have hb := rad_conj (unipotent_mul_torus_lowerLeft_eq_zero hu μ)
-      refine apply_mem_Wn_of_normalizes (k := Fv K s) (π := σ.π) hb ?_
-      have hI := SymplecticTransfer.mem_integralGLSubgroup.1 hκ
-      have b1 : Bd 1 κ.val := hI.1
-      have b2 : Bd 1 (κ⁻¹).val := hI.2
-      have hd : ‖κ.val.det‖ = 1 := (SymplecticTransfer.mem_integralGL_iff_norm_det.1 hκ).2
-      have hc' : ∀ t : Fv K s, ‖t‖ ≤ 1 → κ⁻¹ * un (w * t) * κ ∈ SymplecticTransfer.PrincipalCongruenceSubgroupGL s (Fin 2) n := fun t ht => by
-        have := SymplecticTransfer.principalCongruenceSubgroupGL_conj (inv_mem hκ) (unJ t ht)
-        rwa [inv_inv] at this
-      exact vec_mem (k := Fv K s) (N := l ^ m) (π := σ.π) (Nn := SymplecticTransfer.unipotentRadicalGL wt (Fv K s)) (J := SymplecticTransfer.PrincipalCongruenceSubgroupGL s (Fin 2) n)
-        (w := w) (c := c) (τ := τ) (κ := κ) (χ := χ) (y := y) un_mem_radGL a hτs hc hcu w0 ha b1 b2 hd hc' hχ hy
-    let W' : Submodule ℂ σ.Y := Submodule.span ℂ (Set.range fun g => σ.π g y)
-    have inv : ∀ h, ∀ ξ ∈ W', σ.π h ξ ∈ W' := fun h ξ hξ => by
-      refine Submodule.span_induction (p := fun x _ => σ.π h x ∈ W') ?_ (by simp) ?_ ?_ hξ
-      · rintro _ ⟨g, rfl⟩
-        exact Submodule.subset_span ⟨h * g, by simp only; rw [MonoidHom.map_mul σ.π]; rfl⟩
-      · intro x y _ _ hx hy; rw [map_add]; exact add_mem hx hy
-      · intro r x _ hx; rw [map_smul]; exact Submodule.smul_mem _ _ hx
-    have yW : y ∈ W' := Submodule.subset_span ⟨1, by simp⟩
-    rcases hσ.2.2 W' inv with h | h
-    · exact absurd ((Submodule.mem_bot ℂ).1 (h ▸ yW)) y0
-    · exact Submodule.span_le.2 (by rintro _ ⟨g, rfl⟩; exact all g) (h ▸ Submodule.mem_top)
-end HilbertGaloisRepresentation.A
-end
-end
-section
 open scoped NumberField Classical
 open NumberField Polynomial
 open CharactersWithLocalConditions AutomorphyLiftingStatement
@@ -1432,18 +937,6 @@ noncomputable section
 namespace HilbertGaloisRepresentation
 def unitaryFrobeniusPolynomial {F : Fld} [NumberField F] (π : Cusp F (Fin 2)) (P : Ideal Zb) (hP : P.IsMaximal) : ℂ[X] :=
   ((AutomorphicTensorProduct.sat (π.loc (PolarisedDeformation.pt F P hP).v)).map fun z : ℂ => X - Polynomial.C (((√(GaloisComparison.qq F P) : ℝ) : ℂ) * z)).prod
-def WeightTwoHilbertGaloisRepExists : Prop := ∀ (F : Fld) [NumberField F] [IsTotallyReal F] (π : Cusp F (Fin 2)) (l : ℕ) [Fact l.Prime]
-  (ι : Ql l ≃+* ℂ), QuaternionJacquetLanglands.IsWeightTwo π → ∃ R : Rep 2 (Ol l), IsRep (Gal F) R ∧ AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal F) (gen R) ∧
-    ∀ P (hP : P.IsMaximal), (l : Zb) ∉ P → (π.loc (PolarisedDeformation.pt F P hP).v).Sph → PolarisedDeformation.UnramifiedWithFrobeniusCharpoly ι F P R (unitaryFrobeniusPolynomial π P hP)
-def SplitCMFieldFamilyExists : Prop := ∀ (F : Fld) [NumberField F] [IsTotallyReal F] (l : ℕ) (B : Finset ℕ), l.Prime → (∀ p ∈ B, p.Prime) →
-  ∃ d : A.CMQuaternionData, F ≤ d.F ∧ GalOver F d.K ∧ FiniteDimensional ℚ d.K ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal d.E₀) ∧
-    ∀ P : Ideal Zb, P.IsMaximal → (∃ p ∈ B, (p : Zb) ∈ P) → Dec P ⊓ Gal F ≤ Gal d.K
-def GaloisRepOverSplitCMField : Prop := ∀ (F : Fld) [NumberField F] [IsTotallyReal F] (d : A.CMQuaternionData) (π : Cusp F (Fin 2)) (l : ℕ) [Fact l.Prime]
-  (ι : Ql l ≃+* ℂ), F ≤ d.F → QuaternionJacquetLanglands.IsWeightTwo π → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal d.E₀) →
-  ∃ r : Rep 2 (Ol l), IsRep (Gal d.K) r ∧ AutomorphicRepresentationsGL.IsSemisimpleOn₂ (Gal d.K) (gen r) ∧
-    ∀ P (hP : P.IsMaximal), (l : Zb) ∉ P → Dec P ⊓ Gal F ≤ Gal d.K → (π.loc (PolarisedDeformation.pt F P hP).v).Sph →
-      PolarisedDeformation.UnramifiedWithFrobeniusCharpoly ι d.K P r (unitaryFrobeniusPolynomial π P hP)
 end HilbertGaloisRepresentation
 end
 end

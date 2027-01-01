@@ -26,16 +26,6 @@ theorem exists_global [FiniteDimensional ℝ F] {Φ : F → G} {O C : Set F} (d 
   · exact χ.contMDiff.contDiff.contDiffAt.smul (d.contDiffAt (o.mem_nhds m))
   · exact (contDiffAt_const (c := 0)).congr_of_eventuallyEq ((a y m).mono fun z e => by simp [e])
 
-theorem tendsto_affine (k : ∀ h ∈ H, Continuous h) (a : AffineAt H f x) : Tendsto f (boxes H x) (𝓝 (f x)) := by
-  obtain ⟨K, m, a⟩ := a
-  have i := mem_of_mem_boxes m
-  refine Metric.tendsto_nhds.2 fun ε p => ?_
-  obtain ⟨l, n, b⟩ := a (ε / 3) (by positivity)
-  have t : Tendsto l (boxes H x) (𝓝 (l x)) := linearOn_induction (P := fun l => Tendsto l (boxes H x) (𝓝 (l x))) n tendsto_const_nhds
-    (fun h m _ n => (ENNReal.tendsto_toReal (n x i)).comp (tendsto_coord m (k h m))) (fun _ _ => .add) fun r _ a => a.const_mul r
-  filter_upwards [m, Metric.tendsto_nhds.1 t (ε / 3) (by positivity)] with y j d
-  grind [b x i, b y j, Real.dist_eq]
-
 end Elem
 open Elem
 
@@ -63,11 +53,6 @@ theorem SmoothAt.comp_of_eventually [T2Space X] [Boxed H] [FiniteDimensional ℝ
   obtain ⟨K, n, s, k, -⟩ := exists_box (inter_mem m (isRegion_smoothAt x a))
   exact a.comp_on d o (k.image_of_continuousOn fun y i => (SmoothAt.continuousAt (s i).2).continuousWithinAt)
     (image_subset_iff.2 fun y i => (s i).1) (mem_of_superset n (subset_preimage_image u K))
-
-theorem SmoothAt.tendsto (k : ∀ h ∈ H, Continuous h) (a : SmoothAt H u x) : Tendsto u (boxes H x) (𝓝 (u x)) := by
-  obtain ⟨n, h, Φ, d, a, e⟩ := a
-  rw [(e.filter_mono nhds_le_boxes).eq_of_nhds]
-  exact ((d.continuous.tendsto _).comp (tendsto_pi_nhds.2 fun i => tendsto_affine k (a i))).congr' e.symm
 
 theorem smoothAt_coords [Fintype κ] {t : κ → X → ℝ≥0∞} {Φ : (κ → ℝ) → F} {R : NNReal} (m : ∀ a, t a ∈ H) (k : ∀ a, Continuous (t a))
     (d : ContDiff ℝ ∞ Φ) (i : ∀ y, Φ (fun a => min (y a) R) = Φ y) : SmoothAt H (fun x => Φ fun a => (min (t a x) R).toReal) x := by

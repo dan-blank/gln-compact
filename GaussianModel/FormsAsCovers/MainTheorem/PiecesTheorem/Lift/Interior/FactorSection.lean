@@ -107,10 +107,6 @@ theorem mul (k : IsOnto S g R τ ε) : IsOnto S g R (σ * τ) (δ + ε) := (Even
   rw [Pi.mul_apply, Sect.e_mul] at x
   grw [Pi.mul_apply, Sect.coker_mul, p b (convex_add x k.1) y, add_sub_right_comm, q _ (convex_of x) (convex_add y h.1), add_mul]⟩
 
-theorem pow : ∀ l : ℕ, IsOnto S g R (σ ^ l) (l * δ)
-  | 0 => by simpa using one
-  | l + 1 => by simpa [pow_succ, add_mul] using (pow l).mul h
-
 theorem miss : ∀ᶠ n in F.𝒰, ∀ (V : View S n) {b : Deg H}, Cvx (b - (σ n).e - F.deg g n).1 → Cvx (F.deg (ceiling S g R) n - b).1 → miss V.V.inner (b - (σ n).e) b (σ n).s ≤ δ * V.w :=
   Eventually.mono h fun n h V b x y => by
     have cv : Cvx (b - (σ n).e).1 := convex_add x (F.convex_deg g n)

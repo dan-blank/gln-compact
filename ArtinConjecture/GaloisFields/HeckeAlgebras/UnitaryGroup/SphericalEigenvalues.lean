@@ -70,48 +70,4 @@ theorem esymm_inv {j : ℕ} (hj : j ≤ N) (α : Fin N → ℂ) (h0 : ∀ i, α 
       mul_one]
 end loc
 
-section glob
-variable {k : CharactersWithLocalConditions.Fld} [NumberField k] [IsCMField k] {B : Type} [DivisionRing B] [Algebra k B] [StarRing B]
-  [StarModule k B] [FiniteDimensional k B] {N : ℕ} {C : AutomorphyLiftingStatement.AdConj k} {S : Finset (Pl k)}
-  {κ : Type} [Fintype κ] [DecidableEq κ]
-
-theorem hc_eq (F : DefiniteUnitaryGroup.Frame N B C S) {w : Pl k} (hw : w ∉ S) (J : Finset (GLv (Fin N) w)) (f : FiniteAdelicUnitaryGroup₄ B C → κ → ℂ) :
-    ArtinGalois.DC.LocalHeckeSum F w hw J f = ∑ c ∈ J, act UnitaryBaseChange.t1 (ArtinGalois.DC.jw F w hw c) f := by
-  funext x
-  simp [ArtinGalois.DC.LocalHeckeSum, DefiniteUnitaryGroup.act, Matrix.one_mulVec, Finset.sum_apply]
-
-theorem sum_act_reps_eq_eigenvalue_smul (F : DefiniteUnitaryGroup.Frame N B C S) {π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → κ → ℂ)}
-    (hirr : DefiniteUnitaryGroup.Irr (act UnitaryBaseChange.t1) π) {w : Pl k} (hw : w ∉ S) (hc : conjPlace k w ≠ w)
-    {σ : Rp (GLv (Fin N) w)} (hσ : DefiniteUnitaryGroup.Comp UnitaryBaseChange.t1 π (F.ψ w hw) σ) {α : Fin N → ℂ} (hα : AutomorphicRepresentationsGL.HeckeM σ α)
-    {f : FiniteAdelicUnitaryGroup₄ B C → κ → ℂ} (hf : f ∈ π) (hK : ∀ u ∈ F.K ⊓ LocalUnitarySubgroup₂ B C w, act UnitaryBaseChange.t1 u f = f) {j : ℕ} (hj : j ≤ N)
-    {J : Finset (GLv (Fin N) w)} (hJ : DefiniteUnitaryGroup.IsReps (SymplecticTransfer.IntegralGLSubgroup w (Fin N)) (SymplecticTransfer.tμ N w (LocalHarmonicAnalysis.Sph.ind (UnitarySimilitudeShimura.HeckePolynomialTransfer.Lj N j))) J) :
-    ∑ c ∈ J, act UnitaryBaseChange.t1 (ArtinGalois.DC.jw F w hw c) f = UnitarySimilitudeShimura.HeckePolynomialTransfer.cT w N α j • f := by
-  have FF := DefiniteUnitaryGroup.tFacts N k B C S F
-  have hK' : ∀ u ∈ UnitarySimilitudeShimura.Kw C (F.ψ w hw), act UnitaryBaseChange.t1 u f = f :=
-    fun u hu => hK u ((UnitarySimilitudeShimura.Cl.mem_Kw_iff₂ F hw hc u).1 hu)
-  have inj : Set.InjOn (ArtinGalois.DC.jw F w hw) J := fun a _ b _ e => by
-    have := congrArg (splitPlaceProjection C (F.ψ w hw)) e
-    rwa [splitPlaceEmbedding_leftInverse F hw hc, splitPlaceEmbedding_leftInverse F hw hc] at this
-  rw [← Finset.sum_image (f := fun a => act UnitaryBaseChange.t1 a f) inj]
-  refine UnitarySimilitudeShimura.HeckePolynomialTransfer.eig_unique FF hirr hc _ hσ hα hf hK' hj ?_ ?_
-  · intro a ha
-    obtain ⟨c, hcJ, rfl⟩ := Finset.mem_image.1 ha
-    refine ⟨splitPlaceEmbedding_mem F hw hc c, ?_⟩
-    rw [splitPlaceEmbedding_leftInverse F hw hc]
-    obtain ⟨u, hu, v, hv, e⟩ := hJ.1 c hcJ
-    exact (UnitarySimilitudeShimura.HeckePolynomialTransfer.mem_Tset_iff_doubleCoset_Lj hj c).2 ⟨u, hu, v, hv, e⟩
-  · intro g hg ht
-    obtain ⟨u, hu, v, hv, e⟩ := (UnitarySimilitudeShimura.HeckePolynomialTransfer.mem_Tset_iff_doubleCoset_Lj hj _).1 ht
-    obtain ⟨c, ⟨hcJ, hcK⟩, huniq⟩ := hJ.2 u hu v hv
-    refine ⟨ArtinGalois.DC.jw F w hw c, ⟨Finset.mem_image_of_mem _ hcJ, ?_⟩, ?_⟩
-    · refine ⟨mul_mem (inv_mem (splitPlaceEmbedding_mem F hw hc c)) hg, ?_⟩
-      show splitPlaceProjection C (F.ψ w hw) ((ArtinGalois.DC.jw F w hw c)⁻¹ * g) ∈ UnitarySimilitudeShimura.IntegralGLSet w N
-      rw [map_mul, map_inv, splitPlaceEmbedding_leftInverse F hw hc, e]
-      exact (UnitarySimilitudeShimura.HeckePolynomialTransfer.mem_integralGLSet_iff_mem_integralGL _).2 hcK
-    · rintro a ⟨ha, haK⟩
-      obtain ⟨c', hc'J, rfl⟩ := Finset.mem_image.1 ha
-      have h2 : splitPlaceProjection C (F.ψ w hw) ((ArtinGalois.DC.jw F w hw c')⁻¹ * g) ∈ UnitarySimilitudeShimura.IntegralGLSet w N := haK.2
-      rw [map_mul, map_inv, splitPlaceEmbedding_leftInverse F hw hc, e] at h2
-      rw [huniq c' ⟨hc'J, (UnitarySimilitudeShimura.HeckePolynomialTransfer.mem_integralGLSet_iff_mem_integralGL _).1 h2⟩]
-end glob
 end ArtinGaloisProofs.SplitPlaceHeckeEigenvalues

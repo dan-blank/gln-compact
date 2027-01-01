@@ -24,9 +24,6 @@ variable [NeZero n] {𝓖 : Setting L n} (sees : 𝓖.SeesLegs) (P : G.Power u)
 
 instance : Consts (Op P.top.consts.lin) (Op P.emb.range.lin) := ⟨.ofFEmb (SubField.inclusion P.consts_le)⟩
 
-theorem tower (a) : Variety.emb (Op P.emb.range.lin) (Op P.top.F) (Variety.emb (Op P.top.consts.lin) _ a) = Variety.emb _ _ a :=
-  Op.graph_inj.1 <| show (OpHom.ofFEmb P.emb.range.incl (OpHom.ofFEmb (SubField.inclusion P.consts_le) a)).graph = (OpHom.ofFEmb P.top.consts.incl a).graph by simp
-
 end Power
 end Ground
 

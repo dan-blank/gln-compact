@@ -169,7 +169,6 @@ namespace UnitaryTraceComparison.G1
 variable {n : ℕ} (b : Bump n) (N : ℕ)
 abbrev G (n : ℕ) := GL (Fin n) ℂ
 variable {I : Type} [Fintype I] [DecidableEq I]
-def sg (i₀ : I) (η : ℂ) (i : I) : ℂ := if i = i₀ then η else 1
 end UnitaryTraceComparison.G1
 end
 end

@@ -13,9 +13,6 @@ open ArtinGaloisProofs.InertUnramifiedVector (det_deltaUnitriangular)
 open ArtinGaloisProofs.WhittakerOfAverage (continuous_unipotentSection₃)
 variable {n r j : ℕ}
 
-theorem cont_bar {a b : ℕ} : Continuous fun M : Matrix (Fin a) (Fin b) Q.x.K => Q.entrywiseConjugate M :=
-  continuous_id.matrix_map Q.cont
-
 theorem cont_upperLeftEmbed (l : ℕ) : Continuous fun M : Matrix (Fin l) (Fin l) Q.x.K => Q.upperLeftEmbed l r M := by
   refine continuous_pi fun i => continuous_pi fun c => ?_
   simp only [QL.upperLeftEmbed, Matrix.of_apply]

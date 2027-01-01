@@ -152,9 +152,5 @@ theorem ms : ArchimedeanComponentProperty := H.MS_holds
 theorem h0 : H0 := UnitaryExponents.h0'
 theorem h1 : H1 := UnitaryExponents.h1 ms
 theorem h2 : H2 := UnitaryExponents.h2 ms
-theorem genDualE : GenDualE := EqualRankIntegral.genDualE A1.kirillovKernelEqualRank_holds facEx A2.decay C2.chain Eu.euler
 theorem h3_of (g : GodementJacquetGammaFactor) : H3 := HeckeCharacterWeights₂.h3 g fe h2
-theorem pole_of (b : MaassFixedVectorBesselFactorisation) : Pole' := Core1.pole sc A1.kirillovKernelEqualRank_holds b
-theorem archMultiplicativityGLnGL2_of_maassFactorisation (b : MaassFixedVectorBesselFactorisation) : ArchMultiplicativityGLnGL2 := Core1.archMultiplicativityGLnGL2_of_eisenstein sc A1.kirillovKernelEqualRank_holds b EisensteinWhittakerGL2.eisenstein_property_holds
-theorem multiplicativityGL2GL2_of_maassFactorisation (b : MaassWhittakerBesselFactorisation) : BaseChangeAndInduction.Mul22 := Core1.multiplicativityGL2GL2_of_eisenstein sc A1.kirillovKernelEqualRank_holds genDualE b EisensteinWhittakerGL2.eisenstein_property_holds
 end RankinSelbergTheory.Main

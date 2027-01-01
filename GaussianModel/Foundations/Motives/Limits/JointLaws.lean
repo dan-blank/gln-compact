@@ -167,19 +167,5 @@ theorem eventually_lt (l : J.Law g g') (o : IsOpen S) (lt : c < μ'.real {v | g'
 end Law
 end
 
-theorem Law.exists_near [PseudoMetricSpace E] (l : J.Law g g') {G : Set Ω'} {c ε : ℝ} (lt : c < μ'.real G) {B : ℕ → Set Ω}
-    (b : ∀ᶠ n in 𝒰, μ.real (B n) ≤ c) (e : 0 < ε) : ∃ v ∈ G, ∀ᶠ n in 𝒰, ∃ w ∉ B n, dist (g n w) (g' v) < ε := by
-  obtain ⟨_, _⟩ := J.finite
-  obtain ⟨K, k, -, m⟩ := l.exists_compact
-  obtain ⟨t, sub, f, cover⟩ := Metric.finite_approx_of_totallyBounded (k.totallyBounded.subset (inter_subset_right (s := g' '' G))) ε e
-  have := l.eventually_lt (S := ⋃ x ∈ t, Metric.ball x ε) (isOpen_biUnion fun _ _ => Metric.isOpen_ball)
-    (lt.trans_le (ENNReal.toReal_mono (by simp) (measure_mono_ae (m.mono fun v m a => cover ⟨mem_image_of_mem _ a, m⟩))))
-  obtain ⟨x, m, h⟩ := (𝒰.eventually_exists_mem_iff f (P := fun x n => ∃ w ∉ B n, dist (g n w) x < ε)).1 <| (this.and b).mono fun n h => by
-    obtain ⟨w, a, b⟩ := not_subset.1 fun s => (h.2.trans_lt h.1).not_ge (measureReal_mono s)
-    obtain ⟨x, m, d⟩ := mem_iUnion₂.1 a.out
-    exact ⟨x, m, w, b, d⟩
-  obtain ⟨v, a, rfl⟩ := (sub m).1
-  exact ⟨v, a, h⟩
-
 end Joint
 end GaussianFoundations.Motives

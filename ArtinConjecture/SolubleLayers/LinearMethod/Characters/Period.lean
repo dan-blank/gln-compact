@@ -44,7 +44,4 @@ theorem period_eq_neg (hj : Q.ι = B.ι) (hk : ∃ x : k, x ^ 2 = -(B.d₀ : k))
   rw [dif_pos nf, dif_pos (T.mem_typeOf.2 hg), ← hj]
   exact Op.EllipticFunctions.EllipticPeriod.period_induced (T.toCM B.odd Q.j) i rfl (Z.Std.embOf_surjective.forall.2 fun g => T.mem_typeOf.trans (hi g)) h _
 
-theorem period_of_isParam (hj : Q.ι = B.ι) (hk : ∃ x : k, x ^ 2 = -(B.d₀ : k)) (h : Op.EllipticFunctions.IsParam Q t Ω) :
-    ∃ c : ℤˣ, ∀ g ∈ half B t, (halfSystemType B t).Ω g = (c : ℤ) * Ω := ⟨-1, fun g hg => by simp [period_eq_neg hj hk h hg]⟩
-
 end ArtinSoluble.L.CharacterCase

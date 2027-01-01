@@ -154,18 +154,6 @@ theorem excess_finsetInf_le₈ (N : Ω.Sub Unit) (s : Finset α) (K : α → Ω.
   | empty => simp [exc]
   | cons l s _ p => grw [inf_cons, sum_cons, excess_inf_le₂, p]
 
-theorem exists_cut (r : k.Rich) (v : k V.source) (x : k X.source) (j : ℕ) (l : 0 ≤ Λ) (lt : Λ < Λ')
-    (h : (X * V).hull k Λ' ≤ (X * V).hull k Λ + σ * (Λ' - Λ)) :
-    ∃ C, Sys.IsCut k V j (j * V.rank * σ) C X ∧ X.size - C.size ≤ j * V.rank * (X * V).hull k Λ' * X.rank := by
-  obtain ⟨N, A, rfl⟩ := X.exists_rep
-  obtain ⟨J, b, i⟩ := exists_knife (Fin j) r v ![N, A]
-  rw [Sys.source_mem_sys] at x
-  have l' := l.trans lt.le
-  refine ⟨_, by simpa only [card_univ, Fintype.card_fin] using isCut_minimiser (A := A) r v b x (s := univ) (fun m _ => i 0 m) (fun m _ => i 1 m) l lt h, ?_⟩
-  have e (m) := (isMinimiser x l' (A ⊔ J m)).corank_le_unnormalisedHull.trans (unnormalisedHull_blade r v b x (i 0 m) (i 1 m) l').le
-  rw [Sys.size_sys, Sys.size_sys, ← excess_eq_rank_sub_rank_inf₂]
-  exact (excess_finsetInf_le₈ ..).trans ((sum_le_sum fun m _ => e m).trans (by simp; linarith))
-
 theorem taylor_sum (J : α → Ω.Sub Unit) (n : k N) (l : 0 ≤ Λ) (s : Finset α) (c : k K) (le : K ≤ N) (A) : rawHull k Λ K A ≤
     ∑ u ∈ s.powerset, rawHull k Λ (K ⊓ (s \ u).inf fun m => minimiser k Λ N (A ⊔ u.sup J ⊔ J m)) (A ⊔ u.sup J) := by
   induction s using Finset.induction generalizing K A with

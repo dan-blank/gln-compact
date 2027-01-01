@@ -1,6 +1,5 @@
 import GaussianModel.AllRanks.ModeratePlaces.Main
 import GaussianModel.AllRanks.Chain.Structure
-import GaussianModel.AllRanks.VarietyProperties.FarPlaceLattice
 import GaussianModel.AllRanks.VarietyProperties.Positivity
 
 noncomputable section

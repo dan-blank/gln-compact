@@ -16,49 +16,6 @@ theorem gap_eq (T X Y : SumSubobject W ι) : gap T X Y = 2 * dgr (X ⊔ Y ⊔ T)
 theorem distance_eq_gap (p : P) (Δ : ℝ) (X Y : Subobject W) : τ.distance p Δ X Y = gap (act (auxiliaryTransform (τ.O p Δ)) ⊤) (auxiliaryTransform X) (auxiliaryTransform Y) / Δ := by
   simp only [Twists.distance, gap, ← size_ofSubobject degree, (auxiliaryTransform (W := W)).map_sup, (auxiliaryTransform (W := W)).map_inf, ofSubobject_twist, (auxiliaryTransform (W := W)).map_top]
 
-section
-variable [Ranked L] (𝒜 : Atlas C L) {c : Chart L W}
-
-theorem Chart.sat_inf (c : Chart L W) (s : Sat X ⊤) (t : Sat Y B) : Sat (X ⊓ Y) B := c.sat_iff.2 ⟨inf_le_right.trans t.le, fun _ l h =>
-  le_inf (c.le_of_sat s le_top (h.trans (c.mono inf_le_left))) (c.le_of_sat t l (h.trans (c.mono inf_le_right)))⟩
-
-theorem Chart.sat_comap (c : Chart L W) (s : Sat X ⊤) (f : Mat κ ι) : Sat (X.comap f) ⊤ :=
-  c.sat_iff.2 ⟨le_top, fun _ _ h => map_le_iff.1 (c.le_of_sat s le_top (by simpa [map_le_iff] using h))⟩
-
-theorem Atlas.vol_eq (m : 𝒜.Mem c) (s : Sat X ⊤) {D : ι → DivisorGroup P} (h : ∀ i, D i ≤ 0) :
-    𝒜.chartDegree τ D (c X) - 𝒜.chartDegree τ (fun _ => 0) (c X) = dgr (amb W τ D 0) - dgr (X ⊔ amb W τ D 0) := by
-  have := 𝒜.atlasDegree_chart_of_sat τ m h (c.sat_inf s (c.sat_iff.2 ⟨le_rfl, fun _ l _ => l⟩))
-  rw [c.map_inf, c.chart_ambient_eq_top τ h, inf_top_eq, map_zero] at this
-  linarith [𝒜.atlasDegree_zero_chart_of_sat τ m s, size_modular degree X (amb W τ D 0)]
-
-theorem ambient_neg_eq_act_ideal (h : 0 ≤ V) : amb W τ (fun _ : ι => -V) 0 = act (ideal τ V) ⊤ := by
-  simpa using (act_ideal_ambient τ (W := W) (fun _ : ι => le_refl (-V)) (neg_nonpos.2 h)).symm
-
-theorem Atlas.lenAt_eq (m : 𝒜.Mem c) (s : Sat X ⊤) (h : 0 ≤ V) (f : Mat ι κ) : letI := 𝒜.degrees τ
-    lenAt (L := L) V f (c X) = dgr (X.map f ⊔ act (ideal τ V) ⊤) - dgr (act (ideal τ V) ⊤ : SumSubobject W κ) := by
-  have e : X.map (.pair 1 f) = X.comap .fst ⊓ ker (f.comp .fst - .snd) := le_antisymm (map_le_iff.2 fun x h => by simpa using h)
-    fun x h => ⟨_, h.1, by simpa [funext_iff, sub_eq_zero] using (mem_inf.1 h).2⟩
-  have := 𝒜.vol_eq τ m (e ▸ c.sat_inf_ker (c.sat_comap s .fst) _) (D := Sum.elim (fun _ => 0) fun _ => -V) (by simp [h])
-  have k (T : SumSubobject W κ) : X.map (.pair (1 : Mat ι ι) f) ⊔ .prod ⊤ T = .prod ⊤ (X.map f ⊔ T) := by
-    have := comap_map .snd (X.map (.pair (1 : Mat ι ι) f) ⊔ .prod ⊤ T)
-    rw [comap_snd, Lin.Sub.ker, comap_snd, sup_assoc, ← prod_sup, Lin.Sub.map_sup, map_map, show Mat.snd.comp (.pair 1 f) = f by ext; simp] at this
-    simpa using this.symm
-  rw [ambient_sum_elim, ambient_self_eq_top, ambient_neg_eq_act_ideal τ h, k, size_prod, size_prod, c.map_map] at this
-  exact (congrArg (-·) this).trans (by ring)
-
-theorem Atlas.distAt_eq (m : 𝒜.Mem c) (s : Sat X ⊤) (t : Sat Y ⊤) (p : P) {Δ : ℝ} (h : 0 < Δ) :
-    letI := 𝒜.degrees τ; distAt (L := L) (Δ • prime p : DivisorGroup P) (c X) (c Y) = gap (act (auxiliaryTransform (τ.O p Δ)) ⊤) X Y / Δ := by
-  let _ := 𝒜.degrees τ
-  have v : 0 ≤ Δ • prime p := fun q => mul_nonneg h.le (Finsupp.single_nonneg.2 zero_le_one q)
-  have r {X : SumSubobject W ι} (s : Sat X ⊤) := 𝒜.vol_eq τ m s (D := fun _ => 0 + -(Δ • prime p)) (by simp [v])
-  simp only [𝒜.chartDegree_add] at r
-  simp only [zero_add, ambient_neg_eq_act_ideal τ v, ideal_prime τ p h, map_neg, map_smul, dd_prime_eq_one, smul_eq_mul] at r
-  have d : ddeg (L := L) (Δ • prime p : DivisorGroup P) = Δ := (map_smul dd Δ (prime p)).trans (by simp)
-  rw [distAt, d, ← c.map_prod, 𝒜.lenAt_eq τ m (X := .prod _ _) (c.sat_inf (c.sat_comap s _) (c.sat_comap t _)) v, ← Lin.Sub.sup_eq_map, ideal_prime τ p h, gap_eq]
-  field_simp; linarith [r s, r t]
-
-end
-
 structure Realizes [World L] (δ : PrimeDivisors L P) (c : Chart L W) : Prop where
   bdl {ι : Type} [Finite ι] (X : SumSubobject W ι) : Bdl (c X)
   ht_eq {ι : Type} [Finite ι] {X : SumSubobject W ι} : Sat X ⊤ → ht (c X) = -dgr X

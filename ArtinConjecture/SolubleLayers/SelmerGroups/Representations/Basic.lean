@@ -98,11 +98,6 @@ theorem self (a : IsSymbol A π J Z b) (z : Ω) : b (z, z) = 0 := by
 theorem eq_sub (a : IsSymbol A π J Z b) {o : Ω} (ho : o ∈ Z) (hz : z ∈ Z) (hz' : z' ∈ Z) :
     b (z, z') = b (z, o) - b (z', o) := eq_sub_of_add_eq (a.add z hz z' hz' o ho)
 
-theorem swap (a : IsSymbol A π J Z b) (z z' : Ω) : b (z, z') = -b (z', z) := by
-  by_cases n : z ∈ Z ∧ z' ∈ Z
-  · rw [a.eq_sub n.1 n.1 n.2, a.self, zero_sub]
-  · rw [a.zero _ _ n, a.zero _ _ (mt And.symm n), neg_zero]
-
 theorem cocycle (a : IsSymbol A π J Z b) (hZ : ∀ g : G, ∀ z ∈ Z, g • z ∈ Z) (hz : z ∈ Z) :
     IsContCocycle A π J fun g => b (z, g • z) :=
   ⟨fun g g' => by rw [← a.equiv, a.add _ hz _ (hZ _ _ hz) _ (hZ _ _ (hZ _ _ hz)), mul_smul], a.cont z hz, a.unr z hz⟩

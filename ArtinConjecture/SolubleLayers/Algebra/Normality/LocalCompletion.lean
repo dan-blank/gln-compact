@@ -217,11 +217,6 @@ def map : r.O y →+* r'.O y' := (r.exists_map y r' y' f hu hy).choose
 @[simp] theorem map_algebraMap (a : A) : r.map y r' y' f hu hy (algebraMap A _ a) = algebraMap A' _ (f a) :=
   (r.exists_map y r' y' f hu hy).choose_spec a
 
-theorem red_map (g : Localization.AtPrime y.asIdeal →+* Localization.AtPrime y'.asIdeal)
-    (hg : ∀ a, g (algebraMap B _ (r.π a)) = algebraMap B' _ (r'.π (f a))) (z : r.O y) :
-    r'.red y' (r.map y r' y' f hu hy z) = g (r.red y z) :=
-  (RingHom.congr_fun (r.hom_ext y ⊥ (F := g.comp (r.red y)) (G := (r'.red y').comp (r.map y r' y' f hu hy))
-    (by simp) (by simp [hg])) z).symm
 end map
 
 variable {y} {x x' : PrimeSpectrum B}
@@ -238,41 +233,7 @@ instance : Subsingleton (r.O y →ₐ[A] r.O x) :=
 @[simp] theorem spec_self (z : r.O y) : r.spec le_rfl z = z :=
   AlgHom.congr_fun (Subsingleton.elim _ (AlgHom.id A _)) z
 
-def specBar (h : x ≤ y) : Localization.AtPrime y.asIdeal →ₐ[B] Localization.AtPrime x.asIdeal :=
-  IsLocalization.liftAlgHom (M := y.asIdeal.primeCompl) (f := Algebra.ofId B _)
-    fun s => IsLocalization.map_units (M := x.asIdeal.primeCompl) _ ⟨s.1, fun hs => s.2 (h hs)⟩
-
-theorem red_spec (h : x ≤ y) (z : r.O y) : r.red x (r.spec h z) = specBar h (r.red y z) :=
-  r.red_map y r x (.id A) dvd_rfl (fun _ ha => h ha) (specBar h).toRingHom (fun _ => (specBar h).commutes _) z
-
 variable [IsDomain B]
-
-theorem specBar_injective (h : x ≤ y) : Function.Injective (specBar h) := by
-  refine (IsLocalization.injective_iff_map_algebraMap_eq y.asIdeal.primeCompl (specBar h).toRingHom).2 fun a b => ?_
-  simp
-
-theorem pow_dvd_spec_iff (h : x ≤ y) (n : ℕ) (z : r.O y) : r.uO x ^ n ∣ r.spec h z ↔ r.uO y ^ n ∣ z := by
-  refine ⟨fun hz => ?_, fun hz => by simpa using map_dvd (r.spec h) hz⟩
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    obtain ⟨t, rfl⟩ := ih ((pow_dvd_pow _ n.le_succ).trans hz)
-    rw [map_mul, map_pow, AlgHom.commutes, pow_succ, mul_dvd_mul_iff_left (pow_ne_zero _ (r.localCompletion_uO_ne_zero x)),
-      ← red_eq_zero_iff, red_spec, map_eq_zero_iff _ (specBar_injective h), red_eq_zero_iff] at hz
-    rw [pow_succ]; exact mul_dvd_mul_left _ hz
-
-theorem spec_injective (h : x ≤ y) : Function.Injective (r.spec h) :=
-  (injective_iff_map_eq_zero _).2 fun z hz => r.eq_zero_of_pow_dvd y fun n => (r.pow_dvd_spec_iff h n z).1 (by simp [hz])
-
-theorem pow_dvd_algebraMap_iff' (y : PrimeSpectrum B) (n : ℕ) (a : A) : r.uO y ^ n ∣ algebraMap A _ a ↔ r.u ^ n ∣ a := by
-  refine ⟨fun hz => ?_, fun hz => by simpa using map_dvd (algebraMap A (r.O y)) hz⟩
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    obtain ⟨t, rfl⟩ := ih ((pow_dvd_pow _ n.le_succ).trans hz)
-    rw [map_mul, map_pow, pow_succ, mul_dvd_mul_iff_left (pow_ne_zero _ (r.localCompletion_uO_ne_zero y)),
-      ← red_eq_zero_iff, red_algebraMap, FaithfulSMul.algebraMap_eq_zero_iff, r.ker] at hz
-    rw [pow_succ]; exact mul_dvd_mul_left _ hz
 
 theorem isUnit_bot_iff (z : r.O ⊥) : IsUnit z ↔ r.red ⊥ z ≠ 0 := by
   rw [← isUnit_map_iff (r.red ⊥), ← IsLocalRing.notMem_maximalIdeal, ← Localization.AtPrime.map_eq_maximalIdeal]

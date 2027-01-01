@@ -73,9 +73,6 @@ theorem act_central' (e : b - a = b' - a') (z : 𝒜.B) (y) : M.act a a' z ≫ a
   | tmul l x => exact tmul l x x.2
   | add _ _ a b => rw [map_add]; exact add _ _ a b
 
-theorem act_of_ne (h : y ∈ (P.extend k⟦X⟧).deg g) (n : g + a ≠ b) : act M a b y = 0 :=
-  deg_induction h (fun l x hx => by rw [act_tmul, (under M).act_of_ne hx n, smul_zero]) (by simp +contextual)
-
 theorem act_mul (h : y ∈ (P.extend k⟦X⟧).deg (c - b)) (r) : act M a c (y * r) = act M a b r ≫ act M b c y := by
   refine deg_induction h (fun l x hx => ?_) (by simp +contextual [add_mul])
   induction r with

@@ -69,20 +69,8 @@ def above (p : Bool) : Set ℂ_[ℓ] := {z | ‖z‖ = ℓ ^ p.toNat ∧ im z = 
 
 def turn (p : Bool) (e : Option (Fin ℓ)) : RationalGLUnitDet ℓ := slToRationalGL (adjacentEdgeMatrix ℓ p e)
 
-def lap (c : Bool → RationalGLUnitDet ℓ → ℝ) (p : Bool) (γ : RationalGLUnitDet ℓ) : ℝ := ∑ e, (c (!p) (γ * turn p e) - c p γ)
-
 def slash (k : ℤ) (f : ℂ_[ℓ] → ℂ_[ℓ]) (γ : RationalGLUnitDet ℓ) (z : ℂ_[ℓ]) : ℂ_[ℓ] := f (γ • z) * denom γ z ^ (-k)
 
-def size (k : ℤ) (f : ℂ_[ℓ] → ℂ_[ℓ]) (z : ℂ_[ℓ]) : ℝ := ‖f z‖ * √(im z) ^ k
-
-def normAt (k : ℤ) (f : ℂ_[ℓ] → ℂ_[ℓ]) (p : Bool) (γ : RationalGLUnitDet ℓ) : ℝ := ⨆ z : above ℓ p, size k f (γ • z.1)
-
-def valAt (k : ℤ) (f : ℂ_[ℓ] → ℂ_[ℓ]) (p : Bool) (γ : RationalGLUnitDet ℓ) : ℝ := -Real.logb ℓ (normAt k f p γ)
-
-def share (x : ℂ_[ℓ]) (p : Bool) (γ : RationalGLUnitDet ℓ) : ℝ := -lap (valAt 0 (· - x)) p γ
-
 def field (α : RationalGLUnitDet ℓ) (z : ℂ_[ℓ]) : ℂ_[ℓ] := z * denom α z - num α z
-
-def depth (α : RationalGLUnitDet ℓ) (p : Bool) (γ : RationalGLUnitDet ℓ) : ℝ := max (valAt (-2) (field α) p γ) 0
 
 end Maass.Lamination

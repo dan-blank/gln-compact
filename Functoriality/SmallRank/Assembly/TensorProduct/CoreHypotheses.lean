@@ -72,10 +72,8 @@ namespace AutomorphicTensorProduct.CoreHypothesesAssembly
 theorem rankinSelberg_first_hypothesis : _root_.RankinSelbergTheory.Sha := (RankinSelbergTheory.Main.all).2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 theorem globalization_holds₂ : _root_.BaseChangeAndInduction.Glob := BaseChangeAndInduction.CuspFormLocalComponents₂.glob' rankinSelberg_first_hypothesis
 theorem SP_unitaryIsobaricStrongMultiplicityOne : _root_.BaseChangeAndInduction.UnitaryIsobaricStrongMultiplicityOne := BaseChangeAndInduction.Main.isobaricStrongMultiplicityOne_holds₂
-theorem exponent_finite_place_holds : _root_.BaseChangeAndInduction.LocalExponentBounds := BaseChangeAndInduction.Main.exponentBounds_holds
 theorem rankinSelberg_auxiliary_hypothesis : _root_.RankinSelbergTheory.ArchimedeanComponentProperty := RankinSelbergTheory.H.MS_holds
 theorem rankinSelberg_second_hypothesis : _root_.RankinSelbergTheory.H2 := RankinSelbergTheory.UnitaryExponents.h2 rankinSelberg_auxiliary_hypothesis
-theorem unitaryDatum_lattice_holds : _root_.TameTaylorWilesSystems.UnitaryDatumConstruction₂.Lat := TameTaylorWilesSystems.UnitaryDatumConstruction₂.lat
 end AutomorphicTensorProduct.CoreHypothesesAssembly
 section
 open NumberField Filter Polynomial

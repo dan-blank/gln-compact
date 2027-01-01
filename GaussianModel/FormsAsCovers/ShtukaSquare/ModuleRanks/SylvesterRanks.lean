@@ -46,14 +46,6 @@ theorem congr (h : N.Over 𝓡) {act} (e : ∀ {a b s}, s ∈ 𝓡.sec (b - a) �
   have onto : N.Onto { N with act } fun _ => .id := fun t => k.part_le.trans (by simp)
   exact (r.onto hom onto).antisymm (r.iso hom onto fun _ _ _ => id)
 
-theorem cut {𝔞} (i : 𝓡.IsIdeal 𝔞) : IsRank 𝓡 fun N => ρ (N.cut 𝔞) where
-  onto h o := r.onto (h.cut i) o.cut
-  iso h o j := r.iso (h.cut i) o.cut (h.into_cut i.subset o j)
-  ext {N A} h a l := (r.ext (h.cut i) a l).trans <| add_le_add
-    (r.mod_le ((h.sub a).cut i) a (h.cut i).bot le_sup_left le_sup_left (inf_le_right.trans (sup_le_sup_left (fun _ => SubquotientModule₂.ideal_mono (N := N) le_rfl l) _)))
-    (congrArg (fun B => ρ (N.mod N.top B)) (sup_right_comm ..)).le
-  sum h k := (r.sum (h.cut i) (k.cut i)).trans (congrArg ρ SubquotientModule₂.cut_prod).ge
-
 theorem triangle (h : N.Over 𝓡) (a : N.Stable 𝓡 A) (l : A ≤ N.top ⊔ N.bot) : ρ N ≤ ρ (N.sub A) + ρ (N.quot A) := by
   rw [← r.sup_bot h]
   exact (r.ext (h.sub (h.top.sup h.bot)) a l).trans (add_le_add le_rfl
@@ -62,15 +54,6 @@ theorem triangle (h : N.Over 𝓡) (a : N.Stable 𝓡 A) (l : A ≤ N.top ⊔ N.
 theorem le_hom (h : N.IsHom N' 𝓡 f) : ρ N' ≤ ρ N + ρ (N'.quot (N.range N' f)) :=
   (r.triangle h.tgt h.stable fun _ => sup_le (map_le_iff_le_comap.2 fun _ => h.top) le_sup_right).trans <| add_le_add
     (r.onto (N' := N'.sub _) (f := f) ⟨h.src, h.tgt.sub h.stable, fun x => mem_sup_left (mem_sup_left ⟨_, x, rfl⟩), h.bot, h.comm⟩ fun _ => (h.tgt.sub h.stable).part_le) le_rfl
-
-theorem chain (h : N.Over 𝓡) {X : ℕ → 𝔻 → Submodule Λ N.V} (x : ∀ j, N.Stable 𝓡 (X j)) (anti : Antitone X) (n) :
-    ρ (N.mod (X 0) (X (n + 1))) ≤ ∑ j ∈ .range (n + 1), ρ (N.mod (X j) (X (j + 1))) := by
-  induction n with
-  | zero => simp
-  | succ n k =>
-    grw [Finset.sum_range_succ, ← k, add_comm (ρ _)]
-    refine (r.ext (h.mod (x 0) (x _)) (x (n + 1)) (anti bot_le)).trans (add_le_add le_rfl ?_)
-    exact (congrArg (fun B => ρ (N.mod (X 0) B)) (sup_eq_right.2 (anti (Nat.le_succ _)))).le
 
 theorem sup_le (h : N.Over 𝓡) (a : N.Stable 𝓡 A) (b : N.Stable 𝓡 B) : ρ (N.sub (A ⊔ B)) ≤ ρ (N.sub A) + ρ (N.sub B) :=
   (r.ext (h.sub (a.sup b)) a le_sup_left).trans <| add_le_add le_rfl <| r.mod_le (h.sub b) (a.sup b) (h.bot.sup a) (le_sup_right.trans le_sup_left)

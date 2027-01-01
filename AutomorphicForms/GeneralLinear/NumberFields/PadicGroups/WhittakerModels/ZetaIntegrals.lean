@@ -38,12 +38,6 @@ theorem norm_eq (h : ∀ g, 0 ≤ a g) (σ : ℝ) : ‖zeta L.μ L.ϖ n (fun g =
   rw [zeta, power_real, tsum_congr (cell_nonneg L fun g => mul_nonneg (h g) (Real.exp_nonneg _)), ← ofReal_tsum, norm_real, Real.norm_of_nonneg (tsum_nonneg fun _ => norm_nonneg _)]
 theorem nonneg (h : ∀ g, 0 ≤ a g) (σ : ℝ) : zeta L.μ L.ϖ n (fun g => a g) σ = ‖zeta L.μ L.ϖ n (fun g => a g) σ‖ := by
   rw [norm_eq h, ofReal_tsum, zeta, power_real]; exact tsum_congr (cell_nonneg L fun g => mul_nonneg (h g) (Real.exp_nonneg _))
-theorem mono (hb : Continuous b) (h : Converges L.μ L.ϖ n fun g => b g) (le : ∀ g, ‖A g‖ ≤ b g) (hs : 0 < s.re) : ‖zeta L.μ L.ϖ n A s‖ ≤ ‖zeta L.μ L.ϖ n (fun g => b g) s.re‖ := by
-  rw [norm_eq fun g => (norm_nonneg _).trans (le g)]
-  refine tsum_of_norm_bounded (summable h (s := s.re) hs).hasSum fun l => ?_
-  have c := continuous_re.comp' (continuous_power n (continuous_ofReal.comp' hb) s.re)
-  rw [power_real] at c ⊢
-  exact cell_mono L c (fun g => by rw [norm_power, ofReal_re]; gcongr; exact le g) l
 theorem term_le (h0 : ∀ g, 0 ≤ a g) (h : Converges L.μ L.ϖ n fun g => a g) (hσ : 0 < σ) (l : Fin m → ℤ) :
     ‖cell L.μ L.ϖ (fun g => a g) l‖ * q v ^ (-(σ - (n - m) / 2) * ∑ i, (l i : ℝ)) ≤ ‖zeta L.μ L.ϖ n (fun g => a g) σ‖ := by
   rw [norm_eq h0]

@@ -13,7 +13,6 @@ variable (p : ℕ) [Fact p.Prime]
 theorem existsSectionGaloisExtension_holds : ExistsSectionGaloisGroupExtension p := InertiaExtension.exists_section_galois_extension p
 theorem noStableClassPassesToInertia_holds : NoStableClassPassesToInertia p :=
   InertiaExtension.noStableClassPassesToInertia_of_finite p (AbsoluteGrothendieck.ProPTreeDecomposition.VertexGroupAction.stab_main p) (StableClasses.finitelyManyStableClasses_holds p) (StableClasses.stableClassMemClosed_holds p)
-theorem cappedGroupWeights_holds : CappedGroupWeightsZeroOne p := CappedGroupWeights₂.capped_group_weights p
 theorem conditionDAtCuspsGaloisExtension_of_cusps (hD : AbsoluteGrothendieck.TruncatedMagnusSeries.ConditionDOfWAtCusps p) : ConditionDOfWAtCuspsGaloisGroupExtension p :=
   InertiaExtension.conditionDAtCuspsGaloisExtension_of_twist p (AbsoluteGrothendieck.TruncatedMagnusSeries.CuspSections₃.sectionAtConjugateCusp_holds p) (AbsoluteGrothendieck.TruncatedMagnusSeries.CuspSections₃.hypothesesPassToTwist_holds p) hD
 

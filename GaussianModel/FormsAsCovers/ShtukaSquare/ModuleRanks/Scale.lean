@@ -57,11 +57,7 @@ abbrev out (s : {s : ℚ // 0 < s}) (T : ℚ) (X : SubquotientModule₂ (ℚ × 
 
 variable {c} (κ : c.Cell) (s : {s : ℚ // 0 < s}) (φ : c.Direct) {𝓡 𝓡₀ : Graded ℚ c.R} {G : Gauge Λ} {N : SubquotientModule₂ ℚ c.R Λ} {ρ : SubquotientModule₂ ℚ c.R Λ → ℝ≥0∞} {w w' T : ℚ}
 
-abbrev Direct.box (N : SubquotientModule₂ ℚ c.R Λ) : SubquotientModule₂ (ℚ × ℚ) c.square.R Λ := ((c.flow s).turn N).box φ.Φ
-
 abbrev Cell.eqs (l : c.ℒ κ.m) (i : Fin (κ.𝓒.index l)) : Set ((ℚ × ℚ) × c.square.R) := c.square.eqs φ.𝓢 (κ.𝓒.coset l i)
-
-def Cell.total (ρ : SubquotientModule₂ ℚ c.R Λ → ℝ≥0∞) (T : ℚ) (N : SubquotientModule₂ ℚ c.R Λ) (l : c.ℒ κ.m) : ℝ≥0∞ := ∑ i, ρ (c.out s T ((φ.box s N).cut (κ.eqs φ l i)))
 
 def Cell.rank : ℝ≥0 := (κ.ρ * φ.ν / c.square.vol).toNNReal
 

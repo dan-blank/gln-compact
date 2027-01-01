@@ -9,18 +9,6 @@ noncomputable section
 variable {I : Type} {Ω : I → Lin} [∀ n, Tensor (Ω n)] [∀ n, Complete (Ω n)] {ι : Type} [Fintype ι] {𝓕 : Varieties Ω ι}
   {X K V Z : ∀ n, Sys (Ω n)} {a b : ι → ℝ} {κ : I → ℝ} {c ε σ Λ Λ' : ℝ}
 
-theorem yomdin_one {i : ι} {s : ℝ} (x : 𝓕.Rational X) (v : 𝓕.Even V a) (p : ∀ n, 0 < κ n) (c0 : 0 < c) (full : 𝓕.hullIn X κ c = c)
-    (s0 : 0 < s) (d : 𝓕.deg X i ≤ s) (e : 0 < ε) : ∃ Λ > 0, c * a i / s - ε ≤ 𝓕.hullIn (X * V) κ Λ := by
-  obtain a0 | a0 := le_or_gt (a i) 0
-  · refine ⟨1, one_pos, le_trans (b := 0) ?_ (ge_of_tendsto' (tendsto_hullIn (x.over.mul v.over) p zero_le_one) fun n => ?_)⟩
-    · linear_combination c / s * a0 + e.le
-    · exact div_nonneg (Sys.hull_nonneg (by simpa using (p n).le)) (p n).le
-  have w : Axes 𝓕 {i} (fun n _ => V n) fun _ => a := ⟨by simpa using fun _ => a0, fun ε e => by simpa using v.over.and (v.even i ε e)⟩
-  have := w.yomdin (b := fun _ => s) x.over p c0 full (by simpa) (by simpa using fun Λ => (x.tilt_le i Λ).trans d) le_rfl
-  simp only [Finset.prod_singleton, ← mul_div_assoc, ← div_div_eq_mul_div, zero_mul, ← Pi.mul_def] at this
-  rw [hullIn_div (x.over.mul v.over) p (by positivity) (by positivity), zero_add, ← div_le_iff₀' (by positivity)] at this
-  exact ⟨_, by positivity, le_trans (by simpa [div_div_eq_mul_div] using e.le) this⟩
-
 theorem yomdin_at (s : Finset ι) {V : ∀ n, ι → Sys (Ω n)} {t : I → ι → ℝ} (x : 𝓕.Over X) (p : ∀ n, 0 < κ n) (c0 : 0 < c)
     (full : 𝓕.hullIn X κ c = c) (b0 : ∀ i ∈ s, 0 < b i) (d : ∀ i ∈ s, ∀ Λ : ℕ, 𝓕.tilt X i Λ ≤ b i) (t0 : ∀ n, ∀ i ∈ s, 0 < t n i)
     (v : ∀ ε > 0, ∀ᶠ n in 𝓕.𝒰, Height.IsBox (𝓕.term n).height (V n) (fun i => t n i * 𝓕.unit n) (ε * 𝓕.unit n) ε) :
@@ -70,10 +58,6 @@ theorem Absorbed.incl (h : 𝓕.Absorbed X κ) (p : ∀ n, 0 < κ n) (x : 𝓕.O
   obtain ⟨V, t, v, f⟩ := (absorbed_iff x p).1 h
   have w := v.axes .univ
   exact (absorbed_iff k p).2 ⟨V, t, v, f.incl (w.mul x) (w.unit p) (w.mul k) (i.mul_right w.prod)⟩
-
-theorem Absorbed.castelnuovo (h : 𝓕.Absorbed X κ) (p : ∀ n, 0 < κ n) (x : 𝓕.Rational X) (full : 𝓕.hullIn X κ c = c) : c ≤ ∏ i, 𝓕.deg X i := by
-  obtain ⟨V, t, v, f⟩ := (absorbed_iff x.over p).1 h
-  exact f.castelnuovo (v.axes _) x.over p full fun i _ => x.tilt_le i
 
 theorem Absorbed.hullIn_le (h : 𝓕.Absorbed X κ) (p : ∀ n, 0 < κ n) (x : 𝓕.Over X) (s : 0 < σ)
     (d : ∀ K : ∀ n, Sys (Ω n), (∀ᶠ n in 𝓕.𝒰, (K n).IsSub (𝓕.const n) (X n) ∧ σ * (X n).rank ≤ (K n).rank) → 𝓕.Rational K ∧ ∀ i, 𝓕.deg K i ≤ b i)

@@ -61,60 +61,11 @@ variable {half Q H} (R : Rays half Q H)
 
 abbrev row (b : ℕ) (q : Level) : Deg H := (b * R.scale q : ℝ) • R.Z
 
-theorem row_nef (b q) : R.row b q ∈ (X.self.all.rich H).nef := Divisors.smul_mem (by positivity) (half.convex R.base.mem)
-
-theorem isAmple (q : Level) : IsAmple (X.self.all.rich H) (R.h q.1 + R.row R.k q) := (R.ample _).add (R.row_nef ..)
-
 theorem vol_pos {h : Deg H} (big : X.IsBig H) : IsAmple (X.self.all.rich H) h → 0 < X.vol h
   | am@⟨t, p, l⟩ => lt_of_lt_of_le (by rw [X.vol_smul H.2 p.le]; exact mul_pos (pow_pos p d) big.pos)
     ((Summit.Model.Effective.of_convex (X := X) l).vol_le (A := t • H.1) (B := h.1) (Divisors.smul_mem p.le H.2) am.nef)
 
-def exists_regrade_reading (q : Level) := exists_regrade (g := R.ω q.1 + R.row R.k q) (R.isAmple q) (vol_pos R.big (R.isAmple q)) (add_le_add (R.le q.1).2.2 le_rfl)
-
 variable (B : half.AveragingModelData c.M.X Q) (F : Level → Type) [∀ q, OpField (F q)] [∀ q, Algebra ℚ (F q)] (U : Set (X.self.all.Alg H)) (Z : Level → Set (RamanujanBound.Axes.Form (X.self.all.deg H)))
-
-abbrev stage (q : Level) : Ranks.Stage d := ⟨⟨X.self.all.rich H, ⟨(F q)ᵐᵒᵖ⟩⟩, Transport.Frame.moves X.self H, _, R.isAmple q, ⟨U, Z q, ∅⟩⟩
-
-abbrev scene (N : ℕ) (pos : 0 < N) (𝓑 : Finset ℕ) (mem : ∀ t ∈ Finset.Icc 1 N, t * R.k ∈ 𝓑) : letI := B.consts; Middle.Scene c X N :=
-  letI := B.consts
-  letI index (t : Finset.Icc 1 N) : 𝓑 := ⟨t * R.k, mem t t.2⟩
-  have top : Tendsto Prod.fst (levels.map Prod.fst : Filter (ℕ × ℕ)) atTop := runs.term.mono_right Nat.hyperfilter_le_atTop
-  { β := 𝓑
-    L := R.stage F U Z
-    T := .of levels fun q => .id (F q)ᵐᵒᵖ
-    nested _ h := eventually_levels.2 (map_levels ▸ h)
-    gauge _ := rfl
-    S i := (B.nearlyExactPairing i.1).pairing
-    k := UltraPower X.k tripleUltrafilter
-    F i := B.lifted (B.weaves i.1)
-    𝓔 := under half R.Z
-    slopes := let ⟨_, _, a, b, l, m⟩ := R.base.slopes; Half.hasSlopes_of (fun i : ℕ × ℕ => B.weaves i.1) a b l m
-    const _ := rfl
-    free := B.isFree top runs R.base.polytope
-    ρ _ := sectional X H
-    ω q := R.ω q.1
-    base b := R.row b
-    le q := (R.le q.1).2.1
-    smul _ _ := rfl
-    bounded _ g := Summit.Model.exists_convex_ge (H := H) g
-    𝒮 a b q := half.monomials (((b.1 - a.1) * R.scale q : ℝ) • R.Z.1)
-    rows t := by
-      obtain ⟨s, common, e⟩ := R.base.out
-      obtain ⟨D, cv, l, k⟩ := B.rows top common (e ▸ R.base.mem) (e ▸ R.base.big) R.nef (R.le · |>.1) (map_levels ▸ R.below) t
-      refine ⟨D, cv, ?_, fun a b => eventually_levels.2 (.of_forall fun i => ((R.top i).eventually (k a b i)).mono fun m k => ?_)⟩
-      · exact l
-      rw [e] at k; refine le_trans (le_of_eq (congrArg _ ?_)) k
-      simp [degree]; module
-    ψ q := (R.exists_regrade_reading q).choose
-    regrades q _ _ _ m := ((R.exists_regrade_reading q).choose_spec.2.2 m).imp fun _ => .imp_right (congrArg (Variety.ev.comp X.self.fn))
-    window := .image index .univ
-    card := Finset.card_image_le.trans (by simp)
-    index t := ⟨index ⟨max 1 (min t N), by grind⟩, Finset.mem_image_of_mem _ (Finset.mem_univ _)⟩
-    eq t m q := by
-      rw [← Nat.cast_smul_eq_nsmul ℝ]
-      refine ((R.exists_regrade_reading q).choose_spec.2.1 t t.cast_nonneg).trans ?_
-      simp only [degree, index, row, show max 1 (min t N) = t by grind]; push_cast; module
-    unit _ := rfl }
 
 end Rays
 end FormsAsCovers.Summit.Robustness.Whole

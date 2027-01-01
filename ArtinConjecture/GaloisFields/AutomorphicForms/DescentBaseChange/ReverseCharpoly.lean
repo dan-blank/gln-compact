@@ -55,21 +55,4 @@ theorem zero_notMem_roots {n : ℕ} (M : GL (Fin n) K) : (0 : K) ∉ M.val.charp
   rw [h1, mul_zero] at h2
   exact (Matrix.GeneralLinearGroup.det_ne_zero M) h2
 
-theorem pow_step [IsAlgClosed K] {n : ℕ} (M : GL (Fin n) K) {a : Multiset K} (h0 : (0 : K) ∉ a) (e k : ℕ)
-    (h : lp (a.map (· ^ e)) = ((M ^ e : GL (Fin n) K)).val.charpolyRev) :
-    lp (a.map (· ^ (e * k))) = ((M ^ (e * k) : GL (Fin n) K)).val.charpolyRev := by
-  have h1 : (0 : K) ∉ a.map (· ^ e) := fun hm => by
-    obtain ⟨x, hx, hx'⟩ := Multiset.mem_map.1 hm
-    exact h0 (eq_zero_of_pow_eq_zero hx' ▸ hx)
-  rw [rev_eq] at h
-  have h2 := lp_inj h1 (zero_notMem_roots _) h
-  rw [rev_eq, pow_mul, Units.val_pow_eq_pow_val, ArtinGaloisProofs.SlopeUniqueness.roots_pow, ← h2, Multiset.map_map]
-  refine congrArg lp (Multiset.map_congr rfl fun x _ => ?_)
-  exact pow_mul x e k
-
-theorem lp_map {L : Type} [Field L] (i : L ≃+* K) (a : Multiset L) (e : ℕ) :
-    ((a.map (· ^ e)).map fun z => 1 - C (i z) * X).prod = lp ((a.map i).map (· ^ e)) := by
-  unfold lp
-  simp only [Multiset.map_map, Function.comp_def, map_pow]
-
 end ArtinGaloisProofs.DescendedBaseChange

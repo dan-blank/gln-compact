@@ -22,9 +22,5 @@ attribute [instance] Up.p1 Up.p2 Up.p3 Up.e1 Up.e2 Up.e3
 abbrev Up.fo {X : HyperbolicMarkedExtension p g n} (U : Up X) : HyperbolicMarkedExtension p g (n + 1) :=
   { B := X.E, F := U.P, E := U.E, χ := _, M := U.A.N, hy := X.hy.trans (by omega), ct := X.ct.comp X.M.π.continuous }
 variable (D : Subgroup X.E)
-def HyperbolicMarkedExtension.IsZariskiDenseInSymplectic : Prop := ∃ l : Fin g ⊕ Fin g → X.F →ₜ* Multiplicative ℤ_[p], (∀ k i, (l k (Sum.elim X.M.S.a X.M.S.b i)).toAdd = if i = k then 1 else 0) ∧
-  ∀ f : MvPolynomial ((Fin g ⊕ Fin g) × (Fin g ⊕ Fin g)) ℚ_[p],
-    (∀ e ∈ D, ∀ c : X.F → X.F, (∀ x, X.M.j (c x) = e * X.M.j x * e⁻¹) → f.eval (fun x => ((l x.2 (c (Sum.elim X.M.S.a X.M.S.b x.1))).toAdd : ℚ_[p])) = 0) →
-    ∀ A ∈ Matrix.symplecticGroup (Fin g) ℚ_[p], f.eval (fun x => A x.1 x.2) = 0
 end
 end ProPGrothendieck.MarkedExtensions₂

@@ -99,9 +99,6 @@ theorem anchored_above (ι : 𝒪 E →ᵣ R) : Anchored (above ι) := fun _ _ p
 
 theorem Anchored.mono (h : Anchored K) (l : K' ⊆ K) : Anchored K' := fun s s' p q => (h s s' p q).imp fun _ w x m => w x (l m)
 
-theorem Anchored.closure (h : Anchored K) : Anchored (closure K) := fun s s' p q =>
-  (h s s' p q).imp fun a w _ m => closure_minimal w (isClosed_within s s' a) m
-
 theorem Anchored.preimage (h : Anchored K) (φ : R →ᵣ R') : Anchored (comap φ ⁻¹' K) := fun s s' p q =>
   let ⟨a, w⟩ := h s s' p q; ⟨φ a, fun x m => (within_comap φ x).1 (w _ m)⟩
 

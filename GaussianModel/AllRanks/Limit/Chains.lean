@@ -1,6 +1,7 @@
 import GaussianModel.AllRanks.RestrictionOfScalars.NumberFieldDatum
 import GaussianModel.AllRanks.Limit.Defs
-import GaussianModel.AllRanks.Chain.Defs
+import GaussianModel.AllRanks.Chain.Action
+import GaussianModel.AllRanks.Chain.FullBallTransform
 
 namespace Grand.Limit
 

@@ -29,15 +29,4 @@ structure Flag (z : Op Ω) (c q p : K) (S : Finset (Op Ω)) : Prop where
   lo : sp K {z * ι c} = sp K (1 * {ι p})
   hi : sp K {z * ι q} = sp K (S * {ι p})
 
-namespace Flag
-variable (f : Flag z c q p S)
-include f
-
-theorem copy (g : 𝔖) : Flag (g • z) (g • c) (g • q) (g • p) (g • S) :=
-  ⟨(smul_ne_zero_iff_ne g).2 f.ne, Finset.mem_smul_finset.2 ⟨1, f.one, smul_one g⟩, map_dvd (MulSemiringAction.toRingHom 𝔖 K g) f.dvd, by simpa using f.apart.copy g,
-    by simpa only [one_mul, Finset.smul_finset_singleton, map_smul, smul_mul'] using hull_smul_congr f.lo g,
-    by simpa only [copy_mul, Finset.smul_finset_singleton, map_smul, smul_mul'] using hull_smul_congr f.hi g⟩
-
-end Flag
-
 end FormsAsCovers.Blur.Long

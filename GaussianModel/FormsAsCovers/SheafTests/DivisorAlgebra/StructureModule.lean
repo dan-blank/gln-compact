@@ -83,12 +83,4 @@ def wholeMod [Algebra ℚ K] : T.whole.Mod (Coeff K) T.AmbientModule₃ where
     obtain ⟨b, m, e⟩ := koszul_limΓ h q (fun S => (k _).le (m S)) (z.trans (zero_smul ..))
     exact ⟨b, 0, fun S => (k _).ge (m S), fun _ => Submodule.zero_mem _, by rw [e, smul_zero, add_zero]⟩
 
-namespace IsFibre
-variable {S : Set P} {z : P → ℝ} {Z : T.Deg} {X : Subring.center T.Ring} (h : T.IsFibre S z Z X) {D : S → ℝ}
-
-include h
-
-theorem smul_mem (u : T.Near U Q) (m : v ∈ T.limΓ Q) : X • v ∈ T.limΓ (Z + Q) := (Maps.of_mem h.mem).smul u m
-
-end IsFibre
 end FormsAsCovers.Tests.Tower

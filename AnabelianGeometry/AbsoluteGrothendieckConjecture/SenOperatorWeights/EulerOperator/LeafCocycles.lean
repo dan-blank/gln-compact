@@ -47,10 +47,6 @@ theorem theta_dK_eq_zero : L.LeafThetaConnection L.dK = 0 := by
   simp only [map_sum, map_mul] at this
   simp only [LeafModule₂.LeafThetaConnection, LeafModule₂.dK, fractionEuler_toFraction, ← this, mul_comm, sub_self, Pi.zero_apply]
 
-theorem dK_ne_zero : L.dK ≠ 0 := fun h0 => by
-  obtain ⟨r, hr⟩ := hL.d_ne
-  exact toFraction_ne_zero hr (congrFun h0 r)
-
 theorem dK_mem_W1 : L.dK ∈ L.W1 := (mem_W1 L _).2 fun k => by
   have := congrArg (ik : PS m CC →+* LeafSeriesFractionField m CC) (hL.d_ρ k)
   simp only [map_sum, map_mul, map_zero] at this
@@ -83,8 +79,6 @@ theorem theta_mem_leafCocycles : ∀ ψ ∈ L.W1, L.LeafThetaConnection ψ ∈ L
 
 theorem nabla_mem_W0 : ∀ ψ ∈ L.W0, L.na ψ ∈ L.W0 := fun _ hψ => nabla_mem_of_theta_stable L _ (Th_W0 hL) hψ
 theorem nabla_mem_W1 : ∀ ψ ∈ L.W1, L.na ψ ∈ L.W1 := fun _ hψ => nabla_mem_of_theta_stable L _ (theta_mem_leafCocycles hL) hψ
-theorem pol_W0 (P : Polynomial CC) : ∀ ψ ∈ L.W0, L.pol P ψ ∈ L.W0 :=
-  fun _ hψ => connectionPolynomial_mem_of_stable L _ (nabla_mem_W0 hL) P hψ
 theorem range_leafRelationMap_eq_top : LinearMap.range (leafRelationMap L) = ⊤ := by
   obtain ⟨r, hr⟩ := hL.d_ne
   choose u hu using hL.uni r

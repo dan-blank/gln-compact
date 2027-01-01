@@ -94,8 +94,6 @@ def B2 : Submodule R (K → K → M) where
 
 variable {ρ H} {H' : Subgroup G}
 
-omit [TopologicalSpace G] in
-theorem Z0_anti (h : H' ≤ H) : Z0 ρ H ≤ Z0 ρ H' := fun _ hm g hg => hm g (h hg)
 theorem Z1_anti (h : H' ≤ H) : Z1 ρ H ≤ Z1 ρ H' :=
   fun _ hf => ⟨hf.1.anti h, fun a b ha hb => hf.2 a b (h ha) (h hb)⟩
 omit [TopologicalSpace G] in
@@ -103,9 +101,6 @@ theorem B1_anti (h : H' ≤ H) : B1 ρ H ≤ B1 ρ H' := fun _ ⟨m, hm⟩ => �
 theorem Z2_anti (h : H' ≤ H) : Z2 ρ H ≤ Z2 ρ H' :=
   fun _ hf => ⟨hf.1.imp fun _ hU a b u v ha hb hu hv => hU a b u v (h ha) (h hb) (h hu) (h hv),
     fun a b c ha hb hc => hf.2 a b c (h ha) (h hb) (h hc)⟩
-theorem B2_anti (h : H' ≤ H) : B2 ρ H ≤ B2 ρ H' :=
-  fun _ ⟨u, su, hu⟩ => ⟨u, su.anti h, fun a b ha hb => hu a b (h ha) (h hb)⟩
-
 theorem Z1.map_one {h : K → M} (hh : h ∈ Z1 ρ H) : h 1 = 0 := by
   simpa using hh.2 1 1 H.one_mem H.one_mem
 

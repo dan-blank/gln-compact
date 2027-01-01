@@ -135,7 +135,5 @@ theorem component_norm_limits (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.Di
   intro CC _ _ _ _ _ m h β r hR
   exact ⟨fun x K A g hK hx e hg => holomorphicNormLe_of_localizedNormLe_mul_s_pow hR hK hx e hg,
     fun x hx => eq_zero_of_forall_localizedNormLe hR one_pos fun ε hε => by rw [one_mul]; exact hx ε hε, memLocalizedIdealPower_of_forall_normLeModIdeal hR, exists_memPowerMulHolomorphic_limit_modIdeal_of_cauchy hR, exists_memPowerMulHolomorphic_limit_of_limits_modIdeal hR⟩
-theorem component_norm_properties (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.NormOfUniqueness p := fun _ => component_norm_limits p
-
 end
 end AbsoluteGrothendieck.DiscClassDeformation.ComponentNorms

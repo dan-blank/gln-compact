@@ -72,8 +72,6 @@ variable (r : InvariantExpression Ω ι)
 
 abbrev map (σ : PartialFieldEmb F Ω') : InvariantExpression Ω' ι := ⟨r.p, σ r.rel, r.S, r.countable⟩
 abbrev rescale (h : 0 < q) : InvariantExpression Ω ι := ⟨r.p.rescale h, r.rel, r.S, r.countable⟩
-abbrev copy (g : Equiv.Perm Site) : InvariantExpression Ω ι := ⟨r.p, perm g r.rel, g '' r.S, r.countable.image g⟩
-
 def meet (τ : TripodRankType Ω) (Z : Ω.Sub ι) : ℝ := τ.rank r.p (r.rel ⊓ (Z.left r.κ).comap .snd) / Nat.card r.κ
 
 theorem meet_eq (τ : TripodRankType Ω) (Z : Ω.Sub ι) : r.meet τ Z =
@@ -126,13 +124,6 @@ variable [Complete Ω] [Complete Ω']
 
 theorem isShadow (h : τ.In F) : IsShadow (On r.S ·) (r.meet τ) (r.shadow τ) :=
   (r.supermodular (h.supermodular _)).isShadowOf (Flag.isLat_class _) (On.closed _ ι)
-
-theorem shadow_copy (h : τ.In F) (g s) : (r.copy g).shadow τ s = perm g (r.shadow τ s) := by
-  refine DFunLike.congr_fun ((r.isShadow h).map (Flag.Map.isEmb_ofEmb (perm g)) (fun Y => ?_) fun Z => ?_).shadowOf_eq s
-  · obtain ⟨Y, rfl⟩ : ∃ X, perm g X = Y := ⟨_, perm_perm_inv g Y⟩
-    simp
-  · change (r.copy g).meet τ (perm g Z) = _
-    simp only [meet, TripodRankType.rank, ← Lax.map_left, ← Hom.map_comap, ← Hom.map_inf, ← Hom.map_map, h.perm_eq, Emb.rk_eq]
 
 end InvariantExpression
 

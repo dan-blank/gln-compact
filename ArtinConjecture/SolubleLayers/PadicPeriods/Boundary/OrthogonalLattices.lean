@@ -91,20 +91,6 @@ theorem Emb.isClosed (h : Emb φ) : IsClosed (Set.range φ) := by
     ⟨fun ⟨a, h⟩ => ⟨fun _ => a, by simpa [comb_apply] using h⟩, fun ⟨a, h⟩ => ⟨a (), by simpa [comb_apply] using h⟩⟩
   exact this ▸ Orth.isClosed_range ⟨by simp, fun _ _ _ _ _ => rfl⟩ h
 
-theorem Orth.isClosed (o : Orth p e) (h : Emb φ) (O : Subring F) (hφ : ∀ x, φ x ∈ O) (l : ↑O ⊆ Set.range (comb φ e)) :
-    IsClosed (O : Set F) := isClosed_of_closure_subset fun x hx => by
-  obtain ⟨z, rfl⟩ := closure_minimal l (o.isClosed_range h) hx
-  let N : Submodule (WittVector p k) (ι → WittVector p k) := ⟨O.toAddSubgroup.toAddSubmonoid.comap (comb φ e), fun c z hz =>
-    show comb φ e (c • z) ∈ O by rw [comb_smul]; exact O.mul_mem (hφ c) hz⟩
-  refine (Submodule.Quotient.mk_eq_zero N (x := z)).1 (IsHausdorff.haus (I := IsLocalRing.maximalIdeal (WittVector p k)) inferInstance _ fun n => ?_)
-  obtain ⟨y, hy, d⟩ := Metric.mem_closure_iff.1 hx _ (pow_pos (q0 (p := p)) n)
-  obtain ⟨y, rfl⟩ := l hy
-  rw [dist_eq_norm, ← map_sub] at d
-  choose u hu using fun i => h.dvd_iff.2 ((o.le h (z - y) i).trans d.le)
-  rw [SModEq.zero, sub_eq_iff_eq_add.1 (show z - y = (p : WittVector p k) ^ n • u from funext hu), Submodule.Quotient.mk_add,
-    (Submodule.Quotient.mk_eq_zero N (x := y)).2 hy, add_zero, Submodule.Quotient.mk_smul]
-  exact Submodule.smul_mem_smul (Ideal.pow_mem_pow ((IsLocalRing.mem_maximalIdeal _).2 (WittVector.irreducible p).not_isUnit) n) trivial
-
 theorem Orth.exists_new (o : Orth p e) (h : Emb φ) (res : ∀ c : F, ‖c‖ ≤ 1 → ∃ w, ‖c - φ w‖ < 1) {c : F} (l : ∀ i, ‖c‖ ≤ ‖e i‖)
     (n : c ∉ Set.range (comb φ e)) : ∃ z, ∀ i (a b : ℕ), ‖c - comb φ e z‖ * (p : ℝ)⁻¹ ^ a ≠ ‖e i‖ * (p : ℝ)⁻¹ ^ b := by
   classical

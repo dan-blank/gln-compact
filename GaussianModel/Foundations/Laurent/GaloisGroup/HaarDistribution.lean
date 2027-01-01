@@ -18,8 +18,6 @@ namespace IsHaar
 variable (h : Y.IsHaar)
 include h
 
-theorem image (φ : R →ₒ R') : (Y.image φ).IsHaar := h
-theorem prod (k : Z.IsHaar) : (Y.prod Z).IsHaar := fun _ _ ab => by rw [law_prod ab, h (by apart), k (by apart), prod_haarLaw]
 theorem push {π : G →ₜ* H} (s : Surjective π) : (Y.push π).IsHaar := fun _ _ ab => by simp [h ab, map_haarLaw π s]
 
 theorem prod_push (Z : Cover R H) {π : G × H →ₜ* K} (s : Surjective fun g => π (g, 1)) : ((Y.prod Z).push π).IsHaar := fun _ _ ab => by

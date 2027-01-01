@@ -26,10 +26,5 @@ import AnabelianGeometry.ProPGrothendieckConjecture.SurfaceGroupActions.Represen
 
 namespace ProPGrothendieck.SurfaceGroupOuterActions
 open C
-theorem C.averaging_holds₂ : C.AV := averaging_of_layerCohomology layerCohomology_holds invariantHomomorphismsExtend_holds
 theorem C.lp_holds : C.BasisFreeInertiaBound ∧ InertiaRepresentationBound := lp_of se_holds₂ adaptedBasisExists_holds₂ (lc_of l1_holds)
-theorem inertiaRepresentationBound_holds : InertiaRepresentationBound := lp_holds.2
-theorem ob_of_an_of_go : LogarithmConvergenceBounds → UnboundedOrbitRank → LargeOrbitsLoewyLength := fun an go => largeOrbitsLoewyLength_of_orbit_bounds o1_holds (o2_of an go)
-theorem uu_of_an_of_se_of_lo_of_ob : LogarithmConvergenceBounds → SenTheoryOnInertia → InertiaRepresentationBound → LargeOrbitsLoewyLength → PowerTraceOfRigid := fun _ _ _ ob => powerTraceOfRigid_of_layerTraceBound ob layerCohomology_holds averaging_holds₂ (senTraceDuality_of_layerCohomology layerCohomology_holds) (layerTraceBound_of_padicSimpsonCocycles lp_holds.1 hs_holds basisDualToPoints_holds layerCohomology_holds)
-theorem iw_holds : IntegralEigenvaluesOfRigid := integralEigenvaluesOfRigid_of_layerCohomology (A.actionBySymplecticSimilitudes_of_characterCoordinates A.padicCharacterCoordinates_holds) layerCohomology_holds averaging_holds₂
 end ProPGrothendieck.SurfaceGroupOuterActions

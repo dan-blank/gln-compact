@@ -19,7 +19,6 @@ abbrev BlockAffineMaps (n J : ℕ) (R : Type) := Aff (Le n J) (Co J) R
 def ix (J : ℕ) [NeZero J] (i : ℕ) : Fin J := Fin.ofNat J i
 def dm (u : R) (g : Matrix (Fin n) (Fin n) R) : Matrix (Option (Fin n)) (Option (Fin n)) R :=
   fun a a' => a.elim (a'.elim u fun _ => 0) fun a => a'.elim 0 (g a)
-def lam (u : Fin n → R) : Matrix (Option (Fin n)) (Option (Fin n)) R := fun a a' => a.elim (a'.elim 0 u) fun _ => 0
 def blockShear₂ (i i' : ℕ) (g : Matrix (Option (Fin n)) (Option (Fin n)) R) : BlockAffineMaps n J R := ⟨1 + g ⊗ₖ single (ix J i) (ix J i') 1, 0⟩
 def frm (u : R) (g : Matrix (Fin n) (Fin n) R) : BlockAffineMaps n J R := ⟨dm u g ⊗ₖ 1, 0⟩
 def Keeps (h : BlockAffineMaps n J R) (i i' : ℕ) : Prop := ∀ a, h.a (some a, ix J i) = Pi.single (some a, ix J i') 1 ∧ h.b (some a, ix J i) = 0
@@ -49,7 +48,6 @@ def lv (z v u : ℕ → ℕ) : MonomialBoxLevel c.b c.V where
   s j y := max 1 (min (y.elim (z j) (Sum.elim (fun _ => v j) fun _ => u j)) (c.top.s j y))
   pos _ _ := lt_max_of_lt_left one_pos
   small := c.top.small_of (fun _ _ => lt_max_of_lt_left one_pos) fun j y => max_le (c.top.pos j y) (min_le_right _ _)
-def aD (p : ℕ → ℕ) (i : ℕ) : MonomialBoxLevel c.b c.V := c.lv (fun j => p j * (i * c.D j)) (fun j => p j * (c.τ j * c.D j)) fun j => p j * c.sc 1 j
 def a₁ : MonomialBoxLevel c.b c.V := c.lv c.D₁ (c.ρ * c.D₁) 1
 abbrev CombinedAmbientData := c.FirstAmbientIndex.mul c.Fx
 abbrev AmbientAtLevel (M : ExponentialSizeIndexSets c.b) (a : MonomialBoxLevel c.b c.V) := amb (c.CombinedAmbientData.mul M) a

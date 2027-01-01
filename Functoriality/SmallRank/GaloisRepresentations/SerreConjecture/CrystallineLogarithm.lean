@@ -147,17 +147,6 @@ theorem tmul_acris_padicInt_mul (a : Qp p) (z : ℤ_[p]) (L : Acris p) : a ⊗�
     ← TensorProduct.smul_tmul, Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.tmul_mul_tmul,
     Algebra.smul_def]
   simp [mul_comm]
-theorem mat {K T : Type} [Field K] [CommRing T] [Algebra K T] (τ : Tˣ) (b : T) : ∃ W : GL (Fin 2) T,
-    ∀ (s : T →ₐ[K] T) (c e : K), e ≠ 0 → s τ = algebraMap K T e * τ → s b = b + algebraMap K T c * τ →
-      !![1, c * e⁻¹; 0, e⁻¹].map (algebraMap K T) * W.val.map s = W.val := by
-  refine ⟨⟨!![1, -b; 0, τ.val], !![1, b * τ⁻¹.val; 0, τ⁻¹.val], ?_, ?_⟩, fun s c e e0 h1 h2 => ?_⟩
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [mul_apply]
-  · ext i j; fin_cases i <;> fin_cases j <;> simp [mul_apply]
-  · have u : algebraMap K T e⁻¹ * algebraMap K T e = 1 := by rw [← map_mul, inv_mul_cancel₀ e0, map_one]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [mul_apply, h1, h2]
-    · linear_combination algebraMap K T c * τ * u
-    · linear_combination τ * u
 end TotallyRealModularity.H.k
 end
 end

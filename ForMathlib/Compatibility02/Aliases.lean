@@ -1,7 +1,6 @@
 import Mathlib
 
 alias Countable.of_moduleFinite := Finsupp.Countable.of_moduleFinite
-alias FiniteDimensional.completeSpace := FiniteDimensional.complete
 alias FractionalIdeal.coeToSubmodule_dual := FractionalIdeal.coe_dual
 alias FractionalIdeal.count_coeIdeal := FractionalIdeal.count_coe
 alias FractionalIdeal.count_coeIdeal_nonneg := FractionalIdeal.count_coe_nonneg

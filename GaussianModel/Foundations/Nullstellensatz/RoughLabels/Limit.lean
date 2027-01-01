@@ -80,13 +80,6 @@ theorem «on» [Λ.Termwise] (k : ∀ᶠ i in 𝒰, ∀ V, On S (v i V)) : u.In 
 variable (h' : Λ.Tends v' u')
 include h'
 
-theorem within (k : ∀ᶠ i in 𝒰, Within δ (v i) (v' i)) (l : δ < ε) : Within ε u u' := fun V _ =>
-  have key {v v' u u'} (h : Λ.Tends v u) (h' : Λ.Tends v' u') (k : ∀ᶠ i in 𝒰, Within δ (v i) (v' i)) : exc (u V) (u' (cthickening ε V)) ≤ ε := by
-    refine (excess_mono₃ (h.ge_cthickening (sub_pos.2 l)) ((h'.le isClosed_cthickening).trans (u'.mono isClosed_cthickening.measurableSet ?_))).trans
-      (le_of_tendsto (Λ.tendsto_excess₂ (h.supported _) (h'.supported _)) (k.mono fun i k => (k _ isClosed_cthickening).1.trans l.le))
-    simpa using cthickening_cthickening_subset k.exists.choose_spec.nonneg (sub_pos.2 l).le V
-  ⟨key h h' k, key h' h (k.mono fun _ => .symm)⟩
-
 theorem eventually_within [CompactSpace T] (k : Within δ u u') (l : δ < ε) : ∀ᶠ i in 𝒰, Within ε (v i) (v' i) :=
   have p : 0 < (ε - δ) / 3 := by linarith
   SitedUltraproduct.eventually_within h.supported h'.supported h.unions h'.unions
@@ -150,14 +143,6 @@ theorem Tends.exists_joint {v' : ∀ i, Set U → (K i).Sub Unit} {u'} (h : Λ.T
     ∃ w : Label Ω (T × U), w.map Prod.fst = u ∧ w.map Prod.snd = u' ∧ Λ.Tends x w :=
   (Agrees.exists_joint (SitedUltraproduct.unions s a) top (fun V c => (Λ.lim_mono (s _) (h.supported V) (.of_forall (l · V c))).trans (h.le c))
     fun V c => (Λ.lim_mono (s _) (h'.supported V) (.of_forall (l' · V c))).trans (h'.le c)).imp fun _ k => ⟨k.1, k.2.1, s, a, top, k.2.2.le⟩
-
-theorem Tends.commute [∀ i, Complete (K i)] {v : ∀ i, Label (K i) T} {v' : ∀ i, Label (K i) U} {u'} (h : Λ.Tends (v ·) u) (h' : Λ.Tends (v' ·) u')
-    (c : S.Countable) (o : ∀ i, (v i).In (On S)) (o' : ∀ i, (v' i).In (On S)) (k : ∀ i, (v i).Commute (v' i)) : u.Commute u' := by
-  choose x a b using fun i => (k i).exists_joint
-  obtain ⟨w, t⟩ := Λ.exists_tends x c fun i => Label.in_of_coordinates (On.closed S) (a i ▸ o i) (b i ▸ o' i)
-  have p := t.map continuous_fst; have q := t.map continuous_snd
-  simp only [a, b] at p q
-  rw [h.unique p, h'.unique q]; exact Label.commute_map
 
 theorem Tends.isMul [Group T] [IsTopologicalGroup T] {a b c : ∀ i, Label (K i) T} {A B C} (ha : Λ.Tends (a ·) A) (hb : Λ.Tends (b ·) B)
     (hc : Λ.Tends (c ·) C) (n : S.Countable) (o : ∀ i, (a i).In (On S)) (o' : ∀ i, (b i).In (On S)) (k : ∀ i, (a i).IsMul (b i) (c i)) :

@@ -48,16 +48,6 @@ theorem isCode_comp {θ' : Classes D Z} {A : Z → L.Sub ι} (h : θ'.IsCode A) 
   simp only [map_mul, map_inv, dist_self, thickDist, ex] at l ⊢
   linarith
 
-theorem isCode_limit (h : ∀ ε > 0, ∃ B, θ.IsCode B ∧ ∀ c, dist (A c) (B c) < ε) : θ.IsCode A := by
-  refine ⟨uniformContinuous_of_uniform_approx_of_uniformContinuous fun u m => ?_, fun ε e => ?_, fun ε e => ?_⟩
-  · obtain ⟨ε, e, k⟩ := Metric.mem_uniformity_dist.1 m
-    exact (h ε e).imp fun B b => ⟨b.1.uniformContinuous, fun c => k (b.2 c)⟩
-  all_goals obtain ⟨B, b, d⟩ := h (ε / 4) (by positivity)
-  · exact (b.cheap _ (half_pos e)).imp fun C k c => (k c).imp fun X x => ⟨x.1, by linarith [x.2.1, d c, dist_triangle_right X (A c) (B c)], x.2.2⟩
-  refine (crosses_length b.crosses θ.length e).imp fun t k => ⟨k.1, fun c => (k.2 c).mono fun P => le_trans (measure_mono fun x ⟨g, l⟩ => ⟨g, ?_⟩)⟩
-  unfold thickDist
-  linarith [l.trans_le (locDist_le_add _ _ _ _ (B c) (B (c * (θ.cls x)⁻¹))), d c, d (c * (θ.cls x)⁻¹)]
-
 variable (θ) in
 def Spread : Prop := ∀ ⦃Q : PrimePlace L → Prop⦄, (∀ᶠ x in most D, Q x) → ∀ r > 0, ∀ᶠ z in comap Y.pos atTop, ∃ x ∈ θ.given, Q x ∧ dist (θ.cls x) z < r
 
@@ -97,8 +87,6 @@ theorem fieldOf_le_classField (h : θ.IsCode A) : fieldOf A ≤ classField θ :=
 
 theorem code_mem (h : θ.IsCode A) (c) : classField θ (A c) := fieldOf_le_classField h (fieldOf_self A c)
 
-theorem directed_codes : Directed (· ≤ ·) fun C : AnyCode θ => fieldOf C.A := fun C E => ⟨⟨C.code.sum E.code⟩, sup_le_iff.1 (fieldOf_prod ..).ge⟩
-
 variable {Θ : Integers.Theta L} {θ : Classes Θ.primes Y} {X : L.Sub ι}
 
 instance : Nonempty (AnyCode θ) := ⟨⟨θ.isCode_theta⟩⟩
@@ -137,18 +125,6 @@ def act : Acts Y (classField θ) := s.exists_all.choose
 theorem act_code (h : θ.IsCode A) (u c) : s.act u (A c) = A (c * u) := s.exists_all.choose_spec ⟨h⟩ u c
 
 theorem act_theta (u t) : s.act u (Θ.A t) = Θ.A (t + Y.pos u) := by simpa using s.act_code θ.isCode_theta u (Y.real t)
-
-theorem act_mem (h : θ.IsCode A) (u) {κ : Type} [Finite κ] {X : L.Sub κ} (m : fieldOf A X) : fieldOf A (s.act u X) :=
-  (fieldOf_le (F := into (s.act u) (fieldOf A)) |>.2 ⟨fun _ _ X n => by simp [s.act.const u n, s.act.constants_le n, constants_le_fieldOf A n],
-    by simp [code_mem h, s.act_code h]⟩ m).2
-
-theorem isCode_act (m : classField θ X) : θ.IsCode (s.act · X) := isCode_limit fun ε e => by
-  obtain ⟨C, B, b, d⟩ := (SubField.iSup_directed directed_codes).1 m ε e
-  obtain ⟨ρ, act, code⟩ := s.exists_acts C.code
-  have l := fieldOf_le_classField C.code
-  refine ⟨_, code b, fun u => ?_⟩
-  rwa [fieldOf_ext (ρ u) (s.act u) le_rfl l (fun n => by rw [Acts.const _ _ n, Acts.const _ _ n]) (fun c => by rw [act, s.act_code C.code]) b,
-    (s.act u).dist_eq m (l b)]
 
 end Spread
 end Maass.Legs.ReciprocityClassField.ClassField

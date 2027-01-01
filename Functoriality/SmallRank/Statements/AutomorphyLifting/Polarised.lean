@@ -12,11 +12,4 @@ variable {l n : ℕ} [Fact l.Prime]
 def gen (r : AbsGaloisRat → GL (Fin n) (LadicAlgClValuationRing l)) : Rep l n := fun g => Matrix.GeneralLinearGroup.map (LadicAlgClValuationRing l).subtype (r g)
 def red (r : AbsGaloisRat → GL (Fin n) (LadicAlgClValuationRing l)) : AbsGaloisRat → GL (Fin n) (ladicResidueField l) :=
   fun g => Matrix.GeneralLinearGroup.map (IsLocalRing.residue (LadicAlgClValuationRing l)) (r g)
-def normalisedHeckePolynomial {F : Fld} [NumberField F] (n : ℕ) (v : HeightOneSpectrum (𝓞 F)) (a : Multiset ℂ) : ℂ[X] :=
-  (a.map fun z => X - C ((Real.sqrt (RamanujanSelberg.q v) : ℂ) ^ (n - 1) * z)).prod
-def Match {F : Fld} [NumberField F] (ι : Ql l ≃+* ℂ) (φ : RamanujanSelberg.G F n → ℂ) (ρ : Rep l n)
-    (Rel : (Ql l)[X] → (Ql l)[X] → Prop) : Prop :=
-  ∃ B : Finset ℕ, ∀ (P : Ideal Zb) (v : HeightOneSpectrum (𝓞 F)), P.IsMaximal → Off B P →
-    v.asIdeal = P.under (𝓞 F) → ∃ a : Multiset ℂ, RamanujanSelberg.Sat v φ a ∧ ∀ s, IsFrob F P s →
-      Rel (ρ s⁻¹).val.charpoly ((normalisedHeckePolynomial n v a).map ι.symm.toRingHom)
 end AutomorphyLifting.LiftingStatements

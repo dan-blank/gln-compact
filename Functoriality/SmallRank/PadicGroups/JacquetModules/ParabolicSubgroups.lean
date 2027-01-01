@@ -472,8 +472,6 @@ variable {F : Type} [Field F] [NumberField F] {v : Pl F} {ι : Type} [Fintype ι
 include D in
 theorem sc : SecondCountableTopology G := D.emb.isEmbedding.secondCountableTopology
 include D in
-theorem t2 : T2Space G := D.emb.isEmbedding.t2Space
-include D in
 theorem tg : IsTopologicalGroup G := D.emb.isInducing.topologicalGroup D.φ
 theorem φ_t (h : μ ∈ D.Λ) : D.φ (D.t μ) = tG v μ := Function.invFun_eq (D.tor μ h)
 theorem t_add (h : μ ∈ D.Λ) (h' : ν ∈ D.Λ) : D.t (μ + ν) = D.t μ * D.t ν :=

@@ -67,10 +67,6 @@ theorem co_add (a : Continuous φ) (b : Continuous ψ) (n : ℤ) : co (fun x => 
   simp only [co, mul_add]
   apply intervalIntegral.integral_add <;> exact Continuous.intervalIntegrable (by fun_prop) ..
 
-theorem co_sub (a : Continuous φ) (b : Continuous ψ) (n : ℤ) : co (fun x => φ x - ψ x) n = co φ n - co ψ n := by
-  simp only [co, mul_sub]
-  apply intervalIntegral.integral_sub <;> exact Continuous.intervalIntegrable (by fun_prop) ..
-
 theorem co_sum {ι : Type*} {s : Finset ι} {φ : ι → ℝ → ℂ} (a : ∀ i ∈ s, Continuous (φ i)) (n : ℤ) :
     co (fun x => ∑ i ∈ s, φ i x) n = ∑ i ∈ s, co (φ i) n := by
   simp only [co, mul_sum]
@@ -127,26 +123,10 @@ end line
 
 theorem coeff_smul (c : ℂ) (f : ℍ → ℂ) (n : ℤ) (y : ℝ) : coeff (c • f) n y = c * coeff f n y := co_mul ..
 
-theorem coeff_add (a : Continuous f) (b : Continuous g) (n : ℤ) (y : ℝ) : coeff (f + g) n y = coeff f n y + coeff g n y :=
-  co_add (by fun_prop) (by fun_prop) n
-
-theorem coeff_sub (a : Continuous f) (b : Continuous g) (n : ℤ) (y : ℝ) : coeff (f - g) n y = coeff f n y - coeff g n y :=
-  co_sub (by fun_prop) (by fun_prop) n
-
 theorem norm_coeff_le {C : ℝ} (h : ∀ x, ‖f (pt x y)‖ ≤ C) (n : ℤ) : ‖coeff f n y‖ ≤ C :=
   (intervalIntegral.norm_integral_le_of_norm_le_const (C := C) fun x _ => by simpa using h x).trans (by simp)
 
-theorem continuousOn_coeff (c : Continuous f) (n : ℤ) : ContinuousOn (coeff f n) (Set.Ioi 0) := by
-  rw [continuousOn_iff_continuous_domRestrict]
-  have : Continuous fun p : Set.Ioi (0 : ℝ) × ℝ => pt p.2 p.1 :=
-    isEmbedding_coe.continuous_iff.2 (Continuous.congr (by fun_prop) fun p => (coe_pt p.1.2).symm)
-  exact intervalIntegral.continuous_parametric_intervalIntegral_of_continuous' (f := fun (y : Set.Ioi (0 : ℝ)) x => ex (-(n * x)) * f (pt x y))
-    (.mul (by fun_prop) (c.comp this)) 0 1
-
 namespace IsPeriodic
-
-theorem coeff_shift (h : IsPeriodic f) (t : ℝ) (n : ℤ) (y : ℝ) : coeff (fun z => f (t +ᵥ z)) n y = ex (n * t) * coeff f n y := by
-  simpa only [coeff, vadd_pt] using co_shift (h.periodic y) t n
 
 theorem hasSum (h : IsPeriodic f) (s : Summable (coeff f · y)) (x : ℝ) : HasSum (fun n : ℤ => coeff f n y * ex (n * x)) (f (pt x y)) := by
   have := h.continuous
@@ -181,11 +161,6 @@ theorem coeff_hecke (h : IsPeriodic f) (N n : ℕ) (m : ℤ) (p : 0 < y) : coeff
   obtain ⟨u, v, -⟩ := k d i
   rw [co_dilate (by fun_prop) (periodic_fold (h.periodic _) u) v, co_fold (φ := fun x => f (pt x _)) (by fun_prop) u]; rfl
 
-theorem coeff_hecke_prime (h : IsPeriodic f) (N : ℕ) {p : ℕ} (q : p.Prime) (m : ℤ) (k : 0 < y) : coeff (hecke N p f) m y =
-    (p * coeff f (m * p) (y / p) + if ¬p ∣ N ∧ (p : ℤ) ∣ m then coeff f (m / p) (p * y) else 0) / √p := by
-  rw [h.coeff_hecke N p m k, q.divisors, sum_filter, sum_pair q.ne_one.symm, add_comm, Nat.div_self q.pos, Nat.div_one]
-  simp only [q.coprime_iff_not_dvd, ite_and]; simp
-
 theorem coeff_hecke_coprime (h : IsPeriodic f) (N : ℕ) {n : ℕ} {m : ℤ} (z : n ≠ 0) (c : n.Coprime m.natAbs) (k : 0 < y) :
     coeff (hecke N n f) m y = √n * coeff f (m * n) (y / n) := by
   have s := Nat.div_self (Nat.pos_of_ne_zero z)
@@ -197,11 +172,5 @@ theorem coeff_hecke_coprime (h : IsPeriodic f) (N : ℕ) {n : ℕ} {m : ℤ} (z 
     exact Nat.eq_of_dvd_of_div_eq_one v (Nat.eq_one_of_dvd_coprimes c (Nat.div_dvd_of_dvd v) (Int.natCast_dvd.1 u))
 
 end IsPeriodic
-
-theorem parseval (c : Continuous f) (y : ℝ) : HasSum (fun n => ‖coeff f n y‖ ^ 2) (∫ x in (0 : ℝ)..1, ‖f (pt x y)‖ ^ 2) := by
-  have e := hasSum_sq_fourierCoeffOn (f := fun x => f (pt x y)) zero_lt_one
-    ((memLp_two_iff_integrable_sq_norm (Continuous.aestronglyMeasurable (by fun_prop))).2 (Continuous.integrableOn_Ioc (by fun_prop)))
-  simp only [fourierCoeffOn_eq_integral, fourier_coe_apply] at e
-  simpa [coeff, co, ex, mul_assoc] using e
 
 end Maass.Automorphic.Series

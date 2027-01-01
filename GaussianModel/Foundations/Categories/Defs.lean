@@ -25,12 +25,6 @@ structure Completion extends Bridge.Cocone (factor C) L where
 
 def Completion.chart (K : Completion C L) (s : Site) {W : C} (h : Spectator W) : Chart L W := (K.φ [(s, ⟨W, h⟩)] (by simp)).pull (ρ_ W).inv
 
-def Completion.Saturated (K : Completion C L) : Prop :=
-  ∀ ⦃κ : Type⦄ [Finite κ] ⦃Y : L.Sub κ⦄, Neutral Y → ∀ ε > 0, ∃ l X, K.Has l X ∧ Neutral X ∧ dist X Y < ε
-
-abbrev Completion.family {F : Family Z} (K : Completion F.C L) (s : Site) (h : Spectator F.W) : RiemannRochFamily.Family Z :=
-  ⟨L, fun z => K.chart s h (auxiliaryTransform (F.A z))⟩
-
 structure Solved (F : Family Z) (K : Completion F.C L) where
   spec : Spectator F.W
   site : Site

@@ -35,11 +35,6 @@ variable (G : Gauge Λ) {V V' : Submodule Λ M}
 variable (R) in
 def Stable (V : Submodule Λ M) : Prop := ∀ a : R, a • V ≤ V
 
-theorem Stable.inf (h : Stable R V) (k : Stable R V') : Stable R (V ⊓ V') := fun a =>
-  le_inf ((Submodule.map_mono inf_le_left).trans (h a)) ((Submodule.map_mono inf_le_right).trans (k a))
-
-theorem Stable.sup (h : Stable R V) (k : Stable R V') : Stable R (V ⊔ V') := fun a => (Submodule.smul_sup' ..).trans_le (sup_le_sup (h a) (k a))
-
 def Size.quot (h : Stable R V) (k : Stable R V') : Size R where
   of a := G (a • V) V'
   zero := G.eq_zero (by rintro _ ⟨m, -, rfl⟩; simp)
@@ -50,9 +45,6 @@ def Size.quot (h : Stable R V) (k : Stable R V') : Size R where
 
 @[simp] theorem Size.quot_of (h : Stable R V) (k : Stable R V') (a) : Size.quot G h k a = G (a • V) V' := rfl
 
-def Size.image (M : Type) [AddCommGroup M] [Module Λ M] [Module R M] [SMulCommClass R Λ M] : Size R :=
-  .quot G (V := (⊤ : Submodule Λ M)) (V' := ⊥) (fun _ => le_top) fun _ => by simp
-
 variable (R Λ M) in
 structure Flag where
   m : ℕ
@@ -62,16 +54,4 @@ structure Flag where
   bot : V m = ⊥
   stable (l) : Stable R (V l)
 
-namespace Flag
-variable (A B : Flag R Λ M) (a : R)
-
-def size : Size R := .sum (range A.m) fun l => .quot G (A.stable l) (A.stable (l + 1))
-
-def both : Size R := .sum (range A.m) fun l => .sum (range B.m) fun k =>
-  .quot G ((A.stable l).inf (B.stable k)) (((A.stable (l + 1)).inf (B.stable k)).sup ((A.stable l).inf (B.stable (k + 1))))
-
-variable {G} (fin : G (⊤ : Submodule Λ M) ⊥ ≠ ∞)
-include fin
-
-end Flag
 end FormsAsCovers.Blur.Rigid

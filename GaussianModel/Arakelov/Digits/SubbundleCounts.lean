@@ -43,10 +43,6 @@ end Small
 
 variable {S} {n : I → ℕ+} {U V W : I → Type} {b : X.G}
 
-theorem Path.small {l p} (h : Path l n p) {a : I → X.G} (s : ShortDeg (n ·) a) : Small l d fun m => S.F.V (a (p m)) :=
-  have ⟨C, le⟩ := S.F.card_le s
-  ⟨C * 2 ^ d, h.mono fun m e => (le _).trans (by rw [mul_assoc, ← mul_pow, e]; gcongr; linarith [m.pos])⟩
-
 variable (n b) in
 structure Twist (a : I → X.G) : Prop where
   short : ShortDeg (n ·) a
@@ -80,13 +76,6 @@ def counts : Filter S.Count := .generate {P | Rule S b P}
 theorem Rule.holds {P : S.Count → Prop} (h : Rule S b {ν | P ν}) : ∀ᶠ ν in S.counts b, P ν := mem_generate_of_mem h
 
 variable [CardHasFewDigits (n ·) U] [CardHasFewDigits (n ·) V] [CardHasFewDigits (n ·) W] {K K' : ∀ i, S.𝒜.Sub (V i)} {L : ∀ i, S.𝒜.Sub (W i)} {a c : I → X.G} {f : ∀ i, Matrix (V i) (W i) X.A}
-
-omit base in
-theorem Twist.add (h : Twist n b a) {t : I → ℕ} (s : Short (n ·) t) {g} (pos : 0 ≤ e.degree g) : Twist n b fun i => a i + t i • g :=
-  ⟨h.1.add (.smul s g), fun i => (h.2 i).trans (by rw [map_add, map_nsmul]; exact le_add_of_nonneg_right (nsmul_nonneg pos _))⟩
-
-omit base in
-theorem Twist.refl : Twist n b fun i => (n i : ℕ) • b := ⟨.smul .refl b, fun _ => le_rfl⟩
 
 theorem bundle_copies (h : IsBundle n K) : IsBundle n fun i => copies (K i) (W i) :=
   ⟨fun i α β g v deg m => by simp only [mem_copies] at m ⊢; exact eventually_all.2 fun l => h.1 i α β g _ (fun _ => deg _) (m l), fun α => have ⟨P, tidy, mem, fix⟩ := (h.2 α).proj

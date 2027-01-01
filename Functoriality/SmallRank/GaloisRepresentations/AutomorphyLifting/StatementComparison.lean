@@ -12,19 +12,6 @@ noncomputable section
 namespace AutomorphyLifting.SplitPrimesAndLiftingRestatement
 variable {l n : ℕ} [Fact l.Prime] {F : Fld} [NumberField F]
 
-def plP (F : Fld) [NumberField F] (P : Ideal Zb) (hP : P.IsMaximal) : HeightOneSpectrum (𝓞 F) :=
-  haveI : (P.under (𝓞 F)).IsMaximal := CompatibilityTheory.Ideal.isMaximal_comap_of_isIntegral_of_isMaximal P
-  ⟨P.under (𝓞 F), inferInstance, Ring.ne_bot_of_isMaximal_of_not_isField inferInstance (RingOfIntegers.not_isField F)⟩
-
-theorem ex_over (v : RamanujanSelberg.Pl F) : ∃ P : Ideal Zb, P.IsMaximal ∧ P.under (𝓞 F) = v.asIdeal := by
-  have := v.isMaximal
-  obtain ⟨P, h1, h2⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral (S := Zb) v.asIdeal
-    (by
-      rw [(RingHom.injective_iff_ker_eq_bot (algebraMap (𝓞 F) Zb)).1
-        (FaithfulSMul.algebraMap_injective _ _)]
-      exact bot_le)
-  exact ⟨P, h1, h2⟩
-
 theorem ev_off (B : Finset ℕ) : ∀ᶠ v : RamanujanSelberg.Pl F in cofinite, ∀ P : Ideal Zb, v.asIdeal = P.under (𝓞 F) → Off B P := by
   rw [eventually_cofinite]
   refine (((B.filter Nat.Prime).finite_toSet.biUnion (t := fun p : ℕ =>

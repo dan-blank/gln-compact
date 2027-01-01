@@ -19,18 +19,9 @@ theorem IsIntegralMatrixAt.add {A B : Matrix m k F} (hA : IsIntegralMatrixAt v A
   fun i j => (CellEstimates.finitePlaceAbs₂_add_le v _ _).trans (max_le (hA i j) (hB i j))
 theorem IsIntegralMatrixAt.one [DecidableEq m] : IsIntegralMatrixAt v (1 : Matrix m m F) := fun i j => by
   rw [one_apply]; split_ifs <;> simp [CellEstimates.finitePlaceAbs₂_one, CellEstimates.finitePlaceAbs₂_zero]
-theorem LocInt.vecMul [Fintype m] {y : m → F} {A : Matrix m k F} (hy : LocInt v y) (hA : IsIntegralMatrixAt v A) :
-    LocInt v (y ᵥ* A) := fun j => by
-  refine CellEstimates.finitePlaceAbs₂_sum_le v _ _ zero_le_one fun t _ => ?_
-  rw [CellEstimates.finitePlaceAbs₂_mul]; exact mul_le_one₀ (hy _) (CellEstimates.finitePlaceAbs₂_nonneg _ _) (hA _ _)
-theorem IsInt.locInt {y : m → F} (h : IsInt y) (v : Pl F) : LocInt v y := fun j => by
-  obtain ⟨a, ha⟩ := h j; rw [← ha]; exact CellEstimates.finitePlaceAbs₂_int_le_one v a
 theorem IsInt.add {x y : m → F} (hx : IsInt x) (hy : IsInt y) : IsInt (x + y) := fun j => by
   obtain ⟨a, ha⟩ := hx j; obtain ⟨b, hb⟩ := hy j
   exact ⟨a + b, by simp [ha, hb]⟩
-theorem IsInt.vecMul [Fintype m] {y : m → F} {A : Matrix m k F} (hy : IsInt y)
-    (hA : ∀ i, IsInt (A i)) : IsInt (y ᵥ* A) := fun j =>
-  CellEstimates.exists_integer_of_absValue_le_one fun v => (hy.locInt v).vecMul (fun i => (hA i).locInt v) j
 end
 
 theorem exists_minor_ne {K κ : Type} [Field K] [Fintype κ] (R : Matrix (Fin n) κ K)
@@ -98,32 +89,6 @@ namespace AdelicSymplecticBasics
 namespace Fr
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] {n : ℕ}
 
-theorem exists_small (T : Finset (Pl F)) (y : 𝓞 F) (hy : ∀ v ∈ T, y ∈ v.asIdeal)
-    (E : Matrix (Fin n) (Fin n) F) : ∃ k : ℕ, 1 ≤ k ∧ ∀ v ∈ T, ∀ z : 𝓞 F, y ^ k ∣ z → ∀ i j,
-      CellEstimates.finitePlaceAbs₂ v (((z : F) • E) i j) ≤ 1 / 2 := by
-  obtain ⟨k, hk⟩ := CellEstimates.exists_absValue_pow_mul_le_one T (y : F)
-    (fun v hv => (CellEstimates.absValue_lt_one_iff_mem_asIdeal v y).2 (hy v hv))
-    fun v => 2 * ∑ p : Fin n × Fin n, CellEstimates.finitePlaceAbs₂ v (E p.1 p.2)
-  refine ⟨k + 1, by omega, fun v hv z hz i j => ?_⟩
-  obtain ⟨c, rfl⟩ := (pow_dvd_pow y (Nat.le_succ k)).trans hz |>.trans (dvd_refl z)
-  have h1 := hk v hv
-  have h2 : CellEstimates.finitePlaceAbs₂ v (E i j) ≤ ∑ p : Fin n × Fin n, CellEstimates.finitePlaceAbs₂ v (E p.1 p.2) :=
-    Finset.single_le_sum (f := fun p : Fin n × Fin n => CellEstimates.finitePlaceAbs₂ v (E p.1 p.2))
-      (fun p _ => CellEstimates.finitePlaceAbs₂_nonneg _ _) (Finset.mem_univ (i, j))
-  have e : (((y ^ k * c : 𝓞 F) : F) • E) i j = (y : F) ^ k * (c : F) * E i j := by simp
-  rw [e, CellEstimates.finitePlaceAbs₂_mul, CellEstimates.finitePlaceAbs₂_mul, CellEstimates.finitePlaceAbs₂_pow]
-  have h3 := CellEstimates.finitePlaceAbs₂_int_le_one v c
-  have h4 := pow_nonneg (CellEstimates.finitePlaceAbs₂_nonneg v (y : F)) k
-  have h5 := CellEstimates.finitePlaceAbs₂_nonneg v (E i j)
-  have h6 := CellEstimates.finitePlaceAbs₂_nonneg v (c : F)
-  generalize ∑ p : Fin n × Fin n, CellEstimates.finitePlaceAbs₂ v (E p.1 p.2) = s at h1 h2
-  generalize CellEstimates.finitePlaceAbs₂ v (y : F) ^ k = p at h1 h4
-  generalize CellEstimates.finitePlaceAbs₂ v (c : F) = q at h3 h6
-  generalize CellEstimates.finitePlaceAbs₂ v (E i j) = r at h2 h5
-  have : q * r ≤ s := (mul_le_of_le_one_left h5 h3).trans h2
-  have := mul_le_mul_of_nonneg_left this h4
-  nlinarith
-
 theorem HasBoundedIndex.inj {e : ℕ} (he : 1 ≤ e) {R : Rows F n} (h : HasBoundedIndex e R) (y : Fin n → F)
     (hy : y ᵥ* R = 0) : y = 0 := by
   ext j
@@ -145,10 +110,6 @@ theorem HasBoundedIndex.inj {e : ℕ} (he : 1 ≤ e) {R : Rows F n} (h : HasBoun
   have h5 : (1 : ℝ) < ((2 : ℕ) : ℝ) ^ Module.finrank ℚ F :=
     one_lt_pow₀ (by norm_num) (Nat.pos_iff_ne_zero.1 CellEstimates.finrank_pos')
   nlinarith
-
-def tag (e : ℕ) (R : Rows F n) : Set (Fin n → 𝓞 F ⧸ Ideal.span {(e : 𝓞 F)}) :=
-  {q | ∃ z : Fin n → 𝓞 F, (∀ i, Ideal.Quotient.mk _ (z i) = q i) ∧
-    IsInt ((fun i => (z i : F) / e) ᵥ* R)}
 
 end Fr
 end AdelicSymplecticBasics

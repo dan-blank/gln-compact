@@ -44,11 +44,6 @@ theorem vol_add_smul_le (p : IsPolytope D) (w : IsPolytope W) {q : ℚ} (h : 0 �
   · exact mul_nonneg (by simp) (by simpa using X.numbers.prod_nonneg (s := .univ) (F := Sum.elim (fun _ : Fin (j + 1) => W) fun _ : Fin (d - (j + 1)) => D) (by simp) (by simp [p, w]))
   · exact pow_le_of_le_one (mod_cast h) (mod_cast l) (by simp)
 
-theorem vol_add_le (p : IsPolytope D) (w : IsPolytope H) {n : ℕ} (b : D ≤ (n : ℝ) • H) {q : ℚ} (h : 0 ≤ q) (l : q ≤ 1) :
-    X.vol (D + (q : ℝ) • H) ≤ X.vol D + q * ((n + 1) ^ d * X.vol H) := by
-  have := (vol_mono X (D := D + H) (W := ((n + 1 : ℕ) : ℝ) • H) (by simpa [add_smul] using b)).trans (vol_nat_smul X w _).le
-  grw [vol_add_smul_le X p w h l, sub_le_self _ (vol_nonneg X D), this]; simp
-
 theorem injective_act {s : X.Lim} (u : IsUnit s) : Injective (X.act s) := fun _ _ => u.smul_left_cancel.1
 
 theorem map_act_le {s} (m : s ∈ X.𝒜 D) (W) : (X.Γ W).map (X.act s) ≤ X.Γ (D + W) := Submodule.map_le_iff_le_comap.2 (m W)
@@ -107,46 +102,9 @@ theorem exists_units (p : IsPolytope D) (w : IsPolytope W) (pos : 0 < t) :
   have := hv G; have := near G; have := X.H_nonneg G
   simp at *; nlinarith
 
-theorem le_share {t : ℚ} (p : 0 < t) {w} (l : Rk (X.space ((t : ℝ) • X.H)) (X.inside w) ≤ .ofReal r * Rk (X.space ((t : ℝ) • X.H)) ⊥) (r0 : 0 ≤ r) (q : 0 < ε) :
-    ∀ᶠ q in iteratedPairUltrafilter, 1 - r ≤ X.κ q.2 * ‖w q‖ + ε := by
-  obtain ⟨v, z, s⟩ := X.axioms.stable t p
-  obtain ⟨c, d⟩ := X.axioms.dimLe ((t : ℝ) • X.H)
-  rw [Pads.Rk_space s, ← ENNReal.ofReal_mul r0, Pads.space_eq] at l
-  filter_upwards [Ambient.eventually_cut_le (r := v * (r + ε / 2)) (fun _ => (X.finite_pad ..).image _) d z
-    (l.trans_lt ((ENNReal.ofReal_lt_ofReal_iff (by positivity)).2 (by nlinarith))),
-    tendsto_snd_pairFilter.eventually ((s v z).eventually_const_le (u := 1 - ε / 2) (by simp [z.ne', q]))] with i a b
-  set c := lmul K (cut K X.F (X.κ i.2))
-  have e Λ T : excess K Λ (c '' (ideal K (w i)).comap c) T ≤ ‖w i‖ := excess_le_norm (Set.image_subset_iff.2 fun _ m => Submodule.mem_sup_right m)
-  grw [← excess_image_oddEmbedding (X.finite_pad ..) Set.finite_empty, excess_le_cut (X.κ_pos i.2) ((X.finite_pad ..).image _) (by simp),
-    excess_triangle _ (c '' (ideal K (w i)).comap c), e] at b
-  rw [mul_comm _ v, mul_assoc, mul_le_mul_iff_right₀ z, mul_comm v] at a
-  linarith
-
 def secs (D : Val E → ℝ) : Submodule (UltraPower K late)ᵐᵒᵖ X.Lim :=
   ⟨(X.𝒜 D).toAddSubmonoid, fun c _ m => by simpa using X.mul_mem m (X.const_mem c.unop)⟩
 
 @[simp] theorem mem_sections_iff_mem_graded {s} : s ∈ secs X D ↔ s ∈ X.𝒜 D := .rfl
-
-theorem Rk_le_of_space {Z 𝒵} (h : IsPair X.Lim X.Γ (secs X) Z 𝒵) {t : ℚ} (p : 0 < t) (l : Z ≤ X.space ((t : ℝ) • X.H)) (small : ∀ b ∈ 𝒵, ‖b‖ ≤ r) :
-    Rk Z ⊥ ≤ .ofReal (r * X.vol ((t : ℝ) • X.H)) := by
-  have r0 : 0 ≤ r := by simpa using small 0 (zero_mem _)
-  obtain ⟨F, rfl, rfl⟩ := h
-  obtain ⟨v, z, s⟩ := X.axioms.stable t p
-  replace s := Pads.Rk_space s
-  grw [ENNReal.ofReal_mul r0, ← Rk_le_vol X (X.space_le_Γ _) ⊥, s, ← ENNReal.ofReal_mul r0]
-  refine Rk.le_of_fg fun Y le fg => ?_
-  obtain ⟨n, x, rfl⟩ := Submodule.fg_iff_exists_fin_generating_family.1 fg
-  choose ξ m e using fun a => (F.mem_eval X.Γ).1 (le (Submodule.subset_span ⟨a, rfl⟩))
-  have sum := (Rk.add_of_le (le.trans l) bot_le).trans s
-  obtain ⟨a, b⟩ := ENNReal.add_ne_top.1 (sum.trans_ne (by simp))
-  replace sum := congrArg ENNReal.toReal sum
-  rw [ENNReal.toReal_add a b, ENNReal.toReal_ofReal z.le] at sum
-  obtain ⟨c, k, eq, big⟩ := X.axioms.exists_sections (p := F.p) (m · |>.1) (m · |>.2) fun w i ε => le_share X p (w := w) (ε := ε)
-    (r := (Rk (X.space ((t : ℝ) • X.H)) (span _ (.range x))).toReal / v) (by
-      rw [s, ← ENNReal.ofReal_mul' z.le, div_mul_cancel₀ _ z.ne', ENNReal.ofReal_toReal a]
-      exact Rk.anti_right (Submodule.span_le.2 (Set.range_subset_iff.2 fun a => e a ▸ i a))) (by positivity)
-  have := big.trans (small _ ((F.mem_eval _).2 ⟨c, ⟨k, eq⟩, rfl⟩))
-  rw [one_sub_div z.ne', div_le_iff₀ z] at this
-  exact (ENNReal.ofReal_toReal b).ge.trans (ENNReal.ofReal_le_ofReal (by linarith))
 
 end FormsAsCovers.Sheaf.Ring

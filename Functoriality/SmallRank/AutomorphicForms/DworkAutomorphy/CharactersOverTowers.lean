@@ -43,16 +43,6 @@ lemma cd_teichmullerUnitLift {K : Fld} {η : G → (kl l)ˣ} (h : IsConjDualFini
     simp only [hN g hg m, map_one]⟩, fun s hs sn g hg => ?_⟩
   rw [← map_mul, h.cd s hs sn g hg, map_one]
 
-lemma pol_tw {K : Fld} {R : Rep n (Ol l)} {θ : G → (Ol l)ˣ} (h : IsConjDualFiniteOrderChar K θ) (hp : Pol (kp K) K (eps l) (gen R)) :
-    Pol (kp K) K (eps l) (gen (TensorProductLifting.tw R θ)) := by
-  intro s hs sn g hg
-  have e2 : θ (s * g * s⁻¹) = θ g⁻¹ := by
-    rw [hom_inv h.hom hg]
-    exact eq_inv_of_mul_eq_one_left (h.cd s hs sn g hg)
-  rw [AutomorphicRepresentationsGL.gen_tw, AutomorphicRepresentationsGL.gen_tw, Matrix.trace_smul, Matrix.trace_smul, e2, ← hp s hs sn g hg]
-  simp only [smul_eq_mul]
-  ring
-
 lemma tw_one {A : Type} [CommRing A] {θ : G → Aˣ} {g : G} (h : θ g = 1) (R : Rep n A) : TensorProductLifting.tw R θ g = R g :=
   Units.ext (by rw [tw_val, h]; simp)
 
@@ -72,10 +62,6 @@ lemma galoisType_twist_of_split_extension {L K : Fld} [NumberField L] [NumberFie
     rwa [← ei]
   · rw [gen_tw_one (u g hg)]
     exact hd g (ei ▸ hg)
-
-lemma divisionPlaces_of_le {D : Set (Ideal Zb)} {L K : Fld} (hL : Fd L) (hK : Fd K) (le : L ≤ K) (d : IsSplitPlaceSetAwayFromEll l L D) : IsSplitPlaceSetAwayFromEll l K D :=
-  ⟨d.max, fun P hP => mh1.spl_mono hL.1 hK.1 le (d.spl P hP), d.ne, d.fin,
-    fun P hP g hg => d.inv P hP g (Gal_anti (mh1.maximalReal_mono le) hg)⟩
 
 lemma prime_mem {P : Ideal Zb} (hP : P.IsMaximal) (a : ℕ) :
     0 < a → (a : Zb) ∈ P → ∃ q, q.Prime ∧ q ∣ a ∧ (q : Zb) ∈ P := by
@@ -424,16 +410,6 @@ theorem one_of_diag {ρ ρ' : Rep n (Ol l)} {H : Subgroup G} (iso : Iso H ρ' ρ
   apply Units.ext
   rw [hX x hx, Units.val_mul, Units.val_mul, ← hM, e3]
   simp
-
-theorem fermatFibre_conj_diagonal_on_cyclotomic {N u : ℕ} {j : Qb →+* Ql l} {J : Jac l j} (F : Fam N n u l j J) {k : Fld} {c : Qb} {P : Ideal Zb}
-    (par : Par N n u) (hN : N.Prime) (fk : FiniteDimensional ℚ k) (k0 : K0 N n u ≤ k) (ck : c ∈ k) (c0 : c ≠ 0)
-    [P.IsPrime] (NP : (N : Zb) ∉ P) {φ : G} (hφ : IsFrob k P φ) (od : orderOf (GaloisComparison.qq k P : ZMod N) = n) :
-    ∃ W : Rep n (Ol l), Iso (Gal k) W (F.R c 0) ∧ ∀ g ∈ Gal k ⊓ Gal (cyc N), ∀ a b, a ≠ b → (W g).val a b = 0 := by
-  obtain ⟨θ, b, e, -, -, -, -, ind⟩ := F.fer k c fk k0 ck c0
-  obtain ⟨σ, hσ⟩ := FrobeniusMonomialShape.exists_sig (u := u) hN par.np.pos NP hφ par.ord od
-  obtain ⟨W, I, iso⟩ := ind σ hσ
-  exact ⟨W, iso, fun g hg a b' h => FrobeniusMonomialShape.diag_cyc Gal_sup_le_right
-    (fun i j m => FrobeniusMonomialShape.sig_inj hN par.ord (fun i => (hσ i).2) m) I hg.1 hg.2 a b' h⟩
 
 end ClearedFamilyPolarisation
 end DworkFamily

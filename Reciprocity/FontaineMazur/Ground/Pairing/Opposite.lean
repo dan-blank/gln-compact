@@ -174,11 +174,6 @@ theorem stepHtLE_filt (hx : StepHtLE x h) : StepHtLE (d.filt x) h :=
 
 end Dual
 
-protected theorem DualEmbedding.filt {a : Dual E E'} {b : Dual F F'} {e e'} (h : DualEmbedding a b e e')
-    (x : RealFiltration E.Sub) : e'.filt (a.filt x) = b.filt (e.filt x) := ext_of_ae <| by
-  filter_upwards [a.ae_step_filt x, b.ae_step_filt (e.filt x)] with c ha hb
-  simp [ha, hb, h.sub]
-
 protected theorem DualTensor.sum {P P' : Bundle Λ} {a : Dual E E'} {b : Dual F F'} {c : Dual P P'} {t t'}
     (h : DualTensor a b c t t') (x : RealFiltration E.Sub) (y : RealFiltration F.Sub) :
     t'.sum (a.filt x) (b.filt y) = c.filt (t.sum x y) := by

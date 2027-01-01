@@ -303,25 +303,6 @@ theorem archimedean_jpss_data_exists_arch_factor_unique (I : In) : ArchimedeanCu
     filter_upwards [eX] with s hs
     rw [hs]; field_simp
   · exact ⟨0, fun τ t gA gZ gX c a z x e => absurd ⟨τ, gA, gZ, gX, c, t, a, z, x, e⟩ ne⟩
-theorem gammaFactor_twist_rank_two_eq_mul [Fact CharCusp] (I : In) {k : Fld} [NumberField k] [IsCMField k] {π : Cusp k (Fin 2)} {u₁ u₂ : ℂ} (uπ : π.Unitary)
-    (mπ : RankinSelbergTheory.MaassInf π 0 u₁ u₂) (hu : |(u₁ - u₂).re| < 1) {μ : Hecke k} (hμ : Fin0 μ) {A : Isob k} (uA : Unit A)
-    (rA : ∀ ρ ∈ A, 3 ≤ ρ.rk) {gA gX} (a : IsIsobaricArchimedeanGamma A (oneI k) gA) (x : IsIsobaricArchimedeanGamma (twI μ {cf π two_pos}) A gX) :
-    MeromorphicEq gX fun s => gA (s + u₁) * gA (s + u₂) := by
-  obtain ⟨a₁, b₁, H₁, rfl⟩ := a
-  obtain ⟨a₂, b₂, H₂, rfl⟩ := x
-  have e : twI μ {cf π two_pos} = {cf (π.tw μ) two_pos} := Multiset.map_singleton _ _
-  rw [e] at H₂ ⊢
-  simp only [oneI, Multiset.map_singleton, Multiset.prod_singleton]
-  refine (MeromorphicEq.mprod A fun ρ hρ => ?_).trans (MeromorphicEq.of_eq fun s => Multiset.prod_map_mul)
-  have G1 : RankinSelbergTheory.Gam ρ.f (π.tw μ) _ _ := gam_symm I two_pos ρ.2 (H₂ _ (Multiset.mem_singleton_self _) ρ hρ)
-  have G2 : RankinSelbergTheory.Gam ρ.f (Hecke.one k).cusp _ _ := H₁ ρ hρ _ (Multiset.mem_singleton_self _)
-  have M := I.mul2 k ρ.rk ρ.f (π.tw μ) (Hecke.one k).cusp 0 u₁ u₂ _ _ _ _ (rA ρ hρ) (uA ρ hρ)
-    (BaseChangeAndInduction.CuspFormLocalComponents₂.tw_unitary _ μ (unitary_hecke_of_finite_order hμ) uπ) unitary_cusp_hecke_one (maass_tw hμ mπ) hu sgn_one G1 G2
-  have n1 : ∀ᶠ s in codiscrete ℂ, b₁ ρ _ (s + u₁) ≠ 0 := cod_homeo (.addRight u₁) (gam_ne G2)
-  have n2 : ∀ᶠ s in codiscrete ℂ, b₁ ρ _ (s + u₂) ≠ 0 := cod_homeo (.addRight u₂) (gam_ne G2)
-  filter_upwards [gam_ne G1, n1, n2] with s h h1 h2
-  rw [div_mul_div_comm, div_eq_div_iff h (mul_ne_zero h1 h2)]
-  exact (M s).trans (mul_comm _ _)
 theorem sameType_of (I : In) : TensorSameArchimedeanComponents := by
   intro k _ _ n r hn hr Z τ τ' σ σ' uZ uτ uτ' uσ uσ' S w w'
   have side : ∀ {τ : Cusp k (Fin n)} {σ : Cusp k (Fin r)}, τ.Unitary → σ.Unitary → IsWeakTensorProduct₂ Z {cf τ hn} {cf σ hr} →
@@ -660,20 +641,6 @@ namespace AutomorphicTensorProduct.Sl
 open AutomorphicRepresentationsGL hiding WBC
 open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement BaseChangeAndInduction Ar DirichletSeriesPositivity AutomorphicRepresentationsGL.Loc
 variable {k : Fld} [NumberField k] {n : ℕ}
-theorem isGK_map_mulFn₂ {χ' : Fin n → ℂ → ℂ} {P : Submodule ℂ (GL (Fin n) ℂ → ℂ)} (c : GL (Fin n) ℂ →* ℂ) (sc : SmoothG c)
-    (g : IsGK P) (le : P.map (mulFn c) ≤ Submodule.span ℂ (principalSeriesKFinite χ')) : IsGK (P.map (mulFn c)) := by
-  rintro _ ⟨y, hy, rfl⟩
-  have m := isGK_span_prin _ (le ⟨y, hy, rfl⟩)
-  refine ⟨m.1, m.2.1, fun κ hκ => ⟨c κ • SymplecticTransfer.rt κ y, P.smul_mem _ ((g y hy).2.2.1 κ hκ), ?_⟩, fun X =>
-    ⟨lD X c 1 • y + lD X y, P.add_mem (P.smul_mem _ hy) ((g y hy).2.2.2 X), ?_⟩⟩
-  · funext x; simp [mulFn, SymplecticTransfer.rt]; ring
-  · have d := hasDerivAt_lD_of_smoothG sc X 1
-    simp only [one_mul] at d
-    refine funext fun x => (lD_eq_of_hasDerivAt ?_).symm
-    show HasDerivAt (fun t => c (x * matrixExpGL X t) * y (x * matrixExpGL X t)) _ 0
-    simp only [map_mul]
-    refine ((d.const_mul (c x)).mul (hasDerivAt_lD_of_smoothG (g y hy).1 X x)).congr_deriv ?_
-    simp [expG_zero, mulFn]; ring
 theorem abs_det_complexPlace_cpow (w : CP k) (z : ℂ) (g : GL (Fin n) ℂ) : (abI (adelicDet (jC w g)) : ℂ) ^ z = chC 0 z g.val.det := by
   rw [adelicDet_complexEmbedding, show abI (adelicDet (jC w (GeneralLinearGroup.scalar (Fin 1) (GeneralLinearGroup.det g)))) = ‖g.val.det‖ ^ 2 by
     simp [ideleNorm_eq_prod, adelicDet, jC, finiteIdelicNorm_one, Pi.mulSingle_apply, apply_ite]]
@@ -683,26 +650,6 @@ theorem abs_det_complexPlace_cpow (w : CP k) (z : ℂ) (g : GL (Fin n) ℂ) : (a
   rfl
 theorem empty_case [IsTotallyComplex k] : IsEmpty (RP k) :=
   ⟨fun w => absurd w.2 (InfinitePlace.not_isReal_iff_isComplex.2 (IsTotallyComplex.isComplex w.1))⟩
-theorem maass_abs [IsTotallyComplex k] {π : Cusp k (Fin 2)} {u₁ u₂ : ℂ} (z : ℂ) (h : RankinSelbergTheory.MaassInf π 0 u₁ u₂) :
-    RankinSelbergTheory.MaassInf (π.twAbs z) 0 (u₁ + z) (u₂ + z) := by
-  refine ⟨fun w => empty_case.elim w, fun w => ?_⟩
-  obtain ⟨P, l, g, m⟩ := h.2 w
-  have le : P.map (mulFn (charCompDet (complexCharHom 0 z))) ≤ Submodule.span ℂ (principalSeriesKFinite fun i => chC 0 (![u₁ + z, u₂ + z] i)) := by
-    rintro _ ⟨y, hy, rfl⟩
-    refine span_map (mulFn _) (fun f hf => mem_prin_congr (fun i x hx => ?_) (cdet_mul_mem_prin (contDiffOn_complexCharHom 0 z) hf)) y (l hy)
-    refine (chC_mul _ _ _ _ hx).trans ?_
-    fin_cases i <;> simp [add_comm]
-  have hc : ∀ g : GL (Fin 2) ℂ, charCompDet (complexCharHom 0 z) g * charCompDet (complexCharHom (-0) (-z)) g = 1 := fun g =>
-    (chC_mul _ _ _ _ g.det_ne_zero).trans (by simp [chC])
-  have G := isGK_map_mulFn₂ _ (smoothG_cdet (contDiffOn_complexCharHom 0 z)) g le
-  refine ⟨_, le, G, maps_mul (charCompDet (complexCharHom 0 z)) (charCompDet (complexCharHom (-0) (-z))) hc (smoothG_cdet (contDiffOn_complexCharHom _ _)) (smoothG_cdet (contDiffOn_complexCharHom _ _))
-    ((Units.coeHom ℂ).comp ((Hecke.abs k z).χ.comp Loc.adelicDetHom₂)) (fun g => abs_det_complexPlace_cpow w z g) (fun φ h => ?_) (fun f hf => (G f hf).1) ?_
-    (fun f hf => ⟨f, hf, rfl⟩) m⟩
-  · rw [Cusp.twAbs_eq, Cusp.tw_val]; exact ⟨φ, h, rfl⟩
-  · rintro _ ⟨y, hy, rfl⟩
-    refine (congrArg (· ∈ P) (funext fun x => ?_)).mpr hy
-    show charCompDet _ x * (charCompDet _ x * y x) = y x
-    rw [← mul_assoc, mul_comm (charCompDet _ x), hc, one_mul]
 theorem sph_abs {π : Cusp k (Fin n)} (z : ℂ) {v} (h : (π.loc v).Sph) : ((π.twAbs z).loc v).Sph := by
   obtain ⟨e, he⟩ := (LocalCoefficients.locF_holds k n (π.twAbs z) v).2.2.1 _ ((LocalCoefficients.locF_holds k n π v).2.2.2.2.1 z)
   obtain ⟨y, a, b⟩ := h

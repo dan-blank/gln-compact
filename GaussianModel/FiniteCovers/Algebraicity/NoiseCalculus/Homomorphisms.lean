@@ -149,10 +149,6 @@ theorem sum_succ {f : I.N → A.Hom B} (x : F.E A) (hf : Internal f := by fun_pr
   filter_upwards [sum_out hf fun j lt => h j (N.lt_add_one_iff.1 lt), sum_out hf fun j lt => h j lt.le, h n le_rfl, n.out_succ]
     with i a b c d y
   rw [add_out, a, b, c, d, Finset.sum_range_succ]; rfl
-theorem sum_congr [F.Separated] {f : I.N → A.Hom C} {g : I.N → B.Hom C} {x : F.E A} {y : F.E B} (h : ∀ j < n, f j x = g j y)
-    (hf : Internal f := by fun_prop) (hg : Internal g := by fun_prop) : sum n f x = sum n g y := by
-  simp only [sum, comp_app]
-  exact congrArg _ (pow_ext fun j lt => by rw [eval_pi lt x, eval_pi lt y, h j lt])
 end Carrier.Hom
 
 theorem Carrier.exists_frame (A : Carrier I) : ∃ (n : I.N) (c : I.N → ∀ i, Option (A.J i)) (f : A.Hom ((int I).pow n))

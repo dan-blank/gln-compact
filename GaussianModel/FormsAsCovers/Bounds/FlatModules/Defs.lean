@@ -40,8 +40,6 @@ def Lies (Z : Set Λ) : Prop := ∀ z ∈ Z, IsNilpotent (W.act z)
 def Short (A B C : Mod Λ V) : Prop := ∃ (f : A.M →ₗ[V.R] B.M) (g : B.M →ₗ[V.R] C.M), Function.Injective f ∧ Function.Exact f g ∧
   Function.Surjective g ∧ (∀ a x, f (A.act a x) = B.act a (f x)) ∧ ∀ a x, g (B.act a x) = C.act a (g x)
 
-def Subquotient (B : Mod Λ V) : Prop := ∃ K K' Q, Short K' B Q ∧ Short K K' W
-
 inductive Tiles (B : Mod Λ V) : ℕ → Mod Λ V' → Prop
   | one {W : Mod Λ V'} : W.top = B.top → Tiles B 1 W
   | ext {i j} {A W C : Mod Λ V'} : Short A W C → Tiles B i A → Tiles B j C → Tiles B (i + j) W

@@ -45,27 +45,6 @@ theorem IsMul.one : L.IsMul (1 : (d → L.X) → T) := ⟨fun _ _ => .const 1, b
 theorem IsMul.E (a : d → WittVector p κ) (z : L.X) : L.IsMul fun x => L.E (∑ j, a j • x j + z) :=
   ⟨fun _ h => (Hol.lin h a z).E h, by simp⟩
 
-theorem weight_anti (h0 : ∀ i, ρ i ≠ 0) (h : ∀ i, ‖ρ i‖ ≤ ‖ρ' i‖) (β : Idx p d) :
-    ‖τ.tm (mon ρ' (-β.1))‖ ≤ ‖τ.tm (mon ρ (-β.1))‖ := by
-  refine τ.le ?_
-  rw [norm_mon, norm_mon]
-  exact Finset.prod_le_prod₀ (fun _ _ => by positivity) fun i _ =>
-    Real.rpow_le_rpow_of_nonpos (norm_pos_iff.2 (h0 i)) (h i) (by simpa using show (0 : ℚ) ≤ β.1 i from (β.2 i).le)
-
-theorem _root_.ArtinSoluble.P.Phase.Teich.Conv.mono {V : Type} [SeminormedAddCommGroup V] {t : Idx p d → V} (ht : τ.Conv ρ t)
-    (h0 : ∀ i, ρ i ≠ 0) (h : ∀ i, ‖ρ i‖ ≤ ‖ρ' i‖) : τ.Conv ρ' t :=
-  squeeze_zero (fun _ => by positivity) (fun β => mul_le_mul_of_nonneg_left (weight_anti h0 h β) (norm_nonneg _)) ht
-
-theorem sum_weight {ι : Type} (s : Finset ι) (c t : ι → R) {w : ℝ} (hw : 0 ≤ w) :
-    ‖∑ i ∈ s, c i * t i‖ * w ≤ ∑ i ∈ s, ‖c i‖ * (‖t i‖ * w) := by
-  simp only [← mul_assoc, ← Finset.sum_mul]
-  exact mul_le_mul_of_nonneg_right (norm_sum_le_of_le _ fun _ _ => norm_mul_le _ _) hw
-
-theorem _root_.ArtinSoluble.P.Phase.Teich.Conv.sum {ι : Type} (s : Finset ι) (c : ι → R) {t : ι → Idx p d → R}
-    (h : ∀ i ∈ s, τ.Conv ρ (t i)) : τ.Conv ρ fun α => ∑ i ∈ s, c i * t i α :=
-  squeeze_zero (fun _ => by positivity) (fun _ => sum_weight _ _ _ (norm_nonneg _))
-    (by simpa using tendsto_finsetSum s fun i hi => Tendsto.const_mul ‖c i‖ (h i hi))
-
 variable [CompleteSpace R] (h : L.Adm ρ g b) (hm : L.IsMul m)
 include h hm
 

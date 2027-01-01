@@ -43,8 +43,6 @@ theorem HasImage.algebra {R₁ : Type} [Sections R₁] {B : Space₂ 𝒮} {Y : 
     ⟨θ.map (x.toRingHom.comp (consts R₁).subtype).toMonoidHom, h.snd_mem (const_mem θ.1.2), h.snd_mem (const_mem θ⁻¹.1.2), e⟩
   units Ω _ _ _ _ c := let ⟨_, u, k⟩ := exists_const_units R₁ Ω c; ⟨_, u.map x.toRingHom, fun p q => ⟨h.snd_mem (const_mem (k p q).1), x.lies_iff.2 (k p q).2⟩⟩
 
-theorem IsAlgebra.swap (h : IsAlgebra 𝒮) : IsAlgebra fun D => 𝒮 D.swap := ⟨h.one_mem, h.mul_mem, h.swaps, h.units⟩
-
 theorem IsAlgebra.move_mem (h : IsAlgebra 𝒮) (J) (m : f ∈ 𝒮 D) : move J f ∈ 𝒮 D := by
   obtain ⟨g, e⟩ := exists_move_eq J f
   obtain ⟨θ, a, b, k⟩ := h.swaps g fun _ => f
@@ -123,33 +121,6 @@ theorem isSub_relations : (B.even h).IsSub (B.odd b P) :=
   have le (D) : B.odd b P D ≤ B.Γ D := iSup_le fun l => Submodule.map_le_iff_le_comap.2 fun _ k => add_sub_cancel (b l) D ▸ B.smul_mem (h.move_mem _ (mem l)) k
   have smul {D D' s} {ξ : B.Amb} (m : s ∈ 𝒮 D) : ξ ∈ B.odd b P D' → ev s • ξ ∈ B.odd b P (D + D') := relations_smul (B.smul_mem (h.move_mem _ m))
   ⟨le, smul⟩
-
-theorem Respects.even {φ : R ≃+* R} (r : B.Respects ⊥ φ) (copy : ∀ (g : 𝔖) s, φ (g • s) = g • φ s) (fix : ∀ l, φ (P l) = P l) :
-    (B.even h).Respects (B.odd b P) φ := by
-  refine ⟨r.mem, fun {𝔞 𝔠} D a c => ?_⟩
-  have eq (φ : R → R) : (⨆ p ∈ 𝔞, (B.Γ (D - p.1)).map (DistribSMul.toLinearMap B.Λ B.Amb (ev (φ p.2)))) ⊔
-      ⨆ p ∈ 𝔠, (B.odd b P (D - p.1)).map (DistribSMul.toLinearMap B.Λ B.Amb (ev (φ p.2))) =
-      ⨆ k : 𝔞 ⊕ 𝔠 × ι, (B.Γ (D - k.elim (·.1.1) fun q => q.1.1.1 + b q.2)).map
-        (DistribSMul.toLinearMap B.Λ B.Amb (k.elim (ev <| φ ·.1.2) fun q => ev (φ q.1.1.2) * od (P q.2))) := by
-    rw [iSup_subtype', iSup_subtype', iSup_sum, iSup_prod]
-    refine congrArg₂ _ rfl (iSup_congr fun p => (Submodule.map_iSup ..).trans (iSup_congr fun l => ?_))
-    rw [← Submodule.map_comp, sub_sub]; exact congrArg (Submodule.map · _) (LinearMap.ext fun _ => (mul_smul ..).symm)
-  simp only [ideal, Gens.map, iSup_image]
-  refine (congrArg (B.G · ⊥) (eq φ)).trans (.trans ?_ (congrArg (B.G · ⊥) (eq id)).symm)
-  beta_reduce
-  rw [← r.keeps.iSup (f := fun k : 𝔞 ⊕ 𝔠 × ι => k.elim (ev <| id ·.1.2) fun q => ev (id q.1.1.2) * od (P q.2))]
-  · have this (J s) : φ (moveHom J s) = moveHom J (φ s) := map_move J φ copy s
-    refine congrArg (B.G · ⊥) (iSup_congr ?_)
-    rintro (p | p) <;> simp [ev, od, this, fix, -moveHom_apply]
-  · rintro (p | p); exacts [h.move_mem _ (a p.2), h.mul_mem (h.move_mem _ (c p.1.2)) (h.move_mem _ (mem _))]
-
-theorem isFree {𝔾 ℒ : Type} [Group 𝔾] (𝓛 : Levels 𝔾 ℒ B) (y : Bool) (copy : ∀ c (g : 𝔖) s, 𝓛.act c (g • s) = g • 𝓛.act c s)
-    (fix : ∀ c l, 𝓛.act (onSide y c) (P l) = P l) : 𝓛.IsFree y (B.even h) (B.odd b P) 1 where
-  toIsSub := isSub_relations h mem
-  respects c := (𝓛.respects _).even h mem (copy _) (fix c)
-  below g Ω _ Gen Rel D a c := by
-    rw [ENNReal.coe_one, one_mul, ← ((B.keeps_move h GaussianFoundations.TestsBoundedBy.even).comp (𝓛.respects (g, g)).keeps).span h D a c]
-    simp only [spanOf, mapColumns, iSup_image]; exact le_rfl
 
 end Space₂
 end FormsAsCovers.Blur.Image

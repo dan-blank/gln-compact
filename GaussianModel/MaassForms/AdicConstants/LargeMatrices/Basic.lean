@@ -20,8 +20,6 @@ variable [Sited L] [Sited L'] (𝓜 : Matrices τ K Adic.Admissible L) (R : Char
 theorem act_sub (h : Adic.Admissible a) (h' : Adic.Admissible b) : 𝓜.act (R.kernel fun i => a i - b i) = 𝓜.act (R.kernel a) - 𝓜.act (R.kernel b) :=
   eq_sub_of_add_eq (by simpa using (𝓜.act_add R (h.sub h') h').symm)
 
-theorem act_neg (h : Adic.Admissible a) : 𝓜.act (R.kernel fun i => -a i) = -𝓜.act (R.kernel a) := by simpa using 𝓜.act_sub R .zero h
-
 theorem act_of_isEmpty (h : ¬∀ᶠ i in τ.𝒰, Nonempty (R.Copy i)) (a) : 𝓜.act (R.kernel a) = 0 := by
   classical
   have e : ∀ᶠ i in τ.𝒰, 0 = if Nonempty (R.Copy i) then a i else 0 := (Ultrafilter.eventually_not.2 h).mono fun _ h => (ite_eq_right h).symm
@@ -87,13 +85,6 @@ theorem exists_place (x) : ∃ v, ∀ D, (𝓦.divisor D).1 x = D v * (𝓦.div 
 theorem divisor_inf (D E) : 𝓦.divisor (D ⊓ E) = 𝓦.divisor D ⊓ 𝓦.divisor E := Subtype.ext <| funext fun x => by
   obtain ⟨v, h⟩ := 𝓦.exists_place x
   exact (h _).trans ((min_mul_of_nonneg _ _ (𝓦.div_nonneg v x)).trans (congrArg₂ min (h D) (h E)).symm)
-
-theorem ht_graph_le (h : Adic.Admissible a) (s : Adic.SizeLe a D) (p : 0 ≤ D) : ht (𝓦.act (R.kernel a)).graph ≤ (D.sum fun _ c => c) * 𝓦.unit := by
-  rw [← sub_eq_zero.1 (𝓦.deg_graph R h s), ← divisorDegree_divisor_eq_sum_mul_unit]
-  exact (vol_mono (D' := fun _ => 𝓦.divisor D) (by simpa using 𝓦.divisor_nonneg p) _).trans (by simp)
-
-theorem neutral (h : Adic.Admissible a) (s : Adic.SizeLe a 0) : Neutral.HasMap (𝓦.act (R.kernel a)) :=
-  ⟨𝓦.bdl_graph R h, le_antisymm (by simpa using 𝓦.ht_graph_le R h s le_rfl) (ht_nonneg (𝓦.bdl_graph R h))⟩
 
 def restrict (f : F →+* K) : Wide τ F L where
   toMatrices := 𝓦.toMatrices.restrict f

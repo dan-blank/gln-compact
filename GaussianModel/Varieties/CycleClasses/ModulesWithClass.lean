@@ -175,8 +175,6 @@ theorem regular : M.Regular ((nullVolumeOrder S γ).times w) (axesAt X γ id) :=
 
 theorem small : M.Small ((bdd S γ).times w) (axesAt X γ id) := h.mono fun _ h => by simpa using h.small 0 le_rfl
 
-theorem pow (ι : ℕ → Jets.Idx) (p : ∀ i, (0 : ℝ) < card (ι i)) : HasClass (M.pow ι) ((fun i => (card (ι i) : ℝ)) * w) x := h.mono fun _ h => h.pow ι p
-
 end HasClass
 
 theorem hasClass_iff (p : ∀ i, 0 < w i) (r : M.Regular ((nullVolumeOrder S γ).times w) (axesAt X γ id)) (s : M.Small ((bdd S γ).times w) (axesAt X γ id)) : HasClass M w x ↔

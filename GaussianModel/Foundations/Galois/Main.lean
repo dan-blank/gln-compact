@@ -1,6 +1,6 @@
 import GaussianModel.Foundations.Galois.Lemmas
 import GaussianModel.Foundations.Galois.Cocycle.Main
-import GaussianModel.Foundations.Galois.CompactGaloisGroups.Main
+import GaussianModel.Foundations.Galois.CompactGaloisGroups.TensorPowers
 
 namespace GaussianFoundations.Galois
 

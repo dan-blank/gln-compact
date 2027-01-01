@@ -68,7 +68,6 @@ theorem comp {f : Fn G α k} (h : Through N f) (F : α → β) : Through N fun x
   fun x y e => congrArg F (h x y e)
 theorem zero : Through N (0 : Fn G M k) := fun _ _ _ => rfl
 theorem add {f g : Fn G M k} (h : Through N f) (h' : Through N g) : Through N (f + g) := h.comp₂ h' (· + ·)
-theorem sub {f g : Fn G M k} (h : Through N f) (h' : Through N g) : Through N (f - g) := h.comp₂ h' (· - ·)
 theorem smul {f : Fn G M k} (h : Through N f) (r : R) : Through N (r • f) := h.comp (r • ·)
 theorem d {f : Fn G M k} (h : Through N f) : Through N (dF f) := fun x y e => by
   rw [dF_apply, dF_apply]
@@ -114,9 +113,6 @@ theorem add (h : IsCochain ρ H N f) (h' : IsCochain ρ H N f') : IsCochain ρ H
 theorem smul (h : IsCochain ρ H N f) (r : R) : IsCochain ρ H N (r • f) :=
   ⟨h.smooth.imp fun _ hU => hU.smul r, fun g hg x => by simp [h.equiv g hg], h.through.smul r,
     fun e => by simp [h.nil e]⟩
-theorem neg (h : IsCochain ρ H N f) : IsCochain ρ H N (-f) := by simpa using h.smul (-1)
-theorem sub (h : IsCochain ρ H N f) (h' : IsCochain ρ H N f') : IsCochain ρ H N (f - f') :=
-  sub_eq_add_neg f f' ▸ h.add h'.neg
 theorem d (h : IsCochain ρ H N f) : IsCochain ρ H N (dF f) :=
   ⟨h.smooth.imp fun _ hU => hU.d, fun g hg x => by simp only [dF_apply, h.equiv g hg, map_sum, map_zsmul],
     h.through.d, by simp⟩

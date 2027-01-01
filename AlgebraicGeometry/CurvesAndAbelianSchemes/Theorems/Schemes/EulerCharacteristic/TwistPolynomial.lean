@@ -134,9 +134,6 @@ theorem idealKernelModule_isCoherent_and_isQuasicoherent [IsProper π] : (KI π 
 
 def YI : Closeds V := ⟨Set.range (ιI Z₀ I).base, (ιI Z₀ I).isClosedEmbedding.isClosed_range⟩
 
-theorem idealSupport_le : YI Z₀ I ≤ Z₀ :=
-  _root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq_monoidalV2.EulerCharacteristicTwistStep.idealSupport_le Z₀ I
-
 theorem idealSupport_lt_of_isIntegral (hZint : IsIntegral (redSub Z₀)) (hI : I ≠ ⊥) : YI Z₀ I < Z₀ :=
   _root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq_monoidalV2.EulerCharacteristicTwistStep.idealSupport_lt_of_isIntegral Z₀ I hZint hI
 
@@ -184,10 +181,6 @@ noncomputable def twistIso (n : ℕ) (U : V.affineOpens) :
         Γ(redSub Z₀, redι Z₀ ⁻¹ᵁ U.1) ↥(I.ideal (W Z₀ U)) Γ(L, U.1)).symm.trans
       (TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl _ _) (β U))).trans (e (W Z₀ U))).restrictScalars Γ(V, U.1))
     (LinearEquiv.refl _ _)
-
-theorem twistIso_tmul (n : ℕ) (U : V.affineOpens) (a : ↥(I.ideal (W Z₀ U))) (y : Γ(L.tensorPow n, U.1)) (s : Γ(L, U.1)) :
-    twistIso Z₀ L hLi I J e β n U (a ⊗ₜ tau L hLi n U (y ⊗ₜ s)) = e (W Z₀ U) (a ⊗ₜ β U (1 ⊗ₜ s)) ⊗ₜ y :=
-  _root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq_monoidalV2.EulerCharacteristicTwistStep.twistIso_tmul Z₀ L hLi I J e β n U a y s
 
 noncomputable def Theta (n : ℕ) (U : V.affineOpens) :
     ((KI π Z₀ I).twist (L.tensorPow (n + 1))).obj U.1 ≃ₗ[Γ(V, U.1)] ((KI π Z₀ J).twist (L.tensorPow n)).obj U.1 :=
@@ -314,24 +307,6 @@ end Main
 
 end EulerCharacteristicTwistStep
 
-theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_eulerChar_twist_pushforwardUnit_succ_sub_eq
-    {k : Type u} [Field k] {V : Scheme.{u}} (π : V ⟶ Spec (.of k)) [IsProper π]
-    (K : V.OrderedAffineCover) (L : V.Modules)
-    (hL : ∀ x : V, ∃ (U : V.Opens), x ∈ U ∧
-      Nonempty ((Scheme.Modules.pullback U.ι).obj L ≅ SheafOfModules.unit U.toScheme.ringCatSheaf))
-    (Z₀ : Closeds V) (hZ₀ : (Z₀ : Set V).Nonempty)
-    (hint : IsIntegral (Scheme.IdealSheafData.vanishingIdeal Z₀).subscheme) :
-    ∃ (Y₁ Y₂ : Closeds V) (G₁ G₂ : OModulePresheaf π),
-      Y₁ < Z₀ ∧ Y₂ < Z₀ ∧
-      G₁.IsCoherent ∧ G₁.IsQuasicoherent ∧ G₁.SupportedIn Y₁ ∧
-      G₂.IsCoherent ∧ G₂.IsQuasicoherent ∧ G₂.SupportedIn Y₂ ∧
-      ∀ n : ℕ,
-        ((OModulePresheaf.pushforwardUnit π (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι).twist
-              (L.tensorPow (n + 1))).eulerChar K -
-          ((OModulePresheaf.pushforwardUnit π (Scheme.IdealSheafData.vanishingIdeal Z₀).subschemeι).twist
-              (L.tensorPow n)).eulerChar K =
-        (G₁.twist (L.tensorPow (n + 1))).eulerChar K - (G₂.twist (L.tensorPow n)).eulerChar K :=
-  EulerCharacteristicTwistStep.main π K L hL Z₀ hZ₀ hint
 end S_AlgebraicGeometry_OModulePresheaf_exists_eulerChar_twist_pushforwardUnit_succ_sub_eq
 end FermatProofs
 namespace FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_polynomial_forall_eulerChar_twist_tensorPow_eq

@@ -25,9 +25,6 @@ theorem multiset_map_finset_sum₂₇ {α β ι : Type} (f : α → β) (t : Fin
 section
 variable {ι : Type} [Fintype ι] {r : ℕ} (x : Fin r → ℝ) (L : Fin r → ι → List CharacterEntry)
 
-theorem parameters_map_add_one_zero : ShiftedParameterMultiset x (fun j τ => (L j τ).map fun y => y + (1, 0)) = (ShiftedParameterMultiset x L).map (· + (1, 0)) := by
-  simp only [ShiftedParameterMultiset, multiset_map_finset_sum₂₇, ← Multiset.map_coe, Multiset.map_map, Function.comp, add_right_comm]
-
 theorem map_snd_shiftedParams : (ShiftedParameterMultiset x L).map Prod.snd = ∑ τ, ∑ j, (L j τ : Multiset CharacterEntry).map (fun y => y.2 + (x j : ℂ)) := by
   simp only [ShiftedParameterMultiset, multiset_map_finset_sum₂₇, Multiset.map_map, Function.comp, Prod.snd_add]
 
@@ -47,50 +44,5 @@ theorem comb (H H' : Fin r → ℂ → ℂ) (c b : Fin r → ℂ) (hc : ∀ i, c
 end
 
 variable {F K : Type} [Field F] [NumberField F] [Field K] [NumberField K] [Algebra F K]
-
-theorem glob (hcL : WhittakerExponentBound.St_cL) (hcIv : WhittakerExponentBound.St_cIv) (hup : NumberFieldPlaces.St_up) (T : Finset (Pl F)) (T' : Finset (Pl K)) (hOver : Over T T') (b : Sys K) {r : ℕ} (x : Fin r → ℝ)
-    (a : Fin r → Sys F) (ha : ∀ v ∉ T, ind K b v = ∑ i, (a i v).map fun z : ℂ => z * (q v ^ (-x i) : ℝ)) {m : ℕ} (χ : DirichletCharacter ℂ m)
-    (HK HK' : ℂ → ℂ) (dK : Differentiable ℂ HK) (dK' : Differentiable ℂ HK')
-    (EK : IsEuler T' (fun v => eulerFactorPolynomial ((b v).map (· * DeepCharacters.dc χ v))) HK) (EK' : IsEuler T' (fun v => eulerFactorPolynomial ((b v).map fun z => (z * DeepCharacters.dc χ v)⁻¹)) HK')
-    (H H' : Fin r → ℂ → ℂ) (d : ∀ i, Differentiable ℂ (H i)) (d' : ∀ i, Differentiable ℂ (H' i))
-    (E : ∀ i, IsEuler T (fun v => eulerFactorPolynomial ((a i v).map (· * DeepCharacters.dc χ v))) (H i)) (E' : ∀ i, IsEuler T (fun v => eulerFactorPolynomial ((a i v).map fun z => (z * DeepCharacters.dc χ v)⁻¹)) (H' i)) :
-    (HK = fun s => ∏ i, H i (s + x i)) ∧ HK' = fun s => ∏ i, H' i (s + ((-x i : ℝ) : ℂ)) := by
-  have hx : ∀ i, |x i| ≤ ∑ i, |x i| := fun i => Finset.single_le_sum (f := fun i => |x i|) (fun _ _ => abs_nonneg _) (Finset.mem_univ i)
-  have inv_map : ∀ (l : Multiset ℂ) (δ X : ℂ), eulerFactorPolynomial (l.map fun z => (z * δ)⁻¹) X = eulerFactorPolynomial (l.map (·⁻¹)) (δ⁻¹ * X) := fun l δ X => by
-    rw [← eul_map, Multiset.map_map]; simp only [Function.comp, mul_inv]
-  constructor
-  · refine id_right dK (Differentiable.fun_finsetProd fun i _ => (d i).comp (differentiable_id.add (differentiable_const _))) (2 + ∑ i, |x i|) fun s hs => ?_
-    have PK : LR T' b (characterBaseChange K (DeepCharacters.dc χ : Pl F → ℂ)) s (HK s) := by
-      unfold LR
-      refine (EK s (by have := Finset.sum_nonneg (s := Finset.univ) fun i _ => abs_nonneg (x i); linarith)).congr_fun ?_ |> fun h => h
-      intro u; rw [← dirichletCharacter_eq_restriction hup, ← eul_map]
-    have h1 : LR T (ind K b) (DeepCharacters.dc χ) s (HK s) := hcL F K T T' b _ s _ hOver PK
-    have h2 : LR T (ind K b) (DeepCharacters.dc χ) s (∏ i, H i (s + x i)) :=
-      prodE T a x (ind K b) (DeepCharacters.dc χ) (fun i v => eulerFactorPolynomial ((a i v).map (· * DeepCharacters.dc χ v))) H ha (fun i v _ X => eul_map _ _ _) E s fun i => ?_
-    · exact h1.unique h2
-    have := hx i; have := neg_abs_le (x i)
-    simp only [add_re, ofReal_re]; linarith
-  · refine id_right dK' (Differentiable.fun_finsetProd fun i _ => (d' i).comp (differentiable_id.add (differentiable_const _))) (2 + ∑ i, |x i|) fun s hs => ?_
-    have PK : LR T' (iv b) (characterBaseChange K (fun v : Pl F => (DeepCharacters.dc χ v)⁻¹)) s (HK' s) := by
-      unfold LR
-      refine (EK' s (by have := Finset.sum_nonneg (s := Finset.univ) fun i _ => abs_nonneg (x i); linarith)).congr_fun ?_ |> fun h => h
-      intro u
-      simp only []
-      rw [inv_map, dirichletCharacter_eq_restriction (F := F) hup]; simp only [iv, characterBaseChange, inv_pow]
-    have h1 : LR T (ind K (iv b)) (fun v : Pl F => (DeepCharacters.dc χ v)⁻¹) s (HK' s) := hcL F K T T' (iv b) _ s _ hOver PK
-    rw [← hcIv F K b] at h1
-    have h2 : LR T (iv (ind K b)) (fun v : Pl F => (DeepCharacters.dc χ v)⁻¹) s (∏ i, H' i (s + ((-x i : ℝ) : ℂ))) :=
-      prodE T (fun i => iv (a i)) (fun i => -x i) (iv (ind K b)) (fun v : Pl F => (DeepCharacters.dc χ v)⁻¹) (fun i v => eulerFactorPolynomial ((a i v).map fun z => (z * DeepCharacters.dc χ v)⁻¹)) H'
-        (fun v hv => ?_) (fun i v _ X => inv_map _ _ _) E' s fun i => ?_
-    · exact h1.unique h2
-    · have h0 : (0 : ℝ) < q v := by linarith [GeneralLinearForms.Proofs₂.CharacterQuadraticExtension.q2 v]
-      simp only [iv]
-      rw [ha v hv, multiset_map_finset_sum₂₇]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      simp only [Multiset.map_map, Function.comp, mul_inv]
-      congr 1; funext z
-      rw [Real.rpow_neg h0.le (-x i)]; push_cast; rfl
-    · have := hx i; have := le_abs_self (x i)
-      simp only [add_re, ofReal_re]; linarith
 
 end GeneralLinearForms.Proofs₂.QuadraticInductionParameterSum

@@ -23,11 +23,6 @@ variable {v : ∀ i, N i ⟶ (Φ i).obj Y} (norm : ∀ i, IsNorm (μ i))
 theorem comp (h : FactorsThroughMatrixKernel Φ F μ x₀ K e v) (f : Y ⟶ X) : FactorsThroughMatrixKernel Φ F μ x₀ K e fun i => v i ≫ (Φ i).map f :=
   let ⟨_, _, x, p, a, b, h⟩ := h; ⟨_, _, x, p ≫ f, a, b, fun i => let ⟨l, n, r, k, z, c⟩ := h i; ⟨l, n, r, k, z, by simp [← c]⟩⟩
 
-theorem forget (h : FactorsThroughMatrixKernel Φ F μ x₀ K e v) : FactorsThroughMatrixKernel Φ F μ x₀ K 0 v :=
-  let ⟨_, _, x, p, a, b, h⟩ := h; ⟨_, _, x, p, a, b, fun i => let ⟨l, n, r, k⟩ := h i; ⟨l, le_rfl, le_trans (by simpa) r, k⟩⟩
-
-theorem nonneg (h : FactorsThroughMatrixKernel Φ F μ x₀ K e v) (i) : 0 ≤ e i := let ⟨_, _, _, _, _, _, h⟩ := h; (h i).2.1
-
 include norm
 
 theorem zero : FactorsThroughMatrixKernel Φ F μ x₀ 0 0 fun i => (0 : 0 ⟶ (Φ i).obj Y) := ⟨0, 0, 0, 0, .refl _, .refl _, fun i => by simp [(norm i).zero (isZero_zero _)]⟩

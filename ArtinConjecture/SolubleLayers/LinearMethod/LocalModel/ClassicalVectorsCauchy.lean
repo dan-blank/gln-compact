@@ -11,7 +11,6 @@ variable {p : ℕ} [Fact p.Prime] (𝔈 : Curve p) (s t : Bool)
   {ι κ ν : Type} [Fintype ι] [Fintype κ] [Fintype ν] [DecidableEq ι] [DecidableEq κ] [DecidableEq ν]
 
 theorem isMor_eval {R} (i : ι) : (𝔈.disc ι).IsMor 𝔈.D R (· i) := fun _ a => T_mem (D := 𝔈.disc ι) i a
-theorem isMor_const (y : 𝔈.X) : (𝔈.disc ι).IsMor 𝔈.D ⊤ fun _ => y := fun i a => const_mem (c := 𝔈.D.T y i a) (Subring.mem_top _)
 theorem coord_hol : 𝔈.coord s t ∈ 𝔈.D.hol := (Div.smul_hol (𝔈.per s t) (𝔈.q_mem t) :)
 theorem coord_mem (i : ι) : (fun x => 𝔈.coord s t (x i)) ∈ (𝔈.disc ι).hol := ((isMor_eval 𝔈 i).comp_mem (coord_hol 𝔈 s t) :)
 
@@ -34,11 +33,6 @@ theorem isZeros : (𝔈.disc ι).IsZeros (fun i x => 𝔈.coord s s (x i)) (𝔈
 
 abbrev Ok (Ψ : (ι → Q2 p) → ℂ_[p]) (g : (ι → 𝔈.X) → ℂ_[p]) : Prop :=
   (𝔈.disc ι).IsRationalFractionData (fun i x => 𝔈.coord s s (x i)) (𝔈.pt s) Ψ g
-
-theorem isAdic_add (y : ι → 𝔈.X) : (𝔈.disc ι).IsAdic (𝔈.disc ι) (· + y) :=
-  have m (y : ι → 𝔈.X) : (𝔈.disc ι).IsMor (𝔈.disc ι) ⊤ (· + y) := fun i =>
-    (𝔈.add_mor.mono le_top).comp ((isMor_eval 𝔈 i).prod (isMor_const 𝔈 (y i))) ()
-  (m y).isAdic (m (-y)) (by simp)
 
 variable {𝔈 s} {Ψ : (ι → Q2 p) → ℂ_[p]} {g : (ι → 𝔈.X) → ℂ_[p]}
 
@@ -80,8 +74,6 @@ theorem pull_cls (h : Ok 𝔈 s Ψ g) {A : Matrix ι ι (Q2 p)} (hA : IsUnit A) 
   · rw [e]; exact ⟨zeros_lin o.zeros d, o.smooth, o.compact, o.rat⟩
   · rw [← Matrix.transpose_map, ← AlgHom.mapMatrix_apply, ← AlgHom.mapMatrix_apply, ← map_mul, ← Matrix.transpose_mul,
       A.mul_nonsing_inv u, Matrix.transpose_one, map_one]
-
-theorem pt_add (a k : ι → Q2 p) : 𝔈.pt s a + 𝔈.pt s k = 𝔈.pt s (a + k) := funext fun _ => (add_smul _ _ _).symm
 
 def precomp (K : Type) [TopologicalSpace K] (e : ι ≃ κ) : (κ → K) ≃ₜ (ι → K) :=
   ⟨e.symm.arrowCongr (.refl K), continuous_pi fun i => continuous_apply (e i), continuous_pi fun i => continuous_apply (e.symm i)⟩

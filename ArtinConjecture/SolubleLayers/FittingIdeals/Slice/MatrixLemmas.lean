@@ -41,42 +41,4 @@ theorem exists_line {M : Matrix ν ν κ} (hM : M.charpoly.Separable) {β c : κ
       ((injective_iff_map_eq_zero _).mpr fun x hx => Subtype.ext (hinj x x.2 (congrArg Subtype.val hx))) ⟨v, hr.ge hv⟩
     exact ⟨β • u.1, hl (β • u).2, by rw [hT, map_smul, smul_smul, mul_comm, hc, one_smul]; exact congrArg Subtype.val hu⟩
 
-theorem isCoprime_of_map {k : Type} [Field k] {f g : Λ[X]} (hf : f.Monic) (π : Λ →+* k) (ι : Λ →+* κ)
-    (hι : Function.Injective ι) (h : IsCoprime (f.map π) (g.map π)) : IsCoprime (f.map ι) (g.map ι) := by
-  have key : ∀ (k : Type) [Field k] (π : Λ →+* k), IsCoprime (f.map π) (g.map π) ↔ π (f.resultant g) ≠ 0 := by
-    intro k _ π
-    obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le (natDegree_map_le (f := π) (p := g))
-    rw [← isUnit_resultant_iff_isCoprime (hf.map π), ← resultant_map_map, hd, resultant_add_right_deg _ _ _ _ _ le_rfl,
-      ← hf.natDegree_map π, (hf.map π).coeff_natDegree, one_pow, one_mul, isUnit_iff_ne_zero]
-  rw [key] at h ⊢
-  exact (map_ne_zero_iff ι hι).mpr fun e => h (by rw [e, map_zero])
-
-theorem reverse_spec (π : Λ →+* κ) {H : Λ[X]} {k : ℕ} {e : κ} (he : e ≠ 0) (h0 : H.coeff 0 = 1) (hd : H.natDegree ≤ k)
-    (h : H.map π = (1 - C e * X) ^ k) :
-    H.natDegree = k ∧ H.reverse.Monic ∧ H.reverse.natDegree = k ∧ H.reverse.map π = (X - C e) ^ k := by
-  have := π.domain_nontrivial
-  have d1 : (1 - C e * X : κ[X]).natDegree = 1 := by compute_degree!
-  have d : (H.map π).natDegree = k := by rw [h, natDegree_pow, d1, mul_one]
-  have dH : H.natDegree = k := hd.antisymm (d ▸ natDegree_map_le)
-  have t : H.natTrailingDegree = 0 := natTrailingDegree_eq_zero.mpr (.inr (by simp [h0]))
-  refine ⟨dH, by rw [Monic, reverse_leadingCoeff, trailingCoeff, t, h0], by rw [reverse_natDegree, t, dH]; rfl, ?_⟩
-  rw [reverse, ← reflect_map, dH.trans d.symm, ← reverse, h]
-  clear d dH h hd
-  induction k with
-  | zero => simp [reverse]
-  | succ k ih => rw [pow_succ, reverse_mul_of_domain, ih, reverse, d1, pow_succ]; simp
-
-theorem eval₂_reflect_of_mul {R : Type} [CommRing R] (j : Λ →+* R) {x y : R} (h : y * x = 1) {H : Λ[X]} {k : ℕ}
-    (hd : H.natDegree ≤ k) : (H.reflect k).eval₂ j y * x ^ k = H.eval₂ j x :=
-  letI : Invertible x := ⟨y, h, by rwa [mul_comm]⟩
-  eval₂_reflect_mul_pow j x k H hd
-
-theorem charpolyRev_lead [Nontrivial Λ] {M : Matrix ν ν Λ} (h : IsUnit M) :
-    IsUnit M.charpolyRev.leadingCoeff ∧ M.charpolyRev.natDegree = Fintype.card ν := by
-  have h0 : IsUnit (M.charpoly.coeff 0) :=
-    isUnit_of_mul_isUnit_right (det_eq_sign_charpoly_coeff M ▸ (isUnit_iff_isUnit_det M).mp h)
-  have t : M.charpoly.natTrailingDegree = 0 := natTrailingDegree_eq_zero.mpr (.inr h0.ne_zero)
-  rw [← reverse_charpoly, reverse_leadingCoeff, trailingCoeff, reverse_natDegree, t]
-  exact ⟨h0, by simp⟩
-
 end ArtinSoluble.R.Nine

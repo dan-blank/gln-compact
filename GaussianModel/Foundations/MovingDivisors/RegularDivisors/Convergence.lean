@@ -68,8 +68,6 @@ protected theorem move (g : ℕ → Equiv.Perm Site) : TendsTo (fun n => move (g
 theorem congr (e : J =ᵐ[volume] J') : TendsTo I J' :=
   tendsTo_iff_err.2 ⟨h.1.congr e, h.2.trans_eq e, by simpa only [err_congr e] using h.err⟩
 
-theorem congr_left (e : I =ᶠ[atTop] I') : TendsTo I' J := tendsTo_iff_err.2 ⟨h.1, h.2, h.err.congr' (e.fun_comp (err J))⟩
-
 end TendsTo
 
 end Sheaf

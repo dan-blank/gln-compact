@@ -116,9 +116,6 @@ omit hF in
 theorem fontaineMap_smul_ell (τ : Emb p K) : fontaineMap (F.pt σ • F.ell R τ) = cp p R (F.per σ τ) := by
   rw [ell, ← Per.map_act, fontaineMap_map (isHom_scalarMap p R) (fun a => cp_coe_eq_algebraMap a), per]
 
-theorem ell_dvd {x : Per p R} (h : ∀ d : ℤ, Per.res (.pure d) (F.ell R σ) ∣ Per.res (.pure d) x) : F.ell R σ ∣ x :=
-  (F.splits R hp σ).dvd fun d _ => h d
-
 theorem exists_interpolate : ∃ s : (∀ d : ℤ, Ann p R (.pure d)) → Per p R, Continuous s ∧
     ∀ y (d : ℤ), Per.res (.pure d) (F.ell R σ) ∣ Per.res (.pure d) (s y) - y d := (F.splits R hp σ).interpolate
 

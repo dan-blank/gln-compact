@@ -59,28 +59,6 @@ theorem map (f : Mat ι κ) : K.Carries u m X Y → K.Carries u m (X.map f) (Y.m
   refine ⟨h, h', Z.map f, Hom.map_map .., ?_⟩
   rw [up_map, ← Hom.map_map]; congr 1; ext; simp [mem_push, funext (f.app_natural (el (behind u m)) _)]
 
-theorem sup : K.Carries u m X X' → K.Carries u m Y Y' → K.Carries u m (X ⊔ Y) (X' ⊔ Y') := by
-  rintro ⟨h, h', Z, rfl, rfl⟩ ⟨_, _, Z', rfl, rfl⟩
-  exact ⟨h, h', Z ⊔ Z', Hom.map_sup .., by rw [← Hom.map_sup, ← push_sup, up, times_sup]; rfl⟩
-
-theorem rename {g : Renaming C} (e : l.map g = l) (e' : l'.map g = l') :
-    K.Carries u m X Y → K.Carries u (m.map g) (K.rename g X) (K.rename g Y) := by
-  rintro ⟨h, h', Z, rfl, rfl⟩
-  have a {l : List (Letter C)} (e : l.map g = l) (m : List (Letter C)) : (m ++ l).map g = m.map g ++ l := by rw [List.map_append, e]
-  have w {l : List (Letter C)} (e : l.map g = l) (m : List (Letter C)) : word (factor C) (m ++ l) = word (factor C) (m.map g ++ l) :=
-    a e m ▸ word_map (U := factor C) (g := g) (fun _ => rfl) _
-  have b (m) : behind u m ≍ behind u (m.map g) := by
-    have key (A : C) {W W' V V' : C} (p : W = V) (q : W' = V') {e : N ⊗ W ⟶ W'} {e' : N ⊗ V ⟶ V'} (h : e ≍ e') : sw N A W ≫ A ◁ e ≍ sw N A V ≫ A ◁ e' := by
-      subst p q h; rfl
-    induction m with
-    | nil => rfl
-    | cons a m h => exact key _ (w e m) (w e' m) h
-  have key {W W' V V' : C} (p : W = V) (q : W' = V') {e : N ⊗ W ⟶ W'} {e' : N ⊗ V ⟶ V'} (h : e ≍ e') (Z : SumSubobject W ι) :
-      push e' (up N (push (eqToHom p) Z)) = push (eqToHom q) (push e (up N Z)) := by subst p q h; simp
-  refine ⟨a e m ▸ h.map g.injective, a e' m ▸ h'.map g.injective, push (eqToHom (w e m)) Z, ?_, ?_⟩
-  · rw [rename_φ]; exact K.cast_eq (a e m).symm ..
-  · rw [rename_φ, key (w e m) (w e' m) (b m)]; exact K.cast_eq (a e' m).symm ..
-
 end Carries
 
 end GaussianFoundations.Cat.Completion

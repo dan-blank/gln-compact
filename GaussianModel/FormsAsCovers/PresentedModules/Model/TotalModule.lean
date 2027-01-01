@@ -44,8 +44,6 @@ instance : Scales (ofRows 𝒜 d C ⋙ total 𝒜 d C) 1 := ⟨fun _ => (len_bip
 
 variable {𝒜 C d}
 
-def under (M : Modules 𝒜 d C) : GrMod 𝒜 C := (ofRows 𝒜 d C).obj (out M)
-
 variable [CauchyComplete C]
 
 end

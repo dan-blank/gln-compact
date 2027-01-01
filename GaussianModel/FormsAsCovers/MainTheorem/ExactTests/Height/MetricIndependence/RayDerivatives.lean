@@ -89,8 +89,6 @@ theorem continuousAt_inverse (u : IsUnit m) : ContinuousAt Inv.inv m :=
 namespace IsRelativelyCompactInGL
 variable {u u' : J → Mat k}
 
-theorem const (h : IsUnit m) : IsRelativelyCompactInGL fun _ : J => m := ⟨{m}, isCompact_singleton, by simpa, fun _ => rfl⟩
-
 theorem unit : IsRelativelyCompactInGL u → ∀ j, IsUnit (u j) | ⟨_, _, a, b⟩, j => a _ (b j)
 
 theorem comp : IsRelativelyCompactInGL u → ∀ e : J' → J, IsRelativelyCompactInGL (u <| e ·) | ⟨K, c, a, b⟩, _ => ⟨K, c, a, fun _ => b _⟩

@@ -1,2 +1,0 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.IdentityTheorem
-import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Domain

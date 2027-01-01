@@ -93,10 +93,6 @@ theorem terms (m : s ∈ Y.all.sec ↑(b - a)) : (C.rows A big).act a b (spread 
     ← inv, ← Matrix.mul_assoc, ← Matrix.mul_assoc, (C.wide A big).mul' (fun h _ => h) (old o) (old m), ← key n x (add_zero _).le, (C.rows A big).mul' (fun h _ => h) (new o) (new m),
     ← _root_.map_mul, ← _root_.map_mul, ← _root_.map_mul, key (add_zero D ▸ q.add n) y (le_sub_iff_add_le'.1 l)]
 
-theorem fixed {f : Y.F} (m : (fun _ => UltraPower.diag late f) ∈ Y.all.sec ↑(b - a)) :
-    (C.rows A big).act a b (spread C.extend fun _ => UltraPower.diag late f) = (A.R.act a b fun _ => UltraPower.diag late f).map C.values :=
-  (C.terms A big m).trans (.trans (congrArg _ (congrArg Y.flat.fn (funext fun _ => UltraPower.map_mk (toFlat Y).hom fun _ => f))) (C.wide_steady A big m))
-
 end Conversion
 
 end FormsAsCovers.Summit.Weak

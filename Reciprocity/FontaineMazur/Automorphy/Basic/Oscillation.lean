@@ -62,10 +62,6 @@ theorem map (hF : HasOscillation N m M F) (φ : ℂ →+ ℂ) {c : ℝ} (hφ : �
 
 theorem const_mul (hF : HasOscillation N m M F) (c : ℂ) : HasOscillation N m (‖c‖ * M) fun g => c * F g := hF.map (.mulLeft c) (norm_mul c)
 
-theorem neg (hF : HasOscillation N m M F) : HasOscillation N m M fun g => -F g := by simpa using hF.const_mul (-1)
-
-theorem sub (hF : HasOscillation N m M F) (hF' : HasOscillation N m M' F') : HasOscillation N m (M + M') fun g => F g - F' g := hF.add hF'.neg
-
 theorem normalize (hF : HasOscillation N m M F) : HasOscillation N m 1 fun g => (M : ℂ)⁻¹ * F g :=
   (hF.const_mul _).mono (by rw [norm_inv, Complex.norm_of_nonneg hF.nonneg]; exact inv_mul_le_one)
 

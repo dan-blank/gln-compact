@@ -306,7 +306,6 @@ theorem logForm_mul (c : G →₀ C) (χ ψ : Chars G C) : logForm c (χ * ψ) =
   simp [logForm, (HasLog.of_compact p χ _).padicLog_mul (.of_compact p ψ _), mul_add]
 theorem logForm_zpow (c : G →₀ C) (χ : Chars G C) (n : ℤ) : logForm c (χ ^ n) = n * logForm c χ := by
   simp [logForm, (HasLog.of_compact p χ _).padicLog_zpow₂, Finsupp.mul_sum, mul_left_comm]
-theorem logForm_pow (c : G →₀ C) (χ : Chars G C) (n : ℕ) : logForm c (χ ^ n) = n * logForm c χ := by simpa using logForm_zpow p c χ n
 theorem logForm_inv (c : G →₀ C) (χ : Chars G C) : logForm c χ⁻¹ = -logForm c χ := by simpa using logForm_zpow p c χ (-1)
 theorem padicLog_char_apply_mul (χ : Chars G C) (g h : G) : padicLogarithm (χ (g * h) : C) = padicLogarithm (χ g : C) + padicLogarithm (χ h : C) := by
   rw [map_mul]; exact (HasLog.of_compact p χ g).padicLog_mul (.of_compact p χ h)
@@ -374,9 +373,5 @@ theorem exists_char_padicLog_eq {l : G → C} (hc : Continuous l) (ha : ∀ g h,
   · have := (F.isOfFinOrder ((hq (s (q (π g)) / π g)).2 (by simp [hs]))).eq_one'
     rw [map_div, div_eq_one] at this; exact this
   · simp [show π g = 1 from (QuotientGroup.eq_one_iff g).2 h]
-theorem exists_logForm_eq [Finite ι] {c : ι → G →₀ C} (h : LinearIndependent C fun i => logForm (c i)) (w : ι → C) :
-    ∃ χ : Chars G C, ∀ i, logForm (c i) χ = w i := by
-  obtain ⟨l, a, b, e⟩ := exists_additive p h w
-  exact (exists_char_padicLog_eq (p := p) a b).imp fun χ k i => by simp only [logForm, (k _).1, e]
 end Chars
 end ArtinSoluble.L

@@ -110,10 +110,6 @@ theorem respects {g : F → α} (h : G.Maps f H) (k : H.Respects g Y) : G.Respec
   ⟨h.1.measurable (k hs).1, by simpa only [← h.2 (k hs).1, ← h.2 (k hs).1.compl] using! (k hs).le⟩
 theorem respects_of_lies (h : G.Maps f H) (Y : L) (hY : Lies Tᶜ Y := by legs) : G.Respects f Y :=
   h.respects (H.respects_of_lies id Y measurable_id hY)
-theorem terms (h : G.Maps f H) (Y : L) : H.terms Y = closure (f '' G.terms Y) := by
-  have k {s} (c : IsClosed s) : H.terms Y ⊆ s ↔ closure (f '' G.terms Y) ⊆ s := by
-    rw [c.closure_subset_iff, image_subset_iff, H.terms_subset_iff c, G.terms_subset_iff (c.preimage h.1), h.eq s]
-  exact ((k isClosed_closure).2 le_rfl).antisymm ((k (H.isClosed_terms Y)).1 le_rfl)
 end Maps
 
 end Grading

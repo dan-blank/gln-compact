@@ -7,9 +7,6 @@ open GaussianFoundations.Laurent QuaternionForms Grand.Variety Filter Topology
 
 variable {K F Ω ι : Type} [OpField K] [OpField F] [OpField Ω] [Consts K F]
 
-def Steady (n : ℕ) (ε : ℝ) (f : ι → ℝ) : Prop :=
-  ∀ (r : ℝ) (A B : Finset ι), n ≤ A.card → n ≤ B.card → (∀ u ∈ A, r + ε ≤ f u) → ¬∀ v ∈ B, f v ≤ r
-
 variable (K F) in
 structure Points where
   I : Type
@@ -38,11 +35,6 @@ theorem mem_span {T : Set F} {t b a} (m : t ∈ T) (h : Rep b a) : (fun ω => t 
 
 @[gcongr] theorem span_mono {T T' : Set F} (h : T ⊆ T') : P.span T ≤ P.span T' :=
   AddSubgroup.closure_mono fun _ ⟨t, m, e⟩ => ⟨t, h m, e⟩
-
-def Sees (T : Set F) (s : ℕ) (n ε : ℝ) : Prop :=
-  ∀ {ι κ : Type} [Fintype ι] [Fintype κ] (f : ι → κ → P.I → F) (g : ι → κ → ℕ → Power K P.W) (B : Finset ℕ),
-    Fintype.card ι + Fintype.card κ ≤ s → (∀ i j, (f i j, g i j) ∈ P.span T) → n ≤ B.card →
-      ∀ᶠ ω in P.W, |Mx.rk (.of (f · · ω)) - (∑ v ∈ B, Mx.rk (.of (g · · v))) / B.card| ≤ ε
 
 end Points
 end FormsAsCovers.Sheaf.Zero

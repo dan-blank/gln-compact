@@ -31,18 +31,6 @@ structure ClassHypotheses₂AtEveryPrime : Prop where
 def AbelRelationAtEveryPrime : Prop := ∀ X : CtxAtEveryPrime p, NoStableNoncuspidalClass p X.ρ X.x → ∀ (M : ModAtEveryPrime X) (z : PtAtEveryPrime M), M.IsFull → ∀ XX, z.Reps XX →
     ∀ (i : Fin M.h) (k : Fin (M.d + 1)), ∑ x ∈ XX, (z.m x : z.G.CC) * z.eta x i k = 0
 
-def I_Of_atEveryPrime : Prop := ClassHypotheses₂AtEveryPrime p → NoUniversalUnramifiedNormAtEveryPrime p → W80.I_Cut_atEveryPrime p
-
-def AbelRelationOfClassHypotheses₂AtEveryPrime : Prop := ClassHypotheses₂AtEveryPrime p → AbelRelationAtEveryPrime p
-
-def S0_Of_atEveryPrime : Prop := ClassHypotheses₂AtEveryPrime p → NoUniversalUnramifiedNormAtEveryPrime p
-
-def Cof_Of_atEveryPrime : Prop := ClassHypotheses₂AtEveryPrime p → NoUniversalUnramifiedNormAtEveryPrime p → CofinalityStatementAtEveryPrime p
-
-def R1_Of_atEveryPrime : Prop := ClassHypotheses₂AtEveryPrime p → NoUniversalUnramifiedNormAtEveryPrime p → LevelEtaRankOneAtEveryPrime p
-
-def Pt_Of_atEveryPrime : Prop := ClassHypotheses₂AtEveryPrime p → SectionGivesBlock₂AtEveryPrime p
-
 end
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q

@@ -1,7 +1,6 @@
 import GaussianModel.FormsAsCovers.Boundary.Whittaker.AdelicMeasure
 import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.MassComparison
 import GaussianModel.FormsAsCovers.Boundary.TriangularPlaces.AdelicInvariance
-import GaussianModel.FormsAsCovers.Boundary.UnitHalves.WeightTransfer
 import GaussianModel.FormsAsCovers.Boundary.FormalSheaves.Germs
 import GaussianModel.FormsAsCovers.Boundary.LowerBound.PrimeTwo
 import GaussianModel.FormsAsCovers.ShtukaGraph.Chamber
@@ -14,20 +13,7 @@ namespace FormsAsCovers.Boundary
 open Filter Topology Grand Grand.Limit Grand.Cusp RamanujanBound.Cusp RamanujanBound.Change Boundary.Whittaker
 open Bars (Whole Long)
 open scoped Matrix
-variable {P : Type} {n j : ℕ} [HasField n] [Divisors P] {S : Support P n} {E : Type*} [Values E] [Values.IsComplete E] {t : AdelicVector n} {c : P → Chain n} {τ : P → ℝ}
-
-def width (i : ℕ) : ℝ := 1 / (i + 1)
-
-theorem width_pos (i) : 0 < width i := Nat.one_div_pos_of_nat
-
-variable (S t) in
-structure LiesOn : Prop where
-  units : HasUnits S.chain
-  fixed (p) : (S.chain p).IsFixed
-  cells : ∀ᶠ i in atTop, Bars.OnHorocycle S (width i) t
-
-def Degree.lattices (I : Degree S E) (h : LiesOn S t) (e : j + 1 = frank n) (i : ℕ) : (GA (frank n) (Fld n) → ℝ) → E :=
-  (I.measures (.second h.units h.fixed (width_pos i))).group e
+variable {P : Type} {n j : ℕ} [HasField n] [Divisors P] {S : Support P n} {E : Type*} [Values E] {t : AdelicVector n} {c : P → Chain n} {τ : P → ℝ}
 
 open FormsAsCovers.Graph FormsAsCovers.Graph.GraphBandOrders
 variable [NeZero n] [IsGauss (Fld n)] [IsPrincipalIdealRing (NumberField.RingOfIntegers (Fld n))]

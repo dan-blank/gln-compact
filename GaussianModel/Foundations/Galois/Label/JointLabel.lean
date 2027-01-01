@@ -142,7 +142,6 @@ theorem exists_joint₄ {d : Label L G} (ab : a.Commute b) (ac : a.Commute c) (a
   exact ⟨w, by simp⟩
 
 theorem Commute.inv_mul_cancel_left (h : a.Commute b) : a⁻¹ * (a * b) = b := by obtain ⟨w, rfl, rfl⟩ := h.exists_joint; simp
-theorem Commute.mul_inv_cancel_left (h : a.Commute b) : a * (a⁻¹ * b) = b := by obtain ⟨w, rfl, rfl⟩ := h.exists_joint; simp
 theorem Commute.mul_inv_cancel_right (h : a.Commute b) : a * b * b⁻¹ = a := by obtain ⟨w, rfl, rfl⟩ := h.exists_joint; simp
 theorem Commute.inv_mul_cancel_right (h : a.Commute b) : a * b⁻¹ * b = a := by obtain ⟨w, rfl, rfl⟩ := h.exists_joint; simp
 

@@ -86,9 +86,6 @@ def partialMeetWord (x : Idx ι φ s k) : ℕ → LatticeWord (Letter (TemplateT
   | 0 => RelationTowerWord κ n
   | j + 1 => if h : j < s then partialMeetWord x j ⊓ (ruleAt κ n x ⟨j, h⟩ (partialMeetWord x j)).K (.inl ()) else partialMeetWord x j
 
-def Kw (x : Idx ι φ s k) (i : Fin s) : LatticeWord (Letter (TemplateTower ι κ φ s) (TemplatePoint ι s (bT ι n s k))) :=
-  (ruleAt κ n x i (partialMeetWord κ n x i)).K (.inl ())
-
 variable (ι φ s k)
 open Classical in
 def indexedTemplate (x : Idx ι φ s k) : Template where

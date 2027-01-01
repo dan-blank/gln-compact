@@ -46,6 +46,4 @@ theorem Seeded.odd {z} {e : TensorCoordinates₂ g k ℤ} (h : Φ.Seeded l K z e
 end Raw
 open Raw
 
-def pow {g : ℕ} (e : TensorCoordinates₂ g 1 ℤ) (k : ℕ) : TensorCoordinates₂ g k ℤ := fun s =>
-  ∏ t : Fin k, e fun u => s ⟨2 * t + u, by have := t.2; have := u.2; omega⟩
 end MumfordTateTateForms.LG

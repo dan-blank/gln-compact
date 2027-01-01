@@ -69,7 +69,6 @@ variable (φ : Hom L L') [φ.KeepsScalars k] {P Q : Point k L}
 
 theorem hom_smul (a : GaussianInt) : (a • P).hom φ = a • P.hom φ := push_smul (φ.toPHom ⊤) trivial a
 @[simp] theorem hom_zero : (0 : Point k L).hom φ = 0 := push_zero _
-protected theorem Joint.hom [Finite σ] {P : σ → Point k L} (h : Joint P) : Joint fun j => (P j).hom φ := h.push (φ.toPHom ⊤) fun _ => trivial
 theorem Joint.pi_hom [Finite σ] {P : σ → Point k L} (h : Joint P) : pi (fun j => (P j).hom φ) = (pi P).hom φ := h.pi_push (φ.toPHom ⊤) fun _ => trivial
 theorem Joint.hom_add (h : Joint ![P, Q]) : (P + Q).hom φ = P.hom φ + Q.hom φ := h.push_add (φ.toPHom ⊤) trivial trivial
 

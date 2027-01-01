@@ -61,10 +61,6 @@ theorem Lax.keepsScalars_of_scalarMap_le (φ : Lax L L')
     (h : ∀ {ι κ : Type} [Finite ι] [Finite κ] (f : Matrix κ ι k) (X : L.Sub ι), (φ X).scalarMap₂ f ≤ φ (X.scalarMap₂ f)) : φ.KeepsScalars k :=
   ⟨fun l => scalarMap_le_iff_le_scalarComap.1 ((h ..).trans (φ.mono (scalarMap_le_iff_le_scalarComap.2 l)))⟩
 
-theorem Lax.keepsScalars_of_entries (φ : Lax L L') (h : ∀ {ι κ : Type} [Finite ι] [Finite κ] (f : Matrix κ ι k) (X : L.Sub ι),
-    entries L' f ⊓ (φ X).comap .fst ≤ φ (entries L f ⊓ X.comap .fst)) : φ.KeepsScalars k :=
-  φ.keepsScalars_of_scalarMap_le fun f X => by rw [scalarMap_eq_map_entries, scalarMap_eq_map_entries]; exact (map_mono _ (h f X)).trans (φ.map_le ..)
-
 @[simp] theorem Hom.onMap_ofScalar (φ : Hom L L') [φ.KeepsScalars k] (a : k) : φ.onMap (.ofScalar a) = .ofScalar a :=
   Lin.Map.graph_injective (by rw [← φ.map_graph, Lin.Map.graph_ofScalar]; simp)
 
@@ -74,15 +70,6 @@ variable [Ranked L] [Ranked L'] [Ranked L'']
 instance (ψ : Emb L' L'') (φ : Emb L L') [ψ.KeepsScalars k] [φ.KeepsScalars k] : (ψ.comp φ).KeepsScalars k := ⟨fun h => ψ.le_scalarComap (φ.le_scalarComap h)⟩
 instance : (Emb.id L).KeepsScalars k := ⟨id⟩
 instance (φ : Emb L L') [h : φ.KeepsScalars k] : φ.toSpec.KeepsScalars k := h
-
-theorem rk_entries_inf (f : Matrix κ ι k) (X : L.Sub ι) : rk (entries L f ⊓ X.comap .fst) = rk X := by
-  rw [← rk_map_eq (f := .fst), map_inf_comap, inf_eq_right.2 fun x _ => exists_entries f x]
-  intro x h z
-  simp_all [funext_iff, mem_entries]
-
-theorem Spec.keepsScalars (φ : Spec L L') (h : ∀ a : k, φ (scalar L a) = scalar L' a) : φ.KeepsScalars k :=
-  φ.keepsScalars_of_entries fun f X => (eq_of_le_of_rk_le (le_inf (fun x m => mem_inter.2 fun p =>
-    h _ ▸ φ.le_comap (fun y m => mem_inter.1 (mem_inf.1 m).1 p) m) (φ.le_comap inf_le_right)) (by simp [rk_entries_inf])).ge
 
 end
 

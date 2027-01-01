@@ -83,14 +83,6 @@ lemma SemialgHom.commutes (ψ : A →ₛₐ[φ] B) (r : R) :
 theorem SemialgHom.toLinearMap_eq_coe (f : A →ₛₐ[φ] B) : f.toLinearMap = f :=
   rfl
 
-theorem SemialgHom.toRingHom_eq_coe (f : A →ₛₐ[φ] B) : f.toRingHom = f :=
-  rfl
-
-theorem SemialgHom.algebraMap_apply {A B : Type*} [CommSemiring A] [CommSemiring B]
-    [Algebra R A] [Algebra S B] (f : A →ₛₐ[φ] B) (a : A) :
-    letI := f.toAlgebra
-    algebraMap A B a = f a := rfl
-
 def SemialgHom.comp {T : Type*} [CommSemiring T] {C : Type*} [Semiring C]
     [Algebra T C] {ψ : S →+* T} {ξ : R →+* T} [RingHomCompTriple φ ψ ξ]
     (g : B →ₛₐ[ψ] C) (f : A →ₛₐ[φ] B) :

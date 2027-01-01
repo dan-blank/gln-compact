@@ -16,9 +16,6 @@ structure Chart {D : Type*} [Category D] [Preadditive D] (N : D) (L : Lin) where
 variable {D : Type*} [Category D] [Preadditive D] [HasZeroObject D] [HasShift D ℤ] [∀ n : ℤ, (shiftFunctor D n).Additive] [Pretriangulated D]
   [IsTriangulated D] {N : D} {L : Lin} [Ranked L]
 
-def Accurate (σ : Stability D) (Φ : ℕ → Chart N L) : Prop :=
-  ∀ m : ℝ, ∀ ε > 0, ∀ᶠ i in atTop, ∀ (B : D) (f : B ⟶ N), σ.mass B ≤ m → |rk ((Φ i).sub f) - (σ.rankFn 0).r f / σ.rk 0 N| ≤ ε
-
 def Chart.Bdd {I : Type} (σ : Stability D) (B : I → D) : Prop := ∃ m, ∀ i, σ.mass (B i) ≤ m
 
 variable (N L) in

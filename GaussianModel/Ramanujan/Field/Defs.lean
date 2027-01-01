@@ -54,8 +54,6 @@ instance : Preorder (Fld p) where
   le_refl _ := ⟨.id _⟩
   le_trans _ _ _ := fun ⟨i⟩ ⟨j⟩ => ⟨j.comp i⟩
 
-theorem le_def {F F' : Fld p} : F ≤ F' ↔ Nonempty (SitedFieldEmbedding F.L F'.L) := .rfl
-
 structure Ext (F : Fld p) extends Fld p where
   j : SitedFieldEmbedding F.L L
 

@@ -14,10 +14,6 @@ def ForLarge (Q : ∀ T : Tests.Tower K (d + 1) P, T.space.Convex → Prop) : Pr
 theorem ForLarge.mono {Q Q'} (h : ForLarge K P Q) (l : ∀ T H, Q T H → (Q' T H : Prop)) : ForLarge K P Q' :=
   let ⟨H, t, c, s, k⟩ := h; ⟨H, t, c, s, fun S m => (k S m).imp fun _ => And.imp_right fun q H e => l _ _ (q H e)⟩
 
-theorem ForLarge.exists {Q} (h : ForLarge K P Q) (ex : Exist K P) : ∃ (S : ℕ → Tests.Stage K P) (big : _) (H : _), Q (tower S big) H := by
-  obtain ⟨H, t, c, s, k⟩ := h
-  exact (ex.stages c s).imp fun S m => (k S m).imp fun _ q => ⟨⟨H, q.1⟩, q.2 _ (by simp)⟩
-
 structure AreFibres {P : Type} [Divisors P] (Ω : Set P) (w : ι → P → ℝ) : Prop where
   unit (i) : ∃ u ∈ units P, w i = u ⊔ 0 ∧ ∀ p, p ∈ Ω ↔ 0 ≤ u p
   apart : Pairwise fun i j => ∀ p ∈ Ω, min (w i p) (w j p) = 0

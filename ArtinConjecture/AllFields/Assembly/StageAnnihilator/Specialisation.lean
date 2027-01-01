@@ -1,5 +1,5 @@
 import ArtinConjecture.AllFields.Assembly.NullHomotopy.CayleyHamilton
-import ArtinConjecture.AllFields.Assembly.Chart
+import ArtinConjecture.AllFields.Assembly.ChartLinearAlgebra
 noncomputable section
 open CategoryTheory
 open scoped Classical
@@ -80,18 +80,5 @@ def onChains (X : Type) : (X →₀ V) →ₛₗ[π] X →₀ Q :=
 @[simp] theorem onChains_apply {X : Type} (f : X →₀ V) (x) : onChains a X f x = a (f x) := rfl
 @[simp] theorem onChains_single {X : Type} (x : X) (v : V) : onChains a X (.single x v) = .single x (a v) :=
   Finsupp.mapRange_single (hf := a.map_zero)
-
-theorem Univ.chains (h : Univ τ ψ a) (X : Type) : Univ τ ψ (onChains a X) := by
-  refine ⟨fun x v => by ext; simp [h.eqv], fun S hS q => ?_, fun M _ _ u hu => ?_⟩
-  · induction q using Finsupp.induction_linear with
-    | zero => simp
-    | add _ _ p q => exact add_mem p q
-    | single x q => exact h.span (S.comap (Finsupp.lsingle x)) (fun v => by simpa using hS (.single x v)) q
-  · choose l hl using fun x : X => h.lift M (u.comp (Finsupp.lsingle (R := Λ) x)) fun e v => by simpa using hu e (.single x v)
-    refine ⟨Finsupp.lsum Λ' l, fun v => ?_⟩
-    induction v using Finsupp.induction_linear with
-    | zero => simp
-    | add _ _ p q => simp only [map_add, p, q]
-    | single x q => simp [hl]
 
 end ArtinAllFields.Top.StageAnnihilator

@@ -62,9 +62,6 @@ def BdDn : Prop := AllK fun F _ => IsTotallyRealOrCM₂ F → ∀ (π : CF F) (�
   ExponentBoundAE {π} δ
 def TemperedOfCongruentAtInfinity : Prop := AllK fun k _ => IsTotallyRealOrCM₂ k → ∀ π : UC k, (∃ φ, Cong 1 (exI φ (ofUnitaryCusp π))) → TotallyRealAndCMFunctoriality.Tempered π
 def TemperedOfCongruentAtFinitePlace : Prop := AllK fun k _ => IsTotallyRealOrCM₂ k → ∀ π : UC k, (∃ v, Cong 1 (exF v (ofUnitaryCusp π))) → TotallyRealAndCMFunctoriality.Tempered π
-def HalfCongruentBoundAE : Prop := AllK fun k _ => IsTotallyRealOrCM₂ k → ∀ π : CF k, π.f.Unitary →
-  (∃ v, Cong (1 / 2) (exF v π)) ∨ (∃ φ, Cong (1 / 2) (exI φ π)) → ExponentBoundAE {π} (1 / 4)
-def Upg : Prop := AllK fun k _ => IsTotallyRealOrCM₂ k → ∀ (π : CF k) (δ : ℝ), π.f.Unitary → ExponentBoundAE {π} δ → ∀ v, SphI {π} v → Bd {π} v δ
 end CyclicBaseChange
 end
 end
@@ -304,8 +301,6 @@ def PrincipalSeriesReduction : Prop := AllK fun F _ => IsTotallyRealOrCM₂ F �
   ∃ (K : Fld) (_ : NumberField K) (_ : IsCMField K) (h : F ≤ K) (A' : Isob K) (w : AutomorphicTensorProduct.Pl K), Base K ∧ AutomorphicTensorProduct.Unit A' ∧ A' ≠ 0 ∧
     WBC h {π} A' ∧ und h w = v ∧ IsSplitPrincipalSeriesAt A' w
 def HasQuarterExponents {k : Fld} [NumberField k] (v : AutomorphicTensorProduct.Pl k) (ρ : CF k) : Prop := ∀ e ∈ exF v ρ, ∃ m : ℤ, e = 1 / 4 + m / 2
-def NoTypeOneFinitePlace : Prop := TensorProductLocalParameters.ForallBaseFields fun k _ _ => ∀ (ρ : CF k) (v : AutomorphicTensorProduct.Pl k), ρ.f.Unitary → IsSplitPrincipalSeriesAt {ρ} v → ¬ HasQuarterExponents v ρ
-def NoQuarterExponents : Prop := AllK fun k _ => IsTotallyRealOrCM₂ k → ∀ (ρ : CF k) (v : AutomorphicTensorProduct.Pl k), ρ.f.Unitary → ¬ HasQuarterExponents v ρ
 def TemperedOfTemperedAtFinitePlace : Prop := AllK fun k _ => IsTotallyRealOrCM₂ k → ∀ π : UC k, (∃ v, SymmetricPowerDeduction.Loc.IsTemperedParameter₂ ((TotallyRealAndCMFunctoriality.cuspidalLocalParameters π).fin v)) → TotallyRealAndCMFunctoriality.Tempered π
 def SplitPlaceExponentBound₂ : Prop := TensorProductLocalParameters.ForallBaseFields fun k _ _ => ∀ (π : CF k) (v : AutomorphicTensorProduct.Pl k) (δ : ℝ), π.f.Unitary → IsSplitPrincipalSeriesAt {π} v → 0 ≤ δ → ExponentBoundAE {π} δ →
   ∀ p ∈ isobaricSegments {π} v, nx p.1 ≤ δ

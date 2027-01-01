@@ -63,9 +63,6 @@ namespace BundleOfRank
 theorem of_equiv (h : X.BundleOfRank M r) (e : M ≃ₗ[X.A] N) : X.BundleOfRank N r :=
   ⟨h.toBundle.of_equiv e, fun x => x.freeRank_congr e ▸ h.rank x⟩
 
-theorem of_isoOn [Module.Finite X.A N] (h : X.BundleOfRank M r) (i : X.IsoOn .univ f) : X.BundleOfRank N r :=
-  ⟨⟨‹_›, i.flatOn_iff.1 h.flat⟩, fun x => i.freeRank_eq (x := x) trivial ▸ h.rank x⟩
-
 theorem prod (h : X.BundleOfRank M r) (h' : X.BundleOfRank N r') : X.BundleOfRank (M × N) (r + r') :=
   have := h.finite; have := h'.finite; ⟨h.1.prod h'.1, fun x => by rw [h.flat.freeRank_prod h'.flat trivial, h.rank, h'.rank]⟩
 
@@ -85,9 +82,6 @@ theorem pull {M : X.Mod} (h : X.BundleOfRank M r) (f : Map Y X) : Y.BundleOfRank
 
 theorem dual [IsNoetherianRing X.A] (h : X.BundleOfRank M r) : X.BundleOfRank (M →ₗ[X.A] X.A) r :=
   have := h.finite; ⟨h.1.dual, fun x => (h.flat.freeRank_dual trivial).trans (h.rank x)⟩
-
-theorem hom [IsNoetherianRing X.A] (h : X.BundleOfRank M r) (h' : X.BundleOfRank N r') : X.BundleOfRank (M →ₗ[X.A] N) (r * r') :=
-  have := h.finite; have := h'.finite; (h.dual.tensor h').of_isoOn h.flat.isoOn_dualTensorHom
 
 variable (i : X.InjOn .univ f) (e : X.ExactOn .univ f g) (s : X.SurjOn .univ g)
 include i e s

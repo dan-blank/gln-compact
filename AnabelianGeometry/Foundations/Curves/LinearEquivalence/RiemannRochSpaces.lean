@@ -9,14 +9,6 @@ open B
 section
 variable {k F : Type} [Field k] [Field F] [Algebra k F]
 
-theorem divisor_deg_add₂ (D E : HDiv k F) : (D + E).deg = D.deg + E.deg := (degHom k F).map_add D E
-
-theorem divisor_deg_sub₂ (D E : HDiv k F) : (D - E).deg = D.deg - E.deg := (degHom k F).map_sub D E
-
-theorem divisor_deg_neg₂ (D : HDiv k F) : (-D).deg = -D.deg := (degHom k F).map_neg D
-
-theorem divisor_deg_zero : (0 : HDiv k F).deg = 0 := (degHom k F).map_zero
-
 theorem inL_sub_mul_of_isDivOf {A E : HDiv k F} {h f : F} (hh : IsDivOf k F h E) (hf : InL A f) :
     InL (A - E) (f * h) := by
   intro V t ht

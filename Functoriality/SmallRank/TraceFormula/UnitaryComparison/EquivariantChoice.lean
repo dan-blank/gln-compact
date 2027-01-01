@@ -84,19 +84,3 @@ theorem R.conj (dm : ∀ x y, dg (x * y) = dg y * dg x) (dr : ∀ b, dg (ρ b) =
 end
 end UnitaryTraceComparison.G1
 end
-section
-
-open MeasureTheory Set Function
-namespace UnitaryTraceComparison.G1
-section
-variable {Γ H : Type} [Group Γ] [StarMul Γ] [Group H] {ρ : Γ →* H} {dg : H → H} {φ : H → ℂ} {Ψ : H → H → ℂ}
-  [Countable Γ] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H]
-  {μ : Measure H} [μ.IsMulLeftInvariant] {z : H} {D : Set H}
-
-theorem disj {Λ : Subgroup H} (hD : IsFundamentalDomain Λ D μ) {a b : H} (ha : a ∈ Λ) (hb : b ∈ Λ) (h : a ≠ b) :
-    AEDisjoint μ ((fun x => a * x) '' D) ((fun x => b * x) '' D) :=
-  hD.aedisjoint (i := ⟨a, ha⟩) (j := ⟨b, hb⟩) fun e => h (congrArg Subtype.val e)
-
-end
-end UnitaryTraceComparison.G1
-end

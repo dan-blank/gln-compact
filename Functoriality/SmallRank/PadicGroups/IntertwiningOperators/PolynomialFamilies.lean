@@ -43,20 +43,6 @@ theorem lf (hc : Continuous ψ) (h : OddUnram v ψ) : LocalFactorsTheory.LF (loc
 variable (ψ) in
 def GG (α β : Fin n) (t : Fv F v) : ℂ :=
   ∫ x in {x | ‖x‖ ≤ 1}, (ψ ((x ᵥ* (bE α β t).1) ⬝ᵥ x / 2) : ℂ) ∂integralVectorHaar n v
-theorem quad (α β : Fin n) (t : Fv F v) (x : Fin n → Fv F v) : (x ᵥ* (bE α β t).1) ⬝ᵥ x / 2 =
-    if α = β then t * x α ^ 2 / 2 else t * x α * x β := by
-  have e : (SymmetricElementaryMatrix α β : Matrix _ _ (Fv F v)) = if α = β then single α α 1 else single α β 1 + single β α 1 := by
-    refine Matrix.ext fun a b => ?_
-    split_ifs with h
-    · subst h; simp [SymmetricElementaryMatrix, single, eq_comm]
-    · simp only [SymmetricElementaryMatrix, single, of_apply, Matrix.add_apply, eq_comm (a := a), eq_comm (a := b)]
-      split_ifs <;> simp_all
-  have s : ∀ a b : Fin n, (x ᵥ* single a b (1 : Fv F v)) ⬝ᵥ x = x a * x b := fun a b => by
-    rw [← dotProduct_mulVec, single_mulVec, one_mul]; exact dotProduct_single _ _ _
-  simp only [bE, vecMul_smul, smul_dotProduct, e]
-  split_ifs
-  · rw [s, smul_eq_mul]; ring
-  · rw [vecMul_add, add_dotProduct, s, s]; simp; ring
 end SymplecticTransfer.PolynomialSectionFamilies.K
 end
 end

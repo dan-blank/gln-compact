@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.Cover.EulerCharacteristics.Main
+import GaussianModel.FormsAsCovers.Cover.EulerCharacteristics.IntersectionNumbers
+import GaussianModel.FormsAsCovers.SheafTests.DivisorAlgebra.IntersectionNumbers
 import GaussianModel.FormsAsCovers.Cover.Base.Main
 import GaussianModel.FormsAsCovers.ShtukaSquare.LineHeights.SmallLineHeights
 

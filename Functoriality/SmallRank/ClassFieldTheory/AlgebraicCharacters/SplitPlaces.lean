@@ -115,13 +115,3 @@ theorem exists_crystalline_character_split (h : CMCharacterExistence) (hX : T.Tr
 end WeilDeligneTheory.A
 end
 end
-section
-open scoped Matrix Classical Pointwise
-open PadicHodge CharactersWithLocalConditions AutomorphyLiftingStatement TensorProductLifting NumberField
-noncomputable section
-namespace WeilDeligneTheory
-open A
-theorem cmCharacterExistence_of_classFieldTheory (hc : CFT) : CMCharacterExistence := cmCharacterExistence_of_cft hc
-end WeilDeligneTheory
-end
-end

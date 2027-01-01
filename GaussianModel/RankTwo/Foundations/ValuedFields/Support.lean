@@ -30,15 +30,7 @@ theorem image (hX : Lies S X) (g : Perm Site) : Lies (g '' S) (move g X) := by
   refine ⟨g '' A, image_mono hA, c.image _, fun k hk => ?_⟩
   rw [← move_mul]; exact congr (S := A) ⟨A, le_rfl, c, e⟩ fun s hs => hk _ ⟨s, hs, rfl⟩
 
-theorem copy (hX : Lies (S ∪ T) X) (hg : ∀ s ∈ S, g s = s) : Lies (S ∪ g '' T) (move g X) := by
-  simpa only [image_union, Site.image_of_fix hg] using image hX g
-
 theorem exists_countable (hX : Lies S X) : ∃ T ⊆ S, T.Countable ∧ Lies T X := let ⟨A, hA, c, e⟩ := hX; ⟨A, hA, c, A, le_rfl, c, e⟩
-
-theorem exists_countable_family [Countable α] {ι : α → Type} [∀ a, Finite (ι a)] {X : ∀ a, K.Mod (ι a)} (hX : ∀ a, Lies S (X a)) :
-    ∃ T ⊆ S, T.Countable ∧ ∀ a, Lies T (X a) := by
-  choose T hT c h using fun a => exists_countable (hX a)
-  exact ⟨⋃ a, T a, iUnion_subset hT, countable_iUnion c, fun a => mono (h a) (subset_iUnion T a)⟩
 
 theorem inter (hS : Lies S X) (hT : Lies T X) : Lies (S ∩ T) X := by
   obtain ⟨A, hA, cA, oA⟩ := exists_countable hS
@@ -55,19 +47,11 @@ theorem inter (hS : Lies S X) (hT : Lies T X) : Lies (S ∩ T) X := by
   · rw [fix s m, k1 s m, hg s ⟨m, hs⟩]
   · exact k2 _ ⟨s, ⟨hs, m⟩, rfl⟩
 
-theorem of_copy (hX : Lies (S ∪ T) X) (hg : ∀ s ∈ S, g s = s) (hd : Disjoint T (g '' T)) (e : move g X = X) : Lies S X := by
-  have := inter hX (e ▸ copy hX hg)
-  rwa [← union_inter_distrib_left, hd.inter_eq, union_empty] at this
-
-protected theorem twist (hX : Lies S X) (t) : Lies S (twist t X) := by simpa
 protected theorem span : Lies S X → On S (span X) := fun ⟨T, l, c, e⟩ => ⟨T, l, c, fun g f => by rw [← span_move, e g f]⟩
 protected theorem fib : Lies S X → On S (fib X) := fun ⟨T, l, c, e⟩ => ⟨T, l, c, fun g f => by rw [← fib_move, e g f]⟩
 protected theorem lead (hX : Lies S X) (t) : On S (lead t X) := Lies.fib (by simpa)
 
 end Lies
-
-theorem lies_iff (hS : S.Countable) : Lies S X ↔ ∀ g : Perm Site, (∀ s ∈ S, g s = s) → move g X = X :=
-  ⟨fun h _ => Lies.fixed h, fun h => ⟨S, le_rfl, hS, h⟩⟩
 
 @[simp] theorem lies_image_move : Lies (g '' S) (move g X) ↔ Lies S X :=
   ⟨fun h => by simpa [image_image] using Lies.image h g⁻¹, fun h => Lies.image h g⟩
@@ -80,17 +64,6 @@ theorem exists_lies (X : K.Mod ι) : ∃ S : Set Site, S.Countable ∧ Lies S X 
   exact ⟨S, c, (Lies S).relImage (by simpa) (by simp)⟩
 
 @[simp] theorem lies_univ (X : K.Mod ι) : Lies univ X := let ⟨_, _, h⟩ := exists_lies X; Lies.mono h (subset_univ _)
-theorem eventually_lies (X : K.Mod ι) : ∀ᶠ S in Site.large, Lies S X := let ⟨A, c, h⟩ := exists_lies X; ⟨A, c, fun _ l _ => Lies.mono h l⟩
-
-theorem exists_lies_family [Countable α] {ι : α → Type} [∀ a, Finite (ι a)] (X : ∀ a, K.Mod (ι a)) :
-    ∃ S : Set Site, S.Countable ∧ ∀ a, Lies S (X a) := Site.exists_large (eventually_countable_forall.2 fun _ => eventually_lies _)
-
-theorem exists_lies_union (S : Set Site) (X : K.Mod ι) : ∃ T : Set Site, T.Countable ∧ Disjoint S T ∧ Lies (S ∪ T) X :=
-  let ⟨A, c, h⟩ := exists_lies X; ⟨A \ S, c.mono fun _ h => h.1, disjoint_sdiff_right, Lies.mono h (by simp)⟩
-
-theorem lies_of_move_le (hS : S.Countable) (l : ∀ g : Perm Site, (∀ s ∈ S, g s = s) → move g X ≤ X) : Lies S X :=
-  (lies_iff hS).2 fun g f => (l g f).antisymm <| by simpa using (move g).mono (l g⁻¹ fun s m => Perm.inv_eq_iff_eq.2 (f s m).symm)
-
 def Apart (X : K.Mod ι) (Z : K.Mod κ) : Prop := ∃ S, Lies S X ∧ Lies Sᶜ Z
 
 theorem Lies.apart (hX : Lies S X) (hZ : Lies T Z) (d : Disjoint S T) : Apart X Z := ⟨S, hX, Lies.compl hZ d⟩

@@ -27,19 +27,6 @@ def Tr (nb : X → Finset X) (sc : X → X) (x : ℂ) : Prop :=
 
 end
 
-def A4 : Prop := ∀ (G X V : Type) [Group G] [MulAction G X] [AddCommGroup V] [Module ℂ V]
-  (ρ : Representation ℂ G V) (f : X → V) (nb : X → Finset X) (sc : X → X) (x : ℂ),
-  Tr ρ f nb sc x → ∀ L : X, ∀ L' ∈ nb L, ∀ a : G, a • L = L → a • L' = L' →
-    (a ∈ TranslateFixingStabilizer ρ f L ↔ a ∈ TranslateFixingStabilizer ρ f L')
-
-def A6 : Prop := ∀ (G X V : Type) [Group G] [MulAction G X] [AddCommGroup V] [Module ℂ V]
-  (ρ : Representation ℂ G V) (f : X → V) (nb : X → Finset X) (sc : X → X) (x : ℂ),
-  Tr ρ f nb sc x →
-  (∀ L : X, ∃ c : ℕ → X, c 0 = L ∧ (∀ n, c (n + 1) ∈ nb (c n)) ∧
-    ∀ y : V, (∀ n, ∀ a ∈ TranslateFixingStabilizer ρ f (c n), ρ a y = y) → y = 0) →
-  ∀ (g g' : G) (L : X), ∀ A ∈ nb L, ∀ B ∈ nb L, fg ρ f g L = fg ρ f g' L →
-    fg ρ f g A = fg ρ f g' A → fg ρ f g B = fg ρ f g' B
-
 end LatticeNeighbourCongruence
 end G
 end PadicSections

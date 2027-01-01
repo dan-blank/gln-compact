@@ -84,12 +84,6 @@ theorem farLength_le_add (U Y Y') : X.farLength d S t U Y' ≤ X.farLength d S t
     filter_upwards [h.eventually_fibreLength_le t U Y pos, h.eventually_fibreLength_le_add t (X := X)] with ψ h₁ h₂
     linarith [h₂ U Y Y']
 
-theorem farLength_mono (le : U' ≤ U) (Y) : X.farLength d S t U' Y ≤ X.farLength d S t U Y :=
-  (h.farLength_le_iff t).2 fun ε pos => by
-    filter_upwards [h.eventually_fibreLength_le t U Y pos, eventually_bump one_pos] with ψ h₁ b
-    exact (mul_le_mul_of_nonneg_left (mapLength_mono (OrderHomClass.mono _ le) le_rfl le_rfl le_rfl)
-      (div_pos h.pos b.2.1).le).trans h₁
-
 theorem farLength_red_le (hδ : 0 ≤ δ) (U) (Z : (X.farBundle W).Sub) :
     X.farLength d S t U (Z.red δ) ≤ size δ * X.farRank d S t U Z :=
   (h.farLength_le_iff t).2 fun ε pos => by

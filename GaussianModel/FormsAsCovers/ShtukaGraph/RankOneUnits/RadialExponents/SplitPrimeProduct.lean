@@ -112,11 +112,6 @@ namespace HasProfile
 variable (h : HasProfile φ θ)
 include h
 
-theorem continuous : Continuous θ := by
-  obtain ⟨g, F, -, -, -, -, e⟩ := h
-  obtain ⟨_, -, d⟩ := exists_theta_deriv F (.refl ℝ _)
-  rw [funext e]; exact (continuous_iff_continuousAt.2 (d · |>.continuousAt)).comp (continuous_add_const _)
-
 theorem decay (c : ℝ) : ∃ C, ∀ σ, |θ σ| ≤ C * exp (c * σ) := by
   obtain ⟨g, F, G, -, b, -, e⟩ := h
   obtain ⟨C, l⟩ := b.decay c

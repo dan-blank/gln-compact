@@ -75,9 +75,6 @@ theorem coneLE_iff' (h : IsNorm μ) (t : IsTri f g) : ConeLE μ g δ ↔ μ A �
 theorem coneLE_of_isIso (h : IsNorm μ) (f : A ⟶ B) [i : IsIso f] : ConeLE μ f 0 :=
   have ⟨C, g, t⟩ := IsTri.cone f; ⟨C, g, t, (h.zero (t.isIso_left.1 i)).le⟩
 
-theorem abs_sub_le (h : IsNorm μ) : ConeLE μ f δ → |μ A - μ B| ≤ δ :=
-  fun ⟨_, _, t, _⟩ => abs_le.2 ⟨by linarith [h.le_add t.isExt], by linarith [h.le₁ t.isExt]⟩
-
 variable [IsTriangulated D]
 
 theorem exists_cones (h : IsNorm μ) (f : A ⟶ B) (g : B ⟶ C) : ∃ P S Q, IsExt P S Q ∧

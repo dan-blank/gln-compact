@@ -117,16 +117,6 @@ theorem Lies.map (h : R.Lies G M.el) : R.Lies G (M.map F).el := h.mod F (FreydMi
 theorem Lies.of_iso (h : R.Lies G M.el) (e : N ≅ M) : R.Lies G N.el :=
   h.of_equiv (.ofBijective e.hom.el.hom ((GrMod.isIso_iff_mod (FreydMitchellEmbedding C) e.hom).1 inferInstance))
 
-theorem Lies.twist (h : R.Lies G M.el) (b) : R.Lies G (M.twist b).el := by
-  let u := (M.twist b).descHom (FreydMitchellEmbedding C) (M.el.twist b) (fun a => M.of (FreydMitchellEmbedding C) (a + b)) (fun a c x hx => M.of_act _ (by simpa using hx))
-    fun a => M.of_mem (FreydMitchellEmbedding C)
-  have e (a m) : u ((M.twist b).of (FreydMitchellEmbedding C) a m) = M.of (FreydMitchellEmbedding C) (a + b) m := GrMod.descHom_of ..
-  refine h.of_equiv (.ofBijective u.hom ⟨(Mod.injective_iff u).2 fun g m hm z => ?_, (Mod.surjective_iff u).2 fun g m hm => ?_⟩)
-  · obtain ⟨m, rfl⟩ := (GrMod.mem_deg ..).1 hm
-    exact (GrMod.of_eq_zero ..).2 ((M.of_eq_zero (FreydMitchellEmbedding C)).1 ((e g m).symm.trans z))
-  · obtain ⟨m, rfl⟩ := (M.mem_deg (FreydMitchellEmbedding C)).1 hm
-    exact ⟨_, e g m⟩
-
 theorem Lies.isIso_lines (h : R.Lies G M.el) (q : (spaces k (Prod.fst : Fin R.s × Fin 2 → _)).Form) (hq : q.val ≠ 0) {a b}
     (m : MvPolynomial.aeval (fun p : Fin R.s × Fin 2 => (R.lines n p.1).val p.2) q.val ∈ (R.stage n).deg (b - a)) :
     IsIso (M.act a b (MvPolynomial.aeval (fun p : Fin R.s × Fin 2 => (R.lines n p.1).val p.2) q.val)) := isIso_act m (h.bijective_lines q hq)

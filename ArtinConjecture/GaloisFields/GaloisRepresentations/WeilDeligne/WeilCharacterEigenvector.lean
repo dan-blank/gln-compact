@@ -23,14 +23,6 @@ theorem norm_unif {x : LocalCorrespondence.LF} (ϖ : x.Kˣ) (h : RamanujanSelber
 
 def degHom (x : LocalCorrespondence.LF) : x.W →* Multiplicative ℤ := (MonoidHom.snd _ _).comp x.W.subtype
 
-theorem deg_eq {x : LocalCorrespondence.LF} (w : x.W) : LocalCorrespondence.LF.deg w = (degHom x w).toAdd := rfl
-
-theorem deg_mul {x : LocalCorrespondence.LF} (w w' : x.W) : LocalCorrespondence.LF.deg (w * w') = LocalCorrespondence.LF.deg w + LocalCorrespondence.LF.deg w' := by
-  simp [deg_eq]
-
-theorem deg_zpow {x : LocalCorrespondence.LF} (w : x.W) (k : ℤ) : LocalCorrespondence.LF.deg (w ^ k) = k * LocalCorrespondence.LF.deg w := by
-  simp [deg_eq, map_zpow]
-
 theorem deg_Phi {a : LocalCorrespondence.ArtinMapFamily} (ha : LocalCorrespondence.IsArt a) {x : LocalCorrespondence.LF} (ϖ : x.Kˣ) (hϖ : RamanujanSelberg.Unif x.v ϖ) (Φ : x.W)
     (hΦ : (a x Φ : x.K) = ϖ) : LocalCorrespondence.LF.deg Φ = -1 := by
   have h1 := (ha x).2.1 Φ

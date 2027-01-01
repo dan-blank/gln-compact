@@ -13,11 +13,6 @@ variable (A : Setup D G)
 
 def value (w : ℕ) (ξ ℓ H : ℝ) (X : L.Sub Unit) : ℝ := (𝔼 g, exc X (A.K w ξ ℓ H g)) / co G w ℓ H
 
-structure IsGrid (d : ℝ) (n : ℕ) (τ : ℕ → ℝ) : Prop where
-  pos : 0 < d
-  mem (k : ℕ) : τ k ∈ Icc (-(2 * A.b) - d + k * d) (-(2 * A.b) + k * d)
-  long : 4 * A.b ≤ n * d
-
 variable {A}
 
 variable [Averages L]

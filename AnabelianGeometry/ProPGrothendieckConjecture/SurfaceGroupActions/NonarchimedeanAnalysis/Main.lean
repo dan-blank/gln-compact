@@ -50,5 +50,4 @@ theorem a_head : ValuationRingsMaximalIdealSurvives ∧ RankOnePartOfValuation �
   have cj := limitPlacesConjugate_of_maximum_principle mx
   exact ⟨valuationRingsMaximalIdealSurvives_holds, rankOnePartOfValuation_holds, am, mv, st, cpt, loc, nb, gv, spl, gluing₂, cov, mx, nz, lb, dv, i, approximableIsRational_holds, rl, trc, cj,
     rat_of valuesAtPlaces_holds (prm_of_plc valuesAtPlaces_holds) (coordinatesOverSmallField_of_valuesAtPlaces valuesAtPlaces_holds) cj trc rl, lineThroughOneTExample_of_valuesAtPlaces valuesAtPlaces_holds⟩
-theorem rat_holds : SubspaceFamilyIsAlgebraic := a_head.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 end ProPGrothendieck.SurfaceActionLimitTower.A

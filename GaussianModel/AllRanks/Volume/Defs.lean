@@ -174,11 +174,6 @@ theorem box (h : U.Fills 𝓢 X A) (w : H.Bounded 𝒰 X) (p : IsPolytope P) (z 
   filter_upwards [U.holds_box 𝓢 (h.flow q) (w.flow 𝓢.scales q') (p.ratCast_smul q.le) (smul_nonneg q'.le z) (by rw [points_smul q, ← smul_add, e, smul_comm])] with l h
   simpa only [points_smul q, Scaling.box, map_prod, φ.flow_flow q' (zpow_pos two_pos _), φ.flow_flow (zpow_pos two_pos _) q', mul_comm] using h
 
-theorem hull_le (h : U.Fills 𝓢 X A) (j : U.Fills 𝓢 Y B) (l : A ⊆ B) (p : 0 < Λ) : 𝓢.hull X Λ ≤ 𝓢.hull Y Λ := by
-  obtain ⟨V, r, o, f⟩ := h.holds
-  obtain ⟨W, s, e, g⟩ := j.holds
-  grw [← tail_eq 𝓢 r o p, ← tail_eq 𝓢 s e p, (f.sub g l).le.tail_le p]
-
 end Fills
 
 variable (U 𝓢)

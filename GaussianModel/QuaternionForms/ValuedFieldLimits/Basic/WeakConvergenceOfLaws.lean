@@ -133,17 +133,6 @@ theorem eq_zero_iff (h : LawTo l a x) : x = 0 ↔ ∀ s, Tendsto (fun i => rks s
 theorem rank_le (h : LawTo l a x) (k : ∀ᶠ i in l, ‖a i‖ ≤ r) : ‖x‖ ≤ r :=
   not_lt.1 fun q => let ⟨_, c, d⟩ := ((h.eventually_lt_rank q).and k).exists; c.not_ge d
 
-theorem len_le (h : LawTo l a x) {C : ℝ≥0∞} (k : ∀ᶠ i in l, len (a i) ≤ C) : len x ≤ C :=
-  h.len_le_liminf.trans (liminf_le_of_frequently_le' k.frequently)
-
-theorem isUnit_iff (h : LawTo l a x) : IsUnit x ↔ ∀ r < 1, ∃ s, ∀ᶠ i in l, r < rks s (a i) := by
-  rw [isUnit_iff_rank]
-  refine ⟨fun e r p => ?_, fun k => (rank_le_one x).antisymm (le_of_forall_lt_imp_le_of_dense fun r p => ?_)⟩
-  · obtain ⟨s, q⟩ := ((tendsto_rks_atTop x).eventually_const_lt (e ▸ p)).exists
-    exact ⟨_, h.gt (lt_add_one s) q⟩
-  · obtain ⟨s, q⟩ := k r p
-    exact (h.le_rks (q.mono fun _ => le_of_lt)).trans (rks_le_rank ..)
-
 theorem within_iff (h : LawTo l a x) :
     Within s s' x ↔ (∀ r < s, Tendsto (fun i => rks r (a i)) l (𝓝 0)) ∧ ∀ r > s', Tendsto (fun i => rks r (a i)) l (𝓝 1) := by
   rw [within_iff_rks, h.le_v_iff]

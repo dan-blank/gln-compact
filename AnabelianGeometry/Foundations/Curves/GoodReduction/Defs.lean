@@ -38,57 +38,5 @@ def MultivariateHenselLemma : Prop :=
       ∃ b : Fin n → O, (∀ i, MvPolynomial.eval b (P i) = 0) ∧
         ∀ i, IsLocalRing.residue O (b i) = IsLocalRing.residue O (a i)
 
-def ReductionOfNonPowerIsNonPower : Prop :=
-  ∀ (E : Type) [Field E] (O : ValuationSubring E) (F : Type) [Field F] [Algebra E F]
-    (Fb : Type) [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb] (S : Set (HPlace E F))
-    (l : ℕ), IsClosedEquicharRankOneValuedField E O → l.Prime → ((l : IsLocalRing.ResidueField O) ≠ 0) →
-    ∀ (R : GoodReductionWithPlaces E O F Fb S) (f : F) (hf : f ∈ R.Gr.A), IsDivisorDivisibleOff S l f → R.Gr.red f ≠ 0 →
-      (¬ ∃ c : F, c ^ l = f) → ¬ ∃ c : Fb, c ^ l = R.Gr.res ⟨f, hf⟩
-
-def PlacesOverSet {K F F' : Type} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-    [Algebra F F'] (S : Set (HPlace K F)) : Set (HPlace K F') :=
-  {P' | ∃ P ∈ S, P'.1.comap (algebraMap F F') = P.1}
-
-def KummerStepGoodReduction : Prop :=
-  ∀ (E : Type) [Field E] (O : ValuationSubring E) (F : Type) [Field F] [Algebra E F]
-    (Fb : Type) [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb] (S : Set (HPlace E F))
-    (l : ℕ), IsClosedEquicharRankOneValuedField E O → l.Prime → ((l : IsLocalRing.ResidueField O) ≠ 0) →
-    ∀ (R : GoodReductionWithPlaces E O F Fb S) (f : F) (hf : f ∈ R.Gr.A), IsDivisorDivisibleOff S l f →
-      (¬ ∃ c : Fb, c ^ l = R.Gr.res ⟨f, hf⟩) →
-    ∀ (F' : Type) [Field F'] [Algebra F F'] [Algebra E F'] [IsScalarTower E F F'] (y : F'),
-      y ^ l = algebraMap F F' f → IntermediateField.adjoin F ({y} : Set F') = ⊤ →
-    ∀ (Fb' : Type) [Field Fb'] [Algebra Fb Fb'] [Algebra (IsLocalRing.ResidueField O) Fb']
-      [IsScalarTower (IsLocalRing.ResidueField O) Fb Fb'] (yb : Fb'),
-      yb ^ l = algebraMap Fb Fb' (R.Gr.res ⟨f, hf⟩) →
-      IntermediateField.adjoin Fb ({yb} : Set Fb') = ⊤ →
-      ∃ R' : GoodReductionWithPlaces E O F' Fb' (PlacesOverSet S),
-        R'.Gr.A.comap (algebraMap F F') = R.Gr.A ∧
-        (∀ (P' : HPlace E F') (W' : HPlace (IsLocalRing.ResidueField O) Fb') (P : HPlace E F)
-          (W : HPlace (IsLocalRing.ResidueField O) Fb), P.1 = P'.1.comap (algebraMap F F') →
-          W.1 = W'.1.comap (algebraMap Fb Fb') → R'.Gr.RedAt P' W' → R.Gr.RedAt P W) ∧
-        (∀ B : ValuationSubring F', B.comap (algebraMap F F') = R.Gr.A → B = R'.Gr.A) ∧
-        (∀ a : F, a ∈ R.Gr.A → R'.Gr.red (algebraMap F F' a) = algebraMap Fb Fb' (R.Gr.red a)) ∧
-        R'.Gr.red y = yb
-
-def DivisibleDivisorFunctionLifting : Prop :=
-  ∀ (E : Type) [Field E] (O : ValuationSubring E) (F : Type) [Field F] [Algebra E F]
-    (Fb : Type) [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb] (S : Set (HPlace E F))
-    (l : ℕ), IsClosedEquicharRankOneValuedField E O → l.Prime → ((l : IsLocalRing.ResidueField O) ≠ 0) →
-    ∀ (R : GoodReductionWithPlaces E O F Fb S) (gb : Fb) (Db : HDiv (IsLocalRing.ResidueField O) Fb), gb ≠ 0 →
-      IsDivOf _ Fb gb Db → (∀ W, (¬ ∃ P ∈ S, R.Gr.RedAt P W) → (l : ℤ) ∣ Db W) →
-      ∃ (f : F) (hf : f ∈ R.Gr.A) (cb : Fb), IsDivisorDivisibleOff S l f ∧ cb ≠ 0 ∧
-        R.Gr.res ⟨f, hf⟩ = gb * cb ^ l
-
-
-def IsUnramifiedOffPlaces {K F : Type} [Field K] [Field F] [Algebra K F] (S : Set (HPlace K F))
-    (F' : Type) [Field F'] [Algebra K F'] [Algebra F F'] : Prop :=
-  ∀ (W : HPlace K F') (V : HPlace K F), V ∉ S → V.1 = W.1.comap (algebraMap F F') →
-    ∀ t : F, IsUnif V t → IsUnif W (algebraMap F F' t)
-
-def GoodReductionWithPlaces.redSet {E : Type} [Field E] {O : ValuationSubring E} {F : Type} [Field F] [Algebra E F]
-    {Fb : Type} [Field Fb] [Algebra (IsLocalRing.ResidueField O) Fb] {S : Set (HPlace E F)}
-    (R : GoodReductionWithPlaces E O F Fb S) : Set (HPlace (IsLocalRing.ResidueField O) Fb) :=
-  {W | ∃ P ∈ S, R.Gr.RedAt P W}
-
 end G
 end PadicSections

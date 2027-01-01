@@ -27,18 +27,6 @@ def G1Q_Cut_atEveryPrime : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) 
     Function.Surjective π → (∀ σ z, π (ρ σ z) = ρ' σ (π z)) → FreeProPGaloisHypothesesAtEveryPrime p H0 F ρ →
     openSubgroupHomologyHodgeTate p H0 E ρ' ∧ (∀ d ∈ GaloisEigenclassElements p ρ, π d ∈ GaloisEigenclassElements p ρ') ∧ (OnlyWeightsZeroOne p ρ → OnlyWeightsZeroOne p ρ')
 
-def CuspFillingAtEveryPrime : Prop := G1Q_Cut_atEveryPrime p → ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypothesesAtEveryPrime p H0 F ρ α β x →
-    ∀ (m : ℕ) (J : Fin m → Fin n), StrictMono J → 1 ≤ m → 3 ≤ 2 * g + m →
-    ∃ (E : Type) (_ : Group E) (_ : TopologicalSpace E) (_ : IsTopologicalGroup E) (_ : CompactSpace E)
-      (_ : T2Space E) (_ : TotallyDisconnectedSpace E) (ρ' : H0 →* MulAut E) (α' β' : Fin g → E)
-      (x' : Fin m → E) (π : F →* E), MarkedGaloisHypothesesAtEveryPrime p H0 E ρ' α' β' x' ∧ Continuous π ∧ Function.Surjective π ∧
-      (∀ σ z, π (ρ σ z) = ρ' σ (π z)) ∧ (∀ j, π (α j) = α' j ∧ π (β j) = β' j) ∧
-      (∀ a, π (x (J a)) = x' a) ∧ ∀ b, b ∉ Set.range J → π (x b) = 1
-
-def FiniteStructureReductionAtEveryPrime : Prop := GenusZeroSupportStructureAtEveryPrime p → LaminarFamilySingletons p → GenusZeroStatementAtEveryPrime p
-
 def WeightOneMultiplicityAtEveryPrime : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
     (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypothesesAtEveryPrime p H0 F ρ α β x →

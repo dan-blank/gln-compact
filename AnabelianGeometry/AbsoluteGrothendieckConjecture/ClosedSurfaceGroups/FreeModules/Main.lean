@@ -9,7 +9,6 @@ variable (p : ℕ) [Fact p.Prime]
 
 theorem up_Ex : L0.MarkedGroupDataExist p := W71.freeModule_existence p
 theorem markedGroups_classesOfPoint : L0.ClassesOfPoint p := W71.freeModule_classesOfPoint p
-theorem dualityThetaCompatibility_holds : L0.DualityThetaCompatibility p := W71.freeModule_dualityThetaCompatibility p
 theorem up_Iso : L0.KernelClassesInvariant p :=
   W72.kernelClassesInvariant_of_classes p (up_Ex p) (discFunctionProperties_holds₃ p) (functionsDirectSumDecomposition_holds p) (restrictionToSigmaRingHom_holds p) (markedGroups_classesOfPoint p)
 theorem up_Step : L0.StepProperties p := W72.stepProperties_of_eta p (up_Ex p) (discFunctionProperties_holds₃ p) (functionsDirectSumDecomposition_holds p) (restrictionToSigmaRingHom_holds p) (splittingProperty_holds p)

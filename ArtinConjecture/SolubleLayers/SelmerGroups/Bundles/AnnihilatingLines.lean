@@ -84,10 +84,6 @@ theorem exists_galVec_ne_zero (h𝒞 : ρ.SeesPairs A S 𝒞 ℓ) (hp : p ≠ 2)
     (Z₁ := Z) (Z₂ := S \ Z) (U := ⊤) (by simp) le_rfl nofun (by rw [inf_top_eq]; exact hd.le)
   exact ⟨n, Q, hQ, hL, (hL.galVec_ne_zero_iff reg _).2 fun k hk a => h k hk trivial (by simpa [sel] using a)⟩
 
-theorem finrank_classes (ρ : MatRep K.toSubgroup ν κ) (U : Submodule κ (K.toSubgroup → ν → κ)) [FiniteDimensional κ U] :
-    finrank κ (classes ρ.lin U) + finrank κ ↥(U ⊓ LinearMap.range (cobd ρ.lin)) = finrank κ U := by
-  rw [← rank_nullity U (LinearMap.range (cobd ρ.lin)).mkQ, Submodule.ker_mkQ]; rfl
-
 theorem exists_prime (hH : IsDeepCoset S H g) (hT : IsLevel K T) (hST : S ⊆ T) {γ} (hγ : γ ∈ H) :
     ∃ q ∈ coset H g, q.IsDeep K ∧ q.w.I ≤ K ∧ q.w.tame q.τ = 1 ∧ (∀ x : 𝔾 p, x • q.w ∉ T) ∧
       ∀ (ρ : MatRep K.toSubgroup ν κ), ∀ h ∈ ρ.cocycles A T, h (inK K q.φ) = h (γ * g) := by

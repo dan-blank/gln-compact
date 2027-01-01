@@ -166,9 +166,6 @@ theorem mem_push {u : W ⟶ W'} {X : SumSubobject W ι} {y} : y ∈ push u X ↔
 @[simp] theorem push_push (u : W ⟶ W') (v : W' ⟶ E) (X : SumSubobject W ι) : push v (push u X) = push (u ≫ v) X := by
   obtain ⟨A, f, -, rfl⟩ := exists_im X; simp
 
-theorem push_sup (u : W ⟶ W') (X Y : SumSubobject W ι) : push u (X ⊔ Y) = push u X ⊔ push u Y :=
-  Lin.Sub.ext fun x => SetLike.ext_iff.1 (AddSubgroup.map_sup X.group Y.group _) x
-
 theorem mem_push_iso {u : W ⟶ W'} [IsIso u] {X : SumSubobject W ι} {y} : y ∈ push u X ↔ (fun i => el (inv u) (y i)) ∈ X :=
   ⟨by rintro ⟨x, h, rfl⟩; simpa [← elementMap_comp₂] using h, fun h => ⟨_, h, by ext; simp [← elementMap_comp₂]⟩⟩
 

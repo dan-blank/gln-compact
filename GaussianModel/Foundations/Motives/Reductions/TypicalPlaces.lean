@@ -85,17 +85,12 @@ variable {Z Z' : ∀ (v : L.Place) a, (Loc v a).Sub ι}
 
 theorem leaf (X : L.Sub ι) : Follows X fun v a => redAt v a X := by simpa [Follows] using HasTotalLengthLeCost.zero.typical
 
-theorem sup (h : Follows X Z) (k : Follows Y Z') : Follows (X ⊔ Y) fun v a => Z v a ⊔ Z' v a :=
-  ((h.add k).add (typical_sup X Y)).mono fun _ _ _ _ => dist_sup_redAt ..
-
 theorem inf (h : Follows X Z) (k : Follows Y Z') : Follows (X ⊓ Y) fun v a => Z v a ⊓ Z' v a :=
   ((h.add k).add (typical_sup X Y)).mono fun _ _ _ _ => dist_inf_redAt ..
 
 theorem map (h : Follows X Z) (f : Mat ι κ) : Follows (X.map f) fun v a => (Z v a).map f :=
   (h.add (typical_sup X (ker f))).mono fun _ _ _ _ =>
     (dist_triangle ..).trans (add_le_add (dist_map_le ..) (by rw [dist_of_le (Lax.map_le ..), Spec.rk_eq, rk_map_sub_eq]))
-
-theorem prod {Y : L.Sub κ} {Z'} (h : Follows X Z) (k : Follows Y Z') : Follows (X.prod Y) fun v a => (Z v a).prod (Z' v a) := (h.add k).mono (by simp)
 
 variable {α : Type*} {s : Finset α} {X : α → L.Sub ι} {Z : α → ∀ (v : L.Place) a, (Loc v a).Sub ι} (h : ∀ i ∈ s, Follows (X i) (Z i))
 include h

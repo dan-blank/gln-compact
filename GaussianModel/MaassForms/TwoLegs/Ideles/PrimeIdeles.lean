@@ -1,5 +1,4 @@
 import GaussianModel.MaassForms.TwoLegs.Ideles.IdeleClasses
-import GaussianModel.MaassForms.TwoLegs.Ideles.Action
 import GaussianModel.MaassForms.TwoLegs.Frobenius.QuadraticEulerFactors
 
 noncomputable section
@@ -83,10 +82,6 @@ theorem spans_scalar (h : IsUniformiser p a) : Spans p (D.idele (scalar Q a)) :=
     rw [map_inv, map_inv, Ideles.ev_inv, Rat.cast_inv, Rat.cast_natCast, norm_inv, norm_inv,
       inv_le_inv₀ (Ideles.norm_ev_pos ..) (norm_pos_iff.2 (NeZero.ne _))] at l
     exact l.antisymm' (by simpa using D.norm_ev_le (x := (D.idele (scalar Q a)).1) (r := p) m (NeZero.ne _) (by simp [e, h.norm]))
-
-theorem map_fst (h : Supported p x) : (D.toGL x).1.1.map (RingHom.fst ℝ (Af ℓ)) = 1 := by
-  rw [coe_toGL, map_times, show RingHom.fst ℝ (Af ℓ) ∘ D.proj x.1 = _ from funext (D.proj_fst _), h.arch, ← map_one (algebraMap ℝ (mixedSpace F)),
-    real_algebraMap, times_one]
 
 variable (p) in
 def primeUnit : unitGroup ℓ :=

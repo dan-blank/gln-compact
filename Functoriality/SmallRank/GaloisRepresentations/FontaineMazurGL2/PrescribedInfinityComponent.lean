@@ -1,44 +1,11 @@
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.IdeleCharacterExtension
-import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.RegularWeightDefs
+import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.Statement
+import Functoriality.SmallRank.GaloisRepresentations.LiftingAnyWeight.Statement
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.TwistingCharacter
 import Functoriality.SmallRank.GaloisRepresentations.RankOne.LiftingTheorems
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.UnitaryHeckeCharacter
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.ChebotarevDegreeOne
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.HodgeTateWeights
-section
-open scoped NumberField Topology Classical ComplexConjugate
-open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory WeilDeligneTheory.F WeilDeligneTheory.A IsDedekindDomain NumberField Filter WithZero QuaternionJacquetLanglands.HeckeCharacterExtension₃ BaseChangeAndInduction.QuadraticCharacterInduction TotallyRealModularity.IdeleCharacterExtension₃
-open AutomorphicRepresentationsGL (FiniteAdeles₄ Hecke ev afH plE completionTransportEquiv localIdeleEmbedding₂ jIH principalIdele₂ RP CP uR iR iC)
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace TotallyRealModularity.PrescribedInfinityComponent
-abbrev ArchimedeanUnits (K : Type) [Field K] : Type := (RP K → ℝˣ) × (CP K → ℂˣ)
-theorem exists_hecke_extension_prescribed_infinity {K : Type} [Field K] [NumberField K] {A : Type} [CommGroup A] (lam : ArchimedeanUnits K →* ℂˣ) (cl : Continuous lam)
-    (j : A →* (FiniteAdeles₄ K)ˣ) (l : A →* ℂˣ) (B : Subgroup (FiniteAdeles₄ K)ˣ) (hB : IsOpen (B : Set (FiniteAdeles₄ K)ˣ))
-    (h : ∀ a x, ∀ b ∈ B, io K a * j x * b = 1 → l x = lam (principalIdele₂ K a).1) :
-    ∃ χ : Hecke K, (∀ x, χ.χ (x, 1) = lam x) ∧ ∀ x, χ.χ (1, j x) = l x := by
-  let r : Kˣ →* ℂˣ := (lam.comp ((MonoidHom.fst _ _).comp (principalIdele₂ K)))⁻¹
-  obtain ⟨μ, hμ⟩ := WeilDeligneTheory.B.extend_div div_C (((io K).coprod j).coprod B.subtype)
-    ((r.coprod l).comp (MonoidHom.fst (Kˣ × A) B)) (by
-      rintro ⟨⟨a, x⟩, b⟩ hz
-      show (lam (principalIdele₂ K a).1)⁻¹ * l x = 1
-      rw [h a x b b.2 hz, inv_mul_cancel])
-  have h1 : ∀ a, μ (io K a) = r a := fun a => by simpa using hμ ((a, 1), 1)
-  have h2 : ∀ x, μ (j x) = l x := fun x => by simpa using hμ ((1, x), 1)
-  have h3 : ∀ b ∈ B, μ b = 1 := fun b hb => by simpa using hμ ((1, 1), ⟨b, hb⟩)
-  have hc : Continuous μ := continuous_of_continuousAt_one _ (by
-    rw [ContinuousAt, map_one]
-    refine tendsto_const_nhds.congr' ?_
-    filter_upwards [hB.mem_nhds (one_mem B)] with x hx
-    exact (h3 x hx).symm)
-  refine ⟨⟨lam.coprod μ, (cl.comp continuous_fst).mul (hc.comp continuous_snd), fun a => ?_⟩, fun x => by simp,
-    fun x => by simp [h2]⟩
-  show lam (principalIdele₂ K a).1 * μ (io K a) = 1
-  rw [h1]; exact mul_inv_cancel _
-variable {F L : Type} [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsCMField L] [Algebra F L]
-end TotallyRealModularity.PrescribedInfinityComponent
-end
-end
 section
 open scoped NumberField Topology Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement WeilDeligneTheory NumberField Filter Polynomial TotallyRealModularity.IdeleCharacterExtension₃

@@ -42,36 +42,4 @@ theorem tr_law (A : UniformInfinitePlaces F ℝ (F →+* ℂ)) (ρ : (F →+* �
   · intro hh; exact absurd (Finset.mem_univ _) hh
 end
 
-theorem ev_of {k : Type} [Field k] [NumberField k] {P : Pl k → Prop} (S : Finset (Pl k)) (h : ∀ v ∉ S, P v) : ∀ᶠ v in cofinite, P v := by
-  refine S.finite_toSet.subset fun v hv => ?_
-  by_contra hn
-  exact hv (h v hn)
-
-theorem one_mem {K : Type} [Field K] [NumberField K] (Y : RealIsobaricSum K) (S' : Finset (Pl K)) (c : Pl K → ℂ) (hU : Y.Unitary)
-    (hY : ∀ w ∉ S', Y.HasIsobaricSatakeParameters w {c w}) : ∃ θ' : Form K, θ'.n = 1 ∧ ∀ w ∉ S', Sat w θ'.φ {c w} := by
-  have : Infinite (Pl K) := (GeneralLinearForms.Proofs₂.PlaceNormsFirst.main K).2.1
-  obtain ⟨w₀, hw₀⟩ := Infinite.exists_notMem_finset S'
-  obtain ⟨b, hb1, hb2⟩ := hY w₀ hw₀
-  have hc : ∑ i, (Y.f i).n = 1 := by
-    have := congrArg Multiset.card hb2
-    rw [Multiset.card_singleton, Multiset.card_sum] at this
-    rw [this]
-    exact Finset.sum_congr rfl fun i _ => by rw [Multiset.card_map, (hb1 i).1]
-  have hr : Y.r ≤ 1 := by
-    have : ∑ _i : Fin Y.r, 1 ≤ ∑ i, (Y.f i).n := Finset.sum_le_sum fun i _ => (Y.f i).pos
-    simpa [hc] using this
-  have hr0 : Y.r ≠ 0 := by
-    intro h0
-    have : IsEmpty (Fin Y.r) := by rw [h0]; infer_instance
-    simp at hc
-  let i₀ : Fin Y.r := ⟨0, by omega⟩
-  have hu : ∀ i : Fin Y.r, i = i₀ := fun i => Fin.ext (by have := i.2; show i.val = 0; omega)
-  have hs : ∀ {M : Type} [AddCommMonoid M] (g : Fin Y.r → M), ∑ i, g i = g i₀ := fun g =>
-    Fintype.sum_eq_single i₀ fun i hi => absurd (hu i) hi
-  refine ⟨Y.f i₀, by rw [← hc, hs], fun w hw => ?_⟩
-  obtain ⟨b, hb1, hb2⟩ := hY w hw
-  rw [hs, hU i₀] at hb2
-  simp only [neg_zero, Real.rpow_zero, ofReal_one, mul_one, Multiset.map_id'] at hb2
-  rw [hb2]; exact hb1 i₀
-
 end GeneralLinearForms.Proofs₂.QuadraticInductionTheorem

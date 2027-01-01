@@ -21,19 +21,14 @@ theorem re_bij : Function.Bijective (re : InfinitePlace F → CellEstimates.RPl 
     rfl
 def plE (F : Type) [Field F] [NumberField F] [IsTotallyReal F] : InfinitePlace F ≃ CellEstimates.RPl F :=
   Equiv.ofBijective re re_bij
-theorem placeEquiv_apply_eq_realEmbedding (w : InfinitePlace F) : plE F w = re w := rfl
 theorem re_symm (σ : CellEstimates.RPl F) : re ((plE F).symm σ) = σ := (plE F).apply_symm_apply σ
 theorem symm_re (w : InfinitePlace F) : (plE F).symm (re w) = w := (plE F).symm_apply_apply w
-theorem toCompletion_eq_finitePlace_embedding (v : Pl F) : toV v = FinitePlace.embedding v := rfl
 theorem absv_eq_fun_absv (v : Pl F) (x : F) : finitePlaceNormalisedAbs v x = CellEstimates.finitePlaceAbs₂ v x := (CellEstimates.finitePlaceAbs_eq_norm_embedding v x).symm
 theorem norm_toCompletion_eq_finitePlaceAbs (v : Pl F) (x : F) : ‖toV v x‖ = CellEstimates.finitePlaceAbs₂ v x := absv_eq_fun_absv v x
 theorem finiteAbsAway_eq_finiteAbsOutside (x : F) : finiteAbsAway S0 x = CellEstimates.finiteAbsOutside S0 x := by
   unfold finiteAbsAway CellEstimates.finiteAbsOutside
   simp only [absv_eq_fun_absv]
   exact finprod_subtype_eq_finprod_cond (f := fun v => CellEstimates.finitePlaceAbs₂ v x) (fun v => v ∉ S0)
-def archimedeanComponent₂ (g : SAdicSymplecticGroup F S0 n) : CellEstimates.ArchimedeanComponent₃ F n := fun σ => (g.1 ((plE F).symm σ)).val
-theorem ginf_re_eq_val (g : SAdicSymplecticGroup F S0 n) (w : InfinitePlace F) : archimedeanComponent₂ g (re w) = (g.1 w).val := by
-  rw [archimedeanComponent₂, symm_re]
 section mats
 variable {R : Type} [Field R]
 theorem mM_mem_symplectic (a : GL (Fin n) R) : siegelLeviBlockMatrix a ∈ Sp n R := by
@@ -44,7 +39,6 @@ theorem nM_mem_symplectic_of_isSymm {b : Matrix (Fin n) (Fin n) R} (hb : b.IsSym
   simp [hb.eq]
 theorem siegelLeviMatrix_mul (a b : GL (Fin n) R) : siegelLeviBlockMatrix (a * b) = siegelLeviBlockMatrix a * siegelLeviBlockMatrix b := by
   simp [siegelLeviBlockMatrix, fromBlocks_multiply, transpose_mul]
-theorem siegelLeviMatrix_one : siegelLeviBlockMatrix (1 : GL (Fin n) R) = 1 := by simp [siegelLeviBlockMatrix]
 theorem MemMaximalUnipotent.mem {x : Mat n R} (h : MemMaximalUnipotent x) : x ∈ Sp n R := by
   obtain ⟨ν, b, -, hb, rfl⟩ := h
   exact mul_mem (mM_mem_symplectic ν) (nM_mem_symplectic_of_isSymm hb)

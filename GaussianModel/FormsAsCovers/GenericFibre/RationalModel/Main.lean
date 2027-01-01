@@ -13,8 +13,6 @@ open FormsAsCovers.Tuples.Stable (exc_img_eq_exc_pre exc_img_img_le)
 
 variable {C : Type} [SmallCategory C] [Abelian C] {A B T Y : C}
 
-def span (f : A ⟶ Y) : (lin Y).Sub Unit := ⟨(ev fun _ => f).range, A, _, fun _ => .rfl⟩
-
 variable [Length C]
 
 instance instRankedLinOfFactLtRealOfNatLen [p : Fact (0 < len Y)] : Ranked (lin Y) := ranked p.out

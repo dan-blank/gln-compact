@@ -100,13 +100,4 @@ end nf
 
 variable {B : Base} {D : Datum B}
 
-theorem exists_fac (g : D.K ≃+* D.K) (i : Fac D) : ∃ j : Fac D, j.res = i.res.comp (g : D.K →+* D.K) := by
-  obtain ⟨⟨w, hw⟩, σ, hσ⟩ := i
-  have hw' : (B.p : 𝓞 D.K) ∈ (pullbackPlace g w).asIdeal := by
-    show RingOfIntegers.mapRingEquiv g (B.p : 𝓞 D.K) ∈ w.asIdeal
-    rwa [map_natCast]
-  refine ⟨⟨⟨pullbackPlace g w, hw'⟩, σ.comp (gHat g w), hσ.comp (gHat_cont g w)⟩, ?_⟩
-  ext x
-  simp only [Fac.res, RingHom.comp_apply, RingHom.coe_coe]
-  rw [gHat_alg]
 end ArtinGaloisProofs.LatticePermutationAction

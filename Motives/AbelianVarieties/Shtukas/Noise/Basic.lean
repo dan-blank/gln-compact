@@ -415,8 +415,6 @@ instance : Module (I → ℤ) (φ.Hat R M) where
   add_smul m m' x := by simp only [smul_def, Pi.add_apply, add_smul, act_add]
   zero_smul x := by simp [smul_def]
 
-theorem const_smul (k : ℤ) (x : φ.Hat R M) : (fun _ : I => k) • x = k • x := Int.cast_smul_eq_zsmul (I → ℤ) k x
-
 theorem proj_pow_smul (n : I → ℕ) (x : φ.Hat R M) : φ.proj n ((fun i => (Adic.L R : ℤ) ^ n i) • x) = 0 := by
   rw [smul_def, proj_act]
   exact hom_eq_zero (.of_forall fun i => Res.map_eq_zero.2 fun y => ⟨y, by simp [← Int.cast_smul_eq_zsmul R]⟩) _

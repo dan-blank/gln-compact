@@ -15,14 +15,6 @@ def AllLinearDisjointnessGluing : Prop := ∀ (k : Type) [Field k] [CharZero k] 
     (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], ProPGrothendieck.LinearDisjointnessGluing k k' Q
 def AllSolutionsMoveAlongTwist : Prop := ∀ (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
     (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q], ProPGrothendieck.SolutionsMoveAlongTwist k Q
-def AllPadicInertiaDescription : Prop := ∀ (p : ℕ) [Fact p.Prime], ProPGrothendieck.PadicInertiaDescription p
-def AllSurfaceTowerSolutionStable : Prop := ∀ (p : ℕ) [Fact p.Prime]
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
-    (g : ℕ) (a b : Fin g → (⊤ : Subgroup Q)), ProPGrothendieck.SurfaceTowerSolutionStable p Q a b
-def AllSurfaceTowerSolutionUnique : Prop := ∀ (p : ℕ) [Fact p.Prime]
-    (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
-    (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
-    (g : ℕ) (a b : Fin g → (⊤ : Subgroup Q)), ProPGrothendieck.SurfaceTowerSolutionUnique p k Q a b
 def AllStabilityUnderConstantExtension : Prop := ∀ (p : ℕ) [Fact p.Prime]
     (k : Type) [Field k] [CharZero k] [IsAlgClosed k]
     (Q : Type) [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] [CompactSpace Q] [T2Space Q] [TotallyDisconnectedSpace Q]
@@ -70,11 +62,6 @@ def QuotientHasTower : Prop := ForallCurves fun p _ K Ω _ _ _ _ _ L C =>
   ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G] (h : Ge L →* G), IsStableUnramifiedProPQuotient L C p h →
     (∃ T e, ProPGrothendieck.Rep L h T e) ∧ ∀ T e, ProPGrothendieck.Rep L h T e → (fx (algebraicClosure K Ω) T.af ⊤).map e = GeometricFunctionField L ∧
       ((∀ (O : Place (algebraicClosure K Ω) T.KK) (d : G), ProfiniteSurfaceGroupLocal.MapsPlaceTo T.af d O O → d = 1) ↔ MaxProPUnramifiedKernel L ∅ p ≤ h.ker)
-def B3A : Prop := ForallSurfaceQuotients fun p _ K Ω _ _ _ _ L _ _ g _ _ h => ∀ [CharZero (algebraicClosure K Ω)] [IsAlgClosed (algebraicClosure K Ω)],
-  Nonempty (algebraicClosure K Ω →+* Qb p) → ∀ T e, ProPGrothendieck.Rep L h T e → ∀ M, IsCompleteCurveBelow L p h M →
-    ∃ K1, T.Sol g K1 ∧ (K1 ⊓ fx (algebraicClosure K Ω) T.af ⊤).map e = GeometricFunctionField M
-def B3B : Prop := ForallSurfaceQuotients fun p _ K Ω _ _ _ _ L _ _ g _ _ h => ∀ [CharZero (algebraicClosure K Ω)] [IsAlgClosed (algebraicClosure K Ω)],
-  Nonempty (algebraicClosure K Ω →+* Qb p) → ∀ T e, ProPGrothendieck.Rep L h T e → (∃ K1, T.Sol g K1) → ∃ M, IsCompleteCurveBelow L p h M
 theorem chi_eq (p : ℕ) [Fact p.Prime] {k k' : Type} [Field k] [CharZero k] [IsAlgClosed k] [Field k'] [CharZero k'] [IsAlgClosed k']
     (ι : k →+* k') (σ0 : k ≃+* k) (σ : k' ≃+* k') (h : ∀ c, ι (σ0 c) = σ (ι c)) :
     cyclotomicCharacter k' p σ = cyclotomicCharacter k p σ0 := by
@@ -89,7 +76,5 @@ theorem chi_eq (p : ℕ) [Fact p.Prime] {k k' : Type} [Field k] [CharZero k] [Is
   have h2 := cyclotomicCharacter.spec p (n := n) σ (ι ζ) (by rw [← map_pow, hζ.pow_eq_one, map_one])
   rw [← h, h1, ← map_pow] at h2
   exact (ZMod.val_injective _ (hζ.pow_inj (ZMod.val_lt _) (ZMod.val_lt _) (ι.injective h2))).symm
-theorem co_iff {K Ω Q : Type} [Field K] [Field Ω] [Algebra K Ω] (L : IntermediateField K Ω) (p : ℕ) [Group Q] (h : Ge L →* Q) :
-    IsGroupOfUniqueCompleteCurve L p h ↔ ∃! M, IsCompleteCurveBelow L p h M := Iff.rfl
 end CurvesBelowTowersStatements
 end ProPGrothendieck

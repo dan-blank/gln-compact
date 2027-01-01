@@ -197,16 +197,6 @@ theorem chevalleySplitModuli_of_chebotarev (hC : CharactersWithLocalConditions.C
 end ArithmeticGroupCohomology
 end
 namespace ArithmeticGroupCohomology
-theorem pglCohomologyFinite_of_topFin (hF : TopFin) : PGLCohomologyFinite := DerivedPatching.finP_of_topFin_geo_neat hF geoP neatLevelPGL₂ compTest
-theorem pglLevelDescent_of_topFin (hF : TopFin) : PGLLevelDescent :=
-  pglDescent_of_levelDescent actMk locGlob locComm siegelSystemExists_holds levDesc levInj (pglCohomologyFinite_of_topFin hF) semiMap
-theorem runEx2_top (hO : OpsEx') (hE : SiegelStratumEmbedding₂) : RunEx2 :=
-  runEx2_of (shapeEx_of fsEx LocallySymmetricDeRham.localUnitaryEmbedding_holds (unitarySystemExists_of_local actMk locGlob locComm locStr) locStr) hO
-    (subEx_of (beta semiMap compTest resInj) hE resLev2 actMk) satAlg
-theorem degreeShifting_of_chebotarev_topFin (hC : CharactersWithLocalConditions.Chebotarev) (hF : TopFin) (hP : PieceEx) (hPs : PsiEx2) : LocalGlobalTorsion.DegreeShiftingUniform :=
-  degreeShiftingUniform_of hP (pglLevelDescent_of_topFin hF) siegelSystemExists_holds (pglCohomologyFinite_of_topFin hF) (chevalleySplitModuli_of_chebotarev hC) hPs lamEx lrgSplit fsEx stablePlaceSetExists_holds
-end ArithmeticGroupCohomology
-namespace ArithmeticGroupCohomology
 theorem baseChU_holds : UnitaryCohomologyBaseChange := UniformisedCompactification.GroupCohomologyBaseChange.baseChU Top.topFinH geoU UniformisedCompactification.UniversalCoefficientTorsion.universalCoefficientsDvr_holds levDesc
 end ArithmeticGroupCohomology
 section
@@ -765,10 +755,6 @@ theorem s6abs_of (hL : ArithmeticGroupCohomology.DiesAdicLift) : ArithmeticGroup
 end LocallySymmetricDeRham
 end
 end
-namespace ArithmeticGroupCohomology
-theorem siegelMiddleDegreeResidue_of_vanishing_of_finite (hV : MiddleDegreeVanishing.Van) (hB : TopBd) (hF : TopFin) (hH : Top.TopFinH) : SiegelMiddleDegreeResidue :=
-  midU2_top BaseChangeAndInduction.Main.glob hV LocallySymmetricDeRham.chr_holds hB hF (LocallySymmetricDeRham.s6abs_of diesLift) (UniformisedCompactification.GroupCohomologyBaseChange.baseChU hH geoU UniformisedCompactification.UniversalCoefficientTorsion.universalCoefficientsDvr_holds levDesc)
-end ArithmeticGroupCohomology
 section
 open Matrix NumberField
 open scoped Classical
@@ -1764,10 +1750,6 @@ theorem locSat (h : LocComm) : LocSat := by
 end ArithmeticGroupCohomology
 end
 end
-namespace ArithmeticGroupCohomology
-theorem siegelStratumEmbedding : SiegelStratumEmbedding₂ := siegelStratumEmbedding_of_embedding emb_holds locStr siegEx
-theorem siegelMiddleDegreeResidue_of_vanishing (hV : MiddleDegreeVanishing.Van) : SiegelMiddleDegreeResidue := siegelMiddleDegreeResidue_of_vanishing_of_finite hV topBd topFin Top.topFinH
-end ArithmeticGroupCohomology
 namespace MiddleDegreeVanishing
 open _root_.ArithmeticGroupCohomology in
 theorem midU3_of_van (hV : Van) : LocallySymmetricDeRham.MiddleDegreeUnitary3 :=

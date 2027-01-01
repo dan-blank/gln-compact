@@ -32,8 +32,6 @@ variable {s} {a b c a' b' : ℤ} {f f' : Matrix ι κ A} {g : Matrix κ μ A}
 
 theorem Maps.cast (h : s.Maps a b f) (e : b - a = b' - a' := by first | omega | ring) : s.Maps a' b' f := fun i j => e ▸ h i j
 
-theorem Maps.add (h : s.Maps a b f) (h' : s.Maps a b f') : s.Maps a b (f + f') := fun i j => add_mem (h i j) (h' i j)
-
 theorem Maps.sub (h : s.Maps a b f) (h' : s.Maps a b f') : s.Maps a b (f - f') := fun i j => sub_mem (h i j) (h' i j)
 
 theorem Maps.mul [Fintype κ] (h : s.Maps a b f) (h' : s.Maps b c g) : s.Maps a c (f * g) := fun i j =>
@@ -88,8 +86,6 @@ def Split (c n : ℕ) : Prop := ∀ j, ∃ h : ∀ p, Matrix (L.V p) (L.V (p + 1
   ∀ p < n, L.d p * h p + h (p + 1) * L.d (p + 1) = s.pow (L.V (p + 1)) j c
 
 variable {L}
-
-theorem Split.of_le (h : L.Split c n) (l : m ≤ n) : L.Split c m := fun j => (h j).imp fun _ h => ⟨h.1, fun p k => h.2 p (k.trans_le l)⟩
 
 theorem Split.tail (h : L.Split c (n + 1)) : L.tail.Split c n := fun j =>
   have ⟨h, a, b⟩ := h j; ⟨fun p => h (p + 1), fun _ => a _, fun p _ => b (p + 1) (by omega)⟩

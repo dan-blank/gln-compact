@@ -39,10 +39,6 @@ structure Columns (ι : Type) (s s' r' : ℕ) (S : Type) where
 def Columns.map {ι S S' : Type} {s s' r' : ℕ} (f : S → S') (z : Columns ι s s' r' S) : Columns ι s s' r' S' :=
   ⟨fun l => f (z.x l), fun l a => f (z.V l a), fun l a => f (z.A l a), fun l a => f (z.ν l a)⟩
 
-def columnsAt {σ ι : Type} {s s' r' : ℕ} (ε : Fin s → σ) (x : ι → ℚ) (V : Matrix σ ι ℚ) (A : Matrix (Fin s') ι ℚ)
-    (ν : Matrix (Fin r') ι ℚ) : Columns ι s s' r' ℚ :=
-  ⟨x, fun l a => V (ε a) l / x l, fun l a => A a l / x l, fun l a => ν a l / x l⟩
-
 structure Chart (σ : Type) (s s' r : ℕ) where
   kind : Fin 3
   real : Bool
@@ -91,20 +87,6 @@ def gain (D W l' : ℕ) : S × S × ℤ × ℤ :=
 
 def Regular (W : ℕ) : Prop := κ.Legal W ∧ IsUnit (κ.base z) ∧ ∀ i, IsUnit (κ.pivot z i)
 end Chart
-
-def quot (u : Bool × Bool → ℚˣ) (b : Bool) (y : ℚ × ℚ × ℤ × ℤ) : ℚ :=
-  y.1 / y.2.1 * (u (false, b) : ℚ) ^ y.2.2.1 * (u (true, b) : ℚ) ^ y.2.2.2
-
-def ChartChoice : Prop := ∀ (σ : Type) [Fintype σ] [DecidableEq σ] (r r' s K k D W l' : ℕ) (𝓛 : Locus σ r) (ε : Fin s ≃ σ)
-  (x : σ ⊕ Fin r → ℚ) (V : Matrix σ (σ ⊕ Fin r) ℚ) (A : Matrix (Fin 𝓛.s) (σ ⊕ Fin r) ℚ) (ν : Matrix (Fin r') (σ ⊕ Fin r) ℚ)
-  (J Λ : ℝ), 0 < r → s + r ≤ K → 0 < k → l' ≤ D → D ≤ W → 2 * k * (K * (D - l') + 4 * (K + 1) ^ 2) ≤ l' → 𝓛.At x V A →
-  𝓛.Normal x A ν Λ → (8 * (K + 1) * (W + 1) ^ 2 : ℕ) * (1 + Λ) ≤ J → ∑ l, Height.logHeight₁ (x l) ≤ K * J →
-  LatticeGain x V (J / k) → let z := columnsAt ε x V A ν
-  ∃ (u : Bool × Bool → ℚˣ) (κ₀ : InfinitePlace ℚ → Chart σ s 𝓛.s r) (κ₁ : FinitePlace ℚ → Chart σ s 𝓛.s r),
-    (∀ b, AbcVojtaHyperbolicity.ht (u b : ℚ) ≤ (4 * K + 1) * J) ∧ (∀ κ ∈ Set.range κ₀ ∪ Set.range κ₁, κ.Regular z W) ∧
-    (∀ (w : InfinitePlace ℚ) i, w (quot u (κ₀ w).real ((κ₀ w).entry z i)) ≤ 1) ∧
-    (∀ (w : FinitePlace ℚ) i, w (quot u (κ₁ w).real ((κ₁ w).entry z i)) ≤ 1) ∧
-    J ≤ orderSum (fun κ : Chart σ s 𝓛.s r => quot u κ.real (κ.gain z D W l')) κ₀ κ₁
 
 structure ColumnSymbolCharts (σ : Type) (s s' r r' : ℕ) (Φ ψ : Type) where
   ε : Fin s ≃ σ

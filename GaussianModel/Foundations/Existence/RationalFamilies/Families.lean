@@ -53,17 +53,6 @@ theorem lipschitz (h : IsRational 𝓕 A) (Φ : X → (k N).Sub ι → (k N').Su
     IsRational 𝓕 fun x => Φ x (A x) :=
   of_approx fun ε p => let ⟨μ, _, f, h, d⟩ := isRational_iff.1 h ε p; ⟨_, H μ f h, d.mono fun _ d => (l ..).trans d⟩
 
-protected theorem perm (h : IsRational 𝓕 A) (g) : IsRational 𝓕 fun x => perm g (A x) :=
-  h.lipschitz (fun _ A => perm g A) (by simp) fun μ _ f h => by
-    simp only [perm_image]; exact (hasCoeffs_matrix.2 fun i j => (hasCoeffs_matrix.1 h i j).map (move (N := N) g)).isRational
-
-theorem sup (h : IsRational 𝓕 A) (k : IsRational 𝓕 B) : IsRational 𝓕 fun x => A x ⊔ B x := isRational_iff.2 fun ε p => by
-  obtain ⟨κ, _, f, h, d⟩ := isRational_iff.1 h _ (half_pos p)
-  obtain ⟨μ, _, g, k, e⟩ := isRational_iff.1 k _ (half_pos p)
-  refine ⟨_, inferInstance, fun x => fromCols (f x) (g x), ?_, ?_⟩
-  · rw [hasCoeffs_matrix] at *; simp [h, k]
-  · filter_upwards [d, e] with x d e; grw [image_fromCols, dist_sup_sup, d, e, add_halves]
-
 variable [Functions 𝓕]
 
 theorem const (A : (k N).Sub ι) : IsRational 𝓕 fun _ => A := by simpa using (HasCoeffs.const (𝓕 := 𝓕) (proj A)).isRational
@@ -101,24 +90,6 @@ protected theorem pull (h : IsRational 𝓕 A) {f : X → Matrix ι κ N} (c : H
   simp only [Rational.pull_image]
   exact .map (.kernel (by rw [hasCoeffs_matrix] at *; simp [c, h])) _
 
-theorem comap (h : IsRational 𝓕 A) (f : Mat κ ι) : IsRational 𝓕 fun x => (A x).comap f := by
-  simpa only [comap_eq_pull] using h.pull (.const (f.over N))
-
-theorem inf (h : IsRational 𝓕 A) (k : IsRational 𝓕 B) : IsRational 𝓕 fun x => A x ⊓ B x :=
-  (((h.map .inl).sup (k.map .inr)).comap (.pair 1 1)).congr <| .of_forall fun x => by
-    ext y; simp [Lin.Sub.mem_sup, ← Sum.elim_add_add, Sum.elim_eq_iff]
-
-theorem span {f : X → N} (h : HasCoeffs 𝓕 f) : IsRational 𝓕 fun x => im (f x) := by
-  simpa [image_unit] using (hasCoeffs_matrix (f := fun x => of fun _ _ : Unit => f x).2 fun _ _ => h).isRational
-
-theorem smul {A : X → Sp N} (h : IsRational 𝓕 A) {f : X → N} (c : HasCoeffs 𝓕 f) : IsRational 𝓕 fun x => f x • A x := by
-  simpa [push, image_unit, mul_apply, smul_def, pr] using h.push (hasCoeffs_matrix (f := fun x => of fun _ _ : Unit => f x).2 fun _ _ => c)
-
 end IsRational
 
-namespace FunctionField
-variable (K : FunctionField N 𝓕) [Functions 𝓕]
-
-theorem exists_image {f : X → Matrix ι κ N} (h : HasCoeffs 𝓕 f) : ∃ A, K.HasVal A fun x => image (f x) := K.exists_val h.isRational
-end FunctionField
 end GaussianFoundations.Existence

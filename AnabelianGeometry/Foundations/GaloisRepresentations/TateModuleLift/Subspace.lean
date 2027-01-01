@@ -50,19 +50,5 @@ theorem torsion_basis_smul_mem_of_levels_mem (T : PicardTorsionBasis l Ω F) (M 
   rw [hsplit, map_add, h0, add_zero, Nat.cast_smul_eq_nsmul, map_nsmul]
   exact AddSubgroup.nsmul_mem _ (hv e) m
 
-def LiftableThetaPart (T : PicardTorsionBasis l Ω F) (M : GaussModel b F) (φ : Pic Ω F →+ Pic Ω F) (θ : ℂ_[l]) : Submodule ℚ_[l] (Fin T.w → ℚ_[l]) where
-  carrier := {v | v ∈ Vp T φ θ ∧ ∀ n : ℕ, T.b (((l : ℚ_[l]) ^ n)⁻¹ • v) ∈ M.SameDiscClasses}
-  add_mem' ha hb := ⟨add_mem ha.1 hb.1, fun n => by rw [smul_add, map_add]; exact add_mem (ha.2 n) (hb.2 n)⟩
-  zero_mem' := ⟨zero_mem _, fun n => by rw [smul_zero, map_zero]; exact zero_mem _⟩
-  smul_mem' c v hv := ⟨Submodule.smul_mem _ c hv.1, fun n => by rw [smul_smul]; exact torsion_basis_smul_mem_of_levels_mem T M v hv.2 _⟩
-
-theorem mem_liftableThetaPart_iff (T : PicardTorsionBasis l Ω F) (M : GaussModel b F) (φ : Pic Ω F →+ Pic Ω F) (θ : ℂ_[l]) (v : Fin T.w → ℚ_[l]) :
-    v ∈ LiftableThetaPart T M φ θ ↔ v ∈ Vp T φ θ ∧ ∀ n : ℕ, T.b (((l : ℚ_[l]) ^ n)⁻¹ • v) ∈ M.SameDiscClasses := Iff.rfl
-
-theorem mem_sameDiscClasses_of_liftableThetaPart (T : PicardTorsionBasis l Ω F) (M : GaussModel b F) (φ : Pic Ω F →+ Pic Ω F) (θ : ℂ_[l]) :
-    ∀ v ∈ LiftableThetaPart T M φ θ, T.b v ∈ M.SameDiscClasses := fun v hv => by simpa using hv.2 0
-
-theorem liftableThetaPart_le_thetaPart (T : PicardTorsionBasis l Ω F) (M : GaussModel b F) (φ : Pic Ω F →+ Pic Ω F) (θ : ℂ_[l]) : LiftableThetaPart T M φ θ ≤ Vp T φ θ :=
-  fun _ hv => hv.1
 end L
 end PadicSections.G.LocalCurveModels

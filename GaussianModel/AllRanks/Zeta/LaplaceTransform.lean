@@ -36,7 +36,6 @@ theorem measurable (h : Fast p) : AEStronglyMeasurable p := by simpa using (h 0)
 theorem add (h : Fast p) (k : Fast q) : Fast fun u => p u + q u := fun σ => by simpa only [smul_add] using! (h σ).add (k σ)
 theorem smul (h : Fast p) (c : ℂ) : Fast fun u => c • p u := fun σ => by simpa only [smul_comm _ c] using! (h σ).smul c
 theorem neg (h : Fast p) : Fast fun u => -p u := by simpa using h.smul (-1)
-theorem sub (h : Fast p) (k : Fast q) : Fast fun u => p u - q u := by simpa only [sub_eq_add_neg] using h.add k.neg
 theorem map (h : Fast p) (L : B →L[ℂ] B') : Fast fun u => L (p u) := fun σ => by simpa using L.integrable_comp (h σ)
 
 theorem two_sided (h : Fast p) (σ : ℝ) : Integrable fun u => Real.exp (σ * u + |u|) * ‖p u‖ :=

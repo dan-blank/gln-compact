@@ -23,10 +23,6 @@ theorem ext (h2 : St_hecke) {c c' : IC E} (h : ∀ χ : IC E →ₜ* Circle, χ 
 
 theorem ext' (h2 : St_hecke) {c c' : IC E} (h : ∀ χ : IC E →ₜ* Circle, (χ c : ℂ) = χ c') : c = c' := ext h2 fun χ => Circle.ext (h χ)
 
-theorem wa (h2 : St_hecke) (M : Model) (χ : IC E →ₜ* Circle) : IsWeaklyAutomorphic (heckeCharacterSystem χ) :=
-  have ⟨Y, h, _⟩ := ((h2.2 E).2 χ).2.1
-  (((liftingCondition M).rules E).1.sat Y _ h).1
-
 variable (T : Tied M F θ) {i : E →+* Qbar} {y : M.Z} (hy : ∀ a, M.gal y (M.ε E a) = i a)
 include T hy
 end GeneralLinearForms.WeilForms.CharacterSeparation₂

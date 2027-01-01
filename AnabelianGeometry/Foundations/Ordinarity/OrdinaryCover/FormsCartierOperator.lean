@@ -49,11 +49,6 @@ noncomputable def pull (E : Type u) [Field E] [Algebra k E] [Algebra F E] [IsSca
     KaehlerDifferential k F →ₗ[F] KaehlerDifferential k E :=
   KaehlerDifferential.map k k F E
 
-def CycCov.new {l : ℕ} {E : Type u} [Field E] [Algebra k E] [Algebra F E] [IsScalarTower k F E]
-    (c : CycCov (k := k) (F := F) l E) : Submodule k (KaehlerDifferential k E) :=
-  Submodule.span k {ω | ∃ j : ℕ, 0 < j ∧ j < l ∧ ∃ η, FormIn ((j : ℤ) • c.D) η ∧
-    ω = c.y ^ j • pull E η}
-
 end
 
 end O

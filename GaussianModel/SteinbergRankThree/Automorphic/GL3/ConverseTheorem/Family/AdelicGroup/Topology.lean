@@ -114,14 +114,6 @@ theorem isCompact_maximalCompact₃ : IsCompact (Kmax k n : Set (G k n)) := by
   · rw [Set.ofPred_forall]
     exact isClosed_iInter fun v => isClosed_hasOrder v 0
 
-theorem isOpen_principalCongruenceAdelic {q} (hq : q ≠ 0) : IsOpen {g : G k n | part {none}ᶜ g ∈ PrincipalCongruenceAdelic k n q} := by
-  have o : IsOpen {g : G k n | ∀ i j, IsMul q (((part {none}ᶜ g).1 - 1) i j)} := by
-    simp only [Set.ofPred_forall]
-    exact isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun j => (isClopen_isMul hq).2.preimage
-      (((continuous_entry i j).comp (continuous_part _)).sub continuous_const)
-  convert o.inter o.inv
-  refine Set.ext fun g => ⟨fun h => ⟨h.2.2, ((PrincipalCongruenceAdelic k n q).inv_mem h).2.2⟩, fun h => mem_principalCongruenceAdelic_of (mem_At_finite_iff.1 (part_mem_At _ _)) h.1 h.2⟩
-
 theorem finite_global_inter [IsImaginaryQuadratic k] {C : Set (G k n)} (h : IsCompact C) : (↑(global k n) ∩ C).Finite := by
   refine ((Set.Finite.pi' fun i => Set.Finite.pi' fun j => (finite_principal_preimage (h.image (continuous_entry i j))).image
     (principal k)).preimage (f := fun (g : G k n) i j => g i j) fun _ _ _ _ e => Units.ext e).subset fun g hg i j => ?_

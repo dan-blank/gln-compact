@@ -460,62 +460,11 @@ variable {K : Type} [Field K] [NumberField K] {a b : Hecke K} {v : AdelicSymplec
 theorem unr_eq (h : a.Unr v) {x y : (AdelicSymplecticBasics.Fv K v)ˣ} (e : ‖x.val‖ = ‖y.val‖) : a.loc v x = a.loc v y := by
   rw [← mul_inv_eq_one, ← map_inv, ← map_mul]
   exact h _ (by simp [e])
-theorem loc_eq (h : a.Unr v) (h' : b.Unr v) (e : a.loc v (SymplecticTransfer.unif v) = b.loc v (SymplecticTransfer.unif v)) (x) :
-    a.loc v x = b.loc v x := by
-  obtain ⟨n, hn⟩ : ∃ n : ℤ, ‖x.val‖ = ‖(SymplecticTransfer.unif v ^ n).val‖ :=
-    ⟨-WithZero.log (Valued.v x.val), by
-      rw [SymplecticTransfer.norm_unif_zpow, neg_neg, SymplecticTransfer.norm_of_val v (WithZero.exp_log (by simp)).symm]⟩
-  rw [unr_eq h hn, unr_eq h' hn, map_zpow, map_zpow, e]
 end
 theorem norm_phi (x : Pt) : ‖(weilReciprocityMap x ⟨_, (weil.phi x).1⟩).val‖ = ‖(SymplecticTransfer.unif x.v).val‖ := by
   rw [SymplecticTransfer.norm_of_val _ (LocalCoefficients.wlf.rc.val x _), SymplecticTransfer.norm_unif]
   simp [(weil.phi x).2.1]
 variable {M : Type} [Field M] [NumberField M] {E : Emb M} {R : Sys k M 1}
-theorem ex_lam (M : Type) [Field M] [NumberField M] (l : ℕ) [Fact l.Prime] :
-    ∃ lam : HeightOneSpectrum (𝓞 M), (l : 𝓞 M) ∈ lam.asIdeal :=
-  (R.exists_place (IsAlgClosed.lift (R := ℚ) (S := M) (M := Ql l)).toRingHom).imp fun _ h =>
-    (h _).2 (by simpa using R.norm_l_lt)
-theorem sys_loc (w : R.IsWeaklyCompatibleSystem E) {lam} (hl : (l : 𝓞 M) ∈ lam.asIdeal) {i : M →+* ℂ} (e : ∀ a, ι (E.e l lam a) = i a)
-    {η : Hecke k} (h : IsGaloisCharacterOfHecke ι η (c1 (gen (R.r l lam)))) (P hP) (s : (ptk k P hP).v ∉ R.S) (n : (l : Zb) ∉ P) :
-    η.Unr (ptk k P hP).v ∧ ((R.Q (ptk k P hP).v).map i).roots = {(η.loc (ptk k P hP).v (SymplecticTransfer.unif _) : ℂ)} := by
-  obtain ⟨u, f⟩ := w.ne l lam hl P hP s n
-  have u := rc_unr h (hP := hP) n fun g hg => by simp [c1, u g hg]
-  refine ⟨u, ?_⟩
-  have p := weil.phi (ptk k P hP)
-  have f := f (Phi k P)⁻¹ (frob_Phi k P)
-  rw [← unr_eq u (norm_phi _), ← h.2 P hP n, show i = ι.toRingHom.comp (E.e l lam) from RingHom.ext fun a => (e a).symm,
-    ← Polynomial.map_map, ← f, inv_inv]
-  simp [charpoly, c1]; rfl
-theorem sys1 (w : R.IsWeaklyCompatibleSystem E) (i : M →+* ℂ) : ∃ η : Hecke k, η.cusp.IsRegularAlgebraic ∧
-    (∀ (l : ℕ) [Fact l.Prime] lam (ι : Ql l ≃+* ℂ), (l : 𝓞 M) ∈ lam.asIdeal → (∀ a, ι (E.e l lam a) = i a) →
-      IsGaloisCharacterOfHecke ι η (c1 (gen (R.r l lam)))) ∧ ∀ P hP, (ptk k P hP).v ∉ R.S → η.Unr (ptk k P hP).v ∧
-      ((R.Q (ptk k P hP).v).map i).roots = {(η.loc (ptk k P hP).v (SymplecticTransfer.unif _) : ℂ)} := by
-  have ex : ∀ (l : ℕ) [Fact l.Prime] lam (ι : Ql l ≃+* ℂ), (l : 𝓞 M) ∈ lam.asIdeal →
-      ∃ (η : Hecke k) (a : _), IsAlgebraicHeckeCharOf ι (c1 (gen (R.r l lam))) η a := fun l _ lam ι hl =>
-    exists_algebraicHeckeChar ι (c1_chr (w.rep l lam hl).1) ((hodgeTateCharacter_of_deRham fun P hP h => (w.dR l lam hl P hP h).1).la _)
-  have io : ∀ (l : ℕ) [Fact l.Prime], ∃ lam, ∃ ι : Ql l ≃+* ℂ, (l : 𝓞 M) ∈ lam.asIdeal ∧ ∀ a, ι (E.e l lam a) = i a :=
-    fun l _ => by
-      obtain ⟨lam, h⟩ := ex_lam M l
-      obtain ⟨ι, e⟩ := LB.ex_iota l (E.e l lam) i
-      exact ⟨lam, ι, h, fun a => by rw [← e]; simp⟩
-  obtain ⟨l₀, ι₀, h₀, e₀⟩ := io 2
-  obtain ⟨η, a, A⟩ := ex 2 l₀ ι₀ h₀
-  have all : ∀ (l : ℕ) [Fact l.Prime] lam (ι : Ql l ≃+* ℂ), (l : 𝓞 M) ∈ lam.asIdeal → (∀ a, ι (E.e l lam a) = i a) →
-      IsGaloisCharacterOfHecke ι η (c1 (gen (R.r l lam))) := fun l _ lam ι hl e => by
-    obtain ⟨η', _, A'⟩ := ex l lam ι hl
-    refine (heckeChar_eq_of_loc_eq (a := η') (b := η) (R.S ∪ (WeilDeligneTheory.R.PlacesOverPrime₅ k l ∪ WeilDeligneTheory.R.PlacesOverPrime₅ k 2)) fun v hv => ?_) ▸ A'.rc
-    simp only [Finset.mem_union, not_or, WeilDeligneTheory.R.mem_Sl] at hv
-    obtain ⟨P, hP, ho⟩ := exists_over k v
-    obtain rfl : v = (ptk k P hP).v := HeightOneSpectrum.ext ho.symm
-    obtain ⟨u, f⟩ := sys_loc w h₀ e₀ A.rc P hP hv.1 (mt (WeilDeligneTheory.R.mem_over ho).1 hv.2.2)
-    obtain ⟨u', f'⟩ := sys_loc w hl e A'.rc P hP hv.1 (mt (WeilDeligneTheory.R.mem_over ho).1 hv.2.1)
-    exact loc_eq u' u (Units.ext (Multiset.singleton_inj.1 (f'.symm.trans f)))
-  refine ⟨η, ⟨_, A.wt⟩, all, fun P hP s => ?_⟩
-  by_cases n : ((2 : ℕ) : Zb) ∈ P
-  · obtain ⟨l₁, ι₁, h₁, e₁⟩ := io 3
-    exact sys_loc w h₁ e₁ (all 3 l₁ ι₁ h₁ e₁) P hP s fun m => hP.ne_top ((Ideal.eq_top_iff_one P).2 (by
-      simpa [show (3 : Zb) - 2 = 1 by norm_num] using sub_mem m n))
-  · exact sys_loc w h₀ e₀ A.rc P hP s n
 end LocalCoefficients.Lift
 end
 end
@@ -597,8 +546,6 @@ theorem core (S : SupercuspidalCorrespondenceExists) {F : Fld} (p : Plus F k) (c
   obtain ⟨ρ, g⟩ := H η F χ A.rc ⟨_, A.wt⟩ ⟨q, fun _ => ⟨sg, a3⟩⟩
   exact ⟨η, ρ, ⟨this, χ, μ, ⟨_, A.wt⟩, ⟨q, fun _ => sg⟩, a1, g, fun g _ => by simp⟩, A.rc,
     fun x hx => gen_inj (rc_uniq (isRC_of_isGal0 S g) A.rc x hx)⟩
-theorem iso_of {A : Type} [CommRing A] {n} {H : Subgroup G} {a b : Rep n A} (h : ∀ g ∈ H, b g = a g) : Iso H a b :=
-  ⟨1, fun g hg => by simp [h g hg]⟩
 end LocalCoefficients.Lift
 end
 end

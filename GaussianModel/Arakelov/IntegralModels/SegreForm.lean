@@ -6,11 +6,6 @@ namespace Arakelov.Statement.Model
 open MvPolynomial GaussianVarieties GaussianVarieties.Statement GaussianVarieties.Weil RamanujanBound RamanujanBound.Variety Function
 variable {X Y : Factor} (𝒳 : Model X)
 
-abbrev comap (g : Morphism Y X) (h : ∃ f : Morphism X Y, LeftInverse f g) : Model Y :=
-  { 𝒳 with
-    map i := Weil.comp (𝒳.map i) g
-    embeds := have ⟨i, e, k⟩ := 𝒳.embeds; have ⟨f, h⟩ := h; ⟨i, Weil.comp f e, fun y => (congrArg f (k _)).trans (h y)⟩ }
-
 structure Segre where
   Z : Factor
   dim : Z.d = X.d

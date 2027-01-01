@@ -11,23 +11,6 @@ open Polynomial
 
 variable {k0 L0 : Type} [Field k0] [Field L0] [Algebra k0 L0]
 
-theorem aevalAeval_eq_iterated_eval (x y : L0) (p : k0[X][X]) :
-    aevalAeval x y p = p.eval₂ (Polynomial.eval₂RingHom (algebraMap k0 L0) x) y := by
-  induction p using Polynomial.induction_on' with
-  | add p q hp hq => simp only [map_add, hp, hq, eval₂_add]
-  | monomial n f =>
-    rw [← C_mul_X_pow_eq_monomial, eval₂_mul, eval₂_X_pow, eval₂_C, map_mul, map_pow,
-      aevalAeval_C, aevalAeval_Y]
-    simp [aeval_def]
-
-theorem swap_coeff (G : k0[X][X]) (a b : ℕ) :
-    ((Bivariate.swap G).coeff a).coeff b = (G.coeff b).coeff a := by
-  induction G using Polynomial.induction_on' with
-  | add p q hp hq => simp [hp, hq]
-  | monomial n f =>
-    rw [Bivariate.swap_monomial, coeff_mul_C, coeff_map, coeff_C_mul_X_pow, coeff_monomial]
-    split_ifs with h1 h2 h2 <;> subst_vars <;> simp_all
-
 theorem fin_le (s r : L0) (P : k0[X][X]) (hs : Transcendental k0 s) (hP : P ≠ 0)
     (hr : P.eval₂ (Polynomial.eval₂RingHom (algebraMap k0 L0) s) r = 0)
     (htop : IntermediateField.adjoin k0 ({s, r} : Set L0) = ⊤) :

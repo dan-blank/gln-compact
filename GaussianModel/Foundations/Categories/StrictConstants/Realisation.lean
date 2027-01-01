@@ -14,10 +14,8 @@ variable {m : κ → (E ⟶ F)} {X Y : Subobject E}
 
 @[simp] theorem mem_rep {x} : x ∈ rep m X ↔ ∃ a ∈ elems X, ev m a = x := by rw [rep, shf_eq_im_arrow, along_im]; simp [mem_im, elems]
 
-theorem rep_image (f : A ⟶ E) : rep m (imageSubobject f) = im fun i => f ≫ m i := by rw [rep, ofSubobject_imageSubobject, along_im]
 theorem rep_top : rep m ⊤ = im m := by ext; simp [mem_im]
 @[simp] theorem rep_bot : rep m ⊥ = ⊥ := by ext; simp [eq_comm]
-theorem rep_img (f : A ⟶ E) (X) : rep m (subobjectImage f X) = rep (fun i => f ≫ m i) X := by ext; simp
 theorem rep_map (e : ν → κ) : (rep m X).map (.pull e) = rep (fun j => m (e j)) X := by ext; simp; rfl
 theorem push_rep (u : F ⟶ B) : push u (rep m X) = rep (fun i => m i ≫ u) X := by simp [rep, shf_eq_im_arrow, along_im]
 variable (i : Injective (ev m))
@@ -82,22 +80,7 @@ abbrev self (h : Spectator (ι.obj V)) : Realisation ι V V := { κ := Unit, m _
 def pull (e : U' ≅ U) : Realisation ι U' V :=
   { ρ with m i := e.hom ≫ ρ.m i, injective := by simpa only [ι.map_comp] using ev_comp_inj (ι.map e.hom) ρ.injective }
 
-abbrev prod : Realisation ι (U ⊗ U') (V ⊗ V') where
-  κ := ρ.κ × ρ'.κ
-  m p := ρ.m p.1 ⊗ₘ ρ'.m p.2
-  spec := spec_tensor ρ.spec ρ'.spec
-  injective a b h := inj_whisker ρ'.inj U <| funext fun j => el_injective₂ (ι.map (β_ U V').hom) <| inj_whisker ρ.inj V' <| funext fun i => by
-    have e : U ◁ ρ'.m j ≫ (β_ U V').hom ≫ V' ◁ ρ.m i = (ρ.m i ⊗ₘ ρ'.m j) ≫ (β_ V V').hom := by simp [tensorHom_def']
-    simp only [ev_apply, whisker_map, ← elementMap_comp₂, ← ι.map_comp, Category.assoc, e]
-    simp only [ι.map_comp, elementMap_comp₂]; exact congrArg _ (congrFun h (i, j))
-
 end Realisation
-
-theorem rep_tensor_cylinder (m : κ → (U ⟶ V)) (n : ν → (Q ⟶ V')) (X) :
-    rep (fun p : κ × ν => ι.map (m p.1 ⊗ₘ n p.2)) (tensorSubobject ι X Q) = subobjectTensor ι (rep (fun i => ι.map (m i)) X) (sim ι n) := by
-  obtain ⟨A, f, -, rfl⟩ := exists_eq_image X
-  rw [cylinder_imageSubobject, rep_image, rep_image, subobjectTensor, sim, im_tensor, push_im]
-  simp only [Category.assoc, ← μ_natural, ← tensorHom_id, tensorHom_comp_tensorHom_assoc, Category.id_comp]
 
 theorem slopes_const_tensor (h : IsConstant A) (b : IsBundle E) : Statement.slopes (A ⊗ E) = ENNReal.ofReal (rank A) • Statement.slopes E := by
   have := slopes_finite b

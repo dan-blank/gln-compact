@@ -24,14 +24,6 @@ theorem Integ.clm_eq_zero [IsAlgClosed C] {μ : C(G, C) →L[C] A} (h : ∀ ξ, 
   obtain ⟨ξ, h, k⟩ := Chars.exists_ne_one C (p := p) (div_ne_one.2 k)
   exact ⟨_, ⟨ξ, h, rfl⟩, fun e => k (by rw [map_div, div_eq_one]; exact Units.ext e)⟩
 
-theorem Integ.clm_ext_int {μ ν : C(G, C) →L[C] A}
-    (e : ∀ ψ : LocallyConstant G ℤ, μ (ψ.map (Int.cast : ℤ → C)) = ν (ψ.map (Int.cast : ℤ → C))) : μ = ν := by
-  refine clm_ext (MonoidHom.mrange (LocallyConstant.toContinuousMapMonoidHom.comp
-    (LocallyConstant.mapMonoidHom (Int.castRingHom C).toMonoidHom))) (fun x y k => ?_) (by rintro _ ⟨ψ, rfl⟩; exact e ψ)
-  obtain ⟨U, hU, hx, hy⟩ := exists_isClopen_of_totally_separated k
-  refine ⟨_, ⟨.charFn ℤ hU, rfl⟩, ?_⟩
-  simp [LocallyConstant.coe_charFn, hx, show y ∉ U from hy]
-
 def integCLM {M : ℝ} (hM : ∀ a, ‖ι a‖ ≤ M) (x : Iwasawa Λ G) : C(G, C) →L[C] A :=
   LinearMap.mkContinuous
     { toFun f := integ ι x f

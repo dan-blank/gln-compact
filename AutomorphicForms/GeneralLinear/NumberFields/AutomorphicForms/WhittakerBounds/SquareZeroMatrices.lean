@@ -32,15 +32,12 @@ theorem HasEntriesSupportedIn.zero (h : HasEntriesSupportedIn E Z) (h' : HasEntr
   ext a b; exact h.mul h' e a b id
 theorem HasEntriesSupportedIn.map {R' F : Type} [CommRing R'] [FunLike F R R'] [ZeroHomClass F R R'] (f : F) (h : HasEntriesSupportedIn E Z) : HasEntriesSupportedIn E (Z.map f) := fun a b c => by simp [h a b c]
 theorem supported_mask (E) (x : Fin M × Fin M → R) : HasEntriesSupportedIn E (maskedMatrix E x) := fun a b c => by simp [maskedMatrix, c]
-theorem HasEntriesSupportedIn.maskedMatrix_eq_self_of_supported (h : HasEntriesSupportedIn E Z) : maskedMatrix E (fun p => Z p.1 p.2) = Z := by
-  ext a b; by_cases c : E a b <;> simp [RootExchange₄.maskedMatrix, c, h a b]
 theorem mask_add₂ (x y : Fin M × Fin M → R) : maskedMatrix E (x + y) = maskedMatrix E x + maskedMatrix E y := by
   ext a b; by_cases c : E a b <;> simp [maskedMatrix, c]
 def IsSquareZeroPattern (E : ℕ → ℕ → Prop) : Prop := ∀ a b c, E a b → E b c → False
 theorem onePlus_add₂ (e : IsSquareZeroPattern E) (h : HasEntriesSupportedIn E Z) (h' : HasEntriesSupportedIn E W) : el (Z + W) = el Z * el W := Units.ext (by
   rw [Units.val_mul, onePlus_val (h.zero h e), onePlus_val (h'.zero h' e), onePlus_val ((h.add h').zero (h.add h') e)]
   simp [add_mul, mul_add, h.zero h' e, add_assoc])
-theorem onePlus_comm (e : IsSquareZeroPattern E) (h : HasEntriesSupportedIn E Z) (h' : HasEntriesSupportedIn E W) : el Z * el W = el W * el Z := by rw [← onePlus_add₂ e h h', ← onePlus_add₂ e h' h, add_comm]
 theorem mul_el_eq_el_mul_of_intertwine (u : GL (Fin M) R) (h : Z * Z = 0) (h' : W * W = 0) (e : u.val * Z = W * u.val) : u * el Z = el W * u := Units.ext (by
   rw [Units.val_mul, Units.val_mul, onePlus_val h, onePlus_val h', mul_add, add_mul, e]; simp)
 theorem mul_el_eq_el_mul_el_mul (u : GL (Fin M) R) (e : IsSquareZeroPattern E) (h : HasEntriesSupportedIn E Z) (h' : HasEntriesSupportedIn E ((u.val - 1) * Z)) (h0 : Z * (u.val - 1) = 0) : u * el Z = el ((u.val - 1) * Z) * (el Z * u) := by

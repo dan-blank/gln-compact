@@ -82,13 +82,6 @@ theorem ex_sig (ι : Ql l ≃+* ℂ) (hm : 0 < m) : Nonempty (Aco E q N m →+* 
   let f : PolarisedDeformation.DiamondGroupRing E q N →+* ℂ := τ.comp (PolarisedDeformation.aug E q N : PolarisedDeformation.DiamondGroupRing E q N →+* OE E)
   exact ⟨AdjoinRoot.lift f _ (by simpa [Polynomial.eval₂_finsetSum] using hz)⟩
 
-theorem neat_level_of_lrg (hN : NeatLevelUnitary) (R : UnitaryCohomologyData F E q N m) (h : R.Ok) (h2 : l ≠ 2) {C₀ : ℕ} (hL : PolarisedDeformation.Lrg C₀ l F) :
-    IsTorsionFreeLevel (unitaryRationalToAdelic F) R.Y.L.K := by
-  have hw : (l : 𝓞 F) ∈ R.w₀.asIdeal := h.fs.2.2
-  refine hN F R.Y.L.K R.w₀ l Fact.out h2 hw (TotallyRealModularity.StableLatticeIwasawa.absNorm_eq_and_notMem_sq_of_splitsCompletely hL.2 _ hw).2 fun k hk i j => ?_
-  rw [R.Y.hK] at hk
-  exact h.neat _ (Subgroup.mem_iInf.1 hk R.w₀) i j
-
 section eig
 variable {T V : Type} [CommRing T] [Algebra ℂ T] [AddCommGroup V] [Module T V]
 def eigenvectorSubring (v : V) : Subring T where
@@ -135,120 +128,6 @@ theorem tower (R : UnitaryCohomologyData F E q N m) (Λ : Type) [CommRing Λ] [A
     show (o • t) • y = algebraMap (OE E) R.T o • t • y
     rw [Algebra.smul_def, mul_smul]⟩
 end LocallySymmetricDeRham.ResiduePointsCoeffRing
-end
-end
-section
-open CharactersWithLocalConditions LocalLiftingRing IsLocalRing NumberField MvPolynomial
-open AutomorphyLiftingStatement hiding Pl
-open scoped Classical
-open UnitaryLift (cP)
-open TameTaylorWilesSystems (Pl Fv)
-open ArithmeticGroupCohomology
-noncomputable section
-namespace LocallySymmetricDeRham
-open LocallySymmetricDeRham.ResiduePointsCoeffRing in
-set_option maxHeartbeats 1000000 in
-theorem midOf_holds : MidOf := by
-  intro hS6 hBC hChr hSat hClo hSQ hNL hCF hPt hEig hRed hRun hAco hAct hStr hComm hGlob hSy hyp226
-  obtain ⟨C₁, h6⟩ := hS6
-  obtain ⟨C₂, hNo⟩ := hNL
-  refine ⟨max (max C₁ C₂) 5, ?_⟩
-  intro l _ F _ _ ι E q N m R Λ _ _ M _ _ T ρ x hVA hU5 hL fd hOk hres hΛ hsur hM hSQT hprim hρ hρo hρx
-  have hL1 : PolarisedDeformation.Lrg C₁ l F := ⟨lt_of_le_of_lt (by omega) hL.1, hL.2⟩
-  have hL2 : PolarisedDeformation.Lrg C₂ l F := ⟨lt_of_le_of_lt (by omega) hL.1, hL.2⟩
-  have hl2 : l ≠ 2 := by
-    have := hL.1
-    omega
-  have hUn : UnitaryLift.Unr F := hU5.1.1
-  have hU4 : UnitaryTraceFormula.IsLargeCMField F 4 := ⟨⟨hUn, fun w hw => le_trans (by norm_num) (hU5.1.2 w hw)⟩, hU5.2.1, hU5.2.2⟩
-  obtain ⟨hFL, hRd⟩ := hAco l E q N m fd hOk.pos
-  obtain ⟨σ₀⟩ := ex_sig (E := E) (q := q) (N := N) ι hOk.pos
-  have hC := fun σ => hRun hAct hStr hComm hGlob hSy l F E q N m R σ hOk
-  choose aσ haσ using fun σ => (hC σ).1
-  obtain ⟨-, -, -, hOff, hFI, -⟩ := hC σ₀
-  have hfin : Finite (Aco E q N m ⧸ RingHom.ker (algebraMap (Aco E q N m) Λ)) :=
-    Finite.of_equiv _ (RingHom.quotientKerEquivOfSurjective hsur).symm.toEquiv
-  obtain ⟨-, Φ, hΦ1, hΦ2, hΦ3, hΦ4⟩ := hBC l F E (Aco E q N m) R.D.I R.Y.L R.Y.a R.B
-    (RingHom.ker (algebraMap (Aco E q N m) Λ)) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F)) aσ fd hUn hFL hRd hOff
-    (neat_level_of_lrg hyp226 R hOk hl2 hL) hFI hfin (fun σ t => haσ σ t)
-  obtain ⟨h6a, h6b, h6c⟩ := h6 l F E q N m R Λ hVA hU5 hUn hL1 fd hOk hΛ hsur
-  have := DworkFamily.StableLatticeBoundedMonoid.pid E fd
-  have el : algebraMap (OE E) R.T (l : OE E) = (l : R.T) := map_natCast _ _
-  obtain ⟨P₀, f₀, c₀, hs₀, hk₀⟩ := hSQT
-  obtain ⟨P, f, fsur, ftor⟩ := hSQ (OE E) R.T
-    (coh R.Y.a (RingHom.ker (algebraMap (Aco E q N m) Λ)) (unitaryRationalToAdelic F) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F)))
-    (coh R.Y.a (RingHom.ker (algebraMap (Aco E q N m) Λ)) ((unitaryRationalToAdelic F).comp (siegel F).subtype) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F))) M
-    (resSiegel R.Y.a (RingHom.ker (algebraMap (Aco E q N m) Λ)) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F))).hom
-    (RingHom.ker R.res) (l : OE E) (RingHom.ker_isPrime _) hM (fun t ht => hprim t ht) (fin_quot R fd hOk hres)
-    ⟨P₀, f₀, c₀, hs₀, fun x hx => by rw [el]; exact hk₀ x hx⟩ (fun c => by rw [el]; exact h6c c) h6b
-  letI := modO R Λ
-  haveI := tower R Λ
-  have h6a' : Module.Finite (OE E) (MiddleDegreeFlatCohomology R Λ) := h6a
-  have hw₀ : R.w₀ ∈ R.D.Y ∪ R.D.Z := Finset.mem_union_right _ hOk.fs.2.1
-  have htor : ∀ y : MiddleDegreeFlatCohomology R Λ, (∀ σ, Φ σ y = 0) → Tors (OE E) y := fun y hy => by
-    obtain ⟨o, h0, ho⟩ := hΦ3 y hy
-    exact ⟨o, h0, (algebraMap_smul R.T o y).symm.trans ho⟩
-  have hR2 : ∀ a ∈ Algebra.adjoin (OE E) (Set.range R.relationCoordinates), ∀ n : ℕ, (∀ y : MiddleDegreeFlatCohomology R Λ, Tors (OE E) (a ^ n • y)) →
-      ∀ y : MiddleDegreeFlatCohomology R Λ, Tors (OE E) (a • y) := fun a ha n hn =>
-    hRed (OE E) (Aco E q N m) R.D.I (MiddleDegreeFlatCohomology R Λ) (fun σ => coh (aσ σ) ℂ (unitaryRationalToAdelic F) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F))) Φ h6a' hΦ1 _
-      R.relationCoordinates htor (fun σ => by
-        obtain ⟨-, hLev, hTy, -, -, hSph⟩ := hC σ
-        obtain ⟨s, h1, h2⟩ := (hChr F hU4 (R.Y.L.mapCharacterComplex σ) (R.D.Y ∪ R.D.Z) _ (aσ σ) hLev ⟨R.w₀, hw₀, hTy⟩
-          (4 * Fintype.card (AutomorphicRepresentationsGL.CP F))).1
-        refine ⟨s, fun v hv i => ?_, h2⟩
-        rcases i with ⟨⟨w, hw1, hw2⟩, n⟩ | g
-        · have hmem : MvPolynomial.map σ ((R.hp w).coeff n) ∈ eigenvectorSubring (T := MvPolynomial R.D.I ℂ) v := by
-            have e : MvPolynomial.map σ ((R.hp w).coeff n) =
-                (UnitarySimilitudeShimura.hpoly 4 (LocalGlobalTorsion.qw w) (fun j => MvPolynomial.map σ (seqAt (D := R.D) X w j))).coeff n := by
-              rw [UnitaryCohomologyData.hp, ← Polynomial.coeff_map, UnitarySimilitudeShimura.CC.hpoly_map]
-              rfl
-            rw [e]
-            refine hp_mem _ _ _ _ (fun j => ?_) n
-            unfold seqAt
-            split_ifs with h
-            · rw [MvPolynomial.map_X]
-              have hY : w ∉ R.D.Y := fun hy => hw1 (hOk.sub.1 (Finset.mem_union_left _ hy))
-              have hZ : w ∉ R.D.Y ∪ R.D.Z := fun hy => hw1 (hOk.sub.1 hy)
-              exact h1 v hv _ w j hZ (hSph (aσ σ) (haσ σ) ⟨(w, j), h⟩ hY)
-            · rw [map_one]
-              exact one_mem _
-          exact hmem
-        · refine ⟨σ (AdjoinRoot.of (∑ i ∈ Finset.range (l ^ m), Polynomial.X ^ i : Polynomial (PolarisedDeformation.DiamondGroupRing E q N)) g), ?_⟩
-          show MvPolynomial.map σ (C _) • v = _
-          rw [MvPolynomial.map_C]) a ha n hn
-      (fun σ o ho h => ho ((injective_iff_map_eq_zero (σ.comp (algebraMap (OE E) (Aco E q N m)))).1 (sig_inj fd _) o h)) hΦ2
-  obtain ⟨J, hJ, θ, hθ, hclo⟩ := hPt hClo l E R.T (MiddleDegreeFlatCohomology R Λ) M _ R.res R.relationCoordinates P f T ρ x fd h6a' (res_alg R hOk)
-    (fun t => by
-      obtain ⟨o, ho⟩ := res_range R hOk hres t
-      exact ⟨o, ho.symm⟩) fsur
-    (fun y hy => by
-      obtain ⟨o, h0, ho⟩ := hy
-      exact ftor y.1 y.2 ⟨o, h0, (algebraMap_smul R.T o (y.1 : MiddleDegreeFlatCohomology R Λ)).trans ho⟩)
-    hM hprim hρ hρo hρx hR2
-  have hform : ∀ j, ∃ Pi : AutomorphicRepresentationsGL.Cusp F (Fin 4), R.Form ι (θ j) Pi := fun j => by
-    let τ : OE E →+* ℂ := (ι : Ql l →+* ℂ).comp (OE E).subtype
-    let θ' : R.T →+* ℂ := ((ι : Ql l →+* ℂ).comp (Ol l).subtype).comp (θ j)
-    have hθ1 : ∀ o, θ' (algebraMap _ _ o) = τ o := fun o => by
-      exact congrArg ι ((hθ j).1 o)
-    have hθ0 : ∀ t : R.T, (∀ y : MiddleDegreeFlatCohomology R Λ, Tors (OE E) (t • y)) → θ' t = 0 := fun t ht => by
-      show ι _ = 0
-      rw [(hθ j).2.2 t ht]
-      simp
-    obtain ⟨v, hv0, hv⟩ := hEig (OE E) (Aco E q N m) R.D.I (MiddleDegreeFlatCohomology R Λ)
-      (fun σ => coh (aσ σ) ℂ (unitaryRationalToAdelic F) (4 * Fintype.card (AutomorphicRepresentationsGL.CP F))) Φ h6a' hΦ1 τ θ' (sig_inj fd τ) (hΦ4 τ) hθ1 hθ0
-    have hmapθ : ∀ t, aeval (fun i => θ' (X i)) (MvPolynomial.map (θ'.comp C) t) = ι (θ j t) := fun t => eval_map θ' t
-    have hno := hNo l F ι E q N m R (θ'.comp C) (aσ _) (aeval fun i => θ' (X i)) (θ j) hVA hU5 hUn hL2 fd hOk (haσ _)
-      (hθ j).2.1 hmapθ
-    obtain ⟨-, hLev, hTy, -⟩ := hC (θ'.comp C)
-    obtain ⟨-, Pi, c1, c2, c3⟩ := (hChr F hU4 (R.Y.L.mapCharacterComplex (θ'.comp C)) (R.D.Y ∪ R.D.Z) _ (aσ _) hLev ⟨R.w₀, hw₀, hTy⟩
-      (4 * Fintype.card (AutomorphicRepresentationsGL.CP F))).2 v (aeval fun i => θ' (X i)) hv0 hv hno
-    exact ⟨Pi, hCF l F ι E q N m R (θ'.comp C) (aσ _) (aeval fun i => θ' (X i)) (θ j) Pi hSat hOk (haσ _) (hθ j).2.1
-      hmapθ (hθ j).1 c1 c2 c3⟩
-  choose Pi hPi using hform
-  exact ⟨J, hJ, θ, Pi, hPi, hclo⟩
-theorem _root_.ArithmeticGroupCohomology.middleDegreeUnitary2_of : FlatCoefficientCohomologyFiniteness → UnitaryCohomologyBaseChange → Chr → SatakeHeckePolynomialGL4 → PointSeparatedAlgebra → SubQTor → NoLowU → ChrForm → PtAlg → HeckePointHasEigenvector → ReducedOfSemisimple →
-    ComplexSystemsSatisfyHypotheses → CoeffRingLocalFreeReduced → ActMk → LocStr → LocComm → LocGlob → UnitarySystemExists → NeatLevelUnitary → ArithmeticGroupCohomology.SiegelMiddleDegreeResidue := midOf_holds
-end LocallySymmetricDeRham
 end
 end
 section

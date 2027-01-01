@@ -71,73 +71,15 @@ theorem exists_large : ∃ m, S.Large m := by
 
 def m : ℕ := S.exists_large.choose
 
-theorem large : S.Large S.m := S.exists_large.choose_spec
-
 abbrev Big (t : ℕ) (a : X.G) := Above S.m t a
 
-theorem exists_monomials {w} (big : S.Big 0 w) : ∃ (Z : ∀ t, Mono d t → (X.prod X).A) (r : S.R α), Digits (I := Σ t, Mono d t) (·.1) (Z _ ·.2) ∧ IsUnit r ∧
-    ∀ t γ, Z t γ ∈ (X.prod X).deg (t • w, t • w) ∧ S.jet α (Z t γ) = monomial γ.1 (r ^ t) * (S.T α).θ (r ^ t) := by
-  obtain ⟨b, hb, unit, H⟩ := S.large.frac α w big
-  choose a ha eq using H
-  refine ⟨fun t γ => (left b * right b) ^ (t - γ.1.degree) * ∏ j, (left (a j) * right b - left b * right (a j)) ^ γ.1 j, _, (Digits.power _ (Short.refl.mono (by simp))).mul
-    (.finset_prod fun j _ => .power _ (Short.refl.mono fun p => (Finsupp.le_degree ..).trans p.2.2.le)), unit, fun t γ => ⟨?_, ?_⟩⟩
-  · have both {a b} (p : a ∈ X.deg w) (q : b ∈ X.deg w) : left a * right b ∈ (X.prod X).deg (w, w) := mul_deg (left_deg p) (right_deg q)
-    refine (X.prod X).mul_mem ((X.prod X).pow_mem (both hb hb) _) (SetLike.prod_pow_mem_graded _ _ _ _ fun j _ => sub_mem (both (ha j) hb) (both hb (ha j))) ?_
-    rw [← sum_smul, ← add_smul, ← Finsupp.degree_eq_sum, Nat.sub_add_cancel γ.2.le]; rfl
-  have this j : S.jet α (left (a j) * right b - left b * right (a j)) = S.jet α (left b * right b) * .X j := by simp [eq, Taylor.θ_z]; ring
-  simp only [map_mul _ (_ ^ _), map_prod, map_pow, this, mul_pow _ (MvPowerSeries.X _), prod_mul_distrib, prod_pow_eq_pow_sum]
-  rw [← mul_assoc, ← Finsupp.degree_eq_sum, pow_sub_mul_pow _ γ.2.le, MvPowerSeries.monomial_eq']
-  simp; ring
-
 def expand (a) : (S.F.V a → S.R α) →ₗ[S.R α] Series d (S.R α) := Fintype.linearCombination _ fun p => (S.T α).θ (S.π α (S.F.vec a p))
-
-theorem expand_gather (v) : S.expand α a (S.π α ∘ v) = S.jet α (S.F.gather v) := by
-  simp [expand, Frame.gather_eq, Fintype.linearCombination_apply, MvPowerSeries.smul_eq_C_mul, mul_comm]
-
-theorem expand_push (m : f ∈ (X.prod X).deg (b - a, g)) (v) : S.expand α b (S.𝒜.lin α (S.F.push a b f) v) = S.expand α a v * S.jet α f := by
-  rw [vecMulLinear_apply, vecMul_eq_sum, map_sum, expand.eq_1 S α a, Fintype.linearCombination_apply, sum_mul]
-  refine sum_congr rfl fun p _ => ?_
-  rw [map_smul, smul_mul_assoc, ← jet_left, ← map_mul, ← S.F.gather_coords (g := b) (mul_deg (left_deg (S.F.vec_mem a p)) m (by abel) rfl), ← expand_gather]; rfl
 
 def row (t : ℕ) (a) : S.𝒜.Sub (S.F.V a) := fun α => (cut t ∘ₗ S.expand α a).ker
 
 variable {t : I → ℕ} {a : I → X.G} (ht : Short u t) (ha : ShortDeg u a)
 
-include ha in
-theorem exists_unit (pos : ∀ i, 0 ≤ e.degree (a i)) : ∃ f, Digits u f ∧ Units u (S.π α <| f ·) ∧ ∀ i, f i ∈ X.deg (a i) := by
-  choose y mem unit using fun j => S.𝒜.unit α (e.degree.symm (Pi.single j 1)) (by simp)
-  have short (j) : Short u fun i => (e.degree (a i) j).natAbs := ha ((Pi.evalAddMonoidHom _ j).comp e.degree.toAddMonoidHom)
-  refine ⟨_, .finset_prod (s := univ) fun j _ => .power (y j) (short j),
-    by simpa [prod_fn] using Finset.prod_induction (s := univ) _ (Units u) (fun _ _ => .mul) .one fun j _ => Units.power (unit j) (short j), fun i => ?_⟩
-  convert SetLike.prod_pow_mem_graded X.deg _ _ _ (F := univ) fun j _ => mem j
-  exact e.degree.injective (funext fun j => .symm (by simpa [Pi.single_apply] using pos i j))
-
 include ht ha
-
-theorem tidy_expand : Tidy u fun i => cut (t i) ∘ₗ S.expand α (a i) := fun _ e v h => .of fun e' γ =>
-  have := S.F.cardHasFewDigits_of_shortDeg ((ha.comp e).comp e')
-  ((Admits.sum (f := fun j p => C (v (e' j) p) * (S.T α).θ (S.π α (S.F.vec _ p))) ((Admits.C (h.seq ..)).mul ((S.T α).digits ((S.F.vec_digits _ (ha.comp _)).map _)))).congr
-    (g := fun j => S.expand α _ (v (e' j))) (by simp [expand, Fintype.linearCombination_apply, MvPowerSeries.smul_eq_C_mul])).cut (ht.comp _) γ
-
-theorem exists_jet (big : ∀ i, S.Big (t i) (a i)) : ∃ s : ∀ i, (Mono d (t i) → S.R α) →ₗ[S.R α] S.F.V (a i) → S.R α, Tidy u (s ·) ∧ ∀ i y, cut _ (S.expand α _ (s i y)) = y := by
-  have := cardHasFewDigits_monomials_of_short (d := d) ht
-  refine Covers.lift (f := fun i => cut (t i) ∘ₗ S.expand α (a i)) (L := fun _ => ⊤) (fun J φ y hy _ => ?_) (fun _ => .id) .id (by simp)
-  obtain ⟨Z, r, hZ, unit, spec⟩ := S.exists_monomials α (w := e.degree.symm S.m) (by simp [Above])
-  obtain ⟨l, hl, ul, ml⟩ := S.exists_unit α (ha.sub (.smul ht (e.degree.symm S.m))) fun i j => by have := big i j; simp; nlinarith
-  obtain ⟨w, hw, inv⟩ := (ul.mul (.power unit ht)).inv
-  obtain ⟨w', hw', inv'⟩ := (Units.power unit ht).inv
-  let c (j) := cut (t (φ j)) (poly (y j) * (S.T α).θ (w (φ j)))
-  have := this.comp φ
-  refine ⟨fun j => (w' (φ j) • c j) ᵥ* .of fun γ => S.π α ∘ S.F.coords _ (left (l (φ j)) * Z _ γ),
-    .vecMul (.smul (.of fun e γ => (((admits_poly hy (ht.comp φ)).mul ((S.T α).digits (hw.comp φ))).comp e).cut (ht.comp _) γ) (hw'.comp φ))
-      (.of fun e γ p => (S.F.coords_digits p (ha.comp _) (((hl.comp _).map left).mul ((hZ.comp fun j => ⟨_, γ j⟩).unit (ht.comp _)))).map (S.π α)), fun j => ⟨trivial, ?_⟩⟩
-  have := cut_mul (cut_poly (c j)) ((S.T α).θ (S.π α (l (φ j)) * r ^ t (φ j)))
-  rw [mul_assoc, ← map_mul, inv, map_one, mul_one, cut_poly] at this
-  refine .trans (congrArg (cut _) (show S.expand α _ (_ ᵥ* _) = _ from ?_)) this
-  rw [vecMul_eq_sum, map_sum, poly_apply, sum_mul]
-  refine sum_congr rfl fun γ _ => (map_smul ..).trans ((congrArg _ (S.expand_gather ..)).trans ?_)
-  rw [S.F.gather_coords (mul_deg (left_deg (ml _)) (spec _ γ).1 (by abel) rfl), map_mul, (spec ..).2, ← mul_one (c j γ), ← inv' (φ j)]
-  simp [MvPowerSeries.smul_eq_C_mul, MvPowerSeries.monomial_eq']; ring
 
 end Setup
 end Arakelov.Digit

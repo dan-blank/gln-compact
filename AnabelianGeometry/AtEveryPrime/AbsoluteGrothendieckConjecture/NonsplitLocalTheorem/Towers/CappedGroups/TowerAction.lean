@@ -14,30 +14,12 @@ theorem action_eq_act_of_inl_mem_atEveryPrime {d : X.F} (h : CrossedProductTower
     T.a d z = T.act ⟨_, h⟩ z := by
   simp only [Pre0AtEveryPrime.a, dif_pos h]
 
-theorem action_mul_of_mem_atEveryPrime {d d' : X.F} (hd : d ∈ T.D) (hd' : d' ∈ T.D) (z : T.KK) :
-    T.a (d * d') z = T.a d (T.a d' z) := by
-  have h : CrossedProductTowers.GroupCrossedProductAtEveryPrime.inl (d * d') ∈ T.E := T.D.mul_mem hd hd'
-  rw [action_eq_act_of_inl_mem_atEveryPrime T h, action_eq_act_of_inl_mem_atEveryPrime T hd, action_eq_act_of_inl_mem_atEveryPrime T hd']
-  have e : (⟨_, h⟩ : T.E) = ⟨_, hd⟩ * ⟨_, hd'⟩ := Subtype.ext (map_mul _ _ _)
-  rw [e, map_mul]
-  rfl
-
 theorem action_one_eq_self_atEveryPrime (z : T.KK) : T.a 1 z = z := by
   have h : CrossedProductTowers.GroupCrossedProductAtEveryPrime.inl (1 : X.F) ∈ T.E := T.D.one_mem
   rw [action_eq_act_of_inl_mem_atEveryPrime T h]
   have e : (⟨_, h⟩ : T.E) = 1 := Subtype.ext (map_one _)
   rw [e, map_one]
   rfl
-
-theorem action_algebraMap_ratFunc_atEveryPrime {d : X.F} (hd : d ∈ T.D) (r : RatFunc (Qb p)) :
-    T.a d (algebraMap (RatFunc (Qb p)) T.KK r) = algebraMap (RatFunc (Qb p)) T.KK r := by
-  rw [action_eq_act_of_inl_mem_atEveryPrime T hd]
-  exact T.fixX ⟨_, hd⟩ (CrossedProductTowers.GroupCrossedProductAtEveryPrime.right_inl d) r
-
-theorem action_algebraMap_constant_atEveryPrime {d : X.F} (hd : d ∈ T.D) (s : Qb p) :
-    T.a d (algebraMap (Qb p) T.KK s) = algebraMap (Qb p) T.KK s := by
-  rw [IsScalarTower.algebraMap_apply (Qb p) (RatFunc (Qb p)) T.KK]
-  exact action_algebraMap_ratFunc_atEveryPrime T hd _
 
 theorem eq_of_action_eq_atEveryPrime {d d' : X.F} (hd : d ∈ T.D) (hd' : d' ∈ T.D) (h : ∀ z, T.a d z = T.a d' z) : d = d' := by
   have e : T.act ⟨_, hd⟩ = T.act ⟨_, hd'⟩ := by
@@ -47,8 +29,6 @@ theorem eq_of_action_eq_atEveryPrime {d d' : X.F} (hd : d ∈ T.D) (hd' : d' ∈
   exact CrossedProductTowers.GroupCrossedProductAtEveryPrime.inl_injective this
 
 def actionRingEquivAtEveryPrime {d : X.F} (hd : d ∈ T.D) : T.KK ≃+* T.KK := T.act ⟨_, hd⟩
-
-theorem actionRingEquiv_apply_atEveryPrime {d : X.F} (hd : d ∈ T.D) (z : T.KK) : actionRingEquivAtEveryPrime T hd z = T.a d z := (action_eq_act_of_inl_mem_atEveryPrime T hd z).symm
 
 theorem exists_open_subgroup_fixing₄_atEveryPrime (z : T.KK) : ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧ ∀ d ∈ T.D ⊓ N, T.a d z = z := by
   obtain ⟨N, U, hN, -, h⟩ := T.cont z
@@ -442,4 +422,3 @@ theorem same_trace_iff_exists_moves₃_atEveryPrime (hV : IsOpen (V : Set X.F)) 
 end
 
 end AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers.GA
-

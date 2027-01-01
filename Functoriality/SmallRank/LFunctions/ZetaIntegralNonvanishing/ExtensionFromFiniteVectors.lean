@@ -17,7 +17,6 @@ instance haarFinitenessSemilocal : SFinite (haarAny (SAdicSymplecticGroup F S0 n
   have : SigmaCompactSpace (SAdicSymplecticGroup F S0 n) := inferInstance
   have : SigmaFinite (haarAny (SAdicSymplecticGroup F S0 n)) := Measure.IsHaarMeasure.sigmaFinite _
   infer_instance
-def jK (S0 : Finset (Pl F)) (n : ℕ) : SemilocalMaximalCompact₂ S0 n →* GA F S0 n := (MonoidHom.inl _ _).comp (SemilocalMaximalCompact₂ S0 n).subtype
 def Bd (σ : Submodule ℂ (GA F S0 n → ℂ)) (φ : GA F S0 n → ℂ) : Prop :=
   φ ∈ σ ∧ (∃ C, ∀ g, ‖φ g‖ ≤ C) ∧ IsOpen {h : FiniteAdelicSymplecticGroup F S0 n | rt (1, h) φ = φ}
 theorem Bd.rt (hσ : IsCusp m σ) {φ} (h : Bd σ φ) (g : SAdicSymplecticGroup F S0 n) : Bd σ (rt (g, 1) φ) := by

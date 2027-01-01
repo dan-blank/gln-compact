@@ -46,8 +46,6 @@ theorem fin₂ : C.Fin (A + B₂) := fin_add h.1 h.3
 theorem fin : C.Fin (A + B₁ + B₂) := fin_add h.fin₁ h.3
 
 theorem sup_eq : (A + B₁) ⊔ (A + B₂) = A + B₁ + B₂ := funext fun z => by have := congrFun h.4 z; simp at this ⊢; grind
-theorem inf_eq : (A + B₁) ⊓ (A + B₂) = A := by rw [← add_inf, h.4, add_zero]
-
 theorem masses : 0 ≤ mass A ∧ mass A ≤ mass (A + B₁) ∧ mass A ≤ mass (A + B₂) ∧ mass (A + B₁ + B₂) + mass A = mass (A + B₁) + mass (A + B₂) := by
   rw [mass_add h.fin₁.profile h.3.profile, mass_add h.1.profile h.2.profile, mass_add h.1.profile h.3.profile]
   exact ⟨mass_nonneg h.1.profile, by linarith [mass_nonneg h.2.profile], by linarith [mass_nonneg h.3.profile], by ring⟩

@@ -33,13 +33,8 @@ theorem el_img_eq_map : el (img f X) = (el X).map (f : K.M →+ K.M) := by ext; 
 @[gcongr] theorem img_mono (h : X ≤ Y) : img f X ≤ img f Y := img_le_iff.2 fun v m => mem_img.2 ⟨v, h m, rfl⟩
 @[simp] theorem img_one : img 1 X = X := elements_injective₂ (by ext; simp)
 theorem img_mul : img (f * g) X = img f (img g X) := elements_injective₂ (by ext; simp)
-theorem img_sup : img f (X ⊔ Y) = img f X ⊔ img f Y := elements_injective₂ (by simp [el_img_eq_map, AddSubgroup.map_sup])
 @[simp] theorem img_bot : img f ⊥ = ⊥ := elements_injective₂ (by simp [el_img_eq_map])
 
-theorem img_finsetSup (s : Finset α) (X : α → K.Sub Unit) : img f (s.sup X) = s.sup fun a => img f (X a) := by
-  induction s using Finset.cons_induction <;> simp [img_sup, *]
-
-theorem map_img (φ : Hom K K') : φ (img f X) = img (f.map φ) (φ X) := by simp [img]
 theorem img_mem (h : C f.graph) (x : C X) : C (img f X) := C.pack (C.packAlong h) (C.left x)
 
 def into (X Y : K.Sub Unit) : AddSubgroup (Op K) where
@@ -97,7 +92,6 @@ theorem span_coe (s : Finset α) : span Q s = s.sup Q := eq_of_forall_ge_iff (by
 @[simp] theorem span_univ : span Q .univ = ⊤ := by rw [← coe_univ, span_coe, Q.sup_eq]
 @[simp] theorem span_empty : span Q ∅ = ⊥ := by simp [span]
 theorem span_union : span Q (A ∪ B) = span Q A ⊔ span Q B := eq_of_forall_ge_iff (by simp [span_le_iff, or_imp, forall_and])
-theorem span_image (φ : Emb K K') : span (Q.image φ) A = φ (span Q A) := (φ.map_finsetSup ..).symm
 theorem span_mem (h : Q.In C) : C (span Q A) := C.finsetSup fun a _ => h a
 
 theorem map_eq_span [Fintype β] (f : α → β) (b) : Q.map f b = span Q (f ⁻¹' {b}) := by
@@ -129,12 +123,6 @@ theorem graph_proj : (proj Q A).graph = (span Q A).comap .snd ⊓ (span Q Aᶜ).
 
 theorem proj_mem (h : Q.In C) : proj Q A ∈ ops C := by
   rw [mem_ops, graph_proj]; exact C.inf (C.comap (span_mem Q h)) (C.comap (span_mem Q h))
-
-theorem proj_image (φ : Emb K K') : proj (Q.image φ) A = (proj Q A).map φ.toHom :=
-  Op.graph_inj.1 (by simp [graph_proj, span_image])
-
-theorem proj_into_image (φ : Emb K K') (h : proj Q A ∈ into X Y) : proj (Q.image φ) A ∈ into (φ X) (φ Y) := by
-  rw [mem_into, proj_image, ← map_img]; exact φ.mono (mem_into.1 h)
 
 theorem op_ext (h : ∀ a, ∀ v ∈ el (Q a), f v = g v) : f = g := by
   have : el (univ.sup Q) ≤ (f : K.M →+ K.M).eqLocus g := by rw [el_finsetSup_eq_sup]; exact Finset.sup_le fun a _ => h a

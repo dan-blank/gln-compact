@@ -23,19 +23,6 @@ theorem exists_eq_conj_of_mem_cyc {F : Type} [Group F] [TopologicalSpace F] [IsT
   obtain ⟨b, hb⟩ := hle hy
   exact ⟨Multiplicative.toAdd b, hb.symm⟩
 
-theorem apply_ofAdd_eq_conj_ofAdd_mul {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [T2Space F]
-    (e : Multiplicative ℤ_[p] →* F) (he : Continuous e) (σ : MulAut F) (hσ : Continuous σ) (s : F) (χ : ℤ_[p])
-    (h : σ (e (Multiplicative.ofAdd 1)) = s * e (Multiplicative.ofAdd χ) * s⁻¹) (a : ℤ_[p]) :
-    σ (e (Multiplicative.ofAdd a)) = s * e (Multiplicative.ofAdd (χ * a)) * s⁻¹ := by
-  refine PadicInt.denseRange_intCast.induction_on a (isClosed_eq (hσ.comp (he.comp continuous_ofAdd))
-    ((continuous_const.mul (he.comp (continuous_ofAdd.comp (continuous_const.mul continuous_id)))).mul
-      continuous_const)) fun m => ?_
-  have h1 : Multiplicative.ofAdd ((m : ℤ_[p])) = (Multiplicative.ofAdd (1 : ℤ_[p])) ^ m := by
-    rw [← ofAdd_zsmul, zsmul_one]
-  have h2 : Multiplicative.ofAdd (χ * m) = (Multiplicative.ofAdd χ) ^ m := by
-    rw [← ofAdd_zsmul, zsmul_eq_mul, mul_comm]
-  rw [h1, h2, map_zpow, map_zpow, map_zpow, h, conj_zpow]
-
 theorem additive_on_subgroup_map_one₂ {F : Type} [Group F] {V : Subgroup F} {w : F → ℂ_[p]}
     (hw : ∀ v ∈ V, ∀ v' ∈ V, w (v * v') = w v + w v') : w 1 = 0 := by
   have := hw 1 V.one_mem 1 V.one_mem
@@ -59,22 +46,6 @@ theorem additive_on_subgroup_map_pow₂ {F : Type} [Group F] {V : Subgroup F} {w
     rw [pow_succ, hw _ (V.pow_mem hy n) _ hy, ih]
     push_cast
     ring
-
-theorem mem_range_algebraMap_of_open_smul_mem (R : Set ℂ_[p]) (hR : R.Finite) (a : ℂ_[p]) (U : Subgroup (padicAbsGaloisGroup p))
-    (hU : IsOpen (U : Set (padicAbsGaloisGroup p))) (h : ∀ σ ∈ U, σ • a ∈ R) :
-    ∃ s : Qb p, algebraMap (Qb p) ℂ_[p] s = a := by
-  let H := U ⊓ MulAction.stabilizer (padicAbsGaloisGroup p) a
-  have hO : IsOpen ((R \ {a})ᶜ) := ((hR.subset Set.sdiff_subset).isClosed).isOpen_compl
-  have hP : IsOpen {σ : padicAbsGaloisGroup p | σ • a ∈ (R \ {a})ᶜ} := hO.preimage (continuous_padicAbsGalois_orbit a)
-  have hHo : IsOpen (H : Set (padicAbsGaloisGroup p)) := by
-    refine Subgroup.isOpen_of_mem_nhds H (g := 1) ?_
-    refine Filter.mem_of_superset ((hU.inter hP).mem_nhds ⟨U.one_mem, fun hm => hm.2 (one_smul _ a)⟩) ?_
-    rintro σ ⟨h1, h2⟩
-    refine Subgroup.mem_inf.2 ⟨h1, ?_⟩
-    rw [MulAction.mem_stabilizer_iff]
-    by_contra hne
-    exact h2 ⟨h σ h1, hne⟩
-  exact AbsoluteGrothendieck.CrossedProductTowers.OM.exists_algebraMap_eq_of_fixed_by_open H hHo a fun σ hσ => MulAction.mem_stabilizer_iff.1 (Subgroup.mem_inf.1 hσ).2
 
 end
 end AbsoluteGrothendieck.W82.Md

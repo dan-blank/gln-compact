@@ -18,9 +18,6 @@ theorem grade_nonneg : 0 ≤ grade Q c X a := rk_nonneg _
 theorem grade_le : grade Q c X a ≤ rk (Q a) := rk_mono inf_le_left
 theorem grade_mono (h : X ≤ Y) : grade Q c X a ≤ grade Q c Y a := by unfold grade; gcongr
 
-theorem grade_image (φ : Emb K K') : grade (Q.image φ) c (φ X) a = grade Q c X a := by
-  rw [grade, grade, ← φ.rk_eq, φ.map_inf, φ.map_sup, φ.map_finsetSup]; rfl
-
 theorem grade_le_grade (h : ∀ b, c a - c b ≤ c' a - c' b) : grade Q c X a ≤ grade Q c' X a := by
   refine rk_mono (inf_le_inf_left _ (sup_le_sup_left (sup_mono (monotone_filter_right _ fun b _ m => ?_)) _))
   rw [key_lt] at m ⊢; exact ⟨by linarith [h b], fun _ => m.2 (by linarith [h b])⟩
@@ -77,13 +74,6 @@ theorem sum_mul_grade_le (c c' X) : ∑ a, c a * grade Q c' X a ≤ ∑ a, c a *
       · rw [sum_sub_distrib, sum_grade_lower Q h, sub_nonneg]; exact le_sum_grade ..
   obtain ⟨t, h⟩ := Finite.exists_le c
   simpa [mul_sub, sum_grade] using this univ (by simp) t fun a _ => h a
-
-theorem abs_sum_grade_sub (c X) (f : α → Bool) : |∑ a with f a, grade Q c X a - rk (X ⊓ Q.map f true)| ≤ width (Q.map f) X := by
-  have a := le_sum_grade Q c X {a | f a}
-  have b := le_sum_grade Q c X {a | f a = false}
-  have e := (sum_fiberwise univ f _).trans (sum_grade Q c X)
-  simp only [width, Fintype.sum_bool, Partition.map_apply] at e ⊢
-  rw [abs_of_nonneg] <;> linarith
 
 theorem exists_orders (X) (f : α → Bool) : ∃ c c', ∑ a with f a, grade Q c X a - ∑ a with f a, grade Q c' X a = width (Q.map f) X := by
   have h v : ∑ a with f a = v, grade Q (fun a => if f a = v then 0 else 1) X a = rk (X ⊓ Q.map f v) := by

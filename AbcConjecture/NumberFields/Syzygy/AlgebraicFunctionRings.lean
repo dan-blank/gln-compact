@@ -40,7 +40,4 @@ def Generated (g : ℕ) {σ : Type} (I : Ideal (MvPolynomial σ ℤ)) : Prop := 
 
 variable (G : ℕ → ℕ)
 
-def Relations : Prop := ∀ (E : Based) (g : ℕ) (ι : Type) [Fintype ι] (w : ι → E.K), E.Fam g w →
-  Generated (G g) (relations w)
-
 end AbcNumberFields.Syzygy

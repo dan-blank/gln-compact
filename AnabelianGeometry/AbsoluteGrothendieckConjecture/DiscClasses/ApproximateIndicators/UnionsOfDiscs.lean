@@ -63,29 +63,4 @@ theorem exists_polynomial_approx_indicator (hμ : 0 < μ) (Γ Γ' : Finset CC) (
 
 end
 
-theorem discIndicatorApproximation_holds (p : ℕ) [Fact p.Prime] : AbsoluteGrothendieck.DiscClassDeformation.Run_Cut p := by
-  intro CC _ _ μ _ hμ
-  refine ⟨fun Γ P Q B B' hB hB' hP => ⟨?_, ?_, ?_, ?_⟩, fun Γ P => ?_, fun Γ => exists_separated_subset_covering hμ Γ,
-    fun Γ Γ' ε h hε => exists_polynomial_approx_indicator hμ Γ Γ' ε h hε⟩
-  · intro hQ
-    rw [polyBoundOnDiscs_iff_forall_discGaussNorm_le hμ] at hP hQ ⊢
-    exact fun γ hγ => (discGaussNorm_add hμ _ _ _).trans (max_le (hP γ hγ) (hQ γ hγ))
-  · intro hQ
-    rw [polyBoundOnDiscs_iff_forall_discGaussNorm_le hμ] at hP hQ ⊢
-    intro γ hγ
-    rw [discGaussNorm_mul₂ hμ]
-    exact mul_le_mul (hP γ hγ) (hQ γ hγ) (discGaussNorm_nonneg₃ hμ _ _) hB
-  · rw [polyBoundOnDiscs_iff_forall_discGaussNorm_le hμ] at hP ⊢
-    intro γ hγ
-    exact (discGaussNorm_derivative_le hμ γ P).trans (div_le_div_of_nonneg_right (hP γ hγ) hμ.le)
-  · intro Γ' hΓ'
-    rw [polyBoundOnDiscs_iff_forall_discGaussNorm_le hμ] at hP ⊢
-    intro γ' hγ'
-    obtain ⟨γ, hγ, hd⟩ := hΓ' γ' hγ'
-    exact discGaussNorm_le_of_norm_sub_le hμ γ' γ hd P hB (hP γ hγ)
-  · refine ⟨∑ γ ∈ Γ, discGaussNorm γ μ P, Finset.sum_nonneg fun γ _ => discGaussNorm_nonneg₃ hμ _ _,
-      (polyBoundOnDiscs_iff_forall_discGaussNorm_le hμ _ _ _).2 fun γ hγ => ?_⟩
-    exact Finset.single_le_sum (f := fun γ => discGaussNorm γ μ P)
-      (fun γ _ => discGaussNorm_nonneg₃ hμ _ _) hγ
-
 end AbsoluteGrothendieck.DiscClassDeformation.ApproximateIndicators

@@ -28,11 +28,6 @@ theorem IntermediateField.isTranscendenceBasis_of_forall_isAlgebraic {s : Set L}
   isTranscendenceBasis_of_isAlgebraic independent fun a ha ↦
     (isAlgebraic_algebraMap (⟨a, ha⟩ : adjoin k s)).of_intermediateField_adjoin algebraic
 
-theorem Algebra.EssFiniteType.trans {W : Type*} [Field W] [Algebra k W] [Algebra W L]
-    [IsScalarTower k W L] (base : EssFiniteType k W) (fibre : EssFiniteType W L) :
-    EssFiniteType k L :=
-  .comp k W L
-
 theorem IsTranscendenceBasis.finiteDimensional_adjoin [Algebra.EssFiniteType k L] {z : σ → L}
     (hz : IsTranscendenceBasis k z) : FiniteDimensional (adjoin k (range z)) L :=
   have := hz.isAlgebraic_field

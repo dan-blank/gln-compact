@@ -76,8 +76,6 @@ include m
 
 theorem def_copy (h : 𝒟.Def g I) : 𝒟'.Def g (m.map g I) := by simpa only [transfer] using m.transfer.isDef h
 
-theorem copy_mono (l : I ≤ J) (g) : m.map g I ≤ m.map g J := by simpa only [transfer] using m.transfer.mono g l
-
 theorem gap_copy (h : 𝒟.Def g I) (q a b) : letI o := grid q a b 0; gap (g + o) (m.map (g + o) (𝒟.span o I)) (𝒟'.span o (m.map g I)) = 0 := by
   simpa only [transfer] using m.transfer.span (grid_flat q a b) (by simp [grid]) (by simp [grid]) h
 
@@ -163,19 +161,6 @@ theorem trim (h : 𝒟.HasSmallQuotientKernels g q I e e') (fine : 𝒟.IsFine) 
     induction z using Finset.cons_induction with
     | empty => exact .of_le le_top
     | cons f _ _ ih => simp only [Finset.inf_cons]; exact (((s.spans 𝒟 _).spans 𝒟 _).comap f).inf ih
-
-theorem copy {c : Copy W E} {π 𝒟'} (h : 𝒟.HasSmallQuotientKernels g q I e e') (m : c.Maps π 𝒟 𝒟') (slopes : ∀ x ∈ [F.first, F.second], 𝒟'.Slopes x)
-    (first : ∀ b ≤ q, letI o := grid q 0 b 0; 𝒟'.Lasts .one (3 * (d + 1))⁻¹ (g + o) (𝒟'.span o (m.map g I)) (𝒟'.span o (m.map g ⊤)) η) :
-    𝒟'.HasSmallQuotientKernels g q (m.map g I) η e' := by
-  have has := h.isDef.has
-  have k := m.def_copy h.isDef
-  refine ⟨k, fun j l => ?_, fun j l => le_of_forall_gt_imp_ge_of_dense fun r lt => ?_⟩
-  · have top := m.lasts_top (x := F.first) (μ := (3 * (d + 1))⁻¹) (slopes _ (.head _)) has (grid_flat q 0 j) (inv_anti₀ (by positivity) (by linarith [d.cast_nonneg (α := ℝ)]))
-    exact ((first j l).trans top ((m.def_copy (.top has)).span m.fine' (grid_flat q 0 j)) (𝒟'.span_mono (grid q 0 j 0) (m.copy_mono le_top g)) le_top).mono (add_zero η).le
-  have a := h.isDef.span m.fine (grid_flat q j 0)
-  obtain ⟨μ, all, pos : 0 < μ⟩ := ((a.exists_lasts (x := F.second) m.fine (.inr rfl) ((h.second j l).trans_lt lt)).and self_mem_nhdsWithin).exists
-  have lasts := (all m (slopes _ (.tail _ (.head _)))).congr pos.le (m.def_copy a) (m.gap_copy h.isDef q j 0)
-  exact le_of_mul_le_mul_left (lasts.kernel_le m.fine' (by simp) (k.span m.fine' (grid_flat q j 0)) (.top (k.has.add _)) le_top pos.le) pos
 
 end HasSmallQuotientKernels
 

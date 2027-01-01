@@ -12,9 +12,6 @@ theorem cast_mul_eq (e : A * B = d) : A.map (Int.cast : ℤ → 𝔸) * B.map (I
 theorem exists_isInt (e : A * B = d) (o : d ≠ 0) : ∃ g, IsInt g A :=
   ⟨(isUnit_of_mul_isUnit_left ⟨natScalarGL o, (val_natScalarGL o).trans (cast_mul_eq e).symm⟩).unit, rfl⟩
 
-theorem IsInt.comm (i : IsInt g A) (e : A * B = d) : B * A = d := mulVec_injective <| funext fun v => i.injective <| by
-  simp only [mulVec_mulVec, ← mul_assoc, e, Nat.cast_comm]
-
 theorem IsInt.inv_mem (i : IsInt g A) (e : A * B = d) (o : d ≠ 0) (m : finite x ∈ lattice (Fin n) (d * M : ℕ)) : finite (g⁻¹.1 *ᵥ x) ∈ lattice (Fin n) M := by
   have q : (d : ℚ) ≠ 0 := by simpa
   have j : IsInt (g⁻¹ * natScalarGL o) B := by rw [IsInt, Units.val_mul, Units.inv_mul_eq_iff_eq_mul, i, cast_mul_eq e, val_natScalarGL]

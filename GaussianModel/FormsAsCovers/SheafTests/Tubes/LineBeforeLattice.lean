@@ -79,21 +79,6 @@ theorem IsInt.exists_early (i : IsInt g A) : ∃ K > 0, ∀ {c : Chain n} {z z'}
   grw [p₂, p₃, p₄] at p₁
   nlinarith
 
-theorem G_translate (s : c.z = 0) (T : t ∈ c.times 1) (l : φ.level ∣ 1) (d : ∀ u ∈ points c t, u ≠ 0 → φ (vec u 0) = 0) (m : y ∈ c.group 1 t) (e : x - y ∈ fibre 0)
-    (first : ∀ a < t, ∀ y ∈ c.group 1 a, φ (y - x) = 0) : c.G (φ - Test.translate x φ) = φ 0 * t := by
-  obtain ⟨r, R, rfl⟩ := c.exists_time T
-  have k : Test.translate x φ = Test.translate y φ := Test.ext fun u =>
-    ((fits l).periodic (by have := e.1; simp_all [sub_eq_zero]) (by simpa using e.2)).symm
-  have o : c.upto r (Test.translate x φ) = 0 := tendsto_nhds_unique_of_eventuallyEq (l := 𝓝[<] r) (c.continuous_upto _).continuousWithinAt tendsto_const_nhds <|
-    eventually_nhdsWithin_of_forall fun a (i : a < r) => by
-      have A := R.mono i.le
-      have f := first _ ((time_lt s A R).2 i)
-      exact (c.upto_of_zero (f 0 (zero_mem _)) a).trans (integral_eq_zero_of_ae (A.radius_time 1 ▸ (ae_early s (A.time_mem 1)).mono f))
-  have p := c.mem_stab_iff_upto.1 (R.group_time 1 ▸ m) φ
-  rw [← before_narrow s T l d, c.before_eq_upto 1 T, R.radius_time 1]
-  simp only [← k, map_sub] at p ⊢
-  linarith
-
 theorem exists_narrow (s : c.z = 0) (R : c.Atomic r) : ∃ φ : Test (Fin n) ℝ, φ.level ∣ 1 ∧ φ 0 = 1 ∧
     ∀ {c' : Chain n} {a}, c'.z = 0 → c'.Atomic a → points c' (c'.time 1 a) ≤ points c (c.time 1 r) → c'.upto a φ = c'.time 1 a := by
   obtain ⟨ε, p, e⟩ := ((((c.finite_atoms (.sym 1) s (R.time_mem 1) 1).image Prod.fst).inter_of_left {0}ᶜ).eventually_all.2

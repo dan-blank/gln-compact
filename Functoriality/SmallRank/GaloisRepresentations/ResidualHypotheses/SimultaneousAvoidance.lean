@@ -325,39 +325,10 @@ open scoped Matrix Pointwise Classical
 open CharactersWithLocalConditions AutomorphyLiftingStatement Polynomial NumberField
 open EllipticTateModule (Pt IsValuationRingOf IsEllipticCurveOver GoodAt TorIso Cen IsOpenKernelHom SplC Tate md)
 open MoretBaillyTheory (IsTorsionBasis₂ Eqv SEq)
-open TotallyRealModularity.P (cv)
+
 open PolarisedDeformation (kp Spl)
 noncomputable section
 namespace ModularityOverCMFields.U
-def CurveWithJointlyFullTorsion : Prop := ∀ (l : ℕ) (Y : Fld), l.Prime → 5 ≤ l → FiniteDimensional ℚ Y → ∃ a₂ a₄ : ℚ,
-  (cv (a₂ : Qb) a₄).Δ ≠ 0 ∧ ∀ β β', IsTorsionBasis₂ (cv (a₂ : Qb) a₄) l β → IsTorsionBasis₂ (cv (a₂ : Qb) a₄) 3 β' →
-    ∀ (s : Matrix (Fin 2) (Fin 2) (ZMod l)) (s' : Matrix (Fin 2) (Fin 2) (ZMod 3)), s.det = 1 → s'.det = 1 →
-      ∃ g ∈ Gal Y, Eqv _ β 1 g s ∧ Eqv _ β' 1 g s'
-def ManyCOf : Prop := DworkFamily.F.HilbertIrreducibilityGaloisForm₂ → CurveWithJointlyFullTorsion
-def HasLocalFrobeniusTorsionAction {l : ℕ} (a : ℚ × ℚ) (P : Ideal Zb) (φ : G) (g : GL (Fin 2) (ZMod l)) (irr : Prop) : Prop :=
-  (∀ O, IsValuationRingOf O P → O.valuation (a.1 : Qb) ≤ 1 ∧ O.valuation (a.2 : Qb) ≤ 1 ∧ O.valuation (cv (a.1 : Qb) a.2).Δ = 1) ∧
-  (∃ β, IsTorsionBasis₂ (cv (a.1 : Qb) a.2) l β ∧ Eqv _ β 1 φ g.val) ∧
-  (irr → ∀ β', IsTorsionBasis₂ (cv (a.1 : Qb) a.2) 3 β' → ∀ M, Eqv _ β' 1 φ M → ∀ c : ZMod 3, ¬ M.charpoly.IsRoot c)
-def PrimeWithFrobeniusMatrices : Prop := ∀ (l : ℕ) [Fact l.Prime] (Y : Fld) (σ : G) (I : Type) [Finite I] (g : I → GL (Fin 2) (ZMod l)) (b : ℕ),
-  5 ≤ l → FiniteDimensional ℚ Y → GalOver ⊥ Y → cyc l ≤ Y → (∀ i, (g i).val.det = TotallyRealModularity.eb l σ) →
-  ∃ (s : ℕ) (P : Ideal Zb) (φ : G) (a : I → ℚ × ℚ), s.Prime ∧ b < s ∧ P.IsMaximal ∧ (s : Zb) ∈ P ∧ UnramIn s Y ∧
-    IsFrob ⊥ P φ ∧ σ⁻¹ * φ ∈ Gal Y ∧ ∀ i, HasLocalFrobeniusTorsionAction (a i) P φ (g i) True
-def LocCOf : Prop := CurveWithJointlyFullTorsion → PrimeWithFrobeniusMatrices
-def CongruentCurveTorsion : Prop := ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (P : Ideal Zb) O (φ : G) (a : ℚ × ℚ) (a₂ a₄ : Qb)
-  (r : Rep 2 (ZMod l)), 5 ≤ l → FiniteDimensional ℚ F → P.IsMaximal → ((6 * l : ℕ) : Zb) ∉ P → IsValuationRingOf O P → Dec P ≤ Gal F →
-  IsFrob ⊥ P φ → a₂ ∈ F → a₄ ∈ F → O.valuation (a₂ - a.1) < 1 → O.valuation (a₄ - a.2) < 1 → IsOpenKernelHom (loc F P) r →
-  Unram F P r → Cen (loc F P) r → ∀ irr, HasLocalFrobeniusTorsionAction a P φ (r φ) irr →
-  (∃ t, GoodAt F (cv a₂ a₄) P t) ∧ (∀ β, IsTorsionBasis₂ (cv a₂ a₄) l β → SEq (cv a₂ a₄) β (loc F P) r) ∧
-    (irr → ∀ β', IsTorsionBasis₂ (cv a₂ a₄) 3 β' → Y.Irb F (cv a₂ a₄) β')
-def CurveWithLocalConditions : Prop := ∀ (l : ℕ) [Fact l.Prime], 5 ≤ l → ∃ N : Fld, FiniteDimensional ℚ N ∧ UnramIn l N ∧
-  ∀ (F : Fld) (r : Rep 2 (ZMod l)) (S : Finset (Ideal Zb)), FiniteDimensional ℚ F → UnramIn l F → IsOpenKernelHom (Gal F) r →
-  (∀ g ∈ Gal F, (r g).val.det = TotallyRealModularity.eb l g) → (∀ P ∈ S, ∀ P' ∈ S, Same F P P' → P = P') → (∃ P ∈ S, (l : Zb) ∈ P) →
-  (∃ P ∈ S, (l : Zb) ∉ P) → (∀ P ∈ S, P.IsMaximal ∧ (((l : Zb) ∈ P ∧ loc F P ≤ Gal N ∧ TotallyRealModularity.Fl F P r) ∨
-    (((6 * l : ℕ) : Zb) ∉ P ∧ Dec P ≤ Gal F ∧ Unram F P r ∧ Cen (loc F P) r ∧
-      ∃ φ a, IsFrob ⊥ P φ ∧ HasLocalFrobeniusTorsionAction a P φ (r φ) True))) →
-  ∃ (E : WeierstrassCurve Qb) (β : (Fin 2 → ZMod l) →+ Pt E), IsEllipticCurveOver F E ∧ E.a₁ = 0 ∧ E.a₃ = 0 ∧ IsTorsionBasis₂ E l β ∧
-    (∀ β', IsTorsionBasis₂ E 3 β' → Y.Irb F E β') ∧ ∀ P ∈ S, (∃ a, GoodAt F E P a) ∧ SEq E β (loc F P) r
-def Glob3Of : Prop := CongruentCurveTorsion → CurveWithLocalConditions
 def Reg {l : ℕ} (g : GL (Fin 2) (ZMod l)) : Prop := g.val.trace ^ 2 - 4 * g.val.det ≠ 0
 def RegularElementsGenerate : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime], C < l →
   (∀ (k : Fld) (r : Rep 2 (ZMod l)) (s : G), IsCMNumberField₃ k → TotallyRealModularity.IsBigResidualCyclotomicDet k r → InducesComplexConjugation k s →
@@ -366,21 +337,9 @@ def RegularElementsGenerate : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime],
     ∃ a ∈ Gal k, ¬ IsSquare ((r a).val.trace ^ 2 - 4 * (r a).val.det) ∧ Reg (r (s * a * s⁻¹))) ∧
   ∀ (F : Fld) (P : Ideal Zb) (φ : G) (r : Rep 2 (ZMod l)), FiniteDimensional ℚ F → P.IsMaximal → IsFrob F P φ →
     IsOpenKernelHom (loc F P) r → Unram F P r → Reg (r φ) → Cen (loc F P) r
-def RegAt {l : ℕ} (k : Fld) (r : Rep 2 (ZMod l)) (σ : G) : Prop :=
-  ∀ x : G, x * σ * x⁻¹ ∈ Gal k ∧ Reg (r (x * σ * x⁻¹))
 structure Far (k F X : Fld) (Z : Finset (Ideal Zb)) : Prop where
   spl : ∀ P ∈ Z, P.IsMaximal ∧ ∀ g ∈ Gal (kp k), Dec (g • P) ≤ Gal F
   gen : ∀ g ∈ Gal k, ∃ P ∈ Z, ∃ P' ∈ Z, ∃ a ∈ Dec P, ∃ b ∈ Dec P', (a * b)⁻¹ * g ∈ Gal X
-def CurveC : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k X : Fld) (r : Rep 2 (ZMod l)) (σ : G) (b : ℕ), C < l → IsCMNumberField₃ k →
-  SplC l k → TotallyRealModularity.IsBigResidualCyclotomicDet k r → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → TotallyRealModularity.IsFlatOnInertia P r) → FiniteDimensional ℚ X →
-  GalOver ⊥ X → RegAt k r σ → ∃ (F : Fld) (A : WeierstrassCurve Qb) (Z : Finset (Ideal Zb)) (q : ℕ), k ≤ F ∧ IsCMNumberField₃ F ∧
-    IsEllipticCurveOver F A ∧ TorIso F (Gal F) A r ∧ UnramIn l F ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Spl F P ∧ ∃ a, GoodAt F A P a) ∧
-    (∀ P P' : Ideal Zb, P.IsMaximal → P'.IsMaximal → (l : Zb) ∈ P → (l : Zb) ∈ P' → GaloisComparison.qq F P = GaloisComparison.qq F P') ∧
-    Far k F X Z ∧ (∀ P ∈ Z, (∀ p : ℕ, p.Prime → (p : Zb) ∈ P → b < p) ∧ ∀ g ∈ Gal (kp k), ∃ a, GoodAt F A (g • P) a) ∧
-    q.Prime ∧ b < q ∧ SplC q F ∧ (∃ Q φ, Q.IsMaximal ∧ (q : Zb) ∈ Q ∧ IsFrob ⊥ Q φ ∧ σ⁻¹ * φ ∈ Gal X) ∧
-    ∀ P : Ideal Zb, P.IsMaximal → (q : Zb) ∈ P → ∃ a, GoodAt F A P a
-def CurveCOf : Prop := PrimeWithFrobeniusMatrices → CurveWithLocalConditions → RegularElementsGenerate → TotallyRealModularity.ShapeF → Y.YQc → WeilDeligneTheory.SolvableExtPrescribedCompletions → CurveC
 end ModularityOverCMFields.U
 end
 end
@@ -415,17 +374,6 @@ def IsAttachedToWeightZeroForm (k : Fld) [NumberField k] (ι : Ql l ≃+* ℂ) (
 def ModularityLiftingOverBase (b : Prop) : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
   (R : Rep 2 (Ol l)) (q : ℕ) (π' : Cusp k (Fin 2)), C < l → EllipticTateModule.SplC l k → HypQ b k ι R q → L.KnownFormCongruenceHypotheses ι R π' → IsAttachedToWeightZeroForm k ι R
 def ModularityLiftingOverBaseImplication : Prop := ∀ b, SplitLiftingStep b → WeightZeroTempered → L.QuasiUnipotentInertia → L.SplitCMExtensionExists → L.GenOf → L.BcL → Z.LocalParameterDetOne₂ → L.DecomposedGenericPrimeAvoidsFinite → PotentialModularityGaloisCMField → EGc → ImIrr → ModularityLiftingOverBase b
-def UnramifiedSplitFieldExists : Prop := ∀ (C l : ℕ) [Fact l.Prime] (k K : Fld) [NumberField K] [IsCMField K] (S : Finset ℕ) (Z : Finset (Ideal Zb))
-  (X N : Fld) (q n : ℕ), FiniteDimensional ℚ X → GalOver ⊥ X → FiniteDimensional ℚ N → GalOver ⊥ N → C < l → UnramIn l K →
-  IsCMNumberField₃ k → k ≤ K → EllipticTateModule.SplC l k →
-  (∀ P P' : Ideal Zb, P.IsMaximal → P'.IsMaximal → (l : Zb) ∈ P → (l : Zb) ∈ P' → GaloisComparison.qq K P = GaloisComparison.qq K P') →
-  q.Prime → EllipticTateModule.SplC q K → n.Prime → 50 < n → n ≠ l → l ∉ S → n ∉ S → q ∉ S → q ≠ l →
-  (∀ P ∈ Z, P.IsMaximal ∧ Off S P ∧ (l : Zb) ∉ P) →
-  ∃ (F : Fld) (S' : Finset ℕ), K ≤ F ∧ IsCMNumberField₃ F ∧ IsAdmissibleCMField F ∧ LargeUnramifiedSplitPrime C l F ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → AutomorphyLiftingStatement.loc K P ≤ Gal F) ∧ EllipticTateModule.SplC q F ∧ S ⊆ S' ∧ l ∉ S' ∧ q ∉ S' ∧
-    IsAuxiliaryLevelPlaceSet l F {P | P.IsMaximal ∧ ¬ Off S' P} ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off S' P → AutomorphyLiftingStatement.loc F P ≤ Gal X ∧ Ine P ⊓ Gal F ≤ Gal N) ∧
-    ∀ P ∈ Z, Off S' P ∧ ∀ g ∈ Gal (kp K), AutomorphyLiftingStatement.loc K (g • P) ≤ Gal F ∧ Spl F (g • P)
 structure ResidualDataPrimeField (k : Fld) (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)) (q : ℕ) : Prop where
   res : TotallyRealModularity.IsBigResidualCyclotomicDet k r
   dual : TotallyRealModularity.DualRed (Gal k) R r
@@ -433,17 +381,6 @@ structure ResidualDataPrimeField (k : Fld) (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l
 def MtD {K : Fld} [NumberField K] (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) (π : Cusp K (Fin 2)) : Prop := W0 π ∧
   (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Sph π P) ∧
   ∃ B : Finset ℕ, ∀ P hP, Off B P → Dec P ≤ Gal K → Sph π P ∧ UnramifiedWithFrobeniusCharpoly ι K P R (hp2 π P hP)
-def PotentialModularityCM (b : Prop) : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k X : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
-  (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)) (q₀ : ℕ), C < l → EllipticTateModule.SplC l k → HypQ b k ι R q₀ → ResidualDataPrimeField k R r q₀ →
-  FiniteDimensional ℚ X → GalOver ⊥ X → ∃ (F : Fld) (_ : NumberField F) (_ : IsCMField F) (π : Cusp F (Fin 2))
-    (Z : Finset (Ideal Zb)) (q : ℕ), k ≤ F ∧ UnramIn l F ∧ Far k F X Z ∧ L.IsDecomposedGenericPrime k (red R) q ∧ EllipticTateModule.SplC q F ∧ MtD ι R π
-def PotentialModularityImplication₂ : Prop := ∀ b, UnramifiedLiftingStep₂ b → CurveC → UnramifiedSplitFieldExists → IsobaricModularityOverCMFields → WeightZeroTempered → L.QuasiUnipotentInertia → L.GenOf → L.BcL → Z.LocalParameterDetOne₂ → TotallyRealModularity.UnramifiedExtensionKeepsSLTwo →
-  TotallyRealModularity.CrystallineReductionFlat → ImIrr → PotentialModularityCM b
-def PotentialModularityGaloisDisjoint (b : Prop) : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k X : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
-  (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)) (q₀ : ℕ), C < l → EllipticTateModule.SplC l k → HypQ b k ι R q₀ → ResidualDataPrimeField k R r q₀ →
-  FiniteDimensional ℚ X → GalOver ⊥ X → ∃ (K : Fld) (_ : NumberField K) (_ : IsCMField K) (π : Cusp K (Fin 2)) (q : ℕ),
-    GalOver k K ∧ UnramIn l K ∧ LinearlyDisjointFromGalois k K X ∧ L.IsDecomposedGenericPrime k (red R) q ∧ EllipticTateModule.SplC q K ∧ MtD ι R π
-def PotentialModularityImplication : Prop := ∀ b, PotentialModularityCM b → TotallyRealModularity.CuspCM → TotallyRealModularity.BaseChangeInductionTraces → TotallyRealFunctoriality.WeakBaseChangeRealOrCM → WeightZeroOrTowerImplication → WtC → SphericalBaseChangeExactCM → TotallyRealModularity.UnramifiedExtensionKeepsSLTwo → ImIrr → PotentialModularityGaloisDisjoint b
 structure Two (l : ℕ) (k K₁ K₂ : Fld) : Prop where
   g₁ : GalOver k K₁
   g₂ : GalOver k K₂
@@ -457,9 +394,6 @@ def Desc : Prop := ∀ (l : ℕ) [Fact l.Prime] (k K₁ K₂ : Fld) [NumberField
   (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) (π₁ : Cusp K₁ (Fin 2)) (π₂ : Cusp K₂ (Fin 2)), Two l k K₁ K₂ → IsRep (Gal k) R →
   (∃ B : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off B P → Unram k P R) →
   (∀ g ∈ Gal k, eps l g * (gen R g).val.det = 1) → MtD ι R π₁ → MtD ι R π₂ → ∃ ρ : Cusp k (Fin 2), MatchesAtDegreeOnePlaces ι R K₁ K₂ ρ
-def CgK : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k K₁ K₂ : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
-  (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)) (q : ℕ) (ρ : Cusp k (Fin 2)), C < l → EllipticTateModule.SplC l k → HypQ False k ι R q →
-  TotallyRealModularity.IsBigResidualCyclotomicDet k r → TotallyRealModularity.DualRed (Gal k) R r → Two l k K₁ K₂ → EllipticTateModule.SplC q K₁ → MatchesAtDegreeOnePlaces ι R K₁ K₂ ρ → L.KnownFormCongruenceHypotheses ι R ρ
 def FontaineMazurCrystalline₂ (b : Prop) : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
   (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)) (q : ℕ), C < l → EllipticTateModule.SplC l k → HypQ b k ι R q → ResidualDataPrimeField k R r q → IsAttachedToWeightZeroForm k ι R
 def TrU : Prop := (FontaineMazurCrystalline₂ True → FontaineMazurOrdinaryCMField) ∧ (FontaineMazurCrystalline₂ False → FontaineMazurWithoutRamanujan) ∧ (ModularityLiftingOverBase False → ModularityLiftingWithoutRamanujan)
@@ -549,96 +483,8 @@ open PolarisedDeformation (pt Sph HasIwahoriFixedVector UnramifiedWithFrobeniusC
 open TotallyRealModularity (hp2 pl)
 noncomputable section
 namespace ModularityOverCMFields.U
-def CgD {l : ℕ} [Fact l.Prime] {F : Fld} [NumberField F] (ι : Ql l ≃+* ℂ) (B : Finset ℕ) (U : Set (Ideal Zb)) (N : Fld)
-    (π : Cusp F (Fin 2)) (ρb : Rep 2 (kl l)) : Prop :=
-  ∀ P hP, Cmp l F B U P → Dec P ≤ Gal N → ∀ φ, IsFrob F P φ → ∃ H : (Ol l)[X],
-    (H.map (algebraMap (Ol l) (Ql l))).map ι.toRingHom = hp2 π P hP ∧ H.map (residue (Ol l)) = (ρb φ⁻¹).val.charpoly
-def CgAllD : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F N₁ N₂ : Fld) [NumberField F] [IsCMField F] (ι : Ql l ≃+* ℂ)
-  (B : Finset ℕ) (U : Set (Ideal Zb)) (π : Cusp F (Fin 2)) (ρb : Rep 2 (kl l)), IsAdmissibleCMField F → LargeUnramifiedSplitPrime C l F → IsAuxiliaryLevelPlaceSet l F U →
-  IsHom (Gal F) ρb → LocalLiftingRing.Sm (Gal F) ρb → (∀ g ∈ Gal F, eb l g * (ρb g).val.det = 1) →
-  (∀ E : Cf l, FiniteDimensional ℚ_[l] E → Over E (Gal F) ρb → LocalGlobalTorsion.Res F E ρb) →
-  FiniteDimensional ℚ N₁ ∧ F ≤ N₁ ∧ GalOver (kp F) N₁ → FiniteDimensional ℚ N₂ ∧ F ≤ N₂ ∧ GalOver (kp F) N₂ →
-  (∀ g ∈ Gal F, ∃ a ∈ Gal N₁, ∃ b ∈ Gal N₂, g = a * b) → ImA (N₁ ⊔ N₂) ρb → IsGenericWithConjugatesIn F N₁ ρb → Lev U π →
-  CgD ι B U N₁ π ρb → CgD ι B U N₂ π ρb → HeckeCongruentResidual ι B U π ρb
-def BcW : Prop := ∀ (l : ℕ) [Fact l.Prime] (k F K₁ N₀ : Fld) [NumberField k] [IsCMField k] [NumberField F] [IsCMField F]
-  (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) (π : Cusp k (Fin 2)) (S : Finset ℕ), k ≤ F → FiniteDimensional ℚ K₁ → k ≤ K₁ → W0 π →
-  Z.InertiaTrivialOver π N₀ → IsRep (Gal k) R → Irr (Gal (F ⊔ K₁)) (red R) →
-  (∃ B : Finset ℕ, ∀ P hP, Off B P → Dec P ≤ Gal K₁ → UnramifiedWithFrobeniusCharpoly ι k P R (hp2 π P hP)) →
-  (∀ P : Ideal Zb, P.IsMaximal → Off S P → Sph π P) →
-  (∀ P : Ideal Zb, P.IsMaximal → ¬ Off S P → Ine P ⊓ Gal F ≤ Gal N₀) →
-  ∃ π' : Cusp F (Fin 2), Lev {P | P.IsMaximal ∧ ¬ Off S P} π' ∧
-    ∀ P hP, Off S P → AutomorphyLiftingStatement.loc k P ≤ Gal F → hp2 π' P hP = hp2 π P hP
-def CgKOf : Prop := CgAllD → BcW → L.SplitCMExtensionExists → L.GenOf → L.DecomposedGenericPrimeAvoidsFinite → ResOf → Z.LocalParameterDetOne₂ → TotallyRealModularity.UnramifiedExtensionKeepsSLTwo → ImIrr → CgK
-end ModularityOverCMFields.U
-end
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing NumberField
-open AutomorphicRepresentationsGL (Cusp)
-noncomputable section
-namespace ModularityOverCMFields.U
-def DescentCompositeIrreducible : Prop := ∀ (l : ℕ) [Fact l.Prime] (k K₁ K₂ : Fld) [NumberField k] [IsCMField k] [NumberField K₁] [NumberField K₂]
-  (ι : Ql l ≃+* ℂ) (R : Rep 2 (Ol l)) (π₁ : Cusp K₁ (Fin 2)) (π₂ : Cusp K₂ (Fin 2)), Two l k K₁ K₂ → IsRep (Gal k) R →
-  (∃ B : Finset ℕ, ∀ P : Ideal Zb, P.IsMaximal → Off B P → Unram k P R) →
-  (∀ g ∈ Gal k, eps l g * (gen R g).val.det = 1) → Irr (Gal (K₁ ⊔ K₂)) (red R) → MtD ι R π₁ → MtD ι R π₂ →
-  ∃ ρ : Cusp k (Fin 2), MatchesAtDegreeOnePlaces ι R K₁ K₂ ρ
-def FontaineMazurImplicationIrred : Prop := ∀ b, PotentialModularityGaloisDisjoint b → DescentCompositeIrreducible → CgK → ModularityLiftingOverBase b → TotallyRealModularity.UnramifiedExtensionKeepsSLTwo → ImIrr → FontaineMazurCrystalline₂ b
-end ModularityOverCMFields.U
-end
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial
-open AutomorphicRepresentationsGL (Cusp Hecke)
-open PolarisedDeformation (pt Sph HasIwahoriFixedVector UnramifiedWithFrobeniusCharpoly Lrg kp Spl)
-open TotallyRealModularity (hp2 pl)
-noncomputable section
-namespace ModularityOverCMFields.U
-def FontaineLaffailleInertialCharsUnram : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (F : Fld) (P : Ideal Zb) (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)),
-  C < l → FiniteDimensional ℚ F → P.IsMaximal → (l : Zb) ∈ P → Ine P ≤ Gal F → IsRep (loc F P) R → EllipticTateModule.IsOpenKernelHom (loc F P) r →
-  (∀ g ∈ loc F P, eps l g * (gen R g).val.det = 1) → (∀ g ∈ loc F P, (r g).val.det = TotallyRealModularity.eb l g) →
-  TotallyRealModularity.DualRed (loc F P) R r → TameTaylorWilesSystems.Box 2 1 F P R → TotallyRealModularity.IsFlatOnInertia P r
-def CurveV : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k X : Fld) (r : Rep 2 (ZMod l)) (σ : G) (b : ℕ), C < l → IsCMNumberField₃ k →
-  UnramIn l k → TotallyRealModularity.IsBigResidualCyclotomicDet k r → (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → TotallyRealModularity.IsFlatOnInertia P r) → FiniteDimensional ℚ X →
-  GalOver ⊥ X → RegAt k r σ → ∃ (F : Fld) (A : WeierstrassCurve Qb) (Z : Finset (Ideal Zb)) (q : ℕ), k ≤ F ∧ IsCMNumberField₃ F ∧
-    EllipticTateModule.IsEllipticCurveOver F A ∧ EllipticTateModule.TorIso F (Gal F) A r ∧ UnramIn l F ∧
-    (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Spl F P ∧ ∃ a, EllipticTateModule.GoodAt F A P a) ∧
-    (∀ P P' : Ideal Zb, P.IsMaximal → P'.IsMaximal → (l : Zb) ∈ P → (l : Zb) ∈ P' → GaloisComparison.qq F P = GaloisComparison.qq F P') ∧
-    Far k F X Z ∧ (∀ P ∈ Z, (∀ p : ℕ, p.Prime → (p : Zb) ∈ P → b < p) ∧ ∀ g ∈ Gal (kp k), ∃ a, EllipticTateModule.GoodAt F A (g • P) a) ∧
-    q.Prime ∧ b < q ∧ EllipticTateModule.SplC q F ∧ (∃ Q φ, Q.IsMaximal ∧ (q : Zb) ∈ Q ∧ IsFrob ⊥ Q φ ∧ σ⁻¹ * φ ∈ Gal X) ∧
-    ∀ P : Ideal Zb, P.IsMaximal → (q : Zb) ∈ P → ∃ a, EllipticTateModule.GoodAt F A P a
-def CurveVOf : Prop := PrimeWithFrobeniusMatrices → CurveWithLocalConditions → RegularElementsGenerate → TotallyRealModularity.ShapeF → Y.YQc → WeilDeligneTheory.SolvableExtPrescribedCompletions → CurveV
-def EqualResidueDegreeFieldExists : Prop := ∀ (C l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] [IsCMField K] (S : Finset ℕ) (Z : Finset (Ideal Zb))
-  (X N Y : Fld) (q n : ℕ), FiniteDimensional ℚ X → GalOver ⊥ X → FiniteDimensional ℚ N → GalOver ⊥ N →
-  FiniteDimensional ℚ Y → GalOver ⊥ Y → C < l → UnramIn l K → q.Prime → EllipticTateModule.SplC q K → n.Prime → 50 < n → n ≠ l →
-  l ∉ S → n ∉ S → q ∉ S → q ≠ l → (∀ P ∈ Z, P.IsMaximal ∧ Off S P ∧ (l : Zb) ∉ P) →
-  ∃ (F : Fld) (S' : Finset ℕ), K ≤ F ∧ IsCMNumberField₃ F ∧ IsAdmissibleCMField F ∧ LargeUnramifiedSplitPrime C l F ∧ EllipticTateModule.SplC q F ∧ S ⊆ S' ∧ l ∉ S' ∧ q ∉ S' ∧
-    IsAuxiliaryLevelPlaceSet l F {P | P.IsMaximal ∧ ¬ Off S' P} ∧
-    (∀ P : Ideal Zb, P.IsMaximal → ¬ Off S' P → AutomorphyLiftingStatement.loc F P ≤ Gal X ∧ Ine P ⊓ Gal F ≤ Gal N) ∧ LinearlyDisjointFromGalois K F Y ∧
-    ∀ P ∈ Z, Off S' P ∧ ∀ g ∈ Gal (kp K), AutomorphyLiftingStatement.loc K (g • P) ≤ Gal F ∧ Spl F (g • P)
-def ModularityLiftingUnram (b : Prop) : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
-  (R : Rep 2 (Ol l)) (q : ℕ) (π' : Cusp k (Fin 2)), C < l → UnramIn l k → HypQ b k ι R q → L.KnownFormCongruenceHypotheses ι R π' → IsAttachedToWeightZeroForm k ι R
-def ModularityLiftingUnramImplication : Prop := ∀ b, UnramifiedLiftingStep₂ b → WeightZeroTempered → L.QuasiUnipotentInertia → EqualResidueDegreeFieldExists → L.GenOf → L.BcL → Z.LocalParameterDetOne₂ → L.DecomposedGenericPrimeAvoidsFinite → PotentialModularityGaloisCMField → EGc → ImIrr → ModularityLiftingUnram b
-def PotentialModularityUnram (b : Prop) : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k X : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
-  (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)) (q₀ : ℕ), C < l → UnramIn l k → HypQ b k ι R q₀ → ResidualDataPrimeField k R r q₀ →
-  FiniteDimensional ℚ X → GalOver ⊥ X → ∃ (F : Fld) (_ : NumberField F) (_ : IsCMField F) (π : Cusp F (Fin 2))
-    (Z : Finset (Ideal Zb)) (q : ℕ), k ≤ F ∧ UnramIn l F ∧ Far k F X Z ∧ L.IsDecomposedGenericPrime k (red R) q ∧ EllipticTateModule.SplC q F ∧ MtD ι R π
-def PotentialModularityUnramImplication : Prop := ∀ b, UnramifiedLiftingStep₂ b → CurveV → EqualResidueDegreeFieldExists → IsobaricModularityOverCMFields → WeightZeroTempered → L.QuasiUnipotentInertia → L.GenOf → L.BcL → Z.LocalParameterDetOne₂ → TotallyRealModularity.UnramifiedExtensionKeepsSLTwo →
-  FontaineLaffailleInertialCharsUnram → ImIrr → PotentialModularityUnram b
-def GaloisPotentialModularityUnram (b : Prop) : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k X : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
-  (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)) (q₀ : ℕ), C < l → UnramIn l k → HypQ b k ι R q₀ → ResidualDataPrimeField k R r q₀ →
-  FiniteDimensional ℚ X → GalOver ⊥ X → ∃ (K : Fld) (_ : NumberField K) (_ : IsCMField K) (π : Cusp K (Fin 2)) (q : ℕ),
-    GalOver k K ∧ UnramIn l K ∧ LinearlyDisjointFromGalois k K X ∧ L.IsDecomposedGenericPrime k (red R) q ∧ EllipticTateModule.SplC q K ∧ MtD ι R π
-def GaloisPotentialModularityUnramImpl : Prop := ∀ b, PotentialModularityUnram b → TotallyRealModularity.CuspCM → TotallyRealModularity.BaseChangeInductionTraces → TotallyRealFunctoriality.WeakBaseChangeRealOrCM → WeightZeroOrTowerImplication → WtC → SphericalBaseChangeExactCM → TotallyRealModularity.UnramifiedExtensionKeepsSLTwo → ImIrr → GaloisPotentialModularityUnram b
-def CongruenceCMFieldUnram : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k K₁ K₂ : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
-  (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)) (q : ℕ) (ρ : Cusp k (Fin 2)), C < l → UnramIn l k → HypQ False k ι R q →
-  TotallyRealModularity.IsBigResidualCyclotomicDet k r → TotallyRealModularity.DualRed (Gal k) R r → Two l k K₁ K₂ → EllipticTateModule.SplC q K₁ → MatchesAtDegreeOnePlaces ι R K₁ K₂ ρ → L.KnownFormCongruenceHypotheses ι R ρ
-def CongruenceCMFieldUnramImplication : Prop := CgAllD → BcW → EqualResidueDegreeFieldExists → L.GenOf → L.DecomposedGenericPrimeAvoidsFinite → ResOfU → Z.LocalParameterDetOne₂ → TotallyRealModularity.UnramifiedExtensionKeepsSLTwo → ImIrr → CongruenceCMFieldUnram
 def FontaineMazurUnram (b : Prop) : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k : Fld) [NumberField k] [IsCMField k] (ι : Ql l ≃+* ℂ)
   (R : Rep 2 (Ol l)) (r : Rep 2 (ZMod l)) (q : ℕ), C < l → UnramIn l k → HypQ b k ι R q → ResidualDataPrimeField k R r q → IsAttachedToWeightZeroForm k ι R
-def FontaineMazurUnramImplication : Prop := ∀ b, GaloisPotentialModularityUnram b → DescentCompositeIrreducible → CongruenceCMFieldUnram → ModularityLiftingUnram b → TotallyRealModularity.UnramifiedExtensionKeepsSLTwo → ImIrr → FontaineMazurUnram b
-def TrV : Prop := (FontaineMazurUnram False → WithoutGenericity.FontaineMazurGL2CMUnramified) ∧ (FontaineMazurUnram True → WithoutGenericity.FontaineMazurGL2CMOfRamanujan)
 end ModularityOverCMFields.U
 end
 end
@@ -657,7 +503,6 @@ def GenAuto : Prop := ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (k : Fld) (R : R
 def GenFree : Prop := ∃ C : ℕ, ∀ (K : Type) [Field K] [NumberField K] (p : ℕ) [Fact p.Prime]
   (r : TotallyRealModularity.Γ K →* GL (Fin 2) (ZMod p)), C < p → TotallyRealModularity.Splits K p → TotallyRealModularity.Large r →
   (∀ (σ : TotallyRealModularity.Γ K) (ζ : AlgebraicClosure K), ζ ^ p = 1 → σ ζ = ζ ^ (r σ).val.det.val) → Generic' r ∧ Generic r
-def GenAutoOf : Prop := ExistsNonsplitTorusElement → GenAuto
 def GenFreeOf : Prop := ExistsNonsplitTorusElement → TotallyRealModularity.NumberFieldModelExists → GenFree
 def FreeOf : Prop := (GenAuto → FontaineMazurUnram False → WithoutGenericity.FontaineMazurCrystallineCMNoGenericity) ∧ (GenFree → (FontaineMazurWithoutRamanujan → FontaineMazurOrdinaryCMNoGenericity) ∧ (ModularityLiftingWithoutRamanujan → ModularityLiftingOrdinaryNoGenericity) ∧ (GaloisRepWeightZeroCMField → WeightZeroGaloisRepCM))
 end ModularityOverCMFields.U

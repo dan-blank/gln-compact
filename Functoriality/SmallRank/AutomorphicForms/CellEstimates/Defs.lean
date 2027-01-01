@@ -14,9 +14,6 @@ def PrimeTo (S : Finset (FinitePrime F)) (a : 𝓞 F) : Prop := a ≠ 0 ∧ ∀ 
 def nrm (a : 𝓞 F) : ℝ := |(Algebra.norm ℤ a : ℝ)|
 abbrev Arch (F : Type) [Field F] (n : ℕ) := Fin n → RPl F → ℝ
 abbrev Loc (S : Finset (FinitePrime F)) (n : ℕ) := Fin n → (v : S) → v.1.adicCompletion F
-abbrev Rn (S : Finset (FinitePrime F)) (n : ℕ) := Arch F n × Loc S n
-def emb (S : Finset (FinitePrime F)) {n : ℕ} (r : Fin n → F) : Rn S n :=
-  (fun i σ => σ (r i), fun i v => FinitePlace.embedding v.1 (r i))
 def Omega (S : Finset (FinitePrime F)) (n i₀ : ℕ) : Set (Loc S n) :=
   {x | ∀ i v, ‖x i v‖ ≤ (Ideal.absNorm v.1.asIdeal : ℝ) ^ i₀}
 def cond {S : Finset (FinitePrime F)} {n : ℕ} (θ : AddChar (Fin n → SIntegerRing₂ S) ℂ) : Ideal (𝓞 F) where
@@ -33,15 +30,8 @@ def den (S : Finset (FinitePrime F)) {n : ℕ} (β : Matrix (Fin n) (Fin n) F) :
     rw [smul_eq_mul, RingOfIntegers.coe_eq_algebraMap, map_mul, mul_assoc]
     exact mul_mem ((SIntegerRing₂ S).algebraMap_mem c) (ha i j)
 
-def Prop46 (S : Finset (FinitePrime F)) (n : ℕ) {P : Type} [TopologicalSpace P] (sz : P → ℝ)
-    (c : (Fin n → F) → P → ℂ) (M : ℝ) : Prop :=
-  DenseRange (emb S (n := n)) ∧ ∃ Cx : Rn S n → P → ℂ, Continuous (Function.uncurry Cx) ∧
-    (∀ r p, Cx (emb S r) p = c r p) ∧ ∃ C : ℝ, ∀ x p, ‖Cx x p‖ ≤ C * (2 + ‖x.1‖ + sz p) ^ M
-
 def entrySupNorm {m : Type} [Fintype m] (A : Matrix m m ℝ) : ℝ := ‖(fun i j => A i j : m → m → ℝ)‖
 abbrev ArchimedeanComponent₃ (F : Type) [Field F] (n : ℕ) := RPl F → Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℝ
-def gnorm {n : ℕ} (g : ArchimedeanComponent₃ F n) : ℝ := ⨆ σ, max (entrySupNorm (g σ)) (entrySupNorm (g σ)⁻¹)
-
 def minor {n : ℕ} (c c' : Matrix (Fin n) (Fin n) F) (s : Fin n → Fin n ⊕ Fin n) : F :=
   ((fromCols c c').submatrix id s).det
 def htH {n : ℕ} (c c' : Matrix (Fin n) (Fin n) F) : ℝ := ∏ σ : RPl F, ⨆ s, |σ (minor c c' s)|
@@ -52,17 +42,6 @@ def gram {n : ℕ} (c c' : Matrix (Fin n) (Fin n) F) (T : ℕ) (g : ArchimedeanC
     Matrix (Fin n) (Fin n) ℝ := lastRows c c' T g σ * (lastRows c c' T g σ)ᵀ
 def rowsFrom {n : ℕ} {R : Type} (a : Matrix (Fin n) (Fin n) R) (k : ℕ) :
     Matrix {i : Fin n // k ≤ i.1} (Fin n) R := a.submatrix Subtype.val id
-def wedgeF {n : ℕ} (v : FinitePrime F) (a : Matrix (Fin n) (Fin n) F) (k : ℕ) : ℝ :=
-  ⨆ s : {i : Fin n // k ≤ i.1} → Fin n, finitePlaceAbs₂ v ((rowsFrom a k).submatrix id s).det
-def finiteTorusAbs {n : ℕ} (v : FinitePrime F) (a : Matrix (Fin n) (Fin n) F) (i : Fin n) : ℝ :=
-  wedgeF v a i / wedgeF v a (i + 1)
-def wedgeR {n : ℕ} (c c' : Matrix (Fin n) (Fin n) F) (T : ℕ) (g : ArchimedeanComponent₃ F n) (σ : RPl F)
-    (a : Matrix (Fin n) (Fin n) F) (k : ℕ) : ℝ :=
-  √(rowsFrom (a.map σ) k * (gram c c' T g σ)⁻¹ * (rowsFrom (a.map σ) k)ᵀ).det
-def realTorusAbs {n : ℕ} (c c' : Matrix (Fin n) (Fin n) F) (T : ℕ) (g : ArchimedeanComponent₃ F n) (σ : RPl F)
-    (a : Matrix (Fin n) (Fin n) F) (i : Fin n) : ℝ :=
-  wedgeR c c' T g σ a i / wedgeR c c' T g σ a (i + 1)
-
 end CellEstimates
 end
 end

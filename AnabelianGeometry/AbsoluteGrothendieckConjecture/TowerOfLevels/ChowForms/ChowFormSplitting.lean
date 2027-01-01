@@ -62,31 +62,5 @@ theorem isChow_map_galoisExtendCompletion₄ {X : Ctx p} {M : L0.Mod X} (z : Pt 
     rw [show polynomialInSecondVariables p (MvPolynomial.map (galoisExtendCompletion σ) Ch) z.G.θ = _ from h, heq]
     simp [linProd, map_prod, map_sum]
 
-theorem exists_chowForm_splits_galois_proportional (hI : In p) {X : Ctx p} (hG : G0 X) (M : L0.Mod X) (z : Pt M) (hM : M.IsFull) (h3 : L1.N3 X M.V)
-    (hz : z.Level) :
-    ∃ δ Ch, δ < M.R ∧ (∀ (Ω : Type) [Field Ω] [IsAlgClosed Ω] [Algebra ℂ_[p] Ω], SplitsOnHyperplanes p Ω δ Ch ∧
-      ∀ y' : Fin (M.d + 1) → Ω, y' ≠ 0 → (Supp p Ch y' ↔ ∃ y0, z.IsVisible₂ y0 ∧ Spec p y0 y')) ∧
-      (∀ y, z.IsVisible₂ y → ∑ j, z.G.θ j * y j = 0) ∧
-      ∀ (σ : padicAbsGaloisGroup p) (γ : z.G.CC ≃+* z.G.CC), (∀ a, γ (z.G.io a) = z.G.io (σ • a)) → (∀ j, γ (z.G.θ j) = z.G.θ j) →
-        (∀ y, z.IsVisible₂ y → z.IsVisible₂ fun j => γ (y j)) → (∀ y, z.IsVisible₂ y → z.IsVisible₂ fun j => γ.symm (y j)) →
-        ∃ c : ℂ_[p], ∀ d, σ • Ch.coeff d = c * Ch.coeff d := by
-  obtain ⟨δ, Ch, hδ, hC, hsw, hU, hΩ⟩ := hI.chow X hG.2.2 M z hM h3 hz
-  obtain ⟨c, y, hc, hvis, hun, heq⟩ := hC.2.2
-  have hne' : polynomialInSecondVariables p Ch z.G.θ ≠ 0 := by rw [heq]; exact linProd_ne_zero₂ c y hc fun i => (hvis i).1
-  have hne : Ch ≠ 0 := by
-    intro h0
-    rw [h0] at hne'
-    exact hne' (by simp [polynomialInSecondVariables])
-  have hF : ∀ (Ω : Type) [Field Ω] [IsAlgClosed Ω] [Algebra ℂ_[p] Ω], SplitsOnHyperplanes p Ω δ Ch ∧
-      ∀ y' : Fin (M.d + 1) → Ω, y' ≠ 0 → (Supp p Ch y' ↔ ∃ y0, z.IsVisible₂ y0 ∧ Spec p y0 y') :=
-    fun Ω _ _ _ => hI.link Ω (M.d + 1) δ Ch {y' | ∃ y0, z.IsVisible₂ y0 ∧ Spec p y0 y'} hne hC.1 hsw
-      fun t ht => (hΩ Ω t).2 ht
-  refine ⟨δ, Ch, hδ, hF, fun y' hy' => ?_, fun σ γ h1 h2 h3 h4 => ?_⟩
-  · exact (((hI.pts z.G.CC _ δ Ch (hF _).1).2.1 _ c y hne' heq y' hy'.1).1 (hun y' hy').exists).1
-  · obtain ⟨-, c', h⟩ := hU δ _ (isChow_map_galoisExtendCompletion₄ z δ Ch hC σ γ h1 h2 h3 h4)
-    refine ⟨c', fun d => ?_⟩
-    have h5 := congrArg (MvPolynomial.coeff d) h
-    rwa [CompatibilityTheory.MvPolynomial.coeff_map, CompatibilityTheory.MvPolynomial.coeff_C_mul] at h5
-
 end
 end AbsoluteGrothendieck.LevelTower.Yy

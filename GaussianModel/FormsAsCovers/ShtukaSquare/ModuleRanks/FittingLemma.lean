@@ -35,13 +35,6 @@ theorem mono (l : 𝓡 ≤ 𝓡') : IsFirm 𝓡' G ρ := ⟨r.1.mono l, fun h k 
 theorem pull {p Φ} (m : 𝓡.Maps 𝓢 p Φ) : IsFirm 𝓢 G fun N : SubquotientModule₂ 𝔼 R' Λ => ρ (N.pull p Φ) :=
   ⟨r.1.pull m, fun h k a b x y => r.null (h.pull m) (k.pull m) (fun _ => a _) (fun _ => b _) (fun _ => x _) fun _ => y _⟩
 
-theorem cut {𝔞} (i : 𝓡.IsIdeal 𝔞) : IsFirm 𝓡 G fun N => ρ (N.cut 𝔞) := by
-  refine ⟨r.1.cut i, fun {N A B} h k a b x y => r.null (N := N.cut 𝔞) (h.cut i) (k.cut i) a (sup_le_sup b fun _ => SubquotientModule₂.ideal_mono (N := N) le_rfl a)
-    (fun t => bot_unique ((G.anti_right (sup_le_sup_left le_sup_left _)).trans (x t).le)) fun t => bot_unique ((G.sup_le_add ..).trans (add_nonpos
-      ((G.anti_right le_sup_left).trans (y t).le) (G.iSup_eq_zero.2 fun p => G.iSup_eq_zero.2 fun m => bot_unique ?_).le))⟩
-  refine (G.anti_right ?_).trans ((G.map_le ..).trans (x _).le)
-  exact map_le_iff_le_comap.2 (_root_.sup_le (fun _ z => mem_sup_right (SubquotientModule₂.mem_ideal (N := N) m rfl z)) fun _ z => mem_sup_left (k.bot (Graded.mem_sub (i.subset m) t) _ z))
-
 end IsFirm
 
 abbrev SubquotientModule₂.quots (N : SubquotientModule₂ 𝔻 R Λ) (J : ι → 𝔻 → Submodule Λ N.V) : SubquotientModule₂ 𝔻 R Λ :=

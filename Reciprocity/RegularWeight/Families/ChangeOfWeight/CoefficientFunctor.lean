@@ -1244,12 +1244,6 @@ theorem localLength_ne_zero_iff_not_vanishesElementwiseAt (𝔭 : Ideal T) [𝔭
 variable {𝔭 : Ideal T} {M N P : Type} [AddCommGroup M] [Module T M] [AddCommGroup N] [Module T N]
   [AddCommGroup P] [Module T P]
 
-theorem VanishesElementwiseAt.of_injective [𝔭.IsPrime] (f : M →ₗ[T] N) (hf : Function.Injective f) (h : VanishesElementwiseAt 𝔭 N) :
-    VanishesElementwiseAt 𝔭 M := by
-  intro v
-  obtain ⟨s, hs, hv⟩ := h (f v)
-  exact ⟨s, hs, hf (by rw [map_smul, hv, map_zero])⟩
-
 theorem VanishesElementwiseAt.of_surjective (f : M →ₗ[T] N) (hf : Function.Surjective f) (h : VanishesElementwiseAt 𝔭 M) :
     VanishesElementwiseAt 𝔭 N := by
   intro v

@@ -140,54 +140,6 @@ theorem res_of (hl : 5 ≤ p) {F : Fld} {r : Rep 2 (Ol p)} (hr : IsRep (Gal F) r
     rw [Units.val_mul, Units.val_mul] at this
     exact this
 
-theorem fr {F : Fld} {q : ℕ} (qp : q.Prime) (sq : EllipticTateModule.SplC q F) {Q : Ideal Zb} (hQ : Q.IsMaximal) (a : (q : Zb) ∈ Q)
-    {φ : G} (f : IsFrob ⊥ Q φ) : IsFrob F Q φ := by
-  have := hQ.isPrime
-  have hb := DworkFamily.M.MonodromyResidueSums.card_bot Q q qp a
-  have st : φ ∈ Dec Q := ArtinSatoTate.UnramifiedEulerFactors.stab_of hQ.isPrime (by rw [hb]; exact qp.ne_zero) f.2
-  exact (DworkFamily.M.MonodromyResidueSums.frob_down F Q hQ φ (sq Q hQ a st) f).2
-
-theorem reg_dual (m : GL (Fin 2) (ZMod p)) (i : ZMod p →+* kl p) (Y : GL (Fin 2) (kl p)) (W : Matrix (Fin 2) (Fin 2) (kl p))
-    (hW : W = Y.val * ((m⁻¹.val)ᵀ).map i * Y⁻¹.val) (H : ∀ α β : kl p, W.charpoly = (X - C α) * (X - C β) → α ≠ β) :
-    Reg m := by
-  have : IsAlgClosed (kl p) := ValuationSubring.isAlgClosed_residueField _
-  let _ := i.toAlgebra
-  let j : AlgebraicClosure (ZMod p) →+* kl p :=
-    (IsAlgClosed.lift : AlgebraicClosure (ZMod p) →ₐ[ZMod p] kl p).toRingHom
-  obtain ⟨α, β, c⟩ := fac W
-  obtain ⟨a, b, ab, ha, hb, -, -⟩ := eig j i m Y W hW c
-  refine ModularityOverCMFields.U.GenericPrimeChange.reg_of m ab fun e => H α β c ?_
-  rw [e, hb] at ha
-  exact inv_injective ha.symm ▸ rfl
-
-theorem core (b : Prop) (h5 : 5 ≤ p) (F : Fld) [NumberField F] [IsCMField F] (ι : Ql p ≃+* ℂ) (r : Rep 2 (Ol p))
-    (G₀ : ModularityOverCMFields.WithoutGenericity.IsCrystallineWeightsZeroOne F r) (lg : TotallyRealModularity.G.FontaineMazurStatements.HasLargeImageOverPrimeField F (red r)) (gn : ModularityOverCMFields.WithoutGenericity.Generic F (red r))
-    (pu : b → ∀ B : Finset ℕ, ∃ P : Ideal Zb, P.IsMaximal ∧ Off B P ∧ ∀ φ, IsFrob F P φ →
-      ∃ t : ℝ, ι (gen r φ⁻¹).val.trace = t ∧ t ^ 2 ≤ 4 * (GaloisComparison.qq F P : ℝ)) :
-    ∃ (r' : Rep 2 (ZMod p)) (q : ℕ), HypQ b F ι r q ∧ ResidualDataPrimeField F r r' q := by
-  have hX : ∀ x ∈ Gal F, gen r x = 1 * AutomorphyLifting.LiftingStatements.gen r x * 1⁻¹ := fun x _ => by rw [one_mul, inv_one, mul_one]; rfl
-  have hr : IsRep (Gal F) r := DworkFamily.SatakeParameterLemmas.lift_rep G₀.rep hX
-  have dt : ∀ g ∈ Gal F, eps p g * (gen r g).val.det = 1 := fun g hg => by
-    rw [mul_comm]; exact G₀.det g hg
-  obtain ⟨r', res, dual⟩ := res_of h5 hr dt lg
-  obtain ⟨q, qp, q0, sq, q12, H⟩ := gn
-  have sq' : EllipticTateModule.SplC q F := sq
-  have gq : ModularityOverCMFields.L.IsDecomposedGenericPrime F (red r) q := ⟨qp, q0, sq', q12, fun Q Q' φ φ' hQ hQ' a a' f f' => by
-    obtain ⟨u, ev⟩ := H Q Q' φ φ' hQ hQ' a a' (fr qp sq' hQ a f) (fr qp sq' hQ' a' f')
-    exact ⟨fun g hg => u g hg.1, fun α β α' β' c c' => (ev α β α' β' c c').2⟩⟩
-  have reg : ∀ (Q : Ideal Zb) (φ : G), Q.IsMaximal → (q : Zb) ∈ Q → IsFrob ⊥ Q φ → Reg (r' φ) := fun Q φ hQ a f => by
-    obtain ⟨i, Y, hY⟩ := dual
-    have f' := fr qp sq' hQ a f
-    exact reg_dual (r' φ) i Y _ (hY φ f'.1) fun α β c => ((H Q Q φ φ hQ hQ a a f' f').2 α β α β c c).1
-  have box : ∀ P : Ideal Zb, P.IsMaximal → (p : Zb) ∈ P → TameTaylorWilesSystems.Box 2 1 F P r := fun P hP hl => by
-    have loc : PadicHodge.Loc p F P r := ⟨inferInstance, hP, hl, hr.mono inf_le_right⟩
-    refine ⟨⟨loc, fun j hj => (G₀.cr P hP hl j hj).1⟩, fun _ => {0, 1},
-      ⟨loc, fun j hj => ⟨TotallyRealModularity.PrimeFieldDeRhamLemmas.deRham_of_crystalline_restrict le_rfl G₀.rep hj (G₀.cr P hP hl j hj).1, (G₀.cr P hP hl j hj).2⟩⟩,
-      fun j _ a ha => ?_⟩
-    simp only [Multiset.insert_eq_cons, Multiset.mem_cons, Multiset.mem_singleton] at ha
-    rcases ha with rfl | rfl <;> simp
-  exact ⟨r', q, ⟨hr, G₀.unr, dt, box, ModularityOverCMFields.ModelFieldAutomorphy.imG p F r' r res dual, gq, pu⟩, ⟨res, dual, reg⟩⟩
-
 theorem out (up : RamanujanSelberg.Up) (F : Fld) [NumberField F] [IsCMField F] (ι : Ql p ≃+* ℂ) (r : Rep 2 (Ol p))
     (h : IsAttachedToWeightZeroForm F ι r) : TotallyRealModularity.G.FontaineMazurStatements.Modular 1 F ι (gen r) := by
   obtain ⟨π, hW, B, hB⟩ := h
@@ -207,39 +159,6 @@ theorem out (up : RamanujanSelberg.Up) (F : Fld) [NumberField F] [IsCMField F] (
     exact TotallyRealModularity.ResidualTwistData.frob_of ι 0 hP (ho p (Finset.mem_insert_self _ _) Fact.out) hx (by
       rw [tw0 r (by simp)]; exact hf.2 x hx)
 end ModularityOverCMFields.FontaineMazurTranslation
-namespace ModularityOverCMFields.U
-open ModularityOverCMFields.FontaineMazurTranslation
-
-theorem fontaine_mazur_transport (up : RamanujanSelberg.Up) : (FontaineMazurCrystalline₂ False → ModularityOverCMFields.WithoutGenericity.FontaineMazurCrystallineCMSplit) ∧ (FontaineMazurCrystalline₂ True → ModularityOverCMFields.WithoutGenericity.FontaineMazurOfRamanujanBound) := by
-  refine ⟨?_, ?_⟩
-  · rintro ⟨C0, h⟩
-    refine ⟨max C0 5, fun p _ F _ _ ι r hC sp g lg gn => ?_⟩
-    obtain ⟨r', q, hq, rq⟩ := core False (le_of_lt (lt_of_le_of_lt (le_max_right _ _) hC)) F ι r g lg gn False.elim
-    exact out up F ι r (h p F ι r r' q (lt_of_le_of_lt (le_max_left _ _) hC) sp hq rq)
-  · rintro ⟨C0, h⟩
-    refine ⟨max C0 5, fun p _ F _ _ ι r hC sp g lg gn pu => ?_⟩
-    obtain ⟨r', q, hq, rq⟩ := core True (le_of_lt (lt_of_le_of_lt (le_max_right _ _) hC)) F ι r g lg gn fun _ => pu
-    exact out up F ι r (h p F ι r r' q (lt_of_le_of_lt (le_max_left _ _) hC) sp hq rq)
-end ModularityOverCMFields.U
-end
-end
-section
-open CharactersWithLocalConditions AutomorphyLiftingStatement
-noncomputable section
-namespace ModularityOverCMFields.U
-open ModularityOverCMFields.FontaineMazurTranslation
-
-theorem trV (up : RamanujanSelberg.Up) : TrV := by
-  refine ⟨?_, ?_⟩
-  · rintro ⟨C0, h⟩
-    refine ⟨max C0 5, fun p _ F _ _ ι r hC sp g lg gn => ?_⟩
-    obtain ⟨r', q, hq, rq⟩ := core False (le_of_lt (lt_of_le_of_lt (le_max_right _ _) hC)) F ι r g lg gn False.elim
-    exact out up F ι r (h p F ι r r' q (lt_of_le_of_lt (le_max_left _ _) hC) sp hq rq)
-  · rintro ⟨C0, h⟩
-    refine ⟨max C0 5, fun p _ F _ _ ι r hC sp g lg gn pu => ?_⟩
-    obtain ⟨r', q, hq, rq⟩ := core True (le_of_lt (lt_of_le_of_lt (le_max_right _ _) hC)) F ι r g lg gn fun _ => pu
-    exact out up F ι r (h p F ι r r' q (lt_of_le_of_lt (le_max_left _ _) hC) sp hq rq)
-end ModularityOverCMFields.U
 end
 end
 section

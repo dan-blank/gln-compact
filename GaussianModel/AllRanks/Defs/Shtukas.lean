@@ -1,6 +1,6 @@
 import GaussianModel.AllRanks.RestrictionOfScalars.Defs
 import GaussianModel.AllRanks.Toric.Defs
-import GaussianModel.AllRanks.Chain.Defs
+import GaussianModel.AllRanks.Chain.Action
 import GaussianModel.AllRanks.Chain.Fixed
 
 namespace Grand

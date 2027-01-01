@@ -19,8 +19,6 @@ theorem IsLie.of_family {ι : Type*} [Finite ι] {H : ι → Type*} [∀ i, Grou
 theorem IsLie.of_injective [IsLie H] (f : G →* H) (c : Continuous f) (i : Injective f) : IsLie G :=
   .of_family (fun _ : Unit => f) (fun _ => c) fun _ h => i ((h ()).trans f.map_one.symm)
 
-theorem IsLie.of_equiv [IsLie H] (e : G ≃ₜ* H) : IsLie G := .of_injective (e : G →* H) e.continuous e.injective
-
 instance (priority := 100) IsLie.of_discrete [DiscreteTopology G] : IsLie G := ⟨{1}, by simp, fun S h => S.eq_bot_iff_forall.2 h⟩
 
 instance IsLie.subgroup [IsLie G] (S : Subgroup G) : IsLie S := .of_injective S.subtype continuous_subtype_val Subtype.val_injective

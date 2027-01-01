@@ -10,27 +10,6 @@ theorem Hall.surplus_le_add (S : Set Site) (c : ℝ) (K K' : L.Sub ι) : surplus
   rw [surplus]
   linarith [le_surplus (crowd_off (S := S) (c := c) (K := K)) c K', rk_le_rk_add_excess (K ⊓ crowd S c K) (K' ⊓ crowd S c K), excess_inf_right_le K K' (crowd S c K)]
 
-theorem Hall.crowd_perm (g : Equiv.Perm Site) (c : ℝ) (K : L.Sub ι) : perm g (crowd S c K) = crowd (g '' S) c (perm g K) := by
-  have := shadow_perm (Shadow.lawSupportedIn_ind K) g Sᶜ
-  rw [show img (perm g) (Flag.ind K) = Flag.ind (perm g K) from Flag.map_ind .., g.image_compl] at this
-  rw [crowd, crowd, this]; rfl
-
-theorem perm_hallSub (g : Equiv.Perm Site) : perm g (hallSub S N r X J) = hallSub (g '' S) (perm g N) r (perm g X) (perm g J) := by
-  simp [hallSub, crowd_perm]
-
-theorem hallRank_perm (g : Equiv.Perm Site) : hallRank (g '' S) (perm g N) r (perm g X) (perm g J) = hallRank S N r X J := by
-  simp only [hallRank, ← perm_hallSub, ← Lax.map_pow, ← Hom.map_inf, Emb.excess_hom_eq, Emb.rk_eq]
-
-theorem IsHall.copy {P : Class L} (h : IsHall S Q N G ε P) (g : Equiv.Perm Site) :
-    IsHall (g '' S) (g '' Q) (perm g N) (perm g G) ε (P.preimage (perm g⁻¹).toHom) := by
-  have off {ι : Type} [Finite ι] {X : L.Sub ι} (x : On (g '' S ∪ g '' Q)ᶜ X) : On (S ∪ Q)ᶜ (perm g⁻¹ X) := by
-    rwa [← on_image_perm (g := g), perm_perm_inv, g.image_compl, image_union]
-  refine ⟨h.countable.image g, (disjoint_image_iff g.injective).2 h.disjoint, On.image h.on_base g, image_union .. ▸ On.image h.on_sites g,
-    by simpa using h.le, fun x => h.off (off x), fun {ι _ X J} x j => ?_⟩
-  have := h.hall (J := perm g⁻¹ J) (off x) j
-  rw [← hallRank_perm g, ← (perm g).excess_hom_eq] at this
-  simpa using this
-
 theorem exists_isHall_of_turn {A : L.Sub (Unit ⊕ Unit)} (h : k.Rich) (s : S.Countable) (c : T.Countable) (d : Disjoint S T) (cR : R.Countable)
     (a : old k A) (p : IsPacking A) (oA : On (S ∪ T) A) (n : k N) (oN : On S N) (oN' : On T N') (near : dist N (turn A N') < ε)
     (lo : 0 ≤ r) (hi : r ≤ rk N) : ∃ Q G P, k G ∧ rk G = r ∧ On (S ∪ Q) G ∧ Disjoint (R ∪ T) Q ∧ IsHall S (T ∪ Q) N G ε P ∧

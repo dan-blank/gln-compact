@@ -41,10 +41,6 @@ theorem SubquotientModule₂.Covers.thick {R : Type} [Sections R] {𝓡 : Graded
   obtain ⟨u, i, v, j, rfl⟩ := mem_sup.1 w
   exact add_mem (rel i) (mem_sup_right fun ω o => h.bot (((N.top t).add_mem_iff_right (top Set.subset_union_right i ω o)).1 (top Set.subset_union_left x ω o)) (j ω o))
 
-abbrev SubquotientModule₂.shift (N : SubquotientModule₂ 𝔻 R Λ) (a : 𝔻) : SubquotientModule₂ 𝔻 R Λ := N.along (· - a) id
-
-abbrev SubquotientModule₂.times (N : SubquotientModule₂ 𝔻 R Λ) (θ : 𝔻 → R) (a : 𝔻) : 𝔻 → Submodule Λ N.V := N.ideal {(a, θ a)} N.top
-
 variable {k : ℕ} {J : Fin k → 𝔻 → Submodule Λ N.V}
 
 end FormsAsCovers.Blur.ModuleRanks

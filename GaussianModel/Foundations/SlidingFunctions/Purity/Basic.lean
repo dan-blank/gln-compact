@@ -50,8 +50,6 @@ theorem restrict (h : OfWeight f w) : OfWeight (unit H * f) w := by simpa using 
 
 theorem smul (h : OfWeight f w) (a : ℂ) : OfWeight (a • f) w := zero_add w ▸ (of_bounded (f := fun _ => a) fun _ => le_rfl).mul h
 
-theorem nsmul (h : OfWeight f w) (n : ℕ) : OfWeight (n • f) w := Nat.cast_smul_eq_nsmul ℂ n f ▸ h.smul n
-
 theorem multiset_sum {s : Multiset (GalQ → ℂ)} (h : ∀ f ∈ s, OfWeight f w) : OfWeight s.sum w := s.sum_induction (OfWeight · w) (fun _ _ => add) zero h
 
 theorem sum {I : Type*} {s : Finset I} {f : I → GalQ → ℂ} (h : ∀ i ∈ s, OfWeight (f i) w) : OfWeight (∑ i ∈ s, f i) w :=
@@ -63,8 +61,6 @@ theorem pow (h : OfWeight f w) : ∀ n : ℕ, OfWeight (f ^ n) (n * w)
 
 protected theorem dual (h : OfWeight f w) : OfWeight (dual f) (-w) :=
   h.imp fun _ h => h.mono fun p h σ m j => by simpa [dual, radius_neg] using h σ m (-j)
-
-protected theorem star (h : OfWeight f w) : OfWeight (conj f) w := by simpa [OfWeight] using h
 
 protected theorem conjugate (h : OfWeight f w) (τ) : OfWeight (conjugate τ f) w :=
   h.imp fun _ h => h.mono fun p h σ m j => by have := h _ (m.conj τ⁻¹) j; rwa [conj_zpow, inv_inv] at this

@@ -502,7 +502,6 @@ lemma J.pow (h : J a A) (m : ℕ) : J (a * m) (A ^ m) := by
   | succ m ih => rw [pow_succ]; exact ih.mul h
 lemma J.eq_zero (h : J n A) : A = 0 := by ext i j; exact h i j (by omega)
 lemma J.nil (h : J 1 A) : A ^ n = 0 := J.eq_zero (by simpa using h.pow n)
-lemma J.of_one (h : J 1 (A - 1)) : J 0 A := by simpa using (h.mono zero_le_one).add J.one
 lemma J.succ (h : J a A) (e : ∀ i j : Fin n, j.val = i.val + a → A i j = 0) : J (a + 1) A :=
   fun i j x => if c : j.val = i.val + a then e i j c else h i j (by omega)
 lemma J.mul_diag (h : J 0 A) (h' : J 0 B) (i : Fin n) : (A * B) i i = A i i * B i i := by
@@ -515,91 +514,10 @@ lemma J.inv {g : GL (Fin n) K} (h : J 0 g.val) : J 0 g⁻¹.val := by
   have := g.invertible
   rw [Matrix.coe_units_inv]
   exact Matrix.blockTriangular_inv_of_blockTriangular (b := id) fun i j x => h i j x
-lemma J.conj_diag {g : GL (Fin n) K} (h : J 0 g.val) (hA : J 0 A) (i : Fin n) :
-    (g.val * A * g⁻¹.val) i i = A i i := by
-  have := h.mul_diag h.inv i
-  rw [Units.mul_inv, Matrix.one_apply_eq] at this
-  rw [(h.mul hA).mul_diag h.inv, h.mul_diag hA, mul_right_comm, ← this, one_mul]
-lemma J.unip_mul (h : J 1 (A - 1)) (h' : J 1 (B - 1)) : J 2 (A * B - 1 - (A - 1) - (B - 1)) := by
-  convert h.mul h' using 1
-  simp only [mul_sub, sub_mul, mul_one, one_mul]; abel
-
-lemma J.pow_sub (h : J 1 (A - 1)) (h' : J 1 (B - 1)) (e : J a (A - B)) (q : ℕ) :
-    J 1 (A ^ q - 1) ∧ J (a + 1) (A ^ q - B ^ q - (q : K) • (A - B)) := by
-  induction q with
-  | zero => simpa using ⟨J.zero, J.zero⟩
-  | succ q ih =>
-    have h1 : J a (A ^ q - B ^ q) := by simpa using (ih.2.mono (Nat.le_succ a)).add (e.smul q)
-    constructor
-    · convert (ih.1.mul h.of_one).add h using 1
-      simp only [pow_succ, sub_mul, one_mul]; abel
-    · convert (ih.2.add (add_comm 1 a ▸ ih.1.mul e)).add (h1.mul h') using 1
-      simp only [pow_succ, Nat.cast_succ, add_smul, one_smul, mul_sub, sub_mul, mul_one, one_mul]
-      abel
 end
 
 noncomputable def InversePowerDiagonal (n : ℕ) (x : K) : Matrix (Fin n) (Fin n) K :=
   Matrix.diagonal fun i => (x ^ i.val)⁻¹
-
-lemma unip_eq [CharZero K] {U V : Matrix (Fin n) (Fin n) K} {q : ℕ} (hq : 2 ≤ q) (h : J 1 (U - 1))
-    (h' : J 1 (V - 1)) (e : J 2 (U - V)) (u : InversePowerDiagonal n (q : K) * U = U ^ q * InversePowerDiagonal n (q : K))
-    (v : InversePowerDiagonal n (q : K) * V = V ^ q * InversePowerDiagonal n (q : K)) : U = V := by
-  have q0 : (q : K) ≠ 0 := by exact_mod_cast (by omega : q ≠ 0)
-  have : ∀ m, J (m + 2) (U - V) := fun m => by
-    induction m with
-    | zero => exact e
-    | succ m ih =>
-      refine ih.succ fun i j x => ?_
-      have h1 := (h.pow_sub h' ih q).2 i j (by omega)
-      have h2 := congrFun (congrFun (show InversePowerDiagonal n (q : K) * (U - V) = (U ^ q - V ^ q) * InversePowerDiagonal n (q : K) by
-        rw [mul_sub, sub_mul, u, v]) i) j
-      rw [Matrix.sub_apply, sub_eq_zero] at h1
-      simp only [InversePowerDiagonal, Matrix.diagonal_mul, Matrix.mul_diagonal, h1, x, Matrix.smul_apply,
-        smul_eq_mul] at h2
-      by_contra c
-      have h3 : (q : K) ^ (m + 1) = 1 := by
-        field_simp at h2
-        refine mul_left_cancel₀ (mul_ne_zero q0 (pow_ne_zero i.val q0)) ?_
-        linear_combination h2
-      have := Nat.one_lt_pow (n := m + 1) (by omega) hq
-      exact this.ne' (by exact_mod_cast h3)
-  exact sub_eq_zero.1 ((this n).mono (by omega)).eq_zero
-
-lemma exists_eig {Φ : Matrix (Fin n) (Fin n) K} (h : J 0 Φ) (hd : Function.Injective fun i => Φ i i) :
-    ∃ b : Matrix (Fin n) (Fin n) K, J 1 (b - 1) ∧ Φ * b = b * Matrix.diagonal fun i => Φ i i := by
-  classical
-  have ae : ∀ (s : Finset (Fin n)), J 0 (aeval Φ (∏ i ∈ s, (X - C (Φ i i)))) ∧
-      ∀ j, aeval Φ (∏ i ∈ s, (X - C (Φ i i))) j j = ∏ i ∈ s, (Φ j j - Φ i i) := fun s => by
-    induction s using Finset.induction_on with
-    | empty => simpa using J.one
-    | insert a s ha ih =>
-      have h1 : J 0 (aeval Φ (X - C (Φ a a))) := by
-        simpa [Algebra.algebraMap_eq_smul_one] using h.sub (J.one.smul _)
-      simp only [Finset.prod_insert ha, map_mul]
-      exact ⟨h1.mul ih.1, fun j => by
-        rw [h1.mul_diag ih.1, ih.2]; simp [Algebra.algebraMap_eq_smul_one]⟩
-  let E : Fin n → Matrix (Fin n) (Fin n) K := fun j =>
-    aeval Φ (∏ i ∈ Finset.univ.erase j, (X - C (Φ i i)))
-  have e0 : ∀ j, E j j j ≠ 0 := fun j => by
-    simp only [E, (ae _).2]
-    exact Finset.prod_ne_zero_iff.2 fun i hi => sub_ne_zero.2 fun c =>
-      Finset.ne_of_mem_erase hi (hd c).symm
-  have e1 : ∀ j, Φ * E j = Φ j j • E j := fun j => by
-    have := Matrix.aeval_self_charpoly Φ
-    rw [Matrix.charpoly_of_isUpperTriangular _ fun i j x => h i j x,
-      ← Finset.mul_prod_erase _ _ (Finset.mem_univ j), map_mul] at this
-    simpa [sub_mul, Algebra.algebraMap_eq_smul_one, sub_eq_zero] using this
-  refine ⟨Matrix.of fun i j => E j i j / E j j j, J.succ (J.sub (fun i j x => ?_) J.one)
-    fun i j x => ?_, ?_⟩
-  · simp [E, (ae _).1 i j x]
-  · obtain rfl : j = i := Fin.ext x
-    simp [e0]
-  · ext i j
-    have := congrFun (congrFun (e1 j) i) j
-    simp only [Matrix.mul_apply, Matrix.smul_apply, smul_eq_mul] at this
-    simp only [Matrix.mul_diagonal, Matrix.of_apply]
-    simp only [Matrix.mul_apply, Matrix.of_apply, ← mul_div_assoc, ← Finset.sum_div, this]
-    ring
 
 def uinv (b : Matrix (Fin n) (Fin n) K) : Matrix (Fin n) (Fin n) K := ∑ i ∈ Finset.range n, (1 - b) ^ i
 lemma mul_uinv_and_uinv_mul_and_bound {b : Matrix (Fin n) (Fin n) K} (h : J 1 (b - 1)) :
@@ -618,36 +536,9 @@ lemma Sup.dg {N : Matrix (Fin n) (Fin n) K} (h : Sup N) {x : K} (hx : x ≠ 0) :
   by_cases c : j.val = i.val + 1
   · rw [c, pow_succ]; field_simp
   · simp [h i j c]
-lemma inversePowerDiagonal_mul (x y : K) : InversePowerDiagonal n (x * y) = InversePowerDiagonal n x * InversePowerDiagonal n y := by
-  simp [InversePowerDiagonal, Matrix.diagonal_mul_diagonal, mul_pow, mul_comm]
-lemma Dg_one_eq_one : InversePowerDiagonal n (1 : K) = 1 := by simp [InversePowerDiagonal]
-
 noncomputable def ex (N : Matrix (Fin n) (Fin n) K) : Matrix (Fin n) (Fin n) K :=
   ∑ i ∈ Finset.range (n + 2), (i.factorial : K)⁻¹ • N ^ i
 variable [CharZero K] {N : Matrix (Fin n) (Fin n) K}
-lemma ex_eq (h : J 1 N) : ex N = IsNilpotent.exp N := by
-  rw [IsNilpotent.exp_eq_sum (k := n + 2) (by rw [pow_add, h.nil, zero_mul])]
-  exact Finset.sum_congr rfl fun i _ => by rw [← Rat.cast_smul_eq_qsmul K]; simp
-lemma ex_add (h : J 1 N) (a b : K) : ex ((a + b) • N) = ex (a • N) * ex (b • N) := by
-  rw [ex_eq (h.smul _), ex_eq (h.smul _), ex_eq (h.smul _), add_smul, IsNilpotent.exp_add_of_commute
-    (((Commute.refl N).smul_left a).smul_right b) ⟨n, (h.smul a).nil⟩ ⟨n, (h.smul b).nil⟩]
-lemma ex_zero : ex (0 : Matrix (Fin n) (Fin n) K) = 1 := by rw [ex_eq J.zero, IsNilpotent.exp_zero]
-lemma ex_pow (h : J 1 N) (q : ℕ) : ex ((q : K) • N) = ex N ^ q := by
-  induction q with
-  | zero => simp [ex_zero]
-  | succ q ih => rw [Nat.cast_succ, ex_add h, ih, one_smul, pow_succ]
-omit [CharZero K] in
-lemma ex_two (h : J 1 N) : J 2 (ex N - 1 - N) := by
-  rw [ex, Finset.sum_range_succ', Finset.sum_range_succ']
-  simpa using J.sum fun i (_ : i ∈ Finset.range n) =>
-    ((h.pow (i + 1 + 1)).mono (b := 2) (by omega)).smul ((i + 1 + 1).factorial : K)⁻¹
-omit [CharZero K] in
-lemma ex_one (h : J 1 N) : J 1 (ex N - 1) := by simpa using ((ex_two h).mono one_le_two).add h
-omit [CharZero K] in
-lemma ex_conj {M D : Matrix (Fin n) (Fin n) K} (h : D * N = M * D) : D * ex N = ex M * D := by
-  simp only [ex, Finset.mul_sum, Finset.sum_mul, mul_smul_comm, smul_mul_assoc]
-  exact Finset.sum_congr rfl fun i _ => by rw [(SemiconjBy.pow_right h i).eq]
-
 end LocalLiftingRing.B
 end
 section
@@ -722,55 +613,6 @@ lemma small {t : G → Ql l} (h : ContinuousOn t H) {ε : ℝ} (he : 0 < ε) :
     ∃ N : Fld, FiniteDimensional ℚ N ∧ ∀ g ∈ H, g ∈ Gal N → ‖t g - t 1‖ ≤ ε := by
   obtain ⟨N, a, b⟩ := fld_of_nhds (h 1 H.one_mem (Metric.closedBall_mem_nhds _ he))
   exact ⟨N, a, fun g x y => mem_closedBall_iff_norm.1 (b g x y)⟩
-lemma bdd_on (hH : IsClosed (H : Set G)) {t : G → Ql l} (h : ContinuousOn t H) :
-    ∃ C, 0 < C ∧ ∀ g ∈ H, ‖t g‖ ≤ C := by
-  obtain ⟨C, hC⟩ := hH.isCompact.exists_bound_of_continuousOn h
-  exact ⟨max C 1, by positivity, fun g hg => (hC g hg).trans (le_max_left _ _)⟩
-
-lemma add_prop (hP : P.IsMaximal) (hl : (l : Zb) ∉ P) {s t : G → Ql l}
-    (cs : ContinuousOn s (loc k P)) (ct : ContinuousOn t (loc k P))
-    (hs : ∀ a ∈ Ine P ⊓ Gal k, ∀ b ∈ Ine P ⊓ Gal k, s (a * b) = s a + s b)
-    (ht : ∀ a ∈ Ine P ⊓ Gal k, ∀ b ∈ Ine P ⊓ Gal k, t (a * b) = t a + t b) {σ τ : G}
-    (hσ : σ ∈ Ine P ⊓ Gal k) (hτ : τ ∈ Ine P ⊓ Gal k) : s τ * t σ = s σ * t τ := by
-  obtain ⟨p, hp, hpP⟩ := exists_prime_under P
-  obtain ⟨C, C0, hC⟩ := bdd_on (closed_loc k P) cs
-  obtain ⟨D, D0, hD⟩ := bdd_on (closed_loc k P) ct
-  have key : ∀ {r : G → Ql l} {N : Fld} {ε : ℝ} {x y : G} {i j : ℕ},
-      (∀ a ∈ Ine P ⊓ Gal k, ∀ b ∈ Ine P ⊓ Gal k, r (a * b) = r a + r b) →
-      (∀ g ∈ loc k P, g ∈ Gal N → ‖r g - r 1‖ ≤ ε) → x ∈ Ine P ⊓ Gal k → y ∈ Ine P ⊓ Gal k →
-      (x * (y ^ i)⁻¹) ^ p ^ j ∈ Gal N → ‖r x - i * r y‖ ≤ ε := fun {r N ε x y i j} a b c d e => by
-    have hm : IsHom (Ine P ⊓ Gal k) fun g => Multiplicative.ofAdd (r g) := fun u hu v hv => by
-      simp only [a u hu v hv, ofAdd_add]
-    have m := mul_mem c (inv_mem (pow_mem d i))
-    have h1 := congrArg Multiplicative.toAdd (hm.pow m (p ^ j))
-    have h4 := (hm _ c _ (inv_mem (pow_mem d i))).trans (congrArg _ ((hm.inv (pow_mem d i)).trans
-      (congrArg _ (hm.pow d i))))
-    beta_reduce at h4
-    rw [h4] at h1
-    have h2 := b _ (mem_loc_of_mem_inertia (pow_mem m _)) e
-    have h3 : r 1 = 0 := congrArg Multiplicative.toAdd hm.one
-    simp only [toAdd_ofAdd, toAdd_pow, toAdd_mul, toAdd_inv, nsmul_eq_mul] at h1
-    rwa [h3, sub_zero, h1, norm_mul, norm_cop (cop_l hl hp hpP), one_mul, ← sub_eq_add_neg] at h2
-  refine sub_eq_zero.1 (norm_le_zero_iff.1 (le_of_forall_pos_le_add fun ε he => ?_))
-  obtain ⟨N, fN, hN⟩ := small cs (ε := ε / D) (by positivity)
-  obtain ⟨M, fM, hM⟩ := small ct (ε := ε / C) (by positivity)
-  obtain ⟨y, hy, H⟩ := (tm p P _ hp hP hpP (fd_sup fN fM)).2 k
-  obtain ⟨i, j, a⟩ := H τ hτ
-  obtain ⟨i', j', b⟩ := H σ hσ
-  have e1 : ∀ {x z : Ql l}, ‖x‖ ≤ ε / D → ‖z‖ ≤ D → ‖x * z‖ ≤ ε := fun x z => by
-    rw [norm_mul, ← div_mul_cancel₀ ε D0.ne']; exact mul_le_mul x z (norm_nonneg _) (by positivity)
-  have e2 : ∀ {x z : Ql l} (i : ℕ), ‖x‖ ≤ ε / C → ‖z‖ ≤ C → ‖i * (x * z)‖ ≤ ε := fun i x z => by
-    rw [norm_mul]
-    refine (mul_le_of_le_one_left (norm_nonneg _) (IsUltrametricDist.norm_natCast_le_one _ _)).trans ?_
-    rw [norm_mul, ← div_mul_cancel₀ ε C0.ne']; exact mul_le_mul x z (norm_nonneg _) (by positivity)
-  have := sub_le (sub_le (add_le (e1 (key hs hN hτ hy (Gal_sup_le_left a)) (hD _ (mem_loc_of_mem_inertia hσ)))
-    (e2 i (key ht hM hσ hy (Gal_sup_le_right b)) (hC _ (mem_loc_of_mem_inertia hy))))
-    (e1 (key hs hN hσ hy (Gal_sup_le_left b)) (hD _ (mem_loc_of_mem_inertia hτ))))
-    (e2 i' (key ht hM hτ hy (Gal_sup_le_right a)) (hC _ (mem_loc_of_mem_inertia hy)))
-  rw [zero_add]
-  refine le_of_eq_of_le (congrArg norm ?_) this
-  ring
-
 structure Kap (k : Fld) (P : Ideal Zb) (φ : G) (κ : G → Ql l) : Prop where
   cont : ContinuousOn κ (loc k P)
   coc : ∀ g ∈ loc k P, ∀ h ∈ loc k P, κ (g * h) = κ g + eps l g * κ h
@@ -792,93 +634,11 @@ lemma exists_kap (hK : Kummer) (hk : FiniteDimensional ℚ k) (hP : P.IsMaximal)
   change _ + eps l g * _ - _ = _
   ring
 
-noncomputable def expNilpotentModel (κ : G → Ql l) (N : Mx l n) (g : G) : Mx l n := ex (κ g • N) * InversePowerDiagonal n (eps l g)
-
-lemma continuous_inversePowerDiagonal_cyclotomicChar : Continuous fun g => InversePowerDiagonal n (eps l g) :=
-  Continuous.matrix_diagonal (continuous_pi fun i => (eps_cont.pow _).inv₀ fun g =>
-    pow_ne_zero _ (eps_ne g))
 variable {κ : G → Ql l} {N : Mx l n}
-lemma isHom_mdl (h : Kap k P φ κ) (hN : Sup N) : IsHom (loc k P) (expNilpotentModel κ N) := fun a ha b hb => by
-  have h1 : InversePowerDiagonal n (eps l a) * (κ b • N) = ((eps l a * κ b) • N) * InversePowerDiagonal n (eps l a) := by
-    rw [mul_smul_comm, hN.dg (eps_ne a), smul_mul_assoc, smul_mul_assoc, smul_smul, mul_comm]
-  simp only [expNilpotentModel]
-  rw [h.coc a ha b hb, ex_add hN.J, eps_mul, inversePowerDiagonal_mul, mul_assoc, mul_assoc,
-    ← mul_assoc (InversePowerDiagonal n _) (ex _), ex_conj h1, mul_assoc]
 lemma eps_one : eps l 1 = 1 := by
   have := eps_mul (l := l) 1 1
   rw [mul_one] at this
   exact (mul_eq_left₀ (eps_ne 1)).1 this.symm
-lemma mdl_one_eq_one (h : Kap k P φ κ) : expNilpotentModel κ N 1 = 1 := by
-  have := h.coc 1 (one_mem _) 1 (one_mem _)
-  rw [mul_one, eps_one, one_mul, left_eq_add] at this
-  simp [expNilpotentModel, this, ex_zero, eps_one, Dg_one_eq_one]
-lemma continuousOn_mdl (h : Kap k P φ κ) : ContinuousOn (expNilpotentModel κ N) (loc k P) :=
-  ContinuousOn.mul (continuousOn_finset_sum _ fun i _ =>
-    ((h.cont.fun_smul continuousOn_const).fun_pow i).fun_const_smul _) continuous_inversePowerDiagonal_cyclotomicChar.continuousOn
-
-lemma classify (hk : FiniteDimensional ℚ k) (hP : P.IsMaximal) (hl : (l : Zb) ∉ P)
-    (hφ : IsFrob k P φ) (h : Kap k P φ κ) {u : G → Mx l n} (hu : IsHom (loc k P) u) (u1 : u 1 = 1)
-    (cu : ContinuousOn u (loc k P)) (tri : ∀ g ∈ loc k P, J 0 (u g))
-    (dia : ∀ g ∈ loc k P, ∀ i, u g i i = (eps l g ^ i.val)⁻¹)
-    (rel : ∀ τ ∈ Ine P ⊓ Gal k, u φ * u τ = u τ ^ qq k P * u φ) :
-    ∃ b N : Mx l n, J 1 (b - 1) ∧ Sup N ∧ ∀ g ∈ loc k P, u g = b * expNilpotentModel κ N g * uinv b := by
-  have hf := frob_loc hk hP hφ
-  have hq := TensorProductLifting.ST.two_le_residueCard_of_isMaximal hk hP
-  have q0 : (qq k P : Ql l) ≠ 0 := by exact_mod_cast (by omega : qq k P ≠ 0)
-  have eφ := eps_frob (l := l) hP hl hφ
-  obtain ⟨b, b1, b2⟩ := exists_eig (tri φ hf) fun i j e => by
-    simp only [dia φ hf, eφ, inv_inj] at e
-    exact Fin.ext (Nat.pow_right_injective hq (by exact_mod_cast e))
-  obtain ⟨i1, i2, i3⟩ := mul_uinv_and_uinv_mul_and_bound b1
-  let w : G → Mx l n := fun g => uinv b * u g * b
-  have wm : ∀ X Y : Mx l n, uinv b * (X * Y) * b = uinv b * X * b * (uinv b * Y * b) := fun X Y => by
-    simp only [mul_assoc]; rw [← mul_assoc b, i1, one_mul]
-  have hw : IsHom (loc k P) w := fun x hx y hy => by simp only [w, hu x hx y hy, wm]
-  have cw : ContinuousOn w (loc k P) := (continuousOn_const.mul cu).mul continuousOn_const
-  have wφ : w φ = InversePowerDiagonal n (qq k P : Ql l) := by
-    simp only [w, mul_assoc, b2]
-    rw [← mul_assoc, i2, one_mul]; simp only [dia φ hf, eφ, InversePowerDiagonal]
-  have wI : ∀ τ ∈ Ine P ⊓ Gal k, J 1 (w τ - 1) := fun τ hτ => by
-    have : J 1 (u τ - 1) := ((tri τ (mem_loc_of_mem_inertia hτ)).sub J.one).succ fun i j x => by
-      obtain rfl : j = i := Fin.ext x
-      simp [dia τ (mem_loc_of_mem_inertia hτ), cyclotomicChar_eq_one_of_mem_inertia hP hl hτ.1]
-    simpa [w, mul_sub, sub_mul, i2] using (i3.mul this).mul b1.of_one
-  have wr : ∀ τ ∈ Ine P ⊓ Gal k, w φ * w τ = w τ ^ qq k P * w φ := fun τ hτ => by
-    have : ∀ m : ℕ, uinv b * u τ ^ m * b = w τ ^ m := fun m => by
-      induction m with
-      | zero => simp [i2]
-      | succ m ih => rw [pow_succ, wm, ih, pow_succ]
-    rw [← this, ← wm, ← wm, rel τ hτ]
-  obtain ⟨σ, hσ, s0⟩ := h.ne
-  let N : Mx l n := Matrix.of fun i j => if j.val = i.val + 1 then w σ i j / κ σ else 0
-  have hN : Sup N := fun i j x => by simp [N, x]
-  refine ⟨b, N, b1, hN, fun g hg => ?_⟩
-  have := det_by hk hP hφ hw (isHom_mdl h hN) cw (continuousOn_mdl h) (by simp [w, u1, i2, mdl_one_eq_one h])
-    (by simp [wφ, expNilpotentModel, h.frob, ex_zero, eφ]) (fun τ hτ => ?_) g hg
-  · rw [← this]; simp only [w, ← mul_assoc, i1, one_mul]; rw [mul_assoc, i1, mul_one]
-  have hJ := hN.J.smul (κ τ)
-  simp only [expNilpotentModel, cyclotomicChar_eq_one_of_mem_inertia hP hl hτ.1, Dg_one_eq_one, mul_one]
-  refine unip_eq hq (wI τ hτ) (ex_one hJ) ?_ (wφ ▸ wr τ hτ) ?_
-  · have h2 : J 2 (w τ - 1 - κ τ • N) := ((wI τ hτ).sub hJ).succ fun i j x => by
-      have ne : i ≠ j := by rintro rfl; omega
-      have := add_prop hP hl (s := fun g => w g i j) (continuousOn_pi.1 (continuousOn_pi.1 cw i) j)
-        h.cont (fun a ha b hb => by
-          have := (wI a ha).unip_mul (wI b hb) i j (by omega)
-          rw [← hw a (mem_loc_of_mem_inertia ha) b (mem_loc_of_mem_inertia hb)] at this
-          simp only [Matrix.sub_apply, Matrix.one_apply_ne ne] at this
-          linear_combination this)
-        (fun a ha b hb => by rw [h.coc a (mem_loc_of_mem_inertia ha) b (mem_loc_of_mem_inertia hb), cyclotomicChar_eq_one_of_mem_inertia hP hl ha.1, one_mul])
-        hσ hτ
-      simp only [Matrix.sub_apply, Matrix.one_apply_ne ne, N, Matrix.smul_apply, Matrix.of_apply,
-        if_pos x, smul_eq_mul]
-      field_simp
-      linear_combination this
-    convert h2.sub (ex_two hJ) using 1
-    abel
-  · rw [← ex_pow hJ]
-    exact ex_conj (by rw [mul_smul_comm, hN.dg q0, smul_comm, smul_mul_assoc, smul_mul_assoc,
-      smul_mul_assoc, smul_comm])
-
 end LocalLiftingRing.B
 end
 section
@@ -1032,27 +792,6 @@ def BoundedAnalyticFamilyAlgebra (l n : ℕ) [Fact l.Prime] (H : Subgroup G) : S
       simpa [Algebra.algebraMap_eq_smul_one] using EntrywiseNormLe.one.smul (by linarith : ‖c‖ ≤ ‖c‖ + 1)⟩,
     fun ε he => ⟨_, univ_mem, fun g _ _ s => by simpa using EntrywiseNormLe.zero he.le⟩, fun _ _ => HasAnalyticEntries.const _⟩
 
-lemma BoundedAnalyticFamilyAlgebra.mem_boundedAnalyticFamilyAlgebra_of_hasAnalyticEntries {a : Ol l → Mx l n} (h : HasAnalyticEntries a) : (fun p => a p.1) ∈ BoundedAnalyticFamilyAlgebra l n H := by
-  choose C c0 hC using fun p : Fin n × Fin n => IsUniformLimitOfPolynomials₂.bdd (h p.1 p.2)
-  obtain ⟨D, hD⟩ := (Set.finite_range C).bddAbove
-  exact ⟨⟨max 1 D, by positivity, fun y _ _ i j => ((nC _).symm.trans_le (hC (i, j) y)).trans
-    ((hD ⟨_, rfl⟩).trans (le_max_right _ _))⟩,
-    fun ε he => ⟨_, univ_mem, fun g _ _ s => by simpa using EntrywiseNormLe.zero he.le⟩, fun _ _ => h⟩
-lemma BoundedAnalyticFamilyAlgebra.of_cont (hH : IsClosed (H : Set G)) {u : G → Mx l n} (h : ContinuousOn u H) :
-    (fun p => u p.2) ∈ BoundedAnalyticFamilyAlgebra l n H := by
-  have h' : ∀ p : Fin n × Fin n, ContinuousOn (fun g => u g p.1 p.2) H :=
-    fun p => continuousOn_pi.1 (continuousOn_pi.1 h p.1) p.2
-  choose C hC using fun p => hH.isCompact.exists_bound_of_continuousOn (h' p)
-  obtain ⟨D, hD⟩ := (Set.finite_range C).bddAbove
-  refine ⟨⟨max 1 D, by positivity, fun _ g hg i j => (hC (i, j) g hg).trans
-    ((hD ⟨_, rfl⟩).trans (le_max_right _ _))⟩, fun ε he => ?_, fun g _ => HasAnalyticEntries.const (u g)⟩
-  choose U a b using fun p => mem_nhdsWithin_iff_exists_mem_nhds_inter.1
-    (h' p 1 H.one_mem (Metric.closedBall_mem_nhds _ he))
-  refine ⟨⋂ p, U p, iInter_mem.2 a, fun g x y _ i j => ?_⟩
-  have := b (i, j) (Set.mem_inter (Set.mem_iInter.1 x _) y)
-  rw [Set.mem_preimage, mem_closedBall_iff_norm] at this
-  exact this
-
 end LocalLiftingRing.B
 end
 section
@@ -1068,7 +807,6 @@ lemma sc_id (y : Ql l) : sc y (1 : Mx l n) = 1 := by
   ext i j; by_cases h : i = j <;> simp [sc, Matrix.one_apply, h]
 lemma sc_sub (y : Ql l) (U V : Mx l n) : sc y (U - V) = sc y U - sc y V := by
   ext i j; simp [sc, mul_sub]
-lemma sc_J {y : Ql l} {U : Mx l n} (h : J 0 U) : J 0 (sc y U) := fun i j x => by simp [sc, h i j x]
 lemma sc_mul (y : Ql l) {U V : Mx l n} (h : J 0 U) (h' : J 0 V) : sc y (U * V) = sc y U * sc y V := by
   ext i j
   simp only [sc, Matrix.of_apply, Matrix.mul_apply, Finset.mul_sum]
@@ -1089,101 +827,8 @@ lemma BoundedAnalyticFamilyAlgebra.sc {V : Ol l × G → Mx l n} (h : V ∈ Boun
   simp only [B.sc, Matrix.of_apply, cC, map_mul, map_pow]
   exact (AnalyticFunctionAlgebra l).mul_mem ((AnalyticFunctionAlgebra l).pow_mem ha _) (h3 g hg i j)
 
-lemma unif_lt (hH : IsClosed (H : Set G)) {ρ : Rep n (Ol l)} (h : IsRep H ρ)
-    (hr : ∀ g ∈ H, red ρ g = 1) : ∃ c, 0 ≤ c ∧ c < 1 ∧ ∀ g ∈ H, EntrywiseNormLe c ((gen ρ g).val - 1) := by
-  have h1 : ContinuousOn (fun g => (gen ρ g).val - 1) H := h.2.sub continuousOn_const
-  choose g hg m using fun i j : Fin n => hH.isCompact.exists_isMaxOn ⟨1, H.one_mem⟩
-    (continuousOn_pi.1 (continuousOn_pi.1 h1 i) j).norm
-  obtain ⟨c, c0, c1, hc⟩ := exists_lt (X := Matrix.of fun i j => ((gen ρ (g i j)).val - 1) i j)
-    fun i j => lt_of_red (hr _ (hg i j)) i j
-  exact ⟨c, c0, c1, fun x hx i j => (isMaxOn_iff.1 (m i j) x hx).trans (hc i j)⟩
-
-def Tri (H : Subgroup G) (u : G → Mx l n) : Prop :=
-  ∀ g ∈ H, J 0 (u g) ∧ ∀ i, u g i i = (eps l g ^ i.val)⁻¹
 def ZZ (l n : ℕ) [Fact l.Prime] (H : Subgroup G) : Set (Rep n (Ol l)) :=
   {σ | IsRep H σ ∧ (∀ g ∈ H, red σ g = 1) ∧ Flag H σ 1}
-
-lemma mkCurve (hH : IsClosed (H : Set G)) {ρ : Rep n (Ol l)} (hρ : ρ ∈ ZZ l n H)
-    {γ γ' : Ol l → Mx l n} (p : Pth γ γ') {V : Ol l × G → Mx l n} (hV : V ∈ BoundedAnalyticFamilyAlgebra l n H)
-    (hm : ∀ s, IsHom H fun g => V (s, g)) (h1 : ∀ s, V (s, 1) = 1) (ht : ∀ s, Tri H fun g => V (s, g))
-    {a : Ol l → Ol l} (ha : IsUniformLimitOfPolynomials fun s => ((a s : Ql l) : ℂ_[l])) {c : ℝ} (c1 : c < 1)
-    (hc : ∀ s, ∀ g ∈ H, EntrywiseNormLe c (sc (a s : Ql l) (V (s, g)) - 1)) : ∃ r : Ol l → Rep n (Ol l),
-    (∀ s, ∀ g ∈ H, (gen (r s) g).val = γ s * sc (a s : Ql l) (V (s, g)) * γ' s) ∧ Fam H (red ρ) r ∧
-      (∀ g ∈ H, HasAnalyticEntries fun s => (gen (r s) g).val) ∧ ∀ s, r s ∈ ZZ l n H := by
-  obtain ⟨d, -, d1, hd⟩ := unif_lt hH hρ.1 hρ.2.1
-  have hW := (BoundedAnalyticFamilyAlgebra l n H).mul_mem ((BoundedAnalyticFamilyAlgebra l n H).mul_mem (BoundedAnalyticFamilyAlgebra.mem_boundedAnalyticFamilyAlgebra_of_hasAnalyticEntries p.an) (BoundedAnalyticFamilyAlgebra.sc hV ha)) (BoundedAnalyticFamilyAlgebra.mem_boundedAnalyticFamilyAlgebra_of_hasAnalyticEntries p.an')
-  have w1 : ∀ s, γ s * sc (a s : Ql l) (V (s, 1)) * γ' s = 1 := fun s => by
-    rw [h1, sc_id, mul_one, p.inv]
-  obtain ⟨r, r1, r2, r3⟩ := build (H := H) (fun s g => γ s * sc (a s : Ql l) (V (s, g)) * γ' s) ρ
-    (fun s x hx y hy => by
-      rw [show V (s, x * y) = _ from hm s x hx y hy, sc_mul _ (ht s x hx).1 (ht s y hy).1]
-      simp only [mul_assoc]; rw [← mul_assoc (γ' s), p.inv', one_mul]) w1
-    ⟨_, max_lt c1 d1, fun s g hg => EntrywiseNormLe.tr (Y := 1) (by
-      have := ((p.le s).mul_l (hc s g hg)).mul_r (p.le' s)
-      rw [mul_sub, sub_mul, mul_one, p.inv] at this
-      exact this.mono (le_max_left _ _)) ((hd g hg).symm.mono (le_max_right _ _))⟩
-    (fun ε he => (hW.2.1 ε he).imp fun U u => ⟨u.1, fun g x y s => by
-      rw [← w1 s]; exact u.2 g x y s⟩) hW.2.2
-  refine ⟨r, r1, r2, r3, fun s => ⟨(r2.mem s).1, fun g hg => ((r2.mem s).2 g hg).trans (hρ.2.1 g hg),
-    fun _ _ _ _ => by simp, ⟨γ' s, γ s, p.inv' s, p.inv s⟩, fun g hg => ?_⟩⟩
-  have : γ' s * (gen (r s) g).val * γ s = sc (a s : Ql l) (V (s, g)) := by
-    rw [r1 s g hg]; simp only [← mul_assoc, p.inv', one_mul]; rw [mul_assoc, p.inv', mul_one]
-  simp only [Units.val_mul, Units.inv_mk, this]
-  exact ⟨fun i j x => sc_J (ht s g hg).1 i j x, fun i => by simpa [sc] using (ht s g hg).2 i⟩
-
-lemma std {σ : Rep n (Ol l)} (h : Flag H σ 1) : ∃ a a' : Mx l n, EntrywiseNormLe 1 a ∧ EntrywiseNormLe 1 a' ∧ a * a' = 1 ∧
-    Tri H fun g => a' * (gen σ g).val * a := by
-  obtain ⟨-, X, hX⟩ := h
-  obtain ⟨g₀, hg⟩ := LiftingRingComputation.iwasawa (O := Ol l) X⁻¹
-  refine ⟨(gen (fun _ => g₀) 1).val, (gen (fun _ => g₀⁻¹) 1).val, le_gen _ _, le_gen _ _,
-    by rw [← Units.val_mul, gen, gen, ← map_mul, mul_inv_cancel, map_one, Units.val_one], fun g x => ?_⟩
-  set β := (Matrix.GeneralLinearGroup.map (algebraMap (Ol l) (Ql l)) g₀)⁻¹ * X⁻¹ with hβ
-  have b : J 0 β.val := fun i j x => hg i j x
-  have u : J 0 (X * gen σ g * X⁻¹).val := fun i j y => (hX g x).1 y
-  have e : (gen (fun _ => g₀⁻¹) 1).val * (gen σ g).val * (gen (fun _ => g₀) 1).val =
-      β.val * (X * gen σ g * X⁻¹).val * β⁻¹.val := by
-    simp only [← Units.val_mul, hβ, gen, map_inv]; congr 1; group
-  simp only [e]
-  exact ⟨(b.mul u).mul b.inv, fun i => by rw [b.conj_diag u, (hX g x).2]; simp⟩
-
-lemma point (hc : T.Curve) (ra : T.RegAlg) (hk : FiniteDimensional ℚ k) (hP : P.IsMaximal)
-    (hl : (l : Zb) ∉ P) {φ : G} (hφ : IsFrob k P φ) {κ : G → Ql l} (hκ : Kap k P φ κ)
-    {ρ σ : Rep n (Ol l)} (hρ : ρ ∈ ZZ l n (loc k P)) (hσ : σ ∈ ZZ l n (loc k P)) {a a' : Mx l n}
-    (a1 : EntrywiseNormLe 1 a) (a2 : EntrywiseNormLe 1 a') (a3 : a * a' = 1)
-    (t : Tri (loc k P) fun g => a' * (gen σ g).val * a) {f} (hf : Reg (loc k P) (red ρ) f)
-    (f0 : f σ ≠ 0) : ∃ b N : Mx l n, J 1 (b - 1) ∧ Sup N ∧
-      (∃ c < 1, ∀ g ∈ loc k P, ∀ i : Fin n, ‖(eps l g ^ i.val)⁻¹ - 1‖ ≤ c) ∧
-      ∀ᶠ m : ℕ in atTop, ∀ τ : Rep n (Ol l), (∀ g ∈ loc k P, (gen τ g).val =
-        a * sc (((l : Ol l) ^ m : Ol l) : Ql l) (b * expNilpotentModel κ N g * uinv b) * a') → f τ ≠ 0 := by
-  have hH := goodLoc l k P Fact.out hk hP
-  have a4 := mul_eq_one_comm.1 a3
-  have wm : ∀ X Y : Mx l n, a' * (X * Y) * a = a' * X * a * (a' * Y * a) := fun X Y => by
-    simp only [mul_assoc]; rw [← mul_assoc a, a3, one_mul]
-  have hu : IsHom (loc k P) fun g => a' * (gen σ g).val * a := fun x hx y hy => by
-    simp only [hσ.1.1.gen x hx y hy, Units.val_mul, wm]
-  have u1 : a' * (gen σ 1).val * a = 1 := by rw [hσ.1.1.gen.one]; simpa using a4
-  have cu : ContinuousOn (fun g => a' * (gen σ g).val * a) (loc k P) :=
-    (continuousOn_const.mul hσ.1.2).mul continuousOn_const
-  obtain ⟨b, N, b1, b2, b3⟩ := classify hk hP hl hφ hκ hu u1 cu (fun g x => (t g x).1)
-    (fun g x => (t g x).2) fun τ hτ => by
-      have : ∀ m : ℕ, a' * (gen σ τ).val ^ m * a = (a' * (gen σ τ).val * a) ^ m := fun m => by
-        induction m with
-        | zero => simp [a4]
-        | succ m ih => rw [pow_succ, wm, ih, pow_succ]
-      rw [← this, ← wm, ← wm, ← Units.val_mul, tameRel hk hP hl hφ hσ.1 hσ.2.1 hτ]; simp
-  obtain ⟨c, -, c1, hc'⟩ := unif_lt hH.1 hσ.1 hσ.2.1
-  have nr : ∀ g ∈ loc k P, EntrywiseNormLe c (a' * (gen σ g).val * a - 1) := fun g x => by
-    simpa only [mul_sub, sub_mul, mul_one, a4] using (a2.mul_l (hc' g x)).mul_r a1
-  obtain ⟨r, r1, r2, r3, -⟩ := mkCurve hH.1 hρ (Pth.const a1 a2 a3) (BoundedAnalyticFamilyAlgebra.of_cont hH.1 cu)
-    (fun _ => hu) (fun _ => u1) (fun _ => t) (a := id) an_coe_id c1 fun s g x => by
-      rw [← sc_id (id s : Ol l), ← sc_sub]; exact sc_le _ (nr g x)
-  have ext := (ra l n _ (red ρ)).2.2.2.2 hH f hf
-  refine ⟨b, N, b1, b2, ⟨c, c1, fun g x i => by simpa [(t g x).2 i] using nr g x i i⟩, ?_⟩
-  refine ((hc l n _ _ r hH r2 r3).1 f 1 hf ?_).mono fun m hm τ hτ => ?_
-  · rwa [ext _ (r2.mem 1) σ fun g x => gen_ext (by
-      rw [r1 1 g x]; simp only [id, OneMemClass.coe_one, sc_one, ← mul_assoc, a3, one_mul]
-      rw [mul_assoc, a3, mul_one])]
-  · rwa [← ext _ (r2.mem _) τ fun g x => gen_ext (by rw [r1 _ g x, hτ g x, ← b3 g x]; rfl)]
 
 end LocalLiftingRing.B
 end

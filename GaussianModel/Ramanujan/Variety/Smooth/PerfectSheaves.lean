@@ -65,10 +65,6 @@ end ProjDimLE
 
 namespace Perfect
 
-theorem of_isoOn [Module.Finite X.A N] (h : X.Perfect M) (i : X.IsoOn .univ f) : X.Perfect N := ⟨‹_›, h.bounded.imp fun _ => i.projDimLE_iff.1⟩
-theorem of_equiv (h : X.Perfect M) (e : M ≃ₗ[X.A] N) : X.Perfect N := 
-  have := h.finite; have := Module.Finite.equiv e; h.of_isoOn (.of_bijective (f := e.1) e.bijective)
-
 theorem exists_bound (h : X.Perfect M) (h' : X.Perfect N) : ∃ n, X.ProjDimLE .univ M n ∧ X.ProjDimLE .univ N n :=
   h.bounded.elim fun m p => h'.bounded.elim fun n q => ⟨max m n, p.mono le_rfl (by simp), q.mono le_rfl (by simp)⟩
 
@@ -80,9 +76,6 @@ theorem tensor (h : X.Perfect M) (h' : X.Bundle N) : X.Perfect (M ⊗[X.A] N) :=
 
 variable (i : X.InjOn .univ f) (e : X.ExactOn .univ f g) (s : X.SurjOn .univ g)
 include i e s
-
-theorem kernel [Module.Finite X.A M] (hN : X.Perfect N) (hP : X.Perfect P) : X.Perfect M :=
-  ⟨‹_›, (hN.exists_bound hP).imp fun n p => .kernel i e s p.1 (p.2.mono le_rfl n.le_succ)⟩
 
 end Perfect
 
@@ -167,20 +160,6 @@ theorem Perfect.trans {J : Ideal X.A} [X.Homog J] (h : X.Perfect (X.A ⧸ J)) [M
     have : IsNoetherianRing (X.cut J).A := inferInstanceAs (IsNoetherianRing (X.A ⧸ J))
     exact .cokernel (f := u.ker.subtype.restrictScalars X.A) (g := u.restrictScalars X.A) (.of_injective u.ker.injective_subtype)
       (.of_exact u.exact_subtype_ker_map) (.of_surjective s) (ih inferInstance ((ProjDimLE.succ_iff s).1 p)) ((h.mono le_rfl (c.le_add_right (n + 1))).pow r)
-
-theorem IsLocalCompleteIntersection.cut {J : Ideal X.A} [X.Homog J] (h : X.IsLocalCompleteIntersection J) (t : X.Form) (ht : t.val ∈ J)
-    (n : ∀ x ∈ X.zeros J, ∀ b ∉ x.ideal, b * t.val ∉ x.ideal * J) : (X.cut (.span {t.val})).IsLocalCompleteIntersection (J.map (X.cutMap _).ring) := fun y hy => by
-  have hx := (Map.le_pt _).2 hy
-  obtain ⟨l, e⟩ := h _ hx
-  obtain ⟨l, e, -⟩ := e.exchange hx ht (n _ hx)
-  exact ⟨_, e.cut⟩
-
-theorem IsLocalCompleteIntersectionOf.cut {J : Ideal X.A} [X.Homog J] {c : ℕ} (h : X.IsLocalCompleteIntersectionOf J c) (t : X.Form) (ht : t.val ∈ J)
-    (n : ∀ x ∈ X.zeros J, ∀ b ∉ x.ideal, b * t.val ∉ x.ideal * J) : (X.cut (.span {t.val})).IsLocalCompleteIntersectionOf (J.map (X.cutMap _).ring) (c - 1) := fun y hy => by
-  have hx := (Map.le_pt _).2 hy
-  obtain ⟨l, e, rfl⟩ := h _ hx
-  obtain ⟨l, e, p⟩ := e.exchange hx ht (n _ hx)
-  exact ⟨_, e.cut, by simp [← p]⟩
 
 omit [IsNoetherianRing X.A] in
 theorem Point.Equations.flat_pow {J : Ideal X.A} [X.Homog J] {y : (X.cut J).Point} {l : List X.Form} (h : ((X.cutMap J).pt y).Equations J l) (n : ℕ) :

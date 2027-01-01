@@ -72,10 +72,6 @@ def Degrees.Frame.cross [Fintype V] [Fintype ι] {K : Type} [OpField K] [Consts 
         (by simpa [isUnit_iff_rank.1 unit] using (h (u, r) (v, r) s (mem m r)).1)
       simpa [mul f m, e] using rank_mul_le_right (∑ r, f r * F.act (v, r) (v, r) 1) (∑ r, F.act (u, r) (v, r) s) }
 
-def Rows.IsTrue.cross [Fintype V] [Fintype ι] {B : Fibration X} {t : ι → P → ℝ} {F : Rows B fun p : V × ι => D p.1 + t p.2} {ρ} (h : F.IsTrue ρ) : Cross X D F.ring :=
-  Degrees.Frame.cross (t := t) F (by simpa only [h.rank, ← Finset.sum_div] using div_self_le_one _) fun p q s m =>
-    ⟨h.le_norm (v := p) (w := q) m, h.calm (u := p) (v := p) (w := q) (a := 0) (y := s) (Submodule.subset_span ⟨0, zero_mem _, s, m, by simp, Prod.ext (map_zero _) rfl⟩)⟩
-
 namespace Cross
 
 variable (ℓ : Cross X D A) {α : Type*} {l : Filter α} {𝒱 : α → Bound.Flat.Values} {J I E : Type} {W : ∀ i, Ops (J ⊕ I ⊕ E) (𝒱 i)} {m : α → ℝ}

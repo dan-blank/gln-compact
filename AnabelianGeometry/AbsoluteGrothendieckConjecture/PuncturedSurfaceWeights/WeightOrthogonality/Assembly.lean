@@ -13,54 +13,6 @@ theorem cusp_of_cc {F : Type} [Group F] [TopologicalSpace F] [IsTopologicalGroup
   obtain ⟨t, ht⟩ := h
   exact ⟨j, t, ht ▸ hd⟩
 
-theorem z03_of (hDBL : ExistsSurfaceDouble p) (hGRP : MaximalityPassesToDouble p) (hCuspFormOfCuspidalRep : CuspProperties p) (hPHI : ActionExtendsToDouble p)
-    (hSC : SC_Cut p) (hORC : CuspLiftsOrthogonal p) (hKR3 : OrthogonalProcyclicSharpCount p) : CuspSupportTripod p := by
-  intro H0 F _ _ _ _ _ _ ρ g n α β x hM hg hn d hd
-  subst hg hn
-  by_contra hdc
-  have hPF : ProP p F := hM.1.2.2.1
-  have hp2 : p ≠ 2 := hM.1.1
-  have hd1 : d ≠ 1 := by
-    rintro rfl
-    exact hdc ⟨0, 1, (Cyc _).one_mem⟩
-  obtain ⟨c, hdc', hcmax⟩ := AbsoluteGrothendieck.ProcyclicUniformWeights.MalnormalProcyclic.exists_mem_cyc_maxCyc p hPF hd1
-  obtain ⟨w, hw⟩ := (hSC H0 F ρ hM.1).1 d hd hd1 c hdc'
-  obtain ⟨D, _, _, _, _, _, _, A, B, i, i', r, t, c0, hD, hn1⟩ := hDBL F 0 3 α β x hPF hM.2.1
-  have hORW := weights_orthogonal_in_double p hGRP hPHI H0 F ρ 0 3 α β x hM D _ A B i i' r t c0 hD hn1
-  obtain ⟨hG1, hG2, -⟩ := hGRP F 0 3 α β x hPF hM.2.1 D _ A B i i' r t c0 hD
-  obtain ⟨hC1, hC2, -⟩ := hCuspFormOfCuspidalRep hp2 F 0 3 α β x hPF hM.2.1
-  have hOC := hORC F 0 3 α β x hPF hM.2.1 D _ A B i i' r t c0 hD (by norm_num)
-  let cs : Fin 4 → D := fun k => if h : (k : ℕ) < 3 then i (x ⟨k, h⟩) else i c
-  have e1 : ∀ (k : Fin 4) (hk : (k : ℕ) < 3), cs k = i (x ⟨k, hk⟩) := fun k hk => dif_pos hk
-  have e2 : ∀ k : Fin 4, ¬ (k : ℕ) < 3 → cs k = i c := fun k hk => dif_neg hk
-  have hall : ∀ k l, OrthAll p (cs k) (cs l) := by
-    intro k l
-    by_cases hk : (k : ℕ) < 3 <;> by_cases hl : (l : ℕ) < 3
-    · rw [e1 k hk, e1 l hl]; exact (hOC ⟨l, hl⟩ (x ⟨k, hk⟩)).1
-    · rw [e1 k hk, e2 l hl]; exact (hOC ⟨k, hk⟩ c).2
-    · rw [e2 k hk, e1 l hl]; exact (hOC ⟨l, hl⟩ c).1
-    · rw [e2 k hk, e2 l hl]; exact hORW c c w w hw hw (by omega)
-  have hmax : ∀ k, MaxCyc (cs k) := by
-    intro k
-    by_cases hk : (k : ℕ) < 3
-    · rw [e1 k hk]; exact hG1 _ (hC1 _)
-    · rw [e2 k hk]; exact hG1 _ hcmax
-  have hnc : ∀ k l, k ≠ l → ¬ ConjCyc (cs k) (cs l) := by
-    intro k l hkl hcc
-    by_cases hk : (k : ℕ) < 3 <;> by_cases hl : (l : ℕ) < 3
-    · rw [e1 k hk, e1 l hl] at hcc
-      exact hC2 _ _ (fun h => hkl (Fin.ext (Fin.mk.inj_iff.1 h))) (hG2 _ _ hcc)
-    · rw [e1 k hk, e2 l hl] at hcc
-      exact hdc (cusp_of_cc x hdc' _ (hG2 _ _ hcc))
-    · rw [e2 k hk, e1 l hl] at hcc
-      exact hdc (cusp_of_cc x hdc' _ (AbsoluteGrothendieck.ProcyclicUniformWeights.UniformWeights₂.conjCyc_symm₂ (hG2 _ _ hcc)))
-    · have := k.isLt
-      have := l.isLt
-      exact hkl (Fin.ext (by omega))
-  have := hKR3 D _ A B 4 cs ⟨hD.1, hD.2.1, hmax, hnc,
-    fun W hWn hWo g' a' b' hS k l y y' hy hy' => hall k l W hWn hWo g' a' b' hS y y' hy hy'⟩
-  omega
-
 theorem cusp_support_of_no_stable_class_of_hypotheses (hDBL : ExistsSurfaceDouble p) (hGRP : MaximalityPassesToDouble p) (hPHI : ActionExtendsToDouble p) (hSC : SC_Cut p)
     (hFIN : AuxiliaryFinalStatement p) (hKR : OrthogonalProcyclicFiniteness p) : CuspSupportOfNoStableClass p := by
   intro H0 F _ _ _ _ _ _ ρ g n α β x hM hNS d hd

@@ -58,33 +58,4 @@ theorem charpolyRev_eq [IsDomain B] [CharZero B] {M N : Matrix n n B} (h : ∀ k
   congr 1
   exact Finset.sum_congr rfl fun i _ => by rw [h, ih _ (by omega)]
 
-theorem coeff_mem (R : Subring B) (hR : ∀ (b : B) (k : ℕ), b * (k + 1) ∈ R → b ∈ R) {M : Matrix n n B}
-    (h : ∀ k : ℕ, (M ^ k).trace ∈ R) (k : ℕ) : M.charpolyRev.coeff k ∈ R := by
-  induction k using Nat.strong_induction_on with | _ k ih =>
-  rcases k with _ | k
-  · rw [coeff_zero]; exact one_mem _
-  refine hR _ k ?_
-  rw [newton]
-  exact neg_mem (sum_mem fun i _ => mul_mem (ih _ (by omega)) (h _))
-
-theorem isIntegral_coeff {A : Type} [CommRing A] [Algebra A B] {M : Matrix n n B} (h : IsIntegral A M) (k : ℕ) :
-    IsIntegral A (M.charpolyRev.coeff k) := by
-  obtain ⟨f, hf, h⟩ := h
-  rw [← reverse_charpoly, coeff_reverse]
-  refine isIntegral_coeff_of_dvd (f ^ Fintype.card n) _ (hf.pow _) M.charpoly_monic ?_ _
-  have key (g : B[X]) : charmatrix M ∣ scalar n g - (C : B →+* B[X]).mapMatrix (aeval M g) := by
-    induction g using Polynomial.induction_on with
-    | C a => exact ⟨0, by simp [algebraMap_eq_diagonal]⟩
-    | add a b ha hb => simpa only [map_add, add_sub_add_comm] using dvd_add ha hb
-    | monomial m a ih =>
-      rw [pow_succ, ← mul_assoc, mul_comm _ X]
-      generalize C a * X ^ m = g at ih ⊢
-      convert dvd_add (ih.mul_right (scalar n X)) (dvd_mul_right _ ((C : B →+* B[X]).mapMatrix (aeval M g))) using 1
-      rw [← (scalar_commute X (fun _ => Commute.all _ _) _).eq]
-      simp only [map_mul, aeval_X, charmatrix]
-      noncomm_ring
-  obtain ⟨Q, hQ⟩ := key (f.map (algebraMap A B))
-  rw [aeval_map_algebraMap, aeval_def, h, map_zero, sub_zero] at hQ
-  exact ⟨Q.det, by simpa [charpoly] using congrArg det hQ⟩
-
 end ArtinSoluble.Newton

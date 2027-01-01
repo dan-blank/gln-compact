@@ -34,8 +34,6 @@ structure Slopes (σ : Stability D) (δ : D → ℝ) (a b : ℝ) (E : D) : Prop 
   sub {A B : D} : IsExt A E B → InHeart σ A → InHeart σ B → a * rank σ A ≤ δ A
   quot {A B : D} : IsExt A E B → InHeart σ A → InHeart σ B → δ B ≤ b * rank σ B
 
-def Slight (σ : Stability D) (up : D → D) (κ : ℝ) : Prop := ∀ E, ∃ f : E ⟶ up E, ConeLE σ.mass f (κ * σ.mass E)
-
 def Natural (Φ : D ⥤ D) (ν : ∀ E, E ⟶ Φ.obj E) : Prop := ∀ ⦃A B⦄ (f : A ⟶ B), f ≫ ν B = ν A ≫ Φ.map f
 
 variable (D) in
@@ -55,10 +53,6 @@ namespace Point
 variable (L : Point D)
 
 abbrev fib (E : D) : D := cone (L.x E)
-
-def Kills {T : D} : ℕ → ∀ {E : D}, (T ⟶ E) → Prop
-  | 0, _, e => e = 0
-  | n + 1, E, e => Kills n (e ≫ L.x E)
 
 inductive IsPow : ℕ → ∀ {A E : D}, (A ⟶ E) → Prop
   | zero {A E : D} (y : A ⟶ E) : IsIso y → IsPow 0 y

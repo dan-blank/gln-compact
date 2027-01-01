@@ -226,8 +226,6 @@ def InducedPairNoPole [Fact AutomorphicRepresentationsGL.CharCusp] : Prop := ∀
   ExactInductionAtSplit C.le {cf (θ.hmul μ).cusp one_pos} {cf Sg two_pos} → ∀ t, ¬ RankinSelbergTheory.Du Sg π t
 def SplFd : Prop := ∀ (k k' : Fld) [NumberField k] [NumberField k'] (h : k ≤ k') v w e,
   IsSplitCompletionIso (incl h) v w e → fd h w = 1
-def GamCont : Prop := ∀ (u₁ u₂ : ℂ) (k : Fld) [NumberField k] (w : CP k) (l : ℤ) (t : ℝ),
-  ContinuousOn (datumArchGammaFactor u₁ u₂ w l t) {s | max |u₁.re| |u₂.re| < s.re ∧ s.re < 1 - max |u₁.re| |u₂.re|}
 end BaseChangeAndInduction.QuadraticBaseChangeDatum
 end
 end

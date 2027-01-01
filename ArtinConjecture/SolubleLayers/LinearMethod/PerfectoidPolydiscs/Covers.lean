@@ -1,8 +1,0 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.FractionsDefs
-import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.Defs
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Covers.Defs
-import ArtinConjecture.SolubleLayers.Algebra.TateAlgebras.WeierstrassPreparation
-import ArtinConjecture.SolubleLayers.PadicPeriods.Boundary.IsometryExtension
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Polydiscs.HolomorphicFunctions
-import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.ModelCoordinates
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Radical.Main

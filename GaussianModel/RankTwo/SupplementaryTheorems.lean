@@ -5,7 +5,6 @@ import Reciprocity.AllWeights.AutomorphicForms.AdmissibleFields.HypothesisClasse
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GoodField.Theorem
 import GaussianModel.SteinbergForms.ArithmeticGroups.AdelesAwayFromPrimes
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.GaussianField.LocalFactors
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.RationalField.QuadraticDecompositionLaw
 import GaussianModel.SteinbergForms.TrueCovers.Patching.Main
 import GaussianModel.SteinbergForms.TrueCovers.StandardLFunction.Main
 import GaussianModel.Foundations.CompactLieGroups.NearestOrbitPoint

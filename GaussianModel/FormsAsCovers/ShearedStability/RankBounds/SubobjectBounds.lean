@@ -18,22 +18,11 @@ def Ceil (σ : Stability D) (δ : D → ℝ) (c : ℝ) (E : D) : Prop := ∀ ⦃
 
 namespace Splits
 
-theorem left (t : Splits σ A E B) (h : σ.above (-(π / 2)) E) : InHeart σ A := ⟨t.1.above₁ h t.3, t.2⟩
 theorem right (t : Splits σ A E B) (h : σ.below (π / 2) E) : InHeart σ B := ⟨t.3, t.1.below₃ t.2 h⟩
-theorem top (h : σ.below (π / 2) E) : Splits σ E E 0 := ⟨.id_zero _ (isZero_zero _), h, .zero (isZero_zero _)⟩
-theorem bot (h : σ.above (-(π / 2)) E) : Splits σ 0 E E := ⟨.zero_id (isZero_zero _) _, .zero (isZero_zero _), h⟩
-
-theorem cut (σ : Stability D) (θ : ℝ) (E : D) (l : -(π / 2) ≤ θ := by angles) (l' : θ ≤ π / 2 := by angles) :
-    Splits σ (σ.lo θ E) E (σ.hi θ E) := ⟨σ.isExt θ E, (σ.below_lo θ E).mono l', (σ.above_hi θ E).mono l⟩
-
 end Splits
-
-theorem heart_rank_nonneg [IsTriangulated D] (h : InHeart σ E) : 0 ≤ rank σ E := rank_eq_proj σ ▸ σ.proj_nonneg (Between.mono h)
 
 theorem Floor.mono (h : Floor σ δ b E) (l : b ≤ c := by linarith) : Floor σ δ c E := fun _ _ t => by linarith [h t]
 theorem Ceil.mono (h : Ceil σ δ b E) (l : b ≤ c := by linarith) : Ceil σ δ c E := fun _ _ t => (h t).trans l
-theorem Floor.of_iso (h : Floor σ δ b E) (e : E ≅ X) : Floor σ δ b X := fun _ _ t => h ⟨t.1.iso₂ e.symm, t.2, t.3⟩
-theorem Ceil.of_iso (h : Ceil σ δ b E) (e : E ≅ X) : Ceil σ δ b X := fun _ _ t => h ⟨t.1.iso₂ e.symm, t.2, t.3⟩
 theorem Floor.ceil (h : Floor σ δ b E) (add : TriAdditive δ) : Ceil σ δ (b + δ E) E := fun _ _ t => by linarith [h t, add t.1]
 theorem Ceil.floor (h : Ceil σ δ c E) (add : TriAdditive δ) : Floor σ δ (c - δ E) E := fun _ _ t => by linarith [h t, add t.1]
 
@@ -63,46 +52,5 @@ theorem Ceil.ext (add : TriAdditive δ) (t : IsExt X Y Z) (h : Ceil σ δ c X) (
 
 theorem Floor.ext (add : TriAdditive δ) (t : IsExt X Y Z) (h : Floor σ δ c X) (k : Floor σ δ c' Z) : Floor σ δ (c + c') Y :=
   ((Ceil.ext add t (h.ceil add) (k.ceil add)).floor add).mono (by linarith [add t])
-
-theorem Floor.sub (h : Floor σ δ b Y) (t : IsExt X Y Z) (z : σ.above (-(π / 2)) Z) : Floor σ δ b X := fun _ _ s =>
-  have ⟨_, u, v⟩ := s.1.assoc t; h ⟨u, s.2, v.above₂ s.3 z⟩
-
-theorem Ceil.quot (h : Ceil σ δ b Y) (t : IsExt X Y Z) (x : σ.below (π / 2) X) : Ceil σ δ b Z := fun _ _ s =>
-  have ⟨_, u, v⟩ := t.assoc' s.1; h ⟨v, u.below₂ x s.2, s.3⟩
-
-theorem Ceil.exists_best (add : TriAdditive δ) (h : Ceil σ δ c E) (p : 0 < s) : ∃ A B, Splits σ A E B ∧ Ceil σ δ s A ∧ Floor σ δ s B := by
-  let S := {x | ∃ A B, Splits σ A E B ∧ δ B = x}
-  obtain ⟨_, ⟨A, B, t, rfl⟩, l⟩ := exists_lt_of_lt_csSup (s := S) ⟨_, _, _, .cut σ 0 E, rfl⟩ (sub_lt_self (sSup S) p)
-  have k : Ceil σ δ (sSup S) E := fun A B t => le_csSup ⟨c, fun _ ⟨_, _, t, e⟩ => e ▸ h t⟩ ⟨A, B, t, rfl⟩
-  have := add t.1
-  exact ⟨A, B, t, (((k.floor add).sub t.1 t.3).ceil add).mono, ((k.quot t.1 t.2).floor add).mono⟩
-
-theorem Steep.bottom (h : Steep σ δ β) (e : σ.Between (-(π / 2) - β) (-(π / 2) + β) E) (add : TriAdditive δ) : β * σ.mass E ≤ -δ E := by
-  simpa [add.shift_neg_one] using h (e.shift (-1))
-
-theorem Steep.ceil (h : Steep σ δ β) (add : TriAdditive δ) (p : 0 ≤ β) (e : σ.below (-(π / 2) + β) E) : Ceil σ δ 0 E := fun _ B t => by
-  linarith [h.bottom ⟨t.3.mono, t.1.below₃ t.2 e⟩ add, mul_nonneg p (σ.mass_nonneg B)]
-
-theorem mul_mass_le_rank (l : β ∈ Icc 0 1) (h : σ.Between (-(π / 2) + β) (π / 2 - β) E) : β * σ.mass E ≤ 2 * rank σ E := by
-  have := l.1
-  have k := σ.mass_mul_cos_le (θ := 0) (w := π / 2 - β) h.mono (by angles)
-  have s : β ≤ 2 * sin β := by nlinarith [sin_ge_sub_cube l.1, l.2, mul_nonneg l.1 l.1, mul_nonneg l.1 (sub_nonneg.2 l.2)]
-  rw [cos_pi_div_two_sub, ← rank_eq_proj] at k
-  nlinarith [σ.mass_nonneg E]
-
-theorem Steep.mass_le (h : Steep σ δ β) (add : TriAdditive δ) (l : β ∈ Icc 0 1) (e : InHeart σ E) (f : Floor σ δ b E) (g : Ceil σ δ c E) :
-    β * σ.mass E ≤ b + c + 2 * rank σ E := by
-  have := l.1; have := l.2; have := pi_gt_three
-  have t := Splits.cut σ (π / 2 - β) E
-  have u := Splits.cut σ (-(π / 2) + β) (σ.lo (π / 2 - β) E)
-  have v := t.left e.1
-  rw [← σ.mass_lo_add_hi (π / 2 - β) E, ← σ.mass_lo_add_hi (-(π / 2) + β) (σ.lo (π / 2 - β) E)]
-  linarith [g t, f.sub t.1 t.3 u, h (e.2.between_hi (π / 2 - β)).mono, h.bottom (v.1.between_lo (-(π / 2) + β)).mono add,
-    mul_mass_le_rank l (σ.between_slice _ _ E), rank_additive σ t.1, rank_additive σ u.1, heart_rank_nonneg (t.right e.2),
-    heart_rank_nonneg (u.left v.1)]
-
-theorem Steep.tilt (h : Steep σ δ β) (l : |s| ≤ β / 2) : Steep σ (fun E => δ E - s * rank σ E) (β / 2) := fun E e => by
-  have := abs_nonneg s
-  linarith [h e.mono, ((isTest_rank σ).const_mul s).le E, mul_le_mul_of_nonneg_right l (σ.mass_nonneg E)]
 
 end FormsAsCovers.Shear

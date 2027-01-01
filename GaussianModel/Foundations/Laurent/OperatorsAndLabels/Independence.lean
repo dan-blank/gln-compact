@@ -104,8 +104,6 @@ theorem exists_copy [Nominal β] (a : x ⫫ z) (y : β) : ∃ g : Sym, g • x =
   obtain ⟨T, c, l, k⟩ := a.exists_countable
   exact (l.exists_copy c (Nominal.lies y)).imp fun g h => ⟨h.1, symm ⟨T, k, h.2⟩⟩
 
-theorem fixed (a : x ⫫ x) (g : Sym) : g • x = x := let ⟨_, l, k⟩ := a; (l.inter k).fixed (by simp)
-
 end Apart
 
 theorem apart_comm : x ⫫ y ↔ y ⫫ x := ⟨.symm, .symm⟩

@@ -61,17 +61,6 @@ theorem jointSectionLowerRightBlock_apply (X : Fin (j - r) × Fin r → Q.y.K) (
     rw [dif_neg (fun hh => hle (by rw [e1, e2] at hh; exact hh.2.2)), dif_neg hab]
     rw [dif_neg (fun hh => by rw [e2] at hh; omega), dif_neg (fun hh => by rw [e1] at hh; omega)]
 
-theorem jointUnipotentUpperRightBlock_apply (z : Fin r × Fin (n - j - 1) → Q.x.K) (i : Fin r) (b : Fin (n - r)) :
-    JointUnipotentUpperRightBlock Q h z i b = if hb : j + 1 ≤ r + b.val then z (i, ⟨r + b.val - j - 1, by omega⟩) else 0 := by
-  simp only [JointUnipotentUpperRightBlock, toBlocks₁₂, of_apply, submatrix_apply, QL.nZ]
-  have e1 : (eN h (.inl i)).val = i.val := rfl
-  have e2 : (eN h (.inr b)).val = r + b.val := rfl
-  rw [if_neg (fun hh => by have := congrArg Fin.val hh; rw [e1, e2] at this; omega)]
-  by_cases hb : j + 1 ≤ r + b.val
-  · rw [dif_pos ⟨by rw [e1]; exact i.isLt, by rw [e2]; exact hb⟩, dif_pos hb]
-    congr 2 <;> simp [e1, e2]
-  · rw [dif_neg (fun hh => hb (by rw [e2] at hh; exact hh.2)), dif_neg hb]
-
 theorem sub_A0 (X : Fin (j - r) × Fin r → Q.y.K) (yd : TYd n r j → Q.y.K) (yk : TYk n r j → Q.x.K) :
     (Q.uJ n r j X yd yk (fun _ => 0)).submatrix (eN h) (eN h) = fromBlocks 1 0 (JointSectionLowerLeftBlock Q h X yd yk) (JointSectionLowerRightBlock Q h X yd yk) := by
   rw [← fromBlocks_toBlocks ((Q.uJ n r j X yd yk (fun _ => 0)).submatrix (eN h) (eN h))]

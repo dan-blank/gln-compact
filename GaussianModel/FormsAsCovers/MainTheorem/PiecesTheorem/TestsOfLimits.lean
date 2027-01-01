@@ -63,9 +63,6 @@ theorem keeps' {X : c.Sub} (h : c.IsSub T X) {a : B.seqs J} (l : Lies Tᶜ a.1) 
 
 end IsSub
 
-theorem keeps_copy {m X a} (g) (h : Keeps (c.ρ m (copy g⁻¹ a)) X) : Keeps (c.ρ m a) (perm (spare g) X) := by
-  rw [c.smul m g (a := copy g⁻¹ a) (smul_inv_smul ..).symm, Keeps, img_smul]; exact (perm _).mono h
-
 theorem lies_inv {α : Type} [MulAction Laurent.Sym α] {g : Laurent.Sym} {a : α} (l : Lies (g '' T)ᶜ a) : Lies Tᶜ (g⁻¹ • a) :=
   (l.image g⁻¹).mono (by rintro _ ⟨s, m, rfl⟩ n; exact m ⟨_, n, by simp⟩)
 

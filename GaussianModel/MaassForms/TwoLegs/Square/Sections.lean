@@ -57,9 +57,6 @@ def cls : Class L where
     rw [← comap_sup_pow i]
     exact (excess_comap_le₄ ..).trans (by nlinarith)
 
-theorem neutral_le : Neutral ≤ J.cls := fun ι _ X n ε e => J.rk_lt.mono fun K lt =>
-  ⟨X, n, by linarith, by rw [excess_eq_zero₂.2 le_sup_left]; exact mul_nonneg e.le (sub_pos.2 lt).le⟩
-
 theorem closed : J.cls.Closed := fun ι _ => isClosed_of_closure_subset fun X m ε e => by
   obtain ⟨Y, y, d⟩ := Metric.mem_closure_iff.1 m _ (half_pos e)
   filter_upwards [J.rk_lt, y _ (half_pos e), J.indep X, J.indep Y] with K lt ⟨S, s, a, b⟩ i j

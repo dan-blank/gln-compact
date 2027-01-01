@@ -64,8 +64,6 @@ namespace Along
 variable (h : Along u v y) (k : Along u v z)
 include h
 
-theorem smul (c : ℝ) : Along u v (c • y) := ⟨h.1, by rw [← smul_max]; simp [pair_smul_left _ _ (le_max_right c 0), h.eq]⟩
-
 include k
 
 theorem add_aux : Along u v (y + z) ∧ pair (y + z) u = pair y u + pair z u := by

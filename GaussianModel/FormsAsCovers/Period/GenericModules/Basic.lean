@@ -32,7 +32,6 @@ variable (B) in
 theorem spare_countable : B.spare.Countable := B.countable.mono Set.subset_union_right
 
 theorem IsSub.bot : B.IsSub ⊥ := ⟨Class.bot _, fun _ => .bot⟩
-theorem IsSub.top : B.IsSub ⊤ := ⟨Class.top _, fun _ => .top⟩
 theorem IsSub.inf (h : B.IsSub P) (k : B.IsSub N) : B.IsSub (P ⊓ N) := ⟨Class.inf _ h.1 k.1, fun a => (h.2 a).inf (k.2 a)⟩
 theorem IsSub.sup (h : B.IsSub P) (k : B.IsSub N) : B.IsSub (P ⊔ N) := ⟨Class.sup _ h.1 k.1, fun a => (h.2 a).sup (k.2 a)⟩
 

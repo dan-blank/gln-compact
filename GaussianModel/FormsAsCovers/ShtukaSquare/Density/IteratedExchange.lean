@@ -38,9 +38,6 @@ def tolerance : ℝ := 26244⁻¹ ^ 2
 
 variable {X : Graded K F I}
 
-theorem Graded.inside (X : Graded K F I) {s t : ℕ} (p : 0 < s) (l : s ≤ t) : Inside K X.l X.κ (X.Γ s) (X.Γ t) := by
-  simpa [only_one, l] using X.smul (a := t - s) p (X.mono (Nat.cast_nonneg _) X.one_mem) (.of_fixed smul_one)
-
 variable (X) in
 structure Pairs extends Places F I where
   h : ℝ

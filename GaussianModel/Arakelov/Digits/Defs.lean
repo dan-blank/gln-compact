@@ -69,8 +69,6 @@ def IsBasis : Prop := ∀ g p q, F.cov g p (F.vec g q) = if p = q then 1 else 0
 def push (g g' : X.G) : (X.prod Y).A →+ Matrix (F.V g) (F.V g') Y.A :=
   .mk' (fun f => .of fun p q => evalFst (F.cov g' q) ((X.fst Y).ring (F.vec g p) * f)) fun _ _ => by ext; simp only [mul_add, map_add]; rfl
 
-def gather {g : X.G} (v : F.V g → Y.A) : (X.prod Y).A := ∑ p, (X.fst Y).ring (F.vec g p) * (X.snd Y).ring (v p)
-
 end Frame
 
 variable (X) in

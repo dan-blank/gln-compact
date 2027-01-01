@@ -124,7 +124,6 @@ def move (g : Equiv.Perm Site) : Frame W Q := ⟨F.toActs.map (perm g).toHom, F.
 
 @[simp] theorem sites_map (φ : Ext L L') : (F.map φ).sites = F.sites := rfl
 @[simp] theorem sites_move (g) : (F.move g).sites = g '' F.sites := Finset.coe_image
-theorem op_move (g) : (F.move g).op A B a = (perm g).onMap (F.op A B a) := F.map_op A B _
 private theorem exists_poles (p : 0 ≤ V) (h : Entries (W.SizeAt V D) a) : ∃ U, U ⊓ V = 0 ∧ -U ≤ 0 ∧ Entries (W.Size (U + D)) a := by
   obtain ⟨E, l, h, -⟩ := h.exists_size
   refine ⟨(E - D) ⊔ 0, Subtype.ext <| funext fun z => ?_, neg_nonpos.2 le_sup_right, h.mono fun _ h => h.mono (sub_le_iff_le_add.1 le_sup_left)⟩

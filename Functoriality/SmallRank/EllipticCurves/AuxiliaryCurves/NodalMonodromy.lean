@@ -1076,9 +1076,6 @@ def twistedAction₂ (hr : ∀ i, IsHom (Gal F) (r i)) : ArithmeticGaloisGroup F
       map_one' := funext (twistedMap_one W r hpm torsionBasisReduction_of hl hΔ hr)
       map_mul' := fun a b => funext (twistedMap_mul W r hpm torsionBasisReduction_of hl hΔ hr a b) }
 
-lemma twistedAction_apply (hr : ∀ i, IsHom (Gal F) (r i)) (g : ArithmeticGaloisGroup F Qb) (α : Tp (gen Qb W) l) :
-    twistedAction₂ W r hpm torsionBasisReduction_of hl hΔ hr g α = twF W r hpm torsionBasisReduction_of hl hΔ g α := rfl
-
 theorem cov_act (hr : ∀ i, IsHom (Gal F) (r i)) :
     Cov W l r (twistedAction₂ W r hpm torsionBasisReduction_of hl hΔ hr) Subtype.val where
   bas x i := x.2 i

@@ -148,5 +148,4 @@ theorem exists_factor {E' E : L.Sub Unit} (l : E' < E) (n' : Neutral E') (n : Ne
   obtain ⟨K, w, φ, p, c, f⟩ := exists_factor_on l n' n s (i.mono m) o' o
   exact ⟨K, w, φ, S, p, c, s, by simpa, by simpa, f⟩
 
-instance : HasFactors := ⟨fun l n' n => let ⟨K, w, φ, S, _, h⟩ := exists_factor l n' n; ⟨K, w, φ, S, h⟩⟩
 end GaussianFoundations

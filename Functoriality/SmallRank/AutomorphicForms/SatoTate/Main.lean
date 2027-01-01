@@ -24,11 +24,6 @@ import Functoriality.SmallRank.Lattices.LatticeTheorem.ClassSums
 import Functoriality.SmallRank.HarmonicAnalysis.TorusMeasures.MaximumPrinciple
 import Functoriality.SmallRank.RepresentationTheory.BasedRings.GaloisEmbeddings
 import Functoriality.SmallRank.Algebra.LaurentPolynomials.DifferenceOperators
-namespace CyclicBaseChange
-theorem levelStep : LevelStep := (gl3 sym2GL3).1
-theorem sym3GL3 : SymmetricCubeLiftGL3 := (gl3 sym2GL3).2.1
-theorem dichotomy3 : SatoTateDichotomyGL3 := (gl3 sym2GL3).2.2
-end CyclicBaseChange
 namespace TotallyRealModularity
 theorem dn : RamanujanSelberg.Dn := RamanujanSelberg.asDn RamanujanSelberg.down RamanujanSelberg.hkL RamanujanSelberg.satakeLocalComponentProperties_holds RamanujanSelberg.linkedFormLocalComparison_holds RamanujanSelberg.jacquetContractingOperatorEigenvalueBound_holds
 end TotallyRealModularity

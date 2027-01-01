@@ -85,10 +85,6 @@ theorem IsSharp.proj_tw (f : IsSharp A ((m : ℝ) • h) C z σ) (θ g X) : σ.p
     ← sum_add_distrib]
   exact sum_congr rfl fun n _ => by rw [show n.1 • (m : ℝ) • h + g = g + (n.1 * m) • h by module]; simp; ring
 
-theorem Below.chi (b : Below A h c w X E) (nef : h ∈ A.nef) (d : Dom A (K • h) g) : |w * X.obj.chi g| ≤ cost r K * (c * Transport.size h E) := by
-  have := b.pos; have := cost_twist_constant_pos r K
-  grw [abs_mul, abs_of_pos b.pos, abs_chi_le_row, row_le nef d, mul_left_comm, b.size]
-
 variable (A) in
 def IsLimit (𝒟 : Set (GrMod 𝒜 (ModuleCat.{0} R) → G → ℝ≥0∞)) (h : G) (K c : ℝ) (E : 𝔸.Mod R) (P : G → ℝ) : Prop := ∃ (w : ℕ → ℝ) (F : ℕ → 𝔸.Mod R) (x : ℝ),
   (∀ n, Below A h c (w n) (F n) E ∧ IsNearlyRegularComplex A 𝒟 (K • h) (x * (1 / (n + 1)) / w n) (F n)) ∧ Tendsto (fun n => w n • (F n).obj.chi) (hyperfilter ℕ) (𝓝 P)

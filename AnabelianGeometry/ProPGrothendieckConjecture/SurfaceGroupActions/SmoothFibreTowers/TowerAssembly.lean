@@ -150,14 +150,4 @@ theorem chx_holds : LayerChowDataExists := chowFormLimitsAgree_and_flowExistence
 theorem chowFormLimitsAgree_holds : ChowFormLimitsAgree := chowFormLimitsAgree_and_flowExistence_and_quotientTower.2.2.2.2.2.2.1
 theorem periodMatrixExists_holds : PeriodMatrixExists := periodMatrixExists_of ev_holds₂ padicSimpson_ht fb_holds₃ (weightCriterion_hc_of_hf fieldNaturality_holds) weightCriterion_sy_holds
 theorem periodRigidity_holds : PeriodRigidity := j_rig A.a_head.2.2.2.2.1 chowFormLimitsAgree_holds
-theorem trn_holds : DeepLayerFormTransport := smoothFibreTransport_of ev_holds₂ weightCriterion_kt_holds padicSimpson_ht fb_holds₃ weightCriterion_sy_holds (weightCriterion_ts_of_hf fieldNaturality_holds)
-theorem chartFrameProjector_holds : FIL := j_fil ex_holds₂ la_holds₂ ev_holds₂ ku_holds₂ mo_holds₂ be_holds ch_holds₂
-theorem chartsAsValueSets_holds : ChartsAsValueSets := chartsAsValueSets_of ev_holds₂ A.a_head.2.2.2.2.2.2.2.2.2.2.2.2.1
-theorem fl_holds₃ : SurfaceActionWeightCriterion.CornerKernelWeightZero := weightCriterion_fl_of_ht_fb_hf padicSimpson_ht fb_holds₃ fieldNaturality_holds
-theorem pj_holds : ChartFormLimit := chartFormLimit_of_chartMatrixFunction ev_holds₂ C.tower_gridRelationsBaseChange C.nrm_holds₂ weightCriterion_sy_holds weightCriterion_lo_holds weightCriterion_ro_holds (weightCriterion_br_of_ht_fb_hf padicSimpson_ht fb_holds₃ fieldNaturality_holds) periodMatrixExists_holds chowFormLimitsAgree_holds periodRigidity_holds trn_holds chartFrameProjector_holds (j_phi weightCriterion_sy_holds weightCriterion_wk_holds weightCriterion_lo_holds weightCriterion_ro_holds weightCriterion_se_holds chartFrameProjector_holds)
-theorem frattiniTowerStatements_holds : FrattiniTowerStatements := by
-  obtain ⟨ine, d0, d1, d2, d6, -, -, flo, sum, cov, cpl, quo, deep, gen⟩ := chowFormLimitsAgree_and_flowExistence_and_quotientTower
-  have fa := fixedPointElementsNodalImage_of NodalCurveReduction.functionAndNormValues gen
-  have fn := nodalCurveFixedElements_of_genusGrowth cov quo (sharpCount_of_flowExistence flo) genusGrowthRamifiedEdges_holds flowOverEdgeExists_holds (genusOneLevels_of_genusGrowthRamifiedEdges cov (NodalCurveReduction.sharpCount_of_flowExistence_cov flo cov) cpl quo (sharpCount_of_flowExistence flo) sum genusGrowthRamifiedEdges_holds) fa
-  exact fun p _ Y => ⟨j_lev weightCriterion_sy_holds p Y, smt_of_kt_of_tw weightCriterion_kt_holds weightCriterion_tw_holds p Y, j_fix fa fn deep ine d0 d1 d2 d6 p Y, fun k _ _ _ => C.allTowerConclusion_holds p k Y.Q _ _⟩
 end ProPGrothendieck.SurfaceActionLimitTower.J

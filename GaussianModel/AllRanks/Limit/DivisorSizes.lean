@@ -55,8 +55,6 @@ protected theorem add (h : NegligibleOn R S u) (h' : NegligibleOn R S v) : Negli
 protected theorem sub (h : NegligibleOn R S u) (h' : NegligibleOn R S v) : NegligibleOn R S fun i p => u i p - v i p := by
   simpa only [sub_eq_add_neg] using h.add h'.neg
 protected theorem symm (h : NegligibleOn R S fun i p => u i p - v i p) : NegligibleOn R S fun i p => v i p - u i p := by simpa using h.neg
-theorem triangle {w : ι → P → V} (h : NegligibleOn R S fun i p => u i p - v i p) (h' : NegligibleOn R S fun i p => v i p - w i p) :
-    NegligibleOn R S fun i p => u i p - w i p := by simpa using h.add h'
 protected theorem mul (h : NegligibleOn R S f) (hc : Bounded R c) : NegligibleOn R S fun i p => c i * f i p :=
   let ⟨_, a, b⟩ := h; ⟨_, hc.norm.mul_negligible a, fun i p hp => (norm_mul_le _ _).trans (by rw [mul_assoc]; gcongr; exact b i p hp)⟩
 protected theorem union (h : NegligibleOn R S u) (h' : NegligibleOn R S' u) : NegligibleOn R (fun i => S i ∪ S' i) u :=
@@ -77,15 +75,11 @@ end NegligibleOn
 namespace NegligibleSize
 
 theorem on (h : NegligibleSize R u) (S : ι → Set P := fun _ => .univ) : NegligibleOn R S u := let ⟨ε, a, b⟩ := h; ⟨ε, a, fun i p _ => b i p⟩
-theorem exists_pos (h : NegligibleSize R u) : ∃ ε : ι → ℝ, Negligible R ε ∧ (∀ i, 0 < ε i) ∧ ∀ i, SizeLE (u i) (ε i) :=
-  let ⟨ε, a, pos, b⟩ := h.on.exists_pos; ⟨ε, a, pos, fun i p => b i p trivial⟩
-theorem boundedSize (h : NegligibleSize R u) : BoundedSize R u := let ⟨ε, a, b⟩ := h; ⟨ε, a.bounded, b⟩
 theorem of_le (h : NegligibleSize R u) (e : ∀ i p, ‖w i p‖ ≤ ‖u i p‖) : NegligibleSize R w := let ⟨M, a, b⟩ := h; ⟨M, a, fun i => (b i).of_le (e i)⟩
 protected theorem congr (h : NegligibleSize R u) (e : ∀ i p, u i p = v i p) : NegligibleSize R v := h.of_le fun i p => by rw [e]
 theorem comp (h : NegligibleSize R u) (e : κ → ι) : NegligibleSize (fun k => R (e k)) fun k => u (e k) := (h.on.comp e).size (by simp)
 protected theorem trans (h : NegligibleSize R' u) (hR : Bounded R' R) : NegligibleSize R u := (h.on.trans hR).size (by simp)
 protected theorem zero : NegligibleSize R fun _ (_ : P) => (0 : V) := ⟨_, .zero, fun _ => .zero le_rfl⟩
-protected theorem neg (h : NegligibleSize R u) : NegligibleSize R fun i p => -u i p := h.on.neg.size (by simp)
 protected theorem add (h : NegligibleSize R u) (h' : NegligibleSize R v) : NegligibleSize R fun i p => u i p + v i p := (h.on.add h'.on).size (by simp)
 protected theorem sub (h : NegligibleSize R u) (h' : NegligibleSize R v) : NegligibleSize R fun i p => u i p - v i p := (h.on.sub h'.on).size (by simp)
 protected theorem symm (h : NegligibleSize R fun i p => u i p - v i p) : NegligibleSize R fun i p => v i p - u i p := h.on.symm.size (by simp)

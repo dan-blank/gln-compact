@@ -8,8 +8,6 @@ open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (Ctx Mod)
 open AbsoluteGrothendieck.L0 (form)
 variable (p : ℕ) [Fact p.Prime]
 
-theorem cofinality_of_levels : CompleteCurveLocalTheorem₂.Q.Cof_Of p := fun h hS => TransportRankOne.Cof.cofinalLevels_of_cuspStatement p h.cu h.ex hS
-
 theorem rankFormula_holds₄ : TowerFormsPoints.RankFormula p := by
   intro X M
   obtain ⟨g, hg⟩ : ∃ g, X.g = g + 1 := ⟨X.g - 1, by have := X.hyp.2.1.1; omega⟩

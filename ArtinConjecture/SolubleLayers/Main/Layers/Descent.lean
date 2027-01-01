@@ -59,22 +59,6 @@ theorem tower (I : In) (T : SolubleTowers.IsTower F K) (S : ∀ E : Intermediate
     obtain ⟨le, g, d⟩ := s
     exact ih (step I (S E) g d (sp.down _) (h.congr I ⟨Equiv.refl _, fun _ _ => rfl, fun _ _ => rfl⟩))
 
-theorem temperedAtSplitPrimes_of_isLayer (I : In) (H : ∀ (F₀ N : Type) [Field F₀] [NumberField F₀] [Field N] [NumberField N] [Algebra F₀ N] [IsTotallyReal F₀]
-    [IsTotallyComplex N] [IsGalois F₀ N], ∀ p, TemperedOfBoundedAbovePrime N p) (h : IsLayer F)
-    (S : ∀ (E : Type) [Field E] [NumberField E] [Algebra F E], IsLayer E → Step E) : TemperedAtSplitPrimes F := by
-  obtain ⟨F₀, N, _, _, _, _, _, _, _, _, _, _, s⟩ := h.exists_complex
-  exact ⟨N, _, ‹_›, fun p sp => tower I ((I.base.towers F F N).2 s) (fun E => S E (h.mid E s)) sp (H F₀ N p)⟩
 end Down
-
-theorem layers (I : In) (H : ∀ (F₀ N : Type) [Field F₀] [NumberField F₀] [Field N] [NumberField N] [Algebra F₀ N] [IsTotallyReal F₀]
-    [IsTotallyComplex N] [IsGalois F₀ N], ∀ p, TemperedOfBoundedAbovePrime N p) (h : IsLayer F) : (∃ p, TemperedOfBoundedAbovePrime F p) ∧ ∀ σ : RamanujanSelberg.Form F, Sph σ.φ → HasTowerBaseChanges σ := by
-  have o : CyclicBaseChange.C.ArthurClozelTotallyComplex Layer := by
-    rintro k k' _ _ d s σ η C hd l (t | ⟨e, t⟩)
-    · exact I.lent2.ac k k' d s σ η C hd IsTotallyComplex.complexEmbedding_not_isReal
-    · refine quad I k k' d s σ η C hd trivial e t (Down.temperedAtSplitPrimes_of_isLayer I H ((isLayer_iff (.refl k')).2 (LayerGaloisTheory.cyc l C)) fun E _ _ _ _ => ?_)
-      have := isTotallyComplex_of_algebra k' E
-      exact step_complex I
-  obtain ⟨N, _, _, T⟩ := Down.temperedAtSplitPrimes_of_isLayer I H h fun E _ _ _ l => (cyc I o l).1
-  exact ⟨(Down.exists_splits N).imp T, (cyc I o h).2⟩
 
 end ArtinSoluble.Main.Wide

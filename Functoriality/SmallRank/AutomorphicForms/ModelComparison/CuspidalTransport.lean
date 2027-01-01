@@ -68,7 +68,6 @@ theorem c2_tr (φ : H' → ℂ) : φ ∘ e ∈ C2 Γ 𝒩 (μ.map e.symm) (e ⁻
     exact ⟨a.comp e.continuous, fun γ hγ g => by simpa using b _ ((h γ).2 hγ) (e g), m.2 c,
       cusp_tr e h hN d⟩
 def pull : (H' → ℂ) ≃ₗ[ℂ] (H → ℂ) := LinearEquiv.funCongrLeft ℂ ℂ e.toEquiv
-theorem pull_apply (φ) : pull e φ = φ ∘ e := rfl
 theorem mem_pull {σ : Submodule ℂ (H' → ℂ)} {φ} : φ ∘ e ∈ σ.map (pull e).toLinearMap ↔ φ ∈ σ :=
   ⟨fun ⟨_, a, b⟩ => (pull e).injective b ▸ a, fun a => ⟨φ, a, rfl⟩⟩
 include h hN hN' in
@@ -476,16 +475,6 @@ theorem good_iso {G : Type} [Group G] [TopologicalSpace G] {ρ ρ' : Rp G} (h : 
     · exact Or.inl (Submodule.map_eq_bot_iff.1 a)
     · exact Or.inr (Submodule.map_eq_top_iff.1 a)
 variable {ι : Type} [Fintype ι] [DecidableEq ι] {n : ℕ} (e : Fin n ≃ ι)
-theorem good_reidx {A : Type} [CommRing A] [TopologicalSpace A] {ρ : Rp (GL ι A)} (h : (reidx e ρ).Good) :
-    ρ.Good := by
-  let r : GL ι A →* GL (Fin n) A := Units.map (Matrix.reindexAlgEquiv A A e).symm.toMulEquiv.toMonoidHom
-  have c : Continuous r := Units.continuous_map (continuous_matrix fun a b => continuous_id.matrix_elem _ _)
-  have i (g) : rx e A (r g) = g := by ext a b; simp [reindexGL_apply, r]
-  refine ⟨fun y => ?_, h.2.1, fun W hW => h.2.2 W fun g => hW _⟩
-  have : {g | ρ.π g y = y} = r ⁻¹' {g | ρ.π (rx e A g) y = y} := Set.ext fun g => by simp [i]
-  rw [this]; exact (h.1 y).preimage c
-theorem iso_trans {G : Type} [Group G] {a b c : Rp G} (h : IsIsomorphicRep a b) (h' : IsIsomorphicRep b c) : IsIsomorphicRep a c :=
-  let ⟨e, h⟩ := h; let ⟨f, h'⟩ := h'; ⟨e.trans f, fun g y => by simp [h, h']⟩
 end AutomorphicRepresentationsGL.CM
 end
 end

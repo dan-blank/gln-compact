@@ -16,6 +16,4 @@ theorem closedSurface_transportsAndPairsExist_atEveryPrime : TransportsAndPairsE
 
 theorem closedSurface_stepsExist_atEveryPrime : StepsExistAtEveryPrime p := th_StepEx_atEveryPrime p (closedSurface_JN_holds_atEveryPrime p)
 
-theorem familyContainsLevel_holds₂_atEveryPrime : FamilyContainsLevelAtEveryPrime p := closedSurface_familyContainsLevel_atEveryPrime p (closedSurface_JN_holds_atEveryPrime p)
-
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois

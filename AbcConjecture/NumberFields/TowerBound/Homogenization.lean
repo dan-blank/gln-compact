@@ -1,4 +1,6 @@
-import AbcConjecture.NumberFields.TowerBound.Statements
+import AbcConjecture.NumberFields.Plan.Part01
+import AbcConjecture.NumberFields.Statement.Explicit
+import AbcConjecture.NumberFields.TowerBound.Bounds
 import AbcConjecture.NumberFields.Effective.Homogenization.ShapeSize
 import AbcConjecture.NumberFields.Effective.Homogenization.HomogenizationLaws
 import AbcConjecture.NumberFields.Effective.Homogenization.SubstitutionLaws

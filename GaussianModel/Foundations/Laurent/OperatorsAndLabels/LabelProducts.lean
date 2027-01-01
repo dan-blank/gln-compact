@@ -204,7 +204,6 @@ namespace IsMul
 variable (h : IsMul a b c)
 include h
 
-theorem commute_right : b.Commute c := h.eq ▸ h.commute.symm.mul_right (.refl b)
 theorem inv : IsMul b⁻¹ a⁻¹ c⁻¹ := by obtain ⟨k, rfl⟩ := h; obtain ⟨P, rfl, rfl⟩ := k.exists_pair; simp [isMul_iff]
 theorem div_left : IsMul a⁻¹ c b := by obtain ⟨k, rfl⟩ := h; obtain ⟨P, rfl, rfl⟩ := k.exists_pair; simp [isMul_iff]
 theorem div_right : IsMul c b⁻¹ a := by obtain ⟨k, rfl⟩ := h; obtain ⟨P, rfl, rfl⟩ := k.exists_pair; simp [isMul_iff]

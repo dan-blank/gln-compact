@@ -118,18 +118,4 @@ theorem vert_poles {u v : ℂ} (hu : u.re < σ) (hv : v.re < σ) (y : ℝ) :
   · simp [f]
   · exact (((thin_poles hu hv).integrable ⟨le_rfl, le_rfl⟩).const_mul _).congr (.of_forall fun t => (l _ (by simp)).symm)
 
-theorem Mild.gauss_le (h : Mild f) (a b A : ℝ) : ∃ C, ∀ s : ℂ, s.re ∈ Icc a b → ‖cexp (s ^ 2) * f s‖ ≤ C * Real.exp (-A * |s.im|) := by
-  obtain ⟨C, c, k⟩ := h.2 (|a| + |b|)
-  refine ⟨Real.exp ((|a| + |b|) ^ 2 + C * (1 + (|a| + |b|)) + (A + C) ^ 2 / 4), fun s m => ?_⟩
-  have m : |s.re| ≤ |a| + |b| := by grind
-  refine (norm_mul_le_of_le (norm_exp _).le (k s m)).trans ?_
-  rw [← Real.exp_add, ← Real.exp_add, Real.exp_le_exp, sq, mul_re]
-  linarith [mul_le_mul_of_nonneg_left ((norm_le_abs_re_add_abs_im s).trans (add_le_add_left m _)) c,
-    sq_nonneg (|s.im| - (A + C) / 2), sq_abs s.im, sq_abs s.re, pow_le_pow_left₀ (abs_nonneg _) m 2]
-
-theorem Mild.thin (h : Mild f) (a b : ℝ) : Thin (fun s => cexp (s ^ 2) * f s) a b := by
-  obtain ⟨C, k⟩ := (h.mul (id.mul id)).gauss_le a b 0
-  refine .of_sq (.mul (by fun_prop) h.1.differentiableOn) 0 0 (C := |C|) fun s m => ?_
-  exact le_trans (by simpa [mul_assoc] using k s m) ((le_abs_self C).trans (le_mul_of_one_le_right (abs_nonneg _) (by simp)))
-
 end GaussianFoundations.HeckeCharacters₂

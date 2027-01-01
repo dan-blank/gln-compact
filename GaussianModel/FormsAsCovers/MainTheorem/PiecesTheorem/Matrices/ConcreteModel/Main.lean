@@ -49,6 +49,4 @@ abbrev sites : Sites (h.baseComparison₂ U Λ dom) (M.tame z count apart) :=
 
 variable {V : Y.Sheaf K} (tidy : V.IsTidy (𝟙 V.M)) (big : X.IsBig K) (flat : Flat fun _ => V.M)
 
-abbrev inner : Inner Y K (M.tame z count apart) := Sites.inner ((h.sites U Λ dom E z count apart inf).rows tidy big flat (h.hasPencils U Λ dom))
-
 end FormsAsCovers.Summit.Prime.Yoneda.IsBase

@@ -18,7 +18,6 @@ theorem span_le_iff : span Y ≤ X ↔ Y ≤ sub X :=
 @[simp] theorem sub_eq_top : sub X = ⊤ ↔ X = ⊤ := by rw [← sub_eq_sub_iff_eq (X := X), Lax.map_top]
 @[simp] theorem span_eq_bot : span Y = ⊥ ↔ Y = ⊥ := by rw [← le_bot_iff, span_le_iff]; simp
 
-theorem twist_comm (s t : ℝ) (Y : K.Mod ι) : twist s (twist t Y) = twist t (twist s Y) := by simp [add_comm]
 theorem twist_le_iff : twist t Y ≤ Z ↔ Y ≤ twist (-t) Z := ⟨fun h => by simpa using (twist (-t)).mono h, fun h => by simpa using (twist t).mono h⟩
 theorem le_twist_iff : Y ≤ twist t Z ↔ twist (-t) Y ≤ Z := by simp [twist_le_iff]
 @[simp] theorem twist_le_twist_iff : twist t Y ≤ twist t Z ↔ Y ≤ Z := by simp [twist_le_iff]
@@ -119,7 +118,6 @@ theorem comap_ball_of_section {u : Mat κ ι} (f : Mat ι κ) (h : ∀ x : κ �
 @[simp] theorem lat_le_sub (X : K.Sub ι) : lat X ≤ sub X := inf_le_left
 @[simp] theorem lat_le_ball (X : K.Sub ι) : lat X ≤ ball 0 := inf_le_right
 theorem le_lat_iff : Y ≤ lat X ↔ span Y ≤ X ∧ Y ≤ ball 0 := by rw [lat, le_inf_iff, span_le_iff]
-theorem le_lat_span (h : Y ≤ ball 0) : Y ≤ lat (span Y) := le_lat_iff.2 ⟨le_rfl, h⟩
 @[simp] theorem span_lat (X : K.Sub ι) : span (lat X) = X := by simp [lat]
 @[simp] theorem lat_le_lat_iff : lat X ≤ lat X' ↔ X ≤ X' := by simp [le_lat_iff]
 @[simp] theorem lat_le_sub_iff : lat X ≤ sub X' ↔ X ≤ X' := by simp [← span_le_iff]
@@ -127,15 +125,10 @@ theorem le_lat_span (h : Y ≤ ball 0) : Y ≤ lat (span Y) := le_lat_iff.2 ⟨l
 @[gcongr] theorem lat_mono (h : X ≤ X') : lat X ≤ lat X' := by simpa
 @[simp] theorem lat_top : lat (⊤ : K.Sub ι) = ball 0 := by simp [lat]
 @[simp] theorem lat_bot : lat (⊥ : K.Sub ι) = ⊥ := by simp [lat]
-theorem lat_inf (X X' : K.Sub ι) : lat (X ⊓ X') = lat X ⊓ lat X' := by rw [lat, Hom.map_inf, inf_inf_distrib_right]; rfl
-theorem lat_inf_sub (X X' : K.Sub ι) : lat X ⊓ sub X' = lat (X ⊓ X') := by simp only [lat, Hom.map_inf, inf_right_comm]
-theorem lat_sup_le (X X' : K.Sub ι) : lat X ⊔ lat X' ≤ lat (X ⊔ X') := by simp
 theorem twist_lat (t : ℝ) (X : K.Sub ι) : twist t (lat X) = sub X ⊓ ball t := by simp [lat]
 theorem lat_inf_ball (X : K.Sub ι) (h : 0 ≤ t) : lat X ⊓ ball t = twist t (lat X) := by simp [lat, inf_assoc, h]
 
 theorem lat_map_le (f : Mat ι κ) (X : K.Sub ι) : (lat X).map f ≤ lat (X.map f) := le_lat_iff.2 ⟨by simp, map_le_ball f (by simp)⟩
-theorem lat_comap (f : Mat κ ι) (X : K.Sub ι) : lat (X.comap f) = (lat X).comap f ⊓ ball 0 := by simp [lat, Lin.Sub.comap_inf, inf_assoc]
-theorem lat_inf_ker (f : Mat ι κ) (X : K.Sub ι) : lat X ⊓ Lin.Sub.ker f = lat (X ⊓ Lin.Sub.ker f) := by simp [← lat_inf_sub]
 @[simp] theorem lat_prod (X : K.Sub ι) (X' : K.Sub κ) : lat (X.prod X') = (lat X).prod (lat X') := by ext; simp [lat, ball]; tauto
 @[simp] theorem lat_pi (X : α → K.Sub ι) : lat (.pi X) = .pi fun a => lat (X a) := by ext; simp [lat, ball, forall_and]
 @[simp] theorem lat_right (X : K.Sub ι) : lat (X.right κ) = (lat X).right κ := lat_pi _

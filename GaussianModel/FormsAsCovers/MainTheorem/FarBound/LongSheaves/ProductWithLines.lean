@@ -118,9 +118,6 @@ def Walls.add (v : Λ.Walls Z K B) (w : Λ.Walls Z K' B') : Λ.Walls Z (K + K') 
 def Walls.base (old : Λ.IsLineInvariant B) (low : B ∈ X.lows Z) : Λ.Walls Z 0 B :=
   ⟨B, 0, old, by simp [New], ⟨low, low⟩, by simpa using! IsConvex.zero, by simp, .of_nonneg (by simpa using add_nonneg low.2.1 low.2.1)⟩
 
-def Walls.lines (new : Λ.New B) (low : B ∈ X.lows Z) (le : IsConvex (K • L - B)) : Λ.Walls Z K B :=
-  ⟨0, B, fun _ _ => rfl, new, ⟨zero_mem _, low⟩, ⟨low.1, le⟩, by simp, .of_nonneg (by simp)⟩
-
 theorem Walls.exists_le (w : Λ.Walls Z K B) : ∃ M ≥ (0 : ℝ), w.l ≤ M • L := (Λ.exists_stretch w.convex.1 1).imp fun _ => .imp_right fun l =>
   le_of_eq_of_le (funext fun p => by simp [w.new 1 p]; ring) ((le_abs_self _).trans l)
 

@@ -29,12 +29,8 @@ instance : CoeFun (Glue R X) fun _ => (X → R) → R := ⟨(·.hom)⟩
 attribute [simp] const
 variable (Φ Ψ : Glue R X) (r : Size R)
 
-theorem sub (f g : X → R) : Φ (fun h => f h - g h) = Φ f - Φ g := map_sub Φ.hom f g
 theorem add (f g : X → R) : Φ (fun h => f h + g h) = Φ f + Φ g := map_add Φ.hom f g
 theorem mul (f g : X → R) : Φ (fun h => f h * g h) = Φ f * Φ g := map_mul Φ.hom f g
-
-def prod : Glue R (X × X) :=
-  ⟨.mk' ⟨⟨fun f => Φ fun h => Ψ fun k => f (h, k), by simp⟩, by simp [mul]⟩ (by simp [add]), fun a => by change Φ (fun _ => Ψ fun _ => a) = a; simp⟩
 
 def part (A : Set X) : R := Φ (A.indicator 1)
 

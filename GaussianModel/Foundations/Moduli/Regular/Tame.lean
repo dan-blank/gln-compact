@@ -16,8 +16,6 @@ def lineEquiv : line ≃ₜ ℝ := ⟨⟨line.pos, line.real, line.real_pos, lin
 @[simp] theorem onLine_zero : onLine 0 = 0 := rfl
 @[simp] theorem onLine_real (φ : line → ℝ) : onLine (fun ξ => φ (line.real ξ)) = φ := rfl
 theorem onLine_shift (τ : ℝ) : onLine (fun ξ => χ (ξ - τ)) = line.shift (line.real τ) (onLine χ) := by ext; simp [Flow.shift, sub_eq_add_neg]
-theorem onLine_adj : onLine (fun ξ => Real.exp (-ξ) * χ (-ξ)) = line.adj (onLine χ) := by ext; simp [adj, Flow.exp, Real.exp_neg]
-
 theorem integral_onLine (f : line → ℝ) : ∫ z, f z = ∫ ξ, f (line.real ξ) :=
   line.measurePreserving_pos.integral_comp lineEquiv.measurableEmbedding fun ξ => f (line.real ξ)
 
@@ -57,13 +55,9 @@ theorem fin : c.square.Fin (onLine χ) := h.energy.1
 theorem profile : IsProfile (onLine χ) := h.fin.profile
 theorem smul (p : 0 ≤ t) : c.Tame (t • χ) := c.tame_iff.2 (h.energy.smul p)
 theorem shift (τ : ℝ) : c.Tame fun ξ => χ (ξ - τ) := c.tame_iff.2 (onLine_shift τ ▸ h.energy.shift (line.real τ))
-theorem adj : c.Tame fun ξ => Real.exp (-ξ) * χ (-ξ) := c.tame_iff.2 (onLine_adj ▸ h.energy.transpose)
-
 include h'
 theorem add : c.Tame (χ + χ') := c.tame_iff.2 (h.energy.add h'.energy)
 theorem sup : c.Tame (χ ⊔ χ') := c.tame_iff.2 (h.energy.sup h'.energy)
-theorem inf : c.Tame (χ ⊓ χ') := c.tame_iff.2 (h.energy.inf h'.energy)
-
 end Tame
 
 theorem tame_zero : c.Tame 0 := c.tame_iff.2 .zero
@@ -71,11 +65,6 @@ theorem tame_zero : c.Tame 0 := c.tame_iff.2 .zero
 theorem exists_tame_peak (z : ℝ) {r : ℝ} (p : 0 < r) : ∃ χ, c.Tame χ ∧ χ z = 1 ∧ χ ≤ 1 ∧ ∀ ξ, χ ξ ≠ 0 → |ξ - z| < r :=
   let ⟨A, t, e, l, s⟩ := c.square.energy.exists_peak (line.real z) p
   ⟨fun ξ => A (line.real ξ), c.tame_iff.2 t, e, fun _ => l _, fun _ => s _⟩
-
-theorem exists_tame_le (n : 0 ≤ χ) (h : Continuous χ) (k : HasCompactSupport χ) {η : ℝ} (p : 0 < η) :
-    ∃ χ', c.Tame χ' ∧ χ' ≤ χ ∧ ∀ ξ, χ ξ ≤ χ' ξ + η :=
-  let ⟨A, t, l, s⟩ := c.square.energy.exists_tame_le (continuous_onLine.2 h) (k.comp_homeomorph lineEquiv) (fun _ => n _) p
-  ⟨fun ξ => A (line.real ξ), c.tame_iff.2 t, fun ξ => l (line.real ξ), fun ξ => s (line.real ξ)⟩
 
 theorem exists_tame_near (p : IsProfile ψ) {ε : ℝ} (hε : 0 < ε) : ∃ φ, c.square.energy.Tame φ ∧ line.dist₁ ψ φ < ε := by
   obtain ⟨g, q, n, -, l⟩ := p.exists_continuous isOpen_univ (subset_univ _) (half_pos hε)

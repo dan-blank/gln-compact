@@ -58,8 +58,6 @@ theorem add (h : Coeffs P f) (h' : Coeffs P g) : Coeffs P fun i => f i + g i := 
 
 theorem neg (h : Coeffs P f) : Coeffs P fun i => -f i := fun n => by simpa using SumClosed.neg (h n)
 
-theorem sub (h : Coeffs P f) (h' : Coeffs P g) : Coeffs P fun i => f i - g i := fun n => by simpa using SumClosed.sub (h n) (h' n)
-
 theorem const (h : P x) : Coeffs P fun i => C (x i) := fun n => by simpa only [coeff_C] using SumClosed.ite (fun _ => h) fun _ => SumClosed.zero
 
 theorem X_pow_mul (h : Coeffs P f) (k : τ → ℕ) : Coeffs P fun i => X ^ k i * f i := fun n => by
@@ -323,15 +321,6 @@ variable [Q.Linear]
 
 theorem root (p : Powers R c) (p' : Powers R c') (d : Distinct R c c') : Bezout R (Q.root c s) (Q.root c' t) := pow p p' d (Q.short_len s) (Q.short_len t)
 
-theorem _root_.RankTwoForms.Planes.IsPoly.root (p : Powers R c) : IsPoly R (Q.root c t) := .pow (sub_mem X_mem_powerRing p.mem) (Q.short_len t)
-
-theorem root_equation {s : Finset α} {c : α → Qbar} {ε : α → ℝ} (p : Powers R a) (p' : ∀ j ∈ s, Powers R (c j)) (d : ∀ j ∈ s, Distinct R a (c j)) :
-    Bezout R (Q.root a t) (Q.equation s c ε) := prod (fun j m => .root (p' j m)) fun j m => root p (p' j m) (d j m)
-
-theorem equation {β : Type} {s : Finset α} {s' : Finset β} {c c' ε ε'} (p : ∀ j ∈ s, Powers R (c j)) (p' : ∀ k ∈ s', Powers R (c' k))
-    (d : ∀ j ∈ s, ∀ k ∈ s', Distinct R (c j) (c' k)) : Bezout R (Q.equation s c ε) (Q.equation s' c' ε') :=
-  (prod (fun j m => .root (p j m)) fun j m => (root_equation (p j m) p' (d j m)).symm).symm
-
 end Bezout
 
 theorem exists_idempotents {s : Finset α} {m : α → τ → Qbar[X]} (p : ∀ j ∈ s, IsPoly R (m j)) (d : (s : Set α).Pairwise fun j k => Bezout R (m j) (m k)) :
@@ -347,20 +336,5 @@ theorem exists_idempotents {s : Finset α} {m : α → τ → Qbar[X]} (p : ∀ 
 theorem modByMonic_eq_of_forall {s : Finset α} {m : α → τ → Qbar[X]} (d : (s : Set α).Pairwise fun j k => Bezout P (m j) (m k)) {i} {p q : Qbar[X]}
     (o : ∀ j ∈ s, (m j i).Monic) (h : ∀ j ∈ s, m j i ∣ p - q) : p %ₘ ∏ j ∈ s, m j i = q %ₘ ∏ j ∈ s, m j i :=
   modByMonic_eq_of_dvd_sub (monic_prod_of_monic _ _ o) (prod_dvd_of_coprime (d.mono' fun _ _ ⟨_, _, _, _, e⟩ => ⟨_, _, e i⟩) h)
-
-theorem exists_hermite_opers {s : Finset α} {c : α → Qbar} {n : α → τ → ℕ} (p : ∀ j ∈ s, Powers R (c j)) (l : ∀ j ∈ s, Short (n j))
-    (d : (s : Set α).Pairwise fun j k => Distinct R (c j) (c k)) : ∃ T : α → τ → Qbar[X] → Qbar[X], (∀ j ∈ s, IsOper R (T j)) ∧
-      ∀ i (f : Qbar[X]), f.degree < (∑ j ∈ s, n j i : ℕ) → ∑ j ∈ s, T j i (taylor (c j) f %ₘ X ^ n j i) = f := by
-  choose! t r using fun j h => (l j h).exists_ratio
-  have m j (h : j ∈ s) := IsMonic.pow (p j h) (r j h)
-  have b : (s : Set α).Pairwise fun j k => Bezout R (fun i => (X - C (c j)) ^ n j i) fun i => (X - C (c k)) ^ n k i :=
-    fun j h k h' n => .pow (p j h) (p k h') (d h h' n) (l j h) (l k h')
-  obtain ⟨e, q, h⟩ := exists_idempotents (fun j h => (m j h).poly) b
-  refine ⟨fun j i f => (e j i * taylor (-c j) f) %ₘ ∏ j ∈ s, (X - C (c j)) ^ n j i,
-    fun j h => (IsMonic.prod m).rem.comp ((IsOper.mul (q j h)).comp (.taylor (p j h).neg)), fun i f low => ?_⟩
-  simp only [(taylor_div_mod ..).2, taylor_taylor, neg_add_cancel, taylor_zero]
-  refine (map_sum (modByMonicHom _) ..).symm.trans ((modByMonic_eq_of_forall b (fun j h => (m j h).1 i) fun k l => ?_).trans
-    ((modByMonic_eq_self_iff ((IsMonic.prod m).1 i)).2 (by simpa [degree_prod] using low)))
-  exact (dvd_add (h i (fun j => f %ₘ (X - C (c j)) ^ n j i) k l) (dvd_modByMonic_sub f _)).trans (dvd_of_eq (by ring))
 
 end RankTwoForms.Planes

@@ -629,7 +629,6 @@ variable {R : LocalLiftingRing.CompleteNoetherianLocalAlgebra E} {ρ : Rep n R.R
 def FiniteExtensionPoint.pt (z : FiniteExtensionPoint R) : R.R →ₐ[LocalLiftingRing.OE E] Ql p :=
   ⟨(OE z.F).val.toRingHom.comp z.x.toRingHom, fun o =>
     congrArg Subtype.val (DFunLike.congr_fun z.comp ((eO E).symm o))⟩
-theorem FiniteExtensionPoint.pt_apply (z : FiniteExtensionPoint R) (r) : z.pt r = (z.x r : Qp p) := rfl
 theorem FiniteExtensionPoint.ker (z : FiniteExtensionPoint R) : RingHom.ker z.pt = RingHom.ker z.x :=
   Ideal.ext fun _ => ⟨fun h => Subtype.ext h, fun h => congrArg Subtype.val h⟩
 theorem ffO (fd : FiniteDimensional ℚ_[p] E) : FF p (OE E) := ⟨inferInstance, inferInstance⟩

@@ -797,42 +797,6 @@ theorem sysEx : SysEx := fun F _ _ h => by
   obtain ⟨k, _, t, ⟨σ⟩⟩ := modQ RamanujanSelberg.main F h
   exact sysOf RamanujanSelberg.dnF RamanujanSelberg.up RamanujanSelberg.rkL F (temperedCalculusTransport_holds RamanujanSelberg.tr k F σ (temperedCalculus_of_totallyReal_or_CM k t))
 theorem gl2 : Trichotomy ∧ SatoTateGL2 := satoTateTrichotomyGL2Reduction_holds sysEx basic (systemTrichotomyOfFusionGraph_holds fusionGraphTrichotomy_holds basic) (sTS pnt plN placeCountRealVersusNatural_holds weylCriterionDensity_holds weylCriterionEven_holds basic)
-theorem trichotomy : Trichotomy := gl2.1
 theorem satoTate2 : SatoTateGL2 := gl2.2
 end CyclicBaseChange
 end
-section
-open NumberField Filter
-namespace CyclicBaseChange
-theorem sym2_three (x y z : ℂ) : sym2 {x, y, z} = {x * x, x * y, x * z, y * y, y * z, z * z} := by
-  have e : ({x, y, z} : Multiset ℂ).powersetCard 2 = {{x, y}, {x, z}, {y, z}} := by
-    simp [Multiset.insert_eq_cons, Multiset.powersetCard_cons, Multiset.powersetCard_one, ← Multiset.cons_zero,
-      Multiset.cons_swap]
-  rw [sym2, exteriorSquareProducts, e]
-  simp only [Multiset.insert_eq_cons, Multiset.map_cons, Multiset.map_singleton, Multiset.prod_cons, Multiset.prod_singleton, sq]
-  simp only [← Multiset.singleton_add]
-  abel
-theorem sym2L_of_symmetricSquareAdjointLiftsGL3 (h : SymmetricSquareAdjointLiftsGL3) : SymmetricSquareLiftGL3Exists := fun F _ _ t f hn hu => by
-  obtain ⟨S, -, u, s, -⟩ := (h F t f hn).1
-  refine ⟨S, u, hu.mono fun v ⟨a, ha⟩ => ?_⟩
-  obtain ⟨x, y, z, rfl⟩ := Multiset.card_eq_three.1 (ha.1.trans hn)
-  obtain ⟨b, hb, rfl⟩ := s v _ ha
-  refine ⟨x, y, z, ha, ?_⟩
-  rw [(pieri 0 0 x y z).2.2.2.2.2.2.2.1]
-  convert hb using 1
-  exact (sym2_three x y z).symm
-theorem gl3 (h : SymmetricSquareAdjointLiftsGL3) : LevelStep ∧ SymmetricCubeLiftGL3 ∧ SatoTateDichotomyGL3 :=
-  satoTateGL3Reduction_holds sysEx basic pieri (systemLevelInductionOfBasedRing_holds basedRingLevelInduction_holds pieri basic) (sym2L_of_symmetricSquareAdjointLiftsGL3 h) pnt plN placeCountRealVersusNatural_holds (weyl3A pieri schurCharacterOrthogonalityGL3_holds dense3)
-end CyclicBaseChange
-end
-namespace CyclicBaseChange
-theorem forallTotallyRealOrCM_exactCalculus (t : A.TensorProductExists₃) (d : A.Dua) : ForallTotallyRealOrCM fun F _ _ => ExactCalculus F := xEx t d RamanujanSelberg.tr modQ RamanujanSelberg.main temperedCalculus_of_totallyReal_or_CM temperedCalculusTransport_holds
-theorem exact23 (t : A.TensorProductExists₃) (d : A.Dua) : SymExact ∧ LiftExact :=
-  ⟨symmetricPowerExactnessReduction_holds (forallTotallyRealOrCM_exactCalculus t d) RamanujanSelberg.dnF RamanujanSelberg.up RamanujanSelberg.rkL, schurLiftExactnessReduction_holds (forallTotallyRealOrCM_exactCalculus t d) RamanujanSelberg.dnF RamanujanSelberg.up RamanujanSelberg.upS' RamanujanSelberg.rkL pieri pieriA⟩
-end CyclicBaseChange
-namespace CyclicBaseChange
-theorem exactAll : SymExact ∧ LiftExact := exact23 (A.tensorProductExists_of_hypotheses (LocalLanglandsCorrespondence.LocalLanglandsMain.op LocalLanglandsCorrespondence.Top.coh)) A.dual_cusp_form_properties
-theorem symExact : SymExact := exactAll.1
-theorem liftExact : LiftExact := exactAll.2
-theorem exclusiveThm : Exclusive := exclusive sysEx basic
-end CyclicBaseChange

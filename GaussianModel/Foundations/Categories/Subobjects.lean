@@ -36,9 +36,6 @@ theorem ofSubobject_imageSubobject (f : A ⟶ E) : auxiliaryTransform (imageSubo
   obtain ⟨u, e⟩ := exists_lift (g := fun _ => k ≫ f) (ev_unit_inj X.arrow) (im_le.2 fun y => by rw [ev_comp]; exact (h _).2 ⟨y, rfl⟩)
   exact ⟨el (p.lift u k (congrFun e ())) x, by rw [← elementMap_comp₂]; exact congrArg (el · x) (p.lift_snd ..)⟩
 
-theorem exists_eq_image (X : Subobject E) : ∃ (A : D) (f : A ⟶ E), Mono f ∧ imageSubobject f = X :=
-  ⟨_, X.arrow, inferInstance, ext_elems fun _ => mem_image⟩
-
 theorem img_image (f : A ⟶ E) (g : E ⟶ F) : subobjectImage g (imageSubobject f) = imageSubobject (f ≫ g) := ext_elems (by simp)
 theorem img_top (f : A ⟶ E) : subobjectImage f ⊤ = imageSubobject f := ext_elems (by simp)
 theorem img_img (f : E ⟶ F) (g : F ⟶ G) (X) : subobjectImage g (subobjectImage f X) = subobjectImage (f ≫ g) X := ext_elems (by simp)
@@ -53,8 +50,6 @@ theorem img_iso (e : E ≅ F) (X) : subobjectImage e.hom X = preimg e.inv X := b
 theorem image_eq (u : B ⟶ A) [Epi u] {f : A ⟶ E} {g : B ⟶ E} (h : g = u ≫ f) : imageSubobject g = imageSubobject f :=
   auxiliaryTransform.injective (by simpa only [ofSubobject_imageSubobject] using im_eq_im u fun _ => h)
 
-theorem ofSubobject_img (f : E ⟶ F) (X) : auxiliaryTransform (subobjectImage f X) = push f (auxiliaryTransform X) := by rw [subobjectImage, ofSubobject_imageSubobject, shf_eq_im_arrow, push_im]
-
 theorem cokernel_eq_zero {a} : el (cokernel.π X.arrow) a = 0 ↔ a ∈ elems X := elements_exact_of_exact (ShortComplex.exact_cokernel X.arrow) a
 
 theorem isQuot_coe (X : Subobject E) : IsQuot ⊥ (auxiliaryTransform X) X := isQuot_im (ev_unit_inj _)
@@ -67,9 +62,6 @@ theorem distance_eq (X Y : Subobject E) : distance X Y = rnk (auxiliaryTransform
 theorem subbundle_iff : IsSubbundle X ↔ Sat (auxiliaryTransform X) ⊤ := (isQuot_ofSubobject_cokernel X).bundle_iff
 
 variable {S : Type} [SmallCategory S] [MonoidalCategory S] (ι : S ⥤ D) [ι.Monoidal] {U V Q R : S}
-
-theorem cylinder_imageSubobject (f : A ⟶ ι.obj U) (Q) : tensorSubobject ι (imageSubobject f) Q = imageSubobject (f ▷ _ ≫ μ ι U Q) :=
-  (image_eq (factorThruImageSubobject f ▷ _) (by simp [← comp_whiskerRight_assoc])).symm
 
 def beside (f : ι.obj U ⟶ ι.obj V) (Q : S) : ι.obj (U ⊗ Q) ⟶ ι.obj (V ⊗ Q) := Functor.OplaxMonoidal.δ ι U Q ≫ f ▷ _ ≫ μ ι V Q
 

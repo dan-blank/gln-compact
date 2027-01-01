@@ -5,9 +5,6 @@ open AbsoluteGrothendieck.T0 MvPowerSeries
 noncomputable section
 variable {p : ℕ} [Fact p.Prime] {CC : Type} [NontriviallyNormedField CC] {m h R f : ℕ} (L : LeafModule₂ p CC m h R f)
 
-theorem rowTheta_apply (ψ : Fin R → LeafSeriesFractionField m CC) (r : Fin R) :
-    L.LeafThetaConnection ψ r = EulerDerivationFractionField L.w (ψ r) - ∑ l, ψ l * ik (L.T l r) := rfl
-
 theorem rowTheta_add (ψ φ : Fin R → LeafSeriesFractionField m CC) : L.LeafThetaConnection (ψ + φ) = L.LeafThetaConnection ψ + L.LeafThetaConnection φ := by
   funext r
   simp only [LeafModule₂.LeafThetaConnection, Pi.add_apply, fractionEuler_add, add_mul, Finset.sum_add_distrib]
@@ -55,12 +52,6 @@ theorem rowConnection_iterate_add (k : ℕ) (ψ φ : Fin R → LeafSeriesFractio
   | succ k ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', Function.iterate_succ_apply', ih,
       nabla_row_add]
 
-theorem rowConnection_iterate_const_smul (k : ℕ) (c : CC) (ψ : Fin R → LeafSeriesFractionField m CC) :
-    L.na^[k] ((ik (C c) : LeafSeriesFractionField m CC) • ψ) = (ik (C c) : LeafSeriesFractionField m CC) • L.na^[k] ψ := by
-  induction k with
-  | zero => rfl
-  | succ k ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, nabla_const_smul]
-
 theorem connectionPolynomial_monomial (k : ℕ) (c : CC) (ψ : Fin R → LeafSeriesFractionField m CC) :
     L.pol (Polynomial.monomial k c) ψ = (ik (C c) : LeafSeriesFractionField m CC) • L.na^[k] ψ := by
   unfold LeafModule₂.pol
@@ -72,38 +63,11 @@ theorem connectionPolynomial_add (P Q : Polynomial CC) (ψ : Fin R → LeafSerie
   unfold LeafModule₂.pol
   exact Polynomial.sum_add_index P Q _ (fun _ => by simp) fun _ _ _ => by rw [map_add, map_add, add_smul]
 
-theorem connectionPolynomial_C (c : CC) (ψ : Fin R → LeafSeriesFractionField m CC) : L.pol (Polynomial.C c) ψ = (ik (C c) : LeafSeriesFractionField m CC) • ψ := by
-  rw [← Polynomial.monomial_zero_left, connectionPolynomial_monomial]
-  rfl
-
-theorem connectionPolynomial_X (ψ : Fin R → LeafSeriesFractionField m CC) : L.pol Polynomial.X ψ = L.na ψ := by
-  rw [← Polynomial.monomial_one_one_eq_X, connectionPolynomial_monomial, map_one, map_one, one_smul]
-  rfl
-
-theorem connectionPolynomial_one (ψ : Fin R → LeafSeriesFractionField m CC) : L.pol 1 ψ = ψ := by
-  rw [← Polynomial.C_1, connectionPolynomial_C, map_one, map_one, one_smul]
-
 theorem pol_add_right (P : Polynomial CC) (ψ φ : Fin R → LeafSeriesFractionField m CC) :
     L.pol P (ψ + φ) = L.pol P ψ + L.pol P φ := by
   induction P using Polynomial.induction_on' with
   | add P Q hP hQ => rw [connectionPolynomial_add, connectionPolynomial_add, connectionPolynomial_add, hP, hQ]; abel
   | monomial k c => rw [connectionPolynomial_monomial, connectionPolynomial_monomial, connectionPolynomial_monomial, rowConnection_iterate_add, smul_add]
-
-theorem pol_smulC (P : Polynomial CC) (c : CC) (ψ : Fin R → LeafSeriesFractionField m CC) :
-    L.pol P ((ik (C c) : LeafSeriesFractionField m CC) • ψ) = (ik (C c) : LeafSeriesFractionField m CC) • L.pol P ψ := by
-  induction P using Polynomial.induction_on' with
-  | add P Q hP hQ => rw [connectionPolynomial_add, connectionPolynomial_add, hP, hQ, smul_add]
-  | monomial k d => rw [connectionPolynomial_monomial, connectionPolynomial_monomial, rowConnection_iterate_const_smul, smul_comm]
-
-theorem connectionPolynomial_mul (P Q : Polynomial CC) (ψ : Fin R → LeafSeriesFractionField m CC) : L.pol (P * Q) ψ = L.pol P (L.pol Q ψ) := by
-  induction P using Polynomial.induction_on' with
-  | add P P' hP hP' => rw [add_mul, connectionPolynomial_add, connectionPolynomial_add, hP, hP']
-  | monomial a c =>
-    induction Q using Polynomial.induction_on' with
-    | add Q Q' hQ hQ' => rw [mul_add, connectionPolynomial_add, hQ, hQ', connectionPolynomial_add, pol_add_right]
-    | monomial b d =>
-      rw [Polynomial.monomial_mul_monomial, connectionPolynomial_monomial, connectionPolynomial_monomial, connectionPolynomial_monomial, rowConnection_iterate_const_smul,
-        Function.iterate_add_apply, smul_smul, ← map_mul, ← map_mul]
 
 theorem connectionPolynomial_mem_of_stable (S : Submodule (LeafSeriesFractionField m CC) (Fin R → LeafSeriesFractionField m CC)) (hS : ∀ ψ ∈ S, L.na ψ ∈ S)
     (P : Polynomial CC) {ψ : Fin R → LeafSeriesFractionField m CC} (hψ : ψ ∈ S) : L.pol P ψ ∈ S := by

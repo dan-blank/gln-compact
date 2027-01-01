@@ -70,15 +70,6 @@ theorem slopeDeficit_path {α β : ℝ}
     rw [show G + t • D + h • -D + h • D = G + t • D by module, show G + t • D + h • -D = G + (t - h) • D by module] at H
     linarith [H (nonneg n), mul_lt_mul_of_pos_left small pos]
 
-theorem slopesGE_path (h : ∀ t ∈ Icc (0 : ℝ) 1, ∀ u, 0 < D u → s ≤ fibreSlope E.dim (G + t • D) u) :
-    SlopesGE Bundle.Sub.deg (S (G + D)) (S G) s := by
-  refine slopesGE_of_slopeDeficit_nonpos (hS.finLE_of_regular_of_le hG.1.regular G0 (hG.add hD).1.regular (le_add_of_nonneg_right h0))
-    ((hS.slopeDeficit_path hG G0 hD h0 hd (α := 0) (β := 0) fun t ht => ?_).trans (by simp))
-  refine (integral_nonpos fun u => ?_).trans (by simp)
-  rcases (show 0 ≤ D u from h0 u).eq_or_lt with e | pos
-  · simp [← e]
-  · simp [h t ht u pos]
-
 theorem deg_le_path_add {η : ℝ}
     (h : ∀ t ∈ Icc (0 : ℝ) 1, ∫ u, D u * max (fibreSlope E.dim (G + t • D) u - s) 0 ≤ η)
     {X : E.Sub} (hX : X.FinDeg) (l : S (G + D) ≤ X) (l' : X ≤ S G) :

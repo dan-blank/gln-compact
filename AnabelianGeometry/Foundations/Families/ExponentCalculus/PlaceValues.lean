@@ -6,7 +6,6 @@ import AnabelianGeometry.Foundations.CurvesGoodReduction.Tower.KrullTopology
 import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 import AnabelianGeometry.Foundations.GaloisCohomology.KummerReadings.FunctionModule
 import AnabelianGeometry.Foundations.FunctionFields.DivisorNorm.DiscreteValuationRing
-import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.RootResidue
 import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.FrobeniusOrbits
 import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.RootMultiplicity
 import AnabelianGeometry.Foundations.RepresentationTheory.SumsOfLinearCharacters.FourierParseval
@@ -45,7 +44,6 @@ import AnabelianGeometry.Foundations.FieldTheory.FrobeniusOnConstants.Main
 import AnabelianGeometry.Foundations.FieldTheory.ConstantFieldDegree.ProfiniteFrobeniusExtension
 import AnabelianGeometry.Foundations.FundamentalGroups.Descent.FiniteData
 import AnabelianGeometry.Foundations.Assembly.FiniteClasses.AbstractFrame
-import AnabelianGeometry.Foundations.Statements.MarkedCurves.AbstractCalculus
 import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
 import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroMaximalIdeal.Statement
 import AnabelianGeometry.Foundations.Families.DefinableFunctions.ClosureProperties
@@ -64,14 +62,14 @@ variable {p l n : ℕ} {K : Type} [Field K] {E : Type} [Group E] [TopologicalSpa
 
 namespace PointExtensionValues
 
-variable (X : ExponentCalculusContext p l n π)
+
 
 theorem place_deg_eq_one_of_isAlgClosed {k F : Type} [Field k] [hk : IsAlgClosed k] [Field F] [Algebra k F] (hF : IsFunField k F)
     (V : HPlace k F) : V.deg = 1 :=
   (PadicSections.V.CBaseT_base k F hF).2.2.2.2.2.1 V
 
 variable {ι : Type}
-  (H : ι → (s : {s // s ∈ X.PL}) → (Fin X.r₀ → HPlace (kF (K := K) p) (X.C.L s.1)) → X.C.L s.1)
+  
 
 end PointExtensionValues
 end HR

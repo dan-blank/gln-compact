@@ -30,7 +30,6 @@ structure Cx (n : ℕ) (B : Type) where
   l2 : ∃ m : ℕ, MemLp (fun t => ev t (Del n ^ m) / ev t h) 2 (dz n)
 section
 variable {R B : Type} [CommRing R] {D : Dat R B} {n : ℕ} (g : Gal D n)
-def Gal.co (f : IntLaurentPolynomialRing n) (β : W n) : ℂ := fc (fun t => ev t f * g.u t) β
 def Gal.J (s : Perm (Fin n)) (γ : W n) : ℂ := fc (fun t => ev t (act s g.h) / ev t g.h) γ
 def Gal.Y (e : ℤˣ) : Set (W n) := {β | ∃ ρ, g.k (D.b ρ) = (e : ℤ) • g.Φ β}
 end

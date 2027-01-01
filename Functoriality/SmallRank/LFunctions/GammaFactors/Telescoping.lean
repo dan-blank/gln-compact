@@ -23,7 +23,6 @@ theorem MeromorphicEq.symm (e : MeromorphicEq f g) : MeromorphicEq g f := Eventu
 theorem MeromorphicEq.trans (e : MeromorphicEq f g) (e' : MeromorphicEq g h) : MeromorphicEq f h := EventuallyEq.trans e e'
 instance : Trans MeromorphicEq MeromorphicEq MeromorphicEq := ⟨MeromorphicEq.trans⟩
 theorem MeromorphicEq.mul (e : MeromorphicEq f g) (e' : MeromorphicEq f' g') : MeromorphicEq (fun s => f s * f' s) fun s => g s * g' s := EventuallyEq.mul e e'
-theorem MeromorphicEq.div (e : MeromorphicEq f g) (e' : MeromorphicEq f' g') : MeromorphicEq (fun s => f s / f' s) fun s => g s / g' s := EventuallyEq.div e e'
 theorem MeromorphicEq.inv (e : MeromorphicEq f g) : MeromorphicEq (fun s => (f s)⁻¹) fun s => (g s)⁻¹ := EventuallyEq.inv e
 theorem MeromorphicEq.pow (e : MeromorphicEq f g) (k : ℕ) : MeromorphicEq (fun s => f s ^ k) fun s => g s ^ k := e.mono fun s h => by simp only [h]
 theorem MeromorphicEq.prod {I : Type*} (t : Finset I) {F G : I → ℂ → ℂ} (e : ∀ i ∈ t, MeromorphicEq (F i) (G i)) :

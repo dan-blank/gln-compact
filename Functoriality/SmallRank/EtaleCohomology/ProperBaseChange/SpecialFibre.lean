@@ -668,9 +668,6 @@ theorem IsAbsolutelyIntegrallyClosed.injective {L : Type} [Field L] {η : Sp L �
   h.injective' U e
 theorem IsAbsolutelyIntegrallyClosed.isAbsIntClosedQuotient_of_isAffineOpen {L : Type} [Field L] {η : Sp L ⟶ Y} (h : IsAbsolutelyIntegrallyClosed η) (U : Y.Opens) (hU : IsAffineOpen U) :
     IsAbsIntClosedQuotient Γ(Y, U) := h.isAbsIntClosedQuotient_sections U hU
-theorem IsAbsolutelyIntegrallyClosed.restrict {L : Type} [Field L] {η : Sp L ⟶ Y} (h : IsAbsolutelyIntegrallyClosed η) (j : X ⟶ Y) [IsOpenImmersion j]
-    (η' : Sp L ⟶ X) (e : η' ≫ j = η) : IsAbsolutelyIntegrallyClosed η' :=
-  h.restrict' j η' e
 theorem IsAbsolutelyIntegrallyClosed.isPush {n : ℕ} [Tor Λ n] {L : Type} [Field L] {η : Sp L ⟶ Y} (h : IsAbsolutelyIntegrallyClosed η) (M : ModuleCat.{0} Λ) :
     (DerivedArrowOver.cst η M).IsPush := h.isPush' M
 end EtaleCohomologyTheory

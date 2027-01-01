@@ -51,7 +51,6 @@ def SystemLevelInductionGL3 (F : Type) [Field F] [NumberField F] (𝒮 : Sys F) 
   SchurLiftsSimpleUpToLevel 𝒮 π 1 ∧ (∀ l, 1 ≤ l → SchurLiftsSimpleUpToLevel 𝒮 π l → ∀ a b, a + b ≤ l + 1 → ∃ S, IsSchurLift 𝒮 π a b S) ∧
   ((∃ A, IsSchurLift 𝒮 π 1 1 {A}) → SchurLiftsSimpleUpToLevel 𝒮 π 2)
 def SystemLevelInductionOfBasedRing : Prop := BasedRingLevelInduction → Pieri → Basic → ForallTemperedSystem SystemLevelInductionGL3
-def SatoTateGL3Reduction : Prop := SysEx → Basic → Pieri → ForallTemperedSystem SystemLevelInductionGL3 → SymmetricSquareLiftGL3Exists → TraceMeanPrimeNumberTheorem → PlN → PlaceCountRealVersusNatural → WeylCriterionPU3 → LevelStep ∧ SymmetricCubeLiftGL3 ∧ SatoTateDichotomyGL3
 end CyclicBaseChange
 end
 end

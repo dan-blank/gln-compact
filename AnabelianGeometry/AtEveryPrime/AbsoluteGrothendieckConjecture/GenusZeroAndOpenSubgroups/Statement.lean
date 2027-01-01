@@ -13,15 +13,6 @@ def GenusZeroStatementAtEveryPrime : Prop := ∀ (H0 : Subgroup (padicInertiaSub
     (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypothesesAtEveryPrime p H0 F ρ α β x →
     g = 0 → OnlyWeightsZeroOne p ρ
 
-def GenusZeroSupportStructureAtEveryPrime : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypothesesAtEveryPrime p H0 F ρ α β x →
-    g = 0 → ∀ b0 : Fin n, ∃ (k : ℕ) (c : Fin k → F) (I : Fin k → Finset (Fin n)) (u : Fin k → ℤ_[p]ˣ),
-      k + 3 ≤ n ∧ GaloisEigenclassElements p ρ ⊆ Cusp x ∪ Cusp c ∧ (∀ j, MaxCyc (c j) ∧ c j ∉ Cusp x ∧ WtC p ρ (c j) 1 ∧
-        b0 ∉ I j ∧ 2 ≤ (I j).card ∧ (I j).card + 2 ≤ n ∧
-        ∀ l, IsHom p ⊤ l → l (c j) = (u j : ℤ_[p]) * ∑ b ∈ I j, l (x b)) ∧
-      Function.Injective I ∧ ∀ j j', I j ⊆ I j' ∨ I j' ⊆ I j ∨ Disjoint (I j) (I j')
-
 def LinkStatementAtEveryPrime : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
     (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypothesesAtEveryPrime p H0 F ρ α β x →

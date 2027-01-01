@@ -45,25 +45,12 @@ def below (p : T.Seen) : T₀.P := (f.exists_place p.1 (f.ne_zero p)).choose
 
 @[simp] theorem place_below (p) : T₀.place (f.below p) = f.surface.place (T.place p.1) := (f.exists_place p.1 (f.ne_zero p)).choose_spec.1
 
-theorem pull_seen (u) (p : T.Seen) : f.pull u p.1 = u (f.below p) := dite_eq_right (f.ne_zero p)
-
-theorem pulls ⦃u : T₀.P → ℝ⦄ (c : IsConvex u) : IsConvex (u ∘ f.below) := fun _ z =>
-  ⟨_, f.isPull.convex c, fun p => by simpa [pull_seen] using (mul_pos z (majorant_pos p.1)).le⟩
-
 def twin (x : T.SeenTwin) : Twin T₀.under := ⟨fun i => f.below (x.at' i), by
   simp only [under, place_below]; exact congrArg (fun r => (r.1, r.2 ∘ f.surface.index)) x.1.same⟩
 
 @[simp] theorem π_twin (i x) : π i (f.twin x) = f.below (x.at' i) := rfl
 
-abbrev source : T₀.counted.Hom T.counted.toSource := f.surface.source f.ground
-
 variable {A₀ : T₀.counted.Atlas} {A : T.counted.Atlas}
-
-def hom (m : ∀ k, f.source.Maps (A₀.piece k) (A.piece k)) : A₀.model.Hom A.model f.pull :=
-  Counted.Atlas.hom m f.isPull (fun ψ => funext (f.val_exp · ψ)) ⟨1, one_pos, fun p => by
-    obtain ⟨-, b⟩ | ⟨q, -, b, -, l⟩ := f.pull_cases p <;> rw [b, one_mul]; exacts [(weak_pos p).le, l]⟩
-
-abbrev square (h₀ : T₀.HasSquare) (h : T.HasSquare) : h₀.counted.Hom h.counted.toSource := f.surface.power f.ground h₀.full h.full (by have := T.rank; omega)
 
 variable {h₀ : T₀.HasSquare} {h : T.HasSquare} {B₀ : h₀.counted.Atlas} {B : h.counted.Atlas}
 

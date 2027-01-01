@@ -83,13 +83,6 @@ variable [Module ℚ E] [Fintype I] [Fintype V] {B : Fibration X} {Λ : Degrees 
 variable (B) in
 def IsLinear (act : V → V → X.self.Fn →+ UltraPower B.Ω tripleUltrafilter) : Prop := ∀ x v w s, act v w (s * twice (emb B.Ω X.F) x) = act v w s * ev (raise x)
 
-theorem IsLinear.flow {L : Lin} [World L] [Arith L] {n o} [HasField n] [NeZero n] {𝓖 : Grand.Setting L n} {α : Type} [Fintype α] [Fintype ι] {turn : (α → _) → _} {c}
-    {R : Seeded o ι 𝓖 X' X turn c} {t : ℚ} (p : 0 < t) {deg deg' : V → Deg H} {F : R.Φ₀.degrees.Frame fun v w => Line.sectionsOfDegree X H (deg' w - deg' v)}
-    (h : IsLinear R.B₀.toFibration F.act) {Λ} (eq k) : IsLinear R.B₀.toFibration ((R.flow p).frame (Λ' := Λ) (deg := deg) F eq k).act := fun x v w s => by
-  obtain ⟨y, a, b⟩ := R.exists_flowed p x
-  rw [← b, ← map_ev]
-  exact (R.flow p).mul_base F eq k (fun v w s => (congrArg (F.act v w <| s * ·) a).trans (h y v w s)) v w s
-
 variable (B Λ) in
 structure Upon (μ : Torus E M) (Ω : Submodule ℚ E) (pull : (P₀ → ℝ) → P → ℝ) extends M.Hom X pull where
   small : ∀ φ ∈ Ω, change.hom (μ.x φ) ∈ Set.range (emb B.Ω X.F)

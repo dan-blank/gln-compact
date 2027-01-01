@@ -2,7 +2,9 @@ import GaussianModel.Varieties.Pascal.Defs
 import GaussianModel.Varieties.Pascal.Codes
 import GaussianModel.Varieties.Pascal.Tripods
 import GaussianModel.RankTwo.SecondReduction.PascalLine.TangentLine.Main
-import GaussianModel.Foundations.Moduli.Invariant.Main
+import GaussianModel.Foundations.Moduli.Invariant.FlowAction
+import GaussianModel.Foundations.Moduli.Invariant.Points
+import GaussianModel.Foundations.Moduli.Integers.Fields
 
 noncomputable section
 
@@ -10,7 +12,7 @@ namespace GaussianVarieties.Pascal
 open GaussianFoundations GaussianFoundations.Galois GaussianFoundations.Places GaussianFoundations.Integers GaussianFoundations.Moduli Filter Topology Real Setting Ground
 open GaussianFoundations.Moduli.Tripod hiding Alike
 open Maass.Reduction.ValuationRanks.Valuations (ord)
-open RankTwoForms.Integers.Pascal hiding Starts step Tangents nonempty_tangents
+open RankTwoForms.Integers.Pascal hiding Starts step
 open RankTwoForms.Integers.Pascal.Matching (Similar close_value close_embed close_of_similar)
 
 instance instNeBotPrimePlaceLikely {L : Lin} [World L] [Sheaves L] [Places L] (D : PrimeDivisors L Nat.Primes) : (likely D).NeBot :=

@@ -24,10 +24,6 @@ instance [A.IsLine] : Nontrivial A.space.Sub := IsLine.tripod.nontrivial
 theorem ext_val (e : A.space = A'.space) (h : ∀ t, (A.deg t).1 ≍ (A'.deg t).1 ∧ (A.x t).1 ≍ (A'.x t).1 ∧ (A.m t).1 ≍ (A'.m t).1) : A = A' := by
   cases A; cases A'; cases e; simpa [funext_iff, Space.Sub.ext_iff, forall_and] using h
 
-theorem map_id (A : Flags Ω) : A.map (.id Ω) = A :=
-  have h (X : A.space.Sub) := heq_of_eq ((val_map (.id Ω) X).trans (Ind.map_id _))
-  ext_val A.space.map_id fun _ => ⟨h _, h _, h _⟩
-
 theorem map_map (A : Flags Ω) (j : SitedFieldEmbedding Ω Ω') (j' : SitedFieldEmbedding Ω' Ω'') : (A.map j).map j' = A.map (j'.comp j) :=
   have h (X : A.space.Sub) : ((X.map j).map j').1 ≍ (X.map (j'.comp j)).1 := heq_of_eq (by simp only [val_map]; exact Ind.map_map ..)
   ext_val (A.space.map_map j j') fun _ => ⟨h _, h _, h _⟩

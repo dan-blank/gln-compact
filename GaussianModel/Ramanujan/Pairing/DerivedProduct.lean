@@ -39,8 +39,6 @@ def cls (V : X.Mod) (E : 𝔸.Large R) : 𝔅 → ℝ := e.chi ((s.timesComplex 
 
 variable {s} [IsNoetherianRing X.A]
 
-theorem Presents.of_iso (p : s.Presents P E) (i : E ≅ F) : s.Presents P F := ⟨p.acyclic, p.iso.map (· ≪≫ i)⟩
-
 namespace Admits
 
 variable (v : s.Admits J V)

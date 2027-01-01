@@ -115,13 +115,6 @@ protected theorem GermDense.positive [Finite ι] {c : ι → G →₀ C} (h : Li
     (((hol_logForm p (c i) _ (affinoid_ball r1)).tendsto_tiny r0).div_const (q i : C)).norm.eventually_le_const (u := 1) (by simp)]
     with χ a b using key .univ χ a (fun i _ => b i) (by simp)
 
-theorem Hol.strassmann_circle (hf : Hol f) (χ : Chars G C) {η : Chars G C} (hη : η ∈ ball C .univ ((p : ℝ)⁻¹ ^ 2))
-    (h : {k : ℤ | f (χ * η ^ k) = 0}.Infinite) (k : ℤ) : f (χ * η ^ k) = 0 :=
-  have rp := pow_lt_self_of_lt_one₀ (Pow.inv_p_pos p) (Pow.inv_p_lt p) one_lt_two
-  have r1 := rp.trans (Pow.inv_p_lt p)
-  (hf.translate χ _ (affinoid_ball r1)).strassmann_circle rp hη h (zpow_mem_ball r1 hη k) (IsUltrametricDist.norm_intCast_le_one C k)
-    (padicLog_zpow_apply η k)
-
 variable [IsMulTorsionFree G]
 
 theorem Approx.eq_zero (hf : Approx (ball C .univ r) f) (h0 : 0 < r) (hX : GermDense X) (hχ : χ₀ ∈ ball C .univ r)
@@ -145,17 +138,6 @@ theorem Approx.eq_zero_of_mul {g : Chars G C → C} (hf : Approx (ball C .univ r
   exact (hf.mono (ball_mono sr)).eq_zero s0
     (.of_mem ((((hg.mono (ball_mono sr)).translate_ball s1 hχ).tendsto_tiny s0).eventually_ne (b₂ := 0) (by simpa))) hχ
     (fun η a b => h _ (ball_mono sr (mul_mem_ball s1 hχ b)) a) χ k
-
-theorem Hol.eq_zero_of_mul {g : Chars G C → C} (hf : Hol f) (hg : Hol g) (ne : g χ₀ ≠ 0)
-    (h : ∀ χ, g χ ≠ 0 → f χ = 0) (χ) : f χ = 0 := by
-  obtain ⟨s, s0, s1, hs⟩ := ((Affinoid.singleton χ₀).union (.singleton χ)).subset_ball
-  exact (hf _ (affinoid_ball s1)).eq_zero_of_mul (hg _ (affinoid_ball s1)) s0 (hs (.inl rfl)) ne (fun η _ => h η) χ (hs (.inr rfl))
-
-variable (G C) in
-theorem isDomain_holAlg : IsDomain (holAlg G C C) := by
-  refine @NoZeroDivisors.to_isDomain _ _ _ ⟨fun {a b} h => or_iff_not_imp_left.2 fun k => ?_⟩
-  obtain ⟨χ, ne⟩ := Function.ne_iff.1 (Subtype.val_injective.ne k)
-  exact Subtype.ext (funext (Hol.eq_zero_of_mul b.2 a.2 ne fun χ => (mul_eq_zero.1 congr(($h).1 χ)).resolve_left))
 
 theorem Hol.exists_forall_ne [Countable ι] {f : ι → Chars G C → C} (hf : ∀ i, Hol (f i)) (h : ∀ i, ∃ χ, f i χ ≠ 0)
     (χ₀ : Chars G C) (hε : 0 < ε) : ∃ η ∈ ball C .univ ε, ∀ i, f i (χ₀ * η) ≠ 0 := by

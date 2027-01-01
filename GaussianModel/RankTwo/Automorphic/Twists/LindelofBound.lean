@@ -105,22 +105,4 @@ theorem convexity : ∃ C ≥ 1, ∀ {a r Λ}, Completed a r 0 Λ → (∀ ξ, �
   grw [eq l', eq e.ge, ← exp_neg, ← exp_add, ← exp_norm_arch_zero_sub_le h.measurable b (by norm_num [e]) (h := 3) (by simp), ← Real.exp_add, norm_exp, norm_sub_rev, ← re_le_norm]
   simp; linarith [log l', log e.ge, neg_le_abs r]
 
-variable (d) in
-theorem finite_le : ∃ C, ∀ {a r Λ}, Completed a r 0 Λ → (∀ ξ, ‖a ξ‖ ≤ d) → ∀ s : ℂ, s.re ∈ Icc (2 / 3) 2 →
-    ‖finite a r Λ s‖ ≤ rexp (|r| / 128) * C * √(1 + |s.im|) := by
-  obtain ⟨C, one, conv⟩ := convexity d
-  obtain ⟨k, big⟩ := pow_unbounded_of_one_lt (12 * d : ℝ) one_lt_two
-  have two : (2 : ℝ) ≤ (k + 2 : ℕ) := by simp
-  obtain ⟨A, _, lin⟩ := lindelof (σ := 1 / 2) (σ' := 2 / 3) (R := (k + 2 : ℕ)) (η := 1 / 768) (by norm_num) (by linarith) (by simp) (600 * d + 1)
-  refine ⟨A * C ^ (1 / 768 : ℝ), fun {a r Λ} h b s m => ?_⟩
-  have q : 1 ≤ C * rexp (6 * |r|) := one_le_mul_of_one_le_of_one_le one (by simp)
-  refine (lin (finite a r Λ) _ q (fun s l => (differentiable_finite h b (by linarith [l.out])).differentiableWithinAt)
-    (fun s l => ⟨div_ne_zero (fun z => l.ne' (h.riemann s z)) (exp_ne_zero _), ?_⟩) (fun s l => ?_) s ⟨m.1, m.2.trans two⟩).trans ?_
-  · grw [conv h b s (by linarith), mul_pow _ (1 + _), ← le_self_pow₀ q (by simp)]; gcongr <;> simp
-  · have : ‖LSeries (logCoeff a) s‖ ≤ 1 / 4 := (norm_logSeries b k l).trans ((div_le_iff₀ (by positivity)).2 (by linarith))
-    grw [finite_eq h (by linarith), norm_exp_sub_one_le] <;> linarith
-  rw [Real.mul_rpow (by positivity) (by positivity), Real.mul_rpow (by positivity) (by positivity), ← Real.exp_mul, ← mul_assoc, Real.sqrt_eq_rpow]
-  gcongr ?_ * _ ^ ?_
-  exacts [le_of_eq (by ring_nf), by simp, by norm_num]
-
 end Automorphic.Twists

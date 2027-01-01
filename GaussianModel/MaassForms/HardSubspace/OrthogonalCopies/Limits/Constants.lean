@@ -32,8 +32,6 @@ def consts : Class L where
   map h := H.const_iff.2 ⟨Class.map _ h.neutral, fun _ _ g => (kept _).map (h.keeps g)⟩
   comap h := H.const_iff.2 ⟨Class.comap _ h.neutral, fun _ _ g => (kept _).comap (h.keeps g)⟩
 
-theorem consts_iff : H.consts X ↔ H.Const X := .rfl
-
 theorem exists_morphism {I k} (g : Good I k) : ∃ D, IsMorphism (H.act k) D := let ⟨_, s⟩ := exists_small g.adm; ⟨_, H.act_morphism g s⟩
 
 theorem closed_consts : H.consts.Closed := fun ι _ => IsSeqClosed.isClosed fun X Y h t =>

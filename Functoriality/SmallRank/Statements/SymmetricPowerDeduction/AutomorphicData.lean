@@ -38,7 +38,6 @@ noncomputable def InduceFamily (h : F ≤ K) (φ : W.Fam K) : W.Fam F :=
   fun v => ∑ w ∈ above h v, induceParameter h v w (φ w)
 def tensorFamily₂ (φ ψ : W.Fam K) : W.Fam K := fun v => tenP (φ v) (ψ v)
 def dualFamily₂ (φ : W.Fam K) : W.Fam K := fun v => dualP (φ v)
-def shiftFamily (x : ℝ) (φ : W.Fam K) : W.Fam K := fun v => shift x (φ v)
 def isobaricParameter (S : W.IsobaricSumRealShifts K) : W.Fam K := fun v => S.bind fun p => shift p.2 (W.par p.1 v)
 def isobaricRank (S : W.IsobaricSumRealShifts K) : ℕ := (S.map fun p => W.rank p.1).sum
 def Unitary (S : W.IsobaricSumRealShifts K) : Prop := ∀ p ∈ S, p.2 = 0
@@ -63,10 +62,6 @@ def Nice (φ : W.Fam K) : Prop := ∃ f g e : ℂ → ℂ, Differentiable ℂ f 
 def HasMeromorphicFunctionalEq (φ : W.Fam K) : Prop := ∃ f g e P Q : ℂ → ℂ, Differentiable ℂ f ∧ Differentiable ℂ g ∧
   Differentiable ℂ P ∧ Differentiable ℂ Q ∧ P ≠ 0 ∧ Q ≠ 0 ∧ IsLam φ P f ∧ IsLam (dualFamily₂ φ) Q g ∧
   IsEps φ e ∧ ∀ s, f s * Q (1 - s) = e s * P s * g (1 - s)
-def Ord (φ : W.Fam K) (d : ℕ) : Prop := ∀ᶠ S : Finset (Pl K) in atTop, ∃ (L : ℝ → ℂ) (c : ℂ),
-  c ≠ 0 ∧ (∀ s : ℝ, 1 < s → HasPartialEulerProduct (tr φ) S s (L s)) ∧
-  Tendsto (fun s : ℝ => ((s : ℂ) - 1) ^ d * L s) (𝓝[>] 1) (𝓝 c)
-
 def IsTemperedAt (ρ : W.Cusp K) (v : Pl K) : Prop := IsTemperedParameter₂ (W.par ρ v)
 def IsRegularAlgebraicOddRank (τ : W.Cusp K) : Prop := ∀ v, ∃ M : Multiset ℤ, M.Nodup ∧ realPlaceExponents (W.par τ) v = M.map (↑)
 def SD (τ : W.Cusp K) : Prop := W.dual τ = τ
@@ -79,8 +74,6 @@ end AutomorphicData
 
 def Spread {n : ℕ} (L : ℕ) (lam : Fin n → ℕ) : Prop := StrictAnti lam ∧ (∀ i, 0 < lam i) ∧
   ∀ ε : Fin n → ℤ, (∀ i, ε i = 0 ∨ ε i = 1 ∨ ε i = -1) → ε ≠ 0 → (L : ℤ) ≤ |∑ i, ε i * lam i|
-noncomputable def symmetricWeights {n : ℕ} (lam : Fin n → ℕ) : Multiset ℂ :=
-  0 ::ₘ (Finset.univ.val.map (fun i => (lam i : ℂ)) + Finset.univ.val.map fun i => -(lam i : ℂ))
 open Classical in
 def NoPair (t : Multiset ℂ) : Prop :=
   (∀ α ∈ t, α * α ≠ 1) ∧ ∀ α ∈ t, ∀ β ∈ t.erase α, α * β ≠ 1

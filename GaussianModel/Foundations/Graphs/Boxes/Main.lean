@@ -25,24 +25,6 @@ theorem Settled.exc_sections_copy_le (s : Settled y) (h : IsProfile ψ) (p' : Is
   grw [exc_sections_le_excMod r (Constants.regular_perm _ reg) (Invariant.bdl_perm _ b) (O o) (c.C.perm _ (y'.const _)) (O (y'.on (On.compl (c.on_K k φ) d))),
     excMod_perm r b (y'.isBundle_point_apply _), excMod_mono r.integrable r.nonneg l le_rfl, le_Λ f p' p, e _ _ _ h p' p]
 
-theorem Settled.smul (s : Settled y) (h : IsProfile ψ) (p' : IsProfile φ') (p : IsProfile φ) {a : ℝ} (ha : 0 < a) :
-    y.Λ (a • ψ) (a • φ') (a • φ) = a ^ 2 * y.Λ ψ φ' φ := by
-  rw [s.rules.formula h p' p, s.rules.formula (h.smul ha.le) (p'.smul ha.le) (p.smul ha.le), ← integral_const_mul]
-  congr with x
-  simp only [integrand, Pi.smul_apply, smul_eq_mul]
-  rw [mul_left_comm _ a, s.isEven.smul ha (h.1 _) (mul_nonneg (inv_pos.2 (Z.exp_pos _)).le (p'.1 _)) (p.1 _), mul_left_comm]
-
-theorem Settled.adj (s : Settled y) (h : IsProfile ψ) (p' : IsProfile φ') (p : IsProfile φ) : y.Λ (Z.adj ψ) φ φ' = y.Λ ψ φ' φ := by
-  let e := (Homeomorph.shearMulRight Z).trans ((Homeomorph.inv Z).prodCongr (.refl Z))
-  have m : MeasurePreserving e := ((Measure.measurePreserving_inv _).prod (.id _)).comp (measurePreserving_prod_mul ..)
-  rw [s.rules.formula h p' p, s.rules.formula h.adj p p', ← m.integral_comp e.measurableEmbedding]
-  congr with ⟨σ, θ⟩
-  have := Z.exp_pos σ
-  have H := s.isEven.smul this (h.1 σ) (p.1 (σ * θ)) (mul_nonneg (inv_pos.2 this).le (p'.1 θ))
-  rw [mul_inv_cancel_left₀ this.ne', s.isEven.symm (ψ σ)] at H
-  simp only [show e (σ, θ) = (σ⁻¹, σ * θ) from rfl, integrand, Flow.adj, Flow.exp_inv, inv_inv, inv_mul_cancel_left, H]
-  field_simp
-
 variable (c)
 
 theorem exists_boxes : Nonempty (GraphBoxes c) := by

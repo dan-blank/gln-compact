@@ -61,10 +61,4 @@ include ok
 variable [IsLocalHom φ] (hx : ((upt n b S).map φ).ToTorus b S ι f x) (ho : (((upt n b S).map φ).map f).InOrder S x.chr (maximalIdeal R))
 include hx ho
 
-theorem centre : S.IsSeedPt x.centre ∧ S.IsRegularPt x.centre ∧ S.ratios x.centre = (Point.mk (((residue R).comp f).comp φ)).characterRatioPrimes := by
-  have k := torus_ker φ (hx.map (residue R))
-    (fun w m d i => Ideal.mem_bot.2 ((map_sub (residue R) _ _).symm.trans ((residue_eq_zero_iff _).2 (ho w m d i)))) ok hz.le
-  rw [show RingHom.ker (x.map (residue R)) = x.centre from Ideal.ext fun _ => residue_eq_zero_iff _] at k
-  exact ⟨⟨inferInstance, k.1, by rw [k.2.1]; exact hz.seed⟩, fun I a c => hz.regular I ((k.2.2 I).1 ⟨a, c⟩), k.2.1⟩
-
 end ArtinAllFields.Top.Gen

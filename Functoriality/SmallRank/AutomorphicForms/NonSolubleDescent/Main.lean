@@ -902,9 +902,3 @@ theorem twistedTraceFormulaCriterion_of_inputs (h1 : SimpleTwistedTraceFormula) 
 end NonSolubleDescent
 end
 end
-namespace NonSolubleDescent
-namespace C
-open B
-theorem fc : FrC := frC bM formsTransferToModel_holds (fsT fl) (fsC fl)
-end C
-end NonSolubleDescent

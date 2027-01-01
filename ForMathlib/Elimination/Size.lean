@@ -10,9 +10,6 @@ variable {R R' ι τ : Type*} [CommRing R] [CommRing R'] {σ : GrowthScale} {s t
     {S T : Set R}
   {a b : R} {P : MvPolynomial τ R}
 
-theorem Exceptional.mono {x : ι → R} (hx : Exceptional g x) (hg : g ≤ g') : Exceptional g' x :=
-  hx.imp fun _ h => ⟨h.1, h.2.1.mono hg, h.2.2⟩
-
 theorem HasSmallRelation.mono {x : τ → R} (hx : HasSmallRelation g S x) (hg : g ≤ g') (hS : S ⊆ T) :
     HasSmallRelation g' T x := hx.imp fun _ h => ⟨smallPolysOver_mono hg hS h.1, h.2⟩
 

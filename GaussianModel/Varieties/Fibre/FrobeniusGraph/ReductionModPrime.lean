@@ -48,11 +48,6 @@ theorem Clean.tensor (c : Clean ρ p E) (b : X.FlatOn .univ F) : Clean ρ p (E.t
   convert c.rTensor (b.mono (Set.subset_univ _)) using 1
   exact TensorProduct.ext' fun _ _ => rfl
 
-theorem Clean.sub (c : Clean ρ p F) {u : E →ₗ[X.A] F} (i : X.InjOn .univ u) : Clean ρ p E := clean_iff.2 fun y m z => by
-  obtain ⟨a, na, e⟩ := clean_iff.1 c y (u m) (by rw [← u.map_smul_of_tower, z, map_zero])
-  obtain ⟨b, nb, e⟩ := injOn_iff.1 i (ρ.pt y) trivial (a • m) (by simpa)
-  exact ⟨_, (ρ.pt y).isPrime.mul_notMem nb na, by rwa [mul_smul]⟩
-
 theorem Clean.ext {u : E ⟶ F} {v : F ⟶ G} (s : X.ShortExact u.hom v.hom) (z : ∀ m, v (u m) = 0) (a : Clean ρ p E) (c : Clean ρ p G) : Clean ρ p F := clean_iff.2 fun y m e => by
   obtain ⟨b, nb, e₁⟩ := clean_iff.1 c y (v m) (by rw [← v.hom.map_smul_of_tower, e, map_zero])
   obtain ⟨d, nd, n, e₂⟩ := (exactOn_iff z).1 (s.exactOn (S := .univ)) (ρ.pt y) trivial (b • m) (by simpa)

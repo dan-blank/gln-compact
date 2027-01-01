@@ -98,12 +98,6 @@ theorem norm_mark_le : ‖B.mark j σ δ‖ ≤ 1 := B.mark_cases j σ δ (‖·
 theorem from_mark : R.From (B.digits j) (B.mark j σ δ) :=
   B.mark_cases j σ δ (R.From _) (R.isLat_isMadeWithAuxDigits _).zero fun h => M.from_mark h (B.dependsOn_arg j σ δ) (by simp [digits])
 
-theorem moment_mark {φ} (Y : IsYoung φ) : ∫⁻ t, .ofReal (φ t) ∂(B.mark j σ δ).law ≤ ∫⁻ t, .ofReal (φ t) ∂gaussianReal 0 1 :=
-  B.mark_cases j σ δ (fun y => ∫⁻ t, .ofReal (φ t) ∂y.law ≤ _)
-    (by simp [← cost_differenceMean_zero _ (continuousOn_univ.1 (Y.convex.continuousOn isOpen_univ)).measurable, Y.cost_diffMean_self]) fun h => M.moment_mark h Y
-
-theorem momentLE_mark : (B.mark j σ δ).MomentLE gauss4 := (B.moment_mark j σ δ isYoung_four).trans (by simp [lintegral_gauss4])
-
 theorem gal_mark : B.gal j g • B.mark j σ δ = B.mark j (σ * g⁻¹) δ := by
   unfold mark; split_ifs with h
   · simp
@@ -115,16 +109,8 @@ theorem gal_eq_one (h : g ∈ (S.field B.N j).fixingSubgroup) : B.gal j g = 1 :=
 
 @[simps] def marking : Marking L := ⟨S.field B.N j, B.gal j, fun _ => B.gal_eq_one, B.mark j 1 0, B.neutral_mark j 1 0, by simp⟩
 
-variable (M S) in
-theorem eventually_bounded : ∀ᶠ j : ℕ in atTop, ∀ B : Box M S, B.Fits j → ∀ n ≤ 2 * j, (B.marking n).Bounded (j ^ 10) := by
-  filter_upwards [Boxes.eventually_bounded L S, eventually_cast_ge 1] with j h l B f n hn
-  exact (h _ f).2.2 n hn _ rfl (momentLE_mono (B.momentLE_mark ..) (le_mul_of_one_le_left gauss4_nonneg (one_le_pow₀ l)))
-
 variable {B j n} in
 theorem Fits.mono (h : B.Fits j) (l : j ≤ n) : B.Fits n := le_trans h (log_sq_mono l)
-
-theorem eventually_fits : ∀ᶠ j in atTop, B.Fits j := by
-  filter_upwards [eventually_log_ge 1, eventually_log_ge B.N] with j a b; unfold Fits; nlinarith
 
 theorem neutral_low : (B.low j n).In (Neutral ·) := R.neutral_q _
 @[simp] theorem mean_low : (B.low j n).mean = 0 := R.mean_q _

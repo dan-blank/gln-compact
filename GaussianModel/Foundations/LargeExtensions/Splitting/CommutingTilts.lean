@@ -9,25 +9,6 @@ open Filter hiding map comap
 variable {L Ω : Lin} [World L] [Tensor Ω] [Complete Ω] {ι G : Type} [Finite ι] [MeasurableSpace G] {u : Label Ω G} {j : SitedFieldEmbedding L Ω}
   {T : Set Site} {V : Set G} {ε r : ℝ}
 
-section
-variable {A : G → Ω.Sub ι} {X B : Ω.Sub ι} (h : u.HasIntegral A X) (o : u.In (On T))
-include h o
-
-theorem share {F : Ω.Sub Unit} (a : ∀ t, On Tᶜ (A t)) (e : ∀ t, rk (A t) = r) (f : On T F) (i : u.Inv F) : rk (X ⊓ F.pow ι) = r * rk F := by
-  obtain ⟨C, c, -, l, k⟩ := h.exists_seq
-  refine tendsto_nhds_unique (((Continuous.tendsto (f := fun X => rk (X ⊓ F.pow ι)) (by fun_prop) _).comp l).congr fun n => ?_) tendsto_const_nhds
-  have m t := Label.inv_of_indep (c n t)
-  have s := u.sum_inf (B := .const G (F.pow ι)) m fun _ => u.Inv.pow i
-  have p := congrArg rk (u.sum_map (C n) (· ⊓ F.pow ι) fun t => u.Inv.inf (m t) (u.Inv.pow i))
-  have q := congrArg rk ((u.sum_const F).symm.trans (u.sum_map (C n) (fun _ => F) fun _ => i))
-  rw [u.rk_sup_parts] at p q; rw [u.sum_const] at s
-  rw [Function.comp, ← s, q, Finset.mul_sum]
-  refine p.trans (Finset.sum_congr rfl ((C n).forall_mem_range.2 fun t => ?_))
-  obtain ⟨s, k⟩ := k n t
-  rw [inf_assoc, ← Lin.Sub.pow_inf, ← k, rk_inf_pow (Indep.symm ⟨T, (On _).inf f (o _), a s⟩), e, pow_unit]
-
-end
-
 def cut {c : Label L G} (n : c.In Neutral) (v : MeasurableSet V) : Cut L := ⟨c V, c Vᶜ, c.isCompl v, n _, n _⟩
 
 theorem inv_iff_splits {c : Label L G} (n : c.In Neutral) {X : L.Sub ι} : c.Inv X ↔ ∀ V (v : MeasurableSet V), (cut n v).Splits X := Label.inv_iff

@@ -25,11 +25,6 @@ def CuspSupportOfNoStableClassAtEveryPrime : Prop := ∀ (H0 : Subgroup (padicIn
     (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypothesesAtEveryPrime p H0 F ρ α β x →
     NoStableNoncuspidalClass p ρ x → GaloisEigenclassElements p ρ ⊆ Cusp x
 
-def CuspSupportTripodAtEveryPrime : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypothesesAtEveryPrime p H0 F ρ α β x →
-    g = 0 → n = 3 → GaloisEigenclassElements p ρ ⊆ Cusp x
-
 def UniformWeightsOfCuspSupportAtEveryPrime : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
     [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
     (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypothesesAtEveryPrime p H0 F ρ α β x →

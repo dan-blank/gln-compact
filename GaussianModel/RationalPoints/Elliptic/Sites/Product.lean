@@ -72,9 +72,6 @@ namespace Commute
 variable (h : P.Commute Q)
 include h
 
-omit [Ground k] in
-theorem symm : Q.Commute P := ⟨h.right, h.left⟩
-
 theorem toV : P.toV.Commute Q.toV := ⟨fun b => (h.left b).toV, fun b => (h.right b).toV⟩
 
 theorem isProd : P.toV.IsProd Q.toV (P.prod Q).toV := by

@@ -30,14 +30,6 @@ variable {H U}
 
 def Cut.IsCurve (Y : Cut H U) : Prop := ∀ ⦃φ f g⦄, Carries H φ f → tsupport φ ⊆ U → SmoothOn H g (tsupport φ) → Y.Ω φ f g = (-Y.Δ f g : ℝ)
 
-def starForm {J : Type} [Fintype J] [DecidableEq J] {L : J → Type} (Ω : ∀ j, L j → L j → ℍ) (o : J) (η : J → L o) (η' : ∀ j, L j)
-    (f g : ∀ j, L j) (j k : J) : ℍ :=
-  (∏ s ∈ {o, j, k}ᶜ, (Ω s (η' s) (η' s)).re) •
-    if j = o then if k = o then Ω o (f o) (g o) else Ω o (f o) (η k) * Ω k (η' k) (g k)
-    else if k = o then Ω j (f j) (η' j) * Ω o (η j) (g o)
-    else if j = k then (Ω o (η j) (η j)).re • Ω j (f j) (g j)
-    else Ω j (f j) (η' j) * Ω o (η j) (η k) * Ω k (η' k) (g k)
-
 def Vec : Type := lp (fun _ : ℕ => ℍ) 2
 
 instance : NormedAddCommGroup Vec := inferInstanceAs (NormedAddCommGroup (lp (fun _ : ℕ => ℍ) 2))
@@ -51,8 +43,6 @@ instance : BorelSpace Vec := ⟨rfl⟩
 def Vec.coord (α : Vec) : ℕ → ℍ := (α : lp (fun _ : ℕ => ℍ) 2).1
 
 def herm (α β : Vec) : ℍ := ∑' n, star (α.coord n) * β.coord n
-
-def ratio (α β : Vec) : ℍ := (‖α‖ ^ 2)⁻¹ • herm α β
 
 structure Cut.Gradient (Y : Cut H U) where
   μ : Measure X
@@ -96,17 +86,5 @@ structure Cut.IsFibreProduct (W : Cut H'' U'') (Y : Cut H U) (Y' : Cut H' U') (�
     W.Ω (φ ∘ π * φ' ∘ π') (f ∘ π') (g ∘ π') = (Y.Ω φ η η).re • Y'.Ω φ' f g ∧ W.Δ (φ ∘ π * φ' ∘ π') (f ∘ π') = (Y.Ω φ η η).re * Y'.Δ φ' f
   mixed {φ φ' f g} : TestOn φ U → TestOn φ' U' → SmoothOn H f (tsupport φ) → SmoothOn H' g (tsupport φ') →
     W.Ω (φ ∘ π * φ' ∘ π') (f ∘ π) (g ∘ π') = Y.Ω φ f η * Y'.Ω φ' η' g
-
-structure Cut.IsStar {J : Type} [Fintype J] [DecidableEq J] {A : J → Type} [∀ j, TopologicalSpace (A j)] [∀ j, MeasurableSpace (A j)]
-    {B : ∀ j, Set (A j → ℝ≥0∞)} {V : ∀ j, Set (A j)} (W : Cut H U) (Y : ∀ j, Cut (B j) (V j)) (π : ∀ j, X → A j) (o : J) (η : J → A o → ℝ)
-    (η' : ∀ j, A j → ℝ) : Prop where
-  pulls (j) : Pulls (π j) H (B j)
-  proper : IsProperMap fun x j => π j x
-  subset {x} : (∀ j, π j x ∈ V j) → x ∈ U
-  smooth {j} : j ≠ o → SmoothOn (B o) (η j) (V o) ∧ SmoothOn (B j) (η' j) (V j)
-  Ω_eq {φ f g : ∀ j, A j → ℝ} (j k) : (∀ j, TestOn (φ j) (V j)) → SmoothOn (B j) (f j) (tsupport (φ j)) → SmoothOn (B k) (g k) (tsupport (φ k)) →
-    W.Ω (∏ j, φ j ∘ π j) (f j ∘ π j) (g k ∘ π k) = starForm (fun j => (Y j).Ω (φ j)) o η η' f g j k
-  Δ_eq {φ : ∀ j, A j → ℝ} {j f} : (∀ j, TestOn (φ j) (V j)) → SmoothOn (B j) f (tsupport (φ j)) → W.Δ (∏ j, φ j ∘ π j) (f ∘ π j) =
-    (∏ s ∈ {o, j}ᶜ, ((Y s).Ω (φ s) (η' s) (η' s)).re) * (if j = o then 1 else ((Y o).Ω (φ o) (η j) (η j)).re) * (Y j).Δ (φ j) f
 
 end QuaternionForms.Walls

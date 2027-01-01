@@ -24,13 +24,4 @@ def ExistsSphericalCuspVector : Prop := ForAllSphericalCuspForms fun _ _ _ φ =>
 def LocalParametersOfSameSpace : Prop := NonzeroMembersCuspidalSameSpace → LocalParameterExistsUnique ∧ SatakeIffUnramifiedParameter
 def SphericalVectorOfLocalParameters : Prop := NonzeroMembersCuspidalSameSpace → LocalParameterExistsUnique → SatakeIffUnramifiedParameter → ExistsSphericalCuspVector
 def StrongMultiplicityOneOfParameters : Prop := LocalParameterExistsUnique → SatakeIffUnramifiedParameter → UniqueComplexParameter₂ → ExistsSphericalCuspVector → StrongMultiplicityOneHypothesis
-def BaseChangeExactUnramified : Prop := AllStep fun K K' _ _ _ _ _ _ => ∀ n (φ : RamanujanSelberg.G K n → ℂ) (φ' : RamanujanSelberg.G K' n → ℂ), IsCuspidalBaseChange₃ φ φ' →
-  ∀ w' w f a, LiesOverWithResidueDegree w' w f → SatAt w φ a → SatAt w' φ' (a.map (· ^ f))
-def BaseChangeExactAtInfinity : Prop := AllStep fun K K' _ _ h _ _ _ => ∀ n,
-  (∀ (φ : RamanujanSelberg.G K n → ℂ) (φ' : RamanujanSelberg.G K' n → ℂ), IsCuspidalBaseChange₃ φ φ' → ∀ e' : K' →+* ℂ, ∀ P, HasEmbeddingParameter (rs h e') φ P ↔ HasEmbeddingParameter e' φ' P) ∧
-  ∀ (m : ℕ) (φ' : RamanujanSelberg.G K' m → ℂ) (φ : RamanujanSelberg.G K n → ℂ), IsAlmostSphericalCuspForm φ' → IsAlmostSphericalCuspForm φ → IsWeakAutomorphicInduction₃ φ' φ → ∀ (e : K →+* ℂ) (P : (K' →+* ℂ) → Multiset (ℤ × ℂ)),
-    (∀ e', rs h e' = e → HasEmbeddingParameter e' φ' (P e')) → HasEmbeddingParameter e φ (∑ e' with rs h e' = e, P e')
-def BaseChangeUnramifiedOfMultOne : Prop := NonzeroMembersCuspidalSameSpace → StrongMultiplicityOneHypothesis → ArtinGalois.CuspidalCohomologyInputs.L1b → BaseChangeExactUnramified
-def BaseChangeAtInfinityOfMultOne : Prop := NonzeroMembersCuspidalSameSpace → StrongMultiplicityOneHypothesis → ArtinGalois.CuspidalCohomologyInputs.L1b → BaseChangeExactAtInfinity
-def BaseChangeLocalOfFiniteInfinite : Prop := BaseChangeExactUnramified → BaseChangeExactAtInfinity → BaseChangeLocallyExact
 end ArtinGalois.Fam

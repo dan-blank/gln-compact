@@ -1196,8 +1196,6 @@ noncomputable section
 namespace QuaternionJacquetLanglands.S10
 theorem RR.cc {μ : Measure RealGL2} {E : RealGL2 → ℂ} {f : Bool → RealGL2 → ℂ} (h : RR μ E f) (b : Bool) : IsContinuousCompactSupport₈ (f b) := by
   cases b; exacts [h.2.1, h.1]
-theorem LL.cc {μ : Measure RealGL2} {E : RealGL2 → ℂ} {f : Bool → RealGL2 → ℂ} (h : LL μ E f) (b : Bool) : IsContinuousCompactSupport₈ (f b) := by
-  cases b; exacts [h.2.1, h.1]
 section ops
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F] [LG (AdelicGL2₂ F)] [Countable (ΓA F)] {m : CompatibleHaarMeasures F} [IsTwoSidedHaarMeasure m.μ]
   [LG RealGL2] [∀ w, IsTwoSidedHaarMeasure (m.mw w)] {D : Set (AdelicGL2₂ F)} (hD : IsFundamentalDomain (ΓA F) D m.μ)

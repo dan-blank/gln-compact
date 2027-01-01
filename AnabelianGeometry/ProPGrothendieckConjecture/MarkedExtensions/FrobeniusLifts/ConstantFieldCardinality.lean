@@ -1,4 +1,5 @@
-import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.ClopenClassStatements
+import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.HyperbolicMarkedExtension
+import AnabelianGeometry.ProPGrothendieckConjecture.CuspidalExtensions.Assembly.MovingCuspExistence
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.FrobeniusGroupData
 import AnabelianGeometry.ProPGrothendieckConjecture.MarkedExtensions.FrobeniusLifts.FrobeniusLift.PowerMap
 
@@ -25,28 +26,4 @@ theorem exists_pow_prime_pow_eq_iff_zero_or_isOfFinOrder (y : Ω) : (∃ n, 1 �
     rw [frobenius_def, ← pow_mul, mul_comm, ← e, pow_orderOf_eq_one, map_one])))
   have := hp.two_le
   nlinarith
-theorem card_fixed_constants_eq_card [Finite k] [Algebra k K] [Algebra K Ω] [Normal K Ω] (h : algebraicClosure k K = ⊥) :
-    Nat.card {y : Ω // (∃ n, 1 ≤ n ∧ y ^ p ^ n = y) ∧ ∀ g ∈ (⊤ : Subgroup (Ω ≃ₐ[K] Ω)), g y = y} = Nat.card k := by
-  classical
-  have := RingHom.charP _ (algebraMap K Ω).injective p
-  have := ExpChar.prime (R := K) hp
-  symm
-  refine Nat.card_eq_of_bijective (fun c => ⟨algebraMap K Ω (algebraMap k K c), (exists_pow_prime_pow_eq_iff_zero_or_isOfFinOrder hp _).2 ((eq_or_ne c 0).imp (by rintro rfl; simp) fun z =>
-    ((algebraMap K Ω).comp (algebraMap k K)).toMonoidHom.isOfFinOrder (Units.isOfFinOrder_val.2 (isOfFinOrder_of_finite (Units.mk0 c z)))), fun g _ => g.commutes _⟩)
-    ⟨fun a b e => (algebraMap k K).injective ((algebraMap K Ω).injective (congrArg Subtype.val e)), fun ⟨y, ⟨n, a, b⟩, s⟩ => ?_⟩
-  have i := Algebra.IsIntegral.isIntegral (R := K) y
-  obtain ⟨e, w, he⟩ := (minpoly.natSepDegree_eq_one_iff_pow_mem p).1 (show (minpoly K y).natSepDegree = 1 by
-    rw [Polynomial.natSepDegree_eq_of_splits _ (Normal.splits inferInstance y), Finset.card_eq_one]
-    refine ⟨y, Finset.eq_singleton_iff_unique_mem.2 ⟨by simp [minpoly.ne_zero i], fun x m => ?_⟩⟩
-    obtain ⟨σ, e⟩ := minpoly.exists_algEquiv_of_root' i.isAlgebraic (Polynomial.mem_aroots.1 (Multiset.mem_toFinset.1 m)).2
-    rw [← e, s _ trivial])
-  obtain ⟨w, rfl⟩ : ∃ w, algebraMap K Ω w = y := ⟨w ^ p ^ (n * e - e), by
-    rw [map_pow, he, ← pow_mul, ← pow_add, Nat.add_sub_cancel' (Nat.le_mul_of_pos_left e a), pow_mul]
-    clear he
-    induction e with
-    | zero => simp
-    | succ e ih => rw [pow_succ, pow_mul, ih, b]⟩
-  obtain ⟨c, rfl⟩ := IntermediateField.mem_bot.1 (h.le (mem_algebraicClosure_iff.2 (show IsAlgebraic k w from ⟨_, FiniteField.X_pow_card_pow_sub_X_ne_zero k (Nat.ne_of_gt a) hp.one_lt,
-    (algebraMap K Ω).injective (by simp [b])⟩)))
-  exact ⟨c, rfl⟩
 end ProPGrothendieck.MarkedExtensions₂.B

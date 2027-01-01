@@ -31,15 +31,10 @@ theorem push_nonneg (f : Op α) (h : 0 ≤ y) : 0 ≤ push f y := const_le_iff.2
 
 @[gcongr] theorem push_mono (f : Op α) (h : y ≤ z) : push f y ≤ push f z := le_def.2 fun t => by simp only [push_def]; split_ifs; exacts [le_rfl, f.mono (h t)]
 
-theorem lawSupportedIn_push (f : Op α) (h : y.LawSupportedIn (Icc 0 b)) (p : 0 ≤ b) : (push f y).LawSupportedIn (Icc 0 b) :=
-  lawSupportedIn_Icc_iff₃.2 ⟨push_nonneg f (lawSupportedIn_Icc_iff₃.1 h).1, le_const_iff.2 fun t l => by simp [p.trans_lt l, (lawSupportedIn_Icc_iff.1 h).2 t l]⟩
-
 @[simp] theorem push_one (y : Flag α) : push 1 y = y := by ext1; simp [push_def]
 
 @[simp] theorem push_ind (f : Op α) (A) : push f (ind A) = ind (f A) :=
   ext_pos (push_nonneg f (weight_nonneg (.ind A))) (weight_nonneg (.ind _)) fun t p => by simp [p, ind_apply, p.not_ge, apply_ite f]
-
-theorem in_push {P : α → Prop} (top : P ⊤) (h : ∀ t, P (f (y t))) (t) : P (push f y t) := by rw [push_def]; split_ifs; exacts [top, h t]
 
 theorem dist_push_le (f : Op α) (y z) : dist (push f y) (push f z) ≤ dist y z :=
   (integrates_dist ..).le (integrates_dist ..) fun t => by simp only [push_def]; split_ifs; exacts [by simp, f.dist_le ..]

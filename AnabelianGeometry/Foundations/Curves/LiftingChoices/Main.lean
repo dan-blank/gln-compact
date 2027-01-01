@@ -32,9 +32,5 @@ theorem liftingChoices_of_residue_of_base (hK : ResidueFieldLiftingChoices) (hL 
     m N s W' tb Zt W ta Bb ψb fb hKD
   exact ⟨t, γ, s, W, ta, G0, ph, Q, hrest⟩
 
-theorem lifting_of_choices_of_norm_of_jacobian (hRU : Api_RedUnit5G.{0}) (hK : ResidueFieldLiftingChoices) (hL : LiftingChoicesFromResidueData)
-    (hTh : NormPolynomialReduction) (hJac : HasseJacobianNonvanishing) : DivisibleDivisorFunctionLifting :=
-  equalChar_lifting_of_choices_normPoly_jacobian hRU (liftingChoices_of_residue_of_base hK hL) hTh hJac
-
 end G
 end PadicSections

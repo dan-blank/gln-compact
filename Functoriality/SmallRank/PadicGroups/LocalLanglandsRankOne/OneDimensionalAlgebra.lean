@@ -31,31 +31,6 @@ instance : CompactSpace (Multiplicative ℝ ⧸ Lam) := by
     QuotientGroup.eq.2 ⟨toIcoDiv l 0 τ.toAdd, by
       show _ = -toIcoMod l 0 τ.toAdd + τ.toAdd
       rw [toIcoMod]; ring⟩⟩
-def aH {E : Type} [Field E] [NumberField E] : Multiplicative ℝ →* IdeleGroup₃ E := MonoidHom.mk' (fun t => aI t.toAdd) fun a b => AutomorphicRepresentationsGL.archimedeanScalarIdele_add _ _
-theorem exists_scalar_rightTranslate {E : Type} [Field E] [NumberField E] {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
-    [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H] [LocallyCompactSpace H] [T2Space H] {Γ : Subgroup H} [Countable Γ]
-    {μ : Measure H} [μ.IsHaarMeasure] {D σ} (hD : IsFundamentalDomain Γ D μ) (h : SymplecticTransfer.CuspRep Γ ∅ μ D σ) (s : IdeleGroup₃ E →* H)
-    (hs : Continuous s) (hc0 : ∀ a b : H, a * b = b * a) (hr : ∀ a, s (principalIdele₂ E a) ∈ Γ) (ht : ∀ k : ℤ, s (aI (k * Real.log 2)) ∈ Γ) (z) :
-    ∃ c : ℂ, ∀ φ ∈ σ, SymplecticTransfer.rt (s z) φ = c • φ := by
-    have d : (AutomorphicRepresentationsGL.dK E : ℝ) ≠ 0 := by exact_mod_cast (AutomorphicRepresentationsGL.dK_pos (K := E)).ne'
-    set t := Real.log (AutomorphicRepresentationsGL.abI z) / AutomorphicRepresentationsGL.dK E
-    obtain ⟨c, hc⟩ := AutomorphicRepresentationsGL.central_scalar hD h (s.comp (I1 E).subtype) (hs.comp continuous_subtype_val)
-      (fun a g => hc0 _ _) (AutomorphicRepresentationsGL.Λ1 E) (by rintro x ⟨a, e⟩; exact (congrArg s e) ▸ hr a) ⟨aI (-t) * z, by
-      change AutomorphicRepresentationsGL.abI _ = 1
-      rw [AutomorphicRepresentationsGL.ideleNorm_mul₃, AutomorphicRepresentationsGL.ideleNorm_archimedeanScalar, mul_neg, mul_div_cancel₀ _ d, Real.exp_neg, Real.exp_log (AutomorphicRepresentationsGL.ideleNorm_pos₂ _),
-        inv_mul_cancel₀ (AutomorphicRepresentationsGL.ideleNorm_pos₂ _).ne']⟩
-    obtain ⟨c', hc'⟩ := AutomorphicRepresentationsGL.central_scalar hD h (s.comp aH) (hs.comp AutomorphicRepresentationsGL.continuous_archimedeanScalarIdele)
-      (fun a g => hc0 _ _) Lam (by
-        rintro x ⟨k, e⟩
-        show s (aI x.toAdd) ∈ _
-        rw [show x.toAdd = k * Real.log 2 from e.symm.trans (zsmul_eq_mul _ _)]; exact ht k) (Multiplicative.ofAdd t)
-    refine ⟨c' * c, fun φ m => funext fun g => ?_⟩
-    have a := congrFun (hc φ m) (g * s (aI t))
-    have b := congrFun (hc' φ m) g
-    change φ (g * s (aI t) * s (aI (-t) * z)) = c * φ (g * s (aI t)) at a
-    change φ (g * s (aI t)) = c' * φ g at b
-    rw [mul_assoc, ← map_mul, AutomorphicRepresentationsGL.aI_neg_eq_inv, mul_inv_cancel_left, b] at a
-    exact a.trans (by simp only [Pi.smul_apply, smul_eq_mul]; ring)
 variable {E : Type} [Field E] [NumberField E] [IsCMField E]
   {B : Type} [DivisionRing B] [Algebra E B] [StarRing B] [StarModule E B] [FiniteDimensional E B]
   (hd : Module.finrank E B = 1 ^ 2) (A : Arch 1 (E := E) B)
@@ -64,14 +39,7 @@ theorem sjB : Function.Surjective (algebraMap E B) := fun y =>
   ((finrank_eq_one_iff_of_nonzero' (1 : B) one_ne_zero).1 hd y).imp fun a e => by rwa [Algebra.algebraMap_eq_smul_one]
 def nu (R : Type) [CommRing R] [Algebra E R] : R ≃ₐ[R] R ⊗[E] B := (Algebra.TensorProduct.rid E R R).symm.trans
   (Algebra.TensorProduct.congr .refl (AlgEquiv.ofBijective (Algebra.ofId E B) ⟨(algebraMap E B).injective, sjB hd⟩))
-theorem nu_eq (R : Type) [CommRing R] [Algebra E R] (a : R) : nu hd R a = a ⊗ₜ 1 := (nu hd R).commutes a
 def uu (R : Type) [CommRing R] [Algebra E R] : (R ⊗[E] B)ˣ ≃* Rˣ := Units.mapEquiv (nu hd R).symm.toMulEquiv
-theorem uu_val_tmul_one {R : Type} [CommRing R] [Algebra E R] (x : (R ⊗[E] B)ˣ) : (uu hd R x).val ⊗ₜ 1 = x.val :=
-  (nu_eq hd R _).symm.trans ((nu hd R).apply_symm_apply _)
-theorem uu_val_eq_of_tmul {R : Type} [CommRing R] [Algebra E R] {x : (R ⊗[E] B)ˣ} {a : R} (h : a ⊗ₜ 1 = x.val) : (uu hd R x).val = a :=
-  (nu hd R).injective (by rw [nu_eq, nu_eq, uu_val_tmul_one, h])
-theorem continuous_uu₂ (R : Type) [CommRing R] [Algebra E R] [TopologicalSpace R] [IsTopologicalRing R] : Continuous (uu hd R) :=
-  Continuous.units_map (nu hd R).symm.toMulEquiv.toMonoidHom (linHomeo (nu hd R).symm.toLinearEquiv).continuous
 omit hd in
 def ar : (A.I → GL (Fin 1) ℂ) →* ((AutomorphicRepresentationsGL.RP E → ℝˣ) × (AutomorphicRepresentationsGL.CP E → ℂˣ)) := MonoidHom.mk' (fun g => (adelicDet (iA A g)).1) fun a b =>
   Prod.ext (by simp [adelicDet, iA]; rfl) (funext fun w => by
@@ -88,12 +56,6 @@ theorem ar_snd_coe_eq_ite (g w) : ((ar A g).2 w : ℂ) = if A.φ (A.ix w) = Auto
   split_ifs <;> simp
 theorem units_prod_ext_complexPlaces {a b : (AutomorphicRepresentationsGL.RP E → ℝˣ) × (AutomorphicRepresentationsGL.CP E → ℂˣ)} (h : ∀ w, (a.2 w : ℂ) = b.2 w) : a = b :=
   Prod.ext (Subsingleton.elim _ _) (funext fun w => Units.ext (h w))
-theorem continuous_ar : Continuous (ar A) := by
-  refine Continuous.prodMk (continuous_pi fun w => isEmptyElim w) (continuous_pi fun w => AutomorphicRepresentationsGL.det_cont.comp ?_)
-  simp only [iA]
-  split_ifs
-  · exact continuous_apply _
-  · exact (Continuous.units_map _ (continuous_id.matrix_map Complex.continuous_conj)).comp (continuous_apply _)
 theorem bijective_ar : Function.Bijective (ar A) := by
   refine ⟨(injective_iff_map_eq_one _).2 fun g e => funext fun i => ?_, fun z => ?_⟩
   · obtain ⟨w, rfl⟩ := (bijective_ix A).2 i
@@ -110,46 +72,11 @@ theorem bijective_ar : Function.Bijective (ar A) := by
     rw [ar_snd_coe_eq_ite, show e.symm (A.ix w) = w from e.symm_apply_apply w]
     split_ifs <;> simp [GeneralLinearGroup.scalar]
 include hd
-theorem th_cont : Continuous (th hd A) := (continuous_ar A).prodMap (continuous_uu₂ hd _)
 theorem th_bij : Function.Bijective (th hd A) := (bijective_ar A).prodMap (uu hd _).bijective
-theorem th_two : th hd A (two A) = aI (Real.log 2) := Prod.ext (units_prod_ext_complexPlaces fun w => by
-  refine (ar_snd_coe_eq_ite A _ w).trans ?_
-  show _ = Complex.exp (Real.log 2 : ℝ)
-  rw [← Complex.ofReal_exp, Real.exp_log two_pos]
-  split_ifs <;> simp [two, GeneralLinearGroup.scalar]) (map_one (uu hd _))
-theorem th_rat (a : Eˣ) : th hd A (rationalToAdelicUnits A (Units.map (algebraMap E B).toMonoidHom a)) = principalIdele₂ E a := by
-  refine Prod.ext (units_prod_ext_complexPlaces fun w => (ar_snd_coe_eq_ite A _ w).trans ?_) (Units.ext (uu_val_eq_of_tmul hd ?_))
-  · have e : ∀ i, ((rationalToAdelicUnits A (Units.map (algebraMap E B).toMonoidHom a)).1 i).val 0 0 = A.φ i a := fun i => by
-      show A.ψ i (algebraMap E B a) 0 0 = _
-      rw [A.scal]; simp
-    rw [MonoidHom.coe_fst, e]
-    show _ = AutomorphicRepresentationsGL.coE w a
-    split_ifs with h
-    · rw [h]
-    · have := InfinitePlace.mk_eq_iff.1 ((infinitePlace_mk_ix₂ A w).trans w.1.mk_embedding.symm)
-      exact DFunLike.congr_fun (this.resolve_left h) a.val
-  · show algebraMap E (Ad E) a ⊗ₜ[E] (1 : B) = 1 ⊗ₜ algebraMap E B a
-    rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
-def si : IdeleGroup₃ E ≃* AdelicAlgebraUnits A := (MulEquiv.ofBijective _ (th_bij hd A)).symm
-theorem si_th_eq_self (z) : si hd A (th hd A z) = z := (MulEquiv.ofBijective _ (th_bij hd A)).symm_apply_apply z
-theorem continuous_si : Continuous (si hd A) :=
-  ((MulEquiv.ofBijective _ (th_bij hd A)).toEquiv.toHomeomorphOfContinuousOpen (th_cont hd A)
-    ((th hd A).isOpenMap_of_sigmaCompact (th_bij hd A).2 (th_cont hd A))).continuous_invFun
 theorem comm (a b : AdelicAlgebraUnits A) : a * b = b * a := (th_bij hd A).1 (by rw [map_mul, map_mul, mul_comm])
-theorem si_ratI_mem_Gam (a : Eˣ) : si hd A (principalIdele₂ E a) ∈ Gam A := by
-  rw [← th_rat hd A, si_th_eq_self]; exact Subgroup.mem_sup_left ⟨_, rfl⟩
-theorem si_aI_int_mul_log_two_mem_Gam (k : ℤ) : si hd A (aI (k * Real.log 2)) ∈ Gam A := by
-  have := map_zpow (aH (E := E)) (Multiplicative.ofAdd (Real.log 2)) k
-  rw [show aI (k * Real.log 2) = aI (Real.log 2) ^ k from (congrArg aI (zsmul_eq_mul _ _).symm).trans this, map_zpow,
-    ← th_two hd A, si_th_eq_self]
-  exact Subgroup.mem_sup_right ⟨k, rfl⟩
 def fn (χ : Hecke E) (h : AdelicAlgebraUnits A) : ℂ := χ.χ (th hd A h)
 variable {A} {μ : Measure (AdelicAlgebraUnits A)} {D : Set (AdelicAlgebraUnits A)}
 instance : BorelSpace (AdelicAlgebraUnits A) := ⟨rfl⟩
-theorem scal (hμ : μ.IsHaarMeasure) (hD : SymplecticTransfer.IsSubgroupFundamentalDomain (Gam A) D μ) {σ} (h : SymplecticTransfer.CuspRep (Gam A) ∅ μ D σ) (z) :
-    ∃ c : ℂ, ∀ φ ∈ σ, SymplecticTransfer.rt (si hd A z) φ = c • φ := by
-    have := AdelicTopologyLemmas.cnt A
-    exact exists_scalar_rightTranslate hD h (si hd A).toMonoidHom (continuous_si hd A) (comm hd A) (si_ratI_mem_Gam hd A) (si_aI_int_mul_log_two_mem_Gam hd A) z
 end LocalCoefficients.Loc
 end
 end

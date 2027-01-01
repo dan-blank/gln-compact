@@ -353,8 +353,6 @@ inductive Piece (Q : A → Prop) : A → Prop
   | split {e : A} (f : A) : IsIdempotentElem e → IsIdempotentElem f →
       Piece Q (e * f) → Piece Q (e * (1 - f)) → Piece Q e
 variable {Q R : A → Prop}
-theorem Piece.idem {e : A} (h : Piece Q e) : IsIdempotentElem e := by
-  cases h <;> assumption
 theorem Piece.bind {e : A} (h : Piece Q e) (k : ∀ x, IsIdempotentElem x → Q x → Piece R x) : Piece R e := by
   induction h with
   | base he q => exact k _ he q

@@ -101,17 +101,4 @@ theorem IsBary.mem_integral (h : IsBary μ y b) {C : Set (X × ℝ)} (c : ∀ p 
 theorem IsBary.mem (h : IsBary μ y b) (c : IsConvex C) (cl : IsClosed C) (m : ∀ᵐ ω ∂μ, y ω ∈ C) : b ∈ C :=
   h.mem_integral (C := Prod.fst ⁻¹' C) (fun _ p _ q => c _ p _ q) (cl.preimage continuous_fst) (integrable_const 0) m
 
-theorem IsBary.jensen (h : IsBary μ y b) (m : AEStronglyMeasurable y μ) {φ : X → ℝ≥0∞} (lsc : LowerSemicontinuous φ)
-    (c : ∀ x z, 2 * φ (mid x z) ≤ φ x + φ z) : φ b ≤ ∫⁻ ω, φ (y ω) ∂μ := by
-  obtain e | fin := eq_or_ne (∫⁻ ω, φ (y ω) ∂μ) ∞
-  · simp [e]
-  borelize X
-  have m : AEMeasurable (fun ω => φ (y ω)) μ := lsc.measurable.comp_aemeasurable m.aemeasurable
-  rw [← ofReal_toReal fin, ← integral_toReal m (ae_lt_top' m fin)]
-  refine (h.mem_integral (C := {p | 0 ≤ p.2 ∧ φ p.1 ≤ .ofReal p.2}) (fun p ⟨a, l⟩ q ⟨b, k⟩ => ⟨by positivity, ?_⟩)
-    ((isClosed_le continuous_const continuous_snd).inter (lsc.isClosed_epigraph.preimage (continuous_id.prodMap continuous_ofReal)))
-    (integrable_toReal_of_lintegral_ne_top m fin) ((ae_lt_top' m fin).mono fun _ l => by simp [l.ne])).2
-  rw [ofReal_div_of_pos two_pos, ofReal_ofNat, ENNReal.le_div_iff_mul_le (by simp) (by simp), mul_comm, ofReal_add a b]
-  exact (c ..).trans (add_le_add l k)
-
 end GaussianFoundations.Motives.Curved

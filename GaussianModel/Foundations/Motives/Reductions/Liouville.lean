@@ -157,9 +157,6 @@ theorem hasTotalLengthLeCost_dist_of_tracks (h : Tracks H X Z) : HasTotalLengthL
 theorem le (h : Tracks H X Z) (l : H ≤ K) : Tracks K X Z := ⟨h.1, h.2.le (by simpa)⟩
 theorem leaf (x : Bdl X) : Tracks (ht X) X fun v a => redAt v a X := ⟨x, by simpa using HasTotalLengthLeCost.zero⟩
 
-theorem sheaf (F : L.Sheaf ι) : Tracks (height F) (sat F) fun v a => imAt v a F :=
-  ⟨by simp, (cost_lengthBound_sat_sub_imAt F).mono le_rfl fun v _ a _ => by rw [dist_of_le (imAt_le_redAt (v := v) (a := a) (F := F) le_rfl), Spec.rk_eq]⟩
-
 theorem sup (h : Tracks H X Z) (k : Tracks K Y Z') : Tracks (H + K) (X ⊔ Y) fun v a => Z v a ⊔ Z' v a :=
   ⟨Bdl.sup h.1 k.1, ((h.2.add k.2).add (cost_lengthBound_sup h.1 k.1)).mono (by linarith [ht_nonneg (Bdl.inf h.1 k.1)]) fun _ _ _ _ => dist_sup_redAt ..⟩
 
@@ -169,9 +166,6 @@ theorem inf (h : Tracks H X Z) (k : Tracks K Y Z') : Tracks (H + K) (X ⊓ Y) fu
 theorem map (h : Tracks H X Z) (f : Mat ι κ) : Tracks H (X.map f) fun v a => (Z v a).map f :=
   ⟨Bdl.map h.1, (h.2.add (cost_lengthBound_map f h.1)).mono (by linarith [ht_nonneg (Bdl.inf h.1 (Bdl.comap (f := f) Bdl.bot))]) fun v _ a _ =>
     (dist_triangle ..).trans (add_le_add (dist_map_le ..) (by rw [dist_of_le (Lax.map_le ..), Spec.rk_eq]))⟩
-
-theorem prod {Y : L.Sub κ} {Z'} (h : Tracks H X Z) (k : Tracks K Y Z') : Tracks (H + K) (X.prod Y) fun v a => (Z v a).prod (Z' v a) :=
-  ⟨Bdl.prod h.1 k.1, (h.2.add k.2).mono (by linarith [ht_prod h.1 k.1]) (by simp)⟩
 
 theorem comap (h : Tracks H X Z) (f : Mat κ ι) : Tracks H (X.comap f) fun v a => (Z v a).comap f := by
   have n : Neutral (Lin.Sub.map f ⊤ : L.Sub ι) := by in_class

@@ -67,8 +67,6 @@ def Series (U : Subgroup (FiniteAdelicGeneralLinear₂ K N)) (φ : SquareMatrix�
 
 variable {U : Subgroup (FiniteAdelicGeneralLinear₂ K N)}
 
-def lev (κ : U →* ℂˣ) : Subgroup (FiniteAdelicGeneralLinear₂ K N) := κ.ker.map U.subtype
-
 structure IsTest (κ : U →* ℂˣ) (φ : SquareMatrix₂ N (FiniteAdeles₈ K) → ℂ) : Prop where
   smooth : IsLocallyConstant φ
   compact : HasCompactSupport φ

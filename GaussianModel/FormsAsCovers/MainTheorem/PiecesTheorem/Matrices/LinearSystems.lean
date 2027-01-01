@@ -52,8 +52,6 @@ theorem diff (h : Defines R n p) (k : Defines R n q) : Defines R (2 * n + 4) fun
 
 theorem mul (h : Defines R n (a * · = ·)) (k : Defines R n (b * · = ·)) : Defines R (2 * n + 4) (a * b * · = ·) := (k.comp sign h).congr (by simp [mul_assoc])
 
-theorem sub (h : Defines R n (a * · = ·)) (k : Defines R n (b * · = ·)) : Defines R (2 * n + 4) ((a - b) * · = ·) := (h.diff sign k).congr (by simp [sub_mul])
-
 end Defines
 
 def words (G : Set K) : ℕ → Set K | 0 => G | m + 1 => words G m ∪ .image2 (· - ·) (words G m) (words G m) ∪ .image2 (· * ·) (words G m) (words G m)

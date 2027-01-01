@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.Sheaf.SequenceRing.BoundedGeneration
+import GaussianModel.FormsAsCovers.Sheaf.SequenceRing.Flatness
 import GaussianModel.FormsAsCovers.Sheaf.SequenceRing.PolynomialModule
 
 noncomputable section
@@ -13,9 +13,6 @@ variable {K E κ : Type} [OpField K] [AddCommGroup E] [Module ℚ E] [Fintype κ
 
 theorem smul_mem_Γ {s ξ W W'} (m : s ∈ Y.𝒜 D) (k : ξ ∈ Y.Γ W) (l : ∀ G, D G + W G ≤ W' G) : s • ξ ∈ Y.Γ W' := Y.Γ_mono l (m W ξ k)
 theorem mul_mem_𝒜 {s t W W'} (m : s ∈ Y.𝒜 D) (k : t ∈ Y.𝒜 W) (l : ∀ G, D G + W G ≤ W' G) : s * t ∈ Y.𝒜 W' := Y.𝒜_mono l (Y.mul_mem m k)
-
-variable (Y h J) in
-abbrev box (n : ℕ) := polys (n * J) (Y.Γ ((n : ℝ) • h))
 
 variable (Y h J Z ε κ) in
 structure Line where
@@ -35,19 +32,6 @@ namespace Line
 variable (S : Line κ J Z Y h ε)
 
 abbrev mul (b) := times (Values K)ᵐᵒᵖ Y.Amb (S.σ b)
-
-abbrev wide (_ : Line κ J Z Y h ε) (n : ℕ) := polys (n * J + ⌊(ε * J : ℝ)⌋₊) (Y.Γ (((n + ε : ℚ) : ℝ) • h))
-
-theorem mul_mem (b) {v} (m : v ∈ box J Y h n) : S.mul b v ∈ S.wide n :=
-  times_mem m (by simpa using S.deg b) fun j _ k => smul_mem_Γ (S.mem b j) k fun G => by simp; linarith
-
-include S in
-theorem floor_le : ⌊(ε * J : ℝ)⌋₊ ≤ J := Nat.floor_le_of_le (mul_le_of_le_one_left (by simp) (mod_cast S.le_one))
-
-abbrev _root_.FormsAsCovers.Sheaf.Ring.values (θ : Bool → Y.Lim) : (Bool → ℕ →₀ Y.Amb) →ₗ[(Values K)ᵐᵒᵖ] Bool → Y.Amb := .pi fun b => value _ _ (θ b) ∘ₗ .proj b
-
-def graph (n : ℕ) : Submodule (Values K)ᵐᵒᵖ (Bool → ℕ →₀ Y.Amb) := .pi .univ (fun _ => box J Y h n) ⊓
-  ⨅ z : ℕ, (LinearMap.pi fun b => row fun i => (S.D b i).eval (z : Y.Lim) * (S.σ b).eval (z : Y.Lim)).range.comap (values fun _ => (z : Y.Lim))
 
 variable [Algebra ℚ K]
 

@@ -21,21 +21,4 @@ theorem mem_farAt_iff {s : Set G} : s ∈ farAt G x ↔ ∃ K : Set G, IsCompact
 
 variable {Ω : Lin} [Tensor Ω] [Complete Ω] [IsRich Ω] {C : Curve Ω G P} {v : C.Var} {ℬ ℬ' : Set (Ω.Sub Unit)}
 
-theorem Separates.translate (h : Separates v x ℬ) (r : v.Rational x) (a : G) (m : ∀ B ∈ ℬ, v.field B ∧ ∃ u, v.tr u B ∈ ℬ') :
-    Separates v (a • x) ℬ' := by
-  intro F _ p σ e t
-  let q := p.comp (v.tr a⁻¹).toPPoint fun _ _ _ => v.field_tr _
-  have eq {ι : Type} [Finite ι] (X : Ω.Sub ι) : q X = p (v.tr a⁻¹ X) := rfl
-  have fix {ι : Type} [Finite ι] {X : Ω.Sub ι} (c : v.const X) : q X = p X := by rw [eq, v.tr_apply, v.val_const _ c]
-  have := h F q σ ⟨e.le, fun c => (fix c).trans (e.eq c)⟩ fun B b => by
-    obtain ⟨f, u, b⟩ := m B b
-    have : Tendsto (fun g => u⁻¹ * g * a⁻¹) (farAt G x) (farAt G (a • x)) :=
-      tendsto_comap_iff.2 (((tendsto_smul_far u⁻¹).comp tendsto_comap).congr fun g => by simp [mul_smul])
-    refine ((t _ b).comp this).congr fun g => ?_
-    rw [Function.comp, fix (v.const_val (r.smul g) f), eq, v.tr_tr _ _ f, v.tr_tr _ _ f, v.val_tr _ _ f]
-    simp [mul_assoc, mul_smul]
-  intro ι _ X f
-  have := this ι _ (v.field_tr a f)
-  rwa [fix (v.const_val r (v.field_tr a f)), eq, v.tr_tr _ _ f, v.val_tr _ _ f, mul_inv_cancel, v.tr_one f] at this
-
 end Maass.Descent

@@ -20,10 +20,6 @@ theorem exists_half (h : Bounded Q A B D) : ∃ N, Weil.IsNullDivisor N ∧ D �
 protected theorem zero (hA : 0 ≤ A) (hB : 0 ≤ B) : Bounded Q A B 0 :=
   of_half .zero (fun x => by rw [show Q 0 x = 0 by simpa using Q.map_smul .zero 0 x]; positivity) .zero le_rfl (by simpa) (by simpa)
 
-theorem mono (h : Bounded Q A B D) (hA : A ≤ A') (hB : B ≤ B') : Bounded Q A' B' D :=
-  let ⟨_, hN, le, a, b⟩ := h.exists_half
-  of_half h.1 (fun x => (h.pairing_le x).trans (by gcongr)) hN le (a.trans hA) (b.trans hB)
-
 protected theorem add (h : Bounded Q A B D) (h' : Bounded Q A' B' D') : Bounded Q (A + A') (B + B') (D + D') := by
   obtain ⟨N, hN, le, a, b⟩ := h.exists_half
   obtain ⟨N', hN', le', a', b'⟩ := h'.exists_half

@@ -26,104 +26,6 @@ def TransferWithFiniteLevel : Prop := ∀ (K : Type) [Field K] [NumberField K] [
     (∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), IsOpen {k | ∀ g, f.φ (g * RamanujanSelberg.finitePlaceEmbedding v k) = f.φ g}) ∧
     ∀ᶠ v in cofinite, ∀ Φ : ArtinSatoTate.FrobAt (AlgebraicClosure K) v, HasEig f v (ι (ρ Φ.σ).val.trace)
 
-theorem upGL (tr : RamanujanSelberg.Tr) (up : UpL) : TransferWithFiniteLevel := by
-  intro K _ _ _ k _ _ σ τ e M p _ ρ R Y ι π B hY hW hB
-  obtain ⟨pl, hpl, hT⟩ := tr K k σ.symm
-  obtain ⟨π', hn, hinf, hv⟩ := hT ⟨⟨2, π⟩, two_pos, hW.1⟩
-  have hn' : π'.1.1 = 2 := hn
-  obtain ⟨f, hfn, hsat, hfi, hlv⟩ := up K π' hn'
-  refine ⟨f, ⟨hfn.trans hn', fun τ' => ?_⟩, hlv, ?_⟩
-  · have h1 := hinf (τ'.comp (σ : k →+* K))
-    have h2 : (τ'.comp (σ : k →+* K)).comp (σ.symm : K →+* k) = τ' := by ext; simp
-    rw [h2] at h1
-    have := hfi τ'
-    have h3 : RamanujanSelberg.inf (⟨⟨2, π⟩, two_pos, hW.1⟩ : AutomorphicRepresentationsGL.UC k) (τ'.comp (σ : k →+* K)) = {1 / 2, -1 / 2} :=
-      inf_eq_half_of_complexParameter π hW.2.1 _
-    have e1 : π'.1.2.inf τ' = {1 / 2, -1 / 2} := h1.trans h3
-    rw [e1] at this; exact this
-  · let f0 : 𝓞 K ≃+* 𝓞 k := RingOfIntegers.mapRingEquiv σ.symm
-    have ev : ∀ᶠ u : TotallyRealModularity.Pl k in cofinite, ∀ p ∈ B, p.Prime → (p : 𝓞 k) ∉ u.asIdeal :=
-      LocalLanglandsCorrespondence.pg.ev_of_off fun P hP o p hp pr m => o p hp pr (by
-        have m' : (p : 𝓞 k) ∈ P.under (𝓞 k) := m
-        rwa [Ideal.under_def, Ideal.mem_comap, map_natCast] at m')
-    filter_upwards [(ArtinSatoTate.Tr.plE f0).injective.tendsto_cofinite.eventually ev] with v hv0 Φ
-    set u : TotallyRealModularity.Pl k := ArtinSatoTate.Tr.plE f0 v with hu0
-    have off : ∀ P : Ideal Zb, P.under (𝓞 k) = u.asIdeal → Off B P := fun P hu p hp pr m => hv0 p hp pr (by
-      rw [← hu, Ideal.under_def, Ideal.mem_comap, map_natCast]; exact m)
-    have sph : (π.loc u).Sph := by
-      have ov : (WeilDeligneTheory.ptV k u).P.under (𝓞 k) = u.asIdeal := (WeilDeligneTheory.ptV k u).ov
-      obtain ⟨⟨hP, hs⟩, -⟩ := hB (WeilDeligneTheory.ptV k u).P (WeilDeligneTheory.ptV k u).max (off _ ov)
-      rwa [HilbertGaloisRepresentation.ContragredientRepresentation.pt_v (L := k) _ hP ov] at hs
-    have hplu : pl u = v := by
-      refine IsDedekindDomain.HeightOneSpectrum.ext (Ideal.ext fun x => ?_)
-      rw [hpl]
-      show f0.symm (RingOfIntegers.mapRingHom (σ.symm : K →+* k) x) ∈ v.asIdeal ↔ x ∈ v.asIdeal
-      have : f0.symm (RingOfIntegers.mapRingHom (σ.symm : K →+* k) x) = x := by ext; simp [f0]
-      rw [this]
-    obtain ⟨hs1, hs2, -⟩ := hv u
-    have hS := hsat (pl u) (hs1.2 sph)
-    have e2 : RamanujanSelberg.satR π'.1.2 (pl u) = RamanujanSelberg.satR π u := hs2 sph
-    rw [e2, hplu] at hS
-    have hc : Multiset.card (RamanujanSelberg.satR π u) = 2 := hS.1.trans (hfn.trans hn')
-    obtain ⟨α, β, hab⟩ := Multiset.card_eq_two.1 hc
-    have hp1 := TotallyRealModularity.IwahoriLevelLocal.sat_prod π hW.2.2 u sph
-    have := Φ.prime
-    have hu := HilbertGaloisRepresentation.ContragredientRepresentation.under_Pm_eq σ.symm τ.symm (h_of M) (v' := u) rfl Φ.P Φ.lies
-    have hm := HilbertGaloisRepresentation.ContragredientRepresentation.isMaximal_of_under_eq _ hu
-    have hpv := HilbertGaloisRepresentation.ContragredientRepresentation.pt_v _ hm hu
-    have hqq := HilbertGaloisRepresentation.ContragredientRepresentation.residueCard_eq_absNorm₁₁ _ hu
-    obtain ⟨-, -, fr⟩ := hB _ hm (off _ hu)
-    have h0 := tr_hp (fr _ (HilbertGaloisRepresentation.ContragredientRepresentation.T_frob σ.symm τ.symm (h_of M) rfl Φ))
-    rw [hpv, hqq] at h0
-    have h6 := h0.trans (congrArg ι (tr_gen M hY Φ.σ))
-    change _ * (RamanujanSelberg.satR π u).sum = _ at h6
-    have hq : Ideal.absNorm u.asIdeal = TotallyRealModularity.q v := ArtinSatoTate.Tr.absNorm_comap f0 v.asIdeal
-    rw [hab] at hp1 hS h6
-    refine ⟨α, β, hS, by simpa using hp1, ?_⟩
-    rw [← h6, ← hq]; simp
-end LevelPreservingTransfer
-end ModularityOverCMFields.U
-end
-end
-section
-open NumberField IsDedekindDomain Filter Polynomial
-noncomputable section
-namespace ModularityOverCMFields.U
-namespace LevelPreservingTransfer
-variable {K : Type} [Field K] [NumberField K]
-
-theorem eig_of {p : ℕ} [Fact p.Prime] {r : TotallyRealModularity.Γ K →* GL (Fin 2) (ZMod p)} {v : HeightOneSpectrum (𝓞 K)}
-    (Φ : ArtinSatoTate.FrobAt (AlgebraicClosure K) v) {α β : AlgebraicClosure (ZMod p)}
-    (c : (r Φ.σ).val.charpoly.map (algebraMap _ _) = (X - C α) * (X - C β)) : OrdinaryModularityCMField.FrobEig r v α β := by
-  rw [Matrix.charpoly_fin_two] at c
-  have c0 := congrArg (Polynomial.eval 0) c
-  have c1 := congrArg (Polynomial.eval 1) c
-  simp at c0 c1
-  exact ⟨Φ, by linear_combination c1 - c0, c0.symm⟩
-
-theorem max_of {v : HeightOneSpectrum (𝓞 K)} (Φ : ArtinSatoTate.FrobAt (AlgebraicClosure K) v) : Φ.P.IsMaximal := by
-  have := Φ.prime
-  have := Φ.lies
-  have : v.asIdeal.IsMaximal := v.isMaximal
-  refine CompatibilityTheory.Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := 𝓞 K) Φ.P ?_
-  show (Φ.P.under (𝓞 K)).IsMaximal
-  rw [← Ideal.LiesOver.over (P := Φ.P) (p := v.asIdeal)]
-  infer_instance
-
-theorem mem_of {v : HeightOneSpectrum (𝓞 K)} (Φ : ArtinSatoTate.FrobAt (AlgebraicClosure K) v) {q : ℕ} (h : (q : 𝓞 K) ∈ v.asIdeal) :
-    (q : 𝓞 (AlgebraicClosure K)) ∈ Φ.P := by
-  have := Φ.lies
-  rw [Ideal.LiesOver.over (P := Φ.P) (p := v.asIdeal), Ideal.under_def, Ideal.mem_comap, map_natCast] at h
-  exact h
-
-theorem gen_of {p : ℕ} [Fact p.Prime] {r : TotallyRealModularity.Γ K →* GL (Fin 2) (ZMod p)} (h : OrdinaryModularityCMField.DecGeneric r) : ModularityOverCMFields.Generic' r := by
-  obtain ⟨q, qp, qne, sq, q12, ur, H⟩ := h
-  refine ⟨q, qp, sq, ?_, q12, fun v v' hv hv' Φ Φ' => ⟨fun σ hσ => ur Φ.P (max_of Φ) (mem_of Φ hv) σ hσ,
-    fun α β α' β' c c' => ?_⟩⟩
-  · rw [Ne, ZMod.natCast_eq_zero_iff, Nat.prime_dvd_prime_iff_eq Fact.out qp]
-    exact fun e => qne e.symm
-  · obtain ⟨h1, h2, h3, h4⟩ := H v v' hv hv' α β α' β' (eig_of Φ c) (eig_of Φ' c')
-    exact ⟨h1, h2, by rwa [← mul_assoc], by rwa [← mul_assoc]⟩
 end LevelPreservingTransfer
 end ModularityOverCMFields.U
 end
@@ -273,23 +175,6 @@ theorem setup (ob : TotallyRealModularity.OrdBox) (mx : TotallyRealModularity.Nu
 end GenericPrimeChange
 open GenericPrimeChange ModularityOverCMFields.ModelFieldAutomorphy
 
-theorem fontaine_mazur_cm_reduction : FontaineMazurImplicationIrred := by
-  rintro b ⟨C1, pm⟩ ds ⟨C2, cg⟩ ⟨C3, ml⟩ kp hI
-  refine ⟨max (max (max C1 C2) C3) 5, fun l _ k _ _ ι R r q hC sp hq rq => ?_⟩
-  have c1 : C1 < l := by omega
-  have c2 : C2 < l := by omega
-  have c3 : C3 < l := by omega
-  obtain ⟨X₀, f₀, h₀, -⟩ := closure_ex (⊥ : Fld)
-  obtain ⟨K₁, _, _, π₁, q₁, g₁, u₁, -, gq, s₁, m₁⟩ := pm l k X₀ ι R r q c1 sp hq rq f₀ h₀
-  obtain ⟨X, fX, gX, hX⟩ := closure_ex K₁
-  obtain ⟨K₂, _, _, π₂, q₂, g₂, u₂, d₂, -, -, m₂⟩ := pm l k X ι R r q c1 sp hq rq fX gX
-  have two : Two l k K₁ K₂ := ⟨g₁, g₂, ⟨⟨inferInstance, inferInstance⟩, ⟨inferInstance, inferInstance⟩⟩, disj_mono hX d₂,
-    ⟨u₁, u₂⟩⟩
-  obtain ⟨ρ, hρ⟩ := ds l k K₁ K₂ ι R π₁ π₂ two hq.rep hq.unr hq.det
-    (irr_two kp hI (by omega) two hq.rep hq.det rq.res rq.dual) m₁ m₂
-  have hF := cg l k K₁ K₂ ι R r q₁ ρ c2 sp (hypotheses_false_of_genericPrime hq gq) rq.res rq.dual two s₁ hρ
-  exact ml l k ι R q₁ ρ c3 sp (hypotheses_change_genericPrime hq gq) hF
-
 theorem trU (ob : TotallyRealModularity.OrdBox) (mx : TotallyRealModularity.NumberFieldModelExists) (lat : TotallyRealModularity.Lat) (tr : RamanujanSelberg.Tr) (up : RamanujanSelberg.Up) : TrU := by
   obtain ⟨C1, su⟩ := setup ob mx lat
   refine ⟨?_, ?_, ?_⟩
@@ -326,34 +211,6 @@ theorem trU (ob : TotallyRealModularity.OrdBox) (mx : TotallyRealModularity.Numb
     obtain ⟨π', hF⟩ := formOverModelExists_holds K k σ τ e M p ρ r R Y ι f' p5 sp rep hY res dual dt tr' f0 eigp eigc
     obtain ⟨π, hW, B, hB⟩ := hM p k ι R q π' (by omega) spC hQ hF
     exact upG tr up K k σ τ e M p ρ R Y ι π B hY hW hB
-end ModularityOverCMFields.U
-end
-end
-section
-open scoped Matrix Pointwise Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing NumberField Polynomial Filter
-open AutomorphicRepresentationsGL (Cusp Hecke)
-open TotallyRealModularity (hp2 pl)
-noncomputable section
-namespace ModularityOverCMFields.U
-open GenericPrimeChange LevelPreservingTransfer TotallyRealModularity.Se ModularityOverCMFields.L ModularityOverCMFields.ModelFieldAutomorphy
-
-theorem fontaineMazur_automorphy_cmField (ob : TotallyRealModularity.OrdBox) (mx : TotallyRealModularity.NumberFieldModelExists) (lat : TotallyRealModularity.Lat) (tr : RamanujanSelberg.Tr) : FontaineMazurCrystalline₂ False → OrdinaryModularityCMField.Main := by
-  rintro ⟨C0, hM⟩
-  obtain ⟨C1, su⟩ := setup ob mx lat
-  refine ⟨max (max C0 C1) 5, fun K _ _ _ p _ ρ r ι hC sp cont unr dt ord lg dg tr' => ?_⟩
-  obtain ⟨k, _, _, σ, τ, e, R, Y, M, spC, rep, hY, t1, dd, t2, res, dual⟩ :=
-    su K p ρ r (by omega) (by omega) sp cont unr dt ord lg tr'
-  obtain ⟨q, qp, sq, q0, q12, H⟩ := gen_of dg
-  have gq := decomposedGeneric_dual_of_generic M r R dual qp sq q0 q12 fun v v' a b Φ Φ' =>
-    ⟨(H v v' a b Φ Φ').1, fun α β α' β' c c' => ((H v v' a b Φ Φ').2 α β α' β' c c').2⟩
-  have rg := frobenius_regular_of_distinct_eigenvalues (e := e) M r qp sq fun v a Φ α β c => ((H v v a a Φ Φ).2 α β α β c c).1
-  have hQ : HypQ False k ι R q := ⟨rep, t1, dd, t2, imG p k _ R res dual, gq, False.elim⟩
-  obtain ⟨π, hW, B, hB⟩ := hM p k ι R _ q (by omega) spC hQ ⟨res, dual, rg⟩
-  obtain ⟨f, ⟨hn, hi⟩, hl, he⟩ := upGL tr upL K k σ τ e M p ρ R Y ι π B hY hW hB
-  refine ⟨f, hn, hi, hl, he.mono fun v hv Φ => ?_⟩
-  obtain ⟨α, β, hs, hp, hc⟩ := hv Φ
-  exact ⟨α, β, hs, hp, hc.symm⟩
 end ModularityOverCMFields.U
 end
 end

@@ -18,9 +18,6 @@ open B
 section
 variable {k L : Type} [Field k] [IsAlgClosed k] [Field L] [Algebra k L]
 
-theorem exists_uniformizer_of_isFunField (hF : IsFunField k L) (V : HPlace k L) : ∃ t, IsUnif V t :=
-  (PadicSections.V.CBaseT_base k L hF).2.1 V
-
 theorem place_deg_eq_one (hF : IsFunField k L) (V : HPlace k L) : V.deg = 1 :=
   (PadicSections.V.CBaseT_base k L hF).2.2.2.2.2.1 V
 

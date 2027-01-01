@@ -41,9 +41,6 @@ theorem comp (h : Strict i i' α f) {β g} (h' : Strict i' i'' β g) : Strict i 
 theorem add (h : Strict i i' α f) (h' : Strict i i' β g) : Strict i i' (α + β) (f + g) := by
   unfold Strict at *; rw [Preadditive.add_comp, h, h', Functor.map_add, Preadditive.comp_add]
 
-theorem neg (h : Strict i i' α f) : Strict i i' (-α) (-f) := by
-  unfold Strict at *; rw [Preadditive.neg_comp, h, Functor.map_neg, Preadditive.comp_neg]
-
 theorem zero : Strict i i' 0 0 := by simp [Strict]
 
 theorem sum {ι : Type*} (s : Finset ι) {α : ι → (X ⟶ Y)} {f : ι → (K ⟶ L)} (h : ∀ k, Strict i i' (α k) (f k)) : Strict i i' (∑ k ∈ s, α k) (∑ k ∈ s, f k) := by

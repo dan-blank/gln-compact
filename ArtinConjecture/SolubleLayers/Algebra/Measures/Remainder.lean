@@ -40,21 +40,6 @@ def conv (θ : Iwasawa A G) : Module.End A (A ⊗[ℤ] LocallyConstant G ℤ) :=
 theorem form_conv (θ : Iwasawa A G) (x : Iwasawa B G) :
     form A x ∘ₗ conv θ = form A (mapCoeff G (algebraMap A B) θ * x) := (exists_conv θ).choose_spec B x
 
-theorem conv_comm (θ θ' : Iwasawa A G) (v) : conv θ (conv θ' v) = conv θ' (conv θ v) := by
-  refine Module.eval_apply_injective A (LinearMap.ext fun f => ?_)
-  obtain ⟨x, rfl⟩ := (form_bijective A).2 f
-  change ((form A x ∘ₗ conv θ) ∘ₗ conv θ') v = ((form A x ∘ₗ conv θ') ∘ₗ conv θ) v
-  simp only [form_conv, mul_left_comm]
-
-theorem koszul_iff (θ θ' : Iwasawa A G) :
-    (∀ f : _ →ₗ[A] B, f ∘ₗ (conv θ').prod (-conv θ) = 0 → ∃ g, f = g ∘ₗ (conv θ).coprod (conv θ')) ↔
-    ∀ x y, mapCoeff G (algebraMap A B) θ' * x = mapCoeff G (algebraMap A B) θ * y →
-      ∃ z, x = mapCoeff G (algebraMap A B) θ * z ∧ y = mapCoeff G (algebraMap A B) θ' * z := by
-  rw [(LinearMap.coprodEquiv A).surjective.forall, Prod.forall]
-  simp only [(form_bijective A).2.forall, (form_bijective A).2.exists, LinearMap.coprodEquiv_apply,
-    LinearMap.coprod_comp_prod, LinearMap.comp_neg, add_neg_eq_zero, LinearMap.comp_coprod, form_conv,
-    LinearMap.prod_ext_iff, LinearMap.coprod_inl, LinearMap.coprod_inr, (form_bijective A).1.eq_iff]
-
 variable [IsLocalRing A] {θ : Iwasawa A G} (hθ : mapCoeff G (residue A) θ ∈ nonZeroDivisors _)
 include hθ
 
@@ -92,20 +77,6 @@ theorem dvd_of_forall [IsAdicComplete (maximalIdeal A) B] {C : ι → Type} [∀
   refine ⟨q, sub_eq_zero.1 (ext fun U => ?_)⟩
   ext g
   rw [hℓ _ fun i => hq (C i) (ℓ i) (y i) (hy i) (h i) U g]; simp
-
-theorem dvd_of_dvd_mul [IsAdicComplete (maximalIdeal A) B] {θ' : Iwasawa A G}
-    (h : ∀ x, mapCoeff G (residue A) θ ∣ mapCoeff G (residue A) θ' * x → mapCoeff G (residue A) θ ∣ x)
-    {x : Iwasawa B G} (hx : mapCoeff G (algebraMap A B) θ ∣ mapCoeff G (algebraMap A B) θ' * x) :
-    mapCoeff G (algebraMap A B) θ ∣ x := by
-  obtain ⟨y, hy⟩ := hx
-  have h' : ∀ x y, mapCoeff G (residue A) θ' * x = mapCoeff G (residue A) θ * y →
-      ∃ z, x = mapCoeff G (residue A) θ * z ∧ y = mapCoeff G (residue A) θ' * z := by
-    intro x y e
-    obtain ⟨z, rfl⟩ := h x ⟨y, e⟩
-    exact ⟨z, rfl, (mul_cancel_left_mem_nonZeroDivisors hθ).1 (by rw [← e]; ring)⟩
-  obtain ⟨z, hz, -⟩ := (koszul_iff (B := B) θ θ').1 (RemainderLinear.exact (I := maximalIdeal A) _ _
-    (fun v => by simp [conv_comm θ θ']) ((koszul_iff θ θ').2 h')) x y hy
-  exact ⟨z, hz⟩
 
 omit hθ in
 theorem isHausdorff_of_radical [IsNoetherianRing A] (J : Ideal B) [IsHausdorff J B]

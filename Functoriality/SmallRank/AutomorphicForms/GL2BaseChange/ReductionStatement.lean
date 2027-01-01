@@ -41,6 +41,5 @@ def HasBaseChangeTowerFamily₂ {F L : Fld} [NumberField F] [NumberField L] (h :
   ∀ (B : Finset (AutomorphicTensorProduct.Pl F)) (Z : Finset (AutomorphicTensorProduct.Pl Q0)), (∀ v ∈ B, IsUnramifiedAtConjugates π v) → ∃ (k : Fld) (_ : NumberField k) (_ : NumberField (L ⊔ k : Fld))
     (h' : F ≤ k) (A : Isob (L ⊔ k : Fld)), RamifiedPrimeCyclicTower Z F k ∧ (∀ v ∈ B, SplitIn h' v) ∧ IsBaseChangeExactAbove (h.trans le_sup_left) π (SphI {π}) A
 def BaseChangeFamilyExists : Prop := ForAllExtensionsAndCuspForms₂ fun _ _ _ _ h π => HasBaseChangeTowerFamily₂ h π
-def TotallyComplexPatching₂ : Prop := ForAllExtensionsAndCuspForms₂ fun _ L _ _ h π => IsTotallyComplex L → HasBaseChangeTowerFamily₂ h π → ∃ A, IsBaseChangeExactAbove h π (IsUnramifiedAtConjugates π) A
 def BaseChangeGL2₂ : Prop := ForAllExtensionsAndCuspForms₂ fun _ _ _ _ h π => ∃ A, IsBaseChangeExactAbove h π (IsUnramifiedAtConjugates π) A
 end CyclicBaseChange.E

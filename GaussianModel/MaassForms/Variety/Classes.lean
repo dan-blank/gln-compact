@@ -94,14 +94,6 @@ theorem le_of_forall_le_add (ρ : 𝓕.Cl) (h : ∀ ε > (0 : ℝ), ξ ≤ η + 
   simp only [← map_smul, ← map_add, clsOf_le_iff, add_sub_right_comm] at h ⊢
   exact .limit ρ fun m => h _ (by positivity)
 
-@[elab_as_elim] theorem Cl.induction {P : 𝓕.Cl → Prop} (zero : P 0) (of : ∀ X, 𝓕.Rational X → ∀ t : ℝ, P (t • 𝓕.cls X))
-    (add : ∀ ξ η, P ξ → P η → P (ξ + η)) (ξ) : P ξ := by
-  obtain ⟨ξ, rfl⟩ := 𝓕.clsOf_surjective ξ
-  induction ξ using Finsupp.induction_linear with
-  | zero => simpa
-  | add _ _ a b => simpa using add _ _ a b
-  | single X t => by_cases r : 𝓕.Rational X; exacts [by simpa using of X r t, by simpa [cls_of_not r]]
-
 inductive Nef : 𝓕.Cl → Prop
   | cls (X : _) : Nef (𝓕.cls X)
   | add {ξ η : _} : Nef ξ → Nef η → Nef (ξ + η)
@@ -113,15 +105,6 @@ attribute [simp] Nef.cls
 
 theorem Nef.sum {α : Type*} {s : Finset α} {ξ : α → 𝓕.Cl} (h : ∀ a ∈ s, Nef (ξ a)) : Nef (∑ a ∈ s, ξ a) :=
   Finset.sum_induction _ Nef (fun _ _ => .add) .zero h
-
-theorem Cl.exists_sub (ξ : 𝓕.Cl) : ∃ α β, Nef α ∧ Nef β ∧ ξ = α - β := by
-  induction ξ using Cl.induction with
-  | zero => exact ⟨0, 0, by simp⟩
-  | of X _ t => exact ⟨t⁺ • 𝓕.cls X, t⁻ • 𝓕.cls X, .smul (posPart_nonneg t) (.cls X), .smul (negPart_nonneg t) (.cls X), by rw [← sub_smul, posPart_sub_negPart]⟩
-  | add _ _ p q =>
-    obtain ⟨_, _, a, b, rfl⟩ := p
-    obtain ⟨_, _, c, d, rfl⟩ := q
-    exact ⟨_, _, a.add c, b.add d, by abel⟩
 
 variable (𝓕)
 
@@ -177,10 +160,6 @@ def vol (ξ : 𝓕.Cl) : ℝ := 𝓕.inter ((ξ : 𝓕.Chow) ^ Fintype.card ι) 
 open Classical in
 def degree (i : ι) : 𝓕.Cl →ₗ[ℝ] ℝ := 𝓕.inter ∘ₗ LinearMap.mulRight ℝ (∏ j ∈ {i}ᶜ, (𝓕.ruling j : 𝓕.Chow)) ∘ₗ SymmetricAlgebra.ι ℝ 𝓕.Cl
 
-theorem degree_apply [DecidableEq ι] (i) (ξ : 𝓕.Cl) : 𝓕.degree i ξ = 𝓕.inter (ξ * ∏ j ∈ {i}ᶜ, (𝓕.ruling j : 𝓕.Chow)) := by
-  obtain rfl : ‹DecidableEq ι› = fun _ _ => Classical.propDecidable _ := Subsingleton.elim ..
-  rfl
-
 open Classical in
 def up (k : I → ℕ) : 𝓕.Cl →ₗ[ℝ] (𝓕.scale k).Cl := linearCombination ℝ (fun X => if 𝓕.Rational X then (𝓕.scale k).cls fun n => X n ^ k n else 0) ∘ₗ
   (𝓕.clsOf.exists_rightInverse_of_surjective (LinearMap.range_eq_top.2 𝓕.clsOf_surjective)).choose
@@ -190,9 +169,6 @@ def upChow (k : I → ℕ) : 𝓕.Chow →ₐ[ℝ] (𝓕.scale k).Chow := Symmet
 @[simp] theorem upChow_coe (k) (ξ : 𝓕.Cl) : 𝓕.upChow k ξ = 𝓕.up k ξ := SymmetricAlgebra.lift_ι_apply ..
 
 def Roof (ε : ℝ) (X Y : ∀ n, Sys (Ω n)) : Prop := ∃ R, 𝓕.Rational R ∧ 𝓕.Incl X R ∧ 𝓕.Incl Y R ∧ 𝓕.cls R ≤ 𝓕.cls Y + ε • 𝓕.rulings
-
-def Precedes (X Y : ∀ n, Sys (Ω n)) : Prop := ∀ ε > 0, ∀ᶠ k in 𝓕.slow, ∃ᶠ l in 𝓕.slow,
-  (𝓕.scale (k * l)).Roof ε (fun n => X n ^ (k * l) n) fun n => Y n ^ (k * l) n
 
 end
 end Maass.Varieties

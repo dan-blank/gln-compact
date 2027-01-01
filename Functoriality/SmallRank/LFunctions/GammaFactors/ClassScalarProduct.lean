@@ -177,7 +177,6 @@ theorem rk_map_classDual : rk (S.map mirrorClass) = rk S := by simp [rk, rank_cl
 theorem AllCuspidal.tw (h : AllCuspidal S) (k : Continuous χ) : AllCuspidal (S.map (tw χ)) := Multiset.forall_mem_map_iff.2 fun a m => (h a m).tw k
 theorem AllCuspidal.map_dualClass_allCuspidal (h : AllCuspidal S) : AllCuspidal (S.map mirrorClass) := Multiset.forall_mem_map_iff.2 fun a m => (h a m).dualClass_supercuspidal
 theorem AllCuspidal.add (h : AllCuspidal S) (h' : AllCuspidal T) : AllCuspidal (S + T) := fun a m => (Multiset.mem_add.1 m).elim (h a) (h' a)
-theorem PS.cuspCondition₂ (h : PS S) : AllCuspidal S := fun a m => cuspidal_of_rank_eq_one (h a m)
 theorem continuous_multisetCentralChar (h : AllCuspidal S) : Continuous (ccM S) := by
   induction S using Multiset.induction_on with
   | empty => rw [multisetCentralChar_zero]; exact continuous_const

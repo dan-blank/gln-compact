@@ -54,13 +54,6 @@ def k2_N : Submodule (PS m CC) (Fin R → PS m CC) := Submodule.span (PS m CC) (
 
 theorem k2_Th_apply (x : Fin R → PS m CC) (r : Fin R) : k2_Th L x r = WeightedEulerOperator L.w (x r) + ∑ l, L.T r l * x l := rfl
 
-theorem k2_Th_smul (t : PS m CC) (x : Fin R → PS m CC) : k2_Th L (t • x) = WeightedEulerOperator L.w t • x + t • k2_Th L x := by
-  ext1 r
-  simp only [k2_Th_apply, Pi.add_apply, Pi.smul_apply, smul_eq_mul, seriesEuler_mul, mul_add, Finset.mul_sum]
-  rw [add_assoc]
-  congr 2
-  exact Finset.sum_congr rfl fun l _ => by ring
-
 theorem rowFunctional_sen (ψ : Fin R → LeafSeriesFractionField m CC) (x : Fin R → PS m CC) :
     rowFunctional (L.LeafThetaConnection ψ) x = EulerDerivationFractionField L.w (rowFunctional ψ x) - rowFunctional ψ (k2_Th L x) := by
   simp only [rowFunctional_apply, LeafModule₂.LeafThetaConnection, k2_Th_apply, fractionEuler_sum, fractionEuler_mul, fractionEuler_toFraction, map_add, map_sum, map_mul, sub_mul,
@@ -68,8 +61,6 @@ theorem rowFunctional_sen (ψ : Fin R → LeafSeriesFractionField m CC) (x : Fin
   rw [Finset.sum_comm (f := fun r l => ψ l * ik (L.T l r) * ik (x r))]
   simp only [mul_assoc]
   ring
-
-theorem k2_rho_mem (k : Fin f) : L.ρ k ∈ k2_N L := Submodule.subset_span ⟨k, rfl⟩
 
 theorem k2_N_ker {A : Type} [AddCommGroup A] [Module (PS m CC) A] (g : (Fin R → PS m CC) →ₗ[PS m CC] A)
     (hg : ∀ k, g (L.ρ k) = 0) {x : Fin R → PS m CC} (hx : x ∈ k2_N L) : g x = 0 :=
@@ -84,29 +75,6 @@ theorem k2_W1_iff (ψ : Fin R → LeafSeriesFractionField m CC) : ψ ∈ L.W1 �
   | smul c x _ hx => rw [rowFunctional_smul, hx, mul_zero]
 
 variable {L}
-
-theorem k2_Th_N (H : torsionPointLeafProperties L) {x : Fin R → PS m CC} (hx : x ∈ k2_N L) : k2_Th L x ∈ k2_N L := by
-  induction hx using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨k, rfl⟩ := hx
-    obtain ⟨μ, -, hμ⟩ := H.ρth k
-    rw [show k2_Th L (L.ρ k) = μ • L.ρ k from funext hμ]
-    exact Submodule.smul_mem _ _ (k2_rho_mem L k)
-  | zero => rw [map_zero]; exact Submodule.zero_mem _
-  | add x y _ _ hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
-  | smul c x hx0 hx =>
-    rw [k2_Th_smul]
-    exact Submodule.add_mem _ (Submodule.smul_mem _ _ hx0) (Submodule.smul_mem _ _ hx)
-
-theorem k2_d_N (H : torsionPointLeafProperties L) {x : Fin R → PS m CC} (hx : x ∈ k2_N L) : integralRowFunctional L.d x = 0 :=
-  k2_N_ker L _ (fun k => by rw [← H.dρ k, integralRowFunctional_apply]; simp only [mul_comm]) hx
-
-theorem k2_d_Th (H : torsionPointLeafProperties L) (x : Fin R → PS m CC) : integralRowFunctional L.d (k2_Th L x) = WeightedEulerOperator L.w (integralRowFunctional L.d x) := by
-  simp only [integralRowFunctional_apply, k2_Th_apply, seriesEuler_sum, seriesEuler_mul, ← H.auxiliaryDerivationDatum, mul_add, Finset.sum_add_distrib,
-    Finset.mul_sum, Finset.sum_mul]
-  rw [add_comm, Finset.sum_comm]
-  congr 1
-  exact Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
 
 theorem mem_span_d_of_rowFunctional_eq_zero (hd : ∃ r, L.d r ≠ 0) (ψ : Fin R → LeafSeriesFractionField m CC)
     (hψ : ∀ x, integralRowFunctional L.d x = 0 → rowFunctional ψ x = 0) : ψ ∈ L.W0 := by

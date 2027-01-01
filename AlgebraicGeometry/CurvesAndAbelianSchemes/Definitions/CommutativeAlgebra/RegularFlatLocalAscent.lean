@@ -131,31 +131,6 @@ theorem exists_isRegular_ofList_eq_maximalIdeal (R : Type u) [CommRing R]
   rw [← hof]
   exact Ideal.subset_span hr
 
-
-theorem isRegularLocalRing_of_flat_of_isRegularLocalRing_quotient
-    (R : Type u) (S : Type v) [CommRing R] [IsRegularLocalRing R] [CommRing S] [Algebra R S]
-    [Module.Flat R S] [IsLocalRing S] [IsLocalHom (algebraMap R S)] [IsNoetherianRing S]
-    (hfiber : IsRegularLocalRing (S ⧸ Ideal.map (algebraMap R S) (maximalIdeal R))) :
-    IsRegularLocalRing S := by
-  obtain ⟨rs, hof, -, hreg⟩ := exists_isWeaklyRegular_ofList_eq_maximalIdeal R
-  have hwS : Sequence.IsWeaklyRegular S (rs.map (algebraMap R S)) := hreg.of_flat
-  have hmem : ∀ s ∈ rs.map (algebraMap R S), s ∈ maximalIdeal S := by
-    intro s hs
-    obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hs
-    have hrm : r ∈ maximalIdeal R := by
-      rw [← hof]
-      exact Ideal.subset_span hr
-    rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at hrm ⊢
-    exact fun hu => hrm (IsUnit.of_map (algebraMap R S) r hu)
-  have hid : Ideal.ofList (rs.map (algebraMap R S))
-      = Ideal.map (algebraMap R S) (maximalIdeal R) := by
-    rw [← Ideal.map_ofList, hof]
-  have hquot : IsRegularLocalRing (S ⧸ Ideal.ofList (rs.map (algebraMap R S))) := by
-    rw [hid]
-    exact hfiber
-  exact isRegularLocalRing_of_isRegularLocalRing_quotient_isWeaklyRegular
-    (rs.map (algebraMap R S)) hmem hwS hquot
-
 end RegularFlatLocalAscent
 
 end

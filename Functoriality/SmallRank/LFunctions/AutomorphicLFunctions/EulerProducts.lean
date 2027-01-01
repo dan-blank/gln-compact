@@ -70,8 +70,6 @@ theorem lam_of {θ : W.Fam K} (hb : ∀ v, ∀ a ∈ θ v, |a.2| < 1) {S : Finse
   rw [mul_left_comm, a2, ← this, Finset.prod_inv_distrib, EulerProductFunction]
   field_simp
 omit lf sh
-theorem mero_div {N Q : ℂ → ℂ} (hN : Differentiable ℂ N) (hQ : Differentiable ℂ Q) (x) :
-    MeromorphicAt (fun s => N s / Q s) x := (hN.analyticAt x).meromorphicAt.div (hQ.analyticAt x).meromorphicAt
 theorem lower {N Q : ℂ → ℂ} (hN : Differentiable ℂ N) (hQ : Differentiable ℂ Q) (h0 : ∃ s, Q s ≠ 0) {w}
     (hw : N w ≠ 0) : ∃ c > 0, ∀ᶠ s in 𝓝[≠] w, c ≤ ‖N s / Q s‖ := by
   have p := norm_pos_iff.2 hw
@@ -81,11 +79,4 @@ theorem lower {N Q : ℂ → ℂ} (hN : Differentiable ℂ N) (hQ : Differentiab
     nhdsWithin_le_nhds ((hQ.continuous.norm.tendsto w).eventually (gt_mem_nhds (lt_add_one _)))] with s a b c
   rw [norm_div]
   exact div_le_div₀ (norm_nonneg _) b.le (norm_pos_iff.2 a) c.le
-theorem ord_le {L : ℂ → ℂ} {w} (h : ∃ c > 0, ∀ᶠ s in 𝓝[≠] w, c ≤ ‖L s‖) : meromorphicOrderAt L w ≤ 0 := by
-  obtain ⟨c, c0, h⟩ := h
-  by_contra n
-  have := (tendsto_zero_of_meromorphicOrderAt_pos (not_le.1 n)).norm
-  rw [norm_zero] at this
-  obtain ⟨s, a, b⟩ := (h.and (this.eventually (gt_mem_nhds c0))).exists
-  exact a.not_gt b
 end AutomorphicRepresentationsGL.EulerProductAnalysis

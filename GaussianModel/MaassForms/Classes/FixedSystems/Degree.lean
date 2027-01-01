@@ -66,14 +66,6 @@ theorem tendsto_mul (x : 𝓥.Bounded X) (y : 𝓥.Bounded Y) {i a b} (s : Tends
 theorem mul (x : 𝓥.Bounded X) (y : 𝓥.Bounded Y) : 𝓥.Bounded (X * Y) :=
   of_tendsto (by filter_upwards [x.fixed, y.fixed] with n x y using x.mul y) fun i => x.tendsto_mul y (x.tendsto i) (y.tendsto i)
 
-theorem pow (x : 𝓥.Bounded X) (m : ℕ) : 𝓥.Bounded (X ^ m) := by
-  induction m with
-  | zero => simp
-  | succ m h => exact pow_succ X m ▸ h.mul x
-
-theorem prod {α : Type*} {s : Finset α} {X : α → ∀ n, Sys (Ω n)} (x : ∀ a ∈ s, 𝓥.Bounded (X a)) : 𝓥.Bounded (∏ a ∈ s, X a) :=
-  s.prod_induction X 𝓥.Bounded (fun _ _ => mul) one x
-
 end Bounded
 
 namespace Tight
@@ -84,11 +76,6 @@ theorem bounded (x : 𝓥.Tight X) : 𝓥.Bounded X := .of_tendsto x.fixed x.ten
 theorem mul (x : 𝓥.Tight X) (y : 𝓥.Tight Y) : 𝓥.Tight (X * Y) :=
   ⟨x.rational.mul y.rational, (x.bounded.mul y.bounded).fixed, fun i =>
     Varieties.deg_mul x.rational y.rational i ▸ x.bounded.tendsto_mul y.bounded (x.tendsto i) (y.tendsto i)⟩
-
-theorem pow (x : 𝓥.Tight X) (m : ℕ) : 𝓥.Tight (X ^ m) := by
-  induction m with
-  | zero => simp
-  | succ m h => exact pow_succ X m ▸ h.mul x
 
 end Tight
 end Products

@@ -1,6 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.AutomorphicForms.ModularFunctions.PoissonSummation
-import AnabelianGeometry.Foundations.Statements.FunctionFieldReconstruction.FixedFieldStatements
+import AnabelianGeometry.Foundations.Statements.TraceWeights.PointCoordinates
+import AnabelianGeometry.Foundations.Curves.WeilBound.Defs
 import AnabelianGeometry.Foundations.Statements.RealQuadraticModularity.GroupAction
 
 
@@ -33,12 +34,6 @@ def fs (x : Ideal (𝓞 F) → ℂ) (𝔱 : (FractionalIdeal (𝓞 F)⁰ F)ˣ) (
       HilbertQuasimodularForms.eF ν (fun τ => z τ + ((τ ξ : ℝ) : ℂ)) else 0
 
 end
-
-def L1 : Prop := ∀ (F : Type) [Field F] [NumberField F] (𝔞 𝔟 : (FractionalIdeal (𝓞 F)⁰ F)ˣ) (ξ : F),
-  (∀ (𝔞' 𝔟' : (FractionalIdeal (𝓞 F)⁰ F)ˣ) (ξ' : F),
-    RowLattice₃ 𝔞 𝔟 ξ = RowLattice₃ 𝔞' 𝔟' ξ' ↔ 𝔞 = 𝔞' ∧ 𝔟 = 𝔟' ∧ ξ - ξ' ∈ (𝔟 / 𝔞).1) ∧
-  ∀ γ : Matrix.SpecialLinearGroup (Fin 2) F, ∃ (𝔞' 𝔟' : (FractionalIdeal (𝓞 F)⁰ F)ˣ) (ξ' : F),
-    ∀ 𝔠 : (FractionalIdeal (𝓞 F)⁰ F)ˣ, mv (RowLattice₃ (𝔠 * 𝔞) (𝔠 * 𝔟) ξ) γ = RowLattice₃ (𝔠 * 𝔞') (𝔠 * 𝔟') ξ'
 
 def L2 : Prop := ∀ (F : Type) [Field F] [NumberField F] (𝔭 : Ideal (𝓞 F)), 𝔭.IsMaximal →
   ∀ 𝔭' : (FractionalIdeal (𝓞 F)⁰ F)ˣ, 𝔭'.1 = (𝔭 : FractionalIdeal (𝓞 F)⁰ F) →

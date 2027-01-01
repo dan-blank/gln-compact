@@ -50,20 +50,7 @@ theorem exists_Sy_top (Y : ClosedProPSurfaceGroup p) : ∃ x : Ix Y.g → Y.Q, Y
   have := Y.sf.1
   obtain rfl : h = Y.g := by rw [Subgroup.index_top] at e; omega
   exact ⟨x, s⟩
-theorem additive_apply_isUnipotentPointProduct {k : Type} [Field k] [TopologicalSpace k] {a b c : MetabelianPolynomialFunctions k Q →ₐ[k] k} (h : IsUnipotentPointProduct a b c) {l : MetabelianPolynomialFunctions k Q} (d : Ad' l) : c l = a l + b l := by
-  simpa using h l 2 ![l, 1] ![1, l] fun x y => by simpa using d x y
 theorem exists_Cu_of_Gh (hp : p ≠ 2) [T2Space Q] {X : ClosedCurveField p} {M : IntermediateField (Qb p) X.Ω} {k : ProPGrothendieck.Ge M →* Q} (G : IsProPCurveGroup p ∅ k) : ∃ A : Cu X Q, A.J = X.PointwiseFixingSubgroup M ∧ InducesGroupMap A.J A.π .refl k :=
   let ⟨_, _, t, B, π, mp, i⟩ := existsUnramifiedContinuousMap_holds p X hp M ∅ Q k G
   ⟨⟨t, B, _, π, mp⟩, rfl, i⟩
-theorem isProPSurfaceGroup_six_le_genus [T2Space Q] (hp : p ≠ 2) {X : ClosedCurveField p} {P : Type} [Group P] [TopologicalSpace P] [IsTopologicalGroup P] [T2Space P] {M M' : IntermediateField (Qb p) X.Ω}
-    {k : ProPGrothendieck.Ge M →* P} {k' : ProPGrothendieck.Ge M' →* Q} (G : IsProPCurveGroup p ∅ k) (G' : IsProPCurveGroup p ∅ k') {φ : P → MetabelianPolynomialFunctions (Qb p) Q →ₐ[Qb p] Qb p} (l12 : ∃ l : Fin 12 → MetabelianPolynomialFunctions (Qb p) Q, LinearIndependent (Qb p) l ∧ ∀ i, Ad' (l i))
-    (mu : ∀ x y, IsUnipotentPointProduct (φ x) (φ y) (φ (x * y))) (c : ∀ f, Continuous (φ · f)) (ij : ∀ l, Ad' l → (∀ x, φ x l = 0) → l = 0) :
-    (∃ (_ : CompactSpace P) (_ : TotallyDisconnectedSpace P) (g : ℕ) (a b : Fin g → P), (∀ U : OpenSubgroup P, ∃ e, U.toSubgroup.index = p ^ e) ∧ IsProPSurfaceGroup p a b ∧ Nonempty (NodalCurveWithGroup p P g) ∧ 6 ≤ g) ∧
-    ∃ (_ : CompactSpace Q) (_ : TotallyDisconnectedSpace Q) (g : ℕ) (a b : Fin g → Q), (∀ U : OpenSubgroup Q, ∃ e, U.toSubgroup.index = p ^ e) ∧ IsProPSurfaceGroup p a b ∧ Nonempty (NodalCurveWithGroup p Q g) ∧ 6 ≤ g := by
-  obtain ⟨l, li, d⟩ := l12
-  refine ⟨exists_surface_group_six_le_genus hp G (fun i x => φ x (l i)) (Fintype.linearIndependent_iff.2 fun t e => Fintype.linearIndependent_iff.1 li t (ij _ (fun x y => ?_) fun x => ?_))
-    (fun i => c _) fun i x y => additive_apply_isUnipotentPointProduct (mu x y) (d i), exists_surface_group_six_le_genus hp G' (fun i => (l i).1) (li.map' (MetabelianPolynomialFunctions (Qb p) Q).val.toLinearMap (LinearMap.ker_eq_bot.2 Subtype.val_injective))
-    (fun i => Po_continuous _) d⟩
-  · simp [d _ x y, mul_add, Finset.sum_add_distrib]
-  · simpa using congrFun e x
 end ProPGrothendieck.HyperbolicCurves

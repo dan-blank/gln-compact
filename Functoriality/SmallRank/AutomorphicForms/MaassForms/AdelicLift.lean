@@ -1,5 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.IntermediateStatements
-import Functoriality.SmallRank.AutomorphicForms.MaassForms.LaplacianInvariance
+import Functoriality.SmallRank.AutomorphicForms.MaassForms.LaplacianCalculus
 import Functoriality.SmallRank.AutomorphicForms.ConstantTerms.SplitCentre02
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.LaplacianCalculus
 import Functoriality.SmallRank.AutomorphicForms.MaassForms.HeckeEigenvalueBound

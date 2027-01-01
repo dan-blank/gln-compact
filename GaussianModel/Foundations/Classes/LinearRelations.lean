@@ -59,7 +59,6 @@ variable (R) (S : L.Sub (κ ⊕ μ)) (X : L.Sub ι) (Y : L.Sub κ)
 @[simp] theorem relPreimage_relOfMat (f : Mat ι κ) : (relOfMat f).relPreimage Y = Y.comap f := by ext; simp
 @[simp] theorem relImage_relComp : (S.relComp R).relImage X = S.relImage (R.relImage X) := by ext; simp; grind
 @[simp] theorem relPreimage_relComp (Z : L.Sub μ) : (S.relComp R).relPreimage Z = R.relPreimage (S.relPreimage Z) := by ext; simp; grind
-theorem relSymm_relComp : (S.relComp R).relSymm = R.relSymm.relComp S.relSymm := rel_ext (by simp [and_comm])
 theorem relComp_assoc (T : L.Sub (μ ⊕ ν)) : (T.relComp S).relComp R = T.relComp (S.relComp R) := rel_ext fun _ _ => by simp; grind
 theorem relImage_top : R.relImage ⊤ = R.map .snd := by simp [relImage]
 theorem relPreimage_top : R.relPreimage ⊤ = R.map .fst := by simp [relPreimage]

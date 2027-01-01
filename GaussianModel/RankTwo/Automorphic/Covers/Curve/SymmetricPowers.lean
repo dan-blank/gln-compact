@@ -138,11 +138,4 @@ theorem Weil.riemann {κ : Type} {J : Finset κ} {n : ℕ} {χ : G → ℂ} (k :
   generalize ((W.poles χ).map fun τ : ℝ => s - 1 - τ * I).prod = B at n
   field_simp
 
-theorem Weil.powers (h : IsChar 2 f) {α β : Place F → ℂ} (unit : ∀ v, ‖α v‖ = 1 ∧ ‖β v‖ = 1)
-    (roots : ∀ v, ∀ k : ℕ, f (W.Fr v ^ k) = α v ^ k + β v ^ k) (m : ℕ) : ∃ S, Powers S α β m := by
-  obtain ⟨χ, k, sym⟩ := exists_symmetric h m
-  refine ⟨∅, W.riemann k _ (fun v i => α v ^ i * β v ^ (m - i)) (by simp [unit]) (.of_forall fun v => ⟨notMem_empty v, fun j => ?_⟩)⟩
-  rw [sym _ _ _ (roots v j) (by simp only [← pow_mul, roots]), Automorphic.sym]
-  congr! 1; ring
-
 end Automorphic

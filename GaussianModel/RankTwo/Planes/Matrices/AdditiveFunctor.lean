@@ -135,8 +135,6 @@ theorem op_smul {x} (h : R x) (h' : Entries R a) (v k) : 𝒜.op A B (fun i => x
 
 theorem map_op (φ : Hom L L') : (𝒜.map φ).op A B a = φ.onMap (𝒜.op A B a) := by simp [op_eq]
 
-theorem map_sub (φ : Hom L L') : (𝒜.map φ).sub A = φ (𝒜.sub A) := by classical simp [sub_eq, map_op]
-
 omit [RingClosed R] in
 theorem hasMap_op {P : Class L} (h : ∀ k' k, P.HasMap (𝒜.act (part A B a k' k))) : P.HasMap (𝒜.op A B a) := by
   rw [op_eq]; exact .comp (.ofMat _) (.comp (.matrix h) (.ofMat _))

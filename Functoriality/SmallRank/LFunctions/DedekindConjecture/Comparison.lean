@@ -30,17 +30,6 @@ theorem det_cyclic_localMatrix (u : Pl F) (γ : GL (Fin n) F) (ξ : Fin n → F)
 theorem det_cyclic_localMatrix_ne_zero (u : Pl F) (γ : GL (Fin n) F) (ξ : Fin n → F) (h : (cyc γ.val ξ).det ≠ 0) :
     (cyc (gv u γ).val (xv u ξ)).det ≠ 0 := by
   rw [det_cyclic_localMatrix]; exact (map_ne_zero _).2 h
-theorem det_localMatrix (u : Pl F) (γ : GL (Fin n) F) : (gv u γ).val.det = toV u γ.val.det := by
-  rw [localMatrix_val, ← RingHom.mapMatrix_apply, ← RingHom.map_det]
-theorem fin_ne {a : F} (h : a ≠ 0) : {u : Pl F | ‖toV u a‖ ≠ 1}.Finite := by
-  refine ((LocalHarmonicAnalysis.WeilRepresentationPresentation.poles a).union (LocalHarmonicAnalysis.WeilRepresentationPresentation.poles a⁻¹)).subset fun u hu => ?_
-  by_contra hc
-  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at hc
-  refine hu (le_antisymm hc.1 ?_)
-  have := hc.2
-  rw [map_inv₀, norm_inv] at this
-  have hp : 0 < ‖toV u a‖ := norm_pos_iff.2 ((map_ne_zero _).2 h)
-  exact (inv_le_one₀ hp).1 this
 theorem cyc_zero_det (hn : 0 < n) (g : Matrix (Fin n) (Fin n) F) : (cyc g (0 : Fin n → F)).det = 0 := by
   refine det_eq_zero_of_row_eq_zero ⟨0, hn⟩ fun j => ?_
   simp [cyc]
@@ -51,18 +40,6 @@ theorem int_mat (u : Pl F) (b : Module.Basis (Fin n) (𝓞 F) (𝓞 K)) (θ : �
   exact SymplecticTransfer.norm_toCompletion_integer_le_one _
 theorem int_vec (u : Pl F) (b : Module.Basis (Fin n) (𝓞 F) (𝓞 K)) : ‖xv u (vec b)‖ ≤ 1 :=
   (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => SymplecticTransfer.norm_toCompletion_integer_le_one _
-open SimpleTraceFormula in
-theorem places (v u₀ : Pl F) (hu : u₀ ≠ v) (γ : GL (Fin n) F) (ξ : Fin n → F) (h : (cyc γ.val ξ).det ≠ 0) :
-    ∃ S : Finset (Pl F), v ∉ S ∧ S.Nonempty ∧ ∀ u ∉ insert v S, ‖(gv u γ).val.det‖ = 1 ∧
-      ‖(cyc (gv u γ).val (xv u ξ)).det‖ = 1 := by
-  have hd : γ.val.det ≠ 0 := (Matrix.isUnits_det_units γ).ne_zero
-  have hfin := (fin_ne hd).union (fin_ne h)
-  refine ⟨insert u₀ (hfin.toFinset.erase v), by simp [hu.symm], by simp, fun u hu' => ?_⟩
-  simp only [Finset.mem_insert, Finset.mem_erase, Set.Finite.mem_toFinset, not_or, not_and] at hu'
-  have h3 := hu'.2.2 hu'.1
-  simp only [Set.mem_union, Set.mem_ofPred_eq, not_or, not_not] at h3
-  rw [det_localMatrix, det_cyclic_localMatrix]
-  exact h3
 open SimpleTraceFormula in
 theorem levels (hLocS : LocalOtherBadPlaces) (hs : SimpleTraceFormula.Soft F n) (S : Finset (Pl F)) (γ : GL (Fin n) F) (ξ : Fin n → F)
     (hI : ∀ u : Pl F, SymplecticTransfer.IsIntegralMatrix₃ u (gv u γ).val) (hξ : ∀ u : Pl F, ‖xv u ξ‖ ≤ 1) (h : (cyc γ.val ξ).det ≠ 0) :

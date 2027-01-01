@@ -36,9 +36,6 @@ def IsobaricHasSatakeParameter (S : RamanujanSelberg.RealIsobaricSum F) (v : Ram
   (∀ i, ∃ ψ ∈ SatakeSpan (S.f i).φ, ψ ≠ 0 ∧ RamanujanSelberg.Sat v ψ (b i)) ∧ a = ∑ i, (b i).map fun z : ℂ => z * (RamanujanSelberg.q v ^ (-S.x i) : ℝ)
 def IsobaricHasFiniteParameter (r : LocalCorrespondence.Rec) (v : RamanujanSelberg.Pl F) (S : RamanujanSelberg.RealIsobaricSum F) {m : ℕ} (V : LocalCorrespondence.WD (lf v) m) : Prop :=
   ∃ U : ∀ i, LocalCorrespondence.WD (lf v) (S.f i).n, (∀ i, HasFiniteLocalParameter r v (S.f i).φ (U i)) ∧ LocalCorrespondence.WD.IsSum U (fun i => (S.x i : ℂ)) V
-def IsobaricHasRealParameter (w : InfinitePlace F) (hw : w.IsReal) (S : RamanujanSelberg.RealIsobaricSum F) (P : Multiset (SymmetricPowerDeduction.RI × ℝ)) : Prop :=
-  ∃ Q : Fin S.r → Multiset (SymmetricPowerDeduction.RI × ℝ), (∀ i, HasRealLocalParameter w hw (S.f i).φ (Q i)) ∧
-    P = ∑ i, (Q i).map fun a => (a.1, a.2 + S.x i)
 def IsobaricHasComplexParameter (w : InfinitePlace F) (hw : w.IsComplex) (S : RamanujanSelberg.RealIsobaricSum F) (P : Multiset (ℤ × ℂ)) : Prop :=
   ∃ Q : Fin S.r → Multiset (ℤ × ℂ), (∀ i, HasComplexLocalParameter w hw (S.f i).φ (Q i)) ∧
     P = ∑ i, (Q i).map fun a => (a.1, a.2 + (S.x i : ℂ))
@@ -56,19 +53,6 @@ def WeakBC (f : RamanujanSelberg.Form F) (S : RamanujanSelberg.RealIsobaricSum K
     S.HasIsobaricSatakeParameters w (a.map (· ^ w.asIdeal.inertiaDeg (𝓞 F)))
 def orient (v : InfinitePlace F) (w : InfinitePlace K) (P : Multiset (ℤ × ℂ)) : Multiset (ℤ × ℂ) :=
   if w.embedding.comp (algebraMap F K) = v.embedding then P else P.map fun a => (-a.1, a.2)
-def IsExactBaseChangeAtFinitePlaces (r : LocalCorrespondence.Rec) (f : RamanujanSelberg.Form F) (S : RamanujanSelberg.RealIsobaricSum K) : Prop :=
-  ∀ (w : RamanujanSelberg.Pl K) (e : LocalCorrespondence.Ext (lf (w.under (𝓞 F))) (lf w)), e.Over →
-    ∀ U : LocalCorrespondence.WD (lf (w.under (𝓞 F))) f.n, HasFiniteLocalParameter r (w.under (𝓞 F)) f.φ U →
-    ∃ V : LocalCorrespondence.WD (lf w) f.n, IsobaricHasFiniteParameter r w S V ∧ LocalCorrespondence.WD.IsRes e U V
-def IsExactBaseChangeAtInfinity (f : RamanujanSelberg.Form F) (S : RamanujanSelberg.RealIsobaricSum K) : Prop :=
-  (∀ (w : InfinitePlace K) (hw : w.IsReal) (hv : (w.comap (algebraMap F K)).IsReal) P,
-      HasRealLocalParameter _ hv f.φ P → IsobaricHasRealParameter w hw S P) ∧
-  (∀ (w : InfinitePlace K) (hw : w.IsComplex) (hv : (w.comap (algebraMap F K)).IsReal) P,
-      HasRealLocalParameter _ hv f.φ P → IsobaricHasComplexParameter w hw S (AutomorphicRepresentationsGL.restrictRealParameterToComplex P)) ∧
-  ∀ (w : InfinitePlace K) (hw : w.IsComplex) (hv : (w.comap (algebraMap F K)).IsComplex) P,
-      HasComplexLocalParameter _ hv f.φ P → IsobaricHasComplexParameter w hw S (orient (w.comap (algebraMap F K)) w P)
-def IsExactBaseChange (f : RamanujanSelberg.Form F) (S : RamanujanSelberg.RealIsobaricSum K) : Prop :=
-  WeakBC f S ∧ (∀ a ε r, LocalCorrespondence.IsLocalLanglandsData a ε r → IsExactBaseChangeAtFinitePlaces r f S) ∧ IsExactBaseChangeAtInfinity f S
 end transfer
 
 section pol

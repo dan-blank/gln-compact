@@ -24,11 +24,4 @@ theorem cyc_of (I : In) {𝒜} (U : CyclicBaseChange.C.Wide.ClosedUnderCyclicExt
   have e : isobaricSumDatum (single σ) = cuspFormDatum σ := funext₂ fun v m => (ArtinGaloisProofs.SolvableBaseChangeClauses.isobaric_data_of_isSum u v m).trans (Fin.sum_univ_one _)
   exact ⟨A, X, hA, hX, LayerCyclicStep.main I.lent2 hL ac ia ha gal pr u hA (by rwa [e]) (LayerCyclicStep.ofSum_single hφ) hθ hX (I.main.small a ε r hL F _ _ u (LayerCyclicStep.ofSum_single hφ))⟩
 
-theorem step_complex (I : In) [IsTotallyComplex F] : Step F :=
-  (cyc_of I (𝒜 := CyclicBaseChange.C.TCx) ⟨fun C t _ r => t _ (r.comp (AutomorphicRepresentationsGL.incl C.le))⟩ (fun k k' _ _ d s σ η C p a _ => I.lent2.ac k k' d s σ η C p a)
-    fun _ _ e _ h => ArtinGaloisProofs.SplitPlaceBaseChange.not_isReal_of_isTotallyComplex _ (h.comp e.symm.toRingHom)).1
-
-theorem cyc (I : In) (o : CyclicBaseChange.C.ArthurClozelTotallyComplex Layer) (h : IsLayer F) : Step F ∧ ∀ σ : RamanujanSelberg.Form F, Sph σ.φ → HasTowerBaseChanges σ :=
-  cyc_of I (CyclicBaseChange.C.Wide.closedUnderCyclicExtension_of_solvable fun k K _ _ _ _ s h => (isLayer_iff (.refl K)).1 (((isLayer_iff (.refl k)).2 h).step K s)) o fun _ _ e => (isLayer_iff e.symm).1 h
-
 end ArtinSoluble.Main.Wide

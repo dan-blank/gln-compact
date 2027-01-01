@@ -28,23 +28,7 @@ theorem finrank_riemannRoch_le_one_of_nonhyperelliptic {k : Type} [Field k] [Cha
   have := nh (u ^ 2)
   have : 0 < Module.finrank (IntermediateField.adjoin k {u}) F := Module.finrank_pos
   omega
-theorem continuous_additive_mem_Po {k Q : Type} [Field k] [TopologicalSpace k] [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] {m : Q → k} (c : Continuous m) (a : ∀ x y, m (x * y) = m x + m y) :
-    m ∈ MetabelianPolynomialFunctions k Q := by
-  refine Algebra.subset_adjoin ⟨c, ⟨2, fun l e => ?_⟩, fun u o x => ?_⟩
-  · obtain ⟨x, y, rfl⟩ := List.length_eq_two.1 e
-    funext z
-    simp [a]
-  · have : m u = 0 := Abelianization.commutator_subset_ker (MonoidHom.mk' (fun x => Multiplicative.ofAdd (m x)) a) (Subgroup.commutator_mono le_top le_top o)
-    rw [a, this, add_zero]
 variable {p : ℕ} [Fact p.Prime] {Y : ClosedProPSurfaceGroup p}
-theorem exists_dual_basis_additive {h : ℕ} {x : Ix h → Y.Q} (hs : Y.IsSurfaceSystemOf ⊤ x) : ∃ l : Ix h → MetabelianPolynomialFunctions (Qb p) Y.Q, (∀ i, Ad' (l i)) ∧ (∀ i j, (l i).1 (x j) = if i = j then 1 else 0) ∧
-    ∀ m, NodalCurveWithGroup.IsCharacterCocyclePair (p := p) ⊤ 1 m → ∀ u, m u = ∑ i, ((l i).1 u : ℂ_[p]) * m (x i) := by
-  obtain ⟨n, n0, -, n2, n3, -, n5⟩ := exists_abelianization_coordinates hs
-  have a : ∀ i x y, algebraMap ℚ_[p] (Qb p) (n (x * y) i) = algebraMap ℚ_[p] (Qb p) (n x i) + algebraMap ℚ_[p] (Qb p) (n y i) := fun i x y => by
-    simp [n2 x trivial y trivial]
-  refine ⟨fun i => ⟨fun u => algebraMap ℚ_[p] (Qb p) (n u i), continuous_additive_mem_Po ((continuous_algebraMap _ _).comp (continuous_subtype_val.comp ((continuous_apply i).comp
-    (continuousOn_univ.1 n0)))) (a i)⟩, a, fun i j => ?_, fun m z u => n5 u trivial m z⟩
-  by_cases e : i = j <;> simp [n3, e]
 theorem Zc_of_continuous_additive {Q : Type} [Group Q] [TopologicalSpace Q] {m : Q → Qb p} (c : Continuous m) (a : ∀ x y, m (x * y) = m x + m y) : NodalCurveWithGroup.IsCharacterCocyclePair (p := p) ⊤ 1 fun u => (m u : ℂ_[p]) :=
   ⟨continuousOn_const, ((UniformSpace.Completion.continuous_coe _).comp c).continuousOn, rfl, fun x _ y _ => ⟨by simp, by simp [a, PadicComplex.coe_eq]⟩⟩
 variable {X : ClosedCurveField p} (A : Cu X Y.Q) {M : IntermediateField (Qb p) X.Ω} {k : ProPGrothendieck.Ge M →* Y.Q} (G : IsProPCurveGroup p ∅ k) (hJ : A.J = X.PointwiseFixingSubgroup M) (i : InducesGroupMap A.J A.π .refl k)
@@ -118,25 +102,4 @@ theorem nonhyperelliptic_and_basePointFree (nh : ∀ t : M, Module.finrank (Inte
     rw [zero_add]
     exact (f2 V).1 (h f f1)
 theorem Nh_of_finrank_ne_two (nh : ∀ t : M, Module.finrank (IntermediateField.adjoin (Qb p) {t}) M ≠ 2) : A.NonhyperellipticSeparation := (nonhyperelliptic_and_basePointFree A G hJ i nh).1
-theorem Do_of_cyclotomic_equivariant (st : NodalCurveWithGroup p Y.Q Y.g) (w : ∀ (x : Y.Q) (l : MetabelianPolynomialFunctions (PadicAlgCl p) Y.Q), Ad' l → l.1 x ≠ 0 → ∃ (m : Y.Q → ℂ_[p]) (S : Finset X.Ω), Continuous m ∧ (∀ a b, m (a * b) = m a + m b) ∧ m x ≠ 0 ∧
-      ∀ (s : X.Ω ≃ₐ[ℚ_[p]] X.Ω) (σ : ℂ_[p] →+* ℂ_[p]), (∀ y ∈ S, s y = y) → Continuous σ →
-        (∀ c d : PadicAlgCl p, s (algebraMap _ X.Ω c) = algebraMap _ X.Ω d → σ c = d) → ∀ u v : ProPGrothendieck.Ge M, (∀ y, v.1 (s y) = s (u.1 y)) →
-          m (k v) = algebraMap ℚ_[p] ℂ_[p] ((cyclotomicCharacter X.Ω p s.toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) * σ (m (k u))) : ∀ ψ, A.KillsWeightOneKernel ψ := by
-  intro ψ a ha
-  obtain ⟨h, x, hs⟩ := (weightCriterion_sy_holds p Y ⊤).1 isOpen_univ
-  have ch : SubgroupLayerCondition (⊤ : Subgroup Y.Q) := fun _ _ _ => Iff.rfl
-  obtain ⟨l, l1, -, l3⟩ := exists_dual_basis_additive hs
-  have z : ∀ j, (l j).1 a = 0 := fun j => by_contra fun n => by
-    obtain ⟨m, S, c, d, e, f⟩ := w a _ (l1 j) n
-    have zc : NodalCurveWithGroup.IsCharacterCocyclePair (p := p) ⊤ 1 m := ⟨continuousOn_const, c.continuousOn, rfl, fun x _ y _ => ⟨by simp, by simp [d]⟩⟩
-    refine e (ha.2 m ⟨zc, S, S.finite_toSet, fun s o κ ga => G.2.2.1.forall.2 fun u _ => ?_⟩ zc)
-    obtain ⟨g1, g2⟩ := mk_pi hJ i (s := restrictScalarsAut₂ u) (u := u) fun _ => rfl
-    obtain ⟨g3, -, g4⟩ := ga.2 _ g1
-    obtain ⟨v, v1, v2⟩ := i _ g3
-    rw [← g2, ← g4, ← v2, g2, f s (galoisExtendCompletion (X.res s)) (mem_Fx_iff_forall_apply_eq.1 o) (galoisExtendCompletion_continuous _)
-      (fun x y e => (padicAbsGalois_smul_coe _ x).trans (congrArg _ (X.c.injective ((c_res_eq_apply_c _ x).trans e)))) u v
-      (fun y => (v1 _).symm.trans (congrArg (fun z => s (u.1 z)) (s.symm_apply_apply y))), cyclotomicCharacter_eq_chi₂, pow_one]
-    rfl
-  have h0 : 0 < h := by have := ((weightCriterion_sy_holds p Y ⊤).2 h x hs).1; omega
-  exact (analyticCocycleFamilyData_of_analytic_koszulCocycle st characterDiscOfFreeGroup_holds properRingLawsAndGerms_holds properSmallGrowthVanishing_holds qc_holds hs ch (fun i j => (koszulCocycleRows_holds p Y st ⊤ h x hs ch X A i j).1) (.inl ⟨0, h0⟩)).T a trivial (fun m o => by simp [l3 m o a, z]) ψ
 end ProPGrothendieck.HyperbolicCurves

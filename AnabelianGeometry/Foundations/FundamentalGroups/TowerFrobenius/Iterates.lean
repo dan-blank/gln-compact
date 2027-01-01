@@ -11,12 +11,6 @@ namespace G
 open B
 variable {k L A : Type} [Field k] [Field L] [Algebra k L] [Field A] [Algebra L A] {l : ℕ}
 
-theorem tower_ringEquiv_pow_apply {S : Set (HPlace k L)} (ph : twT k L A l S ≃+* twT k L A l S) (t : ℕ)
-    (x : twT k L A l S) : (ph ^ t) x = (⇑ph)^[t] x := by
-  induction t with
-  | zero => rfl
-  | succ t ih => rw [pow_succ', Function.iterate_succ_apply', ← ih]; rfl
-
 theorem exists_iterate_eq_self_of_finite_orbit₂ {X : Type} (e : X → X) (he : Function.Injective e) (y : X)
     (hfin : {z | ∃ m : ℕ, e^[m] y = z}.Finite) : ∃ n : ℕ, 0 < n ∧ e^[n] y = y := by
   have hni : ¬ Function.Injective (fun m : ℕ => e^[m] y) := by

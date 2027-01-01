@@ -8,7 +8,6 @@ import AnabelianGeometry.Foundations.Curves.FunctionFieldPlaces.PrincipalDegreeZ
 import AnabelianGeometry.Foundations.FundamentalGroups.Descent.FiniteData
 import AnabelianGeometry.Foundations.Assembly.FiniteClasses.AbstractFrame
 import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZero.Statement
 import AnabelianGeometry.Foundations.FundamentalGroups.MultiplicityOne.Representations
 import AnabelianGeometry.Foundations.Families.CurveModels.AbstractModel
 import AnabelianGeometry.Foundations.Curves.PoleOrders.PoleDivisorDegree
@@ -28,7 +27,6 @@ import AnabelianGeometry.Foundations.Curves.UltraproductGenus.DivisorSums
 import AnabelianGeometry.Foundations.Curves.UltraproductGenus.PlaceDegree
 import AnabelianGeometry.Foundations.Curves.UltraproductGenus.RiemannRochHypotheses
 import AnabelianGeometry.Foundations.Curves.Specialization.SecondGeneratorDegree
-import AnabelianGeometry.Foundations.FundamentalGroups.ProSigmaLevels.IntermediateConstants
 import AnabelianGeometry.Foundations.Valuations.TowerPlaces.ValuationExtension
 import AnabelianGeometry.Foundations.TraceFormula.CurveTraceFormula.FiniteZeros
 import AnabelianGeometry.Foundations.Families.DefinableFunctions.RiemannRochSpaces

@@ -1672,117 +1672,11 @@ theorem localGlobal_at_p : ModularityOverCMFields.LGp := localGlobal_at_p_of_top
 theorem crystalline_galois_rep_of_residual (hr : ModularityOverCMFields.Q.ResidualHypothesesHold) : Q.WeightZeroCrystallineGaloisRep :=
   Q.galois_representation_base_field_aux (cohomology_finite_of_top_finite hH) (cohomology_bounded_of_top_finite hH) LocallySymmetricDeRham.cuspForm_weight_zero_gives_eigenclass (Q.liftingTheoremBaseLevel_of_degree_shifting LocalGlobalTorsion.Final.main2 hd) Q.point_kills_intersection Q.residual_setup_exists hr
 end DerivedPatching
-section
-
-open scoped Matrix Classical
-open CharactersWithLocalConditions AutomorphyLiftingStatement LocalLiftingRing IsLocalRing PolarisedDeformation
-
-namespace DerivedPatching.U.UnramifiedLocalLiftingRing
-open DerivedPatching.TameEquationsCharpoly
-variable {l : ℕ} [Fact l.Prime] {E : Cf l}
-
-def UnramifiedLocalLiftingRingConclusion (E : Cf l) (F : Fld) (P : Ideal Zb) (ρb : Rep 2 (kl l)) (τ : G) (c : (OE E)ˣ) : Prop :=
-  ∃ (Rv : CompleteNoetherianLocalAlgebra E) (ρv : Rep 2 Rv.R) (I : Bool → Ideal Rv.R) (e : ℕ), IsUniv E (loc F P) ρb Rv ρv ∧
-    (∀ k, quotientKrullDim Rv (I k ⊔ lam _) ≤ e) ∧ IsGeometricallyIrreducibleSet _ (V _ (I false)) ∧ quotientKrullDim Rv (van _ (V _ (I false)) ⊔ lam _) ≤ e ∧
-    (∀ y ∈ V _ (I true), IharaAvoidanceHypotheses Rv (I true) (van _ (V _ (I false))) e y) ∧
-    (e ≤ 4 + if (l : Zb) ∈ P then PerfectRingCohomology.deg l F P else 0) ∧
-    (∀ (y : Pt Rv) σ, IsPt (loc F P) ρv (y : Rv.R →+* Ql l) σ → LcP F P τ σ → y ∈ V _ (I true)) ∧
-    ∀ k (A B : CompleteNoetherianLocalAlgebra E) (σ : Rep 2 A.R) (j : A.R →ₐ[OE E] B.R) γ t f, IsLift E (loc F P) ρb (maximalIdeal A.R) σ →
-      LcA F ρb P τ (if k then 1 else c) A σ → One B γ → t - 1 ∈ maximalIdeal B.R →
-      ClassifiesUnramifiedTwist F P ρv B (push (j : A.R →+* B.R) σ) γ t f → I k ≤ RingHom.ker f
-
-theorem unramifiedLocalLiftingRingConclusion_of_not_over_l {F : Fld} {P : Ideal Zb} {ρb : Rep 2 (kl l)} {τ : G} {c : (OE E)ˣ} (hl : (l : Zb) ∉ P)
-    (h : LocalLiftingRingConclusion E F P ρb τ c) : UnramifiedLocalLiftingRingConclusion E F P ρb τ c := by
-  obtain ⟨Rv, ρv, I, e, a, b, c', d, f, g, r, s⟩ := h
-  rw [if_neg hl] at g
-  exact ⟨Rv, ρv, I, e, a, b, c', d, f, by rwa [if_neg hl], r, s⟩
-
-theorem above (hF : DerivedPatching.G.FrmEx) {F : Fld} {P : Ideal Zb} {ρb : Rep 2 (kl l)} {τ : G} {c : (OE E)ˣ} {σ₀ : Rep 2 (Ol l)}
-    (h11 : 10 < l) (fF : FiniteDimensional ℚ F) (fE : FiniteDimensional ℚ_[l] E) (hP : P.IsMaximal) (hl : (l : Zb) ∈ P)
-    (hine : Ine P ≤ Gal F) (lar : Large E F P) (ov : Over E (loc F P) ρb) (h₀ : σ₀ ∈ Lifts (loc F P) ρb)
-    (b₀ : TameTaylorWilesSystems.Box 2 1 F P σ₀) : UnramifiedLocalLiftingRingConclusion E F P ρb τ c := by
-  obtain ⟨Rv, ρv, u⟩ := LocalLiftingRing.univ_exists l 2 E F P ρb fE fF hP ov
-  have t : At l F P := ⟨fF, hP, hl⟩
-  have sit : PerfectRingCohomology.UniversalLiftingRingData F P E ρb Rv ρv := ⟨t, fE, lar, u⟩
-  obtain ⟨J, qJ, -, ι, fι, μ, I, hI, hJ, hμ⟩ := PerfectRingCohomology.boxCrystallineQuotientExists_holds 2 l F P E ρb Rv ρv 1 sit
-  have hpt : ∀ (x : Pt Rv) σ, IsPt (loc F P) ρv (x : Rv.R →+* Ql l) σ →
-      (x ∈ V Rv J ↔ TameTaylorWilesSystems.Box 2 1 F P σ) := fun x σ hx => qJ.pts x σ hx
-  have hex : ∀ x : Pt Rv, ∃ σ, IsPt (loc F P) ρv (x : Rv.R →+* Ql l) σ := fun x =>
-    ((LocalLiftingRing.A.alg.ptInt l E Rv x fE).2.2 2 _ ρb ρv u.1).1
-  have hV : V Rv (van Rv (V Rv J)) = V Rv J := th3.V_van J
-  obtain ⟨x₀, hx₀⟩ := LocalLiftingRing.A.alg.pt_ex fE (LocalLiftingRing.goodLoc l F P Fact.out fF hP) u h₀
-  have hZ : (V Rv J).Nonempty := ⟨x₀, (hpt x₀ σ₀ hx₀).2 b₀⟩
-  have hZe : V Rv J = {y : Pt Rv | ∃ σ, IsPt (loc F P) ρv (y : Rv.R →+* Ql l) σ ∧ TameTaylorWilesSystems.Box 2 1 F P σ} := by
-    ext x; obtain ⟨σ, hσ⟩ := hex x
-    exact ⟨fun h => ⟨σ, hσ, (hpt x σ hσ).1 h⟩, fun ⟨σ', h1, h2⟩ => (hpt x σ' h1).2 h2⟩
-  have hG : IsGeometricallyIrreducibleSet Rv (V Rv J) := TotallyRealModularity.FontaineLaffaille.fontaineLaffaille_irreducible_unramified 2 1 l E F P ρb Rv ρv _ (by omega) t hine fE u hZe hZ
-  have hPr : (van Rv (V Rv J)).IsPrime := ca1.van_prime hG
-  obtain ⟨i, hi⟩ : ∃ i, I i ≤ van Rv (V Rv J) := by
-    have := Fintype.ofFinite ι
-    have h0 : Finset.univ.inf I ≤ van Rv (V Rv J) := by
-      rw [Finset.inf_univ_eq_iInf, ← hJ]; exact ca1.le_van le_rfl
-    obtain ⟨i, -, h⟩ := (Ideal.IsPrime.inf_le' hPr).1 h0
-    exact ⟨i, h⟩
-  have qD : IsQuot (loc F P) Rv ρv (PadicHodge.D.S F F P (μ i)) (van Rv (V Rv J)) := by
-    refine ⟨(Ideal.isRadical_iff_quotient_reduced _).1 fun r ⟨n, hn⟩ => ca1.mem_van.2 fun y hy =>
-      eq_zero_of_pow_eq_zero (by rw [← map_pow]; exact ca1.mem_van.1 hn y hy), th3.quotientEllTorsionFree_van _, fun x σ hx => ?_⟩
-    change x ∈ V Rv (van Rv (V Rv J)) ↔ _
-    rw [hV, ← (hI i).pts x σ hx]
-    refine ⟨fun hb r hr => ca1.mem_van.1 (hi hr) x hb, fun hb => ?_⟩
-    rw [hJ]; exact (iInf_le I i).trans hb
-  have hk := (PerfectRingCohomology.dimLe 2 l F P E ρb Rv ρv _ _ sit qD).1
-  have hkd := PerfectRingCohomology.dimEq 2 l F P E ρb Rv ρv _ _ sit qD _ ⟨⟨hPr, le_rfl⟩, fun _ h _ => h.2⟩
-  have hG' : IsGeometricallyIrreducibleSet Rv (V Rv (van Rv (V Rv J))) := by rw [hV]; exact hG
-  have hb := TotallyRealModularity.FontaineLaffaille.c.dm_two_le_of_card_eq_two (l := l) fF P (μ i) fun j hj => (hμ i j hj).1
-  refine ⟨Rv, ρv, fun _ => van Rv (V Rv J), _, u, fun _ => hk, hG', by rw [hV]; exact hk,
-    fun y hy => ?_, ?_, fun y s hy hL => ?_, fun k A B σ j γ t' f _ hL hγ ht hC => ?_⟩
-  · rw [hV]
-    exact th3.iharaAvoidance_self_of_kd_eq hPr hG' hy hkd
-  · rw [if_pos hl]
-    refine hb.trans ?_
-    norm_num
-  · rw [LcP, if_pos hl] at hL
-    show y ∈ V Rv (van Rv (V Rv J))
-    rw [hV]; exact (hpt y s hy).2 hL
-  · rw [LcA, if_pos hl] at hL
-    exact cov_le hF fF fE t u hpt hL hγ ht hC
-
-end DerivedPatching.U.UnramifiedLocalLiftingRing
-
-open DerivedPatching.CocycleAveragingTwoByTwo in
-theorem DerivedPatching.U.G.unramified_adjointResidualImage_holds : DerivedPatching.U.G.AdjointResidualImageProperty := by
-  rintro l _ E F T ρb D hR hl ⟨M, θ, hq, hn, ⟨X, s₀, hs₀, -, hdg⟩, ⟨g₁, hg₁, hg₁'⟩, ⟨y, hy, ho⟩⟩ N s hs
-  have h : Hy (T := T) D M θ X s₀ s g₁ y := ⟨hR, hl, hq, hn, hdg, hs₀, hg₁, hg₁', hy, ho, hs⟩
-  exact ⟨part1 h N, fun c hc hnc => part2 h N hc.1 hnc⟩
-
-theorem DerivedPatching.U.G.unramified_local_rings_of_framed_exists (hF : DerivedPatching.G.FrmEx) : DerivedPatching.U.G.Loc := by
-  refine ⟨10, ?_⟩
-  intro l _ E F P ρb τ c σ₀ hL hu fF fE hP hLa ov h₀ hLc hA
-  by_cases hl : (l : Zb) ∈ P
-  · rw [DerivedPatching.LcP, if_pos hl] at hLc
-    exact DerivedPatching.U.UnramifiedLocalLiftingRing.above hF hL fF fE hP hl (hu P hP hl) (hLa hl) ov h₀ hLc
-  · obtain ⟨a, b, c', d, e⟩ := hA hl
-    exact DerivedPatching.U.UnramifiedLocalLiftingRing.unramifiedLocalLiftingRingConclusion_of_not_over_l hl (DerivedPatching.TameEquationsCharpoly.away (by omega) fF fE hP hl ov a b c' d e)
-
-end
 
 namespace DerivedPatching
 theorem a1f : A1f := cohomology_finite_of_top_finite ArithmeticGroupCohomology.Top.topFinH
 theorem a1b : A1b := cohomology_bounded_of_top_finite ArithmeticGroupCohomology.Top.topFinH
 theorem a1l : A1l := iwahori_to_spherical_level a1f
-theorem U.A.lev : U.A.Lev :=
-  U.A.levelComparison_of_pglTwoSystemExists G.exists_taylorWiles_place G.enormous_image_commutator U.G.unramified_adjointResidualImage_holds G.discreteLog_character_exists
-    (DerivedPatching.A.galois_side_patching_data G.universal_deformation_ring_holds G.densM G.frmExM G.taylorWiles_diagonalization G.adjoint_data_exists G.greenberg_wiles_cm_field (G.gen_of_framed_exists G.frmExM)) (U.A.unramified_liftGivesLevelQuotient_of_hypotheses G.taylorWiles_diagonalization G.discreteLog_character_exists) pglTwo_system_exists U.a1f
-    B.complexProFree_holds B.primary_part_localization (U.B.weight_zero_level_lowering_holds U.a1l pglTwo_system_exists B.cohomology_base_change G.discreteLog_character_exists) G.frmExM
-theorem U.A.core : U.A.Core :=
-  U.A.unramifiedLifting_of_levelComparison C.atMain C.ihara_completed_tensor (U.G.unramified_local_rings_of_framed_exists G.frmExM) G.universal_deformation_ring_holds G.adjoint_data_exists G.greenberg_wiles_cm_field U.a1f B.point_statement_holds DerivedPatching.A.deformation_ring_points_hold U.A.lev
-    (U.A.baseLevel_of_pglTwoSystemExists G.universal_deformation_ring_holds G.densM B.cohomology_base_change pglTwo_system_exists)
-theorem lift1U (h2 : U.WeightZeroLiftingTheorem) : ModularityOverCMFields.Lift1U :=
-  U.A.lift1M pglTwo_system_exists LocallySymmetricDeRham.cuspForm_weight_zero_gives_eigenclass LocallySymmetricDeRham.tempered_eigenclass_comes_from_cuspForm h2 (U.B.occurrenceTorsionToComplex_of_hypotheses U.a1f U.a1b B.complexProFree_holds B.cohomology_base_change) (U.B.eigensystem_of_pglTwoSystemExists U.a1b pglTwo_system_exists)
-    (U.A.setup_exists G.discreteLog_character_exists) U.A.core
-theorem lift0U (ho : LocallySymmetricDeRham.ClassToCuspFormWithoutTemperedness) (h2 : U.WeightZeroLiftingTheorem) : ModularityOverCMFields.Lift0U :=
-  U.A.lift0M pglTwo_system_exists LocallySymmetricDeRham.cuspForm_weight_zero_gives_eigenclass ho h2 (U.B.occurrenceTorsionToComplex_of_hypotheses U.a1f U.a1b B.complexProFree_holds B.cohomology_base_change) (U.B.eigensystem_of_pglTwoSystemExists U.a1b pglTwo_system_exists)
-    (U.A.setup_exists G.discreteLog_character_exists) U.A.core
 theorem lifting_of_untempered_and_degree_shifting (ho : LocallySymmetricDeRham.ClassToCuspFormWithoutTemperedness) (hd : LocalGlobalTorsion.DegreeShiftingUniform) : ModularityOverCMFields.Lift :=
   A.lift0M pglTwo_system_exists LocallySymmetricDeRham.cuspForm_weight_zero_gives_eigenclass ho (LocalGlobalTorsion.Final.th2 hd) (B.occurrenceTorsionToComplex_of_proFree a1f a1b B.complexProFree_holds B.cohomology_base_change) (B.eigensystem_integral_of_pgl2System a1b pglTwo_system_exists)
     (A.setup_exists G.discreteLog_character_exists) (A.coreOf a1f a1l)

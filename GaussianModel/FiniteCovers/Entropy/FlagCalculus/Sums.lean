@@ -82,8 +82,6 @@ variable {M} {y z : L.SubspaceFlag}
 
 theorem along (a : M.Parallel y) : Along (M.total 1) (M.total (-1)) y := ⟨M.total_opposite, a⟩
 theorem add (a : M.Parallel y) (b : M.Parallel z) : M.Parallel (y + z) := (a.along.add b.along).2
-theorem smul (a : M.Parallel y) (c : ℝ) : M.Parallel (c • y) := (a.along.smul c).2
-
 theorem pair_total (a : M.Parallel y) (t) : pair y (M.total t) = t * pair y (M.total 1) := by
   simpa only [← total_eq_line] using a.along.pair_line t
 

@@ -54,10 +54,6 @@ def mlt {w : Pl k} (m : ℕ) (θ : GLv (Fin N) w → ℂ) (ρ : Rp (GLv (Fin N) 
 def Cst (F : Frame N B C S) (l : HighestWeightDatum A) (π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ)) (σ : ∀ w : Pl k, Rp (GLv (Fin N) w)) : Prop :=
   ConstA l π ∧ (∀ w, conjPlace k w = w → HasNonzeroFixedVector t1 π (F.K ⊓ LocalUnitarySubgroup₂ B C w : Subgroup _)) ∧
     (∀ w hw, conjPlace k w ≠ w → Comp t1 π (F.ψ w hw) (σ w)) ∧ ∀ w ∈ S, LocalJacquetLanglandsComponent π w (σ w)
-def LevelEquivariantHom (F : Frame N B C S) (l : HighestWeightDatum A) {d : ℕ} (Λ : FiniteAdelicUnitaryGroup₄ B C →* WeilDeligneTheory.Mat d ℂ) {w₁ : Pl k} (h₁ : w₁ ∉ S) (m : ℕ)
-    (θ : GLv (Fin N) w₁ → ℂ) (π : Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ)) : Set ((Fin d → ℂ) →ₗ[ℂ] (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ)) :=
-  {φ | (∀ v, φ v ∈ π) ∧ ∀ u ∈ F.K, splitPlaceProjection C (F.ψ w₁ h₁) u ∈ PrincipalCongruenceSubgroup₆ w₁ N m → ∀ v,
-    act t1 u (φ v) = θ (splitPlaceProjection C (F.ψ w₁ h₁) u) • φ (Λ u *ᵥ v)}
 end glob
 def ForallHyperspecialFrames (P : ∀ (k : CharactersWithLocalConditions.Fld) [NumberField k] [IsCMField k] (B : Type) [DivisionRing B] [Algebra k B] [StarRing B]
     [StarModule k B] [FiniteDimensional k B] (N : ℕ) (C : AutomorphyLiftingStatement.AdConj k) (S : Finset (Pl k)) (A : UnitaryTraceComparison.Arch N (E := k) B),
@@ -66,26 +62,6 @@ def ForallHyperspecialFrames (P : ∀ (k : CharactersWithLocalConditions.Fld) [N
     [FiniteDimensional k B] (N : ℕ) (C : AutomorphyLiftingStatement.AdConj k) (S : Finset (Pl k)) (A : UnitaryTraceComparison.Arch N (E := k) B) (F : Frame N B C S)
     (l : HighestWeightDatum A), UnitaryLift.Unr k → Odd N → 1 < N → Datum B N C S →
     (∀ w, conjPlace k w = w → Hyp B N C w (F.K ⊓ LocalUnitarySubgroup₂ B C w)) → P k B N C S A F l
-def ConstituentContribution : Prop := ForallHyperspecialFrames fun k _ _ B _ _ _ _ _ N C S _ F l => ∀ (d : ℕ) (Λ : FiniteAdelicUnitaryGroup₄ B C →* WeilDeligneTheory.Mat d ℂ)
-  (σ₀ : ∀ w : Pl k, Rp (GLv (Fin N) w)), (∀ g, (∀ w ∈ S, prG C w g = 1) → Λ g = 1) → ∃ c : ℕ, ∀ (w₁ : Pl k) (h₁ : w₁ ∉ S) m θ π σ,
-  conjPlace k w₁ ≠ w₁ → Cst F l π σ → (∀ w ∈ S, IsUnramifiedTwist (σ w) (σ₀ w)) →
-  FiniteDimensional ℂ (Submodule.span ℂ (LevelEquivariantHom F l Λ h₁ m θ π)) ∧
-    Module.finrank ℂ (Submodule.span ℂ (LevelEquivariantHom F l Λ h₁ m θ π)) ≤ c * mlt m θ (σ w₁)
 def BoundedBaseChangeMultiplicity : Prop := ForallHyperspecialFrames fun _ _ _ B _ _ _ _ _ N C S _ F l => ∃ c : ℕ, ∀ (Pi : Cusp _ (Fin N)) (r : ℕ)
   (π : Fin r → Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ)), iSupIndep π → (∀ i, (∃ σ, Cst F l (π i) σ) ∧ IsUnitaryBaseChangeOf S l.a (π i) Pi) → r ≤ c
-def DCount : Prop := ForallHyperspecialFrames fun k _ _ B _ _ _ _ _ N C S _ F l => ∀ (p b κ f : ℕ) [Fact p.Prime] (ι : Ql p ≃+* ℂ) (w₀ w₁ : Pl k) π₀ σ₀,
-  N = 2 * b + 1 → 0 < κ → (∀ τ j, l.a τ j = ((κ : ℤ) - 1) * ((b : ℤ) - j.val)) →
-  (∀ w : Pl k, (p : RingOfIntegers k) ∈ w.asIdeal → conjPlace k w ≠ w ∧ w ∉ S) →
-  (p : RingOfIntegers k) ∈ w₀.asIdeal → (p : RingOfIntegers k) ∉ w₀.asIdeal ^ 2 → (SymplecticTransfer.qv w₀ : ℝ) = p ^ f →
-  (p : RingOfIntegers k) ∈ w₁.asIdeal → w₀ ≠ w₁ → w₀ ≠ conjPlace k w₁ → (∀ g ∈ PrincipalCongruenceSubgroup₆ w₁ N 1, IsOfFinOrder g → g = 1) →
-  Cst F l π₀ σ₀ → (∀ w ∉ S, conjPlace k w ≠ w → (σ₀ w).Sph) →
-  ∃ c : ℕ, ∀ (m m' : ℕ) (θ : GLv (Fin N) w₁ → ℂ), 1 ≤ m → m ≤ m' →
-  (∀ g ∈ PrincipalCongruenceSubgroup₆ w₁ N m, ∀ h ∈ PrincipalCongruenceSubgroup₆ w₁ N m, θ (g * h) = θ g * θ h) → (∀ g ∈ PrincipalCongruenceSubgroup₆ w₁ N m', θ g = 1) →
-  ∃ (r : ℕ) (π : Fin r → Submodule ℂ (FiniteAdelicUnitaryGroup₄ B C → l.κ → ℂ)) (σ : Fin r → ∀ w : Pl k, Rp (GLv (Fin N) w)), iSupIndep π ∧
-    (∀ y, Cst F l (π y) (σ y) ∧ mlt m θ (σ y w₁) ≠ 0 ∧ (∀ w ∈ S, IsUnramifiedTwist (σ y w) (σ₀ w)) ∧
-      (∀ w ∉ S, conjPlace k w ≠ w → w ≠ w₁ → w ≠ conjPlace k w₁ → (σ y w).Sph ∧ ((p : RingOfIntegers k) ∉ w.asIdeal →
-        ∀ i, ‖ι.symm ((AutomorphicTensorProduct.sat (σ y w)).esymm i - (AutomorphicTensorProduct.sat (σ₀ w)).esymm i)‖ < 1)) ∧
-      ∀ i ≤ N, ‖(p : Ql p) ^ (f * (κ * i * (N - i) / 2)) *
-        ι.symm (((AutomorphicTensorProduct.sat (σ y w₀)).map (·⁻¹)).esymm i - ((AutomorphicTensorProduct.sat (σ₀ w₀)).map (·⁻¹)).esymm i)‖ < 1) ∧
-    (PrincipalCongruenceSubgroup₆ w₁ N m).relIndex (PrincipalCongruenceSubgroup₆ w₁ N 1) ≤ c * ∑ y, mlt m θ (σ y w₁)
 end ArtinGalois.UnitaryFormCount

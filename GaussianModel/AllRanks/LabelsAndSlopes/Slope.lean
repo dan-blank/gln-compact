@@ -39,14 +39,6 @@ theorem IsLabel.im (h : U.IsLabel w) : U.IsLabel fun p => im (w p) := h.map imLm
 
 theorem IsLabel.ofReal {w : P → ℝ} (h : U.IsLabel w) : U.IsLabel fun p => (w p : 𝕜) := h.map ofRealLI.toLinearMap (by simp)
 
-theorem IsLabel.prod (h : U.IsLabel w) (h' : U.IsLabel w') : U.IsLabel fun p => w p * w' p := by
-  obtain ⟨B, b⟩ := h.lip
-  obtain ⟨C, c⟩ := h'.lip
-  refine ⟨(h.mul h'.supports).congr fun _ => (mul_assoc ..).symm, 2 * (B * C), fun p hp => ⟨?_, fun q hq => ?_⟩⟩
-  · linarith [norm_mul_le_of_le (b p hp).1 (c p hp).1, norm_nonneg (w p * w' p)]
-  rw [show w p * w' p - w q * w' q = w p * (w' p - w' q) + (w p - w q) * w' q by ring]
-  exact (norm_add_le_of_le (norm_mul_le_of_le (b p hp).1 ((c p hp).2 q hq)) (norm_mul_le_of_le ((b p hp).2 q hq) (c q hq).1)).trans_eq (by ring)
-
 def gLinear : Coord n →ₗ[ℝ] Matrix (Fin n) (Fin n) ℝ := ⟨⟨Coord.g, Coord.g_add⟩, Coord.g_smul⟩
 
 theorem convex_box (b : Box n) : Convex ℝ {x | x ∈ b} := fun x hx y hy s t p q e =>
@@ -122,8 +114,6 @@ protected theorem add (h : U.IsTrivial u) (h' : U.IsTrivial v) : U.IsTrivial fun
 
 protected theorem mul (h : U.IsTrivial v) (c : 𝕜) : U.IsTrivial fun p => c * v p := by
   simpa only [IsTrivial, mul_re, mul_im] using And.intro ((h.1.mul (.const (re c))).sub (h.2.mul (.const (im c)))) ((h.2.mul (.const (re c))).add (h.1.mul (.const (im c))))
-
-protected theorem sub (h : U.IsTrivial u) (h' : U.IsTrivial v) : U.IsTrivial fun p => u p - v p := (h.add (h'.mul (-1))).congr fun _ _ => by ring
 
 end IsTrivial
 

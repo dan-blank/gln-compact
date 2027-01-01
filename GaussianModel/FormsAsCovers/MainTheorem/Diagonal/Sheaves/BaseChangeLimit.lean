@@ -30,12 +30,6 @@ structure IsOdd (Z : Submodule Y.Cᵐᵒᵖ V) : Prop where
   full (c) : Z ≤ Z.comap (ρ (emb Y.C _ c))
   spans : Rk Z (.span _ {ξ ∈ Z | ∀ c, ρ (emb Y.C _ c) ξ = op (ev c) • ξ}) = 0
 
-variable {ρ} in
-theorem IsOdd.sup {Z W} (h : IsOdd ρ Z) (k : IsOdd ρ W) : IsOdd ρ (Z ⊔ W) :=
-  ⟨fun c => sup_le ((h.full c).trans (Submodule.comap_mono le_sup_left)) ((k.full c).trans (Submodule.comap_mono le_sup_right)), le_zero_iff.1 ((Rk.sup_le_add ..).trans (add_nonpos
-    ((Rk.anti_right (Submodule.span_mono fun _ => And.imp_left Submodule.mem_sup_left)).trans h.spans.le)
-    ((Rk.anti_right (Submodule.span_mono fun _ => And.imp_left Submodule.mem_sup_right)).trans k.spans.le)))⟩
-
 variable [NeZero d]
 
 structure TrueLimit where

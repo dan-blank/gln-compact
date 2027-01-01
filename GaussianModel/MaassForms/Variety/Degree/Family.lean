@@ -99,8 +99,6 @@ theorem Rational.tendsto_deg (x : 𝓕.Rational X) (i) : Tendsto (𝓕.tilt X i)
   obtain ⟨Λ, l⟩ := exists_lt_of_lt_ciSup l
   exact (eventually_ge_atTop (Λ : ℝ)).mono fun _ p => l.trans_le (x.over.tilt_mono i Λ.cast_nonneg p)
 
-theorem deg_congr (e : ∀ᶠ n in 𝓕.𝒰, X n = Y n) : 𝓕.deg X = 𝓕.deg Y := by unfold deg; rw [tilt_congr e]
-
 theorem Rational.congr (x : 𝓕.Rational X) (e : ∀ᶠ n in 𝓕.𝒰, X n = Y n) : 𝓕.Rational Y :=
   ⟨by filter_upwards [x.over, e] with _ x e using e ▸ x, tilt_congr e ▸ x.bdd⟩
 
@@ -199,9 +197,6 @@ theorem Incl.tilt_le (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.Over Y) (i)
 
 theorem Incl.rational (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.Rational Y) : 𝓕.Rational X :=
   (x.rational fun i Λ => (h.tilt_le x y.over i Λ.cast_nonneg).trans (y.tilt_le i Λ)).1
-
-theorem Incl.deg_le (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.Rational Y) (i) : 𝓕.deg X i ≤ 𝓕.deg Y i :=
-  deg_le_of_tilt fun Λ => (h.tilt_le x y.over i Λ.cast_nonneg).trans (y.tilt_le i Λ)
 
 end Varieties
 end

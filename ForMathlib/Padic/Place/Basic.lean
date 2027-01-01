@@ -69,6 +69,4 @@ instance instNonempty : Nonempty (PadicPlace p) :=
   (IsAlgClosed.ringEquiv_of_equiv_of_charZero (by simpa using Cardinal.aleph0_lt_continuum)
     (Cardinal.eq.1 (Cardinal.mk_complex.trans (PadicComplex.cardinalMk_eq p).symm))).map mk
 
-abbrev valuation : Valuation ℂ NNReal := v.abs.toValuation v.isPadic_abs.isNonarchimedean
-
 end PadicPlace

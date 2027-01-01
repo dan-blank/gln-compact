@@ -147,10 +147,6 @@ end Products
 
 namespace Variety
 
-theorem exists_baseChange (Z : Variety B R ι) [HasConst B'] (φ : B →ᵣ B') (e : ι ≃ ι') :
-    ∃ (R' : Type) (_ : NRing R') (P : Variety B' R' ι') (π : Z.Hom P), π.base = φ ∧ π.line = e.toEmbedding :=
-  let ⟨P, π, _, b, _, l⟩ := exists_base Z φ e; ⟨_, _, P, π, b, l⟩
-
 theorem exists_product [Fintype J] {S I : J → Type} [∀ j, NRing (S j)] [∀ j, Fintype (I j)] [HasConst B] (Z : ∀ j, Variety B (S j) (I j))
     (e : (Σ j, I j) ≃ ι) :
     ∃ (R : Type) (_ : NRing R) (P : Variety B R ι) (π : ∀ j, (Z j).Hom P), IsProduct π ∧ (∀ j, (π j).base = .id B) ∧

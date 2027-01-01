@@ -187,10 +187,5 @@ theorem Sized.exists_places (s : Sized Y) (h : LivesOn Y (Pair.val '' S)) : ∃ 
   obtain ⟨B, z, l⟩ := c.isDivisor.exists_le
   exact ⟨B * _, fun p => (l _).trans ((mul_le_mul_of_nonneg_left (le _ p.chain' p.det' le_rfl le_rfl) z.le).trans_eq (mul_assoc ..).symm)⟩
 
-theorem Sized.discard (s : Sized Y) (h : LivesOn Y (.range Pair.val)) (null : ∀ (P : Type) [PairPlaces n P], ∀ᶠ p in almost P, pair p ∈ S) :
-    LivesOn Y (Pair.val '' S) ∧ ∃ (P : Type) (_ : PairPlaces n P), Realises P Y S := by
-  obtain ⟨P, _, r⟩ := s.exists_places (S := .univ) (by simpa)
-  exact ⟨r.lives (null P), s.exists_places (r.lives (null P))⟩
-
 end
 end FormsAsCovers.Graph

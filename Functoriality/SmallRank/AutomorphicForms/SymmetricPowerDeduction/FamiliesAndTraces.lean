@@ -8,7 +8,6 @@ variable {W : AutomorphicData} {K F : TotallyRealSubfield}
 
 theorem places_out (S : Finset (Pl K)) : DirichletSeriesPositivity.Places fun v : Out S => (qv v.1 : ℝ) :=
   DirichletSeriesPositivity.placesNF K.K {v | Sum.inl v ∈ S} (S.finite_toSet.preimage Sum.inl_injective.injOn)
-theorem two_le_residueCard_real (v : TotallyRealFieldFinitePlace K) : (2 : ℝ) ≤ qv v := (places_out ∅).1 ⟨v, by simp⟩
 instance : Infinite (TotallyRealFieldFinitePlace K) := by
   by_contra h
   have : Finite (TotallyRealFieldFinitePlace K) := not_infinite_iff_finite.1 h

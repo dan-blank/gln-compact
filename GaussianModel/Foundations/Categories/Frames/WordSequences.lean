@@ -10,43 +10,7 @@ variable {C : Type} [SmallCategory C] [Abelian C] [MonoidalCategory C] [Symmetri
   [World L'] {ξ : ℕ → ℝ} (Λ : LimitCategory (fun _ => C) ξ) (Ω : ModelUltralimit (hyperfilter ℕ) (fun _ => L) (fun n => (ξ n).exp) L')
   {U V : ConstSeq fun _ => C} {κ : Type} [Finite κ]
 
-theorem inj_of_rank {A W : C} (b : IsBundle A) {f : κ → (A ⟶ W)} (e : rank A = rnk (im f)) : Injective (ev f) := by
-  have h := excess_im f ⊥
-  rw [excess_of_ge bot_le, size_bot, size_ofSubobject, e, sub_right_inj] at h
-  exact (injective_iff_map_eq_zero _).2 fun a z => Cat.mem_bot.1 (b _ h.symm ▸ mem_back.2 z)
-
-theorem inj_strict {m : κ → (U ⟶ V)} (h : ∀ᶠ n in hyperfilter ℕ, Injective (ev fun i => (m i).hom n)) : Injective (ev fun i => Λ.strict.map (m i)) :=
-  inj_of_rank (Λ.bundle _) (tendsto_nhds_unique (Λ.tendsto_rank_obj _) ((Λ.sumTo_sim m).tendsto_rank_of_sumTo.congr' (h.mono fun _ => size_im _)))
-
-theorem iso_strict {u : U ⟶ V} (h : ∀ᶠ n in hyperfilter ℕ, IsIso (u.hom n)) : IsIso (Λ.strict.map u) := by
-  have i := inj_strict Λ (m := fun _ : Unit => u) (h.mono fun _ _ => ev_unit_inj _)
-  have e := ((Λ.sumTo_sim fun _ : Unit => u).congr (h.mono fun _ _ => im_epi _)).unique Λ.sumTo_top (Λ.sat_sim _) (sat_self _)
-  exact @isIso_of_mono_of_epi _ _ _ _ _ _ (mono_iff.2 fun _ _ e => i (funext fun _ => e))
-    (epi_iff.2 fun a => (e.ge (x := fun _ => a) trivial).imp fun _ e => congrFun e ())
-
 abbrev seq {W : ℕ → C} (s : ∀ n, Spectator (W n)) : ConstSeq fun _ => C := ⟨W, fun n => (s n).const, 1, .of_forall fun n => (s n).rank.le⟩
-
-theorem spec_strict (s : ∀ n, Spectator (V.obj n)) : Spectator (Λ.strict.obj V) := ⟨Λ.constant V, Λ.rank_strict fun n => (s n).rank⟩
-
-theorem exists_exact (s : Spectator (Λ.strict.obj V)) : ∃ (W : ℕ → C) (h : ∀ n, Spectator (W n)), Nonempty (Pad Λ.strict V (seq h)) := by
-  have t : Tendsto (fun n => rank (V.obj n)) _ _ := s.rank ▸ Λ.tendsto_rank_obj (V.tame ξ)
-  choose P p r using fun n => Rules.exists_constant (C := C) (inv_nonneg.2 (Rules.rank_nonneg (V.obj n)))
-  have i : Tendsto (fun n => rank (P n)) (hyperfilter ℕ) (𝓝 1) := by simpa [r] using t.inv₀ one_ne_zero
-  let Q : ConstSeq fun _ => C := ⟨P, p, 2, i.eventually_le_const one_lt_two⟩
-  have key n : ∃ (W : C) (u : P n ⊗ V.obj n ⟶ W), Spectator W ∧ (rank (V.obj n) ≠ 0 → IsIso u) := by
-    by_cases z : rank (V.obj n) = 0
-    exacts [⟨_, 0, .unit, absurd z⟩, ⟨_, 𝟙 _, ⟨(Q ⊗ V).2.1 n, by simp [Rules.rank_tensor _ (p n).1, r, z]⟩, fun _ => inferInstance⟩]
-  choose W u w h using key
-  exact ⟨W, w, ⟨{
-    spec := ⟨Λ.constant Q, tendsto_nhds_unique (Λ.tendsto_rank_obj _) i⟩, u := ⟨u⟩, iso := iso_strict Λ ((t.eventually_ne one_ne_zero).mono h) }⟩⟩
-
-theorem exists_sat_eq {W : C} (c : Chart L W) (X : SumSubobject W κ) : ∃ Y, Sat Y ⊤ ∧ c Y = c X :=
-  let ⟨Y, l, r, s⟩ := exists_sat (le_top : X ≤ ⊤); ⟨Y, s, (eq_of_le_of_rk_le (c.mono l) (by simp [r])).symm⟩
-
-theorem Keeps.exists_flat {W : C} {c : Chart L W} (k : Keeps c) {Y : L.Sub κ} (n : Neutral Y) : (∃ X, c X = Y) → ∃ X, dgr X = 0 ∧ c X = Y := by
-  rintro ⟨X, rfl⟩
-  obtain ⟨Y, s, e⟩ := exists_sat_eq c X
-  exact ⟨Y, by rw [← neg_eq_zero, ← k.ht_eq s, e, n.2], e⟩
 
 namespace Converges
 variable {Λ Ω} {c : ∀ n, Chart L (V.obj n)} {d : Chart L' (Λ.strict.obj V)} (h : Converges Ω c d) {c' : ∀ n, Chart L (U.obj n)}
@@ -58,19 +22,6 @@ theorem to_pad (p : Pad Λ.strict U V) {X} {Y : SumSubobject _ κ} (t : Λ.SumTo
   refine h (.of_dist ((((Λ.sumTo_top (F := p.P.tame ξ)).tensor t).reindex (.punitProd κ)).push (F' := V.tame ξ) ⟨p.u.hom⟩) ?_)
   have e : Functor.LaxMonoidal.μ Λ.strict p.P U = Functor.LaxMonoidal.μ Λ.lim _ _ := (congrArg (_ ≫ ·) (Λ.lim.map_id _)).trans (Category.comp_id _)
   rw [Pad.apply_eq, e, ← push_push]; exact (congrArg (dist _ <| push _ ·) ((pushHom _).map_reindex ..)).trans (dist_self _)
-
-theorem pad (h' : Converges Ω c' d') (p : Pad Λ.strict U V)
-    (e : ∀ᶠ n in hyperfilter ℕ, ∀ X : SumSubobject _ κ, c n (push (p.u.hom n) (up (p.P.obj n) X)) = c' n X) (Y : SumSubobject _ κ) : d (p Y) = d' Y :=
-  (Λ.exists_sumTo Y).elim fun _ t => ((h.to_pad p t).congr (e.mono fun _ e => e _)).unique (h' t)
-
-theorem exists_strict (k : ∀ n, Keeps (c n)) {X} {Z : L'.Sub κ} (t : Ω.To X Z) (e : ∀ᶠ n in hyperfilter ℕ, Neutral (X n) ∧ ∃ Y, c n Y = X n) :
-    ∃ Y, Frames.strict Λ.strict V Y ∧ d Y = Z := by
-  have key n : ∃ Y, dgr Y = 0 ∧ ((Neutral (X n) ∧ ∃ Y, c n Y = X n) → c n Y = X n) := by
-    by_cases z : Neutral (X n) ∧ ∃ Y, c n Y = X n
-    exacts [((k n).exists_flat z.1 z.2).imp fun _ h => ⟨h.1, fun _ => h.2⟩, ⟨⊥, size_bot _, (absurd · z)⟩]
-  choose X' z r using key
-  obtain ⟨Y, s, l, -⟩ := Λ.exists_lim (F := V.tame ξ) (X := X') (c := 0) (.of_tendsto tendsto_const_nhds (.of_forall fun n => div_nonneg (z n).ge (by positivity)))
-  exact ⟨Y, Λ.sim_iff.2 ⟨s, _, l, z⟩, ((h l).congr (e.mono r)).unique t⟩
 
 end Converges
 
@@ -91,11 +42,6 @@ instance : CountableInterFilter (long (C := C)) := countableInter_ofCountableInt
 variable (K : Completion C L) (t : Words C)
 
 abbrev Words.obj := seq fun n => spectator_word (U := factor C) (·.2.2) (t n)
-
-def Words.chart : Chart L' (Λ.strict.obj t.obj) := (exists_converges Λ Ω fun n => keeps_word K _ (t n).2).choose
-
-theorem Words.converges : Converges Ω (fun n => K.φ _ (t n).2) (t.chart Λ Ω K) := Exists.choose_spec _
-theorem Words.keeps : Keeps (t.chart Λ Ω K) := (t.converges ..).keeps fun _ => keeps_word ..
 
 variable {Ω K} {Y : L'.Sub κ}
 

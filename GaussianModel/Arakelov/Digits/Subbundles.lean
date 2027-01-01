@@ -44,12 +44,8 @@ variable {𝒜} {K L : 𝒜.Sub V} {f : Matrix U V X.A}
 def IsSheaf (K : 𝒜.Sub V) : Prop := ∀ α β g (v : V → X.A), (∀ p, v p ∈ X.deg g) → 𝒜.π α ∘ v ∈ K α → ∀ᶠ c : ℕ in atTop, 𝒜.π β (𝒜.s α).val ^ c • 𝒜.π β ∘ v ∈ K β
 
 namespace IsSheaf
-theorem top : IsSheaf (⊤ : 𝒜.Sub V) := by simp [IsSheaf]
-
 theorem bot [X.Projective] : IsSheaf (⊥ : 𝒜.Sub V) := fun α β g v m z =>
   (𝒜.chart α).exists_pow.mono fun _ e => funext fun p => by simpa using congr(𝒜.π β $(e g _ (m p) (congrFun z p)))
-
-theorem inf (a : IsSheaf K) (b : IsSheaf L) : IsSheaf (K ⊓ L) := fun α β g v m z => (a α β g v m z.1).and (b α β g v m z.2)
 
 theorem comap [Fintype U] (a : IsSheaf K) (b : Pure X g f) : IsSheaf (𝒜.comap f K) := fun α β _ v m z => by
   simpa [Chart.vecMul, -eventually_atTop] using a α β _ _ (b.vecMul m) (by simpa [Chart.vecMul] using z)
@@ -160,7 +156,6 @@ theorem Atlas.lin_mul {U V W : Type} [Fintype U] [Fintype V] (f : Matrix U V X.A
   simp [Matrix.map_mul]
 
 namespace IsBundle
-theorem top : IsBundle n fun i => (⊤ : 𝒜.Sub (V i)) := ⟨fun _ => .top, fun _ => .top⟩
 omit [∀ i, Fintype (V i)] [CardHasFewDigits (n ·) V] in
 theorem bot : IsBundle n fun i => (⊥ : 𝒜.Sub (V i)) := ⟨fun _ => .bot, fun _ => .bot⟩
 omit [∀ i, Fintype (V i)] [CardHasFewDigits (n ·) V] in

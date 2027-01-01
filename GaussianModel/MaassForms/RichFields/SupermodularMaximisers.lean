@@ -107,12 +107,6 @@ theorem stable {ε : ℝ} (e : 0 < ε) :
   exact (b n (((excess_mono₃ v.leastMax_le x).trans (excess_le_dist₂ ..)).trans_lt t)).not_gt
     (((excess_mono₃ y u.le_greatestMax).trans (excess_le_dist₂ ..)).trans_lt s)
 
-theorem compare (h' : Supermodular P' f') (k : ∀ X Y, P X → P' Y → P (X ⊓ Y) ∧ P' (X ⊔ Y) ∧ f X + f' Y ≤ f (X ⊓ Y) + f' (X ⊔ Y)) :
-    leastMax P f ≤ leastMax P' f' ∧ greatestMax P f ≤ greatestMax P' f' := by
-  have {X Y} (x : IsMaximiser P f X) (y : IsMaximiser P' f' Y) : IsMaximiser P f (X ⊓ Y) ∧ IsMaximiser P' f' (X ⊔ Y) :=
-    let ⟨a, b, c⟩ := k X Y x.mem y.mem; ⟨x.of_le a (by linarith [y.le b]), y.of_le b (by linarith [x.le a])⟩
-  exact ⟨(this h.least h'.least).1.leastMax_le.trans inf_le_right, le_sup_left.trans (this h.greatest h'.greatest).2.le_greatestMax⟩
-
 end Supermodular
 end Ranked
 

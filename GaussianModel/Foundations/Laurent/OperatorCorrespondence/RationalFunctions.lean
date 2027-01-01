@@ -122,9 +122,6 @@ def var : Scalar (RatFn F) := (model F).var
 theorem generates : Generates (Sum.elim RatFn.C fun _ : Unit => algebraMap _ (RatFn F) (var F)) := (model F).generates
 theorem rank_evalAt (p) : ‖RatFn.C.evalAt (var F) p‖ = ‖Ser.C.evalAt (Ser.t F) p‖ := (model F).rank p
 
-theorem hom_ext {φ ψ : RatFn F →ₒ R} (c : ∀ x, φ (RatFn.C x) = ψ (RatFn.C x)) (v : φ.scalar (var F) = ψ.scalar (var F)) : φ = ψ :=
-  Generates.ext generates (Sum.forall.2 ⟨c, fun _ => congrArg (algebraMap _ R) v⟩)
-
 theorem exists_hom (i : F →ₒ R) (s : Scalar R) (h : ∀ p, ‖Ser.C.evalAt (Ser.t F) p‖ ≤ ‖i.evalAt s p‖) :
     ∃ φ : RatFn F →ₒ R, φ.comp RatFn.C = i ∧ φ.scalar (var F) = s :=
   Generates.substitute generates i s fun p => ((rank_evalAt_le ..).antisymm (h p)).trans (rank_evalAt p).symm

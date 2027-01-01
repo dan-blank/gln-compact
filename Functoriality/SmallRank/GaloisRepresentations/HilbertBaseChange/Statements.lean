@@ -586,58 +586,6 @@ theorem dual_U (hS : QuaternionJacquetLanglands.UnitaryGroupLatticeProperties) {
     Finset.univ.val.map b = Finset.univ.val.map fun x => (qw w : ℂ) / a x :=
   (du hS hw hi hi').dual (UnitarySimilitudeShimura.SemisimpleMatrixFamilies.card_c w) h0 E E'
 
-def lvl {w : Pl d.K} (i : GLw w 2 →* d.Γ)
-    (hc : ∀ h g, pw d.C w g = 1 → Commute (i h) g) (hi : IsSplitPlaceEmbedding d.C w i) (U₁ : Subgroup d.Γ) : Subgroup d.Γ where
-  carrier := {u | pw d.C w u ∈ KOs w 2 ∧ (i (pw d.C w u))⁻¹ * u ∈ U₁}
-  one_mem' := by simp [one_mem]
-  mul_mem' {a b} ha hb := by
-    refine ⟨by rw [map_mul]; exact mul_mem ha.1 hb.1, ?_⟩
-    have p : pw d.C w ((i (pw d.C w a))⁻¹ * a) = 1 := by
-      rw [map_mul, map_inv, (hi _).1, inv_mul_cancel]
-    have e : (i (pw d.C w (a * b)))⁻¹ * (a * b) =
-        ((i (pw d.C w a))⁻¹ * a) * ((i (pw d.C w b))⁻¹ * b) := by
-      have c := (Commute.inv_left (hc (pw d.C w b) _ p)).eq
-      rw [map_mul, map_mul, _root_.mul_inv_rev]
-      calc _ = (i (pw d.C w b))⁻¹ * ((i (pw d.C w a))⁻¹ * a) * b := by simp only [mul_assoc]
-        _ = (i (pw d.C w a))⁻¹ * a * (i (pw d.C w b))⁻¹ * b := by rw [c]
-        _ = _ := by simp only [mul_assoc]
-    rw [e]
-    exact mul_mem ha.2 hb.2
-  inv_mem' {a} ha := by
-    refine ⟨by rw [map_inv]; exact inv_mem ha.1, ?_⟩
-    have p : pw d.C w ((i (pw d.C w a))⁻¹ * a) = 1 := by
-      rw [map_mul, map_inv, (hi _).1, inv_mul_cancel]
-    have e : (i (pw d.C w a⁻¹))⁻¹ * a⁻¹ = ((i (pw d.C w a))⁻¹ * a)⁻¹ := by
-      have c := (Commute.inv_right (hc (pw d.C w a) _ p)).eq
-      rw [_root_.mul_inv_rev, inv_inv] at c
-      rw [map_inv, map_inv, inv_inv, _root_.mul_inv_rev, inv_inv]
-      exact mul_right_cancel (by simpa [mul_assoc] using c)
-    rw [e]
-    exact inv_mem ha.2
-
-section
-variable {w : Pl d.K} {i : GLw w 2 →* d.Γ}
-  (hc : ∀ h g, pw d.C w g = 1 → Commute (i h) g) (hi : IsSplitPlaceEmbedding d.C w i) {U₁ : Subgroup d.Γ}
-
-theorem lvl_isOpenCompact (kit : AdelicUnitaryGroupFacts d) (c1 : Continuous i) (c2 : Continuous (pw d.C w)) (oc : d.IsOpenCompactLevel U₁) : d.IsOpenCompactLevel (lvl i hc hi U₁) := by
-  have := kit.top
-  have hK : IsOpen (KOs w 2 : Set (GLw w 2)) := by rw [UnitarySimilitudeShimura.LocalHeckeLift.kos_eq]; exact SymplecticTransfer.integralGLSubgroup_open
-  have hK' : IsCompact (KOs w 2 : Set (GLw w 2)) := by rw [UnitarySimilitudeShimura.LocalHeckeLift.kos_eq]; exact SymplecticTransfer.integralGLSubgroup_compact
-  have ho : IsOpen (lvl i hc hi U₁ : Set d.Γ) :=
-    (hK.preimage c2).inter (oc.1.preimage (((c1.comp c2).inv).mul continuous_id))
-  refine ⟨ho, IsCompact.of_isClosed_subset ((hK'.prod oc.2).image (f := fun p : GLw w 2 × d.Γ => i p.1 * p.2)
-    (by fun_prop)) (Subgroup.isClosed_of_isOpen _ ho) fun u hu => ⟨⟨pw d.C w u, _⟩, ⟨hu.1, hu.2⟩, ?_⟩⟩
-  simp
-
-theorem lvl_sk {f : d.Γ → ℂ} (h : f ∈ FormsOfLevel₃ d.Δ ℂ U₁) (hf : ∀ k ∈ KOs w 2, ∀ x, f (x * i k) = f x) :
-    f ∈ FormsOfLevel₃ d.Δ ℂ (lvl i hc hi U₁) := by
-  refine ⟨h.1, fun u hu x => ?_⟩
-  have e : x * u = x * i (pw d.C w u) * ((i (pw d.C w u))⁻¹ * u) := by group
-  rw [e, h.2 _ hu.2, hf _ hu.1]
-
-theorem lvl_at : d.At (lvl i hc hi U₁) i (KOs w 2) :=
-  ⟨hi, fun _ hu => hu.1, fun k hk => ⟨by rw [(hi k).1]; exact hk, by rw [(hi k).1, inv_mul_cancel]; exact one_mem _⟩⟩
-end
 end HilbertGaloisRepresentation.SplitPlaceHeckeParameters
 end
 end

@@ -47,7 +47,6 @@ variable (X Y : (DegreeRescaled L d).Sub ι) (D : ι → (DegreeRescaled L d).Di
 theorem finiteHeight_iff_val : Bdl X ↔ Bdl (val X) := .rfl
 theorem ht_eq : ht X = d * ht (val X) := rfl
 theorem degree_eq₂ : ddeg V = d * ddeg (div V) := rfl
-theorem vol_eq : vol D X = d * vol (div <| D ·) (val X) := rfl
 theorem deg_eq : deg D X = d * deg (div <| D ·) (val X) := (mul_sub ..).symm
 theorem neutral_iff : Neutral X ↔ Neutral (val X) := and_congr_right' (mul_eq_zero_iff_left pos.ne')
 theorem lenAt_eq (f : Mat ι κ) : lenAt V f X = d * lenAt (div V) f (val X) := (mul_neg ..).symm
@@ -72,10 +71,6 @@ instance : World (DegreeRescaled L d) where
     have h := World.slopes_tens (L := L) D E x' x y' y a' a b' b l l'
     simp only [deg_eq, slopesLe_iff, ← mul_add, ← mul_sub, add_div]
     exact ⟨congrArg _ h.1, fun _ _ => h.2 _ _⟩
-
-theorem hasSwaps (h : (Neutral : Class L).HasSwaps) : (Neutral : Class (DegreeRescaled L d)).HasSwaps := fun g R c f _ _ X ε p =>
-  let ⟨θ, G, Y, n, h⟩ := h g R c f X ε p
-  ⟨θ, G, Y, (neutral_iff _).2 n, h⟩
 
 theorem hasCharges {C : ℝ} (h : HasCharges L C) : HasCharges (DegreeRescaled L d) C := fun β _ s i => (h β s i).map fun B =>
   { B with height_gate γ _ h := congrArg ((d : ℝ) * ·) (B.height_gate γ h), ht_q ξ t := mul_eq_zero_of_right _ (B.ht_q ξ t) }

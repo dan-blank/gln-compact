@@ -110,9 +110,6 @@ theorem definite (h : (ω ^ (n + 1)) x = 0) : B x ((ω ^ n) x) = 0 ↔ x ∈ fil
     simpa [discrim, s0] using this
   exact lefschetz_injective (hz ▸ pow_mem_fil (n := 1 + (n + 1)) (by rw [← pow_pow, hz, pow_pow, add_comm, h]) _ (by omega))
 
-theorem pos {i : ℕ} (e : d = n + 2 * i) (h : (ω ^ (n + 1)) x = 0) (hx : x ∉ fil ω (-n + 1)) : 0 < (-1) ^ i * B x ((ω ^ n) x) :=
-  (H.even e h).lt_of_ne' (mul_ne_zero (by simp) ((H.definite h).not.2 hx))
-
 theorem parity (o : Odd (d + m)) : fil ω m = fil ω (m + 1) := by
   refine le_antisymm (fil_le fun a b x e h => ?_) (fil_anti (by omega))
   obtain rfl | e := e.eq_or_lt

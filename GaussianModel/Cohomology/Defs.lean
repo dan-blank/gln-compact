@@ -70,9 +70,6 @@ protected def id : R →ₒ[k] R := ⟨.id R, fun _ => rfl⟩
 def comp (ψ : R' →ₒ[k] R'') (φ : R →ₒ[k] R') : R →ₒ[k] R'' :=
   ⟨ψ.toOpHom.comp φ.toOpHom, fun c => (congrArg ψ.toOpHom (φ.commutes' c)).trans (ψ.commutes' c)⟩
 
-def restrict (k₀ : Type) [CommRing k₀] [Algebra k₀ k] [Algebra k₀ R] [Algebra k₀ R'] [IsScalarTower k₀ k R] [IsScalarTower k₀ k R'] : R →ₒ[k₀] R' :=
-  ⟨φ.toOpHom, (φ.alg.restrictScalars k₀).commutes⟩
-
 @[ext] theorem ext {φ ψ : R →ₒ[k] R'} (h : ∀ x, φ x = ψ x) : φ = ψ := DFunLike.ext _ _ h
 @[simp] theorem coe_toOpHom : ⇑φ.toOpHom = φ := rfl
 @[simp] theorem coe_alg : ⇑φ.alg = φ := rfl

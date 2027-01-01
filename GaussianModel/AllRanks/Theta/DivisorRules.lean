@@ -214,15 +214,5 @@ protected theorem mul (h : HasDivisor v x₀ σ l F) (k : HasDivisor v x₀ σ' 
 protected theorem inv (h : HasDivisor v x₀ σ l F) : HasDivisor v x₀ (-σ) l fun i => (F i)⁻¹ := fun ε p =>
   (h ε p).mono fun _ h => ⟨Auto.inv_mem h.1, h.2.inv⟩
 
-protected theorem pow (h : HasDivisor v x₀ σ l F) : ∀ m : ℕ, HasDivisor v x₀ ((m : ℝ) • σ) l fun i => F i ^ m
-  | 0 => fun ε p => (h ε p).mono fun _ h => ⟨Auto.one_mem _, (h.2.pow 0).mono (by simp [p.le]) (by simp [p.le])⟩
-  | m + 1 => by simpa only [Nat.cast_succ, add_smul, one_smul, pow_succ] using (h.pow m).mul h
-
-protected theorem hom {v' : C'.Var} {e : G.Level G'} {ρ : v.Hom v' e} (h : HasDivisor v x₀ (⇑ψ - ⇑ψ') l F) (k : ρ.Takes x₀ x₁) :
-    HasDivisor v' x₁ (⇑(e.profile ψ) - ⇑(e.profile ψ')) l fun i => Auto.map ρ.emb.toPHom (F i) := fun ε p => by
-  filter_upwards [h.field, h.eventually (div_pos p e.scale_pos) p] with i f h
-  rw [Auto.graph_map _ f]
-  exact ⟨ρ.field f, mul_div_cancel₀ ε e.scale_pos.ne' |>.le |> (h.hom k f).mono <| le_rfl⟩
-
 end HasDivisor
 end Grand

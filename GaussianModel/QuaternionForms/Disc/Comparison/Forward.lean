@@ -27,18 +27,6 @@ theorem on_vec {a g} (h : U.row a * B.α.1 = B.α.1 * toeplitzHom g) : U.on a (B
   rw [on_eq, vec_apply, ← Row.mul_apply, ← map_mul, h, map_mul, Row.mul_apply, vec_apply]
   exact congrArg _ (ser.injective (by simp [NHom.series_apply₁]))
 
-def chart : Chart T U (.id F) where
-  m := 1
-  S := ⟨1, fun _ => B.α, fun _ => B.α⁻¹.1, by simp, by simp⟩
-  apart := one_apart
-  lies := (B.lies.mono (T.frames_zero_fst ▸ range_comp_subset_range (2 * ·) (T.frames 0))).of fun g e => Split.ext (smul_one g) (funext fun _ => e)
-    (funext fun _ => by simp only [Split.smul_β, ← Ring.inverse_unit, smul_inverse, e])
-  sites := B.sites.mono (T.frames_zero_fst ▸ range_comp_subset_range (2 * ·) (T.frames 0))
-  const := U.on_const
-  act h _ φ := by
-    have := congrArg B.vec.symm (B.on_vec (f := B.vec.symm φ) (B.act (apart_of_frames h)))
-    rwa [B.vec.apply_symm_apply, B.vec.symm_apply_apply] at this
-
 def ker : RIdeal (𝒪 F)⟦X⟧ := .mk' {f | J.j (B.vec f) = 0} (by simp) (by simp +contextual) fun f h g => J.eq_zero fun N => by
   have x n : J.j (B.vec (X ^ n * f)) = 0 := by
     induction n with
@@ -49,8 +37,6 @@ def ker : RIdeal (𝒪 F)⟦X⟧ := .mk' {f | J.j (B.vec f) = 0} (by simp) (by s
   refine ⟨_, t _ (sub_mem_tail (ser.symm g) n), ?_⟩
   simp only [map_sub, map_sum, map_smul]
   simp [-Row.mul_apply, e, (PowerSeries.commute_X_pow f _).eq, x]
-
-theorem mem_ker : f ∈ B.ker J ↔ B.vec f ∈ J.ker := .rfl
 
 end Space.Basis
 

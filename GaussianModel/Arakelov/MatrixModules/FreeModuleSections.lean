@@ -20,16 +20,6 @@ abbrev Forms.Axes.single {C : Forms τ R G} (x : C.Axes r) : C.single.Axes r := 
 
 namespace Digit
 
-namespace Frame
-variable {d : ℕ} (F : Frame X d)
-
-theorem entries_mat {f : τ → X.A} (h : Admissible f) : Entries Admissible fun i => F.mat (τ.N i • a) (τ.N i • b) (f i) := have ⟨g, h, e⟩ := h
-  entries_of (f := fun i => F.mat _ _ (g i)) (digits₂_iff.2 (F.mat_digits _ _ ((ShortDeg.smul .refl a).comp Sigma.fst) ((ShortDeg.smul .refl b).comp Sigma.fst) (h.comp _)))
-    (e.mono fun _ => congrArg _) fun _ _ => id
-
-variable {F}
-end Frame
-
 variable (X Λ) in
 structure Bases where
   {d : ℕ}
@@ -50,14 +40,7 @@ abbrev place (a : X.G) : Place Λ fun i : τ => B.frame.V (τ.N i • a) := (B.i
 abbrev op (a b : X.G) (f : ∀ i : τ, Matrix (B.frame.V (τ.N i • a)) (B.frame.V (τ.N i • b)) k) : Matrix (B.κ a) (B.κ b) O := B.ρ.mat B.l (B.place a) (B.place b) f
 def mul (a b : X.G) (f : τ → X.A) := B.op a b fun i => B.frame.mat _ _ (f i)
 
-theorem mul_mul (h : (adm τ X).deg (b - a) f) (k : Admissible g) : B.mul a b f * B.mul b c g = B.mul a c (f * g) :=
-  (B.ρ.mat_mul _ _ _ (B.frame.entries_mat h.1) (B.frame.entries_mat k)).trans (B.ρ.mat_congr _ _ (h.2.mono fun _ m => B.frame.mat_mul (by simpa [smul_sub] using m) _))
-
-theorem one_mem (a : X.G) : (adm τ X).deg (a - a) 1 := (sub_self a).symm ▸ (adm τ X).one
-
 def top (a : X.G) : Submodule K (B.κ a → Q) := LinearMap.eqLocus (Q.mat (B.mul a a 1)) .id
-
-theorem mul_mem (h : (adm τ X).deg (b - a) f) (m) : Q.mat (B.mul a b f) m ∈ B.top Q b := (Q.mat_mat m).trans (by rw [B.mul_mul h (one_mem b).1, mul_one]; rfl)
 
 structure Free (N : (adm τ X).single.Mod K) where
   app (g : X.G) : N g →ₗ[K] B.κ g → Q

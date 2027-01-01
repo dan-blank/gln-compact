@@ -26,14 +26,6 @@ theorem Far.ContinuousProfile.Lipschitz.eventually {ψ : ContinuousProfile n} (h
   filter_upwards [divisible_dvd ne] with M d
   filter_upwards [eventually_ge_atTop K] with _ l u v m using (h u v (lattice_le_of_dvd d m)).trans (by gcongr)
 
-theorem Far.ContinuousProfile.Lipschitz.move {ψ : ContinuousProfile n} (h : ψ.Lipschitz) (g : GL (Fin n) 𝔸) : (ψ.move g).Lipschitz := by
-  obtain ⟨N, ne, K, h⟩ := h
-  obtain ⟨M, ne', sub⟩ := (divisible_ne_zero.and (eventually_lattice_subset (((isOpen_lattice (q := N) (mod_cast ne)).preimage
-    (f := (g⁻¹.1.map Prod.snd *ᵥ ·)) (by fun_prop)).mem_nhds (by simp)))).exists
-  refine ⟨M, ne', |K| * ‖realMap g⁻¹.1‖, fun u v m => (h _ _ ?_).trans ?_⟩ <;> rw [← mulVec_sub]
-  · exact finite_mulVec g⁻¹.1 _ ▸ sub _ m
-  · grw [real_mulVec, mul_assoc, ← ContinuousLinearMap.le_opNorm, ← le_abs_self]
-
 namespace Growth
 
 variable (L n ι) in

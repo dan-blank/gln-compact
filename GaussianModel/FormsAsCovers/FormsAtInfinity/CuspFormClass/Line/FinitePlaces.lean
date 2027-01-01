@@ -1,6 +1,5 @@
 import GaussianModel.FormsAsCovers.FormsAtInfinity.CuspFormClass.Line.CycleRestriction
 import GaussianModel.FormsAsCovers.NearClass.RealPlaces.RapidDecomposition
-import GaussianModel.FormsAsCovers.NearClass.Archimedean.PolynomialLimit
 import GaussianModel.FormsAsCovers.SheafTests.DivisorAlgebra.Main
 
 namespace FormsAsCovers.Infinity.True
@@ -105,12 +104,6 @@ theorem eventually_parts {c τ} (K : Charts S (n := n) c τ N) : ∀ᶠ ε in �
     (Global.size_le ((narrow i _ ne).trans (by norm_num))) (Global.size_pos _).le (by positivity))
   grw [partFn, Set.indicator_of_mem (Set.mem_image_of_mem _ (mul_mem (f.h i).1.2 m)), ← about_mark, (narrow i).push_eq (narrow i _ ne), (f.gentle i).abs_le, le]
   apply le_of_eq; dsimp only; rw [mul_one, ← mul_pow]; congr 1; ring
-
-def Extends {X : Type} [Divisors X] {c τ} (K : Charts S (n := n) c τ N) (σ : P → X) (ζ : ℕ → Tests.Poly X) (F : Lattices n N → ℝ) (z W D : X → ℝ) : Prop :=
-  letI B (p : S) := max (W (σ p)) 0
-  ∀ G : X → ℝ, IsDivisor G → (∀ x, 0 < G x → z x = 0) → ∀ᶠ T in (space S).rich, ∀ a χ M, T.IsTest (T.LiesOn B) a χ →
-    T.LiesOn B M ∨ T.IsTest (fun _ => True) a χ ∧ T.LiesOn (fun p => G (σ p)) M →
-      Tendsto (fun j => T.op (rename (fun u (p : S) => u (σ p)) (ζ j)) χ M) atTop (𝓝 (T.res (fun p => D (σ p)) (K.net.test T F B χ) M))
 
 variable [IsGauss (Fld n)]
 

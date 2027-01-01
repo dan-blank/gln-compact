@@ -47,46 +47,6 @@ theorem hasWts_of_isBasic (hW : 0 < W.κ) (hf : Fam.IsBasic B W f) (hG : f.G = K
   ⟨hG, hf.rank, fun g => by
     rw [hf.wt, show (𝔰.𝒱 W).wt = W.wt ∘ Fin.rev from funext (𝔰.basic W hW), ← Finset.image_image, Finset.image_univ_of_surjective Fin.rev_surjective]; rfl⟩
 
-theorem val_eq_normalizedLValue_of_critical {s} (le : f.G ≤ B.F₀.fixingSubgroup) (h : f.Critical (Fam.type B s)) (T) :
-    Val B.ι (𝔰.𝔭.Ω s) f {g | ∀ w ∈ f.wt g, 1 ≤ w} T = Fam.NormalizedLValue B (𝔰.per s) f T := by
-  classical
-  have : Finite (GQ ⧸ f.G) := Subgroup.quotient_finite_of_isOpen _ f.K.fixingSubgroup_isOpen
-  have := Fintype.ofFinite (GQ ⧸ f.G)
-  have e g : (∀ w ∈ f.wt g, 1 ≤ w) ↔ g ∈ Fam.type B s := ⟨fun k => (Finset.card_pos.1 (f.odd.pos.trans_eq (Z.PartialLFunctionIdentity.card_wt f g).symm)).elim fun w m => (h g w m).1 (k w m), fun k w m => (h g w m).2 k⟩
-  have c := (Fam.Aut.isType (t := s) le).1
-  have w (σ : GQ ⧸ f.G) : f.wt (Qb.conj • σ).out = f.wt (Qb.conj * σ.out) := by rw [← MulAction.Quotient.mk_smul_out, Z.PartialLFunctionIdentity.wt_out]; rfl
-  obtain ⟨U, hU⟩ : ∃ U : Finset (GQ ⧸ f.G), ∀ σ, σ.out ∈ Fam.type B s ↔ σ ∈ U := ⟨{σ : GQ ⧸ f.G | σ.out ∈ Fam.type B s}.toFinset, by simp⟩
-  simp only [e, Set.setOf_mem_eq, Val, Z.Form.Val, Z.Form.Per, hU, finprod_mem_finset_eq_prod]
-  rw [Fam.NormalizedLValue, finprod_eq_prod_of_fintype, ← U.prod_mul_prod_compl, ← Finset.prod_equiv (s := U) (t := Uᶜ) (MulAction.toPerm Qb.conj)
-    (fun σ => by rw [Finset.mem_compl, ← hU, ← hU, c, ← e, ← e, ← w]; rfl) fun _ _ => rfl, ← mul_assoc, ← Finset.prod_mul_distrib, ← Finset.prod_mul_distrib]
-  refine congrArg (· * _) (Finset.prod_congr rfl fun σ m => ?_)
-  rw [← hU] at m
-  rw [MulAction.toPerm_apply, w, mul_left_comm, ← Finset.prod_mul_distrib]
-  refine congrArg₂ _ (Finset.prod_congr rfl fun k a => (if_pos ((h _ k a).2 m)).symm) (Finset.prod_congr rfl fun k a => ?_)
-  rw [Source.per, if_neg (mt (h _ k a).1 ((c _).1 m)), map_neg, neg_div]
-  obtain a | a := k.even_or_odd <;> simp [a.neg_zpow]
-
-theorem central_at (hf : Fam.IsBasic B W f) (hG : f.G = K.fixingSubgroup) {ω} (h : Z.IsChar f.G .univ ω) {v w} (u : Under K v w) (hv : v.char ≠ p)
-    (e : ∀ φ, Z.IsFrob f.G v φ → ω φ = -(f.H B.ι v).coeff f.N) {ϖ} (hϖ : RamanujanSelberg.Unif w ϖ) :
-    ((idelic K ω * idelic K (ArtinGalois.Z.eps p) ^ W.N.choose 2) (idele w ϖ) : ℂ_[p]) = -(f.H B.ι v).coeff W.N / Ideal.absNorm w.asIdeal ^ W.N.choose 2 := by
-  have := Fam.Hecke.totallyComplex B.toZ K (hG.ge.trans hf.le_E)
-  obtain ⟨φ, fr⟩ := Z.PartialLFunctionIdentity.exists_frob f v
-  rw [hG] at h e fr
-  have a := (idelic_spec h).1.frob v w u (fun i g m => by
-    obtain ⟨k, ψ, a, b⟩ := id fr
-    refine mul_left_cancel₀ (a := ω φ) (left_ne_zero_of_mul_eq_one (b := ω φ⁻¹) (by rw [← h.mul _ k _ (inv_mem k), mul_inv_cancel, h.one])) ?_
-    rw [← h.mul _ k _ g, e _ fr, e _ ⟨mul_mem k g, ψ, a, mul_assoc _ φ i ▸ mul_mem b m⟩, mul_one]) _ _ fr hϖ
-  have b := (idelic_spec (K := K) (χ := ArtinGalois.Z.eps p) { CentralCharacterReciprocity.eps_char p K.fixingSubgroup with unr := by simp }).1.frob v w u ((CentralCharacterReciprocity.eps_char p _).unr v hv) _ _ fr hϖ
-  simp [a, b, e _ fr, CentralCharacterReciprocity.eps_frob u hv fr, hf.rank, div_eq_mul_inv]
-
-theorem isCentral_of_isCentralCharacter (hf : Fam.IsBasic B W f) (hG : f.G = K.fixingSubgroup) {ω} (h : Fam.IsCC B f ω) :
-    IsCentral B.ι f (idelic K ω * idelic K (ArtinGalois.Z.eps p) ^ W.N.choose 2) := by
-  have := Fam.Hecke.totallyComplex B.toZ K (hG.ge.trans hf.le_E)
-  refine ⟨fun x => ?_, (CentralCharacterReciprocity.of_ae K (h.2.and ((eventually_ne_atTop p).comap _))).mono fun w ⟨v, u, e, n⟩ ϖ hϖ => ?_⟩
-  · rw [ContinuousMonoidHom.mul_apply, ContinuousMonoidHom.pow_apply, (idelic_spec (hG ▸ h.1)).1.global,
-      (idelic_spec (K := K) (χ := ArtinGalois.Z.eps p) { CentralCharacterReciprocity.eps_char p K.fixingSubgroup with unr := by simp }).1.global, one_pow, one_mul]
-  · rw [central_at hf hG h.1 u n e hϖ, eulerAt_eq hG u, hf.rank, eigen, Odd.neg_one_pow (n := W.N) ⟨_, rfl⟩]; simp [Z.Form.H]
-
 variable [Algebra B.F₀ K] [IsScalarTower B.F₀ K Qb] {P : Type} [Fintype P] [DecidableEq P] {𝒦 : P → PField p}
   [∀ v, FiniteDimensional ℚ_[p] (𝒦 v)] {X : Frame 𝔰.Q K 𝒦} {g : P → GQ} {χ : GQ → ℂ_[p]} {k : GQ → ℤ} {s : Bool}
 
@@ -119,13 +79,6 @@ theorem Frame.Along.idelic_inc (hX : X.Along g) {A : Type} [CommMonoid A] [Topol
   have := X.totallyComplex
   rw [X.inc_eq]
   exact (idelic_spec h).1.loc p B (g v) _ _ _ (X.homeo v) (fun x => by rw [← hX, X.π_eq]; rfl) u
-
-theorem Frame.Along.eps_inc (hX : X.Along g) (v u) : (idelic K (ArtinGalois.Z.eps p) (X.inc v u) : ℂ_[p]) =
-    (∏ σ, embIn ℂ_[p] σ u.val) * (p : ℂ_[p]) ^ (-(Algebra.norm ℚ_[p] u.val).valuation) := by
-  have e s : cyclotomicCharacter Qb p (Fam.decompositionEmbedding₂ B (g v) s).toRingEquiv = cyclotomicCharacter (PadicAlgCl p) p s.toRingEquiv := by
-    rw [show Fam.decompositionEmbedding₂ B (g v) s = toAbsoluteGalois p (B.dec (ofAbsGaloisRat p (g v)) s) by simp [Fam.decompositionEmbedding₂, B.dec_apply]]; exact B.eps_dec
-  rw [hX.idelic_inc (χ := ArtinGalois.Z.eps p) { CentralCharacterReciprocity.eps_char p K.fixingSubgroup with unr := by simp }, ArtinGalois.Z.eps, e, ClassFieldTheory₃.cyclotomic (mk_art_eq_artin _ u).symm, map_mul, map_zpow₀, map_natCast,
-    IsScalarTower.algebraMap_apply ℚ_[p] (PadicAlgCl p), Algebra.norm_eq_prod_embeddings, map_prod]; rfl
 
 theorem Frame.Along.wt_eq (hX : X.Along g) (h : Fam.HasWt B K.fixingSubgroup χ k) {v σ} {a : GQ} (e : ∀ x, X.emb ⟨v, σ⟩ x = Qb.toC (a x)) :
     wt ((idelic K χ).comp (X.inc v)) σ = k a ∧ B.side (ofAbsGaloisRat p a) = side σ := by

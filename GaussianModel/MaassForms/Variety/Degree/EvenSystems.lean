@@ -47,9 +47,6 @@ theorem Even.prod {α : Type*} {s : Finset α} {X : α → ∀ n, Sys (Ω n)} {a
   | empty => exact .one
   | cons j s _ r => rw [Finset.prod_cons, Finset.sum_cons]; exact (h j (by simp)).mul (r fun j m => h j (by simp [m]))
 
-theorem Even.pow (x : 𝓕.Even X a) (m : ℕ) : 𝓕.Even (X ^ m) (m • a) := by
-  simpa only [Finset.prod_const, Finset.sum_const, Finset.card_range] using Even.prod (s := .range m) fun _ _ => x
-
 theorem Rational.even_zero (x : 𝓕.Rational X) (z : ∀ i, 𝓕.deg X i = 0) : 𝓕.Even X 0 := by
   refine ⟨x.over, fun i ε e => ?_⟩
   have l := (x.over.tilt_le_of_nat (x.tilt_le i) e.le).trans_eq (z i)

@@ -14,6 +14,5 @@ def ForAllCompleteBijectiveMaps (T : ℕ → Prop → Prop → Prop) : Prop := �
         (∀ u v : Ge L', v.1 = s' * u.1 * s'⁻¹ → h' v = κ' (h' u)) → ∃ γ, ∀ x, ∃ w d, (∀ f f', f'.1 = f.1 ∘ κ' → w f = φ x f') ∧ IsUnipotentPointProduct (φ (κ x)) γ d ∧ IsUnipotentPointProduct γ w d)
       (∃! f : L' →ₐ[K] L, ∃ θ : Ω ≃ₐ[K] Ω, (∀ x, IsAlgebraic K x → θ x = x) ∧ (∀ z : L', θ z = f z) ∧
         ∀ (u : Ge L) (u' : Ge L'), (∀ x, u.1 (θ x) = θ (u'.1 x)) → ∀ l, Ad' l → φ (h u) l = l.1 (h' u'))
-def IsomorphismGeometricOverBase : Prop := ForAllCompleteBijectiveMaps fun _ i g => i → g
 def CompleteBijectiveExamples : Prop := ∀ q : ℕ, q.Prime → q ≠ 2 → (¬ ForAllCompleteBijectiveMaps fun p i _ => p = q → ¬ i) ∧ ¬ ForAllCompleteBijectiveMaps fun p _ g => p = q → g
 end ProPGrothendieck.HyperbolicCurves

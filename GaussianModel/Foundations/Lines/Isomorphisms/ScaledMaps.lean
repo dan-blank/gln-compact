@@ -26,7 +26,6 @@ include h
 theorem bot : φ ⊥ = ⊥ := by simpa only [iSup_of_empty] using h.iSup Empty.elim
 theorem sup (X Y) : φ (X ⊔ Y) = φ X ⊔ φ Y := by simpa [iSup_bool_eq] using h.iSup (cond · X Y)
 theorem le_iff : φ X ≤ φ Y ↔ X ≤ Y := by simp [← isExcess.eq_zero, h.excess, h.pos.not_ge]
-theorem injective : φ.Injective := fun _ _ => by simp [le_antisymm_iff, h.le_iff]
 theorem rank (X) : (φ X).rank = .ofReal a * X.rank := by rw [rank_eq, ← h.bot]; exact h.excess ..
 theorem corank (X) : (φ X).corank = .ofReal a * X.corank := by rw [corank_eq, ← h.top]; exact h.excess ..
 theorem flag {u : ℝ → E.Sub} (f : IsFlag u) : IsFlag fun c => φ (u c) := ⟨fun _ _ l => h.le_iff.2 (f.anti l), fun l => by rw [f.top l, h.top]⟩

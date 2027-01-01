@@ -24,49 +24,7 @@ structure FiniteOffsetProbes (S : Set Site) (A : Z → L.Sub Unit) where
 namespace FiniteOffsetProbes
 variable (M : FiniteOffsetProbes S A)
 
-theorem exists_divisors {ε : ℝ} (e : 0 < ε) : ∃ c > 0, ∃ (V : ℤ → L.Div) (m : ℕ) (σ : ℤ → Z), Pairwise (fun i j => V i ⊓ V j = 0) ∧
-    ∀ i, 0 ≤ V i ∧ c ≤ ddeg (V i) ∧ ∀ z, distAt (Z.exp z • V i) (A z) (M.Y (i, m) (z * σ i)) ≤ ε := by
-  obtain ⟨m, l⟩ := exists_nat_one_div_lt (half_pos e)
-  have d := M.depth_pos (half_pos e)
-  have ne : (M.offsets m).Nonempty := Finset.nonempty_of_sum_ne_zero ((M.total (0, m)).trans_ne one_ne_zero)
-  choose σ _ heavy using fun i => Finset.exists_le_of_sum_le ne (f := fun _ => ((M.offsets m).card : ℝ)⁻¹)
-    (le_trans (by simp [ne.card_ne_zero]) (M.total (i, m)).ge)
-  refine ⟨M.depth (ε / 2) * ((M.offsets m).card : ℝ)⁻¹, by positivity, fun i => M.depth (ε / 2) • M.part ((i, m), σ i), m, σ,
-    fun i j n => smul_inf_smul d.le d.le (M.inf (by simp [n])), fun i => ⟨smul_nonneg d.le (M.nonneg _), by simpa [d] using heavy i, fun z => ?_⟩⟩
-  rw [smul_smul, mul_comm]
-  exact (M.congruent (half_pos e) (lt_of_lt_of_le (by positivity) (heavy i)) z).trans (by linarith)
-
 include M
-
-theorem congruences : Congruences S A := fun _ e =>
-  have ⟨c, p, V, m, σ, d, h⟩ := M.exists_divisors e
-  ⟨c, p, fun _ => ⟨(V ·.1), fun i z => M.Y (i.1, m) (z * σ i.1), fun i j n => d (by simpa [Fin.val_inj]),
-    fun _ => ⟨(h _).1, (h _).2.1, fun z => ⟨M.neutral .., M.on .., M.rk_eq .., (h _).2.2 z⟩⟩⟩⟩
-
-theorem le_ht : ∃ a > 0, ∀ z X, Bdl X → dist X (A z) < a → a * Z.exp z ≤ ht X := by
-  obtain ⟨a, a0, far⟩ := M.far
-  obtain ⟨c, c0, V, m, σ, -, h⟩ := M.exists_divisors (ε := a / 4) (by positivity)
-  obtain ⟨p, l, h⟩ := h 0
-  refine ⟨min (a / 4) (c * a / 8), by positivity, fun z X b d => ?_⟩
-  have z0 := Z.exp_pos z
-  have v := smul_nonneg z0.le p
-  have n := M.neutral (0, m) (z * σ 0)
-  have far := (far (0, m) z (z * σ 0)).trans (dist_triangle_left _ _ X)
-  have low := loss_le v b n.1
-  grw [loss, n.2, lenDist_triangle v X (A z), lenDist_le v X, lenDist, h z] at low
-  · have : Z.exp z * c ≤ ddeg (Z.exp z • V 0) := by simpa [z0]
-    grw [min_le_right]; nlinarith [divisor_degree_nonneg v, d.trans_le (min_le_left ..)]
-  · exact divisor_degree_nonneg v
-
-theorem linear (s : S.Countable) (o : ∀ z, On S (A z)) (b : ∀ z, Bdl (A z)) (u : UniformContinuous A) (h : ∃ C, ∀ z, ht (A z) ≤ C * Z.exp z) :
-    RiemannRochFamily.Family.Linear ⟨L, A⟩ := by
-  have r z := (M.rk_eq 0 1 z).symm.trans (M.rk_eq 0 1 1)
-  have r1 : rk (A 1) < 1 := not_le.1 fun l => by
-    obtain ⟨a, p, H⟩ := M.le_ht
-    exact p.not_ge (by simpa using H 1 ⊤ Bdl.top (by rwa [eq_of_le_of_rk_le (a := A 1) le_top (by simpa), dist_self]))
-  refine ⟨b, r, u, h, M.le_ht, S, s, o, fun δ d => ?_⟩
-  obtain ⟨C, -, H⟩ := M.congruences.exists_neutral o b h.choose_spec r r1 d
-  exact ⟨C, fun s g z ξ R hg hξ hR hz => (H s g z ξ R hg hξ hR hz).imp fun _ h => ⟨h.1, h.2.2⟩⟩
 
 def bounds (b : Shape Z) (C : ℝ) : Bounds Z := ⟨b, C, _, Z.isCompact_setOf_pos_mem_Icc (-1) 1, M.depth, M.depth_pos⟩
 

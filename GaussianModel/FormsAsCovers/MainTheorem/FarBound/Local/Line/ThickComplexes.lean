@@ -67,11 +67,6 @@ theorem tendsto (h : G) : Tendsto (fun p : G × B => loss h p.1 p.2 X) (narrow U
   let ⟨K, d⟩ := ((IsAmple.polar (A := A)).eventually h).exists
   squeeze_zero (fun _ => loss_nonneg ..) (fun _ => loss_le A.mem d ..) (mul_zero (cost r K) ▸ t.const_mul _)
 
-theorem eventually (am : IsAmple A h) (c) (p : 0 < ε) : ∀ᶠ p in narrow U A, ∀ ⦃w Y⦄, Below A h c w Y X → w * loss h p.1 p.2 Y ≤ ε := by
-  obtain ⟨δ, l, m⟩ := (Eventually.and (nhdsWithin_le_nhds (((by fun_prop : Continuous fun δ => c * (0 + δ * size h X)).tendsto' 0 0 (by simp)).eventually_lt_const p))
-    (Ioc_mem_nhdsGT one_pos)).exists
-  filter_upwards [eventually_dom am m.1, (((t.tendsto h).add_const _).const_mul c).eventually_le_const l] with s d l w Y b using (b.loss _ m.1.le m.2 d).trans l
-
 theorem tendsto_thin (h g : G) : Tendsto (fun θ : ℝ => thin U h (θ • g) X) (𝓝[>] 0) (𝓝 0) := Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun ε p => by
   obtain ⟨δ, z, l⟩ := basis_narrow.eventually_iff.1 ((t.tendsto h).eventually_le_const p)
   filter_upwards [tendsto_inv_nhdsGT_zero.eventually (((IsAmple.polar (A := A)).smul z).eventually g), self_mem_nhdsWithin] with θ d (q : 0 < θ)

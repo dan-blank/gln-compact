@@ -108,22 +108,10 @@ theorem conjugate (b : Bruhat₁ Φ) : Bruhat₁ fun x => conj (Φ x) := Bruhat.
 theorem translate (b : Bruhat₁ Φ) (z) : Bruhat₁ fun x => Φ (x + z) := Bruhat.translate b fun _ => z
 theorem fourier (b : Bruhat₁ Φ) : Bruhat₁ (transform₁ Φ) := by simpa only [transform_unit, Bruhat₁] using Bruhat.fourier b
 
-theorem dilate (b : Bruhat₁ Φ) (t : Idele F) : Bruhat₁ fun x => Φ (t.1 * x) :=
-  .of_eq (b.1.dilate t) ((b.fourier.1.dilate t⁻¹).const_mul (inorm t)⁻¹) fun ξ => (congrFun (transform_unit _) ξ).trans (transform₁_dilate Φ t _)
-
 theorem inversion (b : Bruhat₁ Φ) (x) : transform₁ (transform₁ Φ) x = Φ (-x) := by simpa [transform_unit] using Bruhat.inversion b fun _ => x
 
 theorem poisson (b : Bruhat₁ Φ) : ∑' a : F, Φ (algebraMap F _ a) = ∑' a : F, transform₁ Φ (algebraMap F _ a) := by
   simpa [transform_unit, ← (Equiv.funUnique Unit F).tsum_eq] using Bruhat.sum_rat b
-
-theorem theta_le (b : Bruhat₁ Φ) {A : ℝ} (l : 1 ≤ A) :
-    ∃ C, ∀ t : Idele F, ∑' a : {a : F // a ≠ 0}, ‖Φ (t.1 * algebraMap F _ a)‖ ≤ C * inorm t ^ (-A) := by
-  obtain ⟨N, n, h⟩ := b.1.majorant
-  obtain ⟨k, D, -, s⟩ := (sum_envelope_decay F n l).exists
-  obtain ⟨C, p, h⟩ := h k
-  refine ⟨C * D, fun t => ((b.dilate t).summable.norm.subtype (· ≠ 0)).tsum_le_of_sum_le fun S => ?_⟩
-  grw [mul_assoc, ← s t (S.map (.subtype _)) (by simp), Finset.sum_map, Finset.mul_sum]
-  exact Finset.sum_le_sum fun a _ => by simpa using h fun _ => t.1 * algebraMap F _ a
 
 end Bruhat₁
 

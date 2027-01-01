@@ -24,37 +24,9 @@ variable {X Y : Sys Ω} (x : PPoint F Ω') (σ : PartialFieldEmb F Ω')
 
 @[simp] protected theorem map_one : (1 : Sys Ω).map x = 1 := by simp [one_def, map_sys x F.top F.bot]
 
-protected theorem map_mul (le : k ≤ F) (h : X.Over k F) (h' : Y.Over k F) : (X * Y).map x = X.map x * Y.map x := by
-  obtain ⟨N, A, N', A', S, -, n, a, n', a', rfl, rfl⟩ := exists_pair X Y
-  obtain ⟨p, q, -⟩ := over_sys.1 (h.mono le le_rfl)
-  obtain ⟨p', q', -⟩ := over_sys.1 (h'.mono le le_rfl)
-  rw [sys_mul n a n' a', map_sys x p q, map_sys x p' q', map_sys x (F.inf p p') (F.sup q q'), sys_mul (x.on p n) (x.on q a) (x.on p' n') (x.on q' a'),
-    x.map_inf_of_indep p p' ⟨S, n, n'⟩, x.map_sup_of_indep q q' ⟨S, a, a'⟩]
-
-protected theorem map_prod {α : Type*} {s : Finset α} {X : α → Sys Ω} (le : k ≤ F) (h : ∀ a ∈ s, (X a).Over k F) :
-    (∏ a ∈ s, X a).map x = ∏ a ∈ s, (X a).map x := by
-  induction s using Finset.cons_induction with
-  | empty => simp
-  | cons a s _ e =>
-    rw [Finset.forall_mem_cons] at h
-    rw [Finset.prod_cons, Finset.prod_cons, Sys.map_mul x le h.1 (.prod h.2), e h.2]
-
-protected theorem map_pow (le : k ≤ F) (h : X.Over k F) (m : ℕ) : (X ^ m).map x = X.map x ^ m := by
-  simpa using Sys.map_prod x (s := .range m) le fun _ _ => h
-
-theorem size_map (le : k ≤ F) (h : X.Over k F) : (X.map x).size = X.size := (size_sys ..).trans (x.rk_eq (le h.source))
-theorem unnormalizedHull_map_le (le : k ≤ F) (into : ∀ K : Ω.Sub Unit, k K → k' (x K)) (h : X.Over k F) (l : 0 ≤ Λ) : (X.map x).raw k' Λ ≤ X.raw k Λ :=
-  (raw_sys_eq_unnormalisedHull ..).trans_le (unnormalisedHull_point_le x le into (le h.source) h.kernel l)
-
-theorem rank_map (le : k ≤ F) (h : X.Over k F) : (X.map σ.toPPoint).rank = X.rank := (rank_sys ..).trans (σ.exc_apply_apply (le h.source) h.kernel)
-
 theorem Over.map (h : X.Over k F) (le : k ≤ F) (into : ∀ K : Ω.Sub Unit, k K → k' (σ K)) (into' : ∀ A : Ω.Sub Unit, F A → F' (σ A)) :
     (X.map σ.toPPoint).Over k' F' :=
   over_sys.2 ⟨into _ h.source, into' _ h.kernel, h.pos.trans_eq (σ.exc_apply_apply (le h.source) h.kernel).symm⟩
-
-theorem hull_map (le : k ≤ F) (onto : ∀ K' : Ω'.Sub Unit, k' K' ↔ ∃ K, k K ∧ σ K = K') (h : X.Over k F) (Λ : ℝ) :
-    (X.map σ.toPPoint).hull k' Λ = X.hull k Λ :=
-  congr($((raw_sys_eq_unnormalisedHull ..).trans (unnormalisedHull_emb σ le onto (le h.source) h.kernel Λ)) / $(rank_map σ le h))
 
 end Sys
 end Maass

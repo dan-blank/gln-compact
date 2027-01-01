@@ -21,9 +21,6 @@ theorem exists_continuous_between (F : L.Sheaf ι) (p : 0 ≤ a) (l : a < b) :
     integral_mono i ((integrable_const 1).indicator measurableSet_Ioi) fun e => ?_⟩ <;> simp only [Set.indicator] <;> split_ifs with h
   exacts [(o (Set.Ioi_subset_Ici_self h)).ge, (m e).1, (m e).2, (z (x := e) (by simpa using h)).le]
 
-def below (v : L.Place) (f : Mat ι Unit) (g : Mat κ Unit) (Y : L.Sub ι) (B : L.Sub κ) : ℝ :=
-  rk Y - rk ((val v (Y.prod B ⊓ ker (f.comp .fst - g.comp .snd))).map .fst) - rk ((val v Y).map f) * (1 - rk ((val v B).map g))
-
 variable (f : Mat ι Unit) (g : Mat κ Unit) {Y : L.Sub ι} {B : L.Sub κ} (y : Bdl Y) (hB : Bdl B) (i : Indep B Y)
 include y hB i
 

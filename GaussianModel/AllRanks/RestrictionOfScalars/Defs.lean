@@ -226,11 +226,7 @@ theorem fmirror_act (g : GL (Fin n) 𝔸) (φ : Test (Fin n) ℝ) : realPartFour
 theorem fmirror_multGL (c) (φ : Test (Fin n) ℝ) : realPartFourierTransform (multGL n c • φ) = multGL n c⁻¹ • realPartFourierTransform φ := by simp [fmirror_act]
 theorem level_realPartFourierTransform : (realPartFourierTransform φ).level = (mirror φ).level := by rw [fmirror_eq, level_twist]
 theorem seminorm_realPartFourierTransform (k) : (realPartFourierTransform φ).seminorm k = (mirror φ).seminorm k := by rw [fmirror_eq, seminorm_twist]
-theorem gauge_realPartFourierTransform (k) : (realPartFourierTransform φ).gauge k = (mirror φ).gauge k := by rw [fmirror_eq, gauge_twist]
 theorem level_realPartFourierTransform_dvd : (realPartFourierTransform φ).level ∣ φ.level := level_realPartFourierTransform φ ▸ level_mirror_dvd φ
-variable (n) in
-theorem gauge_realPartFourierTransform_le (k : ℕ) : ∃ l, ∃ C > 0, ∀ φ : Test (Fin n) ℝ, (realPartFourierTransform φ).gauge k ≤ C * φ.gauge l := by
-  simpa only [gauge_realPartFourierTransform] using gauge_mirror_le (Fin n) k
 theorem sobolev_realPartFourierTransform_le (k) : (realPartFourierTransform φ).sobolev k ≤ φ.sobolev k := by rw [fmirror_eq, sobolev_twist]; exact sobolev_mirror_le φ k
 end Test
 

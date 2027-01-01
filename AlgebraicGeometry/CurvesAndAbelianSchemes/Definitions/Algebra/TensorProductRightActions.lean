@@ -145,12 +145,6 @@ noncomputable abbrev LinearEquiv.baseChange (R : Type*) [CommRing R]
     change ((LinearMap.baseChange R V W A φ) ∘ₗ (LinearMap.baseChange R W V A φ.symm)) y = _
     simp [LinearMap.baseChange_comp]
 
-def Algebra.TensorProduct.basis {R : Type*} (A : Type*) {M : Type*} {ι : Type*}
-    [CommSemiring R] [CommSemiring A] [Algebra R A] [AddCommMonoid M] [Module R M]
-    (b : Module.Basis ι R M) :
-    Module.Basis ι A (M ⊗[R] A) :=
-  (_root_.Algebra.TensorProduct.basis A b).map (Module.TensorProduct.comm R A M)
-
 end semiring
 
 noncomputable section ring

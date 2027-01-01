@@ -38,10 +38,6 @@ theorem isBundleQuotientAlong_raise (s : W'.IsBundleQuotientAlong x Y' Y) : W.Is
 theorem h1 (s : W'.IsBundleQuotientAlong x Y' Y) (t : ℝ) : W.h1 x (Q.raise Y') (Q.raise Y) t = Q.size * W'.h1 x Y' Y t :=
   (one_mul _).symm.trans ((h.isBundleQuotientAlong_raise s).h1_eq_of_h0 s (by simpa using h.h0 s.1 s.2 s.3) (by simp [Q.rk_raise, mul_sub]) t)
 
-theorem slopes (s : W'.IsBundleQuotientAlong x Y' Y) : W.slopes x (Q.raise Y') (Q.raise Y) = Q.size.toNNReal • W'.slopes x Y' Y :=
-  W.slopes_eq (h.isBundleQuotientAlong_raise s) (W'.integrable_slopes s).smul_measure_nnreal fun a => by
-    rw [h.h0 s.1 s.2 s.3, W'.h0_eq_integral s, integral_smul_nnreal_measure, NNReal.smul_def, Real.coe_toNNReal _ Q.size_pos.le]; rfl
-
 theorem ht (n : W.Neutral x Q.bot) (f : W'.Fin x Y) : W.ht x (Q.raise Y) = Q.size * W'.ht x Y := by
   have s := W'.isBundleQuotientAlong_bot f
   simpa [W.ht_of_neutral (Class.pow _ n)] using

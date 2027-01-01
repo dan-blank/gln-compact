@@ -29,44 +29,5 @@ def isFineLevelStep (t : ℕ) {M M' : L0.Mod X} {z0 : Pt M} (z1 : Pt M') (s : St
   ∀ (T : Tr z0 z0) (T' : Tr z1 z1) (v : X.F), T'.y.Conj v → s.Compat s T T' → ∀ x' κ, z1.Cl x' →
     s.Clu x' κ → s.Clu (T'.map x') (T.map κ)
 
-theorem eventually_isFineLevelStep_scale (hI : In p) (t : ℕ) {M M' : L0.Mod X} {z0 : Pt M} {z1 : Pt M'} (s : Step z0 z1) (h0 : z0.Level) :
-    ∀ᶠ N in atTop, isFineLevelStep t (s.pt N) (s.scale N) := by
-  obtain ⟨⟨μ0, h1, h2⟩, ⟨C, h3⟩, h4⟩ := hI.step X M M' z0 z1 s
-  have hp : (0 : ℝ) < (p : ℝ) ^ (-(t : ℝ)) := Real.rpow_pos_of_pos (by exact_mod_cast (Fact.out : p.Prime).pos) _
-  have a1 := h3 (min μ0 ((p : ℝ) ^ (-(t : ℝ)))) (lt_min h1 hp) fun κ κ' a b c => h2 κ κ' a b (c.trans (min_le_left _ _))
-  have a2 := Classical.epsilon_spec (hI.hi X M) z0 M' z1 s
-  have a3 := (((hI.pair.2 X M).2.2 z0).2 M' M M' z1 z0 z1 s s).2.2
-  filter_upwards [a1, a2, a3, h4 h0] with N b1 b2 b3 b4
-  exact ⟨b4, ⟨_, C, min_le_right _ _, b1⟩, b2, b3⟩
-
-theorem exists_exponents_isFineLevelStep (hI : In p) (t : ℕ) {M M' : L0.Mod X} {z : Pt M} {z' : Pt M'} (s : Step z z')
-    (e : Fin (M.d + 1) → ℕ) (h0 : (sc z e).Level) :
-    ∃ (e' : Fin (M'.d + 1) → ℕ) (h : ∀ j, e' (s.ι j) = e j), (∀ j, j ∉ Set.range s.ι → t ≤ e' j) ∧
-      (∀ j j', j ∉ Set.range s.ι → j' ∉ Set.range s.ι → e' j = e' j') ∧ isFineLevelStep t (sc z' e') (scS s e e' h) := by
-  classical
-  have h1 : ∀ j, Function.extend s.ι e (fun _ => 0) (s.ι j) = e j := fun j => s.ι.injective.extend_apply _ _ _
-  obtain ⟨N, hN, hQ⟩ := ((eventually_ge_atTop t).and (eventually_isFineLevelStep_scale hI t (scS s e _ h1) h0)).exists
-  have h2 : ∀ j, j ∉ Set.range s.ι → Function.extend s.ι e (fun _ => N) j = N := fun j hj =>
-    Function.extend_apply' _ _ _ hj
-  have h3 : ∀ j, Function.extend s.ι e (fun _ => N) (s.ι j) = e j := fun j => s.ι.injective.extend_apply _ _ _
-  refine ⟨_, h3, fun j hj => (h2 j hj).symm ▸ hN, fun j j' a b => (h2 j a).trans (h2 j' b).symm, ?_⟩
-  refine step_property_transfer_of_forms (isFineLevelStep t) _ ((scS s e _ h1).scale N) (sc z' (Function.extend s.ι e fun _ => N)).c
-    (funext fun j => ?_) _ _ (scS s e _ h3).hc hQ
-  simp only [Pt.scale, sc]
-  by_cases hj : j ∈ Set.range s.ι
-  · rw [if_pos (show j ∈ Set.range (scS s e _ h1).ι from hj)]
-    obtain ⟨i, rfl⟩ := hj
-    rw [h1, h3, one_smul]
-  · rw [if_neg (show j ∉ Set.range (scS s e _ h1).ι from hj), h2 j hj, Function.extend_apply' _ _ _ hj, pow_zero,
-      one_smul]
-
-theorem exists_levelApproximants_isFineLevelStep (hI : In p) (S : Sc A) : ∃ Φ : Ap A, Φ.toSc = S ∧ (∀ t, Φ.e t 0 = fun _ => 0) ∧
-    (∀ t l, (Φ.zt t l).Level) ∧ ∀ t l, isFineLevelStep t (Φ.zt t (l + 1)) (Φ.st t l) := by
-  choose f h1 h2 h3 h4 using fun t l (e : {e : S.J l → ℕ // (sc (S.z l) e).Level}) => exists_exponents_isFineLevelStep hI t (S.s l) e.1 e.2
-  let E : ∀ t l : ℕ, {e : S.J l → ℕ // (sc (S.z l) e).Level} := fun t l =>
-    Nat.rec ⟨fun _ => 0, (pt_scale_zero_exponent (S.z 0)).symm ▸ S.lev0⟩ (fun l e => ⟨f t l e, (h4 t l e).1⟩) l
-  exact ⟨⟨S, fun t l => (E t l).1, fun _ _ => rfl, fun t l => h1 t l (E t l), fun t l => h2 t l (E t l),
-    fun t l => h3 t l (E t l)⟩, rfl, fun _ => rfl, fun t l => (E t l).2, fun t l => h4 t l (E t l)⟩
-
 end
 end AbsoluteGrothendieck.LevelTower.Fm

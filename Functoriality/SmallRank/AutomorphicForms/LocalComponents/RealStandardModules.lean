@@ -313,33 +313,6 @@ theorem adelicStar_realEmbedding (w : RP K) (g : GL (Fin n) ℝ) : adelicOuterIn
   by_cases e : w' = w
   · subst e; simp [adelicOuterInvolution, jR]
   · simp [adelicOuterInvolution, jR, e]
-theorem parR_iff (hF : FlathTheorem) (hL : Langlands) (hA : T.HeckeAbs) (hI : T.Inv) (π : Cusp K (Fin n)) (w) (φ) :
-    HasRealParameter (jR w) π.1 φ ↔ φ = π.parR w := by
-  classical
-  obtain ⟨M, m1, m2⟩ := (hF K n π).re w
-  have key : ∀ φ, HasRealParameter (jR w) π.1 φ ↔ HasRealParameter (MonoidHom.id _) M φ := fun φ =>
-    exists₃_congr fun β a ε => and_congr_right fun _ => and_congr_right fun _ => and_congr_right fun _ => by
-    refine arch_core hA hI π (jR w) ?_ (StandardMaximalCompactAdelic K n ⊓ ((Pi.evalMonoidHom _ w).comp
-      ((MonoidHom.fst _ _).comp (MonoidHom.fst _ _))).ker) (isCompact_adelicMaximalCompact₄.isClosed.inter
-      (isClosed_eq (show Continuous fun g : GA K (Fin n) => g.1.1 w by fun_prop) continuous_const)) inf_le_left
-      (fun g k hk => ?_) (fun k hk => ?_) (hF K n π).ne m1 m2 (realStandardModule_eq_span β a ε ▸ isLieKModule_span_standard)
-    · refine ((continuous_pi fun w' => ?_).prodMk continuous_const).prodMk continuous_const
-      by_cases e : w' = w
-      · subst e; simpa using continuous_id'
-      · simpa [e] using continuous_const
-    · refine Prod.ext (Prod.ext (funext fun w' => ?_) (by simp [jR])) (by simp [jR])
-      by_cases e : w' = w
-      · subst e; simp [show k.1.1 w' = 1 from hk.2]
-      · simp [jR, e]
-    · refine ⟨_, (mem_adelicMaximalCompact.1 hk).1 w, (StandardMaximalCompactAdelic K n).mul_mem hk (inv_mem (mem_adelicMaximalCompact.2
-        ⟨fun w' => ?_, fun _ => one_mem _, one_mem _⟩)), by simp [jR]⟩
-      by_cases e : w' = w
-      · subst e; simpa [jR] using (mem_adelicMaximalCompact.1 hk).1 w'
-      · simp [jR, e]
-  obtain ⟨φ0, a, b⟩ := (hL n).1.1 M m1
-  have : π.parR w = φ0 :=
-    b _ ((key _).1 (Classical.epsilon_spec ⟨φ0, (key _).2 a⟩ : HasRealParameter (jR w) π.1 (π.parR w)))
-  rw [this, key]; exact ⟨b _, fun e => e ▸ a⟩
 def cjA : (RP K → GL (Fin n) ℝ) × (CP K → GL (Fin n) ℂ) →* (RP K → GL (Fin n) ℝ) × (CP K → GL (Fin n) ℂ) :=
   MonoidHom.mk' (fun x => (x.1, fun w => cjG (x.2 w))) fun _ _ => Prod.ext rfl (funext fun _ => map_mul _ _ _)
 theorem archimedeanConj_archimedeanConj (x) : cjA (K := K) (n := n) (cjA x) = x := Prod.ext rfl (funext fun _ => conjGL_conjGL₃ _)
@@ -868,7 +841,6 @@ noncomputable section
 namespace AutomorphicRepresentationsGL.BadulescuRenardClassification
 open AutomorphicRepresentationsGL.Loc
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {Λ : Type}
-theorem Eqv.dim {x y : Md 𝕜} : Eqv x y → x.1 = y.1 := by rintro ⟨m, P, P', rfl, rfl, -⟩; rfl
 def Par (E : Λ → ℕ → Md 𝕜) (ex : Λ → ℝ) (M : Submodule ℂ (GL (Fin n) 𝕜 → ℂ)) (φ : Multiset Λ) : Prop :=
   ∃ (β : SymplecticTransfer.Blocks n) (a : Fin β.r → Λ) (ε : Fin β.r → ℕ) (o : ∀ i, Fin (E (a i) (ε i)).1 ≃o β.B i),
     (Antitone fun i => ex (a i)) ∧ φ = Finset.univ.val.map a ∧

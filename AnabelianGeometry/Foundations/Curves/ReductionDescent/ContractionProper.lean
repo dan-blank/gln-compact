@@ -5,36 +5,6 @@ noncomputable section
 namespace PadicSections
 namespace G
 
-theorem exists_valuationSubring_comap_eq₇ {F F' : Type} [Field F] [Field F'] (i : F →+* F')
-    (P : ValuationSubring F) : ∃ B : ValuationSubring F', B.comap i = P := by
-  let A : Subring F' := P.toSubring.map i
-  let e : P.toSubring ≃+* A := P.toSubring.equivMapOfInjective i i.injective
-  let I : Ideal A := Ideal.comap (e.symm : A →+* P.toSubring) (IsLocalRing.maximalIdeal P)
-  have hI : I ≠ ⊤ := Ideal.comap_ne_top _ (IsLocalRing.maximalIdeal.isMaximal P).ne_top
-  obtain ⟨B, hAB, hIB⟩ := Ideal.image_subset_nonunits_valuationSubring I hI
-  refine ⟨B, ?_⟩
-  ext y
-  rw [ValuationSubring.mem_comap]
-  refine ⟨fun hy => ?_, fun hy => hAB ⟨y, hy, rfl⟩⟩
-  by_contra hyP
-  have hy0 : y ≠ 0 := fun h => hyP (h ▸ P.zero_mem)
-  have hinv : y⁻¹ ∈ P := (P.mem_or_inv_mem y).resolve_left hyP
-  have hnu : y⁻¹ ∈ P.nonunits :=
-    (ValuationSubring.mem_nonunits_iff_or _).2 (Or.inr (by simpa using hyP))
-  obtain ⟨hm, hmax⟩ := (ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal).1 hnu
-  let a : A := e ⟨y⁻¹, hm⟩
-  have ha : (a : F') = i y⁻¹ := rfl
-  have haI : a ∈ I := by
-    change (e.symm a) ∈ IsLocalRing.maximalIdeal P
-    have : e.symm a = ⟨y⁻¹, hm⟩ := e.symm_apply_apply _
-    rw [this]; exact hmax
-  have hB : i y⁻¹ ∈ B.nonunits := by
-    have := hIB ⟨a, haI, rfl⟩
-    simpa [ha] using this
-  rcases (ValuationSubring.mem_nonunits_iff_or _).1 hB with h | h
-  · exact hy0 (by simpa using h)
-  · exact h (by simpa [map_inv₀] using hy)
-
 theorem comap_ne_top_of_finiteDimensional {K L : Type} [Field K] [Field L] [Algebra K L]
     [FiniteDimensional K L] (W : ValuationSubring L) (hW : W ≠ ⊤) :
     W.comap (algebraMap K L) ≠ ⊤ := by

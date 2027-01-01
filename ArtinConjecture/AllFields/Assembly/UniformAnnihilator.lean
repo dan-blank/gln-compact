@@ -1,5 +1,5 @@
 import ArtinConjecture.AllFields.Assembly.Induction.CoefficientModules
-import ArtinConjecture.AllFields.Assembly.Chart
+import ArtinConjecture.AllFields.Assembly.ChartLinearAlgebra
 import ArtinConjecture.AllFields.IwahoriLevel.SchwartzFramedFlags
 import ArtinConjecture.AllFields.Assembly.StageAnnihilator.SchwartzChart
 import ArtinConjecture.AllFields.Assembly.StageAnnihilator.LocalUnits
@@ -18,13 +18,5 @@ structure IsSpec {R : Subalgebra ℤ_[p] Y} (r : R →ₐ[ℤ_[p]] O) : Prop whe
   p_mem : (p : Y) ∈ maximalIdeal Y
   closed : ∀ y, (∀ m : ℕ, ∃ x ∈ R, y - x ∈ maximalIdeal Y ^ m) → y ∈ R
   cont : ∀ j : ℕ, ∃ m : ℕ, ∀ x : R, (x : Y) ∈ maximalIdeal Y ^ m → (p : O) ^ j ∣ r x
-
-variable (K p) in
-structure Aux (J : Type) where
-  w : J ↪ Pl K
-  ϖ : ∀ j, (Fv K (w j))ˣ
-  τ : ∀ j, Loc.units (Fv K (w j))
-  unif : ∀ j, Loc.IsUniformizer (ϖ j)
-  gen : ∀ j u, u ^ p ≠ τ j
 
 end ArtinAllFields.Top

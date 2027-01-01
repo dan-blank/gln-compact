@@ -10,13 +10,6 @@ open scoped Pointwise
 section
 variable {R : Type} [OpField R]
 
-def square : R →* R where
-  toFun a := ev a * od a
-  map_one' := by simp
-  map_mul' a b := by simpa only [map_mul] using (Grand.Variety.commute_evenEmbedding_oddEmbedding b a).mul_mul_mul_comm (ev a) (od b)
-
-def double (F : Set R) : Set R := ev '' F ∪ od '' F
-
 theorem exists_glue {ι : Type} [Countable ι] (J J' : ι → Site ↪ Site) (d : Pairwise fun i j => Disjoint (Set.range (J i)) (.range (J j)))
     (d' : Pairwise fun i j => Disjoint (Set.range (J' i)) (.range (J' j))) {F : Set R} (c : F.Countable) :
     ∃ g : 𝔖, ∀ i, ∀ f ∈ F, g • move (J i) f = move (J' i) f := by
@@ -35,12 +28,5 @@ end
 variable {R : Type} [Sections R]
 
 def multiples (F : Set R) (t : ℝ) : AddSubgroup R := .closure (F * sec R t)
-
-structure Charts {ι : Type} (x : ι → R) (m : ℕ) : Prop where
-  copy (g : 𝔖) {t : ℝ} {s : R} : s ∈ sec R t → g • s ∈ sec R t
-  mem (j) : x j ∈ sec R 1
-  scalar (g : 𝔖) (j) : g • x j = x j
-  null {F : Set R} {a : R} {w e : ℚ} {T : ℕ} : 0 ≤ w → 0 ≤ e → F.Finite → F ⊆ sec R w → a ∈ sec R (w + e) → (∀ j, a * x j ^ T ∈ multiples F (e + T)) →
-    square^[m] a ∈ multiples (double^[m] F) (2 ^ m * (w + e) - w)
 
 end FormsAsCovers.Blur

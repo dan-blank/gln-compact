@@ -27,9 +27,6 @@ theorem cc_tw {π : Cusp F (Fin m)} {ω} (h : π.IsCC ω) (η : Hecke F) : (π.t
   obtain ⟨ψ, hψ, rfl⟩ := hφ
   simp [mulFn, adelicDet_mul, adelicDet_adelicScalar, h ψ hψ, Hecke.pow, Hecke.mul]; ring
 end
-theorem weakBaseChange_of_strongBaseChange {k k' : Fld} {fd fd'} (h : k ≤ k') {π π'}
-    (s : @IsStrongBaseChange k k' { to_finiteDimensional := fd } { to_finiteDimensional := fd' } m h π π') :
-    WBC (n := m) ⟨k, fd, π⟩ ⟨k', fd', π'⟩ := ⟨h, ∅, fun P hP _ => s.1 P hP⟩
 theorem sq_eq_one_iff_of_ne_zero_unit {u : ℂˣ} (h : u ^ 2 = 1) : u = 1 ∨ u = -1 := by
   have : (u : ℂ) ^ 2 = 1 := by rw [← Units.val_pow_eq_pow_val, h, Units.val_one]
   exact (sq_eq_one_iff.1 this).imp (fun h => Units.ext h) fun h => Units.ext h
@@ -102,33 +99,6 @@ theorem exists_unramified_character_of_unramified {x : Pt} {a : BoundedIrreducib
   have e' : a.1 = subgroupExtendByZero₃ (Matrix.detMonoidHom.comp ρ) := by
     rw [e, ch]; congr 1; funext g; simp [Matrix.trace, Matrix.det_unique]
   exact ⟨_, e', fun g hg => by have := h g hg; rwa [e', subgroupExtendByZero₃, dif_pos g.2] at this⟩
-theorem prod_sat (W : WeilDeligneTheory.T.Weil) (H : LocalLanglandsGL) (x : Pt) {ρ : AutomorphicComparison.Rp (AutomorphicComparison.GLv (Fin m) x.v)} (g : ρ.Good) {ω}
-    (c : IsLocalCentralCharacter ρ ω) (u : Unr (rec' x _ ρ)) :
-    (sat (rec' x _ ρ)).prod = ω (weilReciprocityMap x ⟨_, (W.phi x).1⟩) := by
-  obtain ⟨n, f, hf⟩ : ∃ (n : ℕ) (f : Fin n → _), rec' x _ ρ = Finset.univ.val.map f := ⟨_, exists_enum _⟩
-  have u' : ∀ i, (f i).1.2 = 0 ∧ IsUnramifiedIrreducible (f i).1.1 := fun i => u (f i) (by rw [hf]; simp)
-  choose a ha hb using fun i => exists_unramified_character_of_unramified W (u' i).2
-  have q0 : (x.q : ℂ) ≠ 0 := by have := (W.phi x).2.2.1; exact_mod_cast (by omega : x.q ≠ 0)
-  have d1 : deg x.k x.P 1 = 0 := ((W.ker x 1 (one_mem _)).1).2 (one_mem _)
-  let σ : x.W →* Mat _ ℂ :=
-    { toFun := fun w => diagonal fun i => a i w * nrm x.k x.P (f i).2 w
-      map_one' := by simp [nrm, d1]
-      map_mul' := fun v w => by
-        rw [diagonal_mul_diagonal]; congr 1; funext i
-        simp only [nrm, map_mul, Subgroup.coe_mul, W.mul x _ v.2 _ w.2, Int.cast_add, add_mul, Complex.cpow_add _ _ q0]
-        ring }
-  have := ((Classical.epsilon_spec H).1 x).cc _ ρ ω _ σ g c ⟨⊥, inferInstance, fun w hw _ => by
-    simp [σ, hb _ w hw, nrm, ((W.ker x w w.2).1).2 hw]⟩ (by
-      funext w
-      rw [show Classical.epsilon IsRecs x _ ρ = _ from hf]
-      rw [chP, Multiset.map_map, ← Finset.sum_eq_multiset_sum, Finset.sum_apply]
-      by_cases h : w ∈ x.W <;> simp [ch, subgroupExtendByZero₃, h, σ, Matrix.trace, seg, (u' _).1, ha])
-    ⟨_, (W.phi x).1⟩
-  rw [← this, hf]
-  rw [sat, Multiset.map_map, ← Finset.prod_eq_multiset_prod]
-  simp [σ, locOf, ha, subgroupExtendByZero₃, nrm, (W.phi x).2.1]
-  exact Finset.prod_congr rfl fun i _ => congrArg (· * _)
-    ((congrFun (ha i) _).trans (dif_pos (W.phi x).1))
 section
 variable {F : Type} [Field F] [NumberField F]
 theorem fin_order (ω : Hecke F) (h : ∀ a, ω.χ (a, 1) = 1) : ∃ n : ℕ, 0 < n ∧ ∀ x, ω.χ x ^ n = 1 := by
@@ -172,15 +142,6 @@ theorem dual_tw (π : Cusp F (Fin m)) (η : Hecke F) : (π.tw η).dual = π.dual
 end
 variable (K : GaloisRepresentationFacts)
 include K
-theorem wt_sym {F : Type} [Field F] [NumberField F] [IsCMField F] {π : Cusp F (Fin m)} (h : π.IsRegularAlgebraicConjSelfDual) {a}
-    (w : π.Wt a) (τ : F →+* ℂ) (i) :
-    a (τ.comp (IsCMField.complexConj F).toRingEquiv.symm.toRingHom) i = -a τ i.rev := by
-  have h1 : (π.cj (IsCMField.complexConj F).toRingEquiv).Wt _ := weight_of_embeddingParam_eq K
-    (fun τ => τ.comp (IsCMField.complexConj F).toRingEquiv.symm.toRingHom) (fun τ => by
-      rw [← ((K.wtOps F m π).1 _).2.2.2.2.2 (IsCMField.complexConj F).toRingEquiv]
-      congr 2; ext; simp) w
-  rw [h.2] at h1
-  exact congrFun (congrFun ((K.wtOps F m _).2.1 _ _ h1 ((K.wtOps F m π).2.2.1 a w)) τ) i
 end AutomorphicRepresentationsGL
 end
 end

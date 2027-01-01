@@ -72,9 +72,6 @@ theorem sat_shift (hq : l.q ≠ 0) (x) (φ : l.Par) :
 @[simp] theorem parameterEpsilon_zero (s) : parameterEpsilon (0 : l.Par) s = 1 := by simp [parameterEpsilon]
 theorem parameterLFactorInv_shift (x : ℝ) (φ : l.Par) (s) : ParameterLFactorInv (shift x φ) s = ParameterLFactorInv φ (s + x) := by
   simp [ParameterLFactorInv, shift, add_assoc, add_comm (x : ℂ)]
-theorem parameterEpsilon_shift (x : ℝ) (φ : l.Par) (s) : parameterEpsilon (shift x φ) s = parameterEpsilon φ (s + x) := by
-  simp [parameterEpsilon, shift, add_assoc, add_comm (x : ℂ)]
-
 namespace Laws
 variable (H : l.Laws)
 include H
@@ -132,11 +129,6 @@ theorem satakeClass_tensorParameter (hq : l.q ≠ 0) {φ ψ : l.Par} (h : Unr φ
   obtain ⟨c, e', -, hc⟩ := H.unramifiedTensor₂ _ _ (h a ha) (h' b hb)
   rw [e', Multiset.map_singleton, hc]; push_cast
   rw [neg_add, Complex.cpow_add _ _ (by exact_mod_cast hq)]; congr 1; ring
-theorem trPow_satake_tensorParameter (hq : l.q ≠ 0) {φ ψ : l.Par} (h : Unr φ) (h' : Unr ψ) (k) :
-    DirichletSeriesPositivity.trPow (sat (tenP φ ψ)) k = DirichletSeriesPositivity.trPow (sat φ) k * DirichletSeriesPositivity.trPow (sat ψ) k := by
-  rw [H.satakeClass_tensorParameter hq h h']
-  simp [DirichletSeriesPositivity.trPow, Multiset.map_bind, Multiset.sum_bind, mul_pow, Multiset.sum_map_mul_left,
-    Multiset.sum_map_mul_right]
 theorem sat_dual {φ : l.Par} (h : Unr φ) : sat (dualP φ) = (sat φ).map (·⁻¹) := by
   simp only [sat, dualP, Multiset.map_map, Function.comp_def]
   refine Multiset.map_congr rfl fun a ha => ?_
@@ -146,17 +138,6 @@ theorem norm_sat (hq : 0 < l.q) {φ : l.Par} (h : Unr φ) {α} (hα : α ∈ sat
   obtain ⟨a, ha, rfl⟩ := Multiset.mem_map.1 hα
   refine ⟨a, ha, ?_⟩
   rw [norm_mul, (H.unr_dim _ (h a ha)).2, one_mul, Complex.norm_cpow_eq_rpow_re_of_pos hq]; simp
-theorem stable_sat (hq : 0 < l.q) {φ : l.Par} (h : Unr φ)
-    (e : φ.map (fun a => (a.1, -a.2)) = φ) : DirichletSeriesPositivity.Stable (sat φ) := by
-  unfold DirichletSeriesPositivity.Stable
-  conv_rhs => rw [← e]
-  simp only [sat, Multiset.map_map, Function.comp_def]
-  refine Multiset.map_congr rfl fun a ha => ?_
-  have h1 := (H.unr_dim _ (h a ha)).2
-  have : ((l.q : ℂ) ^ (-(a.2 : ℂ))) = ((l.q ^ (-a.2) : ℝ) : ℂ) := by
-    rw [Complex.ofReal_cpow hq.le]; simp
-  rw [map_mul, mul_inv, this, Complex.conj_ofReal, ← this, ← Complex.inv_eq_conj h1, inv_inv,
-    Complex.cpow_neg]; simp
 end Laws
 end Loc
 end SymmetricPowerDeduction
@@ -239,19 +220,6 @@ theorem AutomorphicData.HasPartialEulerProduct.congr {c c' : TotallyRealFieldFin
   refine ⟨y, ?_, rfl⟩
   convert a using 1
   ext x; simp [term, e x.1.1 x.1.2]
-theorem tr_shift (H : LocalFacts W) (x : ℝ) (φ : W.Fam K) (v k) :
-    tr (shiftFamily x φ) v k = tr φ v k * (qv v : ℂ) ^ (-((k : ℂ) * x)) := by
-  have hq : (W.loc K (.inl v)).q ≠ 0 := by rw [H.q_eq]; exact_mod_cast residueCard_cast_ne_zero₇ v
-  simp only [tr, shiftFamily, sat_shift hq, DirichletSeriesPositivity.trPow, Multiset.map_map, Function.comp_def, mul_pow,
-    Multiset.sum_map_mul_right, H.q_eq]
-  rw [← Complex.cpow_nat_mul]; simp
-theorem eul_shift (H : LocalFacts W) (x : ℝ) (φ : W.Fam K) {S s z} :
-    HasPartialEulerProduct (tr (shiftFamily x φ)) S s z ↔ HasPartialEulerProduct (tr φ) S (s + x) z := by
-  have : term (tr (shiftFamily x φ)) S s = term (tr φ) S (s + x) := by
-    ext y; simp only [term, tr_shift H]
-    rw [mul_assoc, ← Complex.cpow_add _ _ (residueCard_cast_ne_zero₇ _)]; push_cast; ring_nf
-  simp [HasPartialEulerProduct, this]
-
 theorem AutomorphicData.IsLam.add {φ ψ : W.Fam K} {P Q f g} (h : IsLam φ P f) (h' : IsLam ψ Q g) :
     IsLam (φ + ψ) (P * Q) (f * g) := by
   filter_upwards [h, h'] with S ⟨x, hx⟩ ⟨y, hy⟩
@@ -261,20 +229,10 @@ theorem AutomorphicData.IsLam.add {φ ψ : W.Fam K} {P Q f g} (h : IsLam φ P f)
   refine ⟨z * z', tr_add φ ψ ▸ a.add a', ?_⟩
   simp only [Pi.add_apply, Pi.mul_apply, parameterLFactorInv_add, Finset.prod_mul_distrib]
   linear_combination (g s * ∏ v ∈ S, ParameterLFactorInv (ψ v) s) * b + P s * z * b'
-theorem AutomorphicData.IsLam.shift (H : LocalFacts W) {φ : W.Fam K} {P f} (x : ℝ) (h : IsLam φ P f) :
-    IsLam (shiftFamily x φ) (fun s => P (s + x)) fun s => f (s + x) := by
-  filter_upwards [h] with S ⟨y, hy⟩
-  refine ⟨y - x, fun s hs => ?_⟩
-  obtain ⟨z, a, b⟩ := hy (s + x) (by simp; linarith)
-  exact ⟨z, (eul_shift H x φ).2 a, by simpa [shiftFamily, parameterLFactorInv_shift] using b⟩
 theorem AutomorphicData.IsEps.add {φ ψ : W.Fam K} {e e'} (h : IsEps φ e) (h' : IsEps ψ e') :
     IsEps (φ + ψ) (e * e') := by
   filter_upwards [h, h'] with S a b s
   simp [a s, b s, Finset.prod_mul_distrib]
-theorem AutomorphicData.IsEps.shift {φ : W.Fam K} {e} (x : ℝ) (h : IsEps φ e) :
-    IsEps (shiftFamily x φ) fun s => e (s + x) := by
-  filter_upwards [h] with S a s
-  simp [a, shiftFamily, parameterEpsilon_shift]
 theorem ne_ex {P : ℂ → ℂ} (h : P ≠ 0) : ∃ s, P s ≠ 0 := Function.ne_iff.1 h
 end SymmetricPowerDeduction
 end
@@ -360,48 +318,10 @@ theorem rk_pos {F K : TotallyRealSubfield} (h : F ≤ K) : 0 < rk F K :=
 theorem Spread.mono {n L L' : ℕ} {lam : Fin n → ℕ} (h : Spread L lam) (hL : L' ≤ L) :
     Spread L' lam := ⟨h.1, h.2.1, fun ε a b => le_trans (by exact_mod_cast hL) (h.2.2 ε a b)⟩
 
-theorem Spread.gap {n L : ℕ} {lam : Fin n → ℕ} (h : Spread L lam) {p p' : ℂ} (hp : p ∈ symmetricWeights lam)
-    (hp' : p' ∈ symmetricWeights lam) (hne : p ≠ p') : (L : ℝ) ≤ ‖p - p'‖ := by
-  classical
-  have one : ∀ (i) (s : ℤ), s = 1 ∨ s = -1 → (L : ℤ) ≤ |s * lam i| := fun i s hs => by
-    have := h.2.2 (Pi.single i s) (fun j => by by_cases e : j = i <;> simp [e, Pi.single_apply]; omega)
-      (fun e => by have := congrFun e i; simp at this; omega)
-    simpa [Pi.single_apply] using this
-  have two : ∀ (i j) (s t : ℤ), s = 1 ∨ s = -1 → t = 1 ∨ t = -1 → s * lam i ≠ t * lam j →
-      (L : ℤ) ≤ |s * lam i - t * lam j| := fun i j s t hs ht hn => by
-    by_cases e : i = j
-    · subst e
-      have := one i 1 (Or.inl rfl)
-      rcases hs with rfl | rfl <;> rcases ht with rfl | rfl <;> simp at hn this ⊢ <;>
-        first | omega | (rw [le_abs]; omega)
-    · have := h.2.2 (Pi.single i s + Pi.single j (-t)) (fun k => by
-          by_cases e1 : k = i <;> by_cases e2 : k = j <;> simp [e1, e2, Pi.single_apply, e, Ne.symm e]
-            <;> omega)
-        (fun e' => by have := congrFun e' i; simp [Pi.single_apply, e] at this; omega)
-      simpa [Pi.single_apply, add_mul, Finset.sum_add_distrib, sub_eq_add_neg] using this
-  have key : ∀ p ∈ symmetricWeights lam, p = ((0 : ℤ) : ℂ) ∨
-      ∃ (i : Fin n) (s : ℤ), (s = 1 ∨ s = -1) ∧ p = ((s * lam i : ℤ) : ℂ) := fun p hp => by
-    simp only [symmetricWeights, Multiset.mem_cons, Multiset.mem_add, Multiset.mem_map] at hp
-    rcases hp with rfl | ⟨i, -, rfl⟩ | ⟨i, -, rfl⟩
-    · simp
-    · exact .inr ⟨i, 1, by simp, by simp⟩
-    · exact .inr ⟨i, -1, by simp, by simp⟩
-  have fin : ∀ a b : ℤ, (L : ℤ) ≤ |a - b| → (L : ℝ) ≤ ‖(a : ℂ) - b‖ := fun a b e => by
-    rw [← Int.cast_sub, Complex.norm_intCast]; exact_mod_cast e
-  rcases key p hp with rfl | ⟨i, s, hs, rfl⟩ <;> rcases key p' hp' with rfl | ⟨j, t, ht, rfl⟩
-  · exact absurd rfl hne
-  · exact fin _ _ (by simpa using one j t ht)
-  · exact fin _ _ (by simpa using one i s hs)
-  · exact fin _ _ (two i j s t hs ht fun e => hne (by rw [e]))
 end SymmetricPowerDeduction
 end
 namespace SymmetricPowerDeduction.Ex
 open Loc
-noncomputable def realLoc : Loc :=
-  { Irr := RI, dim := RI.dim, one := .inl (false, 0), dual := RI.dual, ten := RI.realWeilTensorDecomposition, cu := id,
-    len := fun _ => 1, unr := fun _ => False, ev := fun _ => 1, q := 1, Linv := RI.RealWeilLFactorInv,
-    eps := fun _ _ => 1 }
-
 theorem D_pos (k : ℕ+) (t : ℝ) : RI.D k t = {.inr (k, t)} := by simp [RI.D]; rfl
 theorem D_zero (t : ℝ) : RI.D 0 t = {.inl (false, t), .inl (true, t)} := by simp [RI.D]
 theorem realWeilD_tensor_character (k : ℕ) (t : ℝ) (e u) : (RI.D k t).bind (RI.realWeilTensorDecomposition · (.inl (e, u))) = RI.D k (t + u) := by
@@ -414,115 +334,11 @@ theorem realWeilD_tensor_twoDim (k : ℕ) (t : ℝ) (l : ℕ+) (u) : (RI.D k t).
   rcases k with _ | k
   · simp [D_zero, RI.realWeilTensorDecomposition, D_pos]
   · simp [RI.D, RI.realWeilTensorDecomposition]
-theorem tensor_comm₂ (a b : RI) : a.realWeilTensorDecomposition b = b.realWeilTensorDecomposition a := by
-  rcases a with ⟨e, t⟩ | ⟨k, t⟩ <;> rcases b with ⟨e', t'⟩ | ⟨k', t'⟩ <;>
-    simp [RI.realWeilTensorDecomposition, add_comm, Bool.xor_comm]
-  congr 1; omega
-theorem four (f : ℕ → Multiset RI) (a b c : ℕ) :
-    f (a + b + c) + f (((a + b : ℕ) : ℤ) - c).natAbs + (f (((a : ℤ) - b).natAbs + c)
-      + f (((((a : ℤ) - b).natAbs : ℕ) : ℤ) - c).natAbs)
-    = f (a + b + c) + (f ((a : ℤ) + b - c).natAbs + f ((a : ℤ) - b + c).natAbs
-      + f (-(a : ℤ) + b + c).natAbs) := by
-  rw [add_assoc, add_assoc (f _) (f _) (f _)]
-  congr 2
-  rcases le_total a b with h | h
-  · rw [add_comm]; congr 2 <;> omega
-  · congr 2 <;> omega
 theorem ll (a b) : RI.realWeilTensorDecomposition (.inl a) (.inl b) = {.inl (xor a.1 b.1, a.2 + b.2)} := rfl
 theorem lr (a b) : RI.realWeilTensorDecomposition (.inl a) (.inr b) = {.inr (b.1, a.2 + b.2)} := rfl
 theorem rl (a b) : RI.realWeilTensorDecomposition (.inr a) (.inl b) = {.inr (a.1, a.2 + b.2)} := rfl
 theorem rr (a b) : RI.realWeilTensorDecomposition (.inr a) (.inr b) = RI.D (a.1 + b.1) (a.2 + b.2)
     + RI.D (((a.1 : ℕ) : ℤ) - (b.1 : ℕ)).natAbs (a.2 + b.2) := rfl
-theorem tensor_assoc₂ (a b c : RI) : (a.realWeilTensorDecomposition b).bind (RI.realWeilTensorDecomposition · c) = (b.realWeilTensorDecomposition c).bind (RI.realWeilTensorDecomposition · a) := by
-  rcases a with ⟨e, t⟩ | ⟨k, t⟩ <;> rcases b with ⟨e', t'⟩ | ⟨k', t'⟩ <;>
-    rcases c with ⟨e'', t''⟩ | ⟨k'', t''⟩ <;>
-    simp only [ll, lr, rl, rr, Multiset.singleton_bind, Multiset.add_bind, realWeilD_tensor_character, realWeilD_tensor_twoDim,
-      show t' + t'' + t = t + t' + t'' by ring]
-  · cases e <;> cases e' <;> cases e'' <;> rfl
-  · congr 2 <;> omega
-  · congr 2 <;> omega
-  · have a := four (RI.D · (t + t' + t'')) k k' k''
-    have b := four (RI.D · (t + t' + t'')) k' k'' k
-    rw [a, b, ← add_rotate (RI.D (Int.natAbs _) _)]
-    congr 2
-    · omega
-    · congr 2 <;> omega
-    · congr 2; omega
-theorem mem_D {k t c} (h : c ∈ RI.D k t) : (k = 0 ∧ ∃ e, c = .inl (e, t)) ∨
-    ∃ l : ℕ+, (l : ℕ) = k ∧ c = .inr (l, t) := by
-  unfold RI.D at h; split_ifs at h with hk
-  · exact .inr ⟨_, rfl, by simpa using h⟩
-  · exact .inl ⟨by omega, by simp at h; rcases h with h | h <;> exact ⟨_, h⟩⟩
-theorem D_mem {k : ℕ} {l : ℕ+} (h : k = l) (t) : Sum.inr (l, t) ∈ RI.D k t := by simp [h, D_pos]
-theorem frob (a b c : RI) (h : c ∈ a.realWeilTensorDecomposition b) : b ∈ a.dual.realWeilTensorDecomposition c := by
-  rcases a with ⟨e, t⟩ | ⟨k, t⟩ <;> rcases b with ⟨e', t'⟩ | ⟨k', t'⟩ <;>
-    simp only [ll, lr, rl, rr, Multiset.mem_singleton, Multiset.mem_add] at h
-  · subst h; cases e <;> cases e' <;> simp [RI.dual, ll]
-  · subst h; simp [RI.dual, lr]
-  · subst h; cases e' <;> simp [RI.dual, rr, D_zero]
-  · rcases h with h | h <;> rcases mem_D h with ⟨h0, e, rfl⟩ | ⟨l, hl, rfl⟩
-    · have := k.pos; omega
-    · simp only [RI.dual, Sum.map_inr, rr, neg_add_cancel_left, Multiset.mem_add]
-      exact .inr (D_mem (by omega) _)
-    · have : k = k' := PNat.eq (by omega)
-      simp [RI.dual, rl, this]
-    · simp only [RI.dual, Sum.map_inr, rr, neg_add_cancel_left, Multiset.mem_add]
-      rcases le_total (k : ℕ) k' with h | h
-      exacts [.inl (D_mem (by omega) _), .inr (D_mem (by omega) _)]
-theorem D_dual (k t) : (RI.D k t).map RI.dual = RI.D k (-t) := by
-  unfold RI.D; split_ifs <;> simp [RI.dual]
-theorem D_dim (k t) : ((RI.D k t).map RI.dim).sum = 2 := by
-  unfold RI.D; split_ifs <;> simp [RI.dim]
-theorem sup_id (φ : realLoc.Par) : sup φ = φ := by
-  simp only [sup, realLoc, Multiset.range_succ, Multiset.range_zero]
-  simp; exact (Multiset.bind_singleton φ id).trans (Multiset.map_id φ)
-
-theorem laws : realLoc.Laws where
-  tensorComm₂ φ ψ := by
-    rw [tenP, tenP, Multiset.bind_bind]
-    simp only [realLoc, tensor_comm₂, add_comm]
-  tensorAssoc₂ φ ψ χ := by
-    simp only [tenP, Multiset.bind_assoc, Multiset.bind_map]
-    refine Multiset.bind_congr fun a _ => Multiset.bind_congr fun b _ => ?_
-    rw [Multiset.bind_bind]
-    refine Multiset.bind_congr fun c _ => ?_
-    have := congrArg (Multiset.map fun x => (x, a.2 + b.2 + c.2)) (tensor_assoc₂ a.1 b.1 c.1)
-    simp only [Multiset.map_bind, tensor_comm₂ _ a.1] at this
-    simpa only [realLoc, add_assoc, tensor_comm₂ _ a.1] using this
-  oneTensor := by rintro (a | a) <;> simp [realLoc, ll, lr] <;> rfl
-  dimTensor := by rintro (a | a) (b | b) <;> simp [realLoc, ll, lr, rl, rr, D_dim] <;> rfl
-  dim_one := rfl
-  dual_one := by simp [realLoc, RI.dual]
-  dual_dual := by rintro (a | a) <;> simp [realLoc, RI.dual]
-  dim_dual := by rintro (a | a) <;> rfl
-  dual_tensor₂ := by
-    rintro (a | a) (b | b) <;> simp [realLoc, ll, lr, rl, rr, D_dual] <;>
-      simp [RI.dual, ll, lr, rl, rr, add_comm]
-  frob := frob
-  len_pos _ := le_rfl
-  len_le := by rintro (a | a) <;> simp [realLoc, RI.dim]
-  length_cuspidalPart _ := rfl
-  cuspidalPart_eq_self _ _ := rfl
-  supTensor φ ψ := by simp only [sup_id]
-  sup_dual φ := by simp only [sup_id]
-  L_diff := by
-    rintro (a | a)
-    · refine ⟨Complex.differentiable_Gammaℝ_inv.comp (by fun_prop), 1 - a.2 * Complex.I, ?_⟩
-      refine inv_ne_zero (Complex.Gammaℝ_ne_zero_of_re_pos ?_); simp; positivity
-    · refine ⟨?_, 1 - a.2 * Complex.I, inv_ne_zero ?_⟩
-      · have : Differentiable ℂ fun s : ℂ => (Complex.Gammaℂ s)⁻¹ := by
-          simp only [← Complex.Gammaℝ_mul_Gammaℝ_add_one, mul_inv]
-          exact Complex.differentiable_Gammaℝ_inv.mul
-            (Complex.differentiable_Gammaℝ_inv.comp (by fun_prop))
-        exact this.comp (by fun_prop)
-      · rw [← Complex.Gammaℝ_mul_Gammaℝ_add_one]
-        refine mul_ne_zero (Complex.Gammaℝ_ne_zero_of_re_pos ?_)
-          (Complex.Gammaℝ_ne_zero_of_re_pos ?_) <;> simp <;> positivity
-  eps_diff _ := ⟨differentiable_const _, fun _ => one_ne_zero⟩
-  gam φ s := by simp only [sup_id]
-  unr_dim _ h := h.elim
-  unramifiedTensor₂ _ _ h := h.elim
-  unr_dual _ h := h.elim
 end SymmetricPowerDeduction.Ex
 section
 open Complex Filter

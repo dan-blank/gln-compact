@@ -73,9 +73,6 @@ theorem relVal_le (h : ∀ᶠ u in atTop, relVal (A u) (B u) ≤ a) : relVal (v 
 theorem dist_le (h : ∀ᶠ u in atTop, dist (A u) (B u) ≤ a) : dist (v A) (v B) ≤ a :=
   le_of_tendsto (v.tendsto_dist A B) (v.le_atTop h)
 
-theorem mono (h : ∀ᶠ u in atTop, A u ≤ B u) : v A ≤ v B :=
-  relVal_nonpos_iff.1 (v.relVal_le (h.mono fun _ => relVal_nonpos_iff.2))
-
 end Value
 
 end FontaineMazurTheory.Monodromy

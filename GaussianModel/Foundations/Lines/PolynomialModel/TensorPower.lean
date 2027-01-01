@@ -135,37 +135,4 @@ theorem Within.isPacking (c : (Site → B) → ι) (e : ∀ i η, c (t i η) = i
   · replace z := (Mat.pull_app ..).symm.trans z
     exact funext₂ (Sum.rec (fun i η => (h i η).trans (congrFun₂ z () _)) (congrFun₂ z))
 
-theorem exists_swap (g : Perm Site) (X : (lin K B).Sub ι) {A : Set Site} (o : On A X) :
-    ∃ Θ, IsPacking Θ ∧ On {s ∈ A ∪ g '' A | g s ≠ s} Θ ∧ turn Θ X = perm g X := by
-  classical
-  obtain ⟨S, h⟩ := exists_local X
-  let U := {s ∈ S | s ∈ A ∧ g s ≠ s}
-  let T := U ∪ U.image g
-  obtain ⟨k, e⟩ := Perm.exists_extending_pair (β := T) (fun s : U => ⟨s, by simp [T]⟩) (fun s => ⟨g s, by simp [T]⟩)
-    (fun _ _ => by simp) fun _ _ => by simp
-  obtain ⟨k, e, f⟩ : ∃ k : Perm Site, (∀ s ∈ U, k s = g s) ∧ ∀ s ∉ T, k s = s :=
-    ⟨.ofSubtype k, fun s m => (Perm.ofSubtype_apply_of_mem k _).trans (congrArg Subtype.val (e ⟨s, m⟩)), fun _ => Perm.ofSubtype_apply_of_not_mem k⟩
-  have l : ↑T ⊆ {s ∈ A ∪ g '' A | g s ≠ s} := fun s m => by
-    simp only [T, U, Finset.mem_coe, Finset.mem_union, Finset.mem_image, Finset.mem_filter] at m
-    obtain ⟨-, a, n⟩ | ⟨s, ⟨-, a, n⟩, rfl⟩ := m
-    exacts [⟨.inl a, n⟩, ⟨.inr ⟨s, a, rfl⟩, g.injective.ne n⟩]
-  have w : Within (B := B) T fun (_ : Unit) η s => η (k.symm s) := fun _ η ω => funext fun s => by
-    by_cases m : s ∈ T
-    · have : k.symm s ∈ T := by_contra fun n => n (by rwa [← f _ n, apply_symm_apply])
-      simp only [Finset.piecewise, m, this, ite_true]
-    · simp only [Finset.piecewise, k.symm_apply_eq.2 (f s m).symm, m, ite_false]
-  refine ⟨(w.graph K), w.isPacking (fun _ => ()) (fun _ _ => rfl) (fun η => ⟨(), η ∘ k, by simp⟩) fun _ => ⟨id, fun _ _ => rfl⟩,
-    On.mono w.on l, .trans ?_ (On.congr (g := k) (On.inter h.on o) fun s m => ?_)⟩
-  · exact Lin.Sub.ext fun y => mem_turn.trans ⟨fun ⟨x, m, e⟩ => mem_move.2 (by convert m; exact funext₂ fun i η => (e i () η).symm),
-      fun m => ⟨_, mem_move.1 m, fun _ _ _ => rfl⟩⟩
-  · by_cases q : g s = s
-    · rw [q, f s fun m => (l m).2 q]
-    · exact e s (Finset.mem_filter.2 ⟨m.1, m.2, q⟩)
-
-theorem exists_packing {E : Type} (e : B ≃ ι × E) : ∃ Φ : (lin K B).Sub (ι ⊕ Unit), IsPacking Φ := by
-  obtain ⟨s⟩ : Nonempty Site := inferInstance
-  have w : Within {s} fun i η => Function.update η s (e.symm (i, (e (η s)).2)) := fun i η ω => by simp [Finset.piecewise_singleton]
-  exact ⟨w.graph K, w.isPacking (fun η => (e (η s)).1) (by simp) (fun η => ⟨(e (η s)).1, η, by simp⟩)
-    fun i => ⟨fun η => Function.update η s (e.symm (i, (e (η s)).2)), by simp⟩⟩
-
 end GaussianFoundations.Lines.Example

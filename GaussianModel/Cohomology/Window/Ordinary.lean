@@ -49,14 +49,6 @@ theorem Split.map (h : κ.Split) (q : Map Z X) : (κ.map q).Split := fun P p n =
   obtain ⟨z, n, s, e⟩ := h (P.comap q.ring) inferInstance fun l => n (q.irr_le.trans (p.radical_le_iff.2 (Ideal.map_le_iff_le_comap.2 l)))
   exact ⟨q.ring z, n, s.map q.ring, by rw [← Matrix.map_mul, ← Matrix.map_mul, e]; ext; simp⟩
 
-open Kronecker in
-theorem Split.tensor {κ' : LineBundleSumMap X m' n'} (h : κ.Split) (h' : κ'.Split) : (κ.tensor κ').Split := fun P p n => by
-  obtain ⟨z, a, s, e⟩ := h P p n
-  obtain ⟨z', a', s', e'⟩ := h' P p n
-  refine ⟨_, p.mul_notMem a a', s ⊗ₖ s', ?_⟩
-  change κ.mat ⊗ₖ κ'.mat * _ * κ.mat ⊗ₖ κ'.mat = _ • κ.mat ⊗ₖ κ'.mat
-  rw [← Matrix.mul_kronecker_mul, ← Matrix.mul_kronecker_mul, e, e', Matrix.smul_kronecker, Matrix.kronecker_smul, smul_smul]
-
 end LineBundleSumMap
 
 def homotopic {A : Type} [CommRing A] [DecidableEq m] (b : Matrix l m A) (a : Matrix m n A) : Ideal A where

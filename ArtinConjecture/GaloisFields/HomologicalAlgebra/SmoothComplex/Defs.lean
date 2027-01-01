@@ -89,15 +89,6 @@ def ambientCoboundary : AmbientModule₄ n X →ₗ[O X] AmbientModule₄ n X wh
 variable (X) in
 def inf (Y : Submodule k (n → k)) : Submodule ℂ (n × X.Φ → ℂ) := Submodule.span ℂ (emb X.Φ '' (Y : Set (n → k)))
 
-variable (X) in
-def matInf (M : Matrix n n' k) (z : n' × X.Φ → ℂ) : n × X.Φ → ℂ := fun a => ∑ j, a.2.1 (M a.1 j) * z (j, a.2)
-
-variable (X) in
-def pull (M : Matrix n n' k) : AmbientModule₄ n X →ₗ[O X] AmbientModule₄ n' X where
-  toFun f s z := f (s.map (M *ᵥ ·)) (matInf X M z)
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
 variable (n X) in
 def ev : AmbientModule₄ n X →ₗ[O X] ℂ where
   toFun f := f [0] 0
@@ -172,9 +163,4 @@ def toX (l : ℕ) (𝕏 : Submodule k (n → k)) : ω W →ₗ[O X] ωX W l 𝕏
 def D (l : ℕ) (𝕏 : Submodule k (n → k)) : Cx (O X) (AmbientModule₄ n X × AmbientModule₄ n X) :=
   Cx.fib (TranslationCoinvariantsComplex W l 𝕏 ⊤) (TranslationCoinvariantsComplex W l 𝕏 (perp W 𝕏)) (C W (perp W 𝕏))
 
-variable (n X) in
-def evD : AmbientModule₄ n X × AmbientModule₄ n X →ₗ[O X] ℂ := ev n X ∘ₗ LinearMap.snd _ _ _
-
-variable (X) in
-def pullbackOnPairs (M : Matrix n n' k) : AmbientModule₄ n X × AmbientModule₄ n X →ₗ[O X] AmbientModule₄ n' X × AmbientModule₄ n' X := (pull X M).prodMap (pull X M)
 end ArtinGalois.SmoothComplexQuotients

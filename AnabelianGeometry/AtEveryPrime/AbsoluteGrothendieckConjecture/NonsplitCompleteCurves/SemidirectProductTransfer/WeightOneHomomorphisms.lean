@@ -48,18 +48,6 @@ theorem weightOneForm_transfer_of_mulEquiv_atEveryPrime {KK : Type} [Field KK] [
       H n G io (fun σ => ψ (q σ)) L x0 F hL D hs hx hxL hD0 (AbsoluteGrothendieck.CrossedProductTowers.OM.gaussField_ev_mono hEv fun σ hσ =>
         ⟨⟨hD _ hσ.1.1, (hV' _).1 hσ.1.2⟩, fun z => by rw [hσ.2, ha _ hσ.1.1]⟩)
 
-def semidirectProductCoordinatesAtEveryPrime (A : AbsoluteGrothendieck.ClosedSurfaceGroupGalois.L0.ArithAtEveryPrime X) : tf_Ex (fun τ : A.G1 => A.ρ1 τ) (AbsoluteGrothendieck.ClosedSurfaceTowers.CrossedProductTowers.ArithSemidirectProductAtEveryPrime A) where
-  l := SemidirectProduct.left
-  r := SemidirectProduct.rightHom
-  i := SemidirectProduct.inl
-  pr a b := ⟨a, b⟩
-  fst_pair₂ _ _ := rfl
-  rightCoordPair _ _ := rfl
-  eq _ _ h1 h2 := SemidirectProduct.ext h1 h2
-  l_i _ := rfl
-  r_i _ := rfl
-  cj e v := SemidirectProduct.ext (by simp) (by simp)
-
 end
 
 end AbsoluteGrothendieck.SurfaceGroupCrossedProduct.Tf

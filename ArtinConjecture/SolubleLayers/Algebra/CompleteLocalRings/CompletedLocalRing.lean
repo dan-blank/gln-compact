@@ -66,22 +66,5 @@ theorem exists_lift {B : Type} [CommRing B] [IsLocalRing B] [IsAdicComplete (max
   intro a ha
   simpa [hF, hf] using ha
 
-theorem injective_of_principal {O B : Type} [CommRing O] [IsLocalRing O] [IsHausdorff (maximalIdeal O) O] [CommRing B]
-    [IsDomain B] {ϖ : O} (h : maximalIdeal O = Ideal.span {ϖ}) (F : O →+* B) {x : O} (hx : x ∈ maximalIdeal O)
-    (hF : F x ≠ 0) : Function.Injective F := by
-  have hϖ : F ϖ ≠ 0 := ne_zero_of_dvd_ne_zero hF (map_dvd F (Ideal.mem_span_singleton.1 (h ▸ hx)))
-  rw [injective_iff_map_eq_zero]
-  intro z hz
-  refine IsHausdorff.haus ‹IsHausdorff (maximalIdeal O) O› z fun n => ?_
-  rw [SModEq.zero, smul_eq_mul, Ideal.mul_top, h, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    obtain ⟨t, rfl⟩ := ih
-    have ht : F t = 0 := by simpa [hϖ] using hz
-    have : t ∈ maximalIdeal O := fun hu => (hu.map F).ne_zero ht
-    rw [pow_succ]
-    exact mul_dvd_mul_left _ (Ideal.mem_span_singleton.1 (h ▸ this))
-
 end CompletedLocal
 end ArtinSoluble

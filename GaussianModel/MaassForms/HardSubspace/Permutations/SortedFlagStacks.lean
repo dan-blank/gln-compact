@@ -25,8 +25,6 @@ def image (e : SitedFieldEmbedding K Ω) : Stack (Q.image e.toEmb) T :=
   ⟨s.P.image e.toEmb, fun t => e (s.F t), by simp [s.uniform], fun a => Partition.off_emb (s.offQ a) e, fun t => Partition.off_emb (s.off t) e,
     fun t => e.mono (s.anti t)⟩
 
-theorem image_U (e : SitedFieldEmbedding K Ω) : (s.image e).U = e s.U := (s.P.map_mix e.toEmb _).symm
-
 theorem dist_mix {F G : ℕ → K.Sub Unit} (f : ∀ t, s.P.Off (F t)) (g : ∀ t, s.P.Off (G t)) :
     dist (s.P.mix (F ·)) (s.P.mix (G ·)) = total T F G / T := by
   rw [s.P.dist_mix (f ·) (g ·), total, sum_range, sum_div]; simp only [s.uniform, inv_mul_eq_div]
@@ -69,43 +67,5 @@ end Stack
 
 theorem exists_sign (A : Set α) : ∃ s : α → ℤˣ, s ⁻¹' {-1} = A := by
   classical exact ⟨fun a => if a ∈ A then -1 else 1, by ext; simp⟩
-
-theorem exists_stacks [Complete K] [Fintype I] [DecidableEq I] [Finite γ] (two : Halves K) (packs : (⊤ : SubField K).HasPackings)
-    (Q : Partition K α) (X : K.Sub Unit) (f : I → α → β) (B : γ → K.Sub Unit) (p : 0 < T) : ∃ s : Finset I → Stack Q T, ∀ S,
-      (∀ i ∈ S, ∀ A, (s S).Lowers (f i ⁻¹' A)) ∧ ∑ i ∈ S, dist (s S).U (s (S.erase i)).U ≤ 2 * T ∧
-      (∀ k, (∀ i ∈ S, SplitsBy Q (f i) (B k)) → dist (s S).U (B k) ≤ dist X (B k)) ∧
-      ∀ k, ∃ B', dist (s S).U B' ≤ dist X (B k) ∧ ∀ A, proj Q A ∈ keeps (B k) → proj Q A ∈ keeps B' := by
-  have : NeZero T := ⟨p.ne'⟩
-  let ρ := act.comp (sign Q)
-  obtain ⟨O, o⟩ := exists_controlsAutomorphisms_family ρ T (fun _ => rk_act _) (H := fun i => {s | ∃ A, s ⁻¹' {-1} = f i ⁻¹' A}) (fun _ => Set.toFinite _) univ
-  choose o c using fun S => o S (subset_univ S)
-  obtain ⟨S₀, cS, x, q, b⟩ := Site.exists_large <| (eventually_on X).and <|
-    (Filter.eventually_all.2 fun a => eventually_on (Q a)).and (Filter.eventually_all.2 fun k => eventually_on (B k))
-  obtain ⟨P, u, -, n⟩ := packs.exists_uniform (Fin T) cS
-  have offQ : Q.In P.Off := fun a => n.off_compl (q a)
-  have off S {Y : K.Sub Unit} (y : On S₀ Y) : ∀ t, P.Off (O S (fun _ => Y) t) := (o S).closed (P.Off ·) (Class.top _) (Class.bot _)
-    (Class.sup _) (Class.inf _) (fun g _ => img_mem (sign_mem Q (proj_mem Q offQ))) fun _ => n.off_compl y
-  let s S : Stack Q T := ⟨P, O S fun _ => X, by simpa using u, offQ, off S x, by
-    simpa [Steps] using (o S).keeps (g := 1) (F := fun _ => X) (by simp [Steps])⟩
-  have d S Y Z (l : total T (O S fun _ => X) Z ≤ total T (fun _ => X) fun _ => Y) (z : ∀ t, P.Off (Z t)) :
-      dist (s S).U (P.mix (Z ·)) ≤ dist X Y :=
-    ((s S).dist_mix (off S x) z).trans_le ((div_le_iff₀' (by positivity)).2 (l.trans (by simp [total])))
-  refine ⟨s, fun S => ⟨fun i m A t => ?_, ?_, fun k h => ?_, fun k => ⟨_, d S _ _ ((o S).contract ..) (off S (b k)), fun A h => ?_⟩⟩⟩
-  · obtain ⟨g, e⟩ := exists_sign (f i ⁻¹' A)
-    exact e ▸ two.proj_mem Q ((s S).anti t) ((o S).steps _ g (Set.mem_iUnion₂.2 ⟨i, m, A, e⟩) t)
-  · have e S' : dist (s S).U (s S').U = _ := (s S).dist_mix (off S x) (off S' x)
-    simp only [e]; rw [← sum_div, div_le_iff₀ (by positivity)]
-    have a : 0 ≤ energy T (O S fun _ => X) := sum_nonneg fun t _ => mul_nonneg t.cast_nonneg (rk_nonneg _)
-    have b : energy T (fun _ => X) ≤ #(range T) • (T : ℝ) := sum_le_card_nsmul _ _ _ fun t m =>
-      (mul_le_of_le_one_right t.cast_nonneg (rk_le_one X)).trans (mod_cast (mem_range.1 m).le)
-    rw [card_range, nsmul_eq_mul] at b; linarith [c S fun _ => X]
-  · refine le_trans (by rw [P.mix_const (n.off_compl (b k))]) (d S _ _ ((o S).idle _ fun g m => ?_) fun _ => n.off_compl (b k))
-    obtain ⟨i, m, A, e⟩ := Set.mem_iUnion₂.1 m
-    exact act_eq_iff.2 (sign_mem Q (e ▸ h i m A))
-  obtain ⟨g, rfl⟩ := exists_sign A
-  have := (o S).closed (fun Y => ρ g Y = Y) (ρ g).map_top (ρ g).map_bot (by simp +contextual) (by simp +contextual)
-    (fun r Y e => by rw [← RelIso.mul_apply, ← map_mul, mul_comm, map_mul, RelIso.mul_apply, e]) fun _ => act_eq_iff.2 (sign_mem Q h)
-  rw [mem_keeps, img_mix _ (proj_mem Q offQ) fun _ => off S (b k) _]
-  exact P.mix_mono fun t => mem_into.1 (two.proj_mem Q le_rfl (this t).le)
 
 end Maass.HardSubspace₂.Permutations

@@ -28,9 +28,6 @@ def capPreimage (hc : Cap A A' U y0 π) (V' : Subgroup Y.F) : Subgroup X.F where
     show π a⁻¹ ∈ V'
     rw [cap_map_inv hc ha.1]; exact V'.inv_mem ha.2⟩
 
-theorem mem_capPreimage (hc : Cap A A' U y0 π) (V' : Subgroup Y.F) (v : X.F) :
-    v ∈ capPreimage hc V' ↔ v ∈ U ∧ π v ∈ V' := Iff.rfl
-
 theorem cap_map_action (hc : Cap A A' U y0 π) (σ : X.H0) (σ' : Y.H0) (he : (σ : padicInertiaSubgroup p) = σ')
     {u : X.F} (hu : u ∈ U) : X.ρ σ u ∈ U ∧ π (X.ρ σ u) = Y.ρ σ' (π u) := by
   let g : A.G1 := ⟨((σ : padicInertiaSubgroup p) : padicAbsGaloisGroup p), (A.mem σ).1 σ.2⟩

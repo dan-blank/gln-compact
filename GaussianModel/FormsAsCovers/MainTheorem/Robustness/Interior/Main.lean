@@ -17,15 +17,6 @@ variable {P ι : Type} [Divisors P] {d : ℕ} {X : Summit.Model P d} {𝒰 : Ult
 theorem Within.abs₀ (w : Within 𝒰 C B (-x) x D) : Slight 𝒰 C fun i => |(D i).1 - (B i).1| - x • (C i).e.1 := by
   simpa using Within.abs (a := 0) (x := x) (B := B) (D := D) (𝒰 := 𝒰) (by simpa)
 
-theorem Based.twist (b : Based 𝒰 C x 1 2 B h) (one : ξ ≤ 1) (dom : ∀ᶠ i in 𝒰, Dom (C i).A (ξ • h i) (α i) ∧ Dom (C i).A ((2⁻¹ : ℝ) • (C i).q) (α₀ i))
-    (s : Slight 𝒰 C fun i => |(α i).1 - (α₀ i).1| - x • (C i).e.1) {n : ℕ} (l : (1 : ℝ) ≤ n) : Based 𝒰 C x 2⁻¹ (n * 2 + 1) (n • B + α₀) (n • h + α) := by
-  refine ⟨((b.nsmul n).1.and dom).mono fun i ⟨m, _, e⟩ => (m.add (w' := -2⁻¹) (k' := 2⁻¹) ⟨?_, ?_⟩).mono, (b.2.and dom).mono fun i ⟨m, e, _⟩ => ?_, ((b.nsmul n).3.add s).le fun i y => ?_⟩
-  · convert e.1 using 1; module
-  · convert add_mem e.2 ((C i).A.nef.smul_mem (r := 2⁻¹) (by simp) (C i).q_le) using 1; module
-  · simpa only [Nat.cast_smul_eq_nsmul] using! (e.of_le m (one.trans l)).1
-  simp only [Pi.add_apply, Pi.sub_apply, Pi.abs_apply, Submodule.coe_add, Pi.smul_apply, smul_eq_mul]
-  grw [add_sub_add_comm, abs_add_le]; linarith [show x * (C i).e.1 y ≤ (x • (C i).e.1)⁺ y from le_posPart _]
-
 theorem IsImage.rank_le {K N η a ε β R₀ Z} {σ : (∀ i, (C i).Mod) → ℝ} {am : ∀ i, IsAmple (C i).A (h i)} (im : IsImage 𝒰 C K η a x ε β R₀) {A R A' R' : ∀ i, Sub ((C i).Y.all.deg (C i).H) (C i).φ}
     (r : Ranks.IsRank 𝒰 (L := fun i => (C i).stage ((Z : ∀ i, Set (Form ((C i).Y.all.deg (C i).H))) i) (am i)) N σ) (f : ∀ i, (A i).IsFinite) (f' : ∀ i, (A' i).IsFinite)
     (b : Bounded N 𝒰 h fun i => (A' i).sp (R' i)) (p : ∀ n ∈ Finset.Icc 1 N, ∀ᶠ i in 𝒰, ∃ B, (C i).InNefDegreeRange 2⁻¹ (K - 1) B ∧

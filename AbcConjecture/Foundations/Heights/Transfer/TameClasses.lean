@@ -219,8 +219,6 @@ theorem Rep.clip (h : S.Rep y x) (a : ℝ≥0) : ∃ y', S.Rep y' (S.ultralimitC
 
 theorem Bdd.tame {a} (h : x ∈ S.Bdd a) : x ∈ S.Tame :=
   ⟨h.imp fun _ hy => hy.1, subset_closure (Set.mem_iUnion.2 ⟨a, h⟩)⟩
-theorem Bdd.mono {a a'} (h : x ∈ S.Bdd a) (ha : a ≤ a') : x ∈ S.Bdd a' :=
-  h.imp fun _ hy => ⟨hy.1, hy.2.mono fun _ hi => hi.of_le (Nat.ceil_mono (by gcongr))⟩
 theorem Bdd.smul {a} (h : x ∈ S.Bdd a) (t : ℝ≥0) : t • x ∈ S.Bdd (t * a) := by
   obtain ⟨y, rep, hy⟩ := h
   obtain ⟨y', rep', -, -, lab⟩ := Rep.smul rep t

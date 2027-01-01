@@ -108,8 +108,6 @@ theorem modulus_of_det {q : ℚ} (e : g.1.det = algebraMap ℚ _ q) : modulus g 
   exact product_formula fun z => g.det.ne_zero (e.trans (by rw [z, map_zero]))
 
 theorem modulus_ratGL (γ : GL (Fin 2) ℚ) : modulus (rationalAdelicGL (ℓ := ℓ) γ) = ‖(γ.1.det : ℚ_[ℓ])‖⁻¹ := modulus_of_det (RingHom.map_det ..).symm
-theorem modulus_realGL (t : GL (Fin 2) ℝ) : modulus (realGL (ℓ := ℓ) t) = |t.1.det| := by simp [modulus_eq]
-
 @[simp] theorem mass_pull (D : Div ℓ) : (pull g D).mass = D.mass / modulus g := by simp only [mass_div, pull_apply, integral_comp_smul]
 @[simp] theorem mass_pullProfile (α : Profile (Shift ℓ)) : (pullProfile g α).mass = α.mass / modulus g := mass_pull g α
 

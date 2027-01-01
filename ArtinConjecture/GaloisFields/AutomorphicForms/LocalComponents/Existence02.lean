@@ -69,14 +69,4 @@ theorem loc_ex (f : RamanujanSelberg.Form F) (hf : ArtinGalois.Aut.Sph f.φ) (v 
       simp only [RamanujanSelberg.hecke, map_mul, hjF]
       exact h
 
-theorem loc_ex' (f : RamanujanSelberg.Form F) {N : ℕ} (hn : f.n = N) (hf : ArtinGalois.Aut.Sph f.φ) (v : RamanujanSelberg.Pl F) :
-    ∃ σ : LocalCorrespondence.Irr (LocalCorrespondence.lf v) N, ArtinGalois.Aut.Loc v (hn ▸ f.φ) σ := by
-  subst hn
-  exact loc_ex f hf v
-
 end ArtinGaloisProofs.LocalComponentExistence₂
-
-theorem ArtinGalois.CuspidalOccurrence.locEx_holds : ArtinGalois.CuspidalOccurrence.LocEx := by
-  unfold ArtinGalois.CuspidalOccurrence.LocEx
-  intro B D f hn hf w
-  exact ArtinGaloisProofs.LocalComponentExistence₂.loc_ex' f hn hf w

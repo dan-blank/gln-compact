@@ -81,12 +81,6 @@ def boxes : Boxes F (flow Λ) (Divisor R div) where
   Divides J φ ψ := Divides R.curve J.ord (extendedProfile Λ φ) (extendedProfile Λ ψ)
   of_le _ _ _ a b l := .of_le (within_band_of_profile a).profile (within_band_of_profile b).profile (band_le_band_iff.2 l)
 
-def tame : AddSubmonoid (flow Λ → ℝ) where
-  carrier := {ψ | Profile ψ ∧ R.curve.square.energy.Tame (extendedProfile Λ ψ)}
-  zero_mem' := ⟨.zero, by convert Zeros.Energy.Tame.zero; ext; simp [extendedProfile, Function.extend_zero]⟩
-  add_mem' {φ ψ} a b := ⟨a.1.add b.1, by
-    convert a.2.add b.2; ext σ; rw [extendedProfile, ← add_zero (0 : Z → ℝ), Function.extend_add]; exact mul_add ..⟩
-
 def IsRational (V : L.Div) : Prop := ∀ t > (0 : ℝ), ∀ ε > 0, ∃ x, Graph.Base.HasZeros ε (t • V) x ∧ N.field x.1.graph ∧
   ∀ g ∈ Λ.group, Z.pos g = 0 → N.act g x.1.graph = x.1.graph
 

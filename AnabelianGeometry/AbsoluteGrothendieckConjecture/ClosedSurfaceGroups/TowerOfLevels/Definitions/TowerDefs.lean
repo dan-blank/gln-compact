@@ -43,7 +43,6 @@ abbrev k (l : ℕ) : ℕ := (S.s l).k
 def ι0 : ∀ l, S.J 0 → S.J l
   | 0 => id
   | l + 1 => fun j => (S.s l).ι (ι0 l j)
-def Big (κ : (M0 : Mod X) → Pt M0 → Mod X → ℕ) : Prop := ∀ l, κ (S.M 0) (S.z 0) (S.M l) ≤ S.k l
 end Sc
 
 structure Ap {X : Ctx p} (A : Arith X.toBase) extends Sc A where

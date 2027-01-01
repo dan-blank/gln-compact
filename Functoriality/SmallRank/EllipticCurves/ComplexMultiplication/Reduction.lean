@@ -13,7 +13,6 @@ noncomputable section
 namespace TotallyRealModularity.X
 def ReductionEndomorphismsOfInputs : Prop := KernelDivisorComparison → FrobeniusQuotientEndomorphism → GaloisFrobeniusCombinationOnTorsion → ExistsNonsquareDegreeOnReductions
 def CMCriterionAlgClosureOfInputs : Prop := ExistsNonsquareDegreeOnReductions → EndomorphismLiftCharZero → EndomorphismRationality → CMCriterionAlgClosure
-def CMCritOf : Prop := CMTypeViaPrimes → CMCriterionAlgClosure → SerreCMCriterion
 end TotallyRealModularity.X
 end
 end

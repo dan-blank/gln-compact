@@ -69,12 +69,5 @@ theorem weil_twist_saturation_La (hU5 : U5) (E : El P b a ε) (Y : TiltedEllipti
   rw [h2]
   exact AddSubgroup.subset_closure ⟨i', u', hj'⟩
 
-theorem saturation_Lv_comp {M : GaussModel b F} {τ : Au l → ConstantPreservingAut₃ Ω F} {S : Sv P r} (X : ModelInDiscsAtInfinity M τ S.C) (E : El P b a ε) {V : Type}
-    [AddCommGroup V] [Module ℚ_[l] V] (ι : V →ₗ[ℚ_[l]] S.Z) (x : CoverHom E S) (hx : IsInSaturation (InducedHomLattice X E) x) : IsInSaturation (MapSubgroupAlongEmbedding X E ι) (x ∘ₗ ι) := by
-  obtain ⟨N, hN, h⟩ := hx
-  refine ⟨N, hN, ?_⟩
-  rw [← LinearMap.smul_comp]
-  exact AddSubgroup.subset_closure ⟨_, h, rfl⟩
-
 end L
 end PadicSections.G.LocalCurveModels

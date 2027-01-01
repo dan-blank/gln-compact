@@ -16,12 +16,6 @@ structure Means (R : ℕ) where
   subset (b) : T b ⊆ .Icc 1 R
   root (b) : (∏ t ∈ T b, (X - (t : ℤ[X]))).aeval (Λ b) = 0
 
-structure Matching (R : ℕ) (ε : ℝ) (Z : ℕ) (d : β → A[X]) extends Means A R where
-  σ : Bool → A[X]
-  comm (b i k) : Commute (Λ b) ((d i).coeff k)
-  onto : ∃ z : ℕ, ∀ b, 1 - ε ≤ ‖(σ b).eval (z : A)‖
-  rank {z : ℕ} : z < Z → Mx.rk (.of fun b (i : Option β) => (i.elim 1 d).eval (Λ b * z) * (σ b).eval (z : A)) ≤ 1 + ε
-
 def Narrow (Y : Pads K E) (D : Val E → ℝ) (δ : ℝ) (N : Set Y.F) : Prop :=
   ∃ σ y : Y.Lim, IsUnit σ ∧ ‖y‖ ≤ δ ∧ ∀ s ∈ N, ∃ b ∈ Y.𝒜 D, y ∣ ev (UltraPower.diag late s) * od σ - b
 

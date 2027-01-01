@@ -32,25 +32,6 @@ def cj (r s : B) (h1 : r * s = 1) (h2 : s * r = 1) : B →ₐ[ℂ] B where
   commutes' c := by
     rw [← Algebra.commutes, mul_assoc, h1, mul_one]
 end cd
-section act
-variable {T : Type} {n : ℕ} {A : Type} [CommRing A] [Algebra ℝ A]
-def psi (χ : T → A →ₐ[ℝ] ℂ) (h : GL (Fin n) A) : MvPolynomial (MatrixTupleIndex T n) ℂ →ₐ[ℂ] MvPolynomial (MatrixTupleIndex T n) ℂ :=
-  aeval fun i => ∑ c, ∑ d, (χ i.1 (h.val c i.2.1) * χ i.1 (h⁻¹.val i.2.2 d)) • X (i.1, c, d)
-end act
-end AutomorphicRepComparison.Z.A
-end
-end
-section
-open NumberField Matrix MvPolynomial
-open scoped ContDiff Classical
-noncomputable section
-namespace AutomorphicRepComparison.Z.A
-open AutomorphicRepresentation AutomorphicRepComparison.Z
-section sym
-variable {B : Type} [Ring B] [Algebra ℂ B] {ι : Type}
-def rc {G : Type} [Group G] (ρ : G →* B) (h : G) : B →ₐ[ℂ] B :=
-  cj (ρ h) (ρ h⁻¹) (by rw [← map_mul, mul_inv_cancel, map_one]) (by rw [← map_mul, inv_mul_cancel, map_one])
-end sym
 end AutomorphicRepComparison.Z.A
 end
 end

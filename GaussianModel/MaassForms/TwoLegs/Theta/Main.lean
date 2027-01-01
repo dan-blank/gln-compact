@@ -1,10 +1,10 @@
 import GaussianModel.MaassForms.TwoLegs.Theta.Coordinates
-import GaussianModel.MaassForms.TwoLegs.Theta.Instability
+import GaussianModel.MaassForms.Modular.Function.Defs
 import GaussianModel.MaassForms.TwoLegs.Ideles.Main
-import GaussianModel.MaassForms.TwoLegs.Ideles.SplittingFields
 import GaussianModel.MaassForms.TwoLegs.Covers.LargeCovers
 import GaussianModel.MaassForms.AdicConstants.LargeMatrices.AllNumberFields
-import GaussianModel.MaassForms.Line.Frames.ExactReduction
+import GaussianModel.MaassForms.Line.Frames.AdmissibleBasis
+import GaussianModel.MaassForms.Line.Frames.Existence
 
 noncomputable section
 namespace Maass.Legs
@@ -35,20 +35,8 @@ attribute [local instance] Adic.Completion.tensor Adic.Completion.complete Adic.
 
 variable [ExactLines] (𝒞 : Adic.Completion W.rat (FieldUltraproduct.ultra 𝒱 fun _ => L) E) {Q : Quadratic ℓ E} {C : Curve 𝒞.k (Shift ℓ) (Plane ℓ)}
 
-theorem exists_classicalToAdelicEigenforms (im : Q.tr ^ 2 < 4 * Q.nm) (line : IsLine Q 𝒞.adic (·.1) C) :
-    ∃ (F : Type) (_ : Field F) (_ : NumberField F) (i : F →+* Qbar) (D : AutomorphicFormDictionary Q F), Bridge (FieldUltraproduct.ultra 𝒱 _) 𝒞.hat (W.wide i).toMatrices D.z C := by
-  obtain ⟨F, _, _, ⟨D⟩⟩ := AutomorphicFormDictionary.exists_field im
-  have i : F →+* Qbar := (IsAlgClosed.lift (R := ℚ) (S := F) (M := Qbar)).toRingHom
-  obtain ⟨z, r, b⟩ := exists_bridge 𝒞 Q (W.wide i) (W.extends_rat i _) D.finrank ⟨_, D.root⟩
-  exact ⟨F, _, ‹_›, i, ⟨z, r, D.finrank, im⟩, b C line⟩
-
 variable [Unstable] (le : (𝒱 : Filter ℕ) ≤ atTop) (pat : HasPatterns L)
 include le pat
-
-theorem unstable (im : Q.tr ^ 2 < 4 * Q.nm) (gen : Generates Q) (line : IsLine Q 𝒞.adic (·.1) C) {K : SubField 𝒞.k}
-    (mem : ∀ Y : L.Sub Unit, Neutral Y → K (𝒞.emb Y)) : Modular.Unstable C K :=
-  let ⟨_, _, _, _, D, b⟩ := exists_classicalToAdelicEigenforms W 𝒞 im line
-  Theta.unstable D gen le b 𝒞.hat_const pat mem
 
 variable [Boxes] [HasFlows] [Squares] [Frozen] [TwoLines] [Reciprocity] [Sheaves L] [Places L] [Integers.Large L] {Θ : Integers.Theta L}
   (primes : ∀ p, Θ.primes.div p = W.splitting.div p)

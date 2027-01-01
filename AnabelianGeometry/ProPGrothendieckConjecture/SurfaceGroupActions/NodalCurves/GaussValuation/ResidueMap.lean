@@ -63,7 +63,6 @@ def Fa.RegionSubring (w : Option (T.I × k)) : Subring M.F where
   neg_mem' ha := ⟨fun P h => neg_mem (ha.1 P h), fun P h => neg_mem (ha.2 P h)⟩
   one_mem' := ⟨fun _ _ => one_mem _, fun _ _ => one_mem _⟩
   zero_mem' := ⟨fun _ _ => zero_mem _, fun _ _ => zero_mem _⟩
-theorem mem_BS_iff_mem_B (w : Option (T.I × k)) (f : M.F) : f ∈ Φ.RegionSubring w ↔ f ∈ Φ.B w := Iff.rfl
 theorem const_mem_directionRing (w : Option (T.I × k)) {a : K} (ha : a ∈ O) : M.κ a ∈ Φ.B w :=
   ⟨fun P _ => P.2.1 a, fun δ _ => ((Φ.ga δ.1).1 a).2 ha⟩
 theorem dw_eq_of_en_eq {δ ε : Φ.GaussFamilyDirection} (h : Φ.en δ = Φ.en ε) : Φ.dw δ = Φ.dw ε := by

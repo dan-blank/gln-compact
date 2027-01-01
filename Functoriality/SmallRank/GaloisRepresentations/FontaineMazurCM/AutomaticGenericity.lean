@@ -207,46 +207,6 @@ end
 end NonsplitElementEigenvalues
 open NonsplitElementEigenvalues ModularityOverCMFields.DualFrobeniusEigenvalues TotallyRealModularity.Se
 
-theorem genAutoOf : GenAutoOf := by
-  rintro ⟨C, hC⟩
-  refine ⟨max C 30, fun l _ k R r hl fk un rep res dual dt => ?_⟩
-  have c1 : C < l := lt_of_le_of_lt (le_max_left _ _) hl
-  have c2 : 30 < l := lt_of_le_of_lt (le_max_right _ _) hl
-  obtain ⟨σ, ho, H⟩ := hC l k r c1 fk un res
-  obtain ⟨q, qp, ql, sp, qe, fr⟩ := core fk res H
-  have ho' : orderOf (q : ZMod l) = l - 1 := qe ▸ ho
-  have l2 : l ≠ 2 := by omega
-  obtain ⟨i, Y, hY⟩ := id dual
-  have : IsAlgClosed (kl l) := ValuationSubring.isAlgClosed_residueField _
-  let _ := i.toAlgebra
-  let j : AlgebraicClosure (ZMod l) →+* kl l :=
-    (IsAlgClosed.lift : AlgebraicClosure (ZMod l) →ₐ[ZMod l] kl l).toRingHom
-  refine ⟨q, ⟨qp, ql, sp, fun h => ?_, fun Q Q' φ φ' hQ hQ' qQ qQ' f f' => ?_⟩, res, dual, fun Q φ hQ qQ f z => ?_⟩
-  · apply small c2 ho' (n := 12) (by norm_num) le_rfl
-    apply i.injective
-    rw [map_pow, map_natCast, h, map_one]
-  · obtain ⟨hk, In, D⟩ := fr Q φ hQ qQ f
-    obtain ⟨hk', -, D'⟩ := fr Q' φ' hQ' qQ' f'
-    refine ⟨fun g hg => ?_, fun α β α' β' c c' => ?_⟩
-    · have h3 := (In g hg.1).2
-      apply Units.ext
-      refine (hY g hg.2).trans ?_
-      rw [h3]
-      simp
-    · obtain ⟨a, b, ab, ha, hb, a0, b0⟩ := eig j i (r φ) Y _ (hY φ hk) c
-      obtain ⟨a', b', ab', ha', hb', a0', b0'⟩ := eig j i (r φ') Y _ (hY φ' hk') c'
-      obtain ⟨-, g1, g2, g3⟩ := NonsplitElementEigenvalues.conds l2 (algebraMap (ZMod l) (AlgebraicClosure (ZMod l))) (r φ) (r φ') (q : ZMod l)
-        (small c2 ho' (by norm_num) (by norm_num)) (small c2 ho' (by norm_num) (by norm_num))
-        (small c2 ho' (by norm_num) (by norm_num)) D D' (α := b) (β := a) (α' := b') (β' := a')
-        (by rw [ab, mul_comm]) (by rw [ab', mul_comm])
-      simp only [map_natCast] at g1 g2 g3
-      refine ⟨?_, ModularityOverCMFields.DualFrobeniusEigenvalues.conds j (by simp) ha hb ha' hb' a0 b0 a0' b0' g2,
-        ModularityOverCMFields.DualFrobeniusEigenvalues.conds j (by simp) ha hb ha' hb' a0 b0 a0' b0' g3⟩
-      have := ModularityOverCMFields.DualFrobeniusEigenvalues.conds j (c := (q : AlgebraicClosure (ZMod l))) (d := (q : kl l)) (by simp) ha hb (a' := 1) (b' := 1)
-        (α' := 1) (β' := 1) (by simp) (by simp) a0 b0 one_ne_zero one_ne_zero (by simpa using g1)
-      simpa using this
-  · exact (fr Q φ hQ qQ f).2.2 (by rw [z]; exact IsSquare.zero)
-
 theorem genFreeOf : GenFreeOf := by
   rintro ⟨C, hC⟩ mx
   refine ⟨max C 30, fun K _ _ p _ r hl sp lg cy => ?_⟩

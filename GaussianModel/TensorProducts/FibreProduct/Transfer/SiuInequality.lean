@@ -13,34 +13,6 @@ def SiuInequalityTransfer (Z : Numbers E a) (Y : Numbers E' m) (f : E →+ E') :
 def Leads (Z : Numbers E a) (Y : Numbers E' m) (f : E →+ E') : Prop := ∃ R, IsFree R ∧ ∃ c > (0 : ℝ), ∀ ⦃x⦄, IsFree x →
   Tendsto (fun t : ℕ => top Y ((t : ℝ) • map f x + R) / t ^ a) atTop (𝓝 (c * top Z x))
 
-section
-variable {Z : Numbers E a} {Y : Numbers E' m}
-
-theorem Leads.siu_theorem (l : Leads Z Y f) (s : SiuInequalityTransfer Y Y (.id E')) : SiuInequalityTransfer Z Y f := fun ε e => by
-  obtain ⟨R, r, c, c0, lim⟩ := l
-  refine (s ε e).imp fun θ => .imp_right fun s x y A h hA lt X hX => ?_
-  have := (lim (h.right.add hA)).eventually_lt ((lim (h.left.add hA)).add ((lim hA).const_mul θ)) (by linear_combination c * lt)
-  refine ge_of_tendsto (tendsto_pow Y.num _ R m) ?_
-  filter_upwards [this, eventually_gt_atTop 0] with t lt t0
-  rw [← mul_div_assoc, ← add_div, div_lt_div_iff_of_pos_right (by positivity)] at lt
-  have := s ((h.map f).nat t) (A := (t : ℝ) • map f A + R) (by free) (by simpa [add_assoc] using lt) (hX.nat t)
-  rw [Chow.map_id, AlgHom.id_apply, AlgHom.id_apply, ← smul_add, top_smul] at this
-  rw [le_div_iff₀ (by positivity), mul_right_comm, mul_assoc]
-  exact this.trans_eq (congrArg (top Y) (by rw [map_add]; module))
-
-theorem Leads.siuInequalityTransfer_self_of_leads [Module ℚ E'] (l : Leads Z Y f) (s : SiuInequalityTransfer Z Y f) : SiuInequalityTransfer Z Z (.id E) := fun ε e => by
-  obtain ⟨R, r, c, c0, lim⟩ := l
-  refine (s ε e).imp fun θ => .imp_right fun s x y A h hA lt X hX => le_of_mul_le_mul_left ?_ c0
-  rw [Chow.map_id, mul_left_comm]
-  refine le_of_tendsto_of_tendsto ((lim (h.right.add hX)).const_mul _) (lim ((h.left.add hA).add hX)) ((eventually_gt_atTop 0).mono fun t t0 => ?_)
-  have eq (w) : top Y ((t : ℝ) • map f (w + X) + R) = t ^ m * top Y (map f w + (map f X + (((t : ℚ)⁻¹ : ℚ) : ℝ) • R)) := by
-    rw [← top_smul]; simp [t0.ne', add_assoc]
-  dsimp only
-  rw [eq, eq, ← mul_div_assoc, mul_left_comm]
-  gcongr; exact s h hA lt ((hX.map f).add (r.rat (by positivity)))
-
-end
-
 variable [Module ℚ E] {Z : Numbers E (a + 1)}
 
 omit [Module ℚ E] in

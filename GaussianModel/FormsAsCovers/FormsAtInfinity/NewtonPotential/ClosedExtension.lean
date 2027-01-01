@@ -76,10 +76,6 @@ lemma norm_weighted_coeff_eq (κ) (l : Fin d → Bool × Period n) (W : Forms n)
     Complex.norm_of_nonneg (by positivity)]
   rfl
 
-def Decays (ht : Mat n → ℝ) (d κ : ℕ) (F : ι → Point n → ExteriorFockSpace (Idx n)) : Prop :=
-  ∀ (l : Fin d → Bool × Period n) (M : ℝ), ∃ C : ℝ, ∀ i, ∀ x ∈ dom n, size x ≤ M →
-    (1 + ∑ j, ‖βC j x‖ ^ 2) ^ κ * ‖coeffAt x l (F i x)‖ ≤ C * ht x.1
-
 variable {U : ℕ → Forms n} {F : Point n → ExteriorFockSpace (Idx n)} (t : ∀ x, Tendsto (fun j => U j x) atTop (𝓝 (F x)))
 include t
 

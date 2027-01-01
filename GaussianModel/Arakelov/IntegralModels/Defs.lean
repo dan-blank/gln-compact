@@ -50,8 +50,6 @@ def system (i : 𝒳.ι) : (𝒳.var A).System (𝒳.target i).Var where
   irr_le := Ideal.map_le_iff_le_comap.2 <| (Ideal.prod_le_inf.trans (Finset.inf_le (Finset.mem_univ i))).trans <| Ideal.span_le.2 <| by
     rintro _ ⟨⟨_, j⟩, rfl, rfl⟩; exact Ideal.le_radical (Ideal.subset_span ⟨j, rfl⟩)
 
-@[irreducible] def formula (i : 𝒳.ι) : Formula (𝒳.map i) := Classical.arbitrary _
-
 def Over {K : Type} [Field K] (v : 𝒳.Var → K) (x : X.Var → K) : Prop := v ∈ 𝒳.points K ∧ x ≠ 0 ∧
   ∀ p : MvPolynomial (𝒳.Var ⊕ X.Var) ℤ, (∀ (y : X.points Qbar) (t : 𝒳.ι → Qbar) (c : Qbar),
     aeval (Sum.elim (fun s : 𝒳.Var => t s.1 * (𝒳.map s.1 y).1.rep s.2) (c • y.1.rep)) p = 0) → aeval (Sum.elim v x) p = 0

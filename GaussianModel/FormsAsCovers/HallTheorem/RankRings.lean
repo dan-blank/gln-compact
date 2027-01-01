@@ -52,7 +52,6 @@ attribute [simp] one
 @[simp] theorem neg (x : A) : ‖-x‖ = ‖x‖ := le_antisymm (by simpa using left x (-1)) (by simpa using left (-x) (-1))
 theorem sub_le (x y : A) : ‖x - y‖ ≤ ‖x‖ + ‖y‖ := by simpa [sub_eq_add_neg] using add_le x (-y)
 theorem le_add (x y : A) : ‖x‖ ≤ ‖x - y‖ + ‖y‖ := by simpa using add_le (x - y) y
-theorem triangle (x y z : A) : ‖x - z‖ ≤ ‖x - y‖ + ‖y - z‖ := by simpa using add_le (x - y) (y - z)
 theorem mid (a x b : A) : ‖a * x * b‖ ≤ ‖x‖ := (left ..).trans (right ..)
 theorem sum_le (s : Finset ι) (f : ι → A) : ‖∑ i ∈ s, f i‖ ≤ ∑ i ∈ s, ‖f i‖ := le_sum_of_subadditive _ zero.le add_le s f
 

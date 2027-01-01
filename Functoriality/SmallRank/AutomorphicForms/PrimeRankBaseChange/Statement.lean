@@ -36,19 +36,6 @@ def ExactCuspidalBaseChange : Prop := ∀ (F K : Fld) [NumberField F] [IsTotally
   π.1.1.Prime → (∃ φ, ∃ z ∈ π.1.2.inf φ, z.re ≠ 0) → ∃ π' : UC K, π'.1.1 = π.1.1 ∧ WBC h {TotallyRealFunctoriality.ofUnitaryCusp π} {TotallyRealFunctoriality.ofUnitaryCusp π'} ∧
     TotallyRealAndCMFunctoriality.IsRes h (TotallyRealAndCMFunctoriality.cuspidalLocalParameters π) (TotallyRealAndCMFunctoriality.cuspidalLocalParameters π')
 end
-section
-open AutomorphicRepresentationsGL hiding IsCusp SCusp blk
-open RamanujanSelberg
-open CharactersWithLocalConditions (Fld)
-def R6c (F : Type) [Field F] [NumberField F] (K : Type) [Field K] [NumberField K] [Algebra F K] : Prop := ∀ π : UC F,
-  π.1.1.Prime → (∃ τ, ∃ z ∈ inf π τ, z.re ≠ 0) → ∃ π' : UC K, π'.1.1 = π.1.1 ∧
-  (∀ w : Pl K, sph π (w.under (𝓞 F)) → sph π' w ∧ sat π' w = (sat π (w.under (𝓞 F))).map (· ^ w.asIdeal.inertiaDeg (𝓞 F))) ∧
-  ∀ τ : K →+* ℂ, inf π' τ = inf π (τ.comp (algebraMap F K))
-def BaseChangeTransferStatement : Prop := UnramifiedParameterSatakeMatch → IsobaricParameterSatakeMatch → UnramifiedParameterRestriction₂ → ExactCuspidalBaseChange → ∀ (F K : Fld) [NumberField F] [IsTotallyReal F] [NumberField K] [IsTotallyReal K]
-  [Algebra F K], Inc F K → R6c F K
-def CuspidalBaseChangeConclusion : Prop := Tr → Mod → DnF → Up → (∀ (F K : Fld) [NumberField F] [IsTotallyReal F] [NumberField K] [IsTotallyReal K]
-  [Algebra F K], Inc F K → R6c F K) → BaseChangeCuspidalPrimeRank
-end
 end CyclicBaseChange
 end
 end

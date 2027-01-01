@@ -34,37 +34,6 @@ theorem isOpen_le_normal_of_kernelChain_atEveryPrime {X : CtxAtEveryPrime p} {V 
       rw [← hf w hwM, e, map_smul, Pi.smul_apply, smul_eq_mul]
       exact dvd_mul_right _ _
 
-theorem chainOpenNormalCofinal_of_hypotheses_atEveryPrime (h : InAtEveryPrime p) : ChainOpenNormalCofinalAtEveryPrime p := by
-  intro X A V
-  refine ⟨fun W hV hW => isOpen_le_normal_of_kernelChain_atEveryPrime hV hW, fun M z hMV hF hL hA N hN => ?_⟩
-  let S := {q : (M : ModAtEveryPrime X) × PtAtEveryPrime M // q.1.IsFull ∧ q.2.Level ∧ q.2.Alg A}
-  have key : ∀ q : S, ∃ q' : S, q.1.1.IsModPowerKernel 1 q'.1.1.V := by
-    rintro ⟨⟨M0, z0⟩, hF0, hL0, hA0⟩
-    obtain ⟨M', z', s, hk, hM', hz', -⟩ := h.h.stepEx X A M0 z0 hA0 1
-    obtain ⟨N0, hN0⟩ := ((h.h.step X M0 M' z0 z' s).2.2 hL0).exists
-    exact ⟨⟨⟨M', s.pt N0⟩, hM', hN0, AbsoluteGrothendieck.W77.ScAtEveryPrime.sc_alg_scale z' _ N0 hz'⟩, by
-      have h1 := s.hV
-      rw [hk] at h1
-      exact h1⟩
-  choose nxt hnxt using key
-  obtain ⟨q, hq0, hq⟩ : ∃ q : ℕ → S, q 0 = ⟨⟨M, z⟩, hF, hL, hA⟩ ∧ ∀ j, q (j + 1) = nxt (q j) :=
-    ⟨fun j => nxt^[j] ⟨⟨M, z⟩, hF, hL, hA⟩, rfl, fun j => Function.iterate_succ_apply' nxt j _⟩
-  have hstep : ∀ j, (q j).1.1.IsModPowerKernel 1 (q (j + 1)).1.1.V := fun j => by
-    rw [hq]
-    exact hnxt (q j)
-  obtain ⟨j, hj⟩ := h.cof X (fun j => (q j).1.1) (fun _ => 1)
-    (fun j => ⟨(q j).2.1, ⟨(q j).1.2, (q j).2.2.1⟩, le_rfl, hstep j⟩) N hN
-  have hchn : ∀ j, IsKernelChainAtEveryPrime V (q j).1.1.V := by
-    intro j
-    induction j with
-    | zero =>
-      rw [hq0]
-      show IsKernelChainAtEveryPrime V M.V
-      rw [hMV]
-      exact IsKernelChainAtEveryPrime.refl
-    | succ j ih => exact IsKernelChainAtEveryPrime.step (q j).1.1 1 _ ih (q j).2.1 (hstep j)
-  exact ⟨_, hchn j, hj⟩
-
 end
 
 end AbsoluteGrothendieck.W82.Md

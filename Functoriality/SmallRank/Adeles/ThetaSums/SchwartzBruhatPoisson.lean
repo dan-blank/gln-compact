@@ -141,7 +141,6 @@ theorem th_rat (Φ : AdelicRowVector K ι → ℂ) (γ : GL ι K) (g : GA K ι) 
   exact (Equiv.subtypeEquiv (p := fun ξ : ι → K => ξ ≠ 0) (q := fun ξ : ι → K => ξ ≠ 0)
     ⟨(· ᵥ* γ.val), (· ᵥ* (γ⁻¹).val), fun _ => by simp, fun _ => by simp⟩ fun ξ => not_congr
       ⟨fun e => by simp [e], fun e => by simpa using congrArg (· ᵥ* (γ⁻¹).val) e⟩).tsum_eq fun ξ => Φ (act (rv ξ.1) g)
-theorem th_act (Φ : AdelicRowVector K ι → ℂ) (g h : GA K ι) : th Φ (g * h) = th (fun x => Φ (act x h)) g := by simp only [th, act_mul]
 theorem th_neg (Φ : AdelicRowVector K ι → ℂ) (g : GA K ι) : th (fun x => Φ (-x)) g = th Φ g := by
   simp only [th, ← act_neg, ← rv_map_neg]
   exact (Equiv.subtypeEquiv (p := fun ξ : ι → K => ξ ≠ 0) (q := fun ξ : ι → K => ξ ≠ 0) (Equiv.neg _)

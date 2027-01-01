@@ -177,7 +177,6 @@ theorem image_preimage : f.image (f.preimage Y) = f.range ⊓ Y := by simp [← 
 theorem preimage_image : f.preimage (f.image X) = X ⊔ f.ker := by
   ext x; simp only [mem_sup, ← eq_sub_iff_add_eq']; simp [sub_eq_zero, eq_comm (a := f x)]
 theorem image_inv (h) : (f.inv h).image Y = f.preimage Y := by simp [image, preimage, graph_inv]
-theorem preimage_inv (h) : (f.inv h).preimage X = f.image X := by simp [image, preimage, graph_inv]
 theorem injective_iff : Function.Injective f ↔ f.ker = ⊥ := by simp [injective_iff_map_eq_zero', SetLike.ext_iff]
 theorem surjective_iff : Function.Surjective f ↔ f.range = ⊤ := by simp [Function.Surjective, SetLike.ext_iff]
 theorem image_add_le : (f + f').image X ≤ f.image X ⊔ f'.image X :=
@@ -214,10 +213,6 @@ theorem dist_preimage_le : dist (f.preimage Y) (f.preimage Y') ≤ dist Y Y' := 
 @[fun_prop] theorem continuous_image : Continuous f.image := (LipschitzWith.mk_one (f.dist_image_le · ·)).continuous
 @[fun_prop] theorem continuous_preimage : Continuous f.preimage := (LipschitzWith.mk_one (f.dist_preimage_le · ·)).continuous
 theorem rk_image_add_le : rk ((f + f').image X) ≤ rk (f.image X) + rk (f'.image X) := (rk_mono (image_add_le f f' X)).trans (rk_sup_le ..)
-theorem excess_image_le_rk_sub : exc (f.image X) (f'.image X) ≤ rk ((f - f').image X) := by
-  have := excess_mono₃ (image_add_le (f - f') f' X) (le_refl (f'.image X))
-  rw [sub_add_cancel] at this; grw [this, excess_sup_le₂, excess_self₃, add_zero, excess_le_rk₂]
-
 theorem injective_iff_surjective (h : Nat.card ι = Nat.card κ) : Function.Injective f ↔ Function.Surjective f := by
   rw [injective_iff, surjective_iff, ← rk_eq_zero, ← rk_eq_card, ← h, ← f.rk_ker_add_range, right_eq_add]
 

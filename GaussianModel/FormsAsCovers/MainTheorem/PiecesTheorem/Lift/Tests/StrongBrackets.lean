@@ -74,41 +74,6 @@ end
 variable [Fintype ν] [DecidableEq ν] {𝔸 : ν → Window 𝕐 H d} {R Q : Inner 𝕐 H A} {h : B.SplitsAt tripleUltrafilter} {g : ν → Deg H} {F : Q.Folding fun l : Finset (Fin (d + 1)) × ν => g l.2 + #l.1 • (𝔸 l.2).h}
   {p : Q.Poles h} {f : 𝕐.C →ₒ B.E} {Θ : Ray 𝕐 H N} {Θ' : Ray 𝕐 H N'} [Algebra ℚ (Op A.L)] [∀ (c : B.Cell tripleUltrafilter) m, Algebra ℚ (Op (c.Λ m).L)] {c : B.Cell tripleUltrafilter} (S : F.Term p R f Θ W)
 
-structure Dials where
-  (K n k N N' rim : ℕ)
-  (a G x ε C l L : ℝ)
-
 variable {S} {Z : Bool → c.Sub} {U : ∀ m, Bool → Generic.Part (Q.module h c m)} {η : ℝ}
-
-variable (S Θ' Z U) in
-structure Shown (D : Dials) (r : ℕ × ℕ) (v e W' : Deg H) (s : 𝕐.Ring) (ℓ η : ℝ) : Prop where
-  isTrue : S.tuple.IsTrue c ⊤ ∧ ∀ i, S.tuple.IsTrue c (Z i)
-  ext (m i) : Lift.Extends F p (Z i m) (U m i)
-  le (m) (a : Deg H) : Cvx a.1 → (U m false).row a ≤ (U m true).row a
-  short : ∀ᶠ m in Θ.D.𝒰, ∀ i, ∀ j ∈ Icc 1 N, koszul Θ.𝔹 ((⊤ : Generic.Part _).mod (U m i)) (j • Θ.𝔹.h + S.o) ≤ .ofReal η
-  fine : ∀ᶠ m in Θ.D.𝒰, ∀ y ∈ Icc (D.k + (d + 2)) D.rim, (∀ i, koszul Θ.𝔹 ((⊤ : Generic.Part _).mod (U m i)) (y • v + S.o) ≤ .ofReal η) ∧
-    ∀ X Y : Submodule (Op (c.Λ m).L)ᵐᵒᵖ ((Q.module h c m).obj (y • v + S.o)), Rk X Y ≤ .ofReal ℓ
-  long : ∀ᶠ m in Θ.D.𝒰, ∀ j ∈ Icc 1 N', koszul Θ'.𝔹 ((⊤ : Generic.Part _).mod (U m true)) (j • Θ'.𝔹.h + S.o) ≤ .ofReal η
-  size (m) : ∀ j ∈ Icc 1 D.K, Rk ⊤ ((U m true).row (j • Θ'.𝔹.h + S.o)) ≤ .ofReal ℓ
-  grid : ∀ᶠ m in Θ.D.𝒰, IsGrid ((⊤ : Generic.Part _).mod (U m true)) D.k r v e S.o η ℓ
-  dies : ∀ᶠ m in Θ.D.𝒰, ∀ j ∈ Icc 1 D.rim, letI b := j • Θ.𝔹.h + S.o
-    Rk (((U m true).row b).map ((Q.module h c m).act b (b + W') (𝕐.all.of W' s)).hom) ((U m false).row _) ≤ .ofReal η
-
-variable (S) in
-structure Gauges (T : IsAlong R p f Θ') (D : Dials) (v W' : Deg H) (s : 𝕐.Ring) (ℓ : ℝ) (σ : c.Sub → c.Sub → ℝ) where
-  O : CellChoice f c
-  ρ : (S.weak O).FiniteModuleReading (D.K + 2 * d + 2)
-  more : (T.weak S O).FiniteModuleReading (D.K + 2 * d + 2) × (T.weak S O).FiniteModuleReading (reach d) × ((T.ready.twist S.cv).weak c).FiniteModuleReading (reach d)
-  β : ℕ → Lift.Bounds (Deg H)
-  tame : Gives more.2.2 fun m => (β m).Hold (Θ'.D.κ m) (Θ'.D.h m)
-  τ : Robustness.Values.Ground (fun _ => H) O.𝕋 → ℝ
-  eq (X Y) : σ X Y = -τ (ρ.mod (S.sub O Y) (S.sub O X))
-  μ : O.StrongRankData D.K Θ'.D D.C D.l D.L D.ε Θ'.Φ
-  V : ℕ → Deg H
-  killed : ∀ᶠ m in Θ.D.𝒰, IsKilled S O m (V m) ∧ Transport.AreSmall 𝕐 {(V m).1} ((D.n : ℝ)⁻¹ • Θ.D.h m)
-  rank : IsRank Θ.D.𝒰 (L := fun m => Robustness.Values.stage (O.𝕋 m) (Θ.D.ample m) (bare 𝕐 H)) (D.K + 2 * d + 2) τ
-  rank' : IsRank Θ.D.𝒰 (L := fun m => Robustness.Values.stage (O.𝕋 m) (Θ'.D.ample m) (bare 𝕐 H)) (D.K + 2 * d + 2) (μ.τ (-1))
-  edge {Z : Bool → c.Sub} {U r e η} : 0 < η → Shown (Θ' := Θ') S Z U D r v e W' s ℓ η → |τ (ρ.mod (S.sub O (Z true)) (S.sub O (Z false)))| ≤ D.a + D.G * η
-  agree : Agrees (𝕋 := O.𝕋) Θ.D.𝒰 D.n D.k Θ.D.h (Θ'.D.h - Θ.D.h) V D.x D.ε τ (μ.τ (-1))
 
 end FormsAsCovers.Summit.Prime.Rays

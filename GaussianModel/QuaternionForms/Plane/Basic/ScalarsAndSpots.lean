@@ -21,19 +21,6 @@ instance : NeZero (radix E) := ⟨radix_ne_zero⟩
   · exact one_ne_zero (α := E) (by rw [← this, ← zero_add (1 : E), ← k]; norm_num)
   · exact k (by simpa using this)
 
-theorem within_root {ζ : Scalar E} (p : n ≠ 0) (h : ζ ^ n = 1) : Within 0 0 (algebraMap _ E ζ) := by
-  have key {ζ : Scalar E} (h : ζ ^ n = 1) : ((0 : ℝ) : EReal) ≤ v (algebraMap _ E ζ) := by
-    have z : ζ ≠ 0 := by rintro rfl; simp [p] at h
-    by_contra! l
-    have k (m : ℕ) : v (algebraMap _ E (ζ ^ (m + 1))) < 0 := by
-      induction m with
-      | zero => simpa using l
-      | succ m k => rw [pow_succ, map_mul, v_mul_of_apart .scalar (by simp [z, -map_pow]) (by simpa)]; exact Left.add_neg' k l
-    obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero p
-    simpa [h, -map_pow] using k m
-  have z : ζ ≠ 0 := by rintro rfl; simp [p] at h
-  exact within_of_mul_eq_one (b := algebraMap _ E ζ⁻¹) (by simp [← map_mul, z]) (key h) (by simpa using key (ζ := ζ⁻¹) (by simp [h]))
-
 namespace Spot
 variable (x y : Spot E)
 
@@ -64,9 +51,6 @@ theorem ϖ_add (s t : ℝ) : ϖ E (s + t) = ϖ E s * ϖ E t := HasScalars.ϖ_add
 @[simp] theorem v_ϖ (s : ℝ) : v (algebraMap _ E (ϖ E s)) = s := HasScalars.v_ϖ s
 @[simp] theorem ϖ_ne_zero : ϖ E s ≠ 0 := fun h => by simpa [h] using (v_ϖ (E := E) s).symm
 @[simp] theorem ϖ_zero : ϖ E 0 = 1 := mul_left_cancel₀ (ϖ_ne_zero (s := 0)) (by simp [← ϖ_add])
-theorem within_ϖ (s : ℝ) : Within s s (algebraMap _ E (ϖ E s)) :=
-  within_of_mul_eq_one (b := algebraMap _ E (ϖ E (-s))) (by simp [← map_mul, ← ϖ_add]) (by simp) (by simp)
-
 namespace Spot
 variable (x y : Spot E)
 
@@ -80,16 +64,6 @@ def valHom : Spot E →* Scalar E := ⟨⟨val, val_one⟩, val_mul⟩
 @[simp] theorem val_pow (n : ℕ) : (x ^ n).val = x.val ^ n := map_pow valHom x n
 @[simp] theorem val_zpow (n : ℤ) : (x ^ n).val = x.val ^ n := map_zpow valHom x n
 @[simp] theorem val_prod {ι : Type*} (S : Finset ι) (x : ι → Spot E) : (∏ i ∈ S, x i).val = ∏ i ∈ S, (x i).val := map_prod valHom x S
-
-theorem within : Within x.depth x.depth (algebraMap _ E x.val) := by
-  obtain ⟨n, e⟩ := x.isRoot
-  simpa [val] using (within_root (by simp) e).mul (within_ϖ x.depth)
-
-theorem v_smul (a : E) : v (x.val • a) = x.depth + v a := by rw [Algebra.smul_def, x.within.v_mul_left]
-
-theorem val_injective : Injective (val : Spot E → _) := fun x y h => by
-  have d : x.depth = y.depth := by simpa [v_smul] using congrArg (fun c => v (c • (1 : E))) h
-  exact Spot.ext (by simpa [val, d] using h) d
 
 variable {x y}
 

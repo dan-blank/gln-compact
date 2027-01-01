@@ -180,32 +180,6 @@ theorem pair_le_wide (h : n ≠ 0) (l : j ≤ n) :
     simpa [mixError] using this
   · rw [← pair_aut (mix B n) _ z, ← norm_aut (mix B n) z]; exact (abs_pair_sub_le ..).trans (mul_le_mul_of_nonneg_right d (by simp))
 
-theorem midRampPairing_le_wide (h : n ≠ 0) (l : j ≤ n) (p) : ∀ᵐ v ∂placesOver D p, ∀ a ξ ξ' A A' g g',
-    midRampPairing v a (B.gal n g • B.thin F ι t n ξ A) (B.gal n g' • B.thin F ι t n ξ' A') (B.low j n) ≤
-      midRampPairing v a (wideBox R S F ι t ξ g B.N n) (wideBox R S F ι t ξ' g' B.N n) (lowWide R S B.N j n) + mixError M S B.N n := by
-  filter_upwards [R.midRampPairing_add_left D p] with v apart o ξ ξ' A A' g g'
-  have f := disjoint_wide B n
-  have a := B.from_gal_thin F ι t n ξ A g
-  have a' := B.from_gal_thin F ι t n ξ' A' g'
-  have b := from_wideBox R S F ι t ξ g B.N n
-  have b' := from_wideBox R S F ι t ξ' g' B.N n
-  have c := pair_sum_add B F ι t ξ A g (n := n)
-  have c' := pair_sum_add B F ι t ξ' A' g' (n := n)
-  have d := d2_mix B F ι t ξ A g h
-  have d' := d2_mix B F ι t ξ' A' g' h
-  generalize B.gal n g • B.thin F ι t n ξ A = y, B.gal n g' • B.thin F ι t n ξ' A' = y', wideBox R S F ι t ξ g B.N n = w,
-    wideBox R S F ι t ξ' g' B.N n = w' at *
-  dsimp only at c c' d d'
-  have := le_lowWide B l ((d2_nonneg ..).trans d) (le_midRampPairing_add v o (y + w) (y' + w')) (fun z => ?_) ?_
-  · rw [apart (z := B.low j n) o f a a' ((from_block _ _ _ _).mono (by simp [Box.digits])) b b', add_comm y, add_comm y',
-      apart o f.symm b b' (from_block _ _ _ _) a a'] at this
-    simpa [mixError] using this
-  · rw [← midRampPairing_aut v o (mix B n) _ _ z, ← norm_aut (mix B n) z]
-    refine (abs_midRampPairing_sub_left ..).trans (mul_le_mul_of_nonneg_right ?_ (by simp))
-    linarith [(rampDist_le_l2Dist v o ..).trans d, (rampDist_le_l2Dist v o ..).trans d']
-  · have k (z) := (add_le_add (pair_le_rampPairing v o (y + w) z) (pair_le_rampPairing v o (y' + w') z)).trans (le_midRampPairing ..)
-    linarith [k (lowWide R S B.N 0 n), k (R.q (-ones (block (S.rank B.N) true 0 n)))]
-
 theorem d2_thin_low (h : j ≠ 0) (l : j ≤ n) (e : (windowLoads ι ξ).degree = 1) :
     d2 (B.gal n g • B.thin F ι t n ξ A + B.low j n) (B.gal j g • B.thin F ι t j ξ A + B.low j n) ≤
       √(2 * pair (B.gal n g • B.thin F ι t n ξ A) (B.low j n)) + M.C * (ℓ ^ j : ℝ)⁻¹ ^ (3⁻¹ : ℝ) := by

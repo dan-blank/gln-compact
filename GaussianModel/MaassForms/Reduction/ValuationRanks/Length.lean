@@ -37,8 +37,6 @@ namespace Powers
 
 def LiesIn (τ : Aut L) (s t : ℝ) : Prop := ϖ.r s τ.1 ≤ 0 ∧ ϖ.r (-t) τ⁻¹.1 ≤ 0
 
-def len (a : L.Map ι κ) : ℝ := ∫ e, e ∂ϖ.law a
-
 theorem r_add_inverse {c : L.Map κ ι} (h : c.comp a = 1) (k : a.comp c = 1) (s) : ϖ.r s a + ϖ.r (-s) c ≤ Nat.card ι := by
   replace h : (ϖ s • c).comp ((ϖ s)⁻¹ • a) = 1 := by simpa
   replace k : ((ϖ s)⁻¹ • a).comp (ϖ s • c) = 1 := by simpa
@@ -76,22 +74,6 @@ def bounded : Subgroup (Aut L) where
   one_mem' := ⟨_, _, .one⟩
   mul_mem' := fun ⟨_, _, h⟩ ⟨_, _, h'⟩ => ⟨_, _, h.mul h'⟩
   inv_mem' := fun ⟨_, _, h⟩ => ⟨_, _, h.inv⟩
-
-theorem Bounded.of_mem (h : τ ∈ ϖ.bounded) : ϖ.Bounded τ.1 := let ⟨s, t, h⟩ := h; ⟨s, _, h.1, (rk_le_one _).trans (h.one_le (lt_add_one t))⟩
-
-theorem Bounded.law_univ (h : ϖ.Bounded a) : (ϖ.law a).real univ = rk a.range :=
-  let ⟨_, t, l, h⟩ := h; (ϖ.law_univ_le l).antisymm (h.trans ((ϖ.hasLaw l (lt_add_one t)).1.trans (measureReal_mono (by simp))))
-
-theorem ae_lt (h : ϖ.r s a ≤ 0) (l : t < s) : ∀ᵐ e ∂ϖ.law a, t < e := by
-  simpa [ae_iff, Set.Iic] using (measureReal_eq_zero_iff (μ := ϖ.law a) (s := Iic t)).1 (((ϖ.hasLaw h l).2.trans h).antisymm measureReal_nonneg)
-
-theorem Bounded.memLp (h : ϖ.Bounded a) : MemLp (fun e => e) 2 (ϖ.law a) := by
-  have ⟨s, t, lo, hi⟩ := h
-  have : ∀ᵐ e ∂ϖ.law a, e ∈ Iic (t + 1) := (measureReal_eq_zero_iff (μ := ϖ.law a) (s := (Iic (t + 1))ᶜ)).1 <| le_antisymm ((measureReal_compl measurableSet_Iic).trans_le (by
-    linarith [h.law_univ, ϖ.hasLaw lo (lt_add_one t)])) measureReal_nonneg
-  exact memLp_of_bounded (((ae_lt lo (sub_one_lt s)).and this).mono fun _ h => ⟨h.1.le, h.2⟩) aestronglyMeasurable_id 2
-
-theorem Bounded.integrable (h : ϖ.Bounded a) : Integrable (fun e => e) (ϖ.law a) := h.memLp.integrable (by simp)
 
 variable [HasCopies L]
 

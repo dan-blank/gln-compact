@@ -29,16 +29,6 @@ theorem near_second_homology_of_germActsThrough (h : germActsThrough Z A Z' A') 
   near_relation_of_germActsThrough h (fun s κ => ActsOnSecondHomologyBy p (tp Y.a) (tp Y.b) κ (padicCyclotomicChar s : ℤ_[p]ˣ)) hn
 theorem on_of_germActsThrough (h : germActsThrough Z A Z' A') {T : BranchedGaloisCover (Qb p) Y.Q} (hn : Z'.ActsOnTowerNearOne A' T) : Z.ActsOnTowerNearOne A T :=
   ⟨hn.1, fun B => near_relation_of_germActsThrough h (fun s κ => ∃ τ, T.LiesOverWithActionFixing s τ κ B) (hn.2 B)⟩
-theorem ar_of_germActsThrough (h : germActsThrough Z A Z' A') {S : NodalCurveWithGroup p Y.Q Y.g} (hn : Z.IsVertexArithmeticGroupNearOne A S) : Z'.IsVertexArithmeticGroupNearOne A' S := by
-  intro v U'
-  obtain ⟨U, hU⟩ := h U'
-  obtain ⟨T, hT, hs⟩ := hn v U
-  refine ⟨T, hT, fun s hsT => ?_⟩
-  obtain ⟨e, he, heU, h1, h2⟩ := hs s hsT
-  obtain ⟨e', k1, k2, k3, k4⟩ := hU e he heU
-  exact ⟨e', k1, k2, k3.trans h1, by rw [k4]; exact h2⟩
-theorem fi_of_germActsThrough (h : germActsThrough Z A Z' A') {X : ClosedCurveField p} {t : X.Ω} {S : NodalCurveWithGroup p Y.Q Y.g} (hn : Z.IsBoundedFibreOverLine A X t S) : Z'.IsBoundedFibreOverLine A' X t S :=
-  ⟨hn.1, ar_of_germActsThrough h hn.2.1, hn.2.2⟩
 theorem forall_mem_rel_of_action_le (h : Z.IsDominatedByAction A Z' A') (R : padicAbsGaloisGroup p → MulAut Y.Q → Prop) (hR : ∀ e ∈ A', R (Z'.pr e) (Z'.κ e)) :
     ∀ e ∈ A, R (Z.pr e) (Z.κ e) := by
   intro e he

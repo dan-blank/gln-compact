@@ -18,10 +18,4 @@ def SupportInFinitelyManyUnipotentClasses : Prop := ∀ (k : Type) [Field k] [Nu
   ∃ (N : ℕ) (t : Fin N → Fin m → (Ad k)ˣ) (κ : Fin N → G k m), (∀ j i, pinf (t j i).val = 1) ∧ (∀ j, Near Set.univ 0 1 (κ j)) ∧
     ∀ z : G k m, glInfiniteComponent z = 1 → a₁ z ≠ 0 → (∀ u ∉ S, NK u z) → ∃ (j : Fin N) (y σ : G k m), Uni y ∧ glInfiniteComponent y = 1 ∧ Near Set.univ 0 M σ ∧ z = y * (dg (t j) * κ j) * σ
 
-def RestrictedIntegralExponentialSum : Prop := ∀ (k : Type) [Field k] [NumberField k] [IsTotallyReal k] [AdeleTopologyProperties k] (A : UniformInfinitePlaces k ℝ (k →+* ℂ)) (m : ℕ) (ν : Measure (GL (Fin m) ℝ)) (c : ℤ) (S : Finset (Pl k)) (M : (Ad k)ˣ) (a : Sys k)
-    (κ' : G k m → ℂ) (sh : G k (m + 1) → ℂ) (a₁ : G k m → ℂ), 0 < m → (c = 1 ∨ c = -1) → (∀ n τ, (gA A τ : G k n →* GL (Fin n) ℝ) = gr τ) → NuK ν → IsUnramifiedCharacterOff (1 : k) S → IsSphericalWhittakerOff c S a sh → IsWhittakerTypeWeight S (c : k) a₁ →
-  ∃ z : ℂ → ℂ, IsFiniteExponentialSum z ∧ ∀ (v : G k m → ℂ) W' w (s : ℂ), Continuous v → (∃ C, ∀ g, ‖v g‖ ≤ C) → IsInvariantRationalUnipotentFromRow m v → Lev Set.univ M v → (∀ u ∉ S, ∀ x ∈ KO u m, ∀ g, v (g * finitePlaceEmbedding u x) = v g) → WhittakerFactorsAtInfinity A (-c) v κ' W' →
-    (∀ τ, IsWhittakerTypeWithGauges ((-c : ℤ) : ℝ) (W' τ)) → (∀ τ, IsWhittakerModerateUnderCentre (c : ℝ) (w τ)) → IsGaugeDominated (rs (WhittakerProduct₂ w sh) a₁) → IsUnipotentEquivariant₃ (c : k) (rs (WhittakerProduct₂ w sh) a₁) → (∀ τ, INi volume ν (archZetaIntegrand m.le_succ (w τ) (W' τ) s)) →
-    ∫ h in {h | ∀ u ∉ S, NK u h}, rs (WhittakerProduct₂ w sh) a₁ h * co ((-c : ℤ) : k) 0 v h * exp ((s - 1 / 2) * lnd h) ∂qm k m 0 = z s * ∏ τ, ze volume ν m.le_succ (w τ) (W' τ) s
-
 end GeneralLinearForms.ArchimedeanConverse

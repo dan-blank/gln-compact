@@ -112,19 +112,12 @@ theorem H0_sigma {F' F : ∀ k, L.Sheaf (μ k)} (h : ∀ k, F' k ≤ F k) (w : �
   simp only [height_sigma, Lax.map_sigma, rk_sigma, ← Finset.sum_sub_distrib, Finset.mul_sum, ← Finset.sum_add_distrib]
   exact Finset.sum_le_sum fun k _ => by simpa using (H0_Step (h k) (-w)).le
 
-theorem H1_sigma {F' F : ∀ k, L.Sheaf (μ k)} (h : ∀ k, F' k ≤ F k) (w : ℝ) : H1 (sigma F') (sigma F) w = ∑ k, H1 (F' k) (F k) w := by
-  simp only [H1, H0_sigma h, height_sigma, Lax.map_sigma, rk_sigma, ← Finset.sum_sub_distrib, Finset.mul_sum, ← Finset.sum_add_distrib]
-
 theorem H0_pi {F' F : α → L.Sheaf ι} (h : ∀ k, F' k ≤ F k) (w : ℝ) : H0 (pi F') (pi F) w = ∑ k, H0 (F' k) (F k) w := by
   rw [← H0_sigma h, ← H0_reindex (.sigmaEquivProd α ι) fun _ x => mem_sigma.2 fun k => h k (mem_sigma.1 x k)]
   congr 1 <;> ext <;> simp
 
 theorem H1_pi {F' F : α → L.Sheaf ι} (h : ∀ k, F' k ≤ F k) (w : ℝ) : H1 (pi F') (pi F) w = ∑ k, H1 (F' k) (F k) w := by
   simp only [H1, H0_pi h, height_pi, Lax.map_pi, rk_pi, ← Finset.sum_sub_distrib, Finset.mul_sum, ← Finset.sum_add_distrib]
-
-theorem Above.sigma {F : ∀ k, L.Sheaf (μ k)} (H : ∀ k, Above ⊥ (F k) a) : Above ⊥ (sigma F) a := by
-  rw [above_iff bot_le, show (⊥ : L.Sheaf (Σ k, μ k)) = Lin.Sub.sigma fun _ => ⊥ by ext; simp [funext_iff], H1_sigma fun _ => bot_le]
-  exact Finset.sum_nonpos fun k _ => (above_iff bot_le).1 (H k)
 
 theorem Above.pi {F : α → L.Sheaf ι} (H : ∀ k, Above ⊥ (F k) a) : Above ⊥ (pi F) a := by
   rw [above_iff bot_le, show (⊥ : L.Sheaf (α × ι)) = Lin.Sub.pi fun _ => ⊥ by ext; simp [funext_iff], H1_pi fun _ => bot_le]

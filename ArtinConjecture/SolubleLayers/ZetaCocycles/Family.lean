@@ -69,9 +69,6 @@ namespace Family
 variable {B : Base p} {L L₁ : LimitField p} {A G : Type} [CommRing A] [CommGroup G] [TopologicalSpace G]
   (X : Family B L A)
 
-def EulerAt (Q : Set (Place p)) : Prop := ∀ x ∈ X.pts, ∀ v, Place.ofSeq p v ∈ Q → ∀ i,
-  HasLim (fun m => ((X.π x m).H B.ι (v m)).coeff i) (x ((X.H (Place.ofSeq p v)).coeff i))
-
 def HasMeasuresAt (S : Set (Place p)) : Prop :=
   ∀ (star : Bool) (G : ℕ → Subgroup GQ) (S' T' : ℕ → Set QPlace) (f : ℕ → GQ → ℂ_[p]),
     IsFieldSeq L.toSubgroup G → IsSetSeq S S' →
@@ -89,23 +86,6 @@ def meas (star : Bool) (S : Set (Place p)) (η : L.toSubgroup →ₜ* ℤ_[p]ˣ)
 
 def Shares (X₁ : Family B L₁ A) (r : ℕ → Form → Form → Prop) : Prop :=
   ∀ a, (∀ x ∈ X.pts, x ∈ X₁.pts → (∀ᶠ m in NatHyperfilter, r m (X.π x m) (X₁.π x m)) → x a = 0) → a = 0
-
-def IsBC (X₁ : Family B L₁ A) : Prop := X.Shares X₁ fun _ => Form.IsBC
-
-def Toral (w : Place p) : Prop := w.IsDeep L ∧ ∃ (v : ℕ → QPlace) (τ : ℕ → GQ) (δ : Fin X.N → A),
-  Place.ofSeq p v ∈ w.prime L ∧ (∀ᶠ m in NatHyperfilter, τ m ∈ (v m).I) ∧ (Place.ofSeq p v).IsTau L (ofSeq p τ) ∧
-  (∀ i, ¬ IsUnit (δ i - 1)) ∧ ∀ x ∈ X.pts, ∃ γ : ℕ → Fin X.N → GQ → ℂ_[p],
-    (∀ᶠ m in NatHyperfilter, (X.π x m).IsSumAt B.ι (v m) (γ m) ∧ ∃ n, ∀ i, ∀ g ∈ (v m).I ⊓ (X.π x m).G, γ m i g ^ p ^ n = 1) ∧
-    ∀ i, HasLim (fun m => γ m i (τ m)) (x (δ i))
-
-structure Polarised (c : 𝔾 p) : Prop where
-  mu : ∀ g ∈ L, (p : ℤ_[p]) ∣ eps p g - 1
-  conj_mem : ∀ g ∈ L, c * g * c⁻¹ ∈ L
-  sq : c * c ∈ L
-  not_mem : toAbsoluteGalois p c ∉ B.E
-  eps_c : (p : ℤ_[p]) ∣ eps p c + 1
-  forms : ∀ c' : ℕ → GQ, c⁻¹ * ofSeq p c' ∈ L → ∀ x ∈ X.pts, ∀ᶠ m in NatHyperfilter, (X.π x m).Polarised (c' m)
-  toral : ∀ w ∈ X.S₀, w ∉ pPlaces p → X.Toral w
 
 end Family
 

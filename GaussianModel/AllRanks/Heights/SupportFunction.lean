@@ -110,11 +110,6 @@ theorem HasSize.of_forall_pos (h : ∀ ε > 0, HasSize X (s + ε) (δ + ε)) : H
   .of_tendsto (l := 𝓝 0) tendsto_const_nhds (Continuous.tendsto' (by fun_prop) _ _ (add_zero s)) (Continuous.tendsto' (by fun_prop) _ _ (add_zero δ))
     ((frequently_gt_nhds 0).mono h)
 
-theorem HasSize.mix {α : Type*} [Fintype α] {Q : Partition L α} {X : α → L.Sub ι} {s δ : α → ℝ} (q : Q.In Neutral) (o : ∀ a, Q.Off (X a))
-    (h : ∀ a, HasSize (X a) (s a) (δ a)) : HasSize (Q.mix X) (∑ a, rk (Q a) * s a) (∑ a, rk (Q a) * δ a) := hasSize_iff_tiltHt.2 fun Λ p => by
-  rw [tiltHt_mix p q o, Finset.mul_sum, ← Finset.sum_add_distrib]
-  exact Finset.sum_le_sum fun a _ => by linarith [mul_le_mul_of_nonneg_left ((h a).tiltHt_le p) (rk_nonneg (Q a))]
-
 theorem InvertibleMatrixClass.size_iff_tilt {X : InvertibleMatrixClass L} : X.Size s δ ↔ ∀ Λ ≥ 0, X.tilt Λ ≤ s + Λ * δ := hasSize_iff_tiltHt
 
 theorem _root_.Maass.Height.size_iff_tilt {Ω : Lin} [Tensor Ω] {k F : SubField Ω} {h : Height k F} {X : Sys Ω} (x : X.Over k F) :

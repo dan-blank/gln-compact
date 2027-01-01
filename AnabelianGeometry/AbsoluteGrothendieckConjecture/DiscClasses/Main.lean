@@ -23,10 +23,6 @@ namespace AbsoluteGrothendieck.DiscClassDeformation
 open AbsoluteGrothendieck.T0
 variable (p : ℕ) [Fact p.Prime]
 
-theorem discClass_component_uniqueness : Uniq_Cut p := ComponentNorms.component_uniqueness_on_representatives p
 theorem discClass_component_norms : Norm_Cut p := by
   intros; apply _root_.AbsoluteGrothendieck.DiscClassDeformation.ComponentNorms.component_norm_limits <;> assumption
-theorem w93_Run : Run_Cut p := ApproximateIndicators.discIndicatorApproximation_holds p
-theorem discClass_base : Base_Cut p := HasHorizontalCoordinates.leafBasicFactsOfNorm_holds p (discClass_component_norms p)
-
 end AbsoluteGrothendieck.DiscClassDeformation

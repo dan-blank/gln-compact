@@ -278,10 +278,6 @@ theorem IsToric.exists_abs_le (a : IsToric D) : ∃ s : Finset E, ∀ G : Val E,
 theorem IsToric.exists_finset (a : IsToric D) : ∃ s : Finset E, ∀ G G' : Val E, (∀ φ ∈ s, G φ = G' φ) → D G = D G' :=
   a.exists_lipschitz.imp fun s h G G' e => by simpa +contextual [e, sub_eq_zero] using h G G'
 
-open Filter Topology in
-theorem IsToric.tendsto (a : IsToric D) {l : Filter ι} {G : ι → Val E} {G' : Val E} (h : ∀ φ, Tendsto (G · φ) l (𝓝 (G' φ))) :
-    Tendsto (fun i => D (G i)) l (𝓝 (D G')) := a.induction h (fun _ _ _ _ => .sub) fun _ _ _ _ => .max
-
 theorem IsToric.continuous [TopologicalSpace ι] (a : IsToric D) {G : ι → Val E} (h : ∀ φ, Continuous (G · φ)) : Continuous fun i => D (G i) :=
   a.induction h (fun _ _ _ _ => .sub) fun _ _ _ _ => .max
 
@@ -310,12 +306,6 @@ theorem mono (a : Dominates H D) (p : IsPolytope (H' - H)) : Dominates H' D := b
 
 theorem sum {s : Finset ι} {H D : ι → Val E → ℝ} (a : ∀ i ∈ s, Dominates (H i) (D i)) : Dominates (∑ i ∈ s, H i) (∑ i ∈ s, D i) :=
   ⟨sum_add_distrib (f := H) ▸ .sum fun i m => (a i m).1, sum_sub_distrib H D ▸ .sum fun i m => (a i m).2⟩
-
-theorem nsmul (a : Dominates H D) (n : ℕ) : Dominates (n • H) (n • D) := ⟨smul_add n H D ▸ a.1.nsmul n, smul_sub n H D ▸ a.2.nsmul n⟩
-
-theorem sup (h : IsPolytope H) (h' : IsPolytope H') (a : Dominates H D) (b : Dominates H' D') : IsPolytope (H + H' + D ⊔ D') := by
-  convert (a.1.add h').sup (b.1.add h) using 1
-  rw [add_sup]; congr 1 <;> ring
 
 variable [Module ℚ E]
 

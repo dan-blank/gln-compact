@@ -1,4 +1,4 @@
-import GaussianModel.FormsAsCovers.ShearedStability.ProductOfLines.IteratedProduct
+import GaussianModel.FormsAsCovers.ShearedStability.ProductOfLines.FibreProduct
 
 noncomputable section
 

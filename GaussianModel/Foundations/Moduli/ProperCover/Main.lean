@@ -1,5 +1,20 @@
 import GaussianModel.Foundations.Moduli.ProperCover.ForgetFiniteGroup
-import GaussianModel.Foundations.Moduli.Main
+import GaussianModel.Foundations.Moduli.Primes
+import GaussianModel.Foundations.Moduli.Tripod.Main
+import GaussianModel.Foundations.Moduli.Integers.Fields
+import GaussianModel.Foundations.Nullstellensatz.CocycleCorrection.Complements
+import GaussianModel.Foundations.Lines.Main
+import GaussianModel.Foundations.Moduli.Regular.Main
+import GaussianModel.Foundations.Moduli.Regular.Flat
+import GaussianModel.Foundations.Moduli.Germ.Main
+import GaussianModel.Foundations.Moduli.Crossings.Main
+import GaussianModel.Foundations.Moduli.Invariant.FlowAction
+import GaussianModel.Foundations.Moduli.Invariant.Points
+import GaussianModel.Foundations.Moduli.Integers.Main
+import GaussianModel.Foundations.Moduli.Matrices.Geometry
+import GaussianModel.Foundations.Moduli.Height.Sections
+import GaussianModel.Foundations.Moduli.PrimeMultiplicityOne.Point
+import GaussianModel.Foundations.Moduli.Integers.Enlargement
 
 namespace GaussianFoundations.Integers.Proper
 open Lin.Sub Filter Topology Galois Places MeasureTheory Set Probe Moduli.Proper

@@ -46,51 +46,6 @@ theorem exists_sym_q_pow_smul_eq_atEveryPrime {X : CtxAtEveryPrime p} {M M' M1 M
   rw [← e, ← y.hq w hw, ← hφ w hw', hb i]
   rfl
 
-theorem transport_map_cluster₂_atEveryPrime (hEx : ClosedGroupDataExist₂AtEveryPrime p) (hCL : ClassesOfPointAtEveryPrime p) (hSt : StepPropertiesAtEveryPrime p) (hTR : TransportPreservesMultiplicityAtEveryPrime p) {X : CtxAtEveryPrime p}
-    {M M' M1 M1' : ModAtEveryPrime X} {z : PtAtEveryPrime M} {z' : PtAtEveryPrime M'} {z1 : PtAtEveryPrime M1} {z1' : PtAtEveryPrime M1'} (s : StepAtEveryPrime z z')
-    (s1 : StepAtEveryPrime z1 z1') : ∀ᶠ n in atTop, ∀ (t : TrAtEveryPrime z z1) (t' : TrAtEveryPrime (s.pt n) (s1.pt n)) (v : X.F),
-      t'.y.Conj v → (s.scale n).Compat (s1.scale n) t t' → ∀ x' κ, (s.pt n).Cl x' →
-      (s.scale n).Clu x' κ → (s1.scale n).Clu (t'.map x') (t.map κ) := by
-  obtain ⟨⟨μ0, hμ0, hS0⟩, ⟨C, hF⟩, -⟩ := hSt X M M' z z' s
-  obtain ⟨⟨μ1, hμ1, hS1⟩, -⟩ := hSt X M1 M1' z1 z1' s1
-  have hμ : 0 < min μ0 μ1 := lt_min hμ0 hμ1
-  have hS0' : z.Sep s.k (min μ0 μ1) := fun a b ha hb h => hS0 a b ha hb (h.trans (min_le_left _ _))
-  have hS1' : z1.Sep s1.k (min μ0 μ1) := fun a b ha hb h => hS1 a b ha hb (h.trans (min_le_right _ _))
-  filter_upwards [hF _ hμ hS0', eventually_norm_off_range_coord_le_atEveryPrime (M1' := M1') hEx s _ hμ] with n hn hsm t t' v hv hC x' κ hx' hκ
-  obtain ⟨κ0, a, hN, rfl⟩ := hκ
-  obtain ⟨κ2, hN2, hd⟩ := hn.2.2.2.1 x' hx'
-  have herr := norm_transport_map_sub_le_atEveryPrime (s.scale n) (s1.scale n) t t' hC hv.1 _ hμ.le x' κ0 ((hN.2 κ2 hN2.1).trans hd)
-    (hsm _ t' v hv)
-  have hcl : z1.Cl (t.map κ0) := by
-    have h := hN.1
-    unfold PtAtEveryPrime.Cl at h ⊢
-    rwa [(hTR X X M M1 z z1 t κ0).1]
-  obtain ⟨a1, ha1⟩ := exists_near_add_beta_pow_smul₂_atEveryPrime hCL (s1.scale n) _ hS1' _ _ hcl herr
-  obtain ⟨b, hb⟩ := exists_sym_q_pow_smul_eq_atEveryPrime (s.scale n) (s1.scale n) t.y t'.y hC.2.1 a
-  refine ⟨_, b - a1, ha1, ?_⟩
-  rw [transport_map_add_beta₃_atEveryPrime, hb, add_assoc, ← point_beta_add₄_atEveryPrime, ← smul_add, add_sub_cancel]
-
 end
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.TransportRankOne.Pair
-
-
-
-namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.TransportRankOne.Pair
-open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.GaussFields.LogDerivativeLimits AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenOperatorRankOne.Stmt AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights
-  AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.FreeProPHodgeTateWeights.B AbsoluteGrothendieck.SenOperatorDepthTwo.E AbsoluteGrothendieck.ClosedSurfaceClasses.L0 Filter Topology
-
-noncomputable section
-variable (p : ℕ) [Fact p.Prime]
-
-theorem pairSymmetries_holds_atEveryPrime : Pair_Of_atEveryPrime p := fun hEx hEm hCL hSt hH1 hTR =>
-  ⟨fun X X1 M M1 z z1 y N hL => exists_transport_of_lat_atEveryPrime hEx hEm hH1 X X1 M M1 z z1 y N hL,
-    fun X M => ⟨fun v hF hN => exists_sym_conj_of_normalises_atEveryPrime p X M v hF hN, fun A v σ hF hN => exists_sym_twistedConj_atEveryPrime X M A v σ hF hN,
-      fun z => ⟨fun v hv δ => exists_transport_conj_of_mem_atEveryPrime p X M z v hv δ, fun _ _ _ _ _ _ s s1 =>
-        ⟨fun t y' N' hσ hφ hL hB => exists_compat_transport_lift_atEveryPrime hEx hEm hH1 s s1 t y' N' hσ hφ hL hB,
-          fun y' N' n hL hB => lat_scaled_point_of_block_atEveryPrime p s s1 y' N' n hL hB, transport_map_cluster₂_atEveryPrime hEx hCL hSt hTR s s1⟩⟩⟩⟩
-
-end
-
-end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.TransportRankOne.Pair
-

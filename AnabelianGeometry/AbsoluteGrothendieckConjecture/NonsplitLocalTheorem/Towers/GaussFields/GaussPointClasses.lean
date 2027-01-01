@@ -7,25 +7,12 @@ open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFie
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup Filter Topology
 noncomputable section
 
-section Series
-variable {CC : Type} [NontriviallyNormedField CC] [CharZero CC] {h R : ℕ}
-
-variable {p : ℕ} [Fact p.Prime]
-end Series
-
 variable (p : ℕ) [Fact p.Prime]
 
 variable {p}
-namespace GF
-variable {g : ℕ} (G : GaussField₂ p g)
-end GF
 variable (p)
 
 variable {p}
-
-namespace Mod
-variable {X : Ctx p} (M : Mod X)
-end Mod
 
 namespace Pt
 variable {X : Ctx p} {M : Mod X} (z : Pt M)
@@ -34,18 +21,6 @@ def Alg (A : Arith X) : Prop :=
     A.ρ1 u v ∈ M.V ∧ ∀ j, form (z.c j) (M.ab (A.ρ1 u v)) = chi p u * (u : padicAbsGaloisGroup p) • form (z.c j) (M.ab v)
 
 end Pt
-
-namespace Step
-variable {X : Ctx p} {M M' : Mod X} {z : Pt M} {z' : Pt M'} (s : Step z z')
-end Step
-
-namespace Sym
-variable {X X1 : Ctx p} {M : Mod X} {M1 : Mod X1} (y : Sym M M1)
-end Sym
-
-namespace Step
-variable {X : Ctx p} {M M' : Mod X} {z : Pt M} {z' : Pt M'} (s : Step z z')
-end Step
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.L0
@@ -99,43 +74,6 @@ def TransportsAndPairsExist : Prop :=
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.L0
-
-
-namespace AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
-open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
-  AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0
-noncomputable section
-variable (p : ℕ) [Fact p.Prime]
-
-def Alg_Cut : Prop := Dim_Cut p → (∀ g : ℕ, Nonempty (GaussField₂ p g)) → ∀ (X : Ctx p) (M : Mod X) (A : Arith X),
-    M.IsFull → ∃ z : Pt M, (L0.Pt.Alg z) A
-
-theorem ex_of (hL : LinkStatement p) (h1 : CleanPairModule₂ p) (h2 : Full_Cut p) (h3 : Rk_Cut p) (h4 : Dim_Cut p)
-    (h5 : Ad_Cut p) (h6 : Pi_Cut p) (h7 : Alg_Cut p) (he : isCompatibleRootsOfUnity p (eps p))
-    (hG : ∀ g : ℕ, Nonempty (GaussField₂ p g)) : GaussPointExistence₃ p := by
-  refine ⟨he, hG, hL, fun X => ⟨h2 X, h1 X, fun M => ⟨h3 X M, ?_, h7 h4 hG X M, h6 h4 X M, h5 h4 X M⟩⟩⟩
-  obtain ⟨c, hc1, hc2, -⟩ := h4 X M
-  exact ⟨⟨c, hc1, hc2, (hG _).some⟩⟩
-end
-end AbsoluteGrothendieck.CrossedProductExtension.W71.Ex
-
-
-namespace AbsoluteGrothendieck.CrossedProductExtension.W72
-open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
-  AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0 Filter Topology
-noncomputable section
-
-section
-variable {CC : Type} [NontriviallyNormedField CC] [CharZero CC] {h R : ℕ}
-variable {p : ℕ} [Fact p.Prime]
-end
-
-variable (p : ℕ) [Fact p.Prime]
-
-def StepEx_Top : Prop := GaussPointExistence₃ p → EmbeddingStatement p → TransportsAndPairsExist p → StepsExist p
-
-end
-end AbsoluteGrothendieck.CrossedProductExtension.W72
 
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers
@@ -260,11 +198,6 @@ def KY (V : Subgroup X.F) : IntermediateField (Qb p) T.KK :=
   IntermediateField.adjoin (Qb p) {z | ∃ g ∈ T.Frm V, ∃ g' ∈ T.Frm V, z = g / g'}
 def Tower : Prop := ∀ z : T.KK, ∃ V : Subgroup X.F, IsOpen (V : Set X.F) ∧ z ∈ T.KY V
 def Br : Prop := ∃ (O : Place (Qb p) T.KK) (d : X.F), d ≠ 1 ∧ T.SendsPlaceTo d O O
-def SameImageCurve (T' : Pre0 A) (V : Subgroup X.F) : Prop :=
-  ∀ (m : ℕ) (w : Fin m → X.F → ℂ_[p]) (g : Fin m → T.KK) (g' : Fin m → T'.KK),
-    (∀ j, w j ∈ WeightOneHoms₄ A V ∧ T.IsDifferentialFormOf₂ V (w j) (g j) ∧ T'.IsDifferentialFormOf₂ V (w j) (g' j)) →
-    ∀ (k : ℕ) (f : MvPolynomial (Fin m) (Qb p)), f.IsHomogeneous k →
-      (MvPolynomial.aeval g f = 0 ↔ MvPolynomial.aeval g' f = 0)
 def RepresentsBranchPointsOverCusp₂ (V : Subgroup X.F) (y : X.F) (B : Finset (Place (Qb p) T.KK)) (h : Place (Qb p) T.KK → ℤ_[p]) : Prop :=
   (∀ O ∈ B, ∃ ν, ∃ v ∈ V, T.Gen V O ν ∧ ν ≠ 1 ∧ IsPadicPower₃ p (v * y * v⁻¹) (h O) ν) ∧
   (∀ O ∈ B, ∀ O' ∈ B, ∀ d ∈ V, T.SendsPlaceTo d O O' → O = O') ∧
@@ -347,21 +280,6 @@ def Pnt_Cut : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre0 A),
           (D' : Fin n → G.CC → G.CC), isLogDerivations (G.ext hL') D' → ∀ k, ∀ s ∈ L, s ∈ L' → D' k s = D k s) ∧
         ∀ (Dx : Derivation (Qb p) T.KK T.KK), Dx T.x = 1 → ∀ z, io z ∈ L → ∀ k, D k (io z) = io (Dx z) * D k (io T.x)
 
-def HomomorphismFormsExist₂ : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A) (V : Subgroup X.F)
-    [FiniteDimensional (RatFunc (Qb p)) (T.M V)], IsOpen (V : Set X.F) →
-    ∃ (m : ℕ) (g : Fin m → T.M V), LinearIndependent (Qb p) g ∧
-      (∀ (i : Fin m) (b : Place (Qb p) (T.M V)), -1 ≤ FunctionFieldAdelesRiemannRoch.formOrder₂ b (g i)) ∧
-      (∀ z : T.M V, (∀ (b : Place (Qb p) (T.M V)) (O : Place (Qb p) T.KK) (ν : X.F),
-        O.1.comap (algebraMap (T.M V) T.KK) = b.1 → T.Gen V O ν →
-        -1 ≤ FunctionFieldAdelesRiemannRoch.formOrder₂ b z ∧ (ν = 1 → 0 ≤ FunctionFieldAdelesRiemannRoch.formOrder₂ b z)) → z ∈ Submodule.span (Qb p) (Set.range g)) ∧
-      (∀ (i : Fin m) (b : Place (Qb p) (T.M V)) (O : Place (Qb p) T.KK),
-        O.1.comap (algebraMap (T.M V) T.KK) = b.1 → T.Gen V O 1 → 0 ≤ FunctionFieldAdelesRiemannRoch.formOrder₂ b (g i)) ∧
-      ∀ l : X.F → ℤ_[p], IsHom p V l → ∃ a : Fin m → ℂ_[p],
-        LogFormPullbackAt p T.x T.a (T.D ⊓ V : Subgroup X.F) ![1] (fun v => ![l v]) a (fun i => (g i : T.KK)) ∧
-        ∀ (b : Place (Qb p) (T.M V)) (O : Place (Qb p) T.KK) (ν : X.F),
-          O.1.comap (algebraMap (T.M V) T.KK) = b.1 → T.Gen V O ν →
-          ∑ i, a i * algebraMap (Qb p) ℂ_[p] (placeResidue b (g i)) = GaussFieldAbelConverse.zc p (l ν)
-
 def Cus_Cut : Prop := ∀ (X : Ctx p) (A : Arith X) (V : Subgroup X.F), IsOpen (V : Set X.F) →
     (∀ (c c' : Fin X.n) (t t' d : X.F), d ≠ 1 → d ∈ Cyc (t * X.x c * t⁻¹) → d ∈ Cyc (t' * X.x c' * t'⁻¹) →
       c = c' ∧ t⁻¹ * t' ∈ Cyc (X.x c)) ∧
@@ -396,16 +314,6 @@ variable {p : ℕ} [Fact p.Prime]
 def cj {X : Ctx p} {A : Arith X} (e : GroupCrossedProduct A) (v : X.F) : X.F := e.left * A.ρ1 e.right v * e.left⁻¹
 abbrev gl {X : Ctx p} {A : Arith X} (e : GroupCrossedProduct A) : padicAbsGaloisGroup p := ((e.right : A.G1) : padicAbsGaloisGroup p)
 
-namespace Sc
-end Sc
-
-namespace Ap
-end Ap
-
-namespace Fam
-
-end Fam
-
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W77
 
@@ -432,7 +340,7 @@ end AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints
 
 namespace AbsoluteGrothendieck.CrossedProductExtension.W80
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
-  AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0 Filter Topology AbsoluteGrothendieck.CrossedProductExtension.W72
+  AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CrossedProductExtension.L0 Filter Topology
 noncomputable section
 variable (p : ℕ) [Fact p.Prime]
 
@@ -442,8 +350,6 @@ def StepZeroStatement : Prop := ∀ (X : Ctx p) (M M' : Mod X) (z : Pt M) (π : 
     ∀ A : Arith X, (L0.Pt.Alg z) A → (∃ U : Subgroup (padicAbsGaloisGroup p), IsOpen (U : Set (padicAbsGaloisGroup p)) ∧
       ∀ u : A.G1, (u : padicAbsGaloisGroup p) ∈ U → ∀ v ∈ M'.V, M'.ab v = 0 → M'.ab (A.ρ1 u v) = 0) →
       ∃ (z' : Pt M') (s : Step z z'), s.k = 0 ∧ s.π = π ∧ (L0.Pt.Alg z') A
-
-def BStep0 : Prop := GaussPointExistence₃ p → EmbeddingStatement p → StepZeroStatement p
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W80
@@ -667,7 +573,6 @@ def φ0 : ∀ l, S.C 0 →+* S.C l
   | l + 1 => (S.s l).φ.comp (φ0 l)
 def nv (l : ℕ) (e : GroupCrossedProduct A) (y : S.J l → S.C 0) : S.J l → S.C 0 := ((S.N l e).map (S.z 0).G.io) *ᵥ y
 abbrev nF (l : ℕ) (v : X.F) (y : S.J l → S.C 0) : S.J l → S.C 0 := S.nv l (CrossedProductTowers.GroupCrossedProduct.inl v) y
-def Big (κ : (M0 : Mod X) → Pt M0 → Mod X → ℕ) : Prop := ∀ l, κ (S.M 0) (S.z 0) (S.M l) ≤ S.k l
 end Sc
 
 structure Ap {X : Ctx p} (A : Arith X) extends Sc A where
@@ -711,9 +616,6 @@ def x0 (x : Φ.I 0) : Φ.C 0 := Φ.rep 0 x 0
 def ancestorZero : ∀ l, Φ.I l → Φ.I 0
   | 0 => id
   | l + 1 => fun x => ancestorZero l (Φ.par l x)
-inductive IsAncestor₇ {m : ℕ} (x : Φ.I m) : ∀ l, Φ.I l → Prop
-  | refl : IsAncestor₇ x m x
-  | step (l : ℕ) (x' : Φ.I (l + 1)) : IsAncestor₇ x (l + 1) x' → IsAncestor₇ x l (Φ.par l x')
 def et (l : ℕ) (x : Φ.I l) (t : ℕ) (i : Fin (Φ.M l).h) (b : Φ.J 0) : Φ.C l :=
   (Φ.zt t l).eta (Φ.rep l x t) i (Φ.ι0 l b)
 def Y (l : ℕ) (x : Φ.I l) (t : ℕ) (j : Φ.J l) (b : Φ.J 0) : Φ.C l :=
@@ -726,30 +628,8 @@ def IsVisiblePoint₄ (l : ℕ) (x : Φ.I l) (a : Φ.J 0) : Prop :=
 def VisiblePointLimits₃ (a : Φ.J 0) (l : ℕ) : Set (Φ.J l → Φ.C 0) := {y | y (Φ.ι0 l a) = 1 ∧ ∃ x, Φ.IsVisiblePoint₄ l x a ∧ Φ.PointTendsTo₇ l x y}
 def Chain (a : Φ.J 0) (y : ∀ l, Φ.J l → Φ.C 0) : Prop :=
   ∀ l, y l ∈ Φ.VisiblePointLimits₃ a l ∧ ∀ j, y (l + 1) ((Φ.s l).ι j) = y l j
-def CongruentAtLevel₄ (l : ℕ) (b b' : (Φ.M l).B) : Prop := ∀ i, (p : ℤ_[p]) ^ Φ.k l ∣ b i - b' i
-def IsPair (i : ℕ) (v : X.F) (δ : ℕ → (Φ.z i).G.De) (T : ∀ l, Φ.I l → Φ.I l) : Prop :=
-  (∀ l, i ≤ l → Function.Bijective (T l) ∧ (∀ x', Φ.par l (T (l + 1) x') = T l (Φ.par l x')) ∧
-    ∀ (x : Φ.I l) (y y' : Φ.J l → Φ.C 0), Φ.PointTendsTo₇ l x y →
-      (∀ᶠ t in NonprincipalUltrafilter, ∀ j, (δ t).1 (Φ.φ0 i (y j)) = Φ.φ0 i (y' j)) → Φ.PointTendsTo₇ l (T l x) (Φ.nF l v y')) ∧
-  ∀ (x : Φ.I i) (b : (Φ.M i).B), (∀ᶠ t in NonprincipalUltrafilter, Eqv (Φ.zt t i).β (Φ.rep i x t) ((δ t).1 (Φ.rep i x t)) ∧
-      Φ.CongruentAtLevel₄ i ((Φ.zt t i).P (Φ.rep i x t) (δ t)) b) →
-    T i x = x ∧ ∀ x', Φ.par i x' = x → Φ.CongruentAtLevel₄ i (Φ.clu i (T (i + 1) x')) (Φ.clu i x' + b + (Φ.M i).ab v)
-
-def IsEmbeddingOverPadicAlgClosure₄ {K : Type} [Field K] [Algebra (Qb p) K] (τ : K →+* Φ.C 0) : Prop :=
-  ∀ s : Qb p, τ (algebraMap (Qb p) K s) = (Φ.z 0).G.io (algebraMap (Qb p) ℂ_[p] s)
-def GeneratedByMatrixFamily (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK) : Prop :=
-  IntermediateField.adjoin (Qb p) {u : T.KK | ∃ l j, u = f l j} = ⊤ ∧ T.E ≤ Φ.E0 ∧
-  (∀ l j, f (l + 1) ((Φ.s l).ι j) = f l j) ∧ (∃ j, T.x = f 0 j) ∧
-  (∀ τ : T.KK →+* Φ.C 0, Φ.IsEmbeddingOverPadicAlgClosure₄ τ → ∀ (e : T.E) (l : ℕ),
-    Φ.nv l e (fun j => τ (T.act e (f l j))) = fun j => τ (f l j)) ∧
-  ∀ v ∈ Φ.V 0, ∀ τ τ' : T.KK →+* Φ.C 0, Φ.IsEmbeddingOverPadicAlgClosure₄ τ → Φ.IsEmbeddingOverPadicAlgClosure₄ τ' →
-    (∀ l, Φ.nF l v (fun j => τ' (f l j)) = fun j => τ (f l j)) → v ∈ T.D ∧ ∀ u, τ' u = τ (T.a v u)
-def MapsGeneratorsToChain₇ (a : Φ.J 0) (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0) : Prop :=
-  Φ.IsEmbeddingOverPadicAlgClosure₄ τ ∧ τ T.x ∉ (Φ.z 0).G.C' ∧ Φ.Chain a fun l j => τ (f l j)
 def Cov (T : Pre0 A) (τ : T.KK →+* Φ.C 0) (σ : (Φ.z 0).G.De) (d : X.F) : Prop :=
   d ∈ T.D ∧ ∀ u, σ.1 (τ u) = τ (T.a d u)
-def IsDecompositionLift₃ (T : Pre0 A) (τ : T.KK →+* Φ.C 0) (q : (Φ.z 0).G.De → X.F) : Prop :=
-  ∀ σ, (∃ d, Φ.Cov T τ σ d) → Φ.Cov T τ σ (q σ)
 end Fam
 
 end
@@ -801,13 +681,6 @@ structure In : Prop where
   finL : FiniteSetInFiniteExtension p
 
 variable {p}
-def PlaceStabilisersInCuspGroups {X : Ctx p} {A : Arith X} (T : Pre0 A) : Prop :=
-  ∀ O : Place (Qb p) T.KK, ∃ (c : Fin X.n) (t : X.F), ∀ e : T.E, (e : GroupCrossedProduct A).right = 1 →
-    (∀ z, z ∈ O.1 ↔ T.act e z ∈ O.1) → (e : GroupCrossedProduct A).left ∈ Cyc (t * X.x c * t⁻¹)
-def FinitelyManyRamifiedPlaces₃ {X : Ctx p} {A : Arith X} (T : Pre0 A) : Prop :=
-  ∃ S : Finset (Place (Qb p) T.KK), ∀ (O : Place (Qb p) T.KK) (e : T.E), (e : GroupCrossedProduct A).right = 1 → e ≠ 1 →
-    (∀ z, z ∈ O.1 ↔ T.act e z ∈ O.1) →
-    ∃ O0 ∈ S, ∃ d : T.E, (d : GroupCrossedProduct A).right = 1 ∧ ∀ z, z ∈ O0.1 ↔ T.act d z ∈ O.1
 def Free {X : Ctx p} {A : Arith X} (Φ : Fam A) (y : ∀ l, Φ.J l → Φ.C 0) : Prop :=
   ∀ v ∈ Φ.V 0, (∀ l, Φ.nF l v (y l) = y l) → v = 1
 def PP {X : Ctx p} {A : Arith X} (Φ : Fam A) (a : Φ.J 0) (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK)
@@ -822,113 +695,6 @@ def PP {X : Ctx p} {A : Arith X} (Φ : Fam A) (a : Φ.J 0) (T : Pre0 A) (f : ∀
         (∀ v : Φ.V i, (φ : Φ.V i → ℂ_[p]) v = GaussFieldAbelConverse.zc p (l v)) →
         ∀ b, (Φ.z 0).G.hy (fun δ => ![l (q δ)]) 0 b = - Φ.LevelZeroCoordinates x a b * 𝒴 φ
 variable (p)
-
-def LevelMatricesCocycle : Prop := ∀ (X : Ctx p) (A : Arith X) (S : Sc A) (l : ℕ),
-    (∀ e ∈ S.E0, ∀ e' ∈ S.E0, S.N l (e * e') = S.N l e * (S.N l e').map fun c => gl e • c) ∧
-    (∀ v ∈ S.V l, S.N l (CrossedProductTowers.GroupCrossedProduct.inl v) = 1) ∧
-    (∀ e ∈ S.E0, (∀ i j, S.N (l + 1) e ((S.s l).ι i) ((S.s l).ι j) = S.N l e i j) ∧
-      (∀ i j, ∃ a : Qb p, S.N l e i j = algebraMap (Qb p) ℂ_[p] a) ∧
-      (∀ y b, S.nv l e y (S.ι0 l b) = y (S.ι0 l b)) ∧
-      ∀ y j, S.nv (l + 1) e y ((S.s l).ι j) = S.nv l e (fun j' => y ((S.s l).ι j')) j) ∧
-    (∃ U : Subgroup (padicAbsGaloisGroup p), IsOpen (U : Set (padicAbsGaloisGroup p)) ∧ U ≤ S.U0 ∧
-      ∀ e : GroupCrossedProduct A, e.left ∈ S.V l → gl e ∈ U → e ∈ S.E0 ∧ S.N l e = 1) ∧
-    (∀ v, CrossedProductTowers.GroupCrossedProduct.inl v ∈ S.E0 ↔ v ∈ S.V 0) ∧ S.V (l + 1) ≤ S.V l ∧ S.V l ≤ S.V 0 ∧
-    IsOpen (S.V l : Set X.F) ∧ (∀ v ∈ S.V 0, ∀ w ∈ S.V l, v * w * v⁻¹ ∈ S.V l) ∧
-    (∀ v ∈ S.V 0, ∀ v' ∈ S.V 0, ∀ y, S.nF l (v * v') y = S.nF l v (S.nF l v' y)) ∧ (∀ y, S.nF l 1 y = y) ∧
-    (S.V (l + 1)).relIndex (S.V l) = p ^ (S.k l * (S.M l).h) ∧
-    (S.M l).R - 1 = (S.V l).relIndex (S.V 0) * ((S.M 0).R - 1) ∧ l ≤ (S.V l).relIndex (S.V 0) ∧
-    p ^ (∑ i ∈ Finset.range l, S.k i) ≤ (S.V l).relIndex (S.V 0) ∧
-    Function.Injective (S.ι0 l) ∧ (∀ c, ‖S.φ0 l c‖ = ‖c‖) ∧ (∀ c, S.φ0 l ((S.z 0).G.io c) = (S.z l).G.io c) ∧
-    ∀ j, S.φ0 l ((S.z 0).G.θ j) = (S.z l).G.θ (S.ι0 l j)
-
-def StableStepChainsExist : Prop := ∀ (X : Ctx p) (A : Arith X) (M : Mod X) (z : Pt M), M.IsFull → z.Level → (L0.Pt.Alg z) A →
-    (∀ V : Subgroup X.F, IsOpen (V : Set X.F) → V ≤ M.V → L1.N3 X V) → ∀ κ : Kap X, ∃ S : Sc A, S.Big κ ∧
-      (⟨S.M 0, S.z 0⟩ : Σ M : Mod X, Pt M) = ⟨M, z⟩
-def ApproximantFamilyExists : Prop := ∀ (X : Ctx p) (A : Arith X), (∀ S : Sc A, ∃ Φ : Fam A, Φ.toAp.toSc = S) ∧
-    ∀ (Φ : Fam A) (W : Subgroup X.F), IsOpen (W : Set X.F) → ∃ l, Φ.V l ≤ W
-
-def PairsPermuteClasses : Prop := ∀ (X : Ctx p) (A : Arith X) (Φ : Fam A) (i : ℕ), ∀ v ∈ Φ.V i,
-    ∀ δ : ℕ → (Φ.z i).G.De, ∃ T, Φ.IsPair i v δ T
-
-open Classical in
-def AncestorLimitsBaseLevel : Prop := ∀ (X : Ctx p) (A : Arith X) (Φ : Fam A),
-    (∀ (l : ℕ) (x : Φ.I l),
-      (∀ a b, Tendsto (fun t => Φ.Y l x t (Φ.ι0 l a) b) NonprincipalUltrafilter (𝓝 (Φ.φ0 l (Φ.LevelZeroCoordinates (Φ.ancestorZero l x) a b)))) ∧
-      (∃ C : ℝ, ∀ᶠ t in NonprincipalUltrafilter, ∀ j b, ‖Φ.Y l x t j b‖ ≤ C) ∧
-      (∀ a y, Φ.PointTendsTo₇ l x y → y (Φ.ι0 l a) = 1 → Φ.LevelZeroCoordinates (Φ.ancestorZero l x) a a ≠ 0 ∧
-        (∀ j b, Tendsto (fun t => Φ.Y l x t j b) NonprincipalUltrafilter (𝓝 (Φ.φ0 l (Φ.LevelZeroCoordinates (Φ.ancestorZero l x) a b * y j)))) ∧
-        (∀ y', Φ.PointTendsTo₇ l x y' → y' (Φ.ι0 l a) = 1 → y' = y) ∧ Φ.PointTendsTo₇ 0 (Φ.ancestorZero l x) fun j => y (Φ.ι0 l j)) ∧
-      0 < Φ.m l x ∧ (∀ᶠ t in NonprincipalUltrafilter, (Φ.zt t l).Cl (Φ.rep l x t)) ∧
-      ∀ b : (Φ.M l).B,
-        ∑ x' ∈ Finset.univ.filter (fun x' => Φ.par l x' = x ∧ Φ.CongruentAtLevel₄ l (Φ.clu l x') b), Φ.m (l + 1) x' = Φ.m l x) ∧
-    (∀ l, ∑ x, Φ.m l x + 1 = (Φ.M l).R) ∧
-    (∀ (l : ℕ) (x' : Φ.I (l + 1)),
-      (∀ j b, Tendsto (fun t => Φ.Y (l + 1) x' t ((Φ.s l).ι j) b - (Φ.s l).φ (Φ.Y l (Φ.par l x') t j b)) NonprincipalUltrafilter (𝓝 0)) ∧
-      (∀ y', Φ.PointTendsTo₇ (l + 1) x' y' → Φ.PointTendsTo₇ l (Φ.par l x') fun j => y' ((Φ.s l).ι j)) ∧
-      ∀ a y (𝒴 : ContinuousPadicComplexHoms p (Φ.V (l + 1)) →ₗ[ℂ_[p]] Φ.C 0), Φ.PointTendsTo₇ (l + 1) x' y → y (Φ.ι0 (l + 1) a) = 1 →
-        IsEv (Φ.z (l + 1)) y 𝒴 → ∀ (i : Fin (Φ.M (l + 1)).h) (φ : ContinuousPadicComplexHoms p (Φ.V (l + 1))),
-        (∀ v : Φ.V (l + 1), (φ : Φ.V (l + 1) → ℂ_[p]) v = GaussFieldAbelConverse.zc p ((Φ.M (l + 1)).ab v i)) → ∀ b,
-          ‖Φ.LevelZeroCoordinates (Φ.ancestorZero (l + 1) x') a b * 𝒴 φ‖ ≤ (p : ℝ) ^ ((Φ.k l : ℝ) + cH (Φ.M l))) ∧
-    Function.Injective Φ.x0 ∧ (Φ.z 0).Reps (Finset.univ.image Φ.x0) ∧
-    (∀ t, Φ.zt t 0 = Φ.z 0) ∧
-    ∀ x : Φ.I 0, Φ.m 0 x = (Φ.z 0).m (Φ.x0 x) ∧ (∀ t j b, Φ.Y 0 x t j b = Φ.LevelZeroCoordinates x j b) ∧
-      (∀ y, y ≠ 0 → (Φ.PointTendsTo₇ 0 x y ↔ (Φ.z 0).HasBlockPointAt (Φ.x0 x) y)) ∧
-      ∀ a, Φ.IsVisiblePoint₄ 0 x a ↔ (Φ.z 0).IsVisible₂ fun j => Φ.LevelZeroCoordinates x j a
-
-def LimitPointProperties : Prop := ∀ (X : Ctx p) (A : Arith X), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0) (l : ℕ),
-    (∀ x : Φ.I l, Φ.IsVisiblePoint₄ l x a → Φ.LevelZeroCoordinates (Φ.ancestorZero l x) a a ≠ 0 → ∃ y ∈ Φ.VisiblePointLimits₃ a l, Φ.PointTendsTo₇ l x y) ∧
-    ∀ y ∈ Φ.VisiblePointLimits₃ a l,
-      (∀ e ∈ Φ.E0, ∀ (K : Type) [Field K] [Algebra (Qb p) K] (f : Φ.J l → K) (τ τ' : K →+* Φ.C 0),
-        Φ.IsEmbeddingOverPadicAlgClosure₄ τ → (∀ j, τ (f j) = y j) →
-        (∀ s : Qb p, τ' (algebraMap (Qb p) K s) = (Φ.z 0).G.io (algebraMap (Qb p) ℂ_[p] (gl e s))) →
-        ∑ j, (Φ.z 0).G.θ j * τ' (f (Φ.ι0 l j)) = 0 → Φ.nv l e (fun j => τ' (f j)) ∈ Φ.VisiblePointLimits₃ a l) ∧
-      Algebra.trdeg (PadicAlgCl p) (RatioFieldOverAlgClosure p y) = 1 ∧ Algebra.trdeg ℂ_[p] (L0.Rat p y) = 1 ∧
-      (∃ j, y (Φ.ι0 l j) ∉ (Φ.z 0).G.C') ∧ ∑ j, (Φ.z 0).G.θ j * y (Φ.ι0 l j) = 0 ∧
-      (∀ j, isAlgebraicOverSubfield (Φ.z 0).G.FF (y j)) ∧
-      ∀ y' : Φ.J l → ℂ_[p], IsSpecializationOverAlgClosure p y y' → (∀ j, y' (Φ.ι0 l j) = 0) → y' = 0
-
-open Classical in
-def VisibleClassSumOnChains : Prop := ∀ (X : Ctx p) (A : Arith X), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0), ∀ y0 ∈ Φ.VisiblePointLimits₃ a 0,
-    ∀ Good : Φ.I 0 → Prop,
-    (∀ y, Φ.Chain a y → y 0 = y0 → ∃ m1, ∀ m, m1 ≤ m → ∀ x : Φ.I m, Φ.PointTendsTo₇ m x (y m) → Good (Φ.ancestorZero m x)) →
-    ∃ (N : ℕ) (w : Φ.I 0 → ℕ), N ≠ 0 ∧ (∀ x, w x ≠ 0 → Φ.PointTendsTo₇ 0 x y0 ∧ Good x) ∧ ∀ j b,
-      (N : Φ.C 0) * ∑ x ∈ Finset.univ.filter (fun x => Φ.PointTendsTo₇ 0 x y0), (Φ.m 0 x : Φ.C 0) * Φ.LevelZeroCoordinates x j b =
-        ∑ x, (w x : Φ.C 0) * Φ.LevelZeroCoordinates x j b
-
-def OrbitCountBound : Prop := ∀ (X : Ctx p) (A : Arith X), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0),
-    (∀ l m, l ≤ m → ∀ (n : ℕ) (f : Fin n → Φ.J m → Φ.C 0), (∀ i, f i ∈ Φ.VisiblePointLimits₃ a m) →
-      (∀ i j, ∀ v ∈ Φ.V l, f j = Φ.nF m v (f i) → i = j) → n < (Φ.M l).R) ∧
-    (∀ (l n : ℕ) (f : Fin n → ∀ m, Φ.J m → Φ.C 0), (∀ i, Φ.Chain a (f i)) →
-      (∀ i j, ∀ v ∈ Φ.V l, (∀ m, f j m = Φ.nF m v (f i m)) → i = j) → n < (Φ.M l).R) ∧
-    ∀ y, Φ.Chain a y → Free Φ y → ∀ l, ∃ m1, ∀ m, m1 ≤ m →
-      {x' : Φ.I l | ∃ x : Φ.I m, Φ.PointTendsTo₇ m x (y m) ∧ Φ.IsAncestor₇ x l x'}.ncard < (Φ.M 0).R
-def FreenessStatement : Prop := ∀ (X : Ctx p) (A : Arith X), G0 X → ∃ κ : Kap X, ∀ Φ : Fam A, Φ.Big κ →
-    ∀ a y, Φ.Chain a y → Free Φ y
-
-def TowerProperty : Prop := ∀ (X : Ctx p) (A : Arith X), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0) (y : ∀ l, Φ.J l → Φ.C 0),
-    Φ.Chain a y → Free Φ y → ∃ (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0),
-      Φ.GeneratedByMatrixFamily T f ∧ Φ.MapsGeneratorsToChain₇ a T f τ ∧ ∀ l j, τ (f l j) = y l j
-def CuspCondition : Prop := ∀ (X : Ctx p) (A : Arith X), NoStableNoncuspidalClass p X.ρ X.x → ∀ T : Pre0 A, PlaceStabilisersInCuspGroups T
-def TowerStabiliserGroup : Prop := ∀ (X : Ctx p) (A : Arith X), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0) (T : Pre0 A)
-    (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0), Φ.GeneratedByMatrixFamily T f → Φ.MapsGeneratorsToChain₇ a T f τ →
-    Free Φ (fun l j => τ (f l j)) ∧ (∃ q, Φ.IsDecompositionLift₃ T τ q) ∧
-    (∀ q, Φ.IsDecompositionLift₃ T τ q → ∀ l, ∃ W : Subgroup (Φ.z 0).G.De,
-      (∀ σ, σ ∈ W ↔ Φ.Cov T τ σ (q σ) ∧ q σ ∈ Φ.V l) ∧ (Φ.z 0).G.HoldsOnOpenGaussSubgroup (· ∈ W) ∧ W.index < (Φ.M l).R ∧
-      (∀ σ ∈ W, ∀ σ' ∈ W, q (σ * σ') = q σ * q σ') ∧
-      ∀ (h : ℕ) (P : X.F → Fin h → ℤ_[p]), (∀ i, IsHom p (Φ.V l) fun v => P v i) →
-        (Φ.z 0).G.IsContinuousHomOnOpenSubgroup fun σ => P (q σ)) ∧
-    ∀ (l : ℕ) (y' : Φ.J l → Φ.C 0), Spec p (fun j => τ (f l j)) y' → y' ≠ 0 →
-      ∑ j, (Φ.z 0).G.θ j * y' (Φ.ι0 l j) = 0 →
-      ∃ (τ' : T.KK →+* Φ.C 0) (la : Φ.C 0), Φ.MapsGeneratorsToChain₇ a T f τ' ∧ ∀ j, y' j = la * τ' (f l j)
-def TowerPointProperty : Prop := ∀ (X : Ctx p) (A : Arith X), G0 X → ∃ κ : Kap X, ∀ Φ : Fam A, Φ.Big κ →
-    ∀ (a : Φ.J 0) (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0) (q : (Φ.z 0).G.De → X.F),
-      Φ.GeneratedByMatrixFamily T f → Φ.MapsGeneratorsToChain₇ a T f τ → Φ.IsDecompositionLift₃ T τ q → PP Φ a T f τ q
-def RamificationLocusFinite : Prop := ∀ (X : Ctx p) (A : Arith X), G0 X → ∃ κ : Kap X, ∀ Φ : Fam A, Φ.Big κ →
-    ∀ (a : Φ.J 0) (T : Pre0 A) (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0), Φ.GeneratedByMatrixFamily T f → Φ.MapsGeneratorsToChain₇ a T f τ →
-      (∀ τ' q, Φ.MapsGeneratorsToChain₇ a T f τ' → Φ.IsDecompositionLift₃ T τ' q → PP Φ a T f τ' q) → PlaceStabilisersInCuspGroups T → FinitelyManyRamifiedPlaces₃ T
-def TowerFieldIsUnionOfCurveFields : Prop := ∀ (X : Ctx p) (A : Arith X), G0 X → ∀ (Φ : Fam A) (a : Φ.J 0) (T : Pre A)
-    (f : ∀ l, Φ.J l → T.KK) (τ : T.KK →+* Φ.C 0) (q : (Φ.z 0).G.De → X.F), Φ.GeneratedByMatrixFamily T.toPre0 f →
-    Φ.MapsGeneratorsToChain₇ a T.toPre0 f τ → Φ.IsDecompositionLift₃ T.toPre0 τ q → PP Φ a T.toPre0 f τ q → T.Tower
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.LevelTower
@@ -952,37 +718,11 @@ def Good (T : Pre0 A) (f : GroupCrossedProduct A) (ψ : T.KK →+* T.KK) : Prop 
     T.IsDifferentialFormOf₂ V' w1' g1' → T.IsDifferentialFormOf₂ V' w2' g2' → ψ (g1 / g2) = g1' / g2'
 def Mx (T : Pre0 A) (V : Subgroup X.F) : Prop :=
   ∀ s ∈ V, ∀ ψ : T.KK →+* T.KK, Good T (CrossedProductTowers.GroupCrossedProduct.inl s) ψ → s ∈ T.D
-def Lead (T : Pre0 A) (O : Place (Qb p) T.KK) (W : Subgroup X.F) (y : X.F) : Prop :=
-  ∀ w ∈ WeightOneHoms₄ A W, ∀ w' ∈ WeightOneHoms₄ A W, ∀ g g' : T.KK, T.IsDifferentialFormOf₂ W w g → T.IsDifferentialFormOf₂ W w' g' → w y = 0 → w' y ≠ 0 →
-    O.1.valuation g < O.1.valuation g'
-def IsCuspidalPlace₂ (T : Pre0 A) (O : Place (Qb p) T.KK) (I : Subgroup X.F) : Prop :=
-  ∀ W : Subgroup X.F, IsOpen (W : Set X.F) → ∀ y ∈ I ⊓ W, Lead T O W y
 def Fix (T : Pre0 A) (O : Place (Qb p) T.KK) (e : T.E) : Prop := ∀ a, a ∈ O.1 ↔ T.act e a ∈ O.1
 def Sect (T : Pre0 A) (O : Place (Qb p) T.KK) {M : Mod X} (z : Pt M) (a : Fin (M.d + 1) → ℂ_[p]) : Prop :=
   ∃ H : Subgroup (padicInertiaSubgroup p), H.FiniteIndex ∧ ∀ u ∈ H, ∃ e : T.E, (e : GroupCrossedProduct A).left ∈ M.V ∧
     gl (e : GroupCrossedProduct A) = (u : padicAbsGaloisGroup p) ∧ Fix T O e ∧
     ∀ j, form (z.c j) (M.ab (e : GroupCrossedProduct A).left) = a j - chi p (u : padicAbsGaloisGroup p) * (u : padicAbsGaloisGroup p) • a j
-def FormsHaveLargerOrder (T : Pre0 A) (O : Place (Qb p) T.KK) {M : Mod X} (z : Pt M) : Prop :=
-  (∃ j g, T.IsDifferentialFormOf₂ M.V (fm z j) g ∧ g ≠ 0) ∧ ∃ w ∈ WeightOneHoms₄ A M.V, ∃ g0, T.IsDifferentialFormOf₂ M.V w g0 ∧
-    ∀ j g, T.IsDifferentialFormOf₂ M.V (fm z j) g → O.1.valuation g < O.1.valuation g0
-def Dat (T : Pre0 A) {M : Mod X} (z : Pt M) (g : Fin (M.d + 1) → T.KK) (B : Finset T.KK)
-    (U : Subgroup (padicInertiaSubgroup p)) : Prop :=
-  (L0.Pt.Alg z) A ∧ OmZ T z g ∧ g ≠ 0 ∧ Gens T M.V B U ∧ z.Grp U ∧ ∀ j, g j ∈ B
-def IsZeroWithClass₃ (T : Pre0 A) {M : Mod X} (z : Pt M) (g : Fin (M.d + 1) → T.KK) (B : Finset T.KK) (U : Subgroup (padicInertiaSubgroup p))
-    (io : T.KK →+* z.G.CC) (x : z.G.CC) (q : z.G.De → X.F) : Prop :=
-  ∑ j, z.G.θ j * io (g j) = 0 ∧ z.Cl x ∧ IsPt T M.V z.G io q ∧ z.eta x = - z.G.hy (fun δ => M.ab (q δ)) ∧
-  (∀ k, ∃ w ∈ z.K x, ∀ i, ∑ r, W72.ev0 w r * z.G.zp (M.ab (M.b r) i) = z.G.hy (fun δ => M.ab (q δ)) i k) ∧
-  ∀ (σ : RingAut z.G.CC) (u : padicInertiaSubgroup p), u ∈ U → z.G.IsIsometricAutomorphismOver σ u → (∀ b ∈ B, σ (io b) = io b) →
-    ∃ e : T.E, (e : GroupCrossedProduct A).left ∈ M.V ∧ gl (e : GroupCrossedProduct A) = (u : padicAbsGaloisGroup p) ∧
-      (∀ a, σ (io a) = io (T.act e a)) ∧ z.G.io (chi p u) * σ x - x = - z.β (M.ab (e : GroupCrossedProduct A).left)
-def IsConjugateTower₃ (T T' : Pre A) (g : X.F) (φ : T.KK ≃+* T'.KK) : Prop :=
-  (∀ s : Qb p, φ (algebraMap (Qb p) T.KK s) = algebraMap (Qb p) T'.KK s) ∧ φ T.x = T'.x ∧
-  (∀ e : GroupCrossedProduct A, CrossedProductTowers.GroupCrossedProduct.inl g * e * (CrossedProductTowers.GroupCrossedProduct.inl g)⁻¹ ∈ T'.E ↔ e ∈ T.E) ∧
-  (∀ (e : T.E) (e' : T'.E), (e' : GroupCrossedProduct A) = CrossedProductTowers.GroupCrossedProduct.inl g * (e : GroupCrossedProduct A) * (CrossedProductTowers.GroupCrossedProduct.inl g)⁻¹ →
-    ∀ z, T'.act e' (φ z) = φ (T.act e z)) ∧
-  ∀ (V V' : Subgroup X.F) (w w' : X.F → ℂ_[p]), IsOpen (V : Set X.F) →
-    (∀ v, (g * v * g⁻¹ ∈ V' ↔ v ∈ V) ∧ w' (g * v * g⁻¹) = w v) →
-    IsOpen (V' : Set X.F) ∧ (w' ∈ WeightOneHoms₄ A V' ↔ w ∈ WeightOneHoms₄ A V) ∧ ∀ γ, T'.IsDifferentialFormOf₂ V' w' (φ γ) ↔ T.IsDifferentialFormOf₂ V w γ
 def Base (A : Arith X) (c : Fin X.n) (t y : X.F) (U : Subgroup X.F) (M : Mod X) (z : Pt M) : Prop :=
   IsCuspGeneratorAtLevel M c t y U ∧ (L0.Pt.Alg z) A ∧ (∀ f ∈ U, f * y * f⁻¹ ∈ M.V ∧ M.ab (f * y * f⁻¹) = 0) ∧
   (∀ w ∈ WeightOneHoms₄ A U, w y = 0 → ∀ v ∈ M.V, M.ab v = 0 → w v = 0) ∧
@@ -990,16 +730,6 @@ def Base (A : Arith X) (c : Fin X.n) (t y : X.F) (U : Subgroup X.F) (M : Mod X) 
   ∀ x, z.Cl x → z.eta x = 0 → ∃ f ∈ U, ∃ α H, CuspCocycleIsCoboundary z (f * y * f⁻¹) α H ∧ z.m (lin z α) = 1 ∧ Eqv z.β (lin z α) x
 end
 variable (p)
-
-def ClassesOverCappedCusp : Prop := ∀ (X : Ctx p) (A : Arith X) (c0 c : Fin X.n) (t : X.F), AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p X.ρ (X.x c0) →
-    Cyc (t * X.x c * t⁻¹) ≠ Cyc (X.x c0) → ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧
-    ∀ U : Subgroup X.F, IsOpen (U : Set X.F) → U ≤ N → ∃ (y : X.F) (M : Mod X) (z : Pt M), Base A c t y U M z
-
-def VisibleClassFromTower : Prop := ∀ (X : Ctx p) (A : Arith X), 2 ≤ X.n → NoStableNoncuspidalClass p X.ρ X.x →
-    ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧ ∀ (M : Mod X) (z : Pt M), M.V ≤ N → M.IsFull → z.Level → (L0.Pt.Alg z) A →
-      ∀ y, z.IsVisible₂ y → ∃ x, z.Cl x ∧ z.HasBlockPointAt x y ∧ ∃ T : Pre A, T.Tower ∧ Mx T.toPre0 M.V ∧
-        ∃ (io : T.KK →+* z.G.CC) (q : z.G.De → X.F), IsPt T.toPre0 M.V z.G io q ∧
-          z.eta x = - z.G.hy fun δ => M.ab (q δ)
 
 structure In : Prop where
   h : TowerFormsPoints.In p
@@ -1032,169 +762,6 @@ structure In : Prop where
   ff : ∀ (M : Type) [Field M] [Algebra (RatFunc (Qb p)) M] [FiniteDimensional (RatFunc (Qb p)) M]
     [Algebra (Qb p) M] [IsScalarTower (Qb p) (RatFunc (Qb p)) M],
     TowerFormsPoints.HyperplanePointsTendToPlace (Qb p) M ∧ TowerFormsPoints.OrbitCountBound (Qb p) M ∧ TowerFormsPoints.ConstantClassDimensionBound (Qb p) M
-
-end
-end AbsoluteGrothendieck.CrossedProductExtension.W82
-
-
-namespace AbsoluteGrothendieck.CrossedProductExtension.W82
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints Filter Topology
-noncomputable section
-variable (p : ℕ) [Fact p.Prime]
-
-def PointClassEigensectionValues : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A) (M : Mod X) (z : Pt M)
-    (g : Fin (M.d + 1) → T.KK) (B : Finset T.KK) (U : Subgroup (padicInertiaSubgroup p)) (io : T.KK →+* z.G.CC),
-    (L0.Pt.Alg z) A → OmZ T.toPre0 z g → g ≠ 0 → Gens T.toPre0 M.V B U → z.Grp U → IsEmbeddingOverAlgClosure₄ T.toPre0 z.G io →
-    ∑ j, z.G.θ j * io (g j) = 0 → ∃ x q, IsZeroWithClass₃ T.toPre0 z g B U io x q
-def PointFormValueAtZero : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A) (M : Mod X),
-    (∀ (n : ℕ) (G : GaussField₂ p n) (io : T.KK →+* G.CC) (q : G.De → X.F), IsPt T.toPre0 M.V G io q →
-      ∃ d : Fin n → G.CC, d ≠ 0 ∧ ∀ (c : Fin M.h → ℂ_[p]) (g : T.KK), (fun v => form c (M.ab v)) ∈ WeightOneHoms₄ A M.V →
-        T.IsDifferentialFormOf₂ M.V (fun v => form c (M.ab v)) g → ∀ k,
-          G.frm c (fun i => G.hy (fun δ => M.ab (q δ)) i k) = io g * d k) ∧
-    ∀ (z : Pt M) (g : Fin (M.d + 1) → T.KK) (io : T.KK →+* z.G.CC) (q : z.G.De → X.F), (L0.Pt.Alg z) A →
-      OmZ T.toPre0 z g → IsPt T.toPre0 M.V z.G io q →
-      (∑ j, z.G.θ j * io (g j) = 0 ↔ ∀ k, ∑ j, z.G.θ j * Ept z q j k = 0) ∧
-      (∑ j, z.G.θ j * io (g j) = 0 → g ≠ 0 → Two T.toPre0 M.V ∧
-        ∀ Dx : Derivation (Qb p) T.KK T.KK, Dx T.x = 1 → ∑ l, z.G.θ l * io (Dx (g l)) ≠ 0 ∧
-          ∀ j k, Ept z q j k = - (io (g j) * io (g k)) / ∑ l, z.G.θ l * io (Dx (g l)))
-def ThirdPartStatement : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A) (M M' : Mod X) (z : Pt M) (z' : Pt M')
-    (s : Step z z') (g : Fin (M'.d + 1) → T.KK) (𝒰 : Ultrafilter ℕ) (io : ℕ → (T.KK →+* z'.G.CC))
-    (q : ℕ → z'.G.De → X.F), (L0.Pt.Alg z) A → (L0.Pt.Alg z') A → OmZ T.toPre0 z' g → (∃ j, g (s.ι j) ≠ 0) →
-    (𝒰 : Filter ℕ) ≤ atTop →
-    (∀ᶠ N in (𝒰 : Filter ℕ), IsPt T.toPre0 M'.V z'.G (io N) (q N) ∧
-      ∀ k, ∑ j, z'.G.θ j * Ept (on z' (s.pt N)) (q N) j k = 0) →
-    (∃ (io0 : T.KK →+* z.G.CC) (q0 : z.G.De → X.F), IsPt T.toPre0 M.V z.G io0 q0 ∧ (∃ j k, Ept z q0 j k ≠ 0) ∧
-      ∀ j k, Tendsto (fun N => Ept (on z' (s.pt N)) (q N) (s.ι j) (s.ι k)) 𝒰 (𝓝 (s.φ (Ept z q0 j k)))) ∨
-    ((∀ j k, Tendsto (fun N => Ept (on z' (s.pt N)) (q N) (s.ι j) (s.ι k)) 𝒰 (𝓝 (0 : z'.G.CC))) ∧
-      ∃ O : Place (Qb p) T.KK, TendsToPlace 𝒰 (fun N => io N) O ∧
-        ∃ l, ∀ j, O.1.valuation (g (s.ι j)) < O.1.valuation (g l))
-def UltrafilterTowerDatumConstant : Prop := ∀ (X : Ctx p) (A : Arith X) (M : Mod X) (T : ℕ → Pre A) (𝒰 : Ultrafilter ℕ)
-    (Q : ℕ → Prop), M.IsFull → (∀ᶠ N in (𝒰 : Filter ℕ), Q N ∧ Two (T N).toPre0 M.V) →
-    ∃ N0, Q N0 ∧ ∀ᶠ N in (𝒰 : Filter ℕ), ∀ (n : ℕ) (G : GaussField₂ p n) (τ : (T N).KK →+* G.CC) (q' : G.De → X.F),
-      IsPt (T N).toPre0 M.V G τ q' → ∃ (io : (T N0).KK →+* G.CC) (q : G.De → X.F), IsPt (T N0).toPre0 M.V G io q ∧
-        ∀ c : Fin M.h → ℂ_[p], (fun v => form c (M.ab v)) ∈ WeightOneHoms₄ A M.V → ∀ k,
-          G.frm c (fun i => G.hy (fun δ => M.ab (q δ)) i k) = G.frm c (fun i => G.hy (fun δ => M.ab (q' δ)) i k)
-def LimitClassHasPlaceCocycle : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A) (M : Mod X) (z : Pt M) (zn : ℕ → Pt M)
-    (e : ℕ → Fin (M.d + 1) → ℕ) (J : Finset (Fin (M.d + 1))) (𝒰 : Ultrafilter ℕ) (g : Fin (M.d + 1) → T.KK)
-    (B : Finset T.KK) (U : Subgroup (padicInertiaSubgroup p)) (io : ℕ → (T.KK →+* z.G.CC)) (x : ℕ → z.G.CC)
-    (q : ℕ → z.G.De → X.F) (κ : z.G.CC) (O : Place (Qb p) T.KK) (a : Fin (M.d + 1) → ℂ_[p]),
-    Dat T.toPre0 z g B U → Scl z zn e → Shr 𝒰 (J : Set (Fin (M.d + 1))) e → TendsToPlace 𝒰 (fun N => io N) O →
-    Tendsto x 𝒰 (𝓝 κ) →
-    (∀ᶠ N in (𝒰 : Filter ℕ), IsZeroWithClass₃ T.toPre0 (on z (zn N)) (fun j => (p : T.KK) ^ e N j * g j) B U (io N) (x N) (q N)) →
-    (κ = ∑ j ∈ J, z.G.θ j * z.G.io (a j) → ∃ H : Subgroup (padicInertiaSubgroup p), H.FiniteIndex ∧ ∀ u ∈ H, ∃ f : T.E,
-      (f : GroupCrossedProduct A).left ∈ M.V ∧ gl (f : GroupCrossedProduct A) = (u : padicAbsGaloisGroup p) ∧ Fix T.toPre0 O f ∧ ∀ j ∈ J,
-        form (z.c j) (M.ab (f : GroupCrossedProduct A).left) = a j - chi p (u : padicAbsGaloisGroup p) * (u : padicAbsGaloisGroup p) • a j) ∧
-    ∀ H : Subgroup (padicInertiaSubgroup p), H.FiniteIndex → (∀ u ∈ H, ∀ f : T.E, (f : GroupCrossedProduct A).left ∈ M.V →
-      gl (f : GroupCrossedProduct A) = (u : padicAbsGaloisGroup p) → Fix T.toPre0 O f → ∀ j ∈ J,
-        form (z.c j) (M.ab (f : GroupCrossedProduct A).left) = a j - chi p (u : padicAbsGaloisGroup p) * (u : padicAbsGaloisGroup p) • a j) →
-      κ = ∑ j ∈ J, z.G.θ j * z.G.io (a j)
-
-def WeightOneFormsAlgebraicAtCusps : Prop := ∀ (X : Ctx p) (A : Arith X) (V : Subgroup X.F), IsOpen (V : Set X.F) → ∀ w ∈ WeightOneHoms₄ A V,
-    ∀ y ∈ V, y ∈ Cusp X.x → ∃ a : Qb p, w y = algebraMap (Qb p) ℂ_[p] a
-def ChainOpenNormalCofinal : Prop := ∀ (X : Ctx p) (A : Arith X) (V : Subgroup X.F),
-    (∀ W, IsOpen (V : Set X.F) → IsKernelChain V W → IsOpen (W : Set X.F) ∧ W ≤ V ∧ ∀ v ∈ V, ∀ w ∈ W, v * w * v⁻¹ ∈ W) ∧
-    ∀ (M : Mod X) (z : Pt M), M.V = V → M.IsFull → z.Level → (L0.Pt.Alg z) A → ∀ N : Subgroup X.F, IsOpen (N : Set X.F) →
-      ∃ W, IsKernelChain V W ∧ W ≤ N
-open Classical in
-def TotalMultiplicityOverClass : Prop := ∀ (X : Ctx p) (A : Arith X) (M : Mod X) (z : Pt M) (W : Subgroup X.F), (L0.Pt.Alg z) A →
-    IsKernelChain M.V W → ∃ (M1 : Mod X) (z1 : Pt M1) (j : M1.B →ₗ[ℤ_[p]] M.B) (ι : Fin (M.d + 1) ≃ Fin (M1.d + 1))
-      (φ : z.G.CC ≃+* z1.G.CC), M1.V = W ∧ (L0.Pt.Alg z1) A ∧ Sub z z1 j ι φ ∧ ∀ κ XX, z1.Reps XX →
-        ∑ x ∈ XX.filter (fun x => ∃ a, x = φ (κ + z.β a)), z1.m x = W.relIndex M.V * z.m κ
-def VanishingCuspClass : Prop := ∀ (X : Ctx p) (A : Arith X) (M : Mod X) (z : Pt M) (c : Fin X.n) (t y : X.F)
-    (U : Subgroup X.F), 2 ≤ X.n → (L0.Pt.Alg z) A → IsCuspGeneratorAtLevel M c t y U → (∃ α H, CuspCocycleIsCoboundary z y α H) ∧ ∀ α H, CuspCocycleIsCoboundary z y α H →
-      (∀ α' H', CuspCocycleIsCoboundary z y α' H' → α' = α) ∧ z.Cl (lin z α) ∧ ∃ w ∈ z.K (lin z α),
-        ∀ l : X.F → ℤ_[p], IsHom p M.V l → ∑ r, W72.ev0 w r * z.G.zp (l (M.b r)) = z.G.zp (l y)
-def CuspKillingLatticeExists : Prop := ∀ (X : Ctx p) (A : Arith X) (c0 c : Fin X.n) (t : X.F), AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p X.ρ (X.x c0) →
-    Cyc (t * X.x c * t⁻¹) ≠ Cyc (X.x c0) → ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧
-    ∀ (M : Mod X) (z : Pt M), M.V ≤ N → (L0.Pt.Alg z) A → (∀ y ∈ Cyc (t * X.x c * t⁻¹) ⊓ M.V, M.ab y = 0) →
-      ∃ (y : X.F) (Mf : Mod X) (zf : Pt Mf) (s : Step z zf), s.k = 0 ∧ (L0.Pt.Alg zf) A ∧ IsCuspGeneratorAtLevel Mf c t y M.V ∧
-        ∀ w ∈ WeightOneHoms₄ A Mf.V, w y = 0 → ∀ v ∈ Mf.V, Mf.ab v = 0 → w v = 0
-def DepthZeroStepCuspValues : Prop := ∀ (X : Ctx p) (A : Arith X) (M : Mod X) (z : Pt M), 2 ≤ X.n → (L0.Pt.Alg z) A →
-    ∃ (M' : Mod X) (z' : Pt M') (s : Step z z'), s.k = 0 ∧ M'.IsFull ∧ (L0.Pt.Alg z') A ∧
-      ∀ (c : Fin X.n) (t y : X.F) (U : Subgroup X.F) α H, IsCuspGeneratorAtLevel M c t y U → CuspCocycleIsCoboundary z y α H → ∀ ε : ℝ, 0 < ε →
-        ∀ᶠ N in atTop, ∃ v ∈ Submodule.span z'.G.CC
-          {v : Fin M'.R → z'.G.CC | ∃ x', (s.scale N).Clu x' (lin z α) ∧ ∃ w' ∈ (s.pt N).K x', v = W72.ev0 w'},
-          ∀ i, ‖∑ r, v r * z'.G.zp (M'.ab (M'.b r) i) - z'.G.zp (M'.ab y i)‖ ≤ ε
-
-def TowerEnlargementToStabilizer : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A) (V : Subgroup X.F), NoStableNoncuspidalClass p X.ρ X.x →
-    IsOpen (V : Set X.F) → T.Tower → Mx T.toPre0 V → ∃ (T' : Pre A) (φ : T'.KK ≃+* T.KK), T'.Tower ∧
-      Mx T'.toPre0 ⊤ ∧ ∀ (n : ℕ) (G : GaussField₂ p n) (io : T.KK →+* G.CC) (q : G.De → X.F), IsPt T.toPre0 V G io q →
-        IsPt T'.toPre0 V G (io.comp φ) q
-def AuxiliaryStatement : Prop := ∀ (X : Ctx p) (A : Arith X) (T : Pre A) (V : Subgroup X.F) (O : Place (Qb p) T.KK),
-    IsOpen (V : Set X.F) → T.Tower → Mx T.toPre0 ⊤ → (∀ d, T.SendsPlaceTo d O O → d = 1) →
-    ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧ ∀ (M : Mod X) (z : Pt M) (zn : ℕ → Pt M)
-      (e : ℕ → Fin (M.d + 1) → ℕ) (𝒰 : Ultrafilter ℕ), IsKernelChain V M.V → M.V ≤ N → M.IsFull → Scl z zn e →
-      ∀ (T1 T2 : Pre A) (f1 f2 : X.F) (φ1 : T.KK ≃+* T1.KK) (φ2 : T.KK ≃+* T2.KK) g1 B1 U1 g2 B2 U2
-        (io1 : ℕ → (T1.KK →+* z.G.CC)) (io2 : ℕ → (T2.KK →+* z.G.CC)) (x1 x2 : ℕ → z.G.CC)
-        (q1 q2 : ℕ → z.G.De → X.F), f1 ∈ V → f2 ∈ V → IsConjugateTower₃ T T1 f1 φ1 → IsConjugateTower₃ T T2 f2 φ2 →
-        Dat T1.toPre0 z g1 B1 U1 → Dat T2.toPre0 z g2 B2 U2 →
-        TendsToPlace 𝒰 (fun N a => io1 N (φ1 a)) O → TendsToPlace 𝒰 (fun N a => io2 N (φ2 a)) O →
-        (∀ᶠ N in (𝒰 : Filter ℕ),
-          IsZeroWithClass₃ T1.toPre0 (on z (zn N)) (fun j => (p : T1.KK) ^ e N j * g1 j) B1 U1 (io1 N) (x1 N) (q1 N) ∧
-          IsZeroWithClass₃ T2.toPre0 (on z (zn N)) (fun j => (p : T2.KK) ^ e N j * g2 j) B2 U2 (io2 N) (x2 N) (q2 N) ∧
-          Eqv (on z (zn N)).β (x1 N) (x2 N)) → f2 * f1⁻¹ ∈ M.V
-def CuspidalPlaceFixedByCuspGroup : Prop := ∀ (X : Ctx p) (A : Arith X) (c0 c : Fin X.n) (t : X.F) (T : Pre A) (O : Place (Qb p) T.KK),
-    2 ≤ X.n → AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p X.ρ (X.x c0) → c ≠ c0 → T.Tower → Mx T.toPre0 ⊤ →
-    IsCuspidalPlace₂ T.toPre0 O (Cyc (t * X.x c * t⁻¹)) → ∀ i ∈ Cyc (t * X.x c * t⁻¹), T.SendsPlaceTo i O O
-def ClassHasFormOfTowerZero : Prop := ∀ (X : Ctx p) (A : Arith X), 2 ≤ X.n → NoStableNoncuspidalClass p X.ρ X.x →
-    ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧ ∀ (M : Mod X) (z : Pt M), M.V ≤ N → M.IsFull → z.Level → (L0.Pt.Alg z) A →
-      ∀ x, z.Cl x → ∃ T : Pre A, T.Tower ∧ Mx T.toPre0 ⊤ ∧ ∃ (io : T.KK →+* z.G.CC) (q : z.G.De → X.F),
-        IsPt T.toPre0 M.V z.G io q ∧ ∀ j k, Ept z q j k = - z.E x j k
-def LevelStatement : Prop := ∀ (X : Ctx p) (A : Arith X) (c : Fin X.n) (t y : X.F) (U : Subgroup X.F) (M M' : Mod X)
-    (z : Pt M) (z' : Pt M') (s : Step z z'), 2 ≤ X.n → Base A c t y U M z → s.k = 0 → M'.IsFull →
-    ∀ᶠ N in atTop, (s.pt N).Level
-def PlaceOverCuspClass : Prop := ∀ (X : Ctx p) (A : Arith X), 2 ≤ X.n → NoStableNoncuspidalClass p X.ρ X.x →
-    ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧ ∀ (c : Fin X.n) (t y : X.F) (U : Subgroup X.F) (M : Mod X) (z : Pt M),
-      U ≤ N → Base A c t y U M z →
-      (∃ (M' : Mod X) (z' : Pt M'), M'.V = M.V ∧ M'.IsFull ∧ z'.Level ∧ (L0.Pt.Alg z') A) ∧
-      ∃ (T : Pre A) (O : Place (Qb p) T.KK), ∃ f ∈ U, ∃ α H, ∃ b : M.B, T.Tower ∧ Mx T.toPre0 ⊤ ∧
-        CuspCocycleIsCoboundary z (f * y * f⁻¹) α H ∧ z.m (lin z α) = 1 ∧ Sect T.toPre0 O z (fun j => α j + form (z.c j) b) ∧
-        FormsHaveLargerOrder T.toPre0 O z
-def ExhaustionAtOneLevel : Prop := ∀ (X : Ctx p) (A : Arith X) (c0 c : Fin X.n) (t y : X.F) (U : Subgroup X.F) (M : Mod X)
-    (z : Pt M) α H (b : M.B) (T : Pre A) (O : Place (Qb p) T.KK), 2 ≤ X.n → AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p X.ρ (X.x c0) →
-    c ≠ c0 → IsCuspGeneratorAtLevel M c t y U → (L0.Pt.Alg z) A → CuspCocycleIsCoboundary z y α H → z.m (lin z α) = 1 → T.Tower → Mx T.toPre0 ⊤ →
-    Sect T.toPre0 O z (fun j => α j + form (z.c j) b) → FormsHaveLargerOrder T.toPre0 O z → (∀ d, T.SendsPlaceTo d O O → d = 1) →
-    ∃ N : Subgroup X.F, IsOpen (N : Set X.F) ∧ ∀ W, IsKernelChain M.V W → W ≤ N →
-      ∃ g ∈ M.V, ∀ y1 ∈ Cyc (t * X.x c * t⁻¹) ⊓ W, Lead T.toPre0 O W (g⁻¹ * y1 * g)
-
-def NonsplitBranchPointMainStatement : Prop := In p → VisibleClassFromTower p → L1.TowerHasBranchPoint p
-
-end
-end AbsoluteGrothendieck.CrossedProductExtension.W82
-
-
-namespace AbsoluteGrothendieck.CrossedProductExtension.W82
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints Filter Topology
-noncomputable section
-variable (p : ℕ) [Fact p.Prime]
-
-def NormStatement : Prop := ∀ (X : Ctx p) (A : Arith X) (c : Fin X.n) (t : X.F) (T : Pre A) (O : Place (Qb p) T.KK),
-    2 ≤ X.n → IsCuspidalPlace₂ T.toPre0 O (Cyc (t * X.x c * t⁻¹)) → ∀ e : T.E, Fix T.toPre0 O e →
-    ∀ a ∈ Cyc (t * X.x c * t⁻¹), W77.cj (e : GroupCrossedProduct A) a ∈ Cyc (t * X.x c * t⁻¹)
-
-def CuspidalPlaceLimitOfZeros : Prop := ∀ (X : Ctx p) (A : Arith X) (c0 c : Fin X.n) (t : X.F) (N : Subgroup X.F), 2 ≤ X.n →
-    AbsoluteGrothendieck.MagnusFoxCusps.AtCusp p X.ρ (X.x c0) → Cyc (t * X.x c * t⁻¹) ≠ Cyc (X.x c0) → IsOpen (N : Set X.F) →
-    ∃ (M : Mod X) (n : ℕ) (G : GaussField₂ p n) (E : ℕ → Fin M.h → Fin n → G.CC), M.IsFull ∧ M.V ≤ N ∧
-      ∀ T : Pre A, Two T.toPre0 N → ∀ O : Place (Qb p) T.KK, IsCuspidalPlace₂ T.toPre0 O (Cyc (t * X.x c * t⁻¹)) →
-        ∃ (io : ℕ → (T.KK →+* G.CC)) (q : ℕ → G.De → X.F),
-          (∀ᶠ i in (hyperfilter ℕ : Filter ℕ), IsPt T.toPre0 M.V G (io i) (q i) ∧
-            G.hy (fun δ => M.ab (q i δ)) = E i) ∧ TendsToPlace (hyperfilter ℕ) (fun i => io i) O
-
-end
-end AbsoluteGrothendieck.CrossedProductExtension.W82
-
-
-namespace AbsoluteGrothendieck.CrossedProductExtension.W82
-open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.ProcyclicUniformWeights AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.CrossedProductExtension.L0 AbsoluteGrothendieck.CrossedProductExtension.CrossedProductTowers AbsoluteGrothendieck.CrossedProductExtension.TowerFormsPoints Filter Topology
-noncomputable section
-variable (p : ℕ) [Fact p.Prime]
-
-def ZerosTendToPlaceForExponents {n : ℕ} (J : Set (Fin n)) (e : ℕ → Fin n → ℕ) (𝒰 : Ultrafilter ℕ) : Prop :=
-  ∀ (X : Ctx p) (A : Arith X) (T : Pre A) (V : Subgroup X.F) (G : GaussField₂ p n) (g : Fin n → T.KK)
-    (O : Place (Qb p) T.KK), IsOpen (V : Set X.F) → (∀ j, g j ∈ T.M V) → (∃ j ∈ J, g j ≠ 0) →
-    (∃ l, ∀ j ∈ J, O.1.valuation (g j) < O.1.valuation (g l)) →
-    ∃ io : ℕ → (T.KK →+* G.CC), (∀ N, IsEmbeddingOverAlgClosure₄ T.toPre0 G (io N)) ∧ TendsToPlace 𝒰 (fun N => io N) O ∧
-      ∀ᶠ N in (𝒰 : Filter ℕ), ∑ j, G.θ j * io N ((p : T.KK) ^ e N j * g j) = 0
 
 end
 end AbsoluteGrothendieck.CrossedProductExtension.W82

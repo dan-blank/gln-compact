@@ -181,17 +181,10 @@ end Below
 
 namespace Above
 theorem mono (H : Above F' F a) (l : b ≤ a) : Above F' F b := above_eq.2 ((above_eq.1 H).mono trivial l)
-theorem quot (H : Above F' F a) (l : F' ≤ G) : Above G F a := fun _ h h' => H _ (l.trans h) h'
 theorem H1_eq (H : Above F' F a) (h : F' ≤ F) (l : 0 ≤ a + w) : H1 F' F w = 0 := by rw [Sheaf.H1_eq]; exact (above_eq.1 H).h1_eq (toPair h) l
 
 theorem trans (H : Above F' G a) (H' : Above G F a) (h : F' ≤ G) (h' : G ≤ F) : Above F' F a :=
   above_eq.2 ((above_eq.1 H).trans (above_eq.1 H') (toPair h) (toPair h'))
-
-theorem sup (H : Above F' F a) (H' : Above G' G a) (h : F' ≤ F) (h' : G' ≤ G) : Above (F' ⊔ G') (F ⊔ G) a :=
-  above_eq.2 ((above_eq.1 H).sup (above_eq.1 H') (toPair h) (toPair h'))
-
-theorem finsetSup {s : Finset β} {F : β → L.Sheaf ι} (H : ∀ k ∈ s, Above ⊥ (F k) a) : Above ⊥ (s.sup F) a :=
-  Finset.sup_induction (p := (Above ⊥ · a)) (by simp) (fun _ h _ h' => by simpa using Above.sup h h' bot_le bot_le) H
 
 theorem of_map (H : Above F' F a) (f : Mat ι κ) (h : F' ≤ F) (h' : K' ≤ K) (l' : F'.map f ≤ K') (l : F.map f ≤ K)
     (s : sat K ≤ (sat F).map f ⊔ sat K') : Above K' K a := (above_iff h').2 ((H1_le_of_map f h h' l' l s _).trans ((above_iff h).1 H))

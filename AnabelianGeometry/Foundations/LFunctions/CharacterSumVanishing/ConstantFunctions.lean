@@ -94,21 +94,6 @@ theorem inL_iff_neg_le_of_isDivOf (hu : ∀ V : HPlace kb F, ∃ t : F, IsUnif V
     rw [h V t ht]
     exact (zpow_unif_le_iff ht _ _).2 (hX V)
 
-theorem const_of_div_zero (hL0 : Module.finrank kb (LSp (0 : HDiv kb F)) = 1)
-    (hu : ∀ V : HPlace kb F, ∃ t : F, IsUnif V t) {f : F} (h : IsDivOf kb F f 0) :
-    ∃ c : kb, f = algebraMap kb F c := by
-  have hf : f ∈ LSp (0 : HDiv kb F) :=
-    mem_of_InL ((inL_iff_neg_le_of_isDivOf hu h 0).2 fun V => by simp)
-  have h1 : (1 : F) ∈ LSp (0 : HDiv kb F) :=
-    mem_of_InL ((inL_iff_neg_le_of_isDivOf hu (f := 1) (D := 0) (fun V t _ => by simp) 0).2
-      fun V => by simp)
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (⟨1, h1⟩ : LSp (0 : HDiv kb F))
-    (by intro h; exact one_ne_zero (congrArg Subtype.val h))).1 hL0 ⟨f, hf⟩
-  refine ⟨c, ?_⟩
-  have := congrArg Subtype.val hc
-  simp only [SetLike.val_smul, Algebra.smul_def, mul_one] at this
-  exact this.symm
-
 end ResidueValueDivisor
 end G
 end PadicSections

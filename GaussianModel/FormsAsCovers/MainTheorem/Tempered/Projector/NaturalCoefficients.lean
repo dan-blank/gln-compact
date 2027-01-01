@@ -24,8 +24,6 @@ include h
 
 theorem add (j : HasWordCoefficientBounds σ w') : HasWordCoefficientBounds σ fun a => w a + w' a := fun L => ((h L).add (j L)).congr_left (by simp)
 
-theorem sub (j : HasWordCoefficientBounds σ w') : HasWordCoefficientBounds σ fun a => w a - w' a := fun L => ((h L).sub (j L)).congr_left (by simp)
-
 theorem congr (e : ∀ a, w a = w' a) : HasWordCoefficientBounds σ w' := funext e ▸ h
 
 theorem mono (l : σ =O[⊤] ρ) : HasWordCoefficientBounds ρ w := fun L => (h L).trans ((isBigO_refl ..).mul ((isBigO_refl ..).mul l))

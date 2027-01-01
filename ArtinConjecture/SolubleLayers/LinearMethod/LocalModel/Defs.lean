@@ -82,11 +82,6 @@ def pull (g h : GL (Fin N) K) : M p (F.Idx N) →L[ℂ_[p]] M p (F.Idx N) := �
 def act {V : Type} [AddCommGroup V] [Module (Z2 p) V] [TopologicalSpace V] (g h : GL (Fin N) K)
     (α : Pole p (F.Idx N) → V) : Pole p (F.Idx N) → V := 𝔈.op (F.mulMat g.1 h.1) α
 
-structure IsTest {A : Type} [Ring A] [Module (Z2 p) A] [TopologicalSpace A] (J : Subgroup (GL (Fin N) K)) (σ : J → A)
-    (α : Pole p (F.Idx N) → A) : Prop where
-  null : Null α
-  act : ∀ (g h : J) a, σ h * F.act g.1 h.1 α a * σ g = α a
-
 def cls (s : Bool) (Ψ : Matrix (Fin N) (Fin N) K → ℂ_[p]) (g : (F.Idx N → 𝔈.X) → ℂ_[p]) :
     MvPolynomial (F.Idx N) ℂ_[p] →ₗ[ℂ_[p]] M p (F.Idx N) :=
   (𝔈.disc (F.Idx N)).dfrac (fun i x => F.coord s (F.emb (s, i.1)) x i.2.1 i.2.2) (F.pt s) Ψ g

@@ -164,29 +164,6 @@ theorem IsFam.exists_vol (h : IsFam M U δ) (B : Bd F) : ∃ (N : ℕ) (g : Fin 
   refine ⟨_, R.hol (g (e.symm i).1 * v (e.symm i).2 c), fun x hx o => ?_⟩
   simp only [map_mul, ← (hv (u x hx) (R.lin x) o.2).2, mul_assoc, Function.comp_def, hc _ x hx]
 
-omit hp in
-variable (C) in
-theorem IsLocal.near_fn {E : Edge p G} {φ : Kˣ →ₜ* G} (h : IsLocal E φ) (η : Kˣ →ₜ* Aˣ) (c₀ : ℕ) : ∀ᶠ c in atTop,
-    ∀ U ⊆ E.nearSet C (c + 1), Chars.Affinoid U → ∀ (R : Fn p A (E.laurent C) U) ξ, R.IsUniversalCharacter₂ ξ (twist η φ) → Near c₀ ξ := by
-  let _ : NormedAlgebra ℚ_[p] C := .restrictScalars ℚ_[p] (PadicAlgCl p) C
-  obtain ⟨n, hn⟩ := StrictBoundaryNorm.near_twist (by simpa using (NeZero.ne (p : PadicAlgCl p)).isUnit.map (algebraMap _ A)) η c₀
-  filter_upwards [E.eventually_near'.1 (h.strict C n),
-    (Edge.HolNear.inv_sub_one (h.mem StrictBoundaryNorm.gen_lt) h.gen_ne (b := (1 : C)) (by simp)).eventually] with c st inv U hU a R ξ u
-  obtain ⟨f, cf, hf⟩ := R.exists_hom (fun _ => .id A) .const fun ε hε => (tendsto_norm_zero.eventually_le_const hε).mono fun _ h _ _ => h
-  obtain ⟨ζ, e⟩ : ∃ ζ : Kˣ →ₜ* R.Rˣ, ∀ d, (ξ d : R.R) = ζ d * f (η d) :=
-    ⟨ξ / push f cf η, fun d => congrArg Units.val (div_mul_cancel (ξ d) (push f cf η d)).symm⟩
-  have hζ (χ) (hχ : χ ∈ U) (d) : R.ev χ (ζ d - 1) = algebraMap C A (χ (φ d) - 1) := by
-    simpa [e, hf _ χ hχ, mul_comm _ (η d : A)] using (u χ hχ).eq d
-  obtain ⟨τ, hτ⟩ := R.surj (((inv.smul (.const (1 : A))).unif a).mono (Set.subset_inter le_rfl hU))
-  replace hτ (χ) (hχ : χ ∈ U) : R.ev χ τ = algebraMap C A (tOf (χ.comp φ))⁻¹ := by simp [hτ χ hχ, Algebra.smul_def, StrictBoundaryNorm.tOf_eq]
-  have key {χ} (hχ : χ ∈ U) {r x} (e : R.ev χ r = algebraMap C A x) (l : ‖x‖ ≤ ‖tOf (χ.comp φ)‖ ^ n) : ‖R.ev χ (τ ^ n * r)‖ ≤ 1 := by
-    rw [map_mul, map_pow, e, hτ χ hχ, ← map_pow, ← map_mul, norm_algebraMap']
-    simpa using inv_mul_le_one_of_le₀ l (by positivity)
-  refine hn R.R f ζ ξ cf (fun d _ => e d) (StrictBoundaryNorm.near_of_norm (R.ext fun χ hχ => ?_)
-    (R.norm_le fun χ hχ => key hχ (by simp) (st χ (hU hχ)).prime) fun d a b => R.norm_le fun χ hχ => key hχ (hζ χ hχ d) ((st χ (hU hχ)).ker d a b))
-  rw [map_mul, StrictBoundaryNorm.tOf_eq, hζ χ hχ, hτ χ hχ, ← map_mul, map_one, ← (algebraMap C A).map_one]
-  exact congrArg _ (inv_mul_cancel₀ (st χ (hU hχ)).scale.unit.ne_zero)
-
 end
 
 theorem SecAux.monomial_primeUnit (m : Emb p K → ℤ) : mono m primeUnit₂ = (p : PadicAlgCl p) ^ ∑ σ, m σ := by

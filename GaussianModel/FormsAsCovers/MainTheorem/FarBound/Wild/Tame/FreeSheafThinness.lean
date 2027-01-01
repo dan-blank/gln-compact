@@ -1,4 +1,5 @@
-import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.Tame.Charts
+import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.Tame.ApproximateCommutation
+import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Local.Line.DefectRanks
 import GaussianModel.FormsAsCovers.MainTheorem.FarBound.Wild.Tame.FineSheafApproximation
 
 noncomputable section

@@ -5,11 +5,11 @@ set_option synthInstance.maxHeartbeats 200000
 noncomputable section
 namespace ArtinSoluble.Main.LayerFamilies
 open Filter Polynomial NumberField
-open ArtinGalois.Fam (Coef Datum Lies DatumLiesOver DatumOf WeightDiamondIwasawaAlgebra SrW Off IsCuspidalBaseChange₃ IsFamilyBaseChangeMap PowRoots)
+open ArtinGalois.Fam (Coef Datum Lies DatumLiesOver DatumOf SrW Off IsCuspidalBaseChange₃ PowRoots)
 open DworkFamily.St (Gal)
 open PadicHodge (Qp)
-variable {B : ArtinGalois.Fam.Base} {Δ : Data B} {c : Coef B} {G G' G'' : Ground Δ c} {Bz : Z.Base B.p} {K K' : LimitField B.p}
-  {X : Z.Family Bz K G.fam.HeckeRingScalarExtension} {X' : Z.Family Bz K' G'.fam.HeckeRingScalarExtension}
+variable {B : ArtinGalois.Fam.Base} {Δ : Data B} {c : Coef B} {Bz : Z.Base B.p} {K K' : LimitField B.p}
+  
 open ArtinGalois.Fam (PlaceLiesAbove LiesOverWithResidueDegree)
 variable {k k' : DworkFamily.St.Fld} [NumberField k] [NumberField k'] {v : QPlace}
 
@@ -22,18 +22,6 @@ theorem place_surjective₃ : Function.Surjective (pl k) := fun w => by
   exact ⟨⟨P, a⟩, IsDedekindDomain.HeightOneSpectrum.ext b.1.symm⟩
 
 theorem natCast_mem_place_iff {n : ℕ} : ↑n ∈ (pl k v).asIdeal ↔ ↑n ∈ v.ideal := by simp [pl]
-theorem place_lies_over_place : PlaceLiesAbove (pl k' v) (pl k v) := ⟨v.ideal, inferInstance, rfl, rfl⟩
-
-theorem place_lies_over_iff (h : k ≤ k') {u} : PlaceLiesAbove (pl k' v) u ↔ u = pl k v :=
-  ⟨fun ⟨_, _, a, b⟩ => IsDedekindDomain.HeightOneSpectrum.ext (b.symm.trans
-    (congrArg (Ideal.comap (RingOfIntegers.mapRingHom (IntermediateField.inclusion h).toRingHom)) a)), fun e => e ▸ place_lies_over_place⟩
-
-variable (k) in
-theorem tendsto_place_cofinite : Tendsto (pl k) Z.almostAll cofinite := le_cofinite_iff_eventually_ne.2 fun w => by
-  obtain ⟨u, rfl⟩ := place_surjective₃ w
-  exact ((eventually_ne_atTop u.char).comap QPlace.char).mono fun v n (e : pl k v = _) =>
-    n (QPlace.char_eq_of_mem u.char_prime (natCast_mem_place_iff.1 (e ▸ natCast_mem_place_iff.2 u.char_mem)))
-
 theorem qN_eq_absNorm_pl : DworkFamily.St.qN k v.ideal = Ideal.absNorm (pl k v).asIdeal := rfl
 
 theorem frob_pow {g : GQ} {q : ℕ} (h : ∀ x : AlgebraicIntegers₃, g • x - x ^ q ∈ v.ideal) (n : ℕ) (x : AlgebraicIntegers₃) : g ^ n • x - x ^ q ^ n ∈ v.ideal := by
@@ -98,36 +86,6 @@ theorem resDeg_spec {φ} (hφ : v.IsFrob φ) : Ideal.absNorm (pl k v).asIdeal = 
     rw [← Nat.mod_add_div j f, pow_add] at hw
     simpa [mul_assoc] using N.mul_mem ((key _).2 ⟨j / f, rfl⟩) (N.mul_mem (Subgroup.mem_sup_right hi) hw)
 
-theorem absNorm_place : Ideal.absNorm (pl k v).asIdeal = v.char ^ Z.resDeg k.fixingSubgroup v := (resDeg_spec v.exists_isFrob.choose_spec).1
-
-theorem ovDeg (h : k ≤ k') (v) : LiesOverWithResidueDegree (pl k' v) (pl k v) (Z.resDeg k'.fixingSubgroup v / Z.resDeg k.fixingSubgroup v) :=
-  ⟨place_lies_over_place, by rw [absNorm_place, absNorm_place, ← pow_mul, Nat.mul_div_cancel' (Z.resDeg_dvd (IntermediateField.fixingSubgroup_antitone h) v)]⟩
-
-theorem deg_ne {w : RamanujanSelberg.Pl k} {w' : RamanujanSelberg.Pl k'} {f} (h : LiesOverWithResidueDegree w' w f) : f ≠ 0 := fun e => by
-  simpa [h.2, e] using HeightOneSpectrum.one_lt_absNorm w'
-
-theorem fieldSeq (h : ∀ g, g ∈ K ↔ toAbsoluteGalois B.p g ∈ Gal k) : Z.IsFieldSeq K.toSubgroup fun _ => k.fixingSubgroup :=
-  fun s => (h _).trans (Z.toGQ_ofSeq_mem_iff_eventually ⟨_, FrobeniusInertiaGalois₂.isOpen_Gal k⟩ s)
-
 variable {D D' : Datum B}
-
-theorem in_place_iff_place_mem {S} : D.LiesAbovePlaceSet₂ S (pl D.K v) ↔ pl D.F v ∈ S := by simp [Datum.LiesAbovePlaceSet₂, place_lies_over_iff D.hFK]
-
-theorem K_le (l : DatumLiesOver D D') : D.K ≤ D'.K := by
-  have := l.reach
-  generalize D'.K = k at this
-  induction this with
-  | refl => rfl
-  | tail _ h ih => exact h.elim fun _ h => ih.trans h.1
-
-theorem s0p (G : Ground Δ c) : pl G.D.F v ∈ G.D.S0 ↔ ↑B.p ∈ v.ideal := (G.seed.2.1 _).trans natCast_mem_place_iff
-
-theorem off_iff (l : DatumLiesOver G.D G'.D) (v : ℕ → QPlace) : (Off G'.D fun n => pl _ (v n)) ↔ Off G.D fun n => pl _ (v n) := by
-  refine eventually_congr (l.hR.mono fun n h => not_congr ?_)
-  simp only [in_place_iff_place_mem, Set.mem_union, Finset.mem_coe, s0p, Datum.AuxiliaryPlaceSet₂]
-  split_ifs
-  · rfl
-  exact or_congr_right ⟨fun ⟨i, e⟩ => ⟨l.ρ i, (place_lies_over_iff l.hF).1 (e ▸ (h.1 i).1)⟩,
-    fun ⟨i, e⟩ => (h.2.1 i _ ((place_lies_over_iff l.hF).2 e)).imp fun _ a => a.2.symm⟩
 
 end ArtinSoluble.Main.LayerFamilies

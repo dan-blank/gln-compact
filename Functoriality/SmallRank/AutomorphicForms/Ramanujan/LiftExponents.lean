@@ -53,20 +53,6 @@ theorem pInf (H : TotallyRealFunctoriality.TemperednessDescent.Hy) (tg : TGx) (c
   · have := h
     obtain ⟨cc, hc, -⟩ := tg k (.inr h)
     exact t k (.inr h) π ((c k cc hc (exI φ) (i k φ) (ofUnitaryCusp π) π.2.2).1 hφ)
-theorem qAE (H : TotallyRealFunctoriality.TemperednessDescent.Hy) (tg : TGx) (c : Cls) (f : FiniteExponentInvariance) (i : InfiniteExponentInvariance) (t : T4S) (b : BdDn) : HalfCongruentBoundAE := by
-  intro k _ tr π u h
-  rcases h with ⟨v, hv⟩ | ⟨φ, hφ⟩
-  · obtain ⟨cc, hc, -⟩ := tg k tr
-    exact (c k cc hc (exF v) (f k tr v) π u).2 hv
-  · rcases tr with h | h
-    · have := h
-      refine b k (.inl h) π (1 / 4) u fun Q A' W _ uA _ σ hσ => ?_
-      obtain ⟨φ', hφ'⟩ := cong_lift H.hi Q π u uA W (1 / 2) φ hφ
-      obtain ⟨cc, hc, -⟩ := tg Q.k (.inr inferInstance)
-      exact (c Q.k cc hc (exI φ') (i Q.k φ') σ (uA σ hσ)).2 (hφ' σ hσ)
-    · have := h
-      obtain ⟨cc, hc, -⟩ := tg k (.inr h)
-      exact (c k cc hc (exI φ) (i k φ) π u).2 hφ
 end CyclicBaseChange
 end
 end

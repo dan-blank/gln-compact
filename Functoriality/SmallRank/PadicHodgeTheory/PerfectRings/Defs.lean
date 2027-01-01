@@ -1114,13 +1114,6 @@ def zOf (x : ∀ a, r'.X a ⟶ r.X a) (z₀ : r'.Z 0 ⟶ r.Z 0) (h₀ : r'.π 0 
 def Hom.mk' (x : ∀ a, r'.X a ⟶ r.X a) (z₀ : r'.Z 0 ⟶ r.Z 0) (h₀ : r'.π 0 ≫ z₀ = x 0 ≫ r.π 0)
     (h : ∀ a, r'.d a ≫ x a = x (a + 1) ≫ r.d a) : Hom r' r :=
   ⟨x, fun a => (zOf x z₀ h₀ h a).1, fun a => (zOf x z₀ h₀ h a).2, fun a => (step _ _ (zOf x z₀ h₀ h a).2).2⟩
-theorem Proj.hom (hp : r'.Proj) (z₀ : r'.Z 0 ⟶ r.Z 0) : ∃ φ : Hom r' r, φ.z 0 = z₀ := by
-  have e : ∀ a (z : r'.Z a ⟶ r.Z a), ∃ x, r'.π a ≫ z = x ≫ r.π a := fun a z =>
-    have := hp a; have : Epi (r.π a) := (r.ex a).epi_g
-    ⟨_, (Projective.factorThru_comp _ _).symm⟩
-  choose x hx using e
-  let z : ∀ a, r'.Z a ⟶ r.Z a := fun a => Nat.rec z₀ (fun a z => (step _ _ (hx a z)).1) a
-  exact ⟨⟨fun a => x a (z a), z, fun a => hx a _, fun a => (step _ _ (hx a (z a))).2⟩, rfl⟩
 def Hom.resolutionCouplePullback (φ : Hom r' r) (F : C ⥤ ModuleCat.{0} R) :
     Couple.Hom (RingHom.id R) (r.resolutionCouple F) (r'.resolutionCouple F) where
   e _ a := FunctorExtGroup.pb (φ.z a)

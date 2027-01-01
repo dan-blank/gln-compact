@@ -6,32 +6,7 @@ open AbsoluteGrothendieck.ResiduesAndForms.C.Res AbsoluteGrothendieck.GaussField
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-variable {X : Ctx p} {A : Arith X} {Φ : Fam A}
-
-theorem anc_of_anc_par₂ {m l : ℕ} {x : Φ.I (m + 1)} {x' : Φ.I l} (h : Φ.IsAncestorOf (Φ.par m x) l x') : Φ.IsAncestorOf x l x' := by
-  induction h with
-  | refl => exact Fam.IsAncestorOf.step m x Fam.IsAncestorOf.refl
-  | step l x' _ ih => exact Fam.IsAncestorOf.step l x' ih
-
-theorem anc_compositeAncestor (l : ℕ) : ∀ n (x : Φ.I (l + n)), Φ.IsAncestorOf x l (ppA Φ l n x)
-  | 0, _ => Fam.IsAncestorOf.refl
-  | n + 1, x => anc_of_anc_par₂ (m := l + n) (x := x) (anc_compositeAncestor l n _)
-
-theorem exists_anc_succ_par_eq₂ {m l : ℕ} {x : Φ.I m} {x' : Φ.I l} (h : Φ.IsAncestorOf x l x') (hl : l < m) :
-    ∃ x'', Φ.IsAncestorOf x (l + 1) x'' ∧ Φ.par l x'' = x' := by
-  cases h with
-  | refl => exact absurd hl (lt_irrefl _)
-  | step _ x'' h => exact ⟨x'', h, rfl⟩
-
-theorem anc_map_of_par_comm {i m l : ℕ} {T : ∀ l, Φ.I l → Φ.I l}
-    (hT : ∀ l, i ≤ l → ∀ x', Φ.par l (T (l + 1) x') = T l (Φ.par l x')) {x : Φ.I m} {x' : Φ.I l}
-    (h : Φ.IsAncestorOf x l x') : i ≤ l → Φ.IsAncestorOf (T m x) l (T l x') := by
-  induction h with
-  | refl => exact fun _ => Fam.IsAncestorOf.refl
-  | step l x' _ ih =>
-    intro hl
-    rw [← hT l hl]
-    exact Fam.IsAncestorOf.step l _ (ih (by omega))
+variable {X : Ctx p} {A : Arith X} 
 
 theorem exists_dvd_factorial_iterate_eq₂ {α : Type} [Finite α] (S : Set α) (T : α → α) (hT : Function.Injective T)
     (hS : ∀ u ∈ S, T u ∈ S) (R : ℕ) (hR : S.ncard < R) (u : α) (hu : u ∈ S) :

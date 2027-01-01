@@ -21,10 +21,4 @@ def multiples (H : E[X]) (d : ℕ) : Submodule E E[X] := degreeLT E d ⊓ (Ideal
 @[simp] theorem mem_multiples {H h : E[X]} {d : ℕ} : h ∈ multiples H d ↔ h.degree < d ∧ H ∣ h := by
   simp [multiples, mem_degreeLT, Ideal.mem_span_singleton]
 
-structure Reduces (B : Coords σ E) (r : σ → ℤ) (mark : σ → Shift ℓ) (d : σ → ℕ) (T : Frame k (Shift ℓ) (Plane ℓ)) : Prop where
-  le_range : ∀ᶠ i in σ.𝒰, degreeLT E (d i) ≤ LinearMap.range (B.poly i)
-  tendsto : Tendsto (fun i => d i / ((ℓ : ℝ) ^ (2 * r i) * σ.N i)) σ.𝒰 (𝓝 T.width)
-  sites : T.sites = B.chart.sites
-  K_eq (D) : T.K D = B.red 𝒜 fun i => multiples (F.zeros (orders (r i) (σ.N i) (mark i • D))) (d i)
-
 end Maass.Line

@@ -13,8 +13,6 @@ variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ}
 
 theorem derivBound_mono_bound {m N : ℕ} {f : GL (Fin m) 𝕜 → ℂ} {B B' : ℝ} (h : PBk N f B) (hB : B ≤ B') : PBk N f B' := fun w hw x hx => (h w hw x hx).trans hB
 
-theorem PBk_of_PBk_succ {m N : ℕ} {f : GL (Fin m) 𝕜 → ℂ} {B : ℝ} (h : PBk (N + 1) f B) : PBk N f B := fun w hw x hx => h w (hw.trans (Nat.le_succ _)) x hx
-
 theorem derivBound_smul {m N : ℕ} {f : GL (Fin m) 𝕜 → ℂ} {B : ℝ} (h : PBk N f B) (c : ℂ) : PBk N (c • f) (‖c‖ * B) := fun w hw x hx => by
   rw [JacquetTaylorDividedDifference.wordDeriv_smul, Pi.smul_apply, norm_smul]
   exact mul_le_mul_of_nonneg_left (h w hw x hx) (norm_nonneg _)

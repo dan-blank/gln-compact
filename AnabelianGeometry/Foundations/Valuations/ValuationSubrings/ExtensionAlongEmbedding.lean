@@ -6,7 +6,6 @@ import AnabelianGeometry.Foundations.CurvesGoodReduction.Tower.KrullTopology
 import AnabelianGeometry.Foundations.Assembly.Reconstruction.Main
 import AnabelianGeometry.Foundations.GaloisCohomology.KummerReadings.FunctionModule
 import AnabelianGeometry.Foundations.FunctionFields.DivisorNorm.DiscreteValuationRing
-import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.RootResidue
 import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.FrobeniusOrbits
 import AnabelianGeometry.Foundations.Valuations.RationalFunctionFieldPlaces.RootMultiplicity
 import AnabelianGeometry.Foundations.RepresentationTheory.SumsOfLinearCharacters.FourierParseval
@@ -72,7 +71,6 @@ import AnabelianGeometry.Foundations.FundamentalGroups.OuterActionFactoring.Conj
 import AnabelianGeometry.Foundations.FinitenessOfRationalPoints.DivisorClasses.DivisorOfProduct
 import AnabelianGeometry.Foundations.ProfiniteGroups.ProLGroups.FiniteAutomorphismOrder
 import AnabelianGeometry.Foundations.FieldTheory.Ultraproduct.Defs
-import AnabelianGeometry.Foundations.FundamentalGroups.GenusZeroTame.Statement
 
 noncomputable section
 

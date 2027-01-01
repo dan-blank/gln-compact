@@ -7,14 +7,6 @@ open Lin.Sub Filter Topology Set MeasureTheory NNReal
 variable {L : Lin} [Sited L] {ι κ : Type} [Finite ι] [Finite κ] {G : Type*} [Group G] [TopologicalSpace G]
   (ρ : Action G L) {A X Y : L.Sub ι} {O : Set G} {S : Set Site} {ε : ℝ}
 
-theorem Tame.sigma {ρ : Action G L} {α : Type} [Finite α] {ι : α → Type} [∀ a, Finite (ι a)] {A : ∀ a, L.Sub (ι a)} (h : ∀ a, ρ.Tame (A a)) :
-    ρ.Tame (.sigma A) := fun ε p => by
-  have := Fintype.ofFinite α
-  obtain ⟨η, p, l⟩ := exists_pos_mul_lt p (Fintype.card α)
-  choose Y r e using fun a => h a η p
-  refine ⟨.sigma Y, ?_, by simpa using e⟩
-  grw [rk_sigma, rk_sigma, Finset.sum_le_sum fun a _ => r a]; simpa [Finset.sum_add_distrib] using l.le
-
 theorem Tame.prod {ρ : Action G L} {B : L.Sub κ} (h : ρ.Tame A) (k : ρ.Tame B) : ρ.Tame (A.prod B) := fun ε p =>
   let ⟨Y, r, e⟩ := h _ (half_pos p); let ⟨Z, s, f⟩ := k _ (half_pos p)
   ⟨Y.prod Z, by rw [rk_prod, rk_prod]; linarith, by simp [e, f]⟩

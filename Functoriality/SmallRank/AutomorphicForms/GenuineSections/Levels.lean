@@ -173,12 +173,6 @@ theorem continuous_mul_lift_of_genuine {f g : AdelicMetaplecticGroup C M → ℂ
 theorem norm_cont {f : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M f) : Continuous fun x => ‖f (liftH C M x)‖ := by
   refine (continuous_mul_lift_of_genuine h h).norm.sqrt.congr fun x => ?_
   rw [norm_mul, Real.sqrt_mul_self (norm_nonneg _)]
-theorem GenFn.bdd {f : AdelicMetaplecticGroup C M → ℂ} (h : GenFn C M f) {K : Set (GA F S0 n)} (hK : IsCompact K) :
-    ∃ B, 0 ≤ B ∧ ∀ x, prH C M x ∈ K → ‖f x‖ ≤ B := by
-  obtain ⟨B, hB⟩ := hK.exists_bound_of_continuousOn (norm_cont h).continuousOn
-  refine ⟨|B|, abs_nonneg _, fun x hx => ?_⟩
-  rw [(GenFn.gen h).norm_eq (metaplecticProjection_lift _).symm]
-  exact (le_abs_self _).trans ((hB _ hx).trans (le_abs_self _))
 theorem isCompact_adelicMaximalCompact : IsCompact (AdelicMaximalCompactSp S0 n : Set (GA F S0 n)) := by
   convert (((isCompact_univ_pi fun _ : InfinitePlace F => Kre_compact (n := n)).prod
     (isCompact_univ_pi fun v : S0 => isCompact_integralSp (n := n) (v := v.1))).prod (Kf_compact (S0 := S0) (n := n))) using 1

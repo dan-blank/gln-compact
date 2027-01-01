@@ -47,30 +47,10 @@ def mat (a b : X.G) : X.A →+ Matrix (F.V a) (F.V b) k := .mk' (fun f => .of fu
 
 theorem mat_apply (f p q) : F.mat a b f p q = F.cov b q (F.vec a p * f) := rfl
 
-theorem mat_mul {f} (h : f ∈ X.deg (b - a)) (g) : F.mat a b f * F.mat b c g = F.mat a c (f * g) := by
-  ext p r
-  rw [mat_apply, ← mul_assoc, ← F.sum (X.mul_mem (F.vec_mem a p) h (add_sub_cancel a b))]
-  simp [Matrix.mul_apply, mat_apply, sum_mul]
-
-theorem push_box (f) (g : Y.A) : F.push a b ((X.snd Y).ring g * (X.fst Y).ring f) = g • (F.mat a b f).map (algebraMap k _) := by
-  ext p q
-  change evalFst _ _ = _
-  rw [mul_left_comm, ← map_mul, evalFst_mul]
-  simp [mat_apply, Algebra.smul_def, mul_comm]
-
 variable {a b : I → X.G} (p : ∀ i, F.V (a i)) (q : ∀ i, F.V (b i))
 
 theorem mat_digits {f} (ha : ShortDeg u a) (hb : ShortDeg u b) (h : Digits u f) : Digits u fun i => F.mat _ _ (f i) (p i) (q i) :=
   F.cov_digits q hb ((F.vec_digits p ha).mul h)
-
-theorem push_digits {f : I → (X.prod Y).A} (ha : ShortDeg u a) (hb : ShortDeg u b) (h : Digits u f) : Digits u fun i => F.push _ _ (f i) (p i) (q i) := by
-  obtain ⟨V, x, y, few, hx, hy, e⟩ := h.tensor (k := k) (A := X.A) (B := Y.A)
-  refine (Digits.univ_sum (f := fun i v => F.mat _ _ (x i v) (p i) (q i) • y i v)
-    ((F.mat_digits (fun i : Σ i, V i => p i.1) (fun i => q i.1) (ha.comp Sigma.fst) (hb.comp _) (digits₁_iff.1 hx)).smul (digits₁_iff.1 hy)) few).congr fun i => ?_
-  have this (v : V i) : (x i v ⊗ₜ[k] y i v : (X.prod Y).A) = (X.snd Y).ring (y i v) * (X.fst Y).ring (x i v) :=
-    .symm ((Algebra.TensorProduct.tmul_mul_tmul ..).trans (by simp))
-  rw [e, map_sum, Matrix.sum_apply]
-  exact sum_congr rfl fun v _ => by rw [this, push_box]; simp [Algebra.smul_def, mul_comm]
 
 end Digit.Frame
 

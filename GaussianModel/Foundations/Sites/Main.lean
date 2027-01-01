@@ -1,4 +1,3 @@
-import GaussianModel.Foundations.Sites.GridRule
 import GaussianModel.Foundations.Sites.PermutationStableClasses
 
 namespace GaussianFoundations

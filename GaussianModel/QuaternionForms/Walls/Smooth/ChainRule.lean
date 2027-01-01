@@ -71,9 +71,6 @@ theorem chain_on [Fintype κ] [DecidableEq κ] {h : κ → X → ℝ} {Φ : (κ 
   replace g x i := ((g x i).filter_mono nhds_le_boxes).self_of_nhds
   simpa only [fun a => mul_eq_mul fun x i => (s (g x i) a).eq_of_nhds, fun a b => mul_eq_mul fun x i => (s (s (g x i) b) a).eq_of_nhds] using k
 
-theorem mul_const (b : SmoothOn H k (tsupport φ)) : I φ (.mul (fun _ => r) k ::ₘ c) = 0 := by
-  simpa using (chain_linear (f := fun _ => r) C t ![] 1 r (by simp) (by simp)).1 k b
-
 theorem mul_add (a : SmoothOn H f (tsupport φ)) (b : SmoothOn H g (tsupport φ)) (d : SmoothOn H k (tsupport φ)) :
     I φ (.mul (f + g) k ::ₘ c) = I φ (.mul f k ::ₘ c) + I φ (.mul g k ::ₘ c) := by
   simpa using (chain_linear (f := f + g) C t ![f, g] 1 0 (by simp [a, b]) (by simp)).1 k d

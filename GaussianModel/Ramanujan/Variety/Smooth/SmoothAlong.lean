@@ -72,10 +72,6 @@ theorem isSmoothAt (hf : ((algebraMap Y.A y.Ring).comp f.ring).FormallySmooth) (
 
 end Map
 
-theorem SmoothAlong.of_map [X.Homog I] (h : X.SmoothAlong I) (f : Map Y X) [f.Linear]
-    (hf : ∀ y ∈ Y.zeros (I.map f.ring), ((algebraMap Y.A y.Ring).comp f.ring).FormallySmooth) : Y.SmoothAlong (I.map f.ring) :=
-  fun y hy => f.isSmoothAt (hf y hy) (h _ (f.le_pt.2 hy))
-
 theorem isSmoothAt_cut_iff [X.Homog J] {y : (X.cut J).Point} {x : X.Point} (e : (X.cutMap J).pt y = x) (h : IsSmoothAt k x.ideal) :
     IsSmoothAt k y.ideal ↔ ∀ a ∈ J, Smoothness.Critical k x.ideal a → ∃ b ∉ x.ideal, b * a ∈ x.ideal * J := by
   have := Smoothness.criterion (q := y.ideal) (X.cutMap J).alg Ideal.Quotient.mk_surjective (IsNoetherian.noetherian _) (y.comap_mkₐ.trans (congrArg _ e)) h

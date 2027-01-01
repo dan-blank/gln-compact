@@ -9,13 +9,6 @@ import AnabelianGeometry.Foundations.Curves.PlacesAndDivisors.UniformizerLemmas
 namespace PadicSections.G.ReductionWithoutDefect
 open _root_.PadicSections.B _root_.PadicSections.V _root_.PadicSections.K IsLocalRing
 
-theorem sum_negPart_mapDomain {α β : Type} [DecidableEq β] (ρ : α → β) (D : α →₀ ℤ) (hinj : Set.InjOn ρ D.support) :
-    (D.mapDomain ρ).support.sum (fun W => max (-(D.mapDomain ρ W)) 0) =
-      D.support.sum (fun V => max (-(D V)) 0) := by
-  rw [Finsupp.mapDomain_support_of_injOn D hinj, Finset.sum_image (fun a ha b hb h => hinj ha hb h)]
-  refine Finset.sum_congr rfl fun V hV => ?_
-  rw [Finsupp.mapDomain_apply' (D.support : Set α) D subset_rfl hinj hV]
-
 variable {E L Fb : Type} [Field E] [Field L] [Algebra E L] {u : ValuationSubring E} [Field Fb]
   [Algebra (ResidueField u) Fb]
 

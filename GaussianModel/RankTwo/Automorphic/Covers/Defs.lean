@@ -62,8 +62,5 @@ class HasLocal : Prop where
   coefficients {f} {α β : Place F → ℂ} : IsChar 2 f → (∀ v, ∀ k : ℕ, f (W.Fr v ^ k) = α v ^ k + β v ^ k) → ∃ c : Place F → ℕ → ℂ,
     (∀ v, c v 0 = 1) ∧ (∀ v, ∀ k : ℕ, ‖c v k‖ ≤ k + 1) ∧ (∀ᶠ v in cofinite, c v = sym (α v) (β v)) ∧ W.Coefficients f (euler c)
 
-class HasConductors : Prop where
-  out {f} {c : Place F → ℕ → ℂ} : IsChar 2 f → (∀ v, c v 0 = 1) → (∀ v, ∀ k : ℕ, ‖c v k‖ ≤ k + 1) → W.Coefficients f (euler c) → RoughTwists (euler c)
-
 end Weil
 end Automorphic

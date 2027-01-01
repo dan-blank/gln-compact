@@ -66,10 +66,6 @@ theorem _root_.GaussianFoundations.Nullstellensatz.exists_spins {R : Set Site} (
   · ext s; simp only [mem_sites, mem_singleton_iff, exists_eq_left]; exact ⟨fun ⟨q, e⟩ => e ▸ q.2, fun m => ⟨⟨s, m⟩, rfl⟩⟩
   · rintro _ ⟨⟨_ | n, q⟩, m, rfl⟩; exacts [by simp at m, fun k => h _ (.inr k)]
 
-theorem copies : Copies (P.sites univ)ᶜ (P.sites {0}) fun n => P.move (swap 0 n) :=
-  ⟨fun _ => P.move_fix_compl (by simp), disjoint_compl_left.mono_right (P.sites_mono (by simp)), fun a b h => by
-    simpa using P.disjoint_sites (disjoint_singleton.2 h)⟩
-
 abbrev ofFin (π : Perm (Fin m)) : Perm ℕ := π.viaEmbedding Fin.valEmbedding
 
 @[simp] theorem ofFin_val (π : Perm (Fin m)) (k : Fin m) : ofFin π k = π k := Perm.viaEmbedding_apply π Fin.valEmbedding k

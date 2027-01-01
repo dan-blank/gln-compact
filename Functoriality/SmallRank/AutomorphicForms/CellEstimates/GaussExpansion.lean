@@ -156,7 +156,6 @@ theorem PrimeTo.pow {a : 𝓞 F} (ha : PrimeTo S a) (k : ℕ) : PrimeTo S (a ^ k
   | succ k ih => rw [pow_succ]; exact ih.mul ha
 theorem PrimeTo.unit_mul {a : 𝓞 F} (ha : PrimeTo S a) (u : (𝓞 F)ˣ) : PrimeTo S (u * a) := 
   PrimeTo.mul ⟨u.ne_zero, fun v _ h => v.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ h u.isUnit)⟩ ha
-theorem IsPrimeToExceptionalSet.one_le {T : ℕ} (h : IsPrimeToExceptionalSet S T) : 1 ≤ T := Nat.pos_of_ne_zero fun h0 => h.1 (by simp [h0])
 theorem IsPrimeToExceptionalSet.pow {T : ℕ} (h : IsPrimeToExceptionalSet S T) (k : ℕ) : IsPrimeToExceptionalSet S (T ^ k) := by simpa [IsPrimeToExceptionalSet] using PrimeTo.pow h k
 theorem exists_prime_isPrimeToExceptionalSet (S : Finset (FinitePrime F)) : ∃ l : ℕ, l.Prime ∧ IsPrimeToExceptionalSet S l := by
   obtain ⟨l, hl, hp⟩ := Nat.exists_infinite_primes (∑ v ∈ S, Ideal.absNorm v.asIdeal + 1)
@@ -246,75 +245,6 @@ section
 open NumberField IsDedekindDomain Matrix
 noncomputable section
 namespace CellEstimates
-
-theorem summable_int_one {s : ℝ} (hs : 1 < s) : Summable fun k : ℤ => (1 + |(k : ℝ)|) ^ (-s) := by
-  have h : Summable fun k : ℕ => (1 + (k : ℝ)) ^ (-s) := by
-    have := (summable_nat_add_iff 1).2 (Real.summable_nat_rpow.2 (by linarith : -s < -1))
-    simpa [add_comm] using this
-  exact Summable.of_nat_of_neg (by simpa using h) (by simpa using h)
-
-theorem summable_pi_prod (f : ℤ → ℝ) (h0 : ∀ k, 0 ≤ f k) (hf : Summable f) (κ : Type) [Fintype κ] :
-    Summable fun k : κ → ℤ => ∏ i, f (k i) := by
-  classical
-  refine summable_of_sum_le (c := ∏ _i : κ, ∑' k, f k)
-    (fun k => Finset.prod_nonneg fun _ _ => h0 _) fun u => ?_
-  let A : Finset ℤ := u.biUnion fun k => Finset.univ.image k
-  calc ∑ k ∈ u, ∏ i, f (k i) ≤ ∑ k ∈ Fintype.piFinset fun _ : κ => A, ∏ i, f (k i) := by
-        refine Finset.sum_le_sum_of_subset_of_nonneg (fun k hk => ?_)
-          fun _ _ _ => Finset.prod_nonneg fun _ _ => h0 _
-        rw [Fintype.mem_piFinset]
-        exact fun i => Finset.mem_biUnion.2 ⟨k, hk, Finset.mem_image_of_mem _ (Finset.mem_univ _)⟩
-    _ = ∏ _i : κ, ∑ k ∈ A, f k := (Finset.prod_univ_sum _ _).symm
-    _ ≤ _ := Finset.prod_le_prod₀ (fun _ _ => Finset.sum_nonneg fun _ _ => h0 _)
-        fun _ _ => hf.sum_le_tsum _ fun _ _ => h0 _
-
-theorem summable_int_pi (κ : Type) [Fintype κ] {t : ℝ} (ht : (Fintype.card κ : ℝ) < t) :
-    Summable fun k : κ → ℤ => (1 + ‖k‖) ^ (-t) := by
-  classical
-  rcases isEmpty_or_nonempty κ with hκ | hκ
-  · exact Summable.of_finite
-  have hN : (0 : ℝ) < Fintype.card κ := by exact_mod_cast Fintype.card_pos
-  set s := t / Fintype.card κ with hs
-  have hs1 : 1 < s := by rw [hs, lt_div_iff₀ hN]; linarith
-  have h1 : Summable fun k : ℤ => (1 + |(k : ℝ)|) ^ (-s) := summable_int_one hs1
-  have h2 := summable_pi_prod (fun k : ℤ => (1 + |(k : ℝ)|) ^ (-s)) (fun k => by positivity) h1 κ
-  refine h2.of_nonneg_of_le (fun k => by positivity) fun k => ?_
-  have : -t = ∑ _i : κ, -s := by
-    rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul, hs]; field_simp
-  rw [this, Real.rpow_sum_of_pos (by positivity)]
-  refine Finset.prod_le_prod₀ (fun _ _ => by positivity) fun i _ => ?_
-  refine Real.rpow_le_rpow_of_nonpos (by positivity) ?_ (by linarith)
-  have := norm_le_pi_norm k i
-  rw [Int.norm_eq_abs] at this; linarith
-
-theorem tsum_sep_le (κ : Type) [Fintype κ] {t : ℝ} (ht : (Fintype.card κ : ℝ) < t) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (α : Type) (x : α → κ → ℝ), (∀ a b, a ≠ b → ∃ i, 1 ≤ |x a i - x b i|) →
-      (Summable fun a => (1 + ‖x a‖) ^ (-t)) ∧ ∑' a, (1 + ‖x a‖) ^ (-t) ≤ C := by
-  have ht0 : 0 < t := lt_of_le_of_lt (Nat.cast_nonneg _) ht
-  have hs := (summable_int_pi κ ht).mul_left ((2 : ℝ) ^ t)
-  refine ⟨∑' k : κ → ℤ, 2 ^ t * (1 + ‖k‖) ^ (-t), tsum_nonneg fun _ => by positivity, fun α x h => ?_⟩
-  let f : α → κ → ℤ := fun a i => ⌊x a i⌋
-  have hinj : Function.Injective f := fun a b hab => by
-    by_contra hne
-    obtain ⟨i, hi⟩ := h a b hne
-    have := Int.abs_sub_lt_one_of_floor_eq_floor (congr_fun hab i)
-    linarith
-  have hle : ∀ a, (1 + ‖x a‖) ^ (-t) ≤ 2 ^ t * (1 + ‖f a‖) ^ (-t) := fun a => by
-    have h1 : ‖f a‖ ≤ 1 + ‖x a‖ := by
-      refine (pi_norm_le_iff_of_nonneg (by positivity)).2 fun i => ?_
-      have h2 := norm_le_pi_norm (x a) i
-      rw [Real.norm_eq_abs] at h2
-      have h3 := abs_le.1 h2
-      rw [Int.norm_eq_abs, abs_le]
-      constructor <;> linarith [Int.floor_le (x a i), Int.lt_floor_add_one (x a i)]
-    have h4 : (1 + ‖x a‖) ^ (-t) ≤ ((1 + ‖f a‖) / 2) ^ (-t) :=
-      Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith [norm_nonneg (x a)]) (by linarith)
-    refine h4.trans (le_of_eq ?_)
-    rw [Real.div_rpow (by positivity) (by positivity), Real.rpow_neg (by norm_num : (0:ℝ) ≤ 2)]
-    field_simp
-  have hsum : Summable fun a => (1 + ‖x a‖) ^ (-t) :=
-    (hs.comp_injective hinj).of_nonneg_of_le (fun _ => by positivity) hle
-  exact ⟨hsum, hsum.tsum_le_tsum_of_inj f hinj (fun _ _ => by positivity) hle hs⟩
 
 variable {F : Type} [Field F] [NumberField F] [IsTotallyReal F]
 

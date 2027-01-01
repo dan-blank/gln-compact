@@ -179,11 +179,6 @@ open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0 AbsoluteGrothendieck.Pa
 noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
-section E
-variable {d e : ℕ} (c : Fin (d + 1) → (padicRationalSpace p (d + 1 + e) →+ ℂ_[p])) (t : Fin (d + 1) → padicComplexPowerSeries p (d + 1 + e))
-
-end E
-
 abbrev basisBoundaryValue {X : Ctx p} (M : Mod X) (r : Fin M.R) : padicIntMvPowerSeries p M.h := th p (M.ab (M.b r : X.F)) - 1
 
 theorem sum_foxDerivative_mul_basisBoundaryValue {X : Ctx p} (M : Mod X) (v : M.V) :
@@ -218,23 +213,6 @@ theorem sum_foxDerivative_mul_basisBoundaryValue {X : Ctx p} (M : Mod X) (v : M.
     rw [hD.2.1 r]
     simp only [Pi.single_apply, ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
     rfl
-
-theorem foxDerivative_boundary_equivariant {X : Ctx p} (M : Mod X) {act : OpenInertiaAction p M.h} {U : padicInertiaSubgroup p → Matrix (Fin M.R) (Fin M.R) (padicIntMvPowerSeries p M.h)}
-    (hP : Pair p X.ρ M.V act M.ab)
-    (hD : IsFoxDerivationMatrix (R := M.R) (m := 0) p X.ρ M.V M.V act M.ab M.b Fin.elim0 M.D U) (σ : padicInertiaSubgroup p) (hσ : σ ∈ act.G)
-    (r : Fin M.R) : ∑ l, U σ l r * basisBoundaryValue M l = openActionSubst p act σ (basisBoundaryValue M r) := by
-  let σ' : X.H0 := ⟨σ, hP.1 hσ⟩
-  have hv : X.ρ σ' (M.b r : X.F) ∈ M.V := ((hP.2.1 σ' hσ _).2 (M.b r).2)
-  have e1 := sum_foxDerivative_mul_basisBoundaryValue M ⟨_, hv⟩
-  have e2 : M.D (X.ρ σ' (M.b r : X.F)) = fun l => U σ l r := by
-    rw [hD.2.2.2.2 σ' hσ _ (M.b r).2, hD.2.1 r]
-    funext l
-    simp only [auxiliaryActionDatum, Matrix.mulVec, dotProduct, Pi.single_apply, apply_ite (openActionSubst p act _), openActionSubst_map_one,
-      openActionSubst_map_zero, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-    rfl
-  simp only at e1
-  rw [e2] at e1
-  rw [e1, basisBoundaryValue, binomialMonomial_action_eq_openActionSubst hP σ' hσ (M.b r).2, openActionSubst_eq_galoisSubstRingHom, map_sub, map_one]
 
 end
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71.Du

@@ -93,7 +93,4 @@ def koszulHomologyLength (M : GrMod 𝒜 C) (a : ℤ) : ℝ := len (koszul 𝔸 
 theorem koszulHomologyLength_congr (f : M ⟶ N) (h : ∀ n ∈ Set.Icc a (a + 2), IsIso (f.app (deg 𝔸 g n))) : koszulHomologyLength 𝔸 g M a = koszulHomologyLength 𝔸 g N a :=
   len_congr (ShortComplex.homologyMapIso (koszulIso f h))
 
-theorem koszulHomologyLength_map (T : C ⥤ C') [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T] {c} [Scales T c] (M : GrMod 𝒜 C) :
-    koszulHomologyLength 𝔸 g (M.map T) a = c * koszulHomologyLength 𝔸 g M a := (len_congr (koszulMap T M)).trans (len_obj T _)
-
 end FormsAsCovers.GenericFibreTheory.Test

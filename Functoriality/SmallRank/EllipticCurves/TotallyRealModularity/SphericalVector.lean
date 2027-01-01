@@ -11,32 +11,6 @@ import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.Intermediate
 import Functoriality.SmallRank.AutomorphicForms.Temperedness.JacquetShalikaExponents
 import Functoriality.SmallRank.EllipticCurves.TotallyRealModularity.CentralCharacter
 section
-open scoped Classical
-open NumberField IsDedekindDomain Matrix Complex
-open NumberField.InfinitePlace.Completion
-noncomputable section
-namespace TotallyRealModularity
-open AutomorphicRepresentationsGL (Cusp Hecke)
-namespace Up
-open SymplecticTransfer (IntegralGLSubgroup IsIntegralMatrix₃ mem_integralGL_iff_norm_det)
-open AdelicSymplecticBasics (Pl Fv)
-
-variable {F : Type} [Field F] [NumberField F] {v : Pl F}
-
-theorem lev_open {e : GT.G F ≃ₜ* GT.AdelicGLTwo₄ F} (hE : GT.IsE e) {π : Cusp F (Fin 2)} {ψ : GT.AdelicGLTwo₄ F → ℂ} (h : ψ ∈ π.fin) :
-    IsOpen {k | ∀ g, (fun g => ψ (e g)) (g * GT.jAf k) = (fun g => ψ (e g)) g} := by
-  obtain ⟨D⟩ := LocalHarmonicAnalysis.NumberFieldFlath.dat π
-  obtain ⟨U, hU, hf⟩ := GT.Bd.lev D LocalHarmonicAnalysis.NumberFieldFlath.tp (φ := ⟨ψ, h.1⟩) h
-  exact Subgroup.isOpen_mono (H₁ := U) (H₂ := GT.ModerateCuspFormSmoothing.lv fun g => ψ (e g)) (fun u hu g => by
-    show ψ (e (g * GT.jAf u)) = ψ (e g)
-    rw [map_mul, GT.ModerateCuspFormSmoothing.e_jAf hE]
-    exact hf u hu _) hU
-end Up
-
-end TotallyRealModularity
-end
-end
-section
 open NumberField Complex
 open scoped Classical
 noncomputable section

@@ -48,11 +48,6 @@ protected theorem neg (h : Below n f w) : Below n (-f) w := by simpa using h.smu
 
 protected theorem sub (h : Below n f v) (k : Below n g w) : Below n (f - g) (v + w) := h.add k.neg
 
-protected theorem sum {s : Finset α} {F W : α → Z → ℝ} (h : ∀ i ∈ s, Below n (F i) (W i)) : Below n (∑ i ∈ s, F i) (∑ i ∈ s, W i) := by
-  induction s using Finset.cons_induction with
-  | empty => exact .zero
-  | cons i s _ ih => rw [Finset.sum_cons, Finset.sum_cons]; exact (h i (by simp)).add (ih fun j m => h j (by simp [m]))
-
 protected theorem const (c : ℝ) : Below n (fun _ : Z => c) fun _ => |c| := by
   cases n
   · exact fun _ => le_rfl

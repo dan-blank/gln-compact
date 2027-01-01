@@ -67,9 +67,6 @@ theorem _root_.GaussianFoundations.Points.ScalesHeights.naive (d : ScalesHeights
 
 theorem _root_.GaussianFoundations.Points.ScalesHeights.canonical (d : ScalesHeights φ c) : (P.push φ).canonical = c * P.canonical := canonical_push m h d.ht_eq
 
-theorem _root_.GaussianFoundations.Points.ScalesHeights.slack (d : ScalesHeights φ c) : (P.push φ).slack = c * P.slack := by
-  rw [Point.slack, Point.slack, d.naive m h, d.canonical m h, mul_sub]
-
 end
 
 theorem canonical_copy (h : Bdl (P line)) (g) : (P.copy g).canonical = P.canonical :=

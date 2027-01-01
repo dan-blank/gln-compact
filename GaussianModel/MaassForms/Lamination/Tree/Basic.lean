@@ -48,13 +48,6 @@ theorem Tree.exists_scalar (h : rat γ = rat δ) : ∃ c : ℚ, ‖(c : ℂ_[ℓ
   refine ⟨c, (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 (by simpa [sq] using this), ?_⟩
   rw [← mul_inv_cancel_left γ δ, Subgroup.coe_mul, Units.val_mul, e, mul_smul_one]
 
-theorem smul_eq_of_rat_eq (h : rat γ = rat δ) (z : ℂ_[ℓ]) : γ • z = δ • z := by
-  by_cases m : z ∈ 𝔥 ℓ
-  swap; · simp [smul_of_notMem m]
-  obtain ⟨c, -, e⟩ := exists_scalar h
-  rw [smul_def m, smul_def m, div_eq_div_iff (denom_ne_zero γ m) (denom_ne_zero δ m)]
-  simp [num, denom, e]; ring
-
 theorem field_eq (h : z ∈ 𝔥 ℓ) : field α z = (z - α • z) * denom α z := by rw [smul_def h, sub_mul, div_mul_cancel₀ _ (denom_ne_zero α h), field]
 
 @[simp] theorem slash_one : slash k f 1 = f := by ext; simp [slash]

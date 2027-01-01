@@ -92,8 +92,6 @@ theorem core (q : ℕ) (hq : 1 < q) (mean pa pb d3 : ℂ → ℂ) (C' : ℝ) (PV
         field_simp
     _ = _ := by rw [h]; ring
 
-def lev (N L i : ℕ) : ℕ := (i + 1) * (2 * L + N)
-
 variable {F k : Type} [Field F] [NumberField F] [Field k] [NumberField k] [Algebra F k] {G : Glob F k}
 
 theorem lam_ne (Q : QL G) {a : LocalCorrespondence.ArtinMapFamily} {εf : LocalCorrespondence.EpsilonFactorFunction} {rr : LocalCorrespondence.Rec} {lam : ℂ}

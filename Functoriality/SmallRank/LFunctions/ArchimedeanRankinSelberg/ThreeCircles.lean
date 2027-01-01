@@ -1148,16 +1148,6 @@ def ZeroOrderAtHalf : Prop := TensorProductLocalParameters.ForallBaseFields fun 
 def ZeroMirrorImageOrder : Prop := TensorProductLocalParameters.ForallBaseFields fun k _ _ => ∀ (n : ℕ) (T : Types k (2 * n + 1)) (σ : CF k) (x : ℝ), (2 * n + 1).Prime → σ.f.Unitary →
   σ.rk ≤ n → (∀ v ∉ T.S, (σ.f.loc v).Sph) → 0 < x → x < 1 / 2 → ∃ κ0 : ℕ, ∀ (l : ArithProgressionWeights k) χ τ f, (∀ φ, l.c φ = 0 ∧ κ0 ≤ l.st φ) →
   Fin0 χ → Tw T l τ → IsFinitePartLFunction τ (σ.f.tw χ) f → f (1 - x) ≠ 0 → analyticOrderAt f x = (∑ w, (σ.f.parC w).count (0, (-x : ℂ)) : ℕ)
-def MultiplicityDominanceSplit : Prop := TensorProductLocalParameters.ForallBaseFields fun k _ _ => ∀ (π ρ : CF k) (B : Isob k), π.f.Unitary → ρ.f.Unitary → IsWeakTensorProduct₂ {π} {ρ} B →
-  (∀ v, Split v ∨ SphI {π, ρ} v) → (∀ w, (∀ x ∈ π.f.parC w, |x.2.re| ≤ 1 / 4) ∧ ∀ y ∈ ρ.f.parC w, |y.2.re| ≤ 1 / 4) →
-  (∀ σ ∈ B, |yy σ| ≤ 1 / 4 ∧ ∀ w, ∀ x ∈ (uu σ).parC w, |x.2.re| ≤ 1 / 4) →
-  ∑ w, projectionDatum (π.f.parC w) (ρ.f.parC w) (0, -1 / 2) ≤ ∑ w, (TotallyRealFunctoriality.coI B w).count (0, -1 / 2)
-def MultiplicityDominanceAtPlace : Prop := TensorProductLocalParameters.ForallBaseFields fun k _ _ => ∀ (π ρ : CF k) (B : Isob k) (w : CP k) (c : ℤ × ℂ), π.f.Unitary → ρ.f.Unitary →
-  IsWeakTensorProduct₂ {π} {ρ} B → (∀ w, (∀ x ∈ π.f.parC w, |x.2.re| ≤ 1 / 4) ∧ ∀ y ∈ ρ.f.parC w, |y.2.re| ≤ 1 / 4) →
-  (∀ σ ∈ B, |yy σ| ≤ 1 / 4 ∧ ∀ w, ∀ x ∈ (uu σ).parC w, |x.2.re| ≤ 1 / 4) → c.2.re = -1 / 2 →
-  projectionDatum (π.f.parC w) (ρ.f.parC w) c ≤ (TotallyRealFunctoriality.coI B w).count c
-def NoTypeOneComplexPlace : Prop := TensorProductLocalParameters.ForallBaseFields fun k _ _ => ∀ (ρ : CF k) (φ : k →+* ℂ), ρ.f.Unitary → ¬ ∀ e ∈ exI φ ρ, ∃ m : ℤ, e = 1 / 4 + m / 2
-def TemperedOfHalfIntegralAtInfinity : Prop := AllK fun k _ => IsTotallyRealOrCM₂ k → ∀ π : UC k, (∃ φ, ∀ e ∈ exI φ (ofUnitaryCusp π), ∃ m : ℤ, 2 * e = m) → TotallyRealAndCMFunctoriality.Tempered π
 end CyclicBaseChange
 end
 end

@@ -57,11 +57,6 @@ def CuspSupportOfNoStableClass : Prop := ∀ (H0 : Subgroup (padicInertiaSubgrou
     [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
     (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x →
     NoStableNoncuspidalClass p ρ x → GaloisEigenclassElements p ρ ⊆ Cusp x
-def CuspSupportTripod : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x →
-    g = 0 → n = 3 → GaloisEigenclassElements p ρ ⊆ Cusp x
-
 def pj {F : Type} [Group F] [TopologicalSpace F] (M V : Subgroup F) (ψ : V →* ℂ_[p]ˣ)
     (Th : Module.End ℂ_[p] (ContinuousPadicComplexHoms p M)) (j : ℕ) : ℂ_[p] :=
   ∑ᶠ k : ℤ, (k : ℂ_[p]) ^ j * (Module.finrank ℂ_[p]

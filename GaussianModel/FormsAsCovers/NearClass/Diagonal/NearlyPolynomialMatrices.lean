@@ -20,9 +20,6 @@ theorem const {a : K} (o : Lies C.Sᶜ a) : Into C 0 (emb K F a) v v :=
 
 theorem one : Into C 0 1 v v := by simpa using const (C := C) (v := v) lies_one
 
-theorem add (h : Into C η u t v) (k : Into C δ s t v) : Into C (η + δ) (u + s) t v :=
-  let ⟨a, h⟩ := h; let ⟨b, k⟩ := k; ⟨a + b, (h.add k).of (by simp only [map_add]; noncomm_ring)⟩
-
 theorem mul (h : Into C η u v w) (k : Into C δ s t v) : Into C (η + δ) (u * s) t w :=
   let ⟨a, h⟩ := h; let ⟨b, k⟩ := k; ⟨a * b, ((h.right b).add (k.left (fn C u))).of (by simp only [map_mul]; noncomm_ring)⟩
 
@@ -47,20 +44,6 @@ variable [IsOrderedAddMonoid G]
 theorem IsPoly.mul (h : IsPoly C η u d) (k : IsPoly C δ s d') (p : 0 ≤ d) (q : 0 ≤ d') : IsPoly C (η + δ) (u * s) (d' + d) := fun w z l => by
   rw [← add_assoc] at l ⊢
   exact (h _ (add_nonneg z q) l).mul (k w z ((le_add_of_nonneg_right p).trans l))
-
-theorem Seed.acts (h : Seed C) (k : IsPoly C η s d) (p : 0 ≤ d) (o : Lies (C.S ∪ C.g '' C.S)ᶜ s) : ∃ γ, C.Acts (2 * η) s γ d := by
-  have off := first_off (C := C)
-  by_cases l : d ≤ C.top
-  swap
-  · exact ⟨1, p, o, lies_one, fun z k => (l ((le_add_of_nonneg_left z).trans k)).elim, fun z k => (l ((le_add_of_nonneg_left z).trans k)).elim⟩
-  obtain ⟨γ, oγ, m⟩ := (k _ (sub_nonneg.2 l) (by simp)).off (C.countable.image C.g) off (o.mono (by simp))
-  have near {w} (l : w + d ≤ C.top) : Low C η (C.e * cs C (C.V C.top * γ * C.V w) - fn C s * pad C w) := (m.symm.right (C.V w)).of <| by
-    simp only [sub_mul, pad, mul_assoc, ← map_mul, h.nested (le_sub_iff_add_le.2 l), sub_add_cancel]
-  refine ⟨C.V C.top * γ, p, o, by sited, fun {w} z l => ?_, fun _ l => ((near l).of (by ext; simp [sub_mul, mul_assoc]) (by linarith [m.nonneg])).small⟩
-  obtain ⟨c, k⟩ := k w z l
-  have := h.le_of_low (a := C.V C.top * γ * C.V w - C.V (w + d) * c) (((near l).trans k).of (by simp [mul_sub, mul_assoc]) le_rfl)
-  refine le_trans (le_of_eq ?_) (((rank_mul_le_right (1 - C.V (w + d)) _).trans this).trans (by linarith))
-  rw [mul_sub]; simp [← mul_assoc, sub_mul, C.idem_V]
 
 end General
 

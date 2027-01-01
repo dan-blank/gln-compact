@@ -1,5 +1,4 @@
 import GaussianModel.FormsAsCovers.FormsAtInfinity.CuspFormClass.Graphs.GreenSeries
-import GaussianModel.FormsAsCovers.FormsAtInfinity.CuspFormClass.Graphs.LagrangeInterpolation
 import GaussianModel.FormsAsCovers.FormsAtInfinity.CuspFormClass.Graphs.IsolatingDivisor
 import GaussianModel.FormsAsCovers.FormsAtInfinity.CuspFormClass.Graphs.Statement
 import GaussianModel.FormsAsCovers.FormsAtInfinity.CuspFormClass.TubeBounds

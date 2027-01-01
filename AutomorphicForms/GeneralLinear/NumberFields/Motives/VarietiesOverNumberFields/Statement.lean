@@ -13,8 +13,4 @@ def CountsOver (d c : ℕ) (S : Set (MvPolynomial (Fin (d + c + 1)) (𝓞 K))) (
 def AllVarietiesOver (P : (ℕ → Multiset ℂ) → Prop) : Prop := ∀ (d c : ℕ) (S : Set (MvPolynomial (Fin (d + c + 1)) (𝓞 K))),
   GaussianCohomology.Weil.SmoothEquations (map (algebraMap (𝓞 K) K) '' S) c → (∃ N α, CountsOver K d c S N α) ∧ ∀ N α, CountsOver K d c S N α → ∀ j ≤ 2 * d, P (normalised α j)
 
-def JoinVarietiesOver : Prop := AllVarietiesOver K HasCompletion ∧
-  (FormsAsCovers.Summit.Tempered.KnownAtInfinity → ∀ (Q : AutomorphicGLn.Statement.RationalCuspForms) (F : AutomorphicGLn.Statement.AllForms), AutomorphicGLn.Statement.AllSatisfyClassicalTheorems Q F →
-    FormsAsCovers.Statement.Complete Q → FormsAsCovers.Statement.BaseChange (CyclotomicField 4 ℚ) → AllVarietiesOver K fun a => IsAutomorphic fun v : Pl ℚ => a (Ideal.absNorm v.asIdeal))
-
 end GeneralLinearForms.Link

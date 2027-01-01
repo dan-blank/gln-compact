@@ -109,9 +109,6 @@ theorem good_of (h : k ≠ l) (g : (A.tripod k).Good (A'.tripod l) c) : A.Good A
 theorem Good.congr (g : A.Good A' c) (h : A.HasGraph B) (h' : A'.HasGraph B') : B.Good B' c :=
   good_congr h h' Fin.zero_ne_one (g Fin.zero_ne_one)
 
-theorem Good.rescale (g : A.Good A' c) (hq : 0 < q) : (A.rescale q hq).Good (A'.rescale q hq) (c * q) := fun k l h η p => by
-  simpa [Graded.strip, Tripod.rescale, total_div _ _ hq, sub_div, add_div, hq.ne'] using g h (η / q) (by positivity)
-
 theorem Good.of_rescale {hq : 0 < q} (g : (A.rescale q hq).Good (A'.rescale q hq) c) : A.Good A' (c / q) := fun k l h η p => by
   simpa [Graded.strip, Tripod.rescale, total_div _ _ hq, sub_div, add_div, hq.ne'] using g h (η * q) (by positivity)
 

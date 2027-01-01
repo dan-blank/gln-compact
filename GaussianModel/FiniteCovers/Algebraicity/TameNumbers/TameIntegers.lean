@@ -20,8 +20,6 @@ theorem short_iff : I.Short u ↔ ∃ t, I.Tame t ∧ ∀ᶠ i in I.𝒰, |(u i 
   exact Real.le_exp_log _
 
 theorem Short.abs (h : I.Short u) : I.Short fun i => |u i| := h.mono (by simp)
-theorem Short.sub (h : I.Short u) (k : I.Short v) : I.Short fun i => u i - v i := h.add k.neg
-
 theorem Tame.short (h : I.Tame fun i => u i) : I.Short u :=
   .of_log_le h.abs.div_U.tame <| .of_forall fun i =>
     div_le_div_of_nonneg_right ((Real.log_abs _).ge.trans (Real.log_le_self (abs_nonneg _))) (I.U_pos i).le

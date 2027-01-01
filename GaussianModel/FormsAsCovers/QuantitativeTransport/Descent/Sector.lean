@@ -105,10 +105,5 @@ theorem tw (n : ℕ) (E) : g (P.tw n E) ≤ g E + n * c * P.vert σ E :=
   sub_le_iff_le_add'.1 <| P.le_mul_vert σ (mul_nonneg n.cast_nonneg (zero_le_one.trans h.one_le)) fun j => by
     grw [P.semi_tw h.toIsSemi j n E, h.fib]; linarith
 
-theorem lo {k ω : ℝ} (l : g E ≤ ω) (v : q * P.vert σ (σ.lo θ E) ≤ k * ω) : g (σ.lo θ E) ≤ c * ((2 + k) * ω) := by
-  have := h.w_nonneg
-  refine (h.cut (σ.isExt θ E) (σ.below_lo θ E).mono (σ.above_hi θ E)).trans (mul_le_mul_of_nonneg_left ?_ (zero_le_one.trans h.one_le))
-  grw [σ.mass_lo_le]; linarith [h.ge E, mul_nonneg h.q_nonneg ((P.isSemi σ).nonneg E)]
-
 end IsGauge
 end FormsAsCovers.Rate.Fast

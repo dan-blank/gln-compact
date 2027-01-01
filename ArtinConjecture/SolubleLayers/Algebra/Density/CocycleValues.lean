@@ -57,22 +57,6 @@ end one
 variable {ι : Type} [Finite ι] {V : ι → Type} [∀ i, AddCommGroup (V i)] [∀ i, Module κ (V i)]
   {ρ : ∀ i, Representation κ G (V i)} {J K : ι → Type} [∀ i, Fintype (J i)] [∀ i, Finite (K i)]
 
-omit [Finite ι] in
-theorem FrobeniusFree.of_scalar {z : G} {ζ : κ} (h0 : ζ ≠ 0) (hζ : ¬ IsOfFinOrder ζ)
-    (hz : ∀ i, (∀ v, ρ i z v = ζ • v) ∨ ∀ v, ρ i z v = ζ⁻¹ • v) : FrobeniusFree ρ := by
-  intro hp
-  lift ζ to κˣ using h0.isUnit
-  have this (i) : ∃ e : ℤ, e.natAbs = 1 ∧ ∀ v, ρ i z v = ((ζ ^ e : κˣ) : κ) • v := by
-    rcases hz i with h | h
-    exacts [⟨1, rfl, by simpa using h⟩, ⟨-1, rfl, by simpa using h⟩]
-  choose e he hz using this
-  refine ⟨z, _, hz, fun i j a ha h => ?_⟩
-  rw [← Units.val_pow_eq_pow_val, Units.val_inj, ← zpow_natCast, ← zpow_mul] at h
-  have := congrArg Int.natAbs
-    (injective_zpow_iff_not_isOfFinOrder.2 (fun h => hζ ((Units.coeHom κ).isOfFinOrder h)) h)
-  rw [Int.natAbs_mul, he, he, one_mul, Int.natAbs_natCast, Nat.pow_eq_one] at this
-  exact this.elim CharP.ringChar_ne_one (by omega)
-
 theorem linearIndependent_components (hn : H.Normal) (hρ : ∀ i, Submodule.span κ (Set.range (ρ i)) = ⊤)
     (hd : Distinct ρ) (h : ∀ i, J i → G → V i)
     (he : ∀ i j g, ∀ γ ∈ H, h i j (g * γ * g⁻¹) = ρ i g (h i j γ))

@@ -77,41 +77,4 @@ theorem Good.loc (G : Good Θ c σ f) (hs : ArtinGalois.Aut.Sph φ) (R : Rel σ 
   · have hy' : T (e y) ≠ 0 := fun h => hy (by simp [h])
     exact ⟨G.cusp _ (T2 _ hy').1, G.same hs R h0 (T2 _ hy').2⟩
 
-structure InfMv {n : ℕ} (θ : GL (Fin n) ℂ →* GL (Fin n) ℂ) (d : Matrix (Fin n) (Fin n) ℂ → Matrix (Fin n) (Fin n) ℂ)
-    (χ χ' : Fin n → ℂ → ℂ) : Prop where
-  ku : ∀ k ∈ AutomorphicRepresentationsGL.UnitaryMaximalCompact ℂ (Fin n), θ k ∈ AutomorphicRepresentationsGL.UnitaryMaximalCompact ℂ (Fin n)
-  exp : ∀ X t, θ (AutomorphicRepresentationsGL.matrixExpGL X t) = AutomorphicRepresentationsGL.matrixExpGL (d X) t
-  inv : ∀ g, θ (θ g) = g
-  principalSeriesCompMemSpan : ∀ f ∈ AutomorphicRepresentationsGL.principalSeriesKFinite χ', f ∘ θ ∈ Submodule.span ℂ (AutomorphicRepresentationsGL.principalSeriesKFinite χ)
-
-theorem Good.complexParameter_transfer (G : Good Θ c σ f) (hs : ArtinGalois.Aut.Sph φ) (R : Rel σ f φ φ') (h0 : φ' ≠ 0)
-    {j j' : GL (Fin n) ℂ →* RamanujanSelberg.G F n} {θ : GL (Fin n) ℂ →* GL (Fin n) ℂ}
-    {d : Matrix (Fin n) (Fin n) ℂ → Matrix (Fin n) (Fin n) ℂ} (hj : ∀ x, Θ (j' x) = j (θ x)) (hc : ∀ x, c (j' x) = 1)
-    {a a' : Fin n → ℤ × ℂ} (I : InfMv θ d (fun i => AutomorphicRepresentationsGL.chC (a i).1 (a i).2) (fun i => AutomorphicRepresentationsGL.chC (a' i).1 (a' i).2))
-    (hP : ∀ g ∈ Submodule.span ℂ (AutomorphicRepresentationsGL.principalSeriesKFinite fun i => AutomorphicRepresentationsGL.chC (a i).1 (a i).2),
-      g ∘ θ ∈ Submodule.span ℂ (AutomorphicRepresentationsGL.principalSeriesKFinite fun i => AutomorphicRepresentationsGL.chC (a' i).1 (a' i).2))
-    (ha' : Antitone fun i => (a' i).2.re)
-    (h : AutomorphicRepresentationsGL.Maps j (Submodule.span ℂ (AutomorphicRepresentationsGL.principalSeriesKFinite fun i => AutomorphicRepresentationsGL.chC (a i).1 (a i).2)) (ArtinGalois.Aut.SatakeSpan φ)) :
-    AutomorphicRepresentationsGL.HasComplexParameter j' (ArtinGalois.Aut.SatakeSpan φ') (Finset.univ.val.map a') := by
-  obtain ⟨T, hT, f0, hf0, hT0⟩ := h
-  have hin : Submodule.span ℂ (AutomorphicRepresentationsGL.principalSeriesKFinite fun i => AutomorphicRepresentationsGL.chC (a' i).1 (a' i).2) ≤
-      (Submodule.span ℂ (AutomorphicRepresentationsGL.principalSeriesKFinite fun i => AutomorphicRepresentationsGL.chC (a i).1 (a i).2)).comap (LinearMap.funLeft ℂ ℂ θ) :=
-    Submodule.span_le.2 fun f hf => I.principalSeriesCompMemSpan f hf
-  refine ⟨a', ha', rfl, (mv Θ c).comp (T.comp (LinearMap.funLeft ℂ ℂ θ)), fun f hf => ?_, f0 ∘ θ, hP _ hf0, ?_⟩
-  · obtain ⟨h1, h2, h3⟩ := hT _ (hin hf)
-    refine ⟨G.sp hs R h0 h1, fun k hk => ?_, fun X g => ?_⟩
-    · have e1 : LinearMap.funLeft ℂ ℂ θ (SymplecticTransfer.rt k f) = SymplecticTransfer.rt (θ k) (LinearMap.funLeft ℂ ℂ θ f) :=
-        funext fun x => by simp [LinearMap.funLeft_apply, SymplecticTransfer.rt, I.inv]
-      funext x
-      simp only [LinearMap.comp_apply, e1, h2 _ (I.ku k hk), mv_apply, SymplecticTransfer.rt, map_mul, hj, hc, mul_one]
-    · have e1 : LinearMap.funLeft ℂ ℂ θ (AutomorphicRepresentationsGL.lieDerivativeAlong (MonoidHom.id _) X f) =
-          AutomorphicRepresentationsGL.lieDerivativeAlong (MonoidHom.id _) (d X) (LinearMap.funLeft ℂ ℂ θ f) := funext fun x => by
-        simp [LinearMap.funLeft_apply, AutomorphicRepresentationsGL.lieDerivativeAlong, map_mul, ← I.exp, I.inv]
-      simp only [LinearMap.comp_apply, e1, mv_apply, map_mul, hj, hc, mul_one, I.exp]
-      exact (h3 (d X) (Θ g)).mul_const (c g)
-  · intro h
-    apply hT0
-    have e : LinearMap.funLeft ℂ ℂ θ (f0 ∘ θ) = f0 := funext fun x => by simp [LinearMap.funLeft_apply, I.inv]
-    exact G.inj (by simpa [e] using h)
-
 end ArtinGaloisProofs.F8B_tw

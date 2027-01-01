@@ -1,6 +1,6 @@
 import Mathlib.AlgebraicGeometry.SpreadingOut
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.AbelianVariety.BaseChange
-import AbelianVarieties.MumfordTate.ThetaModels.Foundations.AbelianVariety.Exponential
+import AbelianVarieties.MumfordTate.ThetaModels.Foundations.AbelianVariety.Multiplication
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.ThetaFunction.LocalQuotients
 import Mathlib.Topology.Algebra.Module.Cardinality
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.ThetaFunction.SymplecticLattices
@@ -16,18 +16,6 @@ variable {K M : AlgNumberField} {e : AlgNumbers →+* ℂ} {ε : ℚ → AlgNumb
 
 abbrev ComplexPoints (A : Variety K) (e : AlgNumbers →+* ℂ) :=
   ValuedPoint A (e.comp (algebraMap K AlgNumbers))
-
-abbrev conjugation (A : Variety K) {σ : RingAut ℂ} (h : ∀ z ∈ K, σ (e z) = e z) :
-    ComplexPoints A e →+ ComplexPoints A e :=
-  ValuedPoint.mapRing A (σ : ℂ →+* ℂ) (ringAut_comp_embedding_eq h)
-
-structure IsUniformization (A : Variety K) (Ω : Matrix (Fin g) (Fin g) ℂ)
-    (j : RealVector (Fin g) →+ ComplexPoints A e) : Prop where
-  dim : varietyDimension A = g
-  sg : IsPeriodMatrix Ω
-  ker : j.ker ≤ realLattice g ∧ ∃ m : ℕ, m ≠ 0 ∧ ∀ l ∈ realLattice g, j (m • l) = 0
-  exp : ∃ (U : A.X.left.Opens) (t : Fin g → Γ(A.X.left, U)) (u : _) (N : Matrix (Fin g) (Fin g) ℂ),
-    IsExponential t u ∧ N.det ≠ 0 ∧ ∀ a, j a = u (N *ᵥ periodPoint Ω a)
 
 end Abc.AbelianVariety.Torus
 
@@ -110,4 +98,3 @@ end Abc.AbelianVariety.Torus
 end
 
 end
-

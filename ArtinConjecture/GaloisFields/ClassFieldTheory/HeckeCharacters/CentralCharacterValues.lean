@@ -21,9 +21,6 @@ theorem spherical_characterForm {c : (RamanujanSelberg.Ad K)ˣ →* Circle} (h :
 theorem characterForm_mul (c : (RamanujanSelberg.Ad K)ˣ →* Circle) (g h : RamanujanSelberg.G K 1) : toG c (g * h) = toG c g * toG c h := by
   simp [toG]
 
-theorem toG_dia_one_eq (c : (RamanujanSelberg.Ad K)ˣ →* Circle) (z : (RamanujanSelberg.Ad K)ˣ) : toG c (RamanujanSelberg.blockScalarDiagonal 1 z) = c z := by
-  simp [toG, ArtinGaloisProofs.HeckeCharacterOfForm.det_diagonalUnit_fin_one]
-
 theorem self_mem_formSpace {n : ℕ} {φ : RamanujanSelberg.G K n → ℂ} (h1 : Sph φ) (h2 : RamanujanSelberg.IsCuspForm φ) : φ ∈ SatakeSpan φ :=
   Submodule.subset_span ⟨h1, h2, Eventually.of_forall fun _ _ h => h⟩
 

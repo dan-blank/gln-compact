@@ -350,25 +350,6 @@ def GrothendieckQuasiUnipotence : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fl
   P.IsMaximal → (l : Zb) ∉ P → IsRep (loc K P) R → ∃ N : Fld, FiniteDimensional ℚ N ∧ GalOver ⊥ N ∧
     ∀ g ∈ Ine P ⊓ Gal K ⊓ Gal N, IsNilpotent ((gen R g).val - 1)
 
-def FermatFibreInducedAutomorphy : Prop := ∀ (N n u l : ℕ) [Fact l.Prime] (jl : Qb →+* Ql l) (ιl : Ql l ≃+* ℂ) (Jl : Jac l jl)
-  (Fl : Fam N n u l jl Jl) (K : Fld) [NumberField K] (c : Qb) (χ : G → (Ol l)ˣ) (D : Set (Ideal Zb)),
-  Par N n u → N.Prime → ¬ l ∣ N → Fd K → K0 N n u ≤ K → c ∈ kp K → c ≠ 0 → IsSplitPlaceSetAwayFromEll l K D → Two D ∅ →
-  (∀ P ∈ D, TyG ιl K P (TensorProductLifting.tw (Fl.R c 0) χ) N) → IsRep (Gal K) (c1 χ) →
-  (∀ s ∈ Gal (kp K), s ∉ Gal K → ∀ g ∈ Gal K,
-    ((χ g : Ol l) : Ql l) * ((χ (s * g * s⁻¹) : Ol l) : Ql l) = eps l g ^ (N - n - 1)) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal K ∧
-    PadicHodge.D.cris n l K P (TensorProductLifting.tw (Fl.R c 0) χ) ∧ PadicHodge.D.dR n l K P (TensorProductLifting.tw (Fl.R c 0) χ) (eta l n)) →
-  (∀ P : Ideal Zb, P.IsMaximal → P ∉ D → (l : Zb) ∉ P → Unram K P (TensorProductLifting.tw (Fl.R c 0) χ)) →
-  ∃ π' : Cusp K (Fin n), W0 π' ∧ IsAttachedIntegerExponent π' ιl (hf n) (TensorProductLifting.tw (Fl.R c 0) χ) ∧
-    (∀ P : Ideal Zb, P.IsMaximal → P ∉ D → Sph π' P) ∧ (∀ P ∈ D, IsSupercuspidalAt₂ π' P) ∧ ∀ P ∈ D, ∃ X, IsPotentiallyPrincipalSeries π' P X
-
-def InducedRepIrreducibleAdequate : Prop := ∀ (N n u l : ℕ) [Fact l.Prime] (jl : Qb →+* Ql l) (ιl : Ql l ≃+* ℂ) (Jl : Jac l jl)
-  (Fl : Fam N n u l jl Jl) (K : Fld) [NumberField K] (c : Qb) (χ : G → (Ol l)ˣ) (D : Set (Ideal Zb)),
-  Par N n u → N.Prime → l ≡ 1 [MOD N] → 2 * n + 1 < l → Fd K → K0 N n u ≤ K → c ∈ kp K → c ≠ 0 →
-  IsSplitPlaceSetAwayFromEll l K D → D.Nonempty → (∀ P ∈ D, TyG ιl K P (TensorProductLifting.tw (Fl.R c 0) χ) N) → IsRep (Gal K) (c1 χ) →
-  (∀ P : Ideal Zb, P.IsMaximal → (l : Zb) ∈ P → Dec P ≤ Gal K) →
-  Big K (red (TensorProductLifting.tw (Fl.R c 0) χ))
-
 def CrystallineLiftWeightsConstant : Prop := ∀ n h : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) (P : Ideal Zb) (R R' : Rep n (Ol l))
   (μ : HodgeTateWeightFamily l), C < l → LocalLiftingRing.At l K P → Dec P ≤ Gal K → IsRep (loc K P) R → IsRep (loc K P) R' →
   Iso (loc K P) (red R) (red R') → TameTaylorWilesSystems.Box n h K P R → TameTaylorWilesSystems.Box n h K P R' → PadicHodge.D.dR n l K P R' μ →

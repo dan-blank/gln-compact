@@ -95,8 +95,6 @@ theorem mono (h : N.Stable 𝓡 A) (l : 𝓡' ≤ 𝓡) : N.Stable 𝓡' A := fu
 theorem sup (h : N.Stable 𝓡 A) (k : N.Stable 𝓡 B) : N.Stable 𝓡 (A ⊔ B) := fun a b s m =>
   show A a ⊔ B a ≤ (A b ⊔ B b).comap (N.act a b s) from sup_le (fun _ x => mem_sup_left (h m _ x)) fun _ x => mem_sup_right (k m _ x)
 
-theorem inf (h : N.Stable 𝓡 A) (k : N.Stable 𝓡 B) : N.Stable 𝓡 (A ⊓ B) := fun _ _ _ m _ x => ⟨h m _ x.1, k m _ x.2⟩
-
 theorem iSup {ι : Sort*} {A : ι → 𝔻 → Submodule Λ N.V} (h : ∀ i, N.Stable 𝓡 (A i)) : N.Stable 𝓡 fun t => ⨆ i, A i t := fun a b s m =>
   show _ ≤ (⨆ i, A i b).comap (N.act a b s) from iSup_le fun i _ x => mem_iSup_of_mem i (h i m _ x)
 
@@ -114,11 +112,6 @@ theorem mem_ideal {p} (m : p ∈ 𝔞) (e : t - p.1 = a) (x : ξ ∈ A a) : N.ac
 @[simp] theorem ideal_singleton : N.ideal {(a, s)} A t = (A (t - a)).map (N.act (t - a) t s) := iSup_singleton
 
 theorem ideal_union : N.ideal (𝔞 ∪ 𝔟) A t = N.ideal 𝔞 A t ⊔ N.ideal 𝔟 A t := iSup_union
-
-theorem cut_prod : (N.prod N').cut 𝔞 = (N.cut 𝔞).prod (N'.cut 𝔞) := by
-  have this (t) : (N.prod N').ideal 𝔞 (N.prod N').top t = (N.ideal 𝔞 N.top t).prod (N'.ideal 𝔞 N'.top t) := by
-    simp only [ideal, LinearMap.prodMap_map_prod]; simp only [LinearMap.prod_eq_sup_map, Submodule.map_iSup, iSup_sup_eq]
-  exact congrArg (SubquotientModule₂.mk _ _ _) (funext fun t => (congrArg _ (this t)).trans (prod_sup_prod ..))
 
 theorem len_prod : (N.prod N').len G t = N.len G t + N'.len G t := by simp only [len, part, LinearMap.prodMap_map_prod, Gauge.prod]
 
@@ -187,9 +180,6 @@ theorem act_mem (m : s ∈ 𝓡.sec (b - a)) {η} (y : η ∈ N.range N' f a) : 
 
 theorem stable : N'.Stable 𝓡 (N.range N' f) := fun _ _ _ m _ y => mem_sup_of_le (h.act_mem m y) (map_mono (map_le_iff_le_comap.2 (h.src.top m))) le_rfl
 
-theorem comap {A} (k : N'.Stable 𝓡 A) (l : N'.bot ≤ A) : N.Stable 𝓡 fun t => N.top t ⊓ (A t).comap (f t) := fun _ _ _ m _ x =>
-  ⟨h.src.top m _ x.1, by simpa using add_mem (l _ (h.comm m x.1)) (k m _ x.2)⟩
-
 theorem pull (k : 𝓢.Maps 𝓡 p Φ) : (N.pull p Φ).IsHom (N'.pull p Φ) 𝓢 (f <| p ·) := ⟨h.src.pull k, h.tgt.pull k, h.top, h.bot, fun m => h.comm (k.mem m)⟩
 
 theorem onto_pull (k : 𝓢.Maps 𝓡 p Φ) (o : N.Onto N' f) : (N.pull p Φ).Onto (N'.pull p Φ) (f <| p ·) := by
@@ -200,28 +190,7 @@ theorem onto_pull (k : 𝓢.Maps 𝓡 p Φ) (o : N.Onto N' f) : (N.pull p Φ).On
 theorem into_pull (k : 𝓢.Maps 𝓡 p Φ) (i : N.Into N' f) : (N.pull p Φ).Into (N'.pull p Φ) (f <| p ·) := by
   rintro t _ ⟨ξ, x, rfl⟩; exact i _ _ (h.src.mem_part (k.mem (𝓢.one_mem' t)) x)
 
-theorem ideal_le (k : 𝔞 ⊆ 𝓡.all) : N.ideal 𝔞 N.top t ≤ (N'.bot t ⊔ N'.ideal 𝔞 N'.top t).comap (f t) := ideal_le_iff.2 fun p i ξ x => by
-  have m := Graded.mem_sub (k i) t
-  obtain ⟨u, y, v, z, e⟩ := mem_sup.1 (h.top x)
-  exact mem_sup.2 ⟨_, add_mem (h.comm m x) (h.tgt.bot m _ z), _, mem_ideal i rfl y, by rw [← e, map_add]; abel⟩
-
-theorem le_ideal (k : 𝔞 ⊆ 𝓡.all) (o : N.Onto N' f) : N'.ideal 𝔞 N'.top t ≤ (N.ideal 𝔞 N.top t).map (f t) ⊔ N'.bot t := ideal_le_iff.2 fun _ i η y =>
-  have m := Graded.mem_sub (k i) t
-  h.tgt.act_one m η ▸ mem_sup_of_le (h.act_mem m (o _ ⟨η, y, rfl⟩)) (map_mono (map_le_iff_le_comap.2 fun _ => mem_ideal i rfl)) le_rfl
-
-theorem cut (i : 𝓡.IsIdeal 𝔞) : (N.cut 𝔞).IsHom (N'.cut 𝔞) 𝓡 f := by
-  refine ⟨h.src.cut i, h.tgt.cut i, fun x => mem_sup_of_le (h.top x) le_rfl le_sup_left, fun {t _} x w => ?_, fun m x => mem_sup_left (h.comm m x)⟩
-  obtain ⟨u, y, v, z, rfl⟩ := mem_sup.1 w
-  rw [map_add]
-  exact add_mem (mem_sup_left (h.bot (((N.top t).add_mem_iff_left (h.src.part_le (h.src.ideal_le i.subset z))).1 x) y)) (h.ideal_le i.subset z)
-
-theorem into_cut (k : 𝔞 ⊆ 𝓡.all) (o : N.Onto N' f) (i : N.Into N' f) : (N.cut 𝔞).Into (N'.cut 𝔞) f := fun t ξ x y => by
-  obtain ⟨_, ⟨η, z, rfl⟩, β, w, e⟩ := mem_sup.1 (sup_le le_sup_right (h.le_ideal k o) y)
-  exact mem_sup.2 ⟨_, i t _ (sub_mem x (h.src.ideal_le k z)) (by rwa [map_sub, ← e, add_sub_cancel_left]), η, z, sub_add_cancel ..⟩
-
 end IsHom
-
-theorem Onto.cut (o : N.Onto N' f) : (N.cut 𝔞).Onto (N'.cut 𝔞) f := fun t => (o t).trans (sup_le_sup_left le_sup_left _)
 
 end SubquotientModule₂
 
@@ -243,9 +212,6 @@ include h
 theorem mono (l : 𝓡' ≤ 𝓡) : N.Thick 𝓡' G Y 𝒢 m := ⟨h.toOver.mono l, fun _ _ _ _ t k => h.le t fun p i ω => l _ (k p i ω)⟩
 
 theorem weaken (k : 𝒢 ⊆ 𝒢') (l : m ≤ m') : N.Thick 𝓡 G Y 𝒢' m' := ⟨h.1, fun _ _ _ _ t i => (h.le t i).trans (by gcongr)⟩
-
-theorem quot {A} (k : N.Stable 𝓡 A) : (N.quot A).Thick 𝓡 G Y 𝒢 m :=
-  ⟨h.toOver.quot k, fun _ _ _ _ t i => (G.anti_right (sup_le_sup_left (pi_mono fun _ _ => le_sup_left) _)).trans (h.le t i)⟩
 
 end SubquotientModule₂.Thick
 end FormsAsCovers.Blur.ModuleRanks

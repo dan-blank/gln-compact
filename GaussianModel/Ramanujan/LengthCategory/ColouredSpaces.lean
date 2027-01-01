@@ -183,10 +183,8 @@ instance : (rename 𝒞 C γ).IsEquivalence :=
 theorem Hom.isMap (f : U ⟶ V) : IsMap (1 : Γ) U V f.f := fun B => by simpa using f.comm B
 
 namespace IsMap
-abbrev hom (h : IsMap γ U V f) : U ⟶ (rename 𝒞 C γ).obj V := ⟨f, h⟩
 theorem zero : IsMap γ U V 0 := by simp [IsMap]
 theorem add (h : IsMap γ U V f) (h' : IsMap γ U V f') : IsMap γ U V (f + f') := fun B => by simp [h B, h' B]
-theorem sub (h : IsMap γ U V f) (h' : IsMap γ U V f') : IsMap γ U V (f - f') := fun B => by simp [h B, h' B]
 theorem comp (h : IsMap γ U V f) (k : IsMap δ V W g) : IsMap (δ * γ) U W (f ≫ g) := fun B => by simp [reassoc_of% h B, k _, mul_smul]
 protected theorem inv [IsIso f] (h : IsMap γ U V f) : IsMap γ⁻¹ V U (inv f) := fun B => by simp [← cancel_mono f, h _]
 

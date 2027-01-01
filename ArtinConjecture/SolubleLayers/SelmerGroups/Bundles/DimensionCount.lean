@@ -80,49 +80,4 @@ theorem finrank_relaxed (hL : ρ.Lined A E S Z Q ℓ) (reg : ∀ v ∈ Z, localI
 theorem selmer_eq_bot_iff : ρ.SelmerClasses A S Z = ⊥ ↔ ρ.selmerCocyclesTrivialOn A S Z ≤ LinearMap.range (cobd ρ.lin) := by
   rw [SelmerClasses, classes, ← LinearMap.le_ker_iff_map, Submodule.ker_mkQ]
 
-theorem selmer_eq_bot_of_detects (hL : ρ.Lined A E S Z Q ℓ) (he : ∀ i, e i ᵥ* ρ (inK K (Q i).φ) = e i) (hD : ρ.Detects A S Q e) :
-    ρ.SelmerClasses A (S ∪ primes K Q) (Z₁ ∪ primes K Q) = ⊥ := by
-  refine selmer_eq_bot_iff.2 fun h hh => mem_range_iff.2 (hD h (mem_cocycles_of_s hL hh.1 fun i => ?_) fun i => ?_)
-  · exact congrFun ((trivialOn_primes_iff hL hh.1).1 fun v hv => hh.2 v (.inr hv)) (.inl i)
-  · obtain ⟨x, hx⟩ := hh.2 _ (.inr (mem_primes _ Q i))
-    simp [hx _ (φ_smul (hL.new.deep i)), dotProduct_mulVec, he]
-
-theorem dual_eq_bot (hL : ρ.Lined A E S Z Q ℓ) (hk : ρ.IsBundlePoint A S Q ℓ) :
-    (ρ.tate A).SelmerClasses A (S ∪ primes K Q) (Z₁ ∪ primes K Q) = ⊥ := by
-  choose e he using fun i => (hL.line i).exists_fixed
-  obtain ⟨e', he', hD⟩ := hk.detects_tate
-  exact selmer_eq_bot_of_detects (lined_tate hL he) (fun i => vecMul_tate (hL.new.deep i) (he' i)) hD
-
-theorem finrank_L (hL : ρ.Lined A E S Z Q ℓ) (hk : ρ.IsBundlePoint A S Q ℓ) :
-    finrank κ (ρ.SelmerClasses A (S ∪ primes K Q) Z) = Fintype.card ι := by
-  rw [finrank_relaxed hL (fun v hv => hk.reg v (hL.bal.upper hv).1) fun v hv => hk.reg_tate v hv.1, dual_eq_bot hL hk]
-  simp
-
-theorem finrank_strict (hL : ρ.Lined A E S Z Q ℓ) (hk : ρ.IsBundlePoint A S Q ℓ) (h1 : Z₁ ⊆ S) (hs : IsStable K Z₁)
-    {v : σ → Place p} (hv : IsReps K Z₁ v) :
-    finrank κ (ρ.SelmerClasses A (S ∪ primes K Q) Z₁) + (∑ j, Dual.pDeg K (v j)) * Fintype.card ν =
-      Fintype.card ι + K.toSubgroup.relIndex E.E * Fintype.card ν := by
-  have : CA.IsCNL A := ⟨⟩
-  choose e he using fun i => (hL.line i).exists_fixed
-  obtain ⟨n, w, hw⟩ := (hL.bal.level.toIsPrimeSet.diff hs).exists_reps
-  have hw' : IsReps K.toSubgroup ((S ∪ primes K Q) \ Z₁) (Sum.elim w fun i => (Q i).w) := by
-    rw [diff_eq hL h1]
-    refine ⟨?_, ?_, inj_sum hL.new hL.bal.level.stable (fun j => (hw.mem j).1) hw.inj⟩
-    · rintro (i | i); exacts [.inl (hw.mem i), .inr (mem_primes _ Q i)]
-    · exact fun z hz => Sum.exists.2 (hz.imp (hw.surj z) Set.mem_iUnion.1)
-  have h0 : ∀ r : MatRep K.toSubgroup ν κ, (∀ v ∈ S, localInv r.lin v = ⊥) → r.lin.invariants = ⊥ := fun r hr =>
-    eq_bot_iff.2 fun x hx => (hr _ (hL.bal.level.pPlaces_subset E.v_mem)).le fun g _ => hx g
-  have := Selmer.finrank_Sel hL.odd (E.complex.mono hL.bal.le) (level hL.bal.level Q) hs (h1.trans Set.subset_union_left)
-    (hL.rep.mono Set.subset_union_left) hv hw'
-  have a : ∑ i, finrank κ (localInv ρ.lin (v i)) = 0 :=
-    Finset.sum_eq_zero fun i _ => by rw [hk.reg _ (h1 (hv.mem i)), finrank_bot]
-  have b : ∀ i, finrank κ (localInv (ρ.tate A).lin (Sum.elim w (fun i => (Q i).w) i)) = 
-      Sum.elim (fun _ => (0 : ℕ)) (fun _ => 1) i := by
-    rintro (i | i)
-    · exact Submodule.finrank_eq_zero.2 (hk.reg_tate _ (hw.mem i).1)
-    · exact finrank_localInv (lined_tate hL he) i
-  rw [diff_eq hL h1, dual_eq_bot hL hk, h0 _ hk.reg, h0 _ hk.reg_tate, a, Finset.sum_congr rfl fun i _ => b i,
-    ← Subgroup.relIndex_mul_index (show K.toSubgroup ≤ E.E from hL.bal.le), E.index_eq] at this
-  simpa using this
-
 end ArtinSoluble.Bundle

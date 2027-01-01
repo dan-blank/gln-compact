@@ -17,13 +17,4 @@ theorem exists_Uf_even_power {l : ℕ} [Fact l.Prime] (k : FinitePadicSubfield l
   rw [e2]
   exact lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ((h3 _ hb).2 hble) ((h3 a ha).2 hle))
 
-theorem existsLevelField_holds (hG3 : G3) (hP4 : P4) : ExistsLevelField := by
-  intro l _ Ω κ _ _ b e ε ks hl hS
-  obtain ⟨k₀, hk₀⟩ := hG3 l Ω κ b e ε hl hS
-  obtain ⟨k1, hN, hk1⟩ := exists_common_extension_field k₀ ![ks]
-  obtain ⟨ϖ, f, hU⟩ := exists_Uf_even_power k1
-  obtain ⟨R, hR, ⟨P⟩⟩ := hP4 l f k1 ϖ hU
-  let _ := hR
-  exact ⟨k1, _, f, R, hR, P, hk1 0, (hk₀ k1 _ f R P).1 hN.1⟩
-
 end PadicSections.G.LocalCurveModels

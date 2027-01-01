@@ -151,8 +151,6 @@ instance (S : Submodule X.A M) [M.Homog S] : (M.twist g).Homog S := (M.twist g).
 @[simps] def copair (u : M ⟶ P) (v : N ⟶ P) : M.prod N ⟶ P := ⟨u.hom.coprod v.hom, fun h => add_mem (u.map_mem h.1) (v.map_mem h.2)⟩
 @[simps] def prodMap (u : M ⟶ P) (v : N ⟶ Q) : M.prod N ⟶ P.prod Q := ⟨u.hom.prodMap v.hom, fun h => ⟨u.map_mem h.1, v.map_mem h.2⟩⟩
 
-theorem mem_prod {x : M × N} : x ∈ (M.prod N).deg g ↔ x.1 ∈ M.deg g ∧ x.2 ∈ N.deg g := .rfl
-
 section
 variable {F F' : ι → X.Mod}
 

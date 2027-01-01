@@ -77,10 +77,6 @@ theorem hull_le (l : 0 ≤ Λ) : 𝓢.hull N Λ ≤ Λ := have ⟨_, _, b, _⟩ 
 
 theorem hull_zero : 𝓢.hull N 0 = 0 := (𝓢.hull_le x le_rfl).antisymm (𝓢.hull_nonneg x le_rfl)
 
-theorem hull_mono (l : 0 ≤ Λ) (h : Λ ≤ Λ') : 𝓢.hull N Λ ≤ 𝓢.hull N Λ' := by
-  obtain ⟨_, _, b, -⟩ := 𝓢.exists_reads₂ x x
-  rw [← b.eq l, ← b.eq (l.trans h)]; exact hullIn_mono b.systems b.pos l h
-
 theorem hull_mul_le (l : 0 ≤ Λ) (t1 : 1 ≤ t) : 𝓢.hull N (t * Λ) ≤ t * 𝓢.hull N Λ := by
   obtain ⟨_, _, b, -⟩ := 𝓢.exists_reads₂ x x
   rw [← b.eq l, ← b.eq (by positivity)]; exact hullIn_mul_le b.systems b.pos l t1

@@ -17,8 +17,6 @@ instance : IsMult (law k X) := by unfold law; split_ifs with h; exacts [h.choose
 
 def mean (k : SubField Ω) (X : Sys Ω) (f : ℝ → ℝ) : ℝ := (∫ x, f x ∂law k X) / X.rank
 
-def prob (k : SubField Ω) (X : Sys Ω) (s : Set ℝ) : ℝ := (law k X).real s / X.rank
-
 theorem law_eq {μ : Measure ℝ} [IsMult μ] (h : ∀ Λ, 0 ≤ Λ → ∫ x, min x Λ ∂μ = X.raw k Λ) : law k X = μ := by
   have e : ∃ μ, IsMult μ ∧ ∀ Λ, 0 ≤ Λ → ∫ x, min x Λ ∂μ = X.raw k Λ := ⟨μ, ‹_›, h⟩
   refine ext_of_min _ _ fun Λ l => ?_

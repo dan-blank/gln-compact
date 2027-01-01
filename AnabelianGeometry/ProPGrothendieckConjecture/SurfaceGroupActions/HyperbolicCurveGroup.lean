@@ -23,6 +23,5 @@ def ForAllHyperbolicExtensions (T : ∀ (_ : ℕ) (_ : Set ℕ) (Q E : Type) [Gr
     (∀ U, LiesOverPointOutsideDivisor D U → ∀ s : Ω ≃ₐ[F] Ω, (∀ y ∈ U, U.valuation (s y - y) < 1) → ∃ e, π e = s ∧ ∀ q, e * j q = j q * e) → (∀ e, ∀ x ∈ ⋃₀ 𝓘, e * j x * e⁻¹ ∈ j '' ⋃₀ 𝓘) → LiesOverPointOutsideDivisor D V → FiniteDimensional K k →
     (IsHyperbolicCurveOuterAction p P 𝓘 fun (σ : algebraicClosure K Ω ≃ₐ[k] algebraicClosure K Ω) c => ∃ e, (∀ y, π e y ∈ V ↔ y ∈ V) ∧ (∀ y, (σ y : Ω) = π e y) ∧ ∀ q, j (c q) = e * j q * e⁻¹) →
     T p P Q E 𝓘 j ((Ge F).comap π) (IsHyperbolicCurveArithmeticGroup p P 𝓘 j π)
-def HyperbolicOneFibreCriterion : Prop := ForAllHyperbolicExtensions fun _ _ _ _ _ _ _ _ _ c => c
 def MM : Prop := ∀ (q : ℕ) (P₀ : Set ℕ), q.Prime → q ≠ 2 → q ∈ P₀ → ¬ ForAllHyperbolicExtensions fun p P _ _ _ _ 𝓘 j G _ => p = q → P = P₀ → ∀ x ∈ ⋃₀ 𝓘, x ≠ 1 → ∀ e ∈ G, ∃ u, ∀ y, e * j y * e⁻¹ = j (u * y * u⁻¹)
 end ProPGrothendieck.SurfaceActionLimitTower

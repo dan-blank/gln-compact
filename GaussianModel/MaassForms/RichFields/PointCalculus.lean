@@ -32,8 +32,6 @@ theorem inf_le (h : P X) (h' : P Y) : x (X ⊓ Y) ≤ x X ⊓ x Y :=
   le_inf (x.mono (P.inf h h') h inf_le_left) (x.mono (P.inf h h') h' inf_le_right)
 theorem sup_le (h : P X) (h' : P Y) : x X ⊔ x Y ≤ x (X ⊔ Y) :=
   _root_.sup_le (x.mono h (P.sup h h') le_sup_left) (x.mono h' (P.sup h h') le_sup_right)
-theorem finsetSup_le {β : Type*} {s : Finset β} {X : β → L.Sub ι} (h : ∀ a ∈ s, P (X a)) : (s.sup fun a => x (X a)) ≤ x (s.sup X) :=
-  Finset.sup_le fun a m => x.mono (h a m) (P.finsetSup h) (Finset.le_sup m)
 theorem rk_sup_le (h : P X) (h' : P Y) : rk (x X ⊔ x Y) ≤ rk (X ⊔ Y) := (rk_mono (x.sup_le h h')).trans (x.rk_eq (P.sup h h')).le
 theorem le_rk_inf (h : P X) (h' : P Y) : rk (X ⊓ Y) ≤ rk (x X ⊓ x Y) := (x.rk_eq (P.inf h h')).ge.trans (rk_mono (x.inf_le h h'))
 
@@ -57,9 +55,6 @@ theorem map_sup_of_rk (h : P X) (h' : P Y) (r : rk (X ⊔ Y) ≤ rk (x X ⊔ x Y
   x.eq_of_ge (P.sup h h') (x.sup_le h h') r
 theorem map_map_of_rk (f : Mat ι κ) (h : P X) (r : rk (X.map f) ≤ rk ((x X).map f)) : x (X.map f) = (x X).map f :=
   x.eq_of_ge (P.map h) (x.map_le f h) r
-theorem map_comap_of_rk (f : Mat κ ι) (h : P X) (r : rk ((x X).comap f) ≤ rk (X.comap f)) : x (X.comap f) = (x X).comap f :=
-  x.eq_of_le (P.comap h) (x.comap_le f h) r
-
 theorem dist_inf (h : P X) (h' : P Y) : dist (x (X ⊓ Y)) (x X ⊓ x Y) = exc X Y - exc (x X) (x Y) := by
   rw [dist_of_le (x.inf_le h h'), excess_eq_rank_sub_rank_inf₂, excess_eq_rank_sub_rank_inf₂, x.rk_eq h, x.rk_eq (P.inf h h')]; ring
 theorem dist_sup (h : P X) (h' : P Y) : dist (x (X ⊔ Y)) (x X ⊔ x Y) = exc X Y - exc (x X) (x Y) := by
@@ -110,10 +105,6 @@ theorem relImage_le (r : P R) (h : P X) (l : X ≤ R.map .fst) (u : rk ((x R).co
     (x R).relImage (x X) ≤ x (R.relImage X) := by
   rw [relImage, ← x.map_restrict r h l u]; exact x.map_le _ (P.inf (P.comap h) r)
 
-theorem map_relImage_of_rk (r : P R) (h : P X) (l : X ≤ R.map .fst) (u : rk ((x R).comap .inr) ≤ rk (R.comap .inr))
-    (e : rk (R.relImage X) ≤ rk ((x R).relImage (x X))) : x (R.relImage X) = (x R).relImage (x X) :=
-  x.eq_of_ge (P.relImage r h) (x.relImage_le r h l u) e
-
 theorem exists_map (m : P.HasMap f) (u : (x f.graph).comap .inr = ⊥) : ∃ f' : L'.Map ι κ, x f.graph = f'.graph :=
   ⟨.ofGraph _ (rk_eq_card.1 (by simpa [u, rk_bot, x.rk_eq m] using rk_map_fst_add (x f.graph))) u, by simp⟩
 
@@ -150,8 +141,6 @@ namespace GaussianFoundations.Spec
 open Lin.Sub
 variable {L L' : Lin} [Ranked L] [Ranked L'] {ι κ : Type} [Finite ι] [Finite κ] (x : Spec L L') {X Y : L.Sub ι} {Z : L'.Sub ι}
 
-theorem finsetSup_le {β : Type*} (s : Finset β) (X : β → L.Sub ι) : (s.sup fun a => x (X a)) ≤ x (s.sup X) :=
-  (x.toPSpec ⊤).finsetSup_le fun _ _ => trivial
 theorem rk_sup_le (X Y : L.Sub ι) : rk (x X ⊔ x Y) ≤ rk (X ⊔ Y) := (x.toPSpec ⊤).rk_sup_le trivial trivial
 theorem le_rk_inf (X Y : L.Sub ι) : rk (X ⊓ Y) ≤ rk (x X ⊓ x Y) := (x.toPSpec ⊤).le_rk_inf trivial trivial
 theorem eq_of_le : x X ≤ Z → rk Z ≤ rk X → x X = Z := (x.toPSpec ⊤).eq_of_le trivial
@@ -159,8 +148,6 @@ theorem eq_of_ge : Z ≤ x X → rk X ≤ rk Z → x X = Z := (x.toPSpec ⊤).eq
 theorem map_inf_of_rk : rk (x X ⊓ x Y) ≤ rk (X ⊓ Y) → x (X ⊓ Y) = x X ⊓ x Y := x.eq_of_le (x.inf_le X Y)
 theorem map_sup_of_rk : rk (X ⊔ Y) ≤ rk (x X ⊔ x Y) → x (X ⊔ Y) = x X ⊔ x Y := x.eq_of_ge (x.sup_le X Y)
 theorem map_map_of_rk (f : Mat ι κ) : rk (X.map f) ≤ rk ((x X).map f) → x (X.map f) = (x X).map f := x.eq_of_ge (x.map_le X f)
-theorem dist_inf (X Y : L.Sub ι) : dist (x (X ⊓ Y)) (x X ⊓ x Y) = exc X Y - exc (x X) (x Y) := (x.toPSpec ⊤).dist_inf trivial trivial
-theorem dist_sup (X Y : L.Sub ι) : dist (x (X ⊔ Y)) (x X ⊔ x Y) = exc X Y - exc (x X) (x Y) := (x.toPSpec ⊤).dist_sup trivial trivial
 theorem map_inf_iff : x (X ⊓ Y) = x X ⊓ x Y ↔ x (X ⊔ Y) = x X ⊔ x Y := (x.toPSpec ⊤).map_inf_iff trivial trivial
 theorem map_comap_fst (X : L.Sub ι) : x (X.comap (.fst : Mat (ι ⊕ κ) ι)) = (x X).comap .fst := (x.toPSpec ⊤).map_comap_fst trivial
 theorem map_comap_snd (X : L.Sub ι) : x (X.comap (.snd : Mat (κ ⊕ ι) ι)) = (x X).comap .snd := (x.toPSpec ⊤).map_comap_snd trivial

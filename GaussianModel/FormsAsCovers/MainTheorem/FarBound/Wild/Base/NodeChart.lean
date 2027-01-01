@@ -39,12 +39,6 @@ include h
 
 namespace Over
 
-theorem deg_le (t s) : π.deg t s ∘ ι ≤ 0 := fun q => let ⟨n, l⟩ := π.exists_le t s; (l _).trans (nsmul_nonpos (h.poles q) n)
-
-theorem slow (q) : π.u (ι q) ≤ 0 := by simpa [posPart_def] using h.deg_le 1 0 q
-
-theorem fast (q) : π.v (ι q) ≤ 0 := by simpa [posPart_def] using h.deg_le 0 1 q
-
 abbrev wider (c : IsConvex D) (l : ∀ q, D (ι q) ≤ 0) : Pencils Y := { π with
   A := π.A ⊔ D
   chart := ⟨Divisors.sup_mem π.chart.1 c, le_sup_of_le_left π.chart.2⟩

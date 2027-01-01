@@ -113,12 +113,4 @@ def Tens : Prop := GlobalUnfoldingIdentity → Per → Norm → Arch → Hyps �
     ∀ Sg, Large T Tw n gc g i f Φs Φi E Sg → ∀ τ (π : Form k), Match T gc Tw n i τ π →
       (g.Z _).WhittakerCoefficientAt (ψ τ) 1 * (PartialRankinSelbergResidue (base T) Sg π : ℂ) = c * PartialAsaiContinuation (base T) Sg 1 π 0 * ∏ v ∈ Sg, weightAtPlace T Tw n gc g Φs Φi τ v
 
-def Unr : Prop := Hyps → ForallGlobalChoices fun k _ _ _ _ _ _ _ _ T gc g n O =>
-  ∃ κ₀ : ℕ, ∀ κ ≥ κ₀, ∀ Tw : Tower2 k, Tw.N = 2 * n + 1 → ∀ S : Sys T Tw n gc g κ O,
-  ∃ (c : ℂ) (E : Finset (places k).V), ∀ i f Φs Φi, LocData S i f Φs Φi →
-    ∀ Sg, Large T Tw n gc g i f Φs Φi E Sg → ∀ τ (π : Form k), Match T gc Tw n i τ π →
-      0 < PartialRankinSelbergResidue (base T) Sg π ∧
-      PartialAsaiContinuation (base T) Sg 1 π 0 * (∏ v ∈ Sg \ (W0 T Tw n gc).S, weightAtPlace T Tw n gc g Φs Φi τ v) * (((W0 T Tw n gc).Res π : ℝ) : ℂ) =
-        c * AsC (W0 T Tw n gc) 1 π 0 * (PartialRankinSelbergResidue (base T) Sg π : ℂ)
-
 end ArtinGalois.AutomorphicHeckeAnalysis.MassGlobalUnfolding

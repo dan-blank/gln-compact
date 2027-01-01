@@ -87,24 +87,5 @@ theorem finiteCentre_form_le {h : ℕ} (c : Fin h → ℂ_[p]) (a : Fin h → �
   rw [norm_mul, norm_zc₂]
   exact (mul_le_of_le_one_left (norm_nonneg _) (a i).norm_le_one).trans (norm_le_pi_norm c i)
 
-theorem chain_form_base_index_eq (S : Sc A) (l : ℕ) (j : S.J 0) {v : X.F} (hv : v ∈ S.V l) :
-    form ((S.z l).c (S.ι0 l j)) ((S.M l).ab v) = form ((S.z 0).c j) ((S.M 0).ab v) := by
-  induction l with
-  | zero => rfl
-  | succ l ih => rw [← ih (levelSubgroup_succ_le₄ S l hv), (S.s l).hπ v hv, ← (S.s l).hc]; rfl
-
-theorem base_ab_eq_zero_of_level_ab_eq_zero (S : Sc A) (l : ℕ) {v : X.F} (hv : v ∈ S.V l) (h : (S.M l).ab v = 0) : (S.M 0).ab v = 0 := by
-  induction l with
-  | zero => exact h
-  | succ l ih => exact ih (levelSubgroup_succ_le₄ S l hv) (by rw [(S.s l).hπ v hv, h, map_zero])
-
-theorem exists_form_ne_zero_of_ab_ne_zero (hI : In p) {M : L0.Mod X} (z : Pt M) (hM : M.IsFull) {v : X.F} (hv : v ∈ M.V) (h : M.ab v ≠ 0) :
-    ∃ j, form (z.c j) (M.ab v) ≠ 0 := by
-  by_contra hn
-  push Not at hn
-  refine h ((hM ⟨v, hv⟩).2 fun φ hφ => ?_)
-  obtain ⟨la, rfl⟩ := exists_eq_sum_forms_of_weight_one hI X M z hM φ (Submodule.subset_span hφ)
-  simp [hn]
-
 end
 end AbsoluteGrothendieck.LevelTower.Fi

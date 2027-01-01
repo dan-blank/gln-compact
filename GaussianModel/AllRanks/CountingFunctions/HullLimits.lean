@@ -26,9 +26,6 @@ protected theorem prod {s : Finset α} {X : α → I → Sys Ω} (h : ∀ a ∈ 
 
 protected theorem flow (x : Systems k 𝒰 X) (φ : Scaling k) (t : ℝ) : Systems k 𝒰 fun n => φ.flow t (X n) := x.mono fun _ => φ.over_flow t
 
-protected theorem box (x : Systems k 𝒰 X) (φ : Scaling k) (a b : I → ℤ) : Systems k 𝒰 fun n => φ.box (X n) (a n) (b n) :=
-  x.mono fun _ h => φ.over_box h _ _
-
 end Systems
 
 namespace IsPart

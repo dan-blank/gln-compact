@@ -53,14 +53,6 @@ theorem cluster_of_eqv₄_atEveryPrime (hI : ClassesOfPointAtEveryPrime p) {μ C
   rw [smul_sub, smul_add, cl_beta_sub_atEveryPrime, cl_beta_add_atEveryPrime, ← hd]
   linear_combination hc
 
-theorem cluster_transport_eq_atEveryPrime (hI : InAtEveryPrime p) {μ C : ℝ} (hF : s.Fine μ C) (T : TrAtEveryPrime z z) (T' : TrAtEveryPrime z' z') {x' w' : z'.G.CC}
-    {x w : z.G.CC} {c c' : M.B} (hx : z'.Cl x') (hw : z'.Cl w') (he : Eqv z'.β w' (T'.map x'))
-    (h1 : s.Clu (T'.map x') (T.map (x + z.β c))) (h2 : s.Clu w' (w + z.β c')) :
-    ∃ a : M.B, w + z.β c' = T.map x + z.β (T.y.q c) + z.β ((p : ℤ_[p]) ^ s.k • a) := by
-  have hc := (levelClassesAtPoint_transport_map_iff_atEveryPrime T' hI.tr x').2 hx
-  have := cluster_eq_add_beta_prime_pow_smul_atEveryPrime s hF hc h1 (cluster_of_eqv₄_atEveryPrime s hI.cl hF hw hc he h2)
-  rwa [transport_map_add_beta₇_atEveryPrime] at this
-
 theorem cl_q_conj_atEveryPrime {v : X.F} (hv : v ∈ M.V) (y : SymAtEveryPrime M M) (hy : y.Conj v) (a : M.B) : y.q a = a := by
   obtain ⟨w, hw, rfl⟩ := genusZero_exists_mem_ab_eq_atEveryPrime M a
   rw [← y.hq w hw, hy.2 w hw, mod_ab_conj_of_mem_atEveryPrime M hv hw]

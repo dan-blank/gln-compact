@@ -62,17 +62,8 @@ variable {A : Shape J} (r : Exact A)
 def rank (V : View P) {M N : J ⥤ P} (f : M ⟶ N) {b : ℕ} (m : A.mem b V.C (M ⋙ V.F)) (n : A.mem b V.C (N ⋙ V.F)) : ℝ :=
   V.c * RamanujanBound.rank ((r.H V.C).map (X := ⟨_, b, m⟩) (Y := ⟨_, b, n⟩) (ObjectProperty.homMk (Functor.whiskerRight f V.F)))
 
-def IsContinuous : Prop := ∀ ⦃P : Type 1⦄ ⦃I : Type⦄ [Category.{0} P] [Preadditive P] [HasFiniteBiproducts P] ⦃l : Filter I⦄ ⦃V W : I → View P⦄, Alike l V W →
-  ∀ ⦃M N : J ⥤ P⦄ (f : M ⟶ N) ⦃b : ℕ⦄ (m : ∀ i, A.mem b _ (M ⋙ (V i).F)) (n : ∀ i, A.mem b _ (N ⋙ (V i).F))
-    (m' : ∀ i, A.mem b _ (M ⋙ (W i).F)) (n' : ∀ i, A.mem b _ (N ⋙ (W i).F)),
-    Tendsto (fun i => r.rank (V i) f (m i) (n i) - r.rank (W i) f (m' i) (n' i)) l (𝓝 0)
-
 def Keeps (B : Shape J') : Prop := ∀ ⦃b C⦄ (M : J' ⥤ A.Obj C), (∀ a, B.mem b C (M ⋙ A.row C a)) → B.mem b _ (M ⋙ r.H C)
 
 end Exact
-
-structure Rule (A : Shape J) extends Exact A where
-  continuous : toExact.IsContinuous
-  keeps : toExact.Keeps A
 
 end FormsAsCovers.Bound.Lift

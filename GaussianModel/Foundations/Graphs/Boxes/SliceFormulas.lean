@@ -41,9 +41,6 @@ def Presents (F F' : c.Point → L.Sheaf Unit) (G : ∀ k, L.Sheaf (Fin k)) : Pr
 
 namespace Presents
 
-theorem term {Y B : L.Sub Unit} (h : Letter c Y) (h' : Letter c B) : Presents (c := c) (fun y => sheaf (Y ⊓ y B)) (fun y => sheaf (B ⊓ y Y))
-    fun k => (sheaf (c.σ.Γ k (sheaf Y) ⊓ B.right (Fin k))).map (out k 1) := ⟨Unit, inferInstance, 1, Y, B, h, h', by simp⟩
-
 theorem first {X : L.Sub Unit} (h : Letter c X) : Presents (c := c) (fun y => sheaf (y X)) (fun _ => sheaf X) fun k => (sheaf X).pow (Fin k) :=
   ⟨Unit, inferInstance, 1, ⊤, X, (Letter c).top, h, by simp, fun k => map_le_iff.2 fun x m => by
     have := sheaf_mono (Bdl.right (Letter.isBundle_of_letter h)) inf_le_right m
@@ -75,12 +72,6 @@ theorem sup_inf : Presents F F' G → Presents H H' K → Presents (F ⊔ H) (F'
   refine ⟨main _ _ (· ⊔ ·) _ (map_prod_sup · · f f') fun k x m m' _ => Lin.Sub.mem_sup.2 ⟨_, m, _, m', by ext; simp [out]⟩,
     main _ _ (· ⊓ ·) _ (map_prod_inf · · f f') fun k x m m' z => Lin.Sub.mem_inf.2 ⟨by simpa [out] using m, ?_⟩⟩
   convert m' using 1; ext a; simpa [out, sub_eq_zero] using congrFun z (a, ())
-
-theorem finsetSup {α : Type*} {s : Finset α} {F F' : α → c.Point → L.Sheaf Unit} {G : α → ∀ k, L.Sheaf (Fin k)} (h : ∀ i ∈ s, Presents (F i) (F' i) (G i)) :
-    Presents (fun y => s.sup (F · y)) (fun y => s.sup (F' · y)) fun k => s.sup (G · k) := by
-  induction s using Finset.cons_induction with
-  | empty => simpa using first (Letter c).bot
-  | cons i s _ ih => simp only [Finset.sup_cons]; exact ((h i (by simp)).sup_inf (ih fun j m => h j (by simp [m]))).1
 
 protected theorem sorted {F F' : ℕ → c.Point → L.Sheaf Unit} {G : ℕ → ∀ k, L.Sheaf (Fin k)} (h : ∀ i, Presents (F i) (F' i) (G i)) :
     ∀ m r, Presents (fun y => sorted (F · y) m r) (fun y => sorted (F' · y) m r) fun k => sorted (G · k) m r

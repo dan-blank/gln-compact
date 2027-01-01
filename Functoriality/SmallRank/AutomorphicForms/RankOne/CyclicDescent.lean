@@ -20,12 +20,6 @@ theorem iE_mem_C0 (φ : K →+* ℂ) (z) : iE φ z ∈ ClassFieldsTheory.C0 K :=
     · simp [iR, e]
   · rw [iE, embeddingCases_complex]; simp [iC]
   · rw [iE, embeddingCases_conj]; simp [iC]⟩
-theorem ext_c {A B : Type} [CommGroup A] [CommGroup B] (f : B →* A) (g : B →* ℂˣ) (h : f.ker ≤ g.ker) :
-    ∃ χ : A →* ℂˣ, ∀ b, χ (f b) = g b := by
-  obtain ⟨ι⟩ := CellEstimates.HeckeCongruences.exists_iota 2
-  obtain ⟨χ, e⟩ := WeilDeligneTheory.A.ext_hom (l := 2) f ((Units.map ι.symm.toRingHom.toMonoidHom).comp g) fun b hb =>
-    (congrArg (Units.map _) (h hb)).trans (map_one _)
-  exact ⟨(Units.map ι.toRingHom.toMonoidHom).comp χ, fun b => Units.ext (by simp [e])⟩
 end
 variable {k k' : Fld} [NumberField k] [NumberField k']
 def nN (h : k ≤ k') : IdeleGroup₃ k' →* IdeleGroup₃ k := letI := (incl h).toAlgebra; nmI k
@@ -67,37 +61,4 @@ theorem nN_range (G : GalOver k k') (a) : a ∈ NmI k k' ↔ a ∈ (nN G.1).rang
   · rintro ⟨x, rfl⟩
     simpa using mul_mem (Subgroup.mem_sup_right (nN_div G.1 x)) (Subgroup.mem_sup_left (S := (ClassFieldsTheory.B.nI G.1).range) (x := ClassFieldsTheory.B.nI G.1 x) ⟨x, rfl⟩)
 variable {d : ℕ} {σ : k' ≃+* k'} {η : Hecke k}
-theorem desc (C : CyclicExtensionNormCharacter k k' d σ η) {χ' : Hecke k'} (inv : cjH σ χ' = χ') (u : χ'.cusp.Unitary) :
-    ∃ χ : Hecke k, χ.cusp.Unitary ∧ χ' = heckeCharCompNorm C.le χ := by
-  let _ := (incl C.le).toAlgebra
-  obtain ⟨ga, hs, -, ab, cy, -⟩ := cyc_gal C
-  have G := ClassFieldsTheory.I.ab_over ab
-  obtain ⟨χ, e⟩ := ext_c ((nN C.le).coprod (principalIdele₂ k)) (χ'.χ.coprod 1) fun ⟨x, a⟩ h => by
-    have h : nN C.le x = principalIdele₂ k a⁻¹ := by rw [map_inv]; exact eq_inv_of_mul_eq_one_left h
-    obtain ⟨b, hb⟩ := ClassFieldsTheory.hasseF k k' C.le ab cy (ClassFieldsTheory.secondInequality_holds k k' inferInstance G) a⁻¹ ((nN_range G _).2 ⟨x, h⟩)
-    have : FiniteDimensional k k' := Module.Finite.of_restrictScalars_finite ℚ k k'
-    have : Module.Free k k' := Module.Free.of_divisionRing _ _
-    have b0 : b ≠ 0 := by rintro rfl; exact a⁻¹.ne_zero (hb.symm.trans (Algebra.norm_zero))
-    have := idelic_hilbertNinety_hecke_eq_one_of_norm_eq_one hs (χ := χ') (fun y => congrArg (fun z : Hecke k' => z.χ y) inv) (x := x / principalIdele₂ k' (Units.mk0 b b0)) (by
-      rw [map_div, relativeIdeleNorm_principal, div_eq_one]; exact h.trans (congrArg _ (Units.ext hb.symm)))
-    simpa [χ'.triv] using this
-  have e1 : ∀ x, χ (nN C.le x) = χ'.χ x := fun x => by simpa using e (x, 1)
-  have e2 : ∀ a, χ (principalIdele₂ k a) = 1 := fun a => by simpa using e (1, a)
-  have o : IsOpen ((nN C.le).range : Set (IdeleGroup₃ k)) := by
-    convert ClassFieldsTheory.B.isOpen_normIdeles₂ (ClassFieldsTheory.locUnr ClassFieldsTheory.herbrandQuotientProperties_holds) G using 1
-    exact Set.ext fun a => (nN_range G a).symm
-  have := o.locallyCompactSpace
-  have cN : Continuous (nN C.le).rangeRestrict := continuous_relativeIdeleNorm.subtype_mk _
-  have q := ((nN C.le).rangeRestrict.isOpenMap_of_sigmaCompact (nN C.le).rangeRestrict_surjective cN).isQuotientMap cN
-    (nN C.le).rangeRestrict_surjective
-  have c : Continuous χ := continuous_of_continuousAt_one _ ((continuousOn_iff_continuous_domRestrict.2
-    (q.continuous_iff.2 (χ'.cont.congr fun x => (e1 x).symm))).continuousAt (o.mem_nhds (one_mem _)))
-  refine ⟨⟨χ, c, e2⟩, (Hecke.unitary_iff _).2 fun a => ?_, Hecke.ext' fun x => congrArg _ (e1 x).symm⟩
-  have fi : η.χ.ker.FiniteIndex := (ClassFieldsTheory.openSub k _ (ker_eq C).2).2.2.1 (by rintro _ ⟨a, rfl⟩; exact η.triv a)
-  obtain ⟨a', _, hb, h⟩ := (C.ker _).1 (η.χ.ker.pow_index_mem a)
-  obtain ⟨x, rfl⟩ := (nN_range G _).1 hb
-  have := congrArg (fun z => ‖(χ z : ℂ)‖) h
-  simp only [map_pow, map_mul, show χ (WeilDeligneTheory.principalIdele₄ k a') = 1 from e2 a', e1, one_mul, Units.val_pow_eq_pow_val, norm_pow,
-    χ'.unitary_iff.1 u x] at this
-  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) fi.index_ne_zero).1 this
 end LocalCoefficients.Lift

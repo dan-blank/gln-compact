@@ -157,30 +157,6 @@ theorem exists_rep {G : Type} [Group G] [TopologicalSpace G] (f : G → M →+ M
   rw [hρ, hρ, h.eq_iff] at e
   simpa using e i
 
-theorem matrix_spec {T : Type} [AddCommGroup T] [Module ℤ_[ℓ] T] [Module.Free ℤ_[ℓ] T] [Module.Finite ℤ_[ℓ] T]
-    (π : ℕ → T →+ M) (ext : ∀ x y, (∀ n, π n x = π n y) → x = y)
-    (smul : ∀ (a : ℤ_[ℓ]) x n, π n (a • x) = (a.appr n : ℤ) • π n x)
-    (mem : ∀ x n, ((ℓ ^ n : ℕ) : ℤ) • π n x = 0 ∧ (ℓ : ℤ) • π (n + 1) x = π n x)
-    (lift : ∀ y : ℕ → M, (∀ n, ((ℓ ^ n : ℕ) : ℤ) • y n = 0 ∧ (ℓ : ℤ) • y (n + 1) = y n) → ∃ x, ∀ n, π n x = y n)
-    (f : Module.End ℤ_[ℓ] T) {F : M →+ M} {A : Matrix (Fin 2) (Fin 2) ℤ_[ℓ]} (hA : ∀ n v, F (b n v) = b n (A *ᵥ v))
-    (hf : ∀ x n, π n (f x) = F (π n x)) :
-    (f = 1 → A = 1) ∧ ∀ t d, f.charpoly = .X ^ 2 - .C t * .X + .C d → A.trace = t ∧ A.det = d := by
-  simp only [natCast_zsmul] at smul mem lift
-  choose B hB using fun v => lift (b · v) fun n => ⟨h.torsion n v, h.succ n v⟩
-  have appr (a : ℤ_[ℓ]) n : (a.toZModPow n).val = a.appr n := ZMod.val_cast_of_lt (a.appr_lt n)
-  have bij : Function.Bijective B := by
-    refine ⟨fun v w e => funext fun i => ext_of_toZModPow.1 fun n => h.eq_iff.1 (by rw [← hB, e, hB]) i, fun x => ?_⟩
-    obtain ⟨v, hv⟩ : ∃ v, ∀ n, b n v = π n x := exists_forall_residues (fun _ _ _ e => (h.eq_iff.2 e).symm.trans)
-      (fun n w e => by rw [← h.succ, e, (mem x n).2]) fun n => h.exists_eq card (mem x n).1
-    exact ⟨v, ext _ _ fun n => by rw [hB, hv]⟩
-  let E : (Fin 2 → ℤ_[ℓ]) ≃ₗ[ℤ_[ℓ]] T := .ofBijective
-    ⟨⟨B, fun _ _ => ext _ _ (by simp [hB])⟩, fun _ _ => ext _ _ (by simp [hB, smul, h.map_smul, appr])⟩ bij
-  have conj : E.symm.conj f = A.toLin' := LinearMap.ext fun v => E.symm_apply_eq.2 <| ext _ _ fun n =>
-    show π n (f (B v)) = π n (B (A *ᵥ v)) by rw [hf, hB, hB, hA]
-  refine ⟨fun e => h.matrix_ext fun n v => by rw [← hA, one_mulVec, ← hB, ← hf, e]; rfl, fun t d e => ?_⟩
-  rw [← E.symm.charpoly_conj, conj, charpoly_toLin', charpoly_fin_two] at e
-  exact ⟨by simpa using congrArg (·.coeff 1) e, by simpa using congrArg (·.coeff 0) e⟩
-
 theorem exists_descent (card' : ∀ n, Nat.card {x : N // ℓ ^ n • x = 0} = (ℓ ^ n) ^ 2) {f : N →+ M}
     (inj : Function.Injective f) :
     ∃ b' : ℕ → (Fin 2 → ℤ_[ℓ]) →+ N, IsTateBasis b' ∧ ∀ n v, f (b' n v) = b n v := by

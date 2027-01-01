@@ -113,7 +113,6 @@ theorem frobeniusIterate_fractionalPow (x : T) (k : ℤ) (α : IntAwayPrime p) :
   obtain ⟨l, m, a⟩ := (ex_rep α).exists
   rw [fracPow_eq_frobenius_zpow x a, map_zpow₀, frobenius_frobenius]
   exact (fracPow_eq_frobenius_zpow x (by push_cast; rw [a, coe_ppow, zpow_add₀ pQ]; ring)).symm
-theorem fractionalPow_primePow (x : T) (k : ℤ) : pw x (ppow p k) = frobeniusZPow p k x := by simpa using (frobeniusIterate_fractionalPow (p := p) x k 1).symm
 theorem norm_fracPow (x : T) (α : IntAwayPrime p) : ‖pw x α‖ = ‖x‖ ^ ((α : ℚ) : ℝ) := by
   obtain ⟨l, m, a⟩ := (ex_rep α).exists
   rw [fracPow_eq_frobenius_zpow x a, norm_zpow, norm_frobeniusIterate, a, ← Real.rpow_intCast _ m, ← Real.rpow_mul (norm_nonneg _), mul_comm]
@@ -197,11 +196,6 @@ end Teich
 theorem norm_emb {κ : Type} [Field κ] [Fintype κ] (σ : κ →+* T) {a : κ} (h : a ≠ 0) : ‖σ a‖ = 1 :=
   (pow_eq_one_iff_of_nonneg (norm_nonneg _) (Nat.sub_ne_zero_of_lt (Fintype.one_lt_card (α := κ)))).1 (by
     rw [← norm_pow, ← map_pow, FiniteField.pow_card_sub_one_eq_one a h]; simp)
-theorem norm_emb_le {κ : Type} [Field κ] [Fintype κ] (σ : κ →+* T) (a : κ) : ‖σ a‖ ≤ 1 := by
-  rcases eq_or_ne a 0 with rfl | h
-  · simp
-  · exact (norm_emb σ h).le
-
 theorem p_dvd_iff {κ : Type} [Field κ] [Fintype κ] [CharP κ p] (a : WittVector p κ) :
     (p : WittVector p κ) ∣ a ↔ WittVector.constantCoeff a = 0 :=
   Ideal.mem_span_singleton.symm.trans (WittVector.mem_span_p_iff_coeff_zero_eq_zero a)

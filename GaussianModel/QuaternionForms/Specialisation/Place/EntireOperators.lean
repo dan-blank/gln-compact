@@ -129,15 +129,6 @@ variable (L) in
 theorem resolves_entire : (entire L).Resolves := fun a =>
   let ⟨γ, h⟩ := (CField.serves L).exists_generic (countable_singleton a); ⟨γ, γ.mem, h.resolvent⟩
 
-theorem CSubring.Resolves.entire_le (h : R.Resolves) (u : ∀ q : R.Ty, (∀ τ : RankType R.Ty, τ.rank q = 1) → IsUnit q) : entire L ≤ R := fun a f => by
-  obtain ⟨γ, m, ρ, n, e⟩ := h a
-  lift ρ to R.Ty using n
-  obtain ⟨b, i⟩ := IsUnit.exists_right_inv <| u ρ fun τ => by
-    obtain ⟨E, _, x, rfl⟩ := τ.exists_eq_type
-    simpa [isUnit_iff_rank] using (mem_iff_resolvent (.extend h x) (CSubring.const_mem _ m) (Special.le_extend h x ρ.mem) e).1 (f E _)
-  rw [← sub_add_cancel a γ, show a - γ = b from left_inv_eq_right_inv e (mod_cast i)]
-  exact add_mem b.mem (R.const_mem m)
-
 theorem map_mem_entire (φ : L →ₒ L') (h : ∀ c ∈ consts L, φ c ∈ consts L') (m : a ∈ entire L) : φ a ∈ entire L' :=
   fun E _ z => z.mem_comp.1 (m E (z.comp φ fun c m => z.finite.const_mem (h c m)))
 

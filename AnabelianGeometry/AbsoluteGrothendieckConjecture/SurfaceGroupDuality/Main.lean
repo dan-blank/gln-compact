@@ -26,7 +26,5 @@ theorem cuspGroupConditionsImply_holds : LinkStatement p := ExtensionSections.cu
 theorem cupProductMulDegree_holds : CupProductMulDegree p := CupNaturality.cupProductMulDegree_of_sections p (surfaceDuality_sections_exist p) (cuspGroupConditionsImply_holds p) surfaceDuality_free_group_identities (surfaceDuality_generators_dense p)
 theorem surfaceDuality_degreeBound : DegreeLowerBound p := DualityTheorem.as_deg p surfaceDuality_free_group_identities surfaceDuality_determinant (cuspGroupConditionsImply_holds p) (cupProductMulDegree_holds p)
 theorem surfaceDuality_naturality : NaturalityStatement p := DualityTheorem.as_nat p surfaceDuality_free_group_identities surfaceDuality_ring_map_functoriality surfaceDuality_determinant (cuspGroupConditionsImply_holds p) (surfaceDuality_degreeBound p)
-theorem torsionZerosProportionBound_holds : TorsionZerosProportionBound p := TorsionPointZeros.torsionZerosProportionBound_prime p
 theorem coefficientProperties_holds : CoefficientProperties p := CoefficientRings.coefficientProperties_padic p
-theorem markedSurfaceSystemsArePresentations_holds : MarkedSurfaceSystemsArePresentations p := DualityTheorem.as_bridge p
 end AbsoluteGrothendieck.ProPSurfaceGroupDuality

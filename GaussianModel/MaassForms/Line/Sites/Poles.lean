@@ -24,14 +24,6 @@ theorem IsLevel.of_eq (h : IsLevel ℓ σ m) {j : ℤ} (e : ∀ᶠ i in σ.𝒰,
 
 theorem IsLevel.add (h : IsLevel ℓ σ m) (j : ℤ) : IsLevel ℓ σ fun i => m i + j := h.of_eq (.of_forall fun _ => rfl)
 
-theorem IsLevel.poly_of_tendsto (h : IsLevel ℓ σ r) {d : σ → ℕ} (t : Tendsto (fun i => d i / ((ℓ : ℝ) ^ (2 * r i) * σ.N i)) σ.𝒰 (𝓝 w)) : σ.Poly d := by
-  obtain ⟨C, l⟩ := exists_nat_gt w
-  refine ((Scale.Poly.const C).mul ((h.poly.pow 2).mul .N)).mono ?_
-  filter_upwards [t.eventually_le_const l, h.tendsto.eventually_ge_atTop 0] with i l p
-  have := prime_pos (ℓ := ℓ); have := σ.N_pos i
-  lift r i to ℕ using p with n
-  rw [div_le_iff₀ (by positivity), zpow_mul'] at l; exact_mod_cast l
-
 namespace Poles
 
 def ofDivisor (h : IsLevel ℓ σ r) (D : Div ℓ) : Poles ℓ r D.mass fun i => Slots (orders (r i) (σ.N i) D) where
@@ -53,8 +45,6 @@ def _root_.Maass.Line.standardOrder (r : ℤ) (d : ℕ) : (Fin 2 → ℚ) →₀
 
 theorem _root_.Maass.Line.standardOrder_apply (r d a) : standardOrder ℓ r d a = if a ∈ centres ℓ 0 r then d else 0 := by
   simp [standardOrder, Finsupp.single_apply]
-
-theorem _root_.Maass.Line.degree_standardOrder (r d) : (standardOrder ℓ r d).degree = ℓ ^ (2 * r.toNat) * d := by simp [standardOrder, card_centres]
 
 open Classical in
 theorem _root_.Maass.Line.degree_filter_standardOrder {j r : ℤ} {c} (p : 0 ≤ j) (l : j ≤ r) (m : c ∈ disc ℓ r) (d) :
@@ -101,30 +91,10 @@ def equivSlots (i) : ι i ≃ Slots (P.order i) := .ofBijective (fun u => ⟨P.c
 @[simp] theorem reindex_coord (e : ∀ i, κ i ≃ ι i) (i u) : (P.reindex e).coord i u = P.coord i (e i u) := rfl
 @[simp] theorem coe_equivSlots (i u) : (P.equivSlots i u).1 = P.coord i u := rfl
 
-theorem tendsto_degree (h : Tendsto r σ.𝒰 atTop) : Tendsto (fun i => ((P.order i).degree : ℕ) / ((ℓ : ℝ) ^ (2 * r i) * σ.N i)) σ.𝒰 (𝓝 w) := by
-  classical
-  refine Metric.nhds_basis_closedBall.tendsto_right_iff.2 fun ε p => ?_
-  obtain ⟨j, e⟩ := (P.even ε p).exists
-  obtain ⟨K, C, -, b⟩ := P.bounded
-  filter_upwards [e, b, h.eventually_ge_atTop j] with i e b l
-  have := prime_pos (ℓ := ℓ)
-  convert (convex_closedBall w ε).sum_mem (t := centres ℓ j (r i)) (w := fun _ => (ℓ : ℝ) ^ (2 * j) / (ℓ : ℝ) ^ (2 * r i)) (fun _ _ => by positivity) ?_
-    fun c m => e c (mem_disc_of_centre m) using 1
-  · conv_lhs => rw [← sum_filter_centres j fun a z => (b a z).1, map_sum, Nat.cast_sum, Finset.sum_div]
-    congr with c; rw [smul_eq_mul]; field_simp
-  · rw [Finset.sum_const, nsmul_eq_mul, cast_card_centres l]; field_simp; norm_cast
-
 include P
 theorem finite (i) : Finite (ι i) := .of_equiv _ (P.equivSlots i).symm
 
 variable [∀ i, Fintype (ι i)]
-
-theorem card_eq (i) : Fintype.card (ι i) = (P.order i).degree := (Fintype.card_congr (P.equivSlots i)).trans (card_slots _)
-
-theorem tendsto_card (h : Tendsto r σ.𝒰 atTop) : Tendsto (fun i => Fintype.card (ι i) / ((ℓ : ℝ) ^ (2 * r i) * σ.N i)) σ.𝒰 (𝓝 w) := by
-  simpa only [P.card_eq] using P.tendsto_degree h
-
-theorem poly (h : IsLevel ℓ σ r) : σ.Poly fun i => Fintype.card (ι i) := h.poly_of_tendsto (P.tendsto_card h.tendsto)
 
 end Poles
 end Maass.Line

@@ -15,10 +15,7 @@ def N : ℕ := 2 * W.b + 1
 def top : ℕ := W.b * W.κ
 def wt (j : Fin W.N) : ℤ := (j : ℕ) * W.κ - W.top
 def weights : Finset ℤ := Finset.univ.image W.wt
-def fac (w : ℤ) : ℕ := ∏ j, (W.wt j + w - 1).toNat.factorial
 def poly {A : Type} [CommRing A] (w : A) : A := ∏ j, ∏ i ∈ Finset.Ico (W.wt j) W.top, (w + i)
-def size (w : ℤ) : ℤ := W.N * (2 * w - 1)
-
 end Basic
 
 variable (p : ℕ) [Fact p.Prime]
@@ -45,9 +42,6 @@ def HasWeights (δ : Kˣ → Aˣ) (w : Emb p K → A) : Prop :=
     Tendsto (fun n => ((p : PadicAlgCl p) ^ n)⁻¹ • ((δ (u n) : A) - 1)) atTop (𝓝 (∑ σ : Emb p K, σ x • w σ))
 
 def wt (δ : Kˣ → Aˣ) : Emb p K → A := Classical.epsilon (HasWeights δ)
-
-def Basic.PosOn (W : Basic) (s : Finset (Emb p K)) (δ : Kˣ → Aˣ) (w : Emb p K → ℤ) : Prop :=
-  ∀ σ ∈ s, L.wt δ σ = w σ ∧ W.top < w σ
 
 variable (p) in
 def Basic.P (W : Basic) (δ : Kˣ → Aˣ) : A := ∏ σ : Emb p K, W.poly (L.wt δ σ)

@@ -110,8 +110,6 @@ theorem Same.symm (h : φ.Same y z) : φ.Same z y := by simpa only [Same, dist_c
 theorem Same.trans (h : φ.Same y z) (k : φ.Same z w) : φ.Same y w :=
   Close.of_le (φ := φ) h k fun _ _ => dist_triangle ..
 
-theorem IsSum.symm (h : φ.IsSum y z w) : φ.IsSum z y w := by simpa only [IsSum, FiniteCoverTheory.Flags.coneAdd_comm₂] using h
-
 variable [∀ i, Finite (Ω i)] [∀ i, Nonempty (Ω i)]
 
 theorem Same.of_dist (h : ∀ ε > 0, ∀ᶠ i in I.𝒰, dist (y i) (z i) ≤ ε * √(I.U i)) : φ.Same y z :=

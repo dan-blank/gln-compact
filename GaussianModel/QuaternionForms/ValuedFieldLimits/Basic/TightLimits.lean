@@ -36,11 +36,6 @@ variable (Λ : Lim U E F)
 protected theorem map_sub (h : Tight U a) (k : Tight U b) : Λ (fun i => a i - b i) = Λ a - Λ b := by
   simp [sub_eq_add_neg, Λ.map_add h k.neg]
 
-protected theorem map_pow (h : Tight U a) (n : ℕ) : Λ (fun i => a i ^ n) = Λ a ^ n := by
-  induction n with
-  | zero => simp
-  | succ n k => simp only [pow_succ, Λ.map_mul (h.pow n) h, k]
-
 protected theorem map_sum {t : Finset β} {a : β → ∀ i, E i} (h : ∀ j ∈ t, Tight U (a j)) :
     Λ (fun i => ∑ j ∈ t, a j i) = ∑ j ∈ t, Λ (a j) := by
   induction t using Finset.cons_induction with
@@ -64,21 +59,6 @@ theorem le_v {e : EReal} (k : ∀ᶠ i in U, e ≤ v (a i)) : e ≤ v (Λ a) :=
 
 theorem rank_le (k : ∀ᶠ i in U, ‖a i‖ ≤ r) : ‖Λ a‖ ≤ r :=
   by_cases (fun t => (Λ.lawTo t).rank_le k) fun t => by simpa [Λ.junk t] using (norm_nonneg _).trans k.exists.choose_spec
-
-theorem commute (k : ∀ᶠ i in U, Commute (a i) (b i)) : Commute (Λ a) (Λ b) := by
-  by_cases t : Tight U a; swap; · simp [Λ.junk t]
-  by_cases u : Tight U b; swap; · simp [Λ.junk u]
-  rw [commute_iff_eq, ← Λ.map_mul t u, ← Λ.map_mul u t]
-  exact Λ.congr k (t.mul u).lies (u.mul t).lies
-
-theorem tight_of_isUnit (u : IsUnit (Λ a)) : Tight U a ∧ Tight U fun i => Ring.inverse (a i) := by
-  have t : Tight U a := by_contra fun n => u.ne_zero (Λ.junk n)
-  refine ⟨t, Family.lies_of t.lies (by simp +contextual), fun ε p => ?_⟩
-  obtain ⟨s, h⟩ := (Λ.lawTo t).isUnit_iff.1 u (1 - ε) (by linarith)
-  refine ⟨-s - 1, h.mono fun i h => ?_⟩
-  by_cases u : IsUnit (a i)
-  · linarith [rks_add_rks_inverse_le (Ring.mul_inverse_cancel _ u) (s := s) (r := -s - 1) (by linarith)]
-  · simpa [Ring.inverse_non_unit _ u]
 
 def int (a : ∀ i, 𝒪 (E i)) : 𝒪 F := .mk (Λ fun i => a i) (Λ.le_v (by simp))
 

@@ -29,11 +29,6 @@ def onto (y : Bool) (𝔞 : Set (ℚ × M.X.Lim)) : Set ((ℚ × ℚ) × (Q.squa
 variable {Q mem} {y : Bool} {ν ν' : ℝ} {τ τ' : ℚ} {a b a' b' : ℚ × ℚ} {𝓢 𝓢' : Graded (ℚ × ℚ) (Q.square mem).R} {Φ Φ' : ℚ × ℚ → ℚ × ℚ → (Q.square mem).R → M.X.Lim}
   {𝔞 : Set ((ℚ × ℚ) × (Q.square mem).R)} {f : (Q.square mem).R} {s : M.X.Lim} {𝓡 𝓡' : Graded ℚ M.X.Lim} {π π' : ℚ → ℚ → M.X.Lim → consts M.X.Lim}
 
-theorem IsModel.flow (h : IsModel M.X ν τ 𝓡 π) (c : {c : ℚ // 0 < c}) (e : ∀ a b, ∀ s' ∈ 𝓡'.sec (b - a), ∃ s ∈ 𝓡.sec (c * b - c * a),
-      UltraPower.map late (M.root c) s = s' ∧ UltraPower.map late (M.root c) (π (c * a) (c * b) s).1 = (π' a b s').1) :
-    IsModel M.X (ν * c.1 ^ (2 * frank n - 2)) (τ / c) 𝓡' π' :=
-  h.map (γ := fun _ => M.root c) (fun _ => (M.root_above c).2) (by simpa only [termwise_const] using e)
-
 namespace Models
 
 theorem first_add (y) (a b : ℚ × ℚ) : first y (a + b) = first y a + first y b := by cases y <;> rfl

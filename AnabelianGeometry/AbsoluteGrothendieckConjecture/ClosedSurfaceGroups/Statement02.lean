@@ -29,14 +29,6 @@ def NoStableClassPassesToInertia : Prop := ∀ (Γ : Subgroup (padicAbsGaloisGro
     ∀ (g : ℕ) (a b : Fin g → (⊤ : Subgroup π.ker)), GalHypS p (InertiaOfOpenSubgroup p Γ) π.ker ρ → SurfSys p ⊤ g a b →
       ActsOnFormByCyclotomicChar p ρ a b → NoStableNoncuspidalClassInExtension p π (Fin.elim0 : Fin 0 → π.ker) → NoStableMaximalProcyclicClass p ρ
 
-def CappedGroupWeightsZeroOne : Prop := ∀ (H0 : Subgroup (padicInertiaSubgroup p)) (F : Type) [Group F] [TopologicalSpace F] [IsTopologicalGroup F] [CompactSpace F] [T2Space F]
-    [TotallyDisconnectedSpace F] (ρ : H0 →* MulAut F)
-    (g n : ℕ) (α β : Fin g → F) (x : Fin n → F), MarkedGaloisHypotheses p H0 F ρ α β x →
-    GaloisEigenclassElements p ρ ⊆ Cusp x → 1 ≤ g → ∀ Th, ThSpec p ρ ⊤ Th → 1 ≤ cappedWeightMultiplicity p x ⊤ Th 0 ∧ 1 ≤ cappedWeightMultiplicity p x ⊤ Th 1 ∧
-      ∀ k : ℤ, k ≠ 0 → k ≠ 1 → (g = 1 → mult p (⊤ : Subgroup F) Th k = 0) ∧
-        (mult p (⊤ : Subgroup F) Th k ≠ 0 → ∀ V : Subgroup F, IsOpen (V : Set F) → ∀ ThV,
-          ThSpec p ρ V ThV → mult p V ThV k ≠ 0)
-
 def WeightOccurrenceGaloisGroupExtension : Prop := ∀ (Γ : Subgroup (padicAbsGaloisGroup p)) (E : Type) [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
     [CompactSpace E] [T2Space E] [TotallyDisconnectedSpace E] (π : E →* Γ)
     (ρ : InertiaOfOpenSubgroup p Γ →* MulAut π.ker), IsOpen (Γ : Set (padicAbsGaloisGroup p)) → Continuous π → Function.Surjective π →

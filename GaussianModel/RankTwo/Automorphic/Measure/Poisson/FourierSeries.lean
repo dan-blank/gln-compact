@@ -162,7 +162,4 @@ theorem Periodic.hasSum (p : Periodic f) (c : Continuous f) (s : Summable (mode 
   rw [← (Equiv.funUnique Unit F).hasSum_iff]
   simpa [modes_unit, Function.comp_def, dotProduct] using (p.onTorus c).hasSum (by rwa [modes_unit, Equiv.summable_iff]) fun _ => x
 
-theorem Periodic.eq_zero (p : Periodic f) (c : Continuous f) (h : ∀ a, mode f a = 0) (x) : f x = 0 :=
-  congrFun ((p.onTorus c).eq_zero (by simp [modes_unit, h])) fun _ => x
-
 end Automorphic.Tate

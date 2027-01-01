@@ -85,16 +85,6 @@ def Z (d : ℕ) : Submodule (complexPadicIntegers X.ι) (Coch n X) := Submodule.
 def B (d : ℕ) : Submodule (complexPadicIntegers X.ι) (Coch n X) :=
   Submodule.span _ {g | ∃ f, (d = 0 → f = 0) ∧ W.IsCoch (d - 1) f ∧ g = dC f}
 
-def dual (Λ : Submodule (𝓞 k) (n → k)) : AddSubgroup (n → k) where
-  carrier := {x | ∀ y ∈ Λ, ∃ m : ℤ, W.pair x y = m}
-  zero_mem' y _ := ⟨0, by simp [pair, h]⟩
-  add_mem' {a b} ha hb y hy := by
-    obtain ⟨m, hm⟩ := ha y hy; obtain ⟨m', hm'⟩ := hb y hy
-    exact ⟨m + m', by simp only [pair, h, Pi.add_apply, add_mul, Finset.sum_add_distrib, mul_add, map_add] at *; push_cast; rw [← hm, ← hm']⟩
-  neg_mem' {a} ha y hy := by
-    obtain ⟨m, hm⟩ := ha y hy
-    exact ⟨-m, by simp only [pair, h, Pi.neg_apply, neg_mul, Finset.sum_neg_distrib, mul_neg, map_neg] at *; push_cast; rw [← hm]⟩
-
 abbrev ω : Type := W.Z W.index ⧸ (W.B W.index).comap (W.Z W.index).subtype
 
 def rho (x : n → k) : ((n × X.Φ → ℂ) → ℂ) →ₗ[ℂ] (n × X.Φ → ℂ) → ℂ := shift W.H (-(emb X.Φ x))

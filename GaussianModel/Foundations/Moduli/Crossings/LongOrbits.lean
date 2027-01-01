@@ -117,17 +117,6 @@ theorem plenty_weight : Plenty (weight c Λ) := fun δ δ₀ => by
     ENNReal.toReal_ofReal_mul _ _ M₀.le, ENNReal.toReal_ofReal (tsum_nonneg w'), ← window] at le
   linarith [le_mul_of_one_le_right (mul_nonneg M₀.le K.toReal_nonneg) (one_le_exp (x := x / 2) (by linarith))]
 
-theorem atom_le : ∃ K : ℝ, ∀ᶠ n : ℕ in atTop, c.κTotal {z | line.pos z = log n} ≤ .ofReal (K + weight c Λ n) := by
-  obtain ⟨K, fin, le⟩ := lintegral_le c Λ₀ 0
-  refine ⟨K.toReal, ((tendsto_log_atTop.comp tendsto_natCast_atTop_atTop).eventually_ge_atTop 2).mono fun n (two : 2 ≤ log n) => ?_⟩
-  replace le := le _ two (({log n} : Set ℝ).indicator fun _ => 1) 1 (measurable_const.indicator (.singleton _))
-    (indicator_le_indicator_of_subset (by simp) (by simp))
-  have pos {m : ℕ} (l : 2 ≤ log m) : (0 : ℝ) < m := one_pos.trans ((log_pos_iff m.cast_nonneg).1 (by linarith))
-  rw [lintegral_indicator_const_comp line.measurable_pos (.singleton _), tsum_eq_single n fun m ne => by
-    rw [indicator_of_notMem (s := {log n}) fun e : log m = log n => ne (Nat.cast_injective (log_injOn_pos (pos (e ▸ two)) (pos two) e)), mul_zero]] at le
-  rw [weight, ENNReal.ofReal_add K.toReal_nonneg (integral_nonneg atom_nonneg), ENNReal.ofReal_toReal fin]
-  simpa [preimage, weight] using le
-
 omit Λ₀
 
 theorem infinite : {p | c.HasChar p}.Infinite := (plenty_weight c one_pos).infinite fun _ ne =>

@@ -60,17 +60,6 @@ theorem fin_bdd (hn : 0 < n) (hu : π.Unitary) {ψ} (hψ : ψ ∈ π.fin) (h0 : 
   rw [D.inj e] at hC
   exact ⟨C, hC⟩
 end
-theorem lieDerivative_exists_linear {𝕜 : Type} [RCLike 𝕜] {f : G2 𝕜 → ℂ} (h : SmoothG f) :
-    ∃ A : G2 𝕜 → M2 𝕜 →ₗ[ℝ] ℂ, ∀ g X, lieDerivativeAlong (MonoidHom.id _) X f g = A g X := by
-  obtain ⟨F, hF, e⟩ := h
-  refine ⟨fun g => (fderiv ℝ F (ent g)).toLinearMap ∘ₗ
-    { toFun := fun X a b => (g.val * X) a b
-      map_add' := fun X Y => funext₂ fun a b => by
-        show (g.val * (X + Y)) a b = _
-        rw [Matrix.mul_add]; rfl
-      map_smul' := fun c X => funext₂ fun a b => by
-        show (g.val * (c • X)) a b = _
-        rw [Matrix.mul_smul]; rfl }, fun g X => (hasDerivAt_mul_expG_fderiv hF e X g).deriv⟩
 end GT.Bd
 namespace GT
 theorem bdd : Bdd := fun K _ _ π hu ψ hψ h0 =>
@@ -84,24 +73,4 @@ theorem bdd : Bdd := fun K _ _ π hu ψ hψ h0 =>
       obtain ⟨-, μ, D, hμ, hD, H⟩ := π.2
       exact (H.1.1 ⟨ψ, hψ.1, rfl⟩).2.2.2
     ne := h0 }
-theorem smT : SmT := fun K _ _ π 𝕜 _ j P T cj hP hT f hf g => by
-  let C : P → G2 𝕜 → ℂ := fun f h => T f.1 (g * j h)
-  let d : M2 𝕜 → P → P := fun X f => ⟨AutomorphicRepresentationsGL.lieDerivativeAlong (MonoidHom.id _) X f.1, (hP _ f.2).2.2.2 X⟩
-  have F : Bd.Fam C d :=
-    { cont := fun f => ((LocalCoefficients.inv K _ π).2.2.1 _ (hT _ f.2).1).1.comp (continuous_const.mul cj)
-      der := fun f X h => by
-        have := (hT _ f.2).2.2 X (g * j h)
-        simpa only [C, d, map_mul, mul_assoc] using this
-      lin := fun f h => by
-        obtain ⟨A, hA⟩ := Bd.lieDerivative_exists_linear (hP _ f.2).1
-        have e1 : ∀ X Y, AutomorphicRepresentationsGL.lieDerivativeAlong (MonoidHom.id _) (X + Y) f.1 = AutomorphicRepresentationsGL.lieDerivativeAlong (MonoidHom.id _) X f.1 + AutomorphicRepresentationsGL.lieDerivativeAlong (MonoidHom.id _) Y f.1 :=
-          fun X Y => funext fun g => by simp only [Pi.add_apply, hA, map_add]
-        have e2 : ∀ (c : ℝ) X, AutomorphicRepresentationsGL.lieDerivativeAlong (MonoidHom.id _) (c • X) f.1 = (c : ℂ) • AutomorphicRepresentationsGL.lieDerivativeAlong (MonoidHom.id _) X f.1 :=
-          fun c X => funext fun g => by simp only [Pi.smul_apply, hA, map_smul, Complex.real_smul, smul_eq_mul]
-        exact ⟨{ toFun := fun X => T (AutomorphicRepresentationsGL.lieDerivativeAlong (MonoidHom.id _) X f.1) (g * j h)
-                 map_add' := fun X Y => by rw [e1, map_add]; rfl
-                 map_smul' := fun c X => by
-                   rw [e2, map_smul]
-                   simp [Complex.real_smul] }, fun X => rfl⟩ }
-  exact Bd.smooth F ⟨f, hf⟩
 end GT

@@ -103,8 +103,6 @@ theorem mix_prod (X : α → L.Sub ι) (Y : α → L.Sub κ) : (Q.mix fun a => (
   simp only [Lin.Sub.prod, mix_inf, mix_comap]
 theorem mix_pi (X : α → μ → L.Sub ι) : (Q.mix fun a => .pi (X a)) = .pi fun c => Q.mix (X · c) := by
   simp only [Lin.Sub.pi, mix_inter, mix_comap]
-theorem mix_sigma {ι : μ → Type} [∀ c, Finite (ι c)] (X : α → ∀ c, L.Sub (ι c)) :
-    (Q.mix fun a => .sigma (X a)) = .sigma fun c => Q.mix (X · c) := by simp only [Lin.Sub.sigma, mix_inter, mix_comap]
 theorem mix_reindex (e : ι ≃ κ) (X : α → L.Sub ι) : (Q.mix fun a => (X a).reindex e) = (Q.mix X).reindex e := Q.mix_comap ..
 theorem mix_left (X : α → L.Sub ι) : (Q.mix fun a => (X a).left κ) = (Q.mix X).left κ := by simp only [left, mix_inter, mix_comap]
 theorem mix_pow (X : α → L.Sub Unit) : (Q.mix fun a => (X a).pow κ) = (Q.mix X).pow κ := by
@@ -176,9 +174,6 @@ theorem In.fixed (o : Q.In (On S)) (e : ∀ s ∈ S, g s = s) : Q.image (perm g)
 theorem off_copy (h : Q.Off Z) (g) : (Q.image (perm g)).Off (perm g Z) := fun a => (h a).perm g
 theorem off_emb (h : Q.Off Z) (σ : SitedFieldEmbedding L L') : (Q.image σ.toEmb).Off (σ Z) := fun a => (h a).imp fun _ => .imp σ.on σ.on
 
-theorem In.perm_mix (o : Q.In (On S)) (e : ∀ s ∈ S, g s = s) (X : α → L.Sub ι) : perm g (Q.mix X) = Q.mix fun a => perm g (X a) := by
-  rw [Q.map_mix, o.fixed e]
-
 end Sited
 
 variable [Tensor L] [Tensor L'] (Q : Partition L α) {X Y : α → L.Sub ι} {Z : L.Sub ι} {C P : Class L}
@@ -232,8 +227,6 @@ theorem rk_mix_inf (x : ∀ a, Q.Off (X a)) (z : Q.Off Z) : rk (Q.mix X ⊓ Z) =
   rw [← Q.rk_mix_inf_mix x fun _ => z, Q.mix_const z]
 theorem excess_mix_left (x : ∀ a, Q.Off (X a)) (z : Q.Off Z) : exc (Q.mix X) Z = ∑ a, rk (Q a) * exc (X a) Z := by
   rw [← Q.excess_mix₂ x fun _ => z, Q.mix_const z]
-theorem excess_mix_right (z : Q.Off Z) (x : ∀ a, Q.Off (X a)) : exc Z (Q.mix X) = ∑ a, rk (Q a) * exc Z (X a) := by
-  rw [← Q.excess_mix₂ (fun _ => z) x, Q.mix_const z]
 theorem dist_mix_left (x : ∀ a, Q.Off (X a)) (z : Q.Off Z) : dist (Q.mix X) Z = ∑ a, rk (Q a) * dist (X a) Z := by
   rw [← Q.dist_mix x fun _ => z, Q.mix_const z]
 
@@ -253,22 +246,7 @@ theorem excess_mix_le {c : ℝ} (x : ∀ a, Q.Off (X a)) (y : ∀ a, Q.Off (Y a)
 theorem dist_mix_le {c : ℝ} (x : ∀ a, Q.Off (X a)) (y : ∀ a, Q.Off (Y a)) (h : ∀ a, dist (X a) (Y a) ≤ c) : dist (Q.mix X) (Q.mix Y) ≤ c :=
   Q.dist_mix x y ▸ Q.mean_le fun a _ => h a
 
-theorem mix_le_mix_iff (x : ∀ a, Q.Off (X a)) (y : ∀ a, Q.Off (Y a)) : Q.mix X ≤ Q.mix Y ↔ ∀ a, Q a ≠ ⊥ → X a ≤ Y a := by
-  refine ⟨fun h a n => (inf_pow_le_iff (x a a) (y a a) n).1 ?_, Q.mix_le_mix⟩
-  have := inf_le_inf_right ((Q a).pow ι) h
-  rw [mix_inf_event, mix_inf_event] at this
-  exact this.trans inf_le_left
-
-theorem le_mix_iff (z : Q.Off Z) (x : ∀ a, Q.Off (X a)) : Z ≤ Q.mix X ↔ ∀ a, Q a ≠ ⊥ → Z ≤ X a := by
-  rw [← Q.mix_le_mix_iff (fun _ => z) x, Q.mix_const z]
-
 variable {Q}
-
-theorem In.copious_iff (h : Q.In P) (c : P.IsCopyClosedClass) (x : ∀ a, Q.Off (X a)) : P (Q.mix X) ↔ ∀ a, Q a ≠ ⊥ → P (X a) :=
-  ⟨fun m a n => c.of_inf_pow (x a a) n (Q.mix_inf_event X a ▸ P.inf m (P.pow (h a))), h.mix'⟩
-
-theorem In.mem_iff {F : SubField L} (h : Q.In F.toClass) (x : ∀ a, Q.Off (X a)) : F (Q.mix X) ↔ ∀ a, Q a ≠ ⊥ → F (X a) :=
-  h.copious_iff ⟨F.closed, F.perm_mem⟩ x
 
 theorem _root_.GaussianFoundations.PPoint.map_mix' (ξ : PPoint C P L') {Q' : Partition L' α} (h : Q.In P) (e : ∀ a, ξ (Q a) = Q' a) (m : ∀ a, P (X a))
     (x : ∀ a, Q.Off (X a)) : ξ (Q.mix X) = Q'.mix fun a => ξ (X a) := by
@@ -301,8 +279,6 @@ def map (f : α → β) : Partition L β where
   sum_rk := by simp only [Q.rk_sup]; exact (sum_fiberwise univ f _).trans Q.sum_rk
 
 theorem map_apply [DecidableEq β] (f : α → β) (b) : Q.map f b = ({a | f a = b} : Finset α).sup Q := by simp only [map]; congr!
-theorem rk_map [DecidableEq β] (f : α → β) (b) : rk (Q.map f b) = ∑ a with f a = b, rk (Q a) := by rw [map_apply, rk_sup]
-
 theorem mix_comp (f : α → β) {X : β → L.Sub ι} (x : ∀ b, Q.Off (X b)) : (Q.mix fun a => X (f a)) = (Q.map f).mix X := by
   classical
   refine eq_of_forall_ge_iff fun Z => ?_

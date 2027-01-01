@@ -47,6 +47,4 @@ protected theorem ball : c.ball N = c'.ball N := funext fun t => by
   obtain ⟨_, b, k⟩ := c.exists_isBlurred p
   rw [k.ball_eq, (h.isBlurred k).ball_eq, h.z]
 
-protected theorem total : c.total N = c'.total N := by ext; simp only [Chain.total, h.times N.mod, h.ball N]
-
 end Grand.Chain.Same

@@ -143,7 +143,6 @@ protected theorem sup (h : r.Same Y Y') (k : r.Same Z Z') : r.Same (Y ⊔ Z) (Y'
   of_le (by linarith [r.gap_sup_sup Y Z Y' Z', h.1, k.1]) (by linarith [r.gap_sup_sup Y' Z' Y Z, h.2, k.2])
 protected theorem map (h : r.Same Y Y') (f : A.Hom B) : r.Same (Y.map f) (Y'.map f) :=
   of_le (h.1 ▸ r.gap_map_le ..) (h.2 ▸ r.gap_map_le ..)
-protected theorem smul (h : r.Same Y Y') (N : I.Z) : r.Same (N • Y) (N • Y') := h.map _
 protected theorem pull (h : r.Same Y Y') (f : A.Hom B) (k : r.Same V V') : r.Same (Y.pull f V) (Y'.pull f V') :=
   of_le (by linarith [r.gap_pull_le Y Y' V V' f, h.1, k.1]) (by linarith [r.gap_pull_le Y' Y V' V f, h.2, k.2])
 

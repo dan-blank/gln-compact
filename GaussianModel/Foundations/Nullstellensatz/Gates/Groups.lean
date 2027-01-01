@@ -13,9 +13,6 @@ variable (R) in
 def permuteHom : Perm Pt →* Aut R := .mk' permute fun _ _ => by ext; rfl
 
 @[simp] theorem permute_one : permute 1 = (1 : Aut R) := (permuteHom R).map_one
-theorem permute_mul (π π') : (permute (π * π') : Aut R) = permute π * permute π' := (permuteHom R).map_mul ..
-theorem permute_inv (π) : (permute π⁻¹ : Aut R) = (permute π)⁻¹ := (permuteHom R).map_inv _
-
 def along : Perm Site →* Perm Pt := .mk' (·.prodCongr (.refl _)) fun _ _ => rfl
 
 @[simp] theorem along_apply (g) : along g p = (g p.1, p.2) := rfl
@@ -34,9 +31,6 @@ theorem inv (h : Within S γ) : Within S γ⁻¹ := ⟨fun x p n => by simpa usi
 theorem mul_apply (h : Within S γ) (k : Within Sᶜ δ) (x) : γ (δ x) = γ x + (δ x - x) := by
   rw [← h.2 (δ x - x) fun p m => by simp [k.1 x p (not_not.2 m)]]; simp
 
-theorem commute (h : Within S γ) (k : Within Sᶜ δ) : Commute γ δ := LinearEquiv.ext fun x => by
-  simp only [LinearEquiv.mul_apply, h.mul_apply k, k.mul_apply (δ := γ) (by simpa)]; abel
-
 end Within
 
 def negate (p : Pt) : Aut R := Module.reflection (x := single p 1) (f := 2 • lapply p) (by simp)
@@ -47,20 +41,11 @@ theorem negate_apply : negate p x q = if q = p then -x q else x q := by simp [ne
 
 variable {K L : Lin} {Θ : L.Sub (Unit ⊕ Unit)} {X : L.Sub Unit}
 
-theorem comp_iff {A B C : L.Sub (Unit ⊕ Unit)} : (∀ x y z, Sum.elim x y ∈ A → Sum.elim y z ∈ B → Sum.elim x z ∈ C) ↔
-    A.comap (.pull (Sum.elim 0 1)) ⊓ B.comap (.pull (Sum.elim 1 2)) ≤ (C.comap (.pull (Sum.elim 0 2)) : L.Sub (Fin 3)) := by
-  have e (v : Fin 3 → L.M) (a b : Unit → Fin 3) : (Mat.pull (Sum.elim a b)).app v = Sum.elim (v ∘ a) (v ∘ b) := by ext (_ | _) <;> simp
-  simp only [SetLike.le_def, mem_inf, mem_comap, e]
-  exact ⟨fun h v m => h _ _ _ m.1 m.2, fun h x y z a b => @h ![x (), y (), z ()] ⟨a, b⟩⟩
-
 namespace Represents
 variable [Sited K] {Γ Γ' : Subgroup (Aut R)} {Θ : Aut R → K.Sub (Unit ⊕ Unit)} (h : Represents Γ Θ)
 include h
 
 theorem mono (l : Γ' ≤ Γ) : Represents Γ' Θ := ⟨fun a => h.iso (l a), fun a b => h.mul (l a) (l b), fun a => h.on (l a)⟩
-
-theorem image [Sited L] (j : SitedFieldEmbedding K L) : Represents Γ fun γ => j (Θ γ) :=
-  ⟨fun a => (h.iso a).hom _, fun a b => comp_iff.2 (by simpa using j.le_iff.2 (comp_iff.1 (h.mul a b))), fun a w => j.on (h.on a w)⟩
 
 end Represents
 

@@ -107,11 +107,6 @@ protected theorem mul (h : Tight l a) (k : Tight l b) : Tight l fun i => a i * b
   obtain ⟨s, h⟩ := h.small _ (half_pos p); obtain ⟨r, k⟩ := k.small _ (half_pos p)
   exact ⟨s + r, (h.and k).mono fun i h => by linarith [rks_mul_le s r (a i) (b i)]⟩
 
-protected theorem pow (h : Tight l a) (n : ℕ) : Tight l fun i => a i ^ n := by
-  induction n with
-  | zero => simp
-  | succ n k => simpa only [pow_succ] using k.mul h
-
 protected theorem smul (h : Tight l a) (g : 𝔖) : Tight l fun i => g • a i :=
   h.of_rks_le (by simp) ((h.lies.image g).mono (subset_univ _))
 

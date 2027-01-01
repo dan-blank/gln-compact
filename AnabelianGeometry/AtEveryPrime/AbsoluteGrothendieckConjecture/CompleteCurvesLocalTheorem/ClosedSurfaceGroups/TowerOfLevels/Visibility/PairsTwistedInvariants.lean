@@ -389,26 +389,6 @@ theorem ps_mem_one_atEveryPrime {v : X.F} (hv : v ∈ W) (hv' : v ∈ M.V) : (v,
     rw [ps_N_mem_atEveryPrime D hv hv', ps_Th_one]
     rfl⟩
 
-theorem ps_D_ex_atEveryPrime (hC : ClassesOfPointAtEveryPrime p) (hP : TransportsAndPairsExistAtEveryPrime p) (Q : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p] → Prop)
-    (h : ∀ v ∈ W, ∃ (y : SymAtEveryPrime M M) (N : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]),
-      y.Conj v ∧ y.Lat z z N ∧ Q N) : ∃ D : ps_D_atEveryPrime z W, ∀ v ∈ W, Q (D.N v) := by
-  have h1 : ∀ v ∈ W, ∃ t : TrAtEveryPrime z z, t.y.Conj v ∧ t.y.u = ps_u_atEveryPrime v ∧ Q t.N := by
-    intro v hv
-    obtain ⟨y, N, h1, h2, h3⟩ := h v hv
-    obtain ⟨t, h4, h5⟩ := hP.1 X X M M z z (ps_can_atEveryPrime hC z y v h1) N h2
-    exact ⟨t, h4 ▸ h1, h4 ▸ rfl, h5 ▸ h3⟩
-  have h2 : ∀ v, ∃ t : TrAtEveryPrime z z, v ∈ W → t.y.Conj v ∧ t.y.u = ps_u_atEveryPrime v ∧ Q t.N := by
-    intro v
-    by_cases hv : v ∈ W
-    · obtain ⟨t, ht⟩ := h1 v hv
-      exact ⟨t, fun _ => ht⟩
-    · obtain ⟨t, -⟩ := h1 1 W.one_mem
-      exact ⟨t, fun h => absurd h hv⟩
-  choose t ht using h2
-  exact ⟨⟨fun v => (t v).y, fun v => (t v).N, fun v => (t v).a, hC, fun v hv => (ht v hv).1,
-    fun v hv => (ht v hv).2.1, fun v _ => (t v).lat, fun v _ => (t v).ha⟩, fun v hv => (ht v hv).2.2⟩
-
 end
 
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.Ps
-

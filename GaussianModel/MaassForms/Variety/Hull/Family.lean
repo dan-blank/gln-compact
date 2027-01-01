@@ -95,23 +95,6 @@ theorem hullIn_mix [Fintype α] {Y : α → ∀ n, Sys (Ω n)} {w : I → α →
   filter_upwards [h, eventually_all.2 y] with n h y
   simp only [h.hull (𝓕.term n).rich (fun a => (y a).source) (h.over (𝓕.term n).le y).pos (mul_nonneg l (p n).le), Finset.sum_div, mul_div_assoc]
 
-theorem Over.sub (x : 𝓕.Over X) (s : 0 < σ) (h : ∀ᶠ n in 𝓕.𝒰, (K n).IsSub (𝓕.const n) (X n) ∧ σ * (X n).rank ≤ (K n).rank) : 𝓕.Over K := by
-  filter_upwards [x, h] with n x h using h.1.over x ((mul_pos s x.pos).trans_le h.2)
-
-theorem hullIn_sub_le (x : 𝓕.Over X) (s : 0 < σ) (h : ∀ᶠ n in 𝓕.𝒰, (K n).IsSub (𝓕.const n) (X n) ∧ σ * (X n).rank ≤ (K n).rank) (p : ∀ n, 0 < κ n)
-    (l : 0 ≤ Λ) (le : Λ ≤ Λ') : σ * (𝓕.hullIn K κ Λ' - 𝓕.hullIn K κ Λ) ≤ 𝓕.hullIn X κ Λ' - 𝓕.hullIn X κ Λ := by
-  have k := x.sub s h
-  refine le_of_tendsto_of_tendsto (((tendsto_hullIn k p (l.trans le)).sub (tendsto_hullIn k p l)).const_mul σ)
-    ((tendsto_hullIn x p (l.trans le)).sub (tendsto_hullIn x p l)) ?_
-  filter_upwards [x, k, h] with n x k h
-  have z := mul_nonneg l (p n).le
-  have i := mul_le_mul_of_nonneg_right le (p n).le
-  have := h.1.unnormalisedHull_sub_le x.source z i
-  simp only [x.raw_eq_rank_mul_hull, k.raw_eq_rank_mul_hull] at this
-  rw [← sub_div, ← sub_div, ← mul_div_assoc]
-  refine div_le_div_of_nonneg_right (le_of_mul_le_mul_left ?_ x.pos) (p n).le
-  linarith [mul_le_mul_of_nonneg_right h.2 (sub_nonneg.2 (Sys.hull_mono (X := K n) (k := 𝓕.const n) z i))]
-
 theorem covers_of_zero (h : ∀ᶠ n in 𝓕.𝒰, Sys.Covers (𝓕.const n) 0 (X n) (Y n)) : 𝓕.Covers X Y := fun _ e => h.mono fun _ h => h.mono e.le
 
 theorem Covers.refl (X) : 𝓕.Covers X X := covers_of_zero (.of_forall fun _ => .refl _ _)
@@ -127,21 +110,8 @@ theorem Covers.mul_left (h : 𝓕.Covers X Y) (z : 𝓕.Over Z) : 𝓕.Covers (Z
 theorem Covers.mul (h : 𝓕.Covers X Y) (h' : 𝓕.Covers X' Y') (x : 𝓕.Over X') (y : 𝓕.Over Y) : 𝓕.Covers (X * X') (Y * Y') :=
   (h.mul_right x).trans (h'.mul_left y)
 
-theorem Covers.pow (h : 𝓕.Covers X Y) (x : 𝓕.Over X) (y : 𝓕.Over Y) (m : ℕ) : 𝓕.Covers (X ^ m) (Y ^ m) := by
-  induction m with
-  | zero => simpa using .refl 1
-  | succ m e => simpa only [pow_succ] using e.mul h x (y.pow m)
-
-theorem Covers.slow (h : 𝓕.Covers X Y) (x : 𝓕.Over X) (y : 𝓕.Over Y) :
-    ∀ᶠ k in 𝓕.slow, 𝓕.Covers (fun n => X n ^ k n) fun n => Y n ^ k n :=
-  slow_forall_pos (fun ε e => slow_of_eventually (p := fun m n => Sys.Covers (𝓕.const n) ε (X n ^ m) (Y n ^ m)) (.of_forall fun m => h.pow x y m ε e))
-    fun _ _ _ _ l h => h.mono fun _ h => h.mono l
-
 theorem covers_mul (x : 𝓕.Over X) (y : 𝓕.Over Y) : 𝓕.Covers (X * Y) X :=
   covers_of_zero (by filter_upwards [x, y] with n using Sys.covers_mul (𝓕.term n).rich)
-
-theorem hullIn_le_mul (x : 𝓕.Over X) (y : 𝓕.Over Y) (p : ∀ n, 0 < κ n) (l : 0 ≤ Λ) : 𝓕.hullIn X κ Λ ≤ 𝓕.hullIn (X * Y) κ Λ :=
-  (covers_mul x y).hullIn_le (x.mul y) x p l
 
 theorem incl_of_zero (h : ∀ᶠ n in 𝓕.𝒰, Sys.Incl (𝓕.const n) 0 (X n) (Y n)) : 𝓕.Incl X Y := fun _ e => h.mono fun _ h => h.mono e.le
 
@@ -161,28 +131,10 @@ theorem Incl.mul_left (h : 𝓕.Incl X Y) (z : 𝓕.Over Z) : 𝓕.Incl (Z * X) 
 theorem Incl.mul (h : 𝓕.Incl X Y) (h' : 𝓕.Incl X' Y') : 𝓕.Incl (X * X') (Y * Y') :=
   Incl.comp (Y := Y * X') (fun ε e => (h ε e).mono fun _ h => h.mul_right _) fun ε e => (h' ε e).mono fun _ h => h.mul_left _
 
-theorem Incl.pow (h : 𝓕.Incl X Y) (m : ℕ) : 𝓕.Incl (X ^ m) (Y ^ m) := by
-  induction m with
-  | zero => simpa using .refl .one
-  | succ m e => simpa only [pow_succ] using e.mul h
-
 theorem Incl.covers (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.Over Y) : 𝓕.Covers Y X := fun ε e => by
   filter_upwards [h _ (half_pos e), x, y] with n h x y using (h.covers (𝓕.term n).rich x y).mono (by linarith)
 
-theorem Incl.slow (h : 𝓕.Incl X Y) (x : 𝓕.Over X) (y : 𝓕.Over Y) :
-    ∀ᶠ k in 𝓕.slow, 𝓕.Incl (fun n => X n ^ k n) fun n => Y n ^ k n :=
-  slow_forall_pos (fun ε e => slow_of_eventually (p := fun m n => Sys.Incl (𝓕.const n) ε (X n ^ m) (Y n ^ m)) (.of_forall fun m => h.pow m ε e))
-    fun _ _ _ _ l h => h.mono fun _ h => h.mono l
-
 theorem incl_mul (x : 𝓕.Over X) (y : 𝓕.Over Y) : 𝓕.Incl X (X * Y) :=
   incl_of_zero (Eventually.mono y fun n => Sys.incl_mul (𝓕.term n).rich (𝓕.term n).swaps _)
-
-theorem incl_sys (l : ∀ᶠ n in 𝓕.𝒰, C n ≤ N n) (o : 𝓕.Over fun n => sys (N n) (A n))
-    (move : Tendsto (fun n => dist (C n ⊓ A' n) (C n ⊓ A n) / exc (N n) (A n)) 𝓕.𝒰 (𝓝 0))
-    (share : Tendsto (fun n => exc (C n) (A n) / exc (N n) (A n)) 𝓕.𝒰 (𝓝 1)) :
-    𝓕.Incl (fun n => sys (C n) (A' n)) fun n => sys (N n) (A n) := fun ε e => by
-  filter_upwards [l, o, move.eventually_le_const e, share.eventually_const_le (sub_lt_self 1 e)] with n l o m s
-  have p := (Sys.over_sys.1 o).2.2
-  exact Sys.incl_sys l ((div_le_iff₀ p).1 m) (by linarith [(le_div_iff₀ p).1 s])
 
 end Maass.Varieties

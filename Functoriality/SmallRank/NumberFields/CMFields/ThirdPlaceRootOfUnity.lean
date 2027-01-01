@@ -55,23 +55,9 @@ theorem rank_le {l : ℕ} (hl : l.Prime) (F : Fld) [NumberField F]
   obtain ⟨w, e, hw⟩ := hq q
   exact e ▸ hs w hw
 
-theorem zeta (l : ℕ) [Fact l.Prime] : ∃ ζ : PadicAlgCl l, IsPrimitiveRoot ζ 53 :=
-  HasEnoughRootsOfUnity.exists_primitiveRoot (PadicAlgCl l) 53
-
 end DerivedPatching.ThirdPlaceRootOfUnity
 
 namespace LocalGlobalTorsion.T.RepresentationGluing
-
-theorem zeta53_holds : Zeta53 := by
-  intro l _ E hE
-  obtain ⟨ζ, hζ⟩ := DerivedPatching.ThirdPlaceRootOfUnity.zeta l
-  have hi : IsIntegral ℚ_[l] ζ := Algebra.IsIntegral.isIntegral ζ
-  have := IntermediateField.adjoin.finiteDimensional hi
-  refine ⟨E ⊔ IntermediateField.adjoin ℚ_[l] {ζ}, le_sup_left, inferInstance, ?_⟩
-  have hm : ζ ∈ LocalLiftingRing.OE (E ⊔ IntermediateField.adjoin ℚ_[l] {ζ}) :=
-    ⟨(le_sup_right : _ ≤ E ⊔ IntermediateField.adjoin ℚ_[l] {ζ}) (IntermediateField.mem_adjoin_simple_self ℚ_[l] ζ),
-      UnitarySimilitudeShimura.Cl.mem_Ol.2 (TameTaylorWilesSystems.ParahoricCharacters.norm_root (n := 53) (by norm_num) hζ.pow_eq_one).le⟩
-  exact ⟨⟨ζ, hm⟩, IsPrimitiveRoot.of_map_of_injective (f := (LocalLiftingRing.OE _).subtype) (hf := Subtype.val_injective) hζ⟩
 
 theorem thirdPlaceExists_holds : ThirdPlaceExists := by
   intro l _ F _ _ hB h w₀ h₀

@@ -366,9 +366,6 @@ variable {n : ℕ} (L : Lv0 n)
 theorem weightMult_cast (a : L.B) (d : W n) : (L.bt a d : ℤ) = (L.β (L.𝓑.b a)).coeff d :=
   Int.toNat_of_nonneg ((L.βn a).1 d)
 
-theorem N_cast (a c e : L.B) : (L.N a c e : ℤ) = L.𝓑.b.repr (L.𝓑.b a * L.𝓑.b c) e :=
-  Int.toNat_of_nonneg (L.𝓑.pos a c e)
-
 theorem weightMult_ne_zero_iff (a : L.B) (d : W n) : L.bt a d ≠ 0 ↔ (L.β (L.𝓑.b a)).coeff d ≠ 0 := by
   have := weightMult_cast L a d
   constructor <;> intro h <;> omega

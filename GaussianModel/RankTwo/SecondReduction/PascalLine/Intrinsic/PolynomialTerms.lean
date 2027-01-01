@@ -84,15 +84,4 @@ theorem blocks_le (h : ∀ i j k l, Γ i j → k ≤ i → k + l ≤ i + j + 1 �
   exact h _ _ _ _ g (Nat.div_le_div_right p) (s q) (fun e => ⟨Nat.div_le_div_right (u e).1, fun e' => Nat.div_le_div_right ((u e).2 e')⟩)
     fun e => ⟨Nat.div_le_div_right (v e).1, fun e' => s ((v e).2 e')⟩
 
-theorem blocks_two (n : b ≠ b') (w : ℕ) : blocks d r m b (· + · < w + 4) ⊓ blocks d r m b (w ≤ · + · + 1) ⊓ blocks d r m b' (w ≤ · + · + 1) ≤
-    blocks d r m b fun _ j => j ≤ 8 := fun f ⟨⟨p, q⟩, s⟩ => mem_terms.2 fun i j h => by
-  obtain ⟨k, l, t, x, y, z, e⟩ := exists_terms n h
-  have := Nat.div_add_div_le_add_div.trans (Nat.div_le_div_right (c := d) e)
-  have := mem_terms.1 p _ _ h
-  have := mem_terms.1 p _ _ z
-  have := mem_terms.1 q _ _ x
-  have := mem_terms.1 s _ _ y
-  beta_reduce at *
-  omega
-
 end RankTwoForms.Integers.Pascal.Intrinsic

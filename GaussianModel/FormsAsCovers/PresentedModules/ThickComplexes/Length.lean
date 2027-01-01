@@ -166,10 +166,6 @@ instance : ObjectProperty.IsSerreClass (C := GrMod 𝒜 C) N.IsThick where
   prop_of_epi f _ k := k.of_epi f
   prop_X₂_of_shortExact {T} e x z := (N.isThick_short ⟨_, _, T.zero, e⟩).2 ⟨x, z⟩
 
-theorem IsThick.twist (k : N.IsThick M) (g : G) : N.IsThick (M.twist g) := (N.isThick_iff _).2 fun a => (k (a + g)).mono fun t k =>
-  (N.injectiveAt_iff ..).1 fun ε p => ((add_right_comm a g (t • h) ▸ k.1) ε p).mono fun δ k s m =>
-    show _ ≤ rank (M.act (a + t • h + g) (a + t • h + δ • h + g) s) + ε from add_right_comm _ g (δ • h) ▸ k s m
-
 theorem IsThick.map (k : N.IsThick M) (T : C ⥤ C') [T.Additive] [PreservesFiniteLimits T] [PreservesFiniteColimits T] {c} [Scales T c] (pos : 0 < c) :
     N.IsThick (M.map T) := (N.isThick_iff _).2 fun a => (k a).mono fun _ k => (N.injectiveAt_iff ..).1 fun ε p =>
   (k.1 _ (div_pos p pos)).mono fun _ k s m => by

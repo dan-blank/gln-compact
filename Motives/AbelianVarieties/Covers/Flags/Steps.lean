@@ -39,11 +39,6 @@ structure Steps {V : Type*} [PartialOrder V] [BoundedOrder V] (a b : ℝ) (g : �
   top : ∀ t < a, g t = ⊤
   bot : ∀ t > b, g t = ⊥
 
-namespace Steps
-theorem comp (h : Steps a b g) (f : GaussianFoundations.Flag.Map L L') : Steps a b (f ∘ g) :=
-  ⟨fun _ _ l => f.mono (h.anti l), fun t p => (congrArg f (h.top t p)).trans f.top, fun t p => (congrArg f (h.bot t p)).trans f.bot⟩
-end Steps
-
 @[simp] theorem ofSteps_step (y : GaussianFoundations.Flag L) (h : GaussianFoundations.Flag.Tame (step y)) : GaussianFoundations.Flag.reg (step y) h = y :=
   GaussianFoundations.Flag.ext_ae (GaussianFoundations.Flag.reg_ae h)
 theorem len_eq_integral (h : y ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b)) (hab : a ≤ b) :
@@ -51,8 +46,6 @@ theorem len_eq_integral (h : y ∈ Set.Icc (GaussianFoundations.Flag.const a) (G
   FiniteCoverTheory.Flags.len_eq_integral h hab
 theorem gap_eq_integral (y z : GaussianFoundations.Flag L) : GaussianFoundations.Flag.excess y z 0 = ∫ t, GaussianFoundations.exc (step y t) (step z t) :=
   (y.integrates_excess₂ z).eq.symm ▸ by simp only [GaussianFoundations.Flag.excess, sub_zero]
-theorem d1_eq_integral (y z : GaussianFoundations.Flag L) : dist₁ y z = ∫ t, dist (step y t) (step z t) :=
-  (y.integrates_dist z).eq.symm
 theorem pair_eq_integral (h : y ∈ Set.Icc (GaussianFoundations.Flag.const a) (GaussianFoundations.Flag.const b)) (hab : a ≤ b) (z : GaussianFoundations.Flag L) :
     GaussianFoundations.Flag.pair y z = a * GaussianFoundations.Flag.mean z + ∫ t in a..b, GaussianFoundations.Flag.pair (GaussianFoundations.Flag.ind (step y t)) z :=
   FiniteCoverTheory.Flags.pair_eq_integral h hab z

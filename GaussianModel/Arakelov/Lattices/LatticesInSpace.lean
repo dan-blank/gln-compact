@@ -60,8 +60,6 @@ theorem has_pull : Has (N'.pull g) F f ↔ Has N' F (g ∘ₗ f) := .rfl
 namespace Has
 theorem mono (l : N ≤ P) (h : Has N F f) : Has P F f := Colon.mono l h
 theorem add (h : Has N F f) (k : Has N F f') : Has N F (f + f') := Colon.add h k
-theorem neg (h : Has N F f) : Has N F (-f) := by simpa [Has, Colon] using h
-theorem sub (h : Has N F f) (k : Has N F f') : Has N F (f - f') := sub_eq_add_neg f f' ▸ h.add k.neg
 theorem of_mem (h : piece X f ∈ N) : Has N X f := has_iff.2 ⟨ι, ‹_›, X, 1, by simpa⟩
 theorem push (h : Has N F f) (g : V →ₗ[Tame] V') : Has (N.push g) F (g ∘ₗ f) := has_pull.1 (h.mono (Submodule.le_comap_map ..))
 

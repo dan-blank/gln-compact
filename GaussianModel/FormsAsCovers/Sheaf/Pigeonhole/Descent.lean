@@ -42,16 +42,4 @@ theorem exists_family {x y} (h : (points P).Comb W x y) : ∃ f, Rep f y ∧ (f,
     obtain ⟨b, r⟩ := exists_rep (R := K) a
     exact ⟨_, (Rep.const _).mul ((exists_hom P.W (emb K F)).choose_spec r), P.mem_span m r, fun ω => Submodule.smul_mem _ (MulOpposite.op (b ω)) (Submodule.subset_span m)⟩
 
-theorem sharp (h : P.Sees W (2 + Fintype.card β) n (ε / 2)) (p : 0 < (n : ℝ)) (q : 0 < ε) : (points P).Sharp β W n ε := by
-  have this {ι κ : Type} [Fintype ι] [Fintype κ] {x : ι → κ → _} {y : ι → κ → _} (l : Fintype.card ι + Fintype.card κ ≤ 2 + Fintype.card β)
-      (c : ∀ i j, (points P).Comb W (x i j) (y i j)) : |Mx.rk (.of y) - (∑ v ∈ .range n, Mx.rk (.of (x · · v))) / n| ≤ ε / 2 := by
-    choose f r m _ using fun i j => exists_family (c i j)
-    exact le_of_tendsto ((Rep.tendsto_rk r).sub_const _).abs (by simpa using h f x (.range n) l m (by simp))
-  refine ⟨fun c l => ?_, fun {x y} c l => ?_⟩
-  · have := (abs_le.1 (this (ι := Unit) (κ := Unit) (by simp) fun _ _ => c)).1
-    simp only [Mx.rk_unit, Matrix.of_apply, rkOf_field, Finset.sum_range] at this
-    linarith [(le_div_iff₀ p).2 l]
-  have k : ∑ v ∈ .range n, Mx.rk (.of (x · · v)) ≤ n := (Finset.sum_le_sum fun v m => l v (Finset.mem_range.1 m)).trans (by simp)
-  linarith [(abs_le.1 (this (by simp) c)).2, (div_le_one p).2 k]
-
 end FormsAsCovers.Sheaf.Pigeon

@@ -1,6 +1,7 @@
 import Mathlib
 import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.CyclicTuples
-import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.SingleWord
+import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.Multipliers
+import AnabelianGeometry.Foundations.PadicHodgeTheory.LocalFrobeniusModules.HeightsAndLattices
 
 noncomputable section
 

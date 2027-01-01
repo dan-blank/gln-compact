@@ -35,9 +35,6 @@ theorem sum_mul_sum (h : P' * y = y) : A.sum B x * B.sum C y = A.sum C (x * y) :
 theorem mul_sum (h : y ⫫ A.a) : y * A.sum B x = A.sum B (y * x) := by
   simp only [sum_apply, Finset.mul_sum, ← mul_assoc, fun l => (h.symm.apply l).commute.eq]
 
-theorem sum_mul (h : y ⫫ B.b) : A.sum B x * y = A.sum B (x * y) := by
-  simp only [sum_apply, Finset.sum_mul, mul_assoc, fun l => (h.symm.apply l).commute.eq]
-
 theorem rank_sum (h : P * x = x) (k : x * P' = x) : ‖A.sum B x‖ = n * ‖x‖ := by
   have h' y : P * (x * y) = x * y := by rw [← mul_assoc, h]
   have k' y : x * (P' * y) = x * y := by rw [← mul_assoc, k]

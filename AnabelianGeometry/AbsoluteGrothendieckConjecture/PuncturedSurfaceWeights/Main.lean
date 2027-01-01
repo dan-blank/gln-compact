@@ -48,10 +48,6 @@ theorem supportFinitelyManyProcyclic_of_sharpCount (hDBL : ExistsSurfaceDouble p
     (hFIN : AuxiliaryFinalStatement p) (hKR3 : OrthogonalProcyclicSharpCount p) : SupportFinitelyManyProcyclic p :=
   OrthogonalWeightsDouble.z1fin_of p hDBL hGRP (ActionOnDouble.phi_main_of p hLOC) hSC hFIN hKR3
 
-theorem cuspSupportTripod_of_sharpCount (hDBL : ExistsSurfaceDouble p) (hGRP : MaximalityPassesToDouble p) (hCuspFormOfCuspidalRep : CuspProperties p) (hLOC : LocalProperty p)
-    (hSC : SC_Cut p) (hORC : CuspLiftsOrthogonal p) (hKR3 : OrthogonalProcyclicSharpCount p) : CuspSupportTripod p :=
-  OrthogonalWeightsDouble.z03_of p hDBL hGRP hCuspFormOfCuspidalRep (ActionOnDouble.phi_main_of p hLOC) hSC hORC hKR3
-
 theorem orthogonal_procyclic_sharp_count : OrthogonalProcyclicSharpCount p := SharpEdgeCount.orthogonalProcyclicSharpCount_holds p
 
 theorem cuspDifferenceLowersWeight_holds₂ : CuspProperties p := CuspGroups₂.cusp_main_of p (SurfaceGroupDouble.dbl_main p)
@@ -62,10 +58,6 @@ theorem cuspSupportOfNoStableClass_of_localVanishing (hLOC : LocalProperty p) : 
 theorem supportFinitelyManyProcyclic_of_localVanishing (hLOC : LocalProperty p) : SupportFinitelyManyProcyclic p :=
   supportFinitelyManyProcyclic_of_sharpCount p (SurfaceGroupDouble.dbl_main p) (CuspGroups₂.grp_main p) hLOC (WeightOfLifts.sc_main p) (CuspGroups₂.fin_main p)
     (orthogonal_procyclic_sharp_count p)
-
-theorem cuspSupportTripod_of_localVanishing (hLOC : LocalProperty p) : CuspSupportTripod p :=
-  cuspSupportTripod_of_sharpCount p (SurfaceGroupDouble.dbl_main p) (CuspGroups₂.grp_main p) (cuspDifferenceLowersWeight_holds₂ p) hLOC (WeightOfLifts.sc_main p)
-    (ORC.cusp_lifts_orthogonal p) (orthogonal_procyclic_sharp_count p)
 
 theorem genusZeroWeightsOfCuspSupport_of_localVanishing (hLOC : LocalProperty p) (hKAP : KappaProperty p) (hLNK : MomentEqIndexMulDistribution p) : genusZeroWeightsOfCuspSupport p := by
   intro H0 F _ _ _ _ _ _ ρ g n α β x hM hZ
@@ -85,8 +77,6 @@ theorem vanishingOfLocalVanishing_holds₂ : LocalProperty p := CuspGroups₂.lo
 theorem cuspSupportOfNoStableClass_holds : CuspSupportOfNoStableClass p := cuspSupportOfNoStableClass_of_localVanishing p (vanishingOfLocalVanishing_holds₂ p)
 
 theorem supportFinitelyManyProcyclic_holds : SupportFinitelyManyProcyclic p := supportFinitelyManyProcyclic_of_localVanishing p (vanishingOfLocalVanishing_holds₂ p)
-
-theorem cuspSupportTripod_holds : CuspSupportTripod p := cuspSupportTripod_of_localVanishing p (vanishingOfLocalVanishing_holds₂ p)
 
 theorem distributionPerCuspOfCuspSupport_of_cuspDistribution (hKAP : KappaProperty p) : distributionPerCuspOfCuspSupport p := CuspDistributionFormula.oneDistributionPerCusp_of_cuspDistribution p (cuspDifferenceLowersWeight_holds₂ p) hKAP (CharacterAverageTrace.momentEqIndexMulDistribution_holds p)
 

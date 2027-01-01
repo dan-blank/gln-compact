@@ -19,8 +19,6 @@ def Lin.Sub.stabilizerSubalgebra (X : L.Sub ι) [Finite ι] : Subalgebra k (End 
   add_mem' h h' x m := fun_add_mem (h x m) (h' x m)
   algebraMap_mem' a _ := X.smul_mem a
 
-theorem Lin.Sub.mem_keepers [Finite ι] {X : L.Sub ι} {r} : r ∈ X.stabilizerSubalgebra k ↔ ∀ x ∈ X, (fun i => r (x i)) ∈ X := .rfl
-
 namespace Points.Construction
 variable [Fintype ι] [Fintype κ]
 

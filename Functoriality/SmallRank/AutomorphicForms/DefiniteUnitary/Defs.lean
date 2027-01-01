@@ -85,19 +85,6 @@ def SystemSmallAuxiliaryLevel : Prop := ∀ (l a : ℕ) [Fact l.Prime] (K : Fld)
       Sys (kp K) K T (red R') (fun _ P σ => (l : Zb) ∈ P → TameTaylorWilesSystems.Box a (a - 1) K P σ) M₀ ∧
       (∃ x, AutomorphyLiftingStatement.Iso (Gal K) (gen R') (gen ((M₀ ()).r x))) ∧
       ∀ x, ∃ π, Out ι π' π ((M₀ ()).r x) ∅ {P | Same (kp K) P₃ P} ∅
-open PolarisedDeformation in
-def SystemLargePrime : Prop := ∀ a : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι
-  (π' : Cusp K (Fin a)) R' (Y : TameTypeData l a) (T : Finset (Ideal Zb)), Known K ι π' R' ∅ → IsDefiniteUnitaryBaseField l a K →
-  Lrg C l K → Y.Ok K ∅ (red R') → Y.T ⊆ T → Cov l K T (Y.U K) →
-  ∃ E₀ : Cf l, FiniteDimensional ℚ_[l] E₀ ∧ ∀ E, E₀ ≤ E → Res (kp K) K T E (red R') →
-    ∃ (d : ℕ) (M₀ : Bool → HeckeModule E (Gal K) a (Fin d → OE E)), Sys (kp K) K T (red R') (Y.S K) M₀ ∧
-      ∀ b x, ∃ π, Out ι π' π ((M₀ b).r x) ∅ (Y.U K) ∅ ∧ Y.Lev ι b π
-open PolarisedDeformation in
-def CuspFormLocalPropertyOddRank : Prop := ∀ n : ℕ, ∃ C : ℕ, ∀ (l : ℕ) [Fact l.Prime] (K : Fld) [NumberField K] ι
-  (π : Cusp K (Fin n)) (R : Rep n (Ol l)) (P : Ideal Zb) (s : ℕ) (b : Fin s → ℕ) (τ : G), Rg π → π.Wt 0 →
-  IsAttachedIntegerExponent π ι (hf n) R → IsDefiniteUnitaryBaseField l n K → Lrg C l K → Irr (Gal K) (red R) →
-  (∀ P' : Ideal Zb, (l : Zb) ∈ P' → P'.IsMaximal → Sph π P') → (l : Zb) ∉ P → Spl K P → loc K P ≤ Gal (cyc l) →
-  (∀ g ∈ loc K P, red R g = 1) → TameTaylorWilesSystems.GeneratesProLInertia l K P τ → HasParahoricFixedVector π P b → TameTaylorWilesSystems.JordanTypeEquations b (fun _ => 1) (gen R τ).val
 end AutomorphyLifting
 end
 end
@@ -222,29 +209,6 @@ theorem setup0_ex {P : Ideal Zb} (hP : P.IsMaximal) (hlP : (l : Zb) ∉ P) (hsP 
     · exact hQap w hw P' (g • P) hov' hov hs
 
 variable {a : ℕ}
-
-theorem occ_of_inf_parahoric_ne_bot {ι : Ql l ≃+* ℂ} (𝒢 : DefiniteUnitaryGroupDatum l a K ∅) (𝒟 : UD0 𝒢 ι 0)
-    {T : Finset (Ideal Zb)} (Q : Finset (Pl K)) (J : ∀ w : Pl K, Subgroup (Gv w a)) {w : Pl K} (hw : w ∉ Q)
-    (b : Fin a → ℕ) (D' : Fac (PolarisedDeformation.kp K) K T a 𝒢.Γ (𝒢.D.levelAtPlaces Q J)) (hDp : D'.p = 𝒢.D.p) {E : Cf l}
-    {τ : 𝒢.Γ → Matrix (Fin 𝒢.n × Fin 𝒟.d) (Fin 𝒢.n × Fin 𝒟.d) (OE E)} (𝒜 : AutomorphyLifting.LR.Aut D' 𝒢.Δ E τ)
-    (e : 𝒜.X ≃ 𝒟.X) (hτ : ∀ g i j, (τ g i j : Ql l) = 𝒢.τ 𝒟.ξ g i j) (hV : ∀ x, 𝒜.V x = 𝒟.V (e x))
-    (x : 𝒜.X) (hg : 𝒟.V (e x) ⊓ 𝒢.D.CharacterIsotypicForms 𝒢.Δ (𝒢.τ 𝒟.ξ) (insert w Q) (Function.update J w (Par w b)) 1 ≠ ⊥) :
-    𝒜.OccursAtLevel {w} (fun _ => b) 1 x := by
-  unfold AutomorphyLifting.LR.Aut.OccursAtLevel
-  rw [hV]
-  convert hg using 2
-  unfold Fac.S Fac.CharacterIsotypicForms
-  rw [levelAtPlaces_insert 𝒢.D Q J hw]
-  have hl : D'.lev {w} (fun _ => b) = 𝒢.D.levelAtPlaces Q J ⊓ (Par w b).comap (𝒢.D.p w) := by
-    simp [Fac.lev, hDp]
-  rw [hl]
-  congr 1
-  funext g
-  simp only [Finset.prod_singleton, Pi.one_apply, Finset.prod_const_one, one_smul]
-  have : chB w b (1 : Fin a → Fv w → Ql l) (D'.p w g⁻¹) = 1 := by simp [chB]
-  rw [this, one_smul]
-  ext i j
-  simp [hτ]
 
 end UnitaryLevelSystem
 end AutomorphyLifting

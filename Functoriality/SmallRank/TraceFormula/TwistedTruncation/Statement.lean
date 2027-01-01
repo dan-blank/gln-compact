@@ -119,21 +119,6 @@ def ConstantTermStep : Prop := ∀ (E : Type) [Field E] [NumberField E] [IsCMFie
       ∀ w (y : GC N), inM I' (y : Matrix (Fin N) (Fin N) ℂ) → t'.fi w y = complexRelativeConstantTerm I I' (t.fi w) y
 def MeasurableIwasawaPartExists : Prop := ∀ (E : Type) [Field E] [NumberField E] (N : ℕ) [MeasurableSpace (AdelicGeneralLinear E N)] [BorelSpace (AdelicGeneralLinear E N)] (I I' : Finset ℕ),
   I ⊆ I' → ∃ β : AdelicGeneralLinear E N → AdelicGeneralLinear E N, Measurable β ∧ IwP I I' β
-def LeviBreakInduction : Prop := DegreeInvariance → ∀ (h2 : DegreeSupermodularNorthcott), DegreeDuality → PolygonSymmetryOfKernelSupport → MahlerCompactness → ∀ (E : Type) [Field E] [NumberField E] [IsCMField E] (N : ℕ)
-  [MeasurableSpace (AdelicGeneralLinear E N)] [BorelSpace (AdelicGeneralLinear E N)], LocLem' (N := N) → ConstantTermIsLevelData (N := N) → ConstantTermsCompose (N := N) →
-  ∀ (B : Finset (Fin (N / 2))) (U : Finset (AutomorphicRepresentationsGL.CP E)) (J : Subgroup (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E)))
-    (δ : AutomorphicRepresentationsGL.CP E → Type) [∀ i, Fintype (δ i)] [∀ i, DecidableEq (δ i)] (w : ∀ i, (SymmetricComplexGL N).CoefficientSystem (δ i))
-    (μ : Measure (AdelicLeviType E N (SymmetricBreakSet N B))) (α : AdelicLeviType E N (SymmetricBreakSet N B) → ℝ),
-    B.Nonempty → N / 2 + 1 ≤ U.card + B.card → IsOpen (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) →
-    IsCompact (J : Set (GL (Fin N) (AutomorphicRepresentationsGL.FiniteAdeles₄ E))) → μ.IsHaarMeasure →
-    FdW ((RationalLeviTwoPowerGroup E (N := N) (SymmetricBreakSet N B)).subgroupOf (AdelicLevi₂ E (SymmetricBreakSet N B))) α →
-  ∃ (r r' : ℕ) (C C' T1 : ℝ), ∀ (R Bd T c : ℝ) (ρ : Fin (N / 2) → ℝ → ℝ) (t : ProductTestFunction₄ E N)
-    (k : ∀ i, GC N → CochainMatrix N (δ i)), 1 ≤ R → 1 ≤ Bd → T1 * R ≤ T → IsAdmissibleProfile N B r' c ρ →
-    (∀ i ∈ U, Chain (w i) (k i) ∧ (∀ y, k i y ≠ 0 → memExpEntryBall R y) ∧ CnK r (k i) ≤ Bd ∧
-      ∀ m : GC N, inM (SymmetricBreakSet N B) (m : Matrix (Fin N) (Fin N) ℂ) → t.fi i m = cT (SymmetricBreakSet N B) (fun y => fk (w i) (k i) (AntidiagonalPermGL N * y)) m) →
-    LeviLevelData (SymmetricBreakSet N B) (SymmetricBreakSet N B) J R r Bd (↑U)ᶜ t →
-    ‖LevelIntegral (SymmetricBreakSet N B) μ α (fun m => ProfileProduct N ρ T (halfPolygonVector h2 m) * standardFlagPolygonIndicator h2 (SymmetricBreakSet N B) m) t.fn id‖ ≤
-      C' * c ^ (N / 2) * Real.exp (C * R) * Bd ^ (Fintype.card (AutomorphicRepresentationsGL.CP E) + 1) * Real.exp (-T)
 end C
 end TwistedTraceFormula
 end

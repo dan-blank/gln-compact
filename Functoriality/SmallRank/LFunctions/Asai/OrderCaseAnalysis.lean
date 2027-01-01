@@ -301,16 +301,6 @@ theorem satake_relation_of_dual_conj (I : In) (hPl : AutomorphicTensorProduct.Pl
   unfold E
   filter_upwards [sides I hPl C ρ₁ u t] with w a _
   rw [← a.1, ← a.2, e']
-theorem dual_conj_of_satake_relation_split (I : In) (hPl : AutomorphicTensorProduct.Places) (C : CycExt k k' 2 s σ η) (hS : SplitStrongMultiplicityOne₃) (hCM : IsCMField k) (ρ₁ : CF k') (u : ρ₁.f.Unitary) (t : ℝ)
-    (h : E (fun w => CMBaseChange.tau σ w ≠ w) σ ρ₁ t) : RankinSelbergTheory.Du ρ₁.f (ρ₁.f.cj σ) t := by
-  have key := hS k k' s σ η C (Or.inr hCM) (cf ((ρ₁.f.cj σ).twAbs ((t : ℂ) * Complex.I)) ρ₁.2) (cf ρ₁.f.dual ρ₁.2)
-    ((AutomorphicRepresentationsGL.ArthurClozelStrongLifting.unitary_cj_of_unitary u σ).abs t) u.dual (by
-      unfold E at h
-      filter_upwards [sides I hPl C ρ₁ u t, h] with w a b n
-      rw [isobaricSatake_singleton₄, isobaricSatake_singleton₄]
-      exact a.1.trans ((b n).trans a.2.symm))
-  have e1 := congrArg Subtype.val key
-  exact ⟨rfl, eq_of_heq (Sigma.mk.inj e1).2⟩
 theorem dual_twist_parameter_unique (hP : RankinSelbergTheory.Part) {n m : ℕ} (π : Cusp k (Fin n)) (π' : Cusp k (Fin m)) (S) (α β) (hn : 0 < n) (hm : 0 < m)
     (u : π.Unitary) (u' : π'.Unitary) (a : RankinSelbergTheory.Sat π S α) (b : RankinSelbergTheory.Sat π' S β) {t t' : ℝ} (d : RankinSelbergTheory.Du π π' t) (d' : RankinSelbergTheory.Du π π' t') : t = t' := by
   have P := hP k n m π π' S α β hn hm u u' a b
@@ -374,101 +364,7 @@ theorem isConjugateSelfDualTwist_of_all_places {h : k ≤ k'} {G : AutomorphicTe
     (H : IsConjugateSelfDualTwist₂ (fun _ => True) h σ ρ c t) : IsConjugateSelfDualTwist₂ G h σ ρ c t := by
   unfold IsConjugateSelfDualTwist₂ at H ⊢
   filter_upwards [H] with w a _ using a trivial
-theorem fin (I : In) (hPl : AutomorphicTensorProduct.Places) {s} {σ : k' ≃+* k'} {η : Hecke k} (C : CycExt k k' 2 s σ η) (hS : SplitStrongMultiplicityOne₃) (hCM : IsCMField k)
-    (ρ : CF k') (g g₂ : Hecke k') (u₁ : (CuspFormTwist ρ g).f.Unitary) (c : AutomorphicTensorProduct.Pl k → ℂ)
-    (hg : ∀ᶠ v in cofinite, ∏ w ∈ ov C.le v, cx g w = c v) (hg₂ : ∀ᶠ v in cofinite, ∏ w ∈ ov C.le v, cx g₂ w = c v * cx η v)
-    (S' : Finset (AutomorphicTensorProduct.Pl k)) {t₁ t₂ x₁ x₂ : ℝ} {f₁ f₂ : ℂ → ℂ} (d₁ : Differentiable ℂ f₁) (d₂ : Differentiable ℂ f₂)
-    (p₁ : ∀ z : ℂ, x₁ < z.re → ∃ a, HasProd (fun v : {v // v ∉ S'} => (evq v.1 (CMBaseChange.asE C.le {CuspFormTwist ρ g} v.1) z)⁻¹) a ∧ f₁ z = (z - 1 - t₁ * Complex.I) * a)
-    (p₂ : ∀ z : ℂ, x₂ < z.re → ∃ a, HasProd (fun v : {v // v ∉ S'} => (evq v.1 (CMBaseChange.asE C.le {CuspFormTwist ρ g₂} v.1) z)⁻¹) a ∧ f₂ z = (z - 1 - t₂ * Complex.I) * a)
-    (n₁ : f₁ (1 + t₁ * Complex.I) ≠ 0 → IsConjugateSelfDualTwist₂ (fun w => CMBaseChange.tau σ w ≠ w) C.le σ (CuspFormTwist ρ g) (fun _ => 1) t₁)
-    (n₂ : f₂ (1 + t₂ * Complex.I) ≠ 0 → IsConjugateSelfDualTwist₂ (fun w => CMBaseChange.tau σ w ≠ w) C.le σ (CuspFormTwist ρ g₂) (fun _ => 1) t₂)
-    (b1 : ∀ v ∉ S', ∀ z : ℂ, evq v (CMBaseChange.asE C.le {CuspFormTwist ρ g} v) z = (CMBaseChange.asE C.le {ρ} v).eval (c v * (SymplecticTransfer.qv v : ℂ) ^ (-z)))
-    (b2 : ∀ v ∉ S', ∀ z : ℂ, evq v (CMBaseChange.asE C.le {CuspFormTwist ρ g₂} v) z = (CMBaseChange.asE C.le {ρ} v).eval (c v * cx η v * (SymplecticTransfer.qv v : ℂ) ^ (-z)))
-    (b3 : ∀ v ∉ S', ∀ z : ℂ, ∏ w ∈ ov C.le v, (RankinSelbergTheory.eul (UnitarityOfLifts.sa I.glob (CuspFormTwist ρ g) w) (UnitarityOfLifts.sa I.glob (cf ((CuspFormTwist ρ g).f.cj σ) ρ.2) w) ((SymplecticTransfer.qv w : ℂ) ^ (-z)))⁻¹ =
-      ((CMBaseChange.asE C.le {ρ} v).eval (c v * (SymplecticTransfer.qv v : ℂ) ^ (-z)))⁻¹ * ((CMBaseChange.asE C.le {ρ} v).eval (c v * cx η v * (SymplecticTransfer.qv v : ℂ) ^ (-z)))⁻¹)
-    (b4 : ∀ v ∉ S', ∀ w ∈ ov C.le v, ((CuspFormTwist ρ g).f.loc w).Sph ∧ ((cf ((CuspFormTwist ρ g).f.cj σ) ρ.2).f.loc w).Sph) :
-    ((∀ t, ¬ IsConjugateSelfDualTwist₂ (fun _ => True) C.le σ ρ c t) → AsL C.le ρ c S' 1 ∧ AsL C.le ρ (fun v => c v * cx η v) S' 1) ∧
-    ∀ t : ℝ, IsConjugateSelfDualTwist₂ (fun _ => True) C.le σ ρ c t →
-      (AsL C.le ρ c S' (fun s => s - 1 - t * Complex.I) ∧ AsL C.le ρ (fun v => c v * cx η v) S' 1) ∨
-      (AsL C.le ρ c S' 1 ∧ AsL C.le ρ (fun v => c v * cx η v) S' fun s => s - 1 - t * Complex.I) := by
-  have uc : (cf ((CuspFormTwist ρ g).f.cj σ) ρ.2).f.Unitary := AutomorphicRepresentationsGL.ArthurClozelStrongLifting.unitary_cj_of_unitary u₁ σ
-  have hG := I.glob
-  let S'' := S'.biUnion (ov C.le)
-  have good : ∀ w ∉ S'', ((CuspFormTwist ρ g).f.loc w).Sph ∧ ((cf ((CuspFormTwist ρ g).f.cj σ) ρ.2).f.loc w).Sph := fun w hw =>
-    b4 (und C.le w) (fun m => hw (Finset.mem_biUnion.2 ⟨_, m, BaseChangeAndInduction.UnitarityOfLifts.mem_placesOver₇.2 rfl⟩)) w (BaseChangeAndInduction.UnitarityOfLifts.mem_placesOver₇.2 rfl)
-  have sA : RankinSelbergTheory.Sat (CuspFormTwist ρ g).f S'' (UnitarityOfLifts.sa hG (CuspFormTwist ρ g)) := fun w hw => (UnitarityOfLifts.sa_spec hG _ w (good w hw).1).1
-  have sB : RankinSelbergTheory.Sat (cf ((CuspFormTwist ρ g).f.cj σ) ρ.2).f S'' (UnitarityOfLifts.sa hG (cf ((CuspFormTwist ρ g).f.cj σ) ρ.2)) := fun w hw => (UnitarityOfLifts.sa_spec hG _ w (good w hw).2).1
-  have P := I.part k' _ _ (CuspFormTwist ρ g).f (cf ((CuspFormTwist ρ g).f.cj σ) ρ.2).f S'' _ _ ρ.2 ρ.2 u₁ uc sA sB
-  have A := pa p₁ b1
-  have B := pa (c := fun v => c v * cx η v) p₂ b2
-  let X : ℝ := max 1 (max x₁ x₂)
-  have y0 : ∀ z : ℂ, X < z.re → 1 < z.re := fun z hz => lt_of_le_of_lt (le_max_left _ _) hz
-  have y1 : ∀ z : ℂ, X < z.re → x₁ < z.re := fun z hz => lt_of_le_of_lt ((le_max_left _ _).trans (le_max_right _ _)) hz
-  have y2 : ∀ z : ℂ, X < z.re → x₂ < z.re := fun z hz => lt_of_le_of_lt ((le_max_right _ _).trans (le_max_right _ _)) hz
-  have LS : ∀ L, RankinSelbergTheory.IsPartialRankinSelbergL S'' (UnitarityOfLifts.sa hG (CuspFormTwist ρ g)) (UnitarityOfLifts.sa hG (cf ((CuspFormTwist ρ g).f.cj σ) ρ.2)) L → ∀ z : ℂ, X < z.re →
-      L z = PartialAsaiProduct C.le ρ c S' z * PartialAsaiProduct C.le ρ (fun v => c v * cx η v) S' z := by
-    intro L hL z hz
-    have h1 := BaseChangeAndInduction.UnitarityOfLifts.regroup C.le S' (fun w => (RankinSelbergTheory.eul (UnitarityOfLifts.sa hG (CuspFormTwist ρ g) w) (UnitarityOfLifts.sa hG (cf ((CuspFormTwist ρ g).f.cj σ) ρ.2) w) ((SymplecticTransfer.qv w : ℂ) ^ (-z)))⁻¹) _ (hL z (y0 z hz))
-    have h2 := (A z (y1 z hz)).1.mul (B z (y2 z hz)).1
-    have e : (fun v : {v // v ∉ S'} => ∏ w ∈ ov C.le v.1, (RankinSelbergTheory.eul (UnitarityOfLifts.sa hG (CuspFormTwist ρ g) w) (UnitarityOfLifts.sa hG (cf ((CuspFormTwist ρ g).f.cj σ) ρ.2) w) ((SymplecticTransfer.qv w : ℂ) ^ (-z)))⁻¹) =
-        fun v : {v // v ∉ S'} => ((CMBaseChange.asE C.le {ρ} v.1).eval (c v.1 * (SymplecticTransfer.qv v.1 : ℂ) ^ (-z)))⁻¹ * ((CMBaseChange.asE C.le {ρ} v.1).eval (c v.1 * cx η v.1 * (SymplecticTransfer.qv v.1 : ℂ) ^ (-z)))⁻¹ :=
-      funext fun v => b3 v.1 v.2 z
-    rw [e] at h1
-    exact h1.unique h2
-  have T1 := fun (G : AutomorphicTensorProduct.Pl k' → Prop) (t : ℝ) => E_tw hG hPl C ρ g c (eventually_cx_tau_mul_cx hPl C g c hg) G t
-  have D1 : f₁ (1 + t₁ * Complex.I) ≠ 0 → RankinSelbergTheory.Du (CuspFormTwist ρ g).f ((CuspFormTwist ρ g).f.cj σ) t₁ := fun h =>
-    dual_conj_of_satake_relation_split I hPl C hS hCM _ u₁ t₁ ((E_one C.le _ _ _).2 (n₁ h))
-  have D2 : f₂ (1 + t₂ * Complex.I) ≠ 0 → RankinSelbergTheory.Du (CuspFormTwist ρ g).f ((CuspFormTwist ρ g).f.cj σ) t₂ := fun h =>
-    dual_conj_of_satake_relation_split I hPl C hS hCM _ u₁ t₂ ((T1 _ t₂).2 (isConjugateSelfDualTwist_of_mul_quadraticChar hPl C ρ c t₂
-      ((E_tw hG hPl C ρ g₂ _ (eventually_cx_tau_mul_cx hPl C g₂ _ hg₂) _ t₂).1 ((E_one C.le _ _ _).2 (n₂ h)))))
-  have ha : ∀ z : ℂ, X < z.re → f₁ z = (z - (1 + t₁ * Complex.I)) * PartialAsaiProduct C.le ρ c S' z := fun z hz => (A z (y1 z hz)).2
-  have hb : ∀ z : ℂ, X < z.re → f₂ z = (z - (1 + t₂ * Complex.I)) * PartialAsaiProduct C.le ρ (fun v => c v * cx η v) S' z := fun z hz => (B z (y2 z hz)).2
-  have qa : ∀ z : ℂ, X < z.re → _ := fun z hz => (A z (y1 z hz)).1
-  have qb : ∀ z : ℂ, X < z.re → _ := fun z hz => (B z (y2 z hz)).1
-  refine ⟨fun hno => ?_, fun t hC => ?_⟩
-  · have nd : ∀ t, ¬ RankinSelbergTheory.Du (CuspFormTwist ρ g).f ((CuspFormTwist ρ g).f.cj σ) t := fun t d => hno t ((T1 _ t).1 (satake_relation_of_dual_conj I hPl C _ u₁ t _ d))
-    obtain ⟨L, dL, -, hL, hL0⟩ := P.1 nd
-    have R := core_none d₁ d₂ ha hb dL hL0 (fun z hz => LS L hL z hz)
-      (by_contra fun h => nd _ (D1 h)) (by_contra fun h => nd _ (D2 h))
-    exact ⟨asaiL_of_hasProd R.1 qa, asaiL_of_hasProd R.2 qb⟩
-  · have d : RankinSelbergTheory.Du (CuspFormTwist ρ g).f ((CuspFormTwist ρ g).f.cj σ) t := dual_conj_of_satake_relation_split I hPl C hS hCM _ u₁ t ((T1 _ t).2 (isConjugateSelfDualTwist_of_all_places hC))
-    obtain ⟨F, L, dF, -, hL, hF0, e⟩ := P.2 t d
-    have eP : (fun s : ℂ => s - 1 - t * Complex.I) = fun s => s - (1 + t * Complex.I) := by funext s; ring
-    have R := core_pole (c := 1 + t * Complex.I) (by simp) d₁ d₂ ha hb dF hF0
-      (fun z hz => by rw [e z (y0 z hz), LS L hL z hz]; ring)
-      (fun h => by rw [dual_twist_parameter_unique I.part _ _ S'' _ _ ρ.2 ρ.2 u₁ uc sA sB (D1 h) d])
-      (fun h => by rw [dual_twist_parameter_unique I.part _ _ S'' _ _ ρ.2 ρ.2 u₁ uc sA sB (D2 h) d])
-    rw [eP]
-    rcases R with ⟨r1, r2⟩ | ⟨r1, r2⟩
-    · exact Or.inl ⟨asaiL_of_hasProd r1 qa, asaiL_of_hasProd r2 qb⟩
-    · exact Or.inr ⟨asaiL_of_hasProd r1 qa, asaiL_of_hasProd r2 qb⟩
 end AsaiOrderAnalysis
-theorem asF (I : AutomorphicTensorProduct.In) (hP : FlickerIntegralPole) (hE : UnramifiedHeckeExtension) (hS : SplitStrongMultiplicityOne₃) : AsF := by
-  intro k k' _ _ s σ η C hCM ρ χ uρ uχ
-  have hPl : AutomorphicTensorProduct.Places := AutomorphicTensorProduct.places
-  haveI := hCM
-  have hTC : IsTotallyComplex k := inferInstance
-  have uη : UH η := BaseChangeAndInduction.isUnitaryHeckeCharacter_of_cyclic_prime C Nat.prime_two
-  have uχη : UH (χ.mul η) := fun a => by
-    show ‖(((χ.χ * η.χ) a : ℂˣ) : ℂ)‖ = 1
-    rw [MonoidHom.mul_apply, Units.val_mul, norm_mul, uχ a, uη a, one_mul]
-  obtain ⟨g, ug, hg⟩ := hE k k' s σ η C hTC χ uχ
-  obtain ⟨g₂, ug₂, hg₂'⟩ := hE k k' s σ η C hTC (χ.mul η) uχη
-  have hg₂ : ∀ᶠ v in cofinite, ∏ w ∈ ov C.le v, cx g₂ w = cx χ v * cx η v := hg₂'.mono fun v e => e.trans (by
-    rw [cx, localCharacter_mul]; rfl)
-  have u₁ : (CuspFormTwist ρ g).f.Unitary := CuspFormLocalComponents₂.tw_unitary _ _ ug uρ
-  have u₂ : (CuspFormTwist ρ g₂).f.Unitary := CuspFormLocalComponents₂.tw_unitary _ _ ug₂ uρ
-  obtain ⟨t₁, S₁, H₁⟩ := hP k k' s σ η C hTC (CuspFormTwist ρ g) u₁
-  obtain ⟨t₂, S₂, H₂⟩ := hP k k' s σ η C hTC (CuspFormTwist ρ g₂) u₂
-  have hQ := (eval_tw I.glob hPl C ρ g _ hg).and ((eval_tw I.glob hPl C ρ g₂ _ hg₂).and ((eulerFactor_eq_asai_mul_twisted_asai I hPl C ρ g u₁ _ hg).and
-    (BaseChangeAndInduction.UnitarityOfLifts.eventually_forall_placesOver₂ C.le ((UnitarityOfLifts.glob_sph I.glob (CuspFormTwist ρ g)).and (UnitarityOfLifts.glob_sph I.glob (cf ((CuspFormTwist ρ g).f.cj σ) ρ.2))))))
-  have fn := Filter.eventually_cofinite.1 hQ
-  refine ⟨S₁ ∪ S₂ ∪ fn.toFinset, fun S' hS' => ?_⟩
-  have gd := fun v (hv : v ∉ S') => by_contra fun c => hv (hS' (Finset.mem_union_right _ (fn.mem_toFinset.2 c)))
-  obtain ⟨f₁, x₁, d₁, p₁, n₁⟩ := H₁ S' (fun a m => hS' (Finset.mem_union_left _ (Finset.mem_union_left _ m)))
-  obtain ⟨f₂, x₂, d₂, p₂, n₂⟩ := H₂ S' (fun a m => hS' (Finset.mem_union_left _ (Finset.mem_union_right _ m)))
-  exact fin I hPl C hS hCM ρ g g₂ u₁ _ hg hg₂ S' d₁ d₂ p₁ p₂ n₁ n₂ (fun v hv => (gd v hv).1) (fun v hv => (gd v hv).2.1)
-    (fun v hv => (gd v hv).2.2.1) (fun v hv => (gd v hv).2.2.2)
 end CyclicBaseChange.A
 end
 end

@@ -25,11 +25,6 @@ theorem characterDiscDerivation_apply (f : padicComplexPowerSeries p h) : charac
 
 theorem discEuler_add (f g : padicComplexPowerSeries p h) : LogarithmicVectorField p N (f + g) = LogarithmicVectorField p N f + LogarithmicVectorField p N g := by
   simp only [← characterDiscDerivation_apply, map_add]
-theorem discEuler_sub (f g : padicComplexPowerSeries p h) : LogarithmicVectorField p N (f - g) = LogarithmicVectorField p N f - LogarithmicVectorField p N g := by
-  simp only [← characterDiscDerivation_apply, map_sub]
-theorem discEuler_sum {ι : Type} (s : Finset ι) (f : ι → padicComplexPowerSeries p h) :
-    LogarithmicVectorField p N (∑ j ∈ s, f j) = ∑ j ∈ s, LogarithmicVectorField p N (f j) := by
-  simp only [← characterDiscDerivation_apply, map_sum]
 theorem discEuler_mul (f g : padicComplexPowerSeries p h) : LogarithmicVectorField p N (f * g) = LogarithmicVectorField p N f * g + f * LogarithmicVectorField p N g := by
   simp only [← characterDiscDerivation_apply, Derivation.leibniz, smul_eq_mul]
   ring
@@ -49,7 +44,6 @@ def openDiscConvergentSubring (p : ℕ) [Fact p.Prime] (h : ℕ) : Subring (padi
   zero_mem' := fun _ _ => zero_mem _
   neg_mem' := Hd_neg₂
 
-theorem mem_openDiscConvergentSubring {f : padicComplexPowerSeries p h} : f ∈ openDiscConvergentSubring p h ↔ ∀ r ∈ admissibleNormRadii ℂ_[p] p, f ∈ tateAlgebraEqualRadius ℂ_[p] h r := Iff.rfl
 theorem zA_mem_H (f : padicIntMvPowerSeries p h) : zA p f ∈ openDiscConvergentSubring p h := iA_eq_zA f ▸ Hd_iA f
 theorem C_mem_openDiscConvergentSubring (c : ℂ_[p]) : (C c : padicComplexPowerSeries p h) ∈ openDiscConvergentSubring p h := Hd_C c
 theorem X_mem_openDiscConvergentSubring (i : Fin h) : (X i : padicComplexPowerSeries p h) ∈ openDiscConvergentSubring p h := Hd_X i

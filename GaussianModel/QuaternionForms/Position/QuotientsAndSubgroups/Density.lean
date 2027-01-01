@@ -70,10 +70,6 @@ theorem newton_mul (h : Rep Z σ w) (a b : ℍ) : newton Z.H (a * w) (b * w) = .
   rw [mul_smul_comm, mul_smul_comm, newton_smul _ _ _ (Real.exp_ne_zero _), newton_mul_normalizer (Z.mem_normalizer m), sq, ← Real.exp_add,
     add_halves, expo]
 
-theorem eq_u (h : Rep Z σ w) (e : Z.H = ⊥) : Z.u σ = w := by
-  obtain ⟨p, m, rfl⟩ := h
-  rw [Shape.u, (Z.mem_graph_of_bot e).1 m]
-
 end Rep
 end Supplement
 open Supplement
@@ -215,12 +211,6 @@ theorem finiteAt_measure {a b : ℍ} (h : Z.density a b σ ≠ ⊤) : (Z.measure
 
 theorem measure_lt_top {a b : ℍ} (K : Set D) (s : K ⊆ unequal D a b) (c : IsCompact K) : Z.measure a b K < ⊤ :=
   c.measure_lt_top_of_nhdsWithin fun _ m => (Z.finiteAt_measure (Z.density_ne_top (s m))).inf_of_left
-
-theorem u_one (e : Z.H = ⊥) : Z.u 1 = 1 := (rep_one Z).eq_u e
-
-theorem continuous_u (e : Z.H = ⊥) : Continuous Z.u := by
-  have : Continuous Z.rot := Z.continuous_hom e
-  unfold u; fun_prop
 
 end Shape
 end QuaternionForms

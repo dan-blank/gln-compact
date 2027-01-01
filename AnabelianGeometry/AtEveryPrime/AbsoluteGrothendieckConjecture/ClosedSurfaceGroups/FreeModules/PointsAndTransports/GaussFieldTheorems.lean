@@ -23,15 +23,3 @@ theorem freeModule_classesOfPoint_atEveryPrime : ClassesOfPointAtEveryPrime p :=
     (etaBoundByIndex_holds p) GaussFieldAbelConverse.restrictionToOpenSubgroup_holds₂ GaussFieldAbelConverse.axFixedFieldsTwistedInvariants_holds₂_atEveryPrime GaussFieldAbelConverse.etaFormProperties_holds₂ GaussFieldAbelConverse.descentTheorem_holds₄_atEveryPrime GaussFieldAbelConverse.eigenvectorSumsEqKernel_holds₂_atEveryPrime
 
 end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
-
-
-
-namespace AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
-open AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.L0
-variable (p : ℕ) [Fact p.Prime]
-
-theorem freeModule_dualityThetaCompatibility_atEveryPrime : DualityThetaCompatibilityAtEveryPrime p := Du.dualityThetaCompatibility_of_jets_atEveryPrime ProPSurfaceGroupDuality.openSubgroupFormulation_holds₃ ProPSurfaceGroupDuality.leafBaseOverGaussField_holds (ProPSurfaceGroupDuality.cuspGroupConditionsImply_holds p) (ProPSurfaceGroupDuality.surfaceDuality_naturality p)
-  (ProPSurfaceGroupDuality.coefficientProperties_holds p) (thetaEigenvalueOnJets_holds_atEveryPrime p) (functionJetsEigenvalue_holds_atEveryPrime p) (equivariantMapCommutesWithTheta_holds_atEveryPrime p)
-
-end AbsoluteGrothendieck.ClosedSurfaceGroupGalois.Up.W71
-

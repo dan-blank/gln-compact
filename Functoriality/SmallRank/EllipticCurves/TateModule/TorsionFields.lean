@@ -637,10 +637,6 @@ lemma diagonalisesMonomial_of_trace_eq_zero (hr : IsHom Γ r) (hle : H ≤ Γ) {
   exact ⟨hr, hle, fun g hg => (off g hg).1, fun g hg => (off g hg).2, fun g a b => (out g a b).1,
     fun g a b => (out g a b).2⟩
 
-lemma Dg.mat (d : Dg H Γ r Z) {g : G} (hg : g ∈ H) :
-    cj Z r g = !![cj Z r g 0 0, 0; 0, cj Z r g 1 1] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [d.in0 g hg, d.in1 g hg]
-
 lemma Dg.conj_mul_apply_zero_zero (d : Dg H Γ r Z) {a b : G} (ha : a ∈ H) (hb : b ∈ H) :
     cj Z r (a * b) 0 0 = cj Z r a 0 0 * cj Z r b 0 0 := by
   rw [conjMatrix_rep_mul Z d.hom (d.le ha) (d.le hb)]

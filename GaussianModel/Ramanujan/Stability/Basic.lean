@@ -42,15 +42,6 @@ theorem Turns.bounded (h : σ.Turns τ F ε) {ι : Type*} {A : ι → D} : σ.Bo
 theorem raises_iff_lowers {G : D' → D} (p : ∀ A B, Perp (F A) B ↔ Perp A (G B)) : σ.Raises τ F ε ↔ τ.Lowers σ G ε :=
   ⟨fun h _ _ k => σ.above_iff.2 fun _ l => (p ..).1 ((h l).perp k), fun h _ _ k => τ.below_iff.2 fun _ l => (p ..).2 (k.perp (h l))⟩
 
-theorem Raises.adjoint {F : D ⥤ D'} {G : D' ⥤ D} (h : σ.Raises τ F.obj ε) (j : F ⊣ G) : τ.Lowers σ G.obj ε :=
-  (raises_iff_lowers fun _ _ => Perp.adj_iff j).1 h
-
-theorem Lowers.adjoint {F : D ⥤ D'} {G : D' ⥤ D} (h : τ.Lowers σ G.obj ε) (j : F ⊣ G) : σ.Raises τ F.obj ε :=
-  (raises_iff_lowers fun _ _ => Perp.adj_iff j).2 h
-
-theorem Turns.inverse {e : D ≌ D'} (h : σ.Turns τ e.functor.obj ε) : τ.Turns σ e.inverse.obj ε :=
-  ⟨h.2.adjoint e.symm.toAdjunction, h.1.adjoint e.toAdjunction⟩
-
 theorem raises_id_iff {τ : Slicing D} : σ.Raises τ id ε ↔ τ.Lowers σ id ε := raises_iff_lowers fun _ _ => .rfl
 
 theorem Turns.symm {τ : Slicing D} (h : σ.Turns τ id ε) : τ.Turns σ id ε := ⟨raises_id_iff.2 h.2, raises_id_iff.1 h.1⟩

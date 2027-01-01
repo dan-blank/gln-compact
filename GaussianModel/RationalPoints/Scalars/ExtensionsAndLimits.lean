@@ -69,7 +69,6 @@ instance : (⊤ : Families L).toClass.HasScalars k := ⟨fun _ => trivial⟩
 
 variable [P.toClass.HasScalars k] {f : Matrix κ ι k}
 
-protected theorem scalar (a : k) : P fun n => scalar (L n) a := by simpa using P.toClass.scalar a
 end Families
 
 variable [∀ n, Ranked (L n)] [Ranked L']

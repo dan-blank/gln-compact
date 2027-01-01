@@ -34,9 +34,6 @@ namespace AbsoluteGrothendieck.OpenSubgroupModule
 open AbsoluteGrothendieck.T0
 variable (p : ℕ) [Fact p.Prime]
 
-theorem senMatrixExistence_holds : SenMatrixExists₂ p := by apply Sen.exists_sen_matrix
 theorem senFunctoriality_holds : Fun_Cut p := by apply Sen.sen_functoriality
 theorem cocycleTwist_holds : Sec_Cut p := by apply Sec.sc_sec
-theorem koszulLine_holds : KoszulAnyGenusOfSemisimpleJets p := by apply KoszulLine.exists_eigenbasis_weight_one_line
-theorem koszulPlane_holds : KoszulWeightMultiplicityOfSemisimpleJets p := by apply Kos2.exists_eigenbasis_weight_plane
 end AbsoluteGrothendieck.OpenSubgroupModule

@@ -158,8 +158,6 @@ theorem exists_uprod : ∃ y : PPoint (.uprod 𝒰 F) (FieldUltraproduct 𝒰 K'
 variable (𝒰) in
 def uprod : PPoint (.uprod 𝒰 F) (FieldUltraproduct 𝒰 K') := (exists_uprod 𝒰 x).choose
 
-abbrev upow [Tensor L] [Tensor L'] {F : SubField L} (x : PPoint F L') (𝒰 : Ultrafilter I) : PPoint (F.upow 𝒰) (FieldUltrapower 𝒰 L') := uprod 𝒰 fun _ => x
-
 @[simp] theorem uprod_ultralimit {X : ∀ i, (K i).Sub ι} [HasLim X] (h : ∀ i, F i (X i)) : uprod 𝒰 x (ulim 𝒰 X) = ulim 𝒰 fun i => x i (X i) :=
   (exists_uprod 𝒰 x).choose_spec X h
 

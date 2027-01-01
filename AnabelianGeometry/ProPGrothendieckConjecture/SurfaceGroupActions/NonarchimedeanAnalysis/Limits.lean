@@ -9,9 +9,6 @@ theorem bd_const (U : Ultrafilter I) (c : C) : Bd U fun _ => c := ⟨‖c‖, .o
 theorem bd_add (h : Bd U f) (k : Bd U g) : Bd U (f + g) := by
   obtain ⟨M, h⟩ := h; obtain ⟨N, k⟩ := k
   exact ⟨M + N, (h.and k).mono fun i o => (norm_add_le _ _).trans (add_le_add o.1 o.2)⟩
-theorem bd_mul (h : Bd U f) (k : Bd U g) : Bd U (f * g) := by
-  obtain ⟨M, h⟩ := h; obtain ⟨N, k⟩ := k
-  exact ⟨M * N, (h.and k).mono fun i o => (norm_mul_le _ _).trans (mul_le_mul o.1 o.2 (norm_nonneg _) ((norm_nonneg _).trans o.1))⟩
 theorem bd_neg (h : Bd U f) : Bd U (-f) := by
   obtain ⟨M, h⟩ := h; exact ⟨M, h.mono fun i o => by simpa using o⟩
 theorem bd_sub (h : Bd U f) (k : Bd U g) : Bd U (f - g) := by rw [sub_eq_add_neg]; exact bd_add h (bd_neg k)
@@ -66,8 +63,6 @@ theorem ultrafilter_bounded_comp_of_isNormBoundedOn {I : Type} {U : Ultrafilter 
 variable {E : Type} [NormedField E] [Algebra C E] {ξ : (X → C) → E}
 theorem pt_mono (h : IsUltrafilterLimitPoint Y ξ) (l : Y ⊆ Y') : IsUltrafilterLimitPoint Y' ξ := by
   obtain ⟨I, U, x, χ, c, m, e⟩ := h; exact ⟨I, U, x, χ, c, m.mono fun i o => l o, e⟩
-theorem pt_nonempty (h : IsUltrafilterLimitPoint Y ξ) : Y.Nonempty := by
-  obtain ⟨I, U, x, χ, c, m, e⟩ := h; obtain ⟨i, o⟩ := m.exists; exact ⟨_, o⟩
 theorem pt_map (h : IsUltrafilterLimitPoint Y ξ) {F : Type} [NormedField F] [Algebra C F] (e : E →+* F) (i : Isometry e) (a : ∀ x, e (algebraMap C E x) = algebraMap C F x) :
     IsUltrafilterLimitPoint Y fun f : X → C => e (ξ f) := by
   obtain ⟨I, U, x, χ, c, m, q⟩ := h; exact ⟨I, U, x, _, chr_map c e i a, m, fun f => by simp only [q]⟩

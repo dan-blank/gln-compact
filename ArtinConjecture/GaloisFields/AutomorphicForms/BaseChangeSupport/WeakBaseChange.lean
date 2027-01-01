@@ -34,30 +34,4 @@ theorem cyc (h : k ≤ k') (hg : letI := (AutomorphicRepresentationsGL.incl h).t
     ∃ s σ η, CycExt k k' (letI := (AutomorphicRepresentationsGL.incl h).toAlgebra; Module.finrank k k') s σ η :=
   CMBaseChange.cyc_of h hp (galOver_of h hg) (BaseChangeAndInduction.Q.finrank_eq h).symm
 
-theorem support_baseChange (hS : ArtinGalois.Fam.SplitSupp) {d : ℕ} {s : G} {σ : k' ≃+* k'} {η : Hecke k} (C : CycExt k k' d s σ η) (hd : d.Prime)
-    (w : AutomorphicTensorProduct.Pl k') (A : Isob k) (A' : Isob k') (uA : AutomorphicTensorProduct.Unit A) (uA' : AutomorphicTensorProduct.Unit A') (hW : AutomorphicTensorProduct.WBC C.le A A') :
-    (BaseChangeAndInduction.PS (isobaricSupport A (und C.le w)) → BaseChangeAndInduction.IsLocalCharacterBaseChange C.le (isobaricSupport A (und C.le w)) (isobaricSupport A' w)) ∧
-    ((∀ a ∈ isobaricSupport A' w, ∃ χ : BaseChangeAndInduction.Chr (ptV k (und C.le w)), Continuous χ ∧ a = BaseChangeAndInduction.ch (BaseChangeAndInduction.cN C.le w χ)) →
-      BaseChangeAndInduction.PS (isobaricSupport A (und C.le w))) := by
-  by_cases hw : BaseChangeAndInduction.ov C.le (und C.le w) = {w}
-  · have H := (BaseChangeAndInduction.Main.locN k k' d s σ η C hd _ w hw).1 A A' uA uA' hW
-    exact ⟨H.1, H.2.1⟩
-  · exact hS k k' d s σ η C hd _ w rfl hw A A' uA uA' hW
-
-theorem wbc {h : k ≤ k'} {n : ℕ} (hn : 0 < n) (φ1 : RamanujanSelberg.G k n → ℂ) (h1 : RamanujanSelberg.IsCuspForm φ1)
-    (φ2 : RamanujanSelberg.G k' n → ℂ) (h2 : RamanujanSelberg.IsCuspForm φ2)
-    (hw : letI := (IntermediateField.inclusion h).toRingHom.toAlgebra;
-      ArtinGalois.Aut.WeakBC (ArtinGalois.Fam.mkF hn φ1 h1) ⟨1, fun _ => ArtinGalois.Fam.mkF hn φ2 h2, fun _ => 0⟩)
-    (π : AutomorphicRepresentationsGL.Cusp k (Fin n)) (hl : RamanujanSelberg.Link φ1 π) (p : AutomorphicRepresentationsGL.Cusp k' (Fin n)) (hl' : RamanujanSelberg.Link φ2 p) :
-    AutomorphicTensorProduct.WBC h {AutomorphicTensorProduct.cf π hn} {AutomorphicTensorProduct.cf p hn} := by
-  letI := (IntermediateField.inclusion h).toRingHom.toAlgebra
-  have hs : ∀ᶠ w in cofinite, ∃ a, RamanujanSelberg.Sat (und h w) φ1 a := BaseChangeAndInduction.eventually_placeUnder (h := h) hw.1
-  filter_upwards [hs, hw.2.2.2] with w ⟨a, ha⟩ hS
-  have hu : und h w = w.under (𝓞 k) := by
-    rw [AutomorphicTensorProduct.placeBelow_eq_iff₃]; rfl
-  rw [hu] at ha
-  obtain ⟨b, hb, he⟩ := hS a ha
-  simp only [neg_zero, Real.rpow_zero, Complex.ofReal_one, mul_one, Multiset.map_id', Fin.sum_univ_one] at he
-  rw [ArtinGaloisProofs.l3b.isobaricSatake_singleton₇ hn φ2 p hl' w _ (hb 0), ← he, hu, ArtinGaloisProofs.l3b.isobaricSatake_singleton₇ hn φ1 π hl _ a ha, BaseChangeAndInduction.Q.fd_eq h w]
-
 end ArtinGaloisProofs.SphericalBaseChange

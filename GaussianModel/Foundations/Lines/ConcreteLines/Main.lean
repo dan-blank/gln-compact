@@ -1,6 +1,6 @@
 import GaussianModel.Foundations.Lines.ConcreteLines.Field
 import GaussianModel.Foundations.Lines.Frobenius.MainResults
-import GaussianModel.Foundations.Lines.Closure.RichFields
+import GaussianModel.Foundations.Galois.Main
 
 noncomputable section
 namespace GaussianFoundations.Lines
@@ -12,27 +12,6 @@ theorem Line.Models.rescaled {N : Type} [Finite N] [Nonempty N] {E : N × Fin 8 
 
 namespace Flags
 variable [A.IsLine]
-
-theorem Descends.isAlgClosed (d : A.Descends A) : IsAlgClosed A.Point := by
-  obtain ⟨B, h⟩ := A.exists_row
-  have := h.closed d
-  exact .of_ringEquiv _ _ h.exists_ringEquiv.choose.symm
-
-theorem isAlgClosed_comp {Ω₁ Ω₂ : Lin} [Tensor Ω₁] [Complete Ω₁] [Tensor Ω₂] [Complete Ω₂] (j : SitedFieldEmbedding Ω Ω₁) (i : SitedFieldEmbedding Ω₁ Ω₂) :
-    letI := IsLine.map (A := A.map j) i; IsAlgClosed ((A.map j).map i).Point ↔ IsAlgClosed (A.map (i.comp j)).Point := by
-  have key (B B' : Flags Ω₂) (_ : B.IsLine) (_ : B'.IsLine) (e : B = B') : IsAlgClosed B.Point ↔ IsAlgClosed B'.Point := by subst e; rfl
-  exact key _ _ _ _ (A.map_map j i)
-
-variable (A) in
-theorem exists_isAlgClosed : ∃ E : A.Extension, IsAlgClosed (A.map E.j).Point := by
-  obtain ⟨Ω', _, _, j, d⟩ := A.exists_descends_self
-  by_cases rich : (⊤ : SubField Ω).Rich
-  · obtain ⟨E, i, rfl, r, s⟩ := NewPoints.exists_rich_surjective_point_map A rich j
-    have := IsLine.map (A := A.map E.j) i
-    have := (A.isAlgClosed_comp E.j i).2 d.isAlgClosed
-    obtain ⟨f, e⟩ := (A.map E.j).exists_incl i
-    exact ⟨A.extension E.j fun _ => r, .of_ringEquiv _ _ (RingEquiv.ofBijective f ⟨f.injective, e ▸ s⟩).symm⟩
-  · exact ⟨A.extension j (absurd · rich), d.isAlgClosed⟩
 
 theorem IsGraph.box_affine {b c z w : A.Point} {L} (g : IsGraph (A.about b.step c.step) A L) (n : b ≠ c) :
     Box L w.step z.step ↔ w = (c - b) * z + b :=
@@ -46,46 +25,6 @@ theorem IsGraph.about_points {b c z z' w w' : A.Point} {L} (g : IsGraph (A.about
   exact (((h.about_point hw).tripod 0).isGraph_iff ((h.about_point hz).tripod 1) (by simp)).1 <|
     Line.isGraph_about d ((B.aboutEquiv ..).injective.ne (h.point.injective.ne hw)) (h.point.injective.ne hz)
       ((h.box_iff h k).2 x) ((h.box_iff h k).2 x')
-
-theorem Iso.takes_affine {b c : A.Point} (g : Iso A (A.about b.step c.step)) (n : b ≠ c) (z : A.Point) :
-    g.Takes z.step ((c - b) * z + b).step := by
-  have := isLine_about n
-  obtain ⟨L, l, t⟩ := g.exists_graph
-  obtain ⟨D, d⟩ := IsLine.diagonal (A := A)
-  let w := (c - b) * z + b
-  refine (t z ⟨w.step, w.flag, w.corank, fun e => ?_⟩).2 ((l.box_affine n).2 rfl)
-  exact (d.about n).unique this.tripod this.tripod e ▸ w.box d.toIsGraph
-
-variable (A) in
-theorem theorem1 : A.LinePointFieldStructure where
-  zero := step_zero
-  one := step_one
-  graph _ _ := affine_iff
-  subfield j := ⟨_, A.incl j, fun _ _ => by rw [incl_apply]; rfl⟩
-  affine g := by
-    obtain ⟨b, c, n, h, e⟩ := g.exists_iso
-    exact ⟨c - b, b, sub_ne_zero.2 n.symm, fun z => (e ..).1 (h.takes_affine n z)⟩
-  symmetry a b rich ha := by
-    have n : b ≠ a + b := by simpa
-    have := isLine_about n
-    obtain ⟨L, l, -⟩ := (affine_iff n (z := 0)).2 rfl
-    obtain ⟨Ω', _, _, j, g, u, r, strict⟩ := (HasGraph.symm ⟨L, l⟩).strict rich
-    have n' : b.map j ≠ (a + b).map j := (Point.map_injective j).ne n
-    obtain ⟨s, x, e⟩ := Iso.exists_symmetry (b := b.map j) (c := (a + b).map j) g n'
-    refine ⟨A.extension j fun _ => r, s, u, x strict, fun z => ?_⟩
-    have t := (e ..).1 (Iso.takes_affine (b := b.map j) (c := (a + b).map j) g n' z)
-    rwa [← incl_apply, ← incl_apply, map_add, add_sub_cancel_right] at t
-  root f h := let ⟨E, _⟩ := A.exists_isAlgClosed; ⟨E, IsAlgClosed.exists_eval₂_eq_zero _ f h.ne'⟩
-
-def Point.rescale (z : A.Point) (hq : 0 < q) : (A.rescale q).Point where
-  step c := z.step (c / q)
-  flag := z.flag.div hq
-  corank h := by rw [IsLine.tripod.unit_rescale hq]; exact (z.corank (by positivity)).trans (by congr 1; ring)
-  box g := by
-    obtain ⟨D, d⟩ := IsLine.diagonal (A := A)
-    have t := IsLine.tripod (A := A)
-    obtain rfl := g.unique (t.rescale hq) (t.rescale hq) (d.rescale t t hq)
-    exact fun u v => by simpa [add_div] using z.box d.toIsGraph (u / q) (v / q)
 
 theorem IsGraph.frobenius_of_infinite [Infinite A.Point] {L} (g : IsGraph (A.rescale q) A L) (one : 1 < q) :
     ∃ p n : ℕ, p.Prime ∧ CharP A.Point p ∧ q = p ^ n ∧ ∀ z : A.Point, Box L (fun c => (z ^ p ^ n).step (c / q)) z.step := by

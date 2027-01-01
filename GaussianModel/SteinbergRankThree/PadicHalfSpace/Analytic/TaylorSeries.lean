@@ -54,18 +54,6 @@ theorem mul (a : HasTaylor z f F) (b : HasTaylor z g G) : HasTaylor z (fun y => 
   obtain ⟨⟨p, q, n, a, c⟩, u, v, m, b, d⟩ := And.intro a b
   refine ⟨p * u, q * v, by simp [n, m], fun y => ?_, ?_⟩ <;> simp only [map_mul, ← a, ← b, ← c, ← d] <;> ring
 
-theorem neg (a : HasTaylor z f F) : HasTaylor z (fun y => -f y) (-F) := by simpa using (hasTaylor_const z (-1)).mul a
-
-theorem sub (a : HasTaylor z f F) (b : HasTaylor z g G) : HasTaylor z (fun y => f y - g y) (F - G) := by
-  simpa only [sub_eq_add_neg] using a.add b.neg
-
-theorem smul (a : HasTaylor z f F) (c : Cl) : HasTaylor z (fun y => c * f y) (c • F) :=
-  MvPowerSeries.smul_eq_C_mul F c ▸ (hasTaylor_const z c).mul a
-
-theorem pow (a : HasTaylor z f F) : ∀ n : ℕ, HasTaylor z (fun y => f y ^ n) (F ^ n)
-  | 0 => by simpa using hasTaylor_const z 1
-  | n + 1 => by simpa only [pow_succ] using (a.pow n).mul a
-
 theorem inv (a : HasTaylor z f F) (h : f z ≠ 0) : HasTaylor z (fun y => (f y)⁻¹) F⁻¹ := by
   have i := F.inv_mul_cancel (a.constantCoeff ▸ h)
   obtain ⟨p, q, n, a, c⟩ := a
@@ -79,12 +67,6 @@ theorem sum {s : Finset ι} {f : ι → P → Cl} {F : ι → _} (h : ∀ i ∈ 
   | empty => simpa using hasTaylor_const z 0
   | cons i s _ k => rw [Finset.forall_mem_cons] at h; simpa only [Finset.sum_cons] using h.1.add (k h.2)
 
-theorem prod {s : Finset ι} {f : ι → P → Cl} {F : ι → _} (h : ∀ i ∈ s, HasTaylor z (f i) (F i)) :
-    HasTaylor z (fun y => ∏ i ∈ s, f i y) (∏ i ∈ s, F i) := by
-  induction s using Finset.cons_induction with
-  | empty => simpa using hasTaylor_const z 1
-  | cons i s _ k => rw [Finset.forall_mem_cons] at h; simpa only [Finset.prod_cons] using h.1.mul (k h.2)
-
 end HasTaylor
 
 theorem taylor_eval (z : P) (p : MvPolynomial (Var P) Cl) : taylor z (fun y => p.eval (coord y)) = expandAt (coord z) p := (hasTaylor_eval z p).eq
@@ -97,28 +79,5 @@ def wallProd (s : Multiset (walls (P := P))) (z : P) : Cl := (s.map fun a => a.1
 
 @[simp] theorem wallProd_ne_zero (s) (z : P) : wallProd s z ≠ 0 :=
   Multiset.prod_ne_zero fun m => let ⟨a, _, e⟩ := Multiset.mem_map.1 m; wall_ne_zero a.2 z e
-
-theorem IsWall.exists_poly {σ : Type} [Fintype σ] {a : (σ → Cl) → Cl} (h : IsWall a) : ∃ p : MvPolynomial σ Cl, a = fun x => p.eval x :=
-  let ⟨c, _, e⟩ := h
-  ⟨.C (algebraMap _ _ c.1) + ∑ i, .C (algebraMap _ _ (c.2 i)) * .X i, by ext; simp [e, Algebra.smul_def]⟩
-
-namespace IsFn
-
-theorem hasTaylor (a : IsFn 𝕜 f) (z) : HasTaylor z f (taylor z f) := by
-  have k {f F} (h : HasTaylor z f F) : HasTaylor z f (taylor z f) := h.eq ▸ h
-  induction a using IsFn.induction with
-  | const c => exact k (hasTaylor_const z c)
-  | coord i => simpa only [MvPolynomial.eval_X] using k (hasTaylor_eval z (.X i))
-  | wall a h => obtain ⟨p, rfl⟩ := (Leaf.isWall a h).exists_poly; exact k ((hasTaylor_eval z p).inv (wall_ne_zero h z))
-  | add f g _ _ a b => exact k (a.add b)
-  | mul f g _ _ a b => exact k (a.mul b)
-
-theorem taylor_add (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (f + g) = taylor z f + taylor z g := ((a.hasTaylor z).add (b.hasTaylor z)).eq
-theorem taylor_mul (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (f * g) = taylor z f * taylor z g := ((a.hasTaylor z).mul (b.hasTaylor z)).eq
-theorem taylor_inv (a : IsFn 𝕜 f) (h : f z ≠ 0) : taylor z (fun y => (f y)⁻¹) = (taylor z f)⁻¹ := ((a.hasTaylor z).inv h).eq
-
-theorem taylor_fun_add (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (fun y => f y + g y) = taylor z f + taylor z g := a.taylor_add b z
-theorem taylor_fun_mul (a : IsFn 𝕜 f) (b : IsFn 𝕜 g) (z) : taylor z (fun y => f y * g y) = taylor z f * taylor z g := a.taylor_mul b z
-end IsFn
 
 end SteinbergRankThree.Half

@@ -27,9 +27,6 @@ variable {X : CMConjugation K}
 
 abbrev O (q : Inert X) : ValuationSubring K := (q.v.valuation K).valuationSubring
 
-def dual (q : Inert X) (a : K) {m : ℕ} (L : Submodule (O q) (Fin m → K)) : Set (Fin m → K) :=
-  {x | ∀ y ∈ L, h X a x y ∈ O q}
-
 def act (q : Inert X) {m : ℕ} (γ : Matrix (Fin m) (Fin m) K) (L : Submodule (O q) (Fin m → K)) :
     Submodule (O q) (Fin m → K) :=
   L.map ((Matrix.mulVecLin γ).restrictScalars (O q))

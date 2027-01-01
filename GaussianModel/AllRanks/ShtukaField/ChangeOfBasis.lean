@@ -65,8 +65,6 @@ theorem mul_left (m : h ∈ linearGL n) : IsLinear ⟨h * x.g, x.α⟩ := ⟨l.1
 
 theorem mul_rat (γ : GL (Fin n) ℚ) : IsLinear ⟨x.g * ratGL γ, x.α ᵥ* γ.1.map (↑)⟩ := ⟨l.1.mul_rat γ, l.1.vecMul_mem l.2 γ⟩
 
-theorem smul (a : Qbar) : IsLinear ⟨x.g, a • x.α⟩ := ⟨l.1, Submodule.smul_mem _ a l.2⟩
-
 theorem model_act (c : (Fld n)ˣ) : (x.model W).act (multGL n c) = model W ⟨x.g, embeddingInAlgebraicClosure₂ n c.1 • x.α⟩ := by
   rw [x.model_act, ← model_mul_rat W _ (Units.map (multAt x.g).toMonoidHom c)]
   refine congrArg _ (FarPoint.ext ?_ (mem_linearAt.1 l.2 c))

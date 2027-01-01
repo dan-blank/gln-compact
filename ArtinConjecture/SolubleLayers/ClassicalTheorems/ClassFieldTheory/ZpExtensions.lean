@@ -63,7 +63,6 @@ import Functoriality.SmallRank.GaloisRepresentations.Crystallinity.Main
 import Functoriality.SmallRank.Assembly.CMFields.Main02
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.RegularWeightLemmas
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurGL2.PrescribedInfinityComponent
-import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.SubgroupsGL2
 import Functoriality.SmallRank.GaloisRepresentations.ResiduallyIrreducible.Adequacy
 import Functoriality.SmallRank.EllipticCurves.Conductor.LevelEqualsConductor
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.WeightMonodromyVariants
@@ -142,56 +141,5 @@ theorem inertiaReciprocity_surjective (v : HeightOneSpectrum (𝓞 k)) (P hP ho)
 
 theorem hecke_inertiaReciprocity {θ : Gal k →* Z} (h : Continuous θ) (v P hP ho g hg) : WeilDeligneTheory.hecke k θ (atF v (recI v P hP ho g hg).1) = θ g :=
   hecke_loc ClassFieldsTheory.classFieldTheory_of_reciprocity h v P hP ho ⟨g, localInertiaGroup_le_weilGroup ⟨hg, g.2⟩⟩ _ _ rfl (localIdele_spec _ _)
-
-theorem pow_eq_one_of_unramified {θ : Gal k →* Z} (h : Continuous θ)
-    (u : ∀ P : Ideal Zb, P.IsMaximal → ∀ g : Gal k, g.1 ∈ Ine P → θ g = 1) (g) : θ g ^ (classNo k * 2) = 1 := by
-  obtain ⟨F, hF, -, e⟩ := hecke_lift h
-  have c : Continuous (WeilDeligneTheory.hecke k θ) := (hF.comp (globalArtinMap_spec₂ ClassFieldsTheory.classFieldTheory_of_reciprocity.gr k).1).inv.congr fun a => (e a).symm
-  have : (principalIdele₄ k).range ⊔ IdelesUnitOutside₂ ∅ ≤ (WeilDeligneTheory.hecke k θ ^ 2).ker := by
-    refine sup_le ?_ fun a ha => mem_of_loc (isClosed_eq (c.pow 2) continuous_const) (hecke_sq ClassFieldsTheory.classFieldTheory_of_reciprocity.gr k h _) fun v => ?_
-    · rintro _ ⟨x, rfl⟩; simp [e, (ClassFieldsTheory.classFieldTheory_of_reciprocity.gr k).2.1]
-    obtain ⟨P, hP, ho⟩ := exists_over k v
-    obtain ⟨g, hg, e⟩ := inertiaReciprocity_surjective v P hP ho ⟨evI v a, mem_completionUnits_iff_valued.2 (mem_idelesUnitOutside₂.1 ha v id)⟩
-    have := hecke_inertiaReciprocity h v P hP ho g hg
-    rw [e, u P hP g hg] at this
-    exact (congrArg (· ^ 2) this).trans (one_pow 2)
-  obtain ⟨a, ha⟩ := PolarisedDeformation.GreenbergWilesCohomology.ArithmeticModuleLemmas.phi_onto g
-  have : WeilDeligneTheory.hecke k θ (a ^ classNo k) ^ 2 = 1 := this (Subgroup.pow_index_mem _ a)
-  simpa [hecke_spec h a g ha, pow_mul] using this
-
-open Classical in
-theorem exists_char [CompactSpace Z] [TotallyDisconnectedSpace Z] {ι : Type} [Fintype ι] {v : ι → HeightOneSpectrum (𝓞 k)}
-    (hv : Function.Injective v) (l : ∀ i, CompletionUnits (v i) →* Z) (hl : ∀ i, Continuous (l i))
-    (h : ∀ (x : kˣ) (u : ∀ i, CompletionUnits (v i)), IsIntegral ℤ x.1 → IsIntegral ℤ x⁻¹.1 → (∀ i, (u i).1.1 = algebraMap k _ x.1) → ∏ i, l i (u i) = 1) :
-    ∃ θ : Gal k →* Z, Continuous θ ∧ (∀ i P hP ho g hg, θ g = l i (recI (v i) P hP ho g hg) ^ classNo k) ∧
-      ∀ P : Ideal Zb, P.IsMaximal → (∀ i, P.under (𝓞 k) ≠ (v i).asIdeal) → ∀ g : Gal k, g.1 ∈ Ine P → θ g = 1 := by
-  let ev : ∀ w : HeightOneSpectrum (𝓞 k), IdelesUnitOutside₂ (k := k) ∅ →* CompletionUnits w := fun w =>
-    ((evI w).comp (IdelesUnitOutside₂ ∅).subtype).codRestrict _ fun a => mem_completionUnits_iff_valued.2 (mem_idelesUnitOutside₂.1 a.2 w id)
-  have int : ∀ x, principalIdele₄ k x ∈ IdelesUnitOutside₂ ∅ → IsIntegral ℤ x.1 := fun x hx => by
-    obtain ⟨y, e⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one (R := 𝓞 k) k x.1 fun w =>
-      ((PolarisedDeformation.GreenbergWilesCohomology.ArithmeticModuleLemmas.valued_evI_prin w x).symm.trans (mem_idelesUnitOutside₂.1 hx w id)).le
-    exact e ▸ y.isIntegral_coe
-  obtain ⟨μ, c, μ1, μ2⟩ := exists_extend (P := (principalIdele₄ k).range) (isOpen_idelesUnitOutside ∅)
-    (MonoidHom.mk' (fun a => ∏ i, l i (ev _ a)) fun a b => by simp only [map_mul, Finset.prod_mul_distrib])
-    (continuous_finset_prod _ fun i _ => (hl i).comp (((continuous_ideleComponent₄ _).comp continuous_subtype_val).subtype_mk _)) (by
-      rintro ⟨_, hx⟩ ⟨x, rfl⟩
-      exact h x _ (int _ hx) (int _ (by rw [map_inv]; exact inv_mem hx)) fun _ => rfl)
-  obtain ⟨θ, hθ, rfl⟩ := exists_hecke μ c fun u => μ1 _ ⟨u, rfl⟩
-  have key : ∀ w P hP ho g hg, ∃ u : ∀ w, CompletionUnits w, u w = recI w P hP ho g hg ∧ (∀ w' ≠ w, u w' = 1) ∧ θ g = (∏ i, l i (u _)) ^ classNo k := by
-    intro w P hP ho g hg
-    rw [← hecke_inertiaReciprocity hθ w P hP ho g hg]
-    generalize recI w P hP ho g hg = b
-    have s := localIdele_spec w b.1
-    have m : atF w b.1 ∈ IdelesUnitOutside₂ ∅ := mem_idelesUnitOutside₂.2 fun w' _ => by
-      obtain rfl | ne := eq_or_ne w' w
-      · rw [s.self]; exact mem_completionUnits_iff_valued.1 b.2
-      · simp [s.ne ne]
-    exact ⟨fun w' => ev w' ⟨_, m⟩, Subtype.ext s.self, fun _ ne => Subtype.ext (s.ne ne), μ2 ⟨_, m⟩⟩
-  refine ⟨θ, hθ, fun i P hP ho g hg => ?_, fun P hP ne g hg => ?_⟩
-  · obtain ⟨u, a, b, e⟩ := key _ P hP ho g hg
-    rw [e, Fintype.prod_eq_single i fun j hj => by rw [b _ (hv.ne hj), map_one], a]
-  · obtain ⟨w, ho⟩ : ∃ w : HeightOneSpectrum (𝓞 k), P.under (𝓞 k) = w.asIdeal := ⟨(ptP k inferInstance P hP).v, rfl⟩
-    obtain ⟨u, -, b, e⟩ := key w P hP ho g hg
-    rw [e, Finset.prod_eq_one fun j _ => by rw [b (v j) fun e => ne j (by rw [e, ho]), map_one], one_pow]
 
 end ArtinSoluble.CFT

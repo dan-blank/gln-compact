@@ -51,44 +51,12 @@ variable {B : Base} {D : Datum B} {Uw : ∀ w : RamanujanSelberg.Pl D.K, Subgrou
 abbrev CohomologyModelData.T : Type := AutomorphicCohomology.TS M.S0 (M.n + 1)
 def CohomologyModelData.x (p : {v // v ∉ M.S0} × Fin (M.n + 1)) : M.T :=
   MvPolynomial.X p - MvPolynomial.C (thA D M.S0 (M.n + 1) A (MvPolynomial.X p))
-abbrev CohomologyModelData.cfW : Rep M.T (ArithmeticGroupCohomology.GLq D.K (M.n + 1)) := AutomorphicCohomology.coefficientModule M.a (AutomorphicCohomology.matRep M.Wl) (ArithmeticGroupCohomology.rationalToAdelicGL₅ D.K (M.n + 1))
-abbrev CohomologyModelData.cfG : Rep M.T M.u.Γ :=
-  AutomorphicCohomology.coefficientModule M.a' (AutomorphicCohomology.matRep (M.u.w.W.comp ((MonoidHom.fst _ _).comp M.u.Γ.subtype))) ((MonoidHom.snd _ _).comp M.u.Γ.subtype)
-def X1 (i : ℕ) : Submodule M.T (AutomorphicCohomology.coefficientCohomology M.a (AutomorphicCohomology.matRep M.Wl) (ArithmeticGroupCohomology.rationalToAdelicGL₅ D.K (M.n + 1)) i) := generalisedEigenspaceOfSystem M.x
-def X2 (i : ℕ) : Submodule M.T (AutomorphicCohomology.latticeCoefficientCohomology M.u.w M.u.Γ M.a' i) := generalisedEigenspaceOfSystem M.x
 def X3 (i : ℕ) : Submodule ℂ M.u.M.Y :=
   (Submodule.pi Set.univ fun _ => M.Zs).comap M.u.i ⊓
     (⨅ (p : Finset (ArtinGalois.ArchimedeanStandardDatum.ιN D.K M.n) × ArtinGalois.ArchimedeanStandardDatum.δN M.l) (_ : p.1.card ≠ i), LinearMap.ker ((LinearMap.proj p).comp M.u.i)) ⊓
     ⨅ k : (AutomorphicCohomology.pulledBackGeneralLinearLevel M.L).K, LinearMap.ker (M.u.M.π k.1 - ((AutomorphicCohomology.pulledBackGeneralLinearLevel M.L).χ k : ℂ) • LinearMap.id)
-def hkR (w : RamanujanSelberg.Pl D.K) (tw : GL (Fin D.N) (w.adicCompletion D.K)) : MonoidAlgebra ℂ (ArithmeticGroupCohomology.GLa D.K (M.n + 1)) :=
-  ArithmeticGroupCohomology.dbl ℂ (ArithmeticGroupCohomology.localToAdelicGL w) ((Uw w).map (cG M.hN _)) (cG M.hN _ tw)
-def hkG (w : RamanujanSelberg.Pl D.K) (tw : GL (Fin D.N) (w.adicCompletion D.K)) : MonoidAlgebra ℂ (AutomorphicCohomology.GfN D.K M.n) :=
-  ArithmeticGroupCohomology.dbl ℂ ((UnitaryTraceFormula.e0 D.K (M.n + 1)).toMulEquiv.symm.toMonoidHom.comp (ArithmeticGroupCohomology.localToAdelicGL w)) ((Uw w).map (cG M.hN _)) (cG M.hN _ tw)
-def IsLocalHeckeOperatorOnCoefficients (w : RamanujanSelberg.Pl D.K) (tw : GL (Fin D.N) (w.adicCompletion D.K)) (ψ : M.cfW ⟶ M.cfW) : Prop :=
-  ∀ (f : M.cfW) g, (show ArithmeticGroupCohomology.Fn M.a (M.l.δ → ℂ) from ψ.hom f).1 g =
-    ArithmeticGroupCohomology.transl _ (hkR M w tw) (show ArithmeticGroupCohomology.Fn M.a (M.l.δ → ℂ) from f).1 g
-def IsLocalHeckeOperatorOnFunctions (w : RamanujanSelberg.Pl D.K) (tw : GL (Fin D.N) (w.adicCompletion D.K)) (ψ : M.cfG ⟶ M.cfG) : Prop :=
-  ∀ (f : M.cfG) g, (show ArithmeticGroupCohomology.Fn M.a' (ArtinGalois.ArchimedeanStandardDatum.δN M.l → ℂ) from ψ.hom f).1 g =
-    ArithmeticGroupCohomology.transl _ (hkG M w tw) (show ArithmeticGroupCohomology.Fn M.a' (ArtinGalois.ArchimedeanStandardDatum.δN M.l → ℂ) from f).1 g
-def opW (ψ : M.cfW ⟶ M.cfW) (i : ℕ) := ((groupCohomology.functor M.T (ArithmeticGroupCohomology.GLq D.K (M.n + 1)) i).map ψ).hom
-def opG (ψ : M.cfG ⟶ M.cfG) (i : ℕ) := ((groupCohomology.functor M.T M.u.Γ i).map ψ).hom
 end sp
 abbrev Frm' {B : Base} {D : Datum B} {Uw : ∀ w : RamanujanSelberg.Pl D.K, Subgroup (GL (Fin D.N) (w.adicCompletion D.K))}
   {S : Set (RamanujanSelberg.Pl D.K)} {A : RamanujanSelberg.Pl D.K → Multiset ℂ} (M : CohomologyModelData D Uw S A) : Type :=
   AutomorphicCohomology.Frm (ArtinGalois.ArchimedeanStandardDatum.GiN D.K M.n) (AutomorphicCohomology.GfN D.K M.n) (ArtinGalois.ArchimedeanStandardDatum.ιN D.K M.n) (ArtinGalois.ArchimedeanStandardDatum.δN M.l)
-def C4 : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : Datum B) Uw S A (M : CohomologyModelData D Uw S A) (i : ℕ),
-  ∃ infl : AutomorphicCohomology.coefficientCohomology M.a (AutomorphicCohomology.matRep M.Wl) (ArithmeticGroupCohomology.rationalToAdelicGL₅ D.K (M.n + 1)) i →ₗ[M.T] AutomorphicCohomology.latticeCoefficientCohomology M.u.w M.u.Γ M.a' i,
-    Set.InjOn infl (X1 M i) ∧ (∀ x ∈ X1 M i, infl x ∈ X2 M i) ∧
-    ((i = 0 ∨ X1 M (i - 1) = ⊥) → ∀ y ∈ X2 M i, ∃ x ∈ X1 M i, infl x = y) ∧
-    ∀ w ∈ S, ∀ tw ψ, IsLocalHeckeOperatorOnCoefficients M w tw ψ → ∃ ψ', IsLocalHeckeOperatorOnFunctions M w tw ψ' ∧ ∀ x ∈ X1 M i, infl (opW M ψ i x) = opG M ψ' i (infl x)
-def C2a : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : Datum B) Uw S A (M : CohomologyModelData D Uw S A) (i : ℕ),
-  ∃ (cl : Frm' M → AutomorphicCohomology.latticeCoefficientCohomology M.u.w M.u.Γ M.a' i) (hr : M.u.M.Y →ₗ[ℂ] Frm' M),
-    AutomorphicCohomology.ClMap M.u.w M.u.Γ M.a' i cl ∧ AutomorphicCohomology.HarmonicRepresentatives M.u.w M.u.d.g M.u.i hr ∧
-    (∀ y ∈ X3 M i, ∀ y' ∈ X3 M i, ∀ s : ℂ, cl (hr (s • y + y')) = algebraMap ℂ M.T s • cl (hr y) + cl (hr y')) ∧
-    Set.InjOn (fun y => cl (hr y)) (X3 M i) ∧ (∀ y ∈ X3 M i, cl (hr y) ∈ X2 M i) ∧
-    ∀ w ∈ S, ∀ tw ψ', IsLocalHeckeOperatorOnFunctions M w tw ψ' → ∀ y ∈ X3 M i,
-      cl (hr (M.u.M.π.asAlgebraHom (hkG M w tw) y)) = opG M ψ' i (cl (hr y))
-def C2b : Prop := CuspidalCohomologyHypothesesFlath → ∀ {B : Base} (D : Datum B) Uw S A (M : CohomologyModelData D Uw S A) (i : ℕ) (cl : Frm' M → AutomorphicCohomology.latticeCoefficientCohomology M.u.w M.u.Γ M.a' i)
-  (hr : M.u.M.Y →ₗ[ℂ] Frm' M), AutomorphicCohomology.ClMap M.u.w M.u.Γ M.a' i cl → AutomorphicCohomology.HarmonicRepresentatives M.u.w M.u.d.g M.u.i hr →
-  ∀ x ∈ X2 M i, ∃ y ∈ X3 M i, cl (hr y) = x
 end ArtinGalois.HarmonicCochainModel

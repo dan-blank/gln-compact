@@ -43,30 +43,6 @@ theorem tri_dec (b : Tri n → K) (hb : ∀ i, b (dgT i) ≠ 0) :
       simp [tu, hb c]
   · rw [mul_assoc, inv_mul_cancel, mul_one]; rfl
 
-theorem diag_mul (b : Tri n → K) (y : GL (Fin n) K) (t : Fin n → Kˣ) (hy : Uni y) (i : Fin n) :
-    (tri b * (y * dg t).val) i i = b (dgT i) * t i := by
-  rw [Matrix.mul_apply, Finset.sum_eq_single i]
-  · rw [tri_diag]
-    show b (dgT i) * (y.val * diagonal fun j => (t j).val) i i = _
-    rw [Matrix.mul_diagonal, hy i i le_rfl, if_pos rfl, one_mul]
-  · intro d _ hd
-    rcases lt_or_gt_of_ne hd with h | h
-    · rw [tri_low b i d h, zero_mul]
-    · show tri b i d * (y.val * diagonal fun j => (t j).val) d i = 0
-      rw [Matrix.mul_diagonal, hy d i h.le, if_neg (ne_of_gt h), zero_mul, mul_zero]
-  · simp
-
-theorem tri_of_diag_zero (b : Tri n → K) (hb : ¬ ∀ i, b (dgT i) ≠ 0) (κ : GL (Fin n) K) :
-    ¬ IsUnit (of (of.symm (tri b * κ.val))) := by
-  intro h
-  apply hb
-  intro i
-  have h1 : IsUnit (of (tri b)) := by
-    have := h.mul (κ⁻¹).isUnit
-    simp [mul_assoc] at this
-    exact this
-  rw [Matrix.isUnit_iff_isUnit_det, tri_det, isUnit_iff_ne_zero, Finset.prod_ne_zero_iff] at h1
-  exact h1 i (Finset.mem_univ _)
 end
 
 end GeneralLinearForms.GodementJacquet.BorelZetaIntegralFormula

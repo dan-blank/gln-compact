@@ -7,52 +7,6 @@ namespace RamanujanSelberg.CuspFormVectorClauses
 abbrev P (F : Type) [Field F] := HeightOneSpectrum (𝓞 F)
 variable {F : Type} [Field F] [NumberField F]
 
-theorem eventually_not_mem_of_under_eq (y : 𝓞 (AlgebraicClosure F)) (hy : y ≠ 0) :
-    ∀ᶠ v : P F in cofinite, ∀ Q : Ideal (𝓞 (AlgebraicClosure F)), Q.under (𝓞 F) = v.asIdeal → y ∉ Q := by
-  have h : (Ideal.span {y}).comap (algebraMap (𝓞 F) _) ≠ ⊥ :=
-    Ideal.comap_ne_bot_of_integral_mem hy (Ideal.subset_span rfl) (Algebra.IsIntegral.isIntegral y)
-  filter_upwards [(Ideal.finite_factors h).compl_mem_cofinite] with v hv Q hQ c
-  refine hv (Ideal.dvd_iff_le.2 ?_)
-  rw [← hQ]
-  exact Ideal.comap_mono ((Ideal.span_singleton_le_iff_mem _).2 c)
-
-theorem unr_ae {N : ℕ} (ρ : Gal(AlgebraicClosure F/F) →* GL (Fin N) ℂ) (hc : Continuous ρ) :
-    ∀ᶠ v : P F in cofinite, ∀ Q : Ideal (𝓞 (AlgebraicClosure F)), Q.under (𝓞 F) = v.asIdeal →
-      ∀ s : Gal(AlgebraicClosure F/F), (∀ x, s • x - x ∈ Q) → ρ s = 1 := by
-  obtain ⟨E, hE, h1⟩ := (ArtinSatoTate.openKer F _ N ρ).1.1 hc
-  have : Finite (Gal(AlgebraicClosure F/F) ⧸ E.fixingSubgroup) :=
-    Subgroup.quotient_finite_of_isOpen _ E.fixingSubgroup_isOpen
-  have alg : Algebra.IsAlgebraic ℚ (AlgebraicClosure F) := Algebra.IsAlgebraic.trans ℚ F _
-  have key : ∀ c : Gal(AlgebraicClosure F/F) ⧸ E.fixingSubgroup, ∀ᶠ v : P F in cofinite,
-      ∀ Q : Ideal (𝓞 (AlgebraicClosure F)), Q.under (𝓞 F) = v.asIdeal →
-      ∀ s : Gal(AlgebraicClosure F/F), (s : _ ⧸ E.fixingSubgroup) = c → (∀ x, s • x - x ∈ Q) → ρ s = 1 := by
-    intro c
-    obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective c
-    by_cases hg : g ∈ E.fixingSubgroup
-    · refine .of_forall fun v Q _ s hs _ => h1 s ?_
-      have := mul_mem hg (QuotientGroup.eq.1 hs.symm)
-      simpa using this
-    · rw [IntermediateField.mem_fixingSubgroup_iff] at hg
-      push Not at hg
-      obtain ⟨x, hx, hn⟩ := hg
-      obtain ⟨m, m0, hm⟩ := ((IsFractionRing.isAlgebraic_iff ℤ ℚ _).2 (alg.isAlgebraic x)).exists_integral_multiple
-      let y : 𝓞 (AlgebraicClosure F) := ⟨m • x, hm⟩
-      have hy : g • y - y ≠ 0 := fun e => hn (by
-        have : g (m • x) = m • x := congrArg (fun z : 𝓞 (AlgebraicClosure F) => (z : AlgebraicClosure F)) (sub_eq_zero.1 e)
-        rw [map_zsmul] at this
-        exact smul_right_injective _ m0 this)
-      filter_upwards [eventually_not_mem_of_under_eq _ hy] with v hv Q hQ s hs hI
-      refine (hv Q hQ ?_).elim
-      have e : g x = s x := by
-        have := (IntermediateField.mem_fixingSubgroup_iff _ _).1 (QuotientGroup.eq.1 hs) x hx
-        rw [AlgEquiv.mul_apply] at this
-        simpa using congrArg s this
-      have : g • y = s • y := RingOfIntegers.ext (by
-        change g (m • x) = s (m • x)
-        rw [map_zsmul, map_zsmul, e])
-      rw [this]; exact hI y
-  filter_upwards [eventually_all.2 key] with v hv Q hQ s hs using hv _ Q hQ s rfl hs
-
 variable {K : Type} [Field K] [NumberField K] [Algebra F K]
 def ovE (v : P F) : {w : P K | w.under (𝓞 F) = v} ≃ v.asIdeal.primesOver (𝓞 K) where
   toFun w := ⟨w.1.asIdeal, w.1.isPrime, ⟨(congrArg (·.asIdeal) w.2).symm⟩⟩

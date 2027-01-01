@@ -31,10 +31,6 @@ instance : HasBinaryBiproducts (FreeIn 𝒜 S) := hasBinaryBiproducts_of_finite_
 
 abbrev Good := Formula (FreeIn 𝒜 S)
 
-variable {S} in
-abbrev FreeIn.twist {g : G} (h : ∀ a ∈ S, a + g ∈ S) : FreeIn 𝒜 S ⥤ FreeIn 𝒜 S :=
-  (isIn 𝒜 S).lift ((isIn 𝒜 S).ι ⋙ Free.twist 𝒜 g) fun V i => h _ (V.2 i)
-
 variable {𝒜 S}
 
 abbrev FreeIn.val (𝔸 : Axes 𝒯 r) (M : GrMod 𝒜 (GrMod 𝒯 (ModuleCat.{0} R))) [IsFinite 𝔸 M] : FreeIn 𝒜 S ⥤ 𝔸.Mod R :=

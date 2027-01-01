@@ -161,8 +161,6 @@ theorem sc_rat (t : IdeleGroup₃ K) (γ : GL ι K) (g : GA K ι) : scA t * (rat
 theorem Ep_ratG_mul (Φ : AdelicRowVector K ι → ℂ) (w : ℂ) (γ : GL ι K) (g : GA K ι) : Ep Φ w (rationalToAdelicGL₄ K ι γ * g) = Ep Φ w g := by
   simp only [Ep, sc_rat, th_rat]
 theorem Ep_comp_neg (Φ : AdelicRowVector K ι → ℂ) (w : ℂ) (g : GA K ι) : Ep (fun x => Φ (-x)) w g = Ep Φ w g := by simp only [Ep, th_neg]
-theorem Ep_mul_eq_comp_act (Φ : AdelicRowVector K ι → ℂ) (w : ℂ) (g h : GA K ι) : Ep Φ w (g * h) = Ep (fun x => Φ (act x h)) w g := by
-  simp only [Ep, ← mul_assoc, th_act Φ _ h]
 theorem centralCoord_rationalGL_mul (γ : GL ι K) (g : GA K ι) : tG (rationalToAdelicGL₄ K ι γ * g) = tG g := by rw [logNormDet_mul, tG_eq_zero_of_ad_eq_one (ad_rat γ), zero_add]
 theorem pj_ratG_mul (γ : GL ι K) (g : GA K ι) : (pj (rationalToAdelicGL₄ K ι γ * g)).1 = rationalToAdelicGL₄ K ι γ * (pj g).1 := by
   rw [normOneProj_mul, Subgroup.coe_mul, pj_eq_self_of_ad_eq_one (ad_rat γ)]

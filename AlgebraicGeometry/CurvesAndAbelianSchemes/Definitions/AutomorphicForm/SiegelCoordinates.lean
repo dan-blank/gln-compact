@@ -1,4 +1,4 @@
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.AutomorphicForm.WindowedSiegelSet
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.NumberField.AdelicLevel
 
 open NumberField Matrix
 
@@ -7,8 +7,6 @@ noncomputable section
 namespace AutomorphicForm
 
 namespace SiegelCoordinates
-
-open AdelicSiegelSet
 
 section General
 

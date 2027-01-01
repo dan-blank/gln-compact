@@ -105,7 +105,6 @@ theorem plus_sup {E₀ : Fld} (hF : TR F) (hE : ImaginaryQuadratic E₀) : Plus 
     exact φ.injective (by rw [hc, h.2])
 def dl (A : Type) [Ring A] (k : Fld) (g : G) : A := if g ∈ Gal k then 1 else -1
 theorem quadraticCharacter_of_mem {A : Type} [Ring A] {g} (h : g ∈ Gal k) : dl A k g = 1 := if_pos h
-theorem dl_eq_neg_one_of_not_mem_gal {A : Type} [Ring A] {g} (h : g ∉ Gal k) : dl A k g = -1 := if_neg h
 theorem isHom_quadraticCharacter (A : Type) [Ring A] (h : Plus F k) : IsHom (Gal F) (dl A k) := fun a ha b hb => by
   by_cases x : a ∈ Gal k <;> by_cases y : b ∈ Gal k
   · simp [dl, x, y, mul_mem]
@@ -122,8 +121,6 @@ theorem nu_chr (h : Plus F k) (e j) : IsChr (Gal F) (nu l k e j) :=
   ⟨fun a ha b hb => by simp only [nu, isHom_quadraticCharacter _ h a ha b hb, GaloisComparison.eps_mul, mul_zpow, mul_pow]; ring,
     by simp [nu, dl, GaloisComparison.eps_one],
     (((GaloisComparison.eps_cont l).zpow₀ e fun g => .inl (eps_ne g)).mul ((continuous_quadraticCharacter _ h.1).pow j)).continuousOn⟩
-theorem nu_add (a e j g) : eps l g ^ a * nu l k e j g = nu l k (a + e) j g := by
-  rw [nu, nu, zpow_add₀ (eps_ne g), mul_assoc]
 theorem eps_W (x : Pt) (hl : (l : Zb) ∉ x.P) {g} (hg : g ∈ x.W) : eps l g = (x.q : Ql l) ^ deg x.k x.P g := by
   have := x.fd; have := x.max
   have hφ := frob_Phi x.k x.P

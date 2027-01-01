@@ -106,14 +106,6 @@ theorem Constants.exists_extension_hasNoNewConstants (rich : Rich K) (j : SitedF
   obtain ⟨i, e⟩ := exists_fEmb_lift (old j.range).incl j fun _ _ X => SubField.exists_incl _ (le_baseConstantPart (j.range_self X))
   exact ⟨⟨_, i⟩, _, e, SubField.range_incl _, .hasNoNewConstants_of_range_le (σ := (old j.range).incl) rich (by rw [e]; exact (SubField.range_incl _).le)⟩
 
-theorem HasNoNewConstants.amalgam [Complete Ω] {i : SitedFieldEmbedding K Ω} {C : Extension Ω} {τ : SitedFieldEmbedding L C.Ω} (h : HasNoNewConstants j) (rich : Rich Ω) (e : τ.comp j = C.j.comp i) :
-    ∃ (D : Extension Ω) (τ' : SitedFieldEmbedding L D.Ω), τ'.comp j = D.j.comp i ∧ HasNoNewConstants D.j ∧ (FlatExt C.j → FlatExt D.j) := by
-  obtain ⟨D, σ, q, r, s⟩ := exists_extension_hasNoNewConstants rich C.j
-  have l : τ.range ≤ σ.range := r ▸ (h.range_le_of_hasNoNewConstants τ).trans (auxiliary_comparison (e ▸ (SitedFieldEmbedding.range_le _).2 fun _ _ X => Constants.le_baseConstantPart (C.j.range_self (i X))))
-  obtain ⟨τ, rfl⟩ := exists_fEmb_lift σ τ fun _ _ X => σ.range_apply.1 (l (τ.range_self X))
-  rw [← q] at e ⊢
-  exact ⟨D, τ, SitedFieldEmbedding.ext fun _ _ X => σ.eq_iff.1 (fEmb_congr e X), s, .of_comp σ⟩
-
 namespace Extension.IsFlat
 variable {E : Extension K}
 
@@ -122,11 +114,6 @@ theorem refl (rich : Rich K) : IsFlat ⟨K, .id K⟩ := ⟨.refl K, .refl rich�
 theorem trans {F : Extension E.Ω} (rich : Rich K) (h : E.IsFlat) (k : F.IsFlat) : IsFlat ⟨F.Ω, F.j.comp E.j⟩ := ⟨h.1.trans k.1, h.2.trans rich k.2⟩
 
 theorem galois (rich : Rich K) (h : E.j.range.IsGalois) : E.IsFlat := ⟨flatExt_of_isGalois rich h, .galois rich h⟩
-
-theorem amalgam (h : E.IsFlat) (j : SitedFieldEmbedding K L) (rich : Rich L) : ∃ (C : Extension L) (τ : SitedFieldEmbedding E.Ω C.Ω), τ.comp E.j = C.j.comp j ∧ C.IsFlat :=
-  let ⟨_, _, e, f⟩ := h.1.amalgam j
-  let ⟨D, τ, e, s, k⟩ := h.2.amalgam rich e
-  ⟨D, τ, e, k (f rich), s⟩
 
 end Extension.IsFlat
 

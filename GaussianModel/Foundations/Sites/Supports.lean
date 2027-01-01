@@ -206,10 +206,4 @@ theorem exists_on_of_continuous [TopologicalSpace α] [TopologicalSpace.Separabl
 theorem exists_on_compl (hA : A.Countable) (X : L.Sub ι) : ∃ g : Perm Site, On Aᶜ (perm g X) :=
   let ⟨_, c, h⟩ := exists_on X; (Site.exists_disjoint c hA).imp fun g => On.compl (On.image h g)
 
-theorem Copies.exists_perm [Countable α] {g g' : α → Perm Site} (c : Copies S T g) (c' : Copies S T g') (hS : S.Countable)
-    (hT : T.Countable) : ∃ k : Perm Site, (∀ s ∈ S, k s = s) ∧ ∀ {L : Lin} [Sited L] {ι : Type} [Finite ι] (a) {X : L.Sub ι},
-      On (S ∪ T) X → perm k (perm (g a) X) = perm (g' a) X :=
-  let ⟨k, fix, e⟩ := c.exists_conj c' hS hT
-  ⟨k, fix, fun a _ hX => by rw [← perm_mul]; exact On.congr hX (e a)⟩
-
 end GaussianFoundations

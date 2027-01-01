@@ -69,7 +69,6 @@ def inf : Away v →+* mixedEmbedding.mixedSpace K :=
 def fin (w : Place K) (h : w ≠ v) : Away v →+* w.adicCompletion K :=
   { (ev w).toNonUnitalRingHom.comp adele with map_one' := show ev w (adele 1) = 1 by simp [adele_one, ev_adeleAt_ne h] }
 
-theorem inf_apply (x : Away v) : inf x = arch (adele x) := rfl
 theorem fin_apply (h : w ≠ v) (x : Away v) : fin w h x = ev w (adele x) := rfl
 @[simp] theorem inf_proj (z : Adele K) : inf (proj v z) = arch z := arch_proj z
 @[simp] theorem fin_proj (h : w ≠ v) (z : Adele K) : fin w h (proj v z) = ev w z := ev_proj h z

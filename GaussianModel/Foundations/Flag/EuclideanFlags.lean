@@ -131,12 +131,6 @@ theorem mean (m : ∀ i, (y i).mean = 0) (ξ : E) : (ofVector v y ξ).mean = 0 :
 theorem isIn {P : α → Prop} (hP : IsLat P) (cl : IsClosed {a | P a}) (m : ∀ i, (y i).In P) (ξ : E) : (ofVector v y ξ).In P :=
   h.induction' span (p := fun w => w.In P) hP.zero (fun _ c _ i e => e.add ((m i).smul hP c) hP cl) ξ
 
-theorem map_eq {f : Map α α} (hf : f.IsEmb) (T : E →ₗ[ℝ] E) (e : ∀ i, (y i).map f = ofVector v y (T (v i))) (ξ : E) :
-    (ofVector v y ξ).map f = ofVector v y (T ξ) :=
-  span_induction (v := v) (S := univ) (p := fun ξ => (ofVector v y ξ).map f = ofVector v y (T ξ))
-    (fun i _ => (h.opposite i).imp fun _ e => ⟨trivial, e.1⟩) (by simp [(h.add span).zero])
-    (fun ξ c hc i _ l => by simp [h.add span _ _, h.smul span hc, h.single span, hf.map_add, l, e]) (by simp [span])
-
 end Euclid
 
 end GaussianFoundations.Flag

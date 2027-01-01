@@ -51,56 +51,6 @@ lemma mem_loc_of_mem_inertia_inf_gal {k : Fld} {P : Ideal Zb} {τ : G} (hτ : τ
 lemma frob_loc {k : Fld} {P : Ideal Zb} (fd : FiniteDimensional ℚ k) (hP : P.IsMaximal) {φ : G}
     (h : IsFrob k P φ) : φ ∈ loc k P := have := nf k; ⟨frob_Dec h, h.1⟩
 
-def Kop {A : Type} [CommRing A] (Φ Y : Matrix (Fin n) (Fin n) A) :
-    Matrix (Fin n × Fin n) (Fin n × Fin n) A :=
-  Matrix.kroneckerMap (· * ·) Φ (1 : Matrix _ _ A) - Matrix.kroneckerMap (· * ·) (1 : Matrix _ _ A) Yᵀ
-lemma Kop_map {A B : Type} [CommRing A] [CommRing B] (f : A →+* B) (Φ Y : Matrix (Fin n) (Fin n) A) :
-    f.mapMatrix (Kop Φ Y) = Kop (f.mapMatrix Φ) (f.mapMatrix Y) := by
-  ext i j; simp [Kop, Matrix.one_apply, apply_ite f]
-lemma Kop_vec {A : Type} [CommRing A] (Φ Y X : Matrix (Fin n) (Fin n) A) :
-    Kop Φ Y *ᵥ (fun p => X p.1 p.2) = fun p => (Φ * X - X * Y) p.1 p.2 := by
-  funext p
-  simp [Kop, Matrix.mulVec, dotProduct, Fintype.sum_prod_type, sub_mul, Matrix.one_apply,
-    Matrix.mul_apply, mul_comm, mul_sub]
-
-theorem triv (tm : T.Tm) : T.Triv := by
-  intro l n _ k P ρ ρ' fd hP hl h1 ⟨Z, z1, _, z3, z4, z5⟩ τ hτ
-  have := nf k
-  obtain ⟨φ, hφ⟩ := exists_frob k P
-  have φ1 := frob_loc fd hP hφ
-  have rel := fun σ (x : σ ∈ Z) => tame_rel (b := 0) tm hP hl (z1 x).1 φ1 hφ.2 hτ (by
-    have m := mem_loc_of_mem_inertia_inf_gal (conj_mul_pow_inv_mem_inertia φ1 hτ (qq k P))
-    rw [pow_zero, pow_one]
-    exact ((z1 x).2 _ m).trans (((z1 z5).2 _ m).symm.trans (by rw [red, h1 _ m, map_one])))
-  let Y := fun σ : Rep n (Ol l) => (∑ i ∈ Finset.range (qq k P), (gen σ τ).val ^ i) * (gen σ φ).val
-  have kd : ∀ σ, ev σ (Kop (mat (red ρ) φ1) ((∑ i ∈ Finset.range (qq k P),
-      mat _ (mem_loc_of_mem_inertia_inf_gal hτ) ^ i) * mat _ φ1)).det = (Kop (gen σ φ).val (Y σ)).det := fun σ => by
-    rw [RingHom.map_det, Kop_map, map_mul, map_sum]
-    simp only [map_pow, mat_ev, Y]
-  have e1 : ∀ σ i j, ev σ ((mat (red ρ) (mem_loc_of_mem_inertia_inf_gal hτ) - 1) i j) = ((gen σ τ).val - 1) i j :=
-    fun σ i j => by
-      rw [← mat_ev (ρb := red ρ) (mem_loc_of_mem_inertia_inf_gal hτ), ← map_one (ev σ).mapMatrix, ← map_sub]; rfl
-  refine Units.ext (sub_eq_zero.1 (Matrix.ext fun i j => ?_))
-  refine (e1 ρ i j).symm.trans (z3.zero z5 _ _ (fun σ x => ?_) ((kd ρ').trans_ne ?_) ρ z4)
-  · rw [kd, e1]
-    by_contra c
-    have z : Kop (gen σ φ).val (Y σ) *ᵥ (fun p => ((gen σ τ).val - 1) p.1 p.2) = 0 := by
-      rw [Kop_vec, ← mul_assoc, mul_geom_sum, mul_sub, rel σ x, sub_mul]
-      funext p; simp [qq]
-    exact right_ne_zero_of_mul c
-      (congrFun (Matrix.eq_zero_of_mulVec_eq_zero (left_ne_zero_of_mul c) z) (i, j))
-  · have : Kop (gen ρ' φ).val (Y ρ') = (1 - qq k P : Ql l) • 1 := by
-      simp only [Y, gen, h1 _ φ1, h1 _ (mem_loc_of_mem_inertia_inf_gal hτ), map_one, Units.val_one, one_pow, mul_one,
-        Finset.sum_const, Finset.card_range, Kop, ← Nat.cast_smul_eq_nsmul (Ql l), Matrix.transpose_smul,
-        Matrix.transpose_one, sub_smul, one_smul]
-      congr 1
-      · exact Matrix.one_kronecker_one
-      · exact (Matrix.kronecker_smul _ _ _).trans (congrArg _ Matrix.one_kronecker_one)
-    rw [this, Matrix.det_smul, Matrix.det_one, mul_one]
-    refine pow_ne_zero _ (sub_ne_zero.2 ?_)
-    have := ST.two_le_residueCard_of_isMaximal fd hP
-    exact_mod_cast (by omega)
-
 lemma root_fin {K : Type} [Field K] [IsAlgClosed K] {q : ℕ} (hq : 2 ≤ q) (e : ℕ) (he : 0 < e) :
     ∃ W : Finset K, ∀ (M Φ : GL (Fin n) K), Φ.val * (M ^ e).val = (M ^ e).val ^ q * Φ.val →
       ∀ β, M.val.charpoly.IsRoot β → β ∈ W := by

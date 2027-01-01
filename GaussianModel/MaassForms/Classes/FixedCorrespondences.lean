@@ -80,7 +80,6 @@ namespace IsTrue
 @[simp] theorem zero : IsTrue (0 : Corr C C') := ⟨0, by simpa using Nef.zero le_rfl le_rfl⟩
 theorem neg : IsTrue γ → IsTrue (-γ) := fun ⟨a, h, h'⟩ => ⟨a, h', by simpa⟩
 theorem add : IsTrue γ → IsTrue γ' → IsTrue (γ + γ') := fun ⟨_, h, h'⟩ ⟨_, k, k'⟩ => ⟨_, h.add k, by rw [neg_add]; exact h'.add k'⟩
-theorem sub (h : IsTrue γ) (h' : IsTrue γ') : IsTrue (γ - γ') := sub_eq_add_neg γ γ' ▸ h.add h'.neg
 theorem adj : IsTrue γ → IsTrue γᵀ := fun ⟨a, h, h'⟩ => ⟨a, h.adj, by simpa using h'.adj⟩
 
 theorem smul (h : IsTrue γ) (t : ℝ) : IsTrue (t • γ) := by

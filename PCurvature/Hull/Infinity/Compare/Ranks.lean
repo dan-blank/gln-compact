@@ -64,8 +64,6 @@ theorem meanRk_sub (e : F →+* Qbar) (w s) (f g : L.Map ι κ) : meanRk e w s (
   simpa [sub_eq_add_neg] using meanRk_add e w s f (-g)
 
 namespace Stands
-theorem congr (h : Stands e φ Φ U V a x) (k : ∀ i, a i = a' i) : Stands e φ Φ U V a' x := funext k ▸ h
-
 theorem moderate (h : Stands e φ Φ U V a x) : ∃ s ≤ 0, Tiny s a := by
   obtain ⟨-, A, adm, l, -⟩ := (h 0).exists
   obtain ⟨s, k⟩ := tiny_of_adm φ adm

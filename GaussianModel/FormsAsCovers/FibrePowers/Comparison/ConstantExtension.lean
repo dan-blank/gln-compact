@@ -87,27 +87,4 @@ theorem Commands.hull_le (l : 0 ≤ Λ) : (sysMap σ V * S).hull k (ρ * Λ) ≤
   rw [← e X x Λ l]
   linear_combination le _ (mul_nonneg r0 l) + a + θ * b + ε * ρ * o.hull_le l + ε * ρ * Λ * z
 
-theorem Commands.hull_le_sub (sub : N.IsSub k₀ V) (z : 0 ≤ b) (l : 0 < L) : (sysMap σ V * S).hull k b ≤ N.rank / V.rank * (sysMap σ (X * N) * S).hull k b +
-    (8 * ε + (X * V).hull k₀ L / L) * b + (1 + ε) * ρ * ((X * V).hull k₀ L - N.rank / V.rank * (X * N).hull k₀ L) := by
-  obtain ⟨B, rank, le, e, all⟩ := exists_whole c r₀ s y
-  obtain ⟨N', sub', rank', e'⟩ := all N sub
-  have o := x.mul (show (sys ⊤ B).Over k₀ ⊤ from ⟨by simp, trivial, rank ▸ y.pos⟩)
-  refine (le b z).trans ?_
-  rw [← e X x L l.le, ← (e' X x L l.le).1, ← (e' X x b z).2, ← rank, ← rank', ← mul_div_mul_left N'.rank _ x.pos.ne', ← Sys.rank_mul, ← Sys.rank_mul]
-  replace sub' := sub'.mul_left x.source
-  replace h Y := @h B Y b (rank ▸ y.pos)
-  obtain ⟨M, A, eq⟩ := (X * sys ⊤ B).exists_rep
-  rw [← eq] at sub' h o ⊢
-  obtain ⟨C, mem, le, eq⟩ := Sys.isSub_sys_iff.1 sub'
-  obtain ⟨n, -, pos⟩ := Sys.over_sys.1 o
-  obtain ⟨R, i⟩ : ∃ R, IsMinimiser k₀ L M A R := ⟨_, isMinimiser n l.le _⟩
-  refine (h _ (Sys.isSub_sys (k₀.sup i.mem mem) (sup_le i.le le) A) z).trans ?_
-  have m := isReadingFunction_hull c r₀ r s
-  have a := m.submodular A z i.mem mem
-  have d := Sys.rank_mul_hull (X := sys C A) (Sys.source_mem_sys.2 mem) l.le
-  simp only [← eq, Sys.rank_sys, Sys.size_sys, Sys.raw_sys_eq_unnormalisedHull, Sys.hull_sys M A, ← excess_of_ge₂ (sup_le i.le le), exc_sup_eq_sub_of_le le] at d ⊢
-  field_simp
-  linear_combination L * (a + (m.mem A z (k₀.inf i.mem mem)).1 + (m.mem A z i.mem).2) + b * i.mul_share_le +
-    L * (1 + ε) * ρ * (d - i.eq + rawHull_le (N := C) (A := A) l.le i.mem)
-
 end FormsAsCovers.Powers

@@ -76,58 +76,6 @@ theorem inertia_preserves_SL2 : UnramifiedExtensionKeepsSLTwo := by
   · rw [hmL _ tL _ iL, ht]
     simp [sw, Matrix.trace_fin_two]
 
-def fd (i : ZMod l →+* kl l) : GL (Fin 2) (ZMod l) →* GL (Fin 2) (kl l) :=
-  (Matrix.GeneralLinearGroup.map i).comp dl
-
-lemma dual_dual₂ {A : Type} [CommRing A] (g : GL (Fin 2) A) : dl (dl g) = g := by
-  apply Units.ext
-  show (((dl g)⁻¹).val)ᵀ = g.val
-  rw [← map_inv]
-  show (((g⁻¹)⁻¹).val)ᵀᵀ = g.val
-  simp
-
-lemma det_dual_eq_one {A : Type} [CommRing A] {g : GL (Fin 2) A} (h : g.val.det = 1) : (dl g).val.det = 1 := by
-  have h1 : g.val.det * (g⁻¹).val.det = 1 := by
-    rw [← Matrix.det_mul, ← Units.val_mul]; simp
-  show (((g⁻¹).val)ᵀ).det = 1
-  rw [Matrix.det_transpose]
-  rwa [h, one_mul] at h1
-
-theorem adequate_conj_SL2 : AdequacyOfBigResidualImage := by
-  refine ⟨5, fun l _ L R r hl res ⟨i, X, hX⟩ => ?_⟩
-  have hr : ∀ g ∈ Gal L, red R g = X * fd i (r g) * X⁻¹ := fun g hg => Units.ext (hX g hg)
-  have key : red R '' (Gal L ⊓ Gal (cyc l) : Subgroup G) = (fun g => X * g * X⁻¹) ''
-      (ResidualImage.H0 false 2 (iterateFrobenius (kl l) l 1) : Set (GL (Fin 2) (kl l))) := by
-    ext x
-    refine ⟨?_, ?_⟩
-    · rintro ⟨g, hg, rfl⟩
-      refine ⟨fd i (r g), ResidualImage.mem_specialLinear_iff.2 ⟨?_, fun a b => ResidualImage.mem_frobeniusFixedSubfield₂.2 ?_⟩, (hr g hg.1).symm⟩
-      · have : ((fd i (r g)).val).det = i (dl (r g)).val.det := by
-          rw [RingHom.map_det]; rfl
-        rw [this, det_dual_eq_one, map_one]
-        rw [res.det g hg.1]; exact eb_eq_one_of_mem_Gal_cyc hg.2
-      · show i _ ^ l ^ 1 = i _
-        rw [pow_one, ← map_pow, ZMod.pow_card]
-    · rintro ⟨y, hy, rfl⟩
-      obtain ⟨d, e⟩ := ResidualImage.mem_specialLinear_iff.1 hy
-      choose n hn using fun a b => EllipticTateModule.InertiaUnipotent.fq (e a b)
-      let s : Matrix (Fin 2) (Fin 2) (ZMod l) := Matrix.of fun a b => n a b
-      have hs : i.mapMatrix s = y.val := by ext a b; simp [s, hn]
-      have ds : s.det = 1 := i.injective (by rw [RingHom.map_det, hs, d, map_one])
-      let u := Matrix.GeneralLinearGroup.mkOfDetNeZero s (ds ▸ one_ne_zero)
-      obtain ⟨g, hg, e⟩ := res.full (dl u) (det_dual_eq_one ds)
-      have gc : g ∈ Gal (cyc l) := mem_gal_cyclotomic_of_modCyclotomic_eq_one (by rw [← res.det g hg, e]; exact det_dual_eq_one ds)
-      refine ⟨g, ⟨hg, gc⟩, ?_⟩
-      have : fd i (dl u) = y := Units.ext (by
-        show (Matrix.GeneralLinearGroup.map i (dl (dl u))).val = y.val
-        rw [dual_dual₂]; exact hs)
-      rw [hr g hg, e, this]
-  have ad : Adequate (red R '' (Gal L ⊓ Gal (cyc l) : Subgroup G)) :=
-    key ▸ TameTaylorWilesSystems.Ad.adequate_conj _ X (GaloisComparison.adequate_of _ (EllipticTateModule.InertiaUnipotent.sl2 (k := kl l) hl).1)
-  have hom : IsHom (Gal L ⊓ Gal (cyc l)) (red R) := fun a ha b hb => by
-    rw [hr _ (mul_mem ha.1 hb.1), hr a ha.1, hr b hb.1, res.fz.1 a ha.1 b hb.1, map_mul]; group
-  have ir := AutomorphicRepresentationsGL.irr_of_adequate hom ad
-  exact ⟨⟨ir, ad, fun h => by omega⟩, fun V hV => ir V fun h hh => hV h hh.1⟩
 end TotallyRealModularity.SLTwoPerfect
 end
 end
@@ -137,71 +85,6 @@ open CharactersWithLocalConditions AutomorphyLiftingStatement NumberField
 open EllipticTateModule (IsComplexConjugation₄)
 noncomputable section
 namespace TotallyRealModularity.SLTwoPerfect
-section grp
-variable {K : Type} [Group K]
-
-lemma der_le (N : Subgroup K) [N.Normal] [h : Group.IsSolvable (K ⧸ N)] : ∃ n, derivedSeries K n ≤ N := by
-  obtain ⟨n, hn⟩ := (Group.isSolvable_def _).1 h
-  refine ⟨n, fun x hx => ?_⟩
-  have : (QuotientGroup.mk' N) x ∈ derivedSeries (K ⧸ N) n := by
-    rw [← map_derivedSeries_eq (QuotientGroup.mk'_surjective N)]
-    exact ⟨x, hx, rfl⟩
-  rw [hn, Subgroup.mem_bot] at this
-  exact (QuotientGroup.eq_one_iff x).1 this
-
-lemma sol_of (N : Subgroup K) [N.Normal] {n : ℕ} (h : derivedSeries K n ≤ N) : Group.IsSolvable (K ⧸ N) := by
-  refine (Group.isSolvable_def _).2 ⟨n, ?_⟩
-  rw [← map_derivedSeries_eq (QuotientGroup.mk'_surjective N), Subgroup.map_eq_bot_iff]
-  rwa [QuotientGroup.ker_mk']
-
-lemma der_anti {m n : ℕ} (h : m ≤ n) : derivedSeries K n ≤ derivedSeries K m := by
-  induction h with
-  | refl => exact le_rfl
-  | step _ ih =>
-    refine le_trans ?_ ih
-    rw [derivedSeries_succ]
-    exact Subgroup.commutator_le_left _ _
-
-lemma comm_self (H : Subgroup K) : ⁅H, H⁆ ≤ H :=
-  Subgroup.commutator_le.2 fun a ha b hb => by
-    rw [commutatorElement_def]; exact mul_mem (mul_mem (mul_mem ha hb) (inv_mem ha)) (inv_mem hb)
-
-def dS (H : Subgroup K) : ℕ → Subgroup K
-  | 0 => H
-  | n + 1 => ⁅dS H n, dS H n⁆
-
-lemma derivedSeries_le (H : Subgroup K) (n : ℕ) : dS H n ≤ H := by
-  induction n with
-  | zero => exact le_rfl
-  | succ n ih => exact (comm_self _).trans ih
-
-lemma dS_le_derivedSeries (H : Subgroup K) (n : ℕ) : dS H n ≤ derivedSeries K n := by
-  induction n with
-  | zero => exact le_top
-  | succ n ih => exact Subgroup.commutator_mono ih ih
-
-lemma le_map_derivedSeries_of_perfect {A : Type} [Group A] (f : K →* A) (H : Subgroup K) (S : Subgroup A) (p : S ≤ ⁅S, S⁆) (h : S ≤ H.map f)
-    (n : ℕ) : S ≤ (dS H n).map f := by
-  induction n with
-  | zero => exact h
-  | succ n ih =>
-    refine p.trans ?_
-    show _ ≤ Subgroup.map f ⁅dS H n, dS H n⁆
-    rw [Subgroup.map_commutator]
-    exact Subgroup.commutator_mono ih ih
-end grp
-
-lemma fix {L : Fld} [FiniteDimensional ℚ L] (H : Subgroup G) (h : Gal L ≤ H) :
-    ∃ E : Fld, FiniteDimensional ℚ E ∧ Gal E = H := by
-  have o : IsOpen (H : Set G) := Subgroup.isOpen_mono h (isOpen_Gal L)
-  have e : Gal (IntermediateField.fixedField H) = H :=
-    InfiniteGalois.fixingSubgroup_fixedField (⟨H, Subgroup.isClosed_of_isOpen _ o⟩ : ClosedSubgroup G)
-  exact ⟨_, (InfiniteGalois.isOpen_iff_finite _).1 (by change IsOpen (Gal _ : Set G); rwa [e]), e⟩
-
-lemma gal_le {E K : Fld} (h : Gal K ≤ Gal E) : E ≤ K := fun x hx => by
-  rw [← InfiniteGalois.fixedField_fixingSubgroup K]
-  rintro ⟨g, hg⟩
-  exact mem_Gal.1 (h hg) x hx
 
 lemma cc_mem {K : Fld} (hK : TR K) {c : G} (h : IsComplexConjugation₄ c) : c ∈ Gal K := by
   obtain ⟨φ, hφ⟩ := h
@@ -212,82 +95,8 @@ lemma cc_mem {K : Fld} (hK : TR K) {c : G} (h : IsComplexConjugation₄ c) : c �
   rw [hφ]
   exact RingHom.congr_fun (NumberField.IsTotallyReal.complexEmbedding_isReal (φ.comp K.val.toRingHom)) ⟨x, hx⟩
 
-lemma tr_of {B : Fld} (fB : FiniteDimensional ℚ B) (h : ∀ c, IsComplexConjugation₄ c → c ∈ Gal B) : TR B := by
-  have := nf B
-  refine ⟨fB, ⟨fun v => ?_⟩⟩
-  obtain ⟨φ, hφ⟩ := exists_ext B v.embedding
-  obtain ⟨c, hc⟩ := exists_conj φ
-  have m := h c ⟨φ, hc⟩
-  rw [NumberField.InfinitePlace.isReal_iff, NumberField.ComplexEmbedding.isReal_iff]
-  ext x
-  have := hc (x : Qb)
-  rw [mem_Gal.1 m _ x.2, hφ] at this
-  exact this.symm
-
 variable {l : ℕ} [Fact l.Prime]
 
-def GaloisSubgroupProduct (F L X : Fld) (gL : GalOver F L) (gX : GalOver F X) : Subgroup G where
-  carrier := {x | x ∈ Gal F ∧ ∃ h ∈ Gal L, h⁻¹ * x ∈ Gal X}
-  one_mem' := ⟨one_mem _, 1, one_mem _, by simp [one_mem]⟩
-  mul_mem' := by
-    rintro x y ⟨xF, h, hL, hx⟩ ⟨yF, k, kL, hy⟩
-    have kF := Gal_anti gL.1 kL
-    refine ⟨mul_mem xF yF, h * k, mul_mem hL kL, ?_⟩
-    have := mul_mem (gX.2 k⁻¹ (inv_mem kF) _ hx) hy
-    convert this using 1; group
-  inv_mem' := by
-    rintro x ⟨xF, h, hL, hx⟩
-    have hF := Gal_anti gL.1 hL
-    refine ⟨inv_mem xF, h⁻¹, inv_mem hL, ?_⟩
-    have := gX.2 h hF _ (inv_mem hx)
-    convert this using 1; group
-
-theorem solB : IntersectionSolubleTotallyReal₂ := by
-  intro l _ F F₁ T L X r hl tr s1 sT fL fX gL gX res resL hg hc
-  obtain ⟨-, -, n1, q1⟩ := s1
-  obtain ⟨-, -, n2, q2⟩ := sT
-  have := fL
-  have LH : Gal L ≤ GaloisSubgroupProduct F L X gL gX := fun h hh => ⟨Gal_anti gL.1 hh, h, hh, by simp [one_mem]⟩
-  have XH : Gal X ≤ GaloisSubgroupProduct F L X gL gX := fun x hx => ⟨Gal_anti gX.1 hx, 1, one_mem _, by simpa using hx⟩
-  obtain ⟨B, fB, eB⟩ := fix _ LH
-  have HF : Gal B ≤ Gal F := fun x hx => (eB ▸ hx : x ∈ GaloisSubgroupProduct F L X gL gX).1
-  have nB : ((Gal B).subgroupOf (Gal F)).Normal := ⟨fun x hx g => by
-    rw [Subgroup.mem_subgroupOf, eB] at hx ⊢
-    obtain ⟨-, h, hL, e⟩ := hx
-    have gF := g.2
-    refine ⟨mul_mem (mul_mem gF x.2) (inv_mem gF), g * h * (g : G)⁻¹, gL.2 g gF h hL, ?_⟩
-    have := gX.2 g gF _ e
-    convert this using 1
-    simp only [Subgroup.coe_mul, Subgroup.coe_inv]; group⟩
-  obtain ⟨m1, d1⟩ := der_le ((Gal F₁).subgroupOf (Gal F))
-  obtain ⟨m2, d2⟩ := der_le ((Gal T).subgroupOf (Gal F))
-  let rK : Gal F →* GL (Fin 2) (ZMod l) := MonoidHom.mk' (fun g => r g) fun a b => res.fz.1 a a.2 b b.2
-  let f := (Matrix.GeneralLinearGroup.det (n := Fin 2) (R := ZMod l)).comp rK
-  have hf : derivedSeries (Gal F) (max m1 m2 + 1) ≤ f.ker := by
-    rw [derivedSeries_succ]
-    refine Subgroup.commutator_le.2 fun a _ b _ => ?_
-    rw [MonoidHom.mem_ker, map_commutatorElement]
-    exact commutatorElement_eq_one_iff_mul_comm.2 (mul_comm _ _)
-  have hS : Sg l ≤ ((Gal L).subgroupOf (Gal F)).map rK := fun s hs => by
-    obtain ⟨g, hg', e⟩ := resL.full s (mem_SL2Subgroup.1 hs)
-    exact ⟨⟨g, Gal_anti gL.1 hg'⟩, hg', e⟩
-  have key : derivedSeries (Gal F) (max m1 m2 + 1) ≤ (Gal B).subgroupOf (Gal F) := fun x hx => by
-    obtain ⟨y, yd, ey⟩ := le_map_derivedSeries_of_perfect rK _ (Sg l) (perf hl) hS (max m1 m2 + 1) (show rK x ∈ Sg l from hf hx)
-    have yL := derivedSeries_le _ _ yd
-    have zd := mul_mem (inv_mem (dS_le_derivedSeries _ _ yd)) hx
-    have z1 := d1 (der_anti (by omega) zd)
-    have z2 := d2 (der_anti (by omega) zd)
-    have rz : r (y⁻¹ * x : Gal F).1 = 1 := by
-      show rK (y⁻¹ * x) = 1
-      rw [map_mul, map_inv, ey, inv_mul_cancel]
-    obtain ⟨h, hL, e⟩ := hg _ ⟨z1, z2⟩ rz
-    rw [Subgroup.mem_subgroupOf, eB]
-    refine ⟨x.2, y * h, mul_mem yL hL, ?_⟩
-    convert e using 1
-    show ((y : G) * h)⁻¹ * (x : G) = h⁻¹ * ((y : G)⁻¹ * (x : G))
-    group
-  exact ⟨B, ⟨gal_le HF, fB, nB, sol_of _ key⟩, tr_of fB fun c cc => eB ▸ ⟨cc_mem tr cc, hc c cc⟩,
-    gal_le (eB ▸ LH), gal_le (eB ▸ XH), fun g h => (eB ▸ h : g ∈ GaloisSubgroupProduct F L X gL gX).2⟩
 end TotallyRealModularity.SLTwoPerfect
 end
 end
@@ -327,10 +136,6 @@ lemma IsEquivariantInertiaCharacter.mq {t : G → ℤ_[l]} (h : IsEquivariantIne
     fun g _ => ⟨n, by rw [e, ← ofAdd_nsmul]; simp [hn]⟩⟩
   obtain ⟨w, hw⟩ := h.2 g a b
   simp [e, hw, hn]
-
-lemma ovr (i : ZMod l →+* kl l) (h : IsOpenKernelHom (loc F P) s) : Over E (loc F P) (push i s) :=
-  ⟨IsHom.push _ h.1, smooth_push_of_smooth _ (smooth_of_openKernel h), fun g _ a b => ⟨((s g).val a b).val, by
-    rw [map_natCast, ← map_natCast i, ZMod.natCast_zmod_val]; rfl⟩⟩
 
 end TotallyRealModularity.Kb
 end

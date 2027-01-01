@@ -308,14 +308,6 @@ lemma map {U : Type} [AddCommGroup U] [Module ℂ U] {T : Set (Pt ι n → U)} (
 lemma trans {T} (f : Span S F) (g : ∀ F ∈ S, Span T F) : Span T F :=
   f.map false (fun _ u => u) (fun _ _ _ => rfl) (fun _ _ _ => rfl) g
 
-lemma sym {S : Set (Pt ι n → ℂ)} {F} (f : Span S F) (g : ∀ F ∈ S, Sym F) : Sym F := by
-  induction f with
-  | mem m => exact g _ m
-  | zero => exact .const 0
-  | add _ _ f g => exact f.add g
-  | smul c _ f => exact c.mul f
-  | congr _ c f => exact f.congr c
-
 lemma sm {V : Type} [NormedAddCommGroup V] [NormedSpace ℂ V] {S : Set (Pt ι n → V)} {F} (f : Span S F)
     (g : ∀ F ∈ S, IsSmoothFamily₂ F) : IsSmoothFamily₂ F := by
   induction f with

@@ -24,11 +24,4 @@ structure Completion (𝓦 : Wide τ ℚ L) (Λ : SitedUltraproduct 𝒱 (fun _ 
       ∀ {ι : τ.outer 𝒱 → Type} (R : Chart ι) (a : ∀ i, Matrix (ι i) (ι i) F), (∀ m, Admissible fun i => a (m, i)) → (Bounded fun i => (a i).map f) →
         hat (Λ.lim fun m => (𝓜.act ((R.slice m).kernel fun i => a (m, i))).graph) = (adic.op R fun i => (a i).map f).graph
 
-def HasRoots (𝓦 : Wide τ ℚ L) : Prop := ∀ q : ℚ, ∃ (F : Type) (_ : Field F) (_ : NumberField F) (𝓜 : Matrices τ F Admissible L),
-  𝓜.Extends 𝓦.toMatrices (algebraMap ℚ F) ∧ IsSquare (q : F)
-
-class Completions : Prop where
-  out {τ : Scale} {𝒱 : Ultrafilter ℕ} {L Ω : Lin} [World L] [Tensor Ω] [Complete Ω] (𝓦 : Wide τ ℚ L) (Λ : SitedUltraproduct 𝒱 (fun _ => L) Ω) [Λ.Termwise]
-    (ℓ : ℕ) [Fact ℓ.Prime] : (𝒱 : Filter ℕ) ≤ atTop → (Neutral : Class L).HasSwaps → HasRoots 𝓦 → Nonempty (Completion 𝓦 Λ (quadratic ℓ))
-
 end Maass.Adic

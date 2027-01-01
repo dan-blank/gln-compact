@@ -78,14 +78,6 @@ variable {k}
 
 def deg : Divisor k K →+ ℤ := Finsupp.liftAddHom fun P ↦ AddMonoidHom.mulRight (P.deg : ℤ)
 
-def sections (D : Divisor k K) : Submodule k K where
-  carrier := {f | ∀ P : Place k K, P.1 f ≤ exp (D P)}
-  add_mem' hf hg P := P.1.map_add_le (hf P) (hg P)
-  zero_mem' P := by simp
-  smul_mem' a _ hf P := (P.polesLE (D P)).smul_mem a (hf P)
-
 end Divisor
-
-def div (f : K) : Divisor k K := ∑ᶠ P, .single P (P.ord f)
 
 end Curve

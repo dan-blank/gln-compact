@@ -44,10 +44,6 @@ def im (w : Deg H) : GradedSubmodules M := (times M w).map ⊤
 
 def IsPure (Z : GradedSubmodules M) (y : Form (Y.all.deg H)) (b : Deg H) : Prop := ∀ ⦃a⦄, a + y.g = b → (Z.1 b).comap (M.act a b y.x).hom = Z.1 a
 
-theorem IsPure.inner (p : IsPure U y (b + e)) : IsPure (inner U e) y b := fun a k => Submodule.ext fun v => by
-  change (times M e).app b (b + e) (M.act a b y.x v) ∈ U.1 _ ↔ (times M e).app a (a + e) v ∈ U.1 _
-  rw [(times M e).comm rfl rfl, ← p (a := a + e) (by rw [← k]; abel)]; rfl
-
 variable [HasLengths M]
 
 variable (M) in

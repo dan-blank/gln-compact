@@ -25,8 +25,6 @@ theorem bas_val_c {V : X.ValuationRings} (hV : IsPlaceTrivialOnConstants ℚ_[p]
   have h0 : V.valuation (X.c a) ≠ 0 := by simpa using ha
   rw [map_inv₀, map_inv₀, inv_le_one₀ (zero_lt_iff.2 h0)] at h2
   exact le_antisymm h1 h2
-theorem bas_inv_mem {V : X.ValuationRings} {f : X.Ω} (h : V.valuation f = 1) : f ∈ V ∧ f⁻¹ ∈ V :=
-  ⟨(V.valuation_le_one_iff _).1 h.le, (V.valuation_le_one_iff _).1 (by rw [map_inv₀, h, inv_one])⟩
 theorem bas_mem_of_pow {V : X.ValuationRings} {f : X.Ω} {n : ℕ} (hn : n ≠ 0) (h : f ^ n ∈ V) : f ∈ V := by
   rw [← V.valuation_le_one_iff] at h ⊢
   rw [map_pow] at h

@@ -102,44 +102,6 @@ theorem below_surjective : (below f).Surjective := fun v => by
   obtain ⟨P, prime, l⟩ := Ideal.nonempty_primesOver (S := 𝓞 E) v.asIdeal
   exact ⟨⟨P, prime, Ideal.ne_bot_of_liesOver_of_ne_bot v.ne_bot P⟩, IsDedekindDomain.HeightOneSpectrum.ext l.1.symm⟩
 
-theorem exists_conjugation (two : finrank ℚ E = 2) : ∃ c : Gal(E/ℚ), (∀ g, g = 1 ∨ g = c) ∧ (∀ a, c (c a) = a) ∧
-    ∀ a, algebraMap ℚ E (Algebra.trace ℚ E a) = a + c a := by
-  have := isGalois_of_two two
-  have card := (IsGalois.card_aut_eq_finrank ℚ E).trans two
-  obtain ⟨c, ne, only⟩ := (Nat.card_eq_two_iff' 1).1 card
-  replace only g := or_iff_not_imp_left.2 (only g)
-  have sq : c * c = 1 := by rw [← sq, ← card, pow_card_eq_one']
-  exact ⟨c, only, AlgEquiv.congr_fun sq, fun a => (trace_eq_sum_automorphisms a).trans (Fintype.sum_eq_add 1 c (Ne.symm ne) fun g h => (not_or.2 h (only g)).elim)⟩
-
-theorem exists_half (two : finrank ℚ E = 2) {c : E →+* E} (trace : ∀ a, algebraMap ℚ E (Algebra.trace ℚ E a) = a + c a) : ∃ h : Adele E → Adele ℚ, Continuous h ∧
-    (∀ y, h (adeleMap₃ (algebraMap ℚ E) y) = y) ∧ (∀ x, adeleMap₃ c x = x → adeleMap₃ (algebraMap ℚ E) (h x) = x) ∧ (∀ a, ∃ b, h (algebraMap E _ a) = algebraMap ℚ _ b) ∧
-    ∀ x y, arch x = arch y → arch (h x) = arch (h y) := by
-  obtain ⟨t, cont, e⟩ := exists_additive (Algebra.trace ℚ E) fun _ => Algebra.isIntegral_trace
-  refine ⟨fun x => both ℚ (2⁻¹, 2⁻¹) * t x, by fun_prop, ext_both fun a b => ?_, fun x h => ?_, fun a => ⟨2⁻¹ * Algebra.trace ℚ E a, ?_⟩, fun x y h => ?_⟩
-  · simp only [adeleMap_both₂, e, ← map_mul, Algebra.trace_algebraMap, two]; simp
-  · have right : ∀ x, adeleMap₃ (algebraMap ℚ E) (t x) = x + adeleMap₃ c x := ext_both fun a b => by simp only [e, adeleMap_both₂, trace, ← map_add, Prod.mk_add_mk]
-    rw [map_mul, right, h, ← two_mul, ← mul_assoc, adeleMap_both₂, ← map_ofNat (both E), ← map_mul]
-    convert one_mul x
-    convert map_one (both E)
-    ext <;> simp
-  · rw [← both_self, ← both_self]; simp only [e, ← map_mul, Prod.mk_mul_mk]
-  · obtain ⟨g, k⟩ := exists_linear (Algebra.trace ℚ E)
-    have : ∀ x, arch (t x) = g (arch x) := ext_both (by simp only [e, k, arch_both, implies_true])
-    simp only [map_mul, this, h]
-
-theorem exists_norm (two : finrank ℚ E = 2) : ∃ (c : Gal(E/ℚ)) (n : Adele E →* Adele ℚ), (∀ g, g = 1 ∨ g = c) ∧ (∀ a, c (c a) = a) ∧ Continuous n ∧
-    (∀ x, adeleMap₃ (algebraMap ℚ E) (n x) = x * adeleMap₃ (c : E →+* E) x) ∧ (∀ a, ∃ b, n (algebraMap E _ a) = algebraMap ℚ _ b) ∧ ∀ x, arch x = 1 → arch (n x) = 1 := by
-  obtain ⟨c, only, cc, trace⟩ := exists_conjugation two
-  obtain ⟨half, cont, left, right, rat, ar⟩ := exists_half (c := (c : E →+* E)) two trace
-  have twice : ∀ x, adeleMap₃ (c : E →+* E) (adeleMap₃ (c : E →+* E) x) = x := ext_both (by simp [cc])
-  have up x := right (x * adeleMap₃ (c : E →+* E) x) (by rw [map_mul, twice, mul_comm])
-  have one : half 1 = 1 := by simpa only [map_one] using left 1
-  refine ⟨c, ⟨⟨fun x => half (x * adeleMap₃ (c : E →+* E) x), by simpa⟩, fun x y => Function.LeftInverse.injective left ?_⟩, only, cc,
-    cont.comp (continuous_id.mul (continuous_adeleMap₄ _)), up, fun a => ?_, fun x h => (ar _ 1 ?_).trans (by simp [one])⟩
-  · dsimp only; rw [map_mul _ (half _), up, up, up, map_mul]; ring
-  · simpa only [MonoidHom.coe_mk, OneHom.coe_mk, adeleMap_algebraMap₆, ← map_mul] using rat _
-  · simp [h, arch_adeleMap₃ (r := 1) _ (h.trans (map_one _).symm)]
-
 variable {x y : Idele K} {p : ℕ}
 
 theorem exists_classMap (Φ : Adele K →* Adele E) (c : Continuous Φ) (h : ∀ a, ∃ b, Φ (algebraMap K _ a) = algebraMap E _ b) :
@@ -178,19 +140,6 @@ theorem adeleMap_mem_level {M} (h : x ∈ level K M) : Units.map (adeleMap₃ f)
   obtain ⟨e, -, k⟩ := exists_norm_ev_adeleMap_eq_pow f v
   simpa using (k (x.1 - 1)).trans_le ((pow_le_pow_left₀ (norm_nonneg _) (by simpa using (b _).2) e).trans (k M).ge)
 
-theorem exists_unit {v : Place K} (m : ↑p ∈ v.asIdeal) (a : arch x.1 = 1) (off : ∀ w ≠ v, ev w x.1 = 1) (e : pos (x : Cl K) = Real.log (pnorm v)) :
-    ∃ u ∈ unitsAt K p, (x : Cl K) = primeClass v * u := by
-  obtain ⟨u, rfl⟩ := mul_left_surjective (primeIdele v) x
-  replace a : arch u.1 = 1 := by simpa using a
-  replace off w (n : w ≠ v) : ev w u.1 = 1 := by simpa [ev_primeIdele_ne n] using off w n
-  replace e : pos (u : Cl K) = 0 := by simpa using show pos (primeClass v * (u : Cl K)) = _ from e
-  refine ⟨u, mem_unitsAt.2 ⟨u, ⟨a, fun w => ?_, fun w n => off w (by rintro rfl; exact n m)⟩, rfl⟩, rfl⟩
-  obtain rfl | n := eq_or_ne w v
-  · have := inorm_eq_exp u
-    rw [inorm_eq, finprod_eq_single _ w fun v n => by simp [off v n]] at this
-    simpa [a, e] using this
-  · simp [off w n]
-
 theorem exists_class : ∃ g : Cl K →ₜ* Cl E, (∀ x : Idele K, g x = (Units.map (adeleMap₃ f).toMonoidHom x : Idele E)) ∧ (∀ t, g (real K t) = real E (finrank ℚ E / finrank ℚ K * t)) ∧
     ∀ p, ∀ u ∈ unitsAt K p, g u ∈ unitsAt E p := by
   obtain ⟨g, e⟩ := exists_classMap (adeleMap₃ f).toMonoidHom (continuous_adeleMap₄ f) fun a => ⟨_, adeleMap_algebraMap₆ f a⟩
@@ -199,25 +148,5 @@ theorem exists_class : ∃ g : Cl K →ₜ* Cl E, (∀ x : Idele K, g x = (Units
     rw [arch_realIdele]; congr 2; field_simp
   · obtain ⟨x, h, rfl⟩ := mem_unitsAt.1 m
     exact mem_unitsAt.2 ⟨_, h.map f, (e x).symm⟩
-
-variable (E) in
-structure Maps where
-  two : finrank ℚ E = 2
-  bar : Cl E →ₜ* Cl E
-  norm : Cl E →ₜ* Cl ℚ
-  incl : Cl ℚ →ₜ* Cl E
-  bar_bar (c) : bar (bar c) = c
-  pos_bar (c) : pos (bar c) = pos c
-  pos_norm (c) : pos (norm c) = pos c
-  incl_norm (c) : incl (norm c) = c * bar c
-  incl_real (t) : incl (real ℚ t) = real E (2 * t)
-  bar_units (p : ℕ) : ∀ u ∈ unitsAt E p, bar u ∈ unitsAt E p
-  bar_level (M : ℕ) : ∀ u ∈ U E M, bar u ∈ U E M
-  incl_units (p : ℕ) : ∀ u ∈ unitsAt ℚ p, incl u ∈ unitsAt E p
-  norm_units (p : ℕ) : ∀ u ∈ unitsAt E p, norm u ∈ unitsAt ℚ p
-  bar_split {p : Nat.Primes} {𝔭 𝔮 : Place E} : 𝔭 ≠ 𝔮 → pnorm 𝔭 = p → pnorm 𝔮 = p → ∃ u ∈ unitsAt E p, bar (primeClass 𝔭) = primeClass 𝔮 * u
-  norm_split {p : Nat.Primes} {𝔭 : Place E} {v : Place ℚ} : pnorm 𝔭 = p → pnorm v = p → ∃ u ∈ unitsAt ℚ p, norm (primeClass 𝔭) = primeClass v * u
-  incl_inert {p : Nat.Primes} {𝔮 : Place E} {v : Place ℚ} : pnorm v = p → pnorm 𝔮 = p.1 ^ 2 → primesAbove E p ⊆ {𝔮} →
-    ∃ u ∈ unitsAt E p, incl (primeClass v) = primeClass 𝔮 * u
 
 end Maass.Legs.ReciprocityClassField.ClassField

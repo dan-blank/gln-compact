@@ -30,8 +30,6 @@ theorem rat_mem_Γe_odd {γ} (h : γ ∈ stab ℓ 1) : rat γ ∈ Γe ℓ ↔ �
   exact (norm_div_prime_le_one.1 (by simpa using h.2.2.1)).le
 
 theorem intSLToRationalGL_mem_stab (γ) : intSLToRationalGL γ ∈ stab ℓ 0 := by simp [stab, Padic.norm_int_le_one]
-theorem rat_int_mem_Γe {γ : SL(2, ℤ)} : rat (intSLToRationalGL γ) ∈ Γe ℓ ↔ (ℓ : ℤ) ∣ γ 1 0 := by simp [rat_mem_Γe_even (intSLToRationalGL_mem_stab γ)]
-
 theorem real_mul_fin_mem_Γv {r} {u : SL(2, Af ℓ)} (h : u.1 ∈ order ℓ 1 1) : real r * fin u ∈ Γv ℓ 0 ↔
     ∃ γ : SL(2, ℤ), r = γ.map (Int.castRingHom ℝ) ∧ fin u = fin (γ.map (Int.castRingHom _)) := by
   refine ⟨fun m => ?_, fun ⟨γ, a, b⟩ => ⟨_, intSLToRationalGL_mem_stab γ, by rw [a, b, rat_int]⟩⟩

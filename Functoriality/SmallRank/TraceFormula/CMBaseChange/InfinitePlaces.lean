@@ -12,18 +12,6 @@ section
 variable [IsTotallyReal F]
 variable (F) in
 def dnR (w : AutomorphicRepresentationsGL.CP L) : AutomorphicRepresentationsGL.RP F := ⟨w.1.comap (algebraMap F L), IsTotallyReal.isReal _⟩
-theorem complexEmbedding_algebraMap (w : AutomorphicRepresentationsGL.CP L) (a : F) : AutomorphicRepresentationsGL.coE w (algebraMap F L a) = (AutomorphicRepresentationsGL.reE (dnR F w) a : ℂ) := by
-  have h : mk ((AutomorphicRepresentationsGL.coE w).comp (algebraMap F L)) = mk (dnR F w).1.embedding := by
-    rw [← comap_mk, AutomorphicRepresentationsGL.coE, mk_embedding, mk_embedding]; rfl
-  have hr : ComplexEmbedding.conjugate (dnR F w).1.embedding = (dnR F w).1.embedding :=
-    ComplexEmbedding.isReal_iff.1 (isReal_iff.1 (dnR F w).2)
-  rw [AutomorphicRepresentationsGL.reE, embedding_of_isReal_apply]
-  rcases mk_eq_iff.1 h with h | h
-  · exact RingHom.congr_fun h a
-  · have h2 := RingHom.congr_fun h a
-    have h3 := RingHom.congr_fun hr a
-    rw [ComplexEmbedding.conjugate_coe_eq] at h2 h3
-    rw [← h3, ← h2, Complex.conj_conj]; rfl
 variable [IsTotallyComplex L] [IsGalois F L]
 theorem realPlaceBelow_injective (hd : Module.finrank F L = 2) : Function.Injective (dnR (L := L) F) := by
   intro w w' h
@@ -39,10 +27,6 @@ theorem realPlaceBelow_injective (hd : Module.finrank F L = 2) : Function.Inject
     try exact Nat.card_eq_fintype_card.symm)
   have : τ ∈ MulAction.stabilizer (L ≃ₐ[F] L) w.1 := htop ▸ Subgroup.mem_top τ
   exact Subtype.ext ((MulAction.mem_stabilizer_iff.1 this).symm.trans hτ)
-theorem realPlaceBelow_surjective : Function.Surjective (dnR (L := L) F) := by
-  intro p
-  obtain ⟨w, hw⟩ : ∃ w : InfinitePlace L, w.comap (algebraMap F L) = p.1 := comap_surjective p.1
-  exact ⟨⟨w, IsTotallyComplex.isComplex w⟩, Subtype.ext hw⟩
 theorem realPlaceBelow_galois (σ : L ≃ₐ[F] L) (w : AutomorphicRepresentationsGL.CP L) : dnR F (AutomorphicRepresentationsGL.cpE σ.toRingEquiv w) = dnR F w := by
   refine Subtype.ext ?_
   change (w.1.comap σ.toRingEquiv.toRingHom).comap _ = w.1.comap _
@@ -62,19 +46,6 @@ theorem tau_eq (hd : Module.finrank F L = 2) (σ : L ≃ₐ[F] L) (ho : orderOf 
   · exact h
 end
 end UnitaryWhittaker.R.CMCompatibleDecompositions
-namespace UnitaryWhittaker.R
-open NumberField
-theorem existsInfinitePlaceMatching_holds : ExistsInfinitePlaceMatching := by
-  intro F L _ _ _ _ _ _ _ hd
-  have : IsGalois F L := by
-    have : Algebra.IsQuadraticExtension F L := ⟨hd⟩
-    infer_instance
-  refine ⟨(Equiv.ofBijective _ ⟨CMCompatibleDecompositions.realPlaceBelow_injective hd, CMCompatibleDecompositions.realPlaceBelow_surjective⟩).symm, fun p a => ?_⟩
-  have h := CMCompatibleDecompositions.complexEmbedding_algebraMap (F := F) ((Equiv.ofBijective _ ⟨CMCompatibleDecompositions.realPlaceBelow_injective (L := L) hd, CMCompatibleDecompositions.realPlaceBelow_surjective⟩).symm p) a
-  rw [show CMCompatibleDecompositions.dnR F ((Equiv.ofBijective _ ⟨CMCompatibleDecompositions.realPlaceBelow_injective (L := L) hd, CMCompatibleDecompositions.realPlaceBelow_surjective⟩).symm p) = p from
-    (Equiv.ofBijective _ ⟨CMCompatibleDecompositions.realPlaceBelow_injective (L := L) hd, CMCompatibleDecompositions.realPlaceBelow_surjective⟩).apply_symm_apply p] at h
-  exact h
-end UnitaryWhittaker.R
 end
 end
 section

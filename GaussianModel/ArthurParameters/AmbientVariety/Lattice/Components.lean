@@ -71,8 +71,6 @@ theorem Near.refl (z : Pair 𝒯) : z.Near z := z.between
 
 theorem Near.between (h : z.Near w) (b : w.Between A B) : z.Between A B := Between.mono h (between_iff.1 b).1 (between_iff.1 b).2
 
-theorem Near.trans {u : Pair 𝒯} (h : z.Near w) (h' : w.Near u) : z.Near u := h.between h'
-
 theorem near_iff : z.Near w ↔ ∀ B, w.LiesOnComponent B → z.LiesOnComponent B :=
   ⟨fun h _ => h.between, fun h => ⟨by simpa using (h (w.bot.scale (-1)) (w.between.mono (by simp) (scale_le_iff.1 w.scale_top_le))).1, (h _ w.on_top).2⟩⟩
 

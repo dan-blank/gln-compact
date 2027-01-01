@@ -112,7 +112,6 @@ theorem lies_image (Y : L) : Lies (insert j P) (g.image Y) := lies_sInf fun _ �
 macro_rules | `(tactic| lies_atom) => `(tactic| apply Corr.lies_image)
 theorem image_le (a : g X X') (h : Y ≤ X) : g.image Y ≤ X' := sInf_le ⟨X, h, a⟩
 theorem image_eq (a : g X X') : g.image X = X' := (g.image_le a le_rfl).antisymm (le_sInf fun _ ⟨_, l, b⟩ => (g.le_iff a b).2 l)
-theorem image_mono : Monotone g.image := fun _ _ l => sInf_le_sInf fun _ ⟨X, m, a⟩ => ⟨X, l.trans m, a⟩
 theorem exists_image (e : g E E') (h : Y ≤ E) : ∃ X, Y ≤ X ∧ g X (g.image Y) := by
   have : Nonempty {X' | ∃ X, Y ≤ X ∧ g X X'} := ⟨E', E, h, e⟩
   choose X l a using fun X' : {X' | ∃ X, Y ≤ X ∧ g X X'} => X'.2

@@ -25,19 +25,12 @@ theorem congr (h : Over Y w u) (e : ∀ x, v x = u x) : Over Y w v := funext e �
 
 theorem old (h : g ∈ Y.Convex) : Over Y w (g ∘ Prod.fst) := (term 0 h).congr (by simp)
 
-theorem zero : Over Y w 0 := old (zero_mem _)
-
 theorem add (h : Over Y w u) (k : Over Y w v) : Over Y w (u + v) := by
   induction h with
   | sup _ _ a b => exact (a.sup b).congr fun _ => (max_add_add_right ..).symm
   | term i h => induction k with
     | sup _ _ a b => exact (a.sup b).congr fun _ => (max_add_add_left ..).symm
     | term j k => exact (term (i + j) (add_mem h k)).congr fun _ => by simp; ring
-
-theorem nsmul (h : Over Y w u) (n : ℕ) : Over Y w (n • u) := by
-  induction n with
-  | zero => simpa using zero
-  | succ n ih => exact succ_nsmul u n ▸ ih.add h
 
 theorem smul (h : Over Y (.id ℝ) u) (p : 0 ≤ c) (m : ℝ) : Over Y (.id ℝ) fun x => c * u (x.1, m * x.2) := by
   induction h with

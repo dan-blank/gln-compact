@@ -19,11 +19,6 @@ theorem mul_right (z : Z.Over k F) : Covers k ε (X * Z) (Y * Z) := fun M m Λ p
 theorem mul_left (z : Z.Over k F) : Covers k ε (Z * X) (Z * Y) := by simpa only [mul_comm Z] using h.mul_right z
 theorem mul (h' : Covers k δ X' Y') (x : X'.Over k F) (y : Y.Over k F') : Covers k (ε + δ) (X * X') (Y * Y') := (h.mul_right x).trans (h'.mul_left y)
 
-theorem pow (x : X.Over k F) (y : Y.Over k F') (m : ℕ) : Covers k (m * ε) (X ^ m) (Y ^ m) := by
-  induction m with
-  | zero => simpa using refl k 1
-  | succ m e => simpa [pow_succ, add_mul] using e.mul h x (y.pow m)
-
 end Covers
 
 theorem incl_sys_iff : Incl k ε X (sys N' A') ↔ ∃ Q N A, k Q ∧ Q ≠ ⊥ ∧ sys N A = X * sys Q ⊥ ∧ N ≤ N' ∧

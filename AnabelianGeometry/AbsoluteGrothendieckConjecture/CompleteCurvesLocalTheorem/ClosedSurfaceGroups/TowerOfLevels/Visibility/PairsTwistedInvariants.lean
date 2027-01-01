@@ -4,6 +4,10 @@ import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheor
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Classes.ClassStabiliser
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.ClosedSurfaceGroups.TowerOfLevels.Classes.LatticeConjugation
 
+open AbsoluteGrothendieck.ClosedSurfaceClasses.L0 (ClassesOfPoint Ctx Pt Tr)
+open AbsoluteGrothendieck.L0 (chi form)
+open AbsoluteGrothendieck.W80.Ps (galois_one_smul_complexPadic ps_Th ps_chi_one)
+
 
 namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.Ps
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
@@ -12,21 +16,17 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime]
 
 section
-variable {g : ℕ} (G : GaussField₂ p g)
-
-end
-
-section
-variable {X : Ctx p} {M : Mod X} (z : Pt M)
+open AbsoluteGrothendieck.W72 (Eta.et_form_add)
+variable {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X} (z : Pt M)
 def ps_f (w : X.F) : Fin (M.d + 1) → ℂ_[p] := fun j => form (z.c j) (M.ab w)
 
 theorem ps_f_mul {v w : X.F} (hv : v ∈ M.V) (hw : w ∈ M.V) : ps_f z (v * w) = ps_f z v + ps_f z w := by
   funext j
-  simp only [ps_f, TowerLatticeConjugation.isHom_apply_mul (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂ M).1 hv hw, Eta.et_form_add, Pi.add_apply]
+  simp only [ps_f, AbsoluteGrothendieck.W72.Sex.isHom_apply_mul (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂ M).1 hv hw, Eta.et_form_add, Pi.add_apply]
 
 theorem ps_f_conj {v w : X.F} (hv : v ∈ M.V) (hw : w ∈ M.V) : ps_f z (v * w * v⁻¹) = ps_f z w := by
   funext j
-  simp only [ps_f, TowerLatticeConjugation.isHom_apply_conj₂ (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂ M).1 hv hw]
+  simp only [ps_f, AbsoluteGrothendieck.W72.Sex.isHom_apply_conj₂ (TowerLatticeConjugation.isHom_ab_and_ab_surjective₂ M).1 hv hw]
 
 theorem ps_beta (w : X.F) : z.β (M.ab w) = ps_Th z.G (ps_f z w) := rfl
 
@@ -63,8 +63,10 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.Ps
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72
 noncomputable section
+open AbsoluteGrothendieck.W80.Ps (galois_inv_smul_smul_complexPadic galois_smul_add_complexPadic
+  galois_smul_mul_complexPadic galois_smul_sub_complexPadic galois_smul_sum_complexPadic ps_chi_ne ps_tate)
 variable {p : ℕ} [Fact p.Prime]
-variable {X : Ctx p} {M : Mod X}
+variable {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X}
 
 open Classical in
 def ps_u (v : X.F) (τ : padicInertiaSubgroup p) : X.F := if h : τ ∈ X.H0 then v⁻¹ * X.ρ ⟨τ, h⟩ v else 1
@@ -124,7 +126,7 @@ theorem ps_ev_u (hC : ClassesOfPoint p) (z : Pt M) (v : X.F) :
     obtain rfl : σ = τ := Subtype.ext e
     exact ⟨⟨h3 σ hσ.1, fun w hw j => h4 σ hσ.1 w hw j⟩, hσ.2⟩
 
-def ps_can (hC : ClassesOfPoint p) (z : Pt M) (y : Sym M M) (v : X.F) (hy : y.Conj v) : Sym M M where
+def ps_can (hC : ClassesOfPoint p) (z : Pt M) (y : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Sym M M) (v : X.F) (hy : y.Conj v) : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Sym M M where
   φ := y.φ
   bij := y.bij
   mul := y.mul
@@ -171,7 +173,7 @@ theorem isCocycleVector_of_mem₂ (hC : ClassesOfPoint p) (z : Pt M) {v : X.F} (
 def isConjugationMatrix₂ (z : Pt M) (v : X.F) (N : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]) : Prop :=
   ∀ w ∈ M.V, v * w * v⁻¹ ∈ M.V ∧ ps_f z (v * w * v⁻¹) = N.mulVec (ps_f z w)
 
-theorem isConjugationMatrix_of_lat₂ {z : Pt M} {y : Sym M M} {v : X.F} {N : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]}
+theorem isConjugationMatrix_of_lat₂ {z : Pt M} {y : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Sym M M} {v : X.F} {N : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]}
     (hy : y.Conj v) (hN : y.Lat z z N) : isConjugationMatrix₂ z v N := by
   intro w hw
   refine ⟨hy.2 w hw ▸ y.bij.1 hw, funext fun l => ?_⟩
@@ -241,11 +243,13 @@ namespace AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.Ps
 open AbsoluteGrothendieck.PadicPeriodAnalysis.Defs AbsoluteGrothendieck.GaussFields.HyodoTheorem AbsoluteGrothendieck.MultiplicativeFormalGroupLeaf₂.Gal AbsoluteGrothendieck.SenDataFromTilt.Stmt AbsoluteGrothendieck.MultivariableSenOperator.Stmt AbsoluteGrothendieck.GaussPointSenTheory.Stmt AbsoluteGrothendieck.FreeProPHodgeTateWeights AbsoluteGrothendieck.SecondMomentDistributions AbsoluteGrothendieck.SenOperatorFreeProP AbsoluteGrothendieck.ProcyclicUniformWeights
   AbsoluteGrothendieck.CuspedSurfaceGroupWeights AbsoluteGrothendieck.IwasawaAlgebraModules AbsoluteGrothendieck.SenOperatorTraceBound AbsoluteGrothendieck.SenSplittingMarkedGroup AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.L0 Filter Topology AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W72
 noncomputable section
+open AbsoluteGrothendieck.L0 (Eqv)
+open AbsoluteGrothendieck.W80.Ps (ps_Th_add ps_Th_map ps_Th_one ps_fix)
 variable {p : ℕ} [Fact p.Prime]
-variable {X : Ctx p} {M : Mod X}
+variable {X : Ctx p} {M : AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Mod X}
 
 structure ps_D (z : Pt M) (W : Subgroup X.F) where
-  y : X.F → Sym M M
+  y : X.F → AbsoluteGrothendieck.ClosedSurfaceClasses.L0.Sym M M
   N : X.F → Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]
   a : X.F → Fin (M.d + 1) → ℂ_[p]
   cl : ClassesOfPoint p
@@ -379,25 +383,6 @@ theorem ps_mem_one {v : X.F} (hv : v ∈ W) (hv' : v ∈ M.V) : (v, 1) ∈ ps_G 
   ⟨hv, fun _ => rfl, fun _ => rfl, fun j => by
     rw [ps_N_mem D hv hv', ps_Th_one]
     rfl⟩
-
-theorem ps_D_ex (hC : ClassesOfPoint p) (hP : TransportsAndPairsExist p) (Q : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p] → Prop)
-    (h : ∀ v ∈ W, ∃ (y : Sym M M) (N : Matrix (Fin (M.d + 1)) (Fin (M.d + 1)) ℂ_[p]),
-      y.Conj v ∧ y.Lat z z N ∧ Q N) : ∃ D : ps_D z W, ∀ v ∈ W, Q (D.N v) := by
-  have h1 : ∀ v ∈ W, ∃ t : Tr z z, t.y.Conj v ∧ t.y.u = ps_u v ∧ Q t.N := by
-    intro v hv
-    obtain ⟨y, N, h1, h2, h3⟩ := h v hv
-    obtain ⟨t, h4, h5⟩ := hP.1 X X M M z z (ps_can hC z y v h1) N h2
-    exact ⟨t, h4 ▸ h1, h4 ▸ rfl, h5 ▸ h3⟩
-  have h2 : ∀ v, ∃ t : Tr z z, v ∈ W → t.y.Conj v ∧ t.y.u = ps_u v ∧ Q t.N := by
-    intro v
-    by_cases hv : v ∈ W
-    · obtain ⟨t, ht⟩ := h1 v hv
-      exact ⟨t, fun _ => ht⟩
-    · obtain ⟨t, -⟩ := h1 1 W.one_mem
-      exact ⟨t, fun h => absurd h hv⟩
-  choose t ht using h2
-  exact ⟨⟨fun v => (t v).y, fun v => (t v).N, fun v => (t v).a, hC, fun v hv => (ht v hv).1,
-    fun v hv => (ht v hv).2.1, fun v _ => (t v).lat, fun v _ => (t v).ha⟩, fun v hv => (ht v hv).2.2⟩
 
 end
 end AbsoluteGrothendieck.CompleteCurveLocalTheorem₂.Q.W80.Ps

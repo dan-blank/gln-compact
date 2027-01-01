@@ -33,9 +33,6 @@ theorem exists_gate_of_chart : ∃ (γ : Gate I (Fin ℓ)) (e : (Σ j, Fin (n j)
   simp only [funext_iff] at E
   exact ⟨γ, e.toEmbedding.trans (.subtype _), g, (e.surjective.range_comp Subtype.val).trans (by simp), by simp [E, F]⟩
 
-def flag (c : J → ℝ) : L.SubspaceFlag :=
-  R.gate h.exists_gate_of_chart.choose⁻¹ • R.q (.embDomain h.exists_gate_of_chart.choose_spec.choose (Finsupp.equivFunOnFinite.symm fun a => c a.1))
-
 theorem level (c : J → ℝ) (τ x y) : EqOn (h.exists_gate_of_chart.choose.1 x) (h.exists_gate_of_chart.choose.1 y)
     {i | τ ≤ (Finsupp.equivFunOnFinite.symm fun a : Σ j, Fin (n j) => c a.1).embDomain h.exists_gate_of_chart.choose_spec.choose i} ↔
       (∀ j, τ ≤ c j → k j x = k j y) ∧ ∀ i ∉ T, τ ≤ 0 → x i = y i := by

@@ -57,14 +57,6 @@ theorem fontaineMazurCompatibleSystem₂_ne_zero [IsAlgClosed k] (hF : IsFunFiel
   rw [map_zero] at h
   exact zpow_ne_zero _ (Voc_unif_ne_zero V ht) h.symm
 
-theorem fontaineMazurCompatibleSystem₂_mem_iff [IsAlgClosed k] (hF : IsFunField k F) {f : F} {D : HDiv k F}
-    (hD : IsDivOf k F f D) (V : HPlace k F) : f ∈ V.1 ↔ 0 ≤ D V := by
-  let _ := PadicSections.K.RatFuncAlgebra k F hF
-  have _ := PadicSections.K.ratFuncAlgebra_finiteDimensional₂ k F hF
-  have _ := PadicSections.K.ratFuncAlgebra_isScalarTower₂ k F hF
-  rw [fontaineMazurCompatibleSystem₂_div_ord hF hD]
-  exact AbsoluteGrothendieck.ClassGroupPTorsion.C.mem_iff_ord (V : AbsoluteGrothendieck.ResiduesAndForms.C.Res.Place k F) f
-
 theorem fontaineMazurCompatibleSystem₂_lt_iff [IsAlgClosed k] (hF : IsFunField k F) {f : F} {D : HDiv k F}
     (hD : IsDivOf k F f D) (V : HPlace k F) : V.1.valuation f < 1 ↔ 1 ≤ D V := by
   let _ := PadicSections.K.RatFuncAlgebra k F hF

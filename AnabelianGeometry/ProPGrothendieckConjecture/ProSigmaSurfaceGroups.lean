@@ -19,7 +19,4 @@ variable (K : Type) [Field K] [Algebra K k] [Algebra.IsAlgebraic K k]
 def B1 : Prop := ForallProSigmaSurfaceQuotients fun p _ P K Ω Q _ _ _ L _ _ g a b h => CompactSpace Q ∧ TotallyDisconnectedSpace Q ∧ IsOddProSigmaSurfaceGroup p P a b ∧
   ∀ [CharZero (algebraicClosure K Ω)] [IsAlgClosed (algebraicClosure K Ω)], (∃ T e, Rep L h T e) ∧
     (Nonempty (algebraicClosure K Ω →+* Qb p) → ∀ T e, Rep L h T e → (T.IsFreeOnPlacesWithGenus g ↔ h.ker = NuS L ∅ P))
-def InertiaFixedRootHasValueBelow : Prop := ∀ (F Ω : Type) [Field F] [Field Ω] [Algebra F Ω] [IsGalois F Ω] (V : ValuationSubring Ω) (r : Ω) (n : ℕ),
-  (∀ m : ℕ, m ≠ 0 → V.valuation m = 1) → n ≠ 0 → r ^ n ∈ Set.range (algebraMap F Ω) →
-  (∀ s : Ω ≃ₐ[F] Ω, (∀ x ∈ V, V.valuation (s x - x) < 1) → s r = r) → ∃ y, V.valuation r = V.valuation (algebraMap F Ω y)
 end ProPGrothendieck.ProSigmaSurfaceGroups

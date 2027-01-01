@@ -126,20 +126,6 @@ theorem congruent_pow (A : ℕ) : ∃ C : ℕ, ∀ (S : W.Stage) {n : ℕ}, S.le
     · rw [log_pow]; gcongr; linarith
     · exact mul_le_mul (Nat.cast_le.2 (by omega)) (by linarith) (by positivity) (by positivity)
 
-variable (W) in
-theorem congruent : ∃ C : ℕ, ∀ (S : W.Stage) {n : ℕ}, S.level ≤ L.kernel n →
-    ∀ {Ω : Type} [Finite Ω] [Nonempty Ω] {z : ℝ → Γ → S.Point Ω} {Λ : ℝ}, n + 2 ≤ Λ →
-    (∀ h ∈ L.kernel n, ∀ u g, z u (h * g) = z u g) →
-    (∀ h ∈ L.coarse, ∃ σ : Equiv.Perm Ω, ∀ u g, z u (h * g) = S.relabel σ (z u g)) →
-    (∀ u g, S.IsTame Λ (z u g)) →
-    (∃ J : Finset ℝ, (J.card : ℝ) ≤ Λ ∧ ∀ u u', 0 ≤ u → u ≤ u' → u' < 1 →
-      (∀ t ∈ J, t ∉ Set.Icc u u') → ∀ g, dist (z u g) (z u' g) ^ 4 ≤ Λ * (u' - u)) →
-    ∀ {b X δ : ℝ}, 0 < b → Λ ^ C ≤ X → 0 < δ → δ * (n + 2 + log Λ) ^ C ≤ b * X →
-    ∀ {q : ℕ}, q.Prime → q ∉ W.bad → ∀ (j : ℕ) (γ : S.Place q → Γ),
-    𝔼 v, (S.atDepth v δ).dis (S.centre z b X (γ v)) (S.centre z b (q ^ j * X) (S.frob v ^ j * γ v)) ≤
-      Λ⁻¹ := by
-  simpa only [pow_one] using L.congruent_pow W 1
-
 theorem isUniform_pow_smul (k n : ℕ) : IsUniform fun f : L.Reg n => B.gen ^ k • f :=
   B.isUniform_pow_smul _ _ _
 

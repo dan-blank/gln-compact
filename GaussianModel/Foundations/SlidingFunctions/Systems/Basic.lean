@@ -198,8 +198,6 @@ theorem pow_mul (h : IsSystem ι H' f') (k : IsSystem ι H f) (l : H ≤ H') : �
   | 0 => by simpa
   | j + 1 => by convert (h.restrict l k.isOpen).mul (h.pow_mul k l j) using 1; nth_rw 1 [← k.isChar.unit_mul]; ring
 
-theorem pow (h : IsSystem ι H f) {j : ℕ} (n : j ≠ 0) : IsSystem ι H (f ^ j) := by simpa only [pow_sub_one_mul n] using h.pow_mul h le_rfl (j - 1)
-
 theorem twist (h : IsSystem ι H f) (j : ℕ) : IsSystem ι H (⇑(cycloPow ι j) * f) := by
   convert Operations.cyclo.pow_mul h le_top j; ext; simp
 

@@ -293,41 +293,6 @@ theorem far {α : Type} (s : Multiset α) (f : ℤ → α) (h : Function.Injecti
   classical
   obtain ⟨N, hN⟩ := (s.toFinset.finite_toSet.preimage h.injOn).infinite_compl.nonempty
   exact ⟨N, by simpa using hN⟩
-theorem shiftQuotientSeries_mul_prod (U : Multiset ℂ) : EigenvalueProductSeries U * (U.map fun μ => 1 - C μ * X).prod = (U.map fun μ => 1 - C (μ + 1) * X).prod := by
-  rw [EigenvalueProductSeries, ← Multiset.prod_map_mul]
-  refine congrArg _ (Multiset.map_congr rfl fun μ _ => ?_)
-  have : PowerSeries.mk (μ ^ ·) * (1 - C μ * X) = 1 := by
-    ext k; cases k <;> simp [mul_sub, ← mul_assoc, coeff_succ_mul_X, coeff_one, pow_succ]
-  rw [map_add, map_one]; linear_combination (-X) * this
-theorem roots_eq {A B : Multiset ℂ} (c : A.card = B.card)
-    (h : (A.map fun μ => 1 - C μ * X).prod = (B.map fun μ => (1 - C μ * X : ℂ⟦X⟧)).prod) : A = B := by
-  have e (A : Multiset ℂ) : (A.map fun μ => (1 - C μ * X : ℂ⟦X⟧)).prod =
-      ((A.map fun μ => Polynomial.X - Polynomial.C μ).prod.reverse : Polynomial ℂ) := by
-    induction A using Multiset.induction_on with
-    | empty => simp [Polynomial.reverse]
-    | cons a A ih =>
-      rw [Multiset.map_cons, Multiset.map_cons, Multiset.prod_cons, Multiset.prod_cons, ih, Polynomial.reverse_mul_of_domain,
-        Polynomial.coe_mul]
-      congr 1
-      rw [sub_eq_add_neg Polynomial.X, ← map_neg, Polynomial.reverse_add_C]
-      simp [Polynomial.reverse, sub_eq_add_neg]
-  rw [e, e, Polynomial.coe_inj, Polynomial.reverse, Polynomial.reverse, Polynomial.natDegree_multiset_prod_X_sub_C_eq_card,
-    Polynomial.natDegree_multiset_prod_X_sub_C_eq_card, c] at h
-  have := congrArg (fun p => (Polynomial.reflect B.card p).roots) h
-  simpa [Polynomial.roots_multiset_prod_X_sub_C] using this
-theorem eq_of_shiftQuotientSeries_eq {U U' : Multiset ℂ} (h : EigenvalueProductSeries U = EigenvalueProductSeries U') : U = U' := by
-  classical
-  have e : U.map (· + 1) + U' = U'.map (· + 1) + U := roots_eq (by simp [add_comm]) (by
-    simp only [Multiset.map_add, Multiset.prod_add, Multiset.map_map, Function.comp_def, ← shiftQuotientSeries_mul_prod, h]; ring)
-  refine Multiset.ext.2 fun z => ?_
-  obtain ⟨N, hN⟩ := far (U + U') (fun j => z + j) fun a b e => by simpa using e
-  have := per (fun j : ℤ => (U.count (z + j) : ℤ) - U'.count (z + j)) (fun j => by
-    have := congrArg (Multiset.count (z + j + 1)) e
-    simp only [Multiset.count_add, Multiset.count_map_eq_count' _ _ (add_left_injective (1 : ℂ))] at this
-    push_cast; rw [← add_assoc]; omega) N (by
-      rw [Multiset.mem_add, not_or] at hN
-      simp [Multiset.count_eq_zero.2 hN.1, Multiset.count_eq_zero.2 hN.2]) 0
-  simp only [Int.cast_zero, add_zero] at this; omega
 theorem characters_eq_of_exponents_eq_of_abs_re_lt_half {φ ψ : Multiset (ℤ × ℂ)} (s : ∀ a ∈ φ, |a.2.re| < 1 / 2) (s' : ∀ a ∈ ψ, |a.2.re| < 1 / 2)
     (hp : pz φ = pz ψ) (hq : antiholomorphicExponents φ = antiholomorphicExponents ψ) : φ = ψ := by
   classical
@@ -382,14 +347,6 @@ theorem characters_eq_of_exponents_eq_of_abs_re_lt_half {φ ψ : Multiset (ℤ �
     · simpa using pos k (u - 1 / 2) (by simp; linarith) (by simp; linarith)
   · rw [Multiset.count_eq_zero.2 fun h => b (s _ h), Multiset.count_eq_zero.2 fun h => b (s' _ h)]
 variable {𝕜 : Type} [RCLike 𝕜] {n : ℕ} {τ : ComplexifiedSimpleFactor 𝕜} {M : Submodule ℂ (GL (Fin n) 𝕜 → ℂ)}
-theorem Inf.uniq {U U'} (h : Inf τ M U) (h' : Inf τ M U') (s : ∀ f ∈ M, SmoothG f) (i : M ≠ ⊥) : U = U' := by
-  obtain ⟨f, hf, f0⟩ := (Submodule.ne_bot_iff _).1 i
-  refine Multiset.map_injective (add_left_injective (0 + ((n : ℂ) - 1) / 2)) (eq_of_shiftQuotientSeries_eq (PowerSeries.ext fun k => ?_))
-  cases k with
-  | zero => simp [constantCoeff_series_eq_one]
-  | succ k =>
-    exact neg_inj.1 (smul_left_injective ℂ (show (⟨f, s f hf⟩ : SmS 𝕜 (Fin n)) ≠ 0 from fun e => f0 (congrArg Subtype.val e))
-      ((h _ hf 0 k).symm.trans (h' _ hf 0 k)))
 theorem inf_one {M : Submodule ℂ (GL (Fin 1) 𝕜 → ℂ)} {s s' : ℂ} (h : ∀ f ∈ M, lD (diagonal fun _ => 1) f = s • f)
     (h' : τ.γ = 0 ∨ ∀ f ∈ M, lD (diagonal fun _ => RCLike.I) f = s' • f) : Inf τ M {τ.α * s + τ.γ * s'} := fun v hv c k => by
   have e (z : 𝕜) : single (0 : Fin 1) 0 z = diagonal fun _ => z := by ext a b; simp [Subsingleton.elim a 0, Subsingleton.elim b 0]

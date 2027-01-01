@@ -16,6 +16,4 @@ open GeneralLinearForms.WhittakerExponentBound (ind)
 open Module (finrank)
 
 abbrev Systems : Type 1 := ∀ (K : Type) [Field K] [NumberField K], Sys K → Prop
-def Factors (R : Systems) : Prop := ∀ (K : Type) [Field K] [NumberField K], (∀ S τ, IsUnimodularCuspidalOff S τ → R K τ → ∀ p (j : ℕ+), sm (lr (inductionToRat τ)) p j = sm (lr τ) p j) ∧
-  ∀ b, R K b → ∀ᶠ p in cofinite, ∀ S τ, IsUnimodularCuspidalOff S τ → R K τ → ∀ j : ℕ+, sm (lr (inductionToRat (tn b τ))) p j = sm (tn b (lr τ)) p j
 end GeneralLinearForms.Soluble

@@ -7,10 +7,6 @@ noncomputable section
 variable {p : ℕ} [Fact p.Prime] {CC : Type} [NontriviallyNormedField CC] {m : ℕ} (M : Dat p)
   {io : ℂ_[p] →+* CC} {β : Fin (m + 1) → (Fin M.h → ℤ_[p]) → CC} {w : Fin (m + 1) → ℤ}
 
-theorem leafModule_eq_lfF_shift_one (io : ℂ_[p] →+* CC) (β : Fin (m + 1) → (Fin M.h → ℤ_[p]) → CC) (w : Fin (m + 1) → ℤ) :
-    M.lf io β w = M.lfF (shift p 1) io β w := by
-  rw [shift_one_eq_id, Dat.lf]
-
 variable (hT : M.Tan io β w)
 include hT
 
@@ -107,9 +103,5 @@ theorem lfF_finrank : Module.finrank (LeafSeriesFractionField m CC) (M.lfF (shif
   omega
 
 omit hζ
-theorem leafCompatibility_leafModule : leafCompatibility (M.lf io β w) := leafModule_eq_lfF_shift_one M io β w ▸ leafCompatibility_lfF_shift M hT torsion_exists_one_pow_prime_pow_eq_one
-theorem finrank_leafModule_W1 : Module.finrank (LeafSeriesFractionField m CC) (M.lf io β w).W1 = M.n + 1 :=
-  leafModule_eq_lfF_shift_one M io β w ▸ lfF_finrank M hT torsion_exists_one_pow_prime_pow_eq_one
-
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.GaussPointLeaf

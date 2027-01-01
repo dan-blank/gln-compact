@@ -27,9 +27,6 @@ protected theorem Within.mono (h : X ≲ Y) (l : W ≤ X) (l' : Y ≤ Z) : W ≲
 protected theorem Within.eventually : Y ≲ Z → ∀ᶠ t in atTop, twist t Y ≤ Z := fun ⟨s, h⟩ =>
   (eventually_ge_atTop s).mono fun _ l => (antitone_twist Y l).trans h
 
-theorem Within.exists_pos (h : Y ≲ Z) : ∃ t, 0 < t ∧ twist t Y ≤ Z := ((eventually_gt_atTop 0).and h.eventually).exists
-theorem Within.span_le : Y ≲ Z → span Y ≤ span Z := fun ⟨_, h⟩ => by simpa using span.mono h
-
 @[simp] theorem bot_within (Y : K.Mod ι) : ⊥ ≲ Y := .of_le bot_le
 @[simp] theorem within_top (Y : K.Mod ι) : Y ≲ ⊤ := .of_le le_top
 theorem twist_within (t : ℝ) (Y : K.Mod ι) : twist t Y ≲ Y := ⟨-t, by simp⟩
@@ -41,10 +38,6 @@ theorem within_ball (h : Y ≤ ball s) (t : ℝ) : Y ≲ ball t := h.trans_withi
 theorem ball_within (h : ball s ≤ Y) (t : ℝ) : ball t ≲ Y := .trans_le (by simp) h
 @[simp] theorem lat_within_ball (A : K.Sub ι) (t : ℝ) : lat A ≲ ball t := within_ball (lat_le_ball A) t
 
-theorem within_ball_iff : Y ≲ ball t ↔ ∃ s, Y ≤ ball s :=
-  ⟨fun ⟨s, h⟩ => ⟨-s + t, by simpa using twist_le_iff.1 h⟩, fun ⟨_, h⟩ => within_ball h t⟩
-
-theorem ball_within_iff : ball t ≲ Y ↔ ∃ s, ball s ≤ Y := ⟨fun ⟨s, h⟩ => ⟨s + t, by simpa using h⟩, fun ⟨_, h⟩ => ball_within h t⟩
 @[simp] theorem within_sub_iff : Y ≲ sub A ↔ Y ≤ sub A := by simp [Within]
 @[simp] theorem sub_within_iff : sub A ≲ Y ↔ sub A ≤ Y := by simp [Within]
 @[simp] theorem within_bot_iff : Y ≲ ⊥ ↔ Y = ⊥ := by simpa using within_sub_iff (Y := Y) (A := ⊥)

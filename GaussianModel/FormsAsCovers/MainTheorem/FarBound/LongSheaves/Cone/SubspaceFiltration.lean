@@ -32,9 +32,6 @@ theorem map_mul_eq (a b : B) (V : Submodule R M) : V.map (y (a * b)) = (V.map (y
 
 theorem Raises.mono (h : Raises y S N) (one : 1 ∈ S) : Monotone N := monotone_nat_of_le_succ fun k => by simpa [Module.End.one_eq_id] using h k 1 one
 
-theorem IsLadder.from (h : IsLadder y S (k + n) F N) : IsLadder y S n (F <| k + ·) (N <| k + ·) :=
-  ⟨fun _ _ l => h.mono (by omega), fun _ _ l => h.step (by omega)⟩
-
 theorem IsLadder.power (h : IsLadder y S n F N) (up : Raises y S N) (le : k ≤ n) : ∀ s ∈ S ^ k, (F 0).map (y s) ≤ F k ⊔ N k := by
   induction k with
   | zero => simp [Module.End.one_eq_id]

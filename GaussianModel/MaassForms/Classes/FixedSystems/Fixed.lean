@@ -46,18 +46,6 @@ private theorem mul_spec (x : V.Fixed X) (y : V.Fixed Y) :
 theorem Fixed.mul (x : V.Fixed X) (y : V.Fixed Y) : V.Fixed (X * Y) := (mul_spec x y).1
 theorem degree_mul (x : V.Fixed X) (y : V.Fixed Y) (i) : (V.var i).degree (X * Y) = (V.var i).degree X + (V.var i).degree Y := (mul_spec x y).2 i
 
-theorem Fixed.pow (x : V.Fixed X) (m : ℕ) : V.Fixed (X ^ m) := by
-  induction m with
-  | zero => simp
-  | succ m h => exact pow_succ X m ▸ h.mul x
-
-theorem Fixed.prod {s : Finset α} {X : α → Sys Ω} (x : ∀ a ∈ s, V.Fixed (X a)) : V.Fixed (∏ a ∈ s, X a) :=
-  s.prod_induction X V.Fixed (fun _ _ => .mul) .one x
-
-theorem Fixed.sub (x : V.Fixed (sys N A)) (c : V.const K) (l : K ≤ N) (p : 0 < exc K A) : V.Fixed (sys K A) := by
-  obtain ⟨-, f, -, b⟩ := V.fixed_sys.1 x
-  exact V.fixed_sys.2 ⟨c, f, p, by simpa only [← inf_assoc, inf_of_le_left l] using V.FiniteHeight₂.inf (V.finiteHeight_of_const₂ c) b⟩
-
 variable [Fintype α] {p : α → ℝ} {Z : α → Sys Ω}
 
 end Product

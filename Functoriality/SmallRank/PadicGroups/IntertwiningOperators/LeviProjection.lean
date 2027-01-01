@@ -80,20 +80,12 @@ theorem pj_mem_parabolicSp (hg : g ∈ parabolicSp v lam) : pj lam g ∈ parabol
 theorem pj_inv_mul_mem_uSp (hg : g ∈ parabolicSp v lam) : (pj lam g)⁻¹ * g ∈ localUnipotentRadicalSp v lam :=
   mem_u_iff.2 ⟨mul_mem (inv_mem (pj_mem_parabolicSp hg)) hg, by
     rw [leviProjection_mul (inv_mem (pj_mem_parabolicSp hg)) hg, pj_eq_self_of_mem_leviSp (inv_mem (leviProjection_mem_leviSp hg)), inv_mul_cancel]⟩
-theorem mul_leviProjection_inv_mem_radical (hg : g ∈ parabolicSp v lam) : g * (pj lam g)⁻¹ ∈ localUnipotentRadicalSp v lam :=
-  mem_u_iff.2 ⟨mul_mem hg (inv_mem (pj_mem_parabolicSp hg)), by
-    rw [leviProjection_mul hg (inv_mem (pj_mem_parabolicSp hg)), pj_eq_self_of_mem_leviSp (inv_mem (leviProjection_mem_leviSp hg)), mul_inv_cancel]⟩
 theorem u_conj (hg : g ∈ parabolicSp v lam) (hh : h ∈ localUnipotentRadicalSp v lam) : g * h * g⁻¹ ∈ localUnipotentRadicalSp v lam := by
   have := uSp_le _ hh
   refine mem_u_iff.2 ⟨mul_mem (mul_mem hg this) (inv_mem hg), ?_⟩
   rw [leviProjection_mul (mul_mem hg this) (inv_mem hg), leviProjection_mul hg this, pj_eq_one_of_mem_uSp hh, leviProjection_inv hg]; simp
 theorem pj_mem_parabolicSp_of_mem_parabolicSp (hg : g ∈ parabolicSp v lam) (h : g ∈ parabolicSp v lam') : pj lam g ∈ parabolicSp v lam' :=
   mem_parabolicSp.2 fun a b e => by rw [leviProjection_apply hg, mem_parabolicSp.1 h a b e, ite_self]
-theorem pj_mem_uSp_of_mem_uSp (hg : g ∈ parabolicSp v lam) (h : g ∈ localUnipotentRadicalSp v lam') : pj lam g ∈ localUnipotentRadicalSp v lam' :=
-  mem_uSp.2 fun a b e => by
-    rw [leviProjection_apply hg, mem_uSp.1 h a b e]; split_ifs with d
-    · rfl
-    · exact (one_apply_ne fun c => d (by rw [c])).symm
 theorem continuousOn_leviProjection : ContinuousOn (pj lam) (parabolicSp v lam : Set (Sp n (Fv F v))) := by
   rw [continuousOn_iff_continuous_domRestrict]
   refine continuous_symplectic_of_entries fun a b => ?_

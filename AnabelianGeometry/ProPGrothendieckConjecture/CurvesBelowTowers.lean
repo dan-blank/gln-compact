@@ -33,6 +33,4 @@ def SurfaceQuotientTowerComparison : Prop := ForallSurfaceQuotients fun p _ K Ω
     ∀ s : Ω ≃ₐ[L] Ω, ∃ σ τ κ, T.LiesOverWithActionFixing σ τ κ ∅ ∧ (∀ z, e (τ z) = s (e z)) ∧ ∀ u, ActsOnSecondHomologyBy₂ L p a b h s u ↔ ActsOnSecondHomologyBy p (tp a) (tp b) κ u
 def GenusOverAlgebraicClosure : Prop := ForallSurfaceQuotients fun p _ K Ω _ _ _ _ L _ _ g _ _ h => ∀ [CharZero (algebraicClosure K Ω)] [IsAlgClosed (algebraicClosure K Ω)],
   Nonempty (algebraicClosure K Ω →+* Qb p) → ∀ T e, Rep L h T e → (T.IsFreeOnPlacesWithGenus g ↔ h.ker = MaxProPUnramifiedKernel L ∅ p)
-def SurfaceQuotientCurveDescent : Prop := ForallSurfaceQuotients fun p _ K Ω _ _ _ _ L _ _ g _ _ h => ∀ [CharZero (algebraicClosure K Ω)] [IsAlgClosed (algebraicClosure K Ω)],
-  Nonempty (algebraicClosure K Ω →+* Qb p) → ∀ T e, Rep L h T e → (IsGroupOfUniqueCompleteCurve L p h ↔ ∃ K1, T.Sol g K1)
 end ProPGrothendieck

@@ -63,16 +63,8 @@ def Sec_Cut : Prop := ∀ (h : ℕ) (act : OpenInertiaAction p h) (N : Matrix (F
         ∀ v : Fin R → padicComplexPowerSeries p h, ∑ r, v r * zA p (th p (δ r) - 1) = 0 →
           T'.mulVec v = T.mulVec v + lg p a • v
 
-def SemisimpleOnJets (M : Dat p) : Prop := ∀ ζ : Fin M.h → ℂ_[p], (∃ k : ℕ, ∀ i, ζ i ^ p ^ k = 1) → ∀ j : ℕ,
-    ∃ l : List ℤ, l.Nodup ∧ ∀ v : Fin M.R → padicComplexPowerSeries p M.h, ∃ c : Fin M.f → padicComplexPowerSeries p M.h, ∀ r I, multiIndexTotalDegree I < j →
-      MvPowerSeries.coeff I (l.foldr (fun w x => SenOperatorOnVectors p M.N (M.T.map (shift p ζ)) x - (w : padicComplexPowerSeries p M.h) • x) v r) =
-        MvPowerSeries.coeff I (∑ k, c k * shift p ζ (zA p (M.ρ k r)))
 def Fib (M : Dat p) : Prop := M.h = M.n + 2 ∧ ∀ ψ : Fin M.R → ℂ_[p],
     (∀ k, ∑ r, ψ r * GaussFieldAbelConverse.zc p (MvPowerSeries.constantCoeff (M.ρ k r)) = 0) ↔ ∃ c, ∀ r, ψ r = form c (M.δ r)
-
-def KoszulAnyGenusOfSemisimpleJets : Prop := ∀ M : Dat p, SemisimpleOnJets p M → Fib p M → M.L1
-def KoszulWeightMultiplicityOfSemisimpleJets : Prop := ∀ M : Dat p, SemisimpleOnJets p M → Fib p M → ∀ b : ℕ, 1 ≤ b →
-    M.L2 b (Module.finrank ℂ_[p] (Module.End.eigenspace (Matrix.toLin' M.N) (-(b : ℂ_[p]))) - 1)
 
 end
 end AbsoluteGrothendieck.OpenSubgroupModule

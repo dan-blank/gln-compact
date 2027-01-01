@@ -69,7 +69,4 @@ def formFamilyNatural : Prop := IsOddProPSurfaceGroup p a b → ∀ (G1 : Subgro
   ∀ (T : BranchedGaloisCover (Qb p) Q) (r : G1 →* RingAut T.KK), IsContinuousActionFixing p T ρ1 r ∅ → ∃ Y, T.Fam g Y ∧
     ∀ (T1 : BranchedGaloisCover (Qb p) Q) (r1 : G1 →* RingAut T1.KK) (θ : T1.KK →ₐ[Qb p] T.KK), IsContinuousActionFixing p T1 ρ1 r1 ∅ → T1.Mor T θ →
       ∃ Y1, T1.Fam g Y1 ∧ ∀ V, (Y1 V).map θ = Y V
-def surfaceGroupTowerExample : Prop := p ≠ 2 → ∀ g, 2 ≤ g → ∃ (Q : Type) (_ : Group Q) (_ : TopologicalSpace Q) (_ : IsTopologicalGroup Q) (_ : CompactSpace Q)
-  (_ : T2Space Q) (_ : TotallyDisconnectedSpace Q) (a b : Fin g → (⊤ : Subgroup Q)) (T : BranchedGaloisCover (Qb p) Q),
-  IsOddProPSurfaceGroup p a b ∧ T.IsFreeOnPlacesWithGenus g ∧ T.Sol g ⊤ ∧ T.SmallAutomorphismsLiftToTowers p T ℚ_[p] (Tr p) ∧ T.Mvd p a b (RingHom.id _)
 end ProPGrothendieck

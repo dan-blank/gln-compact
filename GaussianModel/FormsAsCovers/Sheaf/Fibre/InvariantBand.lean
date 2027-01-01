@@ -133,42 +133,6 @@ theorem exists_uniform {X} {Y Z : BddFamily 𝒰 fun _ => C} (j : Y ⟶ B.terms 
   rw [add_zero, Functor.map_comp, ← evalNat_app, max_eq_right (l f)] at t
   exact ⟨_, t, fun i g => le_max_of_le_left (max i g)⟩
 
-include thick in
-theorem exists_quotient (wide : ∀ V, Epi (B.π.app (L.τ.obj V))) {A : Values 𝒰 B.T} {N} (q : (B.eval 𝒰).obj A ⟶ N) [Epi q]
-    (keeps : ∀ f, ∃ c, q ≫ c = (B.act 𝒰 f).app A ≫ q) : ∃ (A' : _) (a : A ⟶ A') (e : N ≅ (B.eval 𝒰).obj A'), Epi a ∧ q ≫ e.hom = (B.eval 𝒰).map a := by
-  obtain ⟨X, rfl⟩ := NullSerreQuotient.obj_surjective A
-  obtain ⟨ε, pos, small⟩ := Errors.out (𝒰 := 𝒰)
-  obtain ⟨Y, j, _, e, w⟩ := NullSerreQuotient.exists_subobject (Y := B.terms X) (kernel.ι q)
-  obtain ⟨t, lim, le⟩ := B.exists_uniform j j (θ := 0) fun f => by
-    obtain ⟨c, h⟩ := keeps f
-    have z : ((Q _).map j ≫ (B.act 𝒰 f).app ((Q _).obj X)) ≫ q = 0 := zero_of_epi_comp e.hom (by rw [Category.assoc, ← h, reassoc_of% w, kernel.condition_assoc, zero_comp])
-    rw [← kernel.lift_ι q _ z]; nth_rw 1 [← w]; rw [← Category.assoc, exc_comp_self]
-  choose A' a epi p r using fun i => @exists_near_kernel _ _ _ _ _ _ _ _ _ B _ _ _ thick (X.obj i) _ (j.hom i) ((BddFamily.eval 𝒰 _ i).map_mono j) _ wide (le i) (pos i)
-  let X' : BddFamily 𝒰 fun _ => Formulas B.T := ⟨A', X.2.imp fun _ h => h.mono fun i => (@len_le_of_epi _ _ _ _ _ _ _ ((lift B.T).map_epi (a i))).trans⟩
-  let u : X ⟶ X' := BddFamily.homMk a
-  have : Epi u := ⟨fun _ _ e => BddFamily.hom_ext fun i => (epi i).left_cancellation _ _ congr(($e).hom i)⟩
-  let v : B.terms X ⟶ B.terms X' := BddFamily.homMk fun i => (lift B.T).map (a i)
-  have z : kernel.ι q ≫ (B.eval 𝒰).map ((Q _).map u) = 0 := by
-    have : (Q _).map (j ≫ v) = 0 := Ultra.map_eq_zero_iff.2 (squeeze_zero (fun _ => rank_nonneg _) p (by simpa using lim.add (small.const_mul 2)))
-    rw [← w, Category.assoc]; exact (e.hom ≫= ((Q _).map_comp j v).symm.trans this).trans comp_zero
-  have l := le_of_tendsto_of_tendsto' (B.terms X).tendsto_len (((BddFamily.tendsto_rank v).add Y.tendsto_len).add (lim.add small)) r
-  have fac := Abelian.comp_epiDesc q _ z
-  have := epi_of_epi_fac fac
-  have : IsIso (Abelian.epiDesc q _ z) := isIso_of_epi_of_len_le _ <| by
-    have a : rank v = _ := (NullSerreQuotient.rank_map v).symm.trans (rank_of_epi ((B.eval 𝒰).map ((Q _).map u)))
-    have b : len (B.terms X) = _ := isAdditive_len.of_epi q
-    have c := (len_congr e).trans (NullSerreQuotient.len_obj Y)
-    linarith
-  exact ⟨_, (Q _).map u, asIso (Abelian.epiDesc q _ z), inferInstance, fac⟩
-
-include thick in
-theorem share (wide : ∀ V, Epi (B.π.app (L.τ.obj V))) {D : Type*} [Category D] [Abelian D] [SemiLength D] (Φ : _ ⥤ D) {Ψ : Values 𝒰 B.T ⥤ D} {μ : ℝ}
-    [Ψ.PreservesEpimorphisms] [Scales Ψ μ] (z : Ψ ⟶ B.eval 𝒰 ⋙ Φ) (mono : ∀ A, Mono (z.app A)) {A N} (q : (B.eval 𝒰).obj A ⟶ N) [Epi q]
-    (keeps : ∀ f, ∃ c, q ≫ c = (B.act 𝒰 f).app A ≫ q) : rank (z.app A ≫ Φ.map q) = μ * len N := by
-  obtain ⟨A', a, e, _, h⟩ := B.exists_quotient thick wide q keeps
-  rw [← rank_comp_mono _ (Φ.map e.hom), Category.assoc, ← Φ.map_comp, h, ← Functor.comp_map, ← z.naturality, rank_comp_mono, rank_of_epi, len_obj Ψ,
-    len_congr e, len_obj (B.eval 𝒰), one_mul]
-
 end Band
 
 end FormsAsCovers.Sheaf.Fibre

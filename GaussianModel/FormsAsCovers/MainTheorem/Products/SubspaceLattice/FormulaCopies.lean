@@ -138,8 +138,6 @@ theorem of_tendsto {γ : Type*} {l : Filter γ} {N : γ → E.Sub} {N' : γ → 
 
 theorem principal (h : c.Holds g N N') : c.Tracks g (.principal N) (.principal N') := by simpa [Tracks, large_principal]
 
-theorem add (h : c.Tracks g I I') (e) : c.Tracks (g + e) I I' := h.mono fun _ x => x.add e
-
 theorem sup (h : c.Tracks g I I') (k : c.Tracks g J J') : c.Tracks g (I ⊔ J) (I' ⊔ J') :=
   of_tendsto (Union.tendsto_sup tendsto_fst.fst tendsto_snd.fst) (Union.tendsto_sup tendsto_fst.snd tendsto_snd.snd) ((frequently_prod_and.2 ⟨h, k⟩).mono fun _ x => x.1.sup x.2)
 

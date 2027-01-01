@@ -31,18 +31,8 @@ variable (c : A.Scale w e)
 include c
 
 theorem pos : 0 < e := inv_pos.1 c.data.pos
-theorem small : e ≤ 10000⁻¹ := le_inv_of_le_inv₀ (by norm_num) c.data.big
 theorem le : A.BoundsData w := c.width ▸ c.data.pow 7
 theorem inv : (w : ℝ)⁻¹ = e ^ 7 := by simp [c.width]
-
-theorem gap (m n : ℕ) (k : m < n := by norm_num) : 0 < e ^ n ∧ 10000 * e ^ n ≤ e ^ m := ⟨pow_pos c.pos _, by simpa using c.data.inv_gap m n k⟩
-
-theorem short (m : h ∈ Icc e e⁻¹) : Short w (e ^ 5) h :=
-  ⟨pow_pos c.pos _, by linarith [c.gap 0 5], by linarith [c.inv, c.gap 5 7], c.pos.trans_le m.1,
-    by linarith [c.width, c.data.gap 1 7, m.2, c.data.pos], by linarith [c.inv, c.gap 1 7, m.1]⟩
-
-theorem flat (m : h ∈ Icc e e⁻¹) : h * (1 + e ^ 5) ≤ w ^ 2 * (e ^ 5 * (1 + e ^ 5)) := by
-  have := c.pos; grw [m.2, c.width]; field_simp; linarith [c.gap 0 8]
 
 variable [Averages L] [Fintype G]
 

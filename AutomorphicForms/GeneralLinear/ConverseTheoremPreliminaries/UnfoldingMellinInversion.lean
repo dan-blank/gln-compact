@@ -27,12 +27,6 @@ def GaugeDominatedZetaHalfPlane : Prop := ∀ (k : Type) [Field k] [NumberField 
   Integrable (fun g => sumOverUnipotentCosets A g * exp (s * lnd g)) (qm k m m) ∧ ∀ φ : AdelicBoundedContinuous k m, IsInvariantRationalUnipotentFromRow m φ →
     ∫ g, sumOverUnipotentCosets A g * φ g * exp (s * lnd g) ∂qm k m m = zt (-c) A φ s
 def EntireBoundedOffStripIsConstant : Prop := ∀ (E : ℂ → ℂ) (σ C : ℝ), IsEntireFiniteOrderInStrips E → (∀ s : ℂ, σ ≤ |s.re| → ‖E s‖ ≤ C) → ∃ c, ∀ s, E s = c
-def FourierLaplaceUniqueness : Prop := ∀ (X : Type) [MeasurableSpace X] (μ : Measure X) (l : X → ℝ) (w : X → ℂ) (σ a b : ℝ), Measurable l →
-  Integrable (fun x => w x * exp (σ * l x)) μ → (∀ t : ℝ, ∫ x, w x * exp ((σ + t * I) * l x) ∂μ = 0) →
-  ∫ x in {x | l x ∈ Set.Icc a b}, w x ∂μ = 0
-def MellinInversionIdentity : Prop := ∀ (X : Type) [MeasurableSpace X] (μ : Measure X) (l : X → ℝ) (u v : X → ℂ) (E : ℂ → ℂ) (σ a b : ℝ), Measurable l →
-  IsEntireFiniteOrderInStrips E → (∀ s : ℂ, σ < s.re → Integrable (fun x => u x * exp (s * l x)) μ ∧ Integrable (fun x => v x * exp (-s * l x)) μ ∧
-    ∫ x, u x * exp (s * l x) ∂μ = E s ∧ ∫ x, v x * exp (-s * l x) ∂μ = E (-s)) → ∫ x in {x | l x ∈ Set.Icc a b}, (u x - v x) ∂μ = 0
 def RankinSelbergSumInvariance : Prop := ∀ (k : Type) [Field k] [NumberField k] (m : ℕ) (T : Finset (Pl k)) (c : k) (a : G k m → ℂ), IsWhittakerTypeWeight T c a → ∃ M, IsModulus₂ T M ∧
   ∀ (W : G k (m + 1) → ℂ) p, Fam T c W → IsUnipotentFromRow m p → Cong T M (rat p) → sumOverUnipotentCosets (rs (fun g => W (g * rat p)) a) 1 = sumOverUnipotentCosets (rs W a) 1
 

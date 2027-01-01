@@ -30,10 +30,6 @@ theorem integrable_mid (m : Marking L) (ι t h ξ P z) :
     Integrable (fun ω => midRampPairing ω.2 (D.thick h (ξ - t) ω) (m.avg F ι t ξ) (m.upper F ι t ξ ω 1) z) (window D 1 P) :=
   Marks.window_eq_loads (D := D) ▸ (IsMarks.const _).integrable_midRampPairing (isMarks_upper F m ι t ξ 1) (.const z) (Marks.measurable_thick _ _)
 
-theorem integrable_rampDist₂ (m : Marking L) (ι t h ξ P) :
-    Integrable (fun ω => rampDist ω.2 (D.thick h (ξ - t) ω) (m.avg F ι t ξ) (m.upper F ι t ξ ω 1)) (window D 1 P) :=
-  Marks.window_eq_loads (D := D) ▸ (IsMarks.const _).integrable_rampDist (isMarks_upper F m ι t ξ 1) (Marks.measurable_thick _ _)
-
 theorem test_fixes (hι : ι ≤ 1) (C : ℕ) {K : ℝ} (hK : 0 < K) : ∃ ε, Tiny ε ∧ ∀ᶠ j : ℕ in atTop, 0 ≤ ε j ∧ ∀ N : ℕ, N ≤ log j ^ 2 → ∀ m ≤ j, ∀ i ≤ N,
     ∀ (c : ℤ) (e : S.V N (j + m)) (t ξ), e.1 = S.term N i (c / ℓ ^ (j + m)) → Far j ξ → ξ + 1 ≤ K * (N + 2) ^ C * √j →
       |(c : ℝ)| ≤ exp (K * (N + 2) ^ C * √j) → let Y := (wide R S N (j + m)).avg F ι t ξ; d2 (R.gate (test m S N (j + m) e) • Y) Y ≤ ε j := by

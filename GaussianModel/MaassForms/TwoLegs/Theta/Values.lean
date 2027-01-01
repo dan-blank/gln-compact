@@ -1,6 +1,5 @@
 import GaussianModel.MaassForms.TwoLegs.Theta.Sections
 import GaussianModel.MaassForms.TwoLegs.Ideles.AdeleMatrices
-import GaussianModel.MaassForms.TwoLegs.Boxes.Basic
 import GaussianModel.MaassForms.RichFields.MixtureHeight
 
 noncomputable section
@@ -22,16 +21,6 @@ structure Setting extends AutomorphicFormDictionary Q F where
 
 variable {Q 𝓦 hat emb C}
 
-theorem isStrip (D : AutomorphicFormDictionary Q F) : IsStrip D.integral := ⟨D.isOpen_integral, D.realAddr_mem, D.isCompact_integral⟩
-
-theorem tendsto_pow (D : AutomorphicFormDictionary Q F) (c : Cl F) : Tendsto (fun m : ℕ => c * (D.π : Cl F) ^ m) atTop (fine F) := tendsto_comap_iff.2 <| by
-  simpa [Function.comp_def] using tendsto_atTop_add_const_left _ (Ideles.pos c)
-    (tendsto_natCast_atTop_atTop.atTop_mul_const (mul_pos two_pos (Real.log_pos (one_lt_prime (ℓ := ℓ)))))
-
-theorem tendsto_zpow (D : AutomorphicFormDictionary Q F) (x : Idele F) (j : ℤ) : Tendsto (fun m : ℕ => x * D.π ^ (m + j)) atTop (Ideles.fine F) := tendsto_comap_iff.2 <| by
-  refine (Real.tendsto_exp_neg_atTop_nhds_zero.comp (tendsto_comap_iff.1 (tendsto_pow D (x * (D.π : Cl F) ^ j)))).congr fun m => ?_
-  simp only [Function.comp_apply, Ideles.inorm_eq_exp]; congr 2; simp; ring
-
 namespace Setting
 variable (S : Setting Q 𝓦 hat emb C) {v w : Plane ℓ} {s ε c : ℝ}
 
@@ -44,15 +33,9 @@ theorem exists_sites : ∃ (R : Set Site) (u : Dial L), R.Countable ∧ Disjoint
 
 def R : Set Site := S.exists_sites.choose
 def dial : Dial L := S.exists_sites.choose_spec.choose
-theorem spec : S.R.Countable ∧ Disjoint S.R S.dial.sites ∧ ∀ y, On S.R (S.P₀ y) := S.exists_sites.choose_spec.choose_spec
-
 def P : Pattern L (mixedSpace F) := S.P₀.comap S.real
 
-theorem off (y) : On S.dial.sitesᶜ (S.P y) := On.compl (S.spec.2.2 _) S.spec.2.1.symm
-
 def μ (v : Plane ℓ) : L.Sub Unit := if v ∈ S.integral then S.P₀ (re v) else ⊤
-
-theorem marking : Marking S.μ (height S.integral) S.δ := (isStrip _).marking S.balanced
 
 def V (v : Plane ℓ) : Cl F → ℝ → L.Sub Unit := S.P.box 𝓦.toMatrices S.dial (S.lift v)
 
@@ -62,11 +45,6 @@ variable (ℓ) in
 def ball : Set (Plane ℓ) := (exists_compact_mem_nhds (0 : Plane ℓ)).choose
 
 def B : Set (Plane ℓ) := {v | ∀ w, w - v ∈ ball ℓ → S.μ w = ⊤}
-
-theorem far : S.B ∈ cocompact _ := by
-  obtain ⟨D, -, h⟩ := S.marking.outer 1 one_pos
-  exact mem_cocompact.2 ⟨_, (IsCompact.prod (hasCompactSupport_div D) (exists_compact_mem_nhds (0 : Plane ℓ)).choose_spec.1).image continuous_sub,
-    fun v n w b => by_contra fun t => n ⟨(w, w - v), ⟨subset_tsupport _ (one_pos.trans_le (h w t)).ne', b⟩, sub_sub_cancel ..⟩⟩
 
 variable [ExactLines]
 

@@ -22,10 +22,6 @@ theorem absNorm_conj {K : Type} [Field K] [NumberField K] [IsCMField K] {w w' : 
   rw [Ideal.absNorm_apply, Ideal.absNorm_apply, Submodule.cardQuot_apply, Submodule.cardQuot_apply, hmap]
   exact Nat.card_congr (Ideal.quotientEquiv w.asIdeal (w.asIdeal.map e) e rfl).toEquiv.symm
 
-theorem absNorm_eq_residueCard {K : Fld} [NumberField K] {w : RamanujanSelberg.Pl K} {P : Ideal Zb} (h : w.asIdeal = P.under (𝓞 K)) :
-    Ideal.absNorm w.asIdeal = qN K P := by
-  rw [Ideal.absNorm_apply, Submodule.cardQuot_apply, h]; rfl
-
 theorem ell_of_mult {x : LocalCorrespondence.LF} {n e : ℕ} {ϖ : x.Kˣ} {ψ₀ : AddChar (ArtinGalois.EllipticPrimeRank.LocalResidueField₂ x) ℂ}
     {β : Matrix (Fin n) (Fin n) (ArtinGalois.EllipticPrimeRank.LocalResidueField₂ x)} {σ : LocalCorrespondence.Irr x n} (he : 2 ≤ e) (hϖ : RamanujanSelberg.Unif x.v ϖ) (hψ : ψ₀ ≠ 1)
     (hβ : Irreducible β.charpoly) (hm : ArtinGalois.EllipticPrimeRank.mult e ϖ ψ₀ β σ ≠ 0) : ArtinGalois.EllipticPrimeRank.Ell e σ := by

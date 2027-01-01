@@ -131,8 +131,6 @@ theorem proportional {I : Subgroup G} (hI : IsCompact (I : Set G)) (a b : G →�
 def scale (c : ℚ_[p]) : Multiplicative ℤ_[p] →ₜ* Multiplicative ℚ_[p] :=
   ⟨.mk' (fun x => .ofAdd (c * x.toAdd)) fun x y => by simp [mul_add], continuous_const.mul (M := ℚ_[p]) continuous_subtype_val⟩
 
-theorem scale_apply (c : ℚ_[p]) (x) : (scale c x).toAdd = c * x.toAdd := rfl
-
 theorem exists_scale [CompactSpace G] (l : G →ₜ* Multiplicative ℚ_[p]) : ∃ a : G →ₜ* Multiplicative ℤ_[p], ∀ x, a x = 1 ↔ l x = 1 := by
   have cl : Continuous fun x => (l x).toAdd := l.continuous
   obtain ⟨C, hC⟩ := isCompact_univ.exists_bound_of_continuousOn cl.continuousOn

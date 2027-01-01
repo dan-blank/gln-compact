@@ -74,19 +74,6 @@ theorem price_exists_height_le_add_mul_dist (h : W.Fin x Y) {ε : ℝ} (p : 0 < 
     linarith [show 0 ≤ W.ht x Y / δ * dist X Y by positivity]
   · grw [← d, div_mul_cancel₀ _ q.ne']; linarith [W.ht_nonneg f]
 
-variable (x Y) in
-def inside : Super (K.Sub ι) where
-  P X := W.Fin x X ∧ X ≤ Y
-  d X := -W.ht x X
-  nonempty := ⟨⊥, by simp⟩
-  sup h k := ⟨Class.sup _ h.1 k.1, sup_le h.2 k.2⟩
-  inf h k := ⟨Class.inf _ h.1 k.1, inf_le_of_left_le h.2⟩
-  super h k := by linarith [W.ht_sup_add_inf h.1 k.1]
-  bounded := ⟨0, fun _ h => neg_nonpos.2 (W.ht_nonneg h.1)⟩
-  closed c := by
-    convert (W.closed (ι := ι) x (-c)).inter (isClosed_Iic (a := Y)) using 1
-    ext; simp [le_neg (a := c), and_right_comm, FlatSheaf.ht]
-
 theorem neutral_iff : W.Neutral x Y ↔ W.Fin x Y ∧ W.ht x Y = 0 := and_congr_right fun h => and_iff_right (W.bundle_eval_of_fin h)
 theorem neutral_iff_le : W.Neutral x Y ↔ W.Fin x Y ∧ W.ht x Y ≤ 0 := W.neutral_iff.trans (and_congr_right fun h => ((W.ht_nonneg h).ge_iff_eq').symm)
 theorem fin_of_neutral (h : W.Neutral x Y) : W.Fin x Y := (W.neutral_iff.1 h).1
@@ -148,9 +135,6 @@ protected structure IsBundleQuotientAlong (x : U) (Y' Y : K.Sub ι) : Prop where
 
 variable {W} in
 theorem IsBundleQuotientAlong.ev (h : W.IsBundleQuotientAlong x Y' Y) : GaussianFoundations.IsSubbundlePair (W.ev x Y') (W.ev x Y) := ⟨W.bundle_eval_of_fin h.1, W.bundle_eval_of_fin h.2, (W.ev x).mono h.1 h.2 h.3⟩
-
-variable {W} in
-theorem IsBundleQuotientAlong.trans (h : W.IsBundleQuotientAlong x Y'' Y') (h' : W.IsBundleQuotientAlong x Y' Y) : W.IsBundleQuotientAlong x Y'' Y := ⟨h.1, h'.2, h.3.trans h'.3⟩
 
 theorem isBundleQuotientAlong_bot (h : W.Fin x Y) : W.IsBundleQuotientAlong x ⊥ Y := ⟨Class.bot _, h, bot_le⟩
 theorem isBundleQuotientAlong_top (h : W.Fin x Y) : W.IsBundleQuotientAlong x Y ⊤ := ⟨h, Class.top _, le_top⟩

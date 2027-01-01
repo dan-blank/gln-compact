@@ -1,19 +1,12 @@
 import GaussianModel.AllRanks.Chain.Blocks.InitialSegment
-import GaussianModel.AllRanks.Chain.Defs
+import GaussianModel.AllRanks.Chain.Action
+import GaussianModel.AllRanks.Chain.FullBallTransform
 
 noncomputable section
 namespace FormsAsCovers.Boundary.Lower
 open Grand Grand.𝔸 Grand.Chain Grand.Chain.Blocks MeasureTheory Filter Topology Set Real Module BallForms
 open Matrix hiding vec exp_neg vec_add vec_smul
 variable {n j : ℕ}
-
-structure HasForms (γ : Graph (Fin n)) (b : BlurredBall n j) (c : ℝ) : Prop where
-  pos : 0 < c
-  ball (r : ℝ) : γ.ball r = ENNReal.ofReal c • (b.flow r).measure
-  sheet (r : ℝ) : ∫⁻ z in sheet γ.H, .ofReal (weight γ.m r (arg z)) ∂γ.μ = .ofReal c
-  atoms : ∃ X : (Fin j → ℝ) →ₗ[ℝ] Euc (Fin γ.ℓ ⊕ Fin n), (∀ s, (part .inr (X s)).ofLp = b.g *ᵥ s) ∧
-    (∀ s, ∀ w ∈ realPart γ.H, ‖part .inl (X s + w)‖ ^ 2 = b.quad s + ‖part .inl w‖ ^ 2) ∧ ∀ z ∈ γ.H, ∃ s, real z - X s ∈ realPart γ.H
-  blur (ξ : Fin n → ℝ) : ∃ w ∈ realPart γ.H, (part .inr w).ofLp = b.q' *ᵥ ξ ∧ ‖part .inl w‖ ^ 2 = ξ ⬝ᵥ b.q' *ᵥ ξ
 
 def Weak (b : BlurredBall n j) (κ : ℝ) : Prop := ∀ s ξ, b.g *ᵥ s = b.q' *ᵥ ξ → b.quad s ≤ κ ^ 2 * (ξ ⬝ᵥ b.q' *ᵥ ξ)
 

@@ -260,24 +260,3 @@ theorem eul_prod (lf : LocalFacts W) (sh : LocalFactorShape W) {θ : W.Fam K} {S
 end AutomorphicComparison
 end
 end
-section
-open NumberField IsDedekindDomain Filter Complex Topology
-noncomputable section
-namespace AutomorphicComparison
-open SymmetricPowerDeduction SymmetricPowerDeduction.Loc SymmetricPowerDeduction.AutomorphicData
-variable {W : AutomorphicData} {R : LLC W} {K : TotallyRealSubfield} {n : ℕ} {lam : TotallyRealFieldInfinitePlace K → Fin n → ℕ} {v₀ : TotallyRealFieldFinitePlace K}
-
-theorem inv_ne {L : LocalFactorsTheory.LocalLFactorData} {x : ℝ} (h : L.Reg x) {s : ℂ} (hs : x ≤ s.re) : L.inv s ≠ 0 := by
-  refine mul_ne_zero (Finset.prod_ne_zero_iff.2 fun j _ => inv_ne_zero
-    (Gammaℝ_ne_zero_of_re_pos (by rw [add_re]; linarith [h.1 j])))
-    (Finset.prod_ne_zero_iff.2 fun j _ e => ?_)
-  obtain ⟨q1, q2⟩ := h.2 j
-  have q0 : 0 < L.q j := by linarith
-  have := congrArg norm (sub_eq_zero.1 e)
-  rw [norm_mul, norm_cpow_eq_rpow_re_of_pos q0, neg_re, Real.rpow_neg q0.le, norm_one,
-    eq_mul_inv_iff_mul_eq₀ (by positivity), one_mul] at this
-  linarith [Real.rpow_le_rpow_of_exponent_le q1.le hs]
-
-end AutomorphicComparison
-end
-end

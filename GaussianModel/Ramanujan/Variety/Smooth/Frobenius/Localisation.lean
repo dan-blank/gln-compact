@@ -9,17 +9,10 @@ variable {R S : Type*} [CommRing R] [CommRing S] {Q p : ℕ} {ι κ : Type*} [Fi
 def basisOfBijective [Algebra R S] {e : ι → S} (h : Function.Bijective fun c : ι → R => ∑ i, algebraMap R S (c i) * e i) : Module.Basis ι R S :=
   .ofEquivFun (LinearEquiv.ofBijective (Fintype.linearCombination R e) (by convert h; simp [Fintype.linearCombination_apply, Algebra.smul_def])).symm
 
-private theorem flat_of_bijective (f : R →+* S) {e : ι → S} (h : Function.Bijective fun c : ι → R => ∑ i, f (c i) * e i) : f.Flat :=
-  let _ := f.toAlgebra
-  have := Module.Free.of_basis (basisOfBijective (R := R) h)
-  inferInstanceAs (Module.Flat R S)
-
 private theorem card_of_bijective [Nontrivial R] (f : R →+* S) {e : ι → S} {e' : κ → S} (h : Function.Bijective fun c : ι → R => ∑ i, f (c i) * e i)
     (h' : Function.Bijective fun c : κ → R => ∑ i, f (c i) * e' i) : Fintype.card ι = Fintype.card κ :=
   let _ := f.toAlgebra
   Fintype.card_congr ((basisOfBijective (R := R) h).indexEquiv (basisOfBijective h'))
-
-theorem IsFrobBasis.flat [AddPow R Q] (h : IsFrobBasis Q e) : (AddPow.hom R Q).Flat := flat_of_bijective _ h
 
 private theorem bijective_comp {T : Type*} [CommRing T] (f : R →+* S) (g : S →+* T) {e : ι → S} {e' : κ → T}
     (h : Function.Bijective fun c : ι → R => ∑ i, f (c i) * e i) (h' : Function.Bijective fun c : κ → S => ∑ i, g (c i) * e' i) :

@@ -30,9 +30,6 @@ variable [HasLimits E]
 open HasLimits
 
 variable (E) in
-def ultra : Ultrafilter ℕ := (chain (E := E)).ultra
-
-variable (E) in
 def stage (L : Stage) : Subring E := ((chain (E := E)).incl L).toRingHom.range
 
 structure GradedLine.In (G : GradedLine E) (L : Stage) : Prop where

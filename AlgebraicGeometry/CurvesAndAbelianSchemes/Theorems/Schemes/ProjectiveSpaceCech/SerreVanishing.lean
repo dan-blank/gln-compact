@@ -34,34 +34,6 @@ def Twist.coeff {i : ℕ} (f : Twist.cochain R n d i)
     then f s ⟨a, h⟩ else 0
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
-theorem Twist.coeff_eq {i : ℕ} (f : Twist.cochain R n d i)
-    (s : Idx n i) (a : Twist.Mon n d (Idx.img n s)) :
-    Twist.coeff R d f s a.1 = f s a := by
-  rcases a with ⟨a, ha⟩
-  rw [Twist.coeff, dite_eq_left ha]
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-theorem Twist.coeff_of_not {i : ℕ} (f : Twist.cochain R n d i)
-    (s : Idx n i) (a : Twist.MonExp n)
-    (h : ¬ Twist.negSupp n a ⊆ Idx.img n s) :
-    Twist.coeff R d f s a = 0 := by
-  rw [Twist.coeff, dite_eq_right (fun h' => h h'.2)]
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.coeff_add {i : ℕ} (f g : Twist.cochain R n d i)
-    (s : Idx n i) (a : Twist.MonExp n) :
-    Twist.coeff R d (f + g) s a
-      = Twist.coeff R d f s a + Twist.coeff R d g s a := by
-  unfold Twist.coeff; split_ifs <;> simp [Pi.add_apply, Finsupp.add_apply]
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-theorem Twist.coeff_smul {i : ℕ} (r : R) (f : Twist.cochain R n d i)
-    (s : Idx n i) (a : Twist.MonExp n) :
-    Twist.coeff R d (r • f) s a = r • Twist.coeff R d f s a := by
-  unfold Twist.coeff; split_ifs <;> simp [Pi.smul_apply, Finsupp.smul_apply]
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
 
 theorem Twist.ext_coeff {i : ℕ} {f g : Twist.cochain R n d i}
     (h : ∀ s a, Twist.coeff R d f s a = Twist.coeff R d g s a) :
@@ -104,14 +76,6 @@ def Twist.hj (j₁ : Fin (n + 1)) (i : ℕ) :
             (Twist.Mon.incl_injective n d _)).comp
           (LinearMap.proj (FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist.altInsert s j₁ hj)))
     else 0
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-theorem Twist.homotopy_apply_of_mem (j₁ : Fin (n + 1)) {i : ℕ}
-    (f : Twist.cochain R n d (i + 1)) (s : Idx n i)
-    (hmem : j₁ ∈ Idx.img n s) :
-    Twist.hj R d j₁ i f s = 0 := by
-  simp only [Twist.hj, LinearMap.pi_apply, dite_eq_right (not_not.mpr hmem),
-    LinearMap.zero_apply]
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
 theorem Twist.coeff_homotopy_of_mem (j₁ : Fin (n + 1)) {i : ℕ}
@@ -157,52 +121,6 @@ theorem Twist.coeff_d_homotopy_add_homotopy_d (j₁ : Fin (n + 1)) (i : ℕ)
   _root_.FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist.coeff_d_homotopy_add_homotopy_d R d j₁ i s a hsub haj f
 
 end DhHd
-
-section Homot
-
-variable {n : ℕ} (R : Type u) [CommRing R] (d : ℤ)
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-def Twist.coeffL {i : ℕ} (s : Idx n i)
-    (a : Twist.MonExp n) : Twist.cochain R n d i →ₗ[R] R where
-  toFun f := Twist.coeff R d f s a
-  map_add' f g := Twist.coeff_add R d f g s a
-  map_smul' r f := Twist.coeff_smul R d r f s a
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-def Twist.homot (i : ℕ) :
-    Twist.cochain R n d (i + 1) →ₗ[R] Twist.cochain R n d i :=
-  ∑ s' : Idx n (i + 1),
-    (Finsupp.lsum ℕ fun b =>
-      if hb : Twist.negSupp n b.1 ≠ Finset.univ then
-        (Twist.hj R d (FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist.posMin b.1 hb) i).comp
-          ((LinearMap.single R _ s').comp (Finsupp.lsingle b))
-      else 0).comp
-    (LinearMap.proj s')
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-theorem Twist.homot_basis {i : ℕ} (s₀ : Idx n (i + 1))
-    (b₀ : Twist.Mon n d (Idx.img n s₀)) (r : R) :
-    Twist.homot R d i (Pi.single s₀ (Finsupp.single b₀ r))
-      = if hb : Twist.negSupp n b₀.1 ≠ Finset.univ then
-          Twist.hj R d (FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist.posMin b₀.1 hb) i
-            (Pi.single s₀ (Finsupp.single b₀ r)) else 0 :=
-  _root_.FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist.homot_basis R d s₀ b₀ r
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.coeff_homot {i : ℕ} (t : Idx n i)
-    (a : Twist.MonExp n) (hsub : Twist.negSupp n a ⊆ Idx.img n t)
-    (hne : Twist.negSupp n a ≠ Finset.univ)
-    (f : Twist.cochain R n d (i + 1)) :
-    Twist.coeff R d (Twist.homot R d i f) t a
-      = Twist.coeff R d
-          (Twist.hj R d (FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist.posMin a hne) i f) t a :=
-  _root_.FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist.coeff_homot R d t a hsub hne f
-
-end Homot
 
 end ProjSpaceCech
 
@@ -282,20 +200,6 @@ theorem Twist.coeff_of_not {i : ℕ} (f : Twist.cochain R n d i)
     (h : ¬ Twist.negSupp n a ⊆ Idx.img n s) :
     Twist.coeff R d f s a = 0 := by
   rw [Twist.coeff, dite_eq_right (fun h' => h h'.2)]
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.coeff_add {i : ℕ} (f g : Twist.cochain R n d i)
-    (s : Idx n i) (a : Twist.MonExp n) :
-    Twist.coeff R d (f + g) s a
-      = Twist.coeff R d f s a + Twist.coeff R d g s a := by
-  unfold Twist.coeff; split_ifs <;> simp [Pi.add_apply, Finsupp.add_apply]
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-theorem Twist.coeff_smul {i : ℕ} (r : R) (f : Twist.cochain R n d i)
-    (s : Idx n i) (a : Twist.MonExp n) :
-    Twist.coeff R d (r • f) s a = r • Twist.coeff R d f s a := by
-  unfold Twist.coeff; split_ifs <;> simp [Pi.smul_apply, Finsupp.smul_apply]
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
 

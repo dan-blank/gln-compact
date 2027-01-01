@@ -147,8 +147,6 @@ def IsBundle : Prop := M.IsSheaf ∧ ∀ j : X.ι → ℕ, ∃ (n : ℕ) (y : Ma
 def Exact : Prop := ∃ (u : M.module →ₗ[R ⊗[k] X.ring] N.module) (v : N.module →ₗ[R ⊗[k] X.ring] P.module),
   ∀ᶠ g in atTop, Set.BijOn u (M.part g) {m ∈ N.part g | v m = 0} ∧ v '' N.part g = P.part g
 
-def line (g : X.Degree) {n : ℕ} (f : Fin n → X.MultigradedPolynomial) : Pres X R := ⟨fun _ : Unit => -g, fun j _ => 1 ⊗ₜ f j⟩
-
 def map (φ : R →ₐ[k] L) (f : X.ι → Y.ι) : Pres Y L :=
   ⟨fun i => (M.degree i).mapDomain f, fun j i => Algebra.TensorProduct.map φ (Variety.subst f) (M.rel j i)⟩
 
@@ -203,26 +201,11 @@ structure Motive where
   X : Variety k
   e : A (X ⊠ X) R
 
-abbrev Motive.tensor (M N : Motive k R) : Motive k R := ⟨M.X ⊠ N.X, mul (pull (Sum.map .inl .inl) M.e) (pull (Sum.map .inr .inr) N.e)⟩
-
-abbrev curve (W : WeierstrassCurve k) : Variety k := .of (.span {W.toProjective.polynomial})
-
 def Rigidity : Prop := ∀ (k R : Type) [Field k] [Infinite k] [RealField R] [Algebra k R] (X : Variety k), Hard R → Closed k R → X.Smooth →
   FiniteDimensional ℝ (A X R) ∧ ∀ (L : Type) [RealField L] [Algebra k L] (φ : R →ₐ[k] L), IsExtension φ → Bijective (extend (X := X) φ)
 
 def Descent : Prop := ∀ (k R L : Type) [Field k] [Infinite k] [RealField R] [Algebra k R] [RealField L] [Algebra k L] (φ : R →ₐ[k] L)
   (Γ : Galois φ) (X : Variety k), Hard R → X.Smooth → Injective (extend (X := X) φ) ∧
     ∀ x : A X L, Continuous (fun g => extend (Γ.act g) x) ∧ (x ∈ Set.range (extend φ) ↔ ∀ g, extend (Γ.act g) x = x)
-
-def Rules : Prop := ∀ (k R : Type) [Field k] [Infinite k] [RealField R] [Algebra k R] (X : Variety k), Hard R → X.Smooth →
-  (∀ S : Set ℝ, S.Infinite → Dense {x : A X R | ∃ M N : Pres X R, M.IsBundle ∧ N.IsBundle ∧ M.HasCoefficientsSupportedOn S ∧ N.HasCoefficientsSupportedOn S ∧ x = M.cls - N.cls}) ∧
-  (∀ M : Pres X R, M.Regular 0 → χ M.cls = M.size) ∧
-  (∀ (M N : Pres X R) S, M.IsBundle → N.IsSheaf → M.HasCoefficientsSupportedOn S → N.HasCoefficientsSupportedOn Sᶜ → (M.tensor N).IsSheaf ∧ mul M.cls N.cls = (M.tensor N).cls) ∧
-  (∀ g, IsNilpotent (1 - mul (Pres.line g ![] : Pres X R).cls)) ∧
-  (∀ (Y : Variety k) (f : X.ι → Y.ι), Y.Smooth → X.ideal.map (Variety.subst f) ≤ Y.ideal →
-    (∀ (y : A Y R) z, dot (push f y) z = dot y (pull f z)) ∧
-    ∀ (L : Type) [RealField L] [Algebra k L] (φ : R →ₐ[k] L) (M : Pres X R), IsExtension φ → M.IsBundle →
-      (M.map φ f).IsBundle ∧ change φ f M.cls = (M.map φ f).cls) ∧
-  ∀ x : A X R, (∀ y, dot x y = 0) → x = 0
 
 end GaussianCohomology.Statement

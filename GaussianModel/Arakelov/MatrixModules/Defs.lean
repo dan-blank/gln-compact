@@ -185,10 +185,6 @@ theorem shift_mem (h : f ∈ sized P S) (e : Site ↪ Site) (l : ∀ s ∈ S, e 
 theorem map_mem (h : f ∈ sized P S) (φ : τ → A →+ B) (m : ∀ {u}, P u → P' fun i => φ i (u i)) : map φ f ∈ sized P' S := by
   obtain ⟨U, x, k, h, rfl⟩ := h; exact ⟨U, _, k, h.map φ m, rfl⟩
 
-protected theorem commute (h : f ∈ sized P S) (k : g ∈ sized Q T) (d : Disjoint S T) : Commute f g := by
-  obtain ⟨⟨_, _, l, h, rfl⟩, _, _, l', h', rfl⟩ := h, k
-  exact mk_eq.2 ((h.1.and h'.1).mono fun _ h => Rows.commute_on h.1 h.2 (d.mono l l'))
-
 theorem shift_congr (h : f ∈ sized P S) {e e' : Site ↪ Site} (k : S.EqOn e e') : shift e f = shift e' f := by
   obtain ⟨_, _, l, h, rfl⟩ := h; exact mk_eq.2 (h.1.mono fun _ h => Rows.shift_congr h (k.mono l))
 

@@ -135,23 +135,6 @@ include wt
 
 theorem nonempty_cuspClassData_zero : Nonempty (Cu (complexTwistedRep X.emb 𝒱 0) f) := have := X.totallyComplex; nonempty_cuspClassData_of_hasWts X.emb 0 (by simpa)
 
-theorem sph_class (std : (X.level 𝒱 hU ϰ).IsStd p S ϰ) (hη : IsClass (X.level 𝒱 hU ϰ).IsCo (fun w => (eulerAt K f w).map Q.ι) η)
-    (hw : w ∈ tame p K \ S) {ϖ} (hϖ : RamanujanSelberg.Unif w ϖ) {j} (hj : j ≤ N) :
-    Exact (X.level 𝒱 hU ϰ).IsCo (sph w (RamanujanSelberg.blockScalarDiagonal j ϖ) η - Q.ι (eigen w (eulerAt K f w) j) • η) := by
-  obtain ⟨C⟩ := nonempty_cuspClassData_zero X wt
-  obtain ⟨_, h₁, fin⟩ := exists_finer X 𝒱 hU std.smooth
-  have inv (g) (m : g ∈ RamanujanSelberg.KO w N) (t a) : η t (a * finitePlaceInclusion₂ w g) = η t a := by
-    have E {T} (h : w ∈ T) : part (K := K) T (finitePlaceInclusion₂ w g) = finitePlaceInclusion₂ w g := by
-      rw [← AdelicRules.component_localEmbedding₃ g, AdelicRules.localEmbedding_cpt_eq_part, AdelicRules.part_part, Set.inter_singleton_of_mem h]
-    obtain ⟨u, e, k⟩ := std.full _ (localEmbedding_mem_KO_iff.2 m)
-    rw [E hw] at e
-    rw [← e, hη.mem.right, std.σ_eq u (e ▸ E hw.1), k]; simp
-  rw [sph_eq]
-  exact C.exact_heckeOperator₂ (fits_one X 𝒱 h₁) (twists_one X 𝒱 _) fin hη
-    ⟨by ext1; simp [heckeOperator_apply₂, hη.mem.nil], by simp [heckeOperator_apply₂, mul_assoc, hη.mem.left], fun u => heckeOperator_mul_right₃ inv (std.le u u.2 w) (hη.mem.right u) _ _⟩
-    one_ne_zero (by simp [rep_jF_inv_eq_one X 𝒱 hw.1]) (one_mul _).symm ((eventually_cofinite_ne w).mono fun v n _ => commute_localEmbedding₃ (AdelicRules.cpt_jF_of_ne n _))
-    fun z h => C.sph w z (fun g m => h _ (rep_jF_inv_eq_one X 𝒱 hw.1 g) (inv g m)) ϖ hϖ j hj
-
 omit wt in
 theorem omega_unif {δ : Type} [Fintype δ] [DecidableEq δ] {V : GL (Fin N) K →* Matrix δ δ ℂ} (C : Cu V f) {ω : (FiniteAdeles₈ K)ˣ → ℂ}
     (hω : ∀ y x, C.ρ (GeneralLinearGroup.scalar _ y) x = ω y • x) : ∀ᶠ w in cofinite, ∀ ϖ, RamanujanSelberg.Unif w ϖ → ω (idele w ϖ) = eigen w (eulerAt K f w) N := by

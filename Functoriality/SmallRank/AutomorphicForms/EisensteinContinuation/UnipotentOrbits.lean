@@ -1,7 +1,6 @@
 import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.OrbitIntegralVanishing
 import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.UnipotentCocompactness
 import Functoriality.SmallRank.AutomorphicForms.EisensteinContinuation.MetaplecticHypotheses
-import Functoriality.SmallRank.AutomorphicForms.GlobalIntertwiningOperator.HeightIntegrability
 section
 open NumberField IsDedekindDomain Matrix MeasureTheory Filter Topology
 open scoped ENNReal

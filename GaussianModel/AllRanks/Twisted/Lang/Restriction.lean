@@ -39,11 +39,6 @@ theorem exists_gives (o : On c.newᶜ φ.graph) (h : ∀ x ∈ N, φ x ∈ N) : 
 variable {c} in
 theorem Gives.graph_eq (h : Gives c φ φ') : φ'.graph = c.down φ.graph := rel_ext (by simp [rel_down, ← h _ _, coord_inj])
 
-variable {c} in
-theorem Gives.rk_ker (h : Gives c φ φ') (o : On c.newᶜ φ.graph) : rk φ'.ker = rk (φ.ker ⊓ N) / rk N := by
-  rw [show φ'.ker = c.down φ.ker by ext x; simpa [mem_down_unit, h _ _] using (coord_inj c (x := φ' x) (y := 0)).symm, c.rk_down (by sites)]
-  simp
-
 theorem down_cross_le {X Y B B' : Ω.Sub Unit} (x : On c.newᶜ X) (y : On c.newᶜ Y) (b : On c.newᶜ B) (b' : On c.newᶜ B') :
     c.down (cross (X ⊓ N) Y B B') ≤ cross (c.down X) (c.down Y) (c.down B) (c.down B') := rel_le_iff.2 fun u w h => by
   have o := c.off_new c.on_top

@@ -60,10 +60,3 @@ theorem zero_case (F : Type) [Field F] [NumberField F] (φ : RamanujanSelberg.G 
     · simpa [AutomorphicRepresentationsGL.antiholomorphicExponents] using infinitesimalCharacter_rank_zero (ComplexEmbedding.conjugate w.embedding) φ
 
 end ArtinGaloisProofs.InfinitesimalCharacterParameters
-
-theorem ArtinGalois.TopN2.nInfPar_holds : ArtinGalois.TopN2.NInfPar := by
-  unfold ArtinGalois.TopN2.NInfPar ArtinGalois.TopN2.InfPar'
-  intro _ F _ _ n φ hc hs
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · exact ArtinGaloisProofs.InfinitesimalCharacterParameters.zero_case F φ hc hs
-  · exact ArtinGaloisProofs.InfinitesimalCharacterParameters.pos_case F n hn φ hc hs

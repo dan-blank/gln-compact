@@ -13,9 +13,6 @@ variable {L Ω Ω' : Lin} [World L] [Sheaves L] [Places L] [Tensor Ω] [Tensor �
 
 def consts : SubField L := fieldOfConstants c.C
 
-def extend (j : SitedFieldEmbedding Ω Ω') (x : c.Valued Ω) : c.Valued Ω' :=
-  (PPoint.ofPEmb (j.toPartialRankEmbedding ⊤) le_rfl fun g _ _ => j.map_perm g _).comp x (fun _ _ _ _ => trivial) fun _ _ _ _ => trivial
-
 structure FlatPoint where
   M : Lin
   [sited : Sited M]

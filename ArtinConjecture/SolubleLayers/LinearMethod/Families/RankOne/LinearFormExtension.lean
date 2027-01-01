@@ -47,16 +47,6 @@ variable (E r) in
 def LinearFormMapsTo (x' : E.𝔸 A') (x : E.𝔸 A) : Prop := ∀ k : ℕ, ∃ (a : Iwasawa A' G) (i : ℕ),
   x' - algebraMap _ _ a * Bdry.inv _ _ ^ i ∈ E.𝕀 A' ^ k ∧ x - algebraMap _ _ (mapAdd G r a) * Bdry.inv _ _ ^ i ∈ E.𝕀 A ^ k
 
-variable (E r) in
-theorem to_algebraMap (a : Iwasawa A' G) : LinearFormMapsTo E r (algebraMap _ _ a) (algebraMap _ _ (mapAdd G r a)) := fun _ => ⟨a, 0, by simp, by simp⟩
-
-theorem LinearFormMapsTo.ofD {b' b} (t : LinearFormMapsTo E.units r b' b) : LinearFormMapsTo E r (E.ofD A' b') (E.ofD A b) := fun k => by
-  obtain ⟨a, i, u, v⟩ := t k
-  replace u := (E.extends_ofD A').mem_pow u
-  replace v := (E.extends_ofD A).mem_pow v
-  rw [map_sub, (E.extends_ofD _).term (E.push_T _)] at u v
-  exact ⟨push A' E.incl a, i, u, by rwa [← push_mapAdd]⟩
-
 namespace IsResidualRetraction
 variable (h : IsResidualRetraction f r)
 include h
@@ -89,55 +79,12 @@ theorem unique (s : LinearFormMapsTo E r x' x) (t : LinearFormMapsTo E r x' y) :
   rw [smul_eq_mul, Ideal.mul_top, SModEq.sub_mem]
   exact close' (close' (le s') (c _ _ _ _ _ (close s t))) (sub_mem_comm_iff.1 (le t'))
 
-theorem exists_to (o : x'.IsOver) : ∃ x : E.𝔸 A, x.IsOver ∧ LinearFormMapsTo E r x' x := by
-  obtain ⟨e, e0, ct⟩ := h.cont E
-  obtain ⟨c, m, o⟩ := o
-  choose a ha using fun k => Bdry.over_iff.1 o (e * k)
-  replace ha k := Ideal.pow_le_pow_right (Nat.le_succ _) (ha k)
-  obtain ⟨x, l⟩ := IsPrecomplete.prec' (I := E.𝕀 A) (fun k => algebraMap _ (E.𝔸 A) (mapAdd G r (a k)) * Bdry.inv _ _ ^ (c * (e * k) + m)) fun {i j} le => by
-    rw [smul_eq_mul, Ideal.mul_top, SModEq.sub_mem]
-    exact ct _ _ _ _ _ (close (ha i) (Ideal.pow_le_pow_right (Nat.mul_le_mul_left e le) (ha j)))
-  replace l k := (l k).symm
-  simp only [smul_eq_mul, Ideal.mul_top, SModEq.sub_mem] at l
-  refine ⟨x, ⟨c * e, c * e + m, Bdry.over_iff.2 fun k => ?_⟩, fun k => ⟨_, _, Ideal.pow_le_pow_right (Nat.le_mul_of_pos_left k e0) (ha k), l k⟩⟩
-  rw [show c * e * k + (c * e + m) = c * (e * (k + 1)) + m by ring]
-  exact ⟨_, l _⟩
-
 theorem mul (t : LinearFormMapsTo E r x' x) (y) : LinearFormMapsTo E r (E.spec f y * x') (y * x) := fun k => by
   obtain ⟨a, i, u, v⟩ := t k
   obtain ⟨b, j, m⟩ := Bdry.approx y k
   have m' := (E.extends_spec f).mem_pow m
   rw [map_sub, E.spec_term] at m'
   exact ⟨_, _, term_mul m' u, by rw [mapAdd_mapCoeff_mul f r h.lin]; exact term_mul m v⟩
-
-theorem sub_mem (t : LinearFormMapsTo E r x' x) : E.spec f x - x' ∈ E.𝕀 A' := by
-  obtain ⟨a, i, u, v⟩ := t 1
-  replace v := (E.extends_spec f).mem_pow v
-  rw [map_sub, E.spec_term] at v
-  rw [← pow_one (E.𝕀 A')]
-  refine close' (close' v ?_) (sub_mem_comm_iff.1 u)
-  rw [← sub_mul, ← map_sub, Bdry.term_mem_iff, pow_one, ← E.red_eq_zero, map_sub, sub_eq_zero, Edge.red, RingHom.comp_apply, RingHom.comp_apply]
-  exact congrArg _ (ext_coeff fun U g => by simp only [coeff_proj_mapCoeff, coeff_proj_mapAdd, h.res])
-
-variable (E) in
-theorem exists_unit (e' : (Iwasawa A' G)ˣ) : ∃ e : (Iwasawa A G)ˣ, LinearFormMapsTo E r (algebraMap _ _ e'.1) (algebraMap _ _ e.1) :=
-  (E.isUnit_of_orderZero ((E.orderZero_spec f).1 ⟨e', h.sub_mem (to_algebraMap E r _)⟩)).imp fun _ k => by rw [k]; exact to_algebraMap E r _
-
-theorem descend_unit (e' : (Iwasawa A' G)ˣ) (k : E.spec f x = E.spec f y * algebraMap _ _ e'.1) : ∃ e : (Iwasawa A G)ˣ, x = y * algebraMap _ _ e.1 := by
-  obtain ⟨u, s⟩ := h.exists_unit E 1
-  obtain ⟨e, t⟩ := h.exists_unit E e'
-  replace s := h.mul s x
-  rw [Units.val_one, RingHom.map_one, mul_one, k] at s
-  refine ⟨e * u⁻¹, ?_⟩
-  rw [Units.val_mul, RingHom.map_mul, ← mul_assoc, ← h.unique s (h.mul t y), mul_assoc, ← RingHom.map_mul, u.mul_inv, RingHom.map_one, mul_one]
-
-theorem descend {b' : E.units.𝔸 A'} (o : b'.IsOver) (u : IsUnit b') (e' : (Iwasawa A' G)ˣ) (k : E.spec f x * E.ofD A' b' = E.spec f y * algebraMap _ _ e'.1) :
-    ∃ (b : E.units.𝔸 A) (e : (Iwasawa A G)ˣ), b.IsOver ∧ IsUnit b ∧ x * E.ofD A b = y * algebraMap _ _ e.1 := by
-  obtain ⟨b, o, s⟩ := h.exists_to o
-  obtain ⟨e, t⟩ := h.exists_unit E e'
-  refine ⟨b, e, o, ?_, h.unique (h.mul s.ofD x) (by rw [k]; exact h.mul t y)⟩
-  have := Bdry.isUnit_of_sub_mem u (h.sub_mem s)
-  rwa [E.units.isUnit_iff rfl, E.units.spec_mem_iff, ← E.units.isUnit_iff rfl] at this
 
 end IsResidualRetraction
 end ArtinSoluble.L.Fam.Retract

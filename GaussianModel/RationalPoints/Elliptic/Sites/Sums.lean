@@ -175,8 +175,6 @@ variable (P Q : Point k L)
 
 theorem smul_apply (a : GaussianInt) (h : Subbundle E) : (a • P) E = P fun p => E (a • p) := P.toL.point_apply h
 theorem nsmul_apply (a : ℕ) (h : Subbundle E) : (a • P) E = P fun p => E (a • p) := P.toL.point_apply h
-theorem neg_apply (h : Subbundle E) : (-P) E = P fun p => E (-p) := P.toL.point_apply h
-
 instance : MulAction GaussianInt (Point k L) where
   one_smul P := by simp [smul_def]
   mul_smul a b P := by rw [smul_def P b, LPoint.smul_point _ _]; simp [smul_def, mul_smul]
@@ -215,8 +213,6 @@ theorem pi_eq_eval (E : (σ → M k) → Submodule k (ι → k)) : pi P E = (for
 
 omit [K.HasScalars k] in
 theorem pi_in (m : ∀ j, K (P j line)) : (pi P).In K := ⟨by simp, h.lines ▸ m⟩
-
-protected theorem «exists» : ∃ (R : LPoint (σ → M k) L) (_ : R.Full), P = fun j => R.point (· j) := ⟨pi P, inferInstance, (funext h).symm⟩
 
 theorem pi_comp [Finite τ] (e : τ → σ) : pi (fun l => P (e l)) = (pi P).map fun p l => p (e l) := by
   rw [← (pi P).pi_point (φ := fun l p => p (e l)) (by fun_prop)]; simp only [h _]

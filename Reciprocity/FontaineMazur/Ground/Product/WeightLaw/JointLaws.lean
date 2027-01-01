@@ -107,10 +107,6 @@ theorem relVal_eq (h : J.Event S A) (h' : J.Event T B) : relVal S T = μ.real (A
   have := J.isFiniteMeasure
   rw [relVal, h.val_eq, (h.inf h').val_eq, ← measureReal_inter_add_sdiff (s := A) h'.1, add_sub_cancel_left]
 
-theorem dist_eq (h : J.Event S A) (h' : J.Event T B) : dist S T = μ.real (A ∆ B) := by
-  have := J.isFiniteMeasure
-  rw [dist_eq_relVal_add_relVal, h.relVal_eq h', h'.relVal_eq h, measureReal_symmDiff_eq h.1 h'.1]
-
 theorem le_iff (h : J.Event S A) (h' : J.Event T B) : S ≤ T ↔ A ≤ᵐ[μ] B := by
   have := J.isFiniteMeasure
   rw [← relVal_eq_zero_iff, h.relVal_eq h', measureReal_eq_zero_iff, ae_le_set]
@@ -187,9 +183,6 @@ theorem const (c : ℝ) : J.Var (.const c) fun _ => c :=
   ⟨fun a => by by_cases h : a ≤ c <;> simp [RealFiltration.step_const, h, Event.top, Event.bot]⟩
 
 theorem zero : J.Var 0 fun _ => 0 := RealFiltration.const_zero (L := L) ▸ const 0
-
-theorem translate (h : J.Var x X) (c : ℝ) : J.Var (x.translate c) fun ω => X ω + c :=
-  ⟨fun a => (h.step (a - c)).of_iff (by simp)⟩
 
 theorem smul (h : J.Var x X) (c : ℝ≥0) : J.Var (c • x) fun ω => c * X ω := by
   obtain rfl | ne := eq_or_ne c 0

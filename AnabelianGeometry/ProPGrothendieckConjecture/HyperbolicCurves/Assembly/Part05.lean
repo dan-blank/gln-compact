@@ -28,10 +28,4 @@ import AnabelianGeometry.ProPGrothendieckConjecture.HyperbolicCurves.MetabelianU
 namespace ProPGrothendieck.HyperbolicCurves
 theorem j_bd : NonscalarActionConsequence := bd_of padic_power_statement_holds b2_holds nonhyperellipticGenusSixCondition_holds subdiscAnalyticVanishing_holds (subdiscAutomorphismSubgroup_of_subdiscAnalyticVanishing subdiscAnalyticVanishing_holds)
 theorem rowDerivativeAnalytic_holds : RowDerivativeAnalytic := rowDerivativeAnalytic_of_smallRepresentationBound smallRepresentationBound_holds
-theorem isomorphismGeometricOnHomology_and_of (f9 : F9) (m4 : M4) (g3 : G3) (g6 : G6) : IsomorphismGeometricOnHomology ∧ UnipotentCompletionExamples ∧ (J3 → SurjectionGeometricOnForms) :=
-  have fb := scalarOnFormsGeneral_of_existsOtherParameter nonhyperellipticGenusSixCondition_holds d2p_holds g3 g6 parameter_independence_holds
-  have ns := subdiscScalars_of_twistedCanonicalSystems subdiscAnalyticVanishing_holds (d4_of nonhyperellipticGenusSixCondition_holds d2p_holds) f9 twistedCanonical_holds
-  have uj := surjectionOnFormsOfNormalizedRows_reduction ns (u4c_of (frequentParallelPair_of_genericZerosParallelPair primitivesFromValuesAndPairing_holds genericZerosParallelPair_holds) (geometricMapLineCondition_of_genericZerosParallelPair primitivesFromValuesAndPairing_holds genericZerosParallelPair_holds) m4 mapFromParallelPairs_holds)
-  ⟨isomorphismGeometricOnHomology_of_scalarOnForms (isomorphismOnHomologyOfScalar_of_surjectionOnForms ns uj (u1c_of nonhyperellipticGenusSixCondition_holds j_bd twistedCanonical_holds t7_holds t8_holds t9_holds)) fb, mu_holds,
-    fun j p _ Ω P Q _ _ _ _ _ _ _ _ _ _ _ _ _ M M' h h' φ R a b c d e f g i k => uj p Ω P Q M M' h h' φ R a b c d e f g i k (.inl fb) (.inl j)⟩
 end ProPGrothendieck.HyperbolicCurves

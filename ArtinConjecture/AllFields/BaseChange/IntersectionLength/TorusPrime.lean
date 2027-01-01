@@ -21,9 +21,6 @@ theorem map_push_maximal (ι : Γ' →ₜ* Γ) :
   rw [maximalIdeal_eq, adicIdeal, Ideal.map_sup, map_push_augIdeal, Set.image_univ, Ideal.map_map, AlgHom.toRingHom_eq_coe,
     AlgHom.comp_algebraMap]
 
-variable (𝔤) in
-def taylor : Iwasawa W Γ →+* Iwasawa 𝔤.ResidueField Γ := (mapCoeff Γ (algebraMap _ 𝔤.ResidueField)).comp (comul W Γ).toRingHom
-
 theorem charP_at {P : Ideal B} [P.IsPrime] (hp : (p : B) ∈ P) : CharP P.ResidueField p :=
   (CharP.charP_iff_prime_eq_zero Fact.out).2 ((map_natCast _ p).symm.trans (Ideal.algebraMap_residueField_eq_zero.2 hp))
 

@@ -130,9 +130,6 @@ def Regular : Prop := ∀ᶠ j : ℤ in atTop, o fun i => defect (M i) (x i).for
 theorem Small.regular (h : M.Small o x) : M.Regular o x :=
   (eventually_all.2 fun T : Finset σ => h.twist T.card).mono fun _ h => o.le (o.sum .univ fun T _ => h T) fun _ => (defect_le ..).trans (by simp [System.form])
 
-theorem Regular.twist (h : M.Regular o x) (j : ℤ) : (M.twist x j).Regular o x :=
-  ((tendsto_atTop_add_const_right _ j tendsto_id).eventually h).mono fun _ h => by simpa [add_smul] using h
-
 theorem Regular.left (s : ∀ i, Seq (A i) (B i) (C i)) (b : B.Regular o x) (c : C.Regular o x) : A.Regular o x :=
   (b.and c).mono fun _ h => o.le (o.add h.1 h.2) fun i => ((s i).defect ..).1
 

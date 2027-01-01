@@ -1,5 +1,4 @@
 import Mathlib
-import Functoriality.SmallRank.Statements.MaassForms.SatoTate
 import Functoriality.SmallRank.Statements.ArtinConjecture.FiniteExtensionForm
 import Functoriality.SmallRank.LFunctions.SatoTate.TauberianKernels
 section

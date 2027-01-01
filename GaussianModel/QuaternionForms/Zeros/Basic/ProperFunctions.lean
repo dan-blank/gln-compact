@@ -19,12 +19,6 @@ theorem congr (h : IsProper U t n ψ) (e : EqOn ψ ψ' U) : IsProper U t n ψ' :
 theorem mono (h : IsProper U t n ψ) (l : V ⊆ U) : IsProper V t n ψ := let ⟨p, ε, q, u, k, r⟩ := h; ⟨p, ε, q, u, k.mono l, fun x m => r x (l m)⟩
 theorem le (h : IsProper U t n ψ) (m : x ∈ U) : ψ x ≤ n * t x := let ⟨_, _, _, _, _, r⟩ := h; r x m ▸ min_le_left ..
 
-theorem exists_le (h : IsProper U t n ψ) : ∃ ε > (0 : ℝ≥0), ∀ x ∈ U, n * min (t x) ε ≤ ψ x := by
-  obtain ⟨p, ε, q, u, k, r⟩ := h
-  refine ⟨ε / n, by positivity, fun x m => ?_⟩
-  rw [r x m, mul_min, ← ENNReal.coe_mul, mul_div_cancel₀ _ p.ne']
-  exact min_le_min le_rfl le_self_add
-
 theorem const_mul (h : IsProper U t n ψ) (p : 0 < c) : IsProper U t (c * n) fun x => c * ψ x :=
   let ⟨_, ε, _, _, k, r⟩ := h
   ⟨by positivity, c * ε, by positivity, _, k.const_mul (ENNReal.coe_ne_top (r := c)), fun x m => by simp [r x m, mul_min, mul_add, mul_assoc]⟩

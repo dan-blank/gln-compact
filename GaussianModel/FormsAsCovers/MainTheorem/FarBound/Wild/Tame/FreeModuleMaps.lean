@@ -25,31 +25,6 @@ structure Terms (σ : I → Y.Fn) (U : P → ℝ) (g : Deg H) where
   null : Tendsto (‖y ·‖) tripleUltrafilter (𝓝 0)
   spec (q a) : β q a ∈ Y.all.sec g ∧ Lies (range TestsBoundedBy.odd) (β q a) ∧ od (y q) ∣ od (σ q) * od a.1 - Y.fn (β q a)
 
-namespace Terms
-variable (T : Terms σ U (b - h))
-
-abbrev col (t : Seed R h pos) (q a) := R.act h b (T.β q a) *ᵥ t.ξ q
-
-variable {t : Seed R h pos} (fresh : ∀ q a, t.Fresh q b (T.β q a))
-include fresh
-
-theorem comb_mem (k : ∀ q, pad Y T.Q q → 𝕋.base.C) :
-    (vec _ pos fun q => Free.comb (fun a : pad Y T.Q q => ev (od (𝕋.change.hom a))) (k q), fun i => lim fun q => Free.comb (T.col t q) (k q) i) ∈ t.rel σ b := by
-  refine ⟨U, T.Q, _, T.near, fun q => (EvenSiteBaseChange.span_pad T.Q q).ge ⟨k q, rfl⟩, rfl, _,
-    fun q => sum_mem (t := .univ) fun a _ => Submodule.smul_mem _ (op (k q a)) (Submodule.subset_span ⟨⟨_, (T.spec q a).1⟩, fresh q a, rfl⟩),
-    fun ε p => (T.null.eventually_le_const p).mono fun q l => ⟨_, l, ?_⟩, by simp only [Prod.snd_sum]; rfl⟩
-  simp only [Prod.fst_sum, Free.comb_apply, Finset.mul_sum, ← Finset.sum_sub_distrib]
-  refine Finset.dvd_sum fun a _ => ?_
-  simpa only [map_sub, map_mul, map_oddEmbedding, sub_mul, mul_assoc] using! (map_dvd ev (map_dvd 𝕋.change.hom (T.spec q a).2.2)).mul_right (emb _ _ (k q a))
-
-theorem total (v) (m : v ∈ rows 𝕋.base pos U) : ∃ w, (v, w) ∈ t.rel σ b := by
-  obtain ⟨z, i, rfl⟩ := (Free.rows_eq T.near).le m
-  choose k e using fun q => (EvenSiteBaseChange.span_pad (𝕋 := 𝕋) T.Q q).le (i q)
-  obtain rfl : _ = z := funext e
-  exact ⟨_, T.comb_mem fresh k⟩
-
-end Terms
-
 variable (R pos h u o) in
 structure Maps (𝒞 : Set (Deg H)) (η : ℝ) where
   t : Seed R h pos

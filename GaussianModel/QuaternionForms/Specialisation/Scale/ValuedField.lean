@@ -52,13 +52,6 @@ include h
 
 theorem v_nonneg (f : a ∈ z.finite) : 0 ≤ v a := (Scale.val_nonneg _ f).trans_eq (Scale.val_ofValued (φ := .id F) (h := h) a)
 
-theorem rank_le (a : F) : ‖z a‖ ≤ rks 0 a := by
-  by_cases f : a ∈ z.finite
-  · refine le_of_forall_gt fun _ l => ?_
-    obtain ⟨b, p, l⟩ := exists_of_rks_lt l
-    simpa [z.map_sub f (h p).1, (h p).2] using (z.rank_le _).trans_lt l
-  · simp [z.junk f]
-
 end Special.Centred
 
 namespace Special.Place

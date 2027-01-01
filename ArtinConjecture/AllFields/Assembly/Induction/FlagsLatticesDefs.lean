@@ -60,12 +60,6 @@ def op (T : MvPolynomial (Pl K × Fin N) Λ) : End (c.rep M) :=
   if h : ∃ a : MvPolynomial (Pl K × Fin N) Λ →ₐ[Λ] End (c.rep M), ∀ v i (f : c.ind M),
     (show c.ind M from (a (.X (v, i))).hom f).1 = if v ∈ c.S then 0 else hecke v i f.1 then h.choose T else 1
 
-def Kills (T : MvPolynomial (Pl K × Fin N) Λ) (k : ℕ) : Prop := (groupHomology.functor Λ (GLq K N) k).map (c.op M T) = 0
-
-structure Absent (θ : Pl K × Fin N → Λ) (k : ℕ) : Prop where
-  finite : ∀ (M : Type) [AddCommGroup M] [Module Λ M] [Finite M], Finite (groupHomology (c.rep M) k)
-  kills : ∃ T : MvPolynomial (Pl K × Fin N) Λ, (∀ x ∈ T.vars, x.1 ∉ c.S) ∧ MvPolynomial.eval θ T ≠ 0 ∧
-    ∀ (M : Type) [AddCommGroup M] [Module Λ M] [Finite M], c.Kills M T k
 end Chr
 
 variable (K N Λ) in

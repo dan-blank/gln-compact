@@ -27,9 +27,6 @@ theorem onL_sub (f g : padicComplexPowerSeries p h) : onL io β (f - g) = onL io
 theorem onL_mul (f g : padicComplexPowerSeries p h) : onL io β (f * g) = onL io β f * onL io β g := by
   simp only [← leafRestrictionRingHom_apply, map_mul]
 
-theorem onL_pow (f : padicComplexPowerSeries p h) (n : ℕ) : onL io β (f ^ n) = onL io β f ^ n := by
-  simp only [← leafRestrictionRingHom_apply, map_pow]
-
 theorem onL_one : onL io β (1 : padicComplexPowerSeries p h) = 1 := by
   rw [← leafRestrictionRingHom_apply, map_one]
 

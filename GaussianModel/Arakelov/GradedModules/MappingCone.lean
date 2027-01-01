@@ -23,9 +23,6 @@ theorem mod (I : T.Sub) : I.mod ∈ 𝒦 := h.sub I.incl (I.short · |>.injectiv
 
 theorem quotient (I : T.Sub) : I.quot ∈ 𝒦 := h.quot I.proj (I.short · |>.surjective) k
 
-theorem prod (j : S ∈ 𝒦) : T.prod S ∈ 𝒦 := h.quot (.prod (.eval (cond · T S) true) (.eval (cond · T S) false))
-  (fun _ z => ⟨fun | true => z.1 | false => z.2, rfl⟩) (h.pi (Bool.forall_bool.2 ⟨j, k⟩))
-
 end Stable
 
 variable (μ : Gauge Λ) {f : A}

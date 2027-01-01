@@ -32,7 +32,6 @@ def Core (S : Set Site) : Class L := C.Alg ⊓ (Bdl ⊓ On S)
 
 namespace Core
 
-theorem alg (h : Core C S A) : C.Alg A := h.1
 theorem reg (h : Core C S A) : C.Reg A := C.alg_reg h.1
 theorem bundle_of_core (h : Core C S A) : Bdl A := h.2.1
 theorem on (h : Core C S A) : On S A := h.2.2

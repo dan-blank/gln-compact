@@ -126,10 +126,6 @@ theorem calls_avg {Ω : Type} [Finite Ω] [Nonempty Ω] {w : ColourProbabilityWe
   rw [integral_add (integrable_marks (h'.comp₂ h (GaussianFoundations.Flag.excess · · t))) (integrable_marks (h.comp₂ h' (GaussianFoundations.Flag.excess · · t)))]
   exact add_le_add (call_avg t hs h h') (call_avg t hs h' h)
 
-theorem d1_avg {Ω : Type} [Finite Ω] [Nonempty Ω] {w : ColourProbabilityWeights X} {s : ℝ} {C C' : W.Place → W.Flag Ω} :
-    0 < s → w.Marks C → w.Marks C' →
-    dist₁ (w.avg s C) (w.avg s C') ≤ ∫ v, dist₁ (C v) (C' v) ∂w.law := fun hs h h' => by simpa [FiniteCoverTheory.Flags.d1_eq] using calls_avg 0 hs h' h
-
 theorem dist_avg_sq {Ω : Type} [Finite Ω] [Nonempty Ω] {w : ColourProbabilityWeights X} {s : ℝ} {C C' : W.Place → W.Flag Ω} :
     0 < s → w.Marks C → w.Marks C' →
     dist (w.avg s C) (w.avg s C') ^ 2 ≤ ∫ v, dist (C v) (C' v) ^ 2 ∂w.law := fun hs h h' => by

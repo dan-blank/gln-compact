@@ -108,9 +108,4 @@ theorem exchange_shift : ∀ᶠ α in C.thin, ∀ {F : Factor C}, Disjoint F.sit
     (mul_le_mul_of_nonneg_left ?_ a.mass_pos.le)
   rw [mass_smul, one, max_eq_left (by linarith)]; linarith
 
-theorem exchange : ∀ᶠ α in C.thin, ∀ {F : Factor C}, Disjoint F.sites G.sites → ∀ {R}, C.Fin R → w + mass R ≤ F.width →
-    F.width * G.width * exc (F.K (R + P) ⊓ F.T (w + mass R) ⊓ (G.K ((w - mass α) • V₁) ⊓ G.T w) ⊔
-      F.K (R + (w - mass α) • V₁) ⊓ F.T (w + mass R) ⊓ (G.K P ⊓ G.T w)) (F.Γ (G.K α)) ≤ mass α * (w - mass P + η) :=
-  (exchange_shift G f v one m l hη).mono fun α h F d R r l₁ => by simpa only [shift_one] using h d r l₁ 1
-
 end GaussianFoundations.Rules.Cancel

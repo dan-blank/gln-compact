@@ -146,44 +146,6 @@ theorem class_eq_iff : (∃ m : ℤ, ∃ u ∈ unitsAt F ℓ, (D.idele t : Cl F)
 
 def integral : AddSubgroup (Plane ℓ) := (Ideles.integral F).toAddSubgroup.comap D.lift
 
-theorem mem_integral : u ∈ D.integral ↔ D.lift u ∈ Ideles.integral F := .rfl
-theorem isOpen_integral : IsOpen (D.integral : Set (Plane ℓ)) := Ideles.isOpen_integral.preimage D.continuous_lift
-theorem realAddr_mem (a) : realAddr ℓ a ∈ D.integral := fun v => by simp
-
-theorem mem_integral_iff {x} : x ∈ Ideles.integral F ↔ ‖Ideles.ev D.place x‖ ≤ 1 ∧ D.proj x ∈ D.integral := by
-  have e := (D.proj_eq_iff.1 (D.proj_lift (D.proj x))).2
-  refine ⟨fun h => ⟨h _, fun v => ?_⟩, fun h v => ?_⟩ <;> obtain rfl | n := eq_or_ne v D.place
-  exacts [by simp, e v n ▸ h v, h.1, e v n ▸ h.2 v]
-
-theorem isCompact_integral {C : Set (Fin 2 → ℝ)} (h : IsCompact C) : IsCompact {u | (fun i => (u i).1) ∈ C ∧ u ∈ D.integral} := by
-  simpa [mem_integral] using D.isClosedEmbedding_lift.isCompact_preimage (Ideles.isCompact_cylinder (D.real.toHomeomorph.isCompact_preimage.2 h))
-
-theorem integral_le : Line.integral ℓ ≤ D.integral := fun u h v => by
-  obtain rfl | n := eq_or_ne v D.place
-  · simp
-  obtain ⟨p, m⟩ := D.exists_away n
-  simpa using D.norm_ev_le (x := D.lift u) m one_ne_zero fun i => by rw [proj_lift]; exact (h i trivial).2 p
-
-theorem integral_eq (g : Generates Q) : D.integral = Line.integral ℓ := le_antisymm (fun u h i _ => ⟨trivial, fun p => by
-  simpa using (D.clears_one g).norm_proj_le (x := D.lift u) p one_ne_zero i fun v _ => by simpa using h v⟩) D.integral_le
-
 variable (t u m a)
-
-theorem proj_site : D.proj (Ideles.site (D.idele t * D.π ^ m) (D.lift u) (D.num a)) = u + t.1 • addr ℓ a := by
-  rw [Ideles.site, map_add, proj_smul]; simp
-
-theorem arch_site : arch (Ideles.site (D.idele t * D.π ^ m) (D.lift u) (D.num a)) = arch (D.lift (u + t.1 • addr ℓ a)) :=
-  (D.proj_eq_iff.1 (by rw [proj_site, proj_lift])).1
-
-theorem norm_site_le : ‖Ideles.ev D.place (Ideles.site (D.idele t * D.π ^ m) (D.lift u) (D.num a))‖ ≤ 1 ↔ a ∈ disc ℓ m := by
-  have : (0 : ℝ) < ℓ := mod_cast (Fact.out : ℓ.Prime).pos
-  simp only [Ideles.site, map_add, ev_lift, zero_add, Units.val_mul, map_mul, ev_idele, one_mul, Ideles.ev_zpow, ev_π, norm_mul, norm_zpow, norm_ell,
-    Ideles.ev_algebraMap, norm_place]
-  rw [_root_.inv_zpow, inv_mul_le_one₀ (by positivity), ← zpow_natCast (ℓ : ℝ), zpow_comm, zpow_natCast, sq_le_sq₀ (by positivity) (by positivity),
-    max_le_iff, mem_disc, Fin.forall_fin_two]
-
-theorem site_mem_integral :
-    Ideles.site (D.idele t * D.π ^ m) (D.lift u) (D.num a) ∈ Ideles.integral F ↔ a ∈ disc ℓ m ∧ u + t.1 • addr ℓ a ∈ D.integral := by
-  rw [D.mem_integral_iff, norm_site_le, proj_site]
 
 end Maass.Legs.AutomorphicFormDictionary

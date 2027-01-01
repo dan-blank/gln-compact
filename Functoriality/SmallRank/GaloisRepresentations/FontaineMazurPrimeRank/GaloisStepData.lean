@@ -46,8 +46,6 @@ section
 variable {l n : ℕ} [Fact l.Prime] {L Lp : Fld} [NumberField L] {ι : Ql l ≃+* ℂ} {r : Rep n (Ol l)}
 def PrimeRankBrauerData.X (b : PrimeRankBrauerData l n L Lp ι r) : Isob L := ∑ i, (b.m i).toNat • b.A i
 def PrimeRankBrauerData.Y (b : PrimeRankBrauerData l n L Lp ι r) : Isob L := ∑ i, (-b.m i).toNat • b.A i
-def PrimeRankBrauerData.ip (b : PrimeRankBrauerData l n L Lp ι r) (i j : b.I) : ℂ :=
-  (Nat.card b.Γ : ℂ)⁻¹ * ∑ᶠ γ : b.Γ, SymmetricPowerDeduction.indChar (b.H i) (b.χ i) γ * SymmetricPowerDeduction.indChar (b.H j) (b.χ j) γ⁻¹
 end
 
 end DworkFamily.F.PrimeRankBrauerDescent

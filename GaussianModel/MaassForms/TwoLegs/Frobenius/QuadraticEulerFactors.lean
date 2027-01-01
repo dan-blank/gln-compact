@@ -44,48 +44,4 @@ theorem eventually_splits : ∀ᶠ p : ℕ in atTop, p.Prime → Splits F p ∨ 
 variable (hp : p.Prime)
 include hp
 
-theorem eq_of_split (ne : 𝔭 ≠ 𝔮) (a : pnorm 𝔭 = p) (b : pnorm 𝔮 = p) (m : (p : 𝓞 F) ∈ 𝔯.asIdeal) : 𝔯 = 𝔭 ∨ 𝔯 = 𝔮 := by
-  classical
-  by_contra! no
-  have := prod_absNorm_le hp.pos (T := {𝔯, 𝔭, 𝔮}) (by simp [m, mem_of_eq (j := 1) (a.trans (pow_one p).symm), mem_of_eq (j := 1) (b.trans (pow_one p).symm)])
-  rw [Finset.prod_insert (by simpa), Finset.prod_pair ne, two] at this
-  change pnorm 𝔯 * (pnorm 𝔭 * pnorm 𝔮) ≤ _ at this
-  rw [a, b, ← sq] at this
-  exact (lt_mul_of_one_lt_left (pow_pos hp.pos 2) (Ideles.one_lt_pnorm 𝔯)).not_ge this
-
-theorem eq_of_inert (a : pnorm 𝔭 = p ^ 2) (m : (p : 𝓞 F) ∈ 𝔯.asIdeal) : 𝔯 = 𝔭 := by
-  classical
-  by_contra no
-  have := prod_absNorm_le hp.pos (T := {𝔯, 𝔭}) (by simp [m, mem_of_eq a])
-  rw [Finset.prod_pair no, two, ← a] at this
-  exact (lt_mul_of_one_lt_left (Ideles.one_lt_pnorm 𝔭).pos (Ideles.one_lt_pnorm 𝔯)).not_ge this
-
-theorem mangoldt_split (ψ : Hecke F) (pos : 0 < j) (ne : 𝔭 ≠ 𝔮) (a : pnorm 𝔭 = p) (b : pnorm 𝔮 = p) :
-    ψ.mangoldt (p ^ j) = Real.log p * (ψ.χ 𝔭.asIdeal ^ j + ψ.χ 𝔮.asIdeal ^ j) := by
-  classical
-  lift j to ℕ+ using pos
-  have : powers F (p ^ (j : ℕ)) = {(𝔭, j), (𝔮, j)} := by
-    ext ⟨𝔯, k⟩
-    have inj := (Nat.pow_right_injective hp.two_le).eq_iff (a := k) (b := j)
-    have := fun e => eq_of_split two hp ne a b (mem_of_pow_eq (𝔭 := 𝔯) (j := j) k.pos e)
-    simp only [mem_powers, size, Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, ← PNat.coe_inj]
-    unfold pnorm at *; grind
-  rw [Motives.Conductors.mangoldt_eq, this, Finset.sum_pair (by simpa)]
-  simp only [a, b, map_pow]; ring
-
-theorem mangoldt_inert (ψ : Hecke F) (pos : 0 < j) (a : pnorm 𝔭 = p ^ 2) :
-    ψ.mangoldt (p ^ j) = Real.log p * if Even j then 2 * ψ.χ 𝔭.asIdeal ^ (j / 2) else 0 := by
-  have mem {x : Power F} : x ∈ powers F (p ^ j) ↔ x.1 = 𝔭 ∧ 2 * (x.2 : ℕ) = j := by
-    have inj := (Nat.pow_right_injective hp.two_le).eq_iff (a := 2 * (x.2 : ℕ)) (b := j)
-    have := fun e => eq_of_inert two hp a (mem_of_pow_eq (𝔭 := x.1) (j := j) x.2.pos e)
-    simp only [mem_powers, size, ← inj, pow_mul, ← a]
-    exact ⟨fun e => ⟨this e, this e ▸ e⟩, fun e => e.1 ▸ e.2⟩
-  rw [Motives.Conductors.mangoldt_eq]
-  split_ifs with even
-  · obtain ⟨k, rfl⟩ := even.two_dvd
-    lift k to ℕ+ using (by omega : 0 < k)
-    rw [show powers F (p ^ (2 * (k : ℕ))) = {(𝔭, k)} from Finset.ext fun x => mem.trans (by simp [Prod.ext_iff])]
-    simp only [Finset.sum_singleton, a, map_pow, Nat.cast_pow, Real.log_pow, Nat.mul_div_cancel_left _ two_pos]; push_cast; ring
-  · rw [mul_zero]; exact Finset.sum_eq_zero fun x m => (even ((mem.1 m).2 ▸ even_two_mul _)).elim
-
 end Maass.Legs.Frobenius

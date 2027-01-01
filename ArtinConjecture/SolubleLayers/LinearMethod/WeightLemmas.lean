@@ -66,15 +66,6 @@ theorem hasLog_emb_and_emb_padicLog (σ : Emb p K) {x : K} (h : ‖x‖ = 1) : H
 theorem norm_emb (σ : Emb p K) (x : K) : ‖σ x‖ = ‖x‖ := by
   rw [NormedAlgebra.norm_eq_spectralNorm ℚ_[p] x, NormedAlgebra.norm_eq_spectralNorm ℚ_[p] (σ x), spectralNorm,
     minpoly.algHom_eq σ σ.injective]; rfl
-open Classical in
-theorem emb_norm (i : K →ₐ[ℚ_[p]] M) (σ : Emb p K) (x : M) :
-    σ (@Algebra.norm K M _ _ i.toAlgebra x) = ∏ τ : Emb p M with τ.comp i = σ, τ x := by
-  algebraize [i.toRingHom, σ.toRingHom]
-  have := FiniteDimensional.right ℚ_[p] K M
-  have : CharZero K := charZero_of_injective_algebraMap (algebraMap ℚ_[p] K).injective
-  refine (Algebra.norm_eq_prod_embeddings K (PadicAlgCl p) x).trans (Finset.prod_bij (fun τ _ => τ.restrictScalars ℚ_[p])
-    (fun τ _ => Finset.mem_filter.2 ⟨Finset.mem_univ _, AlgHom.ext τ.commutes⟩) (fun _ _ _ _ h => AlgHom.restrictScalars_injective _ h)
-    (fun τ h => ⟨⟨τ.toRingHom, AlgHom.congr_fun (Finset.mem_filter.1 h).2⟩, Finset.mem_univ _, rfl⟩) fun _ _ => rfl)
 theorem emb_padicLog_eq_sum_of_eq_prod {σ : Emb p K} {s : Finset (Emb p M)} {y : K} {x : M} (h : ‖x‖ = 1) (e : σ y = ∏ τ ∈ s, τ x) :
     σ (padicLogarithm y) = ∑ τ ∈ s, τ (padicLogarithm x) := by
   rw [(hasLog_emb_and_emb_padicLog σ (by rw [← norm_emb σ, e]; simp [norm_emb, h])).2, e, HasLog.padicLog_prod₂ fun τ _ => (hasLog_emb_and_emb_padicLog τ h).1]
@@ -254,27 +245,6 @@ theorem wt_map_gal (f : A →+* B) (hf : Continuous f) (g : PadicAlgCl p ≃ₐ[
     (ha : ∀ a : PadicAlgCl p, f (algebraMap _ A a) = algebraMap _ B (g a)) {η : Kˣ → Bˣ} (h : ∀ u, (η u : B) = f (δ u))
     (σ : Emb p K) : wt η (g.toAlgHom.comp σ) = f (wt δ σ) := by
   simp [((hasWeights_wt p δ).map f hf g ha h).wt_eq, ← AlgHom.comp_assoc]
-open Classical in
-theorem wt_incl (i : M →ₐ[ℚ_[p]] K) (η : Mˣ →ₜ* Aˣ) (h : ∀ u, η u = δ (Units.map i.toMonoidHom u)) (τ : Emb p M) :
-    wt η τ = ∑ σ : Emb p K with σ.comp i = τ, wt δ σ := by
-  refine wt_eq_of_units η (fun τ => ∑ σ : Emb p K with σ.comp i = τ, wt δ σ) fun u hu => ?_
-  have σ : Emb p K := IsAlgClosed.lift
-  have hv : ‖(Units.map i.toMonoidHom u : K)‖ = 1 := (LocalCharacterWeights.norm_emb σ _).symm.trans ((LocalCharacterWeights.norm_emb (σ.comp i) _).trans hu)
-  rw [h, alog_eq_sum_padicLog_smul_wt p δ hv, ← Finset.sum_fiberwise _ fun σ : Emb p K => σ.comp i]
-  simp only [Finset.smul_sum, (LocalCharacterWeights.hasLog_emb_and_emb_padicLog _ hv).2, (LocalCharacterWeights.hasLog_emb_and_emb_padicLog _ hu).2]
-  exact Finset.sum_congr rfl fun τ _ => Finset.sum_congr rfl fun σ k => by rw [← (Finset.mem_filter.1 k).2]; rfl
-theorem wt_equiv (i : M ≃ₐ[ℚ_[p]] K) (η : Mˣ →ₜ* Aˣ) (h : ∀ u, η u = δ (Units.map i.toAlgHom.toMonoidHom u)) (σ : Emb p K) :
-    wt η (σ.comp i.toAlgHom) = wt δ σ := by
-  classical simp [wt_incl δ i.toAlgHom η h, AlgHom.cancel_right (f := i.toAlgHom) i.surjective, Finset.sum_filter]
-theorem wt_norm (i : K →ₐ[ℚ_[p]] M) (η : Mˣ →ₜ* Aˣ) (h : ∀ u, η u = δ (Units.map (@Algebra.norm K M _ _ i.toAlgebra) u))
-    (τ : Emb p M) : wt η τ = wt δ (τ.comp i) := by
-  classical
-  refine wt_eq_of_units η (fun τ => wt δ (τ.comp i)) fun u hu => ?_
-  rw [h, alog_eq_sum_padicLog_smul_wt p δ (by rw [← LocalCharacterWeights.norm_emb (τ.comp i), Units.coe_map, LocalCharacterWeights.emb_norm]; simp [LocalCharacterWeights.norm_emb, hu]),
-    ← Finset.sum_fiberwise _ fun τ : Emb p M => τ.comp i]
-  refine Finset.sum_congr rfl fun σ _ => ?_
-  rw [Units.coe_map, LocalCharacterWeights.emb_padicLog_eq_sum_of_eq_prod hu (LocalCharacterWeights.emb_norm i σ _), Finset.sum_smul]
-  exact Finset.sum_congr rfl fun τ k => by rw [(Finset.mem_filter.1 k).2]
 theorem LocalCharacterWeights.finsupp_sum_smul_alog_eq {c : Kˣ →₀ PadicAlgCl p} (h : ∀ u ∈ c.support, ‖(u : K)‖ = 1) :
     (c.sum fun u a => a • algebraLog (δ u : A)) = ∑ σ : Emb p K, (c.sum fun u a => a * σ (padicLogarithm (u : K))) • wt δ σ := by
   simp only [Finsupp.sum, Finset.sum_smul, mul_smul]
@@ -293,29 +263,4 @@ theorem exists_logForm_wt {s : Set Kˣ} (hs : s ∈ 𝓝 1) (σ : Emb p K) :
 theorem hol_wt (σ : Emb p K) : Chars.Hol fun χ : Chars Kˣ C => wt χ σ := by
   obtain ⟨c, hc, e⟩ := exists_logForm_wt C univ_mem σ
   simpa only [e] using Chars.hol_logForm' p fun u h => .of_norm p (hc u h).2
-theorem Basic.hol_P (W : Basic) : Chars.Hol fun χ : Chars Kˣ C => W.P p χ :=
-  .prod _ fun σ _ => .prod _ fun _ _ => .prod _ fun _ _ => (hol_wt σ).add (.const _)
-variable (p K C) in
-theorem linearIndependent_wt : LinearIndependent C fun (σ : Emb p K) (χ : Chars Kˣ C) => wt χ σ :=
-  Fintype.linearIndependent_iff.2 fun g h σ => by classical simpa [wt_char] using congrFun h (LocalCharacterWeights.char C σ)
-theorem exists_wt_eq [IsAlgClosed C] (w : Emb p K → C) : ∃ χ : Chars Kˣ C, wt χ = w := by
-  have := LocalCharacterWeights.ultra p K
-  let l (x : K) : C := ∑ σ : Emb p K, σ x • w σ
-  have hl : Continuous l := continuous_finsetSum _ fun σ _ => (LocalCharacterWeights.continuous_emb σ).smul continuous_const
-  obtain ⟨r, h0, hr⟩ := Metric.eventually_nhds_iff.1 ((hl.tendsto 0).norm.eventually_lt_const (u := (p : ℝ)⁻¹) (by simp [l, hp.out.pos]))
-  obtain ⟨s, s0, hs⟩ := exists_between (lt_min h0 (inv_p_pos p))
-  rw [lt_min_iff] at hs
-  let U := nearOne K s0.le (hs.2.trans (inv_p_lt p))
-  have hU : ∀ᶠ u in 𝓝 1, u ∈ U := ((Units.continuous_val.tendsto (1 : Kˣ)).eventually (eventually_norm_sub_lt _ s0)).mono fun _ => le_of_lt
-  have lt (u : U) : ‖(u.1 : K) - 1‖ < (p : ℝ)⁻¹ := lt_of_le_of_lt u.2 hs.2
-  have lg (u : U) := HasLog.of_lt p ((lt u).trans (inv_p_lt p))
-  obtain ⟨ψ, hψ⟩ := Chars.exists_char_padicLog_eq_of_norm_lt p (l := fun u : U => l (padicLogarithm (u.1 : K)))
-    (hl.comp (continuous_iff_continuousAt.2 fun u => Tendsto.comp (g := padicLogarithm) (lg u).continuousAt_padicLog
-      ((Units.continuous_val.comp continuous_subtype_val).tendsto u)))
-    (fun u v => by simp [l, (lg u).padicLog_mul (lg v), add_smul, Finset.sum_add_distrib])
-    fun u => hr (by rw [dist_zero_right, HasLog.norm_padicLog_eq₂ (lt u)]; exact lt_of_le_of_lt u.2 hs.1)
-  obtain ⟨χ, rfl⟩ := Chars.exists_extend_of_isOpenMap (φ := ⟨U.subtype, continuous_subtype_val⟩)
-    (U.isOpen_of_mem_nhds hU).isOpenMap_subtype_val ψ fun u h => by rw [show u = 1 from Subtype.ext h, map_one]
-  exact ⟨χ, wt_eq_of_eventually_alog_eq χ (hU.mono fun u h => by rw [algebraLog_eq_padicLog]; exact (hψ ⟨u, h⟩).2)⟩
-
 end ArtinSoluble.L

@@ -86,32 +86,4 @@ theorem castelnuovo (r : k.Rich) (x : (sys N A).Over k F) (v : V.Over k F) (g : 
   linear_combination main + 3 * γ * up + rawHull k (ν * κ) S A * c₁ +
     ν * κ * (exc B (h.emb A) / γ + (γ + γ ^ 2) / 2 * exc N A + γ * exc (h.emb S) B) * c₂ + ν * κ * γ / 2 * (exc N A * g1.le + exc (h.emb S) B * c₃)
 
-theorem eventually_flat (h : Height k F) (r : k.Rich) (e : 0 < ε) : ∀ᶠ δ in 𝓝[>] 0, ∀ {X V b D κ t}, V.Over k F → 0 < b → 0 < D → 0 < κ →
-    h.Block X b (δ * b) t δ → h.Even V D (δ * b) δ → Flat k (X * V) (κ * D) δ → Flat k X (κ * b) ε := by
-  obtain ⟨θ, θ0, θ1, θε⟩ := exists_small ((small (ε := 1) id).and (small (ε := ε) (2 * ·)))
-  obtain ⟨γ, g, g1, g2⟩ := exists_small ((small (ε := 1 / 2) id).and (small (ε := θ ^ 2 / 2) (8 * · * (1 + θ))))
-  dsimp at θ1 g1
-  filter_upwards [self_mem_nhdsWithin, small (ε := γ ^ 3 / 2) id, small (ε := γ * (γ / 2)) id,
-    small (ε := θ ^ 2 / 2) (· * (2 + (1 + θ) * (1 / γ + 4 * γ)))] with δ (d0 : 0 < δ) (d₁ : δ ≤ _) d₂ d₃ X V b D κ t v b0 D0 κ0 bl ev f
-  obtain ⟨N, A, rfl⟩ := X.exists_rep
-  obtain ⟨n, a, pos⟩ := Sys.over_sys.1 bl.over
-  have m := isMinimiser (Λ := (1 + θ) * b * κ) n (by positivity) A
-  generalize minimiser k _ N A = K at m
-  obtain ⟨B, bB, lB, -, eB⟩ := exists_tiltHt (Λ := (1 + θ) * b * (1 / γ + 4 * γ)) (by positivity) (h.neutral m.mem) (inf_le_left (b := h.emb A))
-  have cas := castelnuovo (ν := (1 + θ) * b) r bl.over v g (by linarith) (by positivity) κ0 D0
-    (ev.mono (mul_le_mul d₁ (by nlinarith) b0.le (by positivity)) d₁) (f.mono (by positivity) d₂) K B m.mem m.le bB lB
-  rw [m.unnormalisedHull_self (by positivity) le_rfl le_rfl, mul_comm _ κ, mul_assoc κ, mul_le_mul_iff_right₀ κ0] at cas
-  have tl := bl.tilt_sub (Sys.isSub_sys m.mem m.le A) (Λ := (1 + θ) * b * (1 / γ + 4 * γ)) (by positivity)
-  rw [Sys.rank_sys, Sys.rank_sys, h.excess_mul_tilt_eq_tiltHt m.mem a (by positivity), ← eB, abs_of_pos b0] at tl
-  have e₁ : exc B (h.emb A) ≤ dist B (h.emb K ⊓ h.emb A) := (excess_mono₃ le_rfl inf_le_right).trans (excess_le_dist₂ ..)
-  have e₂ : exc (h.emb K) B ≤ exc K A + dist B (h.emb K ⊓ h.emb A) := (excess_triangle₄ _ (h.emb K ⊓ h.emb A) _).trans
-    (add_le_add (by rw [Hulls.excess_self_inf₃, h.emb.exc_apply_apply (h.le m.mem) a]) ((excess_le_dist₂ ..).trans_eq (dist_comm ..)))
-  have e₃ : exc K A ≤ exc N A := excess_mono₃ m.le le_rfl
-  have sh : exc K A ≤ θ * exc N A := le_of_mul_le_mul_left (a := θ * b)
-    (by linear_combination cas + tl + (1 + θ) * b * (e₁ / γ + 4 * γ * (e₂ + e₃)) + b * exc N A * (g2 + d₃)) (by positivity)
-  have t₁ := m.tangent (Λ' := 2 * (κ * b)) (by positivity)
-  have t₂ := price_rawHull_le_add_sub_mul_excess (A := A) (Λ := κ * b) (Λ' := (1 + θ) * b * κ) n (by positivity) (by nlinarith [mul_pos κ0 b0])
-  rw [Flat, Sys.hull_sys, Sys.hull_sys, div_add' _ _ _ pos.ne', div_le_div_iff_of_pos_right pos]
-  linear_combination t₁ + t₂ + κ * b * (sh + exc N A * θε + θ * exc_nonneg K A)
-
 end RankTwoForms.Slopes

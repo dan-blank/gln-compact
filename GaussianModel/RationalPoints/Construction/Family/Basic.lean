@@ -83,13 +83,6 @@ protected theorem prod {G : X → L.Sub κ} (h : IsFamily F) (h' : IsFamily G) :
 protected theorem inf (h : IsFamily F) (h' : IsFamily G) : IsFamily fun p => F p ⊓ G p :=
   ((h.prod h').comap (.pair 1 1)).congr (.of_forall fun _ => by ext; simp)
 
-protected theorem finsetInf {β : Type*} {s : Finset β} {F : β → X → L.Sub ι} (h : ∀ b ∈ s, IsFamily (F b)) : IsFamily fun p => s.inf (F · p) := by
-  induction s using Finset.cons_induction with
-  | empty => exact .const ⊤
-  | cons b s _ ih => rw [Finset.forall_mem_cons] at h; simpa only [Finset.inf_cons] using h.1.inf (ih h.2)
-
-protected theorem inter {F : κ → X → L.Sub ι} (h : ∀ a, IsFamily (F a)) : IsFamily fun p => inter (F · p) := .finsetInf fun a _ => h a
-protected theorem pow {F : X → L.Sub Unit} (h : IsFamily F) : IsFamily fun p => (F p).pow κ := .inter fun _ => h.comap _
 protected theorem comp (h : IsFamily F) {φ : X' → X} (m : Morphism φ) (s : φ.Surjective) : IsFamily fun p => F (φ p) := fun ε o =>
   let ⟨κ, _, N, _, a, d⟩ := h ε o; ⟨κ, ‹_›, N, _, a.comp m s, (m.general s).eventually d⟩
 

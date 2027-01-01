@@ -15,9 +15,6 @@ variable {K}
 def bar (σ : Emb K) : Emb K := (starRingEnd ℂ).comp σ
 def locId (w : RamanujanSelberg.Pl K) (y : (w.adicCompletion K)ˣ) : (RamanujanSelberg.Ad K)ˣ :=
   Matrix.GeneralLinearGroup.det (RamanujanSelberg.finitePlaceEmbedding (n := 1) w (RamanujanSelberg.blockScalarDiagonal 1 y))
-def finPart (z : (RamanujanSelberg.Ad K)ˣ) : (FiniteAdeles₇ K)ˣ := Units.map (MonoidHom.snd (InfiniteAdeles₂ K) (FiniteAdeles₇ K)) z
-def finId (w : RamanujanSelberg.Pl K) (y : (w.adicCompletion K)ˣ) : (FiniteAdeles₇ K)ˣ := finPart (locId w y)
-def ofFin (y : (FiniteAdeles₇ K)ˣ) : (RamanujanSelberg.Ad K)ˣ := Units.map (MonoidHom.inr (InfiniteAdeles₂ K) (FiniteAdeles₇ K)) y
 def ofInf (y : (InfiniteAdeles₂ K)ˣ) : (RamanujanSelberg.Ad K)ˣ := Units.map (MonoidHom.inl (InfiniteAdeles₂ K) (FiniteAdeles₇ K)) y
 def InfExt (e : Emb K → InfiniteAdeles₂ K →+* ℂ) : Prop := ∀ σ, Continuous (e σ) ∧ ∀ x : K, e σ (algebraMap K (InfiniteAdeles₂ K) x) = σ x
 def AdExt (c : K ≃+* K) (i : RamanujanSelberg.Ad K ≃+* RamanujanSelberg.Ad K) : Prop :=
@@ -88,15 +85,12 @@ def Form.IsCC (π : Form K) (ω : HeckeCharacter₂ K) : Prop := ∀ z g,
 def Form.IsDual (π π' : Form K) : Prop := π'.f.n = π.f.n ∧ ∀ᶠ w in cofinite, ∀ a, π.Sat w a → π'.Sat w (a.map (·⁻¹))
 def Form.IsConj {K₁ : Type} [Field K₁] [NumberField K₁] (a : K ≃+* K₁) (π : Form K) (π' : Form K₁) : Prop :=
   π'.f.n = π.f.n ∧ ∀ᶠ w in cofinite, ∀ w₁ b, Carries a.toRingHom w w₁ → π.Sat w b → π'.Sat w₁ b
-def Form.IsBC {K₁ : Type} [Field K₁] [NumberField K₁] [Algebra K K₁] (π : Form K) (π₁ : Form K₁) : Prop :=
-  π₁.f.n = π.f.n ∧ ∀ᶠ w in cofinite, ∀ a, π.Sat (w.under (𝓞 K)) a → π₁.Sat w (a.map (· ^ w.asIdeal.inertiaDeg (𝓞 K)))
 def Form.Pol (c : K ≃+* K) (π : Form K) : Prop := (∃ π', π.IsConj c π' ∧ π.IsDual π') ∧
   (∀ w, Carries c.toRingHom w w → π.Unr w) ∧ ∀ ω, π.IsCC ω → ∀ i, AdExt c i → ∀ z : (RamanujanSelberg.Ad K)ˣ, i z = z → ω.χ z = 1
 end forms
 
 section padic
 variable {p : ℕ} [Fact p.Prime] (j : ℂ →+* ℂ_[p]) {K : Type} [Field K] [NumberField K]
-def Induces (σ : Emb K) (w : RamanujanSelberg.Pl K) : Prop := ∀ x : 𝓞 K, x ∈ w.asIdeal ↔ ‖j (σ x)‖ < 1
 def Split {E : Type} [Field E] [NumberField E] (iE : E →+* ℂ) : Prop :=
   Module.finrank ℚ E = 2 ∧ bar iE ≠ iE ∧ ∃ x : 𝓞 E, ‖j (iE x)‖ < 1 ∧ ‖j (bar iE x)‖ = 1
 def per (Φ : Set (Emb K)) (Ω : Emb K → ℂ_[p]) (π : Form K) (wt : Emb K → ℤ) : ℂ_[p] :=
@@ -104,7 +98,6 @@ def per (Φ : Set (Emb K)) (Ω : Emb K → ℂ_[p]) (π : Form K) (wt : Emb K �
     (j (2 * Real.pi * I) / Ω σ) ^ (-(π.k (bar σ) i + wt (bar σ))))
 def val (L : LL) (Φ : Set (Emb K)) (Ω : Emb K → ℂ_[p]) (S T : Finset (RamanujanSelberg.Pl K)) (π : Form K) (χ : HeckeCharacter₂ K)
     (wt : Emb K → ℤ) : ℂ_[p] := per j Φ Ω π wt * j (br0 L π χ S T)
-def IsPadicAdelicExtension (e : Emb K → FiniteAdeles₇ K →+* ℂ_[p]) : Prop := ∀ σ, Continuous (e σ) ∧ ∀ x : K, e σ (algebraMap K (FiniteAdeles₇ K) x) = j (σ x)
 def IsKatzPeriod {E : Type} [Field E] [NumberField E] (iE : E →+* ℂ) (Ω : ℂ_[p]) : Prop :=
   ∃ (Λ : PeriodPair) (lam : ℂ) (c : ℕ → ℂ_[p]), Λ.g₂ ^ 3 - 27 * Λ.g₃ ^ 2 = 1 ∧
     (∀ z, z ∈ Λ.lattice ↔ ∃ x : 𝓞 E, z = lam * iE x) ∧ (∀ n, ‖c n‖ ≤ 1) ∧ c 0 = 1 ∧ Ω = c 1 * j lam ∧

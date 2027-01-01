@@ -100,21 +100,6 @@ theorem iInf_of_directed (d : Directed (· ≥ ·) X) (c : IsClosed {A | p A}) (
 
 theorem rk_iSup_le (d : Directed (· ≤ ·) X) (h : ∀ i, rk (X i) ≤ c) : rk (⨆ i, X i) ≤ c :=
   iSup_of_directed (p := (rk · ≤ c)) d (isClosed_le continuous_rk continuous_const) h
-theorem excess_iSup_le₂ (d : Directed (· ≤ ·) X) (h : ∀ i, exc (X i) A ≤ c) : exc (⨆ i, X i) A ≤ c :=
-  iSup_of_directed (p := (exc · A ≤ c)) d (isClosed_le (by fun_prop) continuous_const) h
-theorem apply_iSup_of_directed [ConditionallyCompleteLattice T] [TopologicalSpace T] [OrderClosedTopology T] {f : L.Sub ι → T}
-    (d : Directed (· ≤ ·) X) (m : Monotone f) (c : Continuous f) : f (⨆ i, X i) = ⨆ i, f (X i) :=
-  (IsLUB.ciSup_eq ⟨Set.forall_mem_range.2 fun i => m (le_iSup X i), fun b h =>
-    iSup_of_directed (p := (f · ≤ b)) d (isClosed_le c continuous_const) fun i => h ⟨i, rfl⟩⟩).symm
-theorem apply_iInf_of_directed [ConditionallyCompleteLattice T] [TopologicalSpace T] [OrderClosedTopology T] {f : L.Sub ι → T}
-    (d : Directed (· ≥ ·) X) (m : Monotone f) (c : Continuous f) : f (⨅ i, X i) = ⨅ i, f (X i) :=
-  (IsGLB.ciInf_eq ⟨Set.forall_mem_range.2 fun i => m (iInf_le X i), fun b h =>
-    iInf_of_directed (p := (b ≤ f ·)) d (isClosed_le continuous_const c) fun i => h ⟨i, rfl⟩⟩).symm
-
-theorem rk_iInf (d : Directed (· ≥ ·) X) : rk (⨅ i, X i) = ⨅ i, rk (X i) := apply_iInf_of_directed d rk_strictMono.monotone continuous_rk
-
-theorem _root_.GaussianFoundations.Spec.map_iSup (φ : Spec L L') (d : Directed (· ≤ ·) X) : φ (⨆ i, X i) = ⨆ i, φ (X i) :=
-  apply_iSup_of_directed (f := fun A => φ A) d (fun _ _ => φ.mono) φ.continuous
 end Directed
 
 @[simp] theorem _root_.GaussianFoundations.Emb.map_iSup (φ : Emb L L') (X : I → L.Sub ι) : φ (⨆ i, X i) = ⨆ i, φ (X i) :=

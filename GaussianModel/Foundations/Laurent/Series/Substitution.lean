@@ -42,9 +42,6 @@ instance [p : Adic φ] [q : Adic χ] : Adic (χ.comp φ) := ⟨fun a => let ⟨b
   rw [← inv_smul_smul₀ (zpow_ne_zero (⌈b⌉ - n) (t_ne_zero (F := F))) X, hom_smul]
   exact smul_mem_series (Val.series (k _ (Val.mono (Val.zpow_smul h) (by simp [Int.le_ceil]))))
 
-theorem Converges.hom (c : Converges f) (φ : Ser F →ₒ Ser F') [p : Adic φ] : Converges fun i => φ (f i) :=
-  (c.map φ.toAddMonoidHom (fun _ => p.series) p.small).1
-
 theorem hom_adicSum (φ : Ser F →ₒ Ser F') [p : Adic φ] (c : Converges f) : φ (adicSum f) = ∑ₜ i, φ (f i) :=
   (c.map φ.toAddMonoidHom (fun _ => p.series) p.small).2.symm
 

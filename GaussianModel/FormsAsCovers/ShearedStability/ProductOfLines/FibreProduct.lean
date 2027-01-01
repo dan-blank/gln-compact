@@ -1,4 +1,8 @@
-import GaussianModel.FormsAsCovers.ShearedStability.ProductOfLines.Main
+import GaussianModel.FormsAsCovers.ShearedStability.ProductOfLines.Twist
+import GaussianModel.FormsAsCovers.ShearedStability.StableValues.Induced
+import GaussianModel.FormsAsCovers.ShearedStability.StableValues.Sums
+import GaussianModel.FormsAsCovers.ShearedStability.ProductOfLines.Bogomolov
+import GaussianModel.AllRanks.Complexes.StabilityConditions
 
 noncomputable section
 
@@ -13,9 +17,6 @@ structure Cond.Near (S T : Cond M) (η : ℝ) (X Y : M) : Prop where
   below' {θ} : T.below θ Y → S.below (θ + η) X
   Z : ‖S.Z X - T.Z Y‖ ≤ η * S.mass X
 
-theorem Cond.Near.mem {S : Cond M} {η : ℝ} {X Y : M} (h : S.Near S η X Y) : S.P X ↔ S.P Y :=
-  ⟨fun p => (h.below ⟨p, (S.σ.exists_below _).choose_spec⟩).fst, fun p => (h.below' ⟨p, (S.σ.exists_below _).choose_spec⟩).fst⟩
-
 namespace Lines
 open RamanujanBound.Lines
 
@@ -29,9 +30,6 @@ structure NearIdentityEquivalence (r : ℕ) (S : Stable (Val R)) (η : ℝ) wher
   near (X a) : S.Near S.toCond η (rowAt a X) (rowAt a (F.obj X))
 
 attribute [instance] NearIdentityEquivalence.commShift NearIdentityEquivalence.triangulated NearIdentityEquivalence.equivalence
-
-theorem NearIdentityEquivalence.along {S : Stable (Val R)} {η : ℝ} (Φ : NearIdentityEquivalence r S η) {X} : along S univ X ↔ along S univ (Φ.F.obj X) :=
-  and_congr (forall_congr' fun a => (Φ.near X a).mem) (by simp)
 
 end Lines
 end FormsAsCovers.Shear

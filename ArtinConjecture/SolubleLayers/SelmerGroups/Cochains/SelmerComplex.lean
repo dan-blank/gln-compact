@@ -16,27 +16,9 @@ export HasInertia (decomp mem_decomp inertia inertia_le inertia_conj inertia_alm
 
 variable {G P : Type} [Group G] [MulAction G P]
 
-theorem almost_iff {q : P → Prop} :
-    (∀ᶠ w in almost G P, q w) ↔ ∃ s : Set P, s.Finite ∧ ∀ w, ¬ q w → ∃ g : G, g • w ∈ s := by
-  rw [almost, Filter.Eventually, Filter.mem_comap_iff_compl, Filter.mem_cofinite, compl_compl]
-  constructor
-  · intro h
-    obtain ⟨s, -, hs, e⟩ := h.exists_subset_finite_image_eq subset_rfl
-    refine ⟨s, hs, fun w hw => ?_⟩
-    obtain ⟨v, hv, e⟩ := e.symm.subset ⟨w, hw, rfl⟩
-    obtain ⟨g, rfl⟩ := orbit_eq_iff.1 e
-    exact ⟨g, hv⟩
-  · rintro ⟨s, hs, h⟩
-    refine (hs.image (orbit G)).subset ?_
-    rintro _ ⟨w, hw, rfl⟩
-    obtain ⟨g, hg⟩ := h w hw
-    exact ⟨_, hg, orbit_smul g w⟩
-
 theorem almost_smul {q : P → Prop} (h : ∀ᶠ w in almost G P, q w) : ∀ᶠ w in almost G P, ∀ g : G, q (g • w) := by
   rw [almost, Filter.eventually_comap] at *
   exact h.mono fun o ho w e g => ho _ ((orbit_smul g w).trans e)
-
-def Stable (L : Subgroup G) (T : Set P) : Prop := ∀ g ∈ L, ∀ w ∈ T, g • w ∈ T
 
 variable [TopologicalSpace G] {K K' : Subgroup G} {R R' : Type} [Ring R] [Ring R'] {M M' M₂ : Type}
   [AddCommGroup M] [Module R M] [AddCommGroup M'] [Module R M'] [AddCommGroup M₂] [Module R' M₂] {k n : ℕ}
@@ -241,36 +223,6 @@ def semiConj : (semi ρ H S T).Hom (semi ρ' H' S' T') where
 @[simp] theorem semiConj_val (n a) :
     ((semiConj e lS lT).f n a).1 = fun w x => φ (a.1 (g⁻¹ • w) fun i => g⁻¹ * x i) := rfl
 end
-
-structure IsPrimes (L : Subgroup G) (T : Set P) : Prop where
-  stable : Stable L T
-  smooth : ∃ U : OpenNormalSubgroup G, Stable U.toSubgroup T
-  finite : ∀ᶠ w in almost G P, w ∉ T
-
-omit [TopologicalSpace G] [HasInertia G P] in
-theorem Stable.iff {L : Subgroup G} (h : Stable L T) {g : G} (hg : g ∈ L) (w : P) : g • w ∈ T ↔ w ∈ T :=
-  ⟨fun e => by simpa using h g⁻¹ (inv_mem hg) _ e, h g hg w⟩
-
-omit [HasInertia G P] in
-theorem IsFam.indicator {a : P → Fn G M k} (h : IsFam ρ H a) (hT : IsPrimes (K ⊓ H) T) :
-    IsFam ρ H (T.indicator a) := by
-  classical
-  obtain ⟨U, hU⟩ := h.smooth; obtain ⟨V, hV⟩ := hT.smooth
-  refine ⟨⟨U ⊓ V, fun w => ⟨?_, fun g hg => ?_⟩⟩, fun g hg w x => ?_, fun e => by simp [h.nil e]⟩
-  · rw [Set.indicator_apply]; split_ifs; exacts [(hU w).1.anti inf_le_left, .zero]
-  · simp only [Set.indicator_apply, hV.iff hg.2, (hU w).2 g hg.1]
-  · simp only [Set.indicator_apply, hT.stable.iff (g := g) ⟨g.2, hg⟩]; split_ifs <;> simp [h.equiv g hg]
-
-variable (ρ Z) in
-def selmerLocalization (hT : IsPrimes (K ⊓ H) T) (lS : S ⊆ S') : (sel ρ H S Z).Hom (semi ρ H S' T) where
-  f _ := { toFun := fun c => ⟨T.indicator c.1.2.1, c.2.fam.indicator hT, hT.finite.mono fun w e => by simp [e],
-             fun w e => by simp [e], fun w e => by
-               classical rw [Set.indicator_apply]; split_ifs; exacts [c.2.unram w fun s => e (lS s), .zero]⟩
-           map_add' := fun _ _ => Subtype.ext (funext fun w => by by_cases e : w ∈ T <;> simp [e])
-           map_smul' := fun _ _ => Subtype.ext (funext fun w => by by_cases e : w ∈ T <;> simp [e]) }
-  comm _ c := Subtype.ext (funext fun w => by by_cases e : w ∈ T <;> simp [e])
-@[simp] theorem selmerLocalization_val (hT : IsPrimes (K ⊓ H) T) (lS : S ⊆ S') (n c) :
-    ((selmerLocalization ρ Z hT lS).f n c).1 = T.indicator c.1.2.1 := rfl
 
 def IsBotOrInertia (S : Set P) (w : P) (N : Subgroup G) : Prop := N = ⊥ ∨ w ∉ S ∧ N = inertia w
 

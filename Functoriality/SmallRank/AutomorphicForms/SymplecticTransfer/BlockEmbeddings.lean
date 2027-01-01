@@ -19,14 +19,6 @@ def ext : Matrix κ κ A →* Matrix ι ι A where
     simp only [Matrix.add_mul, Matrix.mul_add, Matrix.sub_mul, Matrix.mul_sub, Matrix.mul_assoc, k,
       Matrix.one_mul, Matrix.mul_one]
     abel
-theorem blockExtension_apply_embedding (h : Matrix κ κ A) (a b) : ext e h (e a) (e b) = h a b := by
-  simp [ext, inc, mul_apply, one_apply]
-theorem ext_l (h : Matrix κ κ A) {x} (hx : x ∉ Set.range e) (y) : ext e h x y = (1 : Matrix ι ι A) x y := by
-  have : ∀ a, x ≠ e a := fun a c => hx ⟨a, c.symm⟩
-  simp [ext, inc, mul_apply, this]
-theorem ext_r (h : Matrix κ κ A) (x) {y} (hy : y ∉ Set.range e) : ext e h x y = (1 : Matrix ι ι A) x y := by
-  have : ∀ a, y ≠ e a := fun a c => hy ⟨a, c.symm⟩
-  simp [ext, inc, mul_apply, this]
 theorem ext_T (h : Matrix κ κ A) : (ext e h)ᵀ = ext e hᵀ := by
   simp [ext, transpose_add, transpose_sub, Matrix.mul_assoc]
 end ext

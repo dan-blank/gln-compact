@@ -124,8 +124,6 @@ theorem finite : Λ.sites.Finite := Λ.sites_frame 1 ▸ (Λ.frame 1).finite
 
 theorem on_kernel {c} : On Λ.sites ((Λ.frame l).kernel κ v c ε) := Λ.sites_frame l ▸ (Λ.frame l).on_kernel
 
-theorem polys_eq (p : 0 < l) (p' : 0 < n) (z : 0 ≤ v) : (Λ.frame (n * l)).polys κ v = (Λ.frame l).polys κ v := ((Λ.coarser p p').polys_eq z).symm
-
 theorem distAt_kernel_le [Reductions L] (p : Nat.Primes) (y : ℤ) (pos : 0 < l) (o : PosDiv V) (z : 0 ≤ ε) (z' : 0 ≤ θ) (h : ε ≤ v) (h' : v ≤ Nat.card κ)
     (d : V ≤ (θ * Real.log p) • W.splitting.div p) : distAt V ((Λ.frame l).kernel κ v y ε) ((Λ.frame ((p : ℕ) * l)).kernel κ v y ε) ≤ 2 * (θ / l) :=
   (Λ.coarser pos p.2.pos).distAt_kernel_le y o z (by positivity) h h' (by rwa [Λ.scale_width pos, div_mul_cancel₀ _ pos.ne'])

@@ -21,9 +21,6 @@ theorem CompatibilityTheory.Matrix.PosSemidef.dotProduct_mulVec_zero_iff.{u_1, u
 theorem CompatibilityTheory.MeasureTheory.Lp.eLpNorm_lim_le_liminf_eLpNorm.{u_1, u_2} {α : Type u_1} {E : Type u_2} {m : MeasurableSpace α} {p : ENNReal} {μ : MeasureTheory.Measure α} [SeminormedAddGroup E] {f : ℕ → α → E} (hf : ∀ (n : ℕ), MeasureTheory.AEStronglyMeasurable (f n) μ) (f_lim : α → E) (h_lim : ∀ᵐ (x : α) ∂μ, Filter.Tendsto (fun (n : ℕ) => f n x) Filter.atTop (nhds (f_lim x))) : MeasureTheory.eLpNorm f_lim p μ ≤ Filter.liminf (fun (n : ℕ) => MeasureTheory.eLpNorm (f n) p μ) Filter.atTop := by
   exact _root_.MeasureTheory.Lp.eLpNorm_lim_le_liminf_eLpNorm hf f_lim (aestronglyMeasurable_of_tendsto_ae Filter.atTop hf h_lim) h_lim
 
-theorem CompatibilityTheory.IsSeparable.of_algHom.{u_1, u_3, u_4} {F : Type u_1} [Field F] {E : Type u_3} {E' : Type u_4} [Field E] [Field E'] [Algebra F E] [Algebra F E'] (f : E →ₐ[F] E') {x : E} (h : IsSeparable F ((f : E → E') x)) : IsSeparable F x := by
-  exact _root_.IsSeparable.of_algHom F f h
-
 @[elab_as_elim] theorem CompatibilityTheory.IsBaseChange.inductionOn.{v₁, v₂, v₃, u_1} {R : Type u_1} {M : Type v₁} {N : Type v₂} {S : Type v₃} [AddCommMonoid M] [AddCommMonoid N] [CommSemiring R] [CommSemiring S] [Algebra R S] [Module R M] [Module R N] [Module S N] [IsScalarTower R S N] {f : M →ₗ[R] N} (h : IsBaseChange S f) (x : N) (motive : N → Prop) (zero : motive (0 : N)) (tmul : ∀ (m : M), motive ((f : M → N) m)) (smul : ∀ (s : S) (n : N), motive n → motive (s • n)) (add : ∀ (n₁ n₂ : N), motive n₁ → motive n₂ → motive (n₁ + n₂)) : motive x := by
   exact _root_.IsBaseChange.inductionOn h x tmul smul add
 
@@ -38,9 +35,6 @@ theorem CompatibilityTheory.IsNonarchimedean.apply_natCast_le_one.{u_1, u_2, u_3
 
 theorem CompatibilityTheory.MonomialOrder.coeff_mul_of_add_of_degree_le.{u_1, u_2} {σ : Type u_1} {m : MonomialOrder σ} {R : Type u_2} [CommSemiring R] {f g : MvPolynomial σ R} {a b : σ →₀ ℕ} (ha : (MonomialOrder.toSyn m : (σ →₀ ℕ) → MonomialOrder.syn m) (MonomialOrder.degree m f) ≤ (MonomialOrder.toSyn m : (σ →₀ ℕ) → MonomialOrder.syn m) a) (hb : (MonomialOrder.toSyn m : (σ →₀ ℕ) → MonomialOrder.syn m) (MonomialOrder.degree m g) ≤ (MonomialOrder.toSyn m : (σ →₀ ℕ) → MonomialOrder.syn m) b) : MvPolynomial.coeff (a + b) (f * g) = MvPolynomial.coeff a f * MvPolynomial.coeff b g := by
   apply _root_.MonomialOrder.coeff_mul_of_add_of_degree_le <;> assumption
-
-theorem CompatibilityTheory.MvPolynomial.IsWeightedHomogeneous.coeff_eq_zero.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} [CommSemiring R] {σ : Type u_3} [AddCommMonoid M] {φ : MvPolynomial σ R} {n : M} {w : σ → M} (hφ : MvPolynomial.IsWeightedHomogeneous w φ n) (d : σ →₀ ℕ) (hd : (Finsupp.weight w : (σ →₀ ℕ) → M) d ≠ n) : MvPolynomial.coeff d φ = (0 : R) := by
-  exact _root_.MvPolynomial.IsWeightedHomogeneous.coeff_eq_zero hφ d hd
 
 @[elab_as_elim, induction_eliminator] protected theorem CompatibilityTheory.FreeGroup.induction_on.{u} {α : Type u} {C : FreeGroup α → Prop} (z : FreeGroup α) (C1 : C (1 : FreeGroup α)) (of : ∀ (x : α), C (FreeGroup.of x)) (inv_of : ∀ (x : α), C (FreeGroup.of x) → C (FreeGroup.of x)⁻¹) (mul : ∀ (x y : FreeGroup α), C x → C y → C (x * y)) : C z := by
   exact _root_.FreeGroup.induction_on z C1 of inv_of mul

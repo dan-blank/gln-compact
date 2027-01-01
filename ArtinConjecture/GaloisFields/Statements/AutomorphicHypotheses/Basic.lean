@@ -26,23 +26,6 @@ def HasEmbeddingParameter (e : K →+* ℂ) (φ : RamanujanSelberg.G K n → ℂ
   ∀ (w : InfinitePlace K) (hw : w.IsComplex), (e = w.embedding → ArtinGalois.Aut.HasComplexLocalParameter w hw φ P) ∧
     (e = ComplexEmbedding.conjugate w.embedding → ArtinGalois.Aut.HasComplexLocalParameter w hw φ (P.map fun x => (-x.1, x.2)))
 end
-def AllStep (P : ∀ (K K' : Fld) [NumberField K] [NumberField K'] (_ : K ≤ K') (_ : ℕ) (_ : AbsGaloisRat) (_ : Gal K →* ℂˣ), Prop) : Prop :=
-  ∀ (K K' : Fld) [NumberField K] [NumberField K'] [IsTotallyComplex K] (h : K ≤ K') (l : ℕ) (σ : AbsGaloisRat) (η : Gal K →* ℂˣ),
-    l.Prime → ArtinGalois.Data.CycExt l K K' → σ ∈ Gal K → σ ∉ Gal K' → (∀ g : Gal K, η g = 1 ↔ g.1 ∈ Gal K') → P K K' h l σ η
-def CyclicBaseChangeHypothesis : Prop := AllStep fun K K' _ _ _ l σ η => ∀ n, 0 < n →
-  (∀ φ : RamanujanSelberg.G K n → ℂ, IsAlmostSphericalCuspForm φ → ((∃ φ' : RamanujanSelberg.G K' n → ℂ, IsCuspidalBaseChange₃ φ φ') ↔ ¬ Tw η φ φ)) ∧
-  (∀ φ' : RamanujanSelberg.G K' n → ℂ, IsAlmostSphericalCuspForm φ' → IsGaloisConjugateForm σ φ' φ' → ∃ φ : RamanujanSelberg.G K n → ℂ, IsCuspidalBaseChange₃ φ φ') ∧
-  (∀ (φ₁ φ₂ : RamanujanSelberg.G K n → ℂ) (φ' : RamanujanSelberg.G K' n → ℂ), IsCuspidalBaseChange₃ φ₁ φ' → IsCuspidalBaseChange₃ φ₂ φ' → ∃ i : ℕ, Tw (η ^ i) φ₁ φ₂) ∧
-  ∀ φ' : RamanujanSelberg.G K' n → ℂ, IsAlmostSphericalCuspForm φ' → ¬ IsGaloisConjugateForm σ φ' φ' → ∃ φ : RamanujanSelberg.G K (l * n) → ℂ, IsAlmostSphericalCuspForm φ ∧ IsWeakAutomorphicInduction₃ φ' φ
-def BaseChangeIsobaricSum : Prop := AllStep fun K K' _ _ _ _ _ _ => ∀ n, 0 < n → ∀ φ : RamanujanSelberg.G K n → ℂ, IsAlmostSphericalCuspForm φ →
-  ∃ S : RamanujanSelberg.RealIsobaricSum K', S.Unitary ∧ S.rank = n ∧ (∀ i, ArtinGalois.Aut.Sph (S.f i).φ) ∧
-    ∀ᶠ w' in cofinite, ∀ w f a, LiesOverWithResidueDegree w' w f → RamanujanSelberg.Sat w φ a → S.HasIsobaricSatakeParameters w' (a.map (· ^ f))
-def BaseChangeLocallyExact : Prop := AllStep fun K K' _ _ h _ _ _ => ∀ n,
-  (∀ (φ : RamanujanSelberg.G K n → ℂ) (φ' : RamanujanSelberg.G K' n → ℂ), IsCuspidalBaseChange₃ φ φ' →
-    (∀ w' w f a, LiesOverWithResidueDegree w' w f → SatAt w φ a → SatAt w' φ' (a.map (· ^ f))) ∧
-    (∀ e' : K' →+* ℂ, ∀ P, HasEmbeddingParameter (rs h e') φ P ↔ HasEmbeddingParameter e' φ' P)) ∧
-  ∀ (m : ℕ) (φ' : RamanujanSelberg.G K' m → ℂ) (φ : RamanujanSelberg.G K n → ℂ), IsAlmostSphericalCuspForm φ' → IsAlmostSphericalCuspForm φ → IsWeakAutomorphicInduction₃ φ' φ → ∀ (e : K →+* ℂ) (P : (K' →+* ℂ) → Multiset (ℤ × ℂ)),
-    (∀ e', rs h e' = e → HasEmbeddingParameter e' φ' (P e')) → HasEmbeddingParameter e φ (∑ e' with rs h e' = e, P e')
 def InTw : Prop := ∀ (K : Fld) [NumberField K] (n : ℕ) (φ : RamanujanSelberg.G K n → ℂ), IsAlmostSphericalCuspForm φ →
   (∀ η : Gal K →* ℂˣ, IsOpen (η.ker : Set (Gal K)) → ∃ φ', IsAlmostSphericalCuspForm φ' ∧ Tw η φ φ') ∧
   (∀ g : AbsGaloisRat, (∀ x ∈ K, g x ∈ K) → ∃ φ', IsAlmostSphericalCuspForm φ' ∧ IsGaloisConjugateForm g φ φ') ∧ (∃ φ', IsAlmostSphericalCuspForm φ' ∧ IsContragredientForm φ φ') ∧

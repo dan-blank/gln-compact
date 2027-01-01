@@ -17,12 +17,5 @@ def KummerCoverDegree : Prop :=
         Module.finrank F C.E = n ∧ ∃ (ze : k) (ta : C.E ≃ₐ[F] C.E), IsPrimitiveRoot ze n ∧
           ta C.y = algebraMap k C.E ze * C.y
 
-def KummerTotallyRamified : Prop :=
-  ∀ (k F : Type) [Field k] [IsAlgClosed k] [Field F] [Algebra k F], IsFunField k F →
-    ∀ (n : ℕ) (f : F) (D : HDiv k F) (V : HPlace k F), (n : k) ≠ 0 → 1 ≤ n → IsDivOf k F f D →
-      IsCoprime (D V) (n : ℤ) → ∀ C : KummerCover k F n f,
-        ∃! W : HPlace k C.E, FunctionFieldPlaceLiesOver W V ∧ ∀ (t : F) (s : C.E), IsUnif V t → IsUnif W s →
-          W.1.valuation (algebraMap F C.E t) = W.1.valuation s ^ n
-
 end G
 end PadicSections

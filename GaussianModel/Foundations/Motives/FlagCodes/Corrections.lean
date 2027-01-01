@@ -22,11 +22,6 @@ def descend (y : L.SubspaceFlag) : L.SubspaceFlag := s.foldr (fun a y => y + K.R
 @[simp] theorem descend_nil : K.descend [] y = y := rfl
 @[simp] theorem descend_cons (a) : K.descend (a :: s) y = K.descend s y + K.R a + K.R' a := rfl
 
-theorem d2_descend (y z) : d2 (K.descend s y) (K.descend s z) ≤ d2 y z := by
-  induction s with
-  | nil => rfl
-  | cons a s h => simp only [descend_cons]; grw [d2_add_add_le, d2_add_add_le]; simpa
-
 theorem on_descend (o : y.In (On S ·)) : (K.descend s y).In (On S ·) := by
   induction s with
   | nil => exact o
@@ -45,10 +40,6 @@ theorem uniformly : TendstoUniformly (fun l i => Sq.mk (K.descend (List.Ico a l)
 theorem converges (i) : Converges (fun l => K.descend (List.Ico a l) (A l i)) atTop (C a i) := converges_iff.2 ((c.uniformly a).tendsto_at i)
 
 theorem on (h : ∀ l, (A l i).In (On S ·)) : (C a i).In (On S ·) := (c.converges a i).isIn (On.closed S _) (.of_forall fun l => K.on_descend _ (h l))
-
-theorem continuous {f : ℝ → I} (h : ∀ l, Continuous fun x => Sq.mk (A l (f x))) : Continuous fun x => Sq.mk (C a (f x)) :=
-  ((c.uniformly a).comp f).continuous (.of_forall fun l =>
-    (LipschitzWith.mk_one (f := fun y : Sq _ => Sq.mk (K.descend (List.Ico a l) y.1)) fun _ _ => K.d2_descend ..).continuous.comp (h l))
 
 end Corrects
 end Ladder

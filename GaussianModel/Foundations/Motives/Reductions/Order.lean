@@ -82,11 +82,6 @@ protected theorem sub (h : HasOrder v V s) (k : HasOrder v U t) (l : U ≤ V) : 
   rw [sub_add_cancel, h.ordAt, k.ordAt] at e
   exact hasOrder_iff.2 ⟨sub_nonneg.2 l, sub_nonneg.2 (k.le h l), by simp [ENNReal.ofReal_sub _ k.2, e]⟩
 
-protected theorem sup (h : HasOrder v V s) (k : HasOrder v U t) : HasOrder v (V ⊔ U) (max s t) := by
-  convert (h.add k).sub (h.inf k) (inf_le_left.trans (le_add_of_nonneg_right k.1)) using 1
-  · exact eq_sub_of_add_eq (Subtype.ext (funext fun _ => max_add_min ..))
-  · exact eq_sub_of_add_eq (max_add_min ..)
-
 theorem regular (h : HasOrder v V t) (p : 0 < t) : RegularPlace v := ⟨_, (h.smul (inv_nonneg.2 p.le)).congr (inv_mul_cancel₀ p.ne')⟩
 
 theorem tail_ideal (h : HasOrder v V t) (p : 0 ≤ a) : tail (ideal V) v a = if a < t then 1 else 0 := by

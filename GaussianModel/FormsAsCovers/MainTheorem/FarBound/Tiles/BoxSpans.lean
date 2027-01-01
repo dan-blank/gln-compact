@@ -67,35 +67,9 @@ theorem row_le (T n) : E.row T n ≤ E.hi := (le_iSup₂ (f := E.row) T n).trans
 
 theorem central (k : ℕ) (a) : Commute (E.φ (𝔹.y ^ k)) (E.φ a) := ((𝔹.y_central a).pow_left k).map _
 
-theorem word_anti (m : a ∈ 𝔹.ring) (c : ∀ b, Commute a b) : Antitone fun k : ℕ => (E.mul A E.hi).map (E.φ (a ^ k)) := by
-  simpa only [map_pow] using map_pow_le ((mul_map fun b => (c b).map E.φ).ge.trans (mul_mono ((map_le m).trans E.hi_stable)))
-
 variable {E}
 
 theorem Grows.mono {r'} (h : E.Grows A k r) (l : r ≤ r') : E.Grows A k r' := fun S p q _ k => h S p q _ (l.trans_lt k)
-
-theorem Grows.div {b} (h : E.Grows A b r) (pos : 0 < m) (l : m * k ≤ b) : E.Grows A k (r / m) := fun S sub fin r' lt => by
-  let sh (n : ℕ) (S : E.Sub) := (Finset.range n).sup fun j => S.map (E.φ (𝔹.ξ ^ j))
-  have anti := E.word_anti (A := A) 𝔹.y_mem 𝔹.y_central
-  have key (j : ℕ) : ∃ S' ≤ E.mul A E.hi, E.G S' ⊥ ≠ ∞ ∧ ∀ n, j * E.G (sh n S) ((E.mul A E.hi).map (E.φ (𝔹.y ^ k))) ≤ E.G (sh n S') ((E.mul A E.hi).map (E.φ (𝔹.y ^ (j * k)))) := by
-    induction j with
-    | zero => exact ⟨⊥, by simp⟩
-    | succ j h =>
-      obtain ⟨S', a, b, c⟩ := h
-      refine ⟨S' ⊔ S.map (E.φ (𝔹.y ^ (j * k))), sup_le a ((map_mono sub).trans (by simpa [Module.End.one_eq_id] using anti (j * k).zero_le)),
-        ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨b, fin⟩) (by grw [E.G.sup_le_add, E.G.map_bot, E.G.anti_right (X := S) bot_le]), fun n => ?_⟩
-      have le := anti (Nat.mul_le_mul_right k (j.le_add_right 1))
-      dsimp only at le
-      rw [← inf_of_le_right le, E.G.inf_right, Nat.cast_succ, add_one_mul]
-      refine add_le_add ((c n).trans (E.G.mono_left (Finset.sup_mono_fun fun _ _ => map_mono le_sup_left))) ?_
-      rw [← E.G.map_eq ((Module.End.isUnit_iff _).1 ((𝔹.y_unit.pow (j * k)).map E.φ)).1]
-      refine E.G.mono (le_inf ?_ (map_mono (Finset.sup_le fun i _ => (map_mono sub).trans ?_))) (by simp only [Nat.succ_mul, pow_add, map_mul, ← map_comp]; rfl)
-      · exact map_le_iff_le_comap.2 (Finset.sup_le fun i m => map_le_iff_le_comap.1 (Finset.le_sup_of_le m ((map_comm (E.central ..)).trans_le (map_mono le_sup_right))))
-      · simpa [Module.End.one_eq_id] using E.word_anti (A := A) (𝔹.sec_le 𝔹.mem.2) (𝔹.central · |>.2) i.zero_le
-  obtain ⟨S', a, b, c⟩ := key m
-  filter_upwards [h S' a b (m * r') ((div_lt_iff₀' (by positivity)).1 lt)] with n le
-  refine (ENNReal.mul_le_mul_iff_right (by positivity) (ENNReal.natCast_ne_top m)).1 ((c n).trans ((E.G.anti_right (anti l)).trans (le.trans_eq ?_)))
-  simp [mul_assoc, ENNReal.ofReal_mul]
 
 end Free
 
@@ -129,11 +103,7 @@ namespace Lat
 
 variable {B}
 
-theorem map_le (h : B.Lat Z) (m : a ∈ 𝔹.ring) : Z.map (B.φ a) ≤ Z := (Space.map_le m).trans h.stable
-
 theorem finite (h : B.Lat Z) (k : B.Lat Z') : B.G Z Z' ≠ ∞ := let ⟨b, e, l⟩ := k.lo; ne_top_of_le_ne_top ENNReal.ofReal_ne_top ((B.G.mono h.le l).trans (B.length_le b e))
-
-theorem sup (h : B.Lat Z) (k : B.Lat Z') : B.Lat (Z ⊔ Z') := ⟨Space.mul_sup.trans_le (sup_le_sup h.1 k.1), sup_le h.2 k.2, h.3.imp fun _ => .imp fun _ => le_sup_of_le_left⟩
 
 theorem spans (h : B.Lat Z) {b e} (l : B.lo b e ≤ Z) : B.G (B.mul A Z) (B.mul A (Z ⊓ B.row (𝔹.reach * b) (e * B.m)) ⊔ B.mul A (B.lo b e)) = 0 := by
   rw [← Space.mul_sup, inf_sup_assoc_of_le _ l]; exact mul_null ((B.G.self_inf ..).trans (B.G.zero_trans (B.G.eq_zero h.le) (B.spans b e))) _

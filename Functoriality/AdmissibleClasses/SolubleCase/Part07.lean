@@ -50,8 +50,6 @@ end SO.N
 end
 end
 end AdmissibleClasses.P
-namespace AdmissibleClasses.P.SO.N
-end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
@@ -71,135 +69,15 @@ end SO.N
 end
 end
 end AdmissibleClasses.P
-namespace AdmissibleClasses.P.SO
-end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.InducedRealizationSpan
 export _root_.SolubleTowers.InducedMonomialMatrices (ind_mat cg normal_conj extendChar_of_mem sol_of term)
 end AdmissibleClasses.P.SO.InducedRealizationSpan
-namespace AdmissibleClasses.P
-section
-variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-open NumberField
-open Filter
-open scoped Classical Pointwise
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace SO.InducedRealizationSpan
-open _root_.AutomorphicRepresentationsGL hiding WBC
-open _root_.WeilDeligneTheory
-open _root_.CharactersWithLocalConditions
-open _root_.AutomorphyLiftingStatement
-open _root_.AutomorphicTensorProduct
-open _root_.BaseChangeAndInduction
-section
-variable {F K : Fld} [NumberField F] [NumberField K]
-theorem ind_real (hAr : ArtinReciprocityForCharacters) (hC : SolubleArtinOverTower) {M : Fld} (le : F ≤ K) (hM : K ≤ M) (ss : SolStep F M) (tc : Adm F) (η : Hecke K) (u : UH η)
-    (fo : IsOfFinOrder η.χ) : ∃ A : Isob F, LocalLanglandsCorrespondence.Real A (LocalLanglandsCorrespondence.RR ({⟨K, le, η, u⟩} : Multiset (LocalLanglandsCorrespondence.UnitaryHeckeCharacterOver F))) := by
-  obtain ⟨χ, fl, ar⟩ := (hAr K).2.1 η fo
-  have := finiteIndex_gal_of_finiteDimensional K
-  have : ((Gal K).subgroupOf (Gal F)).FiniteIndex := inferInstance
-  have : Finite (Gal F ⧸ (Gal K).subgroupOf (Gal F)) := Subgroup.finite_quotient_of_finiteIndex
-  obtain ⟨n, ρ, tr, cm, tv⟩ := ind_mat ((Gal K).subgroupOf (Gal F)) (cg χ)
-  obtain ⟨-, fM, nM, sM⟩ := ss
-  obtain ⟨N₀, f₀, h₀⟩ := fl
-  have := f₀
-  have := fM
-  let E : Fld := N₀ ⊔ M
-  let N : Fld := IntermediateField.normalClosure ℚ E Qb
-  have lN : E ≤ N := IntermediateField.le_normalClosure _
-  have nN : Normal ℚ N := normalClosure.normal ℚ _ Qb
-  have fN : FiniteDimensional ℚ N := inferInstance
-  have flρ : HasFiniteLevel₅ ρ := ⟨N, fN, fun g hg => tv g fun x => by
-    have h1 : (((x⁻¹ * g * x : Gal F)) : G) ∈ Gal N := by
-      simpa using normal_conj nN (x⁻¹ : Gal F) hg
-    have h2 : ((x⁻¹ * g * x : Gal F) : G) ∈ Gal K := Gal_anti (hM.trans (le_sup_right.trans lN)) h1
-    rw [extendChar_of_mem _ _ (show _ ∈ (Gal K).subgroupOf (Gal F) from h2)]
-    show ((χ ⟨_, h2⟩ : ℂˣ) : ℂ) = 1
-    rw [h₀ _ (Gal_anti (le_sup_left.trans lN) h1)]; rfl⟩
-  have sρ : Sol ρ := sol_of ρ ((Gal M).subgroupOf (Gal F)) sM fun a ha b hb => cm a b
-    (fun x => Gal_anti hM (nM.conj_mem' a ha x)) (fun x => Gal_anti hM (nM.conj_mem' b hb x))
-  obtain ⟨A, uA, B, hB⟩ := hC F n ρ tc flρ sρ
-  refine ⟨A, uA, B, fun P hP o g hg => ?_⟩
-  have gF : g ∈ Gal F := AutomorphyLiftingStatement.loc_le ((weil.le (PolarisedDeformation.pt F P hP)).2 hg)
-  rw [← hB P hP o g hg, WeilDeligneTheory.ch, subgroupExtendByZero₃, dif_pos gF, tr]
-  simp only [LocalLanglandsCorrespondence.RR, Multiset.map_singleton, Multiset.sum_singleton]
-  exact finsum_congr fun t => term hAr le ⟨N₀, f₀, h₀⟩ ar hP hg t.out
-end
-end SO.InducedRealizationSpan
-end
-end
-end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO
 export _root_.SolubleTowers (FiniteOrderCharactersWithComponents)
 end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.N
 export _root_.SolubleTowers.N (LocalExtensionGlobalisation)
 end AdmissibleClasses.P.SO.N
-namespace AdmissibleClasses.P
-section
-variable [AdmissibleFieldClass] [NumberFieldClassFrame]
-open NumberField
-open Filter
-open scoped Classical Pointwise
-set_option backward.isDefEq.respectTransparency false
-noncomputable section
-namespace SO.N
-open _root_.AutomorphicRepresentationsGL hiding WBC
-open _root_.WeilDeligneTheory
-open _root_.CharactersWithLocalConditions
-open _root_.AutomorphyLiftingStatement
-open _root_.AutomorphicTensorProduct
-open _root_.BaseChangeAndInduction
-open _root_.LocalLanglandsCorrespondence (Sp sP RR hq)
-open _root_.LocalLanglandsCorrespondence.gg
-open _root_.SolubleTowers.InducedMonomialMatrices hiding spanT0 gen_K ind_real
-open _root_.AdmissibleClasses.P.SO.InducedRealizationSpan
-theorem _root_.AdmissibleClasses.P.SO.InducedRealizationSpan.gen_K (hAr : ArtinReciprocityForCharacters) (hC : SolubleArtinOverTower) {F K M : Fld} [NumberField F] [NumberField K] (hK : F ≤ K) (hM : K ≤ M) (ss : SolStep F M)
-    (tc : Adm F) {P : Ideal Zb} (hP : P.IsMaximal) (χ₀ : Chr (PolarisedDeformation.pt K P hP)) (c₀ : Continuous χ₀) (ξ : Hecke K) (uξ : UH ξ) (fξ : IsOfFinOrder ξ.χ)
-    (hξ : ∀ w, und hK w = (PolarisedDeformation.pt F P hP).v → w ≠ (PolarisedDeformation.pt K P hP).v → ξ.loc w = 1) (hqξ : hq ξ P = chQ (PolarisedDeformation.pt K P hP) χ₀) :
-    ∃ p q, Sp (LocalLanglandsCorrespondence.Fam F P hP) p ∧ Sp (LocalLanglandsCorrespondence.Fam F P hP) q ∧ p.2 + induceCharacter (PolarisedDeformation.pt F P hP).W (PolarisedDeformation.pt K P hP).W (WeilDeligneTheory.triv (PolarisedDeformation.pt K P hP).W) =
-      q.2 + induceCharacter (PolarisedDeformation.pt F P hP).W (PolarisedDeformation.pt K P hP).W (chQ (PolarisedDeformation.pt K P hP) χ₀) := by
-  have uo : UH (Hecke.one K) := LocalLanglandsCorrespondence.mr.unitary_hecke_one
-  have u₂ : UH ((Hecke.one K).mul ξ) := LocalLanglandsCorrespondence.mr.unitary_hecke_mul uo uξ
-  obtain ⟨A₁, R₁⟩ := InducedRealizationSpan.ind_real hAr hC hK hM ss tc (Hecke.one K) uo IsOfFinOrder.one
-  obtain ⟨A₂, R₂⟩ := InducedRealizationSpan.ind_real hAr hC hK hM ss tc ((Hecke.one K).mul ξ) u₂ (by
-    have : ((Hecke.one K).mul ξ).χ = ξ.χ := MonoidHom.ext fun a => one_mul (ξ.χ a)
-    rw [this]; exact fξ)
-  have e : LocalLanglandsCorrespondence.UnitaryHeckeCharacterOver.R ⟨K, hK, (Hecke.one K).mul ξ, u₂⟩ P + induceCharacter (PolarisedDeformation.pt F P hP).W (PolarisedDeformation.pt K P hP).W (hq (Hecke.one K) P) =
-      LocalLanglandsCorrespondence.UnitaryHeckeCharacterOver.R ⟨K, hK, Hecke.one K, uo⟩ P + induceCharacter (PolarisedDeformation.pt F P hP).W (PolarisedDeformation.pt K P hP).W (hq (Hecke.one K) P * hq ξ P) :=
-    (LocalLanglandsCorrespondence.M.ml F ⟨K, hK, Hecke.one K, uo⟩ P hP).2 ξ u₂ hξ
-  have t₁ : hq (Hecke.one K) P = WeilDeligneTheory.triv (PolarisedDeformation.pt K P hP).W := by
-    rw [LocalLanglandsCorrespondence.mr.heckeLocalChar_one hP]; exact (LocalLanglandsCorrespondence.galA (PolarisedDeformation.pt K P hP) 0 0 0 0).2.2.2.2.2.1
-  have t₂ : hq (Hecke.one K) P * hq ξ P = chQ (PolarisedDeformation.pt K P hP) χ₀ := by
-    rw [LocalLanglandsCorrespondence.mr.heckeLocalChar_one hP, hqξ, ← ((LocalLanglandsCorrespondence.galA (PolarisedDeformation.pt K P hP) 0 0 0 0).2.2.2.2.1 1 χ₀ continuous_const).2.1]
-    exact congrArg _ (MonoidHom.ext fun b => one_mul _)
-  rw [t₂, t₁, SolubleTowers.InducedMonomialMatrices.character_local_eq_singleton ⟨K, hK, (Hecke.one K).mul ξ, u₂⟩, SolubleTowers.InducedMonomialMatrices.character_local_eq_singleton ⟨K, hK, Hecke.one K, uo⟩] at e
-  exact fin2 R₂ R₁ hP e
-theorem _root_.AdmissibleClasses.P.SO.InducedRealizationSpan.spanT0 (I : AutomorphicTensorProduct.In) (hAr : ArtinReciprocityForCharacters) (hC : SolubleArtinOverTower) (hX : FiniteOrderCharactersWithComponents) (gl : LocalExtensionGlobalisation) : LocalFamiliesSpanOverAdmissible := by
-  intro F _ P hP tc
-  refine LocalLanglandsCorrespondence.spanL LocalLanglandsCorrespondence.galA LocalLanglandsCorrespondence.M.is _ _ _ (LocalLanglandsCorrespondence.M.pg I F P hP) ?_
-  intro y θ₀ n le ic npos hn
-  obtain ⟨K, M, hK, hM, ss, hD⟩ := gl F P hP y le
-  have fM : FiniteDimensional ℚ M := ss.2.1
-  have fK : FiniteDimensional ℚ K :=
-    FiniteDimensional.of_injective (IntermediateField.inclusion hM).toLinearMap (IntermediateField.inclusion hM).injective
-  have : NumberField K := { to_finiteDimensional := fK }
-  obtain ⟨eW, eI⟩ := LocalLanglandsCorrespondence.ga.congr (y := y) (y' := PolarisedDeformation.pt K P hP) le.2.symm hD.symm
-  obtain ⟨χ₀, c₀, rfl⟩ := (LocalLanglandsCorrespondence.galA (PolarisedDeformation.pt K P hP) 1 1 θ₀ 0).2.2.2.2.2.2.1 ((eI 1 θ₀).1 ic)
-  have f₀ : IsOfFinOrder χ₀ := fin_of_pow npos fun g hg => hn g (eW ▸ hg)
-  obtain ⟨ξ, fξ, uξ, lξ⟩ := hX K (BaseChangeAndInduction.ov hK (PolarisedDeformation.pt F P hP).v) (ch1 (vp K P hP) χ₀) fun w _ => continuous_and_isOfFinOrder_ch1 c₀ f₀ w
-  have e₀ : und hK (vp K P hP) = (PolarisedDeformation.pt F P hP).v := PolarisedDeformation.ke.under_place_point_of_le F K P hP hK
-  have hξ : ∀ w, und hK w = (PolarisedDeformation.pt F P hP).v → w ≠ (PolarisedDeformation.pt K P hP).v → ξ.loc w = 1 := fun w a b =>
-    (lξ w (AutomorphicTensorProduct.mem_placesOver₅.2 a)).trans (ch1_ne _ b)
-  have hqξ : hq ξ P = chQ (PolarisedDeformation.pt K P hP) χ₀ := by
-    rw [hq_eq_chQ ξ hP]
-    exact congrArg _ ((lξ _ (AutomorphicTensorProduct.mem_placesOver₅.2 e₀)).trans (ch1_self _ _))
-  rw [eW]
-  exact InducedRealizationSpan.gen_K hAr hC hK hM ss tc hP χ₀ c₀ ξ uξ fξ.1 hξ hqξ
-end SO.N
-end
-end
-end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.N
 export _root_.SolubleTowers.N (SpanningFamilyReciprocity cS)
 end AdmissibleClasses.P.SO.N
@@ -264,10 +142,6 @@ end SO.N
 end
 end
 end AdmissibleClasses.P
-namespace AdmissibleClasses.P.SO
-end AdmissibleClasses.P.SO
-namespace AdmissibleClasses.P.SO.N
-end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
@@ -385,8 +259,6 @@ end SO.N
 end
 end
 end AdmissibleClasses.P
-namespace AdmissibleClasses.P.SO.N
-end AdmissibleClasses.P.SO.N
 namespace AdmissibleClasses.P
 section
 variable [AdmissibleFieldClass] [NumberFieldClassFrame]
@@ -417,8 +289,6 @@ end AdmissibleClasses.P
 namespace AdmissibleClasses.P.SO.N
 export _root_.SolubleTowers.N (WsA)
 end AdmissibleClasses.P.SO.N
-namespace AdmissibleClasses.P.SO
-end AdmissibleClasses.P.SO
 namespace AdmissibleClasses.P.SO.Md
 export _root_.SolubleTowers.InductionAlongTowers (hasAutomorphicInduction_of_unitary)
 end AdmissibleClasses.P.SO.Md

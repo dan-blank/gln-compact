@@ -123,38 +123,5 @@ end
 
 variable (p : ℕ) [Fact p.Prime]
 
-theorem nn_lat : StableLatticeExists p := by
-  intro M CC _ _ _ _ io β w L r hLf hL1 hT hG
-  subst hLf
-  have := nn_charZero io
-  have hr0 : ∀ i, 0 < r i := fun i => (hG i).1
-  have hr := fun i => (hr0 i).le
-  have hlin := fun i => (hT.2.2 i).2.1
-  let O : Subring (PS 0 CC) := holomorphicSubringOfExpAdd β r hr expSeries_mul_expSeries (tangentForm_add M hT)
-  obtain ⟨Ξ, S⟩ := Set_exists hT.1 hlin hr0
-  obtain ⟨ι, _, χ, ζ, hχ, hζ, hχζ, hsep⟩ := LineFunctions.n2_chars S
-  choose τ hτ using fun x => exists_characterTranslation S hG (χ x) (hχ x)
-  have hX : (X 0 : PS 0 CC) ∈ O := ⟨_, HLe_X (tangentForm_zero M hT) hr 0⟩
-  have hE : ∀ g ∈ O, WeightedEulerOperator w g ∈ O := fun g hg => seriesEuler_mem_Hl hT.1 hlin hr w hg
-  have hli : LinearIndependent CC β := (linearIndependent_unique_iff (ι := Fin 1)).2 (hT.2.2 _).1
-  obtain ⟨u, hu, hs⟩ := X_mem_span hT.1 hlin hr0 hli M.δ M.δ_span 0
-  choose wt hwt using fun x => hL1 CC io β w hT (ζ x) (hζ x)
-  have hz : ∀ x g, onL io β (shift p (ζ x) (zA p g)) = τ x (onL io β (zA p g)) := fun x g =>
-    (Tr_onL S (hτ x) _ (hζ x) (hχζ x) _ (mem_openDiscConvergentSubring.1 (zA_mem_H g))).symm
-  refine nn_lat_of (O := O) (fun _ => Iff.rfl) (leafCompatibility_leafModule M hT)
-    ⟨hT.2.1, hX, hE, fun _ _ _ _ => rfl, fun _ => rfl, fun _ _ => rfl⟩
-    (fun i j => onL_mem hT.1 hlin hr0 _ fun ρ hρ => M.T_hol ρ hρ i j)
-    (fun i => leafRestriction_zA_mem_Hl hT.1 hlin hr0 _) (fun k i => leafRestriction_zA_mem_Hl hT.1 hlin hr0 _) u hu ?_ τ
-    (fun x => ⟨hT.2.1, hX, hE, fun _ hf _ hg => characterTranslation_mul (hτ x) (tangentForm_add M hT) hf hg,
-      fun b => Tr_restr (hτ x) (tangentForm_zero M hT) (Le_X_pow hr 0 b).1, fun _ hf => seriesEuler_translation_comm (hτ x) hr w hf⟩)
-    (fun k g hg h => LineFunctions.exists_eq_X_pow_mul_of_vanishing S χ τ hτ hsep k hg h) (fun x => M.lfF (shift p (ζ x)) io β w)
-    (fun x => leafCompatibility_lfF_shift M hT (hζ x)) (fun _ => rfl)
-    (fun x i j => (Tr_onL S (hτ x) _ (hζ x) (hχζ x) _ fun ρ hρ => M.T_hol ρ hρ i j).symm)
-    (fun x i => hz x _) (fun x k i => hz x _) wt hwt
-  rw [hs]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  simp only [Dat.lf, Dat.lfF, id]
-  rw [map_sub, map_one, onL_sub, onL_one, onL_th io β hlin]
-
 end
 end AbsoluteGrothendieck.LeafAlmostInvariantDescent.LineLattice

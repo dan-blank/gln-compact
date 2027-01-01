@@ -64,10 +64,6 @@ protected theorem map_mul (σ : PHom P Ω') (h : P a.1.graph) (k : P b.1.graph) 
 protected theorem map_inv (σ : PHom P Ω') (h : P a.1.graph) : map σ a⁻¹ = (map σ a)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← Auto.map_mul σ (inv_mem h) h]; simp)
 
-protected theorem map_pow (σ : PHom P Ω') (h : P a.1.graph) : ∀ m : ℕ, map σ (a ^ m) = map σ a ^ m
-  | 0 => by simp
-  | m + 1 => by rw [pow_succ, Auto.map_mul σ (pow_mem h m) h, Auto.map_pow σ h m, pow_succ]
-
 def hom (σ : Hom Ω Ω') : Auto Ω →* Auto Ω' := Units.map (σ.onEnd Unit).toMonoidHom
 
 theorem val_hom (σ : Hom Ω Ω') (a : Auto Ω) : (hom σ a).1 = σ.onMap a.1 := rfl

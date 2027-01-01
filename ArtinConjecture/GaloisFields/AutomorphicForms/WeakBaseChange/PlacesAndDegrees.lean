@@ -48,26 +48,6 @@ theorem isDeg_of_frob {k K : Fld} [FiniteDimensional ℚ k] (hk : k ≤ K) {P : 
   simp only [pow_zero, pow_one]
   exact this
 
-theorem prime_in_unique {F : Fld} [NumberField F] (u : RamanujanSelberg.Pl F) {l l' : ℕ} (hl : l.Prime) (hl' : l'.Prime)
-    (h : (l : 𝓞 F) ∈ u.asIdeal) (h' : (l' : 𝓞 F) ∈ u.asIdeal) : l = l' := by
-  by_contra hne
-  have hc : IsCoprime (l : ℤ) (l' : ℤ) := by
-    rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_natCast_natCast]
-    exact (Nat.coprime_primes hl hl').2 hne
-  have hc' := hc.map (Int.castRingHom (𝓞 F))
-  simp only [eq_intCast, Int.cast_natCast] at hc'
-  obtain ⟨a, b, hab⟩ := hc'
-  have : (1 : 𝓞 F) ∈ u.asIdeal := hab ▸ u.asIdeal.add_mem (u.asIdeal.mul_mem_left a h) (u.asIdeal.mul_mem_left b h')
-  exact u.isPrime.ne_top ((Ideal.eq_top_iff_one _).2 this)
-
-theorem finite_primes_in {F : Fld} [NumberField F] (U : Set (RamanujanSelberg.Pl F)) (hU : U.Finite) :
-    {l : ℕ | l.Prime ∧ ∃ u ∈ U, (l : 𝓞 F) ∈ u.asIdeal}.Finite := by
-  refine (hU.biUnion fun u _ => (?_ : {l : ℕ | l.Prime ∧ (l : 𝓞 F) ∈ u.asIdeal}.Subsingleton).finite).subset ?_
-  · intro l hl l' hl'
-    exact prime_in_unique u hl.1 hl'.1 hl.2 hl'.2
-  · rintro l ⟨hl, u, hu, h⟩
-    exact Set.mem_biUnion hu ⟨hl, h⟩
-
 theorem finite_places_over (K : Fld) [NumberField K] (B : Set ℕ) (hB : B.Finite) (h0 : ∀ l ∈ B, l ≠ 0) :
     {w : RamanujanSelberg.Pl K | ∃ l ∈ B, (l : 𝓞 K) ∈ w.asIdeal}.Finite := by
   refine (hB.biUnion fun l hl => Ideal.finite_factors (I := Ideal.span {(l : 𝓞 K)}) ?_).subset ?_

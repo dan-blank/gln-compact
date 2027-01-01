@@ -1155,7 +1155,6 @@ scoped instance : CommGroup (Tw C) where
     · show z.sndK + w.sndK = w.sndK + z.sndK
       exact add_comm _ _
 
-theorem mul_def (z w : Tw C) : z * w = mk (z.fstA * w.fstA * C.c z.sndK w.sndK) (z.sndK + w.sndK) := rfl
 theorem one_def : (1 : Tw C) = mk (C.c 0 0)⁻¹ 0 := rfl
 @[scoped simp] theorem fstA_mul (z w : Tw C) : (z * w).fstA = z.fstA * w.fstA * C.c z.sndK w.sndK := rfl
 @[scoped simp] theorem sndK_mul (z w : Tw C) : (z * w).sndK = z.sndK + w.sndK := rfl

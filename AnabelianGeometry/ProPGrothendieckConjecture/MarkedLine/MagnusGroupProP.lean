@@ -43,47 +43,4 @@ theorem exists_prod_single_sub_one_eq_zero_of_isPGroup (p : ℕ) [hp : Fact p.Pr
   have := ((Submodule.Quotient.mk_eq_zero _).1 h3 : _ ∈ A k) w (by simpa using hw)
   simpa [d, sub_mul, mul_assoc] using this
 variable {p : ℕ} [hp : Fact p.Prime] {n : ℕ}
-def noncommConstantCoeff : NoncommPowerSeries p n →+* ℤ_[p] := ⟨⟨⟨fun f => f [], rfl⟩, fun _ _ => rfl⟩, rfl, fun _ _ => rfl⟩
-theorem pow_sub_length_dvd_coeff_pow_prime_pow_sub_one (f : NoncommPowerSeries p n) (hf : noncommConstantCoeff f = 1) (k : ℕ) : ∀ w : List (Fin n), (p : ℤ_[p]) ^ (k - w.length) ∣ (f ^ p ^ k - 1) w := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    intro w
-    rw [pow_succ, pow_mul, ← geom_sum_mul, mul_apply]
-    refine Finset.dvd_sum fun i hi => ?_
-    have hi := Finset.mem_range.1 hi
-    by_cases h : i = 0
-    · have : (∑ i ∈ Finset.range p, (f ^ p ^ k) ^ i) [] = p := by
-        show noncommConstantCoeff (∑ i ∈ Finset.range p, (f ^ p ^ k) ^ i) = _
-        simp [hf]
-      subst h
-      rw [List.take_zero, this, List.drop_zero]
-      exact (pow_dvd_pow _ (by omega)).trans ((pow_succ' _ _).dvd.trans (mul_dvd_mul_left _ (ih w)))
-    · exact ((pow_dvd_pow _ (by rw [List.length_drop]; omega)).trans (ih _)).mul_left _
-theorem tendsto_pow_prime_pow_one_of_constantCoeff_eq_one (f : NoncommPowerSeries p n) (hf : noncommConstantCoeff f = 1) : Tendsto (fun k => f ^ p ^ k) atTop (𝓝 1) := by
-  refine tendsto_pi_nhds.2 fun w => tendsto_iff_norm_sub_tendsto_zero.2 (squeeze_zero (fun _ => norm_nonneg _) (fun k => ?_)
-    ((tendsto_pow_atTop_nhds_zero_of_lt_one (norm_nonneg (p : ℤ_[p])) ((PadicInt.norm_lt_one_iff_dvd _).2 dvd_rfl)).comp (tendsto_sub_atTop_nat w.length)))
-  obtain ⟨c, hc⟩ := pow_sub_length_dvd_coeff_pow_prime_pow_sub_one f hf k w
-  refine (congrArg norm hc).le.trans ?_
-  rw [norm_mul, norm_pow]
-  exact mul_le_of_le_one_right (by positivity) c.norm_le_one
-variable (p n) in
-def magnusGroup₂ : Subgroup (NoncommPowerSeries p n)ˣ := (noncommConstantCoeff.toMonoidHom.comp (Units.coeHom _)).ker
-instance magnusGroup_compactSpace : CompactSpace (magnusGroup₂ p n) :=
-  isCompact_iff_compactSpace.1 (isClosed_eq ((continuous_noncommSeries_apply []).comp Units.continuous_val) continuous_const).isCompact
-instance magnusGroup_totallyDisconnected : TotallyDisconnectedSpace (magnusGroup₂ p n) :=
-  ⟨isTotallyDisconnected_of_image (f := fun u => u.1.1) (Units.continuous_val.comp continuous_subtype_val).continuousOn
-    (fun _ _ h => Subtype.ext (Units.ext h)) (isTotallyDisconnected_of_totallyDisconnectedSpace _)⟩
-theorem magnusGroup_openSubgroup_index_eq_prime_pow (U : OpenSubgroup (magnusGroup₂ p n)) : ∃ e, U.toSubgroup.index = p ^ e := by
-  obtain ⟨N, hN⟩ := ProfiniteGrp.exist_openNormalSubgroup_sub_open_nhds_of_one U.isOpen U.one_mem
-  have he : IsEmbedding (fun u : magnusGroup₂ p n => u.1.1) :=
-    ((Units.continuous_val.comp continuous_subtype_val).isClosedEmbedding fun _ _ h => Subtype.ext (Units.ext h)).isEmbedding
-  have hG : IsPGroup p (magnusGroup₂ p n ⧸ N.toSubgroup) := fun g => by
-    obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective g
-    have : Tendsto (fun k => g ^ p ^ k) atTop (𝓝 1) := he.tendsto_nhds_iff.2 (by simpa [Function.comp_def] using tendsto_pow_prime_pow_one_of_constantCoeff_eq_one g.1.1 g.2)
-    obtain ⟨k, hk⟩ := (this.eventually (N.isOpen.mem_nhds N.one_mem)).exists
-    exact ⟨k, by rw [← QuotientGroup.mk_pow]; exact (QuotientGroup.eq_one_iff _).2 hk⟩
-  obtain ⟨e, he⟩ := IsPGroup.iff_card.1 hG
-  obtain ⟨i, -, hi⟩ := (Nat.dvd_prime_pow hp.out).1 ((Subgroup.index_dvd_of_le (hN : N.toSubgroup ≤ U.toSubgroup)).trans he.dvd)
-  exact ⟨i, hi⟩
 end ProPGrothendieck.MarkedLine

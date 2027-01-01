@@ -42,8 +42,5 @@ theorem hle_leafRestriction_zA_one (hio : ∀ x, ‖io x‖ = ‖x‖)
     (fun d => mul_le_of_le_one_left (by positivity) (hn d)) (W71.Fn.fn_deg_lim hK)) fun d => ?_
   exact mul_le_one₀ (hn d) (by positivity) (pow_le_one₀ (by norm_num) (by norm_num))
 
-theorem leafRestriction_zA_mem_Hl (hio : ∀ x, ‖io x‖ = ‖x‖)
-    (lin : ∀ i a, β i a = ∑ l, io (GaussFieldAbelConverse.zc p (a l)) * β i (Pi.single l 1)) (hr : ∀ i, 0 < r i) (g : padicIntMvPowerSeries p h) :
-    onL io β (zA p g) ∈ HolomorphicFunctions β r := ⟨1, hle_leafRestriction_zA_one hio lin hr g⟩
 end
 end AbsoluteGrothendieck.OpenSubgroupModule.CoboundaryClassNorm

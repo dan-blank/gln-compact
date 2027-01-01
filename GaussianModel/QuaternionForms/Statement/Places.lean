@@ -41,13 +41,6 @@ structure TestFunctionTerm where
 
 attribute [instance] TestFunctionTerm.group TestFunctionTerm.space TestFunctionTerm.finite
 
-def Explicit : Prop := ∀ (n : ℕ) (T : Fin n → TestFunctionTerm ι j) (f : Flow.line × G → ℂ),
-  (∀ σ, f σ = ∑ k, (T k).φ (Flow.line.pos σ.1) * ((T k).c * ((T k).π σ.2).trace ℂ _)) → 1 ∉ tsupport f →
-    Integrable (f ∘ ι) WeilReal.measure ∧ (∀ p : Nat.Primes, Integrable (f ∘ j p) (WeilGroup.measure p)) ∧
-    ∃ z : Fin n → ℂ, (∀ k, HasSum (fun s => analyticOrderNatAt (T k).Ξ s * ∫ ξ, (T k).φ ξ * Complex.exp (s * ξ)) (z k)) ∧
-      HasSum (fun p : Nat.Primes => ∫ w, f (j p w) ∂WeilGroup.measure p)
-        (∑ k, (T k).c * (Module.finrank ℂ (T k).π.invariants * (∫ ξ, (T k).φ ξ * (1 + Real.exp ξ) : ℝ) - z k) - ∫ w, f (ι w) ∂WeilReal.measure)
-
 end
 
 end Translations

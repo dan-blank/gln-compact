@@ -85,8 +85,6 @@ protected theorem mul (h : x.Takes f b) (k : x.Takes f' b') : x.Takes (f * f') (
   obtain ⟨a', rfl⟩ := exists_opIncl k.1
   rw [← map_mul, takes_opIncl, map_mul]; exact (takes_opIncl.1 h).mul (takes_opIncl.1 k)
 
-protected theorem neg (h : x.Takes f b) : x.Takes (-f) (-b) := by simpa using Takes.zero.sub h
-
 theorem copy {g} (h : x.Takes f b) (e : perm g f.graph = f'.graph) : x.Takes f' (g • b) := by
   rw [Takes, ← e, x.point.map_perm g h.1, h.2, map_smul, Op.graph_smul]
   exact ⟨B.perm_mem g h.1, rfl⟩

@@ -64,66 +64,6 @@ theorem Sub.trace (sb : Sub L₁ L) {V : Subgroup L.U} (hV : ∀ u, u ∈ V ↔ 
     have m : x.out ∈ L.U := by_contra fun m => n (by simp [one, m])
     exact Finset.mem_map.2 ⟨_, Finset.mem_univ _, ((eq _ ⟨_, m⟩).2 rfl).trans x.out_eq⟩
 
-theorem isStd_empty {L : Level K N R Empty} {ϰ : L.U →* Rˣ} (hS : S.Finite) (h : ArtinGalois.Z.IsLevelK S L.U ϰ) : L.IsStd p .univ ϰ := by
-  obtain ⟨J, J', o, -, -, m, t⟩ := h
-  refine ⟨fun u h w => (o w).2.1 ((m u).1 h w), fun T u h => (m _).2 fun w => ?_, fun a _ => ⟨1, by simp, ϰ.map_one⟩,
-    (IsLocallyConstant.iff_eventually_eq _).2 fun u => ?_, fun _ _ => Subsingleton.elim ..⟩
-  · rw [cpt_part]; split_ifs; exacts [(m u).1 h w, Subgroup.one_mem _]
-  have c (w) : Tendsto (fun v : L.U => cpt w (u⁻¹ * v).1) (𝓝 u) (𝓝 1) :=
-    ((Cl.continuous_cpt w).comp (continuous_const_mul u⁻¹).subtype_val).tendsto' _ _ (by simp)
-  filter_upwards [hS.eventually_all.2 fun w _ => (c w).eventually_mem ((o w).2.2.mem_nhds (J' w).one_mem)] with v h
-  rw [← mul_inv_cancel_left u v, ϰ.map_mul, t _ h, mul_one]
-
-theorem exists_core {ϰ : L.U →* Rˣ} (lev : ArtinGalois.Z.IsLevelK S L.U ϰ) (fin : S.Finite) {S'} (std : L.IsStd p S' ϰ) : ∃ V ≤ L.U, IsNeat V ∧
-    (∀ u : L.U, u.1 ∈ V → ϰ u = 1) ∧ (∀ u ∈ L.U, ∀ v ∈ V, u * v * u⁻¹ ∈ V) ∧ (∀ T : Set (RamanujanSelberg.Pl K), ∀ u ∈ V, part T u ∈ V) ∧
-    ∀ T ⊆ Sᶜ, ∀ a : FiniteAdelicGeneralLinear₂ K N, (∀ w ∈ T, cpt w a ∈ RamanujanSelberg.KO w N) → part T a ∈ V := by
-  obtain ⟨J, J', -, off, -, mem, ker⟩ := lev
-  let O := ϰ.ker.map L.U.subtype
-  have oO : IsOpen (O : Set (FiniteAdelicGeneralLinear₂ K N)) := L.neat.isOpen.isOpenMap_subtype_val _ (std.smooth {1})
-  obtain ⟨V, hV⟩ : ∃ V : Subgroup (FiniteAdelicGeneralLinear₂ K N), ∀ u, u ∈ V ↔ ∀ T : Set (RamanujanSelberg.Pl K), part T u ∈ O := ⟨⨅ T : Set (RamanujanSelberg.Pl K), O.comap (part T), by simp⟩
-  have le : V ≤ O := fun u m => by simpa using (hV u).1 m .univ
-  have leU : V ≤ L.U := le.trans (Subgroup.map_subtype_le _)
-  have full (T) (s : T ⊆ Sᶜ) (a : FiniteAdelicGeneralLinear₂ K N) (h : ∀ w ∈ T, cpt w a ∈ RamanujanSelberg.KO w N) : part T a ∈ V := (hV _).2 fun T' => by
-    refine ⟨⟨_, std.prod T' (part T a) ((mem _).2 fun w => ?_)⟩, ker _ fun w m => by simp [show w ∉ T from fun k => s k m], rfl⟩
-    rw [cpt_part]; split_ifs with m
-    exacts [(off w (s m)).ge (h w m), Subgroup.one_mem _]
-  refine ⟨V, leU, Cl.isNeat_of_le_of_isOpen L.neat leU (V.isOpen_of_mem_nhds (g := 1) ?_), fun u m => (Subgroup.mem_map_iff_mem L.U.subtype_injective).1 (le m),
-    fun u m v n => (hV _).2 fun T => ?_, fun T u m => (hV _).2 fun T' => by rw [part_part]; exact (hV u).1 m _, full⟩
-  · filter_upwards [L.neat.isOpen.mem_nhds L.U.one_mem, fin.finite_subsets.eventually_all.2 fun T _ =>
-      ((continuous_part T).tendsto' 1 1 (map_one _)).eventually_mem (oO.mem_nhds O.one_mem)] with u m e
-    rw [← part_mul_compl S u]
-    exact V.mul_mem ((hV _).2 fun T => by rw [part_part]; exact e _ Set.inter_subset_right) (full _ le_rfl u fun w _ => std.le u m w)
-  · obtain ⟨x, k, e⟩ := (hV v).1 n T
-    exact ⟨_, ϰ.normal_ker.conj_mem x k ⟨_, std.prod T u m⟩, by simp only [MonoidHom.map_mul, MonoidHom.map_inv, e]; rfl⟩
-
-theorem ker_conj [Algebra (Witt p) R] [TopologicalSpace R] {𝔭 : Periods Q} (Z : Zeta F N 𝔭 X) (A : Aux p K) {u : FiniteAdelicGeneralLinear₂ K N}
-    (int : ∀ w, cpt w u ∈ RamanujanSelberg.KO w N) (e : part A.S u = u) (nm : ∀ v, u⁻¹ * v * u ∈ U ↔ v ∈ U) (f) (t : Pole p (Idx F N) → Matrix δ δ R) (τ a a') :
-    Z.ker A.cut A.S f (A.fn (1 : U →* Rˣ)) t τ (a * u) (a' * u) = Z.ker A.cut A.S f (A.fn (1 : U →* Rˣ)) t τ a a' := by
-  have mm : X.mulMat F (a * u)⁻¹ (a' * u) = X.mulMat F a⁻¹ a' := by
-    have h (v) : u.map (X.π v) = 1 := by rw [← e, map_part, if_neg fun m => pl_not_mem_tame X v (A.sub m)]
-    have k (v) (a : FiniteAdelicGeneralLinear₂ K N) : a.val.map (X.π v) = (a.map (X.π v)).val := rfl
-    simp only [Frame.mulMat, k, MonoidHom.map_inv, MonoidHom.map_mul, h, mul_one]
-  have m2 (x) : (a * u)⁻¹.val * x * (a' * u).val = u⁻¹.val * (a⁻¹.val * x * a'.val) * u.val := by simp only [_root_.mul_inv_rev, Units.val_mul, mul_assoc]
-  have ex (Φ : FiniteAdelicGeneralLinear₂ K N → R) (h : ∀ y, Φ (u⁻¹ * y * u) = Φ y) (x) : ext0 Φ (pr A.S (u⁻¹.val * x * u.val)) = ext0 Φ (pr A.S x) := by
-    rw [MonoidHom.map_mul, MonoidHom.map_mul, ← Units.coe_map, ← Units.coe_map, MonoidHom.map_inv, e]
-    generalize pr A.S x = y
-    by_cases n : IsUnit y
-    · obtain ⟨g, rfl⟩ := n
-      rw [← Units.val_mul, ← Units.val_mul, LocalModelProperties.extendByZeroFromUnits_val, LocalModelProperties.extendByZeroFromUnits_val, h]
-    · rw [LocalModelProperties.extendByZeroFromUnits_of_not_isUnit _ n, LocalModelProperties.extendByZeroFromUnits_of_not_isUnit _ (by rwa [Units.isUnit_mul_units, Units.isUnit_units_mul])]
-  refine tsum_congr fun α => congrArg (· • t α) ?_
-  unfold Zeta.coef
-  rw [mm]
-  refine congrArg _ (funext fun l => ?_)
-  rw [m2]
-  generalize a⁻¹.val * _ * a'.val = x
-  simp only [Aux.fn, MonoidHom.map_mul GeneralLinearGroup.det, mul_div_mul_right_eq_div]
-  rw [ex, ex, StandardTests.outside_mul (fun w => by rw [MonoidHom.map_inv]; exact inv_mem (int w)) int] <;> intro y
-  · by_cases m : y ∈ U
-    · rw [nebentypusIndicator_of_mem₂ m, nebentypusIndicator_of_mem₂ ((nm y).2 m), MonoidHom.one_apply, MonoidHom.one_apply]
-    · rw [nebentypusIndicator_of_not_mem m, nebentypusIndicator_of_not_mem ((nm y).not.2 m)]
-  · simp only [MonoidHom.map_mul, MonoidHom.map_inv, inv_mul_cancel_comm]
-
 theorem norm_iso {A B : Type} [NormedField A] [NormedField B] {e : A ≃+* B} (h : IsHomeomorph e) (x) : (‖e x‖ ≤ 1 ↔ ‖x‖ ≤ 1) ∧ (‖e x‖ = 1 ↔ ‖x‖ = 1) := by
   have lt (x) : ‖e x‖ < 1 ↔ ‖x‖ < 1 := by
     simp only [← tendsto_pow_atTop_nhds_zero_iff_norm_lt_one, h.isInducing.tendsto_nhds_iff, Function.comp_def, map_pow, map_zero]

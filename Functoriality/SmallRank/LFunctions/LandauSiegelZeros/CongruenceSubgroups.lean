@@ -111,8 +111,6 @@ theorem hasGammaExponent_unique (ob : GammaExponentBasicProperties) (h : HasGamm
 theorem hasGammaExponent_mul (ob : GammaExponentBasicProperties) (h : HasGammaExponent x g f) (h' : HasGammaExponent x g' f') : HasGammaExponent x (fun s => g s * g' s) (f + f') :=
   (ob x g g' f f').2.1 h h'
 theorem hasGammaExponent_congr (ob : GammaExponentBasicProperties) (e : MeromorphicEq g g') (h : HasGammaExponent x g f) : HasGammaExponent x g' f := (ob x g g' f f).2.2.1 e h
-theorem hasGammaExponent_const_mul (ob : GammaExponentBasicProperties) {c : ℂ} (c0 : c ≠ 0) (h : HasGammaExponent x g f) : HasGammaExponent x (fun s => c * g s) f :=
-  (ob x g g f f).2.2.2.1 c c0 h
 theorem hasGammaExponent_comp_add (ob : GammaExponentBasicProperties) (z : ℂ) (h : HasGammaExponent x g f) : HasGammaExponent x (fun s => g (s + z)) f := (ob x g g f f).2.2.2.2.1 z h
 theorem hasGammaExponent_of_mono (ob : GammaExponentBasicProperties) (h : Mono x g f) : HasGammaExponent x g f := (ob x g g f f).2.2.2.2.2.1 h
 theorem hasGammaExponent_one (ob : GammaExponentBasicProperties) : HasGammaExponent x (fun _ => 1) 0 := (ob x (fun _ => 1) (fun _ => 1) 0 0).2.2.2.2.2.2
@@ -753,27 +751,6 @@ theorem locS (g : GamF) (ob : GammaExponentBasicProperties) (la : WhittakerVecto
   have b5 : 2 * ((M + 1) * c') + 2 ≤ (2 * (M + 1) + 2) * L := by nlinarith
   calc _ ≤ Cl * ((C0 + Cp * (2 * M + 1) + 1) * L) + (2 * (M + 1) + 2) * L := by
         rw [Nat.add_assoc]; exact Nat.add_le_add b4 b5
-    _ = _ := by ring
-theorem locX (g : GamF) (ob : GammaExponentBasicProperties) (la : WhittakerVectorOfBoundedLevel) (ll : GammaExponentBoundedByLevel) (hn : LevelBoundedByGammaExponent) (lc : CuspidalClassCharacterExponents) : CuspidalTripleLevelBound := fun N => by
-  obtain ⟨Cp, hP⟩ := locP g ob la ll hn lc N
-  refine ⟨2 * Cp + 2 * N + 2, fun x ψ S T U l c G cS cT cU rS rT rU zS zT c0 H a ha => ?_⟩
-  obtain ⟨μ, fμ, k, cd, mμ, bμ⟩ := CongruenceSubgroupTwists.lam g lc G
-  obtain ⟨F, o⟩ := CongruenceSubgroupTwists.exO (ψ := ψ) g G (cS.tw k) cT
-  have o' : HasGammaExponent x (multisetGammaFactor (U.map (tw μ)) {ch 1} ψ) F := CongruenceSubgroupTwists.hasGammaExponent_congr ob (H μ k).symm (CongruenceSubgroupTwists.hasGammaExponent_const_mul ob c0 o)
-  have zS' : AllHaveCongruenceFixedVector (S.map (tw μ)) (l + 1) := fun a ha => by
-    obtain ⟨b, hb, rfl⟩ := Multiset.mem_map.1 ha
-    exact CongruenceSubgroupTwists.fixC_tw k (by omega) (CongruenceSubgroupTwists.fixC_mono (zS b hb) (by omega))
-  have zT' : AllHaveCongruenceFixedVector T (l + 1) := fun a ha => CongruenceSubgroupTwists.fixC_mono (zT a ha) (by omega)
-  have b := hP x ψ _ T (l + 1) F G (cS.tw k) cT (by rw [rk_tw k]; exact rS) rT zS' zT' o
-  refine CongruenceSubgroupTwists.fixC_mono (CongruenceSubgroupTwists.size_bound_of_gammaExponent_le g lc ob G k cd cU rU o' b a ha) ?_
-  obtain ⟨c', hc⟩ : ∃ c', c' = cψ ψ := ⟨_, rfl⟩
-  obtain ⟨L, hL⟩ : ∃ L, L = l + c' + 1 := ⟨_, rfl⟩
-  rw [← hc, ← hL, show l + 1 + c' + 1 = L + 1 by omega]
-  have t : 1 ≤ L := by omega
-  have t' : c' ≤ L := by omega
-  have p : Cp * (L + 1) ≤ 2 * Cp * L := by nlinarith
-  have q : 2 * (N * c') ≤ 2 * N * L := by nlinarith
-  calc _ ≤ 2 * Cp * L + 2 * N * L + 2 * L := by omega
     _ = _ := by ring
 end CyclicBaseChange.L
 end

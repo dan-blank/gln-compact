@@ -14,12 +14,6 @@ open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
 open LocalHarmonicAnalysis.ClassTwistDual (mirrorClass)
 open AutomorphicRepresentationsGL.Ld (IsNormPreservingLocalIso pψ)
 
-theorem continuousAt_complex_gamma_factor (l : ℤ) (t : ℝ) (u : ℂ) {z : ℂ} (h : z.re + u.re < 1) :
-    ContinuousAt (fun s => gC (0 + l) (u + t * I) s) z := by
-  have e : (fun s => gC (0 + l) (u + t * I) s) = fun s => gC l (t * I) (s + u) := funext fun s => complexGammaFactor_shift l t u s
-  rw [e]
-  exact ContinuousAt.comp (f := fun s : ℂ => s + u) (g := gC l (t * I)) (continuousAt_complexGammaFactor₄ l t (by simpa using h)) (by fun_prop)
-
 theorem cU_left_cancel {x y : Pt} (c : y.K ≃+* x.K) {a b : Chr x} (h : cU c a = cU c b) : a = b := by
   have := congrArg (cU c.symm) h
   rwa [LocalLanglandsCorrespondence.tr.cU_symm_cU, LocalLanglandsCorrespondence.tr.cU_symm_cU] at this
@@ -30,16 +24,6 @@ open WeilDeligneTheory CharactersWithLocalConditions AutomorphyLiftingStatement 
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl supp Cu dm IsGenericClass)
 open LocalHarmonicAnalysis.ClassTwistDual (mirrorClass)
 open AutomorphicRepresentationsGL.Ld (IsNormPreservingLocalIso pψ)
-
-theorem gamCont : QuadraticBaseChangeDatum.GamCont := by
-  intro u₁ u₂ k _ w l t s hs
-  have a1 := le_abs_self u₁.re
-  have a2 := le_abs_self u₂.re
-  have m1 := le_max_left |u₁.re| |u₂.re|
-  have m2 := le_max_right |u₁.re| |u₂.re|
-  have b : s.re < 1 - max |u₁.re| |u₂.re| := hs.2
-  have := (continuousAt_complex_gamma_factor l t u₁ (z := s) (by linarith)).mul (continuousAt_complex_gamma_factor l t u₂ (z := s) (by linarith))
-  exact ContinuousAt.continuousWithinAt this
 
 theorem splFd : QuadraticBaseChangeDatum.SplFd := fun _ _ _ _ _ _ _ _ hs => SupportCharacterSeparation.residueDegree_of_localIso hs
 

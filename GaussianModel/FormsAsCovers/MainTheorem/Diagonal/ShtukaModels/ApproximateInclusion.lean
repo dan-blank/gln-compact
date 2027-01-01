@@ -33,8 +33,6 @@ namespace Under
 
 theorem mono (l : ε ≤ δ) : Under k ε A B → Under k δ A B | ⟨d, w, u, n, h⟩ => ⟨d, w, u, n.trans l, h⟩
 
-theorem subset (l : C ⊆ A) : Under k ε A B → Under k ε C B | ⟨d, w, u, n, h⟩ => ⟨d, w, u, n, fun a m => h a (l m)⟩
-
 theorem trans : Under k ε A B → Under k δ B C → Under k (ε + δ) A C := fun ⟨d, w, u, n, h⟩ ⟨e, y, v, m, l⟩ => by
   obtain ⟨z, p, q, r⟩ := exists_gcd (e * w) y
   refine ⟨e * d, z, v.mul u, by grw [r, rank_mul_le_right, n, m], fun a i => ?_⟩

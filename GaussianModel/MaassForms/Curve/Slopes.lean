@@ -119,22 +119,6 @@ theorem h0_eq (b : Degrees.Bdl X) : GaussianFoundations.h0 ⊥ X = v.h0 X := fun
   · linarith [v.h0_eq_step (W.field X) w]
 theorem h1_eq (b : Degrees.Bdl X) : GaussianFoundations.h1 ⊥ X = v.h1 X := funext fun w => by
   rw [Var.h1, ← W.h0_eq b, GaussianFoundations.h1, GaussianFoundations.h0, HarderNarasimhanLattice.h1, deg_bot, deg_zero, rk_bot, W.ht_eq]; ring
-theorem hasSwaps : (Neutral : Class Ω).HasSwaps := fun g R c f ι _ X ε p => by
-  obtain ⟨Θ, m, o, k, d⟩ := v.rich.swaps_iff_le_exchangeable.2 v.field_le_overfield_const g R c f (W.field X) ε p
-  have top : packBase Θ = ⊤ := eq_of_le_of_rk_le le_top (by simp [k.rk_base])
-  have iso (i : Unit → Unit ⊕ Unit) (s : Θ.map (.pull i) = ⊤) (z : Θ ⊓ Lin.Sub.ker (.pull i) = ⊥) : ∃ a : Θ.group ≃+ Ω.M, ∀ x, a x = x.1 (i ()) :=
-    ⟨.ofBijective ((Pi.evalAddMonoidHom _ (i ())).comp Θ.group.subtype)
-      ⟨(injective_iff_map_eq_zero _).2 fun x h => Subtype.ext (Lin.Sub.mem_bot.1 (z.le (Lin.Sub.mem_inf.2 ⟨x.2, by simpa [funext_iff, Unique.forall_iff] using h⟩))),
-        fun a => by simpa [funext_iff, Unique.forall_iff] using s.ge (Lin.Sub.mem_top (x := fun _ => a))⟩, fun _ => rfl⟩
-  obtain ⟨a, ha⟩ := iso .inl (by simp [k.packs.map_fst, top]) k.functional
-  obtain ⟨b, hb⟩ := iso .inr k.target k.injective
-  obtain ⟨θ, e⟩ : ∃ θ : Ω.M ≃+ Ω.M, ∀ x, x ∈ Θ ↔ x (.inr ()) = θ (x (.inl ())) := by
-    refine ⟨a.symm.trans b, fun x => ⟨fun h => ?_, fun h => ?_⟩⟩
-    · exact (hb ⟨x, h⟩).symm.trans (congrArg b (a.eq_symm_apply.2 (ha _)))
-    · have : (a.symm (x (.inl ()))).1 = x := funext (Sum.forall.2 ⟨fun _ => (ha _).symm.trans (a.apply_symm_apply _), fun _ => (hb _).symm.trans h.symm⟩)
-      exact this ▸ (a.symm _).2
-  exact ⟨θ, Θ, _, W.neutral_iff.2 m, o, e, fun x => by simp [mem_turn, e, ← funext_iff], d⟩
-
 end IsFunctionFieldOf
 
 end Var

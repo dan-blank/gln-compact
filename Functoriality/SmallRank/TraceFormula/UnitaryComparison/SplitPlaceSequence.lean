@@ -70,7 +70,5 @@ theorem half_ex : Nonempty (Half k) := by
   · simp only [Set.mem_ofPred_eq, cPl_cPl]
     rw [← ne_iff_lt_or_gt, hf.ne_iff, ne_comm]
   · simp only [Set.mem_ofPred_eq, cPl_cPl] at h h'; omega
-theorem W_inf (hf : Half k) : hf.W.Infinite := fun h => split_inf k ((h.union (h.image (conjPlace k))).subset
-  fun w hw => ((hf.spec w).1 hw).imp id fun h => ⟨_, h, cPl_cPl w⟩)
 variable (Z : Setup n B C S)
 end UnitaryTraceComparison.Gl

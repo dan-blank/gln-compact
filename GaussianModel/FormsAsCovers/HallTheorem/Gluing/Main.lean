@@ -19,8 +19,6 @@ def Within (f : X ⟶ Z) (g : Y ⟶ Z) : Prop := f ≫ cokernel.π g = 0
 
 theorem Within.of_epi (e : W ⟶ X) [Epi e] (k : W ⟶ Y) (h : e ≫ f = k ≫ g) : Within f g := zero_of_epi_comp e (by simp [reassoc_of% h])
 
-theorem Within.of_eq (k : X ⟶ Y) (h : f = k ≫ g) : Within f g := by simp [Within, h]
-
 theorem within_of_exact {S : ShortComplex C} (h : S.Exact) (a : S.X₂ ⟶ Z) : Within (kernel.ι S.g ≫ a) (S.f ≫ a) :=
   have := h.epi_kernelLift; .of_epi (kernel.lift _ _ S.zero) (𝟙 _) (by simp)
 

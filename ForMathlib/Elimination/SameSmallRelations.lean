@@ -29,10 +29,6 @@ omit [CommRing R] [CommRing R']
 
 end
 
-theorem SameRelations.mono (h : SameRelations g' T) (hg : g ≤ g') (hS : S ⊆ T) :
-    SameRelations g S :=
-  fun a ha => h a (smallPolyValues_mono hg hS ha)
-
 @[simp] theorem eval_pair (y : κ → R) (y' : κ → R') (P : MvPolynomial κ (R × R')) :
     eval (fun i ↦ (y i, y' i)) P = (eval₂ (.fst R R') y P, eval₂ (.snd R R') y' P) :=
   Prod.ext ((map_eval (.fst R R') ..).trans (eval_map ..))

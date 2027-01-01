@@ -19,8 +19,4 @@ theorem towerBranchPoint_hypotheses_atEveryPrime : InAtEveryPrime p :=
     c3 := TowerFormsPoints.hyperplanePointGivesClass_holds₄_atEveryPrime p h, c3y := W83.hyperplaneClassEigensectionValues_holds_atEveryPrime p, c7p := W83.cuspClassesMultiplicityOne_holds_atEveryPrime p
     ff := fun M => ⟨TowerFormsPoints.hyperplanePointsTendToPlace_holds _ M, TowerFormsPoints.orbitCountBound_holds₅ _ M, TowerFormsPoints.constantClassDimensionBound_holds₄ _ M⟩ }
 
-theorem visibleClassFromTower_holds₃_atEveryPrime : VisibleClassFromTowerAtEveryPrime p := LevelTower.visibleClassFromTower_of_genusZeroTower_atEveryPrime p (l0_parts_atEveryPrime p).towerOfLevels_hypotheses_hold fun X hn => by
-  obtain ⟨N, h1, h2⟩ := (W83.three_cusps_holds_atEveryPrime p X).1 hn
-  exact ⟨N, h1, fun V hV hle => ((W83.three_cusps_holds_atEveryPrime p X).2 V hV (((W83.three_cusps_holds_atEveryPrime p X).2 N h1 h2).2.1 V hle)).1⟩
-
 end AbsoluteGrothendieck.W82

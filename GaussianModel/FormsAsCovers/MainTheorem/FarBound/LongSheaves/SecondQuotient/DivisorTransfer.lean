@@ -38,22 +38,8 @@ theorem hasRoom {c : ℝ} (p : 0 < c) : HasRoom (c • H) H := ⟨c, p, isConvex
 
 theorem large_smul {c : ℝ} (p : 0 < c) : IsLarge H → IsLarge (c • H) | ⟨a, q, l⟩ => ⟨a / c, div_pos q p, by rwa [smul_smul, div_mul_cancel₀ _ p.ne']⟩
 
-variable (X) in
-theorem exists_narrow (large : IsLarge H) : ∃ w > (0 : ℝ), w • X.first ≤ H :=
-  let ⟨c, l, p⟩ := ((large.eventually_le X.isConvex_first).and (eventually_gt_atTop 0)).exists; ⟨c⁻¹, inv_pos.2 p, (inv_smul_le_iff_of_pos p).2 l⟩
-
 variable (S B) in
 def Shares : Prop := ∀ F ∈ B.cone, ∀ ⦃U⦄, IsLarge U → ∃ g ∈ secs X U, IsUnit g ∧ Seeds.Spans (secs X) g {b | b ∈ secs X F ∧ S.x b = S.y b} F U
-
-theorem shares {A : Fibration X} (Z : A.Seed) (Q : A.Square)
-    (h : ∀ D ∈ B.cone, ∀ w > (0 : ℝ), ∃ g ∈ secs X (w • X.first), IsUnit g ∧ Seeds.Spans (secs X) g (B.secs D ∩ .range (twice (emb A.L X.F))) D (w • X.first)) :
-    Shares B (Z.pairing Q) := fun F m U large => by
-  obtain ⟨w, pos, le⟩ := exists_narrow X large
-  obtain ⟨g, mem, unit, spans⟩ := h F m w pos
-  refine ⟨g, sections_mono₂ le mem, unit, fun R cv s k => AddSubmonoid.closure_mono (Set.mul_subset_mul ?_ (sections_mono₂ (add_le_add_left le R))) (spans cv s k)⟩
-  rintro _ ⟨m, b, rfl⟩
-  obtain ⟨b, rfl⟩ := mk₂_surjective b
-  exact ⟨B.le _ m, by simp only [twice_mk, Q.agree]⟩
 
 theorem unit_injective {K R V : Type} [Ring K] [Ring R] [AddCommGroup V] [Module K V] [Module R V] [SMulCommClass K R V] {g : K} (u : IsUnit g) :
     Function.Injective (DistribSMul.toLinearMap R V g) := u.smul_bijective.1

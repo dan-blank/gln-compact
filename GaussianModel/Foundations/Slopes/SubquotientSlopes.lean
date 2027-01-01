@@ -180,8 +180,6 @@ theorem slopesGe_iff_ae : SlopesGe 0 Y' Y a ↔ ∀ᵐ x ∂slopes Y' Y, a ≤ x
 
 theorem h0_prod (h' : IsSubbundlePair Z' Z) (w : ℝ) : h0 (Y'.prod Z') (Y.prod Z) w = h0 Y' Y w + h0 Z' Z w := by
   have := (hn_h0_and_step_prod 0 0 h h').1 w; rwa [Sum.elim_zero_zero] at this
-theorem step_prod (h' : IsSubbundlePair Z' Z) (a : ℝ) : step (Y'.prod Z') (Y.prod Z) a = (step Y' Y a).prod (step Z' Z a) := by
-  have := (hn_h0_and_step_prod 0 0 h h').2 a; rwa [Sum.elim_zero_zero] at this
 theorem h1_prod (h' : IsSubbundlePair Z' Z) (w : ℝ) : h1 (Y'.prod Z') (Y.prod Z) w = h1 Y' Y w + h1 Z' Z w := by
   have := h0_sub_h1 (Y'.prod Z') (Y.prod Z) w
   rw [h0_prod h h', ht_prod h.1 h'.1, ht_prod h.2 h'.2, rk_prod, rk_prod] at this; linarith [h0_sub_h1 Y' Y w, h0_sub_h1 Z' Z w]

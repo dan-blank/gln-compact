@@ -65,14 +65,6 @@ theorem der_comp (T : Fn F →L[ℝ] Fn F) (e : Equivariant T) (X) : der X (T φ
   exact congr($((T.hasFDerivAt.comp (1 : Mat F) (s.differentiableAt (by simp)).hasFDerivAt).fderiv) X)
 
 theorem mul (t : Smooth φ') : Smooth (φ * φ') := ContDiffAt.mul (𝕜 := ℝ) (n := ∞) (x := 1) (f := orbit φ) (g := orbit φ') s t
-protected theorem star : Smooth (star φ) := s.comp (starL' ℝ : Fn F ≃L[ℝ] Fn F) fun _ _ => rfl
-
-theorem contDiff {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] {c : E → (Mat F)ˣ} (d : ∀ i j, ContDiff ℝ ∞ fun x => (c x).1 i j) (g) :
-    ContDiff ℝ ∞ fun x => φ (g * archGL (c x)) := contDiff_iff_contDiffAt.2 fun x => by
-  have d : ContDiff ℝ ∞ fun x => (c x).1 :=
-    (ContinuousLinearMap.contDiff (F := Mat F) ofEntries).comp (f := fun x i j => (c x).1 i j) (contDiff_pi.2 fun i => contDiff_pi.2 (d i))
-  simpa [Function.comp_def] using (BoundedContinuousFunction.evalCLM ℝ g).contDiff.comp_contDiffAt x ((s.contDiffAt (c x)).comp x d.contDiffAt)
-
 theorem hasDerivAt {c : ℝ → (Mat F)ˣ} {t} {X : Mat F} (d : ∀ i j, HasDerivAt (fun t => (c t).1 i j) (((c t).1 * X) i j) t) (g) :
     HasDerivAt (fun t => φ (g * archGL (c t))) (der X φ (g * archGL (c t))) t := by
   have d : HasDerivAt (fun x => (c x).1) ((c t).1 * X) t :=

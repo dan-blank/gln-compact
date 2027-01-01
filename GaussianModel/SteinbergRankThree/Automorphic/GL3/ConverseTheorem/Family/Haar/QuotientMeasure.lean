@@ -12,14 +12,6 @@ theorem SameOn.symm (h : SameOn H μ μ') : SameOn H μ' μ := fun S a b => (h S
 
 theorem SameOn.trans (h : SameOn H μ μ') (h' : SameOn H μ' ν) : SameOn H μ ν := fun S a b => (h S a b).trans (h' S a b)
 
-theorem SameOn.smul (h : SameOn H μ μ') (c : ℝ≥0) : SameOn H (c • μ) (c • μ') := fun S a b => by
-  simp only [Measure.smul_apply, h S a b]
-
-theorem SameOn.restrict (h : SameOn H μ μ') (hS : MeasurableSet S) (inv : LeftInv H (· ∈ S)) :
-    SameOn H (μ.restrict S) (μ'.restrict S) := fun T a b => by
-  rw [Measure.restrict_apply a, Measure.restrict_apply a]
-  exact h _ (a.inter hS) fun u hu g => congrArg₂ And (b u hu g) (inv u hu g)
-
 theorem SameOn.map_eq (h : SameOn H μ μ') {X : Type*} [MeasurableSpace X] {F : G k n → X} (hF : Measurable F)
     (inv : LeftInv H F) : μ.map F = μ'.map F := by
   ext S hS
@@ -44,10 +36,6 @@ theorem lintegral_mconv_symm [SFinite ν] [SFinite μ] {F : G k n → ℝ≥0∞
     ∫⁻ g, F g ∂(ν ∗ₘ μ) = ∫⁻ g, ∫⁻ h, F (h * g) ∂ν ∂μ := by
   rw [Measure.lintegral_mconv hF]
   exact lintegral_lintegral_swap (hF.comp measurable_mul).aemeasurable
-
-theorem mconv_apply [SFinite μ] (hS : MeasurableSet S) : (ν ∗ₘ μ) S = ∫⁻ h, μ ((h * ·) ⁻¹' S) ∂ν := by
-  rw [Measure.mconv, Measure.map_apply measurable_mul hS, Measure.prod_apply (measurable_mul hS)]
-  rfl
 
 theorem mconv_apply_symm [SFinite ν] [SFinite μ] (hS : MeasurableSet S) : (ν ∗ₘ μ) S = ∫⁻ g, ν ((· * g) ⁻¹' S) ∂μ := by
   rw [Measure.mconv, Measure.map_apply measurable_mul hS, Measure.prod_apply_symm (measurable_mul hS)]
@@ -150,12 +138,6 @@ theorem IsQuot.unique (h : IsQuot H H' μ) (h' : IsQuot H H' μ') : ∃ c : ℝ�
   obtain ⟨c, hc, e⟩ := h.large.unique (h.isHaar h.small.isHaar) (h'.isHaar h.small.isHaar)
   exact ⟨c, hc, Haar.sameOn_of_mconv h.small h.small.isHaar (by rw [e, Haar.mconv_smul])⟩
 
-theorem IsQuot.smul (h : IsQuot H H' μ) {c : ℝ≥0} (hc : 0 < c) : IsQuot H H' (c • μ) := by
-  have := h.sfinite
-  refine ⟨h.small, h.large, h.subset, inferInstance, _, h.small.isHaar, ?_⟩
-  rw [Haar.mconv_smul]
-  exact isHaar_smul (h.isHaar h.small.isHaar) hc
-
 theorem IsQuot.ae_mem (h : IsQuot H H' μ) : ∀ᵐ g ∂μ, g ∈ H' := by
   obtain ⟨β, e⟩ := Haar.exists_density h.small h.small.isHaar
   refine (e μ h.sfinite H'ᶜ h.large.closed.measurableSet.compl fun a ha g => ?_).trans
@@ -168,13 +150,6 @@ theorem IsQuot.trans (h : IsQuot H H' μ) (h' : IsQuot H' H'' μ') : IsQuot H H'
   refine ⟨h.small, h'.large, h.subset.trans h'.subset, inferInstance, _, h.small.isHaar, ?_⟩
   rw [← Measure.mconv_assoc]
   exact h'.isHaar (h.isHaar h.small.isHaar)
-
-theorem IsQuot.measure_pos (h : IsQuot H H' μ) (hS : IsOpen S) (inv : LeftInv H (· ∈ S)) (ne : (S ∩ H').Nonempty) : 0 < μ S := by
-  have := h.sfinite
-  refine pos_iff_ne_zero.2 fun z => (h.large.measure_pos (h.isHaar h.small.isHaar) hS ne).ne' ?_
-  rw [Haar.mconv_apply hS.measurableSet]
-  exact lintegral_eq_zero_of_ae_eq_zero ((isHaar_ae_mem h.small.isHaar).mono fun a ha =>
-    measure_mono_null (fun g hg => (inv a ha g).mp hg) z)
 
 theorem IsQuot.measure_lt_top (h : IsQuot H H' μ) {C : Set (G k n)} (hC : IsCompact C)
     (sub : ∀ g ∈ S, g ∈ H' → ∃ u ∈ H, u * g ∈ C) : μ S < ∞ := by
@@ -192,15 +167,6 @@ theorem IsQuot.measure_lt_top (h : IsQuot H H' μ) {C : Set (G k n)} (hC : IsCom
   obtain ⟨u, hu, hc⟩ := sub g hS hg
   refine le_of_le_of_eq (measure_mono ?_) (Haar.measure_mul_right h.small h.small.isHaar hu ((· * g) ⁻¹' (V * C)))
   exact fun v hv => ⟨v, hv, u * g, hc, (mul_assoc _ _ _).symm⟩
-
-theorem IsQuot.integrable (h : IsQuot H H' μ) {F : G k n → ℂ} (hF : Continuous F) (inv : LeftInv H (‖F ·‖))
-    {C : Set (G k n)} (hC : IsCompact C) (sub : ∀ g ∈ H', F g ≠ 0 → ∃ u ∈ H, u * g ∈ C) : Integrable F μ := by
-  obtain ⟨A, hA⟩ := hC.exists_bound_of_continuousOn hF.continuousOn
-  refine (integrableOn_iff_integrable_of_support_subset subset_rfl).1 (Measure.integrableOn_of_bounded (M := A)
-    (h.measure_lt_top hC fun g a b => sub g b a).ne hF.aestronglyMeasurable ?_)
-  filter_upwards [ae_restrict_of_ae h.ae_mem, ae_restrict_mem hF.isOpen_support.measurableSet] with g a b
-  obtain ⟨u, hu, hc⟩ := sub g a b
-  exact (inv u hu g).symm.trans_le (hA _ hc)
 
 theorem IsQuot.map (h : IsQuot H H' μ) (φ : G k n →* G k n') (cont : Continuous φ) {H₁ H₁' : Set (G k n')}
     (closed : IsClosed H₁) (closed' : IsClosed H₁') (image : φ '' H = H₁) (bij : Set.BijOn φ H' H₁') :

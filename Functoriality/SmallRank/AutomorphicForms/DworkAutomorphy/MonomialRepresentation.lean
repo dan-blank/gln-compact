@@ -45,36 +45,6 @@ lemma actsOnRootsOfUnityByPow_of_natCast {g : G} {a : ZMod N} {b : ℕ} (h : (b 
   rw [hg z hz, ← h, ZMod.val_natCast]
   exact pow_eq_pow_mod b hz
 
-lemma exists_sig {K : Fld} {P : Ideal Zb} [hP : P.IsPrime] {u : ℕ} (hNp : N.Prime) (hn : 0 < n)
-    (hN : (N : Zb) ∉ P) {φ : G} (hφ : IsFrob K P φ) (hu : orderOf (u : ZMod N) = n)
-    (hq : orderOf (GaloisComparison.qq K P : ZMod N) = n) :
-    ∃ σ : Fin n → G, ∀ i, σ i ∈ Gal K ∧ ActsOnRootsOfUnityByPow N (σ i) ((u : ZMod N) ^ i.val) := by
-  haveI : Fact N.Prime := ⟨hNp⟩
-  haveI : NeZero n := ⟨hn.ne'⟩
-  have hp : IsPrimitiveRoot (GaloisComparison.qq K P : ZMod N) n := hq ▸ IsPrimitiveRoot.orderOf _
-  obtain ⟨k, -, hk⟩ := hp.eq_pow_of_pow_eq_one (ξ := (u : ZMod N))
-    (by rw [← hu]; exact pow_orderOf_eq_one _)
-  refine ⟨fun i => φ ^ (k * i.val), fun i => ⟨pow_mem hφ.1 _,
-    actsOnRootsOfUnityByPow_of_natCast (b := (GaloisComparison.qq K P) ^ (k * i.val)) ?_ fun z hz => frob_pow hN hφ hz _⟩⟩
-  rw [Nat.cast_pow, pow_mul, hk]
-
-lemma sig_inj {u : ℕ} (hNp : N.Prime) (hu : orderOf (u : ZMod N) = n) {σ : Fin n → G}
-    (hσ : ∀ i : Fin n, ActsOnRootsOfUnityByPow N (σ i) ((u : ZMod N) ^ i.val)) {i j : Fin n}
-    (h : (σ i)⁻¹ * σ j ∈ Gal (cyc N)) : i = j := by
-  haveI : Fact N.Prime := ⟨hNp⟩
-  haveI : NeZero N := ⟨hNp.ne_zero⟩
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot Qb N
-  have h1 := mem_Gal_cyc.1 h ζ hζ.pow_eq_one
-  have h2 : σ j ζ = σ i ζ := by
-    have := congrArg (σ i) h1
-    rwa [AlgEquiv.mul_apply, AlgEquiv.aut_inv, AlgEquiv.apply_symm_apply] at this
-  rw [hσ j ζ hζ.pow_eq_one, hσ i ζ hζ.pow_eq_one] at h2
-  have h3 := hζ.pow_inj (ZMod.val_lt _) (ZMod.val_lt _) h2
-  have h4 : (u : ZMod N) ^ j.val = (u : ZMod N) ^ i.val := ZMod.val_injective N h3
-  have h5 := pow_injOn_Iio_orderOf (x := (u : ZMod N)) (by simpa [hu] using j.2)
-    (by simpa [hu] using i.2) h4
-  exact (Fin.ext h5).symm
-
 variable {K M : Fld} {σ : Fin n → G} {θ : G → (Ol l)ˣ} {W0 : Rep n (Ol l)}
 
 lemma perm_col (hcn : Gal M ≤ Gal (cyc N))

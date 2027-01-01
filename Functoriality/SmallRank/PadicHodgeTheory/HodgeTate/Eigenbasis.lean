@@ -197,15 +197,4 @@ theorem ht_core {n} {H : Subgroup (Γ p)} (ho : IsOpen (H : Set (Γ p))) {ρ : L
     simp
   · rw [sum_eq_zero fun j _ => by simp [show i ≠ j from fun e => hi (e ▸ j.2)],
       Multiset.count_eq_zero.2 (mt Multiset.mem_toFinset.2 hi)]
-theorem ht_basis {n} {H : Subgroup (Γ p)} (ho : IsOpen (H : Set (Γ p))) {ρ : LRep p n} {M : Multiset ℤ}
-    (h : HasHT H ρ 1 M) (hM : M.card = n) : ∃ (a : Fin n → ℤ) (A : GL (Fin n) ℂ_[p]) (H' : Subgroup (Γ p)),
-    IsOpen (H' : Set (Γ p)) ∧ H' ≤ H ∧ univ.val.map a = M ∧ ∀ g ∈ H', (ρ g).val.map io * A.val.map (σC g) *
-      Matrix.diagonal (fun i => io ((epsL g ^ a i : (Qp p)ˣ) : Qp p)) = A.val := by
-  obtain ⟨a, x, h1, h2, li⟩ := ht_core hT ho h hM
-  obtain ⟨H', o', le, ey⟩ := nu_eig ho a x h2
-  obtain ⟨A, hA⟩ : IsUnit (Matrix.of fun l j => nu 1⁻¹ (x j l)) := Matrix.linearIndependent_cols_iff_isUnit.1 li
-  refine ⟨a, A, H', o', le, h1, fun g hg => ?_⟩
-  ext l j
-  rw [Matrix.mul_diagonal, hA, mul_comm]
-  exact congrFun (ey g hg j) l
 end WeilDeligneTheory.S

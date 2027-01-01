@@ -63,7 +63,6 @@ theorem ad_pos (g : GA K ι) : 0 < ad g := ideleNorm_pos₂ _
 theorem ad_mul (a b : GA K ι) : ad (a * b) = ad a * ad b := by rw [ad, adelicDet_mul, ideleNorm_mul₃]; rfl
 theorem absDet_adelicInvTranspose (g : GA K ι) : ad (iT g) = (ad g)⁻¹ := by rw [ad, det_adelicInvTranspose, ideleNorm_inv]; rfl
 theorem ad_rat (γ : GL ι K) : ad (rationalToAdelicGL₄ K ι γ) = 1 := by rw [ad, adelicDet_rational, ideleNorm_principal_eq_one]
-theorem absDet_scalarIdele (t : IdeleGroup₃ K) : ad (scA t : GA K ι) = abI t ^ Fintype.card ι := by rw [ad, adelicDet_adelicScalar, idelicNorm_pow]
 theorem ad_a (τ : ℝ) : ad (scA (aI τ) : GA K ι) = Real.exp (nd K ι * τ) := abDet_a τ
 theorem ad_eq (g : GA K ι) : ad g = Real.exp (nd K ι * tG g) := (exp_logNormDet g).symm
 theorem ad_cont : Continuous (ad : GA K ι → ℝ) := abDet_cont

@@ -129,9 +129,6 @@ theorem add (hD : IsBalanced D) (hE : IsBalanced E) : IsBalanced (D + E) :=
 theorem smul (hD : IsBalanced D) (c : ℝ) : IsBalanced (c • D) :=
   ⟨hD.1.smul c, hD.2.const_smul c, fun u => by simp [hD.3, mul_div_assoc]⟩
 
-theorem sub (hD : IsBalanced D) (hE : IsBalanced E) : IsBalanced (D - E) := by
-  simpa [sub_eq_add_neg] using hD.add (hE.smul (-1))
-
 theorem sum {ι : Type*} (s : Finset ι) {D : ι → ℝ → ℝ} (h : ∀ i ∈ s, IsBalanced (D i)) :
     IsBalanced (∑ i ∈ s, D i) :=
   Finset.sum_induction _ _ (fun _ _ => add) zero h
@@ -164,9 +161,6 @@ theorem zero : IsNullDivisor 0 := ⟨.zero, .zero, le_rfl⟩
 theorem add (hN : IsNullDivisor N) (hM : IsNullDivisor M) : IsNullDivisor (N + M) :=
   ⟨hN.1.add hM.1, hN.2.add hM.2, add_nonneg hN.3 hM.3⟩
 
-theorem sub (hN : IsNullDivisor N) (hM : IsNullDivisor M) (h : M ≤ N) : IsNullDivisor (N - M) :=
-  ⟨hN.1.sub hM.1, hN.2.sub hM.2, sub_nonneg.2 h⟩
-
 theorem smul (hN : IsNullDivisor N) (hc : 0 ≤ c) : IsNullDivisor (c • N) :=
   ⟨hN.1.smul c, hN.2.smul c, smul_nonneg hc hN.3⟩
 
@@ -197,10 +191,6 @@ theorem zero : IsBalancedDivisor 0 := ⟨.zero, IsBalanced.zero.3⟩
 
 theorem add (hN : IsBalancedDivisor N) (hM : IsBalancedDivisor M) : IsBalancedDivisor (N + M) :=
   ⟨hN.1.add hM.1, (hN.isBalanced.add hM.isBalanced).3⟩
-
-theorem sub (hN : IsBalancedDivisor N) (hM : IsBalancedDivisor M) (h : M ≤ N) :
-    IsBalancedDivisor (N - M) :=
-  ⟨hN.1.sub hM.1 h, (hN.isBalanced.sub hM.isBalanced).3⟩
 
 theorem smul (hN : IsBalancedDivisor N) (hc : 0 ≤ c) : IsBalancedDivisor (c • N) :=
   ⟨hN.1.smul hc, (hN.isBalanced.smul c).3⟩

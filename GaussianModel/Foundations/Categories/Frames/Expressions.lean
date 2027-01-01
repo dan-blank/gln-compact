@@ -16,18 +16,8 @@ def IsExpr (X : Z → SumSubobject (ι.obj V) κ) : Prop :=
 namespace IsExpr
 variable {A}
 
-theorem const {Y : SumSubobject _ κ} : strict ι V Y → IsExpr A fun _ => Y := fun ⟨U, m, e⟩ =>
-  ⟨U, m, fun _ => ⊤, .strict ⟨U, 𝟙 U, by simp⟩, fun _ => (rep_top.trans e).symm⟩
-
 theorem map (f : Mat κ ν) : IsExpr A X → IsExpr A fun u => (X u).map f := fun ⟨U, m, Y, h, e⟩ =>
   ⟨U, f.app m, Y, h, fun u => by ext; simp [e, map_app]⟩
-
-theorem back (n : κ → (U ⟶ V)) : IsExpr A X → Expression ι A fun u => back (fun i => ι.map (n i)) (X u) := fun ⟨_, m, _, h, e⟩ => by
-  convert (h.img (strictMap (biproduct.lift m))).preimg (strictMap (biproduct.lift n))
-  exact ext_elems fun a => by simp only [mem_back, e, mem_rep, mem_preimg, mem_img, ← (ev_map_sum ι V).1.eq_iff, ← ev_comp, ← ι.map_comp, biproduct.lift_π]
-
-theorem fibre {X' : Z → SumSubobject (ι.obj V) ν} (f : Mat κ ν) : IsExpr A X → IsExpr A X' → IsExpr A fun u => X u ⊓ (X' u).comap f := fun ⟨U, m, _, h, e⟩ k =>
-  ⟨U, m, _, h.inf (k.back (f.app m)), fun u => by ext; simp [e, map_app]; grind⟩
 
 end IsExpr
 end

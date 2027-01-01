@@ -15,12 +15,6 @@ def Maps (a b : G) (f : Matrix ι κ A) : Prop := ∀ j k, f j k ∈ 𝒜.deg (b
 
 variable {f f' : Matrix ι κ A} {g : Matrix κ μ A}
 theorem Maps.mul [Fintype κ] (h : 𝒜.Maps a b f) (k : 𝒜.Maps b c g) : 𝒜.Maps a c (f * g) := fun _ _ => sum_mem fun _ _ => mul_mem (h ..) (k ..)
-theorem Maps.add (h : 𝒜.Maps a b f) (k : 𝒜.Maps a b f') : 𝒜.Maps a b (f + f') := fun _ _ => add_mem (h ..) (k ..)
-theorem Maps.neg (h : 𝒜.Maps a b f) : 𝒜.Maps a b (-f) := fun _ _ => neg_mem (h ..)
-theorem Maps.sub (h : 𝒜.Maps a b f) (k : 𝒜.Maps a b f') : 𝒜.Maps a b (f - f') := fun _ _ => sub_mem (h ..) (k ..)
-theorem Maps.zero : 𝒜.Maps a b (0 : Matrix ι κ A) := fun _ _ => zero_mem _
-theorem Maps.cast {a' b'} (h : 𝒜.Maps a b f) (e : b - a = b' - a' := by degrees) : 𝒜.Maps a' b' f := fun _ _ => e ▸ h ..
-
 namespace Mod
 variable (T : 𝒜.Mod Λ) {S : 𝒜.Mod Λ} [Fintype ι]
 
@@ -107,16 +101,7 @@ structure Layout (Λ : Type) where
   spare : Site ↪ Site
   ne (j s) : legs j ≠ spare s
 
-abbrev Forms.Expansion.rep [Fintype Λ] {C : Forms τ A G} {C' : Forms τ B G'} (E : C.Expansion C' Λ) (L : Layout Λ) : C.graded.Rep C'.graded where
-  κ a := (E.place a).κ
-  deg := E.deg
-  mat a b := (Place.expand L.legs _ _ (E.mat a b)).comp (shift L.spare).toAddMonoidHom
-  maps h _ _ := Place.expand_mem _ _ (shift_mem h _) E.entries ..
-  mul {a b c f g} h k := (Place.expand_mul _ _ _ (shift_mem h _ (by simp [L.ne])) (shift_mem (T := .univ) k _) E.mul).trans (congrArg _ (map_mul ..).symm)
-
 variable (P : (τ → A) → Prop) [RingClosed P]
-
-abbrev Forms.numbers : Forms τ A Unit := ⟨fun _ => P, RingClosed.one, RingClosed.mul⟩
 
 variable (𝔽) in
 def Action := Legs.ring P →+* 𝔽
@@ -163,9 +148,6 @@ theorem mat_mul (h : Entries P g) (k : Entries P f) : ρ.mat l O Q g * ρ.mat l 
 theorem mat_shift (h : Entries P f) (e) : (ρ.shift e).mat l Q R f = ρ.mat (l.trans e) Q R f := by
   rw [mat, mat, ← Place.mat_shift]; exact Matrix.ext fun _ _ => ρ.op_shift (Place.mat_mem Q R h ..) e
 end
-
-abbrev value {M : Type} [AddCommGroup M] [Module K M] (φ : 𝔽ᵐᵒᵖ →+* Module.End K M) : (Forms.numbers P).graded.Mod K :=
-  .of (fun _ => M) (fun _ _ f _ => φ (.op (ρ.op f))) (by simp) (fun _ _ _ _ h k _ => by simp [ρ.op_add h k]) fun _ _ _ _ _ h k _ _ => by simp [ρ.op_mul h k]
 
 end Action
 end Arakelov

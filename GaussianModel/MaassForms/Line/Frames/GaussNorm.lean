@@ -55,12 +55,6 @@ theorem gauss_le (l : ∀ s, ‖(taylor (F.pos b) h).coeff s‖ * ((ℓ : ℝ) ^
   obtain ⟨s, e⟩ := exists_eq_gaussNorm (NormedField.toAbsoluteValue E) ((ℓ : ℝ) ^ j) (taylor (F.pos b) h)
   rw [gauss_eq, e]; exact l s
 
-theorem gauss_add_le (g h) : F.gauss b j (g + h) ≤ max (F.gauss b j g) (F.gauss b j h) := by
-  simp only [gauss_eq, map_add]; exact isNonarchimedean_gaussNorm (NormedField.toAbsoluteValue E) isNonarchimedean_norm (radius_pos j).le _ _
-
-theorem gauss_sum_le {I : Type*} {s : Finset I} {h : I → E[X]} (p : 0 ≤ t) (l : ∀ u ∈ s, F.gauss b j (h u) ≤ t) : F.gauss b j (∑ u ∈ s, h u) ≤ t :=
-  sum_induction _ (F.gauss b j · ≤ t) (fun _ _ x y => (F.gauss_add_le _ _).trans (max_le x y)) (by simpa) l
-
 @[simp] theorem gauss_C (z : E) : F.gauss b j (C z) = ‖z‖ := by rw [gauss_eq, taylor_C, gaussNorm_C]; rfl
 
 @[simp] theorem gauss_smul (z : E) : F.gauss b j (z • h) = ‖z‖ * F.gauss b j h := by simp [smul_eq_C_mul]
@@ -72,32 +66,8 @@ theorem gauss_sum_le {I : Type*} {s : Finset I} {h : I → E[X]} (p : 0 ≤ t) (
   · exact le_trans (by simp) (F.le_gauss b j _ 1)
   · exact le_trans (by simp) (F.le_gauss b j _ 0)
 
-theorem gauss_mono (l : j ≤ r) (d : b - c ∈ disc ℓ r) : F.gauss b j h ≤ F.gauss c r h := by
-  conv_lhs => rw [← sum_taylor_eq h (F.pos c)]
-  refine F.gauss_sum_le (by positivity) fun s _ => le_trans ?_ (F.le_gauss c r h s)
-  rw [map_mul, map_pow, gauss_C, gauss_X_sub_C]
-  gcongr; exact max_le (zpow_le_zpow_right₀ one_lt_prime.le l) (F.norm_pos_sub_le.2 d)
-
-theorem schwarz {s : ℕ} (e : ℕ) (q : j + e = r) (d : b - a ∈ disc ℓ j) (z : (X - C (F.pos a)) ^ s ∣ h) : (ℓ ^ e) ^ s * F.gauss b j h ≤ F.gauss b r h := by
-  obtain ⟨g, rfl⟩ := z
-  simp only [map_mul, map_pow, gauss_X_sub_C, max_eq_left (F.norm_pos_sub_le.2 d)]
-  grw [← le_max_left, F.gauss_mono (b := b) (c := b) (j := j) (r := r) (by omega) (by simp), ← q, zpow_add₀ prime_pos.ne', zpow_natCast]
-  apply le_of_eq; ring
-
 theorem gauss_zeros (n) : F.gauss b j (F.zeros n) = ∏ a ∈ n.support, max ((ℓ : ℝ) ^ j) ‖F.pos b - F.pos a‖ ^ n a := by
   simp [zeros, Finsupp.prod]
-
-theorem gauss_zeros_eq_pow (e : ∀ a, n a ≠ 0 → max ((ℓ : ℝ) ^ j) ‖F.pos b - F.pos a‖ = t) : F.gauss b j (F.zeros n) = t ^ n.degree := by
-  rw [gauss_zeros, Finsupp.degree_apply, ← prod_pow_eq_pow_sum]
-  exact prod_congr rfl fun a m => by rw [e a (by simpa using m)]
-
-theorem max_norm_congr (d : a - c ∈ disc ℓ j) : max ((ℓ : ℝ) ^ j) ‖F.pos a‖ = max ((ℓ : ℝ) ^ j) ‖F.pos c‖ := by
-  have {a c} (d : a - c ∈ disc ℓ j) : max ((ℓ : ℝ) ^ j) ‖F.pos a‖ ≤ max ((ℓ : ℝ) ^ j) ‖F.pos c‖ := max_le (le_max_left ..) (by
-    grw [← sub_add_cancel (F.pos a) (F.pos c), norm_add_le_max, F.norm_pos_sub_le.2 d])
-  exact (this d).antisymm (this (sub_mem_comm_iff.1 d))
-
-theorem gauss_zeros_of_disc (d : ∀ a, n a ≠ 0 → a - c ∈ disc ℓ j) : F.gauss b j (F.zeros n) = max ((ℓ : ℝ) ^ j) ‖F.pos b - F.pos c‖ ^ n.degree :=
-  F.gauss_zeros_eq_pow fun a m => by simp only [← map_sub]; exact (F.max_norm_congr (by simpa using d a m)).symm
 
 theorem gauss_zeros_eq_eval (d : ∀ a, n a ≠ 0 → a - b ∉ disc ℓ j) : F.gauss b j (F.zeros n) = ‖(F.zeros n).eval (F.pos b)‖ := by
   rw [gauss_zeros, eval_zeros, Finsupp.prod, norm_prod]

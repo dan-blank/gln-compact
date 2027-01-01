@@ -42,40 +42,7 @@ def GG : Set (F ≃ₐ[F1] F) :=
 
 variable {k1 KK F1 F}
 
-theorem exists_symm_algebraMap_eq_of_mem_gg {σ : F ≃ₐ[F1] F} (hσ : σ ∈ GG KK F1 F) (c : KK) :
-    ∃ c' : KK, σ.symm (algebraMap KK F c) = algebraMap KK F c' := by
-  have : algebraMap KK F c ∈ Set.range (fun c : KK => σ (algebraMap KK F c)) := by
-    rw [show Set.range (fun c : KK => σ (algebraMap KK F c)) = Set.range (algebraMap KK F) from hσ]
-    exact ⟨c, rfl⟩
-  obtain ⟨c', hc'⟩ := this
-  exact ⟨c', by rw [← hc']; simp⟩
-
-def galoisActPlace (σ : F ≃ₐ[F1] F) (hσ : σ ∈ GG KK F1 F) (V : HPlace KK F) : HPlace KK F :=
-  ⟨V.1.comap (σ.symm : F →+* F), fun c => by
-      obtain ⟨c', hc'⟩ := exists_symm_algebraMap_eq_of_mem_gg hσ c
-      show (σ.symm : F →+* F) (algebraMap KK F c) ∈ V.1
-      rw [show (σ.symm : F →+* F) (algebraMap KK F c) = σ.symm (algebraMap KK F c) from rfl, hc']
-      exact V.2.1 c',
-    fun h => V.2.2 (by
-      ext a
-      simp only [ValuationSubring.mem_top, iff_true]
-      have : σ a ∈ V.1.comap (σ.symm : F →+* F) := by rw [h]; exact ValuationSubring.mem_top _
-      simpa using this)⟩
-
 variable (k1 KK F1 F)
-
-def C3 : Prop :=
-  IsModel k1 KK F1 F → Countable k1 → Uncountable KK →
-    (∀ V W : HPlace KK F, Off (F1 := F1) V → Off (F1 := F1) W → ∃ σ, ∃ hσ : σ ∈ GG KK F1 F, galoisActPlace σ hσ V = W) ∧
-    ({V : HPlace KK F | Off (F1 := F1) V}.Infinite ∨ {V : HPlace KK F | Off (F1 := F1) V} = ∅)
-
-def C4 : Prop :=
-  IsModel k1 KK F1 F → Countable k1 → Uncountable KK →
-  ∀ e : HPlace k1 F1 → HPlace KK F, (∀ x, Over x (e x)) →
-  ∀ D : HDiv KK F,
-    {c : Pic KK F | ∃ σ, ∃ hσ : σ ∈ GG KK F1 F,
-      c = QuotientAddGroup.mk (D.mapDomain (galoisActPlace σ hσ))}.Finite →
-    ∃ D1 : HDiv k1 F1, D - D1.mapDomain e ∈ Prin KK F
 
 end UltralimitFunctionField
 end G

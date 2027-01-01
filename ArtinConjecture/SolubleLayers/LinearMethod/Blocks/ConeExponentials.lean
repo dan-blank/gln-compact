@@ -122,22 +122,6 @@ theorem ker_shift (h : Shift k δ' δ) (w : ∀ σ, ∀ i < k σ, wt δ σ + i =
     · rw [LinearMap.ker_eq_bot.2 (F.shift_injective hp b (by
         rw [wtPoly, Fintype.prod_eq_single σ fun τ n => by simp [n]]; simpa [a.wt_eq] using u.isRegular))]; exact bot_le
 
-theorem exp_change (F' : Frame K) {c : ℂ_[p]} {w : weil K} {n : ℕ} (hl : F'.l σ = c • F.l σ) (ht : F'.pt σ = F.pt σ * w)
-    (h : wt δ σ = n) : (cp p R c * algebraMap _ R (σ (recip w))) ^ n • F'.exp δ σ = (δ (recip w) : R) • F.exp δ σ := by
-  obtain rfl | n0 := eq_or_ne n 0
-  · have S : Shift 0 δ δ := fun u => by simp
-    have := fun F : Frame K => (F.shift_self S _).symm.trans (Sen.shift_exp_zero F hp S h le_rfl)
-    simp only [this, smul_zero]
-  obtain ⟨s, b, P, v, e⟩ := Sen.exp_spec F hp h
-  have V := congrArg (Sen.val F σ) (P w)
-  simp only [map_mul, map_pow, Sen.val_ell F hp, zero_pow n0, map_sub, map_smul, v, smul_eq_mul] at V
-  have i : algebraMap _ R (σ (recip w)) ^ n * algebraMap _ R (σ (recip w) ^ n)⁻¹ = 1 := by rw [← map_pow, ← map_mul, mul_inv_cancel₀ (by simp), map_one]
-  rw [e, F'.cls_isPolar (s := cp p R c ^ n • s) (c := b) hp h fun u => by
-    rw [ell, hl, Per.map_smul, ← ell, smul_pow, smul_mul_assoc, P u, smul_comm u.1, smul_sub, smul_comm],
-    ht, mul_smul, Sen.fontaineMap_pt_smul_eq_val, smul_comm w.1, map_smul, smul_smul, smul_eq_mul, mul_pow]
-  exact congrArg (· • F'.exp δ σ) (by
-    linear_combination cp p R c ^ n * (algebraMap _ R (σ (recip w)) ^ n * V + (δ (recip w) : R) * Sen.val F σ (w.1 • s) * i))
-
 theorem eigen_iff (x : Per p R) : (∀ w : weil K, w.1 • x = algebraMap _ R (∏ σ : Emb p K, σ (recip w) ^ k σ) • x) ↔
     ∃ a : R, x = a • ∏ σ, F.ell R σ ^ k σ := by
   have e : ∀ u : Kˣ, algebraMap _ R (∏ σ : Emb p K, σ u ^ k σ) = Sen.xz R (k ·) u := by simp [Sen.xz_apply, mono]

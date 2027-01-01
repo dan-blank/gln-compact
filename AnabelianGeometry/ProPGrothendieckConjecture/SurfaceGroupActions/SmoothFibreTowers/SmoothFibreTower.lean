@@ -210,14 +210,4 @@ theorem smoothFibreTower_level_of_cz {G : Type} [Group G] (r : Y.Q →* G) {h : 
       exact (lt_of_mul_lt_mul_left' this).trans_le (rg 1 W v u hu k)
     exact ⟨1, 0, W, key a h1, key b h2⟩
 end
-theorem smt_of_tw (hW : SurfaceActionWeightCriterion.SmoothFibreTower) (p : ℕ) [Fact p.Prime] (Y : SurfaceActionWeightCriterion.ClosedProPSurfaceGroup p) : SmoothFibreForms p Y.Q (tp Y.a) (tp Y.b) := by
-  intro _ G _ _ r h x S ρ F _ hc k0
-  obtain ⟨r0, T, i, h1, h2, h3, h4, h5⟩ := hW p Y S k0
-  obtain ⟨t, mt, it⟩ : S.t ∈ (fx (Qb p) T.af ⊤).map i := h2 ▸ (S.curveCondition 0).1
-  obtain ⟨D, d⟩ := exists_derivation_apply_eq_one₂ S.tr (isAlgebraic_adjoin_transcendental S.tr)
-  obtain ⟨D', d'⟩ := exists_derivation_apply_eq_one T i mt D (by rw [← it] at d; exact d)
-  refine ⟨T, t, h1, fun l => ?_⟩
-  obtain ⟨ω, c⟩ := (hc l).2
-  exact smoothFibreTower_level_of_cz ⟨k0, r0, h1, h2, h3, h4, h5, mt, it, d, d'⟩ (r l) c
-theorem smt_of_kt_of_tw : SurfaceActionWeightCriterion.CurveGroupComparison → SurfaceActionWeightCriterion.SmoothFibreTower → ∀ (p : ℕ) [Fact p.Prime] (Y : SurfaceActionWeightCriterion.ClosedProPSurfaceGroup p), SmoothFibreForms p Y.Q (tp Y.a) (tp Y.b) := fun _ => smt_of_tw
 end ProPGrothendieck.SurfaceActionLimitTower.J

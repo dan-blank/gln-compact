@@ -14,8 +14,6 @@ def PencilGaussBound : Prop := ∀ (Ω : Type) [Field Ω] [Algebra ℂ_[p] Ω] (
     (∀ y : Fin n → G.CC, Spec p y0 y → ∑ j, G.θ j * ap p (w j) y = 0 → ‖ap p l y‖ ≤ C1 * ‖fun j => ap p (w j) y‖) →
     ∀ y : Fin n → ℂ_[p], Spec p y0 y → ‖ap p l y‖ ≤ C1 * ‖fun j => ap p (w j) y‖
 
-def Bd (U : Ultrafilter ℕ) {CC : ℕ → Type} [∀ t, NormedField (CC t)] (x : ∀ t, CC t) : Prop :=
-  ∃ B : ℝ, ∀ᶠ t in (U : Filter ℕ), ‖x t‖ ≤ B
 abbrev BigradedPolynomial (n : ℕ) : Type := MvPolynomial (Fin n ⊕ Fin n) ℂ_[p]
 def Supp {Ω : Type} [Field Ω] [Algebra ℂ_[p] Ω] {n : ℕ} (Ch : BigradedPolynomial p n) (y : Fin n → Ω) : Prop :=
   ∀ t w : Fin n → Ω, ∑ i, t i * y i = 0 → ∑ i, w i * y i = 0 → MvPolynomial.aeval (Sum.elim t w) Ch = 0

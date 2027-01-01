@@ -1,5 +1,10 @@
 import GaussianModel.Foundations.Moduli.Integers.Smooth
-import GaussianModel.Foundations.Moduli.Invariant.Main
+import GaussianModel.Foundations.Moduli.Invariant.FlowAction
+import GaussianModel.Foundations.Moduli.Invariant.Points
+import GaussianModel.Foundations.Moduli.Tripod.Main
+import GaussianModel.Foundations.Moduli.Subcurve.Swaps
+import GaussianModel.Foundations.Moduli.Integers.Fields
+import GaussianModel.Foundations.Lines.Main
 import GaussianModel.Foundations.Moduli.Subcurve.Swaps
 
 noncomputable section

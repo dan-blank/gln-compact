@@ -97,12 +97,6 @@ theorem Over.homog_mem {F : P.Family ι} {ψ : MvPolynomial ι k →+* x.ideal.R
   rw [← Ideal.algebraMap_residueField_eq_zero, e]
   simp [F.denom_notMem.2 d]
 
-theorem homog_mem (h : x ∈ P.zeros (F.ideal c)) : (F.homog p).val ∈ x.ideal ↔ p.eval c = 0 := by
-  refine (Over.homog_mem (ψ := (algebraMap k _).comp (eval c)) ⟨by simp [← IsScalarTower.algebraMap_apply], fun i => ?_⟩ (F.den_notMem h)).trans (by simp)
-  have := Ideal.algebraMap_residueField_eq_zero.2 (F.mem_zeros.1 h i)
-  rw [map_sub, sub_eq_zero] at this
-  simp [this, Algebra.smul_def, ← IsScalarTower.algebraMap_apply]
-
 theorem homog_mem_pt (y : (F.fibre a).Point) : (F.homog p).val ∈ ((F.fibreMap a).pt y).ideal ↔ algebraMap K _ (p.aeval a) ∈ y.ideal := by
   obtain ⟨n, e⟩ := (F.over_fibre a).homog p
   rw [Map.mem_pt _ (F.homog p).mem, e, y.isPrime.mul_mem_iff_mem_or_mem]

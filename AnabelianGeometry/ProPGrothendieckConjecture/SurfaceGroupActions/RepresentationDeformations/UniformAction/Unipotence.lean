@@ -49,39 +49,4 @@ theorem iteratedDifference_comp_action_sub_eq_zero (e : X.E) (k : ℕ) : ∀ h :
     refine funext fun y => zmod_hom_action_eq (isLocallyConstant_iteratedDifference_append c l y) (fun a b => ?_) e x
     have : IteratedDifference₂ [a * b] h = IteratedDifference₂ [b, a] h + (IteratedDifference₂ [a] h + IteratedDifference₂ [b] h) := funext fun y => by simp only [IteratedDifference₂, Pi.add_apply, mul_assoc]; ring
     rw [B.dl_append, this, B.iteratedDifference_add₄, B.iteratedDifference_add₄, ← B.dl_append, ← B.dl_append, ← B.dl_append, K _ (by simp [n']), zero_add, Pi.add_apply]
-theorem unipotent_of_dual_basis_norm_le_one {N : Subgroup X.Q} [N.Normal] {L : ℕ} (ly : IsDifferenceNilpotentLayer N L) {ι : Type} [Fintype ι] [DecidableEq ι] {ρ : X.E →* Matrix ι ι ℚ_[p]} {φ : ι → X.Q → ℚ_[p]} {x : ι → X.Q}
-    (tf : TransformsBy ρ φ) (law : ∀ i, ∀ n ∈ N, ∀ y, φ i (n * y) = φ i n + φ i y) (hx : ∀ i j, φ i (x j) = if i = j then 1 else 0) (b : ∀ i q, ‖φ i q‖ ≤ 1) : Up ρ (L + 1) := by
-  refine ⟨fun s i j => by simpa [hx] using (congrArg norm ((tf.2 j).2 s (x i))).ge.trans (b j _), fun l n i j => ?_⟩
-  have key (l : List X.E) : ∀ k, l.length + k = L + 1 → ∃ f : X.Q → ℤ_[p], Continuous f ∧ (∀ q, (f q : ℚ_[p]) = ∑ i, (l.map fun s => ρ s - 1).prod i j * φ i q) ∧
-      ∀ m : List X.Q, m.length = k → IteratedDifference₂ m (toZMod ∘ f) = 0 := by
-    induction l with
-    | nil =>
-      intro k n
-      let f : X.Q → ℤ_[p] := fun q => ⟨φ j q, b j q⟩
-      have w (n) (a : n ∈ N) (y) : f (n * y) = f n + f y := Subtype.ext (law j n a y)
-      refine ⟨f, (tf.2 j).1.subtype_mk _, fun q => by simp [f, one_apply], fun m a => ?_⟩
-      obtain _ | ⟨u, m⟩ := m
-      · simp at a n; omega
-      funext y
-      have := ly ((fun v => (toZMod ∘ f) (v * (y⁻¹ * u * y))) - toZMod ∘ f) (fun v q a => by
-        simp only [Pi.sub_apply, Function.comp]
-        rw [show v * q = v * q * v⁻¹ * v by simp, mul_assoc _ v, w _ (Subgroup.Normal.conj_mem ‹_› q a v), w _ (Subgroup.Normal.conj_mem ‹_› q a v), map_add, map_add]
-        ring) m (by simp at a n; omega)
-      rw [B.iteratedDifference_sub₅, B.iteratedDifference_mul_right₃] at this
-      simpa [IteratedDifference₂, mul_assoc] using congrFun this y
-    | cons s l ih =>
-      intro k n
-      obtain ⟨f, c, v, K⟩ := ih (k + 1) (by simp at n; omega)
-      refine ⟨f ∘ X.κ s⁻¹ - f, (c.comp (continuous_action_map _)).sub c, fun q => ?_, fun m a => ?_⟩
-      · rw [List.map_cons, List.prod_cons, sub_mul, one_mul]
-        simp only [Pi.sub_apply, Function.comp, PadicInt.coe_sub, v, (tf.2 _).2, Matrix.sub_apply, sub_mul, Finset.sum_sub_distrib, mul_apply, Finset.mul_sum, Finset.sum_mul]
-        rw [Finset.sum_comm]
-        simp only [mul_assoc, mul_left_comm]
-      · rw [← iteratedDifference_comp_action_sub_eq_zero s⁻¹ k _ (isLocallyConstant_toZMod₃.comp_continuous c) K m a]
-        congr 1
-        exact funext fun y => map_sub _ _ _
-  obtain ⟨f, -, v, K⟩ := key l 0 n
-  have := toZMod_eq_zero_iff_norm_lt_one.1 (congrFun (K [] rfl) (x i))
-  rw [PadicInt.norm_def, v] at this
-  simpa [hx] using this
 end ProPGrothendieck.SurfaceGroupOuterActions.C

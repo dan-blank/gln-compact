@@ -24,27 +24,5 @@ theorem finiteDimensional_algebraicClosure_of_essFiniteType {K F : Type} [Field 
   have hr : Module.rank K (algebraicClosure K F) ≤ Module.finrank E F := rank_le key
   exact Module.rank_lt_aleph0_iff.mp (hr.trans_lt (Cardinal.natCast_lt_aleph0))
 
-theorem ConjugationAuxiliaryProofs.algebraicConstantsFinite_holds : PadicSections.G.LevelZeroConjugationFacts.AlgebraicConstantsFinite := by
-  intro p _ L _ _ s
-  let : Algebra (ZMod p) L := ZMod.algebra L p
-  let F := IntermediateField.adjoin (ZMod p) (s : Set L)
-  have : Algebra.EssFiniteType (ZMod p) F :=
-    IntermediateField.essFiniteType_iff.mpr (IntermediateField.fg_adjoin_of_finite s.finite_toSet)
-  have : FiniteDimensional (ZMod p) (algebraicClosure (ZMod p) F) := finiteDimensional_algebraicClosure_of_essFiniteType
-  have : Finite (algebraicClosure (ZMod p) F) := Module.finite_of_finite (ZMod p)
-  apply (Set.finite_range (fun a : algebraicClosure (ZMod p) F => ((a : F) : L))).subset
-  rintro x ⟨hx, n, hn, hxn⟩
-  have hle : Subfield.closure (s : Set L) ≤ F.toSubfield :=
-    Subfield.closure_le.mpr (IntermediateField.subset_adjoin (ZMod p) (s : Set L))
-  have hxF : x ∈ F := hle hx
-  refine ⟨⟨⟨x, hxF⟩, ?_⟩, rfl⟩
-  rw [mem_algebraicClosure_iff']
-  have hp1 : 1 < p ^ n := Nat.one_lt_pow (by omega) (Fact.out : p.Prime).one_lt
-  refine ⟨Polynomial.X ^ (p ^ n) - Polynomial.X, Polynomial.monic_X_pow_sub ?_, ?_⟩
-  · rw [Polynomial.degree_X]; exact_mod_cast hp1
-  · simp only [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_X]
-    rw [sub_eq_zero]
-    exact Subtype.ext (by simpa using hxn)
-
 end G
 end PadicSections

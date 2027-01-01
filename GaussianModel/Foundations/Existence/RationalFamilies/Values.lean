@@ -31,8 +31,6 @@ theorem val_mono (h : A ≤ B) : ∀ᵍ x, K.val A x ≤ K.val B x := K.le_iff.1
 variable (A B)
 
 theorem val_top : ∀ᵍ x, K.val (⊤ : K.Sub ι) x = ⊤ := by simpa [rk_eq_card] using K.rk_val (⊤ : K.Sub ι)
-theorem val_bot : ∀ᵍ x, K.val (⊥ : K.Sub ι) x = ⊥ := by simpa using K.rk_val (⊥ : K.Sub ι)
-
 theorem val_map (f : Mat ι κ) : ∀ᵍ x, K.val (A.map f) x = (K.val A x).map f := by
   have := Fintype.ofFinite ι; have := Fintype.ofFinite κ
   obtain ⟨B, e⟩ := K.exists_val ((K.rational A).map f)
@@ -56,10 +54,6 @@ theorem excess_val₂ : ∀ᵍ x, exc (K.val A x) (K.val B x) = exc A B := by
   filter_upwards [K.val_sup A B, K.rk_val (A ⊔ B), K.rk_val B] with x a b c
   rw [exc, exc, ← a, b, c]
 
-theorem dist_val : ∀ᵍ x, dist (K.val A x) (K.val B x) = dist A B := by
-  filter_upwards [K.excess_val₂ A B, K.excess_val₂ B A] with x a b
-  simp only [dist_eq_excess_add_excess, a, b]
-
 theorem val_inf : ∀ᵍ x, K.val (A ⊓ B) x = K.val A x ⊓ K.val B x := by
   filter_upwards [K.val_mono (inf_le_left (a := A) (b := B)), K.val_mono (inf_le_right (a := A) (b := B)), K.excess_val₂ A B, K.rk_val (A ⊓ B),
     K.rk_val A] with x a b c d e
@@ -81,12 +75,8 @@ omit [Finite ι] in
 theorem congr (h : K.HasVal A a) (e : ∀ᵍ x, a x = b x) : K.HasVal A b := EventuallyEq.trans h e
 
 theorem top : K.HasVal (⊤ : K.Sub ι) fun _ => ⊤ := K.val_top
-theorem bot : K.HasVal (⊥ : K.Sub ι) fun _ => ⊥ := K.val_bot
-
 theorem inf (h : K.HasVal A a) (h' : K.HasVal B b) : K.HasVal (A ⊓ B) fun x => a x ⊓ b x := by
   filter_upwards [h, h', K.val_inf A B]; simp +contextual
-theorem sup (h : K.HasVal A a) (h' : K.HasVal B b) : K.HasVal (A ⊔ B) fun x => a x ⊔ b x := by
-  filter_upwards [h, h', K.val_sup A B]; simp +contextual
 theorem map (h : K.HasVal A a) (f : Mat ι κ) : K.HasVal (A.map f) fun x => (a x).map f := by filter_upwards [h, K.val_map A f]; simp +contextual
 theorem comap (h : K.HasVal A a) (f : Mat κ ι) : K.HasVal (A.comap f) fun x => (a x).comap f := by
   filter_upwards [h, K.val_comap A f]; simp +contextual
@@ -103,16 +93,8 @@ theorem inter {A : α → K.Sub ι} {a : α → X → (k N).Sub ι} (h : ∀ i, 
   finsetInf fun i _ => h i
 theorem pi {A : α → K.Sub ι} {a : α → X → (k N).Sub ι} (h : ∀ i, K.HasVal (A i) (a i)) : K.HasVal (.pi A) fun x => .pi (a · x) :=
   inter fun i => (h i).comap _
-theorem reindex (h : K.HasVal A a) (e : ι ≃ κ) : K.HasVal (A.reindex e) fun x => (a x).reindex e := h.comap _
-theorem prod {B : K.Sub κ} {b} (h : K.HasVal A a) (h' : K.HasVal B b) : K.HasVal (A.prod B) fun x => (a x).prod (b x) := (h.comap _).inf (h'.comap _)
-theorem left (h : K.HasVal A a) : K.HasVal (A.left κ) fun x => (a x).left κ := inter fun _ => h.comap _
 theorem right (h : K.HasVal A a) : K.HasVal (A.right κ) fun x => (a x).right κ := pi fun _ => h
-theorem pow {A : K.Sub Unit} {a} (h : K.HasVal A a) : K.HasVal (A.pow κ) fun x => (a x).pow κ := inter fun _ => h.comap _
-theorem tens {B : K.Sub κ} {b} (h : K.HasVal A a) (h' : K.HasVal B b) : K.HasVal (A.tens B) fun x => (a x).tens (b x) := h.left.inf h'.right
-
 theorem rk_eq (h : K.HasVal A a) : ∀ᵍ x, rk (a x) = rk A := by filter_upwards [h, K.rk_val A] with x e r using e ▸ r
-theorem dist_eq (h : K.HasVal A a) (h' : K.HasVal B b) : ∀ᵍ x, dist (a x) (b x) = dist A B := by
-  filter_upwards [h, h', K.dist_val A B] with x e e' r using e ▸ e' ▸ r
 theorem le_iff (h : K.HasVal A a) (h' : K.HasVal B b) : A ≤ B ↔ ∀ᵍ x, a x ≤ b x :=
   K.le_iff.trans (eventually_congr (by filter_upwards [h, h']; simp +contextual))
 theorem eq_iff (h : K.HasVal A a) (h' : K.HasVal B b) : A = B ↔ ∀ᵍ x, a x = b x :=

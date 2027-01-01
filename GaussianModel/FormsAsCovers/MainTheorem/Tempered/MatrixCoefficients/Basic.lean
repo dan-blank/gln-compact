@@ -24,8 +24,6 @@ theorem shiftW_eq (γ : SL(n, ℂ)) (f : Weights n) : shiftW γ f = Capelli.tran
 
 theorem rights_append (L L') : rights (n := n) (L ++ L') = rights L * rights L' := by simp [rights]
 
-theorem commute_rights (h : ∀ e a b, Commute D (rightF e a b)) (L) : Commute D (rights L) := .list_prod_right _ _ (List.forall_mem_map.2 fun _ _ => h ..)
-
 variable (n) in
 def rightAlg : Subalgebra ℂ (Module.End ℂ (Weights n)) := Algebra.adjoin ℂ {B | ∃ e a b, rightF e a b = B}
 
@@ -36,9 +34,6 @@ theorem commute_rightAlg {B} (h : ∀ e a b, Commute D (rightF e a b)) (m : B �
 
 theorem hasCharacter_of_commute {f} (h : HasCharacter μ f) (c : ∀ e c, Commute (capAt (leftFunDerivation e) c) D) : HasCharacter μ (D f) := fun e z =>
   (LinearMap.congr_fun (c e z).eq f).trans ((congrArg D (h e z)).trans (map_smul ..))
-
-theorem hasCharacter_left {f} (h : HasCharacter μ f) (c : ∀ e a b, Commute D (rightF e a b)) : HasCharacter μ (D f) :=
-  hasCharacter_of_commute h fun e z => capAt_rightF (n := n) e z ▸ (commute_rightAlg c (capAt_mem _ (rightF_mem e) z)).symm
 
 theorem hasCharacter_right {f} (h : HasCharacter μ f) (m : D ∈ rightAlg n) : HasCharacter μ (D f) :=
   hasCharacter_of_commute h fun e z => commute_rightAlg (commute_rightF (capAt_envelope e z)) m
@@ -74,14 +69,6 @@ theorem words (L) (l : N' + L.length ≤ N) : IsCoef σ μ N' fun i => rights L 
     simpa [rights_append] using h.2 (L' ++ L) (by simp; omega)
 
 theorem right (e a b) (l : N' < N := by omega) : IsCoef σ μ N' fun i => rightF e a b (u i) := h.words [(e, a, b)] l
-
-theorem translate {t : κ → GL (Fin n) ℂ} {S} (c : IsCompact S) (sub : S ⊆ invertibles n) (m : ∀ i, Matrix.of.symm (t i).1 ∈ S) :
-    IsCoef σ μ N fun i => Capelli.translate (t i) 1 (u i) :=
-  of_character (fun i => hasCharacter_left (h.character i) (translate_rightF _)) fun L l =>
-    ((h.2 L l).move (Φ := fun z : Mat n × Mat n => times z.1 z.2) isOpen_det isOpen_det (fun _ _ => by unfold times; fun_prop)
-      (fun z m => (Matrix.det_mul (.of z.1) (.of z.2)).trans_ne (mul_ne_zero m.1 m.2)) c sub (m ·.1)).congr fun a g _ => by
-        rw [← Module.End.mul_apply, ← (commute_rights (translate_rightF _) L).eq]
-        simp [shiftW_eq, translate_apply, of_times, mul_assoc]
 
 end IsCoef
 

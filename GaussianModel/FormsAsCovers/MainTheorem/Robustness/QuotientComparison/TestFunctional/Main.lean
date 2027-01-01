@@ -47,13 +47,6 @@ def DeepAbove : Prop := ∀ ε > 0, ∀ᶠ θ in 𝓝[>] 0, ∀ᶠ i in D.𝒰, 
 variable {D e m} (q : DeepAbove z D e m B p Q) (kind : ∀ i, D.κ i = Generic.kind Y z (B i)) (pz : 0 ≤ z.1) (pB : ∀ i, 0 ≤ (B i).1)
 include q kind pz pB
 
-theorem DeepAbove.cx (dom : ∀ᶠ i in D.𝒰, IsAmple ((Y' i).all.rich _) (p i) ∧ Dom ((Y' i).all.rich _) (p i) ((e i).deg (m i) (D.h i)) ∧ Dom ((Y' i).all.rich _) (p i) (a i)) :
-    Ranks.IsDeep (L := fun i => D.stage (R i) i) D.𝒰 fun i => (e i).cx (m i) ((tw _ _ (a i)).obj (Q i)) := fun ε pos => by
-  filter_upwards [q _ (div_pos pos (Proper.price_directImageConstant_pos (d := d) (d' := d'))), Ioc_mem_nhdsGT one_half_pos] with θ k o
-  filter_upwards [k, dom] with i ⟨has, le⟩ ⟨am, x, y⟩
-  rw [kind]
-  exact ⟨(e i).has_cx (m i) pz (pB i) (D.ample i).nef am (has_tw am has _), ((e i).gauge_directImage_le (m i) (D.ample i).nef am.nef x y ⟨o.1.le, o.2⟩).trans ((le_div_iff₀' Proper.price_directImageConstant_pos).1 le)⟩
-
 end
 
 variable {n N : ℕ} [Grand.HasField n] [IsPrincipalIdealRing (𝓞 (Grand.Fld n))] [NeZero N] [NeZero n] {pr : P → Graph.Pair n} {f : Tests.Global.Lattices n N → ℝ} {σ : ℝ}

@@ -32,14 +32,6 @@ structure Over (𝓡 𝓡₁ : Graded ℚ R) (𝓓 : Set ℚ) : Prop where
   fix (t : ℚ) : X.π t t 1 * X.θ t = X.θ t
   formula {t : ℚ} : t ∈ 𝓓 → (X.f t).Over 𝓡 X.T
 
-abbrev transferredModule (B : ℚ → Submodule Λ N.V) : SubquotientModule₂ ℚ R Λ :=
-  ⟨N.V, fun a b s => N.act X.T X.T (X.π a b s), fun t => (N.top X.src).map (N.act X.src X.T (X.θ t)), B⟩
-
-structure Gives (G : Gauge Λ) (𝓓 : Set ℚ) (δ : ℝ≥0∞) (B : ℚ → Submodule Λ N.V) : Prop where
-  bot (t : ℚ) : N.bot X.T ≤ B t
-  le {t : ℚ} : t ∈ 𝓓 → G ((X.transferredModule N B).top t ⊓ B t) ((X.f t).val N X.T) ≤ δ
-  ge {t : ℚ} : t ∈ 𝓓 → G ((X.transferredModule N B).top t ⊓ (X.f t).val N X.T) (B t) ≤ δ
-
 end BoundedRowFormula
 
 variable (R) in

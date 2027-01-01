@@ -118,10 +118,6 @@ theorem IsoOn.mapFormal_bijective (h : X.IsoOn (X.zeros I) f.hom) : Bijective (X
 
 variable [IsNoetherianRing X.A] [Module.Finite X.A N]
 
-theorem ExactOn.mapFormal [Module.Finite X.A P] (e : X.ExactOn (X.zeros I) f.hom g.hom) (h : X.InjOn (X.zeros I) f.hom) (c : ∀ m, g (f m) = 0) :
-    Exact (X.mapFormal I f.hom) (X.mapFormal I g.hom) :=
-  h.formalEmbedding.exact (.of_finite ((Mod.exactOn_iff f g c).1 e)) (by simp [c])
-
 theorem Mod.near_of_forall {S : Submodule X.A N} [N.Homog S] {m : N} (z : x ∈ X.zeros I) (h : ∀ n : ℕ, m ∈ x.near (S ⊔ I ^ n • ⊤)) :
     m ∈ x.near S := N.mem_of_proj_mem fun d => by
   obtain ⟨a, ha, e⟩ := Lefschetz₂.krull (S := S) (m := N.proj d m) z fun n => (h n).elim fun s e =>

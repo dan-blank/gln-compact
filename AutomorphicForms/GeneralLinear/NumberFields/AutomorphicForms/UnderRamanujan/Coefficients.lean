@@ -1,4 +1,8 @@
-import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.UnderRamanujan.CompatibleSystem
+import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.UnderRamanujan.ParameterAndWeight
+import AutomorphicForms.GeneralLinear.NumberFields.Assembly.Frames.BaseChangeFrame
+import AutomorphicForms.GeneralLinear.NumberFields.Parts.Glue
+import GaussianModel.FiniteCovers.Assembly.Purity.WeilNumbers
+import GaussianModel.FiniteCovers.Assembly.Purity.Companions
 import AutomorphicForms.GeneralLinear.NumberFields.RealGroups.InfinitePlaces.BoundedMatrixCoefficient
 import AutomorphicForms.GeneralLinear.NumberFields.RealGroups.InfinitePlaces.ConditionalTheorems
 import AutomorphicForms.GeneralLinear.NumberFields.AutomorphicForms.PotentialAutomorphy.Steps

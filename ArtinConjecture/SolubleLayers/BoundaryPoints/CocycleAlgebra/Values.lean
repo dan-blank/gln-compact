@@ -57,30 +57,6 @@ theorem map (f : R →+* R') : Φ.Scalar (ρ.map f) (f ζ) (f ζ') where
   unit := by simpa using s.unit.map f
   span := span_map_eq_top s.span f
 
-theorem twist {χ : G →* Rˣ} (hH : ∀ h ∈ Φ.H, χ h = 1) (h1 : χ Φ.σ = 1) (h2 : χ (Φ.θ Φ.σ) = 1) :
-    Φ.Scalar (ρ.twist χ) ζ ζ' where
-  triv h hh := by simp [s.triv h hh, hH h hh]
-  σ := by simp [s.σ, h1]
-  θσ := by simp [s.θσ, h2]
-  mul := s.mul
-  unit := s.unit
-  span := by
-    rw [eq_top_iff, ← s.span, Submodule.span_le]
-    rintro _ ⟨g, rfl⟩
-    exact (Submodule.smul_mem_iff' _ (χ g)).1 (Submodule.subset_span ⟨g, rfl⟩)
-
-theorem dual : Φ.Scalar ρ.dual ζ' ζ := by
-  have key : ∀ g (a b : R), a * b = 1 → ρ g = a • 1 → ρ.dual g = b • 1 := fun g a b hab h => by
-    have : b • (ρ g⁻¹ * ρ g) = b • 1 := by rw [← map_mul]; simp
-    rw [h, mul_smul_comm, smul_smul, mul_comm b, hab, one_smul, mul_one] at this
-    simp [this]
-  refine ⟨fun h hh => by simp [s.triv _ (inv_mem hh)], key _ _ _ s.mul s.σ,
-    key _ _ _ (mul_comm ζ _ ▸ s.mul) s.θσ, mul_comm ζ _ ▸ s.mul, by simpa using s.unit.neg, eq_top_iff.2 fun T _ => ?_⟩
-  have : Submodule.span R (Set.range ρ) ≤ (Submodule.span R (Set.range ρ.dual)).comap
-      (transposeLinearEquiv ν ν R R).toLinearMap :=
-    Submodule.span_le.2 (by rintro _ ⟨g, rfl⟩; exact Submodule.subset_span ⟨g⁻¹, by simp⟩)
-  exact this (x := Tᵀ) (s.span ▸ trivial)
-
 variable {a : G → ν → R}
 
 end Scalar

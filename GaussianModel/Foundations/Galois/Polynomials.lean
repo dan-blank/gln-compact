@@ -134,15 +134,4 @@ theorem SubField.IsRoots.apply_mem {R : Set (Ω.Sub ι)} {B} (h : K.IsRoots R) (
   simpa [b] using root_of_root (.of_image N.incl (pack.mono (l.trans N.range_incl.ge))) N.incl σ.toSitedFieldEmbedding (P := N.toLin P) (B := N.toLin B) (p := q) (q := q)
     (by simpa [l x]) (by simpa [l x, f _ _ x]) n o o a a c c (let ⟨t, e⟩ := m; fun _ => by rw [N.toLin.rk_eq b, ← e, r]) (by simpa [b] using m)
 
-theorem FullSupportLabelSampler.exists_point (p : FullSupportLabelSampler Ω) (pack : K.HasPackings) (l : K ≤ N) (σ : PartialFieldEmb N Ω)
-    (f : ∀ (ι : Type) [Finite ι] (X : Ω.Sub ι), K X → σ X = X) (t₀ : p.T) : ∃ t, ∀ {ι : Type} [Finite ι] {A : p.T → Ω.Sub ι},
-      Continuous A → (∀ t t', rk (A t) = rk (A t')) → Rational K p.label A → N (A t₀) → σ (A t₀) = A t := by
-  have := p.label.nonempty
-  refine (exists_common (fun A B => Continuous A ∧ (∀ t t', rk (A t) = rk (A t')) ∧ Rational K p.label A ∧ N (A t₀) ∧ σ (A t₀) = B) ?_ ?_).imp
-    fun t e _ _ _ c r h n => (e ⟨c, r, h, n, rfl⟩).symm
-  · rintro _ _ _ _ _ _ _ _ ⟨c, r, h, n, rfl⟩ ⟨c', r', h', n', rfl⟩
-    exact ⟨by fun_prop, fun t t' => by simp [r t t', r' t t'], h.prod h', N.prod n n', σ.map_prod n n'⟩
-  · rintro _ _ A _ ⟨c, r, h, n, rfl⟩
-    exact ⟨c, SubField.IsRoots.apply_mem ⟨p, A, c, r, h, rfl⟩ pack l σ f ⟨t₀, rfl⟩ n⟩
-
 end GaussianFoundations.Galois

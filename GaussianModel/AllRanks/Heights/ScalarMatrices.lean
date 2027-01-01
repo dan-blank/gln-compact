@@ -64,9 +64,6 @@ protected theorem mul (h : HasLogs e D x) (k : HasLogs e E y) : HasLogs e (D + E
 
 protected theorem inv (h : HasLogs e D x) : HasLogs e (-D) fun i => (x i)⁻¹ := ⟨by simp [h.ne], h.zeros, by simpa using h.poles⟩
 
-protected theorem div (h : HasLogs e D x) (k : HasLogs e E y) : HasLogs e (D - E) fun i => x i / y i := by
-  simpa only [sub_eq_add_neg, div_eq_mul_inv] using h.mul k.inv
-
 protected theorem prod {s : Finset β} {D : β → Weil.Divisor K} {x : β → τ → Qbar} (h : ∀ a ∈ s, HasLogs e (D a) (x a)) :
     HasLogs e (∑ a ∈ s, D a) fun i => ∏ a ∈ s, x a i := by
   induction s using Finset.cons_induction with
@@ -76,9 +73,6 @@ protected theorem prod {s : Finset β} {D : β → Weil.Divisor K} {x : β → �
 protected theorem zpow {c : K} (n : c ≠ 0) {m : τ → ℤ} {t : ℝ} (h : Tendsto (fun i => (m i / τ.N i : ℝ)) τ.𝒰 (𝓝 t)) :
     HasLogs e (t • logs c) fun i => e c ^ m i :=
   ⟨fun _ => zpow_ne_zero _ (by simpa), .zpow c h, by simpa using Poles.zpow (e := e) c⁻¹ h⟩
-
-protected theorem pow {c : K} (n : c ≠ 0) {m : τ → ℕ} {t : ℝ} (h : (Width.N τ).Ratio m t) : HasLogs e (t • logs c) fun i => e c ^ m i := by
-  simpa using HasLogs.zpow (e := e) n (m := (m ·)) h
 
 end HasLogs
 

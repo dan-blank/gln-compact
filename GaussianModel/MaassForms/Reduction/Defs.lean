@@ -10,10 +10,6 @@ variable {F k : Lin} [Tensor F] [Tensor k] {G : HaarGroup} {P : Type} [MulAction
 
 def Onto (ρ : Point F k) : Prop := ∀ ⦃ι : Type⦄ [Finite ι] (Y : k.Sub ι), ∃ X, ρ X = Y
 
-def HasLattices (C : Curve F G P) : Prop := ∀ T ∈ C.frames, ∀ (T' : Frame F G P) (Q : F.Sub Unit) (Θ : F.Sub (Unit ⊕ Unit)),
-  0 < T.width → T'.width = T.width → On T.sitesᶜ Q → GraphIso Θ ⊥ (T.K 0 ⊓ Q) ⊥ (T'.K 0) →
-    (∀ E, T'.K E = Θ.relImage (T.K E ⊓ Q)) → T' ∈ C.frames
-
 structure Conjugate (σ : SitedFieldEmbedding F F) (τ : P → P) (q : ℝ) (T T' : Frame F G P) : Prop where
   width : T'.width = q * T.width
   unit : T'.unit = T.unit / q
@@ -42,9 +38,6 @@ structure Good (ρ : Point F k) (C : Curve F G P) : Prop where
   scaling : ∃ q > 1, ∃ (s : Scaling C q) (σ' : SitedFieldEmbedding k k), Induces ρ s.σ σ'
   apart : StayApart ρ C.frames
 
-theorem Good.lattices [Complete F] [IsRich F] {ρ : Point F k} {C : Curve F G P} (h : Good ρ C) : HasLattices C :=
-  fun T m T' _ _ _ w o i e => h.full T m T' (.of_iso w o i e)
-
 def IsCluster (R : Set (P × P)) (ψ : ι → Profile G) (x : ι → P) : Prop :=
   Pairwise fun a b => ∀ u u', 0 < ψ a u → 0 < ψ b u' → (u • x a, u' • x b) ∈ R
 
@@ -66,17 +59,6 @@ structure Shape (γ : Profile G) where
   profile_le (a) : ∃ φ : Piece → Profile G, (∀ j, Margin γ (φ j) (zeros j a)) ∧ profile a ≤ ∑ j, share j • φ j
 
 attribute [instance] Shape.cells Shape.pieces
-
-namespace Shape
-variable {γ : Profile G} (S : Shape γ) (ρ : Point F k) (T : Frame F G P) (X : F.Sub Unit)
-
-def mass : ℝ := ∑ a, (S.profile a).mass
-
-def HasUnit (x : S.Cell → P) (y : P) : Prop := ∃ Z : S.Piece → k.Sub Unit,
-  (∀ j, Z j ≤ cut ρ T X (S.zeros j) x ∧ rk (Z j) = S.share j * (T.unit * γ.mass)) ∧
-    exc (Finset.univ.sup Z) (ρ (X ⊓ T.K (γ.about y))) = ∑ j, rk (Z j)
-
-end Shape
 
 structure Faithful (ρ : Point F k) (C : Curve F G P) (T : Frame F G P) : Prop where
   mem : T ∈ C.frames
@@ -122,15 +104,6 @@ structure Hecke (C : Curve F G P) (p : ℕ) where
   exists_diagonal {T T'} (ψ : Profile G) : T ∈ C.frames → T' ∈ C.frames → Disjoint T.sites T'.sites → 0 < T.width → 0 < T'.width →
     ∃ D, exc (T.K 0 ⊓ T'.K 0) D ≤ T.unit * T'.unit * (p + 1) * (ψ.mass * (T.width + T'.width) + C.bound * ∫ g, ψ g ^ 2) ∧
       ∀ A B : Divisor G P, (∀ y x, 0 < A y → 0 < B x → A y + B x ≤ ∑ i, ψ.about (nb x i) y) → D ≤ T.box T' A B
-
-def rational (ρ : Point F k) {C : Curve F G P} {q : ℝ} (s : Scaling C q) : Set (Frame F G P) := {T ∈ C.frames | ∀ E, ρ (s.σ (T.K E)) = ρ (T.K E)}
-
-structure Reduced.Frobenius {ρ : Point F k} {C : Curve F G P} {𝒰 : Ultrafilter ℕ} {p : ℕ} (r : Reduced ρ C 𝒰) (s : Scaling C p) (h : Hecke C p)
-    extends Scaling r.curve p where
-  σ_eq : σ = .id _
-  τ_pt {x} : IsFar G 𝒰 x → τ (r.pt x) = r.pt fun n => s.τ (x n)
-  neighbours {x} : IsFar G 𝒰 x → ∃ j, ∀ i, r.pt (fun n => h.nb (x n) i) = if i = j then τ.symm (r.pt x) else τ (r.pt x)
-  eq_zero {n : ℤ} {g : G} {y} : (τ ^ n) y = g • y → n = 0
 
 end
 end Maass.Reduction

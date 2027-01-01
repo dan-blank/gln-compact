@@ -84,11 +84,6 @@ theorem mul_right (g : H.Gains d C V t) (r : k.Rich) (m : M.Over k ⊤) : H.Gain
   have := g.pos
   rw [← mul_assoc _ V]; exact (g.le x p f K2 T0 le).trans (Sys.hull_le_mul r (x.mul g.over).source m (by positivity))⟩
 
-omit [Complete Ω] in
-theorem anti (g : H.Gains d C V t) (q : 0 < t') (l : t' ≤ t) : H.Gains d C V t' := ⟨g.over, q, fun x p f K2 T0 le => by
-  have := g.pos
-  exact (le_div_iff₀ (by positivity)).1 (((le_div_iff₀ (by positivity)).2 (g.le x p f K2 T0 le)).trans (hull_div_anti (by positivity) (by gcongr)))⟩
-
 theorem of_lt (r : k.Rich) (v : V.Over k ⊤) (q : 0 < t) (h : d ≠ 0 → ∀ (X : Sys Ω) Λ K T, X.Over k ⊤ → 0 < Λ → Λ ≤ X.hull k Λ → 2 ≤ K → 0 < T → T < t →
     K ^ C * (1 + H.tilt X T) ≤ T → 1 - K⁻¹ ≤ (X * V).hull k (Λ * (t / T) ^ d) / (Λ * (t / T) ^ d)) : H.Gains d C V t := by
   refine ⟨v, q, fun {X Λ K T} x p f K2 T0 le => ?_⟩

@@ -1543,34 +1543,6 @@ end SeesawLocalRepresentability
 
 end
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry in
-theorem solution
-    {A : Type u} [CommRing A] [IsNoetherianRing A] {X : Scheme.{u}} (c : X ⟶ Spec (CommRingCat.of A))
-    [IsProper c] [Flat c]
-    (hH0 : ∀ (B : Type u) [CommRing B] [Algebra A B],
-      Function.Bijective (Limits.pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap A B)))).appTop)
-    (N InvariantUnderN : X.Modules) (hN : Scheme.Modules.IsInvertible N) (hInvariantUnderN : Scheme.Modules.IsInvertible InvariantUnderN)
-    (exists_place_above₆ : ∀ (K : Type u) [Field K] [Algebra A K],
-      (∃ s : Γ((Scheme.Modules.pullback
-          (Limits.pullback.fst c (Spec.map (CommRingCat.ofHom (algebraMap A K))))).obj N, ⊤), s ≠ 0) →
-      (∃ t : Γ((Scheme.Modules.pullback
-          (Limits.pullback.fst c (Spec.map (CommRingCat.ofHom (algebraMap A K))))).obj InvariantUnderN, ⊤), t ≠ 0) →
-        Nonempty ((Scheme.Modules.pullback
-            (Limits.pullback.fst c (Spec.map (CommRingCat.ofHom (algebraMap A K))))).obj N ≅
-          SheafOfModules.unit (Limits.pullback c (Spec.map (CommRingCat.ofHom (algebraMap A K)))).ringCatSheaf))
-    (hinv : ∀ (Y : Scheme.{u}) (g : Y ⟶ X),
-      Nonempty ((Scheme.Modules.pullback g).obj N ≅ SheafOfModules.unit Y.ringCatSheaf) →
-        Nonempty ((Scheme.Modules.pullback g).obj InvariantUnderN ≅ SheafOfModules.unit Y.ringCatSheaf))
-    (𝔭 : PrimeSpectrum A) :
-    ∃ (h : A) (J : Ideal A), h ∉ 𝔭.asIdeal ∧
-      ∀ (B : Type u) [CommRing B] [Algebra A B], IsUnit (algebraMap A B h) →
-        (Scheme.Modules.LocallyIsoOver (Limits.pullback.snd c (Spec.map (CommRingCat.ofHom (algebraMap A B))))
-            ((Scheme.Modules.pullback
-              (Limits.pullback.fst c (Spec.map (CommRingCat.ofHom (algebraMap A B))))).obj N)
-            (SheafOfModules.unit
-              (Limits.pullback c (Spec.map (CommRingCat.ofHom (algebraMap A B)))).ringCatSheaf) ↔
-          Ideal.map (algebraMap A B) J = ⊥) :=
-  SeesawLocalRepresentability.main c N InvariantUnderN hH0 hN hInvariantUnderN exists_place_above₆ hinv 𝔭
 end S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_ideal_forall_locallyIsoOver_unit_iff_map_eq_bot
 end FermatProofs
 section

@@ -81,7 +81,6 @@ def hom : F.H i →ₜ* IC E := ⟨MonoidHom.mk' (fun w => F.a i w) fun w w' => 
 @[simp] theorem hom_apply (w : F.H i) : A.hom w = F.a i w := rfl
 theorem one : F.a i 1 = 1 := map_one A.hom
 theorem inv (h : w ∈ F.H i) : F.a i w⁻¹ = (F.a i w)⁻¹ := map_inv A.hom ⟨w, h⟩
-theorem pow (h : w ∈ F.H i) (n : ℕ) : F.a i (w ^ n) = F.a i w ^ n := map_pow A.hom ⟨w, h⟩ n
 theorem mem_J : w ∈ F.J i ↔ F.Kills i w := (A.ker w).symm
 theorem eq_iff (h : w ∈ F.H i) (h' : w' ∈ F.H i) : F.a i w = F.a i w' ↔ w⁻¹ * w' ∈ F.J i := by
   rw [A.mem_J, Kills, and_iff_right (mul_mem (inv_mem h) h'), A.mul _ (inv_mem h) _ h', A.inv h, inv_mul_eq_one]

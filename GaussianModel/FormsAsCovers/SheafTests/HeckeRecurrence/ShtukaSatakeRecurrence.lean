@@ -58,17 +58,6 @@ theorem orders (p : Ω) : (x p).det.zFin G.v * step G.v = 𝐙 p ∧ (x p).det.f
     InfinitePlace.one_le_of_lt_one (K := Fld n) (fun z => G.b.ne_zero (by simp [G.eq, z])) fun _ ne => (ne (Subsingleton.elim ..)).elim
   rw [f.fieldAnomaly_eq, c.zFin_of_z_pos z, c.zFin_of_z_pos z, zero_mul, max_eq_right (by simpa using mul_nonneg z.le this)]
 
-theorem hasAngles : ∀ᶠ T in (space Ω).rich, ∀ {A B S : Type} [AddCommGroup A] [DecidableEq A] [Module ℝ A] [Ring B] [SetLike S B] [AddSubgroupClass S B]
-    {𝒜 : A → S} [GradedRing 𝒜] {r n₀ : ℕ} [NeZero r] {𝔹 : RamanujanBound.Axes 𝒜 r} (K : Cox 𝔹 Ω) (reg : RegularFrom 𝔹 n₀) (R : Type) [Ring R] [Algebra ℚ R] [RamanujanBound.BigLength R],
-    T = K.sheaves reg R → T.HasAngles 𝐒 := by
-  obtain ⟨⟨a, b⟩, u, e, c, d⟩ := G.flat h
-  have k {u} (a : u ∈ (space Ω).Convex) (b : -u ∈ (space Ω).Convex) :=
-    (eventually_nef b).and ((eventually_nef ((space Ω).sup_mem b (zero_mem _))).and (eventually_nef a))
-  filter_upwards [k a b, k c d, eventually_div (G.div h)] with T a b d
-  rw [Good.S, e, ← sup_eq_left.2 (G.nonneg h).1] at d ⊢
-  rintro _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ K reg R _ _ _ rfl
-  exact Cox.IsLeg.hasAngles a b d
-
 theorem progression {p : Ω} (s : 0 < 𝐒 p) : Graph.IsProgression (graph (x p).det) (step G.v) (𝐙 p) (𝐙' p) := by
   replace s := lt_inf_iff.1 s
   have l : 0 ≤ step G.v := by linarith [G.le_step]

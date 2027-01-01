@@ -79,9 +79,6 @@ theorem const_smul (h : γ.LimCl x a) (t : ℝ) : γ.LimCl (fun i => t • x i) 
 theorem sum {ι : Type*} (s : Finset ι) {x : ι → ℕ → ClassSpace X R} {a : ι → Λ X γ} (h : ∀ j ∈ s, γ.LimCl (x j) (a j)) :
     γ.LimCl (fun i => ∑ j ∈ s, x j i) (∑ j ∈ s, a j) := by simpa [LimCl] using tendsto_finsetSum s h
 
-theorem cast {x : ℕ → ClassSpace X R} (h : γ.LimCl (fun i => x (γ.n i)) a) (γ' : Germs F' R) (l : Tendsto γ'.n γ'.filter (map γ.n γ.filter)) :
-    γ'.LimCl (fun i => x (γ'.n i)) (Λ.cast γ γ' a) := (tendsto_map'_iff (f := fun n => Λ.frame X γ n (x n)) (g := γ.n) |>.2 h).comp l
-
 end LimCl
 
 theorem boundedCl_iff : γ.BoundedCl x ↔ ∃ a, γ.LimCl x a := ⟨fun h => ⟨_, h.lim⟩, fun ⟨_, h⟩ => h.bounded⟩

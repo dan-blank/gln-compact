@@ -26,14 +26,6 @@ theorem Carries.exists_point [A.IsLine] [B.IsLine] (c : Carries a A B φ) (z : A
   let ⟨_, d⟩ := IsLine.diagonal (A := A); let ⟨_, h⟩ := c.tens c.toActs
   h.exists_point c.toScaled IsLine.tripod c.unit d.1 (h.isGraph c c d.1) z
 
-theorem Carries.point_surjective [A.IsLine] [B.IsLine] (c : Carries a A B φ) (w : B.Point) : ∃ z : A.Point, w.step = fun t => φ (z.step t) := by
-  obtain ⟨D, d, -⟩ := IsLine.diagonal (A := A)
-  obtain ⟨M, g, b⟩ := c.exists_graph d
-  obtain ⟨e, box⟩ := exists_equiv g
-  obtain ⟨v, s⟩ := c.exists_point (e w)
-  obtain rfl := e.injective ((box v (e w)).1 (s ▸ (b ..).2 ((e w).box d)))
-  exact ⟨_, s⟩
-
 end Isom
 
 theorem Space.HasRank.pos (h : S.HasRank a) : 0 < a :=
@@ -77,36 +69,6 @@ theorem HasGraph.strict (h : HasGraph A A') (rich : (⊤ : SubField Ω).Rich) : 
   h.choose_spec.isStraightGraph.isomorphic rich IsLine.tripod IsLine.tripod
 
 theorem HasGraph.isomorphic (h : HasGraph A A') (rich : (⊤ : SubField Ω).Rich) : Isomorphic A A' := (h.strict rich).isomorphic
-
-theorem Symmetry.exists_point (g : A.Symmetry) (z : A.Point) : ∃ w : A.Point, g.Takes z.step w.step := by
-  have := isLine_times A g.spectators.1; have := isLine_times A g.spectators.2
-  obtain ⟨D, D', d, d', e⟩ := g.diagonal
-  obtain ⟨Φ, h, k⟩ := exists_tensTakes g.iso g.iso
-  obtain rfl := funext fun c => (k ..).1 (e c)
-  obtain ⟨u, s⟩ := (carries_times g.spectators.1 A).exists_point z
-  obtain ⟨v, t⟩ := h.exists_point (A := A.times g.S) (B := A.times g.S') (act_spec _).1 this.tripod
-    (by simp only [unit, ← (takes_iff _).1 (g.deg 1), (act_spec _).1.rank]; simp) d d' u
-  obtain ⟨w, r⟩ := (carries_times g.spectators.2 A).point_surjective v
-  exact ⟨w, by simpa only [t, s, funext_iff, Map.Takes, takes_iff] using r⟩
-
-theorem Symmetry.exists_iso (g : A.Symmetry) :
-    ∃ b c : A.Point, b ≠ c ∧ ∃ h : Iso A (A.about b.step c.step), ∀ u v, h.Takes u v ↔ g.Takes u v := by
-  obtain ⟨u, v, n, x, m⟩ := exists_points A
-  obtain ⟨b, p⟩ := g.exists_point u
-  obtain ⟨c, q⟩ := g.exists_point v
-  refine ⟨b, c, fun e => n (Point.ext (funext fun t => ?_)), ⟨⟨_, _, g.spectators, g.iso, g.deg⟩, x ▸ p, m ▸ q⟩, fun _ _ => .rfl⟩
-  exact (scaled_times g.spectators.1 _).injective ((act g.iso).injective (((takes_iff _).1 (p t)).trans (e ▸ ((takes_iff _).1 (q t)).symm)))
-
-theorem Iso.exists_symmetry {b c : A.Point} (h : Iso A (A.about b.step c.step)) (n : b ≠ c) :
-    ∃ g : A.Symmetry, (h.IsStrict → g.IsStrict) ∧ ∀ u v, h.Takes u v ↔ g.Takes u v := by
-  obtain ⟨D, d, -⟩ := IsLine.diagonal (A := A)
-  obtain ⟨D₁, d₁, -⟩ := (isLine_times A h.spectators.1).diagonal
-  obtain ⟨Φ, p, k⟩ := exists_tensTakes h.iso h.iso
-  have s := carries_times h.spectators.2
-  obtain ⟨Ψ, q⟩ := (s A).tens (s A).toActs
-  have t := isTripod_times (isLine_about n).tripod h.spectators.2
-  have e := (p.isGraph (carries_act h) (carries_act h) d₁).unique t t (q.isGraph (s (A.about _ _)) (s (A.about _ _)) (d.about n).1)
-  exact ⟨⟨⟨_, _, h.spectators, h.iso, h.deg⟩, _, _, d₁, q.isGraph (s A) (s A) d, fun c => (k ..).2 (congrFun e c)⟩, id, fun _ _ => .rfl⟩
 
 end Flags
 end GaussianFoundations.Lines

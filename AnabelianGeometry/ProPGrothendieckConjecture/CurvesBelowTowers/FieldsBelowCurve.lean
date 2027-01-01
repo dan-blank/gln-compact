@@ -73,51 +73,5 @@ theorem Cv_of_le_of_trdeg_eq_one {L M : IntermediateField F Ω} {C : Set (Valuat
     rw [hb] at h2
     obtain ⟨c, hc⟩ := mem_bot.1 h2
     exact mem_bot.2 ⟨c, (inclusion hML).injective (((inclusion hML).commutes c).trans hc)⟩
-theorem mem_geometricGroup_iff_fixes_isAlgebraic {L : IntermediateField F Ω} (s : Ω ≃ₐ[L] Ω) : s ∈ Ge L ↔ ∀ x, IsAlgebraic F x → s x = x :=
-  mem_fixingSubgroup_iff _
-theorem exists_geometricGroup_eq_of_fixes {L M : IntermediateField F Ω} (s : Ge L) (hs : ∀ x ∈ M, s.1 x = x) : ∃ t : Ge M, ∀ x, t.1 x = s.1 x :=
-  ⟨⟨{ s.1.toRingEquiv with commutes' := fun c => hs c.1 c.2 }, (mem_geometricGroup_iff_fixes_isAlgebraic _).2 ((mem_geometricGroup_iff_fixes_isAlgebraic _).1 s.2)⟩, fun _ => rfl⟩
-theorem exists_geometricGroup_eq_of_le {L M : IntermediateField F Ω} (hML : M ≤ L) (s : Ge L) : ∃ t : Ge M, ∀ x, t.1 x = s.1 x :=
-  exists_geometricGroup_eq_of_fixes s fun x hx => s.1.commutes ⟨x, hML hx⟩
-theorem continuous_geometricGroup_hom_of_compatible {L M : IntermediateField F Ω} (hL : L.FG) [Algebra.IsAlgebraic L Ω] [Algebra.IsAlgebraic M Ω]
-    {Q : Type} [Group Q] [TopologicalSpace Q] [IsTopologicalGroup Q] (h : Ge L →* Q) (i : Ge M →* Q) (hh : Continuous h)
-    (hi : ∀ (s : Ge L) (t : Ge M), (∀ x, t.1 x = s.1 x) → i t = h s) : Continuous i := by
-  classical
-  obtain ⟨S0, hS0⟩ := hL
-  refine continuous_of_continuousAt_one i fun W hW => ?_
-  rw [map_one, ← map_one h] at hW
-  obtain ⟨U, hU, hUW⟩ := (mem_nhds_subtype _ _ _).1 (hh.continuousAt hW)
-  obtain ⟨S, hS⟩ := (mem_nhds_one_galois_iff_exists_finset U).1 hU
-  refine (mem_nhds_subtype _ _ _).2 ⟨{σ | ∀ x ∈ S ∪ S0, σ x = x}, (mem_nhds_one_galois_iff_exists_finset _).2 ⟨S ∪ S0, fun _ h => h⟩, fun t ht => ?_⟩
-  have h0 : ∀ x ∈ L, t.1 x = x := by
-    intro x hx
-    rw [← hS0] at hx
-    exact ringEquiv_fixes_adjoin_of_fixes_generators t.1.toRingEquiv S0 (fun c => t.1.commutes (algebraMap F M c))
-      (fun y hy => ht y (Finset.mem_union_right _ hy)) x hx
-  obtain ⟨s, hs⟩ := exists_geometricGroup_eq_of_fixes (L := M) (M := L) t h0
-  have h1 : h s ∈ W := hUW (a := s) (hS s.1 fun x hx => (hs x).trans (ht x (Finset.mem_union_left _ hx)))
-  show i t ∈ W
-  rwa [hi s t fun x => (hs x).symm]
-theorem mem_of_mem_of_mem_constantExtension [CharZero F] [IsAlgClosed Ω] {L M : IntermediateField F Ω} (hML : M ≤ L) [Algebra.IsAlgebraic M Ω]
-    (hs : ∀ σ : algebraicClosure F Ω ≃ₐ[F] algebraicClosure F Ω, ∃ s : Ω ≃ₐ[L] Ω, ∀ c : algebraicClosure F Ω, s (c : Ω) = (σ c : Ω))
-    (x : Ω) (hx : x ∈ L) (hx' : x ∈ CurvesBelowTowersStatements.GeometricFunctionField M) : x ∈ M := by
-  have : IsAlgClosure M Ω := ⟨inferInstance, inferInstance⟩
-  have : CharZero M := charZero_of_injective_algebraMap (algebraMap F M).injective
-  have : IsGalois M Ω := inferInstance
-  obtain ⟨y, rfl⟩ : x ∈ Set.range (algebraMap M Ω) := by
-    rw [InfiniteGalois.mem_range_algebraMap_iff_fixed]
-    intro γ
-    obtain ⟨s, hs⟩ := hs (algebraicClosure.algEquivOfAlgEquiv (γ.restrictScalars F))
-    have h1 := ringEquiv_fixes_adjoin_of_fixes_generators (F := algebraicClosure F Ω) (γ.toRingEquiv.trans s.symm.toRingEquiv) (M : Set Ω)
-      (fun c => by
-        show s.symm (γ c) = c
-        rw [AlgEquiv.symm_apply_eq, hs]; rfl)
-      (fun z hz => by
-        show s.symm (γ z) = z
-        rw [show γ z = z from γ.commutes ⟨z, hz⟩]; exact s.symm.commutes ⟨z, hML hz⟩) x hx'
-    have h2 : s.symm (γ x) = x := h1
-    rw [AlgEquiv.symm_apply_eq] at h2
-    rw [h2]; exact s.commutes ⟨x, hx⟩
-  exact y.2
 end
 end ProPGrothendieck

@@ -129,23 +129,6 @@ theorem eq_one {G : Type} [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup
   eq_one_of_frob N s (H := ⊤) isOpen_univ (fun _ => trivial) (fun a _ b _ => mul a b) (fun _ _ => c.continuousAt) (fun V v => by
     filter_upwards [eventually_frobs.1 (h v), eventually_ne_atTop ℓ] with p h n z m fr using h ⟨p, fr.prime, n⟩ z rfl m fr) trivial
 
-omit [Fact ℓ.Prime] in
-theorem exists_factor {G U : Type} [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G] [Group U] [TopologicalSpace U] {i : U →ₜ* G}
-    (emb : IsClosedEmbedding i) (f g : Z →ₜ* G) (u : Away ℓ → U) (h : Tendsto (fun x => f x.2 / (g x.2 * i (u x.1))) (frobeniusFilter ℓ N ⊤) (𝓝 1)) :
-    ∃ χ : Z →ₜ* U, ∀ z, f z = g z * i (χ z) := by
-  let K := i.toMonoidHom.range
-  have : IsClosed (K : Set G) := emb.isClosed_range
-  have mul a b : f (a * b) / g (a * b) = f a / g a * (f b / g b) := by simp only [map_mul, mul_div_mul_comm]
-  have c : Continuous fun z => f z / g z := by fun_prop
-  have (z : Z) : ∃ u, i u = f z / g z := (QuotientGroup.eq_one_iff (N := K) _).1 <|
-    eq_one (ℓ := ℓ) (N := N) s (fun z => ((f z / g z : G) : G ⧸ K)) (fun a b => congrArg _ (mul a b)) (QuotientGroup.continuous_mk.comp c)
-      (((QuotientGroup.continuous_mk.tendsto 1).comp h).congr fun x => by
-        rw [Function.comp_apply, ← div_div, div_eq_mul_inv]
-        exact QuotientGroup.mk_mul_of_mem _ (K.inv_mem ⟨_, rfl⟩)) z
-  choose χ e using this
-  exact ⟨⟨.mk' χ fun a b => emb.injective (by rw [map_mul, e, e, e, mul]), emb.continuous_iff.2 (c.congr fun z => (e z).symm)⟩,
-    fun z => div_eq_iff_eq_mul'.1 (e z).symm⟩
-
 def Gives (χ : Z →ₜ* unitGroup ℓ) : Prop := ∀ z, ver A z = D.ofScalar (ofPos ℓ Z z * ofUnit ℓ (χ z))
 
 variable {A D} {χ ψ : Z →ₜ* unitGroup ℓ}

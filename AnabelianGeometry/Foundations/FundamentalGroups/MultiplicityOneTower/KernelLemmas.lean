@@ -12,8 +12,6 @@ namespace KernelFrattiniClosed
 variable {E : Type} [Group E] [TopologicalSpace E] [IsTopologicalGroup E]
 variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-theorem t2 [TotallyDisconnectedSpace E] : T2Space E := by infer_instance
-
 def kc {K₁ K₂ : Subgroup E} (h : K₁ = K₂) : K₁ ≃ₜ* K₂ where
   toMulEquiv := MulEquiv.subgroupCongr h
   continuous_toFun := continuous_induced_rng.2 continuous_subtype_val

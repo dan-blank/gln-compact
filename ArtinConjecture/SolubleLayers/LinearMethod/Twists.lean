@@ -32,9 +32,6 @@ def HolOn (X : Set (Chars G C)) (f : Chars G C → V) : Prop :=
 
 def BddOver (D : Set G) (f : Chars G C → V) : Prop := ∀ r : ℝ, r < 1 → ∃ M : ℝ, ∀ χ ∈ ball C D r, ‖f χ‖ ≤ M
 
-def SeesOnly {α : Type} (D : Set G) (f : Chars G C → α) : Prop :=
-  ∀ χ ν : Chars G C, (∀ d ∈ D, ν d = 1) → f (χ * ν) = f χ
-
 def logForm (c : G →₀ C) (χ : Chars G C) : C := c.sum fun g a => a * P.padicLogarithm (χ g : C)
 
 end Chars

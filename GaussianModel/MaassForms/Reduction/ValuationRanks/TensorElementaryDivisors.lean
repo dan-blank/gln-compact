@@ -44,9 +44,6 @@ theorem HasLaw.eq {μ} [IsFiniteMeasure μ] (k : ϖ.HasLaw a μ) (h : ϖ.r s a �
   let ⟨_, l, l'⟩ := exists_between l
   ⟨(ϖ.hasLaw h l).2.trans (k l').1, (k l).2.trans (ϖ.hasLaw h l').1⟩
 
-theorem law_univ_le (h : ϖ.r s a ≤ 0) : (ϖ.law a).real univ ≤ rk a.range :=
-  le_of_tendsto' ((ENNReal.tendsto_toReal (by simp)).comp (tendsto_measure_Iic_atTop (ϖ.law a))) fun t => (ϖ.hasLaw h (lt_add_one t)).2.trans (ϖ.r_le_rk ..)
-
 theorem r_diag (h : ϖ.r t τ ≤ 0) : ϖ.r t (diag ι τ) = 0 := by rw [r, ← diag_smul, pol_diag h]
 
 variable [HasCopies L]

@@ -32,10 +32,4 @@ theorem eventually_cofinite_comap_ne {L : IntermediateField (Qb p) X.Ω} (m : t 
   have : (⟨_, inv_mem (sub_mem m (L.algebraMap_mem z))⟩ : L) ∈ U.comap (algebraMap L _) := k
   rwa [b, ← a] at this
 end
-theorem fixedPlaces_of_ev_kt : PlaceValuesAndConjugacy → CurveGroupComparison → BaseCoordinateStatement := fun E _ p _ Y Z W t m ht => by
-  have := ((eventually_all_finite W.fin.1).2 fun f _ => eventually_cofinite_stabilizer_fixes₂ E Y.odd ht f).and ((eventually_all_finite W.fin.2.1).2 fun d _ => eventually_cofinite_comap_ne m d)
-  refine ⟨_, this, fun V v => ?_⟩
-  obtain ⟨a, b⟩ := not_not.1 v.2.2
-  have w : V ∈ W.X.PP t {W.X.ev V t} := ⟨v.1, v.2.1, rfl⟩
-  exact ⟨(W.plc V).1.2 ⟨v.1, fun h => b _ h V w rfl⟩, fun s k e => mem_Fx_iff_forall_apply_eq.2 fun f l => a f l V w s k e⟩
 end ProPGrothendieck.SurfaceActionWeightCriterion

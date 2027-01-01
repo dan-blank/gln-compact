@@ -59,15 +59,12 @@ def cmSplitFactorEmbedding (b : CMBaseChangeDatum σ m n T N wI) (k : Fin (m + 1
 def j0 (b : CMBaseChangeDatum σ m n T N wI) : CMLocalGLProduct n T →* GA F (Fin n) := b.eF.symm.toMulEquiv.toMonoidHom.comp
   ((MonoidHom.inl _ _).comp (MonoidHom.inl _ _))
 def kv (n : ℕ) (u : Pl F) : ℝ := (mv n u).real (SymplecticTransfer.IntegralGLSubgroup u (Fin n))
-def kS {S : Finset (Pl F)} (μ : Measure (FiniteAdelicGLAwayFrom₂ n S)) : ℝ := μ.real {g | one S g = 1}
 end defs
 def ForallCMExtensions₃ (P : ∀ (F L : Type) [Field F] [NumberField F] [Field L] [NumberField L] [Algebra F L],
     (L ≃ₐ[F] L) → ℕ → ℕ → (RP F ≃ CP L) → Prop) : Prop :=
   ∀ (F L : Type) [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsTotallyComplex L] [Algebra F L]
   [IsGalois F L] (σ : L ≃ₐ[F] L) (m n : ℕ) (wI : RP F ≃ CP L), m = 1 → Module.finrank F L = m + 1 → orderOf σ = m + 1 →
   0 < n → IsInfinitePlaceMatching wI → P F L σ m n wI
-def ExistsInfinitePlaceMatching : Prop := ∀ (F L : Type) [Field F] [NumberField F] [IsTotallyReal F] [Field L] [NumberField L] [IsTotallyComplex L]
-  [Algebra F L], Module.finrank F L = 2 → ∃ wI : RP F ≃ CP L, IsInfinitePlaceMatching wI
 def LF : Prop := ForallCMExtensions₃ fun F L _ _ _ _ _ σ m n wI => (∀ x : Pl L, ∃ (u : Pl F) (ι : Fv F u →+* Fv L x), IsExt ι) ∧
   (∀ (x : Pl L) (u u' : Pl F) (ι : Fv F u →+* Fv L x) (ι' : Fv F u' →+* Fv L x), IsExt ι → IsExt ι' → u = u') ∧
   (∀ (x : Pl L) (u : Pl F) (ι ι' : Fv F u →+* Fv L x), IsExt ι → IsExt ι' → ι = ι') ∧
@@ -75,29 +72,7 @@ def LF : Prop := ForallCMExtensions₃ fun F L _ _ _ _ _ σ m n wI => (∀ x : P
   (∀ (x : Pl L) (u : Pl F) (ι : Fv F u →+* Fv L x), IsExt ι → Unram L u →
     SymplecticTransfer.qv x = if Splits L u then SymplecticTransfer.qv u else SymplecticTransfer.qv u ^ (m + 1)) ∧
   ∀ T N : Finset (Pl F), (∀ u ∈ T, Splits L u) → (∀ u ∈ N, ¬ Splits L u) → Nonempty (CMBaseChangeDatum σ m n T N wI)
-def CMUnitFundamentalLemma : Prop := ForallCMExtensions₃ fun F L _ _ _ _ _ σ m n wI => ∀ (T N : Finset (Pl F)) (b : CMBaseChangeDatum σ m n T N wI), (∀ u ∉ T ∪ N, Unram L u) →
-  TwistedCentraliserProperties b.jS b.θS (m + 1) (HasRegularRationalCharpoly _) ∧ ∀ (μ : Measure (FiniteAdelicGLAwayFrom₂ n (T ∪ N))) (μ' : Measure (FiniteAdelicGLAwayFrom₂ n b.SL)), μ.IsHaarMeasure →
-    μ'.IsHaarMeasure → 0 < kS μ ∧ 0 < kS μ' ∧
-      OrbitalIntegralsMatch b.jS b.θS (m + 1) μ μ' (HasRegularRationalCharpoly _) (kS μ' / kS μ : ℝ) (one b.SL) (one (T ∪ N))
 def CMDescentAtOne : Prop := ForallCMExtensions₃ fun F L _ _ _ _ _ _ m n wI => TwistedCentraliserProperties (jR n wI) (θR L n) (m + 1) IsRegularSemisimpleAtRealPlaces ∧
   ∃ U ∈ 𝓝 (1 : ArchimedeanGL₄ F n), ∀ f : ArchimedeanGL₄ F n → ℂ, SmI f → tsupport f ⊆ U →
     ∃ φ : ArchimedeanGL₄ L n → ℂ, SmI φ ∧ OrbitalIntegralsMatch (jR n wI) (θR L n) (m + 1) (mI F n) (mI L n) IsRegularSemisimpleAtRealPlaces 1 φ f
-def CMGeometricComparison : Prop := ForallCMExtensions₃ fun F L _ _ _ _ _ σ m n wI => ∃ C₀ : ℂ, C₀ ≠ 0 ∧ ∀ (T N : Finset (Pl F)) (b : CMBaseChangeDatum σ m n T N wI),
-  (∀ u ∉ T ∪ N, Unram L u) → ∀ (c : ℝ) (μF : Measure (GA F (Fin n))) (μL : Measure (GA L (Fin n))) (DF DL)
-    (m₀ : Measure (CMLocalGLProduct n T)) (mF : ∀ u : N, Measure (GLv (Fin n) u.1)) (mL : ∀ u : N, Measure (GLv (Fin n) (b.w u)))
-    (sF : Measure (FiniteAdelicGLAwayFrom₂ n (T ∪ N))) (sL : Measure (FiniteAdelicGLAwayFrom₂ n b.SL)), 0 < c → m₀.IsHaarMeasure → (∀ u, (mF u).IsHaarMeasure) →
-    (∀ u, (mL u).IsHaarMeasure) → sF.IsHaarMeasure → sL.IsHaarMeasure →
-    μF.map b.eF = (m₀.prod (Measure.pi mF)).prod (sF.prod (mI F n)) →
-    μL.map b.eL = ((Measure.pi fun _ => m₀).prod (Measure.pi mL)).prod (sL.prod (mI L n)) →
-    IsFundamentalDomain (Gam F n ((m + 1) * c)) DF μF → IsFundamentalDomain (Gam L n c) DL μL →
-  ∀ (v : T) (φ₀ : Fin (m + 1) → CMLocalGLProduct n T → ℂ) (φ : ∀ u : N, GLv (Fin n) (b.w u) → ℂ)
-    (f : ∀ u : N, GLv (Fin n) u.1 → ℂ) (a : N → ℂ) (A : ArchimedeanGL₄ L n → ℂ) (B : ArchimedeanGL₄ F n → ℂ),
-    (∀ k, Continuous (φ₀ k) ∧ HasCompactSupport (φ₀ k)) →
-    (∀ y : Fin (m + 1) → CMLocalGLProduct n T, (∀ k, φ₀ k (y k) ≠ 0) → Ell ((List.ofFn y).reverse.prod v)) →
-    (∀ u, IsLocallyConstantCompactSupport₂ (φ u) ∧ IsLocallyConstantCompactSupport₂ (f u) ∧ OrbitalIntegralsMatch ((b.le u).j n) ((b.le u).θ n) (m + 1) (mF u) (mL u) Sep (a u) (φ u) (f u)) →
-    SmI A → SmI B → OrbitalIntegralsMatch (jR n wI) (θR L n) (m + 1) (mI F n) (mI L n) IsRegularSemisimpleAtRealPlaces 1 A B →
-    ∫ x in DL, AutomorphicKernel (Gam L n c) (fun y => (∏ k, φ₀ k ((b.eL y).1.1 k)) * (∏ u, φ u ((b.eL y).1.2 u)) *
-        (one b.SL (b.eL y).2.1 * A y.1)) (AutomorphicRepresentationsGL.cjE σ.toRingEquiv x) x ∂μL =
-      C₀ * (kS sL / kS sF : ℝ) * (∏ u, a u) * ∫ x in DF, AutomorphicKernel (Gam F n ((m + 1) * c))
-        (fun y => cvF m₀ m φ₀ (b.eF y).1.1 * (∏ u, f u ((b.eF y).1.2 u)) * (one (T ∪ N) (b.eF y).2.1 * B y.1)) x x ∂μF
 end UnitaryWhittaker.R

@@ -169,11 +169,6 @@ theorem cv_eq_det_pow_of_fix (hn : 0 < n) (hdv : n ∣ p ^ f - 1) {M : GL (Fin n
   rw [detClass_eq_det_pow hn hdv (μ := 1) (by simpa using h)]
   simp
 
-def dg (hn : 0 < n) (w : Kˣ) : GL (Fin n) K :=
-  Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.diagonal fun i => if i = ⟨0, hn⟩ then (w : K) else 1) (by
-    rw [Matrix.det_diagonal, Finset.prod_ite_eq']
-    simp)
-
 end cls2
 end DworkFamily.Q.R
 end

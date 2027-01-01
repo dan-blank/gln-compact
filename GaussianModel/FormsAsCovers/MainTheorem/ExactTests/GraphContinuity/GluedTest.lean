@@ -9,11 +9,6 @@ open Grand.Limit (Divisors IsConvex units)
 open MvPolynomial (rename)
 variable {P Y : Type} {T : Sheaves Y} {z Q C u : Y → ℝ} {θ θ' ξ ξ' : Tests.Poly Y} {a b c : ℝ}
 
-theorem NormNear.square (h : NormNear T Q C (θ - θ') a) (k : NormNear T Q C (ξ - ξ') b) (x : NormNear T Q Q ξ c) (y : NormNear T Q Q θ' c) :
-    NormNear T Q C (θ * ξ - θ' * ξ') ((a + b) * c) := fun _ _ _ t n => by
-  rw [show θ * ξ - θ' * ξ' = (θ - θ') * ξ + (ξ - ξ') * θ' by ring, map_add, LinearMap.add_apply, op_mul, op_mul]
-  exact ((h (thick_top.exists_op t ξ).choose_spec (x t n)).add (k (thick_top.exists_op t θ').choose_spec (y t n))).of_le (by linarith)
-
 variable [Divisors P] [Divisors Y]
 
 variable {n l d : ℕ} [Grand.HasField n] {pr : P → Graph.Pair n} {z V Q : P → ℝ} {graph : P → ℂ} {β : ℂ} {w ε : ℝ} {θ : ℕ → Tests.Poly (P × ℝ)} {H : P × ℝ → ℝ} {κ : TheoryConstantsCost}

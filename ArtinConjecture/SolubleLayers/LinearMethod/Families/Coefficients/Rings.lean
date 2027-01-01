@@ -61,7 +61,6 @@ instance : PComplete p C.Br := .of_mem (J := maximalIdeal _) (C.exists_dv_Br.cho
 instance : PComplete p C.WW := .of_mem (J := maximalIdeal _) (C.exists_dv_WW.choose_spec.nonunit (a := p) (by simpa using (Ultra.norm_const _).trans_lt (Z.WittSubring.norm_p (p := p))))
 theorem unramifiedCompositumRing_dvd_iff {a b : C.Br} : a ∣ b ↔ ‖b.1‖ ≤ ‖a.1‖ := C.exists_dv_Br.choose_spec.dvd_iff
 theorem ultralimitRing_dvd_iff {a b : C.WW} : a ∣ b ↔ ‖b.1‖ ≤ ‖a.1‖ := C.exists_dv_WW.choose_spec.dvd_iff
-theorem isPoint_unramifiedCompositumRing : IsPoint C.Br.subtype := C.exists_dv_Br.choose_spec.point
 theorem isPoint_ultralimitRing : IsPoint C.WW.subtype := C.exists_dv_WW.choose_spec.point
 
 variable {C}

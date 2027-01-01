@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.HomologicalAlgebra.SmoothComplex.ProjectiveCoefficients
+import ArtinConjecture.GaloisFields.HomologicalAlgebra.SmoothComplex.ThetaOnClasses
 import ArtinConjecture.GaloisFields.Statements.HermitianSpaces.SchwartzFunctions
 import ArtinConjecture.GaloisFields.Topology.MiddleSpace.CellData
 import ArtinConjecture.GaloisFields.Topology.EquivariantCells.Defs
@@ -64,8 +64,6 @@ instance : MulAction (U B.X A × 𝒰) (SubdivisionVertex B N A) where
     show (if _ then _ else _) = (if _ then subdivisionVertexAction g (if _ then _ else _) else (if _ then _ else _)); split_ifs with k; exacts [k.2 g h v, rfl]
 def SmallY (s : List (SubdivisionVertex B N A)) : Prop := ∃ a, Valid A a ∧ (∀ v ∈ s, v.1 = a ∧ v.2.Nonempty ∧ ∀ x ∈ v.2, x ∈ cone) ∧
   s.Pairwise fun v v' => v.2 ⊆ v'.2
-variable {A} in
-def VertexShortVectorSpan (v : SubdivisionVertex B N A) : Submodule K (Fin N → K) := Submodule.span K {y | y ∈ v.1.1 ∧ ∀ x ∈ v.2, len2 A x y < 1}
 def straightSimplexSubdivision (a : Fr B N) {d : ℕ} (t : Fin (d + 1) → RealMajorant B N) : VertexList (SubdivisionVertex B N A) →₀ ℤ :=
   ∑ π : Equiv.Perm (Fin (d + 1)), Finsupp.single (List.ofFn fun i => ((a, (Finset.Iic i).image fun j => t (π j)) : SubdivisionVertex B N A))
     (Equiv.Perm.sign π : ℤ)
@@ -113,21 +111,6 @@ variable [Fact p.Prime] {k₁ k₂ : Type} [Field k₁] [NumberField k₁] [Alge
 def u₁ : Z.G 1 →* W₁.U := Classical.epsilon fun u => ∀ g, V₁.Rep (fun y => uncurryMatrix (g.2.1.1.1 * matrixOfUncurried y * g.1.1.1⁻¹.1)) (u g)
 def u₂ : Z.G A' →* W₂.U := Classical.epsilon fun u => ∀ g, V₂.Rep (fun y => uncurryMatrix (g.1.1.1.1 * matrixOfUncurried y * g.2.1.1⁻¹.1)) (u g)
 
-def setup₁ : Setup W₁ (Z.S 1) (Z.G 1) R where
-  𝔹 := Z.base 1
-  u := u₁ Z V₁
-  ρ := 1
-  l := l
-  𝕏 s := (List.head? s.1).elim ⊥ fun v => homFromOrthogonalQuotient V₁ 1 (VertexShortVectorSpan v)
-  Off := {s | ∀ v ∈ (s.1 : List _), VertexShortVectorSpan v ≠ ⊥}
-def setup₂ : Setup W₂ (Z.S A') (Z.G A') R where
-  𝔹 := Z.base A'
-  u := u₂ Z V₂ A'
-  ρ := 1
-  l := l
-  𝕏 s := (List.head? s.2.2).elim ⊥ fun x => homFromOrthogonalQuotient V₂ 1 (Z.X x)
-  Off := {s | ∀ x ∈ (s.2.2 : List _), Z.X x ≠ ⊥}
-
 structure KerData where
   B₁ : Type
   [a₁ : AddCommGroup B₁]
@@ -166,15 +149,6 @@ structure Test where
 namespace KerData
 variable {Z V₁ V₂ A' l} (D : KerData Z V₁ V₂ A' R l)
 
-def R₁ : Representation (O X₁) (Z.G 1) D.B₁ :=
-  D.r₁.comp (((MonoidHom.snd _ _).comp (MonoidHom.fst _ _)).prod (MonoidHom.snd _ _))
-def R₂ : Representation (O X₂) (Z.G A') D.B₂ :=
-  D.r₂.comp (((MonoidHom.snd _ _).comp (MonoidHom.fst _ _)).prod (MonoidHom.snd _ _))
-def sec₁ : (setup₁ Z V₁ R l).LCω D.B₁ := fun s => (toXω W₁ l _).rTensor R ∘ₗ
-  ((List.head? s.1).elim 0 fun v => (List.head? s.2.2).elim 0 fun x => D.φ₁ v.1 x)
-def sec₂ : (setup₂ Z V₂ A' R l).LCω D.B₂ := fun s => (toXω W₂ l _).rTensor R ∘ₗ
-  ((List.head? s.1).elim 0 fun v => (List.head? s.2.2).elim 0 fun x => D.φ₂ v.1 x)
-
 variable (M) in
 abbrev Big : Type := ((R ⊗[O X₁] D.B₁) ⊗[R] (R ⊗[O X₂] D.B₂)) ⊗[R] Module.End R M
 def Inv : Submodule R (D.Big M) := ⨅ u : 𝒰 × 𝒰, LinearMap.eqLocus (TensorProduct.map
@@ -198,8 +172,6 @@ def kerAt (a : ℕ) (cl : List C) (e : ℕ) (x : Z.Ct) : Module.Dual R (D.Inv ρ
 def ker (F₂ : Sys Xc R (Module.Dual R (D.Inv ρ))) : EquivariantCochain F₂ := fun a g σ =>
   if a + Xc.dim σ + dimY B N = W₁.index + W₂.index then
     D.kerAt ch t β₁ β₂ a (List.ofFn (Fin.partialProd g)) (Xc.dim σ) (Z.rep σ) else 0
-
-def IsTheta : Prop := (setup₁ Z V₁ R l).LTheta D.R₁ 0 D.sec₁ β₁ ∧ (setup₂ Z V₂ A' R l).LTheta D.R₂ 0 D.sec₂ β₂
 
 end KerData
 

@@ -44,10 +44,6 @@ variable [Ground k]
 
 namespace Point
 
-theorem tendsto {T : Type*} {l : Filter T} {P : T → Point k L} {Q : Point k L} (h : Tendsto (P · line) l (𝓝 (Q line)))
-    (E : M k → Submodule k (ι → k)) : Tendsto (P · E) l (𝓝 (Q E)) := by
-  simpa only [← eq_eval] using (formula E).tendsto (tendsto_const_nhds (x := ⊤)) fun _ => h
-
 variable [Degrees L] [(Neutral : Class L).HasScalars k]
 
 theorem Joint.ht_pi_le [Fintype σ] {P : σ → Point k L} (h : Joint P) (b : ∀ j, Bdl (P j line)) (E : (σ → M k) → Submodule k (ι → k)) :

@@ -45,11 +45,6 @@ theorem integrable_rootMeanSquare_and_integral_le (h : Small μ f v) : Integrabl
   rw [integral_div, integral_finsetSum _ fun a _ => (h.memLp a).integrable_sq]
   exact div_le_of_le_mul₀ (by simp) (sq_nonneg v) ((sum_le_sum fun a _ => h.le a).trans (by simp [mul_comm]))
 
-theorem move (h : Small μ f v) : ∫ z, mix F (f z) ∂μ - ∫ z, mix G (f z) ∂μ ≤ 2 * v * d F G := by
-  have := d_nonneg F G
-  grw [← h.integrable_rootMeanSquare_and_integral_le.2, ← integral_const_mul, ← integral_mul_const, ← integral_sub (h.integrable F) (h.integrable G)]
-  exact integral_mono ((h.integrable F).sub (h.integrable G)) ((h.integrable_rootMeanSquare_and_integral_le.1.const_mul _).mul_const _) fun _ => mix_sub_le ..
-
 variable {F} in
 theorem change (h : Small μ (f - g) v) (s : F.LawSupportedIn (.Icc (-1) 1)) (m : ∀ a, MemLp (f · a) 2 μ) :
     Integrable (fun z => mix F (g z)) μ ∧ |∫ z, mix F (f z) ∂μ - ∫ z, mix F (g z) ∂μ| ≤ 2 * v := by

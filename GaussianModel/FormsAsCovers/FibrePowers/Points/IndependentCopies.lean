@@ -67,8 +67,6 @@ variable {G}
 
 theorem Copy.mem (c : G.Copy) {X : Lin.Sub _ ι} : Sht.consts _ n X → G.consts (c.emb X) := by rintro ⟨C, -, rfl⟩; exact ⟨C, trivial, (c.const C).symm⟩
 
-theorem Copy.onto (c : G.Copy) (C : Lin.Sub _ ι) : G.consts C → ∃ C₀, Sht.consts _ n C₀ ∧ c.emb C₀ = C := by rintro ⟨C, -, rfl⟩; exact ⟨_, ⟨C, trivial, rfl⟩, c.const C⟩
-
 def Copy.lift (c : G.Copy) (𝒲) : (G.pow 𝒲).Copy := ⟨(udiag 𝒲 G.F).comp c.emb, by simp [c.const],
   fun X t => by simp only [SitedFieldEmbedding.comp_apply, c.flow, SitedFieldEmbedding.uprod_udiag, ulim_const_eq_ultrapowerDiagonal], fun z => by simp [c.legs z]⟩
 

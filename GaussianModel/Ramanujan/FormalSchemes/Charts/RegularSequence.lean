@@ -26,11 +26,6 @@ structure IsFiniteMap (e : ℕ) (x : Fin (𝔛.r + 1) → ∀ U, 𝔛.O U) : Pro
   integral : ∀ n > 0, ∀ b, 𝔛.Regular n b → IsIntegral (Algebra.adjoin k (.range fun i => onCone e fun z => 𝔛.value z (x i))) (onCone n b)
 
 variable {𝔛} in
-theorem IsFiniteMap.pow (h : 𝔛.IsFiniteMap e x) {m : ℕ} (pos : 0 < m) : 𝔛.IsFiniteMap (m * e) fun i => x i ^ m :=
-  ⟨Nat.mul_pos pos h.pos, fun i => (h.family i).pow m, fun n hn b r =>
-    Chart.isIntegral_pow pos (h.integral n hn b r) fun i => by simp only [Chart.onCone_pow, map_pow]⟩
-
-variable {𝔛} in
 theorem IsFiniteMap.exists_finset (h : 𝔛.IsFiniteMap e x) {n : ℕ} (pos : 0 < n) {b : 𝔛.Z → k} (r : 𝔛.Regular n b) (z : 𝔛.Z) :
     ∃ T : Finset k, ∀ y t, (∀ i, 𝔛.value y (x i) * t ^ e = 𝔛.value z (x i)) → b y * t ^ n ∈ T := by
   classical

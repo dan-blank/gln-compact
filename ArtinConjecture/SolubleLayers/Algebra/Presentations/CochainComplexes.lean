@@ -40,7 +40,6 @@ theorem cls_eq_cls {x y : C.X n} {hx hy} : C.cls x hx = C.cls y hy ↔ x - y ∈
   Submodule.Quotient.eq _
 theorem cls_congr {x y : C.X n} {hx hy} (h : x = y) : C.cls x hx = C.cls y hy := by subst h; rfl
 theorem cls_add {x y : C.X n} (hx hy) : C.cls x hx + C.cls y hy = C.cls (x + y) (by simp [hx, hy]) := rfl
-theorem cls_sub {x y : C.X n} (hx hy) : C.cls x hx - C.cls y hy = C.cls (x - y) (by simp [hx, hy]) := rfl
 theorem cls_smul (r : R) {x : C.X n} (hx) : r • C.cls x hx = C.cls (r • x) (by simp [hx]) := rfl
 @[simp] theorem cls_zero (h) : C.cls (0 : C.X n) h = 0 := rfl
 
@@ -90,9 +89,6 @@ theorem H_tri {φ : Hom C D} {ψ : Hom D E} {χ : Hom C E} (h : ∀ x, ψ.f n (�
   obtain ⟨x, hx, rfl⟩ := C.cls_surj c; exact E.cls_congr (h x)
 theorem Hom.H_comp (ψ : Hom D E) (φ : Hom C D) (c) : (ψ.comp φ).H n c = ψ.H n (φ.H n c) :=
   (H_tri (fun _ => rfl) c).symm
-theorem H_sq {φ : Hom C D} {ψ : Hom D E} {φ' : Hom C D'} {ψ' : Hom D' E}
-    (h : ∀ x, ψ.f n (φ.f n x) = ψ'.f n (φ'.f n x)) (c) : ψ.H n (φ.H n c) = ψ'.H n (φ'.H n c) := by
-  obtain ⟨x, hx, rfl⟩ := C.cls_surj c; exact E.cls_congr (h x)
 theorem H_id {φ : Hom C C} (h : ∀ x, φ.f n x = x) (c) : φ.H n c = c := by
   obtain ⟨x, hx, rfl⟩ := C.cls_surj c; exact C.cls_congr (h x)
 
@@ -155,20 +151,6 @@ def δ (n : ℕ) : E.H n →ₗ[R] C.H (n + 1) := (h.exists_δ n).choose
 theorem δ_cls {x : E.X n} {hx} {b a} (hb : q.f n b = x) (e : i.f _ a = D.d n b) :
     h.δ n (E.cls x hx) = C.cls a (h.closed e) := (h.exists_δ n).choose_spec x hx b a hb e
 
-theorem exact₁ (n : ℕ) : Exact (i.H n) (q.H n) := by
-  intro c
-  constructor
-  · obtain ⟨b, hb, rfl⟩ := D.cls_surj c
-    intro hc
-    rw [Hom.H_cls] at hc
-    obtain ⟨y, hy, ey⟩ := q.lift_B h.surj (E.cls_eq_zero.1 hc)
-    obtain ⟨z, hz⟩ := (h.exact _ (b - y)).1 (by simp [ey])
-    refine ⟨C.cls z (h.inj _ (by rw [← i.comm, hz]; simp [hb, D.d_of_mem_B hy])), ?_⟩
-    simpa [cls_eq_cls, hz] using hy
-  · rintro ⟨c, rfl⟩
-    obtain ⟨a, ha, rfl⟩ := C.cls_surj c
-    simp [(h.exact n).apply_apply_eq_zero]
-
 theorem exact₂ (n : ℕ) : Exact (q.H n) (h.δ n) := by
   intro c
   constructor
@@ -191,14 +173,6 @@ theorem exact₃ (n : ℕ) : Exact (h.δ n) (i.H (n + 1)) := by
   · rintro ⟨c, rfl⟩
     obtain ⟨x, hx, rfl⟩ := E.cls_surj c; obtain ⟨b, a, hb, e⟩ := h.lift hx
     rw [h.δ_cls hb e, Hom.H_cls, cls_eq_zero]; exact ⟨b, e.symm⟩
-
-theorem δ_natural {i' : Hom C' D'} {q' : Hom D' E'} (h' : ShortExactComplexes i' q') (α : Hom C C') (β : Hom D D')
-    (γ : Hom E E') (hi : ∀ n x, i'.f n (α.f n x) = β.f n (i.f n x))
-    (hq : ∀ n x, q'.f n (β.f n x) = γ.f n (q.f n x)) (c : E.H n) :
-    h'.δ n (γ.H n c) = α.H (n + 1) (h.δ n c) := by
-  obtain ⟨x, hx, rfl⟩ := E.cls_surj c; obtain ⟨b, a, hb, e⟩ := h.lift hx
-  rw [h.δ_cls hb e, Hom.H_cls, Hom.H_cls]
-  exact h'.δ_cls (b := β.f n b) (by rw [hq, hb]) (by rw [hi, e, β.comm])
 
 end ShortExactComplexes
 

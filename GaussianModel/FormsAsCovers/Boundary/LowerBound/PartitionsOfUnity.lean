@@ -62,8 +62,6 @@ theorem Tile.shift : Tile f → y.2 ∈ Zhat → Tile fun x => f (y + x)
 
 def Integral (x : Fin n → 𝔸) : Prop := ∀ i, (x i).2 ∈ Zhat
 
-theorem integral_iff {x : Fin n → 𝔸} : Integral x ↔ finite x ∈ lattice (Fin n) 1 := mem_lattice_one.symm
-
 structure IsVec (i : Fin n) (t : Fin n → 𝔸) : Prop where
   int : Integral t
   one : t i - 1 ∈ null
@@ -151,39 +149,6 @@ theorem blindIndependentOfFirstFactors_of_invariant (h : ∀ i : Fin n, i < k �
 
 def char (x : 𝔸) : ℂ := psi ((2⁻¹ : ℚ) • x)
 
-theorem char_add (x y) : char (x + y) = char x * char y := by simp only [char, smul_add, coe_psi_add]
-
 @[fun_prop] theorem continuous_char : Continuous char := continuous_coe_psi.comp (continuous_const_smul _)
-
-theorem char_int (m : ℤ) : char m = 1 := by
-  rw [char, ← map_intCast (algebraMap ℚ 𝔸), Algebra.smul_def, ← map_mul, psi_algebraMap]; rfl
-
-theorem char_eq_one (h : x.2 ∈ Zhat) : char x = 1 ↔ ∃ m : ℤ, x - m ∈ null := by
-  have key (m : ℤ) (e : (x - m).2 ∈ multiples 2) : char x = 1 ↔ ∃ k : ℤ, k = 2⁻¹ * (x - m).1 := by
-    have i : ((2⁻¹ : ℚ) • (x - m)).2 ∈ Zhat := (mem_multiples_iff two_ne_zero).1 e
-    rw [show char x = char (x - m) * char m by rw [← char_add, sub_add_cancel], char_int, mul_one, char, psi_of_mem i, Circle.coe_eq_one, fourierChar_eq_one]
-    simp [Rat.smul_def]
-  refine ⟨fun e => ?_, fun ⟨m, e⟩ => (key m e.2).2 ⟨0, by rw [(mem_null.1 e).1]; simp⟩⟩
-  obtain ⟨m, a⟩ := exists_int_sub_mem (mem_multiples_one.2 h) two_ne_zero
-  replace a : (x - m).2 ∈ multiples 2 := by simpa using a
-  obtain ⟨k, e⟩ := (key m a).1 e
-  refine ⟨m + 2 * k, mem_null.2 ⟨by simp [e], ?_⟩⟩
-  simpa [sub_sub, map_ofNat] using sub_mem a (algebraMap_mem_multiples.2 ⟨k, rfl⟩)
-
-theorem char_congr (h : x - y ∈ null) : char x = char y := by
-  rw [← sub_add_cancel x y, char_add, (char_eq_one (int_of_null h)).2 ⟨0, by simpa⟩, one_mul]
-
-theorem BlindIndependentOfFirstFactors.dead {t} (b : BlindIndependentOfFirstFactors μ i) (h : Tiled i F) (v : IsVec i t) (et : μ.map (t + ·) = μ) (e : μ.map (s + ·) = μ) (m : Integral s)
-    (z : ∀ j > i, s j ∈ null) (ne : char (s i) ≠ 1) (hf : Tile f) : total μ (update F i fun x => (char x).re * f x) = 0 := by
-  have c (ζ : ℂ) : Continuous fun x => (ζ * char x).re := by fun_prop
-  have l (ζ : ℂ) {x y} (h : x - y ∈ null) : (ζ * char x).re = (ζ * char y).re := by rw [char_congr h]
-  have nice (ζ) := hf.nice.mul (c ζ) (l ζ)
-  obtain ⟨ζ, eζ⟩ : ∃ ζ, ζ * (char (s i) - 1) = 1 := ⟨_, inv_mul_cancel₀ (sub_ne_zero.2 ne)⟩
-  have p := b.shift h e m z (nice ζ)
-  simp only [char_add, ← mul_assoc] at p
-  rw [b.twisted h et v (c _) (l _) (fun x => by rw [char_add, ← Int.cast_one, char_int, one_mul]) (hf.shift (m i)) hf] at p
-  rw [← sub_eq_zero.2 p, ← total_sub h.1 (nice _) (nice _)]
-  congr 2 with x
-  rw [← sub_mul, ← Complex.sub_re]; congr 2; linear_combination -char x * eζ
 
 end FormsAsCovers.Boundary.Lower

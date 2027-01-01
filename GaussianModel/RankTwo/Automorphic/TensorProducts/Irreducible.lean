@@ -39,17 +39,4 @@ theorem exists_ratio (bot : V ≠ ⊥) (top : V ≠ ⊤) : ∃ χ : G → ℂ, I
   simp [charpoly_fin_two] at r
   congr 1; field_simp [ne g]; linear_combination -r
 
-theorem Weil.irreducible [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G] [HasFourth] [Known.RankinSelberg] (W : Weil F G) (f : Eigenform F)
-    (h : ∀ᶠ v in cofinite, (ρ (W.Fr v)).1.trace = f.α v + f.β v) : V = ⊥ ∨ V = ⊤ := by
-  by_contra! n
-  obtain ⟨χ, k, e⟩ := exists_ratio ρ c stable n.1 n.2
-  obtain ⟨ψ, -, m⟩ := W.exists_matches k
-  have r := (residue_hecke ψ 0).add (mean_one 0)
-  have := (residue_congr ((mean_eigenvalue f 0).add ((r.add (Residue.star (t := 0) (by rw [neg_zero]; exact r))).mul (-1))) (g' := 0)
-    (degOne_le ((h.and m).mono fun v ⟨h, m⟩ => ?_)) rfl).nonneg (by simp)
-  · split_ifs at this <;> norm_num at *
-  have u : χ (W.Fr v) * conj (χ (W.Fr v)) = 1 := by simp [Complex.mul_conj', k.norm_eq]
-  simp only [← h, ← m, e, Complex.ofReal_pow, ← Complex.mul_conj', map_add, map_one, Pi.zero_apply]
-  linear_combination u
-
 end Automorphic

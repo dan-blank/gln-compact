@@ -53,35 +53,6 @@ theorem zpow_sum'' {I : Type} [Fintype I] {x : ℝ} (h : x ≠ 0) (a : I → ℤ
   | empty => simp
   | insert j s hj ih => rw [Finset.prod_insert hj, Finset.sum_insert hj, ih, zpow_add₀ h]
 
-theorem norm_ext_unif {p : ℕ} [hp : Fact p.Prime] {E : Type} [Field E] [NumberField E] (w : HeightOneSpectrum (𝓞 E))
-    (h1 : (p : 𝓞 E) ∈ w.asIdeal) (h2 : (p : 𝓞 E) ∉ w.asIdeal ^ 2) (ext : w.adicCompletion E →+* Ql p)
-    (hext : ∀ x, Valued.v x ≤ 1 ↔ ‖ext x‖ ≤ 1) : ‖ext (SymplecticTransfer.unif w).val‖ = (p : ℝ)⁻¹ := by
-  have hu : Valued.v (SymplecticTransfer.unif w).val = WithZero.exp (-1) :=
-    (GT.Loc.unif_iff' _).1 ((GT.Loc.unif_iff _).2 (SymplecticTransfer.norm_unif w))
-  have hpv : Valued.v (p : w.adicCompletion E) = WithZero.exp (-1) := by
-    have h : Valued.v (algebraMap E (w.adicCompletion E) (p : E)) = WithZero.exp (-1) := by
-      have := HeightOneSpectrum.valuedAdicCompletion_eq_valuation' (v := w) (p : E)
-      rw [val_p w h1 h2] at this
-      exact this
-    rwa [map_natCast] at h
-  have P0 : (p : w.adicCompletion E) ≠ 0 := fun h => by
-    have h' := hpv
-    rw [h, map_zero] at h'
-    exact WithZero.exp_ne_zero h'.symm
-  set u := (SymplecticTransfer.unif w).val * (p : w.adicCompletion E)⁻¹ with hudef
-  have hv1 : Valued.v u = 1 := by rw [hudef, map_mul, map_inv₀, hu, hpv, mul_inv_cancel₀ (by simp)]
-  have hv2 : Valued.v u⁻¹ = 1 := by rw [map_inv₀, hv1, inv_one]
-  have n1 := (hext u).1 hv1.le
-  have n2 := (hext u⁻¹).1 hv2.le
-  have u0 : ext u ≠ 0 := (map_ne_zero ext).2 fun h => by rw [h, map_zero] at hv1; exact zero_ne_one hv1
-  have nu : ‖ext u‖ = 1 := by
-    rw [map_inv₀, norm_inv] at n2
-    exact le_antisymm n1 ((inv_le_one₀ (norm_pos_iff.2 u0)).1 n2)
-  have e : (SymplecticTransfer.unif w).val = (p : w.adicCompletion E) * u := by
-    rw [hudef, mul_comm, mul_assoc, inv_mul_cancel₀ P0, mul_one]
-  rw [e, map_mul, norm_mul, nu, mul_one, map_natCast, ← map_natCast (algebraMap ℚ_[p] (Ql p)),
-    PadicAlgCl.norm_extends, Padic.norm_p]
-
 theorem sum_two (b k : ℕ) : 2 * ∑ r ∈ Finset.range k, ((b : ℤ) - r) = k * (2 * b + 1 - k) := by
   induction k with
   | zero => simp

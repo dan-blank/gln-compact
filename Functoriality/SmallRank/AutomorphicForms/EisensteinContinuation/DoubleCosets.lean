@@ -36,13 +36,6 @@ theorem Fil.inv {l l' : Fin n → ℤ} {g : Sp n A} (h : Fil (wl l') (wl l) g.va
   · exact neg_eq_zero.2 (h (.inl b) (.inr a) (by simp only [wl, Sum.elim_inr, Sum.elim_inl]; omega))
   · exact neg_eq_zero.2 (h (.inr b) (.inl a) (by simp only [wl, Sum.elim_inr, Sum.elim_inl]; omega))
   · exact h (.inl b) (.inl a) (by simp only [wl, Sum.elim_inl]; omega)
-theorem Fil.conj_iff {l l' : Fin n → ℤ} {g : Sp n A} (h : Fil (wl l') (wl l) g.val) (x : Sp n A) :
-    x ∈ unipotentRadicalSp (wl l) A ↔ g * x * g⁻¹ ∈ unipotentRadicalSp (wl l') A := by
-  simp only [mem_unipotentRadicalSp]
-  refine ⟨fun hx => h.conj h.inv (congrArg Subtype.val (mul_inv_cancel g)) hx, fun hx => ?_⟩
-  have := h.inv.conj h (congrArg Subtype.val (inv_mul_cancel g)) hx
-  have e : g⁻¹ * (g * x * g⁻¹) * g = x := by group
-  rw [← e]; exact this
 theorem mS_mem_unipotentRadicalSp_iff_rad {l : Fin n → ℤ} {a : GL (Fin n) A} : mS a ∈ unipotentRadicalSp (wl l) A ↔ Rad l a.val := by
   rw [mem_unipotentRadicalSp]
   refine ⟨fun h i j e => by simpa [siegelLevi_val, one_apply] using h (.inl i) (.inl j) e, fun h => ?_⟩

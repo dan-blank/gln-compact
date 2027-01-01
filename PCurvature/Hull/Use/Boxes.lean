@@ -116,12 +116,6 @@ theorem convex (h : IsBox 𝓢 S) : ∀ᶠ t in 𝓢.filter, conv (S t) = S t :=
   refine ⟨mem_degs.2 fun j s k lt => ?_, hK (Combo.subset hf Set.inter_subset_right)⟩
   simpa using Combo.norm_le hf (lcoeff ℂ k ∘ₗ .proj j) le_rfl fun g hg => by simpa using mem_degs.1 hg.1 j s k lt
 
-theorem cut [Fintype m] (h : IsBox 𝓢 S) (h' : Cut 𝓢 S') : IsBox 𝓢 fun t => S t ∩ S' t := by
-  obtain ⟨J, _, out, d, K, hK, ⟨C, hM⟩, h⟩ := h
-  refine ⟨J, inferInstance, out, d, _, hK.inter (h'.comp out), ⟨C, hM.mono fun t h f hf => ?_⟩, h.mono fun t h => ?_⟩
-  · exact h f ⟨hf.1, hf.2.1⟩
-  · simp only [h, ← Set.inter_assoc]; exact (Set.image_inter_preimage (· ∘ out) _ (S' t)).symm
-
 omit [Fintype m'] in
 theorem comp (h : IsBox 𝓢 S) (e : m' → m) : IsBox 𝓢 fun t => (· ∘ e) '' S t := by
   obtain ⟨J, _, out, d, K, hK, hM, h⟩ := h
@@ -168,13 +162,6 @@ theorem image (h : IsBox 𝓢 S) (A : T → m' → m → ℂ) (hA : ∀ i j, (A 
   have (j : J) : (f j).coeff k = 0 := mem_degs.1 hf.1 j s k <| lt.trans_le' <|
     mul_le_mul_of_nonneg_right (NNReal.coe_le_coe.2 (Finset.single_le_sum (f := (d · s)) (by simp) (Finset.mem_univ j))) (Nat.cast_nonneg _)
   simp [coeff_sum, this]
-
-theorem inter (h : IsBox 𝓢 S) (h' : IsBox 𝓢 S') : IsBox 𝓢 fun t => S t ∩ S' t := by
-  refine (((pi (S := fun b : Bool => cond b S' S) (by simp [h, h'])).cut
-    (Cut.all fun μ => Cut.eq (form (m := Unit) 1 fun _ => (false, μ)) (true, μ))).comp (true, ·)).congr (.of_forall fun t => Set.ext fun f => ?_)
-  refine ⟨fun h => ⟨f ∘ Prod.snd, by simpa using h, rfl⟩, fun ⟨g, ⟨h, e⟩, e'⟩ => e' ▸ ⟨?_, h true⟩⟩
-  have e : ∀ μ, g (false, μ) = g (true, μ) := by simpa using e
-  simpa [e] using! h false
 
 end IsBox
 

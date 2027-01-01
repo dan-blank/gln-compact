@@ -33,13 +33,8 @@ variable {v} {z z' : ℂ} {x x' : ResidueField v.valuationSubring} {F F' : Ser} 
 theorem Res.add (h : Res v z x) (k : Res v z' x') : Res v (z + z') (x + x') := by
   obtain ⟨a, rfl, rfl⟩ := h; obtain ⟨b, rfl, rfl⟩ := k; exact ⟨a + b, rfl, rfl⟩
 
-theorem Res.sub (h : Res v z x) (k : Res v z' x') : Res v (z - z') (x - x') := by
-  obtain ⟨a, rfl, rfl⟩ := h; obtain ⟨b, rfl, rfl⟩ := k; exact ⟨a - b, rfl, rfl⟩
-
 theorem Res.mul (h : Res v z x) (k : Res v z' x') : Res v (z * z') (x * x') := by
   obtain ⟨a, rfl, rfl⟩ := h; obtain ⟨b, rfl, rfl⟩ := k; exact ⟨a * b, rfl, rfl⟩
-
-theorem Res.pow (h : Res v z x) (n : ℕ) : Res v (z ^ n) (x ^ n) := by obtain ⟨a, rfl, rfl⟩ := h; exact ⟨a ^ n, rfl, rfl⟩
 
 theorem Red.mul (h : Red v F G) (k : Red v F' G') : Red v (F * F') (G * G') := by
   have lift {F G} (h : Red v F G) : ∃ H, mapCoeff v.valuationSubring.subtype H = F ∧ mapCoeff (residue _) H = G := by
@@ -47,11 +42,6 @@ theorem Red.mul (h : Red v F G) (k : Red v F' G') : Red v (F * F') (G * G') := b
     exact ⟨⟨y, F.isPWO_support.mono fun α n e => n (Subtype.ext ((a α).trans e))⟩, HahnSeries.ext (funext a), HahnSeries.ext (funext b)⟩
   obtain ⟨a, rfl, rfl⟩ := lift h; obtain ⟨b, rfl, rfl⟩ := lift k
   rw [← map_mul, ← map_mul]; exact fun α => ⟨_, rfl, rfl⟩
-
-theorem Red.prod {n : ℕ} {F : Fin n → Ser} (h : ∀ i, Red v (F i) G) (k : Red v F' G') : Red v (F' * ∏ i, F i) (G' * G ^ n) := by
-  induction n with
-  | zero => simpa
-  | succ n ih => rw [Fin.prod_univ_castSucc, pow_succ, ← mul_assoc, ← mul_assoc]; exact (ih fun _ => h _).mul (h _)
 
 variable {N m p : ℕ} [NeZero N] {χ χ₁ χ₂ : Gamma0 N → ℂ} {w w₁ : Fn} {σ : ℂ →+* ℂ} (u : v (6 * (m * N) : ℕ) = 1) (e : χ ^ m = 1)
 include u e

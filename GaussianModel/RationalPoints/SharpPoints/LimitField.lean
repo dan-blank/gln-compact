@@ -75,9 +75,6 @@ theorem tendsto_h0 (w : ℝ) : Tendsto (fun n => h0 ⊥ (X n) w) (hyperfilter �
 protected theorem perm (g) : Λ.Optimal (fun n => perm g (X n)) (perm g Y) :=
   ⟨⟨Λ.to_perm g h.lim, by simp [h.bdl], by simpa [ht_perm, h.bdl, h.finiteHeight_of_best] using h.tendsto⟩, by simp [h.alg]⟩
 
-theorem inf (h' : Λ.Optimal X' Y') (l : Y ≤ Y') : Λ.Optimal (fun n => X n ⊓ X' n) Y :=
-  ⟨h.toBest.inf h'.toBest l, fun n => c.Alg.inf (h.alg n) (h'.alg n)⟩
-
 end Optimal
 
 theorem optimal_emb (a : c.Alg A) (b : Bdl A) : Λ.Optimal (fun _ => A) (Λ.emb A) :=

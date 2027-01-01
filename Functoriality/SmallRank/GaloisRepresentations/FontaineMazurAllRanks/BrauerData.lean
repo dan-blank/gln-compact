@@ -47,8 +47,6 @@ section
 variable {l n : ℕ} [Fact l.Prime] {L Lp : Fld} [NumberField L] {ι : Ql l ≃+* ℂ} {r : Rep n (Ol l)} {μ : HodgeTateWeightFamily l}
 def BrauerDataAnyRank.X (b : BrauerDataAnyRank l n L Lp ι r μ) : Isob L := ∑ i, (b.m i).toNat • b.A i
 def BrauerDataAnyRank.Y (b : BrauerDataAnyRank l n L Lp ι r μ) : Isob L := ∑ i, (-b.m i).toNat • b.A i
-def BrauerDataAnyRank.ip (b : BrauerDataAnyRank l n L Lp ι r μ) (i j : b.I) : ℂ :=
-  (Nat.card b.Γ : ℂ)⁻¹ * ∑ᶠ γ : b.Γ, SymmetricPowerDeduction.indChar (b.H i) (b.χ i) γ * SymmetricPowerDeduction.indChar (b.H j) (b.χ j) γ⁻¹
 end
 
 end DworkFamily.FontaineMazurAllRanks.ConjugateSelfDualDescent

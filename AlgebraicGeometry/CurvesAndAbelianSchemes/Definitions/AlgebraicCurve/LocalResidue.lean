@@ -37,22 +37,9 @@ class HasLocalResidue : Prop where
 
 variable (K F) in
 
-class HasCanonicalLocalResidueK : Prop where
-  exists_data : ∀ v : Place K F, Nonempty v.CanonicalLocalResidueDataK
-
-instance (priority := 100) instHasLocalResidue_of_hasCanonicalLocalResidueK
-    [HasCanonicalLocalResidueK K F] : HasLocalResidue K F :=
-  ⟨fun v => (HasCanonicalLocalResidueK.exists_data v).map (·.toLocalResidueData)⟩
-
-variable (K F) in
-
 class HasCanonicalLocalResidueKStar where
 
   dataKStar : ∀ v : Place K F, v.CanonicalLocalResidueDataK
-
-instance (priority := 100) instHasCanonicalLocalResidueK_of_hasCanonicalLocalResidueKStar
-    [HasCanonicalLocalResidueKStar K F] : HasCanonicalLocalResidueK K F :=
-  ⟨fun v => ⟨HasCanonicalLocalResidueKStar.dataKStar v⟩⟩
 
 namespace Place
 

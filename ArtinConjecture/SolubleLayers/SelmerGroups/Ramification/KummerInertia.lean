@@ -102,22 +102,6 @@ lemma mem_Gal_adjoin {y : Qb} {g : G} : g ∈ Gal (IntermediateField.adjoin ℚ 
     exact (Subgroup.zpowers_le_of_mem (H := MulAction.stabilizer G y) h) hf
   exact (IntermediateField.le_iff_le _ _).1 this (Subgroup.mem_zpowers g)
 
-lemma exists_places (k : Fld) [NumberField k] (B : Finset ℕ) (hB : ∀ p ∈ B, p.Prime) :
-    ∃ S : Finset (HeightOneSpectrum (𝓞 k)), ∀ v, v ∈ S ↔ ∃ p ∈ B, (p : 𝓞 k) ∈ v.asIdeal := by
-  have : {v : HeightOneSpectrum (𝓞 k) | ∃ p ∈ B, (p : 𝓞 k) ∈ v.asIdeal}.Finite := by
-    refine (B.finite_toSet.biUnion fun p hp => Ideal.finite_factors
-      (I := Ideal.span {(p : 𝓞 k)}) (by simpa using (hB p hp).ne_zero)).subset ?_
-    rintro v ⟨p, hp, h⟩
-    simp only [Set.mem_iUnion]
-    exact ⟨p, hp, Ideal.dvd_span_singleton.2 h⟩
-  exact ⟨this.toFinset, fun v => by simp⟩
-
-lemma prime_unique {R : Type} [CommRing R] {P : Ideal R} (hP : P ≠ ⊤) {p q : ℕ} (hp : p.Prime)
-    (hq : q.Prime) (h1 : (p : R) ∈ P) (h2 : (q : R) ∈ P) : p = q := by
-  by_contra h
-  obtain ⟨a, b, e⟩ := Nat.Coprime.cast (R := R) ((Nat.coprime_primes hp hq).2 h)
-  exact hP ((Ideal.eq_top_iff_one _).2 (e ▸ P.add_mem (P.mul_mem_left _ h1) (P.mul_mem_left _ h2)))
-
 lemma exists_prime_mem {P : Ideal AlgebraicIntegers₃} [hP : P.IsPrime] {n : ℕ} (hn : n ≠ 0) (h : (n : AlgebraicIntegers₃) ∈ P) :
     ∃ p ∈ n.primeFactors, (p : AlgebraicIntegers₃) ∈ P := by
   induction n using Nat.recOnMul with

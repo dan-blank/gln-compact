@@ -24,10 +24,6 @@ noncomputable abbrev M (ka K : Type) [Finite ka] [Field K] (l : ℕ) :
 abbrev Gal (ka K : Type) [Finite ka] [Field K] (l : ℕ) : Type :=
   M ka K l ≃ₐ[K] M ka K l
 
-def ActsAs (ka K : Type) [Finite ka] [Field K] (l : ℕ) (g : Gal ka K l) (j : ℕ) : Prop :=
-  ∀ x : M ka K l, (x : AlgebraicClosure K) ∈ constSet ka (AlgebraicClosure K) →
-    g x = x ^ (Nat.card ka ^ j)
-
 end G
 
 end PadicSections

@@ -21,27 +21,6 @@ theorem exists_torusBasis [IsMulTorsionFree G] : ∃ (n : ℕ) (g : Fin n → G)
   let ⟨n, ⟨e⟩⟩ := IsFiniteZpModule.exists_basis (p := p) G
   ⟨n, _, .of_equiv e⟩
 
-theorem exists_torusBasis_sum [IsMulTorsionFree G] [Finite ι] {g : ι → G} (hg : IsFreeFamily p g) :
-    ∃ (n : ℕ) (b : Fin n → G), TorusBasis p (Sum.elim g b) := by
-  classical
-  obtain ⟨N, _, e, e1, e2⟩ := hg.exists_equiv
-  obtain ⟨n, b, hb⟩ := exists_torusBasis (p := p) N
-  refine ⟨n, fun i => b i, ?_, fun x => ?_⟩
-  · rintro (i | i)
-    · exact ⟨(IsFiniteZpModule.coord i).comp ((ContinuousMonoidHom.snd N _).comp e), by simp +contextual [e1, e2]⟩
-    · obtain ⟨π, h, k⟩ := hb.free i
-      exact ⟨π.comp ((ContinuousMonoidHom.fst N (Multiplicative (ι → ℤ_[p]))).comp e), by simpa [e1, e2, h] using k⟩
-  let K := (Subgroup.closure (Set.range (Sum.elim g fun i => (b i : G)))).topologicalClosure
-  have hK (i) : Sum.elim g (fun i => (b i : G)) i ∈ K := subset_closure (Subgroup.subset_closure (Set.mem_range_self i))
-  have h1 : ((e x).1 : G) ∈ K := Subgroup.topologicalClosure_minimal _ (t := K.comap N.subtype)
-    ((Subgroup.closure_le _).2 (Set.range_subset_iff.2 fun i => hK (.inr i)))
-    (isClosed_closure.preimage continuous_subtype_val) (hb.dense (e x).1)
-  have h2 := IsFiniteZpModule.apply_mem ((e.symm : _ →ₜ* G).comp (.inr N _)) K isClosed_closure
-    (fun i => by simpa [← e2] using hK (.inl i)) (e x).2
-  change x ∈ K
-  convert mul_mem h1 h2
-  exact e.injective (show e _ = e _ by simp [e1])
-
 theorem Chars.hol_mon [Fintype σ] (g : σ → G) (m : σ → ℕ) : Hol (mon (C := C) g m) :=
   Hol.prod .univ (f := fun i (χ : Chars G C) => ((χ (g i) : C) - 1) ^ m i) fun i _ => ((Hol.apply (C := C) (g i)).sub (.const 1)).pow (m i)
 
@@ -140,26 +119,10 @@ theorem approx_iff (h0 : 0 < r) (h1 : r < 1) : Approx (ball C .univ r) f ↔ ∃
       (h.eventually_le_const hε).mono fun m h χ hχ => (norm_mul_le_of_le le_rfl (norm_mon_le g m hχ)).trans h).approx.congr
       fun χ h => (k χ h).tsum_eq
 
-theorem cauchy (h0 : 0 < r) (h1 : r ≤ 1) {a : (σ → ℕ) → C}
-    (ha : ∀ χ ∈ ball C .univ r, HasSum (fun m => a m * mon g m χ) (f χ)) (hM : ∀ χ ∈ ball C .univ r, ‖f χ‖ ≤ M)
-    (m : σ → ℕ) : ‖a m‖ * r ^ ∑ i, m i ≤ M := hg.weight h0 h1 fun _ => (hg.rot h0.le).cauchy ha hM m
-
 theorem unique (h0 : 0 < r) (hε : 0 < ε) {a b : (σ → ℕ) → C} (ha : ∀ χ ∈ ball C .univ r, HasSum (fun m => a m * mon g m χ) (f χ))
     (hb : ∀ χ ∈ ball C .univ ε, HasSum (fun m => b m * mon g m χ) (f χ)) : a = b :=
   (hg.rot (lt_min h0 hε).le).unique (hg.exists_mon_ne (lt_min h0 hε)) (fun χ h => ha χ (ball_mono (min_le_left _ _) h))
     fun χ h => hb χ (ball_mono (min_le_right _ _) h)
-
-theorem hol_iff : Hol f ↔ ∃ a : (σ → ℕ) → C, ∀ χ, HasSum (fun m => a m * mon g m χ) (f χ) := by
-  refine ⟨fun h => ?_, fun ⟨a, h⟩ => Chars.hol_iff.2 fun r h0 h1 => (hg.approx_iff h0 h1).2 ⟨a, ?_, fun χ _ => h χ⟩⟩
-  · choose a _ ha using fun r h0 h1 => (hg.approx_iff h0 h1).1 (Chars.hol_iff.1 h r h0 h1)
-    refine ⟨a _ one_half_pos one_half_lt_one, fun χ => ?_⟩
-    obtain ⟨r, h0, h1, k⟩ := exists_ball χ
-    rw [hg.unique one_half_pos h0 (ha _ _ _) (ha r h0 h1)]
-    exact ha r h0 h1 χ k
-  · obtain ⟨x, -, x1, x2⟩ := exists_norm_btwn p C one_pos h1
-    obtain ⟨χ, -, k⟩ := hg.exists_diag x2 le_rfl
-    exact squeeze_zero (fun _ => by positivity) (fun m => by rw [k, norm_mul, norm_pow]; gcongr)
-      (tendsto_zero_iff_norm_tendsto_zero.1 (h χ).summable.tendsto_cofinite_zero)
 
 end TorusBasis
 end ArtinSoluble.L

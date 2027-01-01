@@ -39,9 +39,6 @@ def degrees : Degrees (UltraPower X.k tripleUltrafilter) (UltraPower B.Ω triple
     | flow p _ k => rw [← map_smul]; exact k.flow p
     | mul _ _ a b => rw [smul_mul']; exact a.mul b
 
-theorem le_degrees (c) : ∃ (d : ℕ) (s : _ˣ), ∀ x ∈ (Far.degrees B.toFibration).sec c, s.1 * x ∈ Φ.degrees.sec d :=
-  ⟨c, 1, fun x m => (one_mul x).symm ▸ .base m⟩
-
 theorem Reaches.exists_terms {Φ : B.Flows} (j : B.Ω →ₒ X₀.F) {u} (convex : IsConvex u) (z : 0 ≤ u)
     (chart : ∀ b : ℕ, Tendsto (j '' ·) (B.chart.variety.sections ((b : ℝ) • B.cube)) (X₀.systems ((b : ℝ) • u)))
     (flow : ∀ {t : ℚ} (p : 0 < t), ∃ φ, X₀.Scales X₀ φ id t ∧ ∀ a, j (Φ.onSmall p a) = φ (j a)) {c x} (h : Φ.Reaches c x) :

@@ -36,8 +36,6 @@ def St_r2 : Prop := ∀ n : ℕ, IsCompact {x : GL (Fin n) ℝ | transposeInvers
   ∀ (g : GL (Fin n) ℝ) C, HasEntriesBoundedBy C g → ∃ (y : GL (Fin n) ℝ) (t : Fin n → ℝˣ) (x : GL (Fin n) ℝ), Uni y ∧ transposeInverse₃ x = x ∧ g = y * dg t * x ∧ ∀ j, max ‖(t j).val‖ ‖(t j).val‖⁻¹ ≤ n * C
 def InducedDerivativeBounds : Prop := ∀ (n : ℕ) (χ : ℕ → ℝˣ → ℂ) (N : ℕ), Mod χ → ∃ (A : ℝ) (r : ℕ), ∀ (f : GL (Fin n) ℝ → ℂ), Ind χ f → IsSmoothOnRealGroup f →
   (∃ B, HasOrthogonalDerivativeBound N f B) ∧ ∀ (B : ℝ) (g : GL (Fin n) ℝ) (C : ℝ), 1 ≤ C → HasEntriesBoundedBy C g → HasOrthogonalDerivativeBound N f B → HasOrthogonalDerivativeBound N (fun x : GL (Fin n) ℝ => f (x * g)) (A * C ^ r * B)
-def InducedDerivativeTranslateBounds : Prop := ∀ (n : ℕ) (χ : ℕ → ℝˣ → ℂ) (N : ℕ), Mod χ → ∃ A δ : ℝ, 0 < δ ∧ ∀ (f : GL (Fin n) ℝ → ℂ) B (y : GL (Fin n) ℝ) (ε : ℝ),
-  Ind χ f → IsSmoothOnRealGroup f → 0 ≤ ε → ε ≤ δ → (∀ a b, ‖(y.val - 1) a b‖ ≤ ε) → HasOrthogonalDerivativeBound (N + 1) f B → HasOrthogonalDerivativeBound N (fun x : GL (Fin n) ℝ => f (x * y) - f x) (A * ε * B)
 def St_f1 : Prop := ∀ (k : Type) [Field k] [NumberField k] (v : Pl k) (n : ℕ), (∀ U ∈ 𝓝 (1 : GL (Fin n) (v.adicCompletion k)), ∃ ε, 0 < ε ∧ ε < 1 ∧ ∀ x, IsCongruentOneWithin v ε x → x ∈ U) ∧
   IsCompact (KO v n : Set (GL (Fin n) (v.adicCompletion k))) ∧ ∀ ε, 0 < ε → ε < 1 → ∃ J : Subgroup (GL (Fin n) (v.adicCompletion k)),
     (∀ x, x ∈ J ↔ IsCongruentOneWithin v ε x) ∧ IsOpen (J : Set (GL (Fin n) (v.adicCompletion k))) ∧ J ≤ KO v n ∧ (∀ o ∈ KO v n, ∀ x ∈ J, o * x * o⁻¹ ∈ J) ∧

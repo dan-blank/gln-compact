@@ -131,26 +131,8 @@ theorem adjoin_preimage_incl : adjoin ((adjoin s).incl ⁻¹' s) = ⊤ := by
   obtain ⟨b, e⟩ := (adjoin_le (K := ofRange _ fun c m => r (const_mem _ m) (.inl m))).2 (fun a m => r (subset_adjoin m) (.inr m)) (incl_mem _ a)
   exact (adjoin s).incl.injective e ▸ incl_mem _ b
 
-theorem exists_countable (h : a ∈ adjoin s) : ∃ t ⊆ s, t.Countable ∧ a ∈ adjoin t := by
-  refine adjoin_induction (P := fun a => ∃ t ⊆ s, t.Countable ∧ a ∈ adjoin t)
-    (fun a m g => ⟨{a}, by simpa, by simp, smul_mem _ g (subset_adjoin rfl)⟩) (fun c m => ⟨∅, by simp, by simp, const_mem _ m⟩)
-    (fun _ _ ⟨t, l, c, m⟩ ⟨t', l', c', m'⟩ =>
-      ⟨_, union_subset l l', c.union c', add_mem (adjoin_mono subset_union_left m) (adjoin_mono subset_union_right m')⟩)
-    (fun _ _ ⟨t, l, c, m⟩ ⟨t', l', c', m'⟩ =>
-      ⟨_, union_subset l l', c.union c', mul_mem (adjoin_mono subset_union_left m) (adjoin_mono subset_union_right m')⟩)
-    (fun _ _ ⟨t, l, c, m⟩ => ⟨t, l, c, inverse_mem _ m⟩) (IsSeqClosed.isClosed fun x a m e => ?_) h
-  choose t l c m using m
-  exact ⟨_, iUnion_subset l, countable_iUnion c, (isClosed _).mem_of_tendsto e (.of_forall fun n => adjoin_mono (subset_iUnion t n) (m n))⟩
-
 theorem coe_adjoin_eq_closure (R : CSubring L) (h : ∀ a ∈ R, Ring.inverse a ∈ R) : (adjoin (R : Set L) : Set L) = closure R :=
   Subset.antisymm ((adjoin_le (K := SubAux.close R h)).2 subset_closure) (closure_minimal subset_adjoin (isClosed _))
-
-theorem coe_iSup_of_directed {I : Type*} [Nonempty I] {K : I → ConstSubfield L} (d : Directed (· ≤ ·) K) : ↑(⨆ i, K i) = closure (⋃ i, (K i : Set L)) := by
-  have m {a} : a ∈ ⨆ i, (K i).toSubring ↔ ∃ i, a ∈ K i := Subring.mem_iSup_of_directed d
-  let R : CSubring L := ⟨⨆ i, (K i).toSubring, fun _ h => m.2 ⟨Classical.arbitrary I, const_mem _ h⟩, by simp [m]⟩
-  have l : ⨆ i, K i ≤ SubAux.close R fun _ h => m.2 ((m.1 h).imp fun _ => inverse_mem _) := iSup_le fun i _ h => subset_closure (m.2 ⟨i, h⟩)
-  exact Subset.antisymm (fun _ h => closure_mono (fun _ h => mem_iUnion.2 (m.1 h)) (l h))
-    (closure_minimal (iUnion_subset (le_iSup K)) (isClosed _))
 
 theorem exists_generated (i : k →ₒ E) {s : Set E} (h : ∀ a ∈ s, ∀ g : 𝔖, ∃ θ, IsUnit θ ∧ i θ * a = g • a * i θ) :
     ∃ (L : Type) (_ : CField L) (j : L →ₒ E), j '' consts L = range i ∧ s ⊆ range j ∧ adjoin (j ⁻¹' s) = ⊤ := by

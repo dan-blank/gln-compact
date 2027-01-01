@@ -11,8 +11,6 @@ def someBasis : HilbertBasis (exists_hilbertBasis ℝ E).choose ℝ E := (exists
 
 def IsHilbertSchmidt₃ (A : E →L[ℝ] E) : Prop := Summable fun i => ‖A (someBasis E i)‖ ^ 2
 def hs (A : E →L[ℝ] E) : ℝ := √(∑' i, ‖A (someBasis E i)‖ ^ 2)
-def hsInner (A B : E →L[ℝ] E) : ℝ := ∑' i, ⟪A (someBasis E i), B (someBasis E i)⟫
-
 theorem hs_nonneg (A : E →L[ℝ] E) : 0 ≤ hs A := Real.sqrt_nonneg _
 
 theorem hasSum_inner_sq (b : HilbertBasis ι ℝ E) (v : E) : HasSum (fun i => ⟪v, b i⟫ ^ 2) (‖v‖ ^ 2) := by
@@ -37,27 +35,10 @@ theorem hs_sq (b : HilbertBasis ι ℝ E) (A : E →L[ℝ] E) : hs A ^ 2 = ∑' 
   (Real.sq_sqrt (by positivity)).trans (tsum_eq_tsum_of_hasSum_iff_hasSum ((hasSum_adjoint_iff _ b).symm.trans (hasSum_adjoint_iff b b)))
 theorem IsHilbertSchmidt₃.hasSum (h : IsHilbertSchmidt₃ A) (b : HilbertBasis ι ℝ E) : HasSum (fun i => ‖A (b i)‖ ^ 2) (hs A ^ 2) := hs_sq b A ▸ ((isHilbertSchmidt_iff b).1 h).hasSum
 theorem isHilbertSchmidt_iff_memℓp : IsHilbertSchmidt₃ A ↔ Memℓp (fun i => A (someBasis E i)) 2 := by simp [memℓp_gen_iff, IsHilbertSchmidt₃]
-theorem isHilbertSchmidt_zero : IsHilbertSchmidt₃ (0 : E →L[ℝ] E) := isHilbertSchmidt_iff_memℓp.2 zero_memℓp
 theorem IsHilbertSchmidt₃.add (h : IsHilbertSchmidt₃ A) (k : IsHilbertSchmidt₃ B) : IsHilbertSchmidt₃ (A + B) := isHilbertSchmidt_iff_memℓp.2 ((isHilbertSchmidt_iff_memℓp.1 h).add (isHilbertSchmidt_iff_memℓp.1 k))
 theorem IsHilbertSchmidt₃.sub (h : IsHilbertSchmidt₃ A) (k : IsHilbertSchmidt₃ B) : IsHilbertSchmidt₃ (A - B) := isHilbertSchmidt_iff_memℓp.2 ((isHilbertSchmidt_iff_memℓp.1 h).sub (isHilbertSchmidt_iff_memℓp.1 k))
-theorem IsHilbertSchmidt₃.smul (h : IsHilbertSchmidt₃ A) (c : ℝ) : IsHilbertSchmidt₃ (c • A) := isHilbertSchmidt_iff_memℓp.2 ((isHilbertSchmidt_iff_memℓp.1 h).const_smul c)
-
-variable (E) in
-theorem exists_embedding : ∃ (F : Type) (_ : NormedAddCommGroup F) (_ : InnerProductSpace ℝ F) (j : (E →L[ℝ] E) →ₗ[ℝ] F),
-    ∀ A, IsHilbertSchmidt₃ A → ‖j A‖ = hs A ∧ ∀ B, IsHilbertSchmidt₃ B → ⟪j A, j B⟫ = hsInner A B := by
-  let S : Submodule ℝ (E →L[ℝ] E) := ⟨⟨⟨{A | IsHilbertSchmidt₃ A}, IsHilbertSchmidt₃.add⟩, isHilbertSchmidt_zero⟩, fun c _ h => IsHilbertSchmidt₃.smul h c⟩
-  let f : S →ₗ[ℝ] lp (fun _ : (exists_hilbertBasis ℝ E).choose => E) 2 := ⟨⟨fun A => ⟨_, isHilbertSchmidt_iff_memℓp.1 A.2⟩, fun _ _ => rfl⟩, fun _ _ => rfl⟩
-  obtain ⟨j, e⟩ := f.exists_extend
-  have k A (a : IsHilbertSchmidt₃ A) B (b : IsHilbertSchmidt₃ B) : ⟪j A, j B⟫ = hsInner A B := congr(⟪$e ⟨A, a⟩, $e ⟨B, b⟩⟫)
-  exact ⟨_, _, _, j, fun A a => ⟨by rw [norm_eq_sqrt_real_inner, k A a A a]; simp [hs, hsInner], k A a⟩⟩
-
-theorem hs_add_le (h : IsHilbertSchmidt₃ A) (k : IsHilbertSchmidt₃ B) : hs (A + B) ≤ hs A + hs B := by
-  obtain ⟨F, _, _, j, e⟩ := exists_embedding E
-  rw [← (e _ h).1, ← (e _ k).1, ← (e _ (h.add k)).1, map_add]; exact norm_add_le ..
 theorem IsHilbertSchmidt₃.adjoint (h : IsHilbertSchmidt₃ A) : IsHilbertSchmidt₃ A.adjoint := (hasSum_adjoint _ (h.hasSum (someBasis E))).summable
 theorem hs_adjoint (A : E →L[ℝ] E) : hs A.adjoint = hs A := congrArg Real.sqrt (tsum_eq_tsum_of_hasSum_iff_hasSum (hasSum_adjoint_iff ..))
-theorem hs_smul (c : ℝ) (A : E →L[ℝ] E) : hs (c • A) = |c| * hs A := by
-  simp [hs, norm_smul, mul_pow, tsum_mul_left, sq_nonneg, Real.sqrt_sq_eq_abs]
 theorem IsHilbertSchmidt₃.of_le (h : IsHilbertSchmidt₃ A) {c : ℝ} (n : 0 ≤ c) (l : ∀ v, ‖B v‖ ≤ c * ‖A v‖) : IsHilbertSchmidt₃ B ∧ hs B ≤ c * hs A := by
   have l v : ‖B v‖ ^ 2 ≤ c ^ 2 * ‖A v‖ ^ 2 := by grw [l, mul_pow]
   have k : IsHilbertSchmidt₃ B := .of_nonneg_of_le (fun _ => sq_nonneg _) (fun _ => l _) (Summable.mul_left _ h)
@@ -72,9 +53,6 @@ theorem IsHilbertSchmidt₃.norm_le (h : IsHilbertSchmidt₃ A) : ‖A‖ ≤ hs
   refine hasSum_le (fun i => ?_) (hasSum_inner_sq (someBasis E) _) ((h.adjoint.hasSum (someBasis E)).mul_left _)
   grw [← A.adjoint_inner_right, ← sq_abs, abs_real_inner_le_norm, mul_pow]
 
-theorem hasSum_rankOne (b : HilbertBasis ι ℝ E) (u v : E) : HasSum (fun i => ‖rankOne ℝ u v (b i)‖ ^ 2) ((‖u‖ * ‖v‖) ^ 2) := by
-  simpa [norm_smul, mul_pow, mul_comm] using (hasSum_inner_sq b v).mul_left (‖u‖ ^ 2)
-theorem isHilbertSchmidt_rankOne (u v : E) : IsHilbertSchmidt₃ (rankOne ℝ u v) := (hasSum_rankOne ..).summable
 theorem IsHilbertSchmidt₃.tendsto (h : IsHilbertSchmidt₃ A) {l : Filter ι} {T : ι → E →L[ℝ] E} {C : ℝ} (b : ∀ i, ‖T i‖ ≤ C) (t : ∀ v, Tendsto (T · v) l (𝓝 (B v))) :
     Tendsto (fun i => hs (T i * A - B * A)) l (𝓝 0) := by
   have := tendsto_tsum_of_dominated_convergence (Summable.mul_left ((C + ‖B‖) ^ 2) h)

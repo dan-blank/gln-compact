@@ -1,4 +1,4 @@
-import GaussianModel.Arakelov.MatrixModules.ProductBases
+import GaussianModel.Arakelov.MatrixModules.FreeModuleSections
 
 set_option backward.isDefEq.respectTransparency false
 noncomputable section
@@ -11,8 +11,6 @@ open QuaternionForms (Gauge)
 open Fintype (card)
 variable {τ : Scale} {k K O Λ Λ' : Type} [CommRing k] [Countable k] [Ring K] [Ring O] [Fintype Λ] [Fintype Λ'] {X Y Y' W : Variety k} [X.Projective] [Y.Projective] [Y'.Projective]
   [W.Projective] {r : ℕ}
-
-def Layout.join (L : Layout Λ) (l : Λ' ↪ Site) : Λ ⊕ Λ' ↪ Site := ⟨_, L.legs.injective.sumElim (l.trans L.spare).injective fun _ _ => L.ne _ _⟩
 
 section
 variable {A B : Type} [CommRing A] [CommRing B] {U V U' V' : τ → Type} [∀ i, Fintype (U i)] [∀ i, Fintype (V i)] [∀ i, Fintype (U' i)] [∀ i, Fintype (V' i)]
@@ -41,20 +39,5 @@ variable (L : Layout Λ) (T : (adm τ X).graded.Mod K) {a a' : X.G} {b b' : Y.G}
 
 end Bases
 
-structure Carries (ρ : Action O (Admissible (τ := τ) (R := k))) (T : (adm τ X).graded.Mod K) where
-  op (a : X.G) : Oᵐᵒᵖ →+* Module.End K (T a)
-  legs {x} : x ∈ sized Admissible → ∀ a, T.act a a (mapRing (fun _ => algebraMap k X.A) x) = op a (.op (ρ.op x))
-  const (a b f t m) : op b t (T.act a b (const f) m) = T.act a b (const f) (op a t m)
-
-namespace Carries
-variable {ρ : Action O (Admissible (τ := τ) (R := k))} {T : (adm τ X).graded.Mod K} (o : Carries ρ T)
-
-abbrev value (a : X.G) : Value O K := ⟨T a, o.op a⟩
-
-theorem mat {U V : τ → Type} [∀ i, Fintype (U i)] [∀ i, Fintype (V i)] (l) (P : Place Λ U) (Q : Place Λ V) {f} (h : Entries Admissible f) (a) :
-    T.mat a a (P.mat l Q fun i => (f i).map (algebraMap k _)) = (o.value a).mat (ρ.mat l P Q f) :=
-  congrArg LinearMap.pi (funext fun q => sum_congr rfl fun p _ => by rw [← Place.mat_mapRing, o.legs (P.mat_mem Q h ..)]; rfl)
-
-end Carries
 end Digit
 end Arakelov

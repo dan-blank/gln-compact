@@ -140,47 +140,4 @@ theorem of_square {Z : Flow} {C : Rules.Square L Z} [C.Wide] {A : L.Sub Unit} (a
 variable [HasCopies L] {Θ : Integers.Theta L} {u : ℕ → line} (apart : Pairwise fun m n => 2 < dist (u m) (u n)) (c : R.Countable)
 include apart c
 
-theorem of_unit {B : L.Sub Unit} (m : Θ.field B) (pos : 0 < ε) : ∃ (n : ℕ) (Q : Partition L (Fin n)) (Γ : _),
-    Q.In Θ.field.toClass ∧ Q.In (On Rᶜ) ∧ Neutral Γ ∧ dist Γ (Q.mix fun i => Θ.cover.act (u i) B) < ε := by
-  obtain ⟨A, a, near, _, fin⟩ := Twist.exists_finiteHeight Θ.cover m (half_pos pos)
-  obtain ⟨S, cS, oA, oB⟩ := Site.exists_large ((eventually_on A).and (eventually_on B))
-  obtain ⟨L', _, _, _, ⟨ρ⟩⟩ := CoversAreCurves.out Θ.cover
-  obtain ⟨n, Q, Γ, alg, on, const, d⟩ := of_square (C := ρ.curve.square) (ρ.alg a) (ρ.ext.bdl_iff.2 (Θ.cover.act.one_apply a ▸ (fin 1).1)) apart
-    (c.union cS) (ρ.ext.on_iff.2 (On.inr oA)) (half_pos pos)
-  have := ρ.ext.neBot_copies ρ.keeps ρ.swaps
-  obtain ⟨j, dΓ, h⟩ := ((ρ.ext.eventually_dom Γ).and (eventually_all.2 fun i : Fin n => ((ρ.ext.eventually_dom (Q i)).and (ρ.alg_le_above (alg i))).and
-    ((ρ.ext.eventually_dom (ρ.ext (Θ.cover.act (u i) A))).and (ρ.ext.eventually_fix (Θ.cover.act (u i) A))))).exists
-  have dQ : Q.In j.dom := fun i => (h i).1.1
-  let σ : PartialFieldEmb ⟨j.dom, j.closed, j.dom_perm⟩ L := ⟨j.emb, j.map_perm⟩
-  have on' : (push j.emb Q dQ).In (On (R ∪ S)ᶜ) := fun i => σ.on (dQ i) (on i)
-  refine ⟨n, push j.emb Q dQ, j Γ, fun i => (h i).1.2, on'.subset (by simp), j.neutral dΓ const, ?_⟩
-  change dist Γ (Q.mix fun i => ρ.curve.tr (u i) (ρ.ext A)) ≤ _ at d
-  simp only [ρ.tr_ext a] at d
-  rw [← j.emb.dist_eq dΓ (dQ.mix fun i => (h i).2.1), j.emb.map_mix (Q' := push j.emb Q dQ) dQ (fun _ => rfl) fun i => (h i).2.1] at d
-  simp only [fun i => (h i).2.2] at d
-  have := (push j.emb Q dQ).dist_mix_le (fun i => on'.off_compl (Θ.cover.act.on (u i) a (On.inr oA)))
-    (fun i => on'.off_compl (Θ.cover.act.on (u i) m (On.inr oB))) fun i => ((Θ.cover.act (u i)).dist_eq a m).le
-  exact (dist_triangle ..).trans_lt ((add_le_add d this).trans_lt (by linarith [dist_comm A B]))
-
-theorem exists_mix {B : L.Sub ι} (m : Θ.field B) (pos : 0 < ε) : ∃ (n : ℕ) (Q : Partition L (Fin n)) (Γ : _),
-    Q.In Θ.field.toClass ∧ Q.In (On Rᶜ) ∧ Neutral Γ ∧ dist Γ (Q.mix fun i => Θ.cover.act (u i) B) < ε := by
-  cases isEmpty_or_nonempty ι
-  · obtain ⟨n, Q, -, h, o, -⟩ := of_unit apart c Θ.field.top pos
-    exact ⟨n, Q, ⊥, h, o, Class.bot _, by convert pos; exact dist_eq_zero.2 (le_antisymm bot_le fun x _ => mem_bot.2 (Subsingleton.elim ..))⟩
-  obtain ⟨S, cS, oB⟩ := exists_on B
-  obtain ⟨Φ, p, (nΦ : Neutral Φ), oΦ⟩ := (Integers.ample (L := L) le_rfl).exists_packing ι cS
-  obtain ⟨S, T, cS, cT, dis, oB, oΦ⟩ := (On.indep_compl oB oΦ).exists_countable
-  have base : 0 < rk (packBase Φ) := by rw [p.rk_base]; simp
-  obtain ⟨n, Q, Γ, h, o, const, d⟩ := of_unit apart (c.union (cS.union cT)) (Class.pack Θ.field.toClass (Θ.constants_le nΦ) m) (mul_pos pos base)
-  have oB' i := Θ.cover.act.on (u i) m oB
-  have e i : Θ.cover.act (u i) (pack Φ B) = pack Φ (Θ.cover.act (u i) B) := by
-    have k : Θ.cover.field Φ := Θ.constants_le nΦ
-    have m : Θ.cover.field B := m
-    rw [pack, PHom.map_map _ _ (by in_class), PHom.map_inf _ k (by in_class), PHom.map_comap _ _ m, Θ.cover.act.const _ nΦ, pack]
-  simp only [e] at d
-  rw [Q.mix_pack (o.off_compl (On.inr (On.inr oΦ))) fun i => o.off_compl (On.inr (On.inl (oB' i))), ← p.packs.dist_unpack, p.packs.unpack_pack] at d
-  have on : On Tᶜ (Q.mix fun i => Θ.cover.act (u i) B) := (o.subset (by grind)).mix fun i => On.compl (oB' i) dis.symm
-  obtain ⟨D, k, l⟩ := (constants L).cancel (On.indep_compl oΦ on).symm.base (Class.unpack Neutral nΦ const) d
-  exact ⟨n, Q, D, h, o.subset (by grind), k, by rwa [dist_comm]⟩
-
 end RankTwoForms.Arithmetic.Strips
