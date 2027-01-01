@@ -84,7 +84,7 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.bijective_lift_tensorSectionsBil
     (hL : (OModulePresheaf.ofModules π L).IsQuasicoherent) (hM : (OModulePresheaf.ofModules π M).IsQuasicoherent)
     (U : X.affineOpens) :
     Function.Bijective (TensorProduct.lift (Scheme.Modules.tensorSectionsBilin L M U) :
-      Γ(L, U) ⊗[Γ(X, U)] Γ(M, U) →ₗ[Γ(X, U)] Γ(L ⊗ M, U)) :=
-  QuasicoherentTensorSections.theta_bijective L M π hL hM U
+      Γ(L, U) ⊗[Γ(X, U)] Γ(M, U) →ₗ[Γ(X, U)] Γ(L ⊗ M, U)) := by
+  intros; solve_by_elim (maxDepth := 8) [_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_bijective_lift_tensorSectionsBilin_of_isQuasicoherent.solution]
 end S_AlgebraicGeometry_Scheme_Modules_bijective_lift_tensorSectionsBilin_of_isQuasicoherent_monoidalV2
 end FermatProofs

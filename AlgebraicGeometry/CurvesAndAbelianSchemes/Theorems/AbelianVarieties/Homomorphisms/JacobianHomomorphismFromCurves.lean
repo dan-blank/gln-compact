@@ -1021,5 +1021,6 @@ theorem GoodReductionJacobian.AbelianSchemePropertyBundle.exists_hom_mapPt_eq_of
     (hhw : ∀ (i : Fin n) (y : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) (c i)),
       h (mapPt (ν i) (hν i) y) = mapPt (w i) (hw i) y) :
     ∃ (u : A ⟶ A') (hu : u ≫ f' = f),
-      ∀ P : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f, mapPt u hu P = h P := by p2m_exact_reverting @_root_.FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_hom_mapPt_eq_of_forall_curve_eq_mapPt_of_isAlgClosed.solution
+      ∀ P : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f, mapPt u hu P = h P := by
+  intros; apply _root_.FermatProofs.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_hom_mapPt_eq_of_forall_curve_eq_mapPt_of_isAlgClosed.AlgebraicGraphHomomorphism.main <;> assumption
 end

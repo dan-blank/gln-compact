@@ -1291,8 +1291,7 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presen
         Set.range (φ' U) = (AlgebraicCurve.lSpaceOn (AlgebraicCurve.placesOf x U) D' : Set X.functionField)) :
     letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
     AlgebraicCurve.Divisor.IsPrincipal (D - n • Finsupp.single v 1) ∧
-      AlgebraicCurve.Divisor.IsPrincipal (D' + n • Finsupp.single v 1) :=
-  AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_ker_pow' x P hP n v hv D D' φ hnat hsmul hinj
-    hrange φ' hnat' hsmul' hinj' hrange'
+      AlgebraicCurve.Divisor.IsPrincipal (D' + n • Finsupp.single v 1) := by
+  intros; apply _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_isPrincipal_sub_single_of_presentation_ker_pow.AlgebraicGeometry.Scheme.Modules.isPrincipal_sub_single_of_presentation_ker_pow' <;> assumption
 end S_AlgebraicGeometry_Scheme_Modules_isPrincipal_sub_single_of_presentation_ker_pow
 end FermatProofs

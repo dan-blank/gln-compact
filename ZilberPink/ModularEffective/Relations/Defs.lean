@@ -16,7 +16,8 @@ namespace R
 variable {k F ι : Type} [Field k] [Field F] [Algebra k F]
 
 theorem basis [Fintype ι] (x : ι → F) : ∃ I : Finset ι, I.card = td k x ∧ AlgebraicIndependent k (fun i : I => x i) ∧
-    ∀ i, IsAlgebraic (IntermediateField.adjoin k (Set.range fun i : I => x i)) (x i) := ZilberPinkTori.P3.B4_holds.2.2.2 k F ι x
+    ∀ i, IsAlgebraic (IntermediateField.adjoin k (Set.range fun i : I => x i)) (x i) := by
+  intros; apply _root_.ZilberPinkTori.P3.exists_transcendenceBasis_subfamily <;> assumption
 
 theorem transcendenceDegree_mono {κ : Type} [Fintype κ] {x : ι → F} {g : κ → F} (h : ∀ i, x i ∈ ModularTori.RanksUltrapowersArcs.clF k (Set.range g)) :
     td k x ≤ td k g := by

@@ -531,5 +531,6 @@ theorem AlgebraicGeometry.Scheme.Modules.exists_eq_mul_and_eq_add_ord_of_present
     ∃ g : X.functionField, g ≠ 0 ∧
       (∀ (U : X.Opens) [Nonempty U] (m : Γ(M, U)), φ' U m = g * φ U m) ∧
       (∀ v : AlgebraicCurve.Place K X.functionField, D v = D' v + v.ord g) ∧
-      AlgebraicCurve.Divisor.IsPrincipal (D - D') := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_eq_mul_and_eq_add_ord_of_presentations.solution
+      AlgebraicCurve.Divisor.IsPrincipal (D - D') := by
+  intros; apply _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_eq_mul_and_eq_add_ord_of_presentations.AlgebraicGeometry.Scheme.Modules.exists_eq_mul_and_eq_add_ord_of_presentations' <;> assumption
 end

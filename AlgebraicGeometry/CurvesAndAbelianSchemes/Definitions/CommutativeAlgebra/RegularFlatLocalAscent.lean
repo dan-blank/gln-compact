@@ -1,6 +1,5 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.CommutativeAlgebra.RegularLocalRingQuotient
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Algebra.RegularRings.IsDomain
-import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.Algebra.RegularLocalRingRegularSequence
 
 
 noncomputable section

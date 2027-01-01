@@ -1,11 +1,11 @@
 import ArtinConjecture.AllFields.RigidSpaces.CohenMacaulay
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.RegularLocalization.Main
-import ArtinConjecture.AllFieldsProofs.RigidSpaces.AuslanderBuchsbaum.Main
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.RegularityDescent.FlatDescent
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.RegularityAscent.Main
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.CotangentAndFlatness.CotangentIndependence
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.CotangentAndFlatness.FibreDimension
 import ArtinConjecture.AllFieldsProofs.RigidSpaces.CotangentAndFlatness.FlatnessCriterion
+import AnabelianGeometry.CoveringTowers.Algebra.Factorial
 namespace ArtinAllFields.RegularLocalRings
 open IsLocalRing RingTheory.Sequence ArtinSoluble
 
@@ -18,8 +18,8 @@ theorem isCohenMacaulay_of_isRegularLocalRing₂ [IsRegularLocalRing A] : IsCM A
 theorem isRegularRing [IsRegularLocalRing A] : IsRegularRing A :=
   ArtinAllFieldsProofs.RRegular1.isRegularRing_of_isRegularLocalRing (fun B _ _ => isDomain B) A
 
-theorem ufd [IsRegularLocalRing A] : UniqueFactorizationMonoid A :=
-  ArtinAllFieldsProofs.RRegular2.ufd_of (fun R _ _ => isDomain R) (fun R _ _ => isRegularRing R) (fun R _ _ => isCohenMacaulay_of_isRegularLocalRing₂ R) A
+theorem ufd [IsRegularLocalRing A] : UniqueFactorizationMonoid A := by
+  intros; apply _root_.MainClauses.AnabelianReciprocity.Tower.RegularLocal.uniqueFactorizationMonoid <;> assumption
 
 instance mvPowerSeries [IsRegularLocalRing A] (σ : Type) [Finite σ] : IsRegularLocalRing (MvPowerSeries σ A) := ArtinAllFieldsProofs.RRegular4.mvPowerSeries A σ
 

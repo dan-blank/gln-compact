@@ -1,4 +1,5 @@
 import ArtinConjecture.AllFields.GaloisPoints.PointsAndPrimes
+import ArtinConjecture.AllFieldsProofs.EveryField.SpanningPoints.ArbitraryFrame
 
 set_option autoImplicit false
 
@@ -491,19 +492,6 @@ theorem isSimple_spots (h0 : I0 n b S ≤ z.ker) (dp : S.IsDeep) (h : i < l) (hc
 
 theorem zeta'_spots (h0 : I0 n b S ≤ z.ker) (dp : S.IsDeep) (hF : F.F1) (hS : S.Full) (hs : z.pt.Spans) (j : Fin n)
     (h : IsSimple S (z.characterRatioPrimes j.castSucc j.succ)) (hk : z.corank j.castSucc j.succ = 1) : S.zeta' ∈ z.characterRatioPrimes j.castSucc j.succ := by
-  obtain ⟨s, hsU, ho, -, hk', -, -⟩ := BaseChange₃.exists_root hS
-  obtain ⟨u, hu, e⟩ := tripleAt_dzeta h0 dp hF hS hs j h.prime h.free hk
-  have fin : IsOfFinOrder s := orderOf_pos_iff.1 (ho ▸ pow_pos (Fact.out : p.Prime).pos _)
-  have t0 : z.pt.tripleAt S j s = 0 := by
-    refine tripleAt_tors h0 j fin dp (fun v hv dv hc => h.free v.place (S.mem_primes.1 hv) ?_) fun v dv => ?_
-    · exact (collides_spots h0 _).2 (by rw [Fld.prime_place]; exact collides_of_frob h0 dv hc)
-    · refine (van_kummerClass_iff_of_hypU (hypU_of_full hS) hsU v).1 fun g hg => ?_
-      rw [hk', F.σ_eq_zero_iff]
-      have he : eps p (g : _) = 1 := dv.2 ⟨hg, g.2⟩
-      simp [he]
-  have e0 := (e s hsU).symm.trans t0
-  rw [hk'] at e0
-  have hm : S.zetaDifferential F.σ ∈ z.characterRatioPrimes j.castSucc j.succ := (mem_spots h0).2 ((mul_eq_zero.1 e0).resolve_left hu)
-  exact (dzeta_σ_mem (spots_prime h0 _ _).2).1 hm
+  intros; apply _root_.ArtinAllFieldsProofs.SpanningFrameSpots.zeta'_spots <;> assumption
 
 end ArtinAllFieldsProofs.ArbitraryFrameFamilies

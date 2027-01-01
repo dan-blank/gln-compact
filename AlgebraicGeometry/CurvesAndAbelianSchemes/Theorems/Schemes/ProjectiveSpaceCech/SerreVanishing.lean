@@ -207,8 +207,8 @@ end Homot
 end ProjSpaceCech
 
 theorem _root_.ProjSpaceCech.Twist.subsingleton_cohomology_succ_of_le (R : Type u) [CommRing R] (n : ℕ) (d : ℤ) {i : ℕ}
-    (hi : i + 2 ≤ n) : Subsingleton (ProjSpaceCech.Twist.H R n d (i + 1)) :=
-  FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist.subsingleton_cohomology_succ_of_le (n := n) R d hi
+    (hi : i + 2 ≤ n) : Subsingleton (ProjSpaceCech.Twist.H R n d (i + 1)) := by
+  intros; apply _root_.FermatProofs.S_ProjSpaceCech_Twist_finite_cohomology.ProjSpaceCech.Twist.subsingleton_cohomology_succ_of_le <;> assumption
 
 end
 end S_ProjSpaceCech_Twist_subsingleton_cohomology_succ_of_le

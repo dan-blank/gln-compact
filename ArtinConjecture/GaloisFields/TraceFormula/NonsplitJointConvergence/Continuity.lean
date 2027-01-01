@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.TraceFormula.NonsplitJointConvergence.UnipotentBound
+import ArtinConjecture.GaloisFields.TraceFormula.NonsplitJointConvergence.UpperBlockEquation
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter

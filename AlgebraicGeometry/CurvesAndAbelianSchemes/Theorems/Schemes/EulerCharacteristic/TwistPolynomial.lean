@@ -365,7 +365,7 @@ theorem _root_.AlgebraicGeometry.OModulePresheaf.exists_polynomial_forall_eulerC
     (hL : ∀ x : V, ∃ (U : V.Opens), x ∈ U ∧
       Nonempty ((Scheme.Modules.pullback U.ι).obj L ≅ SheafOfModules.unit U.toScheme.ringCatSheaf)) :
     ∃ p : Polynomial ℚ, p.natDegree ≤ d ∧
-      ∀ n : ℕ, ((G.twist (L.tensorPow n)).eulerChar K : ℚ) = p.eval (n : ℚ) :=
-  EulerCharacteristicDatum.card π K L hL G hc hq Y hY d hd
+      ∀ n : ℕ, ((G.twist (L.tensorPow n)).eulerChar K : ℚ) = p.eval (n : ℚ) := by
+  intros; apply _root_.FermatProofs.S_AlgebraicGeometry_OModulePresheaf_exists_polynomial_forall_eulerChar_twist_tensorPow_eq_monoidalV2.EulerCharacteristicDatum.card <;> assumption
 end S_AlgebraicGeometry_OModulePresheaf_exists_polynomial_forall_eulerChar_twist_tensorPow_eq
 end FermatProofs

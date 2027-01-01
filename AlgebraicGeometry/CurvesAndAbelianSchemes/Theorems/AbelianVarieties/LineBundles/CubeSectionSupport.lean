@@ -104,8 +104,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.exists_hom_tensorPow_three_suppo
           (𝟙 (Over.mk t) * (CartesianMonoidalCategory.toUnit (Over.mk t) ≫ b)).left.base ⁻¹'
             ((Scheme.Modules.zeroSchemeIdeal θ).support : Set X) ∪
           (𝟙 (Over.mk t) * (CartesianMonoidalCategory.toUnit (Over.mk t) ≫ (a * b)⁻¹)).left.base ⁻¹'
-            ((Scheme.Modules.zeroSchemeIdeal θ).support : Set X) :=
-  _root_.AlgebraicGeometry.Scheme.Modules.exists_hom_tensorPow_three_support_zeroSchemeIdeal_eq_monoidalV2 k t L hL hsq θ a b
+            ((Scheme.Modules.zeroSchemeIdeal θ).support : Set X) := by
+  intros; apply _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_exists_hom_tensorPow_three_support_zeroSchemeIdeal_eq_monoidalV2.solution <;> assumption
 
 end translate_product
 end S_AlgebraicGeometry_Scheme_Modules_exists_hom_tensorPow_three_support_zeroSchemeIdeal_eq

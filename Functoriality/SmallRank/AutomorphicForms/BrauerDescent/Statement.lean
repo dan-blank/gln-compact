@@ -3,6 +3,7 @@ import Functoriality.SmallRank.Statements.CMFields.InductionDescent
 import Functoriality.SmallRank.ClassFieldTheory.CyclicExtensions.Defs
 import Functoriality.SmallRank.Statements.BaseChangeAndInduction.ConverseTheorem
 import Functoriality.SmallRank.RepresentationTheory.BrauerInduction.NilpotentSubgroups
+import Functoriality.SmallRank.RealGroups.ArchimedeanTransfer.Embeddings
 section
 
 open scoped Matrix Pointwise Classical
@@ -853,30 +854,7 @@ variable {k k' : Fld} [NumberField k] [NumberField k']
 theorem inf_ind (LG : GammaComparisonOverExtensions) (gl : Glob) (FE : RankinSelbergTheory.GlobalFunctionalEquation₂) (ss : SameRefl) (G : RankinSelbergTheory.GodementJacquetGammaFactor) (MS : RankinSelbergTheory.ArchimedeanComponentProperty) [IsCMField k] (h : k ≤ k')
     {A' : Isob k'} {A : Isob k} (uA' : AutomorphicTensorProduct.Unit A') (uA : AutomorphicTensorProduct.Unit A) (hW : IsWeakAutomorphicInduction h A' A) (φ : k →+* ℂ) :
     isobaricInfinitesimalCharacter A φ = ∑ φ' ∈ Finset.univ.filter (fun φ' : k' →+* ℂ => φ'.comp (incl h) = φ), isobaricInfinitesimalCharacter A' φ' := by
-  let _ := (incl h).toAlgebra
-  have : IsTotallyComplex k' := isTotallyComplex_of_algebra k k'
-  have hw := pPart_qPart_eq_of_isWeakInduction h LG gl FE ss G MS uA' uA hW (wOf φ)
-  simp only [isobaric_infinitesimalChar_eq_pPart]
-  rw [← isobaric_infinitesimalChar_eq_pPart, isobaric_infinitesimalChar_eq_ite A φ]
-  split_ifs with e
-  · have e' : φ = (wOf φ).1.embedding := e
-    rw [show (⟨_, IsTotallyComplex.isComplex (InfinitePlace.mk φ)⟩ : CP k) = wOf φ from rfl, ← hw.1, ArchParameterSumOverPlaces, pPart_sum]
-    conv_rhs => rw [e']
-    exact (sum_ext h (fun X => pz X) A' (wOf φ)).symm
-  · have e' : φ = conjugate (wOf φ).1.embedding := by
-      rcases embedding_mk_eq φ with e1 | e1
-      · exact absurd e1.symm e
-      · rw [show (wOf φ).1.embedding = conjugate φ from e1]; exact (ComplexEmbedding.involutive_conjugate k φ).symm
-    rw [show (⟨_, IsTotallyComplex.isComplex (InfinitePlace.mk φ)⟩ : CP k) = wOf φ from rfl, ← hw.2, ArchParameterSumOverPlaces, qPart_sum,
-      ← sum_ext h (fun X => antiholomorphicExponents X) A' (wOf φ)]
-    refine Finset.sum_nbij' conjugate conjugate (fun a ha => ?_) (fun a ha => ?_)
-      (fun a _ => ComplexEmbedding.involutive_conjugate k' a) (fun a _ => ComplexEmbedding.involutive_conjugate k' a)
-      (fun a _ => ?_)
-    · simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha ⊢
-      rw [conj_comp, ha]; exact e'.symm
-    · simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha ⊢
-      rw [conj_comp, ha]; nth_rewrite 1 [e']; exact ComplexEmbedding.involutive_conjugate k _
-    · simp only [isobaric_embeddingParam_conjugate, pPart_negParam]
+  intros; apply _root_.BaseChangeAndInduction.Ar.inf_ind <;> assumption
 end DworkFamily.BrauerDescentLocalParameters
 end
 namespace DworkFamily

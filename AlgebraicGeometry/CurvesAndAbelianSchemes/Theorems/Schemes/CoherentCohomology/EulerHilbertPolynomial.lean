@@ -219,8 +219,8 @@ theorem _root_.AlgebraicGeometry.Scheme.Modules.FiniteBySections.exists_polynomi
     (𝓛 : X.Modules) (h𝓛 : Scheme.Modules.IsInvertible 𝓛) (hfs : 𝓛.FiniteBySections f)
     (𝒦 : X.OrderedAffineCover) :
     ∃ q : Polynomial ℚ, 0 < q.coeff d ∧
-      ∀ m : ℕ, ((OModulePresheaf.ofModules f (𝓛.tensorPow m)).eulerChar 𝒦 : ℚ) = q.eval (m : ℚ) :=
-  _root_.AlgebraicGeometry.Scheme.Modules.FiniteBySections.exists_polynomial_coeff_pos_forall_eulerChar_tensorPow_eq_monoidalV2 f d hd 𝓛 h𝓛 hfs 𝒦
+      ∀ m : ℕ, ((OModulePresheaf.ofModules f (𝓛.tensorPow m)).eulerChar 𝒦 : ℚ) = q.eval (m : ℚ) := by
+  intros; apply _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_exists_polynomial_coeff_pos_forall_eulerChar_tensorPow_eq_monoidalV2.solution <;> assumption
 end
 end S_AlgebraicGeometry_Scheme_Modules_FiniteBySections_exists_polynomial_coeff_pos_forall_eulerChar_tensorPow_eq
 end FermatProofs

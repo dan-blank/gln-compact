@@ -16,11 +16,6 @@ alias AlgebraicGeometry.Scheme.Modules.bijective_lift_tensorSectionsBilin_of_isQ
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "IsProper Spec Scheme Scheme.Modules" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Γ affineOpens basicOpen Modules Opens basicOpen_le" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "presheaf map_smul" namespace IsInvertible end IsInvertible end Modules end Scheme end AlgebraicGeometry
 namespace AlgebraicGeometry.Scheme.Modules.IsInvertible
 p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.IsInvertible" in
-private alias _root_.AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_tensor_inverse := AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_tensor_inverse_monoidalV2
-end AlgebraicGeometry.Scheme.Modules.IsInvertible
-p2m_export "" "AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_tensor_inverse"
-namespace AlgebraicGeometry.Scheme.Modules.IsInvertible
-p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.IsInvertible" in
 private alias _root_.AlgebraicGeometry.Scheme.Modules.IsInvertible.tensor := AlgebraicGeometry.Scheme.Modules.IsInvertible.tensor_monoidalV2
 
 end AlgebraicGeometry.Scheme.Modules.IsInvertible
@@ -207,7 +202,7 @@ def picSubgroup : Subgroup (Skeleton V.Modules)ˣ where
   one_mem' := ⟨𝟙_ V.Modules, Scheme.Modules.isInvertible_unit V, by rw [cls_unit, Units.val_one]⟩
   inv_mem' := by
     rintro w ⟨N, hN, hNw⟩
-    obtain ⟨N', hN', ⟨e⟩⟩ := hN.exists_tensor_inverse
+    obtain ⟨N', hN', ⟨e⟩⟩ := hN.exists_tensor_inverse_monoidalV2
     refine ⟨N', hN', ?_⟩
     have h1 : w.val * toSkeleton N' = 1 := by
       rw [← hNw, ← cls_tensor, ← cls_unit]; exact toSkeleton_eq_toSkeleton_iff.mpr ⟨e⟩
@@ -215,7 +210,7 @@ def picSubgroup : Subgroup (Skeleton V.Modules)ˣ where
 
 def unitOf {N : V.Modules} (hN : Scheme.Modules.IsInvertible N) : (Skeleton V.Modules)ˣ :=
   (show IsUnit (toSkeleton N) from by
-    obtain ⟨N', -, ⟨e⟩⟩ := hN.exists_tensor_inverse
+    obtain ⟨N', -, ⟨e⟩⟩ := hN.exists_tensor_inverse_monoidalV2
     have h := toSkeleton_eq_toSkeleton_iff.mpr ⟨e⟩
     rw [cls_tensor, cls_unit] at h
     exact IsUnit.of_mul_eq_one _ h).unit

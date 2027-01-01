@@ -1,4 +1,5 @@
 import AbelianVarieties.MumfordTate.ThetaModels.Foundations.Constructible.FiniteProjection
+import AbelianVarieties.ThetaFunctions.Chow.Connectedness
 
 namespace Abc.Constructible
 
@@ -351,37 +352,6 @@ theorem isPreconnected_zeros_of_irreducible_monic {κ : Type} [Fintype κ]
     (hi : Irreducible Q) {D : MvPolynomial κ ℂ}
     (hs : ∀ y, eval y D ≠ 0 → (Q.map (eval y)).Separable) :
     IsPreconnected {x : (κ → ℂ) × ℂ | eval x.1 D ≠ 0 ∧ Q.eval₂ (eval x.1) x.2 = 0} := by
-  simp only [← Polynomial.eval_map]
-  rintro u v hu hv h ⟨a, ha, au⟩ ⟨b, hb, bv⟩
-  by_contra hn
-  have dj : ∀ z : (κ → ℂ) × ℂ, eval z.1 D ≠ 0 → (Q.map (eval z.1)).eval z.2 = 0 → z ∈ v → z ∉ u :=
-    fun z h1 h2 h3 h4 => hn ⟨z, ⟨h1, h2⟩, h4, h3⟩
-  have hp : ∀ x : (κ → ℂ) × ℂ, eval x.1 D ≠ 0 → (Q.map (eval x.1)).eval x.2 = 0 →
-      ∀ᶠ z in 𝓝 x, eval z.1 D ≠ 0 → (Q.map (eval z.1)).eval z.2 = 0 → (z ∈ u ↔ x ∈ u) :=
-    fun x h1 h2 => by
-      rcases h ⟨h1, h2⟩ with e | e
-      · exact (hu.eventually_mem e).mono fun z hz _ _ => iff_of_true hz e
-      · exact (hv.eventually_mem e).mono fun z hz z1 z2 =>
-          iff_of_false (dj z z1 z2 hz) (dj x h1 h2 e)
-  obtain ⟨P, hP⟩ := exists_polynomial_eq_mul_rootProduct hm hs (p := (· ∈ u)) hp
-  obtain ⟨P', hP'⟩ := exists_polynomial_eq_mul_rootProduct hm hs (p := (· ∉ u)) fun x h1 h2 =>
-    (hp x h1 h2).mono fun z hz z1 z2 => (hz z1 z2).not
-  have e : P * P' = Q * .C (D ^ 2) := Polynomial.ext fun n => MvPolynomial.funext fun y => by
-    rw [← Polynomial.coeff_map (eval y), ← Polynomial.coeff_map (eval y)]
-    refine congrArg (Polynomial.coeff · n) (Polynomial.funext fun t => ?_)
-    rw [Polynomial.map_mul, Polynomial.eval_mul, hP, hP', Polynomial.map_mul, Polynomial.eval_mul,
-      Polynomial.map_C, Polynomial.eval_C, map_pow]
-    by_cases hy : eval y D = 0
-    · simp [hy]
-    · rw [← rootProduct_mul_rootProduct_not hm (· ∈ u) (hs y hy)]
-      ring
-  rcases (UniqueFactorizationMonoid.irreducible_iff_prime.1 hi).dvd_or_dvd ⟨_, e⟩ with ⟨R,
-    rfl⟩ | ⟨R, rfl⟩
-  · have := hP b.1 b.2
-    rw [Polynomial.map_mul, Polynomial.eval_mul, hb.2, zero_mul] at this
-    exact mul_ne_zero hb.1 (rootProduct_ne_zero (dj b hb.1 hb.2 bv)) this.symm
-  · have := hP' a.1 a.2
-    rw [Polynomial.map_mul, Polynomial.eval_mul, ha.2, zero_mul] at this
-    exact mul_ne_zero ha.1 (rootProduct_ne_zero (not_not.2 au)) this.symm
+  intros; apply _root_.AnalyticThetaSeries.K.mono_conn <;> assumption
 
 end Abc.Constructible

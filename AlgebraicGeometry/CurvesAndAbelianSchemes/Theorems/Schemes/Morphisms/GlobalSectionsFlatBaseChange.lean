@@ -197,7 +197,7 @@ theorem _root_.AlgebraicGeometry.isPushout_appTop_pullback_fst_appTop_pullback_s
       ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop)
       ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
         (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop)
-      (pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop :=
-  GlobalSectionsBaseChange.isPushout_appTop fX A
+      (pullback.fst fX (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop := by
+  intros; apply _root_.FermatProofs.S_AlgebraicGeometry_bijective_appTop_pullback_snd_of_bijective_appTop.GlobalSectionsBaseChange.isPushout_appTop <;> assumption
 end S_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat
 end FermatProofs

@@ -1,6 +1,7 @@
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.RelativePicard.Functor
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheafOfModules.MonoidalLocalization
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Definitions.SheavesOfModules.PullbackMonoidal
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.Schemes.InvertibleSheafTensor.ExistsInverse
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse_monoidalV2
 
 section SheafOfModulesMonoidalLemmas
@@ -477,5 +478,6 @@ theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_tensor_inverse_mono
     {X : AlgebraicGeometry.Scheme.{u}} {L : X.Modules}
     (hL : AlgebraicGeometry.Scheme.Modules.IsInvertible L) :
     ∃ M : X.Modules, AlgebraicGeometry.Scheme.Modules.IsInvertible M ∧
-      Nonempty (L ⊗ M ≅ 𝟙_ X.Modules) := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse_monoidalV2.solution
+      Nonempty (L ⊗ M ≅ 𝟙_ X.Modules) := by
+  intros; apply _root_.FermatProofs.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_exists_tensor_inverse.solution <;> assumption
 end

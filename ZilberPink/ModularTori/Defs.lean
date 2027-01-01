@@ -1,6 +1,6 @@
 import Mathlib
 import ZilberPink.Tori.Defs
-import ZilberPink.Modular.AxSchanuel.Statement
+import ZilberPink.ModularCurves.LocalBranches.Statements
 import ZilberPink.Modular.Reduction.Ultrapower
 
 

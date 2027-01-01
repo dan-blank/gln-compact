@@ -1,5 +1,6 @@
 import Mathlib
-import ZilberPink.Modular.AxSchanuel.Statement
+import ZilberPink.ModularCurves.LocalBranches.Statements
+import ZilberPink.Modular.Statement
 
 
 namespace ZilberPinkModular.S.R1Rank

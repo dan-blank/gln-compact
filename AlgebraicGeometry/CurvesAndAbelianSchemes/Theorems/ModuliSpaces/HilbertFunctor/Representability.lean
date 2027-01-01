@@ -1036,7 +1036,8 @@ theorem AlgebraicGeometry.Scheme.exists_isClosedImmersion_represents_of_forall_e
             g ≫ ι ≫ p = Spec.map (CommRingCat.ofHom (algebraMap R A))}),
       IsClosedImmersion ι ∧
       ∀ (A : Type) [CommRing A] [Algebra R A] (s : {s : F A // W A s}),
-        (ptZ A s).1 ≫ ι = (pt A s.1).1 := by p2m_exact_reverting @_root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_isClosedImmersion_represents_of_forall_exists_ideal.solution
+        (ptZ A s).1 ≫ ι = (pt A s.1).1 := by
+  intros; apply _root_.FermatProofs.S_AlgebraicGeometry_Scheme_exists_isClosedImmersion_represents_of_forall_exists_ideal.ClosedRep.main <;> assumption
 end
 namespace FermatProofs.S_AlgebraicGeometry_HilbertFunctor_exists_scheme_represents_and_isClosedImmersion_toProjSpace_of_maximal_growth
 attribute [-simp] CategoryTheory.Functor.OverTotal.ofFibre_fst CategoryTheory.Functor.overTotal_map_fst

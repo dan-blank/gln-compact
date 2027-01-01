@@ -1,5 +1,6 @@
 import Mathlib
 import AlgebraicGeometry.CurvesAndAbelianSchemes.Proofs.OpenCommand
+import AlgebraicGeometry.CurvesAndAbelianSchemes.Theorems.AbelianVarieties.MultiplicationMap.JacobianFiniteFlatOfUnit
 namespace FermatProofs.S_Module_flat_of_isLocalHom_of_isNoetherianRing_of_finite_of_tor_one_residueField_isZero
 
 set_option maxHeartbeats 3200000
@@ -1256,4 +1257,5 @@ theorem IsLocalRing.flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_
     Module.Flat R S' →
     Module.Flat (S ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R S))
         (S' ⧸ (IsLocalRing.maximalIdeal R).map (algebraMap R S')) →
-    Module.Flat S S' := by p2m_exact_reverting @_root_.FermatProofs.S_IsLocalRing_flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map.solution
+    Module.Flat S S' := by
+  intros; solve_by_elim (maxDepth := 8) [_root_.IsLocalRing.flat_of_isScalarTower_of_flat_of_flat_quotient_maximalIdeal_map_univ]

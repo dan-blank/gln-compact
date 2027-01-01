@@ -611,8 +611,8 @@ theorem _root_.GoodReductionJacobian.RelativeGroupLaw.exists_opens_forall_mul_ba
         x.base (IsLocalRing.closedPoint K) ∈ S →
         (LB.mul (t ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')))
             (schemeHomOverComp t rfl (⟨γ, hγ⟩ : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R R'))) g))
-            ⟨x, hx⟩).1.base (IsLocalRing.closedPoint K) ∈ U :=
-  TranslationIntoOpen.main LB U hU S
+            ⟨x, hx⟩).1.base (IsLocalRing.closedPoint K) ∈ U := by
+  intros; apply _root_.FermatProofs.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_forall_mul_base_mem_of_forall_specializes_mem.TranslationIntoOpen.main <;> assumption
 end S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_forall_mul_base_mem_of_forall_specializes_mem
 end FermatProofs
 namespace FermatProofs.S_AlgebraicGeometry_Scheme_exists_invariant_isAffineOpen_of_finite_of_finiteLocallyFree_equivalenceRelation

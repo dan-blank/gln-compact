@@ -9,7 +9,6 @@ import AbelianVarieties.IsogenyEstimate.Assembly.NormalClosureSymmetricSums
 import AbelianVarieties.IsogenyEstimate.Velu.Part02
 import AbelianVarieties.IsogenyEstimate.Lifting.Statements
 import ZilberPink.ModularCurves.GeneralField.EmbeddingExtension
-import ZilberPink.Modular.AxSchanuel.Statement
 
 
 namespace ZilberPinkModular.Z.MainReduction₂
