@@ -13,6 +13,7 @@ EARLY=1: stops before the end when a file that fails keeps so much waiting that 
 ASKED=1, with ILEAN=1: every compile also writes OUT/ilean/MODULE.asked: the names of imported gln files Lean asked for, an empty line, the namespaces; a file with an error MODULE.asked-red; and MODULE.asks, every question whatever the answer (asked.c). No key knows of it.
 REUSE=1, with ASKED=1, REUSE_FROM=an older OUT, REUSE_SRC=its text: before every compile `reuse` (tool/reuse) says from the notes of REUSE_FROM whether the old result would come out again; the file is compiled all the same and the two results are compared. One line per file, only appended, in OUT/reuse.tsv: file, said (same|compile), result (same|other|error|skipped), reasons, parts that differ. An old result counts only if LOG/MODULE.below shows that it and all below it are of one text, with these options. REUSE_MB (3000): memory after which `reuse` is started again.
 REUSE=skip: what is `same` is linked and not compiled. Refused unless REUSE_RECORD (such reuse.tsv files, `:` between) has REUSE_MIN (1000) lines `same` with a result, none of them wrong, all made with the present tools (reuse.tsv.with). One in REUSE_PROBE (50) is compiled all the same; the first wrong one ends the skipping.
+With ASYNC=0 a file whose try alone fails at a limit (heartbeats, depth of recursion) is tried once more without `Elab.async=false`, before it counts as failed or its heads are made. Right: it counts, with the same key; its stamp says `async=1`, alone.tsv and build.log tell it. It gets no .beats and no .cmds (they need one thread), so beats.none names it.
 BEATS=1, with ASKED=1 and ASYNC=0: also OUT/ilean/MODULE.beats, a line per command: line, kind, name, heartbeats, limit, smallest limit inside, ms (asked.c); hot.sh lists the files near a limit. CMDS=1, with ASKED=1, not with MEMO (a remembered answer hides questions): MODULE.cmds, which of its questions each command asked. No key and no stamp knows of either; a result from before has none: the start says how many, the end how many files have none in all; OUT/beats.none lists them.
 INDEX=1, with ILEAN=1: a file compiled in the shared process also gets OUT/ilean/MODULE.used: line, kind, names (s used by simp, t tried by it, i instances tried, u unfolded, k unfolded by the kernel, x could not be unfolded, n notations and macros). No key knows of it; a file compiled alone or from the store may have none. INDEX=2: a file of the store without that record is not taken, it is compiled.
 LOW_GB (10): no new compile starts while less memory is available, except when nothing runs; then the shared process, if it holds more than 3 GB, takes no more files either, so that its memory comes back. Files known to need over BIG_MB (8000) never run two at once. TIMES: further tables like times.tsv for that and for the order (times_all.py). DISK_GB (20): under that much free disk nothing new starts, neither files nor heads nor second tries; the run waits, says so, and goes on when there is room. OUT/build.log: a line every PULSE (600) seconds and when it holds back. TIMEOUT (1800): seconds by the clock for one file.
@@ -282,8 +283,8 @@ def sizes(o): return ','.join(f'{x.st_size}.{x.st_mtime_ns}' for e in('','.serve
 def by(p):   # (texts, sizes, makers: its own first); without a stamp nobody is known
     x=get(p).decode().split('\n'); return (*x[0].split(' '),x[1:]) if len(x)>1 and x[0].count(' ')==1 else ('-','-',['unknown'])
 def official(m,p,o): t,z,ms=by(p); return t==okey[m].hex() and z==sizes(o) and GOODMAKER.issuperset(ms)
-def stamp(m,w):   # after a compile without error; what it imports is finished
-    bs=[by(L(x,'.by')) for x in sorted(set(dep[m]))]; ms=dict.fromkeys([maker(w),*sorted({y for b in bs for y in b[2]})])
+def stamp(m,w,loose=False):   # after a compile without error; what it imports is finished
+    bs=[by(L(x,'.by')) for x in sorted(set(dep[m]))]; ms=dict.fromkeys([maker(w)+' async=1'*loose,*sorted({y for b in bs for y in b[2]})])
     exact_=all(b[0]==okey[x].hex() for b,x in zip(bs,sorted(set(dep[m])))) and not any(ours_(x) for x in imp[m])
     L(m,'.by').write_text('\n'.join([f'{okey[m].hex() if exact_ else "-"} {sizes(obj(m))}',*ms]))
 ours_=lambda x: x not in F and any('.'.join(x.split('.')[:i]) in root for i in range(1,x.count('.')+2))
@@ -578,14 +579,20 @@ if REUSE:
                 except OSError: shutil.copyfile(p,q)
                 q.replace(d/p.name)
         shutil.copyfile(RO/'log'/(m+'.log'),L(m,'.log')); (RO/'log'/(m+'.by')).exists() and shutil.copyfile(RO/'log'/(m+'.by'),L(m,'.by')); L(m,'.below').write_bytes(okey[m]); sign(m,key[m]); L(m,'.own').write_bytes(mine[m]); exact[m]=True
-ask=lambda red=False: ['env','LD_PRELOAD='+str(pathlib.Path(__file__).resolve().with_name('asked.so')),'ASKED='+str(OUT/'ilean'),'ASKED_STATE='+STATE,*(['ASKED_RED=1'] if red else []),*(f'ASKED_{k}=1' for k in('BEATS','CMDS') if E(k)=='1')] if ASKED else []
+ask=lambda red=False,loose=False: ['env','LD_PRELOAD='+str(pathlib.Path(__file__).resolve().with_name('asked.so')),'ASKED='+str(OUT/'ilean'),'ASKED_STATE='+STATE,*(['ASKED_RED=1'] if red else []),*(f'ASKED_{k}=1' for k in('BEATS','CMDS') if E(k)=='1' and not loose)] if ASKED else []
+LIMITS=re.compile(r'maximum number of heartbeats|deterministic\)? timeout|maximum recursion depth|deep recursion')   # the last one: the kernel, whose stack is another one in a thread
+def limit(lg):   # the first error that is a limit, or ''. Only errors count, a warning may quote such words
+    for x in re.split(r'^(?=\S.*?\.lean:\d+:\d+: |\{")',lg,flags=re.M):
+        if (re.match(r'\S.*?\.lean:\d+:\d+: error',x) or x[:2]=='{"' and '"severity":"error"' in x) and LIMITS.search(x): return ' '.join(x.split())[:300]
+    return ''
+threads={}   # files that are tried once more without Elab.async=false, and the limit they met with it
 def passed_(m,fl,who): passed(m,[x for x in fl if not x.startswith('--root=')],who); return fl
 def start(m,bad,named=NAMED):
     if not disk_(): held.append((start,m,bad,named)); return
     # named: with the module's real name. Without it a proof costs up to 1% more heartbeats; so in an old folder a file that fails at the limit is tried once more with it.
-    u=m in via; o=at_(UP/'lib',m) if u else obj(m); il=OUT/'ilean'/(m+'.ilean'); fl=flags(m)+(HOPT if via.get(m)=='heads' else [])+([f'--root={SRC}'] if named else []); o.parent.mkdir(parents=True,exist_ok=True)
+    u=m in via; o=at_(UP/'lib',m) if u else obj(m); il=OUT/'ilean'/(m+'.ilean'); fl=[x for x in flags(m) if m not in threads or x!='-DElab.async=false']+(HOPT if via.get(m)=='heads' else [])+([f'--root={SRC}'] if named else []); o.parent.mkdir(parents=True,exist_ok=True)
     c=['bwrap','--unshare-net','--unshare-pid','--die-with-parent','--ro-bind','/','/','--dev','/dev','--proc','/proc',*HIDE,*(['--bind',str(UP/'lib'),str(UP/'lib')] if u else ['--bind',str(OUT/'lib'),str(OUT/'lib'),'--bind',str(OUT/'ilean'),str(OUT/'ilean')]),'--chdir','/',
-       '--setenv','LEAN_PATH',hpath if u else path,'nice','-n','19','python3','-I','-c',W,'timeout',str(TIMEOUT),*([] if u else ask(True)),LEAN,*passed_(m,fl,'lean'),'-o',str(o),*(['-i',str(il)] if ILEAN and not u else []),str(SRC/F[m])]
+       '--setenv','LEAN_PATH',hpath if u else path,'nice','-n','19','python3','-I','-c',W,'timeout',str(TIMEOUT),*([] if u else ask(True,m in threads)),LEAN,*passed_(m,fl,'lean'),'-o',str(o),*(['-i',str(il)] if ILEAN and not u else []),str(SRC/F[m])]
     p=subprocess.Popen(c,stdout=open(logof(m),'w'),stderr=subprocess.STDOUT); run[m]=(time.time(),None,bad,named)
     threading.Thread(target=lambda:Q.put((m,p.wait(),None)),daemon=True).start()
 opts_={}; optsof={}   # options really passed: OUT/options.tsv (number, options), OUT/options.of.tsv (file, number, by whom)
@@ -786,7 +793,7 @@ while ready or run or aside or held:
         elif (k:=[x for x in wrong if re.sub('[«»]','',x[0])==m and x not in listed]):   # under MEMO_STOP: listed, thrown away, once more without the memory
             listed.extend(k); note(f'MEMO: {F[m]}: another answer, compiled alone; {before_+sum(x[2] for x in wrong)} so far, MEMO_STOP={MSTOP}'); rc=['odd',0,0,0,json.dumps('the memory gave another answer: once more without it')]
             solid(odd,get(odd).decode()+''.join(f'{F[m]}\t{x[2]}\t{x[1]}\n' for x in k))   # MEMO_STOP counts them after a cut, too
-    t,_,bad,named=run.pop(m)
+    t,_,bad,named=run.pop(m); met=threads.pop(m,None)
     if w:
         if rc[0]=='ok' and ASKED and m not in via and not (OUT/'ilean'/(m+'.asked')).exists(): rc=['no notes',0,0,0,json.dumps('no notes of the names Lean asked for: once more alone')]
         if rc[0]!='ok':
@@ -804,9 +811,15 @@ while ready or run or aside or held:
     if (SRC/F[m]).read_bytes()!=txt[m]: sys.exit(f'{F[m]} was changed while it was compiled: no key fits it. Stop the builder before a change, then start it again.')
     s='error' if rc else 'old' if bad else 'ok'
     if s=='error' and rc!=124 and m not in twice and ': error' not in logof(m).read_text(errors='replace'): twice.add(m); solo.add(m); note(f'{F[m]}: ended with {rc} and no message, once more'); start(m,bad) if m in via else put(m); continue
+    if s=='error' and not ASYNC and met is None and named and flags(m).count('-DElab.async=false')==1 and (x:=limit(logof(m).read_text(errors='replace'))): threads[m]=x; start(m,bad,named); continue   # the limit may come from Elab.async=false alone: Lean's own setting decides
+    if met is not None:
+        note(f"{F[m]}: a limit with Elab.async=false, "+('right' if s!='error' else 'an error, too,')+' without it'+(' (its heads)' if via.get(m)=='heads' else ''))
+        if s!='error':
+            ALONE.write(f'{F[m]}\tasync: right only without Elab.async=false, with it: {met}\n')
+            if m not in via: [(OUT/'ilean'/(m+e)).unlink(missing_ok=True) for e in('.asked-red','.beats-red')]   # of the first try
     if m in via: upper(m,s); continue
     if s=='error' and not named and 'maximum number of heartbeats' in (OUT/'log'/(m+'.log')).read_text(errors='replace'): again+=1; start(m,bad,True); continue
-    if s=='ok': stamp(m,w)
+    if s=='ok': stamp(m,w,met is not None)
     if s=='ok' and true[m]: L(m,'.full').write_bytes(okey[m])
     if s=='ok' and exactly(m) and (OUT/'ilean'/(m+'.asks')).exists(): exact[m]=True; L(m,'.below').write_bytes(okey[m])
     if m in said_: compared(m,s)
