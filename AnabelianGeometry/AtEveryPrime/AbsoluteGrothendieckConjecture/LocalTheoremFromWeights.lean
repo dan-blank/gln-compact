@@ -1,16 +1,21 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.LocalTheoremFromWeights
-import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedGroupsModuloCusps.PlaneTheorems
-import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.ClosedGroupsModuloCusps.ExistenceTheorems
-import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.NonsplitExtension
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.CompleteCurvesLocalTheorem.CrossedProducts.LocalTheorem.FromTowers
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.HomologyCharacter.InertiaLocalTheorem.SectionOverOpenSubgroup
+
+/-! The local theorem for closed surface groups on which Galois acts on the second homology by the cyclotomic character.
+It is the case of the local theorem for an open part of inertia (`InertiaLocalTheorem.exists_open_section_isCurve_atEveryPrime`) in
+which the whole group acts so. -/
 
 namespace AbsoluteGrothendieck.LocalTheoremFromWeights₂
-open AbsoluteGrothendieck.ClosedSurfaceClasses AbsoluteGrothendieck.CompleteCurveLocalTheorem₂
+open AbsoluteGrothendieck.CompleteCurveLocalTheorem₂ AbsoluteGrothendieck.CharacterOnH2FromWeights AbsoluteGrothendieck.SurfaceGroupCrossedProduct
 variable (p : ℕ) [Fact p.Prime]
 
-theorem wf_In_atEveryPrime : InAtEveryPrime p :=
-  ⟨closedModCusps_Ex_atEveryPrime p, classesOfPoint_holds_atEveryPrime p, cuspStatement_holds₃_atEveryPrime p, kernelClassesInvariant_holds₂_atEveryPrime p, stepProperties_holds₃_atEveryPrime p, closedModCusps_one_atEveryPrime p, eigensectionDictionary_holds_atEveryPrime p, up_existence_statement_holds_atEveryPrime p, up_classesOfPoint_holds_atEveryPrime p,
-    up_kernelClassesInvariant_holds_atEveryPrime p, up_gradedSenMatrixExists_holds_atEveryPrime p, translate_classes_holds_atEveryPrime p, moduloCusps_planeSplitting_holds_atEveryPrime p⟩
-
-theorem localTheoremNonsplitExtension_holds₂_atEveryPrime : LocalTheoremForExtensionAtEveryPrime p := localTheoremNonsplitExtension_holds_atEveryPrime (wf_In_atEveryPrime p)
+theorem localTheoremNonsplitExtension_holds₂_atEveryPrime : LocalTheoremForExtensionAtEveryPrime p := by
+  intro hp Γ E _ _ _ _ _ _ π g a b hΓ hπ hsurj hP hS
+  refine ⟨fun ⟨hH, hWE, hNS⟩ => ?_, fun h => ?_⟩
+  · obtain ⟨G3, ρ3, h1, h2⟩ := InertiaLocalTheorem.exists_open_section_isCurve_atEveryPrime hp
+      ⟨hΓ, hπ, hsurj, hP, hS, ⟨⊤, isOpen_univ, fun e _ _ => hH e⟩, hWE⟩ hNS
+    exact nonsplit_descent_holds_atEveryPrime p hp Γ E π g G3 ρ3 hΓ hπ hsurj hP hS.1 h1 h2
+  · obtain ⟨hH, hWE, -, hNS⟩ := localConverseProPExtension_holds_atEveryPrime p hp Γ E π g a b hΓ hπ hsurj hP hS h
+    exact ⟨hH, hWE, hNS⟩
 
 end AbsoluteGrothendieck.LocalTheoremFromWeights₂
