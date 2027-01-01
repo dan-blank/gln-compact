@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.VisibleTransport.AutomorphismExistence
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.VisibleTransport.TransportedVisibility
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.Classes.Clusters02
 
 namespace AbsoluteGrothendieck.LevelTower.Cl

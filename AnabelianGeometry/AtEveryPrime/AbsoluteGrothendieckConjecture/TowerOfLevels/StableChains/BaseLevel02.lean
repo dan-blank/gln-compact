@@ -1,5 +1,6 @@
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.StableChains.BaseLevel02
-import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.StableChains.Defs02
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.AnyGenus.Statements
+import AnabelianGeometry.AtEveryPrime.AbsoluteGrothendieckConjecture.TowerOfLevels.Defs
 
 
 namespace AbsoluteGrothendieck.LevelTower.ScAtEveryPrime

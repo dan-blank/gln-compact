@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.ChowForms.ApproximantExponents
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.Statement02
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.ChowForms.GaussFieldIndependence
 import ForMathlib.Compatibility.MemLp
 
 namespace AbsoluteGrothendieck.LevelTower.Yy

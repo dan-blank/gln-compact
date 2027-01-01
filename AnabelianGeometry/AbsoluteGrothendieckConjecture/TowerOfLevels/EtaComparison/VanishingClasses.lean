@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.EtaComparison.LevelBoundStatement
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.EtaComparison.Statement
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.EtaComparison.FormsAtHigherLevel
 
 namespace AbsoluteGrothendieck.LevelTower.Pp

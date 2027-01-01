@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.LevelMatrices.Main
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.LevelMatrices.BlockCompatibility
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.Lemmas
 
 namespace AbsoluteGrothendieck.LevelTower.Vt

@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.ChowForms.Defs
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.Statement02
 import ForMathlib.Compatibility.MemLp
 
 namespace AbsoluteGrothendieck.LevelTower.Yy

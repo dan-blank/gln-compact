@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.StableChains.Defs02
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.StableChains.LatticeScaling
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.LevelMatrices.BlockCompatibility
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.WeightDecomposition.GaloisAction
 

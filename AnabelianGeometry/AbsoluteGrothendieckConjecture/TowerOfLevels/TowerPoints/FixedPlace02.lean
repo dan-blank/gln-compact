@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.TowerPoints.CocycleSubgroup02
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.Statement02
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ResiduesAndForms.Foundations.VisiblePoints.GeometricComponents
 
 namespace AbsoluteGrothendieck.LevelTower.Tw

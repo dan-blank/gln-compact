@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.TowerEnlargement.Action
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerBranchPoint.Defs
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowersAndLogarithmicForms.ActionOnTower.Main
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowersToLine.CuspClasses.MultiplicityOneClass
 
 namespace AbsoluteGrothendieck.W82.Ls

@@ -1,4 +1,4 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.Ramification.Main02
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.Ramification.Descent02
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.ResiduesAndForms.Foundations.Residues.Values
 
 namespace AbsoluteGrothendieck.LevelTower.Rm

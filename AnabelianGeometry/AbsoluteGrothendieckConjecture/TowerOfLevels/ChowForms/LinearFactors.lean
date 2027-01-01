@@ -1,4 +1,5 @@
-import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.ChowForms.ApproximantExponents
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.Statement02
+import AnabelianGeometry.AbsoluteGrothendieckConjecture.TowerOfLevels.ChowForms.GaussFieldIndependence
 import AnabelianGeometry.AbsoluteGrothendieckConjecture.GaussFields.HyodoTheorem.LogDerivative.ClosedSubfields
 
 namespace AbsoluteGrothendieck.LevelTower.Yy
