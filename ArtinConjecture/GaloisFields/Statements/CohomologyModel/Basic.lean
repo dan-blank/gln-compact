@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.Occurrence.LocalExistence
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.DeRhamHypotheses
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator

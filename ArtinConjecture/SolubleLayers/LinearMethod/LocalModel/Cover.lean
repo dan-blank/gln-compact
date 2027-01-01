@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.Properties
-import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.SectionsAndCoordinates
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.HondaModule.VectorSpaceCover
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Covers.TateModules
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Covers.Statement

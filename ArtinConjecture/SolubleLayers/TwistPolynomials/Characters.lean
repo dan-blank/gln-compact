@@ -1,6 +1,12 @@
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Fields
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.Lagrangians.Identities
+import ArtinConjecture.SolubleLayers.TwistPolynomials.FieldOfValues
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Defs
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.Algebra.Normality.LocalCompletion
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
 import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters.LinePassage
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters.Moving
 import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes
 noncomputable section
 namespace ArtinSoluble.G

@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Annulus
-import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.TateAlgebra
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.TateBall
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Defs
 open Filter Topology
 noncomputable section

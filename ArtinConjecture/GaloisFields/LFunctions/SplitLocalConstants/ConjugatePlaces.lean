@@ -1,6 +1,5 @@
 import Functoriality.SmallRank.AutomorphicForms.CuspidalBasics.AdelicGroup
 import ArtinConjecture.GaloisFields.ClassFieldTheory.NormCharacter.AdelicAutomorphisms
-import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicAvatar.FiniteIdeleCharacters
 
 open scoped Classical Topology
 open NumberField IsDedekindDomain LocalCorrespondence ArtinGalois.AutZ

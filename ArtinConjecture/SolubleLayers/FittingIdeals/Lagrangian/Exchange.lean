@@ -1,6 +1,15 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.Defs
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.UniversalTwists
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompletedLocalRing
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Defs
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.Defs
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.Algebra.Normality.LocalCompletion
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
 import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.Pfaffians
-import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.SelmerVanishing
+import ArtinConjecture.SolubleLayers.FittingIdeals.Points
+import ArtinConjecture.SolubleLayers.SelmerGroups.SelmerBundles.SelmerVanishing
 import ArtinConjecture.SolubleLayers.SelmerGroups.SelmerBundles.Exchange
 
 namespace ArtinSoluble.R.LagrangianExchange

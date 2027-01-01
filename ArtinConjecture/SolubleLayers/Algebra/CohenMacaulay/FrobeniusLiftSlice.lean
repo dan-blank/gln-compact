@@ -1,8 +1,5 @@
 import ArtinConjecture.SolubleLayers.Algebra.Normality.Nagata
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CohenStructure
-import ArtinConjecture.SolubleLayers.Algebra.CommutativeAlgebra.Deformations
-import ArtinConjecture.SolubleLayers.Algebra.CommutativeAlgebra.SeparatingForms
-import ArtinConjecture.SolubleLayers.Algebra.CommutativeAlgebra.RegularSequences
 namespace ArtinSoluble.CA
 open IsLocalRing
 

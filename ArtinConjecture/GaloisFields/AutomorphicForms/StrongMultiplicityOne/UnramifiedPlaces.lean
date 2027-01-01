@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.TowerHypotheses
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.HidaTowers
 import ArtinConjecture.GaloisFields.AutomorphicForms.FiniteComponents.RepresentationOfForm
 set_option autoImplicit false
 open Filter

@@ -5,7 +5,10 @@ import ArtinConjecture.SolubleLayers.Algebra.Determinants.NewtonIdentities
 import ArtinConjecture.AllFields.Selmer.Obstruction.Main
 import ArtinConjecture.AllFields.GaloisPoints.GeneratorsRelations.Cohomology
 import ArtinConjecture.AllFields.GaloisPoints.DualCocycles.TopologicalGenerators
-import ArtinConjecture.SolubleLayers.LinearMethod.KuriharaNumbers.FiniteExtension
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.LimitForms
+import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Comultiplication
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.GaloisForms.Plucker
 import ArtinConjecture.AllFields.Lifts.LiftingRing.TorusMap.LocalCharacters
 import ArtinConjecture.AllFields.Monodromy.InitialPointLemmas
 noncomputable section

@@ -1,4 +1,27 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.Ordinary.OrdinaryLine
+import Mathlib
+import ArtinConjecture.GaloisFields.Statements.CochainOperators.WeylModuleLattices
+import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.HeckeOperators
+import ArtinConjecture.SolubleLayers.ZetaCocycles.StatementFlipped
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Places
+import ArtinConjecture.GaloisFields.Families.OrdinaryPart.InvolutionTwist
+import ArtinConjecture.GaloisFields.Families.LevelSubgroups.ClosedSubmonoid
+import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.NormRelation
+import Mathlib.GroupTheory.Coset.Basic
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Tactic.Group
+import Mathlib.LinearAlgebra.FreeModule.PID
+import Mathlib.LinearAlgebra.Matrix.Basis
+import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import Mathlib.LinearAlgebra.Matrix.ToLin
+import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
+import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicBaseChange.PlacesBelow
+import ArtinConjecture.GaloisFields.AutomorphicForms.Transfer.IsomorphicCompletions
+import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsExistence.Uniqueness
+import ArtinConjecture.GaloisFields.LFunctions.LocalFactorComparison.DualIsomorphism
+import ArtinConjecture.GaloisFields.HeckeAlgebras.ParahoricEigenline.BlockMatrices
+import ArtinConjecture.GaloisFields.HeckeAlgebras.ParahoricEigenline.UnramifiedCharacters
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FunctionalEquation.Avatar
+import ArtinConjecture.SolubleLayers.ZetaCocycles.Weil
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 variable (hFalse : False)

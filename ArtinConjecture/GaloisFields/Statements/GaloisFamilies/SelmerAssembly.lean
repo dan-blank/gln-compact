@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.Statements.GaloisFamilies.SelmerClasses
-import ArtinConjecture.GaloisFields.Statements.GaloisFamilies.LimitFieldTheorems
 import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes
 import ArtinConjecture.SolubleLayers.SelmerGroups.SelmerBundles.SelmerVanishing
 import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData

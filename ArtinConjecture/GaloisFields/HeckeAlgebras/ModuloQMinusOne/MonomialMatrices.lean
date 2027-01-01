@@ -1,4 +1,6 @@
-import ArtinConjecture.GaloisFields.Statements.LocalLemmas.JacquetModules
+import Mathlib
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.Hypotheses.Compatibility
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.DoubleCosetCount
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
 import Functoriality.SmallRank.Adeles.AdelicGroups.Topology

@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Tori.PrimeConditions
-import ArtinConjecture.SolubleLayers.Algebra.Measures.TorusCoordinates
 namespace ArtinSoluble.D
 open Lines Filter
 variable {p : ℕ} [Fact p.Prime] {K : LimitField p} {g : 𝔾 p} {S T Q Z : Set (Place p)} {P P' : K.toSubgroup → Prop}

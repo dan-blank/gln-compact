@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.BoundedParameters
-import ArtinConjecture.GaloisFields.AutomorphicForms.BaseChangeSupport.SphericalAlmostEverywhere
+import ArtinConjecture.GaloisFields.AutomorphicForms.BaseChangeSupport.RestrictedRankOne
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.WeakTransfers
 import ArtinConjecture.GaloisFields.GaloisRepresentations.WeilDeligne.TwistsAndBoundedness
 set_option autoImplicit false

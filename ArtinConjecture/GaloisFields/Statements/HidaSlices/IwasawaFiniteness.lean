@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.ApproximantHypotheses
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.MultiplicityOneWeights
 set_option autoImplicit false
 open NumberField Filter Topology
 open ArtinGalois.Fam (CanP)

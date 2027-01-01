@@ -1,6 +1,6 @@
 import ArtinConjecture.AllFieldsProofs.EveryField.HolomorphicForms.Defs
 import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.DevissageCocycles
-import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.SecondCohomology
+import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.SecondCohomology.WeilGroup
 import ArtinConjecture.AllFields.EveryField.LocalAtP.GoodPosition.Eigenperiods.ScalarChange
 set_option autoImplicit false
 noncomputable section

@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
-import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.Defs
 
 namespace ArtinSoluble.R
 

@@ -1,5 +1,8 @@
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Identities
-import ArtinConjecture.SolubleLayers.ZetaCocycles.SliceHypotheses
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.UniversalTwists
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompletedLocalRing
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
 
 noncomputable section
 

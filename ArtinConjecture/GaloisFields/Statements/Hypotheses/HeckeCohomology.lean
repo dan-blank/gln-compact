@@ -1,5 +1,6 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Statements.Hypotheses.CyclicBaseChange
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.Hypotheses.Compatibility
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical

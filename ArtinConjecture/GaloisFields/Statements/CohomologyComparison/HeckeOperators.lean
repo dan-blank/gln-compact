@@ -1,6 +1,10 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.Integrality
-import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.HypothesisReductions
-import ArtinConjecture.GaloisFields.Statements.FiniteModel.FibreComparison
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.CochainOperators.WeylModuleLattices
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.HeckeModuleForm
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.BottomDegree
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
 set_option autoImplicit false
 open CategoryTheory Matrix NumberField
 open scoped Classical

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.Automorphy.HodgeTateFromReciprocity
+import ArtinConjecture.GaloisFields.Statements.Automorphy.FormsCorrespondence
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.PlacesAbove
 import Functoriality.SmallRank.PadicHodgeTheory.AdmissibleRepresentations.UnramifiedCrystalline
 set_option autoImplicit false

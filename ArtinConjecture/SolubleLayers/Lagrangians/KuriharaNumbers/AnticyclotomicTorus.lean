@@ -1,10 +1,16 @@
 import ArtinConjecture.SolubleLayers.Lagrangians.SecondIdentityFromFirst
-import ArtinConjecture.SolubleLayers.ZetaCocycles.TowerIdentities
+import ArtinConjecture.SolubleLayers.ZetaCocycles.Identities
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.UniversalTwists
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompletedLocalRing
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.ZetaCocycles.BaseChange
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Ramified
 import ArtinConjecture.SolubleLayers.ZetaCocycles.RootPowers
-import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.EulerPolynomials
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Fields
-import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Congruences
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.FittingIdeals.Points
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Main
+import ArtinConjecture.SolubleLayers.TwistPolynomials.FieldOfValues
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Defs
 noncomputable section
 namespace ArtinSoluble.AnticyclotomicTorus
 variable {p : ℕ} [Fact p.Prime] {B : Z.Base p} {D : R.Setting p} {ι : Type} {L L' : LimitField p} {S S' : Set (Place p)} {c : 𝔾 p}

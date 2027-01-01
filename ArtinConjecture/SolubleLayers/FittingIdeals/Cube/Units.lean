@@ -1,8 +1,22 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.Cube.LayersAtPoint
-import ArtinConjecture.SolubleLayers.FittingIdeals.Cube.EulerFactors
-import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.Main
+import Mathlib
+import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.LimitFields
+import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ArtinConjecture.SolubleLayers.FittingIdeals.Points
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.EulerFactors
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.UniversalTwists
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompletedLocalRing
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.Defs
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Main
+import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.UniversalTwist
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.Hypotheses
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.GaussRingEmbedding
+import ArtinConjecture.SolubleLayers.SelmerGroups.SelmerBundles.Nonvanishing
+import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.FractionRange
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Rank
 import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
-import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Congruences
 namespace ArtinSoluble.R.Cube
 open Setting System Iwasawa
 

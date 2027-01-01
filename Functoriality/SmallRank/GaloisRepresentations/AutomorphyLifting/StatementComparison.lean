@@ -4,7 +4,7 @@ import ForMathlib.Compatibility.MemLp
 import Functoriality.SmallRank.Statements.AutomorphyLifting.Polarised
 import Functoriality.SmallRank.Assembly.CuspForms.FunctionsAndRepresentations
 import Functoriality.SmallRank.NumberFields.Towers.SplitPrimes
-import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.KrasnerCrystalline
+import Functoriality.SmallRank.GaloisRepresentations.SerreConjecture.CrystallineLogarithm
 section
 
 open NumberField IsDedekindDomain Polynomial Filter DworkFamily.St

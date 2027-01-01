@@ -1,8 +1,7 @@
 import ArtinConjecture.SolubleLayers.AutomorphicForms.GammaFactors.Coprime
 import ArtinConjecture.GaloisFields.Statements.ZetaTower.CriticalForms
-import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.TwistsExist
-import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.RankOneCompatibility
-import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.AlgebraicCharacters
+import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.Dual
+import ArtinConjecture.SolubleLayers.AutomorphicForms.LocalFactors.ConjugateTransport
 namespace ArtinGalois.Z
 export ArtinGalois.ZZ (IsType IsOverTotallyComplexField epsF gamInf IsDual)
 end ArtinGalois.Z

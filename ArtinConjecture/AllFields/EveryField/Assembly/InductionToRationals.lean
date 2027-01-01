@@ -1,6 +1,9 @@
-import ArtinConjecture.AllFields.EveryField.Statement
-import ArtinConjecture.AllFields.EveryField.Assembly.ExactTransfer
 import ArtinConjecture.AllFields.EveryField.Assembly.BoundedInduction
+import ArtinConjecture.AllFields.EveryField.Assembly.ExactTransfer
+import ArtinConjecture.AllFields.EveryField.Statement
+import ArtinConjecture.GaloisFields.Assembly.InductionBaseChange.Main
+import ArtinConjecture.GaloisFields.AutomorphicForms.GaloisClosureBaseChange.Main
+import ArtinConjecture.SolubleLayers.Main.Layers.Descent
 open NumberField
 namespace ArtinAllFields.EF.Top
 open ArtinSoluble.Main.Wide ArtinGalois.Aut ArtinGalois.Pair ArtinGalois.Par ArtinGalois.LocalGlobalCompatibilityInputs ArtinGalois.E ArtinGalois.BaseChangeIntermediate ArtinGalois.ConverseMainTheoremsReduction
@@ -34,6 +37,9 @@ theorem cyc (F : Type) [Field F] [NumberField F] : ArtinSoluble.Main.Wide.Step F
 
 theorem inducible (K : DworkFamily.St.Fld) [NumberField K] : Inducible K := ind_of_tow I P (cyc I P K).2
 
+theorem galoisInducibility : GaloisInducibilityHypothesis :=
+  ⟨fun K _ _ => inducible I P K, fun K _ _ χ s _ => inducible I P K χ s⟩
+
 theorem exists_temperedAt (F : Type) [Field F] [NumberField F] : ∃ p, TemperedOfBoundedAbovePrime F p := by
   obtain ⟨N, _, _, _, c⟩ : ∃ (N : Type) (_ : Field N) (_ : NumberField N) (_ : Algebra F N), IsCyclotomicExtension {3} F N :=
     ⟨CyclotomicField 3 F, inferInstance, inferInstance, inferInstance, inferInstance⟩
@@ -43,18 +49,18 @@ theorem exists_temperedAt (F : Type) [Field F] [NumberField F] : ∃ p, Tempered
   exact (Down.exists_splits N).imp fun p sp => Down.tower I.toIn ((I.base.towers F F N).2 (isSolvable_of_comm mul_comm'))
     (fun E => (cyc I P E).1) sp (temperedAt_of_isTotallyComplex I P N p)
 
-theorem weak : Weak := by
+theorem weak (e52 : WeakInductionExists) : Weak := by
   intro F K _ _ h
   let := ArtinGalois.Top.alg h
   have i := inducible I P
   have bc (M : DworkFamily.St.Fld) [NumberField M] : HasWeakBaseChangeFromRat M := I.weakBC (exists_temperedAt I P M).choose_spec (i M)
   have gd (M : DworkFamily.St.Fld) [NumberField M] (σ : RamanujanSelberg.Form M) (s : Sph σ.φ) : Gd σ := ⟨(cyc I P M).2 σ s, fun g h => i M g h.1⟩
   obtain ⟨M, _, le, g⟩ := ArtinGaloisProofs.e_e52.exists_galois F
-  have w (σ s) := I.e52 F K M h le (i F) g (i M) (bc F) (bc M) (gd F) σ s (gd K σ s)
+  have w (σ s) := e52 F K M h le (i F) g (i M) (bc F) (bc M) (gd F) σ s (gd K σ s)
   exact ⟨w, I.weakBC (exists_temperedAt I P K).choose_spec w⟩
 
-theorem head : EF.Head := by
-  have wk := weak I P
+theorem head (e52 : WeakInductionExists) : EF.Head := by
+  have wk := weak I P e52
   refine fun a ε r hL F _ _ => ⟨fun N ρ hρ hN irr _ => ?_, fun K _ _ _ => ?_⟩
   · obtain ⟨k, _, _, _, _, e, -⟩ := ArtinGalois.TopJ.nEmb_holds F F
     exact I.sa a ε r hL F k e N (wk.artin I.strongArtinUnderHypothesis k N) N ρ hρ hN irr le_rfl

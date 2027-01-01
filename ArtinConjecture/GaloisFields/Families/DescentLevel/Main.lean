@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Families.DescentLevel.Reduction
-import ArtinConjecture.GaloisFields.Families.DescentLevel.Nonabelian
-import ArtinConjecture.GaloisFields.Families.DescentLevel.ToralEverywhere
-set_option autoImplicit false
-
-theorem ArtinGalois.Fam.CyclicDescentLevel.n_join_holds : ArtinGalois.Fam.CyclicDescentLevel.N_join :=
-  ArtinGaloisProofs.CyclicDescentLevel.join ArtinGaloisProofs.CyclicDescentLevel.descentToralEverywhere ArtinGaloisProofs.CyclicDescentLevel.qNonAb

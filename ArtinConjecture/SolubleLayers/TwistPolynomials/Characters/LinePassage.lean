@@ -1,4 +1,9 @@
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters.Basic
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.Lagrangians.Identities
+import ArtinConjecture.SolubleLayers.TwistPolynomials.FieldOfValues
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Defs
+import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters.OneUnits
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
 noncomputable section
 namespace ArtinSoluble.G
 open R Char

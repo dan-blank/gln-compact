@@ -1,6 +1,7 @@
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.HarmonicEigenclasses.CohomologyHeckeDefs
-import ArtinConjecture.GaloisFields.Statements.Occurrence.SomeDegree
-import ArtinConjecture.GaloisFields.Statements.CohomologyModel.LevelConjugation
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.DeRhamHypotheses
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.Basic
+import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.GeneralLinearGeometry
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator

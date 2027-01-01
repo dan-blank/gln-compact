@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.Main.Layers.GaloisTheory
+import ArtinConjecture.SolubleLayers.Main.Layers.AbsoluteGaloisGroup
 import ArtinConjecture.GaloisFields.GaloisRepresentations.SmallParameters.LocalFactorBounds
 import ArtinConjecture.GaloisFields.GaloisRepresentations.SmallParameters.ArchimedeanPlaces
 import ArtinConjecture.GaloisFields.Adeles.HeckeCharacterApproximation.Main

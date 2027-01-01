@@ -1,5 +1,9 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.SliceTheorem
-import ArtinConjecture.GaloisFields.Statements.ZetaTower.ChainsOfFields
+import ArtinConjecture.GaloisFields.Statements.ZetaTower.CriticalForms
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.SolubleLayers.Main.Defs
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.StandardData
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 variable (hFalse : False)

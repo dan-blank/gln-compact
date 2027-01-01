@@ -1,5 +1,7 @@
 import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.LocalStatements
-import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.LocalFactorsStrongLifting
+import Functoriality.SmallRank.AutomorphicForms.GeneralLinearGroups.RankinSelberg
+import Functoriality.SmallRank.PadicGroups.LocalLanglands.GaloisTransport
+import Functoriality.SmallRank.GaloisRepresentations.Basics.SatakeClasses
 import Functoriality.SmallRank.GaloisRepresentations.PotentialAutomorphy.SolubleStatement
 import Functoriality.SmallRank.AutomorphicForms.StrongMultiplicityOne.UnitaryReduction
 open NumberField Matrix Filter

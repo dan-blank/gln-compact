@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryTransfer.Main
+import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryTransfer.ConductorBound
 import ArtinConjecture.GaloisFields.PadicGroups.WhittakerInversion.SmoothVectors
 import Functoriality.SmallRank.TraceFormula.MatrixLatticeDatum.FiniteComponents
 import Functoriality.SmallRank.TraceFormula.UnitaryBaseChange.Lift

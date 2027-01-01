@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Families.CohomologyFiniteness.StableLattice
+import Functoriality.SmallRank.AutomorphicForms.LocalComponents.AdelicTopology
+import Functoriality.SmallRank.GroupTheory.ArithmeticGroups.ReductionTheoryPGL2
 import ForMathlib.Compatibility.Lemmas
 set_option autoImplicit false
 open NumberField IsDedekindDomain Matrix Filter Topology

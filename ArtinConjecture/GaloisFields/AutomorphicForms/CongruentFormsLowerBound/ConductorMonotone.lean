@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.InducedRepresentation.FieldAndCharacters
+import ArtinConjecture.GaloisFields.Statements.Deformations.IntermediateStatements
 import ArtinConjecture.GaloisFields.LocalFields.MatrixSchwartzFunctions.CongruenceBoxesRank
 import Functoriality.SmallRank.GaloisRepresentations.AutomorphyLifting.DoubleCosetCount
 set_option autoImplicit false

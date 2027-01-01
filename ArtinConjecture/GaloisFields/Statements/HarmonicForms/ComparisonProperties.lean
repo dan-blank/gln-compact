@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.HarmonicForms.ComparisonMap
-set_option autoImplicit false
-noncomputable section
-namespace ArtinGalois.HarmonicFormComparison
-def ClassAdditiveOfRepresentative : Prop := CentralInvariantRepresentative → ClassTransportWellDefined → ClassTransportAdditive
-end ArtinGalois.HarmonicFormComparison

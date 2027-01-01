@@ -1,5 +1,12 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.Slice.FrobeniusPolynomials
-import ArtinConjecture.SolubleLayers.FittingIdeals.Slice.Rigidity
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.FreeLevels
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
+import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.UniversalTwist
+import ArtinConjecture.SolubleLayers.SelmerGroups.SelmerBundles.Nonvanishing
+import ArtinConjecture.SolubleLayers.FittingIdeals.Slice.MatrixLemmas
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.GaloisNumbers
 namespace ArtinSoluble.R.Nine
 open Polynomial Iwasawa IsLocalRing
 

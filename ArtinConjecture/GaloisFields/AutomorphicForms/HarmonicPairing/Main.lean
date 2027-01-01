@@ -1,9 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyModel.PairingHeckeAdjoint
-import ArtinConjecture.GaloisFields.AutomorphicForms.HarmonicPairing.HeckeAdjoint
-set_option autoImplicit false
-theorem ArtinGalois.HarmonicCochainModel.pairingNonHeckeClauses_holds : ArtinGalois.HarmonicCochainModel.PairingNonHeckeClauses := by
-  unfold ArtinGalois.HarmonicCochainModel.PairingNonHeckeClauses
-  exact ArtinGaloisProofs.effective_pair_entry_bound_of_trace_le.harmonicPairing_sesquilinear_definite
-theorem ArtinGalois.HarmonicCochainModel.pairNOf_holds : ArtinGalois.HarmonicCochainModel.PairNOf := by
-  unfold ArtinGalois.HarmonicCochainModel.PairNOf
-  exact ArtinGaloisProofs.effective_pair_entry_bound_of_trace_le.pairNOf

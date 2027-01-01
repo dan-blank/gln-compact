@@ -1,6 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Scalars.Sharpness
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.AlgebraicTwists
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Overconvergence.Values
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRingTheorems
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.UniversalSite
 import ArtinConjecture.SolubleLayers.LinearMethod.LocalClassFieldTheory
 noncomputable section

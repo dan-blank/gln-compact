@@ -1,8 +1,6 @@
 import ArtinConjecture.GaloisFields.Statements.Families.DataSlopesBreaks
 import ArtinConjecture.GaloisFields.AutomorphicForms.Towers.Defs
 import ArtinConjecture.GaloisFields.Statements.Automorphy.MainTheoremsDescent
-import ArtinConjecture.GaloisFields.Statements.GaloisDeformations.NewtonPolygonLifts
-import ArtinConjecture.GaloisFields.PadicHodgeTheory.PotentialDiagonalisability.Statement
 set_option autoImplicit false
 open scoped NumberField Matrix Classical Polynomial
 open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.Loc ArtinGalois.Lift ArtinGalois.Newton

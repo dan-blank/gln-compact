@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Families.OrdinaryComparison.MatchedOperators
-set_option autoImplicit false
-
-theorem ArtinGalois.Fam.leviOperatorMatchOfComparison_holds : ArtinGalois.Fam.LeviOperatorMatchOfComparison := by
-  unfold ArtinGalois.Fam.LeviOperatorMatchOfComparison
-  exact ArtinGaloisProofs.ComparisonOperatorOnCycles.of_comparisonWithLeviOperators

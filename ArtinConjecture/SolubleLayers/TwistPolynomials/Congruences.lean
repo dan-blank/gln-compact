@@ -1,8 +1,16 @@
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Fields
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.Lagrangians.Identities
+import ArtinConjecture.SolubleLayers.TwistPolynomials.FieldOfValues
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Defs
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.Algebra.Normality.LocalCompletion
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
 import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters
 import ArtinConjecture.SolubleLayers.TwistPolynomials.Basic
 import ArtinConjecture.SolubleLayers.TwistPolynomials.Ramification
-import ArtinConjecture.SolubleLayers.TwistPolynomials.TwistPolynomials.GaloisInvariance
+import ArtinConjecture.SolubleLayers.TwistPolynomials.TwistPolynomials.Coefficients
+import ArtinConjecture.SolubleLayers.TwistPolynomials.Dominance.AdditiveCharacters
 namespace ArtinSoluble.G
 open R Charts
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {C : Ctx D} {L L' L'' : LimitField p} {ι ι' σ B : Type} [CommRing B]

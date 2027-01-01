@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.ClassFieldTheory.HeckeCharacters.ParameterDeterminant
+import ArtinConjecture.GaloisFields.ClassFieldTheory.HeckeCharacters.CentralSatakeParameters
 import ArtinConjecture.GaloisFields.Adeles.HeckeCharacterApproximation.FinitePlaces
 import Functoriality.SmallRank.AutomorphicForms.Temperedness.GlobalConverse
 set_option autoImplicit false

@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.GlobalData.EvenSurjective
+import Mathlib
+import ArtinConjecture.GaloisFields.Statements.GlobalData.DataProperties
 
 set_option autoImplicit false
 

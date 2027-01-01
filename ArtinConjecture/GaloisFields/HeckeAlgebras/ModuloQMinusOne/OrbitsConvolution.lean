@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.ModuloQMinusOne.MonomialCosets
+import ArtinConjecture.GaloisFields.HeckeAlgebras.ModuloQMinusOne.MonomialMatrices
 set_option autoImplicit false
 open NumberField IsDedekindDomain Matrix
 open scoped Classical Pointwise

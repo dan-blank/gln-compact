@@ -1,2 +1,15 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.Points.NeumannLemma
-import ArtinConjecture.SolubleLayers.FittingIdeals.Points.Codimension
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
+import ArtinConjecture.SolubleLayers.Algebra.Normality.LocalCompletion
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Defs
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
+import ArtinConjecture.SolubleLayers.Algebra.Density.SahLemma
+import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes
+import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.GeneralPosition
+import ArtinConjecture.SolubleLayers.Algebra.Measures.TorusHeight
+import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.Dimension

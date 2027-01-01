@@ -1,4 +1,9 @@
-import ArtinConjecture.GaloisFields.Statements.FamilyAssembly.Implications
+import Mathlib
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.HidaFamilies.Loci
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
 import ArtinConjecture.GaloisFields.LocalFields.Completions.LocalDegree
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.WeilDeligneComparison
 import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.CyclicChains

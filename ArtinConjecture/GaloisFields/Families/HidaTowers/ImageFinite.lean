@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.TowerImageFinite02
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.IwasawaFiniteness
 import ArtinConjecture.GaloisFields.Families.HidaTowers.PushforwardFinite
 import ArtinConjecture.GaloisFields.Families.HidaTowers.CoefficientChangeFinite
 import ArtinConjecture.GaloisFields.Families.HidaTowers.LimitPushforward

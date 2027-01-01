@@ -1,5 +1,5 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Statements.Rigidity.GermHypotheses
+import ArtinConjecture.GaloisFields.Statements.Automorphy.RamificationBreaks
 
 set_option autoImplicit false
 

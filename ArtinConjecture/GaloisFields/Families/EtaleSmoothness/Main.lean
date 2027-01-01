@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.Families.EtaleSmoothness.Assembly
-import ArtinConjecture.GaloisFields.Families.EtaleSmoothness.CoordinateAlgebra
-import ArtinConjecture.GaloisFields.Families.EtaleSmoothness.NormOpen
-set_option autoImplicit false
-
-theorem ArtinGalois.ReciprocityTheoremAssembly.n_K_l2_holds : ArtinGalois.ReciprocityTheoremAssembly.N_K_l2 := ArtinGaloisProofs.rk_l2.n_K_l2_of ArtinGaloisProofs.rk_l2.nuOpen ArtinGaloisProofs.rk_l2.axisPrimeUnderGenerated_holds

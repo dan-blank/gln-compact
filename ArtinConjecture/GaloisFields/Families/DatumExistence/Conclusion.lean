@@ -1,6 +1,4 @@
 import ArtinConjecture.GaloisFields.Families.DatumExistence.ConclusionStatement
-import ArtinConjecture.GaloisFields.Families.DatumExistence.FiniteDimension
-import ArtinConjecture.GaloisFields.Families.DatumExistence.ComplexConjugation
 set_option autoImplicit false
 open NumberField
 open scoped Pointwise

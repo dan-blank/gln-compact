@@ -1,4 +1,8 @@
-import ArtinConjecture.GaloisFields.Families.TowerBaseChange.ToralSupport
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import Functoriality.SmallRank.Assembly.BaseChangeAndInduction.Main
+import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
+import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.NumberTheoreticLemmas
+import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.LocalDivisionAlgebra
 import Functoriality.SmallRank.AutomorphicForms.CMBaseChange.CyclicChains
 import Functoriality.SmallRank.AutomorphicForms.SystemsOfForms.SolubleClosureModels
 import ArtinConjecture.GaloisFields.AutomorphicForms.InductionSupport.EulerFactors

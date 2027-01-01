@@ -1,6 +1,7 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.Reduction.GenericPoint
-import ArtinConjecture.SolubleLayers.FittingIdeals.SufficientSets.SelmerBundles
-import ArtinConjecture.SolubleLayers.SelmerGroups.SelmerBundles.Main
+import ArtinConjecture.SolubleLayers.FittingIdeals.Reduction.PrincipalMinors
+import ArtinConjecture.SolubleLayers.SelmerGroups.SelmerBundles.Defs
+import ArtinConjecture.SolubleLayers.FittingIdeals.ConditionAtP.FixedVectors
+import ArtinConjecture.SolubleLayers.SelmerGroups.Bundles.OverField
 noncomputable section
 namespace ArtinSoluble.R.Red
 open Setting Lines Charts Iwasawa

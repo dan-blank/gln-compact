@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Lagrangian
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Basic
 
 namespace ArtinSoluble.Charts
 open Matrix Function

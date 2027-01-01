@@ -1,5 +1,9 @@
-import ArtinConjecture.GaloisFields.Families.OrdinaryPart.DoubleCosetSum
-import ArtinConjecture.GaloisFields.Families.OrdinaryPart.SelectedEigenspaces
+import Mathlib
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.Hypotheses.Compatibility
+import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
+import Functoriality.SmallRank.PadicGroups.JacquetExponents.ContractingOperator
+import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 import ArtinConjecture.GaloisFields.Statements.Hypotheses.HeckeCohomology
 import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.CountGenericTwist
 import ArtinConjecture.GaloisFields.Statements.CochainOperators.WeylModuleLattices

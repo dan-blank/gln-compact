@@ -1,6 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.RankOne.UniversalEdge
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Galois.RankOneDefs
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Coefficients.Maps
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.LimitForms
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Scalars.Sharpness
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.Halves
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.VolumeFormExistence

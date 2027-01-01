@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.InducedRepresentation.FieldAndCharacters
+import ArtinConjecture.GaloisFields.Statements.Deformations.IntermediateStatements
 import ArtinConjecture.GaloisFields.Statements.MainTheorems.ExactToClassical
 import Functoriality.SmallRank.Statements.CuspForms.Defs
 set_option autoImplicit false

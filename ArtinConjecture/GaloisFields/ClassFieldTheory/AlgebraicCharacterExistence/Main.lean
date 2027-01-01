@@ -1,9 +1,0 @@
-import ArtinConjecture.GaloisFields.ClassFieldTheory.AlgebraicCharacterExistence.Reduction
-import ArtinConjecture.GaloisFields.ClassFieldTheory.AlgebraicCharacterExistence.LocalOrder
-import ArtinConjecture.GaloisFields.ClassFieldTheory.AlgebraicCharacterExistence.AuxiliaryPlace
-
-set_option autoImplicit false
-
-theorem ArtinGalois.BNodes14.algEx_holds : ArtinGalois.BNodes14.AlgEx := by
-  unfold ArtinGalois.BNodes14.AlgEx
-  exact ArtinGaloisProofs.AlgebraicCharacterExistence₂.algEx_of ArtinGaloisProofs.AlgebraicCharacterExistence₂.v0P ArtinGaloisProofs.AlgebraicCharacterExistence₂.locOrd

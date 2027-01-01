@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.TwistedForm
+import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.FiniteOrderCharacterForm
 import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.ChangeOfVariable
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists

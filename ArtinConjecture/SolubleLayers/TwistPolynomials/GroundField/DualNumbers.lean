@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.TwistPolynomials.SkewPairs.FormalCurves
+import ArtinConjecture.SolubleLayers.TwistPolynomials.Basic
 import ArtinConjecture.SolubleLayers.TwistPolynomials.Basic
 namespace ArtinSoluble.G.Base
 open Matrix Charts TrivSqZeroExt

@@ -1,6 +1,5 @@
-import ArtinConjecture.SolubleLayers.TwistPolynomials.CanonicalMatrices.AbelianLayers.Blocks
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Gauge
-import ArtinConjecture.SolubleLayers.TwistPolynomials.SkewPairs
+import ArtinConjecture.SolubleLayers.TwistPolynomials.Basic
+import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.SolubleLayers.TwistPolynomials.FieldOfValues
 namespace ArtinSoluble.G.Can.Exp
 open Matrix Charts

@@ -1,5 +1,7 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Measures.DeepPrimesOneField
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Measures.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Measures
+import ArtinConjecture.SolubleLayers.ZetaCocycles.PlacesAboveP
+import ArtinConjecture.SolubleLayers.LinearMethod.LimitField
 import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
 noncomputable section
 namespace ArtinSoluble.L.Multivectors

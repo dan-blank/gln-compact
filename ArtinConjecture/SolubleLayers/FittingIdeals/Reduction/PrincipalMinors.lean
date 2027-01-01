@@ -1,7 +1,16 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.Reduction.GreenKernel
-import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.KuriharaNumbers
-import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.KuriharaHypotheses
-import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.TwistAtCharacter
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.UniversalTwists
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.GreenSkewSymmetry
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompletedLocalRing
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Defs
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.Algebra.Normality.LocalCompletion
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.FreeLevels
+import ArtinConjecture.SolubleLayers.FittingIdeals.Points
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.GreenMatrix
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Main
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.GaloisNumbers
 noncomputable section
 namespace ArtinSoluble.R.Red
 open Setting Lines Charts Iwasawa

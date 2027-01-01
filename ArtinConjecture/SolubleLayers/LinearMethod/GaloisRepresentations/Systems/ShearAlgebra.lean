@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Maps
-import ArtinConjecture.SolubleLayers.FittingIdeals.Divisibility.Shear
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 noncomputable section
 namespace ArtinSoluble.L.Rep.Shear
 open Iwasawa IsLocalRing R.Divides

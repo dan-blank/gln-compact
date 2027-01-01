@@ -2,7 +2,6 @@ import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.Statement
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilGroupEmbedding
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilDeligneTwists
 import Functoriality.SmallRank.PadicGroups.LocalLanglands.MainTheorems
-import ArtinConjecture.GaloisFields.AutomorphicForms.InductionSupport.RankOneReciprocity
 open NumberField Matrix DworkFamily.St
 open AutomorphicComparison (Rp GLv)
 open LocalHarmonicAnalysis.LinkedSegments (Cl cl cl_eq_of_rIso)

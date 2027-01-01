@@ -1,4 +1,9 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.Integrality
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.CochainOperators.WeylModuleLattices
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.HeckeModuleForm
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.BottomDegree
 set_option autoImplicit false
 open IsDedekindDomain NumberField
 open scoped Classical

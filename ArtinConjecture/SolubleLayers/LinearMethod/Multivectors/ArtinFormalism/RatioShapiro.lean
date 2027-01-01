@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.ArtinFormalism.RatioProducts
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Construction.MultivectorDefs
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Boundary.Analytic
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.BoundaryValues
+import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Density
 import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Shapiro
 noncomputable section
 namespace ArtinSoluble.L.Multivectors.ArtinFormalismRatio

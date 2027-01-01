@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.ClosedSpan.TrivialBaseChange
+import ArtinConjecture.GaloisFields.Statements.BaseChange.WeilRepresentations
+import ArtinConjecture.GaloisFields.Statements.BaseChange.UnramifiedComparison
 import ArtinConjecture.GaloisFields.AutomorphicForms.ClosedSpan.InducedBound
 import Mathlib.Analysis.InnerProductSpace.Continuous
 import Mathlib.Topology.MetricSpace.HausdorffDistance

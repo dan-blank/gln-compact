@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.CochainModel.SatakeUniqueness
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.DeRhamHypotheses
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
 import ArtinConjecture.GaloisFields.AutomorphicForms.TransposeInverse.SatakeParameters
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter Matrix

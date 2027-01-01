@@ -1,4 +1,7 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.SatakeData
+import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.FrobeniusPowers
+import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.PlacesAndDegrees
+import ArtinConjecture.GaloisFields.Families.DatumExtension.UltrafilterReindexing
+import ArtinConjecture.GaloisFields.LFunctions.RankinSelbergLogarithm.UnramifiedFromSatake
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.GaloisFields.AutomorphicForms.Ramanujan.TemperedCMFields
 import ArtinConjecture.SolubleLayers.AutomorphicForms.Chebotarev.ClassicalStatements

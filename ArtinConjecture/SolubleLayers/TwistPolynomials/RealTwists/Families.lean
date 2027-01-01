@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Descent.Lemmas
+import ArtinConjecture.SolubleLayers.TwistPolynomials.ArtinFormalism
+import ArtinConjecture.SolubleLayers.TwistPolynomials.Dominance.Torus
 noncomputable section
 namespace ArtinSoluble.G.Real
 open R Charts Char Ctx

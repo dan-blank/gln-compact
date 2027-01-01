@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.RealGroups.KTypes.WeightVectorVanishing
-set_option autoImplicit false
-
-theorem ArtinGalois.HarmonicFormComparison.cochainVanishingOfInputs_holds : ArtinGalois.HarmonicFormComparison.CochainVanishingOfInputs := by
-  unfold ArtinGalois.HarmonicFormComparison.CochainVanishingOfInputs
-  exact ArtinGaloisProofs.KTypeCochainVanishing.core

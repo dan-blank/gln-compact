@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.PresentedModule
-import ArtinConjecture.SolubleLayers.FittingIdeals.Representability.FlatComplexes
+import ForMathlib.Compatibility.MemLp
 
 namespace ArtinSoluble.R.Main
 

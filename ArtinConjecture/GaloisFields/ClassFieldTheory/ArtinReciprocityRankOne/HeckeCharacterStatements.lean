@@ -1,4 +1,10 @@
-import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.LocalLanglandsBridge
+import Mathlib
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.HidaFamilies.Loci
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.MultiplicityOneBaseChange
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter Matrix
 open NumberField.InfinitePlace.Completion

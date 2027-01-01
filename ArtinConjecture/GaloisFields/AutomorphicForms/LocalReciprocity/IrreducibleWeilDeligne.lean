@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.LocalReciprocity.SatakeParameters
-import ArtinConjecture.GaloisFields.Statements.LocalGlobalCompatibility.LocalReciprocity
 set_option autoImplicit false
 open scoped Classical
 open NumberField Matrix

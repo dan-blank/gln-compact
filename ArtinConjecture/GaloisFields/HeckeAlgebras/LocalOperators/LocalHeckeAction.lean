@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.LocalOperators.LocalHeckeReduction
-set_option autoImplicit false
-
-theorem ArtinGalois.Fam.localHeckeIdentityOfConvolution_holds : ArtinGalois.Fam.LocalHeckeIdentityOfConvolution := by
-  unfold ArtinGalois.Fam.LocalHeckeIdentityOfConvolution
-  exact ArtinGaloisProofs.LocalHeckeAction.localHecke_of_convolution_operators

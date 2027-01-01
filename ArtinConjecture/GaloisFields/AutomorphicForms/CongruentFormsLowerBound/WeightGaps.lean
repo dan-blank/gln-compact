@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.InducedRepresentation.FieldAndCharacters
+import ArtinConjecture.GaloisFields.Statements.Deformations.IntermediateStatements
 set_option autoImplicit false
 open ArtinGalois.Data
 

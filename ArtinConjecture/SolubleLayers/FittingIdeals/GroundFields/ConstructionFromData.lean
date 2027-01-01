@@ -1,6 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.AutomorphyLifting.AuxiliaryPrimes
-import ArtinConjecture.SolubleLayers.FittingIdeals.GroundFields.FiniteExtensions
-import ArtinConjecture.SolubleLayers.FittingIdeals.GroundFields.SettingOfGroundField
+import ArtinConjecture.GaloisFields.Statements.GlobalData.Basic
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.LocalRank
 noncomputable section
 namespace ArtinSoluble.R.Construct
 open Filter Pointwise

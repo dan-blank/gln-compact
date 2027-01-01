@@ -1,4 +1,8 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Galois.RankOneDefs
+import ArtinConjecture.SolubleLayers.LinearMethod.Characters.HalvesDefs
+import ArtinConjecture.SolubleLayers.LinearMethod.Characters.Statement
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.LimitForms
+import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.Defs
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.RankOne.Main
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.MainConjecture
 namespace ArtinSoluble.L.Fam

@@ -2,7 +2,6 @@ import ArtinConjecture.GaloisFields.Statements.CohomologyModel.TensorDescription
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SelectedVectors.GlobalOperatorExistence
 import ArtinConjecture.GaloisFields.AutomorphicForms.IsobaricEigensystems.DoubleCosetSum
 import ArtinConjecture.GaloisFields.AutomorphicForms.ModerateGrowth.GelfandEigenvalues
-import ArtinConjecture.GaloisFields.AutomorphicForms.HarmonicSpaces.VanishingStability
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator

@@ -1,7 +1,9 @@
-import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Hypotheses
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.AuxiliaryPrimesDefs
 import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.EulerFactors
 import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes
-import ArtinConjecture.SolubleLayers.Algebra.Measures.ExpansionFree
+import ArtinConjecture.SolubleLayers.Algebra.Measures.ExpansionLemmas
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 noncomputable section
 namespace ArtinSoluble.System
 open Iwasawa Expansion

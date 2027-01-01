@@ -1,4 +1,6 @@
-import ArtinConjecture.GaloisFields.Statements.LocalLemmas.JacquetModuleHypotheses
+import Mathlib
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.Hypotheses.Compatibility
 set_option autoImplicit false
 open NumberField IsDedekindDomain
 open scoped Matrix

@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.UnitaryGroup.SplitPlace
+import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroups.IntegralForms
+import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
 import Functoriality.SmallRank.GaloisRepresentations.ConjugateSelfDual.ConjugatePlaces
 import Functoriality.SmallRank.AutomorphicForms.WeightCongruences.AdicWeight
 import Functoriality.SmallRank.PadicGroups.ParahoricTypes.SphericalHeckeOperators

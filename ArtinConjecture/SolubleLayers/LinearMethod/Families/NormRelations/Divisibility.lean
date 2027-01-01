@@ -1,5 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Overconvergence.FamilyDivisibility
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Overconvergence.Values
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Coefficients.Rings
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRingTheorems
 
 noncomputable section
 namespace ArtinSoluble.L.Fam.NormRelations

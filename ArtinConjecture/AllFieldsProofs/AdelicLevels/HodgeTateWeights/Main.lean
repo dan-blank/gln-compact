@@ -1,5 +1,5 @@
-import ArtinConjecture.GaloisFields.PadicHodgeTheory.WeightStep.Main
-import ArtinConjecture.GaloisFields.RealGroups.InfinitesimalCharacterStep.Main
+import ArtinConjecture.GaloisFields.PadicHodgeTheory.WeightStep.WeightsUnderEmbeddings
+import ArtinConjecture.GaloisFields.RealGroups.InfinitesimalCharacterStep.StepFromParameters
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnramifiedCompatibility.Main
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpanOfForm.Spherical
 import ArtinConjecture.GaloisFields.AutomorphicForms.SpanOfForm.CuspidalRepresentation

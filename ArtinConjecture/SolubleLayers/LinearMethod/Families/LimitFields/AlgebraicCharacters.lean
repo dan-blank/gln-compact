@@ -1,5 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.CuspForms
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Theta.Functions
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.LimitForms
+import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
 import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
 import ArtinConjecture.SolubleLayers.ZetaCocycles.PartialLFunctionProducts
 noncomputable section

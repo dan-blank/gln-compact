@@ -1,5 +1,5 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.Conjugate
-import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.TwistLocal
+import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.ConjugateParameters
+import ArtinConjecture.GaloisFields.AutomorphicForms.TwistConjugateDual.Twist
 
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter Matrix

@@ -1,6 +1,5 @@
 import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters
 import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Main
-import ArtinConjecture.SolubleLayers.FittingIdeals.Points.ProbeConstruction
 
 namespace ArtinSoluble.G
 open R Char

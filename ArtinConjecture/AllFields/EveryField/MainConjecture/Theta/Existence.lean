@@ -2,7 +2,8 @@ import ArtinConjecture.AllFields.EveryField.MainConjecture.ThetaDefs
 import ForMathlib.Compatibility.MemLp
 import ArtinConjecture.AllFields.EveryField.Operators.Theta
 import ArtinConjecture.AllFields.EveryField.Operators.EulerCycles.Interpolation.CyclotomicTwist
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Values.Stage
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.AlgebraicTwists
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Places
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Values.Choices
 noncomputable section
 namespace ArtinAllFields.EF.MC

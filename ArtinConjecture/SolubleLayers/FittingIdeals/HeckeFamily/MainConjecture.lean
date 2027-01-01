@@ -1,6 +1,15 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.HeckeFamily.Determinant
-import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.OfDivisibility
-import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.EulerPolynomials
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.Algebra.Determinants.NewtonIdentities
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
+import ArtinConjecture.SolubleLayers.FittingIdeals.HeckeFamily.Hypotheses
+import ArtinConjecture.SolubleLayers.FittingIdeals.Slice.Polarisation
+import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.NoetherianDescent
+import ArtinConjecture.SolubleLayers.FittingIdeals.Points
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.SelmerIdeal
 import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.EulerFactors
 

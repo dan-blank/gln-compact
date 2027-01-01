@@ -1,5 +1,6 @@
-import ArtinConjecture.SolubleLayers.TwistPolynomials.ArtinFormalism.ProductFormula
-import ArtinConjecture.SolubleLayers.TwistPolynomials.ArtinFormalism.Derivatives
+import ArtinConjecture.SolubleLayers.TwistPolynomials.ArtinFormalism.Arcs
+import ArtinConjecture.SolubleLayers.TwistPolynomials.Congruences
+import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters.RichPrimes
 namespace ArtinSoluble.G
 open R Charts
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {C : Ctx D} {L L' L'' : LimitField p} {ι ι' σ B : Type} [CommRing B]

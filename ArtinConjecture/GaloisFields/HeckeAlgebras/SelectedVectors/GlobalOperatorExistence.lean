@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.Occurrence.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.DeRhamHypotheses
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 open NumberField IsDedekindDomain Filter

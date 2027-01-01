@@ -1,6 +1,7 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.RingMaps
-import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.KuriharaHypotheses
-import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.TwistAtCharacter
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.FittingIdeals.Points
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Main
 import ArtinConjecture.SolubleLayers.FittingIdeals.Points
 import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Main
 

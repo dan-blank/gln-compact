@@ -1,6 +1,5 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.StrictSystems.HigmanCriterion
+import Mathlib
 import ForMathlib.Compatibility.MemLp
-import ArtinConjecture.SolubleLayers.FittingIdeals.Cube.Identity
 noncomputable section
 namespace ArtinSoluble.R.Higman
 open TensorProduct Function

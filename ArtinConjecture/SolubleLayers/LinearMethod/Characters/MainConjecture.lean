@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.GroupRingUnit
-import ArtinConjecture.SolubleLayers.LinearMethod.Characters.OmegaBranch
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.LevelDescent
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.EulerWideLevelZetaForm
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.GlobalRankOne

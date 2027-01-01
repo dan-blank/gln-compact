@@ -1,4 +1,6 @@
-import ArtinConjecture.GaloisFields.Statements.LocalLemmas.JacquetModules
+import Mathlib
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.Hypotheses.Compatibility
 import Functoriality.SmallRank.PadicGroups.JacquetModules.Admissibility
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter

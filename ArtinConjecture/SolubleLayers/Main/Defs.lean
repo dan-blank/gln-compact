@@ -1,15 +1,15 @@
-import ArtinConjecture.GaloisFields.Families.SolubleDescent.Statement
-import ArtinConjecture.GaloisFields.Families.CyclicExtension.Statements
-import ArtinConjecture.GaloisFields.Families.SliceRings.Statements
-import ArtinConjecture.GaloisFields.Statements.Families.GoodPoints
-import ArtinConjecture.GaloisFields.Statements.HidaComplexes.SpecializationLeviOperators
-import ArtinConjecture.GaloisFields.Families.Statements.IntermediateStatements
-import ArtinConjecture.GaloisFields.Families.TowerBaseChange.Defs
+import Mathlib
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
 import ArtinConjecture.GaloisFields.Statements.GaloisDeformations.CrystallineLiftingRings
-import ArtinConjecture.SolubleLayers.FittingIdeals.HeckeFamily.GaloisProperties
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Defs
 import ArtinConjecture.SolubleLayers.FittingIdeals.HeckeFamily.Hypotheses
-import ArtinConjecture.SolubleLayers.ZetaCocycles.AuxiliaryFamilyStatement
-import ArtinConjecture.SolubleLayers.Main.SliceLaws
+import ArtinConjecture.SolubleLayers.ZetaCocycles.StatementFlipped
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.Lagrangians.Statement
 noncomputable section
 namespace ArtinSoluble.Main
 open ArtinGalois.Data (I1 I2 I3 I4 I5 I6 I7 I8 I9 AuxiliaryFieldDatum ReflectionTowerDatum)

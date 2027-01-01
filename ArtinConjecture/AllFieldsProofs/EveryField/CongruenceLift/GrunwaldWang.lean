@@ -1,5 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.RealTowers
-import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.GrunwaldWangLayers
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
+import ArtinConjecture.SolubleLayers.PadicPeriods.Weights
 set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFields.EF.EveryFieldAutomorphy.GaloisApproximation.GrunwaldWangTorsion

@@ -1,5 +1,6 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
-import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MatrixHypotheses
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.Defs
 
 namespace ArtinSoluble.R
 

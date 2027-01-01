@@ -1,9 +1,8 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.EulerFactorUnits
 import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.Exchange
 import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.HeightOneDescent
-import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.KuriharaNumbers
-import ArtinConjecture.SolubleLayers.FittingIdeals.LargeModuli.Regularity
-import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Congruences
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.GaloisNumbers
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.GreenMatrix
 
 noncomputable section
 

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.CochainModel.HeckeStabilityRestriction
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.DeRhamHypotheses
 import ArtinConjecture.GaloisFields.AutomorphicForms.EllipticConjugatePlace.RightTranslates
 import ArtinConjecture.GaloisFields.HeckeAlgebras.SelectedVectors.GlobalOperatorExistence
 set_option autoImplicit false

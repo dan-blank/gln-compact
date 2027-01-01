@@ -1,5 +1,23 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.PatchedComplexes
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.PatchedComplexDefs
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.LimitForms
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.ExtensionOfScalars
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Places
+import ArtinConjecture.SolubleLayers.ZetaCocycles.RootPowers
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Weights
+import ArtinConjecture.SolubleLayers.Main.BoundaryData.InitialFormSlopes
+import ArtinConjecture.SolubleLayers.ZetaCocycles.PadicCharacterWeight
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.GaussSum
+import ArtinConjecture.SolubleLayers.Main.BoundaryPoints.Crystalline
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Statement
+import ArtinConjecture.SolubleLayers.BoundaryPoints.LayersAndTori
+import ArtinConjecture.SolubleLayers.ZetaCocycles.Weil
+import ArtinConjecture.GaloisFields.AutomorphicForms.Transfer.IsomorphicCompletions
+import ArtinConjecture.GaloisFields.GaloisRepresentations.OperationsExistence.Uniqueness
+import ArtinConjecture.GaloisFields.Families.LevelSubgroups.ClosedSubmonoid
+import ArtinConjecture.GaloisFields.Assembly.BaseChange.DegreeOneTowers
+import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.AutomaticContinuity
+import ArtinConjecture.GaloisFields.Statements.ZetaTower.CriticalForms
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.HeckeModuleForm
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.BottomDegree
 set_option maxHeartbeats 2000000
 set_option synthInstance.maxHeartbeats 200000
 variable (hFalse : False)

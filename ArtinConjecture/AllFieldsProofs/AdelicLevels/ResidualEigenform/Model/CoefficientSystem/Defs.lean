@@ -1,5 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.RankInduction.AutomorphicCount.Count.UnitaryStatements
-import ArtinConjecture.GaloisFields.AutomorphicForms.CoefficientLattice.Main
+import ArtinConjecture.GaloisFields.AutomorphicForms.CoefficientLattice.UnitaryInvolution
 set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFieldsProofs.ResidualEigenfunction.ModelCoefficientSystem

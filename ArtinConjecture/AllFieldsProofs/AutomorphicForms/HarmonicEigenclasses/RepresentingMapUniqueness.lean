@@ -1,5 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.AutomorphicForms.HarmonicEigenclasses.FiniteDimensionality
-import ArtinConjecture.GaloisFields.AutomorphicForms.HarmonicCochains.ClassMap
+import ArtinConjecture.GaloisFields.AutomorphicForms.HarmonicCochains.DeRhamClass
 set_option autoImplicit false
 open CategoryTheory
 open scoped NumberField Matrix Topology Classical Kronecker Matrix.Norms.Operator

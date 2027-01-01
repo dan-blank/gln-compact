@@ -1,5 +1,5 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.ArtinMapLemmas
-import ArtinConjecture.SolubleLayers.ZetaCocycles.CentralCharacter
+import ArtinConjecture.SolubleLayers.ZetaCocycles.Twists
 import ArtinConjecture.SolubleLayers.SelmerGroups.Chebotarev.CyclotomicFields
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.AlgebraicCharacters
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FunctionalEquation.Avatar

@@ -1,6 +1,11 @@
-import ArtinConjecture.GaloisFields.Statements.FamilyHypotheses.HypothesisImplications
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.CochainOperators.WeylModuleLattices
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.HeckeModuleForm
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.BottomDegree
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.CuspFormClasses
-import ArtinConjecture.GaloisFields.Families.EigenSystemBounds.FiniteSystems
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter Matrix
 open scoped Classical

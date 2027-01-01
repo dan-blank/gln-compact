@@ -1,5 +1,5 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Families.IwasawaAlgebra.CompletedGroupRing
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra
 import ArtinConjecture.GaloisFields.Statements.AutomorphicForms.Defs
 import Functoriality.SmallRank.GaloisRepresentations.FontaineMazurCompatibleSystems.Statement
 set_option autoImplicit false

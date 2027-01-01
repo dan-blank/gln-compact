@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.DescendedForm.Statement
-import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicInduction.Statement
-set_option autoImplicit false
-namespace ArtinGalois.Fam.DescentsToralLevelZero
-open ArtinGalois.Fam.CuspidalInduction
-def DescentWeightReduction : Prop := CompositumCyclicOfDegreeP → PHk → NotInvariantOfWeights → CuspidalInduction.InducedFormUnramifiedAwayFromP → DescentWeightOfCharacterWeights
-end ArtinGalois.Fam.DescentsToralLevelZero

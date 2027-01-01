@@ -1,5 +1,6 @@
 import ArtinConjecture.AllFields.EveryField.Automorphy.RealTowers
-import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.GrunwaldWangLayers
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
+import ArtinConjecture.SolubleLayers.PadicPeriods.Weights
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 import ArtinConjecture.SolubleLayers.SelmerGroups.LocalCohomology.UnramifiedComplex
 set_option autoImplicit false

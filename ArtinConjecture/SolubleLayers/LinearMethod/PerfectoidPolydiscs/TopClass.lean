@@ -1,2 +1,7 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.TopClass.AffineAction
-import ArtinConjecture.SolubleLayers.LinearMethod.PerfectoidPolydiscs.MatrixSpace
+import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.FractionsDefs
+import ForMathlib.Compatibility.MemLp
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.Polydiscs.Polynomials
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.ExplicitReciprocity.MultiplicativeGroup.Logarithm
+import ArtinConjecture.SolubleLayers.Algebra.TateAlgebras.WeierstrassPreparation
+import ArtinConjecture.SolubleLayers.PadicPeriods.Boundary.IsometryExtension
+import ArtinConjecture.SolubleLayers.LinearMethod.LocalModel.Properties

@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyModel.NonEisensteinEigenclasses
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.Basic
+import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.GeneralLinearGeometry
 import ArtinConjecture.GaloisFields.AutomorphicForms.Weights.CuspidalOrIsobaric
 import ArtinConjecture.GaloisFields.AutomorphicForms.IsobaricEigensystems.RegularAlgebraicForm
 import ArtinConjecture.GaloisFields.AutomorphicForms.IsobaricEigensystems.CuspidalNotSum

@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.Statements.Automorphy.RamificationBreaks
-import ArtinConjecture.GaloisFields.Statements.Automorphy.IntermediateStatements
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroups.IntegralForms
 import ArtinConjecture.GaloisFields.PadicGroups.EllipticRepresentations.Statement
 import Reciprocity.RegularWeight.Statements.EndStatements.ReciprocityFullCompatibility

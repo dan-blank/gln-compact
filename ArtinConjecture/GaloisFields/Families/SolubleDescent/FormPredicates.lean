@@ -1,5 +1,9 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Families.Statements.IntermediateStatements
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.HidaFamilies.Loci
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.SphericalForms
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter Polynomial

@@ -1,6 +1,7 @@
 import ArtinConjecture.SolubleLayers.TwistPolynomials.GroundField.AnticyclotomicUnfolding
 import ArtinConjecture.SolubleLayers.TwistPolynomials.GroundField.SelmerVanishing
-import ArtinConjecture.SolubleLayers.TwistPolynomials.GroundField.ReducedPolynomials
+import ArtinConjecture.SolubleLayers.TwistPolynomials.GroundField.Twists
+import ArtinConjecture.SolubleLayers.TwistPolynomials.Dominance.Torus
 namespace ArtinSoluble.G.Base
 open R Iwasawa
 

@@ -1,4 +1,6 @@
-import ArtinConjecture.SolubleLayers.BoundaryPoints.Chebotarev
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.Continuity
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 noncomputable section
 namespace ArtinSoluble.D
 open Lines Polynomial

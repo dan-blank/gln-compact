@@ -5,7 +5,7 @@ import ArtinConjecture.SolubleLayers.CharacterMainConjecture.CriticalTwists.Alge
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Twists
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.CuspForms
 import ArtinConjecture.SolubleLayers.PadicPeriods.ExponentialFunctoriality
-import ArtinConjecture.SolubleLayers.CharacterMainConjecture.HolomorphicIdentity.Shapiro.Embeddings
+import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.DegreesDigitsReciprocityWeil
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.MixedTypes.GaloisFormGerms
 noncomputable section
 namespace ArtinSoluble.C.Mix.HolomorphicIdentity.IwasawaFunctions₂

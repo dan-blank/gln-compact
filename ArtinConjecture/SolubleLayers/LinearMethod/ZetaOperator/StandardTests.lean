@@ -1,4 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.StandardTests.Commutation
+import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.StandardTests.Equivariance
+import ArtinConjecture.SolubleLayers.LinearMethod.ZetaOperator.Operator
 noncomputable section
 open Matrix Filter Topology NumberField IsDedekindDomain
 namespace ArtinSoluble.L.Op

@@ -1,5 +1,8 @@
 import ArtinConjecture.SolubleLayers.AutomorphicForms.CyclicBaseChange.CyclicStep
-import ArtinConjecture.SolubleLayers.AutomorphicForms.ConductorBounds.IsobaricSums
+import ArtinConjecture.GaloisFields.Statements.RamifiedPlaces.SumOfCharacters
+import ArtinConjecture.GaloisFields.Assembly.CyclicBaseChange.Prerequisites
+import ArtinConjecture.GaloisFields.AutomorphicForms.FiniteComponents.Main
+import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.WeakTransfers
 open NumberField Filter
 namespace ArtinSoluble.X.CyclicBaseChange₂.Tower
 

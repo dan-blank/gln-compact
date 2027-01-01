@@ -1,5 +1,9 @@
-import ArtinConjecture.GaloisFields.Statements.Families.SimplePoints
-import ArtinConjecture.GaloisFields.Families.Bases.WeightGroup
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.HidaFamilies.Loci
+import ForMathlib.Compatibility.MemLp
+import ArtinConjecture.GaloisFields.Families.LevelSubgroups.ClosedSubmonoid
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
+import Functoriality.SmallRank.GaloisRepresentations.LocalLiftingRings.Statement
 import ArtinConjecture.SolubleLayers.Algebra.Normality.NormalDomains
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.PowerSeries
 set_option autoImplicit false

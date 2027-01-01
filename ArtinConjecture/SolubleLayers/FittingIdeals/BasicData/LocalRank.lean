@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.Complexes.Axis
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 import ArtinConjecture.SolubleLayers.ClassicalTheorems.Anticyclotomic
 namespace ArtinSoluble.R.Setting
 variable {p : ℕ} [Fact p.Prime] (D : Setting p) {g h x φ : 𝔾 p} {w : Place p} {S : Set (Place p)}

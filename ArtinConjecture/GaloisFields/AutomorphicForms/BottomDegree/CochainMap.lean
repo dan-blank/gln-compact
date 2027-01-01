@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Statements.CochainModel.HeckeStabilityRestriction
-import ArtinConjecture.GaloisFields.AutomorphicForms.BottomDegree.Bijection
-set_option autoImplicit false
-
-theorem ArtinGalois.HarmonicFormComparison.cochainModelOfHeckeStable_holds : ArtinGalois.HarmonicFormComparison.CochainModelOfHeckeStable := by
-  unfold ArtinGalois.HarmonicFormComparison.CochainModelOfHeckeStable
-  exact ArtinGaloisProofs.BottomDegreeCharacterisation.join

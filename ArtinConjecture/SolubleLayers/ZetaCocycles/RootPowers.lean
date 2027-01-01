@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.ZetaCocycles.Statement
+import ArtinConjecture.SolubleLayers.ZetaCocycles.StatementOneForm
 import ArtinConjecture.SolubleLayers.ZetaCocycles.BaseChange
 
 namespace ArtinSoluble.Z

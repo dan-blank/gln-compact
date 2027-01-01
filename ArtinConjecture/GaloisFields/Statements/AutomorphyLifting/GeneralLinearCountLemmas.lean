@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.AutomorphyLifting.GeneralLinearCount
+import ArtinConjecture.GaloisFields.Statements.Automorphy.FormsCorrespondence
 set_option autoImplicit false
 open NumberField ArtinGalois.Data ArtinGalois.BMid ArtinGalois.AutomorphyLiftingGlobalData
 open DefiniteUnitaryGroup (FiniteAdelicUnitaryGroup₄ LocalUnitarySubgroup₂ Datum Frame Hyp IsUnramifiedTwist)

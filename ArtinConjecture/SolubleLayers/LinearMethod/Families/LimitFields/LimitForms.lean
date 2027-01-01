@@ -1,6 +1,5 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Overconvergence.ClassicalPoints
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Coefficients.Rings
 import ArtinConjecture.SolubleLayers.LinearMethod.LimitField
-import ArtinConjecture.SolubleLayers.ZetaCocycles.Statement
 noncomputable section
 namespace ArtinSoluble.L.Fam
 open Filter Topology Ultra Polynomial

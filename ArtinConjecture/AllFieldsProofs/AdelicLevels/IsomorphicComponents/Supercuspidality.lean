@@ -1,4 +1,6 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.BaseChangeMultiplicity.DescentOfConstituents
+import ArtinConjecture.GaloisFields.AutomorphicForms.BaseChangeMultiplicity.IndependentPieces
+import Functoriality.SmallRank.PadicGroups.SphericalCriterion.Main
+import Functoriality.SmallRank.Assembly.TensorProduct.FromCohomology
 set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFieldsProofs.IsoLocalComponents

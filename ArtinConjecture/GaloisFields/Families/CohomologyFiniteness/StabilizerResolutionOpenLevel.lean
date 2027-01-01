@@ -1,4 +1,6 @@
-import ArtinConjecture.GaloisFields.Statements.CochainOperators.TorsionFreeLevels
+import Mathlib
+import ArtinConjecture.GaloisFields.Statements.CochainOperators.WeylModuleLattices
+import Reciprocity.RegularWeight.HomologicalAlgebra.CompactSupports.FiniteKernels
 import ArtinConjecture.GaloisFields.Families.CohomologyFiniteness.PrincipalCongruenceLevel
 import ArtinConjecture.GaloisFields.Families.CohomologyFiniteness.StabilizerDimension
 import ArtinConjecture.GaloisFields.Heights.WellRoundedCells.HeightGeometry

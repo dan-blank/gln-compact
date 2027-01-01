@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.Weights.AssociatedFormParameter
+import ArtinConjecture.GaloisFields.Statements.AutomorphicForms.Defs
+import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 import ArtinConjecture.GaloisFields.AutomorphicForms.Weights.CuspidalOrIsobaric
 import Functoriality.SmallRank.LFunctions.TensorProduct.StrongMultiplicityOne
 import Functoriality.SmallRank.AutomorphicForms.Ramanujan.Main

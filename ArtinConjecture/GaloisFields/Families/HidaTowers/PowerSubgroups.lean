@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.ChainData
+import ArtinConjecture.GaloisFields.Statements.HidaSlices.IwasawaFiniteness
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Kernel
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.ZpModules
 set_option autoImplicit false

@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Germ.FamilyComparisonAlgebra
+import Mathlib
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing
 namespace ArtinSoluble.L.Multivectors.Germ
 open Iwasawa IsLocalRing TensorProduct Polynomial

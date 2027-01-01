@@ -1,4 +1,17 @@
-import ArtinConjecture.SolubleLayers.Main.LayerFamilies.HeckeCharacters
+import Mathlib
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.HidaFamilies.Loci
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
+import ArtinConjecture.SolubleLayers.Main.Defs
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Setting
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Places
+import ArtinConjecture.SolubleLayers.ZetaCocycles.RootPowers
+import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Weights
+import ArtinConjecture.SolubleLayers.Main.BoundaryData.InitialFormSlopes
+import ArtinConjecture.SolubleLayers.ZetaCocycles.PadicCharacterWeight
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.GaussSum
 set_option maxHeartbeats 600000
 set_option synthInstance.maxHeartbeats 200000
 noncomputable section

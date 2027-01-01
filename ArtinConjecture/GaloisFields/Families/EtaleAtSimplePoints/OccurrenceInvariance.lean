@@ -1,5 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.EtaleAtSimplePoints.SimplicityInvariance
-import ArtinConjecture.GaloisFields.Families.OccurrenceLocus.Main
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.HidaFamilies.Loci
 set_option autoImplicit false
 namespace ArtinGaloisProofs.f6_63v
 open ArtinGalois.Fam Matrix

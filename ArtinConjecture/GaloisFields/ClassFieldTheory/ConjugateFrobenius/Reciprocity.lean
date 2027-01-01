@@ -1,9 +1,0 @@
-import ArtinConjecture.GaloisFields.ClassFieldTheory.ConjugateFrobenius.ReductionToSelfConjugate
-import ArtinConjecture.GaloisFields.ClassFieldTheory.ConjugateFrobenius.SelfConjugateProof
-set_option autoImplicit false
-
-theorem ArtinGaloisProofs.RankOneReciprocity.n_Recip_holds : ArtinGaloisProofs.RankOneReciprocity.N_Recip :=
-  ArtinGaloisProofs.RamifiedPrimeReciprocity.recip_of ArtinGaloisProofs.RamifiedPrimeReciprocity.idealReciprocity_holds
-
-theorem ArtinGaloisProofs.RankOneReciprocity.n_Primes_holds : ArtinGaloisProofs.RankOneReciprocity.N_Primes :=
-  ArtinGaloisProofs.RamifiedPrimeReciprocity.primes_of ArtinGaloisProofs.RamifiedPrimeReciprocity.idealReciprocity_holds

@@ -1,4 +1,7 @@
-import ArtinConjecture.GaloisFields.Families.ShapiroLemma.HomotopyEquivalence
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Shapiro
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import Mathlib.Algebra.Homology.HomotopyCategory
+import Mathlib.Algebra.Homology.Opposite
 set_option autoImplicit false
 noncomputable section
 open CategoryTheory CategoryTheory.Limits Rep groupCohomology Finsupp

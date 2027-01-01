@@ -1,2 +1,2 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.TameFreeQuotients
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.IdentityTheorem
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Domain

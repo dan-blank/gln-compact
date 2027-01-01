@@ -1,8 +1,9 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Statements.LocalLemmas.JacquetModules
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.Hypotheses.Compatibility
 import ArtinConjecture.GaloisFields.PadicGroups.JacquetLifting.TwistedAverage
-import ArtinConjecture.GaloisFields.PadicGroups.JacquetLifting.ParahoricCongruenceSubgroup
-import ArtinConjecture.GaloisFields.PadicGroups.JacquetLifting.IwahoriFactorisation
+import ForMathlib.Compatibility.MemLp
+import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.HeckeSums
 set_option autoImplicit false
 open Matrix SymplecticTransfer Filter
 open scoped Classical

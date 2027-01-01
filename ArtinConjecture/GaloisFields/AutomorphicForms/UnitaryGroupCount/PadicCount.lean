@@ -1,4 +1,7 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.HeckeScalar
+import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.IntegralMatrices
+import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
+import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.IntegralEigenvalues
+import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.CongruenceSubgroupIndex
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.SemilinearRank
 set_option autoImplicit false
 set_option maxHeartbeats 800000

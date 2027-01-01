@@ -1,4 +1,9 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.BigCohenMacaulay
+import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.Symbol
+import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.UniversalTwist
+import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.NoetherianDescent
+import ArtinConjecture.SolubleLayers.SelmerGroups.AuxiliaryPrimes
+import ArtinConjecture.SolubleLayers.FittingIdeals.ConditionAtP.FixedVectors
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CohenStructure
 namespace ArtinSoluble.L.Rep
 open IsLocalRing
 

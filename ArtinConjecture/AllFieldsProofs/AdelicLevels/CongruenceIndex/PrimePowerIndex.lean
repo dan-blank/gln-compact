@@ -1,4 +1,6 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.Main
+import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroups.IntegralForms
+import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
+import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryGroupCount.PadicCount
 set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFieldsProofs.CongruenceLevelIndex

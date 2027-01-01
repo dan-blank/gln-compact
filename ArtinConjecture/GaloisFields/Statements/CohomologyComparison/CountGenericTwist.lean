@@ -1,6 +1,6 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.OccurrenceAndCuspidalPoints
-import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.RegularAlgebraicWeight
-import ArtinConjecture.GaloisFields.Families.Statements.LevelSets
+import ArtinConjecture.GaloisFields.Statements.CohomologyComparison.HeckeOperators
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.DeRhamHypotheses
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.MultiplicityOneBaseChange
 set_option autoImplicit false
 noncomputable section
 namespace ArtinGalois.Fam

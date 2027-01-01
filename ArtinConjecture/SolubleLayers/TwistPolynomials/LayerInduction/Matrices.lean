@@ -1,7 +1,4 @@
 import ArtinConjecture.SolubleLayers.TwistPolynomials.LayerInduction.Configuration
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Minors
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Gauge
-import ArtinConjecture.SolubleLayers.TwistPolynomials.RankBound.Separation
 import ArtinConjecture.SolubleLayers.TwistPolynomials.RealTwists.Families
 import ArtinConjecture.SolubleLayers.TwistPolynomials.Descent.GroupRing
 import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.GaussRingEmbedding

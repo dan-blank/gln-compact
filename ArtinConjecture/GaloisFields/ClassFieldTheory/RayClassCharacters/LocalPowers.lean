@@ -1,4 +1,10 @@
-import ArtinConjecture.GaloisFields.ClassFieldTheory.RayClassCharacters.PrimeUnderPlace
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Defs
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.LocalRank
+import ArtinConjecture.SolubleLayers.SelmerGroups.Brauer.NormResidueSymbol
 import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Statement
 import Functoriality.SmallRank.ClassFieldTheory.ArtinMap.GlobalNorm
 import Functoriality.SmallRank.ClassFieldTheory.Reciprocity.FirstInequality

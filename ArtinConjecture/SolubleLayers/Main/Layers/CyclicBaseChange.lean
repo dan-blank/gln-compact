@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.Main.Layers.GaloisTheory
+import ArtinConjecture.SolubleLayers.Main.Layers.AbsoluteGaloisGroup
 import ArtinConjecture.SolubleLayers.Main.Layers.CyclicTowers
 import ArtinConjecture.SolubleLayers.Main.Layers.CyclicStep
 open NumberField

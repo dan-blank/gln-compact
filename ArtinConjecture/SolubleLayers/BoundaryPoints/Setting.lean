@@ -1,6 +1,7 @@
 import ArtinConjecture.SolubleLayers.BoundaryPoints.TameDefs
 import ArtinConjecture.SolubleLayers.PadicPeriods.Criterion
-import ArtinConjecture.SolubleLayers.FittingIdeals.HeckeFamily.Defs
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
 noncomputable section
 namespace ArtinSoluble.D
 open Lines Matrix IsLocalRing PadicHodge

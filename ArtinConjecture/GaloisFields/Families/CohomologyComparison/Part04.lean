@@ -1,8 +1,0 @@
-import ArtinConjecture.GaloisFields.HeckeAlgebras.AuxiliaryOperators.Main
-import ArtinConjecture.GaloisFields.LocalFields.CompletionEmbeddings.Uniformizer
-import ArtinConjecture.GaloisFields.LocalFields.CompletionEmbeddings.ResidueDegreeOne
-
-set_option autoImplicit false
-
-theorem ArtinGalois.Fam.positiveOperatorsExistAllBases_holds : ArtinGalois.Fam.PositiveOperatorsExistAllBases :=
-  ArtinGalois.Fam.positiveOperatorsOfResidueDegreeOne_holds ArtinGalois.Fam.eUnif_holds ArtinGalois.Fam.resOne_holds

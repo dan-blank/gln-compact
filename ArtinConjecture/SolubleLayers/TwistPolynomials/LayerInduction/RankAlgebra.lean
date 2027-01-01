@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.TwistPolynomials.LayerInduction.ZariskiClosure
-import ArtinConjecture.SolubleLayers.TwistPolynomials.SkewPairs
 noncomputable section
 namespace ArtinSoluble.G.LayerInduction
 open Matrix Charts Finset

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.Occurrence.LocalExistence
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.DeRhamHypotheses
 import Functoriality.SmallRank.Statements.CuspForms.Defs
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators

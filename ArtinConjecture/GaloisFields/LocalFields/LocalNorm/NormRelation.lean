@@ -1,6 +1,4 @@
-import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.UltrametricProducts
-import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.PadicEmbedding
-import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.NormAsProduct
+import Mathlib
 set_option autoImplicit false
 open NumberField IsDedekindDomain
 noncomputable section

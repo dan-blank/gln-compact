@@ -1,4 +1,9 @@
-import ArtinConjecture.GaloisFields.Statements.HidaSlices.ZetaAndSlices
+import ArtinConjecture.GaloisFields.Statements.ZetaTower.CriticalForms
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.HeckeModuleForm
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.BottomDegree
 set_option autoImplicit false
 open NumberField Filter Topology ArtinSoluble ArtinSoluble.Z ArtinSoluble.Ultra ArtinGalois.Z
 open ArtinGalois.Fam (CanP)

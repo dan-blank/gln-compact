@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.Families.HidaSeparation.SeparatingElement
-import ArtinConjecture.GaloisFields.Families.HidaSeparation.Part04
-set_option autoImplicit false
-
-theorem ArtinGalois.Fam.PointSeparation.heckeElementSeparatesFibre_holds : ArtinGalois.Fam.PointSeparation.HeckeElementSeparatesFibre := ArtinGaloisProofs.MinimalPrimeLifting.qs1
-
-theorem ArtinGalois.Fam.PointSeparation.etaleAtApproximantPoint_holds : ArtinGalois.Fam.PointSeparation.EtaleAtApproximantPoint := ArtinGaloisProofs.MinimalPrimeLifting.qs4

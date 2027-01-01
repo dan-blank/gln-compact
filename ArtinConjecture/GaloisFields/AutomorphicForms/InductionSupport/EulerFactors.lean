@@ -1,9 +1,9 @@
-import ArtinConjecture.GaloisFields.Families.TowerBaseChange.Defs
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
 import Functoriality.SmallRank.PadicGroups.JacquetExponents.PolynomialRoots
 import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.NumberTheoreticLemmas
 import Functoriality.SmallRank.NumberFields.QuadraticCMExtensions.SplitAndUnramifiedPlaces
 import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.LocalDivisionAlgebra
-import ArtinConjecture.GaloisFields.AutomorphicForms.InductionSupport.CharacterMultiplicities
+import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
 open NumberField IsDedekindDomain Filter DworkFamily.St Polynomial
 open AutomorphicTensorProduct (CF satI eulerPolynomial₂)
 open scoped Classical

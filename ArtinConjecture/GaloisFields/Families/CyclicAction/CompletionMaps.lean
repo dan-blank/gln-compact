@@ -1,5 +1,4 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Families.GaloisNebentypus.SinglePlaceAdele
 set_option autoImplicit false
 open IsDedekindDomain NumberField UniformSpace
 noncomputable section

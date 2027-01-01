@@ -1,4 +1,11 @@
-import ArtinConjecture.GaloisFields.Statements.GlobalData.SmallerField
+import Mathlib
+import ArtinConjecture.GaloisFields.Statements.GlobalData.DataProperties
+import ArtinConjecture.GaloisFields.Statements.Deformations.IntermediateStatements
+import ArtinConjecture.GaloisFields.Statements.GlobalData.HassePrinciple
+import ArtinConjecture.SolubleLayers.Main.Defs
+import ArtinConjecture.GaloisFields.Statements.GlobalData.Basic
+import ArtinConjecture.GaloisFields.Statements.MainTheorems.ExactToClassical
+import ArtinConjecture.GaloisFields.Statements.GlobalData.BrauerHassePrinciple
 import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.CuspFormClasses
 import ArtinConjecture.GaloisFields.AutomorphicForms.WeakBaseChange.UnitarySumParameters
 set_option autoImplicit false

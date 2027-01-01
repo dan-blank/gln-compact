@@ -1,8 +1,15 @@
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Fields
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters.Moving
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.Lagrangians.Identities
+import ArtinConjecture.SolubleLayers.TwistPolynomials.FieldOfValues
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Defs
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.Algebra.Normality.LocalCompletion
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Completeness
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
+import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters.OneUnits
 import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters.LinePassage
-import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.EulerPolynomials
-import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Congruences
+import ArtinConjecture.SolubleLayers.FittingIdeals.Points
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Main
 namespace ArtinSoluble.G
 open R Iwasawa
 variable {p : ℕ} [hp : Fact p.Prime] {D : Setting p} {C : Ctx D} {L L' : LimitField p} {ι : Type} {χ χ' η : C.UnitValuedFunctions} {w : ι → Place p}

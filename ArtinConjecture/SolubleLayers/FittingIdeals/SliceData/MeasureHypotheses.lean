@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.Slice
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.UniversalTwists
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompletedLocalRing
+import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Defs
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Defs
 
 noncomputable section

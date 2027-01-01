@@ -1,5 +1,9 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Statements.Rigidity.PoitouTateDuality
+import ArtinConjecture.GaloisFields.Statements.GlobalData.DataProperties
+import ArtinConjecture.GaloisFields.Statements.Deformations.IntermediateStatements
+import ArtinConjecture.GaloisFields.Statements.GlobalData.HassePrinciple
+import ArtinConjecture.SolubleLayers.Main.Defs
+import ArtinConjecture.GaloisFields.Statements.GlobalData.Basic
 
 set_option autoImplicit false
 

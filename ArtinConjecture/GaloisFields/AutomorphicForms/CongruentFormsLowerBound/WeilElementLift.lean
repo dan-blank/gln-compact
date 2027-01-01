@@ -1,5 +1,8 @@
 import ArtinConjecture.GaloisFields.Statements.Automorphy.FormsCorrespondence
-import ArtinConjecture.GaloisFields.AutomorphicForms.LinkedForms.SecondPlace
+import ArtinConjecture.GaloisFields.Statements.GlobalData.DataProperties
+import ArtinConjecture.GaloisFields.GaloisRepresentations.BasePoint.PlacesAboveP
+import Reciprocity.RegularWeight.GaloisRepresentations.LocalData.Transport
+import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilGroupEmbedding
 set_option autoImplicit false
 open scoped Classical NumberField Polynomial
 open NumberField DworkFamily.St ArtinGalois.Data ArtinGalois.BMid ArtinGalois.AutomorphyLiftingGlobalData Polynomial

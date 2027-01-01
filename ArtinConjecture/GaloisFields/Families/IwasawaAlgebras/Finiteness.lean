@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.Statements.HidaSlices.IwasawaFiniteness
-import ArtinConjecture.GaloisFields.Families.IwasawaAlgebras.FiniteIndexPushforward
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Subgroup
 set_option autoImplicit false
 
 theorem ArtinGalois.IwasawaAlgebraFiniteness.iwasawaFiniteOverFiniteIndex_holds : ArtinGalois.IwasawaAlgebraFiniteness.IwasawaFiniteOverFiniteIndex := by

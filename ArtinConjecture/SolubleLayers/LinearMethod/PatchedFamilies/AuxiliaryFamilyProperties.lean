@@ -1,6 +1,15 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.PatchedFamilies.SpectralAnalyticity
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Hypotheses.Defs
-import ArtinConjecture.GaloisFields.Statements.AuxiliaryFamily.Patching
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Coefficients.Rings
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRingTheorems
+import ArtinConjecture.GaloisFields.Statements.ZetaTower.ZetaOperator
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.LimitForms
+import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryVectors.Defs
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.AlgebraicCharacters
+import ArtinConjecture.SolubleLayers.ZetaCocycles.KroneckerCocycle.HahnBanachIngleton
+import ArtinConjecture.SolubleLayers.Main.Defs
+import ArtinConjecture.SolubleLayers.LinearMethod.LinearConditions
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.HeckeModuleForm
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.BottomDegree
 namespace ArtinSoluble.L.PatchedFamilies
 
 end ArtinSoluble.L.PatchedFamilies

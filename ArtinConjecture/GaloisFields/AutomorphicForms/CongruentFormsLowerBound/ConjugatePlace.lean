@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.InducedRepresentation.FieldAndCharacters
+import ArtinConjecture.GaloisFields.Statements.Deformations.IntermediateStatements
 import ArtinConjecture.GaloisFields.GaloisRepresentations.BasePoint.PlacesAboveP
 set_option autoImplicit false
 open scoped Classical Pointwise NumberField

@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Measure
-import ArtinConjecture.SolubleLayers.ZetaCocycles.GroupDeterminant
 import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.FreeLevels
 
 noncomputable section

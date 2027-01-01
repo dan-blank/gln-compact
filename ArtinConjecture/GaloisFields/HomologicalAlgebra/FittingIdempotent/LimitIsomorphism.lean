@@ -1,7 +1,0 @@
-import ArtinConjecture.GaloisFields.HomologicalAlgebra.FittingIdempotent.ReductionToChainMap
-import ArtinConjecture.GaloisFields.Statements.FiniteModel.LimitIsomorphism
-set_option autoImplicit false
-set_option maxHeartbeats 1600000
-namespace ArtinGalois.Fam
-theorem finiteFamilyLimitIsoReduction_holds : FiniteFamilyLimitIsoReduction := fun h => ArtinGaloisProofs.CompleteRingCompactness.limIsoF_of_core h
-end ArtinGalois.Fam

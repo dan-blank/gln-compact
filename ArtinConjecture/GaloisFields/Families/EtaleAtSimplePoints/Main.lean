@@ -1,5 +1,4 @@
 import ArtinConjecture.GaloisFields.Families.EtaleAtSimplePoints.SimplePoint
-import ArtinConjecture.GaloisFields.Families.RankConstancy.Statement
 set_option autoImplicit false
 noncomputable section
 

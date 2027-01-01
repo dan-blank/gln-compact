@@ -1,4 +1,9 @@
-import ArtinConjecture.GaloisFields.Statements.GaloisFamilies.CyclicExtension
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Defs
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
 import ArtinConjecture.GaloisFields.Statements.GaloisFamilies.SelmerAssembly
 import ArtinConjecture.SolubleLayers.SelmerGroups.Kurihara.Defs
 set_option autoImplicit false

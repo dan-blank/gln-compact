@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.BoundaryPoints.ArtinFormalism.NormRelations
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Boundary
 import ArtinConjecture.SolubleLayers.PadicPeriods.Weights
-import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.GoodPrimes
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Layers.RegularElements
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
 noncomputable section

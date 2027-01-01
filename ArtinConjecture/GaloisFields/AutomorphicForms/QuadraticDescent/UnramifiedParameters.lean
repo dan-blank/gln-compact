@@ -1,4 +1,11 @@
-import ArtinConjecture.GaloisFields.AutomorphicForms.QuadraticDescent.InertiaLift
+import Mathlib
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.HidaFamilies.Loci
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
+import ArtinConjecture.GaloisFields.Assembly.MainTheorems.AlgebraicClosurePlaces
+import ArtinConjecture.GaloisFields.LFunctions.LocalConstants.ArtinRestriction
 import ArtinConjecture.GaloisFields.Assembly.BaseChange.DegreeOneTowers
 import ArtinConjecture.GaloisFields.AutomorphicForms.BaseChangeFibres.UnramifiedCharacters
 set_option autoImplicit false

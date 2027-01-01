@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyModel.EigenclassPairing
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.Basic
+import ArtinConjecture.GaloisFields.Statements.TotallyComplexFields.GeneralLinearGeometry
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator

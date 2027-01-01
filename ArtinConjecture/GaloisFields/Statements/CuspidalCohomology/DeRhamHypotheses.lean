@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.WeightComparison
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.FlathHypothesis
 set_option autoImplicit false
 noncomputable section
 namespace ArtinGalois.CuspidalCohomologyInputs

@@ -1,6 +1,8 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.Model.Positions
-import ArtinConjecture.SolubleLayers.LinearMethod.Purity.GenericTwist.CharacterLists
-import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.ArtinFormalism.PlacesOfLimitFields
+import Mathlib
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Construction.MultivectorDefs
+import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
+import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Boundary.Analytic
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.LimitForms
 noncomputable section
 namespace ArtinSoluble.L.Purity₂.Mod
 open Blk (Weil weil gal recip H Conj ofChar)

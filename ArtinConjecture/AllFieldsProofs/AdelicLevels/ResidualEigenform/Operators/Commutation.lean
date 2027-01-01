@@ -1,5 +1,5 @@
 import ArtinConjecture.AllFieldsProofs.AdelicLevels.ResidualEigenform.Operators.Basic
-import ArtinConjecture.GaloisFields.HeckeAlgebras.UnitaryGroup.Main
+import ArtinConjecture.GaloisFields.HeckeAlgebras.UnitaryGroup.InverseEigenvalues
 set_option autoImplicit false
 noncomputable section
 namespace ArtinAllFieldsProofs.ResidualEigenfunction.Ops

@@ -1,6 +1,0 @@
-import ArtinConjecture.GaloisFields.PadicHodgeTheory.CrystallineCharacter.GlobalDescent
-set_option autoImplicit false
-
-theorem ArtinGalois.AutomorphyLiftingGlobalData.crystallineCharacterUniqueOfExists_holds : ArtinGalois.AutomorphyLiftingGlobalData.CrystallineCharacterUniqueOfExists := by
-  unfold ArtinGalois.AutomorphyLiftingGlobalData.CrystallineCharacterUniqueOfExists
-  exact ArtinGaloisProofs.TameCrystallineCharacter.main

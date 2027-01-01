@@ -1,8 +1,10 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.RankOne.FarTwists
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.RankOne.TrivialFormValues
+import ArtinConjecture.SolubleLayers.LinearMethod.Characters.Boundary
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.LimitForms
+import ArtinConjecture.SolubleLayers.LinearMethod.Characters.CriticalPoints
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.Scalars.Sharpness
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.CriticalTwists.AlgebraicSequences
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.RankOne.CoefficientExtension
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.Scalars.Sharpness
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.Overconvergence.Values
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.CriticalPoints
 import ArtinConjecture.SolubleLayers.LinearMethod.Characters.TypesAndFrames
 noncomputable section

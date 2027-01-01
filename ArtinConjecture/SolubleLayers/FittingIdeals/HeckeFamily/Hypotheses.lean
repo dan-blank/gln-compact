@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.HeckeFamily.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
 import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.Hypotheses
 
 namespace ArtinSoluble.R

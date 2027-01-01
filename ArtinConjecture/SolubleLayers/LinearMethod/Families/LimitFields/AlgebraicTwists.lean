@@ -1,7 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.AlgebraicCharacters
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.Characters
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.TrivialCharacter
-import ArtinConjecture.SolubleLayers.ZetaCocycles.CentralCharacter
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.LimitFields.Sequences
 import ArtinConjecture.SolubleLayers.ZetaCocycles.Twists
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Characters

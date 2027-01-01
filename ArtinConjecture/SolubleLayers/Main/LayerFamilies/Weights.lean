@@ -1,4 +1,11 @@
-import ArtinConjecture.SolubleLayers.Main.LayerFamilies.Defs
+import Mathlib
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.HidaFamilies.Loci
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
+import ArtinConjecture.SolubleLayers.Main.Defs
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Setting
 import ArtinConjecture.SolubleLayers.ZetaCocycles.FormCusp
 import ArtinConjecture.GaloisFields.Statements.MainTheorems.SmoothInfinitesimalParameter
 set_option synthInstance.maxHeartbeats 200000

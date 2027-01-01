@@ -1,5 +1,4 @@
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.Statement
-import ArtinConjecture.GaloisFields.LocalFields.LocalNorm.UltrametricProducts
 set_option autoImplicit false
 open NumberField IsDedekindDomain
 noncomputable section

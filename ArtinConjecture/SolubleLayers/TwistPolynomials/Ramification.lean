@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Setting
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.Lagrangians.Identities
+import ArtinConjecture.SolubleLayers.TwistPolynomials.FieldOfValues
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Defs
 import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Levels.WideLevels
 namespace ArtinSoluble.G.Ctx
 variable {p : ℕ} [Fact p.Prime] {D : R.Setting p} {C : Ctx D} {L : LimitField p} {χ : C.UnitValuedFunctions} {v : Place p}

@@ -1,5 +1,5 @@
 import ArtinConjecture.GaloisFields.AutomorphicForms.UnitaryTransfer.SphericalForm
-import ArtinConjecture.GaloisFields.HeckeAlgebras.UnitaryGroup.LocalComponent
+import Functoriality.SmallRank.Assembly.TensorProduct.CoreHypotheses
 set_option autoImplicit false
 open NumberField
 noncomputable section

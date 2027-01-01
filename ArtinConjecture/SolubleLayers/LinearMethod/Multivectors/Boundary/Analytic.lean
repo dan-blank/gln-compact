@@ -1,6 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Construction.MultivectorDefs
 import ArtinConjecture.SolubleLayers.LinearMethod.Multivectors.Boundary.AnalyticCoordinates
-import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.FarTwistDensity
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Annulus
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.BoundedVanishing
 noncomputable section
 namespace ArtinSoluble.L.Multivectors

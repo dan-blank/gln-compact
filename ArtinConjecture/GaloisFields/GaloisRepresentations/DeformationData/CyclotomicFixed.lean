@@ -1,5 +1,9 @@
-import ArtinConjecture.GaloisFields.GaloisRepresentations.DeformationData.ProjectorsAlongTower
-import ArtinConjecture.GaloisFields.NumberFields.AuxiliaryData.InertiaOnSquareRoots
+import ArtinConjecture.GaloisFields.Statements.Deformations.IntermediateStatements
+import ArtinConjecture.GaloisFields.Statements.GlobalData.Basic
+import Reciprocity.RegularWeight.PadicHodgeTheory.Comparison.Definitions
+import ArtinConjecture.GaloisFields.GaloisRepresentations.BasePoint.PlacesAboveP
+import ArtinConjecture.GaloisFields.Statements.GlobalData.DataProperties
+import ArtinConjecture.GaloisFields.NumberFields.LargeField.Monotone
 
 set_option autoImplicit false
 

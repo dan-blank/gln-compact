@@ -1,4 +1,8 @@
-import ArtinConjecture.GaloisFields.Statements.GaloisFamilies.GaloisSide
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Defs
 import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.GaloisNumbers
 import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.SelmerAtPoints
 import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.SelmerIdeal

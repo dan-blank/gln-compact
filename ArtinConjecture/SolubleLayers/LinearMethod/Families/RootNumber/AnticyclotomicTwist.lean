@@ -1,9 +1,16 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.AlgebraicTwists
 import ArtinConjecture.SolubleLayers.LinearMethod.Families.LimitFields.Reciprocity
-import ArtinConjecture.SolubleLayers.LinearMethod.Setting
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Fields
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.Lagrangians.Identities
+import ArtinConjecture.SolubleLayers.TwistPolynomials.FieldOfValues
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.Algebra.Normality.LocalCompletion
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Basic
 import ArtinConjecture.SolubleLayers.SelmerGroups.Bundles.Character
-import ArtinConjecture.SolubleLayers.LinearMethod.Families.FunctionalEquation.LimitValues
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Zeta.FunctionalEquation.Sequences
+import ArtinConjecture.SolubleLayers.LinearMethod.Families.FunctionalEquation.TameInertiaGenerator
+import ArtinConjecture.SolubleLayers.ZetaCocycles.Weil
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRingTheorems
 
 noncomputable section
 namespace ArtinSoluble.L.Fam.RootNumber₂

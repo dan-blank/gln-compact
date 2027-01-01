@@ -1,4 +1,13 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.Descent.LocalRestriction
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.LocalHolomorphy
+import ArtinConjecture.SolubleLayers.LinearMethod.ArtinMap
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Defs
+import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Statement
+import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.PoitouTate
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.DeepPrimes
+import ArtinConjecture.SolubleLayers.SelmerGroups.Bundles.Basic
+import ArtinConjecture.SolubleLayers.LinearMethod.WeightLemmas
+import ArtinConjecture.SolubleLayers.LinearMethod.LocalClassFieldTheory
+import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Shapiro
 import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
 open Filter Topology
 open scoped Matrix

@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Defs
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Defs
 import ForMathlib.Compatibility.Lemmas
 import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Basic
 namespace ArtinSoluble.G

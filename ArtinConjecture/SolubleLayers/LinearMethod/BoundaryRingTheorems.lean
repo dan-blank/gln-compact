@@ -1,2 +1,2 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.BoundedFractions
-import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.IrrationalWeightFractions
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Lemmas
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.WeightDivisor

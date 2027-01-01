@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Families.DatumExistence.AxisStatement
+import ArtinConjecture.GaloisFields.Families.Statements.DatumProperties
+import ArtinConjecture.GaloisFields.Statements.GlobalData.DataProperties
 set_option autoImplicit false
 open NumberField
 open scoped Pointwise

@@ -1,4 +1,6 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.GaussRing
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompletedLocalRing
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 import ArtinConjecture.SolubleLayers.Algebra.Normality.NormalDomains
 
 noncomputable section

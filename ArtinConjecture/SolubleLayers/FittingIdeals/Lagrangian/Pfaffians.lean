@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Specialization
-import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.AlternatingRigidity
 
 namespace ArtinSoluble.Charts
 open Matrix Function Finset

@@ -3,7 +3,7 @@ import ArtinConjecture.SolubleLayers.BoundaryPoints.LayersAndTori
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Enlargement
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
 import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Twisting
-import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.Evaluation
+import ArtinConjecture.SolubleLayers.BoundaryPoints.BoundaryRing.AutomaticContinuity
 import ArtinConjecture.SolubleLayers.Algebra.Determinants.Amitsur
 import ArtinConjecture.SolubleLayers.PadicPeriods.Weights
 import ArtinConjecture.SolubleLayers.PadicPeriods.StationaryPhase.BanachRingSums

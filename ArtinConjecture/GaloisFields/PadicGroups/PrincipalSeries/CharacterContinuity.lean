@@ -2,7 +2,8 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglandsRankOne.SegmentsOfChara
 import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 import Reciprocity.RegularWeight.PadicGroups.LocalLanglands.FiniteExtensions
 import Reciprocity.RegularWeight.GaloisRepresentations.LocalGlobal.WeilGroupEmbedding
-import ArtinConjecture.GaloisFields.Statements.PrincipalSeries.Basic
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.Hypotheses.Compatibility
 import ArtinConjecture.GaloisFields.PadicGroups.PrincipalSeries.Reordering
 
 open NumberField Matrix

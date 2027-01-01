@@ -1,4 +1,5 @@
-import ArtinConjecture.GaloisFields.Statements.Automorphy.PositiveWeight
+import Mathlib
+import ArtinConjecture.GaloisFields.Statements.GlobalData.Basic
 import Reciprocity.RegularWeight.PadicHodgeTheory.Polytope.UnitMoves
 import Functoriality.SmallRank.PadicHodgeTheory.PotentialDiagonalisability.LocalToGlobal
 import Functoriality.SmallRank.PadicHodgeTheory.BreuilKisinModules.Main

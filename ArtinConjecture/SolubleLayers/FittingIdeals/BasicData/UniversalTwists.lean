@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.Complexes.Axis
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
 
 noncomputable section
 namespace ArtinSoluble

@@ -3,12 +3,15 @@ import ArtinConjecture.SolubleLayers.BoundaryPoints.Torus
 import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
 import ArtinConjecture.SolubleLayers.PadicPeriods.SenTheorem
 import ArtinConjecture.SolubleLayers.ZetaCocycles.FlippedFunctions
-import ArtinConjecture.SolubleLayers.ZetaCocycles.TowerIdentities
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.UniversalTwists
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CompletedLocalRing
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Hypotheses
 import ArtinConjecture.SolubleLayers.BoundaryPoints.Tame
 import ArtinConjecture.SolubleLayers.PadicPeriods.BoundaryExistence
-import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters.Basic
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.MeasureHypotheses
+import ArtinConjecture.SolubleLayers.TwistPolynomials.FieldOfValues
+import ArtinConjecture.SolubleLayers.TwistPolynomials.Characters.OneUnits
 
 noncomputable section
 

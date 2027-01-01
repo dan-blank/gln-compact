@@ -1,4 +1,7 @@
-import ArtinConjecture.SolubleLayers.Main.BoundaryData.Fields
+import ArtinConjecture.SolubleLayers.FittingIdeals.GroundFields.ConstructionFromData
+import ArtinConjecture.SolubleLayers.ZetaCocycles.PlacesAboveP
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Setting
+import ArtinConjecture.SolubleLayers.CharacterMainConjecture.Levels.WideLevels
 import ArtinConjecture.SolubleLayers.PadicPeriods.Slope
 import ArtinConjecture.SolubleLayers.PadicPeriods.Embeddings
 noncomputable section

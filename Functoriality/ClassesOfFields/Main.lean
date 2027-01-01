@@ -4,7 +4,7 @@ import Functoriality.Statements.Statements.CompletedLFunctions.AdjointLift
 import Functoriality.ClassesOfFields.ExactTransferClass
 import Functoriality.ClassesOfFields.TransfersToModels
 import Functoriality.Statements.AutomorphicForms.AdjointLift.Equidistribution
-import ArtinConjecture.SolubleLayers.Main.Layers.GaloisTheory
+import ArtinConjecture.SolubleLayers.Main.Layers.AbsoluteGaloisGroup
 open NumberField Filter
 open scoped Classical Pointwise
 set_option backward.isDefEq.respectTransparency false

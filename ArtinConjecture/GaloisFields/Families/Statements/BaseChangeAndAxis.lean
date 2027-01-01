@@ -1,5 +1,7 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Statements.Families.AuxiliaryOperators
+import ArtinConjecture.GaloisFields.Statements.HidaFamilies.Loci
+import ForMathlib.Compatibility.Lemmas
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Defs
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter Polynomial Topology Matrix
 open scoped Classical Pointwise TensorProduct

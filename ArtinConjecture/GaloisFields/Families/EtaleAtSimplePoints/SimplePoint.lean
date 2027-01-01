@@ -1,7 +1,6 @@
 import ArtinConjecture.GaloisFields.Families.EtaleAtSimplePoints.EtaleAlongSection
 import ArtinConjecture.GaloisFields.Families.EtaleAtSimplePoints.GoingDown
 import ArtinConjecture.GaloisFields.Families.EtaleAtSimplePoints.NormalBases
-import ArtinConjecture.GaloisFields.Families.RankConstancy.Statement
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 open scoped TensorProduct

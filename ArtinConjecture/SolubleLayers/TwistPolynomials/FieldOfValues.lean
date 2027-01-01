@@ -1,4 +1,4 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.Ring
+import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.Defs
 noncomputable section
 namespace ArtinSoluble.G
 open IsLocalRing

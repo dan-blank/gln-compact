@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Statements.CohomologyModel.BottomDegree
+import ArtinConjecture.GaloisFields.Statements.CohomologyModel.Basic
 set_option autoImplicit false
 open NumberField IsDedekindDomain Filter
 open scoped Classical TensorProduct Matrix Kronecker Matrix.Norms.Operator

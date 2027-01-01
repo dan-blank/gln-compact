@@ -1,6 +1,6 @@
 import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Domain
 import ForMathlib.Compatibility.MemLp
-import ArtinConjecture.SolubleLayers.Algebra.Normality.FlatAscent
+import ArtinConjecture.SolubleLayers.Algebra.Normality.NormalDomains
 import ArtinConjecture.SolubleLayers.Algebra.CompleteLocalRings.CohenStructure
 open IsLocalRing
 namespace ArtinSoluble.L

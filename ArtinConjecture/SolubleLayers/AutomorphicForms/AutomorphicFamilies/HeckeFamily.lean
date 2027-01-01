@@ -1,4 +1,0 @@
-import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.HeckeFamilyRing
-import ArtinConjecture.SolubleLayers.AutomorphicForms.AutomorphicFamilies.HeckeFamilyForms
-import ArtinConjecture.GaloisFields.Families.AuxiliaryFamilyLevel.Main
-theorem ArtinSoluble.X.Fr.heckeFamily_holds : ArtinGalois.ZZ.FamFN := FamF.of heckeFamilyRing_classicalPoints ArtinGalois.FamilyRingLevelEuler.pLevel_holds

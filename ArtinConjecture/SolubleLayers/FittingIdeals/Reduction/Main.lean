@@ -1,6 +1,10 @@
 import ArtinConjecture.SolubleLayers.FittingIdeals.Reduction.PluckerVectors
-import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.Main
-import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Lagrangian
+import ArtinConjecture.SolubleLayers.FittingIdeals.MainRepresentation.UniversalTwist
+import ArtinConjecture.SolubleLayers.FittingIdeals.SliceData.Hypotheses
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.GaussRingEmbedding
+import ArtinConjecture.SolubleLayers.SelmerGroups.SelmerBundles.Nonvanishing
+import ArtinConjecture.SolubleLayers.FittingIdeals.Lagrangian.FractionRange
+import ArtinConjecture.SolubleLayers.Algebra.PluckerCharts.Rank
 namespace ArtinSoluble.R.Slice.Graphs
 open Charts Red Iwasawa
 variable {p : ℕ} [Fact p.Prime] {D : Setting p} {X : Slice D} [X.Principal] (C : X.Graphs) {B : D.Layer}

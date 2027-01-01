@@ -1,5 +1,0 @@
-import ArtinConjecture.GaloisFields.Algebra.Excellence.NormalizationMain
-set_option autoImplicit false
-
-theorem ArtinGalois.ReciprocityTheoremAssembly.noetherNormalisationAtPrime_holds : ArtinGalois.ReciprocityTheoremAssembly.NoetherNormalisationAtPrime := by
-  exact ArtinGaloisProofs.CoheightDimension.main

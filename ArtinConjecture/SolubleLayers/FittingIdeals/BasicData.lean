@@ -1,2 +1,7 @@
-import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.LayersAndProbes
-import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.Representation
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.MatrixRepresentation
+import ArtinConjecture.SolubleLayers.SelmerGroups.LimitFields.Main
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData.LocalRank
+import ArtinConjecture.SolubleLayers.SelmerGroups.Representations.Defs
+import ArtinConjecture.SolubleLayers.SelmerGroups.Cochains.Continuity

@@ -1,5 +1,4 @@
 import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra.Main
-import ArtinConjecture.SolubleLayers.Algebra.Measures.TorusCoordinates
 import ArtinConjecture.SolubleLayers.Algebra.CohenMacaulay.GeneralPosition
 namespace ArtinSoluble.Transversal
 open Iwasawa

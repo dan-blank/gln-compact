@@ -1,5 +1,5 @@
 import Mathlib
-import ArtinConjecture.GaloisFields.Families.IwasawaAlgebra.CompletedGroupRing
+import ArtinConjecture.SolubleLayers.Algebra.IwasawaAlgebra
 import ArtinConjecture.SolubleLayers.Algebra.Analysis.Ultrapower
 set_option autoImplicit false
 open Filter Topology

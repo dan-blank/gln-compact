@@ -1,6 +1,8 @@
 import ArtinConjecture.GaloisFields.Families.EtaleAtSimplePoints.UnobstructedExtension
 import ArtinConjecture.GaloisFields.Families.EtaleAtSimplePoints.GenericFibre
-import ArtinConjecture.GaloisFields.Statements.FamilyThroughBasePoint.RankComparison
+import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.Basic
+import ArtinConjecture.GaloisFields.Statements.CuspidalCohomology.Basic
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
 set_option autoImplicit false
 open scoped TensorProduct
 noncomputable section

@@ -1,6 +1,9 @@
 import ArtinConjecture.GaloisFields.PadicGroups.LocalIdentity.Hypotheses
 import Functoriality.SmallRank.LFunctions.LocalRankinSelberg.MirabolicEmbeddings
-import ArtinConjecture.GaloisFields.PadicGroups.JacquetModules.Admissibility
+import ArtinConjecture.GaloisFields.Families.Statements.Defs
+import ArtinConjecture.GaloisFields.Statements.Hypotheses.Compatibility
+import ArtinConjecture.GaloisFields.PadicGroups.JacquetModules.BlockWeight
+import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperators
 open NumberField IsDedekindDomain Matrix
 set_option autoImplicit false
 noncomputable section

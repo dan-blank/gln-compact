@@ -1,5 +1,10 @@
 import ArtinConjecture.GaloisFields.Statements.AutomorphicHypotheses.MultiplicityOneBaseChange
-import ArtinConjecture.GaloisFields.AutomorphicForms.ComplexParameters.Induction
+import ArtinConjecture.GaloisFields.AutomorphicForms.ComplexParameters.Defs
+import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicBaseChange.GaloisTower
+import ArtinConjecture.GaloisFields.HeckeAlgebras.SatakeData.NewtonUniqueness
+import ArtinConjecture.GaloisFields.AutomorphicForms.CyclicDescent.InductionBaseChangeParameters
+import ArtinConjecture.GaloisFields.Families.Statements.BaseChangeAndAxis
+import Functoriality.SmallRank.AutomorphicForms.NonSolubleDescent.FiniteFieldGeneratorConjugates
 set_option autoImplicit false
 open NumberField
 noncomputable section

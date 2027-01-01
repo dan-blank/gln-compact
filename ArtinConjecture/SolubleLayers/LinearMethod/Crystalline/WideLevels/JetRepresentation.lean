@@ -1,7 +1,19 @@
-import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.JetDefs
-import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.WideLevels.Tori
-import ArtinConjecture.SolubleLayers.LinearMethod.Crystalline.WideLevels.Weights
-import ArtinConjecture.SolubleLayers.BoundaryPoints.FamilyExistence
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.LocalHolomorphy
+import ArtinConjecture.SolubleLayers.LinearMethod.ArtinMap
+import ArtinConjecture.SolubleLayers.LinearMethod.BoundaryRing.Defs
+import ArtinConjecture.SolubleLayers.LinearMethod.Blocks.Statement
+import ArtinConjecture.SolubleLayers.SelmerGroups.Duality.PoitouTate
+import ArtinConjecture.SolubleLayers.SelmerGroups.Lines.DeepPrimes
+import ArtinConjecture.SolubleLayers.SelmerGroups.Bundles.Basic
+import ArtinConjecture.SolubleLayers.LinearMethod.LimitField
+import ArtinConjecture.SolubleLayers.PadicPeriods.Hodge
+import ArtinConjecture.SolubleLayers.LinearMethod.LimitFieldLemmas
+import ArtinConjecture.SolubleLayers.LinearMethod.WeightLemmas
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Local.LocalGroups
+import ArtinConjecture.SolubleLayers.BoundaryPoints.Torus
+import ArtinConjecture.SolubleLayers.FittingIdeals.BasicData
+import ArtinConjecture.SolubleLayers.PadicPeriods.SenTheorem
+import ArtinConjecture.SolubleLayers.Algebra.Determinants.NewtonIdentities
 noncomputable section
 namespace ArtinSoluble.L.Crys.WideLevels
 open Filter Topology

@@ -1,4 +1,4 @@
-import ArtinConjecture.GaloisFields.Families.CoefficientLattice.FactorPlaces
+import ArtinConjecture.GaloisFields.Statements.CochainOperators.WeylModuleLattices
 set_option autoImplicit false
 open NumberField IsDedekindDomain
 open scoped Classical

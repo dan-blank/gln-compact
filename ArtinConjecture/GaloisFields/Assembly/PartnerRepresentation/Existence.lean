@@ -1,7 +1,10 @@
 import ArtinConjecture.GaloisFields.Statements.FamilyModel.PartnerExistence
-import ArtinConjecture.GaloisFields.ClassFieldTheory.PadicCharacterModule.AxisData
-import ArtinConjecture.GaloisFields.NumberFields.DihedralField.ComplexConjugation
-import ArtinConjecture.GaloisFields.NumberFields.LargeField.RestrictionSurjective
+import ArtinConjecture.GaloisFields.Statements.Automorphy.FormsCorrespondence
+import ArtinConjecture.GaloisFields.Statements.GlobalData.BrauerHassePrinciple
+import ArtinConjecture.GaloisFields.Statements.GlobalData.DataProperties
+import ArtinConjecture.GaloisFields.GaloisRepresentations.DeformationData.CyclotomicFixed
+import Functoriality.SmallRank.NumberFields.Towers.CyclotomicTotallyRamified
+import Functoriality.SmallRank.AutomorphicForms.DworkAutomorphy.DataBelowTower
 
 set_option autoImplicit false
 
