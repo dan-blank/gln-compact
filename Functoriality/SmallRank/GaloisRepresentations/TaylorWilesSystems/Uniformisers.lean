@@ -631,7 +631,7 @@ open _root_.TameTaylorWilesSystems.TaylorWilesLevels.TaylorWilesLevelData₃
 variable {c : Ctx} (d : AutomorphicTaylorWilesLevelData c)
 lemma w_ex (i : Fin d.q) : ∃ w : Pl c.L, Ov w (d.Q.P i) ∧ Gd c.F c.T w ∧ IsFrob c.L (d.Q.P i) (d.Q.φ i) ∧
     c.l ^ (d.N + 2) ∣ Ideal.absNorm w.asIdeal - 1 ∧ ∀ j, j ≠ i → ∀ w' : Pl c.L, Ov w' (d.Q.P j) → Apart c.F w w' :=
-  (d.galQ c.l c.a c.E c.F c.L c.T c.ρb d.q d.N d.Q c.res d.ok).1 i
+  (d.galQ c.l c.a c.E c.F c.L c.T c.ρb d.q d.N d.Q c.res.weak d.ok).1 i
 def w (i : Fin d.q) : Pl c.L := Classical.choose (d.w_ex i)
 lemma taylorWiles_prime_lies_over (i : Fin d.q) : Ov (d.w i) (d.Q.P i) := (Classical.choose_spec (d.w_ex i)).1
 lemma taylorWiles_place_good (i : Fin d.q) : Gd c.F c.T (d.w i) := (Classical.choose_spec (d.w_ex i)).2.1
