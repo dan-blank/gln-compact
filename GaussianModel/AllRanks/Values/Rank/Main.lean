@@ -12,8 +12,6 @@ variable {L : Lin} [World L] [Arith L] {n : ℕ} [HasField n]
 inductive Sight.UsesOnly (m : Mirror (matrices L) n) : Sight n (Sht (matrices L) n) → Prop
   | second (H : FarHeight (matrices L) n) : UsesOnly m H.sight
   | first (H : FarHeight (matrices L) n) : UsesOnly m (H.sight.mirror m)
-  | protected flow {s} : UsesOnly m s → ∀ ξ, UsesOnly m (s.flow ξ)
-  | protected act {s} : UsesOnly m s → ∀ g : linearGL n, UsesOnly m (s.act g)
 
 variable [NeZero n]
 
@@ -35,13 +33,6 @@ theorem Sight.UsesOnly.exists_far {m : Mirror (matrices L) n} {s : Sight n _} (h
   | first H =>
     refine ⟨H.emb, H.scalars, .second H, by simp, fun σ => ?_⟩
     simpa only [Scalars.comp_apply, Operator.fmirror_apply, Exponent.val_exponentFieldMirror] using disc_even (.second H) σ
-  | flow _ ξ h =>
-    obtain ⟨j, ρ, far, e, d⟩ := h
-    exact ⟨_, _, far.flow ξ, by simp [e, Mirror.map_flow], fun σ => by simpa using d (ξ.exp • σ)⟩
-  | act _ g h =>
-    obtain ⟨j, ρ, far, e, d⟩ := h
-    refine ⟨_, _, (far.flow (absDet g.1).log).act ⟨_, inverseTransposeOverField_mem g.2⟩, by simp [e, m.symm.act_apply _ g.2], fun σ => ?_⟩
-    simpa [Test.fmirror_act, smul_smul, Real.exp_log (absDet_pos g.1), (absDet_pos g.1).ne'] using d (absDet g.1 • inverseTransposeOverField g.1 • σ)
 
 namespace Value
 
