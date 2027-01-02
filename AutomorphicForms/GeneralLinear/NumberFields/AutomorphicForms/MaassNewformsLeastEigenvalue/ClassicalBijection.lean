@@ -4,6 +4,7 @@ open NumberField Filter RamanujanSelberg Matrix
 open scoped Classical Matrix.Norms.Operator
 
 noncomputable section
+attribute [-instance] AutomorphicRepresentationsGL.instFintypeRP AutomorphicRepresentationsGL.instFintypeCP
 namespace GeneralLinearForms.Least.SphericalCharacterParity
 open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ClassicalForms GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.ClassicalMaassForms GeneralLinearForms.ClassicalHecke GeneralLinearForms.Main.Top
 open LaplaceEigenvalues (sy ep)

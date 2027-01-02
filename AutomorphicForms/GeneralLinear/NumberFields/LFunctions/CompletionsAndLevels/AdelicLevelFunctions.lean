@@ -4,6 +4,7 @@ open NumberField IsDedekindDomain Filter Complex RamanujanSelberg Matrix
 open scoped Classical ComplexConjugate MatrixGroups Matrix.Norms.Operator
 
 noncomputable section
+attribute [-instance] AutomorphicRepresentationsGL.instFintypeRP AutomorphicRepresentationsGL.instFintypeCP
 namespace GeneralLinearForms.MainTheorems₃.MaassForms₂
 open GeneralLinearForms.SatakeSystemBackground GeneralLinearForms.ClassicalForms GeneralLinearForms.RankinSelbergDefinitions GeneralLinearForms.ConverseTheoremPreliminaries GeneralLinearForms.ClassicalMaassForms GeneralLinearForms.ClassicalHecke GeneralLinearForms.Main.Top
 

@@ -7,6 +7,7 @@ open GeneralLinearForms.Main.Top
 open scoped Classical Matrix.Norms.Operator
 
 noncomputable section
+attribute [-instance] AutomorphicRepresentationsGL.instFintypeRP AutomorphicRepresentationsGL.instFintypeCP
 namespace GeneralLinearForms.MainStatements₂
 namespace Form
 variable {K : Type} [Field K] [NumberField K] {n : ℕ}
