@@ -44,7 +44,7 @@ theorem s_cells (K : Type) [Field K] [NumberField K] [AdeleTopologyProperties K]
     congr 1
     calc _ = ∑ c ∈ T, a c * ∫ d : KO v m, f d ∂P := by rw [← Finset.sum_mul, h2, one_mul]
       _ = ∫ d : KO v m, ∑ c ∈ T, a c * f (d * κ c) ∂P := by
-        rw [integral_finsetSum _ fun i _ => by simpa using Cell.int P (A := fun g => a i * f (g * κ i)) (by fun_prop) 1, Finset.sum_congr rfl I]
+        rw [integral_finsetSum _ fun i _ => by simpa using Cell.int P (A := fun g => a i * f (g * κ i)) (continuous_const.mul (c.comp (continuous_mul_const _))) 1, Finset.sum_congr rfl I]
       _ = _ := by simp [← E]
   · let a : GLv v m → ℝ := (coset e 1).indicator 1
     have ea : (fun g => (a g : ℂ)) = (coset e 1).indicator 1 := funext fun g => by

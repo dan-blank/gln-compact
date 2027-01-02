@@ -107,7 +107,7 @@ theorem integral_split {H : G K m → ℂ} {f : ∀ u : Pl K, GLv u m → ℂ} {
   have a : α = fun g => H (jE g * y) / ∏ u ∈ S, f u (x u) := funext fun g => by
     rw [e _ fun u hu => by simp [y2 u hu, (C.jE _).2], Finset.prod_congr rfl fun u hu => by rw [map_mul, (C.jE _).2, ← map_one (gv u), ← map_mul, y1 u hu],
       mul_div_cancel_left₀ _ (Finset.prod_ne_zero_iff.2 hx), map_mul, y3, mul_one, (C.jE _).1]
-  have ca : Continuous fun h : G K m => α (glInfiniteComponent h) := by have := C.cont.1; have := C.cont.2.1; rw [a]; fun_prop
+  have ca : Continuous fun h : G K m => α (glInfiniteComponent h) := by rw [a]; exact (c.comp ((C.cont.2.1.comp C.cont.1).mul continuous_const)).div_const _
   have := s_GammaMultiplicativity_St_facP K m S ϖ ((ZetaIntegrationDomain K m S).indicator H) ((ZetaIntegrationDomain K m S).indicator fun h => α (glInfiniteComponent h)) f hϖ ⟨fun h => ?_, fun u hu x h => ?_⟩ hf
     (c.measurable.indicator D) (ca.measurable.indicator D) (fun y g hy => ?_) (i.indicator D)
   · rw [integral_indicator D, setIntegral_indicator D] at this

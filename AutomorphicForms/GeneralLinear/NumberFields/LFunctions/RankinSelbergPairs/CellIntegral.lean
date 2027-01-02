@@ -57,7 +57,7 @@ theorem exists_mean (m : ℕ) : ∃ (_ : MeasurableSpace (KO v m)) (_ : BorelSpa
         change WeightedShifting.mul (e (a⁻¹ * a)) x = x
         rw [inv_mul_cancel]
         exact Matrix.one_mul (of x)⟩
-  refine ⟨_, inferInstance, _, P1, P2, ⟨fun a => inv _ (WeightedShifting.mul · (e a)) (by fun_prop) (WeightedShifting.continuous_mul continuous_id continuous_const)
+  refine ⟨_, inferInstance, _, P1, P2, ⟨fun a => inv _ (WeightedShifting.mul · (e a)) (continuous_mul_const a) (WeightedShifting.continuous_mul continuous_id continuous_const)
     (by rw [WeightedShifting.MatrixNormsChangeOfVariables.right_map L.self _ (WeightedShifting.det_mx_ne_zero _), d]; simp) fun T => ?_⟩,
     isOpenPosMeasure_of_mulLeftInvariant_of_compact Set.univ isCompact_univ (by simp), fun A l => ?_⟩
   · ext x
