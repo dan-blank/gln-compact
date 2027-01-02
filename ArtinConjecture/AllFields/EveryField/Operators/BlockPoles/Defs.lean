@@ -21,7 +21,6 @@ structure IsInd (V : Rep.{0} R (GA K N)) (J : Subgroup (GA K N)) (P : GA K N ⧸
 
 inductive Thick : Rep.{0} R (GA K N) → Prop
   | ind {V J P} : IsInd p V J P → Thick V
-  | ext {U V W} (f : U ⟶ V) (g : V ⟶ W) : Split p f g → Thick U → Thick W → Thick V
   | coker {U V W} (f : U ⟶ V) (g : V ⟶ W) : Split p f g → Thick U → Thick V → Thick W
   | retract {U V} (f : U ⟶ V) (g : V ⟶ U) : f ≫ g = 𝟙 _ → Thick V → Thick U
 

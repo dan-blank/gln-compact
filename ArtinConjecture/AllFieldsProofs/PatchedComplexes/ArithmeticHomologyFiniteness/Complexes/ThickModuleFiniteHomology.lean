@@ -22,15 +22,6 @@ theorem finite_of_thick
   | ind hI =>
     obtain ⟨M, sm, fin, a, b, e⟩ := InducedChainsRetract.retract hI
     exact FiniteHomologyTwoOutOfThree.fin_of_retract _ a b e i (cfin hI.co sm fin i)
-  | ext f g sp _ _ ihU ihW =>
-    obtain ⟨r, s, hr, hs, hid⟩ := sp.split
-    have z : f ≫ g = 0 := Rep.hom_ext (by
-      ext u
-      have e := hid (f.hom u)
-      rw [hr, add_eq_left] at e
-      change g.hom (f.hom u) = 0
-      rw [← hs (g.hom (f.hom u)), e, map_zero])
-    exact FiniteHomologyTwoOutOfThree.fin_mid (SplitSequenceChains.chains_shortExact X A hA sp.left sp.mid sp.right f g r s hr hs hid z) i (ihU i) (ihW i)
   | coker f g sp _ _ ihU ihV =>
     obtain ⟨r, s, hr, hs, hid⟩ := sp.split
     have z : f ≫ g = 0 := Rep.hom_ext (by

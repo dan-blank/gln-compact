@@ -186,7 +186,6 @@ theorem Split.fill {U} {f : U ⟶ V} {g : V ⟶ V'} (S : Split p f g) (fU : Fill
 theorem Thick.fill (T : Thick p V) : ∃ h : IsAt (wild p K) V, Fill X h τ := by
   induction T with
   | ind i => exact ⟨i.at_, i.fill X _ τ⟩
-  | ext f g S _ _ a b => exact ⟨S.mid, (S.fill X τ a.2).2 b.2⟩
   | coker f g S _ _ a b => exact ⟨S.right, (S.fill X τ a.2).1 b.2⟩
   | @retract U V f g e _ ih =>
     obtain ⟨h, F⟩ := ih

@@ -84,7 +84,6 @@ theorem at_of_surj {T} {V V' : Rep.{0} R (GA K N)} (g : V ⟶ V') (su : Surjecti
 theorem at_of_thick {V : Rep.{0} R (GA K N)} (h : Thick p V) : IsAt (wild p K) V := by
   induction h with
   | ind i => exact i.at_
-  | ext f g S => exact S.mid
   | coker f g S => exact S.right
   | retract f g e _ ih => exact at_of_surj g (fun u => ⟨f.hom u, congr($(e).hom u)⟩) ih
 
