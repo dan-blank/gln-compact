@@ -1,7 +1,7 @@
 import ArtinConjecture.GaloisFields.PadicGroups.UnipotentUnfolding.QuotientIntegral
 set_option autoImplicit false
 open MeasureTheory Matrix Filter Topology
-open scoped ENNReal NNReal
+open scoped ENNReal NNReal AutomorphicRepresentationsGL
 noncomputable section
 namespace ArtinGaloisProofs.z6swap
 open SymplecticTransfer AdelicSymplecticBasics WhittakerFunctionals LocalCorrespondence LocalCorrespondence.LF ArtinGaloisProofs.SupercuspidalFixedPlace

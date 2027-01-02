@@ -40,7 +40,7 @@ def intN (f : GLv (Fin m) v → ℂ) : ℂ := ∑' μ : Fin m → ℤ, ((Symplec
   ∫ k : SymplecticTransfer.IntegralGLSubgroup v (Fin m), f (SymplecticTransfer.tμ m v μ * k.1) ∂SymplecticTransfer.normalizedHaar (SymplecticTransfer.IntegralGLSubgroup v (Fin m)) Set.univ
 def selfDualVolume₂ (ψ : AddChar (Fv K v) Circle) : ℝ :=
   (sSup {r : ℝ | ∃ x : Fv K v, ‖x‖ = r ∧ ∀ y, ‖y‖ ≤ r → ψ y = 1}) ^ (-1 / 2 : ℝ)
-instance (priority := high) matrixMeasurableSpace {a b : ℕ} : MeasurableSpace (Fin a → Fin b → Fv K v) := borel _
+scoped instance (priority := high) matrixMeasurableSpace {a b : ℕ} : MeasurableSpace (Fin a → Fin b → Fv K v) := borel _
 def blk (n : ℕ) {j : ℕ} (h : GLv (Fin m) v) (x : Fin j → Fin m → Fv K v) : GLv (Fin n) v :=
   toGL (of fun a b => if hb : b.val < m then
       (if ha : a.val < m then h.val ⟨a, ha⟩ ⟨b, hb⟩ else

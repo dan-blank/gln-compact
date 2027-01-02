@@ -3,7 +3,7 @@ import ArtinConjecture.GaloisFields.LFunctions.WhittakerShellIntegral.LeftInvari
 import ArtinConjecture.GaloisFields.PadicGroups.ShellUnfolding.ShellIntegral
 set_option autoImplicit false
 open MeasureTheory Matrix Complex LocalCorrespondence ArtinGalois.AutZ ArtinGalois.Z ArtinGalois.LocalZetaUnfolding ArtinGalois.ShellFunctionIntegrals
-open scoped Classical ENNReal
+open scoped Classical ENNReal AutomorphicRepresentationsGL
 noncomputable section
 namespace ArtinGaloisProofs.WhittakerShellTorusReduction
 variable {x : LF} {m : ℕ}

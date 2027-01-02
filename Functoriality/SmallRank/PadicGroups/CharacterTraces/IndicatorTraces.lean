@@ -8,7 +8,7 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu)
-open scoped Classical
+open scoped Classical UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section
@@ -109,7 +109,7 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open SimpleTraceFormula.SmoothConvolutionOperator (IsLocallyConstantCompactSupport.lin IsLocallyConstantCompactSupport.left IsLocallyConstantCompactSupport.right isLocallyConstantCompactSupport_zero)
-open scoped Classical
+open scoped Classical UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section
@@ -304,7 +304,7 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu)
-open scoped Classical
+open scoped Classical UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section

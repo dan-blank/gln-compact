@@ -4,7 +4,7 @@ set_option autoImplicit false
 open MeasureTheory Matrix LocalCorrespondence ArtinGalois.AutZ ArtinGalois.SchwartzMatrixEquivariantMap ArtinGalois.Z
 open scoped NNReal Pointwise
 noncomputable section
-attribute [-instance] AutomorphicRepresentationsGL.matrixMeasurableSpace SymplecticTransfer.fvMeas
+attribute [-instance] SymplecticTransfer.fvMeas
 namespace ArtinGaloisProofs.ZetaIntegralSpan₂
 variable {x : LF} {n : ℕ}
 

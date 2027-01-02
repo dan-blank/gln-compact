@@ -4,7 +4,7 @@ import Functoriality.SmallRank.HarmonicAnalysis.WeilRepresentation.GroupChunk
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open MeasureTheory Matrix
-open scoped Classical Topology
+open scoped Classical Topology AutomorphicRepresentationsGL
 noncomputable section
 namespace ArtinGaloisProofs.WhittakerUnipotentIntegral₂
 variable {x : LocalCorrespondence.LF} {r : ℕ}

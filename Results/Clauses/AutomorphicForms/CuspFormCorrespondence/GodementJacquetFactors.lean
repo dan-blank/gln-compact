@@ -6,7 +6,7 @@ import Functoriality.SmallRank.GaloisRepresentations.WeilDeligne.Main
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex MeasureTheory Polynomial
-open scoped Classical ComplexConjugate
+open scoped Classical ComplexConjugate AutomorphicRepresentationsGL
 
 namespace MainClauses.ArithmeticGeometry.Dict
 open WeilDeligneTheory GeneralLinearForms.MainStatements₂

@@ -5,6 +5,7 @@ import Results.Clauses.AutomorphicForms.CuspFormCorrespondence.GodementJacquetFa
 set_option backward.isDefEq.respectTransparency false
 
 open NumberField Filter Complex MeasureTheory
+open scoped AutomorphicRepresentationsGL
 
 namespace LocalLanglandsTheory.LocalFactorsConductors
 open WeilDeligneTheory (Pt)

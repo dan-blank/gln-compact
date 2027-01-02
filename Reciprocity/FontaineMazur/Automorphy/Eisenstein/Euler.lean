@@ -4,7 +4,7 @@ import Reciprocity.FontaineMazur.Automorphy.Eisenstein.Jacquet
 noncomputable section
 
 open Filter Topology MeasureTheory FontaineMazurTheory.Automorphy.Hecke
-open scoped Classical
+open scoped Classical AutomorphicRepresentationsGL
 
 namespace FontaineMazurTheory.Automorphy.Eisenstein
 

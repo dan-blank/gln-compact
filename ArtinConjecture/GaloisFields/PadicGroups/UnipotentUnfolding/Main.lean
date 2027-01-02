@@ -1,6 +1,7 @@
 import ArtinConjecture.GaloisFields.PadicGroups.UnipotentUnfolding.RowColumnUnfolding
 set_option autoImplicit false
 open MeasureTheory
+open scoped AutomorphicRepresentationsGL
 
 theorem ArtinGalois.LocalZetaUnfolding.swap_holds : ArtinGalois.LocalZetaUnfolding.Swap := by
   unfold ArtinGalois.LocalZetaUnfolding.Swap

@@ -1,6 +1,6 @@
 import ArtinConjecture.GaloisFields.LFunctions.LatticeAverages.PreservedProperties
 set_option autoImplicit false
-attribute [-instance] AutomorphicRepresentationsGL.matrixMeasurableSpace SymplecticTransfer.fvMeas
+attribute [-instance] SymplecticTransfer.fvMeas
 open MeasureTheory Matrix Filter ArtinGalois.EllipticWhittakerLocal
 open scoped Classical Topology
 noncomputable section

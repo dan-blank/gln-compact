@@ -6,7 +6,7 @@ set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
 open Matrix MeasureTheory
-open scoped Classical ComplexConjugate
+open scoped Classical ComplexConjugate AutomorphicRepresentationsGL
 noncomputable section
 namespace ArtinGaloisProofs.InertOrbitStepPositive
 open ArtinGalois.EllipticWhittakerLocal ArtinGalois.EllipticWhittakerLocal.QL

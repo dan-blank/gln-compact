@@ -4,7 +4,7 @@ import ArtinConjecture.GaloisFields.LFunctions.ElementaryZetaIntegral.IntegralId
 import ArtinConjecture.GaloisFields.PadicGroups.ShellUnfolding.TorusShells
 set_option autoImplicit false
 open MeasureTheory Matrix Complex LocalCorrespondence ArtinGalois.AutZ ArtinGalois.Z ArtinGalois.LocalZetaUnfolding
-open scoped Classical ENNReal
+open scoped Classical ENNReal AutomorphicRepresentationsGL
 noncomputable section
 namespace ArtinGaloisProofs.WhittakerShellTorusReduction
 variable {x : LF} {n : ℕ}

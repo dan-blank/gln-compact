@@ -5,6 +5,7 @@ import Functoriality.SmallRank.AutomorphicForms.RankOne.Lemmas
 
 
 open NumberField MeasureTheory
+open scoped AutomorphicRepresentationsGL
 
 namespace LocalLanglandsTheory.LocalFactorsConductors
 open WeilDeligneTheory (Pt psi nPsi GoodPsi)

@@ -3,6 +3,7 @@ import Reciprocity.FontaineMazur.Automorphy.Eisenstein.Induced
 noncomputable section
 
 open Matrix MeasureTheory Finset FontaineMazurTheory.Automorphy.Hecke
+open scoped AutomorphicRepresentationsGL
 open Science.SphericalFunctions hiding IsWhittaker
 
 namespace FontaineMazurTheory.Automorphy.Eisenstein

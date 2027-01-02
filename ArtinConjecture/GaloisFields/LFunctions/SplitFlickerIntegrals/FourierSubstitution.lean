@@ -5,7 +5,7 @@ import ArtinConjecture.GaloisFields.PadicGroups.SupercuspidalTestFunctions.Perio
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open NumberField IsDedekindDomain MeasureTheory Matrix Filter Topology
-open scoped ComplexConjugate
+open scoped ComplexConjugate AutomorphicRepresentationsGL
 noncomputable section
 namespace ArtinGaloisProofs.SplitPlaceFold
 open SymplecticTransfer LocalCorrespondence LocalCorrespondence.LF ArtinGalois.EllipticWhittakerLocal ArtinGaloisProofs.SupercuspidalFixedPlace

@@ -3,7 +3,7 @@ import ForMathlib.Compatibility.MemLp
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 800000
-attribute [-instance] AutomorphicRepresentationsGL.matrixMeasurableSpace SymplecticTransfer.fvMeas
+attribute [-instance] SymplecticTransfer.fvMeas
 open MeasureTheory Matrix Filter ArtinGalois.EllipticWhittakerLocal
 open scoped Classical Topology
 noncomputable section

@@ -2,7 +2,7 @@ import ArtinConjecture.GaloisFields.PadicGroups.ShellUnfolding.ShellIntegral
 import ArtinConjecture.GaloisFields.PadicGroups.UnipotentUnfolding.RowColumnUnfolding
 set_option autoImplicit false
 open MeasureTheory Matrix Complex LocalCorrespondence ArtinGalois.AutZ ArtinGalois.Z ArtinGalois.LocalZetaUnfolding
-open scoped Classical ENNReal
+open scoped Classical ENNReal AutomorphicRepresentationsGL
 noncomputable section
 namespace ArtinGaloisProofs.UnipotentIntegralSwap
 variable {x : LF} {n : ℕ}

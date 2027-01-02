@@ -8,7 +8,7 @@ open Matrix Polynomial Topology MeasureTheory
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
-open scoped Classical
+open scoped Classical UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section
@@ -127,7 +127,7 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical
+open scoped Classical UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section part
@@ -318,7 +318,7 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical
+open scoped Classical UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section
@@ -461,7 +461,7 @@ open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section
@@ -548,7 +548,7 @@ section
 open Matrix Topology
 open SymplecticTransfer.LB (fx cv action_sub_mem_coinvariantsKer coinvariantsKer_le₂)
 open LocalHarmonicAnalysis.Jac (ej ej_mem_fx ej_eq_self_of_mem_fx ej_eq_of_mem_fx_of_sub_mem_cv ej_sub_mem_cv)
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section tens
@@ -661,7 +661,7 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open SymplecticTransfer.LB (fx)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section
@@ -736,7 +736,7 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open SymplecticTransfer.LB (fx)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section
@@ -810,7 +810,7 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open SymplecticTransfer.LB (fx)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section
@@ -923,7 +923,7 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open SymplecticTransfer.LB (fx)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 theorem tr_abs {W Y Q : Type} [AddCommGroup W] [Module ℂ W] [AddCommGroup Y] [Module ℂ Y] [FiniteDimensional ℂ W] [FiniteDimensional ℂ Y] [Fintype Q]
@@ -990,7 +990,7 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open SymplecticTransfer.LB (fx)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section ab
@@ -1111,7 +1111,7 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open SymplecticTransfer.LB (fx)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section
@@ -1174,7 +1174,7 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open SymplecticTransfer.LB (fx)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section
@@ -1299,7 +1299,7 @@ open Matrix Polynomial Topology
 open AdelicSymplecticBasics (Pl Fv)
 open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
-open scoped Classical
+open scoped Classical UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section ultra
@@ -1579,7 +1579,7 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open SymplecticTransfer.LB (fx)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section
@@ -1752,7 +1752,7 @@ open AutomorphicComparison (Rp GLv)
 open SimpleTraceFormula (IsLocallyConstantCompactSupport₂ BiInv doubleCosetIndicator₄)
 open SymplecticTransfer.LB (fx)
 open UnitaryTraceFormula.UltrametricIntegralMatrices (gB nu LocalMatrixSpace₂ TT blockTriangularGL_mul₂ blockTriangularGL_inv₂)
-open scoped Classical TensorProduct
+open scoped Classical TensorProduct UnitaryTraceFormula.UltrametricIntegralMatrices
 noncomputable section
 namespace UnitaryTraceFormula.IndicatorTracePositivity
 section

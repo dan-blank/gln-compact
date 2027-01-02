@@ -4,7 +4,7 @@ set_option backward.isDefEq.respectTransparency false
 open MeasureTheory Matrix ArtinGalois.LocalZetaUnfolding
 open scoped Classical NNReal
 noncomputable section
-attribute [-instance] AutomorphicRepresentationsGL.matrixMeasurableSpace SymplecticTransfer.fvMeas
+attribute [-instance] SymplecticTransfer.fvMeas
 namespace ArtinGaloisProofs.HessenbergFourierIdentity
 variable {x : LocalCorrespondence.LF} {n : ℕ}
 

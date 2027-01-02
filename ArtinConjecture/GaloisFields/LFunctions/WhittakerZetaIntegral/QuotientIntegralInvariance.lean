@@ -1,7 +1,7 @@
 import ArtinConjecture.GaloisFields.LFunctions.WhittakerZetaIntegral.WhittakerRightTranslate
 set_option autoImplicit false
 open MeasureTheory Matrix Complex LocalCorrespondence ArtinGalois.AutZ ArtinGalois.Z ArtinGalois.LocalZetaUnfolding
-open scoped Classical ENNReal NNReal
+open scoped Classical ENNReal NNReal AutomorphicRepresentationsGL
 noncomputable section
 namespace ArtinGaloisProofs.WhittakerZetaUnfolding
 variable {x : LF} {n : ℕ}

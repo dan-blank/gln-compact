@@ -3,7 +3,7 @@ import Functoriality.SmallRank.LFunctions.RankinSelbergLocal.LocalFunctionalEqua
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
 open MeasureTheory Matrix Filter
-open scoped Classical ComplexConjugate Topology
+open scoped Classical ComplexConjugate Topology AutomorphicRepresentationsGL
 noncomputable section
 namespace ArtinGaloisProofs.SplitOrbitStepPositive
 open ArtinGalois.EllipticWhittakerLocal

@@ -758,7 +758,7 @@ theorem blockTriangularGL_mem_maximalCompact_iff₂ {x : GLv (Fin a) w} {y : GLv
     rw [Matrix.neg_apply, norm_neg]
     exact integralMatrix_mul₆ (integralMatrix_mul₆ h4 h3) h5 i j
 abbrev LocalMatrixSpace₂ (w : Pl E) (a b : ℕ) : Type := Fin a → Fin b → Fv E w
-instance (priority := high) mVV : MeasurableSpace (LocalMatrixSpace₂ w a b) := borel _
+scoped instance (priority := high) mVV : MeasurableSpace (LocalMatrixSpace₂ w a b) := borel _
 instance bVV : BorelSpace (LocalMatrixSpace₂ w a b) := ⟨rfl⟩
 def nu (w : Pl E) (a b : ℕ) : Measure (LocalMatrixSpace₂ w a b) := SymplecticTransfer.normalizedAddHaar _ {n | ‖n‖ ≤ 1}
 theorem nu_spec : (nu w a b).IsAddHaarMeasure ∧ nu w a b {n | ‖n‖ ≤ 1} = 1 :=

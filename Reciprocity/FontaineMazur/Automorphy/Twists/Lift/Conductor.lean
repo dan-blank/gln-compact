@@ -4,6 +4,7 @@ import Functoriality.SmallRank.PadicGroups.LocalLanglands.ChangeOfAdditiveCharac
 noncomputable section
 
 open Matrix SymplecticTransfer Filter Topology MeasureTheory
+open scoped AutomorphicRepresentationsGL
 open AdelicSymplecticBasics (Pl Fv)
 open LocalHarmonicAnalysis.MirabolicRankinSelberg (IsWhittakerFunctionalGL WhittakerFunctionalData Wf emb Xs lR QuotientZetaIntegral f0 tρ tΛ residueCardNegPow_ne_zero)
 

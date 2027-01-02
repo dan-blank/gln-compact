@@ -5,7 +5,6 @@ set_option autoImplicit false
 open MeasureTheory Matrix Complex LocalCorrespondence ArtinGalois.AutZ ArtinGalois.SchwartzMatrixEquivariantMap ArtinGalois.Z
 open scoped Classical Topology
 noncomputable section
-attribute [-instance] AutomorphicRepresentationsGL.matrixMeasurableSpace
 namespace ArtinGaloisProofs.MatrixDoubleTransform
 open ArtinGaloisProofs.LaurentPolynomialValue (P mu localFieldBorelSpace borelSpaceGroup Hyp ev evL evL_eq_ev isI_unique₂ of_quot ev_uniq)
 variable {x : LF} {n : ℕ} {L : LL} {σ τ : Irr x n} {B : σ.V →ₗ[ℂ] τ.V →ₗ[ℂ] ℂ} {μ : Measure (x.G n)} {Φ : x.W}

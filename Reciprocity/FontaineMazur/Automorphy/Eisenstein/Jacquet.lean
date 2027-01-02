@@ -4,6 +4,7 @@ import Reciprocity.FontaineMazur.Automorphy.Eisenstein.HallLittlewood
 noncomputable section
 
 open MeasureTheory Finset Polynomial FontaineMazurTheory.Automorphy.Hecke
+open scoped AutomorphicRepresentationsGL
 open Science.SphericalFunctions hiding IsWhittaker
 
 namespace FontaineMazurTheory.Automorphy.Eisenstein

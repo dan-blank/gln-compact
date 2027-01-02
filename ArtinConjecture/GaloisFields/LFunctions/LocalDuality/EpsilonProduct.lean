@@ -3,7 +3,6 @@ import ArtinConjecture.GaloisFields.LFunctions.LocalDuality.TwoFunctionalEquatio
 set_option autoImplicit false
 open MeasureTheory Matrix LocalCorrespondence
 noncomputable section
-attribute [-instance] AutomorphicRepresentationsGL.matrixMeasurableSpace
 
 theorem ArtinGalois.ZZ.epsDualN_holds : ArtinGalois.ZZ.EpsDualN := by
   unfold ArtinGalois.ZZ.EpsDualN

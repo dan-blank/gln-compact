@@ -1,7 +1,7 @@
 import ArtinConjecture.GaloisFields.Statements.LocalZetaIntegrals.Unfolding
 set_option autoImplicit false
 open MeasureTheory Matrix Complex LocalCorrespondence ArtinGalois.AutZ ArtinGalois.Z
-open scoped Classical ENNReal
+open scoped Classical ENNReal AutomorphicRepresentationsGL
 noncomputable section
 namespace ArtinGalois.LocalZetaUnfolding
 variable {x : LF} {n : ℕ}

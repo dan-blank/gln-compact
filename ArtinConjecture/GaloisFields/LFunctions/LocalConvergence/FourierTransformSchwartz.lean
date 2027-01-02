@@ -4,7 +4,6 @@ set_option autoImplicit false
 open MeasureTheory Matrix Complex LocalCorrespondence ArtinGalois.AutZ ArtinGalois.SchwartzMatrixEquivariantMap ArtinGalois.Z
 open scoped Classical Topology
 noncomputable section
-attribute [-instance] AutomorphicRepresentationsGL.matrixMeasurableSpace
 namespace ArtinGaloisProofs.z6conv
 open ArtinGaloisProofs.LaurentPolynomialValue (P mu tr tr_eq tr_add tr_cont box mem_box box_compact ann ann_open)
 variable {x : LF} {n : ℕ}
