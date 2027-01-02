@@ -110,7 +110,7 @@ theorem c_first (L : Pairs.Place v) : St_first L := by
   let lam : Module.Dual ℂ π.V := TensorProduct.dualDistrib ℂ _ _ (l ⊗ₜ l') ∘ₗ ℓ
   have hlam g a b w (B : Blocks h g a b) (ha : a ∈ e.grp m) (hb : b ∈ e.grp m') : lam (π.ρ g w) = lam w := by
     simp only [lam, LinearMap.comp_apply, J g a b w B, levi_unit _ _ (Level.norm_det ha) (Level.norm_det hb)]
-    induction ℓ w with
+    induction ℓ w using TensorProduct.inductionOn with
     | tmul w w' => simp [hl a (Level.mono (i₃.trans i₁) ha), hl' b (Level.mono (i₃.trans i₂) hb)]
     | add _ _ a b => simp only [map_add, a, b]
   obtain ⟨D, cD, gD, hD⟩ := exists_retract (n := m') e

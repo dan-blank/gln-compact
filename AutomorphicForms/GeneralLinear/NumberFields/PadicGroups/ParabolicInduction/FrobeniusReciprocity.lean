@@ -62,7 +62,7 @@ theorem onto_fixed (H : Ind I h τ τ' ℓ) {y} (hy : y ∈ InducedSectionsHered
 theorem tmul_mem {y y'} (hy : y ∈ τ.fixed e) (hy' : y' ∈ τ'.fixed e) : y ⊗ₜ y' ∈ InducedSectionsHeredity.leviFixed τ τ' e := InducedSectionsHeredity.leviFixed_eq τ τ' e ▸ ⟨⟨y, hy⟩ ⊗ₜ ⟨y', hy'⟩, rfl⟩
 theorem map_levi (f : τ.ρ.IntertwiningMap σ.ρ) (f' : τ'.ρ.IntertwiningMap σ'.ρ) (a b y) :
     TensorProduct.map f.toLinearMap f'.toLinearMap (Adm.levi τ τ' a b y) = Adm.levi σ σ' a b (TensorProduct.map f.toLinearMap f'.toLinearMap y) := by
-  induction y with
+  induction y using TensorProduct.inductionOn with
   | tmul x x' => 
     rw [InducedSectionsHeredity.levi_tmul, map_smul, TensorProduct.map_tmul, TensorProduct.map_tmul, InducedSectionsHeredity.levi_tmul]
     exact congrArg _ (congrArg₂ _ (f.isIntertwining _ _ a x) (f'.isIntertwining _ _ b x'))

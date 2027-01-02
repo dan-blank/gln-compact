@@ -70,7 +70,7 @@ theorem mem_range (e : Level v) (f : Module.Dual ℂ (τ.V ⊗[ℂ] τ'.V)) (hf 
     rfl
   rw [this]
   clear a this
-  induction w with
+  induction w using TensorProduct.inductionOn with
   | tmul l l' => exact ⟨⟨l' ∘ₗ τ'.toFixed e, smooth_dual_iff.2 ⟨e, fun _ b y => congrArg l' (τ'.toFixed_move e b y)⟩⟩ ⊗ₜ
       ⟨l ∘ₗ τ.toFixed e, smooth_dual_iff.2 ⟨e, fun _ b y => congrArg l (τ.toFixed_move e b y)⟩⟩, TensorProduct.ext' fun y y' => (tensorDual_tmul ..).trans (by simp [mul_comm])⟩
   | add _ _ a b => rw [map_add, LinearMap.add_comp]; exact add_mem a b

@@ -22,7 +22,7 @@ theorem factor (hi : i ≤ m) (hj : j ≤ m') (hc : c ≠ 0) {y : τ.V ⊗[ℂ] 
   have le : E ≤ leviFixed τ τ' e := fun y a => ((leviFixed τ τ' e).smul_mem_iff hc).1 <| by
     rw [← Module.End.mem_eigenspace_iff.1 a]
     clear a
-    induction y with
+    induction y using TensorProduct.inductionOn with
     | tmul x x' => exact leviFixed_eq τ τ' e ▸ ⟨⟨_, τ.T_fixed e L i x⟩ ⊗ₜ ⟨_, τ'.T_fixed e L j x'⟩, by simp⟩
     | add _ _ a b => rw [map_add]; exact add_mem a b
   have := Submodule.finiteDimensional_of_le le

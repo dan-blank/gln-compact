@@ -57,7 +57,7 @@ theorem order_chi {s c : ℂ} {k : ℕ} (h : (chi v s).Exponent L k c) : order v
   · simp [(JacquetExponents.exponent_zero _).1 h, order_one]
   · rw [(JacquetExponents.exponent_iff (c := absPow s L.ϖ) _ le_rfl (half_of_le le_rfl) fun x => by simp [det_partialScalar, absHom]).1 h, order_absPow L.unif]; simp
 theorem levi_chi (a b y) : levi (chi v (-(1 / 2))) (chi v (1 / 2)) a b y = y := by
-  induction y with
+  induction y using TensorProduct.inductionOn with
   | add _ _ i j => rw [map_add, i, j]
   | tmul x y =>
     rw [levi_tmul, sqrtDelta_eq, twistRep_apply, twistRep_apply, TensorProduct.smul_tmul_smul, smul_smul, mul_mul_mul_comm]

@@ -43,11 +43,11 @@ theorem composite (a : π.Embeds h π₁ π₂) (b : π₁.Embeds h₁ τ τ') :
   refine ⟨(TensorProduct.assoc ℂ _ _ _).toLinearMap ∘ₗ ℓ₁.rTensor _ ∘ₗ ℓ, DFunLike.ne_iff.2 ⟨x, by simpa [hx] using tmul_ne_zero hy hy'⟩, fun g a c a' b x A B => ?_⟩
   obtain ⟨d, D, D'⟩ := A.stage_right h₁ h B
   simp only [LinearMap.comp_apply, J _ _ _ _ D]
-  induction ℓ x with
+  induction ℓ x using TensorProduct.inductionOn with
   | add _ _ u u' => simp only [map_add, u, u', smul_add]
   | tmul w w' =>
     simp only [levi_tmul, map_smul, LinearMap.rTensor_tmul, J₁ _ _ _ _ D']
-    induction ℓ₁ w with
+    induction ℓ₁ w using TensorProduct.inductionOn with
     | add _ _ u u' => simp only [map_add, u, u', smul_add, TensorProduct.add_tmul]
     | tmul u u' => simp [levi_tmul, ← TensorProduct.smul_tmul', smul_smul, sqrtDelta_stage D' B]
 variable (h₂ h₃) in

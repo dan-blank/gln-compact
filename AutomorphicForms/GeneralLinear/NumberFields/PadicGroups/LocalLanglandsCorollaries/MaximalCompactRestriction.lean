@@ -49,7 +49,7 @@ theorem exists_vector (A : π.IsInduced h τ τ' ℓ) (A' : π'.IsInduced h σ �
     (he' : ∀ κ ∈ KO v m', ∀ x, σ'.ρ κ (e' x) = e' (τ'.ρ κ x)) (x) : ∃ x', ∀ κ ∈ KO v n, ℓ' (π'.ρ κ x') = TensorProduct.congr e e' (ℓ (π.ρ κ x)) := by
   obtain ⟨c, d, f⟩ := A.mapsTo (Set.mem_univ x)
   have i a (ha : a ∈ KO v m) b (hb : b ∈ KO v m') z : levi σ σ' a b (TensorProduct.congr e e' z) = TensorProduct.congr e e' (levi τ τ' a b z) := by
-    induction z with
+    induction z using TensorProduct.inductionOn with
     | tmul x y => simp [levi_tmul, he a ha, he' b hb]
     | add x y hx hy => simp [hx, hy]
   choose y a b B κ k E using iwasawa_blocks (v := v) h

@@ -71,7 +71,7 @@ theorem s_standardStep {K : Type} [Field K] [NumberField K] [RankinSelbergDefini
       times_coeff q₂ q₁, mul_comm Q₂]
     simp [l, e, mul_assoc]
   generalize e : J y = w
-  induction w generalizing y with
+  induction w using TensorProduct.inductionOn generalizing y with
   | tmul y₁ y₂ => exact pure y y₁ y₂ e
   | add w w' a b =>
     obtain ⟨y₁, rfl⟩ := sur w

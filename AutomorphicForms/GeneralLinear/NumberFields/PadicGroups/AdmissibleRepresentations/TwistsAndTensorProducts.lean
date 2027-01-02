@@ -91,7 +91,7 @@ theorem Embeds.twist {χ : (kv v)ˣ →* ℂ} {h : m + m' = n} {τ σ : Irr v m}
   obtain ⟨f₂, d⟩ := d
   refine ⟨(TensorProduct.congr f₁ f₂).toLinearMap ∘ₗ ℓ ∘ₗ f.symm.toLinearMap, fun e => l0 (LinearMap.ext fun x => (TensorProduct.congr f₁ f₂).map_eq_zero_iff.1 ((congrArg _ (congrArg ℓ (f.symm_apply_apply x).symm)).trans (LinearMap.congr_fun e (f x)))), fun g y y' => f.surjective.forall.2 fun x H => ?_⟩
   simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, b, map_smul, f.symm_apply_apply, a g y y' x H, H.det', map_mul]
-  induction ℓ x with
+  induction ℓ x using TensorProduct.inductionOn with
   | tmul z z' => simp only [levi_tmul, map_smul, TensorProduct.congr_tmul, c, d, TensorProduct.smul_tmul_smul]; rw [smul_comm]
   | add z z' i j => simp only [map_add, smul_add, i, j]
 theorem Embeds.congr {h : m + m' = n} {τ σ : Irr v m} {τ' σ' : Irr v m'} (a : π.Embeds h τ τ') (b : π.Iso π') (c : τ.Iso σ) (d : τ'.Iso σ') : π'.Embeds h σ σ' :=
@@ -108,7 +108,7 @@ theorem Embeds.central {h : m + m' = n} {τ : Irr v m} {τ' : Irr v m'} (a : π.
     simp [← pow_mul, mul_comm]
   simp only
   rw [← map_smul, ← scalarMatrix_action_eq_central_smul, a _ _ _ x (dia_eq_blockDiagonal_right rfl m' z ▸ blocks_bd rfl _ _)]
-  induction ℓ x with
+  induction ℓ x using TensorProduct.inductionOn with
   | tmul y y' => rw [levi_tmul, s, one_smul, scalarMatrix_action_eq_central_smul, scalarMatrix_action_eq_central_smul, TensorProduct.smul_tmul_smul]
   | add y y' i j => simp only [map_add, smul_add, i, j]
 variable (v) in
@@ -143,7 +143,7 @@ theorem tensor_eq_top {S : Submodule ℂ (τ.V ⊗[ℂ] τ'.V)} {y} (hy : y ≠ 
   exact Finset.sum_congr rfl fun p hp => by rw [TensorProduct.map_tmul, TensorProduct.map_tmul, a _ (Finset.mem_image_of_mem _ hp), b _ (Finset.mem_image_of_mem _ hp)]
 theorem nontrivial_tensor : Nontrivial (τ.V ⊗[ℂ] τ'.V) := have ⟨_, a⟩ := exists_ne (0 : τ.V); have ⟨_, b⟩ := exists_ne (0 : τ'.V); nontrivial_of_ne _ 0 (tmul_ne_zero a b)
 theorem exists_level_levi (e : Level v) (y : τ.V ⊗[ℂ] τ'.V) : ∃ d : Level v, ‖d.1‖ ≤ ‖e.1‖ ∧ ∀ a ∈ d.grp m, ∀ b ∈ d.grp m', levi τ τ' a b y = y := by
-  induction y generalizing e with
+  induction y using TensorProduct.inductionOn generalizing e with
   | tmul x x' =>
     obtain ⟨d, i, j⟩ := τ.exists_level_le e (Set.finite_singleton x)
     obtain ⟨d', i', j'⟩ := τ'.exists_level_le d (Set.finite_singleton x')

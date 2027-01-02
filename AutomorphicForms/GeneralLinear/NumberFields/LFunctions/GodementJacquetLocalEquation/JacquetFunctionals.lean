@@ -48,7 +48,7 @@ theorem good_tensor {r : (kv v)ˣ} {w : Mx n (kv v)} (e : Level v) (fix : ∀ κ
     ∀ c : GLv v n → ℂ, (∀ a x b z, c (bt h a x b * lw h (of z)) = if ‖z‖ ≤ ‖e.1‖ then TensorProduct.dualDistrib ℂ _ _ (l ⊗ₜ l') (levi τ τ' a b y) else 0) →
       Good L (β₁ + β₂) (β₁' + β₂') (ballTruncatedMatrixCharacter L.ψ r w 0) c (P₁ * P₂) := by
   have := (s_GodementJacquet_St_lcF K v).1
-  induction y with
+  induction y using TensorProduct.inductionOn with
   | tmul y y' =>
     exact fun c hc => good_cell h e fix (fun A => E _ (WeightedShifting.TestFunctionsFourierInversion.isTest_wave₂ L.self r A 0) _ ⟨y, l, hl, rfl⟩) (fun A => E' _ (WeightedShifting.TestFunctionsFourierInversion.isTest_wave₂ L.self r A 0) _ ⟨y', l', hl', rfl⟩)
       fun a x b z => by rw [hc, levi, LinearMap.smul_apply, map_smul, TensorProduct.map_tmul, TensorProduct.dualDistrib_apply, smul_eq_mul]

@@ -56,7 +56,7 @@ theorem flath [Nontrivial J] (pos : 0 < m) (pos' : 0 < m') : ∃ (τ : Irr v m) 
   obtain ⟨τ', g', hg'⟩ := P.symm.exists_sub pos' T.toRepresentation _ (fun _ _ => rfl) inj fun f => hd.map f.1 f.2
   let F := TensorProduct.lift (T.toSubmodule.subtype ∘ₗ g'.toLinearMap).flip
   have k a b y : F (TensorProduct.map (τ.ρ a) (τ'.ρ b) y) = α a (β b (F y)) := by
-    induction y with
+    induction y using TensorProduct.inductionOn with
     | add _ _ i j => simp only [map_add, i, j]
     | tmul y y' => exact ((g' _).2 a y).trans (congrArg _ congr(($(g'.isIntertwining _ _ b y')).1 y))
   obtain ⟨x', hx'⟩ := exists_ne (0 : τ'.V)

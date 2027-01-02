@@ -21,7 +21,7 @@ theorem levi_one : Adm.levi τ τ' 1 1 = 1 := by simp [Adm.levi, TensorProduct.m
 def leviRep : Representation ℂ (GLv v m × GLv v m') (τ.V ⊗[ℂ] τ'.V) := ⟨⟨fun p => Adm.levi τ τ' p.1 p.2, levi_one τ τ'⟩, fun _ _ => levi_mul ..⟩
 theorem leviRep_apply : leviRep τ τ' (a, b) = Adm.levi τ τ' a b := rfl
 theorem exists_level_levi (e : Level v) (y : τ.V ⊗[ℂ] τ'.V) : ∃ d : Level v, ‖d.1‖ ≤ ‖e.1‖ ∧ ∀ a ∈ d.grp m, ∀ b ∈ d.grp m', Adm.levi τ τ' a b y = y := by
-  induction y generalizing e with
+  induction y using TensorProduct.inductionOn generalizing e with
   | tmul x x' =>
     obtain ⟨d, i, j⟩ := τ.exists_level_le e (Set.finite_singleton x)
     obtain ⟨d', i', j'⟩ := τ'.exists_level_le d (Set.finite_singleton x')

@@ -49,7 +49,7 @@ theorem exponent {h : m + m' = n} {π : Irr v n} {τ τ'} (H : π.Embeds h τ τ
     induction ℓ x <;> simp_all [(hφ.2 _).1 a ha, (hψ.2 _).1 b hb]
   · simp only [LinearMap.comp_apply]
     rw [hℓ _ _ _ _ hd, levi_eq, LinearMap.smul_apply, map_smul, map_smul, smul_smul, half_mul h a.1 b.1 d]
-    induction ℓ x with
+    induction ℓ x using TensorProduct.inductionOn with
     | add x y hx hy => simp only [map_add, smul_add, hx, hy]
     | tmul x y =>
       have := (hφ.2 x).2; have := (hψ.2 y).2

@@ -48,7 +48,7 @@ theorem levi_mul (a a' b b') : τ.levi τ' (a * a') (b * b') = τ.levi τ' a b *
   have e a b : τ.levi τ' a b = sqrtDelta a b • TensorProduct.map (τ.ρ a) (τ'.ρ b) := rfl
   simp only [e, sqrtDelta_mul, map_mul, TensorProduct.map_mul, smul_mul_smul_comm]
 theorem levi_congr {C C'} (he : Commutes C e) (he' : Commutes C' e') {a b} (ha : a ∈ C) (hb : b ∈ C') (z) : σ.levi σ' a b (TensorProduct.congr e e' z) = TensorProduct.congr e e' (τ.levi τ' a b z) := by
-  induction z with
+  induction z using TensorProduct.inductionOn with
   | tmul x y => simp [levi_tmul, he a ha, he' b hb]
   | add x y hx hy => simp [hx, hy]
 theorem left (A : π.Induced h τ τ' ℓ) {y a b} (B : Blocks h y a b) (g x) : ℓ (π.ρ (y * g) x) = τ.levi τ' a b (ℓ (π.ρ g x)) := (A.mapsTo (Set.mem_univ x)).1 y a b g B
@@ -124,7 +124,7 @@ theorem Deforms.induced {h : m + m' = n} {τ : Adm v m} {τ' : Adm v m'} {Q : E 
   obtain ⟨y, α, β, B, κ', k', r⟩ := iwasawa_blocks h (κ * g)
   refine ⟨l₁ ∘ₗ contractRight l₂ ∘ₗ ℓ ∘ₗ π.ρ κ, w.trans_ne one_ne_zero, ?_⟩
   simp only [LinearMap.comp_apply, fun s => j s κ k g y α β κ' k' B r x]
-  induction ℓ (π.ρ κ' x) with
+  induction ℓ (π.ρ κ' x) using TensorProduct.inductionOn with
   | tmul x y =>
     simp only [TensorProduct.congr_tmul, levi_tmul, map_smul, TensorProduct.congr_symm_tmul, contractRight_tmul]
     exact ((c' l₂ β y).smul (c l₁ α x)).const_smul (sqrtDelta α β)

@@ -69,7 +69,7 @@ theorem exists_vector (e : τ.V ≃ₗ[ℂ] σ.V) (he : ∀ g x, σ.ρ g (e x) =
     ∃ x', ∀ g, ℓ' (π'.ρ g x') = exp (s * η g) • e.rTensor _ (ℓ (π.ρ g x)) := by
   obtain ⟨c, d, f⟩ := a.mapsTo (Set.mem_univ x)
   have i a b z : levi σ τ' a b (e.rTensor _ z) = absPow s (GeneralLinearGroup.det a) • e.rTensor _ (levi τ τ' a b z) := by
-    induction z with
+    induction z using TensorProduct.inductionOn with
     | tmul x y => simp [levi_tmul, he, ← TensorProduct.smul_tmul', smul_comm (sqrtDelta a b)]
     | add x y hx hy => simp [hx, hy]
   obtain ⟨x', -, k⟩ := b.surjOn (a := fun g => exp (s * η g) • e.rTensor _ (ℓ (π.ρ g x))) ⟨fun y a b g B => by

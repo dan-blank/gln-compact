@@ -118,7 +118,7 @@ theorem embeds_twist {h : m + m' = n} {τ σ : Irr v m} {τ' σ' : Irr v m'} (e 
   refine ⟨(TensorProduct.congr j k).toLinearMap ∘ₗ ℓ ∘ₗ i.symm.toLinearMap, fun u => z (LinearMap.ext fun x => (TensorProduct.congr j k).map_eq_zero_iff.1 (i.symm_apply_apply x ▸ LinearMap.congr_fun u (i x))), fun g y y' x B => ?_⟩
   obtain ⟨x, rfl⟩ := i.surjective x
   simp only [a, LinearMap.comp_apply, LinearEquiv.coe_coe, map_smul, i.symm_apply_apply, e g y y' x B, B.det', absPow_mul]
-  induction ℓ x with
+  induction ℓ x using TensorProduct.inductionOn with
   | tmul => simp [levi, b, c, TensorProduct.smul_tmul', smul_smul, mul_comm, mul_left_comm]
   | add _ _ u u' => simp only [map_add, smul_add, u, u']
 

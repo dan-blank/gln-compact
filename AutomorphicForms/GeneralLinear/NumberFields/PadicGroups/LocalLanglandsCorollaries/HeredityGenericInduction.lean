@@ -62,7 +62,7 @@ theorem Ind.generic (H : Ind I h τ τ' ℓ) (g₁ : τ.Generic L) (g₂ : τ'.G
     exact smul_ne_zero ((measureReal_ne_zero_iff c.measure_lt_top.ne).2 ((ball _).isOpen.measure_ne_zero _ ⟨0, zero_mem _⟩)) (mul_ne_zero n₁ n₂)
   obtain ⟨a, b, d, ha, hb, rfl⟩ := split h hu
   have t y : Λ (Adm.levi τ τ' a b y) = L.ψ (sup 0 b + sup 0 a) * Λ y := by
-    induction y with
+    induction y using TensorProduct.inductionOn with
     | tmul y y' =>
       rw [levi_tmul, sqrtDelta_unit (by simp [Pairs.uni_det ha]) (by simp [Pairs.uni_det hb])]
       simp only [Λ, one_smul, TensorProduct.dualDistrib_apply, h₁ _ _ ha, h₂ _ _ hb, AddChar.map_add_eq_mul]; ring
@@ -90,7 +90,7 @@ theorem Ind.central (H : Ind I h τ τ' ℓ) {z : (kv v)ˣ} {c c' : ℂ} (a : �
     I.ρ (blockScalarDiagonal n z) x = (sqrtDelta (blockScalarDiagonal m z : GLv v m) (blockScalarDiagonal m' z : GLv v m') * (c * c')) • x := H.ext fun g => by
   subst h
   rw [← rep_mul, ← dia_mul_comm_of_mem_diagBlocks fun _ b _ d => (b.2.not_ge d).elim, rep_mul, H.jacquet _ _ _ _ (dia_eq_blockDiagonal_right rfl m' z ▸ blocks_bd rfl _ _), map_smul, map_smul]
-  induction ℓ (I.ρ g x) with
+  induction ℓ (I.ρ g x) using TensorProduct.inductionOn with
   | tmul y y' => rw [levi_tmul, a, b, TensorProduct.smul_tmul_smul, smul_smul]
   | add y y' i j => simp only [map_add, smul_add, i, j]
 
