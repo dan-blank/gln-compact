@@ -1729,9 +1729,6 @@ theorem existsUnique_mul_rr_inv_mem_BK (γ : GL (Fin m) K) : ∃! i : RationalBo
       rw [this]; exact hb, fun i h => by
     have := cl_eq.2 h
     rwa [borelCoset_mk_representative] at this⟩
-instance instCountableGeneralLinearGroupFin : Countable (GL (Fin m) K) :=
-  Function.Injective.countable (f := fun η : GL (Fin m) K => (⟨rG η, mem_ΓL.2 ⟨η, rfl⟩⟩ : Γ1 K (Fin m)))
-    fun a b e => rationalEmbedding_injective₄ (congrArg Subtype.val e)
 instance : Countable (RationalBorelCosets K m) := Quotient.countable
 theorem whittaker_eisensteinSum_eq_integral (hm : 0 < m) (hU : ∀ i, UHe (χ i)) (hΦ : IsGlobalBorelSection χ s Φ) (hps : IsNondegenerateAdeleCharacter ψ) {c C : ℝ} {r : ℕ} (h : IsBorelSectionBound c C r Φ) (g : G K m) :
     Integrable (TT ψ Φ g (Jn m K)) (νV m K 1) ∧

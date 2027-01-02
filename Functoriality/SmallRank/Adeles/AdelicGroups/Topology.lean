@@ -694,8 +694,8 @@ theorem continuous_finitePlaceEmbeddingGL (v : Pf F S0) : Continuous (localToFin
 instance countable_symplectic : Countable (Sp n F) :=
   haveI : Countable (Mat n F) := inferInstanceAs (Countable (_ → _ → F))
   Subtype.countable
-instance countGL : Countable (GL ι F) :=
-  haveI : Countable (Matrix ι ι F) := inferInstanceAs (Countable (_ → _ → F))
+instance countGL {R : Type} [CommRing R] [Countable R] : Countable (GL ι R) :=
+  haveI : Countable (Matrix ι ι R) := inferInstanceAs (Countable (_ → _ → R))
   Units.val_injective.countable
 instance countΓG : Countable (ΓG (F := F) S0 n) := by
   rw [ΓG_eq]; exact (Set.countable_range _).to_subtype

@@ -7,8 +7,6 @@ noncomputable section
 namespace ArtinGaloisProofs.z6quo
 variable {K : Type} [Field K] [NumberField K] {N : ℕ} (X : Setup K N) {D : Set X.Z}
 
-instance cntG : Countable (GL (Fin N) K) := AutomorphicRepresentationsGL.glCount
-
 theorem fd_cone (hD : X.IsStrictFundamentalDomain D) {g : GL (Fin N) K} {z : X.Z} (h : T X g z ∈ D) : z ∈ coneCylinder X := by
   have h1 : (T X g z).1 ∈ X.cone := hD.2.1 (T X g z) h
   have h2 : X.act g z.1 ∈ X.cone := h1

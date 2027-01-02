@@ -87,9 +87,6 @@ theorem mem_Γ1 {g : G1 K ι} : g ∈ Γ1 K ι ↔ ∃ γ, rationalToAdelicGL₄
 theorem glCount : Countable (GL ι K) :=
   haveI : Countable (Matrix ι ι K) := inferInstanceAs (Countable (_ → _ → K))
   Units.val_injective.countable
-instance glCountRing {R : Type} [CommRing R] [Countable R] : Countable (GL ι R) :=
-  haveI : Countable (Matrix ι ι R) := inferInstanceAs (Countable (_ → _ → R))
-  Units.val_injective.countable
 instance Γ1count : Countable (Γ1 K ι) :=
   haveI : Countable (rationalToAdelicGL₄ K ι).range := (Set.countable_range _).to_subtype
   SymplecticTransfer.countSubOf _ _

@@ -69,8 +69,6 @@ instance gFC : FirstCountableTopology (G K j) := @TopologicalSpace.SecondCountab
 instance vFC : FirstCountableTopology (AdelicColumnRadical j K 1) :=
   (Topology.IsInducing.subtypeVal.comp Topology.IsInducing.subtypeVal : Topology.IsInducing fun n : AdelicColumnRadical j K 1 => n.1.1).firstCountableTopology
 variable {Φ Φ' : X (AdeleRingProduct K) j → ℂ} {b : GL (Fin j) K → ℂ}
-instance mCt : Countable (Matrix (Fin j) (Fin j) K) := inferInstanceAs (Countable (Fin j → Fin j → K))
-instance countable_generalLinearGroup₂ : Countable (GL (Fin j) K) := Units.val_injective.countable
 end CyclicBaseChange.E.GeometricSideSumBound
 end
 end
