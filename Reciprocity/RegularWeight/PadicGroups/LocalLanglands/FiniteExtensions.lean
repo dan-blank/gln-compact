@@ -7,6 +7,7 @@ import Functoriality.SmallRank.AutomorphicForms.CuspFormVectors.LocalHeckeOperat
 import Functoriality.SmallRank.TraceFormula.JacquetLanglandsSpectral.ConvolutionOperators
 import Functoriality.SmallRank.AutomorphicForms.LocalComponents.IsotypicModules
 import Functoriality.SmallRank.PadicGroups.JacquetModules.ParabolicSubgroups
+open scoped AutomorphicRepresentationsGL
 section
 open NumberField LocalCorrespondence LocalCorrespondence.LF CharactersWithLocalConditions
 open scoped IntermediateField Pointwise
