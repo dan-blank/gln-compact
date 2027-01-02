@@ -99,19 +99,9 @@ theorem exists_ops : ∃ O : RootOps f (p ^ n) (M.map (L.scale hD n).toFunctor) 
     ∀ c j, 𝔄.Knows c j → O.Obeys (L.sym hD n).σ (L.chart hD n c) ((mapCoefficientsFunctor _ (L.scale hD n).toFunctor).map j) := by
   refine (exists_rootOps (L.sym hD n).σ_mem (fun i => L.chart hD n (𝔄.chart i)) (fun i => (mapCoefficientsFunctor _ (L.scale hD n).toFunctor).map (𝔄.j i)) (𝔄.inj _)
     fun b m d h => 𝔄.lift _ b m d fun i i' u a e => h i i' _ (L.isMap hD n a) (by rw [← Functor.map_comp, e])).imp fun O o c j h => ?_
-  have add (c : C.ColChart 𝒞 f D) (j j' : M ⟶ c.M) (u) (φ : roots f (p ^ n) (M.map (L.scale hD n).toFunctor)) (z : X.A) :
-      letI v (j : M ⟶ c.M) := (L.chart hD n c).α.value c.P (push ((mapCoefficientsFunctor _ (L.scale hD n).toFunctor).map j) φ).1 (z • (L.sym hD n).σ u)
-      v (j + j') = v j + v j' := by
-    refine .trans ?_ ((L.chart hD n c).α.add_value (IsSum.linear (Subtype.prop _)) (L.chart hD n c).carries (IsSum.linear (Subtype.prop _))
-      ((Patch.has_of_mem ((L.sym hD n).σ_mem u)).smul z))
-    beta_reduce; rw [Functor.map_add]; congr 1; ext x; exact congr($(modMap_add ..) _)
   induction h with
   | chart i => exact o i
   | comp _ h o => rw [Functor.map_comp]; exact o.comp (L.sym hD n).σ_mem (L.isMap hD n h)
-  | @zero c =>
-    refine fun u φ z => .trans ?_ (left_eq_add.1 (add_zero (0 : M ⟶ c.M) ▸ add c 0 0 u φ z :)).symm
-    rw [Functor.map_zero]; exact congr($(modMap_zero ..) _)
-  | add _ _ a b => exact fun u φ z => .trans (by rw [Functor.map_add]; exact congr($(modMap_add ..) _)) (congr($(a u φ z) + $(b u φ z)).trans (add ..).symm)
 
 theorem value_colour {B : 𝒞} {t : X.A} {v} (h : t • L.e B - C.toGerms v ∈ C.vanish _ c.P.T (c.P.J.map (X.frobenius p n).ring)) {φ}
     (r : f.RootLinear (p ^ n) φ) (x : X.A) : (L.chart hD n c).α.value c.P φ (x • (L.sym hD n).σ.liftBaseChange X.A v) =

@@ -42,8 +42,6 @@ variable {M N : Y.Sheaf D}
 inductive Atlas.Knows (𝔄 : C.Atlas 𝒞 f M) : ∀ c : C.ColChart 𝒞 f D, (M ⟶ c.M) → Prop
   | chart (i) : Knows 𝔄 (𝔄.chart i) (𝔄.j i)
   | comp {c c' j u} : Knows 𝔄 c j → c.IsMap c' u → Knows 𝔄 c' (j ≫ u)
-  | zero {c} : Knows 𝔄 c 0
-  | add {c j j'} : Knows 𝔄 c j → Knows 𝔄 c j' → Knows 𝔄 c (j + j')
 
 def Atlas.IsHom (𝔄 : C.Atlas 𝒞 f M) (𝔅 : C.Atlas 𝒞 f N) (u : M ⟶ N) : Prop := ∀ i, 𝔄.Knows (𝔅.chart i) (u ≫ 𝔅.j i)
 
